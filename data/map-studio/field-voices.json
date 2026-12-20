@@ -249,6 +249,96 @@
       "text": "策が及ばなかった……",
       "reading": "策が及ばなかった……",
       "subtitleOnly": true
+    },
+    {
+      "event": "start",
+      "text": "各隊、作戦どおりに！",
+      "reading": "かくたい、さくせんどおりに！",
+      "file": "product-voices/262f9788c91910db.wav",
+      "sourceRecordingKey": "軍師::start::各隊、作戦どおりに！::female::九州そら",
+      "sourceGitBlob": "20a1304059e33a9bc2f62f90646c77f785c0ab87",
+      "bytes": 165420
+    },
+    {
+      "event": "critical",
+      "text": "ここで退くものか！",
+      "reading": "ここでひくものか！",
+      "file": "product-voices/d7a8282a408ca507.wav",
+      "sourceRecordingKey": "剣士::critical::ここで退くものか！::female::九州そら",
+      "sourceGitBlob": "d9e669a5ed7e2973f31b42d819e47b367cffeaef",
+      "bytes": 86060
+    },
+    {
+      "event": "victory",
+      "text": "各隊、よく耐えた！",
+      "reading": "かくたい、よくたえた！",
+      "file": "product-voices/671ee20ddb8e98ce.wav",
+      "sourceRecordingKey": "軍師::victory::各隊、よく耐えた！::female::九州そら",
+      "sourceGitBlob": "a5b42ed310fd6a62d4f748390eec9125c43dee74",
+      "bytes": 138284
+    },
+    {
+      "event": "attack",
+      "text": "今だ！",
+      "reading": "いまだ！",
+      "file": "product-voices/957448fce5b45740.wav",
+      "sourceRecordingKey": "軍師::attack::今だ！::female::九州そら",
+      "sourceGitBlob": "5c1a0c3d4936fac0c8177177e01458c8db60d9f5",
+      "bytes": 35372
+    },
+    {
+      "event": "attack",
+      "text": "押し切るぞ！",
+      "reading": "おしきるぞ！",
+      "file": "product-voices/dc21bd42978cb883.wav",
+      "sourceRecordingKey": "軍師::attack::押し切るぞ！::female::九州そら",
+      "sourceGitBlob": "f0d06ceff8968914a26bec45959764e653ad6b4e",
+      "bytes": 53804
+    },
+    {
+      "event": "guard",
+      "text": "守りを固めろ！",
+      "reading": "まもりをかためろ！",
+      "file": "product-voices/0a271aabb0a175a5.wav",
+      "sourceRecordingKey": "剣士::guard::守りを固めろ！::female::九州そら",
+      "sourceGitBlob": "773476465dc1a994c78a4a515e0ce9ee81006b42",
+      "bytes": 67628
+    },
+    {
+      "event": "critical",
+      "text": "ここが踏ん張りどころだ！",
+      "reading": "ここがふんばりどころだ！",
+      "file": "product-voices/0365723bab81538f.wav",
+      "sourceRecordingKey": "軍師::critical::ここが踏ん張りどころだ！::female::九州そら",
+      "sourceGitBlob": "cc7105d26710e6ffccd17e2497825706169dd724",
+      "bytes": 100908
+    },
+    {
+      "event": "critical",
+      "text": "援護を頼む！",
+      "reading": "えんごをたのむ！",
+      "file": "product-voices/0a961fecb02e1e64.wav",
+      "sourceRecordingKey": "軍師::critical::援護を頼む！::female::九州そら",
+      "sourceGitBlob": "a76e0de49f174725a69a663cc97b2b52c10b2e01",
+      "bytes": 63532
+    },
+    {
+      "event": "hit",
+      "text": "まだ動ける！",
+      "reading": "まだうごける！",
+      "file": "product-voices/1cebdfe8d43e4593.wav",
+      "sourceRecordingKey": "剣士::hit::まだ動ける！::female::九州そら",
+      "sourceGitBlob": "aedec06eec7ae120e019a50ea83c6dad02e5a789",
+      "bytes": 51244
+    },
+    {
+      "event": "dead",
+      "text": "あとは……頼んだ……",
+      "reading": "あとは……たのんだ……",
+      "file": "product-voices/0246043e1f7bad3b.wav",
+      "sourceRecordingKey": "剣士::dead::あとは……頼んだ……::female::九州そら",
+      "sourceGitBlob": "12dd74bf7e624eaca0b4952fb51a2fe810dc2a7b",
+      "bytes": 119852
     }
   ]
 }

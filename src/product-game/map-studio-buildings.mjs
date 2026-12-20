@@ -98,7 +98,10 @@ export function applyDoorGeometry(T,root,pose,collisionParts){
  const changed=new Set();
  for(const {node,slot,matrix} of slots){node.setMatrixAt(slot,matrix);changed.add(node);}
  for(const node of changed){node.instanceMatrix.needsUpdate=true;node.computeBoundingBox?.();node.computeBoundingSphere?.();}
- for(const [path,part] of replacements)collisionParts[indices.get(path)]=part;
+ // Destruction retains references to the original collider objects. Update them
+ // in place after every render slot accepts the pose so rebuilding intact()
+ // cannot restore closed-position collision or a stationary lift cabin.
+ for(const [path,part] of replacements)Object.assign(collisionParts[indices.get(path)],part);
  return true;
 }
 // Actual compiled geometry envelope, including nested ASSY offsets and rotation.
@@ -385,7 +388,7 @@ export function bindBuildingDoor(baked,placementId,{id,leafPaths,hinge,anchor=hi
 
 
 // Construct the live registry from explicit compiled ASSY bindings.
-export function createBuildingDoorRegistry(baked,bindings=baked.placements.flatMap(p=>(baked.definitions[p.objectId].doorBindings??[]).map(d=>({...d,placementId:p.id})))){
+export function createBuildingDoorRegistry(baked,bindings=baked.placements.flatMap(p=>(baked.definitions[p.objectId].doorBindings??[]).filter(d=>!isLiftCabinLeafPath(d.id)).map(d=>({...d,placementId:p.id})))){
  if(!Array.isArray(bindings))throw Error('Invalid ASSY door registry');
  const ids=new Set(),paths=new Set();
  return bindings.map(binding=>{
@@ -419,14 +422,20 @@ export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
 
 // Translate an authored lift cabin from its original stop without accumulating drift.
 // Reuse the same world-transform and atomic render/collider update as doors.
+// Compiled ASSY paths contain the root asset ID. Do not mistake an authored
+// local part ID for the compiled leaf path; isolate the lift from swing doors.
+export function isLiftCabinLeafPath(path){return typeof path==='string'&&/(?:^|\/)lift-cabin\//.test(path);}
+export function liftCabinFloor(parts,placementId){
+ return parts.find(p=>p.walkable&&p.path.startsWith(placementId+'/')&&isLiftCabinLeafPath(p.path)&&p.path.endsWith('/lift-cabin/p0'))??null;
+}
 export function liftCabinPose(baked,placementId,worldOffsetY,doorOpen=false){
  if(!Number.isFinite(worldOffsetY))throw Error('Invalid lift offset');
  const p=baked.placements.find(p=>p.id===placementId);
  if(!p) return null;
- const leaves=baked.definitions[p.objectId].leaves.filter(l=>l.path.startsWith('lift-cabin/'));
+ const leaves=baked.definitions[p.objectId].leaves.filter(l=>isLiftCabinLeafPath(l.path));
  if(!leaves.length)return null;
  const moved={...p,position:[p.position[0],p.position[1]+worldOffsetY,p.position[2]]};
- const cabinLeaves=doorOpen?leaves.map(l=>{if(!l.path.startsWith('lift-cabin/cabin-door/'))return l;const matrix=l.matrix.slice();matrix[12]+=1.5;const corners=l.corners.map(v=>[v[0]+1.5,v[1],v[2]]);const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};return {...l,matrix,corners,...(l.collider?{collider:{...l.collider,matrix:matrix.slice(),bounds}}:{})};}):leaves;
+ const cabinLeaves=doorOpen?leaves.map(l=>{if(!/(?:^|\/)lift-cabin\/cabin-door\//.test(l.path))return l;const matrix=l.matrix.slice();matrix[12]+=1.5;const corners=l.corners.map(v=>[v[0]+1.5,v[1],v[2]]);const bounds={min:[0,1,2].map(i=>Math.min(...corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...corners.map(v=>v[i])))};return {...l,matrix,corners,...(l.collider?{collider:{...l.collider,matrix:matrix.slice(),bounds}}:{})};}):leaves;
  const subset={placements:[moved],definitions:{[p.objectId]:{leaves:cabinLeaves}}};
  return {groups:prepareBuildingInstanceGroups(subset),collision:buildingCollision(subset)};
 }
@@ -438,11 +447,10 @@ export function applyLiftCabinPose(T,root,baked,placementId,worldOffsetY,collisi
 // Prevent entering an unsupported lift platform footprint at a landing.
 // Use compiled collision geometry rather than nominal ASSY dimensions.
 export function liftShaftEntryBlocked(baseParts, currentParts, placementId, x, z, feet, landingY, step=.35){
- const path=placementId+'/lift-cabin/p0';
- const base=baseParts.find(p=>p.path===path&&p.walkable);
+ const base=liftCabinFloor(baseParts,placementId);
  if(!base||Math.abs(feet-landingY)>step)return false;
  if(x<base.min[0]||x>base.max[0]||z<base.min[2]||z>base.max[2]||!Number.isFinite(surfaceHeight(base,x,z)))return false;
- const current=currentParts.find(p=>p.path===path&&p.walkable);
+ const current=liftCabinFloor(currentParts,placementId);
  const top=current?surfaceHeight(current,x,z):-Infinity;
  return !Number.isFinite(top)||Math.abs(top-landingY)>step;
 }

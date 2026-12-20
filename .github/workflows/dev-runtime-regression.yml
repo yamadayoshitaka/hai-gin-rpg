@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/dev-repair/actor-impact.test.mjs
+      - run: node --test scripts/dev-repair/actor-impact.test.mjs qa/dev-access-resume.test.mjs
       - run: node --check src/product-game/world-field-combat.mjs
       - run: node --check src/product-game/map-studio-renderer.mjs
       - run: |

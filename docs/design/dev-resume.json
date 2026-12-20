@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "branch": "dev",
+  "baseline": "e5161a91ea52625e1d16f9bbc3674343c7064272",
+  "dateJST": "2026-12-21",
+  "statusRule": "local-pass = targeted local test only; partial = remaining implementation or verification; pending = not performed. All 13 acceptance items remain until verified on their specified evidence. Never treat this ledger as proof of current HEAD or publication.",
+  "fixedScope": [
+    "dev only",
+    "2D menu only",
+    "do not edit main/stage/prod/old OW",
+    "reuse existing assets/masters",
+    "no fake completion"
+  ],
+  "workflow": {
+    "fast": "node --test qa/dev-access-resume.test.mjs",
+    "dataDryRun": "node scripts/dev-repair/remaining-access-data.mjs",
+    "dataApply": "node scripts/dev-repair/remaining-access-data.mjs --apply",
+    "regression": "node --test qa/product-game.test.mjs",
+    "assetInventory": "node scripts/dev-repair/resume-asset-audit.mjs",
+    "remote": "existing DEV runtime regression / Eryndor data audit / Capital runtime smoke / DEV handover integrity",
+    "publish": "existing three-environment-pages via verified DEV audit, no MAIN modification; verify live dev-revision.txt"
+  },
+  "next": [
+    "Check latest dev HEAD and latest Actions for the implementation commit; if CI fails inspect failing job only. Do not repeat source changes already present.",
+    "R02/R05/R06: use qa/assembly-entry-audit.mjs and verify actual opening, room/stair supports on existing master; prioritize real blocked routes. Add a door only where measured opening exists. The generic solid tower lacks a traversable opening; do not overlay a fake door. Shop/smithy and outer royal gate require open/closed-specific audit and passage preservation.",
+    "R10/R11: read dev-resume-asset-audit.json in Eryndor product-game-visual-review artifact; map approved sword IDs to actual GLB clips rather than treating clip count as 84. Reuse verified permitted voice blobs or existing free CPU generation with approved readings. Do not duplicate recordings.",
+    "R08: compare capital and Eryndor 2D plan with existing registered landscape assemblies; add only supported placements, verify collision/LOD.",
+    "R12/R13: verify refreshed SHA, full regression and official DEV live revision; Pixel 8a acceptance separate."
+  ],
+  "items": [
+    {
+      "id": "R01",
+      "batch": "A",
+      "title": "ドア描画・衝突同期",
+      "status": "local-pass",
+      "paths": "src/product-game/map-studio-buildings.mjs",
+      "evidence": "同一衝突オブジェクト更新・開閉/挟み込み回帰。LOD/実機確認残"
+    },
+    {
+      "id": "R02",
+      "batch": "A",
+      "title": "ドア欠落補完",
+      "status": "partial",
+      "paths": "data/map-studio/objects.json; scripts/dev-repair/remaining-access-data.mjs",
+      "evidence": "庭付き民家の既存ドア復活、酒場/宿/教会/屋敷/時計塔の5入口追加。王城・塔・商店等の全入口監査残"
+    },
+    {
+      "id": "R03",
+      "batch": "B",
+      "title": "昇降機落下・挟み込み",
+      "status": "local-pass",
+      "paths": "src/product-game/map-studio-buildings.mjs; map-studio.html",
+      "evidence": "実ASSYのパス不一致修正・開閉と床同期・歩行/段差移動ガード。実操作/実機待ち"
+    },
+    {
+      "id": "R04",
+      "batch": "B",
+      "title": "階選択・安全乗降",
+      "status": "local-pass",
+      "paths": "map-studio.html",
+      "evidence": "floor値で1階停止を識別。既存階数ボタン維持。全階呼出・乗降実操作待ち"
+    },
+    {
+      "id": "R05",
+      "batch": "A",
+      "title": "ASSY干渉",
+      "status": "partial",
+      "paths": "qa/assembly-entry-audit.mjs; data/map-studio/objects.json",
+      "evidence": "庭付き民家の旧gridが無視していたデータを正本化。全通路・敷地・動的扉判定残"
+    },
+    {
+      "id": "R06",
+      "batch": "A",
+      "title": "階段・踊り場",
+      "status": "partial",
+      "paths": "data/map-studio/objects.json; qa/product-game.test.mjs",
+      "evidence": "庭付き民家の追加踊り場をコンパイル対象に復活。全階の転落実機受入残"
+    },
+    {
+      "id": "R07",
+      "batch": "C",
+      "title": "王城/民家照明・内装・絨毯",
+      "status": "partial",
+      "paths": "data/map-studio/objects.json",
+      "evidence": "過去照明・家具更新保持; 庭付き民家の絨毯2部屋復活。視覚承認・配置干渉待ち"
+    },
+    {
+      "id": "R08",
+      "batch": "C",
+      "title": "街城景観",
+      "status": "pending",
+      "paths": "data/map-studio/chapter-01-eryndor-capital-stage.json; data/map-studio/chapter-01-eryndor-terrain.json",
+      "evidence": "2D正本に追加配置・接地/通路/LODテスト"
+    },
+    {
+      "id": "R09",
+      "batch": "C",
+      "title": "噴水水流",
+      "status": "local-pass",
+      "paths": "src/product-game/fountain-flow.mjs; src/product-game/map-studio-renderer.mjs",
+      "evidence": "既存ASSY水盤に追従する近距離最大4基×64粒子、破壊時停止。視覚/実機FPS待ち"
+    },
+    {
+      "id": "R10",
+      "batch": "D",
+      "title": "剣術84種類",
+      "status": "partial",
+      "paths": "scripts/dev-repair/resume-asset-audit.mjs",
+      "evidence": "製品GLB実クリップ棚卸しを既存export後に実施。84の正本対応表・不足生成/品質承認残"
+    },
+    {
+      "id": "R11",
+      "batch": "D",
+      "title": "戦闘実音声150種",
+      "status": "partial",
+      "paths": "data/map-studio/field-voices.json; data/map-studio/product-voices/",
+      "evidence": "既存8+同じ九州そらの10波形=18録音候補、字幕29件、残132。実バイトCI・商品利用条件最終確認待ち"
+    },
+    {
+      "id": "R12",
+      "batch": "E",
+      "title": "総合回帰",
+      "status": "pending",
+      "paths": "qa/dev-access-resume.test.mjs; qa/product-game.test.mjs",
+      "evidence": "専用ローカル6/6・変更モジュール構文済。CI・実ブラウザ・実機待ち"
+    },
+    {
+      "id": "R13",
+      "batch": "E",
+      "title": "正式DEV公開",
+      "status": "pending",
+      "paths": "map-development-menu.html; eryndor-map.html",
+      "evidence": "正式メニュー2Dのみソース改修済。公開SHA照合待ち"
+    }
+  ]
+}
