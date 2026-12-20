@@ -3306,6 +3306,44 @@
               0,
               0
             ]
+          },
+          {
+            "id": "curtain-window-0-glass",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -2.5,
+              1.0999999999999999,
+              2.6
+            ],
+            "scale": [
+              1.1,
+              0.85,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-window-1-glass",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              2.5,
+              1.0999999999999999,
+              2.6
+            ],
+            "scale": [
+              1.1,
+              0.85,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [
@@ -15326,6 +15364,25 @@
               0
             ],
             "id": "part-9"
+          },
+          {
+            "id": "clock-drive-interior",
+            "objectId": "arch-assembly-clock-drive",
+            "position": [
+              -0.4,
+              8,
+              1.7
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
