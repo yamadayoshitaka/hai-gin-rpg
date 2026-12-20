@@ -12472,6 +12472,82 @@
               0,
               0
             ]
+          },
+          {
+            "id": "decor-plate-0",
+            "objectId": "arch-assembly-plate",
+            "position": [
+              -0.45,
+              0.85,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-cup-1",
+            "objectId": "arch-assembly-cup",
+            "position": [
+              -0.45,
+              0.85,
+              -0.27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-plate-2",
+            "objectId": "arch-assembly-plate",
+            "position": [
+              0.45,
+              0.85,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-cup-3",
+            "objectId": "arch-assembly-cup",
+            "position": [
+              0.45,
+              0.85,
+              -0.27
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
@@ -12869,6 +12945,44 @@
               0.12,
               0.25,
               0.12
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-pillow-0",
+            "objectId": "arch-assembly-pillow",
+            "position": [
+              0,
+              0.7,
+              -0.73
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "decor-blanket-1",
+            "objectId": "arch-assembly-blanket",
+            "position": [
+              0,
+              0.7,
+              0.17
+            ],
+            "scale": [
+              1,
+              1,
+              1
             ],
             "rotation": [
               0,
@@ -52480,6 +52594,25 @@
               0
             ],
             "id": "p1"
+          },
+          {
+            "id": "decor-cooking-pot-0",
+            "objectId": "arch-assembly-cooking-pot",
+            "position": [
+              -0.4,
+              0.95,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
