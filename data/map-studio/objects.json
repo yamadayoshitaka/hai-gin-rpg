@@ -3268,6 +3268,44 @@
               0,
               0
             ]
+          },
+          {
+            "id": "entry-door-open-preview",
+            "objectId": "arch-assembly-door",
+            "position": [
+              -0.92,
+              0.25,
+              2.05
+            ],
+            "scale": [
+              1.7,
+              1.2,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          {
+            "id": "sanitary-door-open-preview",
+            "objectId": "arch-assembly-door",
+            "position": [
+              -2.43,
+              0.25,
+              1.4
+            ],
+            "scale": [
+              0.85,
+              0.96,
+              1
+            ],
+            "rotation": [
+              0,
+              90,
+              0
+            ]
           }
         ],
         "connections": [
