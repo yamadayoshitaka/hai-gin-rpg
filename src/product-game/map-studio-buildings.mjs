@@ -357,7 +357,8 @@ export function findInteractiveDoor(doors,actor,{range=1.8,verticalTolerance=.8}
  for(const door of doors??[]){
   if(!door.state||!Array.isArray(door.anchor)||door.anchor.length!==3||!door.anchor.every(Number.isFinite))continue;
   const [x,y,z]=door.anchor;
-  if(Math.abs(y-actor.feet)>verticalTolerance)continue;
+  const actorHeight=Number.isFinite(actor.height)&&actor.height>0?actor.height:0;
+  if(y<actor.feet-verticalTolerance||y>actor.feet+actorHeight+verticalTolerance)continue;
   const d=Math.hypot(x-actor.x,z-actor.z);
   if(d<=distance&&(!best||d<distance)){best=door;distance=d;}
  }
@@ -406,7 +407,9 @@ export function createBuildingDoorRegistry(baked,bindings=baked.placements.flatM
 export function tickBuildingDoors(T,root,doors,collisionParts,dt,actors=[]){
  let changed=0;
  for(const door of doors){
-  if(door.state.tick(dt,actors,pose=>applyDoorGeometry(T,root,pose,collisionParts)))changed++;
+  const pose=door.state.pose();
+  if(pose.angle!==0&&!applyDoorGeometry(T,root,pose,collisionParts))continue;
+  if(door.state.tick(dt,actors,next=>applyDoorGeometry(T,root,next,collisionParts)))changed++;
  }
  return changed;
 }
