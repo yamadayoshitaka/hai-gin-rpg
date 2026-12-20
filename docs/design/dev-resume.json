@@ -259,5 +259,36 @@
       }
     ],
     "next": "G01"
+  },
+  "mobileAcceptance": {
+    "status": "pending",
+    "source": "2026-12-21 mobile screenshots",
+    "items": [
+      {
+        "id": "M01",
+        "task": "Common falling physics: swept floor collision, foot position and landing correction; prevent burial after falling."
+      },
+      {
+        "id": "M02",
+        "task": "Fall height/velocity damage once per landing; falling, landing, hard landing and death motion via existing action master."
+      },
+      {
+        "id": "M03",
+        "task": "Castle lift ASSY: relocate shaft away from stair exit, continuous landing and safe boarding path; guards and doors; all floors."
+      },
+      {
+        "id": "M04",
+        "task": "Combat mobile input, camera, lock-on and action switching usability; verify on device."
+      },
+      {
+        "id": "M05",
+        "task": "Castle arch, pillar and lighting dimensions and placement review."
+      },
+      {
+        "id": "M06",
+        "task": "After feature completion migrate allowlisted dependencies to clean independent DEV, no old runtime references; isolate publication from STAGE/PROD, preserve old research."
+      }
+    ],
+    "publish": "Run targeted and regression tests, verify public revision and URLs; no fake completion"
   }
 }
