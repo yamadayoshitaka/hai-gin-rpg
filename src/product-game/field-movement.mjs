@@ -2,6 +2,7 @@
 export const RUN_THRESHOLD=3.65;
 export const MAX_RUN_SPEED=4.8;
 export function movementVector(dx,dz,yaw,{crouching=false,tileSize=5,dt=0}={}){
+ if(![dx,dz,yaw,tileSize,dt].every(Number.isFinite)||tileSize<=0||dt<0)return {a:0,b:0,magnitude:0,speed:0};
  const length=Math.hypot(dx,dz),magnitude=Math.min(1,length);
  if(magnitude<=.08)return {a:0,b:0,magnitude:0,speed:0};
  const n=Math.max(1,length);
