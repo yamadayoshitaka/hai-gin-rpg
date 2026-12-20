@@ -11,6 +11,17 @@ function cachedBuildingDefinition(master,id){
  const lease=cache.acquireSync(key,()=>{const value=registeredBuildingDefinition(master,id)||compileBuilding(master,id);return {value,bytes:JSON.stringify(value).length*2+key.length*2};});
  try{return structuredClone(lease.value);}finally{lease.release();}
 }
+// Terrain-conforming rail definition, shared by rendering and collision.
+export function slopeRailDefinition(def,p,map){
+ const w=map.width,h=map.height,t=map.tileSize??5,k=p.scale??1,yaw=p.yaw??0;
+ if(!map.heights||map.heights.length!==(w+1)*(h+1))return def;
+ const ground=x=>{const gx=Math.max(0,Math.min(w,(p.position[0]+Math.cos(yaw)*x*k)/t)),gz=Math.max(0,Math.min(h,(p.position[2]-Math.sin(yaw)*x*k)/t)),i=Math.min(w-1,Math.floor(gx)),j=Math.min(h-1,Math.floor(gz)),u=gx-i,v=gz-j,a=map.heights[j*(w+1)+i],b=map.heights[j*(w+1)+i+1],c=map.heights[(j+1)*(w+1)+i],d=map.heights[(j+1)*(w+1)+i+1];return ((u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v))-p.position[1])/k;};
+ const out=structuredClone(def);
+ for(const leaf of out.leaves){const m=leaf.matrix,x=m[12],name=leaf.path.split('/').at(-1),beam=/beam|rail/.test(name)&&Math.abs(m[0])>Math.abs(m[5]);if(beam){const half=Math.abs(m[0])/2,a=ground(x-half),b=ground(x+half);m[1]+=b-a;m[13]+=(a+b)/2;}else m[13]+=ground(x);
+ leaf.corners=[-.5,.5].flatMap(x=>[0,1].flatMap(y=>[-.5,.5].map(z=>[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]])));
+ if(leaf.collider){leaf.collider.matrix=[...m];leaf.collider.bounds={min:[0,1,2].map(i=>Math.min(...leaf.corners.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...leaf.corners.map(v=>v[i])))};}}
+ out.bounds={min:[0,1,2].map(i=>Math.min(...out.leaves.flatMap(l=>l.corners.map(v=>v[i])))),max:[0,1,2].map(i=>Math.max(...out.leaves.flatMap(l=>l.corners.map(v=>v[i]))))};return out;
+}
 export function bakeBuildings(map,master){
  const definitions={},placements=[],ids=new Set();
  for(const p of map.buildings||[]){
