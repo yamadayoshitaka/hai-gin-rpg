@@ -73244,6 +73244,234 @@
               0,
               0
             ]
+          },
+          {
+            "id": "curtain-ref-window--1-0-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -6,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window--1-0-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -6,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window--1-1-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -13.5,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window--1-1-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -13.5,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window--1-2-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -21,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window--1-2-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              -21,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-0-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              6,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-0-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              6,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-1-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              13.5,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-1-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              13.5,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-2-21",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              21,
+              21.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "curtain-ref-window-1-2-26",
+            "objectId": "arch-assembly-curtain",
+            "position": [
+              21,
+              26.15,
+              9.77
+            ],
+            "scale": [
+              1.15,
+              1.4,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
           }
         ],
         "connections": [],
