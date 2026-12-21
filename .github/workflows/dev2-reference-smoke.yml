@@ -58,6 +58,18 @@ jobs:
           Path('/tmp/reference-output/original-image-metadata.json').write_text(report)
           print(report)
           PY
+      - name: Split existing reference sheets
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          root=Path('dev2-modules/objects/references')
+          for p in sorted(root.rglob('*')):
+              if p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp'}:
+                  continue
+              out=Path('/tmp/reference-output/panels')/p.relative_to(root)
+              subprocess.run(['python','dev2-modules/objects/split_reference_sheet.py',str(p),str(out)],check=True)
+          PY
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
