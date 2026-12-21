@@ -8,8 +8,7 @@ try{
  if(!item)throw Error('未登録オブジェクト: '+id);
  document.querySelector('#title').textContent=item.name+' ('+id+')';
  status.textContent=item.activeRevision?'承認済':item.candidateRevision?'候補あり':'未承認';
- const available=['list','detail'];
- if(id==='CHAIR_001')available.push('model','actions');
+ const available=['list','detail','reference','structure','model','materials','physics','lod','actions','motions','audio','register','review'];
  main.append(navigation(id,'detail',available));
  for(const [label,data] of [['基本情報',{categoryId:item.categoryId,dimensions:item.dimensions}],['物理・衝突',{physics:item.physics,collision:item.collision,destructible:item.destructible,flammable:item.flammable}],['リビジョン',{active:item.activeRevision,candidate:item.candidateRevision,verification:item.behaviorVerification}]]){
  const section=element('section','');section.append(element('h2',label),element('pre',JSON.stringify(data,null,2)));main.append(section);
