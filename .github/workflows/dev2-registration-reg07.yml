@@ -1,0 +1,39 @@
+name: DEV2 registration REG07 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/**'
+      - '.github/workflows/dev2-registration-reg07.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: dev2-modules/objects
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {views,href,objectId} from './studio-ui.mjs';
+          const {items}=JSON.parse(fs.readFileSync('registry.json','utf8'));
+          assert(items.length>0);
+          for(const item of items){
+            for(const [key] of views){
+              const url=href(key,item.id);
+              assert(url,key);
+              const path=url.split('?')[0];
+              assert(fs.existsSync(path),path);
+              const html=fs.readFileSync(path,'utf8');
+              assert(html.includes('name="viewport"'),path);
+              if(key!=='list')assert.equal(new URL(url,'https://example.invalid/').searchParams.get('objectId'),item.id);
+            }
+          }
+          assert.throws(()=>objectId('../invalid'));
+          console.log('Verified '+items.length+' objects and '+views.length+' routes');
+          JS
