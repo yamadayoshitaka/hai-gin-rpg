@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="status" role="status">読込中</p><script type="module">
+import {objectId,loadJSON} from './studio-ui.mjs';
+const model=document.querySelector('#model'),status=document.querySelector('#status');
+try{
+ const id=objectId(new URLSearchParams(location.search).get('objectId'));
+ const registry=await loadJSON('./registry.json');
+ const item=registry.items.find(x=>x.id===id);
+ document.querySelector('#name').textContent=item?.name??id;
+ const refs=item?.generationAssetRefs??[];
+ const assetId=objectId(refs.find(x=>x.status==='candidate')?.assetId??id);
+ const root='./generated/'+assetId+'/';
+ const preview=await loadJSON(root+'preview-status.json').catch(()=>null);
+ if(!item&&preview?.status!=='prototype_only')throw Error('未登録モデル');
+ const response=await fetch(root+'candidate.glb',{method:'HEAD'});
+ if(!response.ok)throw Error('GLB未登録: HTTP '+response.status);
+ const label=preview?.status==='prototype_only'?'未承認・試作モデル':'候補モデル・正式版未照合';
+ model.addEventListener('load',()=>status.textContent=label+' / 表示成功');
+ model.addEventListener('error',()=>status.textContent='GLB読込失敗');
+ status.textContent=label+' / 読込中';
+ model.src=root+'candidate.glb';
+}catch(e){status.textContent=e.message;}
+</script></body></html>
