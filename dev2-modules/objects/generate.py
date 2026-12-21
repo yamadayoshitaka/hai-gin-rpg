@@ -33,6 +33,31 @@ bsdf = surface.node_tree.nodes.get('Principled BSDF')
 bsdf.inputs['Base Color'].default_value = mat['pbr']['baseColor']
 bsdf.inputs['Roughness'].default_value = mat['pbr']['roughness']
 bsdf.inputs['Metallic'].default_value = mat['pbr']['metallic']
+# Bake a reusable mobile wood texture and embed it in the GLB.
+texture_config = mat.get('textures',{}).get('generation',{})
+if texture_config.get('type') == 'procedural_wood':
+    import numpy as np
+    w,h = texture_config['width'],texture_config['height']
+    rng = np.random.default_rng(texture_config['seed'])
+    y,x = np.mgrid[0:h,0:w]
+    phase = y*0.24 + 2*np.sin(x*0.018) + 0.8*np.sin(x*0.045+y*0.03)
+    grain = 0.84 + 0.12*np.sin(phase) + 0.04*rng.random((h,w))
+    rgba = np.ones((h,w,4),dtype=np.float32)
+    rgba[:,:,:3] = grain[:,:,None]*np.array([0.53,0.36,0.22])
+    image = bpy.data.images.new(mat['id']+'_mobile',width=w,height=h,alpha=False)
+    image.pixels.foreach_set(rgba.ravel())
+    image.update()
+    image.file_format='JPEG'
+    texture_dir=root/'textures'
+    texture_dir.mkdir(exist_ok=True)
+    image.filepath_raw=str(texture_dir/(mat['id']+'.jpg'))
+    bpy.context.scene.render.image_settings.quality=texture_config.get('quality',85)
+    image.save()
+    image.pack()
+    tex=surface.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image=image
+    surface.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
+
 def interp(points,t):
     for (a,x),(b,y) in zip(points,points[1:]):
         if t<=b:
@@ -100,6 +125,16 @@ for part in design['parts']:
             bpy.ops.object.modifier_apply(modifier=mod.name)
         if part.get('materialId', mat['id']) != mat['id']:
             raise ValueError('Mixed materials require per-part material support')
+        if texture_config.get('type') == 'procedural_wood':
+            uv = obj.data.uv_layers.active or obj.data.uv_layers.new(name='WoodUV')
+            axis = 'XYZ'.index(part.get('grainAxis','X'))
+            for poly in obj.data.polygons:
+                normal_axis=max(range(3),key=lambda j:abs(poly.normal[j]))
+                u=axis if axis!=normal_axis else next(j for j in range(3) if j!=normal_axis)
+                v=next(j for j in range(3) if j not in (u,normal_axis))
+                for li in poly.loop_indices:
+                    co=obj.data.vertices[obj.data.loops[li].vertex_index].co
+                    uv.data[li].uv=(co[u]/0.75,co[v]/0.25)
         obj.data.materials.append(surface)
         bm = bmesh.new()
         bm.from_mesh(obj.data)
