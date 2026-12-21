@@ -1,0 +1,17 @@
+name: DEV2 legacy publication audit
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-legacy-publication-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/workflows
+      - name: Locate legacy publication calls
+        run: |
+          grep -nEi 'publish-studio|publish-pages|workflow.dispatch|gh workflow run|/dispatches|HEAD:main' .github/workflows/*.y*ml | grep -v dev2-legacy-publication-audit || true
