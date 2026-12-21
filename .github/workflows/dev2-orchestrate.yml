@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/dev2-orchestrate.yml'
       - 'dev2/plan-modules.py'
+      - 'dev2/integration-request.json'
+      - '.github/workflows/dev2-integrate.yml'
+      - 'scripts/dev2-validate-assets.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,6 +40,7 @@ jobs:
           git fetch --depth=1 origin dev2-objects
           git cat-file -e FETCH_HEAD:dev2-modules/objects/generated/CHAIR_001/candidate.glb
           git cat-file -e FETCH_HEAD:dev2-modules/objects/index.html
+          git cat-file -e FETCH_HEAD:dev2-modules/objects/asset-transfer.json
       - name: Calculate dependency-aware delta plan
         run: python3 dev2/plan-modules.py > dev2-plan.json
       - uses: actions/upload-artifact@v4

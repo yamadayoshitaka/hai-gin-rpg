@@ -89,12 +89,16 @@ jobs:
               assert m["branch"]=="dev2-"+m["id"]
               assert set(m.get("dependencies",[]))<=set(ids)
               assert m["path"]==m["id"]+"/"
+          for m in manifest["modules"]:
+              m["entryAvailable"]=(root/m["path"]/"index.html").is_file()
+          (root/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
           for p in root.rglob("*.json"):
               json.loads(p.read_text(encoding="utf-8"))
           assert (root/"index.html").is_file()
           assert (root/"studio.html").is_file()
           print("DEV2 manifest and JSON validation passed")
           PY
+          python3 scripts/dev2-validate-assets.py dev2
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
