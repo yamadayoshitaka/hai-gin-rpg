@@ -34,7 +34,8 @@ jobs:
           mkdir -p /tmp/reference-output
           python dev2-modules/objects/discover_references.py . --output /tmp/reference-output/reference-inventory.json
           cat /tmp/reference-output/reference-inventory.json
-          git ls-files | grep -Ei '\.(png|jpe?g|webp)
+          git ls-files | grep -Ei '[.](png|jpe?g|webp)$' > /tmp/reference-output/image-paths.txt || true
+          grep -Ei 'chair|reference|original|source|concept' /tmp/reference-output/image-paths.txt | head -200 || true
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
