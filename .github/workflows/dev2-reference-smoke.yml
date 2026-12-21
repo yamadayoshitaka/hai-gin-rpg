@@ -82,6 +82,29 @@ jobs:
       - name: Structure reference evidence
         run: |
           python dev2-modules/objects/structure_reference_text.py /tmp/reference-output/panels /tmp/reference-output/structured-evidence.json
+      - name: Measure classified real reference panels
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          root=Path('/tmp/reference-output/panels')
+          count=0
+          for p in sorted(root.rglob('classified-panels.json')):
+              report=json.loads(p.read_text())
+              views=[v for v in ('front','right','back','left') if sum(x.get('view')==v and not x.get('documentRoles') for x in report['panels'])==1]
+              if not views:
+                  continue
+              out=Path('/tmp/reference-output/real-measurements')/p.parent.relative_to(root)
+              subprocess.run(['python','dev2-modules/objects/measure_reference.py',str(out),'--classified-folder',str(p.parent)],check=True)
+              result=json.loads((out/'measurements.json').read_text())
+              assert set(result['views'])==set(views)
+              assert not result['absoluteScaleKnown']
+              assert not result['registrationReady']
+              count+=1
+          assert count>0, 'No measurable real reference panels'
+          print('Measured real reference sheets:',count)
+          PY
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
