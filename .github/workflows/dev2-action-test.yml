@@ -1,0 +1,23 @@
+name: DEV2 Action Test
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-action-test.yml'
+      - 'dev2-modules/objects/action-*'
+      - 'dev2-modules/objects/designs/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run action regression tests
+        run: node --test dev2-modules/objects/action-engine.test.mjs
