@@ -1,0 +1,47 @@
+name: DEV2 chair render review
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/registration/render_views.py'
+      - '.github/workflows/dev2-registration-render.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: |
+          mkdir -p work/registration
+          xvfb-run -a blender -b --python-exit-code 1 --python dev2-modules/objects/registration/render_views.py -- dev2-modules/objects/generated/CHAIR_001/candidate.glb work/registration/chair-render 512
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          p=Path('work/registration/chair-render')
+          d=json.loads((p/'views.json').read_text())
+          assert d['projection']=='orthographic'
+          assert set(d['views'])=={'front','right','back','left','top','bottom'}
+          for name in d['views']:
+              with Image.open(p/(name+'.png')) as im:
+                  assert im.mode=='RGBA' and im.size==(512,512)
+                  a=im.getchannel('A')
+                  assert a.getextrema()==(0,255)
+                  assert a.getbbox() is not None
+                  print(name,a.getbbox())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chair-six-view-review
+          path: work/registration/chair-render
