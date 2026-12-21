@@ -20,7 +20,7 @@ def extract(root):
                 unit_match=re.search(r"(?:単位\s*[:：]?\s*|寸法\s*\()(mm|cm|m)\b",line,re.I)
                 if unit_match:
                     table_unit=unit_match[1].lower()
-                if table_unit and i and re.fullmatch(r"\d+(?:\.\d+)?",line) and re.search(r"[一-龯ぁ-んァ-ン]",lines[i-1]):
+                if table_unit and i and re.fullmatch(r"\d+(?:\.\d+)?",line) and re.search(r"[一-龯ぁ-んァ-ンA-Za-z]",lines[i-1]):
                     label=re.sub(r"\s*\([^)]*\)\s*$","",lines[i-1]).strip()
                     dimensions.append(dict(source,label=label,meters=float(line)*{"mm":.001,"cm":.01,"m":1}[table_unit],evidence="inherited_unit"))
                 m=re.fullmatch(r"(\d+(?:\.\d+)?)\s*(mm|cm|m)",line,re.I)
@@ -37,12 +37,13 @@ def extract(root):
                     notes.append(dict(source,text=line))
     # Preserve raw evidence; only group plausible dimension labels.
     aliases={"全高さ":"全高","全体高さ":"全高","全体幅":"全幅","全奥行":"奥行","奥行き":"奥行"}
+    aliases.update({"height":"全高","overallheight":"全高","totalheight":"全高","width":"全幅","overallwidth":"全幅","totalwidth":"全幅","depth":"奥行","overalldepth":"奥行","length":"長さ","thickness":"厚さ","diameter":"直径","radius":"半径","seatheight":"座面高","seatwidth":"座面幅","seatdepth":"座面奥行","backrestheight":"背もたれ高","armrestheight":"肘掛け高"})
     uncertain=[]
     accepted=[]
     for d in dimensions:
         label=re.sub(r"\s+","",d["label"])
         label=re.sub(r"\s*[A-Z]\)$","",label)
-        label=aliases.get(label,label)
+        label=aliases.get(re.sub(r"[_-]", "", label).lower(),label)
         d["normalizedLabel"]=label
         if not re.fullmatch(r"[一-龯ぁ-んァ-ンー]+",label) or not re.search(r"高|幅|奥行|厚|長|径|太|半径|間隔|深",label):
             uncertain.append(d)
