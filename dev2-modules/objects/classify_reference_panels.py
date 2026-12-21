@@ -21,6 +21,10 @@ def classify(folder):
             tokens.append({"text":row["text"],"x":int(row["left"]),"y":int(row["top"]),"w":int(row["width"]),"h":int(row["height"])})
     report["sheetTextTokens"]=tokens
     for panel in report["panels"]:
+        x0,y0,x1,y1=panel["bbox"]
+        margin=max(8,int((y1-y0)*.12))
+        nearby=[t for t in tokens if x0<=t["x"]+t["w"]/2<=x1 and y0-margin<=t["y"]+t["h"]/2<=y1]
+        panel["spatialTextCandidates"]=nearby
         p=folder/panel["file"]
         result=subprocess.run(["tesseract",str(p),"stdout","-l","jpn+eng","--psm","11"],capture_output=True,text=True,check=True)
         words=set(re.findall(r"[a-z]+",result.stdout.lower()))
