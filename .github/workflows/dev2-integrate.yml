@@ -18,6 +18,12 @@ jobs:
         with:
           name: dev2-plan
           path: .dev2-plan
+      - uses: actions/cache@v4
+        with:
+          path: .dev2-checkpoints
+          key: dev2-checkpoints-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            dev2-checkpoints-${{ github.run_id }}-
       - name: Import isolated module payloads
         shell: bash
         run: |
@@ -27,6 +33,9 @@ jobs:
           python3 -c 'import json; p=json.load(open(".dev2-plan/dev2-plan.json")); print("\n".join(m+" "+p["revisions"][m] for layer in p["layers"] for m in layer))' > .dev2-plan/targets.txt
           while read -r module revision; do
             [ -n "$module" ] || continue
+            cache=".dev2-checkpoints/$module/$revision"
+            mkdir -p "$cache"
+            if [ ! -f "$cache/complete" ]; then
             fetched=false
             for attempt in 1 2 3 4 5; do
               if git fetch --depth=1 origin "$revision"; then
@@ -51,9 +60,13 @@ jobs:
             if find "$temp/$source" -type l | grep -q .; then
               echo "Symlink rejected"; exit 1
             fi
-            mkdir -p "dev2/$module"
-            cp -a "$temp/$source/." "dev2/$module/"
+            mkdir -p "$cache/payload"
+            cp -a "$temp/$source/." "$cache/payload/"
             rm -rf "$temp"
+            touch "$cache/complete"
+            fi
+            mkdir -p "dev2/$module"
+            cp -a "$cache/payload/." "dev2/$module/"
             MODULE="$module" REVISION="$revision" python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -69,3 +82,8 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
           git push origin HEAD:dev2
+      - uses: actions/cache/save@v4
+        if: failure()
+        with:
+          path: .dev2-checkpoints
+          key: dev2-checkpoints-${{ github.run_id }}-${{ github.run_attempt }}-failed
