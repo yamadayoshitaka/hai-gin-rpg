@@ -1,18 +1,6 @@
 name: DEV2 isolated module integration
 on:
-  push:
-    branches:
-      - dev2-world
-      - dev2-objects
-      - dev2-buildings
-      - dev2-characters
-      - dev2-battle
-      - dev2-motion
-      - dev2-audio
-      - dev2-ui
-      - dev2-game
-      - dev2-pipeline
-  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: write
 concurrency:
