@@ -1,0 +1,59 @@
+name: DEV2 registration REG05 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/**'
+      - '.github/workflows/dev2-registration-reg05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify master registration
+        working-directory: dev2-modules/objects/registration
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,tempfile
+          from pathlib import Path
+          from dedup import run as dedup
+          from asset_integrity import run as assets
+          from master_integrity import run as audit
+          from registry_merge import run as merge
+          from revision import approve,restore
+          def reject(fn):
+              try: fn()
+              except ValueError: return
+              raise AssertionError("expected rejection")
+          d={"size":[1,2,3]}
+          assert dedup([{"kind":"PART","id":"P","definition":d,"approved":True}],[{"kind":"PART","id":"Q","definition":d}])["records"][0]["approvedMatches"]==["P"]
+          with tempfile.TemporaryDirectory() as t:
+              Path(t,"a").write_bytes(b"abc")
+              a={"id":"a","kind":"image","path":"a","sha256":hashlib.sha256(b"abc").hexdigest()}
+              assert not assets(t,[a])["rightsMetadataReady"]
+              assert len(assets(t,[a,{**a,"id":"b"}])["duplicateBytes"])==1
+              reject(lambda:assets(t,[{**a,"sha256":"bad"}]))
+          root={"kind":"ASSY","id":"A"}
+          assert not audit([{**root,"refs":[root]}],[root])["integrityReady"]
+          assert not audit([{**root,"refs":[{"kind":"PART","id":"missing"}]}],[root])["integrityReady"]
+          registry=json.loads(Path("../registry.json").read_text())
+          assert len({x["id"] for x in registry["items"]})==len(registry["items"])
+          def candidate(reg,active,n):
+              h=hashlib.sha256(json.dumps(reg,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+              return merge(reg,{"objectId":"TEST_REG05","name":"test","categoryId":"test","status":"candidate","integrityReady":True,"verification":"passed","rightsMetadataReady":True,"missing":[],"testVersion":n},active,h)
+          x=candidate(registry,None,1)
+          r=x["revisionId"]; item=x["registry"]["items"][-1]
+          assert item["activeRevision"] is None
+          reject(lambda:approve(item,r,None,{}))
+          a={"revisionId":r,"decision":"approve","actor":"test","evidence":"synthetic"}
+          item=approve(item,r,None,a)
+          x["registry"]["items"][-1]=item
+          y=candidate(x["registry"],r,2); s=y["revisionId"]
+          item=approve(y["registry"]["items"][-1],s,r,{**a,"revisionId":s})
+          assert restore(item,r,s,{**a,"decision":"restore"})["activeRevision"]==r
+          assert all(i["id"]!="TEST_REG05" for i in registry["items"])
+          PY
