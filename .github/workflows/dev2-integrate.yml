@@ -78,6 +78,23 @@ jobs:
           p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           PY
           done < .dev2-plan/targets.txt
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("dev2")
+          manifest=json.loads((root/"manifest.json").read_text())
+          ids=[m["id"] for m in manifest["modules"]]
+          assert len(ids)==10 and len(set(ids))==10
+          for m in manifest["modules"]:
+              assert m["branch"]=="dev2-"+m["id"]
+              assert set(m.get("dependencies",[]))<=set(ids)
+              assert m["path"]==m["id"]+"/"
+          for p in root.rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          assert (root/"index.html").is_file()
+          assert (root/"studio.html").is_file()
+          print("DEV2 manifest and JSON validation passed")
+          PY
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
