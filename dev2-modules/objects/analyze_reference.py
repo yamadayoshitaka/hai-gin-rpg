@@ -50,6 +50,9 @@ def analyze(folder):
     if not cv2.imwrite(str(folder/"internal-edges.png"),edges):
         raise IOError("Cannot save internal edges")
     result["internalEdgePixels"]=int(np.count_nonzero(edges))
+    split_mask=mask.copy()
+    split_mask[cv2.dilate(edges,np.ones((3,3),np.uint8))>0]=0
+    result["edgeRegionCandidates"]=region_candidates(image,split_mask)
 
     image[:,:,3] = mask*255
     if not cv2.imwrite(str(folder/"foreground.png"),image):
