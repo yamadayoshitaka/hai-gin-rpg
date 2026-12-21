@@ -1,0 +1,41 @@
+name: DEV2 registration persistence check
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-registration-persistence-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check candidate persistence
+        run: |
+          python - <<'PY'
+          import json, runpy, tempfile
+          from pathlib import Path
+          root = Path('dev2-modules/objects')
+          cfg = json.loads((root/'asset-transfer.json').read_text())
+          entry = cfg['registration-structure']
+          assert entry['overwrite'] is False and entry['reviewRequired'] is True
+          assert len(cfg['files']) >= 2
+          save = runpy.run_path(str(root/entry['script']))['save_structure']
+          with tempfile.TemporaryDirectory() as d:
+              candidate = {'objectId':'TEST_ONLY','status':'candidate','review_required':True}
+              p = save(candidate,d)
+              assert p == Path(d)/entry['output'].format(objectId='TEST_ONLY')
+              assert json.loads(p.read_text()) == candidate
+              try:
+                  save(candidate,d)
+              except FileExistsError:
+                  pass
+              else:
+                  raise AssertionError('duplicate accepted')
+              try:
+                  save(dict(candidate,status='approved'),d)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('approved accepted')
+          PY
