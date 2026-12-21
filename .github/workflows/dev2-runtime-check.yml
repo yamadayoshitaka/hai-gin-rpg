@@ -34,6 +34,14 @@ jobs:
           Path('work/runtime/manifest.json').write_text(json.dumps(manifest,indent=2))
           print(json.dumps(manifest,indent=2))
           PY
+      - name: Blender functional smoke tests
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          blender -b --python-exit-code 1 --python .github/actions/dev2-runtime/smoke_blender.py
+          xvfb-run -a blender -b --python-exit-code 1 --python .github/actions/dev2-runtime/smoke_render.py -- work/runtime/smoke.png
+          python .github/actions/dev2-runtime/check_render.py work/runtime/smoke.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
