@@ -34,6 +34,55 @@ jobs:
           mkdir -p /tmp/reference-output
           python dev2-modules/objects/discover_references.py . --output /tmp/reference-output/reference-inventory.json
           cat /tmp/reference-output/reference-inventory.json
+          git ls-files | grep -Ei '\.(png|jpe?g|webp)
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          python -m pip install pillow numpy opencv-python-headless
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+      - name: Create synthetic table references
+        if: inputs.reference_dir == '' || github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/reference-input
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          for view in ('front','right','back','left'):
+              im=Image.new('RGBA',(256,256),(0,0,0,0))
+              d=ImageDraw.Draw(im)
+              x=35 if view in ('front','back') else 65
+              d.rectangle((x,40,255-x,65),fill='brown')
+              d.rectangle((x+8,65,x+25,220),fill='brown')
+              d.rectangle((230-x,65,247-x,220),fill='brown')
+              im.save('/tmp/reference-input/'+view+'.png')
+          PY
+      - name: Execute generic pipeline
+        env:
+          REFERENCE_DIR: ${{ inputs.reference_dir }}
+          OBJECT_ID: ${{ inputs.object_id || 'TABLE_SMOKE' }}
+          HEIGHT_M: ${{ inputs.height_m || '0.75' }}
+        run: |
+          source_dir=/tmp/reference-input
+          if [ -n "$REFERENCE_DIR" ]; then
+            source_dir=$(realpath "$REFERENCE_DIR")
+            case "$source_dir/" in "$GITHUB_WORKSPACE/"*) ;; *) exit 1 ;; esac
+          fi
+          python dev2-modules/objects/run_reference_pipeline.py "$source_dir" /tmp/reference-output --object-id "$OBJECT_ID" --height-m "$HEIGHT_M"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/reference-output')
+          assert (p/'visual-hull.glb').read_bytes()[:4]==b'glTF'
+          assert json.loads((p/'pipeline-report.json').read_text())['status']=='prototype_only'
+          assert not json.loads((p/'validation.json').read_text())['registrationReady']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-smoke-results
+          path: /tmp/reference-output
+ > /tmp/reference-output/image-paths.txt || true
+          grep -Ei 'chair|reference|original|source|concept' /tmp/reference-output/image-paths.txt | head -200 || true
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
