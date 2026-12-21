@@ -1,0 +1,30 @@
+name: DEV2 standalone publication audit
+on:
+  push:
+    branches: [dev2]
+    paths: ['.github/workflows/dev2-publication-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Audit DEV2 tree
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('dev2')
+          files=[p for p in root.rglob('*') if p.is_file()]
+          print('files:',len(files),'bytes:',sum(p.stat().st_size for p in files))
+          for p in sorted(files,key=lambda p:p.stat().st_size,reverse=True)[:20]:
+              print(p.stat().st_size,p)
+          for p in files:
+              if p.suffix not in ('.html','.js','.mjs','.css','.json'): continue
+              for m in re.finditer(r"""(?:https?://[^\s"'<>]+|(?:\.\./)+[^\s"'<>]+|/hai-gin-rpg/[^\s"'<>]+)""",p.read_text(errors='replace')):
+                  v=m.group()
+                  if v.startswith('../') and (p.parent/v.split('?')[0].split('#')[0]).resolve().is_relative_to(root.resolve()): continue
+                  print('REVIEW',p,v[:200])
+          PY
