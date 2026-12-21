@@ -91,6 +91,10 @@ jobs:
           import subprocess
           from pathlib import Path
           root=Path('/tmp/reference-output/panels')
+          import sys
+          sys.path.insert(0,'dev2-modules/objects')
+          from measure_reference import fuse_dimensions
+          evidence=json.loads(Path('/tmp/reference-output/structured-evidence.json').read_text())
           count=0
           for p in sorted(root.rglob('classified-panels.json')):
               report=json.loads(p.read_text())
@@ -103,6 +107,9 @@ jobs:
               assert set(result['views'])==set(views)
               assert not result['absoluteScaleKnown']
               assert not result['registrationReady']
+              fused=fuse_dimensions(result,evidence,str(Path(report['source']).parent))
+              assert not fused['registrationReady']
+              (out/'fused-dimensions.json').write_text(json.dumps(fused,ensure_ascii=False,indent=2))
               count+=1
           assert count>0, 'No measurable real reference panels'
           print('Measured real reference sheets:',count)
