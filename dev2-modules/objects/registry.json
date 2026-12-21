@@ -4486,7 +4486,19 @@
       "activeRevision": null,
       "candidateRevision": null,
       "status": "legacy-imported",
-      "behaviorVerification": "pending"
+      "behaviorVerification": "pending",
+      "generationAssetRefs": [
+        {
+          "assetId": "CHAIR_001",
+          "status": "candidate",
+          "relationship": "proposed",
+          "reviewRequired": true,
+          "designPath": "designs/CHAIR_001.json",
+          "actionPath": "designs/CHAIR_001.actions.json",
+          "modelPath": "generated/CHAIR_001/candidate.glb",
+          "referencePath": "references/CHAIR_001/reference.jpg"
+        }
+      ]
     },
     {
       "id": "arch-assembly-bed",
