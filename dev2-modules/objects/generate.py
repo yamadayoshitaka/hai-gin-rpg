@@ -100,7 +100,9 @@ hi = Vector([max(v[i] for v in corners) for i in range(3)])
 target = (lo + hi) / 2
 span = max((hi-lo).length, 0.1)
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 16
+scene.cycles.samples = 32
+# Ubuntu Blender is built without OpenImageDenoiser.
+scene.cycles.use_denoising = False
 scene.render.resolution_x = scene.render.resolution_y = 512
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
