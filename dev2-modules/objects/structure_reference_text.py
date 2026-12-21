@@ -23,11 +23,14 @@ def extract(root):
                 if table_unit and i and re.fullmatch(r"\d+(?:\.\d+)?",line) and re.search(r"[一-龯ぁ-んァ-ン]",lines[i-1]):
                     label=re.sub(r"\s*\([^)]*\)\s*$","",lines[i-1]).strip()
                     dimensions.append(dict(source,label=label,meters=float(line)*{"mm":.001,"cm":.01,"m":1}[table_unit],evidence="inherited_unit"))
-                m=re.fullmatch(r"([\d.]+)\s*(mm|cm|m)",line,re.I)
+                m=re.fullmatch(r"(\d+(?:\.\d+)?)\s*(mm|cm|m)",line,re.I)
                 if m and i and re.search(r"[一-龯ぁ-んァ-ンA-Za-z]",lines[i-1]):
                     label=re.sub(r"\s*\([^)]*\)\s*$","",lines[i-1]).strip()
                     value=float(m[1])
                     dimensions.append(dict(source,label=label,meters=value*{"mm":.001,"cm":.01,"m":1}[m[2].lower()]))
+                inline=re.fullmatch(r"([一-龯ぁ-んァ-ンーA-Za-z][一-龯ぁ-んァ-ンーA-Za-z _-]*?)\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|m)",line,re.I)
+                if inline:
+                    dimensions.append(dict(source,label=inline[1].strip(),meters=float(inline[2])*{"mm":.001,"cm":.01,"m":1}[inline[3].lower()],evidence="inline_unit"))
                 for p in re.finditer(r"([一-龯ぁ-んァ-ン]+)\s*[x×]\s*(\d+)",line,re.I):
                     parts.append(dict(source,label=p[1],quantity=int(p[2])))
                 if re.search(r"材質|仕上げ|加工|彫刻|角丸|material|finish",line,re.I):
