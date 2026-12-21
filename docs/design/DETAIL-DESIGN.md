@@ -809,3 +809,10 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 承認対象はASSYのみ。PART除外だけでは不十分なため、正本の種別・revision.py の引数・履歴形式・承認者権限を横断検証し、必要な修正を行うまで正式承認を実行しない。
 - 実装コミット: 681b9c24, 9802f00d, 2635447c, f848b60c, 7df60895, cff8d06e。
 - 公開先は hai-gin-rpg-dev2 のみ。旧DEV/STAGE/PROD/旧OW変更禁止。公開経路・実機表示・既存GLB保持を検証するまで完了扱いにしない。
+
+## DEV2 家具ASSY統合・公開実績（2026-12-21）
+- 最新改修24e7f9bc。椅子・テーブルの構成登録と画面遷移を統合。上記の構成登録未接続記載は旧状態。
+- 統合起動9350e22b、run 50811311254 成功。dev2/manifest.json の objects.sourceRevision 一致確認済み。
+- CHAIR_001 structure.json blob ddad9580、TABLE_001 structure.json blob a9c4e126、registry.html blob cc5c9701 を統合先で確認。
+- 専用公開リポジトリ hai-gin-rpg-dev2 の publish-dev2.yml をコメント追加で起動。c06719ba、run 50811586290 成功。旧公開は起動しない。既存GLB再生成なし。
+- 実画面での階層展開・ビューア遷移・実機操作は未検証。正式承認とは区別する。
