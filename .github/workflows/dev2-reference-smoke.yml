@@ -221,6 +221,19 @@ jobs:
           test -s dev2-modules/objects/textures/WOOD_DARK_OAK.jpg
           git add -f dev2-modules/objects/textures/WOOD_DARK_OAK.jpg
           git add -f "$dest/candidate.glb" "$dest/preview-status.json" "$dest/physics.json" "$dest/front.png" "$dest/right.png" "$dest/back.png" "$dest/left.png"
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          manifest=root/'asset-transfer.json'
+          data=json.loads(manifest.read_text())
+          for entry in data['files']:
+              payload=(root/entry['path']).read_bytes()
+              entry['sizeBytes']=len(payload)
+              entry['sha256']=hashlib.sha256(payload).hexdigest()
+          manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git add -- dev2-modules/objects/asset-transfer.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish unapproved registered TABLE_001 candidate"
             for attempt in 1 2 3 4 5; do
