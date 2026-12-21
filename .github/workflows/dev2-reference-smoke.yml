@@ -94,6 +94,7 @@ jobs:
           import sys
           sys.path.insert(0,'dev2-modules/objects')
           from measure_reference import fuse_dimensions
+          from build_design import build_part_candidates
           evidence=json.loads(Path('/tmp/reference-output/structured-evidence.json').read_text())
           count=0
           for p in sorted(root.rglob('classified-panels.json')):
@@ -110,6 +111,10 @@ jobs:
               fused=fuse_dimensions(result,evidence,str(Path(report['source']).parent))
               assert not fused['registrationReady']
               (out/'fused-dimensions.json').write_text(json.dumps(fused,ensure_ascii=False,indent=2))
+              parts=build_part_candidates(evidence,fused['objectScope'])
+              assert not parts['generationReady']
+              assert len({x['id'] for x in parts['parts']})==len(parts['parts'])
+              (out/'semantic-parts.json').write_text(json.dumps(parts,ensure_ascii=False,indent=2))
               count+=1
           assert count>0, 'No measurable real reference panels'
           print('Measured real reference sheets:',count)
