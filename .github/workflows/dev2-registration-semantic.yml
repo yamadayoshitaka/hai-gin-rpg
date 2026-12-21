@@ -1,0 +1,51 @@
+name: DEV2 semantic registration
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/registration/**'
+      - '.github/workflows/dev2-registration-semantic.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pillow jsonschema
+      - run: |
+          python - <<'PY'
+          import sys,json,copy,tempfile
+          from pathlib import Path
+          p=Path('dev2-modules/objects/registration')
+          sys.path.insert(0,str(p))
+          import semantic,semantic_merge,geometry_handlers
+          d=json.loads((p/'CHAIR_001.semantic.draft.json').read_text())
+          assert semantic.run(d)['partCount']==10
+          m={'status':'candidate','objectId':d['objectId'],'structure_ready':True,'parts':[
+              {'id':x['id'],'dimensions':dict(zip(('width','depth','height'),x['estimatedSizeM'])),
+               'center':dict.fromkeys(('x','y','z'),0),'provenance':'estimated','source':'synthetic test only'}
+              for x in d['parts']]}
+          assert not semantic_merge.run(d,m)['structureReady']
+          fixture=copy.deepcopy(d)
+          fixture['missingInformation']=[]
+          assert semantic_merge.run(fixture,m)['structureReady']
+          bad=copy.deepcopy(m)
+          bad['parts'][0]['dimensions']['depth']*=1.2
+          assert semantic_merge.run(fixture,bad)['conflicts']
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t)
+              (root/'measurement').mkdir()
+              (root/'measurement/measurement.json').write_text(json.dumps(m))
+              paths=geometry_handlers.handlers(Path.cwd())['structure'](root,
+                  {'semanticRecognition':fixture,'structureSpec':{'rootAssemblyId':'CHAIR_001'}},
+                  {'measurement':[{'path':'measurement/measurement.json'}]})
+              result=json.loads((root/paths[0]).read_text())
+              assert len(result['parts'])==10
+              assert len(result['assemblies'][0]['children'])==18
+              assert all(c['transformProvenance']=='estimated' for c in result['assemblies'][0]['children'])
+          print('PASS: synthetic integration; actual chair measurement remains blocked')
+          PY
