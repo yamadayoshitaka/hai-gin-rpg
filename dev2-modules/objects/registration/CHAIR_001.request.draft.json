@@ -11,12 +11,22 @@
       "sha256": "ca64d516ebf21013cd18a1ea90da3aaeb89b031652dc2737360689eb04bd8537",
       "image": {
         "imageId": "CHAIR_001_DETAIL",
-        "view": null,
+        "view": "composite",
         "widthPx": 1536,
         "heightPx": 1024,
         "projection": "unknown",
         "provenance": "generated",
-        "license": null
+        "license": "unverified",
+        "views": [
+          "front",
+          "right",
+          "back",
+          "left",
+          "top",
+          "perspective",
+          "detail",
+          "exploded"
+        ]
       }
     },
     {
@@ -37,14 +47,9 @@
   ],
   "missingInformation": [
     {
-      "field": "inputs[0].image.view",
-      "severity": "blocking",
-      "reason": "Confirm actual reference view composition"
-    },
-    {
       "field": "inputs[0].image.license",
       "severity": "blocking",
-      "reason": "Confirm generated reference usage rights"
+      "reason": "Confirm generated reference usage rights before registration"
     }
   ]
 }
