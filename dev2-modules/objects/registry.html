@@ -10,14 +10,20 @@ try{
  const term=q.value.trim().toLowerCase();
  const rows=items.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
  status.textContent=rows.length+' / '+items.length+' 件';
+ const sections=['未承認','承認済','生成待ち','生成失敗'];
+ const state=x=>/failed|error/i.test(String(x.status))?'生成失敗':x.candidateRevision&&x.candidateRevision!==x.activeRevision?'未承認':x.activeRevision?'承認済':'生成待ち';
+ list.replaceChildren(...sections.map(label=>{
+ const section=element('section','');const subset=rows.filter(x=>state(x)===label);section.append(element('h2',label+' ('+subset.length+'件)'));
  const groups=new Map();
- for(const x of rows){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
- list.replaceChildren(...[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,entries])=>{
- const d=element('details','');d.open=!!term||!!c.value||expanded.has(key);
+ for(const x of subset){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
+ section.append(...[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,entries])=>{
+ const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
  d.append(element('summary',key+' ('+entries.length+'件)'));
- d.addEventListener('toggle',()=>{if(d.open)expanded.add(key);else expanded.delete(key);});
- for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:href('detail',x.id)}),element('div',x.activeRevision?'承認済':x.candidateRevision?'候補あり':'未承認'));d.append(a);}
+ d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
+ for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
  return d;
+ }));
+ return section;
  }));
  }
  q.addEventListener('input',render);c.addEventListener('change',render);render();
