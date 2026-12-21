@@ -35,7 +35,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
+  actions: write
   pages: write
   id-token: write
 concurrency:
@@ -97,7 +97,15 @@ jobs:
           # Verified live baseline from run 50787504856 (byte checks passed; size guard failed).
           # Prefer the artifact ID published in live studio metadata; bootstrap from the verified archive.
           artifact_id=$(jq -r '.pages_artifact_id // empty' /tmp/studio-base/live-studio-release.json 2>/dev/null || true)
+          # A small pointer artifact is written only after public verification succeeds.
+          pointer_run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=studio-live-baseline-pointer&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
+          if [[ -n "$pointer_run" ]]; then
+            mkdir -p /tmp/studio-pointer
+            gh run download "$pointer_run" -n studio-live-baseline-pointer -D /tmp/studio-pointer
+            artifact_id=$(cat /tmp/studio-pointer/artifact-id)
+          fi
           artifact_id=${artifact_id:-17422825389}
+          [[ "$artifact_id" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --jq '[.workflow_run.id,.name,.id]|@tsv' > /tmp/studio-base/candidates
           echo "Direct baseline artifact: $artifact_id"
           found=false
@@ -202,3 +210,17 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Record verified public artifact ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/studio-pointer-out
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"$ART\") | .id" > /tmp/studio-pointer-out/artifact-id
+          grep -Ex '[0-9]+' /tmp/studio-pointer-out/artifact-id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-live-baseline-pointer
+          path: /tmp/studio-pointer-out/artifact-id
+          retention-days: 14
