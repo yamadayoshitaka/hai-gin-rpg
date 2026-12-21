@@ -22,6 +22,15 @@ def build_part_candidates(evidence, object_scope):
             parts.append({"id":f"part-{len(parts)+1:04d}","label":label,"instance":i+1,"geometry":None,"dimensionsM":None,"positionM":None,"rotationDeg":None,"connections":[],"status":"semantic_candidate","reviewRequired":True})
     return {"parts":parts,"quantityConflicts":conflicts,"generationReady":False}
 
+
+def associate_part_observations(parts, measurements):
+    """Preserve spatial candidates without equating disconnected pixels with semantic parts."""
+    observations=[]
+    for view, data in measurements.get("views", {}).items():
+        for component in data.get("componentCandidates", []):
+            observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None})
+    return {"parts":parts["parts"],"observations":observations,"associationStatus":"unresolved","generationReady":False}
+
 def build(root, object_id, material_id):
     root = Path(root)
     if not re.fullmatch(r"[A-Za-z0-9_-]+",object_id):
