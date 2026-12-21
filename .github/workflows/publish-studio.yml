@@ -136,6 +136,17 @@ jobs:
               assert g['meshes'] and any(expected[r['id']] in a.get('name','') for a in g['animations']),r['id']
               assert b==(Path('assets/stage-models')/r['url']).read_bytes()
           PY
+      - name: Overlay integrated DEV2 preview only
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/dev2
+          temp=$(mktemp -d)
+          git archive FETCH_HEAD dev2 | tar -x -C "$temp"
+          test -s "$temp/dev2/objects/generated/TABLE_001/candidate.glb"
+          test -s "$temp/dev2/objects/index.html"
+          mkdir -p pages-dist/dev2
+          cp -a "$temp/dev2/." pages-dist/dev2/
+          rm -rf "$temp"
       - uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-studio-${{ github.run_id }}-${{ github.run_attempt }}
@@ -171,7 +182,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for i in $(seq 1 18); do
             ok=true
-            for p in studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html stage-asset-viewer.html game.html index.html release.json; do
+            for p in dev2/objects/index.html dev2/objects/generated/TABLE_001/candidate.glb studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html stage-asset-viewer.html game.html index.html release.json; do
               if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then ok=false; break; fi
             done
             if [[ "$ok" == true ]]; then
