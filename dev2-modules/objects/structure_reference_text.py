@@ -47,7 +47,7 @@ def extract(root):
             accepted.append(d)
     groups={}
     for d in accepted:
-        groups.setdefault((str(Path(d["image"]).parent),d["label"]),set()).add(round(d["meters"],6))
+        groups.setdefault((str(Path(d["image"]).parent),d["normalizedLabel"]),set()).add(round(d["meters"],6))
     conflicts=[{"objectScope":k[0],"label":k[1],"valuesMeters":sorted(v)} for k,v in groups.items() if len(v)>1]
     return {"dimensions":accepted,"uncertainDimensions":uncertain,"parts":parts,"materialAndProcessNotes":notes,"conflicts":conflicts,"reviewRequired":True,"registrationReady":False}
 
