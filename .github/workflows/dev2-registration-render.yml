@@ -13,12 +13,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy xvfb xauth libgl1-mesa-dri
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install pillow
       - run: |
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
           mkdir -p work/registration
           xvfb-run -a blender -b --python-exit-code 1 --python dev2-modules/objects/registration/render_views.py -- dev2-modules/objects/generated/CHAIR_001/candidate.glb work/registration/chair-render 512
         env:
