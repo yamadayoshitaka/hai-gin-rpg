@@ -1,0 +1,15 @@
+name: DEV2 registration input check
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-registration-input-check.yml']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git ls-files dev2-modules/objects work/registration | grep -Ei '(measurement|specification|structure|TABLE_001).*\.json$' || true
+          grep -nE 'registration/structure.py|persistent-root' .github/workflows/*.y*ml || true
