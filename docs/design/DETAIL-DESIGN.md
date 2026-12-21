@@ -776,3 +776,9 @@ R01 実原画指定対応 68c748d3。合成テーブル run 50765421470 は GitH
 
 ### DEV2 static audit 2026-12-21
 Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml after 5a7abe4a. Findings: connected components cannot segment attached semantic parts; semantic matching remains unfiltered; boxes are hypotheses only; rotations absent; contact is not a joint; OCR conflicts do not gate prototype hull; measurements absoluteScaleKnown and per-view widths remain inconsistent after scaling; build() emits empty parts independently of real evidence; successful smoke can skip all real GLB generation. Prioritize semantic segmentation, consistent scale provenance, unified design JSON and explicit real generation/skip metrics before extending downstream registration. Static review only; Actions and visual quality not yet verified. No changes outside dev2-objects.
+
+
+### DEV2 checkpoint: region and geometry evidence (2026-12-21)
+- 7e0be89e dimension conflict handling; 1b623501 unified design JSON; 8a35a124 color regions; 87a1b14a internal contours; bcec33fb combined regions; 45856215 measurement linkage; 43f027df region candidates linked to spatial box hypotheses. Semantic matching and actual geometry remain unresolved.
+- At 43f027df REG05 run 50777099980 and REG07 run 50777100015 succeeded; REG04 50777099979 and reference smoke 50777100042 were in progress. No real GLB acceptance established.
+- Next: deduplicate near-identical same-view regions while retaining source evidence; keep nested regions and ambiguous semantic labels unresolved. Then infer cross-view geometry, rotations, joints, Blender comparison/correction, material/physics/ASSY/actions/audio, QA/master and UI/building interiors. No object-specific geometry code. dev2-objects only.
