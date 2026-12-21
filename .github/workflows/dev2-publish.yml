@@ -5,6 +5,7 @@ on:
 permissions:
   contents: read
   actions: read
+  deployments: read
   pages: write
   id-token: write
 concurrency:
@@ -23,14 +24,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          deployment=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].id')
-          status=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '.[0].state')
-          test "$status" = success
-          log=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '.[0].log_url')
-          run=$(echo "$log" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
-          test -n "$run"
-          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
-          test -n "$artifact"
+          run=""
+          artifact=""
+          for deployment in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=50" --jq '.[].id'); do
+            log=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '[.[] | select(.state == "success")] | first | .log_url // ""')
+            candidate=$(echo "$log" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            [ -n "$candidate" ] || continue
+            name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+            [ -n "$name" ] || continue
+            run="$candidate"
+            artifact="$name"
+            break
+          done
+          if [ -z "$run" ]; then echo "::error::No retained successful Pages artifact found; existing site preserved"; exit 1; fi
+          echo "Restoring run $run artifact $artifact"
           mkdir -p /tmp/dev2-base pages-dist
           gh run download "$run" -n "$artifact" -D /tmp/dev2-base
           tar -xf /tmp/dev2-base/artifact.tar -C pages-dist
