@@ -1,6 +1,10 @@
 name: DEV2 isolated module integration
 on:
   workflow_call:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-integrate.yml'
 permissions:
   contents: write
 concurrency:
@@ -20,7 +24,9 @@ jobs:
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          for module in world objects buildings characters battle motion audio ui game pipeline; do
+          modules='world objects buildings characters battle motion audio ui game pipeline'
+          if [ "$GITHUB_EVENT_NAME" = push ]; then modules=objects; fi
+          for module in $modules; do
             git fetch --depth=1 origin "refs/heads/dev2-$module"
             revision=$(git rev-parse FETCH_HEAD)
             source="dev2-modules/$module"
