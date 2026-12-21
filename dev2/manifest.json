@@ -34,9 +34,9 @@
       "dependencies": [
         "objects"
       ],
-      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "sourceRevision": "242dccf17252069b419726b91c79842148dee594",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "integrated"
     },
     {
       "id": "characters",
