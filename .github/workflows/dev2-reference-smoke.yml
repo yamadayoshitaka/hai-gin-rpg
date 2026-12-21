@@ -40,7 +40,7 @@ jobs:
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy tesseract-ocr tesseract-ocr-eng
+          sudo apt-get install -y blender python3-numpy tesseract-ocr tesseract-ocr-eng tesseract-ocr-jpn
           python -m pip install pillow numpy opencv-python-headless
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inspect original image dimensions
