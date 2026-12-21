@@ -816,3 +816,9 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - CHAIR_001 structure.json blob ddad9580、TABLE_001 structure.json blob a9c4e126、registry.html blob cc5c9701 を統合先で確認。
 - 専用公開リポジトリ hai-gin-rpg-dev2 の publish-dev2.yml をコメント追加で起動。c06719ba、run 50811586290 成功。旧公開は起動しない。既存GLB再生成なし。
 - 実画面での階層展開・ビューア遷移・実機操作は未検証。正式承認とは区別する。
+
+## DEV2 原画刷新・共通生成運用（2026-12-21）
+- 旧dev設計書 docs/design/DETAIL-DESIGN.md blob 95375e223cf7e25bac547c367deea03c97b330b7 を読み取り確認。原画登録→分析・採寸→共通JSON→Actions→Blender→GLB検査→承認の既存共通基盤を再利用し、重複開発禁止。
+- TABLE_001 新原画: dev2-modules/objects/references/TABLE_001/file_00000000457482119102f1fd0a52229c.png (blob abfbaea6271e59d119386ec6856657027aedac96)。原画登録済み、マニフェスト接続・生成起動未確認。
+- 既存一括生成バッチの実ソースからパス、起動条件、引数、出力、成功runを確認して逐次追記する。TABLE_001のみ刷新し、椅子・旧環境を変更しない。失敗時は既存成果物保持。承認は別工程。
+- 各工程終了時に設計書へ実績SHA・残工程を記録する。未確認事項は未確認とする。
