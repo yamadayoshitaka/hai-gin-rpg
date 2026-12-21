@@ -1,0 +1,50 @@
+name: DEV2 registration image input
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'tools/universal-model-studio-v1/preprocess.py'
+      - '.github/workflows/dev2-registration-image-input.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy
+      - run: |
+          python - <<'PY'
+          import sys,tempfile
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          sys.path.insert(0,'tools/universal-model-studio-v1')
+          from preprocess import analyze
+          with tempfile.TemporaryDirectory() as t:
+              p=Path(t)
+              for name,mode,bg,fg,method in [
+                  ('alpha.png','RGBA',(0,0,0,0),(80,40,20,255),'alpha'),
+                  ('opaque.png','RGB','white','black','border_color'),
+                  ('opaque.jpg','RGB','white','black','border_color')]:
+                  im=Image.new(mode,(96,96),bg)
+                  ImageDraw.Draw(im).rectangle((24,16,63,79),fill=fg)
+                  im.save(p/name)
+                  r=analyze(p/name,p/(name+'.mask.png'))
+                  assert r['method']==method,r
+                  assert r['bbox_px']==[24,16,64,80],r
+                  assert r['alpha_threshold']==(128 if method=='alpha' else None),r
+                  print(name,r)
+              for alpha in (0,127):
+                  im=Image.new('RGBA',(96,96),(100,20,30,alpha))
+                  im.save(p/'empty.png')
+                  try:
+                      analyze(p/'empty.png',p/'empty-mask.png')
+                  except ValueError as e:
+                      assert 'no foreground' in str(e),str(e)
+                  else:
+                      raise AssertionError('empty image accepted')
+              print('PASS')
+          PY
