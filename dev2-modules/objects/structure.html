@@ -18,6 +18,18 @@ try{
  function walk(aid,seen){if(seen.has(aid)||!assemblies.has(aid))throw Error('ASSY参照不整合');const box=element('details','');box.open=true;box.append(element('summary','ASSY '+aid));for(const c of assemblies.get(aid).children){const row=element('details','');row.append(element('summary',c.instanceId+' / '+c.refId),element('pre',JSON.stringify(c,null,2)));if(c.kind==='ASSY')row.append(walk(c.refId,new Set([...seen,aid])));else{if(!parts.has(c.refId))throw Error('PART参照不整合');row.append(element('pre',JSON.stringify(parts.get(c.refId),null,2)));}box.append(row);}return box;}
  return walk(s.rootAssemblyId,new Set());
  }
+ try{
+ const transfer=await loadJSON('./asset-transfer.json');
+ const rows=transfer.files.filter(x=>x.role==='registration-structure'&&(x.assetId===id||refsForId.some(r=>r.assetId===x.assetId&&r.status==='candidate')));
+ if(!rows.length)output.append(element('p','構成JSON未登録'));
+ for(const x of rows){try{
+ const url=new URL(x.path,location.href);
+ if(url.origin!==location.origin||!url.pathname.startsWith(new URL('./',location.href).pathname))throw Error('参照先不正');
+ const data=await loadJSON(url.href);
+ if(!matchesCandidate(data,id,refsForId)||!Array.isArray(data.assemblies)||!Array.isArray(data.parts))throw Error('構成データ不整合');
+ output.append(tree(data));
+ }catch(e){output.append(element('p','構成取得失敗: '+e.message));}}
+ }catch(e){output.append(element('p','構成マスタ取得失敗: '+e.message));}
  document.querySelector('#files').onchange=async e=>{output.replaceChildren();for(const file of e.target.files){try{const data=JSON.parse(await file.text());if(!matchesCandidate(data,id,refsForId))throw Error('対象IDまたは候補状態不一致');const section=element('section','');section.append(element('h2',file.name));section.append(data.assemblies&&data.parts?tree(data):element('pre',JSON.stringify(data,null,2)));output.append(section);}catch(err){output.append(element('p',file.name+': '+err.message));}}};
 }catch(e){status.textContent=e.message;}
 </script></body></html>
