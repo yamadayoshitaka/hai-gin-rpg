@@ -1,0 +1,29 @@
+name: DEV2 central orchestration
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dev2-orchestration
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+      - name: Validate manifest and module branches
+        run: |
+          python3 - <<'PY'
+          import json
+          m=json.load(open('dev2/manifest.json'))
+          expected=set('world objects buildings characters battle motion audio ui game pipeline'.split())
+          assert {x['id'] for x in m['modules']} == expected
+          PY
+          for module in world objects buildings characters battle motion audio ui game pipeline; do
+            git ls-remote --exit-code origin "refs/heads/dev2-$module"
+          done
+  integrate:
+    needs: preflight
+    uses: ./.github/workflows/dev2-integrate.yml
