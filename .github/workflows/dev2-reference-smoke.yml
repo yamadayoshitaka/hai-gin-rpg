@@ -218,6 +218,8 @@ jobs:
           printf '%s\n' '{"status":"prototype_only","source":"registered_assembly","registrationReady":false}' > "$dest/preview-status.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test -s dev2-modules/objects/textures/WOOD_DARK_OAK.jpg
+          git add -f dev2-modules/objects/textures/WOOD_DARK_OAK.jpg
           git add -f "$dest/candidate.glb" "$dest/preview-status.json" "$dest/physics.json" "$dest/front.png" "$dest/right.png" "$dest/back.png" "$dest/left.png"
           if ! git diff --cached --quiet; then
             git commit -m "Publish unapproved registered TABLE_001 candidate"
