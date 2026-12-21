@@ -22,7 +22,7 @@ on:
       - 'dev2-modules/objects/classify_reference_panels.py'
       - 'dev2-modules/objects/validate_candidate.py'
 permissions:
-  contents: read
+  contents: write
 jobs:
   smoke:
     if: github.ref == 'refs/heads/dev2-objects'
@@ -187,6 +187,21 @@ jobs:
           assert json.loads((p/'pipeline-report.json').read_text())['status']=='prototype_only'
           assert not json.loads((p/'validation.json').read_text())['registrationReady']
           PY
+      - name: Save synthetic table preview to DEV2 objects
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev2-objects'
+        run: |
+          set -eu
+          dest=dev2-modules/objects/generated/TABLE_001
+          mkdir -p "$dest"
+          cp /tmp/reference-output/visual-hull.glb "$dest/candidate.glb"
+          printf '%s\n' '{"status":"prototype_only","source":"synthetic_table","registrationReady":false}' > "$dest/preview-status.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest/candidate.glb" "$dest/preview-status.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish unapproved synthetic table preview"
+            git push origin HEAD:dev2-objects
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
