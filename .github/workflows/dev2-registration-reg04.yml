@@ -1,0 +1,61 @@
+name: DEV2 registration REG04 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-registration-reg04.yml'
+      - 'dev2-modules/objects/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify action registration and runtime
+        working-directory: dev2-modules/objects
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {actionAvailability} from './action-availability.mjs';
+          import {createActionRuntime} from './action-runtime-bridge.mjs';
+          import {createPhysicsEventBus} from './physics-event-bus.mjs';
+          import {planEffectBindings} from './registration/effect_binding.mjs';
+          import {buildBehaviorPackage} from './registration/behavior_package.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          const master=read('action-master.json'),rules=read('action-rules.json'),contract=read('physics-events.json');
+          const target={path:[],instanceId:'i'}, context={instanceId:'i',target};
+          const binding={actionId:'inspect',target:{kind:'assembly',assemblyId:'A'},resolvedTargets:[{path:[]}]};
+          assert.equal(actionAvailability(binding,rules,context,[]).enabled,true);
+          assert.equal(actionAvailability(binding,rules,context,['wrong']).enabled,false);
+          const bus=createPhysicsEventBus(contract),seen=[];
+          bus.subscribe(e=>seen.push(e));
+          let committed=0;
+          const engine=createActionRuntime({master,rules,eventBus:bus,eventContract:contract,
+            resolveTarget:()=>target,resolveMotion:()=>({kind:'none'}),playMotion:async()=>({ok:true}),
+            physics:{inspect:async()=>({ok:true,statePatch:{},events:[]})},
+            applyState:async()=>{committed++;return {ok:true};}});
+          assert.equal((await engine.run(binding,context)).ok,true);
+          assert.equal(committed,1);assert.equal(seen.length,0);
+          const candidate={status:'candidate',objectId:'A'};
+          const effects=planEffectBindings({objectId:'A',materials:['WOOD'],contract,registry:{bindings:{}}});
+          assert.equal(effects.coverageReady,false);
+          const pack=buildBehaviorPackage({structure:{...candidate,rootAssemblyId:'A'},actions:{...candidate,bindings:[binding]},physics:candidate,effects,motions:{inspect:{kind:'none'}},rules});
+          assert.equal(pack.approvalRequired,true);assert.equal(pack.coverageReady,false);
+          JS
+      - name: Verify nested registration targets
+        working-directory: dev2-modules/objects/registration
+        run: |
+          python3 - <<'PY'
+          from action_binding import run
+          s={'status':'candidate','objectId':'A','rootAssemblyId':'A','assemblies':[{'id':'A','children':[{'kind':'ASSY','refId':'B','instanceId':'child'}]},{'id':'B','children':[{'kind':'PART','refId':'P','instanceId':'seat'}]}]}
+          m={'actions':[{'id':'sit'}]}
+          b={'objectId':'A','bindings':[{'actionId':'sit','target':{'kind':'part','partId':'P'}}]}
+          assert run(s,m,b)['bindings'][0]['resolvedTargets'][0]['path']==['child','seat']
+          PY
