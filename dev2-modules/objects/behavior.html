@@ -5,7 +5,7 @@ try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  document.querySelector('#back').href=href('detail',id);
  status.textContent=id+' — 関連付け確認専用・実行不可';
- if(id==='CHAIR_001')document.querySelector('#back').after(element('a',' 既存アクション条件確認',{href:href('actions',id)}));
+ if(id==='CHAIR_001')document.querySelector('#back').after(element('a',' 既存アクション条件確認',{href:'./actions.html?objectId='+encodeURIComponent(id)}));
  document.querySelector('#files').onchange=async e=>{
  main.replaceChildren();
  for(const f of e.target.files){try{
