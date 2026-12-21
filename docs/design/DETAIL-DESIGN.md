@@ -869,3 +869,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 保存競合対策 1ad479fd: fetch/rebase、最大5回、force push禁止。
 - 統合 dev2-integrate.yml、独立公開 hai-gin-rpg-dev2 の publish-dev2.yml（10分差分）。未承認候補は確認用、正式採用はASSY承認後。
 - 次回は既存成功手順を優先。画像取得から登録までの自動化、検証オーケストレーションへの接続、シャンデリア実登録は未検証。失敗時は工程を記録し再開する。旧環境変更禁止。
+
+### 共通原画マニフェスト登録 (2026-12-22)
+- commit 308eed0f053f86da00419a25ede9322aa644045b。dev2-modules/objects/registration/register_reference.py を追加。実画像を既存 references/<objectId>/ に配置後、`python dev2-modules/objects/registration/register_reference.py OBJECT_ID FILENAME --source-name SOURCE_NAME` で形式・寸法・SHA256・バイト数を検証して asset-transfer.json に登録する。同一登録は変更なし、衝突は停止。正式承認・既存GLB変更なし。
+- ローカルの一時ディレクトリで登録・冪等性・衝突・不正ID拒否の4検査成功。Actions起動未実施。画像転送自体と共通オーケストレーション接続は未実装。次工程: 既存実バイト転送経路の再利用、共通登録起動、シャンデリア原画登録・生成・統合公開検証。
+- run 50833176451 job 156885458806 成功を再確認。ただし現在のTABLE_001 preview-status.json blob 5dc85739 は registered_assembly、正式承認なし。既存workflowのpush処理はTABLE_001固定のため、新規対象を生成する際は対象IDを明示し既存候補を再生成しない。
