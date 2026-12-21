@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・承認・履歴</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #555;padding:12px;margin:8px 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>検証・承認・履歴</h1><p id="status" role="status"></p><div id="compare" class="compare"></div><label>検証成果物JSON<input id="file" type="file" accept=".json"></label><main id="main"></main><button disabled>正式承認（永続保存・権限検証未接続）</button><script type="module">
+import {objectId,href,element,loadJSON} from './studio-ui.mjs';
+const status=document.querySelector('#status'),main=document.querySelector('#main'),compare=document.querySelector('#compare');
+function panel(parent,label,value){const s=element('section','');s.append(element('h2',label),element('pre',JSON.stringify(value??null,null,2)));parent.append(s);}
+try{
+ const id=objectId(new URLSearchParams(location.search).get('objectId'));
+ document.querySelector('#back').href=href('detail',id);
+ const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id);
+ if(!item)throw Error('未登録ID');
+ status.textContent=id+' — 確認専用';
+ panel(compare,'正式リビジョン',item.activeRevision);
+ panel(compare,'候補リビジョン',item.candidateRevision);
+ panel(compare,'履歴',item.revisions??item.history??'履歴未取得');
+ document.querySelector('#file').onchange=async e=>{main.replaceChildren();try{
+ const d=JSON.parse(await e.target.files[0].text());if(d.objectId!==id||d.status!=='candidate')throw Error('対象IDまたは候補状態不一致');
+ const ready=d.verification==='passed'&&d.integrityReady===true&&d.rightsMetadataReady===true&&Array.isArray(d.missing)&&d.missing.length===0;
+ panel(main,'検証状態',{verification:d.verification,integrityReady:d.integrityReady,rightsMetadataReady:d.rightsMetadataReady,reportedReady:ready,note:'ローカル申告値・真正性未検証'});
+ panel(main,'不足情報',d.missing);panel(main,'重複判定',d.reuse);panel(main,'成果物',d.artifacts);
+ }catch(err){main.append(element('p',err.message));}};
+}catch(e){status.textContent=e.message;}
+</script></body></html>

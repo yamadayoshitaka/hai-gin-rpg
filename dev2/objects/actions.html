@@ -1,4 +1,8 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アクション管理</title><style>body{background:#181c22;color:#eee;font:16px system-ui;padding:16px}a{color:#acd}article{border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><a href="./index.html">オブジェクト詳細へ戻る</a><h1>アクション管理</h1><p id="status">読込中</p><main id="list"></main><script type="module">
+import {createActionEngine} from './action-engine.mjs';
+import {actionGuards} from './action-guards.mjs';
+import {resolveActionTarget} from './action-targets.mjs';
+import {createActionPhysicsAdapter} from './action-physics-adapter.mjs';
 const id=new URLSearchParams(location.search).get('objectId');
 const status=document.querySelector('#status'),list=document.querySelector('#list');
 async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json();}
@@ -6,12 +10,13 @@ try{
 if(!id||!/^[A-Za-z0-9_-]+$/.test(id))throw Error('objectIdが不正です');
 const [master,bindings,rules]=await Promise.all([load('./action-master.json'),load('./designs/'+id+'.actions.json'),load('./action-rules.json')]);
 if(bindings.objectId!==id)throw Error('オブジェクトID不一致');
-status.textContent=id+' — 候補定義（実行処理未接続）';
+const engine=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionPhysicsAdapter(null)});
+status.textContent=id+' — 条件判定接続済み・実物理未接続';
 for(const b of bindings.bindings){
 const a=master.actions.find(x=>x.id===b.actionId),rule=rules.rules[b.actionId];
 if(!a||!rule)throw Error('未定義ACTION '+b.actionId);
 const item=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('pre'),btn=document.createElement('button');
-h.textContent=a.label+' ('+a.id+')';p.textContent=JSON.stringify({target:b.target,guards:rule.guards,transition:rule.transition},null,2);btn.textContent='実行試験（未接続）';btn.disabled=true;item.append(h,p,btn);list.append(item);
+h.textContent=a.label+' ('+a.id+')';p.textContent=JSON.stringify({target:b.target,guards:rule.guards,transition:rule.transition},null,2);btn.textContent='実行条件を確認';btn.onclick=()=>{const result=engine.check(b,{instanceId:'preview:'+id});p.textContent=JSON.stringify({target:b.target,guards:rule.guards,transition:rule.transition,check:{ok:result.ok,reason:result.reason??null},note:'実インスタンス未接続のため実行不可'},null,2);};item.append(h,p,btn);list.append(item);
 }
 }catch(e){status.textContent='読込失敗: '+e.message;list.replaceChildren();}
 </script></html>

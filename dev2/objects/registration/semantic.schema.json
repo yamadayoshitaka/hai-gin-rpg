@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Semantic recognition candidate",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "objectId",
+    "status",
+    "sourceImageIds",
+    "parts",
+    "assemblies",
+    "missingInformation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "objectId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+    },
+    "status": {
+      "const": "candidate"
+    },
+    "sourceImageIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "materialId",
+          "process",
+          "perViewBoxes",
+          "landmarks",
+          "provenance",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "materialId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+          },
+          "process": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "perViewBoxes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "imageId",
+                "view",
+                "boxPx"
+              ],
+              "properties": {
+                "imageId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                },
+                "view": {
+                  "type": "string"
+                },
+                "boxPx": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "landmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "imageId",
+                "label",
+                "pointPx"
+              ],
+              "properties": {
+                "imageId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "pointPx": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "provenance": {
+            "enum": [
+              "observed",
+              "estimated",
+              "specified"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimatedSizeM": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "assemblies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "children"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "instanceId",
+                "kind",
+                "refId",
+                "position",
+                "rotation",
+                "scale",
+                "provenance"
+              ],
+              "properties": {
+                "instanceId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                },
+                "kind": {
+                  "enum": [
+                    "PART",
+                    "ASSY"
+                  ]
+                },
+                "refId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                },
+                "position": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "rotation": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "scale": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "provenance": {
+                  "enum": [
+                    "observed",
+                    "estimated",
+                    "specified"
+                  ]
+                },
+                "connectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "reason",
+          "severity"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
