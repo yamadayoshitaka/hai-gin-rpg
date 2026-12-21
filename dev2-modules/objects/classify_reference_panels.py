@@ -19,8 +19,14 @@ def classify(folder):
         hits=sorted({LABELS[w] for w in words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in result.stdout.replace(" ","")})
         panel["ocrText"]=result.stdout.strip()
         panel["dimensionCandidates"]=[{"value":float(m.group(1)),"unit":m.group(2).lower()} for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(mm|cm|m)\b",result.stdout,re.I)]
+        compact=re.sub(r"\s+","",result.stdout)
+        roles=[]
+        if re.search(r"主要寸法|寸法一覧|dimensiontable",compact,re.I): roles.append("dimension_table")
+        if re.search(r"部品構成|partslist",compact,re.I): roles.append("parts_list")
+        if re.search(r"仕様メモ|specification",compact,re.I): roles.append("specification")
+        panel["documentRoles"]=roles
         panel["viewCandidates"]=hits
-        panel["view"]=hits[0] if len(hits)==1 else None
+        panel["view"]=hits[0] if len(hits)==1 and not roles else None
         panel["reviewRequired"]=True
     report["reviewRequired"]=True
     (folder/"classified-panels.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
