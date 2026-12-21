@@ -840,3 +840,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - split_reference_sheet.py SHA cc1c917bd54fc74f4e3c003710064807079ad10a。原画→panel-NN.png、panels.json（source、panels[].file/bbox/view）。
 - classify_reference_panels.py SHA 7bd879392bd216b90d2f35bed09fff6890b65283。分割フォルダ→classified-panels.json。OCRで一意な方向のみviewを設定、documentRoles付きは除外。方向未確定・重複は停止し合成原画に戻さない。
 - 次回改修: 分類済みの一意な4方向をfront/right/back/left.pngへコピーし、既存run_reference_pipeline.pyに渡す。対象TABLE_001限定。接続改修・実行は未完了。
+
+### 実原画接続改修実施
+- commit e2496850572facbabe417cf05156c857193c8e50、workflow blob 709c2b4145b990c36e6abe4d7e4921024d5b1a6f。
+- push時に登録済みTABLE_001シートのclassified-panels.jsonから一意な4方向を/tmp/reference-inputへコピー。欠落・重複は停止。合成原画は手動空入力時のみ。pushのobject_idはTABLE_001、height_m既定0.75、候補保存先generated/TABLE_001/candidate.glb、source=registered_reference。
+- 次工程: e2496850のpush Actions実行結果確認。分類不足なら原因修正。成功後GLB・候補状態を検証。実行成功未確認。
