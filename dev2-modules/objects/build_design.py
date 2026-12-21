@@ -34,6 +34,24 @@ def projection_bounds(observation, view_ratio):
         u0,u1 = -u1,-u0
     return {"axis":"x" if view in ("front","back") else "y","horizontal":[u0,u1],"vertical":[z0,z1],"units":"object_height","orientationAssumed":True}
 
+
+def spatial_box_candidates(observations):
+    """Intersect orthogonal projections; retain ambiguous pairs as hypotheses."""
+    xs=[o for o in observations if o["projectionBounds"]["axis"]=="x"]
+    ys=[o for o in observations if o["projectionBounds"]["axis"]=="y"]
+    boxes=[]
+    for x in xs:
+        for y in ys:
+            a,b=x["projectionBounds"],y["projectionBounds"]
+            lo=max(a["vertical"][0],b["vertical"][0])
+            hi=min(a["vertical"][1],b["vertical"][1])
+            union=max(a["vertical"][1],b["vertical"][1])-min(a["vertical"][0],b["vertical"][0])
+            if union<=0 or hi<=lo or (hi-lo)/union<0.5:
+                continue
+            bounds=[a["horizontal"],b["horizontal"],[lo,hi]]
+            boxes.append({"sourceComponents":[x["componentId"],y["componentId"]],"boundsRelative":bounds,"centerRelative":[sum(v)/2 for v in bounds],"dimensionsRelative":[v[1]-v[0] for v in bounds],"verticalIoU":(hi-lo)/union,"semanticPartId":None,"reviewRequired":True})
+    return boxes
+
 def associate_part_observations(parts, measurements):
     """Preserve spatial candidates without equating disconnected pixels with semantic parts."""
     observations=[]
@@ -42,7 +60,7 @@ def associate_part_observations(parts, measurements):
             observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
     for observation in observations:
         observation["projectionBounds"]=projection_bounds(observation,measurements["views"][observation["view"]]["widthHeightRatio"])
-    return {"parts":parts["parts"],"observations":observations,"associationStatus":"unresolved","generationReady":False}
+    return {"parts":parts["parts"],"observations":observations,"boxCandidates":spatial_box_candidates(observations),"associationStatus":"unresolved","generationReady":False}
 
 def build(root, object_id, material_id):
     root = Path(root)
