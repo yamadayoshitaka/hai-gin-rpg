@@ -92,7 +92,7 @@ jobs:
             curl -fsSL --retry 3 "$root/$p?verify=$GITHUB_SHA" -o "/tmp/studio-base/live-$p"
           done
           if ! curl -fsSL "$root/studio-release.json?verify=$GITHUB_SHA" -o /tmp/studio-base/live-studio-release.json; then rm -f /tmp/studio-base/live-studio-release.json; fi
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
           found=false
           while read -r run; do
             artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[]|select((.name|startswith("github-pages")) and (.expired==false))]|sort_by(.id)|last|.name // ""')
@@ -104,7 +104,7 @@ jobs:
               break
             fi
             rm -rf /tmp/studio-base/download pages-dist
-          done < <(head -n 4 /tmp/studio-base/runs)
+          done < /tmp/studio-base/runs
           [[ "$found" == true ]] || { echo "::error::No matching live baseline; refusing game rollback"; exit 1; }
       - name: Test action and battle studio only
         if: env.STAGE_ONLY != '1'
