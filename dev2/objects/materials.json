@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "units": {
+    "length": "m",
+    "density": "kg/m3",
+    "angle": "deg"
+  },
+  "categories": [
+    {
+      "id": "WOOD"
+    },
+    {
+      "id": "METAL"
+    },
+    {
+      "id": "STONE"
+    },
+    {
+      "id": "FABRIC"
+    },
+    {
+      "id": "GLASS"
+    },
+    {
+      "id": "LEATHER"
+    }
+  ],
+  "items": [
+    {
+      "id": "WOOD_DARK_OAK",
+      "categoryId": "WOOD",
+      "name": "ダークオーク",
+      "status": "draft",
+      "physical": {
+        "density": 700,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.24,
+          0.12,
+          0.055,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.55
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "roughness": null,
+        "metallic": null,
+        "height": null,
+        "endGrain": null,
+        "status": "pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "grainAxis": "Z",
+        "tileSizeM": [
+          0.5,
+          0.5
+        ],
+        "cutSurface": "endGrain"
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "grainAxis",
+          "uvRotationDeg",
+          "uvScale"
+        ],
+        "shareTextures": true
+      }
+    }
+  ]
+}

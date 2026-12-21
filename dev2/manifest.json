@@ -23,9 +23,9 @@
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "sourceRevision": "e3ab370c116716222d4fec0c9720d89ec458c3f9",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "integrated"
     },
     {
       "id": "buildings",
