@@ -62,6 +62,19 @@ def associate_part_observations(parts, measurements):
         observation["projectionBounds"]=projection_bounds(observation,measurements["views"][observation["view"]]["widthHeightRatio"])
     return {"parts":parts["parts"],"observations":observations,"boxCandidates":spatial_box_candidates(observations),"associationStatus":"unresolved","generationReady":False}
 
+
+def scale_box_candidates(spatial, fused):
+    """Convert relative geometry using provisional OCR scale; never certify it."""
+    height=fused.get("heightCandidateM")
+    boxes=[]
+    for box in spatial.get("boxCandidates", []):
+        item=dict(box)
+        item["centerM"]=[v*height for v in box["centerRelative"]] if height else None
+        item["dimensionsM"]=[v*height for v in box["dimensionsRelative"]] if height else None
+        item["scaleSource"]="provisional_ocr_height" if height else "unresolved"
+        boxes.append(item)
+    return {"boxCandidates":boxes,"heightCandidateM":height,"generationReady":False,"reviewRequired":True}
+
 def build(root, object_id, material_id):
     root = Path(root)
     if not re.fullmatch(r"[A-Za-z0-9_-]+",object_id):
