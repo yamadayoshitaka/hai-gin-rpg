@@ -28,7 +28,9 @@
       "role": "registration-structure",
       "path": "generated/TABLE_001/structure/structure.json",
       "sourceName": "テーブル構成JSON",
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "sizeBytes": 6379,
+      "sha256": "03350a596c76850f07d47aae49fb73ae6ef7da5116c9de26a3dca079cd1832ac"
     },
     {
       "id": "CHAIR_001_STRUCTURE",
@@ -36,7 +38,9 @@
       "role": "registration-structure",
       "path": "generated/CHAIR_001/structure/structure.json",
       "sourceName": "椅子構成JSON",
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "sizeBytes": 20512,
+      "sha256": "bdf9baa6df5414a8f0fef2721d25228454cd529d6582e6ca6543d4ba45d6a277"
     },
     {
       "id": "TABLE_001_DETAIL",
@@ -45,7 +49,8 @@
       "path": "references/TABLE_001/file_00000000457482119102f1fd0a52229c.png",
       "sourceName": "木製テーブル原画.png",
       "mediaType": "image/png",
-      "sizeBytes": 1618094
+      "sizeBytes": 1618094,
+      "sha256": "ae727b17d3b566261f06048d3bd154f313927c436b419cbaca68f107c5605dcc"
     }
   ],
   "registration-structure": {
