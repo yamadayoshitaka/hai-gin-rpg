@@ -92,7 +92,9 @@ jobs:
             curl -fsSL --retry 3 "$root/$p?verify=$GITHUB_SHA" -o "/tmp/studio-base/live-$p"
           done
           if ! curl -fsSL "$root/studio-release.json?verify=$GITHUB_SHA" -o /tmp/studio-base/live-studio-release.json; then rm -f /tmp/studio-base/live-studio-release.json; fi
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
+          # Include completed failed runs: deployment may have succeeded before post-deploy verification failed.
+          # The existing live byte-match check remains mandatory for every candidate.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=completed&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
           found=false
           while read -r run; do
             artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[]|select((.name|startswith("github-pages")) and (.expired==false))]|sort_by(.id)|last|.name // ""')
