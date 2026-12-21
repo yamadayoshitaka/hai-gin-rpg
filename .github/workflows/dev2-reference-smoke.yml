@@ -1,0 +1,55 @@
+name: DEV2 Reference Pipeline Smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-reference-smoke.yml'
+      - 'dev2-modules/objects/*reference*.py'
+      - 'dev2-modules/objects/reconstruct_silhouette.py'
+      - 'dev2-modules/objects/build_design.py'
+      - 'dev2-modules/objects/validate_candidate.py'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          python -m pip install pillow numpy opencv-python-headless
+      - name: Create synthetic table references
+        run: |
+          mkdir -p /tmp/reference-input
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          for view in ('front','right','back','left'):
+              im=Image.new('RGBA',(256,256),(0,0,0,0))
+              d=ImageDraw.Draw(im)
+              x=35 if view in ('front','back') else 65
+              d.rectangle((x,40,255-x,65),fill='brown')
+              d.rectangle((x+8,65,x+25,220),fill='brown')
+              d.rectangle((230-x,65,247-x,220),fill='brown')
+              im.save('/tmp/reference-input/'+view+'.png')
+          PY
+      - name: Execute generic pipeline
+        run: |
+          python dev2-modules/objects/run_reference_pipeline.py /tmp/reference-input /tmp/reference-output --object-id TABLE_SMOKE --height-m 0.75
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/reference-output')
+          assert (p/'visual-hull.glb').read_bytes()[:4]==b'glTF'
+          assert json.loads((p/'pipeline-report.json').read_text())['status']=='prototype_only'
+          assert not json.loads((p/'validation.json').read_text())['registrationReady']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-smoke-results
+          path: /tmp/reference-output
