@@ -7,15 +7,18 @@ from pathlib import Path
 
 LABELS={"front":"front","rear":"back","back":"back","right":"right","left":"left","top":"top","bottom":"bottom","detail":"detail","perspective":"perspective"}
 
+JP_LABELS={"正面":"front","背面":"back","後面":"back","右側面":"right","左側面":"left","上面":"top","下面":"bottom","詳細":"detail","斜視":"perspective"}
+
 def classify(folder):
     folder=Path(folder)
     report=json.loads((folder/"panels.json").read_text())
     for panel in report["panels"]:
         p=folder/panel["file"]
-        result=subprocess.run(["tesseract",str(p),"stdout","--psm","11"],capture_output=True,text=True,check=True)
+        result=subprocess.run(["tesseract",str(p),"stdout","-l","jpn+eng","--psm","11"],capture_output=True,text=True,check=True)
         words=set(re.findall(r"[a-z]+",result.stdout.lower()))
-        hits=sorted({LABELS[w] for w in words if w in LABELS})
+        hits=sorted({LABELS[w] for w in words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in result.stdout.replace(" ","")})
         panel["ocrText"]=result.stdout.strip()
+        panel["dimensionCandidates"]=[{"value":float(m.group(1)),"unit":m.group(2).lower()} for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(mm|cm|m)\b",result.stdout,re.I)]
         panel["viewCandidates"]=hits
         panel["view"]=hits[0] if len(hits)==1 else None
         panel["reviewRequired"]=True
