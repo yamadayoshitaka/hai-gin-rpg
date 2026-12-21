@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Python syntax before processing
+        run: python -m compileall -q dev2-modules/objects
       - name: Discover existing reference sets
         run: |
           mkdir -p /tmp/reference-output
