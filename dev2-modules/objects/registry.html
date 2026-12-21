@@ -22,14 +22,14 @@ try{
  const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
  d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
  d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
- for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:'./viewer.html?'+new URLSearchParams({objectId:x.id})}),element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
+ for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}),element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
  return d;
  }));
  return section;
  }));
  }
  const prototype=await loadJSON('./generated/TABLE_001/preview-status.json').catch(()=>null);
- if(prototype?.status==='prototype_only'&&!items.some(x=>x.id==='TABLE_001')){const s=element('section','');s.append(element('h2','未登録試作モデル'),element('a','テーブル (TABLE_001) — 未承認',{href:'./viewer.html?objectId=TABLE_001'}));list.after(s);}
+ if(prototype?.status==='prototype_only'&&!items.some(x=>x.id==='TABLE_001')){const s=element('section','');s.append(element('h2','未登録試作モデル'),element('a','テーブル (TABLE_001) — 未承認',{href:'./structure.html?objectId=TABLE_001'}));list.after(s);}
  q.addEventListener('input',render);c.addEventListener('change',render);render();
 }catch(e){status.textContent='読込失敗: '+e.message;}
 </script></body></html>
