@@ -21,8 +21,9 @@ jobs:
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
           python -m pip install pillow numpy opencv-python-headless
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Create synthetic table references
         run: |
           mkdir -p /tmp/reference-input
