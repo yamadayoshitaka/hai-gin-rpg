@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "rootBranch": "dev2",
+  "design": "dev2/DEVELOPMENT.md",
+  "manifest": "dev2/manifest.json",
+  "publication": {
+    "branch": "main",
+    "scope": "dev2/",
+    "menuVerifiedByUser": true,
+    "studioDeploymentVerified": false
+  },
+  "checkpoints": {
+    "design": "00f9810a518d98a13091297207f21689eb191fa5",
+    "studioDev2": "d98ee12a9664caba43e07f18313dfd575220a1e5",
+    "studioMain": "ac66269601ebc287ff8c2349732154ea921daa07"
+  },
+  "steps": [
+    {
+      "id": "01",
+      "status": "done",
+      "name": "開発公開契約"
+    },
+    {
+      "id": "02",
+      "status": "done",
+      "name": "進捗管理ファイル作成"
+    },
+    {
+      "id": "03",
+      "status": "pending",
+      "name": "下位ブランチ自動統合"
+    },
+    {
+      "id": "04",
+      "status": "pending",
+      "name": "自動テスト"
+    },
+    {
+      "id": "05",
+      "status": "pending",
+      "name": "自動差分公開"
+    },
+    {
+      "id": "06",
+      "status": "pending",
+      "name": "自動復旧・総合検証"
+    }
+  ],
+  "next": "03",
+  "knownIssues": [
+    "Actions新規手動起動ツールなし",
+    "dev2-objects の dev2/ は404。ルート構成未確認"
+  ],
+  "rules": {
+    "protectedBranches": [
+      "dev",
+      "stage",
+      "prod"
+    ],
+    "mainScope": "DEV2公開に必要な変更のみ",
+    "repeatCompleted": false
+  }
+}
