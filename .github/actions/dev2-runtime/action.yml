@@ -40,4 +40,4 @@ runs:
         blender --version
         dpkg-query -W blender python3-numpy python3-pil
         /usr/bin/python3 -c 'import sys,numpy; print(sys.version,numpy.__file__)'
-        blender -b --python-exit-code 1 --python-expr 'import sys; print(sys.version,sys.path,flush=True); import numpy,ctypes,_ctypes; print(numpy.__version__,numpy.__file__,ctypes.__file__,_ctypes.__file__); assert _ctypes.__file__.startswith('/usr/lib/')'
+        blender -b --python-exit-code 1 --python-expr 'import sys; print(sys.version,sys.path,flush=True); import numpy,ctypes,_ctypes; print(numpy.__version__,numpy.__file__,ctypes.__file__,_ctypes.__file__); assert _ctypes.__file__.startswith("/usr/lib/")'
