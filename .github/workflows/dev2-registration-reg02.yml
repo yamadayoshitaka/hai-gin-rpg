@@ -1,0 +1,65 @@
+name: DEV2 registration REG02 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-registration-reg02.yml'
+      - 'dev2-modules/objects/registration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
+      - name: Verify candidate stages using synthetic fixture
+        run: |
+          python3 -m compileall -q dev2-modules/objects/registration
+          python3 - <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          sys.path.insert(0,'dev2-modules/objects/registration')
+          import image_analysis,measurement,structure,material_resolution
+          root=Path.cwd()
+          module=root/'dev2-modules/objects'
+          fixture=module/'registration/test-fixture.png'
+          im=Image.new('RGBA',(100,100),(0,0,0,0))
+          ImageDraw.Draw(im).rectangle((25,10,74,89),fill=(100,60,30,255))
+          im.save(fixture)
+          h=hashlib.sha256(fixture.read_bytes()).hexdigest()
+          views=['front','right','back','left']
+          req={'mode':'candidate','objectId':'TEST_ONLY','inputs':[{'role':'reference','path':'registration/test-fixture.png','sha256':h,'image':{'imageId':v,'view':v,'widthPx':100,'heightPx':100,'projection':'orthographic','provenance':'generated'}} for v in views]}
+          out=root/'work/registration/reg02-test'
+          a=image_analysis.run(req,{},out)
+          assert a['measurement_ready']
+          assert not measurement.run(a,{})['structure_ready']
+          m=measurement.run(a,{'referenceHeight':{'valueM':1,'provenance':'specified','source':'synthetic fixture'},'parts':[{'id':'P','boxes':{v:[25,10,75,90] for v in views},'provenance':'specified','source':'synthetic fixture'}]})
+          assert m['structure_ready']
+          s=structure.run(m,{'parts':[{'id':'P','measurementId':'P','materialId':'WOOD_DARK_OAK'}],'assemblies':[{'id':'A','children':[{'instanceId':'P1','kind':'PART','refId':'P','measurementId':'P'}]},{'id':'ROOT','children':[{'instanceId':'A1','kind':'ASSY','refId':'A','position':[0,0,0]}]}],'rootAssemblyId':'ROOT'})
+          mat=material_resolution.run(s,json.loads((module/'materials.json').read_text()))
+          for name,data in [('structure',s),('materials',mat),('measurement',m)]:
+              (out/(name+'.json')).write_text(json.dumps(data))
+          PY
+      - name: Generate isolated Blender candidate
+        run: blender -b --python-exit-code 1 --python dev2-modules/objects/registration/model.py -- work/registration/reg02-test/structure.json work/registration/reg02-test/materials.json work/registration/reg02-test
+      - name: Verify GLB
+        run: |
+          python3 - <<'PY'
+          import struct,json
+          from pathlib import Path
+          p=Path('work/registration/reg02-test')
+          b=(p/'candidate.glb').read_bytes()
+          assert struct.unpack('<4sII',b[:12])==(b'glTF',2,len(b))
+          assert json.loads((p/'model.json').read_text())['status']=='candidate'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reg02-synthetic-verification
+          path: work/registration/reg02-test/
+          if-no-files-found: warn
