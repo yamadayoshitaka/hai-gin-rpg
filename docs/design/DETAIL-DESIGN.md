@@ -861,3 +861,11 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 ### 実原画生成成功・保存競合修正
 - run 50831930421 job 156881099026。OCR方向特定と共通3D生成成功、保存工程のみpush fetch firstで失敗。設計書等の並行更新との競合。リモート候補更新未確認。
 - workflow修正 commit 1ad479fd311657bb2403c60a4cfbce53dc83c400。push前fetch/rebase、最大5回push再試行、強制push禁止。次工程: 新runの保存成功・GLB検証。未確認。
+
+
+## DEV2 原画登録標準・再発防止（2026-12-22）
+- 原画の実バイトを dev2-modules/objects/references/<objectId>/ に直接登録し、形式・サイズ・blob SHAを照合する。画像IDや仮画像で代替しない。
+- TABLE_001 実原画登録 blob abfbaea6271e59d119386ec6856657027aedac96、1618094 bytes。dev2-reference-smoke.yml run 50833176451 は実原画認識・生成・保存成功。
+- 保存競合対策 1ad479fd: fetch/rebase、最大5回、force push禁止。
+- 統合 dev2-integrate.yml、独立公開 hai-gin-rpg-dev2 の publish-dev2.yml（10分差分）。未承認候補は確認用、正式採用はASSY承認後。
+- 次回は既存成功手順を優先。画像取得から登録までの自動化、検証オーケストレーションへの接続、シャンデリア実登録は未検証。失敗時は工程を記録し再開する。旧環境変更禁止。
