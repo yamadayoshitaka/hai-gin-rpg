@@ -31,8 +31,9 @@ def extract(root):
                 inline=re.fullmatch(r"([一-龯ぁ-んァ-ンーA-Za-z][一-龯ぁ-んァ-ンーA-Za-z _-]*?)\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|m)",line,re.I)
                 if inline:
                     dimensions.append(dict(source,label=inline[1].strip(),meters=float(inline[2])*{"mm":.001,"cm":.01,"m":1}[inline[3].lower()],evidence="inline_unit"))
-                for p in re.finditer(r"([一-龯ぁ-んァ-ン]+)\s*[x×]\s*(\d+)",line,re.I):
-                    parts.append(dict(source,label=p[1],quantity=int(p[2])))
+                for p in re.finditer(r"([一-龯ぁ-んァ-ンーA-Za-z][一-龯ぁ-んァ-ンーA-Za-z _-]*?)\s*[x×]\s*(\d+)(?![\d.])(?=\s*(?:$|[,、;；]|[個本枚点]))",line,re.I):
+                    if int(p[2]) > 0:
+                        parts.append(dict(source,label=p[1].strip(),quantity=int(p[2]),evidence="ocr_quantity"))
                 if re.search(r"材質|仕上げ|加工|彫刻|角丸|material|finish",line,re.I):
                     notes.append(dict(source,text=line))
     # Preserve raw evidence; only group plausible dimension labels.
