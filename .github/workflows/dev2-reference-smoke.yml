@@ -125,6 +125,26 @@ jobs:
           assert count>0, 'No measurable real reference panels'
           print('Measured real reference sheets:',count)
           PY
+      - name: Generate real reference hull when evidence permits
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          for p in sorted(Path('/tmp/reference-output/real-measurements').rglob('fused-dimensions.json')):
+              out=p.parent
+              fused=json.loads(p.read_text())
+              m=json.loads((out/'measurements.json').read_text())
+              h=fused.get('heightCandidateM')
+              ready=bool(h and {'front','right'}<=set(m['views']))
+              status={'eligible':ready,'registrationReady':False,'reason':None if ready else 'Missing unique OCR height or labeled front/right views'}
+              if ready:
+                  m.update(heightM=h,widthM=h*m['views']['front']['widthHeightRatio'],depthM=h*m['views']['right']['widthHeightRatio'])
+                  (out/'measurements.json').write_text(json.dumps(m,indent=2))
+                  subprocess.run(['blender','-b','--python-exit-code','1','--python','dev2-modules/objects/reconstruct_silhouette.py','--',str(out)],check=True)
+                  assert (out/'visual-hull.glb').read_bytes()[:4]==b'glTF'
+              (out/'real-hull-status.json').write_text(json.dumps(status,indent=2))
+          PY
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
