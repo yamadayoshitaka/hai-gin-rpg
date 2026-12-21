@@ -3,7 +3,9 @@ import {generationAssets,matchesCandidate,objectId,href,element,loadJSON} from '
 const main=document.querySelector('#main'),status=document.querySelector('#status');
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
- document.querySelector('#back').href=href('detail',id);
+ document.querySelector('#back').href='./registry.html';
+ document.querySelector('#back').textContent='オブジェクト一覧へ戻る';
+ main.append(element('a','専用3Dビューアを開く',{href:'./viewer.html?'+new URLSearchParams({objectId:id})}));
  const refsForId=await generationAssets(id);
  status.textContent=id+' — 候補確認専用・保存なし';
  const refs=element('section','');main.append(refs);
