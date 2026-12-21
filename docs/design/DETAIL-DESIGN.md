@@ -835,3 +835,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - CLI: source output --object-id ID --height-m FLOAT [--material-id ID] [--blender blender]。sourceは直下にfront/right/back/leftの名前を持つpng/jpg/jpeg/webp。重複方向はエラー。単一シートの任意ファイル名を直接受理しない。
 - prepare→analyze→measure→build→reconstruct_silhouette.py (Blender)→validate。structured-evidence.jsonとfused-dimensions.jsonが揃う場合のみunified-design.json生成。出力pipeline-report.json、visual-hull.glb。成功でもprototype_onlyで正式登録しない。
 - 次工程: split_reference_sheet.py/classify_reference_panels.pyの出力を方向別入力へ接続し、実原画指定時の対象ID限定候補保存を既存ワークフローで実現する。合成原画へのフォールバック禁止。未改修・未実行。
+
+### 原画分割・分類インターフェース確認
+- split_reference_sheet.py SHA cc1c917bd54fc74f4e3c003710064807079ad10a。原画→panel-NN.png、panels.json（source、panels[].file/bbox/view）。
+- classify_reference_panels.py SHA 7bd879392bd216b90d2f35bed09fff6890b65283。分割フォルダ→classified-panels.json。OCRで一意な方向のみviewを設定、documentRoles付きは除外。方向未確定・重複は停止し合成原画に戻さない。
+- 次回改修: 分類済みの一意な4方向をfront/right/back/left.pngへコピーし、既存run_reference_pipeline.pyに渡す。対象TABLE_001限定。接続改修・実行は未完了。
