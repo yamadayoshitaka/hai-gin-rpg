@@ -1,5 +1,7 @@
 """Conservative OCR classification; ambiguous panels remain unassigned."""
 import argparse
+import csv
+import io
 import json
 import re
 import subprocess
@@ -12,6 +14,12 @@ JP_LABELS={"正面":"front","背面":"back","後面":"back","右側面":"right",
 def classify(folder):
     folder=Path(folder)
     report=json.loads((folder/"panels.json").read_text())
+    sheet=subprocess.run(["tesseract",report["source"],"stdout","-l","jpn+eng","--psm","11","tsv"],capture_output=True,text=True,check=True)
+    tokens=[]
+    for row in csv.DictReader(io.StringIO(sheet.stdout),delimiter="\t"):
+        if row.get("text","").strip():
+            tokens.append({"text":row["text"],"x":int(row["left"]),"y":int(row["top"]),"w":int(row["width"]),"h":int(row["height"])})
+    report["sheetTextTokens"]=tokens
     for panel in report["panels"]:
         p=folder/panel["file"]
         result=subprocess.run(["tesseract",str(p),"stdout","-l","jpn+eng","--psm","11"],capture_output=True,text=True,check=True)
