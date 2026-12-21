@@ -16,7 +16,7 @@
         "heightPx": 1024,
         "projection": "unknown",
         "provenance": "generated",
-        "license": "unverified",
+        "license": "OpenAI Terms of Use; user-confirmed ChatGPT-generated output; subject to applicable third-party rights",
         "views": [
           "front",
           "right",
@@ -26,7 +26,8 @@
           "perspective",
           "detail",
           "exploded"
-        ]
+        ],
+        "source": "ChatGPT image generation; confirmed by project owner 2026-12-21"
       }
     },
     {
@@ -45,11 +46,5 @@
       "sha256": "931915f37a3380fb153131785715563653ca990e8175e813f64b5e3ab1659018"
     }
   ],
-  "missingInformation": [
-    {
-      "field": "inputs[0].image.license",
-      "severity": "blocking",
-      "reason": "Confirm generated reference usage rights before registration"
-    }
-  ]
+  "missingInformation": []
 }
