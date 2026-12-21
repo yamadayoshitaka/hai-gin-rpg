@@ -29,7 +29,15 @@ def measure(root, height_m=None, allowed_views=None):
         for i in range(1,count):
             px,py,pw,ph,area = map(int,stats[i])
             parts.append({"id":f"{name}-{i}","bboxRelative":[(px-x)/h,(py-y)/h,pw/h,ph/h],"areaPx":area,"semanticLabel":None})
-        views[name] = {"widthHeightRatio":w/h,"widthM":None if height_m is None else w/h*height_m,"componentCandidates":parts}
+        analysis_path=root/name/"analysis.json"
+        regions=[]
+        if analysis_path.exists():
+            analysis=json.loads(analysis_path.read_text())
+            for method in ("regionCandidates","edgeRegionCandidates"):
+                for i,region in enumerate(analysis.get(method,[])):
+                    px,py,pw,ph=region["bboxPx"]
+                    regions.append({"id":f"{name}-{method}-{i}","bboxRelative":[(px-x)/h,(py-y)/h,pw/h,ph/h],"areaPx":region["areaPx"],"method":method,"semanticLabel":None})
+        views[name] = {"widthHeightRatio":w/h,"widthM":None if height_m is None else w/h*height_m,"componentCandidates":parts,"regionCandidates":regions}
     if not views:
         raise ValueError("No analyzed directional references")
     result = {"schemaVersion":1,"views":views,"heightM":height_m,"absoluteScaleKnown":height_m is not None,"widthM":views.get("front",{}).get("widthM"),"depthM":views.get("right",{}).get("widthM"),"assumptions":["upright orthographic views","same full object height in each view"],"semanticPartsKnown":False,"reviewRequired":True}
