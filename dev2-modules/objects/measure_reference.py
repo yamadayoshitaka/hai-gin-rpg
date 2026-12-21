@@ -63,6 +63,28 @@ def measure_classified(folder, output, height_m=None):
     (output/"measurements.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
+
+def fuse_dimensions(measurements, evidence, object_scope, tolerance=0.10):
+    """Compare whole-object OCR dimensions against silhouette ratios."""
+    aliases = {"全高":"height","全幅":"width","奥行":"depth"}
+    values = {axis:set() for axis in aliases.values()}
+    for d in evidence.get("dimensions", []):
+        axis = aliases.get(d.get("normalizedLabel"))
+        if d.get("objectScope")==object_scope and axis:
+            value = float(d["meters"])
+            if np.isfinite(value) and value>0:
+                values[axis].add(round(value,6))
+    candidates = {k:sorted(v) for k,v in values.items()}
+    height = candidates["height"][0] if len(candidates["height"])==1 else None
+    comparisons = []
+    for view, data in measurements["views"].items():
+        axis = "width" if view in ("front","back") else "depth"
+        estimate = data["widthHeightRatio"]*height if height else None
+        for target in candidates[axis]:
+            error = abs(estimate-target)/target if estimate is not None else None
+            comparisons.append({"view":view,"axis":axis,"imageEstimateM":estimate,"ocrM":target,"relativeError":error,"withinTolerance":None if error is None else error<=tolerance})
+    return {"objectScope":object_scope,"ocrCandidatesM":candidates,"heightCandidateM":height,"comparisons":comparisons,"conflicts":[c for c in evidence.get("conflicts",[]) if c.get("objectScope")==object_scope],"tolerance":tolerance,"reviewRequired":True,"registrationReady":False}
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root")
