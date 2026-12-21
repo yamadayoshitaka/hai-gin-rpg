@@ -782,3 +782,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 7e0be89e dimension conflict handling; 1b623501 unified design JSON; 8a35a124 color regions; 87a1b14a internal contours; bcec33fb combined regions; 45856215 measurement linkage; 43f027df region candidates linked to spatial box hypotheses. Semantic matching and actual geometry remain unresolved.
 - At 43f027df REG05 run 50777099980 and REG07 run 50777100015 succeeded; REG04 50777099979 and reference smoke 50777100042 were in progress. No real GLB acceptance established.
 - Next: deduplicate near-identical same-view regions while retaining source evidence; keep nested regions and ambiguous semantic labels unresolved. Then infer cross-view geometry, rotations, joints, Blender comparison/correction, material/physics/ASSY/actions/audio, QA/master and UI/building interiors. No object-specific geometry code. dev2-objects only.
+
+
+### DEV2 development continuity rule (2026-12-21)
+- Before rediscovery or diagnostic batch creation, search same-day project chats for established design, implementation, deployment routes, URLs, commits and artifact IDs. Reuse confirmed facts; verify only current execution state and discrepancies in GitHub. No exhaustive artifact search.
+- Checkpoint: 1a5fc569; run 50789651442; artifact 17431759086 (about 2.29 GB). Blender skipped; integration, upload and Pages deployment succeeded; public byte verification failed with 18 HTTP 404 responses. Failed path not logged. Preserve existing game byte checks and generated TABLE_001 GLB; do not regenerate. Next: identify failed URL, correct publication, verify viewer, then chair/actions/ASSY/audio.
