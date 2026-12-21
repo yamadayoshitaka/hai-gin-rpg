@@ -17,7 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+        run: |
+          if command -v blender >/dev/null && blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            echo "Blender and NumPy already available"
+          else
+            sudo apt-get update
+            sudo apt-get install -y blender python3-numpy
+          fi
       - name: Verify Blender Python dependencies
         run: blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Generate prototype
