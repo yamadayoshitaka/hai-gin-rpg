@@ -29,6 +29,14 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y blender python3-numpy python3-pil xvfb xauth libgl1-mesa-dri
+        mkdir -p "$RUNNER_TEMP/dev2-runtime-bin"
+        cat > "$RUNNER_TEMP/dev2-runtime-bin/blender" <<'SH'
+        #!/usr/bin/env bash
+        exec env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender "$@"
+        SH
+        chmod +x "$RUNNER_TEMP/dev2-runtime-bin/blender"
+        echo "$RUNNER_TEMP/dev2-runtime-bin" >> "$GITHUB_PATH"
+        export PATH="$RUNNER_TEMP/dev2-runtime-bin:$PATH"
         blender --version
         dpkg-query -W blender python3-numpy python3-pil
         blender -b --python-exit-code 1 --python-expr 'import sys,numpy; print(sys.version,numpy.__version__)'
