@@ -1,0 +1,65 @@
+name: DEV2 isolated module integration
+on:
+  push:
+    branches:
+      - dev2-world
+      - dev2-objects
+      - dev2-buildings
+      - dev2-characters
+      - dev2-battle
+      - dev2-motion
+      - dev2-audio
+      - dev2-ui
+      - dev2-game
+      - dev2-pipeline
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dev2-module-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+          fetch-depth: 1
+      - name: Import isolated module payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          for module in world objects buildings characters battle motion audio ui game pipeline; do
+            git fetch --depth=1 origin "refs/heads/dev2-$module"
+            revision=$(git rev-parse FETCH_HEAD)
+            source="dev2-modules/$module"
+            if ! git cat-file -e "$revision:$source" 2>/dev/null; then
+              echo "No isolated payload for $module"
+              continue
+            fi
+            temp=$(mktemp -d)
+            git archive "$revision" "$source" | tar -x -C "$temp"
+            if find "$temp/$source" -type l | grep -q .; then
+              echo "Symlink rejected"; exit 1
+            fi
+            mkdir -p "dev2/$module"
+            cp -a "$temp/$source/." "dev2/$module/"
+            rm -rf "$temp"
+            MODULE="$module" REVISION="$revision" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path('dev2/manifest.json')
+          m=json.loads(p.read_text())
+          x=next(x for x in m['modules'] if x['id']==os.environ['MODULE'])
+          x['sourceRevision']=os.environ['REVISION']
+          x['status']='integrated'
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          PY
+          done
+          git add -- dev2/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Integrate isolated DEV2 module payloads"
+          git push origin HEAD:dev2
