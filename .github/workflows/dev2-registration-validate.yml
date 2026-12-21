@@ -1,0 +1,31 @@
+name: DEV2 Registration Validate
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/registration/**'
+      - '.github/workflows/dev2-registration-validate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema==4.23.0 Pillow==11.3.0
+      - name: Validate chair registration
+        run: |
+          set -o pipefail
+          python dev2-modules/objects/registration/validate.py dev2-modules/objects/registration/CHAIR_001.request.draft.json | tee registration-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registration-report
+          path: registration-report.json
+          if-no-files-found: warn
