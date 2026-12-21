@@ -1,0 +1,38 @@
+name: DEV2 chair image review
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-chair-image-review.yml'
+      - 'dev2-modules/objects/registration/CHAIR_001.regions.draft.json'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy
+      - run: |
+          python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path('dev2-modules/objects/registration')
+          sys.path.insert(0,str(p))
+          from image_analysis import run
+          req=json.loads((p/'CHAIR_001.request.draft.json').read_text())
+          regions=json.loads((p/'CHAIR_001.regions.draft.json').read_text())['regions']
+          out=Path('work/registration/chair-image-review')
+          result=run(req,regions,out)
+          print(json.dumps(result,indent=2))
+          assert set(result['views']) >= {'front','right','back','left'}
+          assert result['measurement_ready'] is False, 'Unknown projection must remain unverified'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chair-image-review
+          path: work/registration/chair-image-review
