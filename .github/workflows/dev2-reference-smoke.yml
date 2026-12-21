@@ -39,11 +39,14 @@ jobs:
           cat /tmp/reference-output/reference-inventory.json
           git ls-files | grep -Ei '[.](png|jpe?g|webp)$' > /tmp/reference-output/image-paths.txt || true
           grep -Ei 'chair|reference|original|source|concept' /tmp/reference-output/image-paths.txt | head -200 || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy tesseract-ocr tesseract-ocr-eng tesseract-ocr-jpn
-          python -m pip install pillow numpy opencv-python-headless
+          python -m pip install 'numpy<2' pillow 'opencv-python-headless<4.12' 'paddlepaddle==2.6.2' 'paddleocr==2.9.1'
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inspect original image dimensions
         run: |
