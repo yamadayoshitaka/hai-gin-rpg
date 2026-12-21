@@ -23,12 +23,25 @@ def build_part_candidates(evidence, object_scope):
     return {"parts":parts,"quantityConflicts":conflicts,"generationReady":False}
 
 
+
+def projection_bounds(observation, view_ratio):
+    """Normalized upright projection bounds, centered horizontally, ground at z=0."""
+    x,y,w,h = observation["bboxRelative"]
+    u0,u1 = x-view_ratio/2,x+w-view_ratio/2
+    z0,z1 = 1-y-h,1-y
+    view = observation["view"]
+    if view in ("back","left"):
+        u0,u1 = -u1,-u0
+    return {"axis":"x" if view in ("front","back") else "y","horizontal":[u0,u1],"vertical":[z0,z1],"units":"object_height","orientationAssumed":True}
+
 def associate_part_observations(parts, measurements):
     """Preserve spatial candidates without equating disconnected pixels with semantic parts."""
     observations=[]
     for view, data in measurements.get("views", {}).items():
         for component in data.get("componentCandidates", []):
             observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
+    for observation in observations:
+        observation["projectionBounds"]=projection_bounds(observation,measurements["views"][observation["view"]]["widthHeightRatio"])
     return {"parts":parts["parts"],"observations":observations,"associationStatus":"unresolved","generationReady":False}
 
 def build(root, object_id, material_id):
