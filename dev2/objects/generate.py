@@ -90,3 +90,38 @@ out = root/'generated'/design['id']
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(out/'candidate.glb'),export_format='GLB')
 (out/'physics.json').write_text(json.dumps(dict(status='prototype',massKg=mass,centerM=center,parts=records,gravityMps2=9.80665),indent=2))
+
+# Preview cameras are added after GLB export, so they never enter the model.
+scene = bpy.context.scene
+bpy.context.view_layer.update()
+corners = [o.matrix_world @ Vector(c) for o in scene.objects if o.type == 'MESH' for c in o.bound_box]
+lo = Vector([min(v[i] for v in corners) for i in range(3)])
+hi = Vector([max(v[i] for v in corners) for i in range(3)])
+target = (lo + hi) / 2
+span = max((hi-lo).length, 0.1)
+scene.render.engine = 'CYCLES'
+scene.cycles.samples = 32
+# Ubuntu Blender is built without OpenImageDenoiser.
+scene.cycles.use_denoising = False
+scene.render.resolution_x = scene.render.resolution_y = 512
+scene.render.resolution_percentage = 100
+scene.render.film_transparent = True
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGBA'
+for offset in [(2,-3,4),(-3,1,3),(1,3,2)]:
+    bpy.ops.object.light_add(type='AREA', location=target+Vector(offset)*span)
+    light=bpy.context.object
+    light.rotation_euler=(target-light.location).to_track_quat('-Z','Y').to_euler()
+    light.data.energy=350*span**2
+    light.data.shape='DISK'
+    light.data.size=span*2
+bpy.ops.object.camera_add()
+cam=bpy.context.object
+cam.data.type='ORTHO'
+cam.data.ortho_scale=span*1.2
+scene.camera=cam
+for name, direction in [('front',(0,-1,0)),('right',(1,0,0)),('back',(0,1,0)),('left',(-1,0,0))]:
+    cam.location=target+Vector(direction)*span*3
+    cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
+    scene.render.filepath=str(out/(name+'.png'))
+    bpy.ops.render.render(write_still=True)
