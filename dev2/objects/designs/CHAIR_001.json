@@ -18,7 +18,10 @@
   },
   "reference": {
     "description": "second generated carved dark oak chair concept",
-    "imageRegistered": false
+    "imageRegistered": true,
+    "path": "references/CHAIR_001/reference.jpg",
+    "manifest": "asset-transfer.json",
+    "note": "Detailed drawing is authoritative (seat height 0.42 m). Earlier basic drawing differs (0.45 m) and is retained as superseded reference. Geometry is not approved."
   },
   "parts": [
     {
