@@ -760,3 +760,9 @@ AUTO01〜09 基礎着手。prepare_reference.py、analyze_reference.py、measure
 - B06 検証: 開口通行、床欠落、階段接続、部屋到達性、家具干渉、内外照明、物理・性能・内外観比較。未検証候補は登録しない。
 - B07 共通バッチ・画面統合: 原画登録から分析、部品再利用/生成、ASSY、検証、登録へ。人間の確認用UIとバッチのデータ契約を共通化。実装は未着手。
 R01 実原画指定対応 68c748d3。合成テーブル run 50765421470 は GitHub 上で成功確認済み。実原画テストは未実施。対象 dev2-objects、他ブランチ変更なし。
+
+
+### DEV2 R01 checkpoint (2026-12-21)
+- Real CHAIR_001 basic.jpg/reference.jpg (1536x1024): discovery, panel splitting, Japanese/English OCR and structured evidence verified. Run 50770494531 produced 11 dimensions, 4 part types/10 instances and 3 material/process notes. Run 50771321505 detected seat height conflict 0.42/0.45m; REG04/05/07 also passed.
+- Latest code f9b804e1: normalized labels and uncertain evidence separation; verification pending. Parent directory is object scope; no chair-specific geometry code. OCR remains provisional, registrationReady=false.
+- Next: verify latest run, associate full-sheet labels with panels, integrate image measurements and evidence, resolve conflicting dimensions, semantic parts/geometry, render comparison, material/physics/ASSY, registration/UI. Actual chair GLB from images not yet generated; synthetic visual hull only. Building B01–B07 remain pending.
