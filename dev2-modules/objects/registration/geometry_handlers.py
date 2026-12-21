@@ -1,7 +1,7 @@
 """Candidate geometry handlers for the registration runner."""
 import json
 from pathlib import Path
-import image_analysis,measurement,structure,material_resolution
+import image_analysis,measurement,structure,material_resolution,semantic_merge
 from checkpoint import save
 def handlers(repo):
     repo=Path(repo).resolve()
@@ -22,7 +22,21 @@ def handlers(repo):
     def measure(root,inputs,deps):
         return write(root,"measurement",measurement.run(read(root,deps,"image_analysis"),inputs["measurementSpec"]))
     def build(root,inputs,deps):
-        return write(root,"structure",structure.run(read(root,deps,"measurement"),inputs["structureSpec"]))
+        measured=read(root,deps,"measurement")
+        spec=inputs["structureSpec"]
+        if "semanticRecognition" not in inputs:
+            return write(root,"structure",structure.run(measured,spec))
+        merged=semantic_merge.run(inputs["semanticRecognition"],measured,inputs.get("semanticTolerance",0.05))
+        save(root/"structure"/"semantic-merge.json",merged)
+        if not merged["structureReady"]:
+            raise ValueError("semantic merge blocked; see structure/semantic-merge.json")
+        spec={"rootAssemblyId":spec["rootAssemblyId"],"parts":merged["parts"],"assemblies":merged["assemblies"]}
+        result=structure.run(measured,spec)
+        provenance={(a["id"],c["instanceId"]):c["provenance"] for a in merged["assemblies"] for c in a["children"]}
+        for a in result["assemblies"]:
+            for c in a["children"]:
+                c["transformProvenance"]=provenance[(a["id"],c["instanceId"])]
+        return write(root,"structure",result)+["structure/semantic-merge.json"]
     def materials(root,inputs,deps):
         return write(root,"materials",material_resolution.run(read(root,deps,"structure"),inputs["materialMaster"]))
     return {"image_analysis":analyze,"measurement":measure,"structure":build,"materials":materials}
