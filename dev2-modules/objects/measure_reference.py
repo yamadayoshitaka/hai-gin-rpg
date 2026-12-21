@@ -11,7 +11,9 @@ def measure(root, height_m=None, allowed_views=None):
         raise ValueError("Invalid reference height")
     views = {}
     for name in ("front","right","back","left"):
-        if allowed_views is not None and name not in allowed_views:\n            continue\n        path = root/name/"foreground.png"
+        if allowed_views is not None and name not in allowed_views:
+            continue
+        path = root/name/"foreground.png"
         if not path.exists():
             continue
         image = cv2.imread(str(path),cv2.IMREAD_UNCHANGED)
