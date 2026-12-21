@@ -212,11 +212,11 @@ jobs:
           for i in $(seq 1 18); do
             ok=true
             for p in dev2/objects/index.html dev2/objects/generated/TABLE_001/candidate.glb studio-release.json body-action-studio.html face-regression-viewer.html equipment-studio.html glb-viewer.html stage-asset-viewer.html game.html index.html release.json; do
-              if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then ok=false; break; fi
+              if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then echo "::warning::Public verification failed: $root/$p (attempt $i)"; ok=false; break; fi
             done
             if [[ "$ok" == true ]]; then
               for p in assets/stage-models/review-catalog.json assets/stage-models/*_review.glb; do
-                if ! curl -fsSL "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/stage-live || ! cmp -s /tmp/stage-live "pages-dist/$p"; then ok=false; break; fi
+                if ! curl -fsSL "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/stage-live || ! cmp -s /tmp/stage-live "pages-dist/$p"; then echo "::warning::Public verification failed: $root/$p (attempt $i)"; ok=false; break; fi
               done
             fi
             if [[ "$ok" == true ]]; then echo 'PASS studio update and unchanged game bytes'; exit 0; fi
