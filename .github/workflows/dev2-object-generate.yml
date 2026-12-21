@@ -22,6 +22,12 @@ jobs:
           blender: 'true'
       - name: Generate prototype
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/generate.py
+      - name: Hash generated artifacts
+        working-directory: dev2-modules/objects/generated/CHAIR_001
+        run: |
+          set -euo pipefail
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: chair-unvalidated
@@ -39,6 +45,9 @@ jobs:
         with:
           name: chair-unvalidated
           path: dev2-modules/objects/generated/CHAIR_001/
+      - name: Verify artifact integrity
+        working-directory: dev2-modules/objects/generated/CHAIR_001
+        run: sha256sum --strict -c SHA256SUMS
       - name: Validate output
         run: |
           python3 - <<'PY'
