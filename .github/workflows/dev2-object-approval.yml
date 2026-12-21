@@ -1,0 +1,46 @@
+name: DEV2 ASSY approval
+on:
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Repository-relative approval request JSON
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: dev2-object-approval
+  cancel-in-progress: false
+jobs:
+  approve:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and apply explicit approvals
+        env:
+          REQUEST_PATH: ${{ inputs.request_path }}
+          APPROVAL_ACTOR: ${{ github.actor }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          p=(root/os.environ["REQUEST_PATH"]).resolve()
+          if not p.is_relative_to(root) or not p.is_file() or p.suffix!=".json":
+              raise ValueError("invalid request path")
+          subprocess.run(["python","dev2-modules/objects/registration/approve_batch.py","dev2-modules/objects/registry.json",str(p),"--actor",os.environ["APPROVAL_ACTOR"]],check=True)
+          PY
+      - name: Persist registry without overwriting concurrent changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- dev2-modules/objects/registry.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Persist DEV2 ASSY approvals"
+          git push origin HEAD:dev2-objects
