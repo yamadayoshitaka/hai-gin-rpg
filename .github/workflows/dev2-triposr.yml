@@ -29,6 +29,8 @@ jobs:
           pip install --no-build-isolation --no-deps git+https://github.com/tatsy/torchmcubes.git@a9ac95aa329957ba646e7bb057f825f5dfa77f38
           grep -v torchmcubes requirements.txt > /tmp/triposr-requirements.txt
           pip install -r /tmp/triposr-requirements.txt
+          pip install onnxruntime==1.20.1 'numpy<2'
+          python run.py --help
       - name: Prepare registered reference
         run: |
           mkdir -p /tmp/triposr-input /tmp/triposr-output
