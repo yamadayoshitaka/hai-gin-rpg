@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "requestId": "CHAIR_001_initial",
+  "objectId": "CHAIR_001",
+  "mode": "candidate",
+  "resume": true,
+  "inputs": [
+    {
+      "role": "reference",
+      "path": "references/CHAIR_001/reference.jpg",
+      "sha256": "ca64d516ebf21013cd18a1ea90da3aaeb89b031652dc2737360689eb04bd8537",
+      "image": {
+        "imageId": "CHAIR_001_DETAIL",
+        "view": null,
+        "widthPx": null,
+        "heightPx": null,
+        "projection": "unknown",
+        "provenance": "generated",
+        "license": null
+      }
+    },
+    {
+      "role": "design",
+      "path": "designs/CHAIR_001.json",
+      "sha256": null
+    },
+    {
+      "role": "actions",
+      "path": "designs/CHAIR_001.actions.json",
+      "sha256": null
+    },
+    {
+      "role": "material",
+      "path": "materials.json",
+      "sha256": null
+    }
+  ],
+  "missingInformation": [
+    {
+      "field": "inputs[0].image",
+      "severity": "blocking",
+      "reason": "Inspect actual image dimensions, view composition and rights before registration"
+    },
+    {
+      "field": "inputs[1..3].sha256",
+      "severity": "blocking",
+      "reason": "Compute SHA256 from actual repository bytes"
+    }
+  ]
+}
