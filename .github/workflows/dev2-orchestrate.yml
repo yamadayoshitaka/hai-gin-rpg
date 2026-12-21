@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
+  pages: write
+  id-token: write
 concurrency:
   group: dev2-orchestration
   cancel-in-progress: false
@@ -56,3 +59,11 @@ jobs:
           git config user.email github-actions@github.com
           git commit -m "Sync validated DEV2 revision $revision"
           git push origin HEAD:main
+  publish:
+    needs: sync-main
+    uses: yamadayoshitaka/hai-gin-rpg/.github/workflows/dev2-publish.yml@main
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
