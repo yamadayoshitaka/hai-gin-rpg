@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "policy": {
+    "unknownCondition": "deny",
+    "validateBeforeExecution": true,
+    "commitOnSuccessfulExecution": true,
+    "physicsAuthoritative": true
+  },
+  "rules": {
+    "sit": {
+      "guards": [
+        "targetIntact",
+        "seatAvailable",
+        "actorWithinReach",
+        "supportCapacitySufficient"
+      ],
+      "transition": {
+        "occupancy": "occupied"
+      }
+    },
+    "stand": {
+      "guards": [
+        "occupiedByActor"
+      ],
+      "transition": {
+        "occupancy": "unoccupied"
+      }
+    },
+    "lift": {
+      "guards": [
+        "actorWithinReach",
+        "targetMovable",
+        "targetUnoccupied",
+        "actorCanLiftMass",
+        "targetNotHeld"
+      ],
+      "transition": {
+        "manipulation": "held"
+      }
+    },
+    "place": {
+      "guards": [
+        "heldByActor",
+        "placementClear"
+      ],
+      "transition": {
+        "manipulation": "released"
+      }
+    },
+    "drag": {
+      "guards": [
+        "actorWithinReach",
+        "targetMovable",
+        "targetUnoccupied",
+        "targetGrounded",
+        "actorCanOvercomeFriction",
+        "targetNotHeld"
+      ],
+      "transition": {
+        "manipulation": "dragging"
+      },
+      "stopOn": [
+        "inputReleased",
+        "contactLost",
+        "targetDestroyed",
+        "actorOutOfReach"
+      ]
+    },
+    "push": {
+      "guards": [
+        "actorWithinReach",
+        "targetMovable",
+        "targetUnoccupied",
+        "actorCanOvercomeFriction"
+      ],
+      "transition": {},
+      "physicsCommand": "applyForce"
+    },
+    "throw": {
+      "guards": [
+        "heldByActor",
+        "actorCanThrowMass"
+      ],
+      "transition": {
+        "manipulation": "released"
+      },
+      "physicsCommand": "applyImpulse"
+    },
+    "strike": {
+      "guards": [
+        "actorCanAttack",
+        "targetWithinAttackReach"
+      ],
+      "transition": {},
+      "physicsCommand": "resolveContact"
+    },
+    "inspect": {
+      "guards": [
+        "targetExists"
+      ],
+      "transition": {}
+    },
+    "open": {
+      "guards": [
+        "targetOperable",
+        "targetUnlocked",
+        "targetClosed",
+        "actorWithinReach"
+      ],
+      "transition": {
+        "opening": "open"
+      }
+    },
+    "close": {
+      "guards": [
+        "targetOperable",
+        "targetOpen",
+        "openingClear",
+        "actorWithinReach"
+      ],
+      "transition": {
+        "opening": "closed"
+      }
+    },
+    "select_floor": {
+      "guards": [
+        "targetOperable",
+        "actorWithinReach",
+        "destinationFloorValid"
+      ],
+      "transition": {},
+      "physicsCommand": "requestElevatorTravel"
+    }
+  }
+}
