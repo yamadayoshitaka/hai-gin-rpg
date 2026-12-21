@@ -1,0 +1,57 @@
+name: DEV2 registration REG06 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/registration/**'
+      - '.github/workflows/dev2-registration-reg06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify runner and checkpoint recovery
+        working-directory: dev2-modules/objects/registration
+        run: |
+          python3 -m compileall -q .
+          python3 - <<'PY'
+          import tempfile
+          from pathlib import Path
+          from runner import run,RetryableError
+          from stage_graph import plan
+          stages=[{"id":"a"},{"id":"b","dependsOn":["a"]},{"id":"c","dependsOn":["b"]},{"id":"d"}]
+          counts={s["id"]:0 for s in stages}
+          fail=True
+          def handler(s):
+              def execute(root,inputs,deps):
+                  counts[s]+=1
+                  if s=="b" and fail:raise RetryableError("test failure")
+                  (root/s).write_text(str(inputs)+str(deps))
+                  return [s]
+              return execute
+          handlers={s:handler(s) for s in counts}
+          versions={s:"v1" for s in counts}
+          with tempfile.TemporaryDirectory() as t:
+              root=Path(t); cp=root/"checkpoint.json"
+              x=run(stages,handlers,root,cp,{},versions)
+              assert x["status"]=="incomplete" and counts=={"a":1,"b":5,"c":0,"d":1}
+              assert x["stages"]["c"]["status"]=="blocked"
+              fail=False
+              assert run(stages,handlers,root,cp,{},versions)["status"]=="success"
+              assert counts=={"a":1,"b":6,"c":1,"d":1}
+              run(stages,handlers,root,cp,{},versions)
+              assert counts=={"a":1,"b":6,"c":1,"d":1}
+              (root/"a").write_text("corrupted")
+              run(stages,handlers,root,cp,{},versions)
+              assert counts["a"]==2
+              versions["b"]="v2"
+              run(stages,handlers,root,cp,{},versions)
+              assert counts["b"]==7
+          try:plan([{"id":"a","dependsOn":["a"]}])
+          except ValueError:pass
+          else:raise AssertionError("cycle accepted")
+          PY
