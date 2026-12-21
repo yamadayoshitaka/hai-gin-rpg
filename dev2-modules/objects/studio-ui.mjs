@@ -1,12 +1,12 @@
 // Object-centric navigation. Unimplemented views remain disabled.
 export const views=Object.freeze([
-["list","一覧","registry.html"],["detail","詳細","detail.html"],["reference","原画・採寸",null],["structure","PART・ASSY",null],["model","3Dビューア","index.html"],["materials","材質",null],["physics","物理・破壊",null],["lod","LOD",null],["actions","アクション","actions.html"],["motions","モーション",null],["audio","音源・エフェクト",null],["register","一括登録",null],["review","検証・承認・履歴",null]]);
+["list","一覧","registry.html"],["detail","詳細","detail.html"],["reference","原画・採寸","structure.html"],["structure","PART・ASSY","structure.html"],["model","3Dビューア","model-inspection.html"],["materials","材質","model-inspection.html"],["physics","物理・破壊","model-inspection.html"],["lod","LOD","model-inspection.html"],["actions","アクション","behavior.html"],["motions","モーション","behavior.html"],["audio","音源・エフェクト","behavior.html"],["register","一括登録","register.html"],["review","検証・承認・履歴","review.html"]]);
 export function objectId(value){if(typeof value!=="string"||!/^[A-Za-z0-9_-]{1,100}$/.test(value))throw Error("不正なオブジェクトID");return value;}
 export function href(view,id){
  const row=views.find(v=>v[0]===view);
  if(!row||!row[2])return null;
  if(view==="list")return "./"+row[2];
- if(view==="model"&&id!=="CHAIR_001")return null;
+
  return "./"+row[2]+"?"+new URLSearchParams({objectId:objectId(id)});
 }
 export function element(tag,label,attrs={}){
