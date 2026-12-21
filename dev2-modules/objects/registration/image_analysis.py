@@ -23,8 +23,9 @@ def run(request, regions, output, repo=REPO):
         if entry["role"] != "reference":
             continue
         meta = entry["image"]
-        path = (repo / entry["path"]).resolve()
-        if repo.resolve() not in path.parents:
+        module = (repo / "dev2-modules/objects").resolve()
+        path = (module / entry["path"]).resolve()
+        if module not in path.parents:
             raise ValueError("source outside repository")
         if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
             raise ValueError("reference hash mismatch")
