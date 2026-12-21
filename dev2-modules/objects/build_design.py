@@ -56,8 +56,8 @@ def associate_part_observations(parts, measurements):
     """Preserve spatial candidates without equating disconnected pixels with semantic parts."""
     observations=[]
     for view, data in measurements.get("views", {}).items():
-        for component in data.get("componentCandidates", []):
-            observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
+        for component in data.get("componentCandidates", []) + data.get("regionCandidates", []):
+            observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"regionMethod":component.get("method","connected_component"),"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
     for observation in observations:
         observation["projectionBounds"]=projection_bounds(observation,measurements["views"][observation["view"]]["widthHeightRatio"])
     return {"parts":parts["parts"],"observations":observations,"boxCandidates":spatial_box_candidates(observations),"associationStatus":"unresolved","generationReady":False}
