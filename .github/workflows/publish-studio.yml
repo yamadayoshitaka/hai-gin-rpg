@@ -215,7 +215,8 @@ jobs:
               if ! curl -fsSL --max-time 40 "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/studio-live && cmp -s /tmp/studio-live "pages-dist/$p"; then echo "::warning::Public verification failed: $root/$p (attempt $i)"; ok=false; break; fi
             done
             if [[ "$ok" == true ]]; then
-              for p in assets/stage-models/review-catalog.json assets/stage-models/*_review.glb; do
+              for f in pages-dist/assets/stage-models/review-catalog.json pages-dist/assets/stage-models/*_review.glb; do
+                p=${f#pages-dist/}
                 if ! curl -fsSL "$root/$p?verify=$GITHUB_SHA-$i" -o /tmp/stage-live || ! cmp -s /tmp/stage-live "pages-dist/$p"; then echo "::warning::Public verification failed: $root/$p (attempt $i)"; ok=false; break; fi
               done
             fi
