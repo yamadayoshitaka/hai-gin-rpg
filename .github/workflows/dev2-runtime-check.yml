@@ -34,6 +34,12 @@ jobs:
           Path('work/runtime/manifest.json').write_text(json.dumps(manifest,indent=2))
           print(json.dumps(manifest,indent=2))
           PY
+      - name: Python Node and workspace functional checks
+        shell: bash
+        run: |
+          python .github/actions/dev2-runtime/smoke_python.py
+          node .github/actions/dev2-runtime/smoke_node.mjs
+          python .github/actions/dev2-runtime/smoke_io.py
       - name: Blender functional smoke tests
         shell: bash
         env:
