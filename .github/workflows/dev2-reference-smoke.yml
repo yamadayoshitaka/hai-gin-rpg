@@ -19,6 +19,7 @@ on:
       - 'dev2-modules/objects/*reference*.py'
       - 'dev2-modules/objects/reconstruct_silhouette.py'
       - 'dev2-modules/objects/build_design.py'
+      - 'dev2-modules/objects/classify_reference_panels.py'
       - 'dev2-modules/objects/validate_candidate.py'
 permissions:
   contents: read
@@ -39,7 +40,7 @@ jobs:
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy
+          sudo apt-get install -y blender python3-numpy tesseract-ocr tesseract-ocr-eng
           python -m pip install pillow numpy opencv-python-headless
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Inspect original image dimensions
@@ -69,6 +70,14 @@ jobs:
                   continue
               out=Path('/tmp/reference-output/panels')/p.relative_to(root)
               subprocess.run(['python','dev2-modules/objects/split_reference_sheet.py',str(p),str(out)],check=True)
+          PY
+      - name: Classify extracted panels
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          for p in sorted(Path('/tmp/reference-output/panels').rglob('panels.json')):
+              subprocess.run(['python','dev2-modules/objects/classify_reference_panels.py',str(p.parent)],check=True)
           PY
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
