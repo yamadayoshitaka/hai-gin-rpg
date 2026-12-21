@@ -1,0 +1,54 @@
+name: DEV2 registration REG03 verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-registration-reg03.yml'
+      - 'dev2-modules/objects/registration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install numpy
+      - name: Test physics pipeline
+        run: |
+          python3 - <<'PY'
+          import sys,json,math
+          from pathlib import Path
+          sys.path.insert(0,'dev2-modules/objects/registration')
+          import part_physics,assembly_physics,collision,durability,destruction,weathering,lod,material_resolution
+          p={'id':'P','size':[1,1,1],'materialId':'WOOD_DARK_OAK'}
+          def child(i,x):
+              return {'instanceId':i,'kind':'PART','refId':'P','position':[x,0,0],'rotation':[0,0,0],'scale':[1,1,1]}
+          s={'status':'candidate','objectId':'TEST','parts':[p],'rootAssemblyId':'A','assemblies':[{'id':'A','children':[child('left',0),child('right',2)]}]}
+          m=material_resolution.run(s,json.loads(Path('dev2-modules/objects/materials.json').read_text()))
+          pp=part_physics.run(s,m)
+          ap=assembly_physics.run(s,pp)
+          assert math.isclose(ap['massKg'],1400)
+          assert ap['centerM']==[1,0,0]
+          assert math.isclose(ap['inertiaKgM2'][1][1],1400+1400/6)
+          c=collision.run(s,{'parts':{'P':{'breakable':True}}})
+          assert len(c['colliders'])==2
+          d=durability.run(s,m,c,{'joints':[{'id':'J','a':['left'],'b':['right'],'failureForceN':10,'failureTorqueNm':10}]})
+          assert not d['strengthReady']
+          assert not destruction.run(d,[['left']])['collapseCandidate']
+          assert destruction.run(d,[['left']],{'brokenJoints':['J']})['unsupportedParts']==[['right']]
+          w=weathering.run(m,c,{'WOOD_DARK_OAK':{'burnPerSecond':.1,'sootPerSecond':.2,'wearPerYear':0}},[],10,[['right']])
+          assert w['parts'][1]['burnFraction']==1
+          assert w['events'][0]['event']=='burn_collapse_candidate'
+          l=lod.run(s,c,{'P':100},{})
+          assert l['totalBudgets']==[200,110,50,20]
+          assert not l['staticBatchGroups']
+          out=Path('work/registration/reg03-test');out.mkdir(parents=True,exist_ok=True)
+          for name,data in [('parts',pp),('assembly',ap),('collision',c),('durability',d),('weathering',w),('lod',l)]:
+              (out/(name+'.json')).write_text(json.dumps(data,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reg03-synthetic-verification
+          path: work/registration/reg03-test/
