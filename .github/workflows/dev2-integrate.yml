@@ -14,15 +14,21 @@ jobs:
         with:
           ref: dev2
           fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev2-plan
+          path: .dev2-plan
       - name: Import isolated module payloads
         shell: bash
         run: |
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          for module in world objects buildings characters battle motion audio ui game pipeline; do
-            git fetch --depth=1 origin "refs/heads/dev2-$module"
-            revision=$(git rev-parse FETCH_HEAD)
+          python3 -c 'import json; p=json.load(open(".dev2-plan/dev2-plan.json")); print("\n".join(m+" "+p["revisions"][m] for layer in p["layers"] for m in layer))' > .dev2-plan/targets.txt
+          while read -r module revision; do
+            [ -n "$module" ] || continue
+            git fetch --depth=1 origin "$revision"
+            test "$(git rev-parse FETCH_HEAD)" = "$revision"
             source="dev2-modules/$module"
             if ! git cat-file -e "$revision:$source" 2>/dev/null; then
               echo "No isolated payload for $module"
@@ -46,7 +52,7 @@ jobs:
           x['status']='integrated'
           p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           PY
-          done
+          done < .dev2-plan/targets.txt
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
