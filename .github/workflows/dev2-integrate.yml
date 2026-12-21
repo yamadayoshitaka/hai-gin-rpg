@@ -27,7 +27,19 @@ jobs:
           python3 -c 'import json; p=json.load(open(".dev2-plan/dev2-plan.json")); print("\n".join(m+" "+p["revisions"][m] for layer in p["layers"] for m in layer))' > .dev2-plan/targets.txt
           while read -r module revision; do
             [ -n "$module" ] || continue
-            git fetch --depth=1 origin "$revision"
+            fetched=false
+            for attempt in 1 2 3 4 5; do
+              if git fetch --depth=1 origin "$revision"; then
+                fetched=true
+                break
+              fi
+              echo "::warning::Fetch failed for $module attempt $attempt"
+              if [ "$attempt" -lt 5 ]; then sleep $((attempt * 2)); fi
+            done
+            if [ "$fetched" != true ]; then
+              echo "::error::Fetch failed after five attempts: $module $revision"
+              exit 1
+            fi
             test "$(git rev-parse FETCH_HEAD)" = "$revision"
             source="dev2-modules/$module"
             if ! git cat-file -e "$revision:$source" 2>/dev/null; then
