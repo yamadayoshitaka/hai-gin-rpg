@@ -29,6 +29,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Discover existing reference sets
+        run: |
+          mkdir -p /tmp/reference-output
+          python dev2-modules/objects/discover_references.py . --output /tmp/reference-output/reference-inventory.json
+          cat /tmp/reference-output/reference-inventory.json
       - name: Install CPU dependencies
         run: |
           sudo apt-get update
