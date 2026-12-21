@@ -37,6 +37,11 @@ def classify(folder):
         if re.search(r"部品構成|partslist",compact,re.I): roles.append("parts_list")
         if re.search(r"仕様メモ|specification",compact,re.I): roles.append("specification")
         panel["documentRoles"]=roles
+        heading=" ".join(t["text"] for t in sorted(nearby,key=lambda t:(t["y"]//10,t["x"])) if t["y"]+t["h"]/2<y0)
+        heading_words=set(re.findall(r"[a-z]+",heading.lower()))
+        heading_hits=sorted({LABELS[w] for w in heading_words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in heading.replace(" ","")})
+        panel["headingViewCandidates"]=heading_hits
+        hits=sorted(set(hits)|set(heading_hits))
         panel["viewCandidates"]=hits
         panel["view"]=hits[0] if len(hits)==1 and not roles else None
         panel["reviewRequired"]=True
