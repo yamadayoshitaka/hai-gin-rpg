@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "actions": [
+    {
+      "id": "sit",
+      "label": "座る",
+      "category": "interaction",
+      "requestedState": "occupied"
+    },
+    {
+      "id": "stand",
+      "label": "立つ",
+      "category": "interaction",
+      "requestedState": "unoccupied"
+    },
+    {
+      "id": "lift",
+      "label": "持ち上げる",
+      "category": "manipulation",
+      "requestedState": "held"
+    },
+    {
+      "id": "place",
+      "label": "置く",
+      "category": "manipulation",
+      "requestedState": "released"
+    },
+    {
+      "id": "drag",
+      "label": "引きずる",
+      "category": "manipulation",
+      "requestedState": "dragging"
+    },
+    {
+      "id": "push",
+      "label": "押す",
+      "category": "manipulation",
+      "requestedState": "moving"
+    },
+    {
+      "id": "throw",
+      "label": "投げる",
+      "category": "manipulation",
+      "requestedState": "released"
+    },
+    {
+      "id": "strike",
+      "label": "攻撃する",
+      "category": "combat",
+      "requestedState": null
+    },
+    {
+      "id": "open",
+      "label": "開ける",
+      "category": "interaction",
+      "requestedState": "open"
+    },
+    {
+      "id": "close",
+      "label": "閉める",
+      "category": "interaction",
+      "requestedState": "closed"
+    },
+    {
+      "id": "inspect",
+      "label": "調べる",
+      "category": "inspection",
+      "requestedState": null
+    },
+    {
+      "id": "select_floor",
+      "label": "階数選択",
+      "category": "interaction",
+      "requestedState": null
+    }
+  ],
+  "policy": {
+    "objectBindingsSeparate": true,
+    "conditionsSeparate": true,
+    "physicalEventsDerivedFromSimulation": true,
+    "recursiveExecution": false
+  }
+}

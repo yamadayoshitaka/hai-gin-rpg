@@ -24,7 +24,7 @@
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "4525bdb7331fd903d8b629a2c6576a858ef3cf8f",
+      "sourceRevision": "e7478176655fbc143a9cf13cae0b6994205cd3f3",
       "publishedRevision": null,
       "status": "integrated",
       "entryAvailable": true
@@ -85,9 +85,9 @@
       "branch": "dev2-audio",
       "path": "audio/",
       "dependencies": [],
-      "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
+      "sourceRevision": "35cc3a3ea813a38621be6f2e3c235a58ac645b7f",
       "publishedRevision": null,
-      "status": "pending",
+      "status": "integrated",
       "entryAvailable": false
     },
     {

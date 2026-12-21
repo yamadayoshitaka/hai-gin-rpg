@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "status": "pending_audio_assets",
+  "materialAliases": {
+    "WOOD_DARK_OAK": "WOOD"
+  },
+  "bindings": {
+    "impact:WOOD": {
+      "audioId": "SE_WOOD_IMPACT",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "place:WOOD": {
+      "audioId": "SE_WOOD_PLACE",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "topple:WOOD": {
+      "audioId": "SE_WOOD_TOPPLE",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "sit:WOOD": {
+      "audioId": "SE_WOOD_SIT",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "part_break:WOOD": {
+      "audioId": "SE_WOOD_PART_BREAK",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "assembly_collapse:WOOD": {
+      "audioId": "SE_WOOD_ASSEMBLY_COLLAPSE",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "burn_loop:WOOD": {
+      "audioId": "SE_WOOD_BURN_LOOP",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "burn_collapse:WOOD": {
+      "audioId": "SE_WOOD_BURN_COLLAPSE",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "lift:WOOD": {
+      "audioId": "SE_WOOD_LIFT",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "drag_start:WOOD": {
+      "audioId": "SE_WOOD_DRAG_START",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "drag_loop:WOOD": {
+      "audioId": "SE_WOOD_DRAG_LOOP",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "drag_end:WOOD": {
+      "audioId": "SE_WOOD_DRAG_END",
+      "effectId": null,
+      "gain": 0.8
+    },
+    "drag_loop:STONE:WOOD": {
+      "audioId": "SE_DRAG_WOOD_STONE",
+      "gain": 0.8
+    },
+    "drag_loop:WOOD:WOOD": {
+      "audioId": "SE_DRAG_WOOD_WOOD",
+      "gain": 0.8
+    },
+    "drag_loop:FABRIC:WOOD": {
+      "audioId": "SE_DRAG_WOOD_FABRIC",
+      "gain": 0.3
+    },
+    "drag_loop:METAL:WOOD": {
+      "audioId": "SE_DRAG_WOOD_METAL",
+      "gain": 0.8
+    }
+  },
+  "assets": [
+    {
+      "id": "SE_WOOD_IMPACT",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_PLACE",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_TOPPLE",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_SIT",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_PART_BREAK",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_ASSEMBLY_COLLAPSE",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_BURN_LOOP",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_BURN_COLLAPSE",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_LIFT",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_DRAG_START",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_DRAG_LOOP",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_WOOD_DRAG_END",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_DRAG_WOOD_STONE",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_DRAG_WOOD_WOOD",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_DRAG_WOOD_FABRIC",
+      "path": null,
+      "status": "pending",
+      "license": null
+    },
+    {
+      "id": "SE_DRAG_WOOD_METAL",
+      "path": null,
+      "status": "pending",
+      "license": null
+    }
+  ]
+}
