@@ -2,6 +2,8 @@
 import argparse
 import csv
 import io
+from PIL import Image
+import numpy as np
 import json
 import re
 import subprocess
@@ -44,6 +46,14 @@ def classify(folder):
         hits=sorted(set(hits)|set(heading_hits))
         panel["viewCandidates"]=hits
         panel["view"]=hits[0] if len(hits)==1 and not roles else None
+        a=np.asarray(Image.open(p).convert("RGB"),dtype=np.int16)
+        border=np.concatenate([a[0],a[-1],a[:,0],a[:,-1]])
+        mask=np.max(np.abs(a-np.median(border,axis=0)),axis=2)>35
+        yy,xx=np.where(mask)
+        if len(xx):
+            w=int(xx.max()-xx.min()+1)
+            h=int(yy.max()-yy.min()+1)
+            panel["shapeEvidence"]={"bboxWidth":w,"bboxHeight":h,"aspectRatio":w/h,"foregroundFraction":float(mask.mean()),"horizontalSymmetry":float(np.mean(mask==mask[:,::-1]))}
         panel["reviewRequired"]=True
     report["reviewRequired"]=True
     (folder/"classified-panels.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
