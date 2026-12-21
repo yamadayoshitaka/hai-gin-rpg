@@ -5,7 +5,8 @@ try{
  const registry=await loadJSON('./registry.json');
  const items=registry.items.filter(x=>x.candidateRevision||x.activeRevision);
  if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
- for(const category of [...new Set(items.map(x=>x.categoryId))].sort())c.append(element('option',category,{value:category}));
+ const categoryLabel=id=>id==='furniture'?'家具':id;
+ for(const category of [...new Set(items.map(x=>x.categoryId))].sort())c.append(element('option',categoryLabel(category),{value:category}));
  const expanded=new Set();
  function render(){
  const term=q.value.trim().toLowerCase();
@@ -19,7 +20,7 @@ try{
  for(const x of subset){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
  section.append(...[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,entries])=>{
  const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
- d.append(element('summary',key+' ('+entries.length+'件)'));
+ d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
  d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
  for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:'./viewer.html?'+new URLSearchParams({objectId:x.id})}),element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
  return d;
