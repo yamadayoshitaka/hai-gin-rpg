@@ -1,5 +1,10 @@
 name: DEV2 central orchestration
 on:
+  push:
+    branches: [dev2]
+    paths:
+      - '.github/workflows/dev2-orchestrate.yml'
+      - 'dev2/plan-modules.py'
   workflow_dispatch:
 permissions:
   contents: write
