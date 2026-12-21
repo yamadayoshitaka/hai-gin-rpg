@@ -42,6 +42,22 @@ jobs:
           sudo apt-get install -y blender python3-numpy
           python -m pip install pillow numpy opencv-python-headless
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+      - name: Inspect original image dimensions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json
+          rows=[]
+          for p in sorted(Path('dev2-modules/objects/references').rglob('*')):
+              if p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp'}:
+                  continue
+              with Image.open(p) as im:
+                  rows.append({'path':str(p),'width':im.width,'height':im.height,'mode':im.mode})
+          report=json.dumps(rows,indent=2)
+          Path('/tmp/reference-output/original-image-metadata.json').write_text(report)
+          print(report)
+          PY
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
