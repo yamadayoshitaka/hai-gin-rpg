@@ -136,10 +136,15 @@ jobs:
               fused=json.loads(p.read_text())
               m=json.loads((out/'measurements.json').read_text())
               h=fused.get('heightCandidateM')
-              ready=bool(h and {'front','right'}<=set(m['views']))
-              status={'eligible':ready,'registrationReady':False,'reason':None if ready else 'Missing unique OCR height or labeled front/right views'}
+              conflict=bool(fused['conflicts'] or any(c['withinTolerance'] is False for c in fused['comparisons']) or any(len(v)>1 for v in fused['ocrCandidatesM'].values()))
+              ready=bool(h and not conflict and {'front','right'}<=set(m['views']))
+              status={'eligible':ready,'registrationReady':False,'reason':None if ready else 'Conflicting dimensions or missing unique OCR height or labeled front/right views'}
               if ready:
                   m.update(heightM=h,widthM=h*m['views']['front']['widthHeightRatio'],depthM=h*m['views']['right']['widthHeightRatio'])
+                  m['absoluteScaleKnown']=True
+                  m['scaleSource']='provisional_ocr_height'
+                  for view in m['views'].values():
+                      view['widthM']=h*view['widthHeightRatio']
                   (out/'measurements.json').write_text(json.dumps(m,indent=2))
                   subprocess.run(['blender','-b','--python-exit-code','1','--python','dev2-modules/objects/reconstruct_silhouette.py','--',str(out)],check=True)
                   assert (out/'visual-hull.glb').read_bytes()[:4]==b'glTF'
