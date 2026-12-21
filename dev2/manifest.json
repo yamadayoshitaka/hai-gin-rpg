@@ -16,16 +16,18 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "objects",
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "e3ab370c116716222d4fec0c9720d89ec458c3f9",
+      "sourceRevision": "653bb3afe2efba6bdbdd938f1c56c177eaba521f",
       "publishedRevision": null,
-      "status": "integrated"
+      "status": "integrated",
+      "entryAvailable": true
     },
     {
       "id": "buildings",
@@ -36,7 +38,8 @@
       ],
       "sourceRevision": "242dccf17252069b419726b91c79842148dee594",
       "publishedRevision": null,
-      "status": "integrated"
+      "status": "integrated",
+      "entryAvailable": false
     },
     {
       "id": "characters",
@@ -47,7 +50,8 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "battle",
@@ -61,7 +65,8 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "motion",
@@ -72,7 +77,8 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "audio",
@@ -81,7 +87,8 @@
       "dependencies": [],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "ui",
@@ -90,7 +97,8 @@
       "dependencies": [],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "game",
@@ -103,7 +111,8 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     },
     {
       "id": "pipeline",
@@ -112,7 +121,8 @@
       "dependencies": [],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending"
+      "status": "pending",
+      "entryAvailable": false
     }
   ]
 }
