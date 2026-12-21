@@ -55,8 +55,12 @@ def direct_download(url, target):
     return pathlib.PurePosixPath(urllib.parse.urlsplit(url).path).name
 
 def main():
-    sources = json.loads(pathlib.Path("data/audio-source-manifest.json").read_text())
-    out = pathlib.Path("generated/audio-discovery")
+    base = pathlib.Path(__file__).resolve().parents[1]
+    sources = []
+    for manifest in sorted((base / "manifests").glob("kenney-*-audio-members.json")):
+        m = json.loads(manifest.read_text())
+        sources.append({**m, "id": m["packageId"], "package": True, "downloadMethod": "kenney_free_browser"})
+    out = base / "generated/audio-discovery"
     out.mkdir(parents=True, exist_ok=True)
     report = []
     seen = set()
