@@ -1,5 +1,9 @@
 name: DEV2 guarded Pages publication
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dev2-publish.yml'
   workflow_dispatch:
   workflow_call:
 permissions:
