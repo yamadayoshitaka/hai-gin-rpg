@@ -33,3 +33,26 @@ jobs:
   integrate:
     needs: preflight
     uses: ./.github/workflows/dev2-integrate.yml
+  sync-main:
+    needs: integrate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sync validated DEV2 public files only
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/dev2
+          revision=$(git rev-parse FETCH_HEAD)
+          temp=$(mktemp -d)
+          git archive "$revision" dev2 | tar -x -C "$temp"
+          mkdir -p dev2
+          cp -a "$temp/dev2/." dev2/
+          rm -rf "$temp"
+          git add -- dev2/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Sync validated DEV2 revision $revision"
+          git push origin HEAD:main
