@@ -79,6 +79,9 @@ jobs:
           for p in sorted(Path('/tmp/reference-output/panels').rglob('panels.json')):
               subprocess.run(['python','dev2-modules/objects/classify_reference_panels.py',str(p.parent)],check=True)
           PY
+      - name: Structure reference evidence
+        run: |
+          python dev2-modules/objects/structure_reference_text.py /tmp/reference-output/panels /tmp/reference-output/structured-evidence.json
       - name: Create synthetic table references
         if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
