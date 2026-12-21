@@ -857,3 +857,7 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 ### OCR改善第2段階実施
 - classifier commit ed450ca2f2660c7f92e13eae6d0c7918b6721877、workflow commit 48170afe3abcb05722d7df34bb0ea785f8887835。Tesseract拡大見出し認識で方向なしの場合PaddleOCR日本語CPU補完（confidence>=0.65）。Python3.10、paddlepaddle2.6.2、paddleocr2.9.1、numpy<2。方向曖昧時停止維持。
 - 次工程: 48170afeのpush run確認、依存関係・OCR・GLB結果検証。実行成功未確認。
+
+### 実原画生成成功・保存競合修正
+- run 50831930421 job 156881099026。OCR方向特定と共通3D生成成功、保存工程のみpush fetch firstで失敗。設計書等の並行更新との競合。リモート候補更新未確認。
+- workflow修正 commit 1ad479fd311657bb2403c60a4cfbce53dc83c400。push前fetch/rebase、最大5回push再試行、強制push禁止。次工程: 新runの保存成功・GLB検証。未確認。
