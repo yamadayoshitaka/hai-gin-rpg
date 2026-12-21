@@ -1,6 +1,17 @@
 name: DEV2 Reference Pipeline Smoke
 on:
   workflow_dispatch:
+    inputs:
+      reference_dir:
+        description: Repository directory containing front/right/back/left images (empty = synthetic test)
+        required: false
+        default: ''
+      object_id:
+        required: false
+        default: TABLE_SMOKE
+      height_m:
+        required: false
+        default: '0.75'
   push:
     branches: [dev2-objects]
     paths:
@@ -25,6 +36,7 @@ jobs:
           python -m pip install pillow numpy opencv-python-headless
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Create synthetic table references
+        if: inputs.reference_dir == '' || github.event_name == 'push'
         run: |
           mkdir -p /tmp/reference-input
           python - <<'PY'
@@ -39,8 +51,17 @@ jobs:
               im.save('/tmp/reference-input/'+view+'.png')
           PY
       - name: Execute generic pipeline
+        env:
+          REFERENCE_DIR: ${{ inputs.reference_dir }}
+          OBJECT_ID: ${{ inputs.object_id || 'TABLE_SMOKE' }}
+          HEIGHT_M: ${{ inputs.height_m || '0.75' }}
         run: |
-          python dev2-modules/objects/run_reference_pipeline.py /tmp/reference-input /tmp/reference-output --object-id TABLE_SMOKE --height-m 0.75
+          source_dir=/tmp/reference-input
+          if [ -n "$REFERENCE_DIR" ]; then
+            source_dir=$(realpath "$REFERENCE_DIR")
+            case "$source_dir/" in "$GITHUB_WORKSPACE/"*) ;; *) exit 1 ;; esac
+          fi
+          python dev2-modules/objects/run_reference_pipeline.py "$source_dir" /tmp/reference-output --object-id "$OBJECT_ID" --height-m "$HEIGHT_M"
           python - <<'PY'
           import json
           from pathlib import Path
