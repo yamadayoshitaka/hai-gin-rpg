@@ -24,6 +24,12 @@ jobs:
           for module in world objects buildings characters battle motion audio ui game pipeline; do
             git ls-remote --exit-code origin "refs/heads/dev2-$module"
           done
+      - name: Calculate dependency-aware delta plan
+        run: python3 dev2/plan-modules.py > dev2-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-plan
+          path: dev2-plan.json
   integrate:
     needs: preflight
     uses: ./.github/workflows/dev2-integrate.yml
