@@ -7,7 +7,7 @@ from pathlib import Path
 from prepare_reference import prepare
 from analyze_reference import analyze
 from measure_reference import measure
-from build_design import build
+from build_design import build, build_unified_design
 from validate_candidate import validate
 
 def run(source, output, object_id, height_m, material_id, blender):
@@ -25,6 +25,14 @@ def run(source, output, object_id, height_m, material_id, blender):
                 report["completed"].append(view)
         measure(output,height_m)
         build(output,object_id,material_id)
+        evidence_path=output/"structured-evidence.json"
+        fused_path=output/"fused-dimensions.json"
+        if evidence_path.exists() and fused_path.exists():
+            unified=build_unified_design(json.loads((output/"measurements.json").read_text()),json.loads(evidence_path.read_text()),json.loads(fused_path.read_text()))
+            (output/"unified-design.json").write_text(json.dumps(unified,ensure_ascii=False,indent=2),encoding="utf-8")
+            report["completed"].append("unified_design")
+        else:
+            report["unifiedDesignSkipped"]="Structured OCR evidence or fused dimensions unavailable"
         report["completed"].extend(["measure","design"])
         subprocess.run([blender,"-b","--python-exit-code","1","--python",str(Path(__file__).with_name("reconstruct_silhouette.py").resolve()),"--",str(output)],check=True)
         report["completed"].append("visual_hull")
