@@ -799,3 +799,13 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - O04: ASSYまたは部品選択で専用3Dビューアへ遷移。一覧・登録情報は別画面。戻る際に展開状態・スクロール復元。スマホ回転・ピンチ対応。
 - O05: 原画・採寸・登録情報表示修正。O06: 共通生成・材質・テクスチャ改善（個別家具専用処理禁止）。O07: 統合検査・独立公開。
 - TABLE_001 は表示確認済みだが品質未承認、原画欠落・登録情報エラーあり。O01〜O07は未実装。
+
+
+## DEV2 オブジェクト管理追加実装（2026-12-21）
+- 一覧から viewer.html?objectId=ID へ直接遷移。管理詳細は別リンク。候補GLBは generated/ID/candidate.glb を再利用し、正式版とは区別する。
+- TABLE_001 は preview-status.json の prototype_only に基づく未登録試作。正式登録・承認・構成の捏造は禁止。
+- structure.html は asset-transfer.json の role=registration-structure、assetId、path を参照し、候補ID・状態・PART/ASSY参照を検査する。登録バッチから当該参照を永続化する処理は未接続。
+- review.html は複数候補の明示選択と承認根拠から承認要求JSONを出力する。dev2-object-approval.yml が approve_batch.py と既存 revision.py を利用し registry.json を dev2-objects に保存する。画面からの直接起動は未実装。
+- 承認対象はASSYのみ。PART除外だけでは不十分なため、正本の種別・revision.py の引数・履歴形式・承認者権限を横断検証し、必要な修正を行うまで正式承認を実行しない。
+- 実装コミット: 681b9c24, 9802f00d, 2635447c, f848b60c, 7df60895, cff8d06e。
+- 公開先は hai-gin-rpg-dev2 のみ。旧DEV/STAGE/PROD/旧OW変更禁止。公開経路・実機表示・既存GLB保持を検証するまで完了扱いにしない。
