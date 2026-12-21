@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原画・構造管理</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;max-height:50vh;object-fit:contain}details{margin:8px 0;padding:8px;border:1px solid #555}summary{cursor:pointer}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>原画・採寸・PART・ASSY</h1><p id="status" role="status"></p><label>登録バッチ成果物（JSON・ローカル確認）<input id="files" type="file" accept=".json" multiple></label><main id="main"></main><script type="module">
+import {objectId,href,element,loadJSON} from './studio-ui.mjs';
+const main=document.querySelector('#main'),status=document.querySelector('#status');
+try{
+ const id=objectId(new URLSearchParams(location.search).get('objectId'));
+ document.querySelector('#back').href=href('detail',id);
+ status.textContent=id+' — 候補確認専用・保存なし';
+ const refs=element('section','');main.append(refs);
+ refs.append(element('h2','登録原画'));
+ try{const data=await loadJSON('./asset-transfer.json');const rows=data.files.filter(x=>x.assetId===id&&x.role.startsWith('reference-'));
+ for(const x of rows){const url=new URL(x.path,location.href);if(url.origin!==location.origin||!url.pathname.startsWith(new URL('./',location.href).pathname))continue;refs.append(element('p',x.sourceName),element('img','',{src:url.href,alt:x.sourceName}));}
+ if(!rows.length)refs.append(element('p','原画未登録'));
+ }catch{refs.append(element('p','原画情報取得不可'));}
+ const output=element('section','');main.append(output);
+ function tree(s){
+ const assemblies=new Map(s.assemblies.map(a=>[a.id,a])),parts=new Map(s.parts.map(p=>[p.id,p]));
+ function walk(aid,seen){if(seen.has(aid)||!assemblies.has(aid))throw Error('ASSY参照不整合');const box=element('details','');box.open=true;box.append(element('summary','ASSY '+aid));for(const c of assemblies.get(aid).children){const row=element('details','');row.append(element('summary',c.instanceId+' / '+c.refId),element('pre',JSON.stringify(c,null,2)));if(c.kind==='ASSY')row.append(walk(c.refId,new Set([...seen,aid])));else{if(!parts.has(c.refId))throw Error('PART参照不整合');row.append(element('pre',JSON.stringify(parts.get(c.refId),null,2)));}box.append(row);}return box;}
+ return walk(s.rootAssemblyId,new Set());
+ }
+ document.querySelector('#files').onchange=async e=>{output.replaceChildren();for(const file of e.target.files){try{const data=JSON.parse(await file.text());if(data.objectId!==id||data.status!=='candidate')throw Error('対象IDまたは候補状態不一致');const section=element('section','');section.append(element('h2',file.name));section.append(data.assemblies&&data.parts?tree(data):element('pre',JSON.stringify(data,null,2)));output.append(section);}catch(err){output.append(element('p',file.name+': '+err.message));}}};
+}catch(e){status.textContent=e.message;}
+</script></body></html>
