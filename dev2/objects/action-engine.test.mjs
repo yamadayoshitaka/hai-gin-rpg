@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createActionEngine} from './action-engine.mjs';
+import {actionGuards} from './action-guards.mjs';
+import {resolveActionTarget} from './action-targets.mjs';
+import {createActionStateStore} from './action-state.mjs';
+import {createActionPhysicsAdapter} from './action-physics-adapter.mjs';
+const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const master=load('./action-master.json'),rules=load('./action-rules.json'),bindings=load('./designs/CHAIR_001.actions.json'),design=load('./designs/CHAIR_001.json');
+test('master references and guards exist',()=>{
+ assert.equal(new Set(master.actions.map(a=>a.id)).size,master.actions.length);
+ for(const a of master.actions){assert.ok(rules.rules[a.id]);for(const g of rules.rules[a.id].guards)assert.equal(typeof actionGuards[g],'function');}
+ for(const b of bindings.bindings){assert.ok(master.actions.some(a=>a.id===b.actionId));if(b.target.kind==='part')assert.ok(design.parts.some(p=>p.id===b.target.partId));}
+});
+const root={instanceId:'i',assemblyId:'CHAIR_001',parts:[{partId:'front-leg',instanceId:'l'},{partId:'front-leg',instanceId:'r'}]};
+test('ambiguous part rejected',()=>assert.equal(resolveActionTarget({kind:'part',partId:'front-leg'},{instanceId:'i',objectInstance:root}),null));
+test('specific part resolved',()=>assert.equal(resolveActionTarget({kind:'part',partId:'front-leg'},{instanceId:'i',objectInstance:root,partInstanceId:'r'}).instanceId,'r'));
+test('unknown weight denied',()=>assert.equal(actionGuards.actorCanLiftMass({actor:{liftCapacityKg:20},target:{}}),false));
+test('state revisions and failure protection',()=>{const s=createActionStateStore();s.register('i',{held:false});assert.equal(s.commit('i',0,{ok:false}).ok,false);assert.equal(s.commit('i',0,{ok:true,statePatch:{held:true}}).ok,true);assert.equal(s.commit('i',0,{ok:true,statePatch:{held:false}}).ok,false);assert.equal(s.read('i').state.held,true);});
+test('missing physics fails closed',async()=>{const e=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionPhysicsAdapter(null)});const b=bindings.bindings.find(x=>x.actionId==='inspect');assert.equal((await e.run(b,{instanceId:'i',objectInstance:root})).reason,'physicsNotConnected');});

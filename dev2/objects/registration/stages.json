@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "policy": {
+    "resumeByInputAndDependencyHash": true,
+    "stopOnFailedDependency": true,
+    "preserveApproved": true,
+    "approvalRequired": true
+  },
+  "stages": [
+    {
+      "id": "validate",
+      "dependsOn": []
+    },
+    {
+      "id": "image_analysis",
+      "dependsOn": [
+        "validate"
+      ]
+    },
+    {
+      "id": "measurement",
+      "dependsOn": [
+        "image_analysis"
+      ]
+    },
+    {
+      "id": "structure",
+      "dependsOn": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "materials",
+      "dependsOn": [
+        "structure"
+      ]
+    },
+    {
+      "id": "model",
+      "dependsOn": [
+        "structure",
+        "materials"
+      ]
+    },
+    {
+      "id": "physics",
+      "dependsOn": [
+        "model",
+        "materials"
+      ]
+    },
+    {
+      "id": "lod",
+      "dependsOn": [
+        "model"
+      ]
+    },
+    {
+      "id": "actions",
+      "dependsOn": [
+        "structure",
+        "physics"
+      ]
+    },
+    {
+      "id": "audio_effects",
+      "dependsOn": [
+        "actions",
+        "materials"
+      ]
+    },
+    {
+      "id": "verify",
+      "dependsOn": [
+        "lod",
+        "physics",
+        "actions",
+        "audio_effects"
+      ]
+    },
+    {
+      "id": "register_candidate",
+      "dependsOn": [
+        "verify"
+      ]
+    }
+  ]
+}
