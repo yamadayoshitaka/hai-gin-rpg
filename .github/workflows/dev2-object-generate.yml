@@ -35,9 +35,23 @@ jobs:
           )
           echo "key=dev2-chair-v1-$key" >> "$GITHUB_OUTPUT"
           echo "Generation key: dev2-chair-v1-$key"
+      - uses: actions/cache@v4
+        id: generation-cache
+        with:
+          path: dev2-modules/objects/generated/CHAIR_001/
+          key: ${{ steps.generation-key.outputs.key }}
+      - name: Verify cached output
+        if: steps.generation-cache.outputs.cache-hit == 'true'
+        working-directory: dev2-modules/objects/generated/CHAIR_001
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          test -s candidate.glb
+          test -s physics.json
       - name: Generate prototype
+        if: steps.generation-cache.outputs.cache-hit != 'true'
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/generate.py
       - name: Hash generated artifacts
+        if: steps.generation-cache.outputs.cache-hit != 'true'
         working-directory: dev2-modules/objects/generated/CHAIR_001
         run: |
           set -euo pipefail
