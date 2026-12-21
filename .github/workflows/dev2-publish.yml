@@ -1,0 +1,56 @@
+name: DEV2 guarded Pages publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore latest successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          deployment=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].id')
+          status=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '.[0].state')
+          test "$status" = success
+          log=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '.[0].log_url')
+          run=$(echo "$log" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+          test -n "$run"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+          test -n "$artifact"
+          mkdir -p /tmp/dev2-base pages-dist
+          gh run download "$run" -n "$artifact" -D /tmp/dev2-base
+          tar -xf /tmp/dev2-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          test -s dev2/index.html
+          test -s dev2/manifest.json
+          mkdir -p pages-dist/dev2
+          cp -a dev2/. pages-dist/dev2/
+          cmp dev2/index.html pages-dist/dev2/index.html
+          cmp dev2/manifest.json pages-dist/dev2/manifest.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+          name: github-pages-dev2-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-dev2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify public DEV2 manifest
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/manifest.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live.json && cmp -s dev2/manifest.json /tmp/dev2-live.json; then exit 0; fi
+            sleep 5
+          done
+          exit 1
