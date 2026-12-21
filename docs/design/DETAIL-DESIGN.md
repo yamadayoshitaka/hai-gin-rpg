@@ -822,3 +822,10 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - TABLE_001 新原画: dev2-modules/objects/references/TABLE_001/file_00000000457482119102f1fd0a52229c.png (blob abfbaea6271e59d119386ec6856657027aedac96)。原画登録済み、マニフェスト接続・生成起動未確認。
 - 既存一括生成バッチの実ソースからパス、起動条件、引数、出力、成功runを確認して逐次追記する。TABLE_001のみ刷新し、椅子・旧環境を変更しない。失敗時は既存成果物保持。承認は別工程。
 - 各工程終了時に設計書へ実績SHA・残工程を記録する。未確認事項は未確認とする。
+
+### 既存テーブル生成バッチ実ソース確認
+- .github/workflows/dev2-reference-smoke.yml blob a388e0de46bc9798297716613fbc49a08edd7b69。成功run 50779128388、job 156700697888。合成原画による試作生成実績。
+- workflow_dispatch inputs: reference_dir（front/right/back/left画像ディレクトリ、空なら合成）、object_id（既定TABLE_SMOKE）、height_m（既定0.75）。対象dev2-objects限定。
+- 実行: python dev2-modules/objects/run_reference_pipeline.py "$source_dir" /tmp/reference-output --object-id "$OBJECT_ID" --height-m "$HEIGHT_M"。
+- push起動は合成原画を生成し、visual-hull.glbをgenerated/TABLE_001/candidate.glbに保存する。手動入力による実原画の永続保存は現行YAMLでは未接続。現状のpush起動を新原画生成と誤認しない。
+- 次工程: run_reference_pipeline.pyの実ソース解析、登録済み単一原画の分割・入力接続と対象限定保存の確認・必要最小限改修、TABLE_001刷新実行・検証。椅子と旧環境は変更禁止。未実行。
