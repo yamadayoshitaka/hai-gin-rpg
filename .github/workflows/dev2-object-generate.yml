@@ -20,6 +20,21 @@ jobs:
       - uses: ./.github/actions/dev2-runtime
         with:
           blender: 'true'
+      - name: Compute generation cache key
+        id: generation-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          key=$(
+            {
+              sha256sum dev2-modules/objects/generate.py dev2-modules/objects/designs/CHAIR_001.json dev2-modules/objects/materials.json .github/actions/dev2-runtime/action.yml
+              blender --version
+              dpkg-query -W blender python3-numpy python3-pil
+              uname -m
+            } | sha256sum | cut -d ' ' -f 1
+          )
+          echo "key=dev2-chair-v1-$key" >> "$GITHUB_OUTPUT"
+          echo "Generation key: dev2-chair-v1-$key"
       - name: Generate prototype
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/generate.py
       - name: Hash generated artifacts
