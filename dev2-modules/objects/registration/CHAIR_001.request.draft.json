@@ -46,5 +46,24 @@
       "sha256": "931915f37a3380fb153131785715563653ca990e8175e813f64b5e3ab1659018"
     }
   ],
-  "missingInformation": []
+  "missingInformation": [
+    {
+      "field": "reference.projection",
+      "severity": "blocking",
+      "reason": "Composite projection is unknown; orthographic measurement is not verified.",
+      "resolution": "Inspect original views and verify projection or use an explicitly estimated design-based candidate route."
+    },
+    {
+      "field": "regions",
+      "severity": "blocking",
+      "reason": "Primary view crop coordinates not verified.",
+      "resolution": "Inspect reference image and record actual pixel regions."
+    },
+    {
+      "field": "measurementSpec.parts",
+      "severity": "blocking",
+      "reason": "Semantic part boxes not verified; existing design dimensions are estimates.",
+      "resolution": "Record observations or explicitly use existing estimated design dimensions."
+    }
+  ]
 }
