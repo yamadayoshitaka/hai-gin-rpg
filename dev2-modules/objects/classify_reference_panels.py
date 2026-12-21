@@ -55,6 +55,15 @@ def classify(folder):
             h=int(yy.max()-yy.min()+1)
             panel["shapeEvidence"]={"bboxWidth":w,"bboxHeight":h,"aspectRatio":w/h,"foregroundFraction":float(mask.mean()),"horizontalSymmetry":float(np.mean(mask==mask[:,::-1]))}
         panel["reviewRequired"]=True
+    anchors=[p for p in report["panels"] if p.get("view") in ("front","back") and p.get("shapeEvidence")]
+    for panel in report["panels"]:
+        if panel.get("view") or panel.get("documentRoles") or not panel.get("shapeEvidence") or not anchors:
+            continue
+        shape=panel["shapeEvidence"]
+        ratio=shape["aspectRatio"]
+        distances=[abs(ratio-a["shapeEvidence"]["aspectRatio"]) for a in anchors]
+        panel["shapeViewCandidates"]=["left","right"] if min(distances)>.12 else ["front","back","left","right"]
+        panel["shapeViewReason"]="aspect ratio comparison only; orientation not confirmed"
     report["reviewRequired"]=True
     (folder/"classified-panels.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     return report
