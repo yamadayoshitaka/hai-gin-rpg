@@ -2,7 +2,7 @@
 import argparse
 import csv
 import io
-from PIL import Image
+from PIL import Image, ImageOps
 import numpy as np
 import json
 import re
@@ -13,6 +13,25 @@ LABELS={"front":"front","rear":"back","back":"back","right":"right","left":"left
 
 JP_LABELS={"正面":"front","背面":"back","後面":"back","右側面":"right","左側面":"left","上面":"top","下面":"bottom","詳細":"detail","斜視":"perspective"}
 
+def label_hits(text):
+    words=set(re.findall(r"[a-z]+",text.lower()))
+    return {LABELS[w] for w in words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in re.sub(r"\s+","",text)}
+
+def heading_ocr(sheet, bbox, folder):
+    x0,y0,x1,y1=bbox
+    margin=max(32,int((y1-y0)*.45))
+    crop=sheet.crop((x0,max(0,y0-margin),x1,min(sheet.height,y0+margin//2)))
+    gray=ImageOps.autocontrast(crop.convert("L"))
+    gray=gray.resize((gray.width*3,gray.height*3),Image.Resampling.LANCZOS)
+    path=folder/"heading-ocr.png"
+    texts=[]
+    for variant in (gray,gray.point(lambda v: 255 if v>150 else 0)):
+        variant.save(path)
+        for mode in ("6","7","11"):
+            result=subprocess.run(["tesseract",str(path),"stdout","-l","jpn+eng","--psm",mode],capture_output=True,text=True,check=True)
+            texts.append(result.stdout.strip())
+    return texts
+
 def classify(folder):
     folder=Path(folder)
     report=json.loads((folder/"panels.json").read_text())
@@ -22,6 +41,7 @@ def classify(folder):
         if row.get("text","").strip():
             tokens.append({"text":row["text"],"x":int(row["left"]),"y":int(row["top"]),"w":int(row["width"]),"h":int(row["height"])})
     report["sheetTextTokens"]=tokens
+    original=Image.open(report["source"]).convert("RGB")
     for panel in report["panels"]:
         x0,y0,x1,y1=panel["bbox"]
         margin=max(8,int((y1-y0)*.12))
@@ -43,7 +63,9 @@ def classify(folder):
         heading_words=set(re.findall(r"[a-z]+",heading.lower()))
         heading_hits=sorted({LABELS[w] for w in heading_words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in heading.replace(" ","")})
         panel["headingViewCandidates"]=heading_hits
-        hits=sorted(set(hits)|set(heading_hits))
+        extra=heading_ocr(original,panel["bbox"],folder) if not roles and not hits and not heading_hits else []
+        panel["enhancedHeadingOCR"]=extra
+        hits=sorted(set(hits)|set(heading_hits)|set().union(*(label_hits(t) for t in extra)))
         panel["viewCandidates"]=hits
         panel["view"]=hits[0] if len(hits)==1 and not roles else None
         a=np.asarray(Image.open(p).convert("RGB"),dtype=np.int16)
