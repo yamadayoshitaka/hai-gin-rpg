@@ -845,3 +845,7 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - commit e2496850572facbabe417cf05156c857193c8e50、workflow blob 709c2b4145b990c36e6abe4d7e4921024d5b1a6f。
 - push時に登録済みTABLE_001シートのclassified-panels.jsonから一意な4方向を/tmp/reference-inputへコピー。欠落・重複は停止。合成原画は手動空入力時のみ。pushのobject_idはTABLE_001、height_m既定0.75、候補保存先generated/TABLE_001/candidate.glb、source=registered_reference。
 - 次工程: e2496850のpush Actions実行結果確認。分類不足なら原因修正。成功後GLB・候補状態を検証。実行成功未確認。
+
+### 実原画生成初回実行結果
+- run 50830174365、job 156875045586、failure。原画取得・分割・分類・採寸工程成功。Prepare registered TABLE_001 referenceで ValueError: TABLE_001: ambiguous or missing front。生成・保存はskip、既存GLB維持。
+- 次工程: 当該runの分類結果と原画の正面パネルを照合し、方向特定失敗の原因を修正。合成原画への代替禁止。再実行・GLB検証は未完了。
