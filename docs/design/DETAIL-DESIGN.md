@@ -829,3 +829,9 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 実行: python dev2-modules/objects/run_reference_pipeline.py "$source_dir" /tmp/reference-output --object-id "$OBJECT_ID" --height-m "$HEIGHT_M"。
 - push起動は合成原画を生成し、visual-hull.glbをgenerated/TABLE_001/candidate.glbに保存する。手動入力による実原画の永続保存は現行YAMLでは未接続。現状のpush起動を新原画生成と誤認しない。
 - 次工程: run_reference_pipeline.pyの実ソース解析、登録済み単一原画の分割・入力接続と対象限定保存の確認・必要最小限改修、TABLE_001刷新実行・検証。椅子と旧環境は変更禁止。未実行。
+
+### 共通生成Python実ソース解析
+- dev2-modules/objects/run_reference_pipeline.py blob 7d036558b7f60f9cb2d79334f99e3d8a5f7d9ae3。
+- CLI: source output --object-id ID --height-m FLOAT [--material-id ID] [--blender blender]。sourceは直下にfront/right/back/leftの名前を持つpng/jpg/jpeg/webp。重複方向はエラー。単一シートの任意ファイル名を直接受理しない。
+- prepare→analyze→measure→build→reconstruct_silhouette.py (Blender)→validate。structured-evidence.jsonとfused-dimensions.jsonが揃う場合のみunified-design.json生成。出力pipeline-report.json、visual-hull.glb。成功でもprototype_onlyで正式登録しない。
+- 次工程: split_reference_sheet.py/classify_reference_panels.pyの出力を方向別入力へ接続し、実原画指定時の対象ID限定候補保存を既存ワークフローで実現する。合成原画へのフォールバック禁止。未改修・未実行。
