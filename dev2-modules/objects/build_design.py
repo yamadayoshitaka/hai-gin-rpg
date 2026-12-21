@@ -28,7 +28,7 @@ def associate_part_observations(parts, measurements):
     observations=[]
     for view, data in measurements.get("views", {}).items():
         for component in data.get("componentCandidates", []):
-            observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None})
+            observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
     return {"parts":parts["parts"],"observations":observations,"associationStatus":"unresolved","generationReady":False}
 
 def build(root, object_id, material_id):
