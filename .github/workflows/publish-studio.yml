@@ -94,15 +94,28 @@ jobs:
           if ! curl -fsSL "$root/studio-release.json?verify=$GITHUB_SHA" -o /tmp/studio-base/live-studio-release.json; then rm -f /tmp/studio-base/live-studio-release.json; fi
           # Include completed failed runs: deployment may have succeeded before post-deploy verification failed.
           # The existing live byte-match check remains mandatory for every candidate.
-          # Search artifacts directly, regardless of workflow name, branch or conclusion.
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name|startswith("github-pages")) and (.expired==false)) | [.workflow_run.id,.name,.id] | @tsv' > /tmp/studio-base/candidates
+          # Use Pages deployment records as the persistent publication index.
+          # A successful deployment can belong to a failed workflow run.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[].id' > /tmp/studio-base/deployments
+          : > /tmp/studio-base/candidates
+          while read -r deployment; do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment" --jq '.sha')
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '[.[]|select(.state=="success")]|length')
+            [[ "$state" != 0 ]] || continue
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$sha&per_page=100" --jq '.workflow_runs[].id' | while read -r run; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[]|select((.name|startswith("github-pages")) and (.expired==false))|[.workflow_run.id,.name,.id]|@tsv'
+            done >> /tmp/studio-base/candidates
+            [[ $(wc -l < /tmp/studio-base/candidates) -lt 3 ]] || break
+          done < <(head -20 /tmp/studio-base/deployments)
+          awk '!seen[$0]++' /tmp/studio-base/candidates | head -3 > /tmp/studio-base/limited
+          mv /tmp/studio-base/limited /tmp/studio-base/candidates
           echo "Live baseline candidates: $(wc -l < /tmp/studio-base/candidates)"
           found=false
           while IFS=$'\t' read -r run artifact artifact_id; do
             [[ -n "$run" && -n "$artifact" ]] || continue
             echo "Checking run=$run artifact=$artifact id=$artifact_id"
             mkdir -p /tmp/studio-base/download
-            if gh run download "$run" -n "$artifact" -D /tmp/studio-base/download && python3 scripts/publish-studio-delta.py /tmp/studio-base/download/artifact.tar /tmp/studio-base pages-dist; then
+            if timeout 180 gh run download "$run" -n "$artifact" -D /tmp/studio-base/download && python3 scripts/publish-studio-delta.py /tmp/studio-base/download/artifact.tar /tmp/studio-base pages-dist; then
               found=true
               echo "Verified live baseline run: $run" >> "$GITHUB_STEP_SUMMARY"
               break
