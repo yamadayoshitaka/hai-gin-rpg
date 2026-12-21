@@ -53,13 +53,139 @@
           "sha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
+          },
+          "image": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "imageId",
+              "view",
+              "widthPx",
+              "heightPx",
+              "projection",
+              "provenance",
+              "license"
+            ],
+            "properties": {
+              "imageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "view": {
+                "enum": [
+                  "front",
+                  "right",
+                  "back",
+                  "left",
+                  "top",
+                  "bottom",
+                  "perspective",
+                  "detail",
+                  "exploded",
+                  "joint",
+                  "state"
+                ]
+              },
+              "widthPx": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "heightPx": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "projection": {
+                "enum": [
+                  "orthographic",
+                  "perspective",
+                  "unknown"
+                ]
+              },
+              "partId": {
+                "type": "string"
+              },
+              "assemblyId": {
+                "type": "string"
+              },
+              "scaleReferenceM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "provenance": {
+                "enum": [
+                  "observed",
+                  "generated",
+                  "estimated"
+                ]
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string"
+              },
+              "cameraPose": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              }
+            }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "reference"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "image"
+              ]
+            }
+          }
+        ]
       }
     },
     "resume": {
       "type": "boolean",
       "default": true
+    },
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "severity",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
