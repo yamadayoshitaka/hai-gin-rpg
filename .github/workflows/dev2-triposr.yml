@@ -25,7 +25,10 @@ jobs:
           git rev-parse HEAD
           pip install torch==2.2.2 torchvision==0.17.2 --index-url https://download.pytorch.org/whl/cpu
           pip install 'numpy<2' wheel setuptools
-          pip install -r requirements.txt
+          pip install scikit-build-core pybind11 cmake ninja
+          pip install --no-build-isolation --no-deps git+https://github.com/tatsy/torchmcubes.git@a9ac95aa329957ba646e7bb057f825f5dfa77f38
+          grep -v torchmcubes requirements.txt > /tmp/triposr-requirements.txt
+          pip install -r /tmp/triposr-requirements.txt
       - name: Prepare registered reference
         run: |
           mkdir -p /tmp/triposr-input /tmp/triposr-output
