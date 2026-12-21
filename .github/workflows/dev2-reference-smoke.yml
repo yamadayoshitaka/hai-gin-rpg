@@ -220,7 +220,13 @@ jobs:
           git add -f "$dest/candidate.glb" "$dest/preview-status.json"
           if ! git diff --cached --quiet; then
             git commit -m "Publish unapproved registered TABLE_001 candidate"
-            git push origin HEAD:dev2-objects
+            for attempt in 1 2 3 4 5; do
+              git fetch origin dev2-objects
+              git rebase origin/dev2-objects
+              if git push origin HEAD:dev2-objects; then exit 0; fi
+              sleep 2
+            done
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         if: always()
