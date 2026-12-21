@@ -1,0 +1,27 @@
+name: DEV2 table GLB inspection
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-table-glb-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true
+      - run: |
+          python - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path('dev2-modules/objects/generated/TABLE_001/candidate.glb')
+          with p.open('rb') as f:
+              magic,version,length=struct.unpack('<4sII',f.read(12))
+              assert magic==b'glTF' and version==2
+              n,t=struct.unpack('<II',f.read(8))
+              assert t==0x4e4f534a
+              d=json.loads(f.read(n))
+          print(json.dumps({k:d.get(k) for k in ('scenes','nodes','meshes','accessors')},ensure_ascii=False))
+          PY
