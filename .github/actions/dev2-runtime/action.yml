@@ -32,11 +32,12 @@ runs:
         mkdir -p "$RUNNER_TEMP/dev2-runtime-bin"
         cat > "$RUNNER_TEMP/dev2-runtime-bin/blender" <<'SH'
         #!/usr/bin/env bash
-        exec env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH /usr/bin/blender "$@"
+        exec env -u LD_LIBRARY_PATH -u PYTHONHOME PYTHONPATH=/usr/lib/python3/dist-packages /usr/bin/blender --python-use-system-env "$@"
         SH
         chmod +x "$RUNNER_TEMP/dev2-runtime-bin/blender"
         echo "$RUNNER_TEMP/dev2-runtime-bin" >> "$GITHUB_PATH"
         export PATH="$RUNNER_TEMP/dev2-runtime-bin:$PATH"
         blender --version
         dpkg-query -W blender python3-numpy python3-pil
-        blender -b --python-exit-code 1 --python-expr 'import sys,numpy; print(sys.version,numpy.__version__)'
+        /usr/bin/python3 -c 'import sys,numpy; print(sys.version,numpy.__file__)'
+        blender -b --python-exit-code 1 --python-expr 'import sys; print(sys.version,sys.path,flush=True); import numpy; print(numpy.__version__,numpy.__file__)'
