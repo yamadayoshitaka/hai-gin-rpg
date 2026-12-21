@@ -1,0 +1,42 @@
+"""Apply explicit ASSY approval requests to a registry snapshot atomically."""
+import argparse, json, os, tempfile
+from pathlib import Path
+from revision import approve
+
+def apply(registry, requests, actor):
+    if not actor or not isinstance(requests,list) or not requests:
+        raise ValueError("explicit approvals required")
+    items=registry["items"]
+    by_id={x["id"]:i for i,x in enumerate(items)}
+    if len(by_id)!=len(items): raise ValueError("duplicate registry IDs")
+    seen=set()
+    for req in requests:
+        oid=req["objectId"]
+        if oid in seen: raise ValueError("duplicate approval")
+        seen.add(oid)
+        i=by_id[oid]
+        item=items[i]
+        rid=req["revisionId"]
+        revision=item["revisionHistory"][rid]
+        if revision.get("integrityReady") is not True:
+            raise ValueError("integrity check required")
+        if (revision.get("kind") or item.get("kind"))!="ASSY" or item.get("kind")=="PART" or revision.get("kind")=="PART":
+            raise ValueError("explicit ASSY classification required")
+        if req.get("decision")!="approve": raise ValueError("explicit approval required")
+        items[i]=approve(item,rid,req["expectedActiveRevision"],{"revisionId":rid,"decision":"approve","actor":actor,"evidence":req["evidence"]})
+    return registry
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("registry",type=Path)
+    p.add_argument("requests",type=Path)
+    p.add_argument("--actor",required=True)
+    a=p.parse_args()
+    result=apply(json.loads(a.registry.read_text()),json.loads(a.requests.read_text()),a.actor)
+    fd,tmp=tempfile.mkstemp(dir=a.registry.parent)
+    try:
+        with os.fdopen(fd,"w") as f: json.dump(result,f,ensure_ascii=False,indent=2);f.write("\n")
+        os.replace(tmp,a.registry)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+if __name__=="__main__": main()

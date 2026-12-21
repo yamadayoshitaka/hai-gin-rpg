@@ -59,11 +59,28 @@ def run(measurement,spec):
     return {"status":"candidate","objectId":oid,"unit":"m","axes":"X width, Y rear, Z up",
             "rootAssemblyId":root,"parts":list(parts.values()),"assemblies":list(assemblies.values()),
             "review_required":True}
+def save_structure(result, directory):
+    """Persist a candidate without approving or overwriting existing data."""
+    if result.get("status") != "candidate" or result.get("review_required") is not True:
+        raise ValueError("unapproved candidate required")
+    oid = ident(result["objectId"])
+    out = (Path(directory) / oid / "structure" / "structure.json").resolve()
+    if Path(directory).resolve() not in out.parents:
+        raise ValueError("invalid output path")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("x", encoding="utf-8") as f:
+        json.dump(result, f, indent=2, allow_nan=False)
+    return out
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for name in ("measurement","specification","output"): p.add_argument(name,type=Path)
+    p.add_argument("--persistent-root",type=Path)
     a=p.parse_args(); out=a.output.resolve()
     if (REPO/"work/registration").resolve() not in out.parents: raise ValueError("candidate work directory required")
     result=run(json.loads(a.measurement.read_text()),json.loads(a.specification.read_text()))
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.open("x",encoding="utf-8") as f: json.dump(result,f,indent=2,allow_nan=False)
+
+    if a.persistent_root is not None:
+        save_structure(result,a.persistent_root)

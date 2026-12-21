@@ -1,20 +1,33 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
 import {loadJSON,element,objectId,href} from './studio-ui.mjs';
 const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
 try{
  const {items}=await loadJSON('./registry.json');
  if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
  for(const category of [...new Set(items.map(x=>x.categoryId))].sort())c.append(element('option',category,{value:category}));
+ const expanded=new Set();
  function render(){
  const term=q.value.trim().toLowerCase();
  const rows=items.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
  status.textContent=rows.length+' / '+items.length+' 件';
- list.replaceChildren(...rows.map(x=>{
- const a=element('article','');
- a.append(element('a',x.name+' ('+x.id+')',{href:href('detail',x.id)}),element('div',x.categoryId+' / '+(x.activeRevision?'承認済':x.candidateRevision?'候補あり':'未承認')));
- return a;
+ const sections=['未承認','承認済','生成待ち','生成失敗'];
+ const state=x=>/failed|error/i.test(String(x.status))?'生成失敗':x.candidateRevision&&x.candidateRevision!==x.activeRevision?'未承認':x.activeRevision?'承認済':'生成待ち';
+ list.replaceChildren(...sections.map(label=>{
+ const section=element('section','');const subset=rows.filter(x=>state(x)===label);section.append(element('h2',label+' ('+subset.length+'件)'));
+ const groups=new Map();
+ for(const x of subset){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
+ section.append(...[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,entries])=>{
+ const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
+ d.append(element('summary',key+' ('+entries.length+'件)'));
+ d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
+ for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:'./viewer.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
+ return d;
+ }));
+ return section;
  }));
  }
+ const prototype=await loadJSON('./generated/TABLE_001/preview-status.json').catch(()=>null);
+ if(prototype?.status==='prototype_only'&&!items.some(x=>x.id==='TABLE_001')){const s=element('section','');s.append(element('h2','未登録試作モデル'),element('a','テーブル (TABLE_001) — 未承認',{href:'./viewer.html?objectId=TABLE_001'}));list.after(s);}
  q.addEventListener('input',render);c.addEventListener('change',render);render();
 }catch(e){status.textContent='読込失敗: '+e.message;}
 </script></body></html>

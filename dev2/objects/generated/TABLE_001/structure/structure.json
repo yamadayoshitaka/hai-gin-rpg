@@ -1,0 +1,53 @@
+{
+  "status": "candidate",
+  "objectId": "TABLE_001",
+  "unit": "m",
+  "axes": "X width, Y rear, Z up",
+  "rootAssemblyId": "TABLE_001_ASSY",
+  "review_required": true,
+  "registrationReady": false,
+  "provenance": "prototype GLB visual_hull bounds; not measured individual parts",
+  "parts": [
+    {
+      "id": "TABLE_001_HULL",
+      "size": [
+        0.7707182168960571,
+        0.5220994353294373,
+        0.75
+      ],
+      "materialId": null,
+      "source": "generated/TABLE_001/candidate.glb",
+      "provenance": "glb_bounds",
+      "connectors": []
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "TABLE_001_ASSY",
+      "children": [
+        {
+          "instanceId": "HULL_001",
+          "kind": "PART",
+          "refId": "TABLE_001_HULL",
+          "position": [
+            0,
+            0,
+            0.375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "glb_bounds_center"
+        }
+      ]
+    }
+  ]
+}
