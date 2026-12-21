@@ -1,0 +1,63 @@
+name: DEV2 object registration
+on:
+  workflow_dispatch:
+    inputs:
+      input_path:
+        description: Repository-relative registration inputs JSON
+        required: true
+        type: string
+      resume_run:
+        description: Previous registration run ID (optional)
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dev2-object-registration
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          pip install numpy pillow jsonschema
+      - name: Restore previous candidate work
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: registration-work
+          path: work/registration
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+      - name: Execute registration
+        env:
+          INPUT_PATH: ${{ inputs.input_path }}
+        run: |
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          p=(root/os.environ["INPUT_PATH"]).resolve()
+          if not p.is_relative_to(root) or not p.is_file() or p.suffix!=".json":raise ValueError("invalid input path")
+          subprocess.run(["python","dev2-modules/objects/registration/run_registration.py",str(p)],check=True)
+          PY
+      - name: Preserve candidate work and checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registration-work
+          path: work/registration/
+          if-no-files-found: warn
+          retention-days: 14
