@@ -1,0 +1,41 @@
+name: DEV2 shared runtime check
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/actions/dev2-runtime/**'
+      - '.github/workflows/dev2-runtime-check.yml'
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/dev2-runtime
+        with:
+          blender: 'true'
+          node: 'true'
+      - shell: bash
+        run: |
+          mkdir -p work/runtime
+          python - <<'PY'
+          import sys,json,platform,subprocess,importlib.metadata as m
+          from pathlib import Path
+          packages={k:m.version(k) for k in ('numpy','Pillow','jsonschema')}
+          assert packages=={'numpy':'1.26.4','Pillow':'11.3.0','jsonschema':'4.23.0'}
+          def cmd(*args): return subprocess.check_output(args,text=True).strip()
+          manifest={'status':'candidate','os':platform.freedesktop_os_release(),
+                    'python':sys.version,'packages':packages,'node':cmd('node','--version'),
+                    'blender':cmd('blender','--version'),
+                    'systemPackages':cmd('dpkg-query','-W','blender','python3-numpy','python3-pil','xvfb','xauth','libgl1-mesa-dri'),
+                    'blenderPython':cmd('blender','-b','--python-exit-code','1','--python-expr','import sys,numpy; print(sys.version,numpy.__version__)')}
+          Path('work/runtime/manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-runtime-manifest
+          path: work/runtime
