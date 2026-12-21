@@ -20,8 +20,8 @@ def apply(registry, requests, actor):
         revision=item["revisionHistory"][rid]
         if revision.get("integrityReady") is not True:
             raise ValueError("integrity check required")
-        if item.get("kind")=="PART" or revision.get("kind")=="PART":
-            raise ValueError("PART approval forbidden")
+        if (revision.get("kind") or item.get("kind"))!="ASSY" or item.get("kind")=="PART" or revision.get("kind")=="PART":
+            raise ValueError("explicit ASSY classification required")
         if req.get("decision")!="approve": raise ValueError("explicit approval required")
         items[i]=approve(item,rid,req["expectedActiveRevision"],{"revisionId":rid,"decision":"approve","actor":actor,"evidence":req["evidence"]})
     return registry
