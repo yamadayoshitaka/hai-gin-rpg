@@ -12,7 +12,8 @@ def analyze(path, out):
     if min(w,h)<32: raise ValueError("image too small")
     a=np.asarray(image)
     alpha=a[:,:,3]
-    if np.any(alpha<128) and np.any(alpha>=128):
+    if np.any(alpha<255):
+        if not np.any(alpha>=128): raise ValueError("transparent image has no foreground above alpha threshold")
         mask=alpha>=128; method="alpha"; confidence="observed_alpha"
     else:
         rgb=a[:,:,:3].astype(np.float32)
@@ -26,7 +27,7 @@ def analyze(path, out):
     if len(xx)==0 or len(xx)==w*h: raise ValueError("foreground cannot be isolated")
     box=[int(xx.min()),int(yy.min()),int(xx.max()+1),int(yy.max()+1)]
     Image.fromarray(mask.astype(np.uint8)*255).save(out)
-    return {"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"native_size":[w,h],"bbox_px":box,"width_px":box[2]-box[0],"height_px":box[3]-box[1],"foreground_fraction":float(mask.mean()),"method":method,"confidence":confidence,"mask":out.name}
+    return {"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"native_size":[w,h],"bbox_px":box,"width_px":box[2]-box[0],"height_px":box[3]-box[1],"foreground_fraction":float(mask.mean()),"method":method,"alpha_threshold":128 if method=="alpha" else None,"transparent_fraction":float((alpha<255).mean()),"confidence":confidence,"mask":out.name}
 def main():
     p=argparse.ArgumentParser()
     for view in VIEWS:p.add_argument("--"+view,type=Path,required=True)
