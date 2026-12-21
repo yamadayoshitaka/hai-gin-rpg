@@ -43,6 +43,14 @@ def analyze(folder):
     contours,_ = cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
     result = {"method":method,"bboxPx":[x,y,bw,bh],"widthHeightRatio":bw/bh,"foregroundFraction":float(mask.mean()),"absoluteScaleKnown":False,"semanticPartsKnown":False,"reviewRequired":True,"contours":[c.reshape(-1,2).tolist() for c in contours]}
     result["regionCandidates"] = region_candidates(image, mask)
+    gray=cv2.cvtColor(image[:,:,:3],cv2.COLOR_BGR2GRAY)
+    edges=cv2.Canny(cv2.GaussianBlur(gray,(3,3),0),50,150)
+    interior=cv2.erode(mask,np.ones((3,3),np.uint8))
+    edges[interior==0]=0
+    if not cv2.imwrite(str(folder/"internal-edges.png"),edges):
+        raise IOError("Cannot save internal edges")
+    result["internalEdgePixels"]=int(np.count_nonzero(edges))
+
     image[:,:,3] = mask*255
     if not cv2.imwrite(str(folder/"foreground.png"),image):
         raise IOError("Cannot save foreground")
