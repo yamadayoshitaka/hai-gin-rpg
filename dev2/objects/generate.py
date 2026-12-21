@@ -2,7 +2,15 @@ import bpy, json, math, sys, bmesh
 from pathlib import Path
 from mathutils import Vector
 root = Path(__file__).resolve().parent
-design = json.loads((root/'designs/CHAIR_001.json').read_text())
+import argparse, re
+parser = argparse.ArgumentParser()
+parser.add_argument('--object-id', default='CHAIR_001')
+args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+if not re.fullmatch(r'[A-Za-z0-9_-]+', args.object_id):
+    raise ValueError('Invalid object ID')
+design = json.loads((root/'designs'/ (args.object_id+'.json')).read_text())
+if design['id'] != args.object_id:
+    raise ValueError('Design ID mismatch')
 materials = json.loads((root/'materials.json').read_text())
 mat = next(m for m in materials['items'] if m['id']==design['material']['id'])
 density = mat['physical']['density']
