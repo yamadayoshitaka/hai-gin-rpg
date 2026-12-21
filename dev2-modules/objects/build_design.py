@@ -110,6 +110,18 @@ def scale_box_candidates(spatial, fused):
         boxes.append(item)
     return {"boxCandidates":boxes,"connectionCandidates":connection_candidates(boxes),"heightCandidateM":height,"generationReady":False,"reviewRequired":True}
 
+def build_unified_design(measurements, evidence, fused):
+    """Shared evidence integration for batch and interactive generation."""
+    parts = build_part_candidates(evidence, fused["objectScope"])
+    spatial = associate_part_observations(parts, measurements)
+    geometry = scale_box_candidates(spatial, fused)
+    return {"schemaVersion": 1, "objectScope": fused["objectScope"],
+            "measurements": measurements, "dimensionEvidence": fused,
+            "semanticInventory": parts, "spatialEvidence": spatial,
+            "geometryEvidence": geometry, "generationReady": False,
+            "registrationReady": False}
+
+
 def build(root, object_id, material_id):
     root = Path(root)
     if not re.fullmatch(r"[A-Za-z0-9_-]+",object_id):
