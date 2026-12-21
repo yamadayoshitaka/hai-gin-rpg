@@ -24,3 +24,14 @@ export function navigation(id,current,available=["model","actions"]){
  }return nav;
 }
 export async function loadJSON(path){const r=await fetch(path);if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json();}
+
+export async function generationAssets(id){
+ objectId(id);
+ const registry=await loadJSON('./registry.json');
+ const item=registry.items.find(x=>x.id===id);
+ if(!item)throw Error('未登録オブジェクト: '+id);
+ return (item.generationAssetRefs??[]).map(ref=>({...ref,assetId:objectId(ref.assetId)}));
+}
+export function matchesCandidate(data,id,refs=[]){
+ return data?.status==='candidate'&&(data.objectId===id||refs.some(r=>r.status==='candidate'&&r.assetId===data.objectId));
+}
