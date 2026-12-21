@@ -21,6 +21,22 @@
       "mediaType": "image/jpeg",
       "sizeBytes": 518596,
       "sha256": "beacccd5ec33f3d1f6a43d00796da94dc44d994a05e67e747123e0639977685a"
+    },
+    {
+      "id": "TABLE_001_STRUCTURE",
+      "assetId": "TABLE_001",
+      "role": "registration-structure",
+      "path": "generated/TABLE_001/structure/structure.json",
+      "sourceName": "テーブル構成JSON",
+      "mediaType": "application/json"
+    },
+    {
+      "id": "CHAIR_001_STRUCTURE",
+      "assetId": "CHAIR_001",
+      "role": "registration-structure",
+      "path": "generated/CHAIR_001/structure/structure.json",
+      "sourceName": "椅子構成JSON",
+      "mediaType": "application/json"
     }
   ],
   "registration-structure": {

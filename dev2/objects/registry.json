@@ -10389,6 +10389,28 @@
       "candidateRevision": null,
       "status": "legacy-imported",
       "behaviorVerification": "pending"
+    },
+    {
+      "id": "CHAIR_001",
+      "name": "椅子",
+      "categoryId": "furniture",
+      "activeRevision": null,
+      "candidateRevision": "af0668b7b499e07c82bc4a4a24df45bd5a0a07ac",
+      "status": "candidate",
+      "registrationReady": false,
+      "behaviorVerification": "pending",
+      "candidateModel": "generated/CHAIR_001/candidate.glb"
+    },
+    {
+      "id": "TABLE_001",
+      "name": "テーブル",
+      "categoryId": "furniture",
+      "activeRevision": null,
+      "candidateRevision": "a9c4e1265d1a37bd0992d3fd76523fa4055f4c66",
+      "status": "candidate",
+      "registrationReady": false,
+      "behaviorVerification": "pending",
+      "candidateModel": "generated/TABLE_001/candidate.glb"
     }
   ]
 }
