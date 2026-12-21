@@ -52,12 +52,32 @@ def spatial_box_candidates(observations):
             boxes.append({"sourceComponents":[x["componentId"],y["componentId"]],"boundsRelative":bounds,"centerRelative":[sum(v)/2 for v in bounds],"dimensionsRelative":[v[1]-v[0] for v in bounds],"verticalIoU":(hi-lo)/union,"semanticPartId":None,"reviewRequired":True})
     return boxes
 
+def deduplicate_regions(observations, threshold=0.90):
+    """Merge near-identical same-view boxes, retaining all source evidence."""
+    def iou(a, b):
+        x,y,w,h=a
+        X,Y,W,H=b
+        intersection=max(0,min(x+w,X+W)-max(x,X))*max(0,min(y+h,Y+H)-max(y,Y))
+        union=w*h+W*H-intersection
+        return intersection/union if union>0 else 0
+    kept=[]
+    for obs in observations:
+        evidence={"componentId":obs["componentId"],"method":obs["regionMethod"],"bboxRelative":obs["bboxRelative"],"areaPx":obs["areaPx"]}
+        match=next((k for k in kept if k["view"]==obs["view"] and all(iou(e["bboxRelative"],obs["bboxRelative"])>=threshold for e in k["regionEvidence"])),None)
+        if match is None:
+            kept.append(dict(obs,regionEvidence=[evidence]))
+        else:
+            match["regionEvidence"].append(evidence)
+    return kept
+
+
 def associate_part_observations(parts, measurements):
     """Preserve spatial candidates without equating disconnected pixels with semantic parts."""
     observations=[]
     for view, data in measurements.get("views", {}).items():
         for component in data.get("componentCandidates", []) + data.get("regionCandidates", []):
             observations.append({"view":view,"componentId":component["id"],"bboxRelative":component["bboxRelative"],"areaPx":component["areaPx"],"regionMethod":component.get("method","connected_component"),"semanticPartId":None,"candidatePartIds":[p["id"] for p in parts["parts"]],"matchingBasis":"unfiltered semantic inventory; no spatial identity established"})
+    observations=deduplicate_regions(observations)
     for observation in observations:
         observation["projectionBounds"]=projection_bounds(observation,measurements["views"][observation["view"]]["widthHeightRatio"])
     return {"parts":parts["parts"],"observations":observations,"boxCandidates":spatial_box_candidates(observations),"associationStatus":"unresolved","generationReady":False}
