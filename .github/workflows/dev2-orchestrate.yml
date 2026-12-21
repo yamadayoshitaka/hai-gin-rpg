@@ -32,6 +32,11 @@ jobs:
           for module in world objects buildings characters battle motion audio ui game pipeline; do
             git ls-remote --exit-code origin "refs/heads/dev2-$module"
           done
+      - name: Verify registered object candidate
+        run: |
+          git fetch --depth=1 origin dev2-objects
+          git cat-file -e FETCH_HEAD:dev2-modules/objects/generated/CHAIR_001/candidate.glb
+          git cat-file -e FETCH_HEAD:dev2-modules/objects/index.html
       - name: Calculate dependency-aware delta plan
         run: python3 dev2/plan-modules.py > dev2-plan.json
       - uses: actions/upload-artifact@v4
