@@ -5,10 +5,22 @@ root = Path(__file__).resolve().parent
 import argparse, re
 parser = argparse.ArgumentParser()
 parser.add_argument('--object-id', default='CHAIR_001')
+parser.add_argument('--assembly', action='store_true')
 args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 if not re.fullmatch(r'[A-Za-z0-9_-]+', args.object_id):
     raise ValueError('Invalid object ID')
-design = json.loads((root/'designs'/ (args.object_id+'.json')).read_text())
+if args.assembly:
+    structure = json.loads((root/'generated'/args.object_id/'structure'/'structure.json').read_text())
+    assert structure['objectId'] == args.object_id
+    parts = {p['id']:p for p in structure['parts']}
+    assemblies = {a['id']:a for a in structure['assemblies']}
+    children = assemblies[structure['rootAssemblyId']]['children']
+    if any(c['kind'] != 'PART' for c in children):
+        raise ValueError('Nested assembly not supported by this generator yet')
+    design = {'id':args.object_id,'parts':[dict(parts[c['refId']], id=c['instanceId'], positions=[c['position']], rotation=c['rotation']) for c in children]}
+    design['material'] = {'id':design['parts'][0]['materialId']}
+else:
+    design = json.loads((root/'designs'/ (args.object_id+'.json')).read_text())
 if design['id'] != args.object_id:
     raise ValueError('Design ID mismatch')
 materials = json.loads((root/'materials.json').read_text())
@@ -86,6 +98,8 @@ for part in design['parts']:
             mod.width = min(part['machining']['bevel']['widthM'],min(part['size'])/5)
             mod.segments = part['machining']['bevel']['segments']
             bpy.ops.object.modifier_apply(modifier=mod.name)
+        if part.get('materialId', mat['id']) != mat['id']:
+            raise ValueError('Mixed materials require per-part material support')
         obj.data.materials.append(surface)
         bm = bmesh.new()
         bm.from_mesh(obj.data)
