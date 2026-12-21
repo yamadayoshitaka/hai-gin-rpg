@@ -63,6 +63,21 @@ def associate_part_observations(parts, measurements):
     return {"parts":parts["parts"],"observations":observations,"boxCandidates":spatial_box_candidates(observations),"associationStatus":"unresolved","generationReady":False}
 
 
+
+def connection_candidates(boxes, tolerance=0.01):
+    """Identify near-contact hypotheses in normalized object-height units."""
+    connections=[]
+    for i,a in enumerate(boxes):
+        for j in range(i+1,len(boxes)):
+            b=boxes[j]
+            if set(a["sourceComponents"]) & set(b["sourceComponents"]):
+                continue
+            overlaps=[min(x[1],y[1])-max(x[0],y[0]) for x,y in zip(a["boundsRelative"],b["boundsRelative"])]
+            for axis in range(3):
+                if abs(overlaps[axis])<=tolerance and all(overlaps[k]>0 for k in range(3) if k!=axis):
+                    connections.append({"boxIndices":[i,j],"contactAxis":axis,"gapRelative":max(0,-overlaps[axis]),"status":"contact_hypothesis","reviewRequired":True})
+    return connections
+
 def scale_box_candidates(spatial, fused):
     """Convert relative geometry using provisional OCR scale; never certify it."""
     height=fused.get("heightCandidateM")
@@ -73,7 +88,7 @@ def scale_box_candidates(spatial, fused):
         item["dimensionsM"]=[v*height for v in box["dimensionsRelative"]] if height else None
         item["scaleSource"]="provisional_ocr_height" if height else "unresolved"
         boxes.append(item)
-    return {"boxCandidates":boxes,"heightCandidateM":height,"generationReady":False,"reviewRequired":True}
+    return {"boxCandidates":boxes,"connectionCandidates":connection_candidates(boxes),"heightCandidateM":height,"generationReady":False,"reviewRequired":True}
 
 def build(root, object_id, material_id):
     root = Path(root)
