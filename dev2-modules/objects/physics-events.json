@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "units": {
+    "energyJ": "J",
+    "speedMps": "m/s",
+    "loadN": "N",
+    "positionM": "m"
+  },
+  "required": [
+    "eventId",
+    "objectId",
+    "materialId",
+    "positionM"
+  ],
+  "optional": [
+    "partId",
+    "instanceId",
+    "contactMaterialId",
+    "energyJ",
+    "speedMps",
+    "loadN",
+    "damageRatio"
+  ],
+  "events": [
+    {
+      "id": "impact",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "drag_start",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "drag_loop",
+      "mode": "loop",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "drag_end",
+      "mode": "stop",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "lift",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "place",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "topple",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "sit",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "part_break",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "assembly_collapse",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "burn_loop",
+      "mode": "loop",
+      "audio": true,
+      "effects": true
+    },
+    {
+      "id": "burn_collapse",
+      "mode": "oneshot",
+      "audio": true,
+      "effects": true
+    }
+  ],
+  "audio": {
+    "sourceModule": "audio",
+    "voiceBudget": 24,
+    "overrideOrder": [
+      "part",
+      "object",
+      "materialPair",
+      "material",
+      "default"
+    ]
+  }
+}
