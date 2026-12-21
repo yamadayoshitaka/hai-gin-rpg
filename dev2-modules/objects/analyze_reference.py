@@ -5,6 +5,20 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+def region_candidates(image, mask):
+    """Color-based region proposals, not semantic labels."""
+    lab=cv2.cvtColor(image[:,:,:3],cv2.COLOR_BGR2LAB)
+    quant=(lab.astype(np.int32)//32)
+    codes=quant[:,:,0]*64+quant[:,:,1]*8+quant[:,:,2]
+    regions=[]
+    minimum=max(16,int(mask.sum()*0.005))
+    for code in np.unique(codes[mask>0]):
+        n,_,stats,_=cv2.connectedComponentsWithStats(((codes==code)&(mask>0)).astype(np.uint8))
+        for x,y,w,h,area in stats[1:]:
+            if area>=minimum:
+                regions.append({"bboxPx":[int(x),int(y),int(w),int(h)],"areaPx":int(area),"colorBin":int(code),"semanticLabel":None})
+    return sorted(regions,key=lambda r:-r["areaPx"])[:128]
+
 def analyze(folder):
     folder = Path(folder)
     image = cv2.imread(str(folder / "reference.png"), cv2.IMREAD_UNCHANGED)
@@ -28,6 +42,7 @@ def analyze(folder):
     x,y,bw,bh = cv2.boundingRect(points)
     contours,_ = cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
     result = {"method":method,"bboxPx":[x,y,bw,bh],"widthHeightRatio":bw/bh,"foregroundFraction":float(mask.mean()),"absoluteScaleKnown":False,"semanticPartsKnown":False,"reviewRequired":True,"contours":[c.reshape(-1,2).tolist() for c in contours]}
+    result["regionCandidates"] = region_candidates(image, mask)
     image[:,:,3] = mask*255
     if not cv2.imwrite(str(folder/"foreground.png"),image):
         raise IOError("Cannot save foreground")
