@@ -94,19 +94,22 @@ jobs:
           if ! curl -fsSL "$root/studio-release.json?verify=$GITHUB_SHA" -o /tmp/studio-base/live-studio-release.json; then rm -f /tmp/studio-base/live-studio-release.json; fi
           # Include completed failed runs: deployment may have succeeded before post-deploy verification failed.
           # The existing live byte-match check remains mandatory for every candidate.
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?branch=main&status=completed&per_page=100" --jq '.workflow_runs[] | select(.name=="Publish RPG Pages" or .name=="Publish dedicated face and action studio" or (.name|test("isolated delta"))) | .id' > /tmp/studio-base/runs
+          # Search artifacts directly, regardless of workflow name, branch or conclusion.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name|startswith("github-pages")) and (.expired==false)) | [.workflow_run.id,.name,.id] | @tsv' > /tmp/studio-base/candidates
+          echo "Live baseline candidates: $(wc -l < /tmp/studio-base/candidates)"
           found=false
-          while read -r run; do
-            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[]|select((.name|startswith("github-pages")) and (.expired==false))]|sort_by(.id)|last|.name // ""')
-            [[ -n "$artifact" ]] || continue
+          while IFS=$'\t' read -r run artifact artifact_id; do
+            [[ -n "$run" && -n "$artifact" ]] || continue
+            echo "Checking run=$run artifact=$artifact id=$artifact_id"
             mkdir -p /tmp/studio-base/download
             if gh run download "$run" -n "$artifact" -D /tmp/studio-base/download && python3 scripts/publish-studio-delta.py /tmp/studio-base/download/artifact.tar /tmp/studio-base pages-dist; then
               found=true
               echo "Verified live baseline run: $run" >> "$GITHUB_STEP_SUMMARY"
               break
             fi
+            echo "Rejected baseline run=$run artifact=$artifact"
             rm -rf /tmp/studio-base/download pages-dist
-          done < /tmp/studio-base/runs
+          done < /tmp/studio-base/candidates
           [[ "$found" == true ]] || { echo "::error::No matching live baseline; refusing game rollback"; exit 1; }
       - name: Test action and battle studio only
         if: env.STAGE_ONLY != '1'
