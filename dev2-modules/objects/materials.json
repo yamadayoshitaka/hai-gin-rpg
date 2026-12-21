@@ -53,7 +53,15 @@
         "metallic": null,
         "height": null,
         "endGrain": null,
-        "status": "pending"
+        "status": "generation_pending",
+        "generation": {
+          "type": "procedural_wood",
+          "width": 512,
+          "height": 512,
+          "format": "JPEG",
+          "quality": 85,
+          "seed": 42
+        }
       },
       "mapping": {
         "mode": "material-local",
