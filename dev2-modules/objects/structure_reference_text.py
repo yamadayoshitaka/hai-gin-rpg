@@ -14,8 +14,15 @@ def extract(root):
         for panel in report["panels"]:
             raw=unicodedata.normalize("NFKC",panel.get("ocrText",""))
             lines=[s.strip() for s in raw.splitlines() if s.strip()]
-            source={"image":report["source"],"panel":panel["file"]}
+            source={"image":report["source"],"panel":panel["file"],"objectScope":str(Path(report["source"]).parent)}
+            table_unit=None
             for i,line in enumerate(lines):
+                unit_match=re.search(r"(?:単位\s*[:：]?\s*|寸法\s*\()(mm|cm|m)\b",line,re.I)
+                if unit_match:
+                    table_unit=unit_match[1].lower()
+                if table_unit and i and re.fullmatch(r"\d+(?:\.\d+)?",line) and re.search(r"[一-龯ぁ-んァ-ン]",lines[i-1]):
+                    label=re.sub(r"\s*\([^)]*\)\s*$","",lines[i-1]).strip()
+                    dimensions.append(dict(source,label=label,meters=float(line)*{"mm":.001,"cm":.01,"m":1}[table_unit],evidence="inherited_unit"))
                 m=re.fullmatch(r"([\d.]+)\s*(mm|cm|m)",line,re.I)
                 if m and i and re.search(r"[一-龯ぁ-んァ-ンA-Za-z]",lines[i-1]):
                     label=re.sub(r"\s*\([^)]*\)\s*$","",lines[i-1]).strip()
@@ -27,8 +34,8 @@ def extract(root):
                     notes.append(dict(source,text=line))
     groups={}
     for d in dimensions:
-        groups.setdefault(d["label"],set()).add(round(d["meters"],6))
-    conflicts=[{"label":k,"valuesMeters":sorted(v)} for k,v in groups.items() if len(v)>1]
+        groups.setdefault((str(Path(d["image"]).parent),d["label"]),set()).add(round(d["meters"],6))
+    conflicts=[{"objectScope":k[0],"label":k[1],"valuesMeters":sorted(v)} for k,v in groups.items() if len(v)>1]
     return {"dimensions":dimensions,"parts":parts,"materialAndProcessNotes":notes,"conflicts":conflicts,"reviewRequired":True,"registrationReady":False}
 
 if __name__=="__main__":
