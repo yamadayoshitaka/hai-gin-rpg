@@ -849,3 +849,7 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 ### 実原画生成初回実行結果
 - run 50830174365、job 156875045586、failure。原画取得・分割・分類・採寸工程成功。Prepare registered TABLE_001 referenceで ValueError: TABLE_001: ambiguous or missing front。生成・保存はskip、既存GLB維持。
 - 次工程: 当該runの分類結果と原画の正面パネルを照合し、方向特定失敗の原因を修正。合成原画への代替禁止。再実行・GLB検証は未完了。
+
+### OCR改善第1段階
+- commit 222f58061116648d07ca70a6f4e3219c4f837015、classify_reference_panels.py blob 20174e3b56bca808e1c087dbd15bbcf384b74644。方向未認識パネルの見出しを原画から抽出、3倍拡大、コントラスト補正・二値化、Tesseract PSM 6/7/11で再判定。曖昧時停止維持。
+- 旧run 50830174365は4方向すべてOCR未確定。PaddleOCR併用は未実装。次工程: PaddleOCR CPU補完接続、push結果確認、GLB検証。
