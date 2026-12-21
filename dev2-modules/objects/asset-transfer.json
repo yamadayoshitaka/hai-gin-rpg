@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "module": "objects",
+  "files": [
+    {
+      "id": "CHAIR_001_DETAIL",
+      "assetId": "CHAIR_001",
+      "role": "reference-primary",
+      "path": "references/CHAIR_001/reference.jpg",
+      "sourceName": "木製椅子の詳細寸法図.png",
+      "mediaType": "image/jpeg",
+      "sizeBytes": 516982,
+      "sha256": "ca64d516ebf21013cd18a1ea90da3aaeb89b031652dc2737360689eb04bd8537"
+    },
+    {
+      "id": "CHAIR_001_BASIC",
+      "assetId": "CHAIR_001",
+      "role": "reference-superseded",
+      "path": "references/CHAIR_001/basic.jpg",
+      "sourceName": "木製椅子（基本タイプ）設計図.png",
+      "mediaType": "image/jpeg",
+      "sizeBytes": 518596,
+      "sha256": "beacccd5ec33f3d1f6a43d00796da94dc44d994a05e67e747123e0639977685a"
+    }
+  ]
+}
