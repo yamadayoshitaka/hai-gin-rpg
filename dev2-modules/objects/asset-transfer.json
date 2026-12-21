@@ -29,6 +29,14 @@
       "path": "generated/TABLE_001/structure/structure.json",
       "sourceName": "テーブル構成JSON",
       "mediaType": "application/json"
+    },
+    {
+      "id": "CHAIR_001_STRUCTURE",
+      "assetId": "CHAIR_001",
+      "role": "registration-structure",
+      "path": "generated/CHAIR_001/structure/structure.json",
+      "sourceName": "椅子構成JSON",
+      "mediaType": "application/json"
     }
   ],
   "registration-structure": {
