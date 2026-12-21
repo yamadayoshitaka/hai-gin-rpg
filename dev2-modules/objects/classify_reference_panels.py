@@ -17,6 +17,18 @@ def label_hits(text):
     words=set(re.findall(r"[a-z]+",text.lower()))
     return {LABELS[w] for w in words if w in LABELS} | {v for k,v in JP_LABELS.items() if k in re.sub(r"\s+","",text)}
 
+_paddle=None
+def paddle_heading(path):
+    global _paddle
+    try:
+        from paddleocr import PaddleOCR
+        if _paddle is None:
+            _paddle=PaddleOCR(use_angle_cls=False,lang="japan",use_gpu=False,show_log=False)
+        result=_paddle.ocr(str(path),cls=False)
+        return [line[1][0] for page in (result or []) if page for line in page if line[1][1]>=0.65]
+    except ImportError:
+        return []
+
 def heading_ocr(sheet, bbox, folder):
     x0,y0,x1,y1=bbox
     margin=max(32,int((y1-y0)*.45))
@@ -30,6 +42,9 @@ def heading_ocr(sheet, bbox, folder):
         for mode in ("6","7","11"):
             result=subprocess.run(["tesseract",str(path),"stdout","-l","jpn+eng","--psm",mode],capture_output=True,text=True,check=True)
             texts.append(result.stdout.strip())
+    if not any(label_hits(t) for t in texts):
+        gray.save(path)
+        texts.extend(paddle_heading(path))
     return texts
 
 def classify(folder):
