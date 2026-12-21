@@ -772,3 +772,7 @@ R01 実原画指定対応 68c748d3。合成テーブル run 50765421470 は GitH
 - 4e919fcd / ccb23d06: scoped OCR and silhouette ratio fusion, provisional 10% tolerance, conflicts retained. Real smoke run 50774984838 was in progress when checked.
 - 197e677e / abbd8fa1: semantic quantity expansion and JSON export. 0f8e29a3 / e24c1f45: spatial observations and unfiltered candidate IDs only; no actual semantic matching or geometry inference yet.
 - Next: verify latest Actions, connect observation export, implement evidence-based matching and geometry, then Blender, comparison, material/physics/ASSY/actions, QA/master/UI and B01–B07. No real-reference GLB or registration confirmed. dev2-objects only.
+
+
+### DEV2 static audit 2026-12-21
+Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml after 5a7abe4a. Findings: connected components cannot segment attached semantic parts; semantic matching remains unfiltered; boxes are hypotheses only; rotations absent; contact is not a joint; OCR conflicts do not gate prototype hull; measurements absoluteScaleKnown and per-view widths remain inconsistent after scaling; build() emits empty parts independently of real evidence; successful smoke can skip all real GLB generation. Prioritize semantic segmentation, consistent scale provenance, unified design JSON and explicit real generation/skip metrics before extending downstream registration. Static review only; Actions and visual quality not yet verified. No changes outside dev2-objects.
