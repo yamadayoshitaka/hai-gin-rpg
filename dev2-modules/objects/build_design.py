@@ -5,6 +5,23 @@ import math
 import re
 from pathlib import Path
 
+
+def build_part_candidates(evidence, object_scope):
+    """Expand semantic quantities without inventing spatial geometry."""
+    groups = {}
+    for row in evidence.get("parts", []):
+        if row.get("objectScope") != object_scope:
+            continue
+        groups.setdefault(row["label"], set()).add(int(row["quantity"]))
+    parts, conflicts = [], []
+    for label, counts in sorted(groups.items()):
+        if len(counts)!=1 or not 0<next(iter(counts))<=10000:
+            conflicts.append({"label":label,"quantityCandidates":sorted(counts)})
+            continue
+        for i in range(next(iter(counts))):
+            parts.append({"id":f"part-{len(parts)+1:04d}","label":label,"instance":i+1,"geometry":None,"dimensionsM":None,"positionM":None,"rotationDeg":None,"connections":[],"status":"semantic_candidate","reviewRequired":True})
+    return {"parts":parts,"quantityConflicts":conflicts,"generationReady":False}
+
 def build(root, object_id, material_id):
     root = Path(root)
     if not re.fullmatch(r"[A-Za-z0-9_-]+",object_id):
