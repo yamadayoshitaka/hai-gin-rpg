@@ -32,11 +32,24 @@ def extract(root):
                     parts.append(dict(source,label=p[1],quantity=int(p[2])))
                 if re.search(r"材質|仕上げ|加工|彫刻|角丸|material|finish",line,re.I):
                     notes.append(dict(source,text=line))
-    groups={}
+    # Preserve raw evidence; only group plausible dimension labels.
+    aliases={"全高さ":"全高","全体高さ":"全高","全体幅":"全幅","全奥行":"奥行","奥行き":"奥行"}
+    uncertain=[]
+    accepted=[]
     for d in dimensions:
+        label=re.sub(r"\s+","",d["label"])
+        label=re.sub(r"\s*[A-Z]\)$","",label)
+        label=aliases.get(label,label)
+        d["normalizedLabel"]=label
+        if not re.fullmatch(r"[一-龯ぁ-んァ-ンー]+",label) or not re.search(r"高|幅|奥行|厚|長|径|太|半径|間隔|深",label):
+            uncertain.append(d)
+        else:
+            accepted.append(d)
+    groups={}
+    for d in accepted:
         groups.setdefault((str(Path(d["image"]).parent),d["label"]),set()).add(round(d["meters"],6))
     conflicts=[{"objectScope":k[0],"label":k[1],"valuesMeters":sorted(v)} for k,v in groups.items() if len(v)>1]
-    return {"dimensions":dimensions,"parts":parts,"materialAndProcessNotes":notes,"conflicts":conflicts,"reviewRequired":True,"registrationReady":False}
+    return {"dimensions":accepted,"uncertainDimensions":uncertain,"parts":parts,"materialAndProcessNotes":notes,"conflicts":conflicts,"reviewRequired":True,"registrationReady":False}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
