@@ -9,7 +9,7 @@ on:
       - 'dev2-modules/objects/designs/**'
       - 'dev2-modules/objects/materials.json'
 permissions:
-  contents: read
+  contents: write
 jobs:
   generate:
     runs-on: ubuntu-24.04
@@ -39,3 +39,12 @@ jobs:
           name: chair-prototype
           path: dev2-modules/objects/generated/CHAIR_001/
           if-no-files-found: error
+      - name: Register validated candidate
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f -- dev2-modules/objects/generated/CHAIR_001/candidate.glb dev2-modules/objects/generated/CHAIR_001/physics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Register validated chair prototype candidate"
+          git push origin HEAD:dev2-objects
