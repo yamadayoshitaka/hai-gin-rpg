@@ -1,0 +1,41 @@
+name: DEV2 Audio Register
+on:
+  push:
+    branches: [dev2-audio]
+    paths:
+      - '.github/workflows/dev2-audio-register.yml'
+      - 'dev2-modules/audio/tools/**'
+      - 'dev2-modules/audio/manifests/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    if: github.ref == 'refs/heads/dev2-audio'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          python3 -m venv .audio-venv
+          .audio-venv/bin/pip install playwright==1.52.0
+          .audio-venv/bin/python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Download approved archives
+        run: .audio-venv/bin/python dev2-modules/audio/tools/discover-audio-packages.py
+      - name: Register verified audio
+        run: python3 dev2-modules/audio/tools/register-kenney-rpg-audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-registered-audio
+          path: dev2-modules/audio/assets/
+          if-no-files-found: error
+      - name: Commit verified audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev2-modules/audio/assets/
+          git diff --cached --quiet || git commit -m "Register verified DEV2 audio assets"
+          git push origin HEAD:dev2-audio
