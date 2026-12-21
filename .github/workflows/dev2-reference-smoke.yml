@@ -152,8 +152,25 @@ jobs:
                   assert (out/'visual-hull.glb').read_bytes()[:4]==b'glTF'
               (out/'real-hull-status.json').write_text(json.dumps(status,indent=2))
           PY
+      - name: Prepare registered TABLE_001 reference
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          sheet=Path('TABLE_001/file_00000000457482119102f1fd0a52229c.png')
+          folder=Path('/tmp/reference-output/panels')/sheet
+          report=json.loads((folder/'classified-panels.json').read_text())
+          dest=Path('/tmp/reference-input')
+          dest.mkdir(exist_ok=True)
+          for view in ('front','right','back','left'):
+              matches=[p for p in report['panels'] if p.get('view')==view and not p.get('documentRoles')]
+              if len(matches)!=1:
+                  raise ValueError(f'TABLE_001: ambiguous or missing {view}')
+              shutil.copyfile(folder/matches[0]['file'],dest/(view+'.png'))
+          PY
       - name: Create synthetic table references
-        if: inputs.reference_dir == '' || github.event_name == 'push'
+        if: github.event_name == 'workflow_dispatch' && inputs.reference_dir == ''
         run: |
           mkdir -p /tmp/reference-input
           python - <<'PY'
@@ -170,7 +187,7 @@ jobs:
       - name: Execute generic pipeline
         env:
           REFERENCE_DIR: ${{ inputs.reference_dir }}
-          OBJECT_ID: ${{ inputs.object_id || 'TABLE_SMOKE' }}
+          OBJECT_ID: ${{ inputs.object_id || 'TABLE_001' }}
           HEIGHT_M: ${{ inputs.height_m || '0.75' }}
         run: |
           source_dir=/tmp/reference-input
@@ -187,19 +204,19 @@ jobs:
           assert json.loads((p/'pipeline-report.json').read_text())['status']=='prototype_only'
           assert not json.loads((p/'validation.json').read_text())['registrationReady']
           PY
-      - name: Save synthetic table preview to DEV2 objects
+      - name: Save registered table candidate to DEV2 objects
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev2-objects'
         run: |
           set -eu
           dest=dev2-modules/objects/generated/TABLE_001
           mkdir -p "$dest"
           cp /tmp/reference-output/visual-hull.glb "$dest/candidate.glb"
-          printf '%s\n' '{"status":"prototype_only","source":"synthetic_table","registrationReady":false}' > "$dest/preview-status.json"
+          printf '%s\n' '{"status":"prototype_only","source":"registered_reference","registrationReady":false}' > "$dest/preview-status.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f "$dest/candidate.glb" "$dest/preview-status.json"
           if ! git diff --cached --quiet; then
-            git commit -m "Publish unapproved synthetic table preview"
+            git commit -m "Publish unapproved registered TABLE_001 candidate"
             git push origin HEAD:dev2-objects
           fi
       - uses: actions/upload-artifact@v4
