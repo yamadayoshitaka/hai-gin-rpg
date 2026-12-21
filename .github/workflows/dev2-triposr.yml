@@ -1,0 +1,56 @@
+name: DEV2 TripoSR CPU experiment
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-triposr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libglib2.0-0
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git /tmp/TripoSR
+          cd /tmp/TripoSR
+          git rev-parse HEAD
+          pip install torch==2.2.2 torchvision==0.17.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install 'numpy<2' wheel setuptools
+          pip install -r requirements.txt
+      - name: Prepare registered reference
+        run: |
+          mkdir -p /tmp/triposr-input /tmp/triposr-output
+          python dev2-modules/objects/split_reference_sheet.py dev2-modules/objects/references/TABLE_001/file_00000000457482119102f1fd0a52229c.png /tmp/triposr-input
+          python dev2-modules/objects/classify_reference_panels.py /tmp/triposr-input
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          p=Path('/tmp/triposr-input')
+          report=json.loads((p/'classified-panels.json').read_text())
+          matches=[x for x in report['panels'] if x.get('view')=='front' and not x.get('documentRoles')]
+          assert len(matches)==1, 'Unique front view required'
+          shutil.copyfile(p/matches[0]['file'], '/tmp/triposr-output/front.png')
+          PY
+      - name: Generate experimental mesh
+        env:
+          OMP_NUM_THREADS: '4'
+          MKL_NUM_THREADS: '4'
+        run: |
+          cd /tmp/TripoSR
+          python run.py /tmp/triposr-output/front.png --device cpu --chunk-size 4096 --mc-resolution 128 --model-save-format glb --output-dir /tmp/triposr-output
+          find /tmp/triposr-output -type f
+          test -s /tmp/triposr-output/0/mesh.glb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triposr-table-experiment
+          path: /tmp/triposr-output
