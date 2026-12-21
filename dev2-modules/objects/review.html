@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・承認・履歴</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #555;padding:12px;margin:8px 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>検証・承認・履歴</h1><p id="status" role="status"></p><div id="compare" class="compare"></div><label>検証成果物JSON<input id="file" type="file" accept=".json"></label><main id="main"></main><button disabled>正式承認（永続保存・権限検証未接続）</button><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・承認・履歴</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #555;padding:12px;margin:8px 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>検証・承認・履歴</h1><p id="status" role="status"></p><div id="compare" class="compare"></div><label>検証成果物JSON<input id="file" type="file" accept=".json"></label><main id="main"></main><section id="approval"><h2>ASSY承認要求</h2><div id="choices"></div><label>承認根拠<input id="evidence"></label><button id="exportApproval" disabled>選択ASSYの承認要求JSON保存</button><p>保存したJSONをリポジトリへ登録し、DEV2 ASSY approval Actionsのrequest_pathに指定してください。保存だけでは正式承認されません。</p></section><script type="module">
 import {objectId,href,element,loadJSON} from './studio-ui.mjs';
 const status=document.querySelector('#status'),main=document.querySelector('#main'),compare=document.querySelector('#compare');
 function panel(parent,label,value){const s=element('section','');s.append(element('h2',label),element('pre',JSON.stringify(value??null,null,2)));parent.append(s);}
@@ -8,6 +8,14 @@ try{
  const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id);
  if(!item)throw Error('未登録ID');
  status.textContent=id+' — 確認専用';
+ const choices=document.querySelector('#choices'),button=document.querySelector('#exportApproval'),evidence=document.querySelector('#evidence'),selected=new Map();
+ const ready=registry.items.filter(x=>{const r=x.revisionHistory?.[x.candidateRevision];return x.kind!=='PART'&&r?.kind!=='PART'&&r?.verification==='passed'&&r.integrityReady===true&&r.rightsMetadataReady===true&&Array.isArray(r.missing)&&r.missing.length===0;});
+ const refresh=()=>button.disabled=!selected.size||!evidence.value.trim();
+ for(const x of ready){const label=element('label',''),check=element('input','',{type:'checkbox'});check.checked=x.id===id;if(check.checked)selected.set(x.id,x);check.onchange=()=>{if(check.checked)selected.set(x.id,x);else selected.delete(x.id);refresh();};label.append(check,document.createTextNode(x.name+' / '+x.id));choices.append(label,element('div',''));}
+ if(!ready.length)choices.append(element('p','承認可能な候補なし'));
+ evidence.oninput=refresh;refresh();
+ button.onclick=()=>{if(button.disabled)return;const requests=[...selected.values()].map(x=>({objectId:x.id,revisionId:x.candidateRevision,expectedActiveRevision:x.activeRevision??null,decision:'approve',evidence:evidence.value.trim()}));const url=URL.createObjectURL(new Blob([JSON.stringify(requests,null,2)],{type:'application/json'}));const a=element('a','',{href:url,download:'approval-request.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+
  panel(compare,'正式リビジョン',item.activeRevision);
  panel(compare,'候補リビジョン',item.candidateRevision);
  panel(compare,'履歴',item.revisions??item.history??'履歴未取得');
