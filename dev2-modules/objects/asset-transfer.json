@@ -37,6 +37,15 @@
       "path": "generated/CHAIR_001/structure/structure.json",
       "sourceName": "椅子構成JSON",
       "mediaType": "application/json"
+    },
+    {
+      "id": "TABLE_001_DETAIL",
+      "assetId": "TABLE_001",
+      "role": "reference-primary",
+      "path": "references/TABLE_001/file_00000000457482119102f1fd0a52229c.png",
+      "sourceName": "木製テーブル原画.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1618094
     }
   ],
   "registration-structure": {
