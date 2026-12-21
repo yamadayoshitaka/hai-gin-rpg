@@ -787,3 +787,15 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 ### DEV2 development continuity rule (2026-12-21)
 - Before rediscovery or diagnostic batch creation, search same-day project chats for established design, implementation, deployment routes, URLs, commits and artifact IDs. Reuse confirmed facts; verify only current execution state and discrepancies in GitHub. No exhaustive artifact search.
 - Checkpoint: 1a5fc569; run 50789651442; artifact 17431759086 (about 2.29 GB). Blender skipped; integration, upload and Pages deployment succeeded; public byte verification failed with 18 HTTP 404 responses. Failed path not logged. Preserve existing game byte checks and generated TABLE_001 GLB; do not regenerate. Next: identify failed URL, correct publication, verify viewer, then chair/actions/ASSY/audio.
+
+
+## DEV2 独立公開・ASSY承認管理（2026-12-21 確定）
+- 開発元は従来の dev2-* ブランチ、統合先 dev2。公開先は yamadayoshitaka/hai-gin-rpg-dev2 の GitHub Pages。公開URL https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/ 。
+- publish-dev2.yml は dev2 ディレクトリのみ取得し source-revision.txt で差分判定、10分間隔の定期実行。同一リビジョンは定期公開省略。定期省略の実測は未確認。
+- 公開成功 run 50796277039、旧公開切断 dcd69164、統合検証 run 50796848920 成功。MAIN同期・旧公開呼出を廃止。既存ゲームは変更しない。監査時294ファイル、3665728 bytes。旧約2.29GB。
+- O01: オブジェクト一覧をマスタ分類とASSY構成の階層で表示。共通部品はID参照。
+- O02: 未承認・承認済・生成待ち・生成失敗のセクション。配下件数を表示。
+- O03: 承認はASSY単位のみ。部品承認不要。全選択・分類選択・複数選択・一括承認・一括差戻し。GLB存在・整合性検査、不適合除外。構成・形状・材質変更で再承認。
+- O04: ASSYまたは部品選択で専用3Dビューアへ遷移。一覧・登録情報は別画面。戻る際に展開状態・スクロール復元。スマホ回転・ピンチ対応。
+- O05: 原画・採寸・登録情報表示修正。O06: 共通生成・材質・テクスチャ改善（個別家具専用処理禁止）。O07: 統合検査・独立公開。
+- TABLE_001 は表示確認済みだが品質未承認、原画欠落・登録情報エラーあり。O01〜O07は未実装。
