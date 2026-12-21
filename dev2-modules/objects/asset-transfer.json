@@ -22,5 +22,13 @@
       "sizeBytes": 518596,
       "sha256": "beacccd5ec33f3d1f6a43d00796da94dc44d994a05e67e747123e0639977685a"
     }
-  ]
+  ],
+  "registration-structure": {
+    "script": "registration/structure.py",
+    "persistentRootArgument": "--persistent-root",
+    "output": "{objectId}/structure/structure.json",
+    "status": "candidate",
+    "reviewRequired": true,
+    "overwrite": false
+  }
 }
