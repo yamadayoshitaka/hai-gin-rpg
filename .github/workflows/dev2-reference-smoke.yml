@@ -121,6 +121,8 @@ jobs:
               geometry=scale_box_candidates(spatial,fused)
               assert not geometry['generationReady']
               (out/'geometry-candidates.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2))
+              unified={'schemaVersion':1,'objectScope':fused['objectScope'],'measurements':result,'dimensionEvidence':fused,'semanticInventory':parts,'spatialEvidence':spatial,'geometryEvidence':geometry,'generationReady':False,'registrationReady':False}
+              (out/'unified-design.json').write_text(json.dumps(unified,ensure_ascii=False,indent=2))
               count+=1
           assert count>0, 'No measurable real reference panels'
           print('Measured real reference sheets:',count)
