@@ -83,7 +83,8 @@
                   "detail",
                   "exploded",
                   "joint",
-                  "state"
+                  "state",
+                  "composite"
                 ]
               },
               "widthPx": {
@@ -132,8 +133,44 @@
                 },
                 "minItems": 6,
                 "maxItems": 6
+              },
+              "views": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "front",
+                    "right",
+                    "back",
+                    "left",
+                    "top",
+                    "bottom",
+                    "perspective",
+                    "detail",
+                    "exploded",
+                    "joint",
+                    "state"
+                  ]
+                }
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "view": {
+                      "const": "composite"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "views"
+                  ]
+                }
+              }
+            ]
           }
         },
         "allOf": [
