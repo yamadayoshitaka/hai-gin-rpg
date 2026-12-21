@@ -12,8 +12,8 @@
       "image": {
         "imageId": "CHAIR_001_DETAIL",
         "view": null,
-        "widthPx": null,
-        "heightPx": null,
+        "widthPx": 1536,
+        "heightPx": 1024,
         "projection": "unknown",
         "provenance": "generated",
         "license": null
@@ -22,29 +22,29 @@
     {
       "role": "design",
       "path": "designs/CHAIR_001.json",
-      "sha256": null
+      "sha256": "2f30a050efe9aa865aec7edd2caa5e852a56740e8af9deb03d2472d5f732c037"
     },
     {
       "role": "actions",
       "path": "designs/CHAIR_001.actions.json",
-      "sha256": null
+      "sha256": "fa17b768855b404044b8335a35d9582c76505b17d22b8e9effdb7d75c97e7b20"
     },
     {
       "role": "material",
       "path": "materials.json",
-      "sha256": null
+      "sha256": "931915f37a3380fb153131785715563653ca990e8175e813f64b5e3ab1659018"
     }
   ],
   "missingInformation": [
     {
-      "field": "inputs[0].image",
+      "field": "inputs[0].image.view",
       "severity": "blocking",
-      "reason": "Inspect actual image dimensions, view composition and rights before registration"
+      "reason": "Confirm actual reference view composition"
     },
     {
-      "field": "inputs[1..3].sha256",
+      "field": "inputs[0].image.license",
       "severity": "blocking",
-      "reason": "Compute SHA256 from actual repository bytes"
+      "reason": "Confirm generated reference usage rights"
     }
   ]
 }
