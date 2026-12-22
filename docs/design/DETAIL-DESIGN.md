@@ -1172,3 +1172,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 速度設定をブラウザlocalStorage (`dev2-map-walk-speed-v1`) に永続化。未設定時は初期値7、保存済みの3〜12だけ復元。`c0d06695`、`b4643515`。実機確認待ち。
 
 - 2026-12-23 `397a8156`: プライベートブラウズ等でlocalStorageが利用不可の場合も速度スライダー・3Dビューアを継続動作させる例外処理。速度保存のみ省略、初期速度7を維持。
+
+- 2026-12-23 マップ物理データ層を追加：`fd0810c8` terrainEnvironmentState（温度・濡れ・燃焼・凍結・侵食の決定的状態算出）、`048ac91d` terrainImpactProposal（衝撃力・半径・深さからセル標高変更案を算出）。2Dセルが正本であり、関数は副作用なし。描画・衝突への実接続、状態の永続化、総合試験は未完了。旧GLB再生成なし。
