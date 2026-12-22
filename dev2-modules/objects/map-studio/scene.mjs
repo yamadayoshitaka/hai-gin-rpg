@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
 import {compileMap} from './compile.mjs';
+import {createTerrainTextures} from './terrain-textures.mjs';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,compileMap(map,tiles,assets));}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,tile:c.shape+':'+c.walkable}))};
@@ -27,7 +28,19 @@ export async function showCompiled(container,compiled){
  const camera=new THREE.PerspectiveCamera(55,1,.1,500),controls=new OrbitControls(camera,renderer.domElement);
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,2);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,60,20);scene.add(sun);
- for(const g of compiled.terrain){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:g.color,roughness:.9,side:THREE.DoubleSide}));mesh.userData.baseColor=new THREE.Color(g.color);terrainMeshes.push(mesh);scene.add(mesh);}
+ const terrainTextures=createTerrainTextures(THREE);
+ for(const g of compiled.terrain){
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);geo.computeVertexNormals();
+  const uv=[];const vertical=['cliff','boundary','waterfall','rock-detail'].includes(g.id);
+  for(let i=0;i<g.vertices.length;i+=3){
+   const x=g.vertices[i],y=g.vertices[i+1],z=g.vertices[i+2];
+   uv.push((vertical?z:x)/2,(vertical?y:z)/2);
+  }
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  const mapTexture=terrainTextures.get(g.id);
+  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,roughness:.92,side:THREE.DoubleSide});
+  const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(mapTexture?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
+ }
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;scene.add(obj);obj.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  applyEnvironment();
@@ -45,5 +58,5 @@ export async function showCompiled(container,compiled){
 
  toggle.onclick=()=>{if(walker){walker=null;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}for(let j=0;j<map.height&&!walker;j++)for(let i=0;i<map.width&&!walker;i++){const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){controls.enabled=false;toggle.textContent='俯瞰に戻る';}};
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;if(walker){if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,(Math.cos(heading)*x+Math.sin(heading)*z)*dt*3,(-Math.sin(heading)*x+Math.cos(heading)*z)*dt*3)}camera.position.set(walker.x,walker.y+1.65,walker.z);camera.lookAt(walker.x+Math.sin(heading),walker.y+1.65,walker.z+Math.cos(heading));}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
- return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());renderer.dispose();container.replaceChildren();}};
+ return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
 }
