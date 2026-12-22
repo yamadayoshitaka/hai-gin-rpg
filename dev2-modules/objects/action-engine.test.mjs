@@ -26,3 +26,11 @@ test('combat motion uses separate registered preview adapter and fails closed fo
 
 // Existing REG04 runtime adapter must remain available alongside person preview.
 test('existing motion/physics/state bridge remains compatible',async()=>{let committed=0;const e=createMotionActionEngine({master,rules,resolveTarget:()=>({path:[],instanceId:'i'}),resolveMotion:()=>({kind:'none'}),playMotion:async()=>({ok:true}),executePhysical:async()=>({ok:true}),commitState:async()=>{committed++;return {ok:true}}});assert.equal((await e.run({actionId:'inspect',target:{kind:'assembly',assemblyId:'A'}},{instanceId:'i'})).ok,true);assert.equal(committed,1);});
+
+
+test('person action sound bindings reference only registered action and licensed sound identifiers',()=>{
+ const bindings=load('./action-sound-bindings.json');
+ const known=new Set(master.actions.map(a=>a.id));
+ const available=new Set(['kenney_impact_footstep_concrete_000','kenney_impact_impactMetal_medium_000','kenney_impact_impactSoft_medium_000','kenney_rpg_metalLatch']);
+ for(const [id,binding] of Object.entries(bindings.actions)){assert.ok(known.has(id),id);assert.ok(available.has(binding.soundId),id);assert.ok(['start','impact','foot_contact'].includes(binding.event));}
+});
