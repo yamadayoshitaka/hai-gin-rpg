@@ -41,6 +41,42 @@ jobs:
           assert g["skins"] and len(g["animations"])>=16
           print("GLB bytes",len(b),"skins",len(g["skins"]),"animations",len(g["animations"]))
           PY
+      - name: Validate skin weights and animation channels
+        run: |
+          python - <<'PY'
+          import json,struct,math
+          from pathlib import Path
+          b=Path("dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb").read_bytes()
+          n=struct.unpack_from("<I",b,12)[0]
+          g=json.loads(b[20:20+n])
+          binary=b[28+n:]
+          def read(i):
+              a=g["accessors"][i];v=g["bufferViews"][a["bufferView"]]
+              fmt={5126:"f",5121:"B",5123:"H",5125:"I"}[a["componentType"]]
+              count={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4,"MAT4":16}[a["type"]]
+              size=struct.calcsize("<"+fmt*count)
+              offset=v.get("byteOffset",0)+a.get("byteOffset",0)
+              return [struct.unpack_from("<"+fmt*count,binary,offset+j*v.get("byteStride",size)) for j in range(a["count"])]
+          joints=len(g["skins"][0]["joints"])
+          checked=0
+          for mesh in g["meshes"]:
+              for p in mesh["primitives"]:
+                  a=p["attributes"]
+                  if "WEIGHTS_0" not in a: continue
+                  w=read(a["WEIGHTS_0"]);j=read(a["JOINTS_0"])
+                  assert len(w)==len(j)
+                  assert all(abs(sum(x)-1)<.002 and min(x)>=0 for x in w)
+                  assert all(max(x)<joints for x in j)
+                  checked+=len(w)
+          assert checked>0
+          for anim in g["animations"]:
+              assert anim["channels"]
+              for sampler in anim["samplers"]:
+                  t=[x[0] for x in read(sampler["input"])]
+                  assert all(math.isfinite(x) for x in t) and all(y>x for x,y in zip(t,t[1:]))
+                  assert all(math.isfinite(x) for row in read(sampler["output"]) for x in row)
+          print("Validated weighted vertices",checked,"joints",joints,"animations",len(g["animations"]))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-envelope-not-approved
