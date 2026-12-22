@@ -127,3 +127,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 ## Standalone viewer publication verified
 - Integration run 51082580144 SUCCESS; dev2/objects/map-studio/viewer.html blob 30fa683f275c56743dd4ba16126a9ca344bc2ffd and index.html blob 93c44f38e281850c8b96c371e8472d2b00e2cf87 match dev2-objects sources.
 - Dedicated Pages publisher run 51082455408 SUCCESS, including served-file byte comparison of viewer.html, index.html, and scene.bundle.js. Device-side joystick, map navigation and browser rendering remain manual acceptance tasks.
+
+## Terrain rock geometry increment
+- terrain.mjs deterministic indexed low-poly rockFormationMesh per rock tile, commit 889da0f2.
+- compile.mjs groups rock details into a single rock-detail terrain mesh/draw call (d4e41e3a), no new GLB or source map mutation.
+- terrain-regression.test.mjs adds deterministic geometry/grouping checks (18458c9d). Integration, test Actions and public deploy must be verified after this checkpoint. Rock geometry is an initial lightweight approximation, not final photorealistic cliff/waterfall assets.
