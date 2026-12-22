@@ -1,0 +1,31 @@
+name: DEV2 face fitting verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/person-engine/face_fit.py'
+      - 'dev2-modules/objects/unified/person-engine/face_regions.py'
+      - 'dev2-modules/objects/unified/person-engine/landmark_adapter.py'
+      - 'dev2-modules/objects/unified/person-engine/detect_face.py'
+      - '.github/workflows/dev2-face-fit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dev2-modules/objects/unified/person-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python face_fit.py
+      - run: python face_regions.py
+      - run: python landmark_adapter.py
+      - run: python -m py_compile detect_face.py
+      - run: python -m pip install mediapipe==0.10.21
+      - run: python -c "from mediapipe.tasks.python import vision; from mediapipe.tasks.python import BaseOptions; assert vision.FaceLandmarker and BaseOptions.Delegate.CPU is not None"
