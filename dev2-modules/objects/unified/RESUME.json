@@ -28,5 +28,19 @@
     "generateMissingImages": true,
     "approvalRequired": true
   },
-  "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success."
+  "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success.",
+  "stageEvidence": {
+    "reference-intake": {
+      "status": "review_required",
+      "run": 50984907762,
+      "job": 157401499934,
+      "artifact": 17515617856,
+      "verifiedReferenceCount": 4,
+      "missingDomains": [
+        "building",
+        "map_tile",
+        "person"
+      ]
+    }
+  }
 }
