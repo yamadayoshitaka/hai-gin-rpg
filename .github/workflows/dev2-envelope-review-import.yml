@@ -1,0 +1,61 @@
+name: DEV2 envelope review import
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-envelope-review-import.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51061376747
+          artifact-ids: 17547704793
+          path: ${{ runner.temp }}/review
+      - name: Persist verified candidate without replacement
+        env:
+          REVIEW: ${{ runner.temp }}/review
+        run: |
+          python3 - <<'PY'
+          import os,json,hashlib,shutil
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          asset='PERSON_ENVELOPE_EXPERIMENT_001'
+          matches=list(Path(os.environ['REVIEW']).rglob('candidate.json'))
+          assert len(matches)==1
+          src=matches[0].parent
+          m=json.loads(matches[0].read_text())
+          digest=hashlib.sha256((src/'candidate.glb').read_bytes()).hexdigest()
+          assert m['assetId']==asset and m['glbSha256']==digest and not m['publicationAllowed']
+          v=json.loads((src/'validation/posed-validation.json').read_text())
+          assert v['uniqueAnimations']>=16 and not v['visualApproval']
+          for view in ('front','side','back'):
+              assert (src/'validation'/ (view+'.png')).stat().st_size>0
+          dest=root/'generated'/asset
+          assert not dest.exists(), 'Existing candidate must not be overwritten'
+          shutil.copytree(src,dest)
+          p=root/'registry.json'
+          registry=json.loads(p.read_text())
+          assert not any(x['id']==asset for x in registry['items'])
+          registry['items'].append(dict(id=asset,name='剣士（体型補正・未承認試作）',categoryId='person',domain='person',candidateModel=f'generated/{asset}/candidate.glb',candidateRevision=digest,activeRevision=None,status='candidate',registrationReady=False,behaviorVerification='review_required',viewerEnabled=True,referenceAssetId='PERSON_REF_SWORDSMAN_001',viewerMaterialId='FABRIC_NAVY_COAT',candidateMetadata=f'generated/{asset}/candidate.json',partDefinition=f'generated/{asset}/parts.json'))
+          p.write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001 dev2-modules/objects/registry.json
+          git commit -m "Persist verified unapproved envelope review candidate"
+          git push origin HEAD:dev2-objects
+  integrate:
+    needs: import
+    uses: ./.github/workflows/dev2-integrate.yml
+    permissions:
+      contents: write
