@@ -893,3 +893,6 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 ### 上下面・仮寸法入力追加 (2026-12-22)
 - dff36d47: 上下面の方向入力と比較、horizontalConstraintViews による任意拘束、previewHeightM による仮全高からの暫定幅/奥行推定を追加。仮寸法はblockingIssuesに明示し正式登録不可。既存四方向のローカル3種別回帰・上面拘束付き仮寸法テスト成功。実上面図での生成未検証。
 - プロンプト更新 96851c5f。初回の実原画 run 50962295285 は依存導入と回帰テスト成功、実原画処理進行中。追加コードは不要なテーブル再起動を避けskip ci、次回入力更新で起動する。
+
+### 実原画初回バッチ完走 (2026-12-22)
+- run 50962295285, job 157327416552: GitHub上で全工程成功確認（依存導入、回帰、登録済みTABLE_001実原画、成果物保存）。artifact recognition-candidate ID 17506543472、2481714 bytes。未承認候補、視覚品質や実機動作は未確認。公開なし。即時再開時はこのrunを直接参照し、対象を新規原画へ切り替える。
