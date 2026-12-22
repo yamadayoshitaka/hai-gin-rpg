@@ -1,0 +1,17 @@
+name: DEV2 reference import inventory
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-import-reference-inventory.yml']
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate original reference images
+        run: |
+          git fetch --no-tags origin dev
+          git rev-parse FETCH_HEAD
+          git ls-tree -r --name-only FETCH_HEAD | grep -Ei '\.(png|jpe?g|webp)$' | grep -Ei 'reference|character|person|portrait|front|back|side|hero|原画|人物' | head -200
