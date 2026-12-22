@@ -87,3 +87,16 @@ test('natural elevation uses continuous shared corners without block boundary wa
  assert.equal(left.vertices[7],right.vertices[10]);
  assert.equal(boundaryMesh(m,tiles).indices.length,0);
 });
+
+
+test('compiled natural ground matches triangle collision height at off-diagonal samples',()=>{
+ const m=map(2,2);m.cells[0].height=0;m.cells[1].height=4;m.cells[2].height=2;m.cells[3].height=8;
+ const compiled=compileMap(m,tiles,new Map());const mesh=compiled.terrain.find(g=>g.id==='grass');
+ const cornerHeights=(x,z)=>{const corners=[0,1,2,3].map(k=>mesh.vertices[k*3+1]);return corners};
+ for(const [x,z] of [[.4,.2],[1.6,.4],[.4,1.6],[1.7,1.8]]){
+  const u=x/2,f=z/2;const v=mesh.vertices;
+  const a=v[1],b=v[4],e=v[7],d=v[10];
+  const expected=u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);
+  assert.ok(Math.abs(groundAt(m,tiles,x,z)-expected)<1e-5,'height mismatch at '+x+','+z);
+ }
+});
