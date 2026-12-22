@@ -1023,3 +1023,8 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Provisional source anchor correspondence
 - anchor_candidates.py cf803c18; workflow b34c2140 run 51046558220 success. Region-normalized nearest unique vertex proposals, assumed native axes X/Y, output anchor-candidates.json. This is heuristic, not calibrated or approved. Identity, orientation and visual correspondence still require verification. No mesh deformation or GLB changes.
+
+### Projection diagnostics and deformation
+- evaluate_projection.py 437dc68d, workflow cc350ffb run 51047128664 success: 40 anchors each, held-out RMSE 17.82/9.47 px, max 49.96/21.90 px. Both exceed provisional 5px threshold; no approval.
+- projection_offsets.py 7d257d34, deform_source.py d5d0d1f7; synthetic tests workflow 82b18846 run 51047317857 success. Native coordinate displacement bounded, topology unchanged, identity review gate tested. Actual mesh and rig integration pending.
+- refine_anchors.py 81c3e938, workflow 644807a6, up to four iterations accepting only improved held-out residual. Diagnostic only; real identity and geometry review remain required.
