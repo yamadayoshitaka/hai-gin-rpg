@@ -79,3 +79,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Preview bundle build run 51077516956 completed success, commit step succeeded; scene.bundle.js blob SHA changed from 7c0ad377acf163b97a05c41f4debcf460c0a3892 to 5d9b18ae08eb33fc12914f9a86986b4c4c647a56.
 - Replaced 4 directional buttons with a touch/pointer 360-degree analog stick in scene.mjs, SHA 2111a9f1604ef997a803668fece92488a271aed0. Movement magnitude scales with drag distance; pointer capture resets on release/cancel.
 - New joystick source requires subsequent bundle workflow success and mobile visual test; do not claim published until verified.
+
+## Analog preview bundle acceptance and integration trigger
+- Run 51078397768: preview bundle job completed success, including commit step; resulting scene.bundle.js blob SHA 95dc81f018ea7fde8070d651172312d2089eeab5.
+- Run 51078397493: terrain regression job completed success.
+- DEV2 integration workflow now also triggers on map-studio scene.bundle.js/index.html/tiles.json changes (b251541bf12e0fe2a9973fabad3e62f70d200675); this is DEV2-only and does not modify legacy branches.
+- Integration/publish for the joystick bundle still requires independent workflow and public-site verification.
