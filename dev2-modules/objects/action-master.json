@@ -93,9 +93,18 @@
       "contactVerified": false
     },
     {
+      "id": "idle",
+      "label": "待機",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "idle",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
       "id": "walk",
       "label": "歩行",
-      "category": "combat_motion",
+      "category": "locomotion",
       "requestedState": null,
       "clipBinding": "walk",
       "loop": true,
@@ -104,7 +113,7 @@
     {
       "id": "run",
       "label": "走る",
-      "category": "combat_motion",
+      "category": "locomotion",
       "requestedState": null,
       "clipBinding": "run",
       "loop": true,
@@ -223,6 +232,16 @@
     "objectBindingsSeparate": true,
     "conditionsSeparate": true,
     "physicalEventsDerivedFromSimulation": true,
-    "recursiveExecution": false
+    "recursiveExecution": false,
+    "locomotion": {
+      "idleAction": "idle",
+      "walkAction": "walk",
+      "runAction": "run",
+      "walkThresholdMps": 0.08,
+      "runThresholdMps": 5.5,
+      "runEnabled": false,
+      "animationBindingsSeparate": true,
+      "physicsAuthoritative": true
+    }
   }
 }
