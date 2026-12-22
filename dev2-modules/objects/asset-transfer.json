@@ -61,6 +61,16 @@
       "mediaType": "image/png",
       "sizeBytes": 1047563,
       "sha256": "8aa3e6281f221814068c5e0ca51abb47ec998f5a6daf98768ba79d1e4c9bb477"
+    },
+    {
+      "id": "CHANDELIER_002_DETAIL",
+      "assetId": "CHANDELIER_002",
+      "role": "reference-primary",
+      "path": "references/CHANDELIER_002/reference.png",
+      "sourceName": "木製シャンデリア新設計図.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1451639,
+      "sha256": "4235510ee01079725532b4f90b862c73ee698063c53ad616e861674c87dc5695"
     }
   ],
   "registration-structure": {

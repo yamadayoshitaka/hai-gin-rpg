@@ -42,6 +42,10 @@ def validate(req, materials):
             raise ValueError("inference provenance requires field and reason")
     for s in req["sources"]:
         if s["role"] not in ROLES: raise ValueError("unknown source role")
+        if "cropPx" in s:
+            b=s["cropPx"]; vec(b,4)
+            if s["role"] not in ALL_VIEWS or any(type(x) is not int for x in b) or not (0<=b[0]<b[2] and 0<=b[1]<b[3]):
+                raise ValueError("cropPx requires explicit direction and integer pixel bounds")
     parts = req.get("parts",[])
     partids = {ident(p["id"]) for p in parts}
     if len(partids)!=len(parts): raise ValueError("duplicate part ID")
@@ -92,7 +96,14 @@ def extract(req, output, module):
     selected={}; lineage=[]; sheetdirs=[]
     for i,(s,p,digest) in enumerate(registered_sources(req,module)):
         role=s["role"]
-        lineage.append({"role":role,"path":s["path"],"sha256":digest})
+        lineage.append({"role":role,"path":s["path"],"sha256":digest,**({"cropPx":s["cropPx"]} if "cropPx" in s else {})})
+        if "cropPx" in s:
+            b=s["cropPx"]; image=Image.open(p)
+            if b[2]>image.width or b[3]>image.height: raise ValueError("cropPx outside source bounds")
+            cropped=output/"crops"/(str(i)+".png")
+            cropped.parent.mkdir(exist_ok=True)
+            image.crop(tuple(b)).save(cropped)
+            p=cropped
         if role=="sheet":
             d=output/"sheets"/str(i); d.mkdir(parents=True)
             for script in ("split_reference_sheet.py","classify_reference_panels.py"):
@@ -300,3 +311,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("request"); p.add_argument("output")
     p.add_argument("--blender",default="blender")
     a=p.parse_args(); run(a.request,a.output,blender=a.blender)
+
