@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {terrainMesh,boundaryMesh,placementTransform} from './terrain.mjs';
 import {applyHeightBrush} from './height-brush.mjs';
 import {compileMap} from './compile.mjs';
+import {groundAt,moveWalker} from './walk.mjs';
 const tiles=new Map([['grass',{id:'grass',shape:'flat',walkable:true,color:'#777'}],['slope',{id:'slope',shape:'slope',walkable:true,color:'#777'}],['steps',{id:'steps',shape:'steps',walkable:true,color:'#777'}],['cliff',{id:'cliff',shape:'cliff',walkable:false,color:'#777'}]]);
 const map=(w=3,h=3)=>({version:1,width:w,height:h,cellSizeM:2,cells:Array.from({length:w*h},()=>({tile:'grass',height:0})),instances:[]});
 test('mountain/valley and source immutability',()=>{const m=map(),a=applyHeightBrush(m,{x:1,z:1,radius:2,strength:3,mode:'raise'}),b=applyHeightBrush(a,{x:1,z:1,radius:1,strength:5,mode:'lower'});assert.equal(m.cells[4].height,0);assert.equal(a.cells[4].height,3);assert.equal(b.cells[4].height,-2);});
@@ -11,3 +12,7 @@ test('slope, step and cliff surface elevations',()=>{const m=map();for(const [sh
 test('boundary wall for unequal adjacent cells',()=>{const m=map(2,1);m.cells[1].height=2;assert.ok(boundaryMesh(m,tiles).indices.length>0);});
 test('compiler exports walkability and grouped terrain',()=>{const m=map();m.cells[4].tile='cliff';const compiled=compileMap(m,tiles,new Map());assert.equal(compiled.walkCells[4].walkable,false);assert.ok(compiled.terrain.length>=2);});
 test('reject invalid brushes',()=>{assert.throws(()=>applyHeightBrush(map(),{radius:0}));assert.throws(()=>applyHeightBrush(map(),{mode:'unknown'}));});
+
+test('ground height interpolates slope and steps and rejects cliffs',()=>{const m=map(3,1);m.cells[0].tile='slope';m.cells[1].tile='steps';m.cells[2].tile='cliff';assert.equal(groundAt(m,tiles,1,1),.5);assert.equal(groundAt(m,tiles,3,1),.5);assert.equal(groundAt(m,tiles,5,1),null);});
+test('walker rejects cliffs and tall ledges',()=>{const m=map(3,1);m.cells[1].tile='cliff';let p={x:1,y:0,z:1};assert.deepEqual(moveWalker(m,tiles,[],p,2,0),p);m.cells[1].tile='grass';m.cells[1].height=2;assert.deepEqual(moveWalker(m,tiles,[],p,2,0),p);});
+test('walker climbs quarter-metre steps and respects solid obstacles',()=>{const m=map(3,1);m.cells[1].tile='steps';let p={x:1,y:0,z:1};p=moveWalker(m,tiles,[],p,2,0);assert.equal(p.x,3);assert.equal(p.y,.5);const obstacle=[{minX:3,maxX:4,minY:0,maxY:2,minZ:0,maxZ:2,walkSurface:false}];assert.equal(moveWalker(m,tiles,obstacle,{x:1,y:0,z:1},2,0).x,1);});
