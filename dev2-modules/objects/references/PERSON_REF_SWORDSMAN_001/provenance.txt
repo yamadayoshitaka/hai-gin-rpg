@@ -1,0 +1,7 @@
+sourceCommit=0375604bc704ece78c36f3d7d5bfca538d4b1935
+assets/ai-reference/swordsman/equipped-front.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/equipped-front.png
+assets/ai-reference/swordsman/equipped-side.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/equipped-side.png
+assets/ai-reference/swordsman/equipped-back.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/equipped-back.png
+assets/ai-reference/swordsman/outfit-front.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/outfit-front.png
+assets/ai-reference/swordsman/outfit-side.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/outfit-side.png
+assets/ai-reference/swordsman/outfit-back.png -> dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/outfit-back.png
