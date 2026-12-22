@@ -86,6 +86,7 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
+          node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
