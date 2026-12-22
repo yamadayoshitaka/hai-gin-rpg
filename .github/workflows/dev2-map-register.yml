@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       map_id:
-        required: true
+        required: false
         type: string
 permissions:
   contents: write
@@ -30,13 +30,20 @@ jobs:
           set -euo pipefail
           cd dev2-modules/objects/map-studio
           shopt -s nullglob
-          if [[ -n "$MAP_ID" ]]; then [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]]; files=("drafts/$MAP_ID.json"); else files=(drafts/*.json); fi
+          if [[ -n "$MAP_ID" ]]; then
+            [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Invalid map ID"; exit 1; }
+            [[ -f "drafts/$MAP_ID.json" ]] || { echo "::error::Draft not found: $MAP_ID"; exit 1; }
+            files=("drafts/$MAP_ID.json")
+          else
+            files=(drafts/*.json)
+          fi
+          echo "Drafts discovered: ${#files[@]}"
           for file in "${files[@]}"; do
             id=$(basename "$file" .json)
             [[ -f "maps/$id.json" ]] && continue
             node register-map.mjs "$file" "$id"
           done
-          [[ -n "$(git status --porcelain -- maps/)" ]] || exit 0
+          if [[ -z "$(git status --porcelain -- maps/)" ]]; then echo "No new maps to register"; exit 0; fi
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add maps/
