@@ -9,7 +9,7 @@ const map=(w=3,h=3)=>({version:1,width:w,height:h,cellSizeM:2,cells:Array.from({
 test('mountain/valley and source immutability',()=>{const m=map(),a=applyHeightBrush(m,{x:1,z:1,radius:2,strength:3,mode:'raise'}),b=applyHeightBrush(a,{x:1,z:1,radius:1,strength:5,mode:'lower'});assert.equal(m.cells[4].height,0);assert.equal(a.cells[4].height,3);assert.equal(b.cells[4].height,-2);});
 test('smoothing uses snapshot, preserving height limits',()=>{const m=map();m.cells[4].height=100;const a=applyHeightBrush(m,{x:1,z:1,radius:2,mode:'smooth',strength:1});assert.ok(a.cells[4].height<100);assert.equal(m.cells[4].height,100);});
 test('slope, step and cliff surface elevations',()=>{const m=map();for(const [shape,elevation] of [['grass',0],['slope',.5],['steps',.375],['cliff',2]]){m.cells[4].tile=shape;assert.equal(placementTransform({x:1,z:1,rotation:0},m,tiles).position[1],elevation);assert.ok(terrainMesh(tiles.get(shape),0,2).indices.length>0);}});
-test('boundary wall for unequal adjacent cells',()=>{const m=map(2,1);m.cells[1].height=2;assert.ok(boundaryMesh(m,tiles).indices.length>0);});
+test('natural neighbors have no wall, explicit cliffs retain a wall',()=>{const m=map(2,1);m.cells[1].height=2;assert.equal(boundaryMesh(m,tiles).indices.length,0);m.cells[1].tile='cliff';assert.ok(boundaryMesh(m,tiles).indices.length>0);});
 test('compiler exports walkability and grouped terrain',()=>{const m=map();m.cells[4].tile='cliff';const compiled=compileMap(m,tiles,new Map());assert.equal(compiled.walkCells[4].walkable,false);assert.ok(compiled.terrain.length>=2);});
 test('reject invalid brushes',()=>{assert.throws(()=>applyHeightBrush(map(),{radius:0}));assert.throws(()=>applyHeightBrush(map(),{mode:'unknown'}));});
 
