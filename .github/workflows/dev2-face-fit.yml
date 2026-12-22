@@ -12,6 +12,8 @@ on:
       - 'dev2-modules/objects/unified/person-engine/region_ownership.py'
       - 'dev2-modules/objects/unified/person-engine/mesh_bindings.py'
       - 'dev2-modules/objects/unified/person-engine/source_vertices.py'
+      - 'dev2-modules/objects/unified/person-engine/calibrate_projection.py'
+      - 'dev2-modules/objects/unified/person-engine/project_bindings.py'
       - '.github/workflows/dev2-face-fit.yml'
   workflow_dispatch:
 permissions:
@@ -84,6 +86,18 @@ jobs:
           python -m py_compile mesh_bindings.py
       - name: Verify source mesh coordinate extraction
         run: python source_vertices.py sources/makehuman ../../generated/PERSON_STRATEGIST_002/parts.json "$RUNNER_TEMP/face-evidence/source-vertices.json"
+      - name: Test projection calibration and binding
+        run: |
+          python - <<'PY'
+          from calibrate_projection import calibrate
+          from project_bindings import propose
+          xyz=[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,1],[2,1,0]]
+          p=calibrate([{"xyz":v,"pixel":[10*v[0]+20,10*v[1]+30],"reviewed":True} for v in xyz])
+          assert p["rmsePx"]<1e-8 and not p["reviewed"]
+          p["reviewed"]=True
+          r=propose({"landmarksPx":{"1":[30,30]}},{"coordinates":{"7":[1,0,0]}},{"owners":{"nose":[7]}},{"regions":{"nose":[1]}},p,1)
+          assert r["regions"]["nose"]["1"]["vertex"]==7 and not r["approved"]
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
