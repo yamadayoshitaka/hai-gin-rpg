@@ -130,7 +130,8 @@ async function init(){
  // Already-registered DEV2 CC0 audio paths, not legacy runtime imports.
  try{const base=new URL('../../../audio/',location.href),res=await fetch(new URL('assets/audio-assets.json',base));if(!res.ok)throw Error('音源台帳なし');audio=createAudio(await res.json(),{base,notify:s=>$('audioStatus').textContent=s});}catch(e){$('audioStatus').textContent=e.message;}
  $('sound').onclick=async()=>{if(!audio)return;await audio.enable();audio.play({eventId:'impact',materialId:'WOOD_DARK_OAK',energyJ:4});};
- $('asset').onchange=assetChanged;$('reset').onclick=assetChanged;$('floor').onchange=()=>sim?.setFloor($('floor').value);
+ const applyFloor=()=>{const id=$('floor').value;const styles={STONE:[0x59616a,.9,0],WOOD:[0x93643d,.78,0],FABRIC:[0x704b68,1,0],METAL:[0x9ba6b1,.32,.75]};const [color,roughness,metalness]=styles[id]||styles.STONE;floor.material.color.setHex(color);floor.material.roughness=roughness;floor.material.metalness=metalness;sim?.setFloor(id);};applyFloor();
+ $('asset').onchange=assetChanged;$('reset').onclick=assetChanged;$('floor').onchange=applyFloor;
  $('buttons').addEventListener('click',e=>{if(e.target.dataset.action)doAction(e.target.dataset.action);});
  $('skeleton').onchange=()=>{if(skeleton)skeleton.visible=$('skeleton').checked;};$('cutaway').onchange=updateCutaway;$('floorView').onchange=updateCutaway;
  $('part').onchange=()=>{showPlacementLink();if(currentDomain==='person'&&$('isolate').checked)for(const [id,e] of entries)e.mesh.visible=id===$('part').value;};
