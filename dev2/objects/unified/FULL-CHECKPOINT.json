@@ -1,64 +1,90 @@
 {
   "version": 2,
-  "sourceRevision": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
+  "sourceRevision": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
   "verifiedAt": "2026-12-22 JST",
-  "state": "room-person-r2-local-verified-ci-pending",
+  "state": "R2-published-review-only",
   "plan": "engine/FULL-PLAN.json",
   "policy": "A group check passing is evidence of tested scope only; do not upgrade full task acceptance or auto-approve. Restart from next pending task; do not regenerate successful assets unnecessarily.",
   "checks": {
     "recognition": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "legacy-hull": {
-      "result": "success",
+      "result": "superseded_historical_not_active",
       "run": 51016147372,
       "job": 157504331279,
       "artifact": 17528827505
     },
     "rig": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "building": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "terrain": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "physics": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "audio": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "viewer": {
       "result": "success",
-      "run": 51016147372,
-      "job": 157504331279,
-      "artifact": 17528827505
+      "run": 51028655351,
+      "job": 157546735784,
+      "artifact": 17533218654
     },
     "publication": {
       "result": "success",
-      "run": 51016793091,
-      "job": 157506532389,
-      "artifact": 17528917429
+      "run": 51029027930,
+      "job": 157547993061,
+      "artifact": 17533743089,
+      "retiredModelsNotServed": true
+    },
+    "REG04": {
+      "result": "success",
+      "run": 51028655531
+    },
+    "REG05": {
+      "result": "success",
+      "run": 51028655400
+    },
+    "REG07": {
+      "result": "success",
+      "run": 51028655390
+    },
+    "action": {
+      "result": "success",
+      "run": 51028655306
+    },
+    "four-domain": {
+      "result": "success",
+      "run": 51028655459
+    },
+    "integration": {
+      "result": "success",
+      "run": 51028655351,
+      "job": 157547376408
     }
   },
   "additionalBrowser": [
@@ -1267,12 +1293,12 @@
   ],
   "nextAction": "person-reference-fitting-and-room-quality",
   "approvalGranted": false,
-  "integratedRevision": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
-  "publicationRevision": "a8c3d961acefd16a45b906504d98404e5fe10684",
-  "publicationRun": 51016793091,
-  "servedFiles": 83,
+  "integratedRevision": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+  "publicationRevision": "54b0fc8190be5a420dc955435df2b12653db4f12",
+  "publicationRun": 51029027930,
+  "servedFiles": 136,
   "roomPersonRevision": {
-    "status": "local_generation_and_browser_verified_remote_pending",
+    "status": "published_review_only",
     "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
     "furniture": {
       "newObjects": [
@@ -1302,6 +1328,28 @@
       "quality": "human anatomy established, not target likeness. Hair, face, garment seams, cloth, animation realism and IK remain."
     },
     "localBrowser": "PASS registry→house; cutaway and first floor; 10 registry object links; chair lift/drop/audio; character 16 combat buttons and actual skeleton",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "firstCI": {
+      "revision": "39ec25c3096534a4648e0b7a57ac9fe8a26d4d9b",
+      "run": 51026897559,
+      "integration": "18c361f4d63aa68a3f91874ae124dc0aab07412e",
+      "status": "engine and integration success; separate action regression failure 51026897465 because rule missing for new motion IDs. Fixed action-rules, guards, motion adapter, tests, browser passed locally."
+    },
+    "sourceRevision": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
+    "integratedRevision": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+    "run": 51028655351,
+    "registrationTests": [
+      51028655531,
+      51028655400,
+      51028655390
+    ],
+    "actionTest": 51028655306,
+    "fourDomainTest": 51028655459,
+    "previousPublishedRun": 51027962127,
+    "publicationRun": 51029027930,
+    "publicationRevision": "54b0fc8190be5a420dc955435df2b12653db4f12",
+    "servedFiles": 136,
+    "publicationArtifact": 17533743089,
+    "referenceCount": 13
   }
 }
