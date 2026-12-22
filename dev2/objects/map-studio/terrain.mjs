@@ -21,3 +21,34 @@ export function boundaryMesh(map,tiles){
  if(z+1<map.height){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
  }return {vertices,indices};
 }
+
+// Lightweight deterministic rock formations: one indexed low-poly mesh per cell.
+// Seeded by grid coordinates so the 2D map is the only authoritative source.
+export function rockFormationMesh(x,z,height=0,size=2){
+ if(![x,z,height,size].every(Number.isFinite)||size<=0)throw Error('invalid rock dimensions');
+ const seed=(Math.imul(x+1031,73856093)^Math.imul(z+2053,19349663))>>>0;
+ const jitter=(i)=>(((seed^(Math.imul(i+1,2654435761)))>>>0)%1000)/1000;
+ const radius=size*(.27+jitter(0)*.09),top=height+size*(.32+jitter(1)*.24),sides=7;
+ const vertices=[0,top,0],indices=[];
+ for(let ring=0;ring<2;ring++)for(let i=0;i<sides;i++){const a=i*2*Math.PI/sides,r=radius*(.75+jitter(i+ring*13+2)*.35)*(ring===0?.55:1);vertices.push(Math.cos(a)*r,height+(ring===0?size*.16:0),Math.sin(a)*r);}
+ for(let i=0;i<sides;i++){const a=1+i,b=1+(i+1)%sides;indices.push(0,a,b);const lo=1+sides+i,ln=1+sides+(i+1)%sides;indices.push(a,lo,ln,a,ln,b);}
+ return {vertices,indices};
+}
+
+// Waterfall sheet is generated only at a water-to-lower-ground boundary.
+// Single vertical quad per edge: no particles, transparency sorting, or GLB.
+export function waterfallMesh(map,tiles){
+ const vertices=[],indices=[],s=map.cellSizeM;
+ const add=(a,b,c,d)=>{const n=vertices.length/3;vertices.push(...a,...b,...c,...d);indices.push(n,n+1,n+2,n,n+2,n+3);};
+ for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
+  const cell=map.cells[z*map.width+x];if(tiles.get(cell.tile)?.id!=='water')continue;
+  for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=map.width||nz>=map.height)continue;
+   const next=map.cells[nz*map.width+nx];if(tiles.get(next.tile)?.id==='water'||cell.height-next.height<.75)continue;
+   const top=cell.height-.02,bottom=next.height+.03;
+   if(dx){const X=(dx>0?x+1:x)*s,za=z*s+.12*s,zb=(z+1)*s-.12*s;add([X,top,za],[X,bottom,za],[X,bottom,zb],[X,top,zb]);}
+   else{const Z=(dz>0?z+1:z)*s,xa=x*s+.12*s,xb=(x+1)*s-.12*s;add([xa,top,Z],[xa,bottom,Z],[xb,bottom,Z],[xb,top,Z]);}
+  }
+ }
+ return {vertices,indices};
+}
