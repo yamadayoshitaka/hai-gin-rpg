@@ -32,3 +32,10 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Terrain regression workflow run 51074824626: terrain job completed successfully (six node:test cases).
 - Brush edits are checkpointed by existing undo/redo history. UI integration commit itself awaits post-push CI and published artifact confirmation.
 - Do not mistake source branch updates for deployment of dev2 public site.
+
+## Walking and collision regression
+- Map editor integration regression run 51074958047 completed success.
+- Extended tests for groundAt/moveWalker: slope, steps, cliff rejection, ledge blocking, 0.25m steps and obstacle collision.
+- Final test correction SHA 1b16f0b56a79c25b65b6adade3f77f876e57b150.
+- New walking tests await GitHub Actions execution; no claim of successful test before the run.
+- No production publication verified. Old branches and GLBs remain untouched.
