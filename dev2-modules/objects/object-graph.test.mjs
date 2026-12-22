@@ -36,3 +36,9 @@ test('model, material, collision and physics bind to object root',()=>{
  assert.equal(node.bindings.environment.profile,'indoor');
  assert.equal(g.resolve('CHAIR_001').ok,false);
 });
+
+test('active revision alone does not bypass candidate approval',()=>{
+ const g=buildObjectGraph({items:[{...item,activeRevision:'old-revision'}]},{files:[]});
+ assert.equal(g.resolve('CHAIR_001').ok,false);
+ assert.equal(g.resolve('CHAIR_001',{allowCandidate:true}).previewOnly,true);
+});
