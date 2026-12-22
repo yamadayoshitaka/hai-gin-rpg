@@ -1398,3 +1398,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G04初期: `80e83752` object-structure-adapter.mjs により旧形式 flat parts を候補PART/ASSYビューへ読み込み時変換。元ファイル/GLB/承認状態は変更しない。`078b87b9` 監査に接続、`ce8d5903` 4件の変換単体テスト、`4c229f7c` CIへ組込み。旧監査run 51191888043成功。新CIは確認時点で待機中。全資産の材質・骨格・アクション・物理・配置までの参照解決およびUI/ゲーム統合は未完了。
 
 - G02ドメイン参照拡張: `3accd6c1` で object-graph.mjs の objectId 解決結果へ candidateModel、revision、材質ID、physics、collision、animation/audio/environment/optimization profile、配置寸法、アクション割当を集約。`3424fb5d` で候補保護とモデル/材質/物理/音源参照のテスト追加。既存台帳の参照値を集約する段階であり、各マスタIDの実在検証・骨格クリップ・音源実体・画面とゲームへの接続は未完了。
+
+- G02/G03安全性強化: `2fa2e503` でゲーム実行許可を status=approved かつ activeRevision存在の両条件へ厳格化。候補に古いactiveRevisionが残っても実行を許可しない。`fb7bbfd7` に回帰テスト追加。`6a25f5f8` で候補GLBパスの存在監査（報告のみ、再生成・承認・削除なし）を追加。最新CIの結果と監査レポート確認が必要。G05 UI/ゲーム接続、G06実機受入は未完了。
