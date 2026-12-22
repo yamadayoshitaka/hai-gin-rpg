@@ -18,6 +18,13 @@ class ApprovalRuntimeTest(unittest.TestCase):
         for path in ("generated/CHAIR_001/candidate.glb","generated/../bad.glb","https://bad.invalid/file.glb",None):
             with self.subTest(path=path):
                 with self.assertRaises(ValueError): apply(fixture(),request(path),"reviewer")
+    def test_batch_failure_does_not_mutate_input(self):
+        registry=fixture()
+        before=copy.deepcopy(registry)
+        requests=request("generated/CHAIR_001/approved.glb")
+        requests.append({**requests[0],"objectId":"UNKNOWN"})
+        with self.assertRaises(KeyError): apply(registry,requests,"reviewer")
+        self.assertEqual(registry,before)
     def test_missing_evidence_rejected(self):
         req=request("generated/CHAIR_001/approved.glb")
         req[0]["evidence"]=""
