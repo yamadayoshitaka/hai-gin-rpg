@@ -52,3 +52,17 @@ export function waterfallMesh(map,tiles){
  }
  return {vertices,indices};
 }
+
+// Deterministic CPU-side environmental surface state; the 2D cells remain authoritative.
+// Pure data output can be consumed by renderers without requiring new GLB assets.
+export function terrainEnvironmentState(cell,tile,{temperatureC=20,wetness=0,fireSeconds=0,elapsedSeconds=0}={}){
+ if(!cell||!tile||![temperatureC,wetness,fireSeconds,elapsedSeconds].every(Number.isFinite))throw Error('invalid terrain environment state');
+ const water=tile.id==='water',snow=tile.id==='snow',rock=tile.id==='rock'||tile.id==='cliff';
+ const frozen=(water&&temperatureC<=0)||(snow&&temperatureC<2);
+ const flammable=!water&&!rock&&!snow&&['grass','soil'].includes(tile.id);
+ const burning=flammable&&fireSeconds>0&&temperatureC>-5;
+ const burnProgress=burning?Math.min(1,Math.max(0,fireSeconds/30)):0;
+ const moisture=Math.min(1,Math.max(0,wetness));
+ const erosion=rock?0:Math.min(1,Math.max(0,elapsedSeconds/86400))*moisture*.05;
+ return {frozen,burning,burnProgress,moisture,erosion,walkable:tile.walkable||frozen&&water,materialState:burning?'burning':frozen?'frozen':moisture>.6?'wet':'normal'};
+}
