@@ -42,6 +42,40 @@ jobs:
           mkdir -p "$RUNNER_TEMP/face-evidence"
           curl --fail --location --retry 3 https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o "$RUNNER_TEMP/face-evidence/face_landmarker.task"
           sha256sum "$RUNNER_TEMP/face-evidence/face_landmarker.task" > "$RUNNER_TEMP/face-evidence/model.sha256"
+      - name: Independent copied multi-view reference inference
+        run: |
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from PIL import Image
+          from detect_face import detect
+          src=Path("../../references/PERSON_REF_SWORDSMAN_001")
+          out=Path(os.environ["RUNNER_TEMP"])/"face-evidence"
+          model=out/"face_landmarker.task"
+          digest=hashlib.sha256(model.read_bytes()).hexdigest()
+          results=[]
+          for line in (src/"SHA256SUMS").read_text().splitlines():
+              expected,name=line.split()
+              image=src/name
+              assert hashlib.sha256(image.read_bytes()).hexdigest()==expected
+              im=Image.open(image).convert("RGB")
+              w,h=im.size
+              hits=[]
+              for frac in (1,.6,.4,.3,.2):
+                  for left,right in ((0,1),(.2,.8),(.35,.65)):
+                      box=(int(w*left),0,int(w*right),int(h*frac))
+                      patch=im.crop(box)
+                      scale=max(1,640/min(patch.size))
+                      crop=out/"multiview-crop.png"
+                      patch.resize(tuple(round(v*scale) for v in patch.size)).save(crop)
+                      try:
+                          report=detect(crop,model,digest)
+                          hits.append(dict(report,cropPx=box))
+                      except ValueError: pass
+              results.append(dict(file=name,sha256=expected,declaredView=name.split("-")[-1].split(".")[0],hits=hits,reviewRequired=True))
+              print(name,"detected crops",len(hits))
+          (out/"multiview.json").write_text(json.dumps(dict(referenceId="PERSON_REF_SWORDSMAN_001",images=results,approved=False),indent=2))
+          PY
       - name: Registered reference inference
         run: |
           python - <<'PY'
@@ -212,6 +246,7 @@ jobs:
           name: face-inference-evidence
           path: |
             ${{ runner.temp }}/face-evidence/report.json
+            ${{ runner.temp }}/face-evidence/multiview.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
             ${{ runner.temp }}/face-evidence/refined-anchors.json
