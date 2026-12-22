@@ -1330,3 +1330,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r17 `DEV2 map smoke` run `51184783927` はsmokeのPersist verified bundlesでfailure、integrateはskipped。ログは同時起動したmap preview bundleが先に同じscene.bundle.jsをpushし、`git pull --rebase` がcontent conflictを起こしたことを示す。生成されたr17 bundle自体はdev2-objectsに存在しbuild ID一致を確認。
 - `b8d078ab`：smoke workflowの永続化前にremoteをfetchし、既にupstreamが同じ両bundleを持つ場合は重複pushを省略する条件を追加。別内容の場合は従来のrebase/pushを維持。旧環境変更なし。
 - 修正後のsmokeと統合、Pages公開は結果確認待ち。r16公開成功はrun `51183368579`。
+
+
+## 2026-12-23 DEV2 r18 カメラ追従
+- r17公開表示およびスティック上下左右・指離し停止がユーザー実機確認済み。
+- `3334cb2a`：歩行開始時に追従カメラをキャラクター背後へ初期配置。歩行中はフレーム時間に依存しない指数平滑化 `1-exp(-10*dt)` で位置追従し、視線は人物の高さ1.2mに維持。移動方向、地形、人物GLB、当たり判定には変更なし。
+- `a722cb51`：r18画面ラベルとscene.bundle.jsのキャッシュバストを更新。`65652bfc`：DEV2 map smoke・bundle再構築・dev2統合を要求。検証結果・Pages公開は確認待ち。
