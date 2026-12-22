@@ -1038,3 +1038,5 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - Generator `dev2-modules/objects/unified/person-engine/build_person.py`, commit `3abd2317`: optional `DEV2_FACE_CORRECTION` JSON, native offsets before transform/normals/rig; separate PERSON_STRATEGIST_003 output; source hashes and bounded offsets checked.
 - `.github/workflows/dev2-person-correction-smoke.yml`, commit `2a437fd7`, push trigger. System Blender and python3-numpy; explicit /usr/bin/blender. Initial run 51049432127 failed missing NumPy; corrected run 51049875967 job 157618990663 succeeded.
 - Synthetic nose offset only; GLB, >=100 joints, >=16 animations, publicationAllowed=false verified. Runner-local output only, no actual reference identity approval, no publication or existing GLB replacement. Next: real reference review and candidate fitting, evidence artifact retention.
+
+- Retention workflow commit `93be8f0f`, successful run `51050407539`, artifact `17543068863`, 867170 bytes, SHA256 `8440e6ee3583608c1be96a654249c73279f9b33f2cf2e29954203cc07c79d669`; expires 2026-12-29. Synthetic engineering candidate only. Real reference review remains pending.
