@@ -150,6 +150,23 @@ jobs:
               results.append(result)
           (root/"projection-evaluation.json").write_text(json.dumps(results,indent=2))
           PY
+      - name: Test bounded deformation and review gates
+        run: |
+          python - <<'PY'
+          from projection_offsets import offsets
+          from deform_source import deform
+          source={"coordinates":{"1":[0,0,0],"2":[0.1,0,0]}}
+          record={"identityReviewed":True,"anchors":[{"sourceVertex":1,"pixel":[2,0],"region":"nose","reviewed":True}]}
+          p={"rows":[[10,0,0,0],[0,10,0,0]],"reviewed":True}
+          o=offsets(record,source,p,0.1)
+          d=deform(source,{"owners":{"nose":[1,2]}},o,0.2,0.1)
+          assert abs(d["coordinates"]["1"][0]-0.1)<1e-8
+          assert 0.1<d["coordinates"]["2"][0]<0.2
+          assert not d["topologyChanged"]
+          try: offsets(dict(record,identityReviewed=False),source,p,0.1)
+          except ValueError: pass
+          else: raise AssertionError("review gate failed")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
