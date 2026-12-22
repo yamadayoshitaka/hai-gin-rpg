@@ -167,6 +167,21 @@ jobs:
           except ValueError: pass
           else: raise AssertionError("review gate failed")
           PY
+      - name: Refine provisional anchors and measure improvement
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from refine_anchors import refine
+          root=Path(os.environ["RUNNER_TEMP"])/"face-evidence"
+          def read(n): return json.loads((root/n).read_text())
+          results=[]
+          for record in read("anchor-candidates.json"):
+              result=refine(record,read("source-vertices.json"),read("ownership.json"))
+              print("candidate",record["candidateIndex"],"RMSE history",[e.get("heldOutRmsePx") for e in result["evaluations"]])
+              results.append(result)
+          (root/"refined-anchors.json").write_text(json.dumps(results,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -175,6 +190,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/refined-anchors.json
             ${{ runner.temp }}/face-evidence/projection-evaluation.json
             ${{ runner.temp }}/face-evidence/anchor-candidates.json
             ${{ runner.temp }}/face-evidence/anchor-review.json
