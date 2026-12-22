@@ -1216,3 +1216,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - スティック入力はX/Zを独立して維持し、速度設定を3〜12m/sにクランプ。既存の左下配置・pointer capture・歩行試験導線を維持。
 - `viewer.html` は `カメラ追従修正版 r12` と `camera-follow-20261223-r12` でバンドルキャッシュ識別子を同期。
 - 操作感・左右上下方向・モデル固有アニメーション・実機FPSは実機での確認が必要。GLB再生成なし。
+
+
+## 2026-12-23 DEV2 人物読込状態と歩行クリップ修正 r13
+- `scene.mjs`: idle/walk両クリップを持つGLBの移動状態切替を `paused` ベースへ修正。`enabled=false` によるクリップ再開不能を回避。
+- ビューアの歩行試験パネルに実行バンドルID、選択人物GLB読込成功、読込失敗時の代替剣士を明示。二重配置禁止、既存GLB再生成なし。
+- `viewer.html` ラベルr13、`scene.bundle.js` キャッシュキー `avatar-feedback-20261223-r13`。統合・公開・実機の最終確認はActions結果と端末表示で実施。
