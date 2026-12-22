@@ -14,11 +14,12 @@ export function placementTransform(p,map,tiles){const c=map.cells[p.z*map.width+
 
 export function boundaryMesh(map,tiles){
  const vertices=[],indices=[],s=map.cellSizeM;
+ const hard=(x,z)=>['cliff','steps','water'].includes(tiles.get(map.cells[z*map.width+x].tile)?.shape);
  const edge=(x,z,u)=>{const c=map.cells[z*map.width+x],shape=tiles.get(c.tile).shape;return c.height+(shape==='slope'?u:shape==='steps'?Math.min(3,Math.floor(u*4))*.25:shape==='cliff'?2:0)};
  const wall=(a,b,c,d)=>{if(Math.abs(a[1]-d[1])<1e-8&&Math.abs(b[1]-c[1])<1e-8)return;const i=vertices.length/3;vertices.push(...a,...b,...c,...d);indices.push(i,i+1,i+2,i,i+2,i+3)};
  for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
- if(x+1<map.width)for(let k=0;k<4;k++){const u=k/4,v=(k+1)/4,X=(x+1)*s;wall([X,edge(x,z,u+1e-7),(z+u)*s],[X,edge(x,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,u+1e-7),(z+u)*s]);}
- if(z+1<map.height){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
+ if(x+1<map.width&&(hard(x,z)||hard(x+1,z)))for(let k=0;k<4;k++){const u=k/4,v=(k+1)/4,X=(x+1)*s;wall([X,edge(x,z,u+1e-7),(z+u)*s],[X,edge(x,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,u+1e-7),(z+u)*s]);}
+ if(z+1<map.height&&(hard(x,z)||hard(x,z+1))){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
  }return {vertices,indices};
 }
 
