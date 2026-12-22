@@ -51,3 +51,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Corrected threshold to x <= 2.75, SHA 14119960100bd7482697461a2f19de5d2deeb882.
 - Added tests for invalid movement deltas and height saturation, SHA ba3d2374bfb59eb5631012b1e7353b016d488e70.
 - These newer commits require fresh successful CI; do not mark A phase complete before verifying.
+
+## CI acceptance and map registration rollback
+- Terrain regression run 51076350948: completed success (13 tests).
+- Map registration persistence now rolls back a newly written draft if compiled JSON write fails: abd6e010daeec6273a93880b2cb9a905a6777ab4.
+- Registration workflow is restricted to dev2-objects, and integrates via dev2-integrate.yml. The new rollback commit and public deployment are not yet independently verified.
+- Remaining A acceptance: registration rollback CI/test, published map link and user visual confirmation, environmental map/continent integration. No changes to existing GLB.
