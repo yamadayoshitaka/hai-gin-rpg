@@ -1111,3 +1111,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Physics material master connection 0812c86b: friction and combustible flags shared with visual master via JSON import attributes. Existing explicit masses preserved. Prior smoke run 51070085654 in progress when checked; new physics revision requires separate regression.
 
 - Walkable collider tops 78276272 and scene mesh-name heuristic cd6927b7: floor/tread/landing thin mesh AABB surfaces, max step .35m; actual building mesh names, stair traversal and overhead clearance unverified. Hierarchy validator 68bc11a4 enforces world/continent/town/block/map levels and map paths; UI/persistence pending. Prior smoke 51070085654 still in progress at check.
+
+- Smoke 51070085654 completed success for prior revision. Hierarchy editor b61d303c and navigation 9df1de30: add nodes, tree, localStorage, JSON import/export; server persistence and map opening from hierarchy pending. Latest interior/material physics/hierarchy revisions not covered by prior smoke.
