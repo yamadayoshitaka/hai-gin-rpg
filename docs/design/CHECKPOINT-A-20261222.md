@@ -22,3 +22,5 @@ Only `dev2-objects` modified. No existing GLB regenerated. No changes to DEV/STA
 5. Continue terrain collision, gravity, destruction, freezing, burning, time, temperature, weather and Erindor terrain optimization.
 
 - `d10d18633830219b4eb5da373a358422d7c1114e`: automatically activate existing `歩行試験` button after 3D scene initialization; retain button for manual restart. Runtime success remains unverified.
+
+- `7e4a6cda4f324c00e7a74dcfad2e74e642b2ec89`: verify automatic walk-test button state after click and surface non-walkable terrain spawn failure instead of falsely reporting success. Integration run 51090073675 was observed with updated viewer on dev2 while job still running.
