@@ -1,0 +1,26 @@
+name: DEV2 resume checkpoint
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-resume.yml'
+      - 'dev2-modules/objects/unified/RESUME.json'
+      - 'dev2-modules/objects/unified/resume.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dev2-resume
+  cancel-in-progress: false
+jobs:
+  resume:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-pil
+      - run: python3 dev2-modules/objects/unified/resume.py --report work/resume/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-resume-report
+          path: work/resume/report.json
