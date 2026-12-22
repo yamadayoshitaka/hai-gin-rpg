@@ -8,7 +8,7 @@ import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose} from './avatar-motion.mjs';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='terrain-shared-corners-20261223-r9';
+export const MAP_VIEWER_BUILD_ID='terrain-slope-limit-20261223-r10';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
