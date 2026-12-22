@@ -1,5 +1,10 @@
 name: DEV2 map registration
 on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-map-register.yml'
+      - 'dev2-modules/objects/map-studio/drafts/*.json'
   workflow_dispatch:
     inputs:
       map_id:
@@ -20,10 +25,11 @@ jobs:
           node-version: '22'
       - name: Compile and persist
         env:
-          MAP_ID: ${{ inputs.map_id }}
+          MAP_ID: ${{ inputs.map_id || 'DEMO_001' }}
         run: |
           [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]]
           cd dev2-modules/objects/map-studio
+          if [[ -f "maps/$MAP_ID.json" ]]; then echo "Already registered"; exit 0; fi
           node register-map.mjs "drafts/$MAP_ID.json" "$MAP_ID"
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
