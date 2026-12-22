@@ -1,0 +1,42 @@
+name: DEV2 person correction smoke
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-person-correction-smoke.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Prepare synthetic correction only
+        run: |
+          python - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          root=Path("dev2-modules/objects")
+          src=root/"unified/person-engine/sources/makehuman"
+          parts=json.loads((root/"generated/PERSON_STRATEGIST_002/parts.json").read_text())
+          i=parts["faceRegions"]["nose"]["sourceVertexIds"][0]
+          digest=lambda n:hashlib.sha256((src/n).read_bytes()).hexdigest()
+          p={"identityReviewed":True,"approved":True,"baseSha256":digest("base.obj"),"targetSha256":digest("adult-male.target"),"offsets":{str(i):[0.001,0,0]},"syntheticTestOnly":True}
+          (Path(os.environ["RUNNER_TEMP"])/"synthetic.json").write_text(json.dumps(p))
+          PY
+      - name: Generate isolated synthetic candidate
+        run: |
+          export DEV2_FACE_CORRECTION="$RUNNER_TEMP/synthetic.json"
+          blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/build_person.py
+      - name: Verify candidate remains unapproved
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("dev2-modules/objects/generated/PERSON_STRATEGIST_003")
+          m=json.loads((p/"candidate.json").read_text())
+          assert m["assetId"]=="PERSON_STRATEGIST_003" and not m["publicationAllowed"]
+          assert m["jointCount"]>=100 and len(m["animations"])>=16
+          assert (p/"candidate.glb").stat().st_size>0
+          PY
