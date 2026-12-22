@@ -1336,3 +1336,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r17公開表示およびスティック上下左右・指離し停止がユーザー実機確認済み。
 - `3334cb2a`：歩行開始時に追従カメラをキャラクター背後へ初期配置。歩行中はフレーム時間に依存しない指数平滑化 `1-exp(-10*dt)` で位置追従し、視線は人物の高さ1.2mに維持。移動方向、地形、人物GLB、当たり判定には変更なし。
 - `a722cb51`：r18画面ラベルとscene.bundle.jsのキャッシュバストを更新。`65652bfc`：DEV2 map smoke・bundle再構築・dev2統合を要求。検証結果・Pages公開は確認待ち。
+
+
+## 2026-12-23 DEV2 共通アクションマスタ歩行接続（恒久仕様）
+- **必須方針**：待機・歩行・走行は `dev2-modules/objects/action-master.json` を唯一のアクション定義として参照。スティック入力・物理接地/衝突・カメラ追従・人物GLBモーションクリップ割当は別責務。戦闘・非戦闘でも同じアクションIDを再利用し、マップ画面内の独自アクション定義を増やさない。
+- `42cecbaa`：idle追加、walk/runをlocomotion分類、移動速度閾値0.08m/s、run閾値5.5m/s、現状runEnabled=false、物理主導のポリシーを登録。
+- `74f0a489`：avatar-motion.mjsにlocomotionAction(speed,master)を追加。`1e00737c`：scene.mjsから共通action-master.jsonを読み、idle/walk選択を適用（GLB再生成なし）。
+- `49f842df`：待機/歩行/走行無効の回帰テスト追加。`d03cfd66`：map smoke・統合再起動。検証・公開結果は確認待ち。
+- **次の必須工程**：モーションマスタ/GLB clipBindingの人物別マッピング、ブレンド・足滑り補正、戦闘モーションとの接続、実機検証。未実装部分を完了扱いにしない。
