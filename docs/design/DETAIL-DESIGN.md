@@ -1265,3 +1265,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 登録済みマップJSONの取得に `cache:'no-store'` を指定し、2D更新後に旧JSONを読むリスクを低減。既存のcompiledパラメータを維持。
 - スマホ幅でheaderを折返し、文字列が横方向にはみ出さないCSSを追加。スティック・エンジンBUILD_ID r15は変更しない。
 - dev2-objectsへのコミットのみ実施。統合・公開Actions成功と実機検証は別途確認。既存GLB再生成なし。
+
+
+## 2026-12-23 DEV2 人物切替・地形改修の統合検証
+- コードコミット `521fd262` に対し Actions `51107298372` DEV2 isolated module integration がsuccess。地形回帰 `51107298528`、REG04 `51107298702`、REG05 `51107298592`、REG07 `51107298424` もsuccess。
+- 統合先 `dev2/objects/map-studio/viewer.html` のblob SHA `43b67768a7a5c7411d028829c60e345514451021` は開発元の更新後blobと一致。人物切替時のrefreshクエリと登録済みマップno-storeを実ファイルで確認。
+- 公開先 `hai-gin-rpg-dev2` の直近確認可能なPublish DEV2 run `51105913941` はsuccess（2026-12-23 01:11 JST開始）だが、今回の統合コミットより前。従って今回の修正が公開されたとは判定しない。次回Publishの成功と公開HTMLの取得・BUILD_ID照合が必要。
+- 実機の上下左右移動、人物GLB歩行アニメーション、接地判定は未検証。成功を推定しない。
