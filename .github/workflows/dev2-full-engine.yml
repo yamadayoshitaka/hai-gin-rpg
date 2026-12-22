@@ -1,5 +1,5 @@
 name: DEV2 full engine pipeline
-# Bundle synchronized at d81d8aae; rerun full verify and DEV2-only integration.
+# Reverify synchronized shared object-graph engine bundle after successful sync run 51193787762.
 on:
   push:
     branches: [dev2-objects]
