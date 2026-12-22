@@ -84,3 +84,27 @@ export function terrainImpactProposal(map,x,z,{force=0,radius=0.75,depth=0.5}={}
  }
  return {edits,affected:edits.length};
 }
+
+// Continuous shared-vertex elevation for natural ground; preserve explicit cliffs and stairs.
+export function smoothTerrainCorners(map,tiles){
+ const {width,height,cells}=map,at=(x,z)=>cells[z*width+x];
+ const corners=new Float32Array((width+1)*(height+1));
+ for(let z=0;z<=height;z++)for(let x=0;x<=width;x++){
+  const neighbors=[];
+  for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
+   const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
+   const c=at(cx,cz),shape=tiles.get(c.tile)?.shape;
+   if(shape==='cliff'||shape==='steps'||shape==='water')continue;
+   neighbors.push(c.height+(shape==='slope'?.5:0));
+  }
+  corners[z*(width+1)+x]=neighbors.length?neighbors.reduce((a,b)=>a+b,0)/neighbors.length:0;
+ }
+ return corners;
+}
+export function smoothTerrainCellMesh(map,tiles,x,z,corners){
+ const c=map.cells[z*map.width+x],tile=tiles.get(c.tile);
+ if(['cliff','steps','water'].includes(tile.shape))return terrainMesh(tile,c.height,map.cellSizeM);
+ const h=map.cellSizeM/2,w=map.width+1;
+ const a=corners[z*w+x],b=corners[z*w+x+1],d=corners[(z+1)*w+x],e=corners[(z+1)*w+x+1];
+ return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
+}
