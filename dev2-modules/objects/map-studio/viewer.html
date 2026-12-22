@@ -24,7 +24,7 @@ try{
  const showWeather=async world=>{const {mountWeatherOverlay}=await import('./weather-overlay.mjs');mountWeatherOverlay(scene,world?.weather||'clear')};
  const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=joystick-cardinal-speed-20261223-r8');
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=playable-avatar-20261223-r8');
  if(MAP_VIEWER_BUILD_ID!=='joystick-cardinal-speed-20261223-r4'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  let result;
  if(registered){
