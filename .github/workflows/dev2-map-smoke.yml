@@ -1,0 +1,28 @@
+name: DEV2 map smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-map-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/terrain.test.mjs
+      - working-directory: dev2-modules/objects/unified/engine
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-map-viewer-build
+          path: dev2-modules/objects/unified/engine/viewer.bundle.js
+          if-no-files-found: error
