@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/intake"
-          cp dev2-modules/objects/asset-transfer.json "$RUNNER_TEMP/intake/"
+          printf '%s\n' '{"module":"objects","version":1,"files":[]}' > "$RUNNER_TEMP/intake/asset-transfer.json"
           python3 -c 'from PIL import Image; import sys; Image.new("RGB",(900,400),"white").save(sys.argv[1])' "$RUNNER_TEMP/test.png"
           python3 dev2-modules/objects/unified/intake_sheet.py "$RUNNER_TEMP/test.png" --cuts 300 600 --root "$RUNNER_TEMP/intake"
           python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert len(q["references"])==3 and q["reviewRequired"]' "$RUNNER_TEMP/intake/unified/reference-inputs/intake-report.json"
@@ -33,14 +33,17 @@ jobs:
           root=dev2-modules/objects
           sheet="$root/unified/inbox/three-domain-sheet.png"
           if [ ! -f "$sheet" ]; then echo "Awaiting actual reference image; no registration performed"; exit 0; fi
-          if [ -f "$root/unified/reference-inputs/intake-report.json" ]; then
-            cmp "$sheet" "$root/unified/reference-inputs/three-domain-sheet.png"
-            echo "Already registered"; exit 0
-          fi
           read -r x1 x2 < "$root/unified/inbox/cuts.txt"
           python3 "$root/unified/intake_sheet.py" "$sheet" --cuts "$x1" "$x2"
+          python3 "$root/unified/resume.py" --report "$RUNNER_TEMP/intake-audit.json" --advance-intake
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -f "$root/references/BUILDING_REF_001" "$root/references/MAP_TILE_REF_001" "$root/references/PERSON_REF_001" "$root/unified/reference-inputs" "$root/asset-transfer.json"
+          git add -f "$root/references/BUILDING_REF_001" "$root/references/MAP_TILE_REF_001" "$root/references/PERSON_REF_001" "$root/unified/reference-inputs" "$root/asset-transfer.json" "$root/unified/RESUME.json" docs/design/DETAIL-DESIGN.md
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Register generated three-domain reference panels"
-          git push origin HEAD:dev2-objects
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:dev2-objects; then exit 0; fi
+            git fetch origin dev2-objects
+            git rebase origin/dev2-objects || { git rebase --abort; exit 1; }
+          done
+          exit 1

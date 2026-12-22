@@ -17,6 +17,28 @@ def main():
     a=p.parse_args()
     root=a.root.resolve()
     source=a.sheet.read_bytes()
+    existing=root/"unified/reference-inputs/intake-report.json"
+    if existing.exists():
+        report=json.loads(existing.read_text())
+        original=root/"unified/reference-inputs/three-domain-sheet.png"
+        if original.read_bytes()!=source or report["sourceSha256"]!=hashlib.sha256(source).hexdigest():
+            raise ValueError("existing sheet differs")
+        if [(e["assetId"],e["domain"]) for e in report["references"]]!=ASSETS:
+            raise ValueError("existing domain mapping differs")
+        with Image.open(a.sheet) as im:
+            w,h=im.size
+            x1,x2=a.cuts
+            for e,left,right in zip(report["references"],[0,x1,x2],[x1,x2,w]):
+                if e["cropPx"]!=[left,0,right,h]: raise ValueError("crop mismatch")
+                f=root/e["path"]
+                if hashlib.sha256(f.read_bytes()).hexdigest()!=e["sha256"]: raise ValueError("crop digest mismatch")
+                with Image.open(f) as crop:
+                    if crop.convert("RGB").tobytes()!=im.crop((left,0,right,h)).convert("RGB").tobytes():
+                        raise ValueError("crop pixels mismatch")
+                registered=register(root,e["assetId"],f.name,e["sourceName"])
+                if registered["status"]!="unchanged": raise ValueError("missing manifest entry")
+        print(json.dumps(report))
+        return
     with Image.open(a.sheet) as im:
         im.load()
         w,h=im.size
