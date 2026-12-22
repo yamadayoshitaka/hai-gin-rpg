@@ -53,6 +53,12 @@ class ApprovalRuntimeTest(unittest.TestCase):
             with self.assertRaises(ValueError): apply(fixture(),req,"reviewer",tmp)
             path.unlink()
             with self.assertRaises(FileNotFoundError): apply(fixture(),req,"reviewer",tmp)
+    def test_rejects_non_glb_even_with_matching_digest(self):
+        path=Path(self.root)/"generated/CHAIR_001/approved.glb"
+        path.write_bytes(b"not a glb but hash matches")
+        req=request("generated/CHAIR_001/approved.glb")
+        req[0]["activeModelSha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+        with self.assertRaises(ValueError): apply(fixture(),req,"reviewer",self.root)
     def test_missing_evidence_rejected(self):
         req=request("generated/CHAIR_001/approved.glb")
         req[0]["evidence"]=""
