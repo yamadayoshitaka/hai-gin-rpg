@@ -53,6 +53,24 @@ jobs:
           p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           PY
           done
+          # Route DEV2-only domain previews to shared candidate viewer; no domain master changes.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          if Path('dev2/objects/unified/index.html').is_file():
+              p=Path('dev2/manifest.json'); m=json.loads(p.read_text())
+              links={'world':'map_tile','buildings':'building','characters':'person','motion':'person'}
+              for x in m['modules']:
+                  if x['id'] in links and not x.get('entryAvailable'):
+                      x['previewEntry']='objects/unified/index.html?domain='+links[x['id']]
+              p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+              p=Path('dev2/index.html'); s=p.read_text()
+              old='t.href=x.entryAvailable?'; new='t.href=x.previewEntry?"./"+x.previewEntry:x.entryAvailable?'
+              if new not in s:
+                  if old not in s: raise ValueError('menu integration contract changed')
+                  s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
+                  p.write_text(s)
+          PY
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
