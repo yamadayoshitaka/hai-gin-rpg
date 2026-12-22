@@ -1028,3 +1028,5 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - evaluate_projection.py 437dc68d, workflow cc350ffb run 51047128664 success: 40 anchors each, held-out RMSE 17.82/9.47 px, max 49.96/21.90 px. Both exceed provisional 5px threshold; no approval.
 - projection_offsets.py 7d257d34, deform_source.py d5d0d1f7; synthetic tests workflow 82b18846 run 51047317857 success. Native coordinate displacement bounded, topology unchanged, identity review gate tested. Actual mesh and rig integration pending.
 - refine_anchors.py 81c3e938, workflow 644807a6, up to four iterations accepting only improved held-out residual. Diagnostic only; real identity and geometry review remain required.
+
+- Refinement run 51047805919 success: candidate 0 RMSE 17.8159 to 6.7036; candidate 1 9.4716 to 2.4152. Adaptive diagnostic, not independent validation or identity approval. export_corrected_source.py e3b69ca5 writes separate OBJ with preserved indices, requires approval; synthetic export test registered, actual rig compatibility pending.
