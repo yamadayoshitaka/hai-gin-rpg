@@ -20,3 +20,5 @@ Only `dev2-objects` modified. No existing GLB regenerated. No changes to DEV/STA
 3. On Android: open 2D editor, choose 3D preview, press walk-test, confirm swordsman and left-bottom stick; test 360-degree movement, third-person camera and collision.
 4. If runtime fails, capture visible status text and console error. Do not claim completion.
 5. Continue terrain collision, gravity, destruction, freezing, burning, time, temperature, weather and Erindor terrain optimization.
+
+- `d10d18633830219b4eb5da373a358422d7c1114e`: automatically activate existing `歩行試験` button after 3D scene initialization; retain button for manual restart. Runtime success remains unverified.
