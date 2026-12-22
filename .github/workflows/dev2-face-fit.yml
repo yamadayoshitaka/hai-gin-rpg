@@ -50,17 +50,20 @@ jobs:
           im = Image.open(src).convert("RGB")
           w,h = im.size
           results = []
-          for cols in (1,2,3,4):
+          for cols in (1,2,3,4,5,6):
               for i in range(cols):
-                  box = (i*w//cols,0,(i+1)*w//cols,h)
-                  crop = out / f"crop-{cols}-{i}.png"
-                  im.crop(box).save(crop)
-                  try:
-                      report = detect(crop,model,digest)
-                      report["cropPx"] = box
-                      results.append(report)
-                  except ValueError:
-                      continue
+                  for top,bottom in ((0,1),(0,.5),(0,.3),(.15,.55),(.35,.75),(.5,1)):
+                      box = (max(0,int((i-.15)*w/cols)),int(top*h),min(w,int((i+1.15)*w/cols)),int(bottom*h))
+                      crop = out / f"crop-{cols}-{i}-{top}-{bottom}.png"
+                      patch = im.crop(box)
+                      scale = max(1,640/min(patch.size))
+                      patch.resize(tuple(round(v*scale) for v in patch.size),Image.Resampling.LANCZOS).save(crop)
+                      try:
+                          report = detect(crop,model,digest)
+                          report["cropPx"] = box
+                          results.append(report)
+                      except ValueError:
+                          continue
           (out/"report.json").write_text(json.dumps({"results":results,"modelLicenseReviewed":False,"modelDigestIndependentlyVerified":False,"reviewRequired":True},indent=2))
           assert results, "No single face detected in candidate crops"
           PY
