@@ -309,11 +309,15 @@
       "contactRequiredForDamage": true
     },
     "idle": {
-      "guards": [],
-      "transition": {
-        "motion": "idle"
-      },
-      "motionCommand": "playClip"
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
     }
   }
 }
