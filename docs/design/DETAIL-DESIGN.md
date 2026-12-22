@@ -1014,3 +1014,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Projection correspondence
 - project_bindings.py af7ba5ec proposes region-constrained nearest projected vertex with unique IDs and error threshold. calibrate_projection.py 7fcd412c fits 2x4 affine projection from >=6 reviewed nondegenerate anchors, RMSE default 5px, result requires review. Workflow bf8650f1 run 51044541110 success on synthetic known geometry only. Real anchor selection, coordinate orientation, side view, generator transform and model license remain unresolved. No mesh deformation or GLB changes.
+
+### Face review overlay
+- preview_faces.py edfaa1ca draws detected boxes, landmark IDs and view hints over registered reference. Workflow 2f406417 run 51045057104 succeeded. Output face-review.jpg; visual inspection and anchor approval pending. No GLB changes.
