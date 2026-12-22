@@ -19,3 +19,6 @@ test('walker climbs quarter-metre steps and respects solid obstacles',()=>{const
 
 test('fast walker cannot tunnel across an isolated cliff tile',()=>{const m=map(5,1);m.cells[2].tile='cliff';const q=moveWalker(m,tiles,[],{x:1,y:0,z:1},8,0);assert.ok(q.x<4,'blocked before cliff');});
 test('walker stops at outer map boundary',()=>{const m=map(2,1);const q=moveWalker(m,tiles,[],{x:1,y:0,z:1},8,0);assert.ok(q.x<4);});
+
+test('invalid movement deltas cannot corrupt walker position',()=>{const m=map(),p={x:1,y:0,z:1};assert.deepEqual(moveWalker(m,tiles,[],p,NaN,1),p);assert.deepEqual(moveWalker(m,tiles,[],p,Infinity,1),p);});
+test('terrain brush clamps to supported minimum and maximum elevations',()=>{const m=map();assert.equal(applyHeightBrush(m,{x:1,z:1,radius:1,strength:100,mode:'raise'}).cells[4].height,100);assert.equal(applyHeightBrush(m,{x:1,z:1,radius:1,strength:100,mode:'lower'}).cells[4].height,-20);});
