@@ -106,3 +106,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Job 157721895481 logs explicitly report: "All 142 served files match; rejected models removed". Map studio index.html and scene.bundle.js were added to that exact byte-comparison list in publisher commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
 - Verified public URL: https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html . This proves file delivery and source equality, not Pixel 8a touch/WebGL runtime behavior.
 - Remaining Map A acceptance: manual Pixel 8a interaction/graphics, complex mountain-cliff/waterfall and continent workflow; B building work can be planned separately.
+
+## Separate UI master foundations
+- Added map-studio/ui-components.json (06aba574) for reusable analog stick, action button, message window, HP meter, map button, and map-studio/screen-layouts.json (9ca0f995) for independent field/dialogue compositions.
+- Added master-reference and joystick-shape regression test (b5f8cc7f). These are declarative masters; runtime binding/editor UI is still pending. Existing game UI is not replaced by these JSON files.
+- Published map preview verified previously in run 51079871223, 142 served files match; master files require next integration/publish.
