@@ -185,3 +185,7 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - scene.mjs 45214751: swordsman walking loop uses gravity when standing above authoritative terrain height; grounded landing resets vertical speed. Horizontal step/collision behavior remains existing walk.mjs.
 - Regression 939ff587 tests falling, landing and terminal velocity. Build trigger cacf5e78 watches gravity.mjs.
 - Limits: horizontal walk still disallows most >0.35m drops, no jump/airborne horizontal navigation, collision shape is simplified; no real-device verification.
+
+## Stale Pages fix
+- User screenshot still shows toolbar joystick and invisible swordsman. Source viewer.html 5c18434f now imports scene.bundle.js with a cache-busting version parameter. Source scene.mjs 4a1f9b3a includes visible build marker in viewer controls; this must be bundled before published.
+- dev2 integration force d40765b9 initiated; compare integrated dev2/objects/map-studio/scene.bundle.js blob with dev2-objects module blob, then Pages deploy verification. Do not report success until verified.
