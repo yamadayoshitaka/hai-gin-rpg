@@ -1011,3 +1011,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Face source coordinates
 - source_vertices.py cd9ef675; CLI python source_vertices.py SOURCE PARTS OUTPUT. Verifies provenance file hashes, parses OBJ vertex order and adult target at weight 1, extracts face source IDs. Workflow 5f5a5986 run 51043971298 success; source-vertices.json. Native coordinates only; actual generator transform/morph weight correspondence not verified. Next calibrated projected landmark correspondence, review and Blender integration. Existing GLB unchanged.
+
+### Projection correspondence
+- project_bindings.py af7ba5ec proposes region-constrained nearest projected vertex with unique IDs and error threshold. calibrate_projection.py 7fcd412c fits 2x4 affine projection from >=6 reviewed nondegenerate anchors, RMSE default 5px, result requires review. Workflow bf8650f1 run 51044541110 success on synthetic known geometry only. Real anchor selection, coordinate orientation, side view, generator transform and model license remain unresolved. No mesh deformation or GLB changes.
