@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "platform": "mobile-webgl",
+  "separation": "component-definitions",
+  "components": [
+    {
+      "id": "analog-stick",
+      "kind": "analog",
+      "label": "移動スティック",
+      "axes": 2,
+      "deadZone": 0.12,
+      "diameterPx": 112,
+      "thumbPx": 44,
+      "position": "bottom-left",
+      "touchAction": "none"
+    },
+    {
+      "id": "action-primary",
+      "kind": "button",
+      "label": "アクション",
+      "position": "bottom-right",
+      "diameterPx": 64
+    },
+    {
+      "id": "message-window",
+      "kind": "window",
+      "label": "メッセージ",
+      "position": "bottom-center",
+      "maxWidthPx": 560,
+      "background": "#142030E8",
+      "border": "#C3A56B",
+      "textColor": "#F5F0E6"
+    },
+    {
+      "id": "status-hp",
+      "kind": "meter",
+      "label": "HP",
+      "position": "top-left",
+      "color": "#C34D52"
+    },
+    {
+      "id": "map-button",
+      "kind": "button",
+      "label": "地図",
+      "position": "top-right",
+      "diameterPx": 52
+    }
+  ]
+}

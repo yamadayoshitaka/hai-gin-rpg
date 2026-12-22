@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV2 マップ専用3Dビューア</title><style>
+body{margin:0;background:#111b25;color:#f2eee5;font:15px system-ui}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d3040}
+a{color:#a5dbff}#scene{height:calc(100dvh - 110px);min-height:320px}
+#status{padding:8px 14px;overflow-wrap:anywhere}button{font:inherit;padding:8px}
+</style></head><body>
+<header><a href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong></header>
+<div id="scene"></div><p id="status" role="status">読み込み中…</p>
+<script type="module">
+const status=document.getElementById('status'),scene=document.getElementById('scene');
+try{
+ const params=new URLSearchParams(location.search),registered=params.get('compiled');
+ const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('読み込み失敗: '+p);return r.json()}));
+ const tiles=new Map(tileData.tiles.map(t=>[t.id,t]));
+ const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
+ const {showMap,showCompiled}=await import('./scene.bundle.js');
+ let result;
+ if(registered){
+  if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
+  const response=await fetch(registered);if(!response.ok)throw Error('登録マップがありません');
+  const data=await response.json();if(data.format!=='silver-reign-map'||data.version!==1)throw Error('不正な登録マップ');
+  data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
+  result=await showCompiled(scene,data);
+ }else{
+  const raw=sessionStorage.getItem('dev2-map-viewer-v1');if(!raw)throw Error('プレビューデータがありません。2D編集画面から開いてください');
+  const data=JSON.parse(raw);
+  if(data.format==='silver-reign-map'){
+   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
+   result=await showCompiled(scene,data);
+  }else{
+   if(data.version!==1||data.width!==32||data.height!==24||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==768||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>768)throw Error('不正な2Dマップ');
+   result=await showMap(scene,data,tiles,assets);
+  }
+ }
+ status.textContent=result.errors?.length?result.errors.join(' / '):'3D表示中。2D編集は別画面です。';
+}catch(e){status.textContent='表示できません: '+e.message}
+</script></body></html>

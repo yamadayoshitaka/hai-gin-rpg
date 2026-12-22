@@ -85,3 +85,35 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Run 51078397493: terrain regression job completed success.
 - DEV2 integration workflow now also triggers on map-studio scene.bundle.js/index.html/tiles.json changes (b251541bf12e0fe2a9973fabad3e62f70d200675); this is DEV2-only and does not modify legacy branches.
 - Integration/publish for the joystick bundle still requires independent workflow and public-site verification.
+
+## DEV2 integration verified
+- Integration run 51079307429 completed success; dev2/objects/map-studio/scene.bundle.js blob SHA 95dc81f018ea7fde8070d651172312d2089eeab5 matches dev2-objects source.
+- Public repository/site verification is still pending; do not infer publication from integration.
+
+## Public deployment investigation
+- Verified target repository yamadayoshitaka/hai-gin-rpg-dev2 exists, public, default branch main.
+- README.md exists on main, but index.html, dev2/index.html, objects/index.html, and tested map bundle paths were not found on main.
+- Therefore do not claim DEV2 Pages publication based solely on successful integration; inspect deployment workflow / publication branch and actual hosted URL before acceptance.
+- Source dev2/objects/map-studio/scene.bundle.js matches dev2-objects bundle blob 95dc81f018ea7fde8070d651172312d2089eeab5; integration confirmed.
+
+## Dedicated Pages publication triggered
+- Located actual publisher: yamadayoshitaka/hai-gin-rpg-dev2 main .github/workflows/publish-dev2.yml (not the development repository).
+- Updated its existing push-triggered workflow to verify served objects/map-studio/index.html and scene.bundle.js byte-for-byte, publication repo commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
+- Publishing run had not appeared in commit-indexed Actions lookup at checkpoint. Do not mark public deployment complete until Actions success and served asset checks succeed.
+
+## Public Pages acceptance — verified
+- Dedicated publisher run 51079871223 (yamadayoshitaka/hai-gin-rpg-dev2) completed success, including configure/upload/deploy-pages and "Verify served files against deployed source".
+- Job 157721895481 logs explicitly report: "All 142 served files match; rejected models removed". Map studio index.html and scene.bundle.js were added to that exact byte-comparison list in publisher commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
+- Verified public URL: https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html . This proves file delivery and source equality, not Pixel 8a touch/WebGL runtime behavior.
+- Remaining Map A acceptance: manual Pixel 8a interaction/graphics, complex mountain-cliff/waterfall and continent workflow; B building work can be planned separately.
+
+## Separate UI master foundations
+- Added map-studio/ui-components.json (06aba574) for reusable analog stick, action button, message window, HP meter, map button, and map-studio/screen-layouts.json (9ca0f995) for independent field/dialogue compositions.
+- Added master-reference and joystick-shape regression test (b5f8cc7f). These are declarative masters; runtime binding/editor UI is still pending. Existing game UI is not replaced by these JSON files.
+- Published map preview verified previously in run 51079871223, 142 served files match; master files require next integration/publish.
+
+## Dedicated 3D viewer screen
+- Added map-studio/viewer.html (46882459): standalone full-height 3D map preview with return link to 2D editor, accepts temporary draft/compiled data via sessionStorage and registered map path query.
+- 2D editor index.html now navigates to viewer.html rather than embedding scene; final source commit 7de50930. Same-tab navigation intentionally avoids mobile popup blocking and sessionStorage isolation.
+- Dedicated publisher workflow commit c5e86fee adds viewer.html to byte-for-byte served-file verification. Integration/publisher Actions after these commits not yet confirmed.
+- Remaining acceptance: check preview/registered-map navigation and joystick on Pixel 8a; validate browser runtime.
