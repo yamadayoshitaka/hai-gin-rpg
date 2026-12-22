@@ -20,10 +20,10 @@ async function loadRegistry(){
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
- for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&row.candidateModel&&row.status!=='retired'){
-   const resolved=graph.resolve(row.id,{allowCandidate:true});
+ for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&(row.candidateModel||row.status==='approved')&&row.status!=='retired'){
+   const resolved=graph.resolve(row.id,{allowCandidate:row.status!=='approved'});
    if(!resolved.ok)continue;
-   const path=resolved.object.bindings.model.candidate;
+   const path=row.status==='approved'?row.activeModel:resolved.object.bindings.model.candidate;
    if(typeof path!=='string'||!/^(?:generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path)||path.includes('..'))continue;
    catalog[row.id]=[row.domain,row.name,objectPath(path),resolved.object.bindings.material.viewerMaterialId||'WOOD_DARK_OAK'];
   }}
