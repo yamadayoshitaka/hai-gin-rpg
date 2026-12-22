@@ -44,7 +44,7 @@ class ApprovalRuntimeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"generated/CHAIR_001/approved.glb"
             path.parent.mkdir(parents=True)
-            path.write_bytes(b"GLB-test-fixture")
+            path.write_bytes(GLB_FIXTURE)
             req=request("generated/CHAIR_001/approved.glb")
             req[0]["activeModelSha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
             row=apply(fixture(),req,"reviewer",tmp)["items"][0]
