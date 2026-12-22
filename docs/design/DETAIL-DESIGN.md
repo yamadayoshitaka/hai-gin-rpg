@@ -1324,3 +1324,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `2fdb9d2f`：scene.mjsの仮想スティックに7pxデッドゾーンと正規化移動量を導入。window blurおよびdocument visibilitychange(hidden)時に入力を解除。disposeで両リスナーを削除。移動軸・カメラ・衝突判定・既存GLBは変更しない。
 - `776600d3`：viewer.htmlの画面ラベル・bundle URLをr17へ更新。`78d07d1a`：scene.mjsのbuild IDをr17へ更新。
 - `15d08e26`：map smoke再起動によるscene.bundle.js再ビルドとdev2統合を要求。結果およびPages公開は確認待ち。
+
+
+## 2026-12-23 DEV2 r17並列バンドル競合の修正
+- r17 `DEV2 map smoke` run `51184783927` はsmokeのPersist verified bundlesでfailure、integrateはskipped。ログは同時起動したmap preview bundleが先に同じscene.bundle.jsをpushし、`git pull --rebase` がcontent conflictを起こしたことを示す。生成されたr17 bundle自体はdev2-objectsに存在しbuild ID一致を確認。
+- `b8d078ab`：smoke workflowの永続化前にremoteをfetchし、既にupstreamが同じ両bundleを持つ場合は重複pushを省略する条件を追加。別内容の場合は従来のrebase/pushを維持。旧環境変更なし。
+- 修正後のsmokeと統合、Pages公開は結果確認待ち。r16公開成功はrun `51183368579`。
