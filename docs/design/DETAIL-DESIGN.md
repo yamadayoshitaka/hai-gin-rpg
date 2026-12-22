@@ -1202,3 +1202,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `scene.mjs` ビルドID `terrain-slope-limit-20261223-r10`、`viewer.html` r10、JSクエリキーを一致させる。既存GLB再生成なし。
 - 公開先 `hai-gin-rpg-dev2` の `publish-dev2.yml` に残る固定r9ラベル検証を可変ラベル検証へ修正（公開先ワークフローのみ）。コミット `d6765447`。
 - Actions成功・公開ファイル・実機操作の最終確認は実行結果に基づき別途記録する。
+
+
+## 2026-12-23 DEV2 人物GLB移動アニメーション r11
+- `scene.mjs` は選択済み人物GLBのアニメーションクリップから walk/run/locomotion または idle/stand を名前検索し、移動量に応じて歩行・待機を切替。歩行クリップ速度は実移動速度に応じ0.6〜2倍へ調整。該当クリップがないモデルは既存の代替再生を維持。
+- 操作キャラクターは既存の剣士Group内に差替、二重配置禁止。既存GLBの再生成なし。
+- ビルドID `avatar-locomotion-20261223-r11`、ビューアラベルr11、バンドルURLクエリr11を同期。
+- 実機の歩行モーション、4方向スティック、カメラおよび公開バンドルの成功を別途検証する。
