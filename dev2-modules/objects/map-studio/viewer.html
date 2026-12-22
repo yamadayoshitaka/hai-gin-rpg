@@ -14,7 +14,7 @@ document.getElementById('retry').onclick=()=>location.reload();
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
- const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('読み込み失敗: '+p);return r.json()}));
+ const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
  const tiles=new Map(tileData.tiles.map(t=>[t.id,t]));
  const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
  const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=swordsman-bottomleft-20261222-r3');
@@ -27,7 +27,7 @@ try{
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
   result=await showCompiled(scene,data);
  }else{
-  const raw=sessionStorage.getItem('dev2-map-viewer-v1');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください（このURLを直接開いただけでは剣士を表示できません）');
+  const raw=sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-v1');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
   const data=JSON.parse(raw);
   if(data.format==='silver-reign-map'){
    data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
@@ -37,6 +37,6 @@ try{
    result=await showMap(scene,data,tiles,assets);
   }
  }
- status.textContent=result.errors?.length?result.errors.join(' / '):'3D表示中。2D編集は別画面です。';
+ status.textContent=result.errors?.length?result.errors.join(' / '):'3D表示中。歩行試験を押すと剣士が出現します。';
 }catch(e){status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>
