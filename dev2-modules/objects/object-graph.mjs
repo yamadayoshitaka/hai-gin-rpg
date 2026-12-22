@@ -59,7 +59,7 @@ export function buildObjectGraph(registry, transfers, structures = {}) {
   return {nodes,diagnostics,resolve(id,{allowCandidate=false}={}){
     const node=nodes.get(id);
     if(!node)return {ok:false,diagnostics:[{code:'OBJECT_NOT_FOUND',id}]};
-    const approved=node.data.status==='approved'||Boolean(node.data.activeRevision);
+    const approved=node.data.status==='approved' && Boolean(node.data.activeRevision);
     const errors=diagnostics.filter(d=>d.objectId===id||d.assetId===id||d.id===id);
     if(!approved&&!allowCandidate)errors.push({code:'NOT_APPROVED',id});
     return {ok:errors.length===0,object:node,diagnostics:errors,previewOnly:!approved};
