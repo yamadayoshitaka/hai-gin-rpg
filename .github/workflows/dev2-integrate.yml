@@ -5,6 +5,9 @@ on:
     branches: [dev2-objects]
     paths:
       - '.github/workflows/dev2-integrate.yml'
+      - 'dev2-modules/objects/map-studio/scene.bundle.js'
+      - 'dev2-modules/objects/map-studio/index.html'
+      - 'dev2-modules/objects/map-studio/tiles.json'
 permissions:
   contents: write
 concurrency:
