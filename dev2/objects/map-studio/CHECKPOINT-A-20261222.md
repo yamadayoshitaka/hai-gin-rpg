@@ -189,3 +189,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 ## Stale Pages fix
 - User screenshot still shows toolbar joystick and invisible swordsman. Source viewer.html 5c18434f now imports scene.bundle.js with a cache-busting version parameter. Source scene.mjs 4a1f9b3a includes visible build marker in viewer controls; this must be bundled before published.
 - dev2 integration force d40765b9 initiated; compare integrated dev2/objects/map-studio/scene.bundle.js blob with dev2-objects module blob, then Pages deploy verification. Do not report success until verified.
+
+## Critical stale 3D viewer diagnosis
+- User confirms 2D editor updated while 3D view still shows top toolbar joystick and no swordsman. Source and integrated scene.bundle.js blob f0a24d6e matched, but live Pages bundle was not verified.
+- scene.mjs 75c34ad4 exports MAP_VIEWER_BUILD_ID='swordsman-bottomleft-20261222-r3'; viewer.html ea902cc2 imports a new cache-busted URL and rejects missing/old bundle explicitly. New bundle run 51087931706 started.
+- Do not claim live fix until build, dev2 integration, Pages deployment and user device verified.
