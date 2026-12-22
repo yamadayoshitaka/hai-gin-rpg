@@ -1,11 +1,16 @@
 {
   "schemaVersion": 1,
   "verified": {
-    "integration": "03bcb5a5640248df8f05033a88522cea0fa52b28",
-    "publication": "a94ec6974815df281a8fdd008dd9c9314ba2f7a3",
-    "run": 50969142361,
-    "servedFiles": 30,
-    "design": "93adb6ed81a977179e008597d704ea20399fe674"
+    "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
+    "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
+    "run": 50990173420,
+    "servedFiles": null,
+    "design": "93adb6ed81a977179e008597d704ea20399fe674",
+    "publicationJob": 157418617556,
+    "servedFileVerification": "success",
+    "artifact": 17518326995,
+    "integratedSourceRevision": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
+    "integrationRun": 50990062238
   },
   "next": "recognition-to-domain-template",
   "pending": [
@@ -53,7 +58,18 @@
       "validation": "Blender 4.3.2 local GLB export and preview; remote CI pending",
       "run": 50989745699,
       "job": 157417212097,
-      "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1"
+      "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1",
+      "nextAction": "Implement generic automatic OCR/part segmentation and dimension inference for building/person; expand reference-linked image object route. Then geometry, physical runtime, and approval gates."
+    },
+    "dedicated-publication": {
+      "status": "verified",
+      "source": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
+      "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
+      "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
+      "run": 50990173420,
+      "job": 157418617556,
+      "artifact": 17518326995,
+      "reviewOnly": true
     }
   },
   "generatedReference": {
