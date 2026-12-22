@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "source": "MediaPipe Face Landmarker",
+  "indexSpace": "478-point topology",
+  "regions": {
+    "eyelids": {
+      "left": [
+        362,
+        385,
+        387,
+        263,
+        373,
+        380
+      ],
+      "right": [
+        33,
+        160,
+        158,
+        133,
+        153,
+        144
+      ]
+    },
+    "eyebrows": {
+      "left": [
+        276,
+        283,
+        282,
+        295,
+        285
+      ],
+      "right": [
+        46,
+        53,
+        52,
+        65,
+        55
+      ]
+    },
+    "nose": [
+      1,
+      2,
+      4,
+      6,
+      98,
+      327
+    ],
+    "lips": [
+      61,
+      40,
+      37,
+      0,
+      267,
+      270,
+      291,
+      321,
+      314,
+      17,
+      84,
+      91
+    ],
+    "head": [
+      10,
+      152,
+      234,
+      454
+    ]
+  },
+  "unsupported": [
+    "ears",
+    "hair"
+  ],
+  "meshVertexBindingsRequired": true,
+  "metricCalibrationRequired": true,
+  "reviewRequired": true
+}
