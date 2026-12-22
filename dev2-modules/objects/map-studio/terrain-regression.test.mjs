@@ -65,4 +65,6 @@ test('terrain impact proposal does not mutate map and clamps height',async()=>{
  assert.equal(JSON.stringify(m),snapshot);
  assert.equal(terrainImpactProposal(m,1,1,{force:0}).affected,0);
  assert.throws(()=>terrainImpactProposal(m,1,1,{force:-1}));
+ assert.throws(()=>terrainImpactProposal(m,-1,1,{force:2}));
+ assert.throws(()=>terrainImpactProposal(m,3,1,{force:2}));
 });
