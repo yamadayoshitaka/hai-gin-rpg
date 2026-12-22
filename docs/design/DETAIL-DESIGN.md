@@ -1222,3 +1222,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `scene.mjs`: idle/walk両クリップを持つGLBの移動状態切替を `paused` ベースへ修正。`enabled=false` によるクリップ再開不能を回避。
 - ビューアの歩行試験パネルに実行バンドルID、選択人物GLB読込成功、読込失敗時の代替剣士を明示。二重配置禁止、既存GLB再生成なし。
 - `viewer.html` ラベルr13、`scene.bundle.js` キャッシュキー `avatar-feedback-20261223-r13`。統合・公開・実機の最終確認はActions結果と端末表示で実施。
+
+
+## 2026-12-23 DEV2 スティック方向修正 r14
+- 不具合: r12/r13の移動方向追従カメラが入力方向へ回転し、下入力でも常に前進に見える。
+- `scene.mjs`: カメラの水平向きをワールド固定（人物のZ+側から注視）に変更し、人物位置のみ追従。スティック下は画面手前、上は画面奥、左右は画面左右へ移動。人物の向きは移動方向に回転する。
+- ビルド `screen-direction-20261223-r14`、ビューアラベルr14。既存GLB再生成なし。実機で上下左右と公開反映を確認する。
