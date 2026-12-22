@@ -30,7 +30,7 @@ try{
    data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
    result=await showCompiled(scene,data);
   }else{
-   if(data.version!==1||data.width!==32||data.height!==24||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==768||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>768)throw Error('不正な2Dマップ');
+   if(data.version!==1||data.width!==32||data.height!==24||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==768||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>768||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<32&&Number.isInteger(p.z)&&p.z>=0&&p.z<24&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
    result=await showMap(scene,data,tiles,assets);
   }
  }
