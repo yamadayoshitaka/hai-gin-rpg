@@ -45,3 +45,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Added substep traversal with max 1/8 tile distance per axis, SHA eee994169b91197d2086c240013b2c7f8c40cb22.
 - Updated collision tests to assert no crossing instead of zero displacement and added fast-cliff/boundary tests, SHA 46881ebb0973da20d4d5b2a7c202d0cc5f0cd9cd.
 - Latest substep tests await CI completion; source branch only, not yet a published verification.
+
+## Regression failure correction
+- CI run 51076050499 failed: 10/11 passed. Obstacle test asserted x < 2.75 while collision permits x == 2.75 at the exact 0.25m safety boundary.
+- Corrected threshold to x <= 2.75, SHA 14119960100bd7482697461a2f19de5d2deeb882.
+- Added tests for invalid movement deltas and height saturation, SHA ba3d2374bfb59eb5631012b1e7353b016d488e70.
+- These newer commits require fresh successful CI; do not mark A phase complete before verifying.
