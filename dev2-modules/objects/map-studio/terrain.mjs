@@ -10,7 +10,7 @@ export function terrainMesh(tile,height=0,size=2){
  else surface(-h,h,height,height);
  return {vertices,indices,walkable:tile.walkable};
 }
-export function placementTransform(p,map){const c=map.cells[p.z*map.width+p.x];return {position:[(p.x+.5)*map.cellSizeM,c.height,(p.z+.5)*map.cellSizeM],rotationY:-p.rotation*Math.PI/180};}
+export function placementTransform(p,map,tiles){const c=map.cells[p.z*map.width+p.x],shape=tiles.get(c.tile)?.shape;const elevation=shape==='slope'?.5:shape==='steps'?.375:shape==='cliff'?2:0;return {position:[(p.x+.5)*map.cellSizeM,c.height+elevation,(p.z+.5)*map.cellSizeM],rotationY:-p.rotation*Math.PI/180};}
 
 export function boundaryMesh(map,tiles){
  const vertices=[],indices=[],s=map.cellSizeM;
