@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "objectId": "TABLE_001",
+  "domain": "object",
+  "sources": [
+    {
+      "role": "sheet",
+      "path": "references/TABLE_001/file_00000000457482119102f1fd0a52229c.png"
+    }
+  ],
+  "dimensionsM": [1.2, 0.7, 0.75],
+  "materialId": "WOOD_DARK_OAK",
+  "parts": [],
+  "actions": []
+}
