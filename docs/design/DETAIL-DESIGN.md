@@ -1030,3 +1030,5 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - refine_anchors.py 81c3e938, workflow 644807a6, up to four iterations accepting only improved held-out residual. Diagnostic only; real identity and geometry review remain required.
 
 - Refinement run 51047805919 success: candidate 0 RMSE 17.8159 to 6.7036; candidate 1 9.4716 to 2.4152. Adaptive diagnostic, not independent validation or identity approval. export_corrected_source.py e3b69ca5 writes separate OBJ with preserved indices, requires approval; synthetic export test registered, actual rig compatibility pending.
+
+- Corrected OBJ synthetic test f713240b run 51048618063 success. Discovery workflow cac70922 run 51048789388 failed due to malformed YAML insertion; repaired 2ade8eeb, run 51048908659 pending. Actual generator integration and approval remain pending.
