@@ -2,17 +2,19 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
-import {terrainMesh,placementTransform} from './terrain.mjs';
-export async function showMap(container,map,tiles,assets){
+import {compileMap} from './compile.mjs';
+export async function showMap(container,map,tiles,assets){return showCompiled(container,compileMap(map,tiles,assets));}
+export async function showCompiled(container,compiled){
+ const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,tile:c.shape+':'+c.walkable}))};
+ const tiles=new Map(compiled.walkCells.map(c=>[c.shape+':'+c.walkable,c]));
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));container.replaceChildren(renderer.domElement);
  const camera=new THREE.PerspectiveCamera(55,1,.1,500),controls=new OrbitControls(camera,renderer.domElement);
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  scene.add(new THREE.HemisphereLight(0xffffff,0x62634a,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,60,20);scene.add(sun);
- const groups=new Map();map.cells.forEach((c,i)=>{const tile=tiles.get(c.tile),m=terrainMesh(tile,c.height,map.cellSizeM),x=(i%map.width+.5)*map.cellSizeM,z=(Math.floor(i/map.width)+.5)*map.cellSizeM;let g=groups.get(tile.id);if(!g){g={v:[],i:[],tile};groups.set(tile.id,g)}const offset=g.v.length/3;for(let k=0;k<m.vertices.length;k+=3)g.v.push(m.vertices[k]+x,m.vertices[k+1],m.vertices[k+2]+z);g.i.push(...m.indices.map(n=>n+offset));});
- for(const g of groups.values()){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.v,3));geo.setIndex(g.i);geo.computeVertexNormals();scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:g.tile.color,roughness:.9,side:THREE.DoubleSide})));}
+ for(const g of compiled.terrain){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);geo.computeVertexNormals();scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:g.color,roughness:.9,side:THREE.DoubleSide})));}
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
- await Promise.all(map.instances.map(async p=>{try{const row=assets.get(p.assetId);if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+row.candidateModel,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=placementTransform(p,map);obj.position.set(...t.position);obj.rotation.y=t.rotationY;scene.add(obj);obj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(obj);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z});}catch(e){errors.push(p.assetId+': '+e.message)}}));
+ await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;scene.add(obj);obj.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);
  const keys=[['前進',0,1],['後退',0,-1],['左',-1,0],['右',1,0]];for(const [label,x,z] of keys){const b=document.createElement('button');b.textContent=label;b.style.touchAction='none';b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held=[x,z]};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{held=null};panel.append(b)}
  toggle.onclick=()=>{if(walker){walker=null;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();return;}for(let j=0;j<map.height&&!walker;j++)for(let i=0;i<map.width&&!walker;i++){const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){controls.enabled=false;toggle.textContent='俯瞰に戻る';}};

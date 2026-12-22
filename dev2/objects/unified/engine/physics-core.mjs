@@ -1,7 +1,8 @@
+import master from '../../map-studio/materials.json' with {type:'json'};
 // Rapier-backed candidate mechanics. All points are GLB/Three Y-up metres.
 // Shared physical kernel, no master writes or production approval.
 export const materialClass=id=>{const m=String(id||'').toUpperCase();return m.includes('WOOD')?'WOOD':m.includes('METAL')||m.includes('IRON')||m.includes('BRASS')?'METAL':m.includes('GLASS')?'GLASS':m.includes('FABRIC')||m.includes('SKIN')||m.includes('LEATHER')?'FABRIC':'STONE'};
-const f={WOOD:.65,STONE:.78,METAL:.36,FABRIC:.88,GLASS:.3};
+const f=Object.fromEntries(master.materials.map(m=>[m.id,m.friction]));const combustible=id=>master.materials.find(m=>m.id===materialClass(id))?.combustible===true;
 const v=(x=0,y=0,z=0)=>({x,y,z}),q0={x:0,y:0,z:0,w:1};
 const speed=a=>Math.hypot(a.x,a.y,a.z);
 export function createPhysics(R,{parts,domain='object',id='candidate',floor='STONE',onEvent=()=>{}}){
@@ -44,7 +45,7 @@ export function createPhysics(R,{parts,domain='object',id='candidate',floor='STO
   if(disposed)return false;
   if(name==='break'){if(domain==='map_tile')return false;return detach(arg.partId||[...colliders.keys()].at(-1),arg.pose);}
   if(name==='collapse'){if(domain==='map_tile')return false;for(const id of [...colliders.keys()])detach(id,arg.poses?.[id]);return true;}
-  if(name==='burn'){if(domain==='map_tile'||!parts.some(p=>['WOOD','FABRIC'].includes(materialClass(p.materialId))))return false;burning=!burning;if(burning)event('burn_loop');else event('burn_stop');return true;}
+  if(name==='burn'){if(domain==='map_tile'||!parts.some(p=>combustible(p.materialId)))return false;burning=!burning;if(burning)event('burn_loop');else event('burn_stop');return true;}
   if(!isMovable||!colliders.size)return false;
   if(name==='lift'){drag=false;event('drag_end');held=true;main.setBodyType(R.RigidBodyType.KinematicPositionBased,true);main.setNextKinematicTranslation(v(main.translation().x,Math.max(base.y+1.2,main.translation().y),main.translation().z));event('lift');return true;}
   if(name==='drop'){if(!held)return false;held=false;main.setBodyType(R.RigidBodyType.Dynamic,true);main.setLinvel(v(),true);event('place');return true;}
@@ -59,7 +60,7 @@ export function createPhysics(R,{parts,domain='object',id='candidate',floor='STO
   impactSpeed=new Map([[main.handle,speed(main.linvel())],...[...pieces.values()].map(p=>[p.body.handle,speed(p.body.linvel())])]);
   world.step(queue);
   queue.drainCollisionEvents((a,b,started)=>{if(!started||a!==ground.handle&&b!==ground.handle)return;const h=a===ground.handle?b:a;const partId=map.get(h);if(!partId)return;const body=pieces.get(partId)?.body||main,s=impactSpeed.get(body.handle)||0;if(s>.45)event('impact',partId,.5*body.mass()*s*s,body.translation(),s);});
-  if(burning){heat=Math.min(1,heat+1/480);if(heat===1){burning=false;for(const id of [...colliders.keys()])if(['WOOD','FABRIC'].includes(materialClass(parts.find(p=>p.id===id).materialId)))detach(id);event('burn_collapse');event('burn_stop');}}
+  if(burning){heat=Math.min(1,heat+1/480);if(heat===1){burning=false;for(const id of [...colliders.keys()])if(combustible(parts.find(p=>p.id===id).materialId))detach(id);event('burn_collapse');event('burn_stop');}}
  }
  return {world,main,pieces,colliders,base,step,action,syncStaticPart(id,pose){if(isMovable||domain==="map_tile"||!colliders.has(id))return;const c=colliders.get(id),t=main.translation();c.setTranslationWrtParent(v(pose.position.x-t.x,pose.position.y-t.y,pose.position.z-t.z));c.setRotationWrtParent(pose.rotation);},get heat(){return heat},get burning(){return burning},get held(){return held},get dragging(){return drag},setFloor(id){floor=id;ground.setFriction(f[id]??.78)},dispose(){if(disposed)return;disposed=true;queue.free();world.free()}};
 }

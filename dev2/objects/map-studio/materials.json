@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "units": {
+    "density": "kg/m3"
+  },
+  "materials": [
+    {
+      "id": "STONE",
+      "name": "石",
+      "color": "#59616a",
+      "roughness": 0.9,
+      "metalness": 0,
+      "friction": 0.78,
+      "density": 2500,
+      "combustible": false
+    },
+    {
+      "id": "WOOD",
+      "name": "木",
+      "color": "#93643d",
+      "roughness": 0.78,
+      "metalness": 0,
+      "friction": 0.65,
+      "density": 650,
+      "combustible": true
+    },
+    {
+      "id": "FABRIC",
+      "name": "布",
+      "color": "#704b68",
+      "roughness": 1,
+      "metalness": 0,
+      "friction": 0.88,
+      "density": 250,
+      "combustible": true
+    },
+    {
+      "id": "METAL",
+      "name": "金属",
+      "color": "#9ba6b1",
+      "roughness": 0.32,
+      "metalness": 0.75,
+      "friction": 0.36,
+      "density": 7850,
+      "combustible": false
+    },
+    {
+      "id": "GLASS",
+      "name": "ガラス",
+      "color": "#b9dce5",
+      "roughness": 0.12,
+      "metalness": 0,
+      "friction": 0.3,
+      "density": 2500,
+      "combustible": false
+    }
+  ]
+}
