@@ -1,0 +1,54 @@
+// Commercially self-contained procedural tile textures; no third-party image licensing.
+// One reusable 128x128 canvas per tile material. Generated at runtime, not per map cell.
+export const TERRAIN_TEXTURE_IDS=['grass','soil','sand','rock','snow','water','road','slope','steps','cliff','rock-detail','waterfall','boundary'];
+const palettes={
+ grass:['#526d37','#789b50','#9bb66c'],soil:['#57402c','#866044','#ae8661'],
+ sand:['#aa9568','#d8c49a','#f0dcb0'],rock:['#4e5555','#777d79','#a0a6a1'],
+ snow:['#c6d8df','#e8eff2','#ffffff'],water:['#1d5975','#397e9c','#85c4d5'],
+ road:['#676b69','#969a93','#b8b9ad'],slope:['#4c6b3a','#749754','#a0ad6a'],
+ steps:['#656560','#97958b','#c1b9a8'],cliff:['#444b4b','#777b76','#a6a398'],
+ 'rock-detail':['#454c4b','#737975','#a2a5a0'],waterfall:['#4a98b3','#a4d9e5','#e7f8f9'],
+ boundary:['#5d5146','#817362','#ac9980']
+};
+function rand(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+export function drawTerrainTexture(id,ctx,size=128){
+ if(!palettes[id])throw Error('unknown terrain texture '+id);
+ const r=rand([...id].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),2166136261)),colors=palettes[id];
+ ctx.fillStyle=colors[1];ctx.fillRect(0,0,size,size);
+ const dots=id==='sand'||id==='snow'?700:450;
+ for(let i=0;i<dots;i++){
+  const x=r()*size,y=r()*size,rad=(id==='rock'||id==='cliff'?2:1.4)+r()*3;
+  ctx.fillStyle=colors[r()<.55?0:2];ctx.globalAlpha=.12+r()*.4;
+  ctx.beginPath();ctx.ellipse(x,y,rad,rad*(.3+r()*.7),r()*6.28,0,6.283);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ if(['road','steps'].includes(id)){
+  ctx.strokeStyle='#414645';ctx.globalAlpha=.65;ctx.lineWidth=2;
+  const rows=4;for(let j=0;j<=rows;j++){const y=j*size/rows;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(size,y);ctx.stroke();}
+  for(let j=0;j<rows;j++)for(let i=0;i<4;i++){const x=(i+(j%2)*.5)*size/4;ctx.beginPath();ctx.moveTo(x,j*size/rows);ctx.lineTo(x,(j+1)*size/rows);ctx.stroke();}
+  ctx.globalAlpha=1;
+ }
+ if(['rock','cliff','rock-detail','boundary'].includes(id)){
+  ctx.strokeStyle=colors[0];ctx.lineWidth=1.5;ctx.globalAlpha=.6;
+  for(let i=0;i<16;i++){const x=r()*size,y=r()*size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+6+r()*18,y+4+r()*16);ctx.stroke();}
+  ctx.globalAlpha=1;
+ }
+ if(id==='water'||id==='waterfall'){
+  ctx.strokeStyle=colors[2];ctx.lineWidth=1.6;ctx.globalAlpha=.4;
+  for(let i=0;i<20;i++){const y=r()*size,x=r()*size;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+10,y-3,x+23,y);ctx.stroke();}
+  ctx.globalAlpha=1;
+ }
+}
+export function createTerrainTextures(THREE){
+ const result=new Map();
+ for(const id of TERRAIN_TEXTURE_IDS){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+  drawTerrainTexture(id,canvas.getContext('2d'));
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=2;
+  result.set(id,texture);
+ }
+ return result;
+}

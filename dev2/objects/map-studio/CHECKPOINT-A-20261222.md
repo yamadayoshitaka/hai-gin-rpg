@@ -143,3 +143,13 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - scene.mjs 8faed422: season spring/summer/autumn/winter, weather clear/rain/storm, and day/night selectors; modifies existing shared terrain material colors, ambient/sun light and sky background without per-tile shaders or extra textures.
 - These are visual presets only; no rain particle simulation, weather physics, automatic clock, snow deposition or seasonal asset replacement.
 - scene.bundle.js must be rebuilt by dev2-map-preview-build workflow before integrated preview/public Pages changes. Terrain regression 51083398738 was in progress at last check; integration 51083319839 succeeded.
+
+## Procedural textures for all existing map tiles
+- terrain-textures.mjs (2dd5a961) generates 128x128 deterministic reusable CanvasTexture materials for all 10 tiles (grass,soil,sand,rock,snow,water,road,slope,steps,cliff) and rock-detail/waterfall/boundary; no third-party image files/licenses.
+- scene.mjs (16dfde56) generates world-coordinate UVs and applies shared material textures to all terrain groups, retaining seasonal tint; disposes texture resources on teardown.
+- dev2-map-preview-build.yml (6e979aa9) now rebuilds bundle on terrain-textures.mjs changes. Regression coverage added 71694595. Must verify bundle, regression, integration and Pages deployment before claiming live texture output.
+- Visuals are procedural base textures, not scanned photorealistic PBR; future higher-fidelity atlas and texture compression may replace generator while retaining material IDs.
+
+## Terrain physics / damage foundation
+- terrain-physics.mjs ee3bb39d adds deterministic radial impact height depression (bounded -20..100 m), freeze/burning/charred states and temperature/rain transition. Mutates in-memory source map; persistence, renderer visualization, collision rebuild and authoritative editor integration are not connected.
+- terrain-regression.test.mjs 7c53290e adds impact and environment-state regression tests. This is not yet gravity, rigid-body dynamics, holes through mesh, structural fracture or spread of fire; those require separate geometry/collision and performance work.
