@@ -42,6 +42,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/face-evidence"
           curl --fail --location --retry 3 https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o "$RUNNER_TEMP/face-evidence/face_landmarker.task"
           sha256sum "$RUNNER_TEMP/face-evidence/face_landmarker.task" > "$RUNNER_TEMP/face-evidence/model.sha256"
+      - name: Measure multi-view silhouettes independently of face detection
+        run: python profile_silhouette.py ../../references/PERSON_REF_SWORDSMAN_001 "$RUNNER_TEMP/face-evidence/silhouettes.json"
       - name: Independent copied multi-view reference inference
         run: |
           python - <<'PY'
@@ -247,6 +249,7 @@ jobs:
           path: |
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/multiview.json
+            ${{ runner.temp }}/face-evidence/silhouettes.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
             ${{ runner.temp }}/face-evidence/refined-anchors.json
