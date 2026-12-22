@@ -32,3 +32,26 @@ test('verified GLB requests bypass HTTP cache',async()=>{
  await fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,fetchImpl:async(_url,options)=>{opts=options;return fetchImpl()},cryptoImpl:webcrypto});
  assert.equal(opts.cache,'no-store');
 });
+
+test('missing or malformed approved digest is rejected before network access',async()=>{
+ let called=false;
+ const network=async()=>{called=true;throw new Error('network must not be called')};
+ for(const sha256 of [undefined,'invalid','A'.repeat(64)]){
+  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,fetchImpl:network,cryptoImpl:webcrypto}),/DIGEST_MISSING_OR_INVALID/);
+ }
+ assert.equal(called,false);
+});
+test('failed HTTP response is rejected before parsing',async()=>{
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/missing.glb',{sha256,fetchImpl:async()=>({ok:false,status:404}),cryptoImpl:webcrypto}),/APPROVED_MODEL_FETCH_FAILED/);
+});
+test('unavailable SHA256 API rejects before network access',async()=>{
+ let called=false;
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,cryptoImpl:{},fetchImpl:async()=>{called=true;return fetchImpl()}}),/SHA256_UNAVAILABLE/);
+ assert.equal(called,false);
+});
+test('GLB declared length mismatch rejects even with matching digest',async()=>{
+ const invalid=bytes.slice();
+ new DataView(invalid.buffer).setUint32(8,28,true);
+ const digest=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
+});
