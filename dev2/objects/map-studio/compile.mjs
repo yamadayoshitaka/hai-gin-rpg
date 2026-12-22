@@ -2,7 +2,7 @@ import {terrainMesh,boundaryMesh,placementTransform,rockFormationMesh,waterfallM
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
- map.cells.forEach((c,i)=>{const tile=tiles.get(c.tile),m=terrainMesh(tile,c.height,s),x=(i%map.width+.5)*s,z=(Math.floor(i/map.width)+.5)*s;let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,vertices:[],indices:[]};groups.set(tile.id,g)}const offset=g.vertices.length/3;for(let k=0;k<m.vertices.length;k+=3)g.vertices.push(m.vertices[k]+x,m.vertices[k+1],m.vertices[k+2]+z);g.indices.push(...m.indices.map(n=>n+offset));});
+ map.cells.forEach((c,i)=>{const tile=tiles.get(c.tile),m=smoothTerrainCellMesh(map,tiles,i%map.width,Math.floor(i/map.width),corners),x=(i%map.width+.5)*s,z=(Math.floor(i/map.width)+.5)*s;let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,vertices:[],indices:[]};groups.set(tile.id,g)}const offset=g.vertices.length/3;for(let k=0;k<m.vertices.length;k+=3)g.vertices.push(m.vertices[k]+x,m.vertices[k+1],m.vertices[k+2]+z);g.indices.push(...m.indices.map(n=>n+offset));});
  // Rock detail is grouped into one draw call; collision remains on the source terrain.
  const rocks={id:'rock-detail',color:'#747b79',vertices:[],indices:[]};
  map.cells.forEach((cell,i)=>{if(cell.tile!=='rock')return;const x=i%map.width,z=Math.floor(i/map.width),mesh=rockFormationMesh(x,z,cell.height,s),offset=rocks.vertices.length/3;for(let j=0;j<mesh.vertices.length;j+=3)rocks.vertices.push(mesh.vertices[j]+(x+.5)*s,mesh.vertices[j+1],mesh.vertices[j+2]+(z+.5)*s);for(const index of mesh.indices)rocks.indices.push(index+offset);});
