@@ -71,6 +71,16 @@
       "mediaType": "image/png",
       "sizeBytes": 1451639,
       "sha256": "4235510ee01079725532b4f90b862c73ee698063c53ad616e861674c87dc5695"
+    },
+    {
+      "id": "CHANDELIER_002_STRUCTURE",
+      "assetId": "CHANDELIER_002",
+      "role": "registration-structure",
+      "path": "generated/CHANDELIER_002/structure/structure.json",
+      "sourceName": "CHANDELIER_002 structure",
+      "mediaType": "application/json",
+      "sizeBytes": 33276,
+      "sha256": "04cab3cca26c196902c0c8a3c4eec8c0b367ff210eb43069a434a30c760a2b9d"
     }
   ],
   "registration-structure": {

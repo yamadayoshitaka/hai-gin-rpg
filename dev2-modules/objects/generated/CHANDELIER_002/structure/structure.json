@@ -1,0 +1,1760 @@
+{
+  "status": "candidate",
+  "objectId": "CHANDELIER_002",
+  "unit": "m",
+  "axes": "X width, Y rear, Z up",
+  "rootAssemblyId": "A_ROOT",
+  "parts": [
+    {
+      "id": "P_canopy",
+      "size": [
+        0.15517241379310343,
+        0.18620689655172412,
+        0.09375
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "canopy",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0.35,
+          0,
+          0.65,
+          0.09
+        ],
+        "right": [
+          0.33,
+          0,
+          0.67,
+          0.09
+        ],
+        "top": [
+          0.37,
+          0.36,
+          0.63,
+          0.64
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_chain",
+      "size": [
+        0.031034482758620703,
+        0.031034482758620703,
+        0.3125
+      ],
+      "materialId": "METAL_DARK_IRON",
+      "machining": {},
+      "process": [],
+      "measurementId": "chain",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0.43,
+          0.085,
+          0.57,
+          0.395
+        ],
+        "right": [
+          0.41,
+          0.085,
+          0.59,
+          0.395
+        ],
+        "top": [
+          0.41,
+          0.4,
+          0.59,
+          0.6
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_spindle",
+      "size": [
+        0.18620689655172412,
+        0.24827586206896557,
+        0.609375
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "spindle",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0.39,
+          0.39,
+          0.61,
+          1
+        ],
+        "right": [
+          0.37,
+          0.39,
+          0.63,
+          1
+        ],
+        "top": [
+          0.36,
+          0.35,
+          0.64,
+          0.65
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_1",
+      "size": [
+        0.3724137931034483,
+        0.24827586206896557,
+        0.171875
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_1",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0,
+          0.37,
+          0.43,
+          0.63
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_1",
+      "size": [
+        0.10862068965517241,
+        0.12413793103448281,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_1",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0,
+          0.39,
+          0.16,
+          0.61
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_1",
+      "size": [
+        0.046551724137931016,
+        0.12413793103448281,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_1",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0,
+          0.39,
+          0.16,
+          0.61
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_2",
+      "size": [
+        0.24827586206896557,
+        0.3879310344827586,
+        0.203125
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_2",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0.12,
+          0,
+          0.48,
+          0.44
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_2",
+      "size": [
+        0.12413793103448281,
+        0.12413793103448278,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_2",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0.15,
+          0,
+          0.39,
+          0.17
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_2",
+      "size": [
+        0.10862068965517244,
+        0.046551724137931016,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_2",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0.15,
+          0,
+          0.39,
+          0.17
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_3",
+      "size": [
+        0.2482758620689655,
+        0.3879310344827586,
+        0.203125
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_3",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0.52,
+          0,
+          0.88,
+          0.44
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_3",
+      "size": [
+        0.12413793103448281,
+        0.12413793103448278,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_3",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0.61,
+          0,
+          0.85,
+          0.17
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_3",
+      "size": [
+        0.10862068965517244,
+        0.046551724137931016,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_3",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0.61,
+          0,
+          0.85,
+          0.17
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_4",
+      "size": [
+        0.37241379310344824,
+        0.24827586206896557,
+        0.171875
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_4",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0.57,
+          0.37,
+          1,
+          0.63
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_4",
+      "size": [
+        0.10862068965517241,
+        0.12413793103448281,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_4",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0.84,
+          0.39,
+          1,
+          0.61
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_4",
+      "size": [
+        0.046551724137931016,
+        0.12413793103448281,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_4",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0.84,
+          0.39,
+          1,
+          0.61
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_5",
+      "size": [
+        0.2482758620689655,
+        0.3879310344827587,
+        0.203125
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_5",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0.52,
+          0.56,
+          0.88,
+          1
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_5",
+      "size": [
+        0.12413793103448281,
+        0.12413793103448278,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_5",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0.61,
+          0.83,
+          0.85,
+          1
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_5",
+      "size": [
+        0.10862068965517244,
+        0.046551724137931016,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_5",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0.61,
+          0.83,
+          0.85,
+          1
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_arm_6",
+      "size": [
+        0.24827586206896557,
+        0.3879310344827587,
+        0.203125
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "machining": {},
+      "process": [],
+      "measurementId": "arm_6",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "right": [
+          0,
+          0.69,
+          1,
+          0.89
+        ],
+        "top": [
+          0.12,
+          0.56,
+          0.48,
+          1
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_cup_6",
+      "size": [
+        0.12413793103448281,
+        0.12413793103448278,
+        0.078125
+      ],
+      "materialId": "METAL_BRASS",
+      "machining": {},
+      "process": [],
+      "measurementId": "cup_6",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "right": [
+          0,
+          0.65,
+          1,
+          0.73
+        ],
+        "top": [
+          0.15,
+          0.83,
+          0.39,
+          1
+        ]
+      },
+      "connectors": []
+    },
+    {
+      "id": "P_light_6",
+      "size": [
+        0.10862068965517244,
+        0.046551724137931016,
+        0.140625
+      ],
+      "materialId": "GLASS_WARM",
+      "machining": {},
+      "process": [],
+      "measurementId": "light_6",
+      "provenance": "image_volume_candidate",
+      "source": {
+        "front": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "right": [
+          0,
+          0.49,
+          1,
+          0.66
+        ],
+        "top": [
+          0.15,
+          0.83,
+          0.39,
+          1
+        ]
+      },
+      "connectors": []
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "A_canopy",
+      "children": [
+        {
+          "instanceId": "I_canopy",
+          "kind": "PART",
+          "refId": "P_canopy",
+          "position": [
+            -2.0816681711721685e-17,
+            0.0,
+            -0.046875
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_chain",
+          "kind": "ASSY",
+          "refId": "A_chain",
+          "position": [
+            0,
+            0,
+            -0.08999999999999997
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_chain",
+      "children": [
+        {
+          "instanceId": "I_chain",
+          "kind": "PART",
+          "refId": "P_chain",
+          "position": [
+            2.5153490401663703e-17,
+            2.5153490401663703e-17,
+            -0.14437500000000003
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_spindle",
+          "kind": "ASSY",
+          "refId": "A_spindle",
+          "position": [
+            0.0,
+            2.7755575615628914e-17,
+            -0.6053125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_spindle",
+      "children": [
+        {
+          "instanceId": "I_spindle",
+          "kind": "PART",
+          "refId": "P_spindle",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_1",
+          "kind": "ASSY",
+          "refId": "A_arm_1",
+          "position": [
+            -0.24827586206896554,
+            0.0,
+            -0.078125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_2",
+          "kind": "ASSY",
+          "refId": "A_arm_2",
+          "position": [
+            -0.1396551724137931,
+            0.2405172413793103,
+            -0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_3",
+          "kind": "ASSY",
+          "refId": "A_arm_3",
+          "position": [
+            0.13965517241379313,
+            0.2405172413793103,
+            -0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_4",
+          "kind": "ASSY",
+          "refId": "A_arm_4",
+          "position": [
+            0.2482758620689655,
+            0.0,
+            -0.078125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_5",
+          "kind": "ASSY",
+          "refId": "A_arm_5",
+          "position": [
+            0.13965517241379313,
+            -0.24051724137931038,
+            -0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_arm_6",
+          "kind": "ASSY",
+          "refId": "A_arm_6",
+          "position": [
+            -0.1396551724137931,
+            -0.24051724137931038,
+            -0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_1",
+      "children": [
+        {
+          "instanceId": "I_arm_1",
+          "kind": "PART",
+          "refId": "P_arm_1",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_1",
+          "kind": "ASSY",
+          "refId": "A_cup_1",
+          "position": [
+            -0.1474137931034483,
+            -2.7755575615628914e-17,
+            0.078125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_1",
+      "children": [
+        {
+          "instanceId": "I_cup_1",
+          "kind": "PART",
+          "refId": "P_cup_1",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_1",
+          "kind": "ASSY",
+          "refId": "A_light_1",
+          "position": [
+            0.0,
+            0.0,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_1",
+      "children": [
+        {
+          "instanceId": "I_light_1",
+          "kind": "PART",
+          "refId": "P_light_1",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_2",
+      "children": [
+        {
+          "instanceId": "I_arm_2",
+          "kind": "PART",
+          "refId": "P_arm_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_2",
+          "kind": "ASSY",
+          "refId": "A_cup_2",
+          "position": [
+            -0.06206896551724139,
+            0.1474137931034483,
+            0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_2",
+      "children": [
+        {
+          "instanceId": "I_cup_2",
+          "kind": "PART",
+          "refId": "P_cup_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_2",
+          "kind": "ASSY",
+          "refId": "A_light_2",
+          "position": [
+            0.007758620689655216,
+            -0.007758620689655105,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_2",
+      "children": [
+        {
+          "instanceId": "I_light_2",
+          "kind": "PART",
+          "refId": "P_light_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_3",
+      "children": [
+        {
+          "instanceId": "I_arm_3",
+          "kind": "PART",
+          "refId": "P_arm_3",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_3",
+          "kind": "ASSY",
+          "refId": "A_cup_3",
+          "position": [
+            0.062068965517241365,
+            0.1474137931034483,
+            0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_3",
+      "children": [
+        {
+          "instanceId": "I_cup_3",
+          "kind": "PART",
+          "refId": "P_cup_3",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_3",
+          "kind": "ASSY",
+          "refId": "A_light_3",
+          "position": [
+            -0.007758620689655216,
+            -0.007758620689655105,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_3",
+      "children": [
+        {
+          "instanceId": "I_light_3",
+          "kind": "PART",
+          "refId": "P_light_3",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_4",
+      "children": [
+        {
+          "instanceId": "I_arm_4",
+          "kind": "PART",
+          "refId": "P_arm_4",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_4",
+          "kind": "ASSY",
+          "refId": "A_cup_4",
+          "position": [
+            0.14741379310344832,
+            -2.7755575615628914e-17,
+            0.078125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_4",
+      "children": [
+        {
+          "instanceId": "I_cup_4",
+          "kind": "PART",
+          "refId": "P_cup_4",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_4",
+          "kind": "ASSY",
+          "refId": "A_light_4",
+          "position": [
+            0.0,
+            0.0,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_4",
+      "children": [
+        {
+          "instanceId": "I_light_4",
+          "kind": "PART",
+          "refId": "P_light_4",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_5",
+      "children": [
+        {
+          "instanceId": "I_arm_5",
+          "kind": "PART",
+          "refId": "P_arm_5",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_5",
+          "kind": "ASSY",
+          "refId": "A_cup_5",
+          "position": [
+            0.062068965517241365,
+            -0.14741379310344827,
+            0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_5",
+      "children": [
+        {
+          "instanceId": "I_cup_5",
+          "kind": "PART",
+          "refId": "P_cup_5",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_5",
+          "kind": "ASSY",
+          "refId": "A_light_5",
+          "position": [
+            -0.007758620689655216,
+            0.007758620689655105,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_5",
+      "children": [
+        {
+          "instanceId": "I_light_5",
+          "kind": "PART",
+          "refId": "P_light_5",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_arm_6",
+      "children": [
+        {
+          "instanceId": "I_arm_6",
+          "kind": "PART",
+          "refId": "P_arm_6",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_cup_6",
+          "kind": "ASSY",
+          "refId": "A_cup_6",
+          "position": [
+            -0.06206896551724139,
+            -0.14741379310344827,
+            0.09375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_cup_6",
+      "children": [
+        {
+          "instanceId": "I_cup_6",
+          "kind": "PART",
+          "refId": "P_cup_6",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        },
+        {
+          "instanceId": "I_A_light_6",
+          "kind": "ASSY",
+          "refId": "A_light_6",
+          "position": [
+            0.007758620689655216,
+            0.007758620689655105,
+            0.109375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_light_6",
+      "children": [
+        {
+          "instanceId": "I_light_6",
+          "kind": "PART",
+          "refId": "P_light_6",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    },
+    {
+      "id": "A_ROOT",
+      "children": [
+        {
+          "instanceId": "I_A_canopy",
+          "kind": "ASSY",
+          "refId": "A_canopy",
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "connectors": [],
+          "transformProvenance": "specified"
+        }
+      ]
+    }
+  ],
+  "review_required": true
+}
