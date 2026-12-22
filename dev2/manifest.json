@@ -16,16 +16,16 @@
       ],
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
-      "status": "pending",
-      "entryAvailable": false,
-      "previewEntry": "objects/unified/index.html?domain=map_tile"
+      "status": "preview-ready",
+      "entryAvailable": true,
+      "previewEntry": "objects/map-studio/hierarchy.html"
     },
     {
       "id": "objects",
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "336c61131864671d0cd9a65957952dd21c9b0750",
+      "sourceRevision": "55b6eccc2641357e0398502d39cc00b3d72639fd",
       "publishedRevision": null,
       "status": "integrated",
       "entryAvailable": true
