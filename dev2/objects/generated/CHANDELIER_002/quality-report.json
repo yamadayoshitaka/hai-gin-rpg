@@ -1,0 +1,44 @@
+{
+  "projectionComparison": {
+    "front": {
+      "iou": 0.9807445442875481,
+      "missingPixels": 15,
+      "excessPixels": 0
+    },
+    "right": {
+      "iou": 0.9633943427620633,
+      "missingPixels": 22,
+      "excessPixels": 0
+    },
+    "back": {
+      "iou": 0.9832689832689833,
+      "missingPixels": 13,
+      "excessPixels": 0
+    },
+    "left": {
+      "iou": 0.9747474747474747,
+      "missingPixels": 15,
+      "excessPixels": 0
+    },
+    "top": {
+      "iou": 1.0,
+      "missingPixels": 0,
+      "excessPixels": 0
+    }
+  },
+  "method": "voxel projection, not rendered image comparison",
+  "blockingIssues": [
+    "human_geometry_material_review",
+    "physical_validation_pending",
+    "part_overlap_review",
+    "inferred_information_review"
+  ],
+  "glbSha256": "604a99eb185f23b50848e518d9114a68477eb8612ffd36986981297de1eeaa71",
+  "meshCount": 21,
+  "clipNames": [
+    "sway_on_strike"
+  ],
+  "embeddedImageCount": 1,
+  "registrationReady": false,
+  "reviewRequired": true
+}

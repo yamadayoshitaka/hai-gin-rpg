@@ -10411,6 +10411,17 @@
       "registrationReady": false,
       "behaviorVerification": "pending",
       "candidateModel": "generated/TABLE_001/candidate.glb"
+    },
+    {
+      "id": "CHANDELIER_002",
+      "name": "木製シャンデリア",
+      "categoryId": "furniture",
+      "activeRevision": null,
+      "candidateRevision": "6b8a7f2c201cd6d0ab06760f69031d0ad0753977",
+      "status": "candidate",
+      "registrationReady": false,
+      "behaviorVerification": "pending",
+      "candidateModel": "generated/CHANDELIER_002/candidate.glb"
     }
   ]
 }

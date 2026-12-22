@@ -1,0 +1,32 @@
+{
+  "status": "candidate",
+  "objectId": "CHANDELIER_002",
+  "bindings": [
+    {
+      "actionId": "strike",
+      "motionClip": "sway_on_strike",
+      "durationSec": 2,
+      "loop": false,
+      "target": {
+        "kind": "assembly",
+        "assemblyId": "A_chain"
+      },
+      "source": "explicit_request",
+      "resolvedTargets": [
+        {
+          "kind": "assembly",
+          "refId": "A_chain",
+          "path": [
+            "I_A_canopy",
+            "I_A_chain"
+          ]
+        }
+      ],
+      "selectionRequired": false
+    }
+  ],
+  "warnings": [],
+  "recursiveExecution": false,
+  "review_required": true,
+  "pendingBindings": []
+}

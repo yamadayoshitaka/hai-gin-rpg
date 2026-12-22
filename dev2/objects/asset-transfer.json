@@ -28,7 +28,9 @@
       "role": "registration-structure",
       "path": "generated/TABLE_001/structure/structure.json",
       "sourceName": "テーブル構成JSON",
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "sizeBytes": 6379,
+      "sha256": "03350a596c76850f07d47aae49fb73ae6ef7da5116c9de26a3dca079cd1832ac"
     },
     {
       "id": "CHAIR_001_STRUCTURE",
@@ -36,7 +38,49 @@
       "role": "registration-structure",
       "path": "generated/CHAIR_001/structure/structure.json",
       "sourceName": "椅子構成JSON",
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "sizeBytes": 20512,
+      "sha256": "bdf9baa6df5414a8f0fef2721d25228454cd529d6582e6ca6543d4ba45d6a277"
+    },
+    {
+      "id": "TABLE_001_DETAIL",
+      "assetId": "TABLE_001",
+      "role": "reference-primary",
+      "path": "references/TABLE_001/file_00000000457482119102f1fd0a52229c.png",
+      "sourceName": "木製テーブル原画.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1618094,
+      "sha256": "ae727b17d3b566261f06048d3bd154f313927c436b419cbaca68f107c5605dcc"
+    },
+    {
+      "id": "CHANDELIER_001_DETAIL",
+      "assetId": "CHANDELIER_001",
+      "role": "reference-primary",
+      "path": "references/CHANDELIER_001/reference.png",
+      "sourceName": "シャンデリア原画.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1047563,
+      "sha256": "8aa3e6281f221814068c5e0ca51abb47ec998f5a6daf98768ba79d1e4c9bb477"
+    },
+    {
+      "id": "CHANDELIER_002_DETAIL",
+      "assetId": "CHANDELIER_002",
+      "role": "reference-primary",
+      "path": "references/CHANDELIER_002/reference.png",
+      "sourceName": "木製シャンデリア新設計図.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1451639,
+      "sha256": "4235510ee01079725532b4f90b862c73ee698063c53ad616e861674c87dc5695"
+    },
+    {
+      "id": "CHANDELIER_002_STRUCTURE",
+      "assetId": "CHANDELIER_002",
+      "role": "registration-structure",
+      "path": "generated/CHANDELIER_002/structure/structure.json",
+      "sourceName": "CHANDELIER_002 structure",
+      "mediaType": "application/json",
+      "sizeBytes": 33276,
+      "sha256": "04cab3cca26c196902c0c8a3c4eec8c0b367ff210eb43069a434a30c760a2b9d"
     }
   ],
   "registration-structure": {

@@ -53,7 +53,15 @@
         "metallic": null,
         "height": null,
         "endGrain": null,
-        "status": "pending"
+        "status": "generation_pending",
+        "generation": {
+          "type": "procedural_wood",
+          "width": 512,
+          "height": 512,
+          "format": "JPEG",
+          "quality": 85,
+          "seed": 42
+        }
       },
       "mapping": {
         "mode": "material-local",
@@ -72,6 +80,78 @@
           "uvScale"
         ],
         "shareTextures": true
+      }
+    },
+    {
+      "id": "METAL_DARK_IRON",
+      "categoryId": "METAL",
+      "name": "黒鉄",
+      "status": "draft",
+      "physical": {
+        "density": 7800,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.1,
+          0.09,
+          0.08,
+          1
+        ],
+        "metallic": 0.9,
+        "roughness": 0.48
+      },
+      "textures": {
+        "status": "reference_projection_candidate"
+      }
+    },
+    {
+      "id": "METAL_BRASS",
+      "categoryId": "METAL",
+      "name": "真鍮",
+      "status": "draft",
+      "physical": {
+        "density": 8500,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.46,
+          0.27,
+          0.08,
+          1
+        ],
+        "metallic": 0.85,
+        "roughness": 0.37
+      },
+      "textures": {
+        "status": "reference_projection_candidate"
+      }
+    },
+    {
+      "id": "GLASS_WARM",
+      "categoryId": "GLASS",
+      "name": "暖色ガラス",
+      "status": "draft",
+      "physical": {
+        "density": 2500,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.98,
+          0.85,
+          0.55,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.23
+      },
+      "textures": {
+        "status": "reference_projection_candidate"
       }
     }
   ]
