@@ -87,3 +87,5 @@ jobs:
 # Integrate CHANDELIER_002 candidate and dynamic studio 9dcaa62c
 
 # Integrate registry cache fix 7b83996a
+
+# Integrate generated CPU-rendered previews and WebGL fallback.
