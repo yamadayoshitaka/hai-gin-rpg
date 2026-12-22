@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,webcrypto} from 'node:crypto';
+import {fetchVerifiedRuntimeGlb} from './object-runtime-verified-fetch.mjs';
+const bytes=new Uint8Array(24);
+const view=new DataView(bytes.buffer);
+view.setUint32(0,0x46546c67,true);view.setUint32(4,2,true);view.setUint32(8,24,true);view.setUint32(12,4,true);view.setUint32(16,0x4e4f534a,true);
+bytes.set([123,125,32,32],20);
+const sha256=createHash('sha256').update(bytes).digest('hex');
+const fetchImpl=async()=>({ok:true,arrayBuffer:async()=>bytes.buffer.slice(0)});
+test('verified approved GLB fetch returns validated bytes',async()=>{
+ const result=await fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,fetchImpl,cryptoImpl:webcrypto});
+ assert.equal(result.byteLength,24);
+});
+test('tampered digest fails before parsing',async()=>{
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:'0'.repeat(64),fetchImpl,cryptoImpl:webcrypto}),/SHA256_MISMATCH/);
+});
+test('invalid GLB fails even when SHA256 matches',async()=>{
+ const invalid=new Uint8Array(24);
+ const digest=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
+});
