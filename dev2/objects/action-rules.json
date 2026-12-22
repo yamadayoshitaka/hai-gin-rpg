@@ -307,6 +307,17 @@
       "transition": {},
       "motionCommand": "playClip",
       "contactRequiredForDamage": true
+    },
+    "idle": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
     }
   }
 }

@@ -10,11 +10,12 @@ import {actionGuards} from '../../action-guards.mjs';
 import {resolveActionTarget} from '../../action-targets.mjs';
 import {createActionMotionAdapter} from '../../action-motion-adapter.mjs';
 const $=id=>document.getElementById(id),scene=new THREE.Scene(),clock=new THREE.Clock();
-const catalog={},registryRows=new Map();let references=[],combatMaster=null,combatEngine=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
+const catalog={},registryRows=new Map();let references=[],combatMaster=null,combatEngine=null,actionSounds=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
 function objectPath(p){return '../../'+p;}
 async function loadRegistry(){
  const [r,t,c,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'}),fetch('../../action-master.json'),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!c.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
  const registry=await r.json();references=(await t.json()).files;combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
+ actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
  for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&row.candidateModel&&row.status!=='retired')catalog[row.id]=[row.domain,row.name,objectPath(row.candidateModel),row.viewerMaterialId||'WOOD_DARK_OAK'];}
  if(!Object.keys(catalog).length)throw Error('有効な登録モデルなし');
 }
@@ -70,7 +71,7 @@ function playMotion(name){
  else if(/open/i.test(name))audio?.play({eventId:'door_open',materialId:'WOOD',energyJ:1});
  return true;
 }
-async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const result=await combatEngine.run({actionId:name,clip:name,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:name,registeredClips:clip.map(a=>a.name)});if(!result.ok)status('モーション条件不成立: '+result.reason);return result.ok;}
+async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const result=await combatEngine.run({actionId:name,clip:name,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:name,registeredClips:clip.map(a=>a.name)});if(result.ok){const sound=actionSounds?.actions?.[name];if(sound?.soundId&&sound.event!=='foot_contact')audio?.playId(sound.soundId,'action_preview');}else status('モーション条件不成立: '+result.reason);return result.ok;}
 async function load(id){
  if(!catalog[id])throw Error('有効な登録候補なし');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id],row=registryRows.get(id);
  const root=new THREE.Group();const gltf=await new GLTFLoader().loadAsync(path);if(seq!==serial)return;currentDomain=domain;wrapper=root;root.add(gltf.scene);scene.add(root);root.updateMatrixWorld(true);

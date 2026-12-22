@@ -6,3 +6,11 @@ assert.throws(()=>terrainMesh(tiles[0],NaN));assert.deepEqual(placementTransform
 import {groundAt,moveWalker} from './walk.mjs';const palette=new Map(tiles.map(t=>[t.id,t]));const map={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:0},{tile:'water',height:0},{tile:'grass',height:2}]};assert.equal(groundAt(map,palette,2.5,1),null);assert.deepEqual(moveWalker(map,palette,[],{x:1.9,y:0,z:1},.2,0),{x:1.9,y:0,z:1});const blocked=moveWalker(map,palette,[{minX:1.5,maxX:2,minZ:0,maxZ:2,minY:0,maxY:3}],{x:1,y:0,z:1},.4,0);assert(blocked.x>=1&&blocked.x<1.25,'walker must stop before obstacle collision margin');assert.equal(blocked.y,0);assert.equal(blocked.z,1);console.log('walk tests passed');
 
 import {compileMap} from './compile.mjs';import {canPlace} from './footprint.mjs';const draft={width:8,height:8,cellSizeM:2,cells:Array.from({length:64},()=>({tile:'grass',height:0})),instances:[{assetId:'BUILDING_DETAILED_001',x:3,z:3,rotation:0}]};assert(!canPlace(draft,{assetId:'BUILDING_DETAILED_001',x:4,z:3,rotation:90}));assert(!canPlace(draft,{assetId:'BUILDING_DETAILED_001',x:0,z:0,rotation:0}));const compiled=compileMap(draft,palette,new Map([['BUILDING_DETAILED_001',{candidateModel:'house.glb'}]]));assert.equal(compiled.terrain.length,1);assert.equal(compiled.walkCells.length,64);assert.deepEqual(compiled.instances[0].position,[7,0,7]);assert.equal(compiled.models.BUILDING_DETAILED_001,'house.glb');console.log('compiled map and footprint tests passed');
+
+import {locomotionAction} from './avatar-motion.mjs';
+const actionMaster=JSON.parse(readFileSync(new URL('../action-master.json',import.meta.url)));
+assert.equal(locomotionAction(0,actionMaster).id,'idle');
+assert.equal(locomotionAction(.1,actionMaster).id,'walk');
+assert.equal(locomotionAction(7,actionMaster).id,'walk');
+assert.throws(()=>locomotionAction(-1,actionMaster));
+console.log('shared action master locomotion tests passed');

@@ -18,10 +18,10 @@ export function createAudio(registry,{base,AudioCtor=globalThis.Audio,notify=()=
   if(e.eventId==='burn_stop'||e.eventId==='burn_collapse')stop();
   // Original procedural fire noise (not prerecorded fire); no copyrighted track.
   if(e.eventId==='burn_loop'&&ctx&&!burn){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),raw=b.getChannelData(0);let state=0;for(let i=0;i<raw.length;i++){state=.93*state+.07*(Math.random()*2-1);raw[i]=state*.12;}burn=ctx.createBufferSource();burn.buffer=b;burn.loop=true;burn.connect(ctx.destination);burn.start();return;}
-  const id=chooseSound(e);if(!id)return;
+  const id=e.soundId||chooseSound(e);if(!id)return;
   const a=registry[id];if(!a?.licenseVerified||!a.redistributionAllowed||!a.url){notify('未登録音源 '+id);return;}
   if(e.eventId==='drag_loop'&&Date.now()-last<210)return;last=Date.now();
   if(voices.size>=12)return;const audio=new AudioCtor(new URL(a.url,base).href);audio.volume=Math.min(.9,.22+Math.sqrt(Math.max(0,e.energyJ||0))*.11);voices.add(audio);
   const done=()=>voices.delete(audio);audio.addEventListener('ended',done,{once:true});audio.addEventListener('error',done,{once:true});audio.play().then(()=>notify('再生: '+id)).catch(err=>{done();notify('再生失敗: '+err.message)});
- },dispose(){stop();for(const a of voices)a.pause();voices.clear();ctx?.close();}};
+ },playId(soundId,eventId='action_start'){if(typeof soundId!=='string'||!ASSET_IDS.includes(soundId)){notify('未登録音源ID '+soundId);return;}this.play({eventId,soundId,energyJ:1});},dispose(){stop();for(const a of voices)a.pause();voices.clear();ctx?.close();}};
 }
