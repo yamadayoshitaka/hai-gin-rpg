@@ -1099,3 +1099,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - 2D authoritative map editor undo/redo (30 snapshots), safe import/restore and move reset: 3793942e. Current 3D preview generates scene at runtime; final persistent optimized 3D output remains pending. No browser test yet.
 
 - Persistent map compilation: map-studio/compile.mjs 71bbb865 exports compileMap(map,tiles,assets) -> silver-reign-map v1 with grouped terrain vertices/indices, boundary mesh, shared model paths, transformed instances and walkCells. Editor export button e58a8474 downloads map-compiled.json. Runtime compiled-data reader, automated persistence and verification pending; no existing GLB modifications.
+
+- Compiled runtime reader: scene.mjs 1eb57041 exports showCompiled(container,compiled); showMap compiles then delegates. Direct compiled JSON import ddf333af validates basic mesh and transform bounds and reconstructs model paths from registry. Walk cell schema hardening, persistent server registration, runtime tests and publish pending.
