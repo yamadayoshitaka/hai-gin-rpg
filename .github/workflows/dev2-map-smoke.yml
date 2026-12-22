@@ -48,3 +48,5 @@ jobs:
 # Rebuild compiled map reader, footprint editor and shared floor materials.
 
 # Verify latest hierarchy, registration, walking and material physics revisions.
+
+# Rebuild interactive per-part material override.
