@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "verified": {
-    "integration": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
-    "publication": "a8c3d961acefd16a45b906504d98404e5fe10684",
-    "run": 51016793091,
-    "publicationJob": 157506532389,
+    "integration": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+    "publication": "54b0fc8190be5a420dc955435df2b12653db4f12",
+    "run": 51029027930,
+    "publicationJob": 157547993061,
     "servedFileVerification": "success",
-    "servedFiles": 83,
-    "artifact": 17528917429,
-    "integratedSourceRevision": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
-    "integrationRun": 51016147372,
-    "design": "29adb0a4b7b6b8268d7fbc3de90db264be670643"
+    "servedFiles": 136,
+    "artifact": 17533743089,
+    "integratedSourceRevision": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
+    "integrationRun": 51028655351,
+    "design": "66e5c17bf3033622893aa5ec0d339cc751f6cafa"
   },
   "next": "person-reference-fitting-and-room-quality",
   "pending": [
@@ -38,10 +38,12 @@
   "stageEvidence": {
     "reference-intake": {
       "status": "verified_bytes_review_required",
-      "verifiedReferenceCount": 7,
+      "verifiedReferenceCount": 13,
       "missingDomains": [],
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3",
-      "run": "50988914249"
+      "run": 51028655351,
+      "newRoomSheet": "unified/reference-inputs/room-furniture-r2.png",
+      "newFurnitureCount": 6
     },
     "missing-reference-image-generation": {
       "status": "generated_and_registered",
@@ -66,14 +68,15 @@
     },
     "dedicated-publication": {
       "status": "verified",
-      "source": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
-      "integration": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
-      "publication": "a8c3d961acefd16a45b906504d98404e5fe10684",
-      "run": 51016793091,
-      "job": 157506532389,
-      "artifact": 17528917429,
-      "servedFiles": 83,
-      "reviewOnly": true
+      "run": 51029027930,
+      "job": 157547993061,
+      "artifact": 17533743089,
+      "servedFiles": 136,
+      "publication": "54b0fc8190be5a420dc955435df2b12653db4f12",
+      "integration": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+      "source": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
+      "reviewOnly": true,
+      "retiredModelsNotServed": true
     },
     "runtime-physics-actions": {
       "status": "candidate_runtime_verified",
@@ -81,18 +84,20 @@
       "method": "WASM + actual Chromium physical movement and material sound playback; production interaction, articulated physics and accuracy pending"
     },
     "person-skin-face": {
-      "status": "new_anatomical_candidate_local_verified",
+      "status": "new_anatomical_candidate_ci_verified",
       "boneCount": 163,
       "partCount": 76,
       "clips": 16,
-      "faceQuality": "not accepted; identity/face/eyelids/mouth/hair and materials require refinement"
+      "faceQuality": "not accepted; identity/face/eyelids/mouth/hair and materials require refinement",
+      "run": 51028655351
     },
     "building-interiors": {
-      "status": "registered_furniture_assy_local_verified",
+      "status": "registered_furniture_assy_ci_verified",
       "instances": 10,
       "independentNewObjects": 6,
       "materials": "metric UV and tileable base/normal",
-      "pending": "room collision/lighting, quality review and publication"
+      "pending": "room collision/lighting, visual quality and approval",
+      "run": 51028655351
     },
     "terrain-edge-connection": {
       "status": "unit_and_candidate_viewer_verified_world_pending"
@@ -121,18 +126,18 @@
   },
   "fullPlan": "unified/engine/FULL-PLAN.json",
   "fullEngine": {
-    "status": "verified_candidate_runtime_and_dev2_public_review",
+    "status": "R2_verified_and_dedicated_pages_published_review_only",
     "baseline": "23ea31460c5493c1c3fa41f56187468473ece49b",
     "workflow": ".github/workflows/dev2-full-engine.yml",
     "evidence": {
       "recognition": "registered building/person ROI OCR + connected components; measured text needs axis review",
-      "legacyHull": "8 tests and actual source reconstruction; 4 silhouette IoU 0.9079–0.9217, not face likeness",
-      "rig": "68 exported joints incl. 65 canonical + 3 helper, 14261 vertices, 3 animation clips",
-      "building": "117 meshes, 20 stairs, 4 source swatches embedded, interior fittings",
+      "legacyHull": "Superseded historical DEV2 candidate, not an active asset or dependency.",
+      "rig": "New independent PERSON_STRATEGIST_002: 163 bones, 76 parts, 16 registered authored clips. Visual review, true combat contact and facial morphs pending.",
+      "building": "BUILDING_DETAILED_001, 262 mesh records, 10 independently registered furniture instances; new UV and PBR; room collision/illumination review pending.",
       "terrain": "edge reconciliation test",
       "physics": "GitHub actual Rapier WASM unit tests and Chromium lift/drop/detach passed; compound approximate box colliders, static triangle terrain. Person whole-body rigid separate from skeletal clips; no articulated ragdoll/IK.",
       "audio": "GitHub CC0 routing/sample-byte verification and browser audio playback promise PASS; Android listening, spatial audio and BGM not verified.",
-      "viewer": "GitHub Chromium real GLB and registered audio test passed; chair lift/drop and part detach; building motion/cutaway; character rig display. Additional exact local DEV2 GLB browser load: TABLE_001, CHANDELIER_002, MAP_TILE_CANDIDATE_001; fixed terrain action guard."
+      "viewer": "Actual local and Actions Chromium passed list navigation, 10 furniture links, room level cutaway, chair lift/drop/audio, person 16 combat buttons and actual skeletal animation; REG04 motion bridge compatibility preserved."
     },
     "next": "Complete generic semantics to structured requests, person face/anatomical skin quality, building geometry/interior/terrain integration, action-motion contact, mobile, approval. Resume from FULL-CHECKPOINT.json.",
     "firstRun": {
@@ -153,6 +158,32 @@
       "failure": "viewer referenced absent assetName; initial startup timed out"
     },
     "verifiedRun": {
+      "source": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
+      "runId": 51028655351,
+      "verifyJob": 157546735784,
+      "integrationJob": 157547376408,
+      "artifactId": 17533218654,
+      "checks": [
+        "registry asset and reference audit",
+        "registered room ASSY",
+        "new independent anatomy and rig",
+        "actual Rapier WASM",
+        "audio",
+        "shared action regression",
+        "actual Chromium",
+        "integration"
+      ]
+    },
+    "publication": {
+      "source": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+      "revision": "54b0fc8190be5a420dc955435df2b12653db4f12",
+      "runId": 51029027930,
+      "jobId": 157547993061,
+      "artifactId": 17533743089,
+      "servedFiles": 136,
+      "reviewOnly": true
+    },
+    "previousVerifiedRun": {
       "source": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
       "runId": 51016147372,
       "verifyJob": 157504331279,
@@ -170,20 +201,11 @@
         "viewer",
         "integration"
       ]
-    },
-    "publication": {
-      "source": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
-      "revision": "a8c3d961acefd16a45b906504d98404e5fe10684",
-      "runId": 51016793091,
-      "jobId": 157506532389,
-      "artifactId": 17528917429,
-      "servedFiles": 83,
-      "reviewOnly": true
     }
   },
   "fullCheckpoint": "unified/FULL-CHECKPOINT.json",
   "roomPersonRevision": {
-    "status": "remote_model_browser_verified_action_rule_repair_pending",
+    "status": "published_review_only",
     "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
     "furniture": {
       "newObjects": [
@@ -219,6 +241,22 @@
       "run": 51026897559,
       "integration": "18c361f4d63aa68a3f91874ae124dc0aab07412e",
       "status": "engine and integration success; separate action regression failure 51026897465 because rule missing for new motion IDs. Fixed action-rules, guards, motion adapter, tests, browser passed locally."
-    }
+    },
+    "sourceRevision": "65e5a45bea83b767dbcc218479b793a21ffd22e2",
+    "integratedRevision": "f16622483d1e75e8db0e3f97e206e9314ce9e333",
+    "run": 51028655351,
+    "registrationTests": [
+      51028655531,
+      51028655400,
+      51028655390
+    ],
+    "actionTest": 51028655306,
+    "fourDomainTest": 51028655459,
+    "previousPublishedRun": 51027962127,
+    "publicationRun": 51029027930,
+    "publicationRevision": "54b0fc8190be5a420dc955435df2b12653db4f12",
+    "servedFiles": 136,
+    "publicationArtifact": 17533743089,
+    "referenceCount": 13
   }
 }
