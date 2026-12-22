@@ -1,0 +1,20 @@
+name: DEV2 terrain regression
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-studio/**'
+      - '.github/workflows/dev2-terrain-regression.yml'
+  workflow_dispatch:
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Terrain unit regression
+        run: node --test dev2-modules/objects/map-studio/terrain-regression.test.mjs
