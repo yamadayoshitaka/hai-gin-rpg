@@ -1448,3 +1448,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06 GLB読み込み堅牢化: `3f589b9b` fetchVerifiedRuntimeGlbをno-store取得に変更、GLBサイズ24B〜128MiB制限、JSONチャンク境界と4byte整列検証。`087cb4b7` で境界外チャンク/キャッシュ回避テスト追加。公開先のGitHub Actionsは最新run 51186183712（2026-12-22T22:26:31Z）であり、統合後の新規公開成功は未確認。公開repoへ直接変更せず、dev2-objects限定維持。
 
 - G06最新統合結果: dev2 isolated integration run `51200910495` 成功。dev2/objects/object-runtime-verified-fetch.mjs の `cache:'no-store'` 実反映を確認。dev2/manifest.json の objects.sourceRevision=`fda15b385f49e8678f04687ca6f765cf52c0dda7`、publishedRevision=null。公開先 hai-gin-rpg-dev2 の最新 Publish DEV2 run `51186183712`（workflow_dispatch、2026-12-22T22:26:31Z）のまま。公開ワークフローは workflow_dispatch/repository_dispatch/10分cron を定義するが新規実行を観測できず、公開確認は未完了。dev2-objects以外を直接書き換えない運用を維持し、公開先ワークフローの手動実行と成功結果確認が必要。
+
+
+## DEV2 公開・正式GLBロード検証チェックポイント（2026-12-23）
+- 対象: dev2-objects（開発）、dev2（統合）、yamadayoshitaka/hai-gin-rpg-dev2（公開）。旧DEV/STAGE/PROD/MAIN/旧OWは変更しない。
+- 公開Actions: Publish DEV2 Run 51201173753 (#35), completed/success。publish job 158144353456、Pagesデプロイと公開143ファイルのバイト一致検査に成功。ログで `All 143 served files match; rejected models removed` を確認。
+- 公開検査時のビューア版: camera-follow-20261223-r18。source-revision.txtは最初の比較で不一致だったが再試行で一致した。
+- 公開先リポジトリ確認コミット: 559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58（公開ワークフローのリポジトリコミット。統合元SHAとは区別）。
+- dev2/objects/object-runtime-verified-fetch.mjs と dev2-modules/objects/object-runtime-verified-fetch.mjs のblob SHAはともに28cd21fcf0c7ec58192072cb08c2bf844064de74。cache:'no-store'、GLBヘッダ・サイズ・SHA256検証を確認。
+- 未完了: 承認済みGLBの実データによるGLTFLoader.parse実ブラウザ試験、Android実機の表示・操作試験、ゲームフィールド本体への接続。未承認モデルの自動承認・正式経路フォールバックは禁止。
+- 本節はGitHub連携による確認結果。公開先の個別端末ブラウザ動作を保証するものではない。
