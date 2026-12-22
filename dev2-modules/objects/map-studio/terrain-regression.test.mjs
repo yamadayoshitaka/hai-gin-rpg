@@ -22,3 +22,5 @@ test('walker stops at outer map boundary',()=>{const m=map(2,1);const q=moveWalk
 
 test('invalid movement deltas cannot corrupt walker position',()=>{const m=map(),p={x:1,y:0,z:1};assert.deepEqual(moveWalker(m,tiles,[],p,NaN,1),p);assert.deepEqual(moveWalker(m,tiles,[],p,Infinity,1),p);});
 test('terrain brush clamps to supported minimum and maximum elevations',()=>{const m=map();assert.equal(applyHeightBrush(m,{x:1,z:1,radius:1,strength:100,mode:'raise'}).cells[4].height,100);assert.equal(applyHeightBrush(m,{x:1,z:1,radius:1,strength:100,mode:'lower'}).cells[4].height,-20);});
+
+test('brush rejects radius or strength outside UI limits',()=>{assert.throws(()=>applyHeightBrush(map(),{radius:33}));assert.throws(()=>applyHeightBrush(map(),{radius:.5}));assert.throws(()=>applyHeightBrush(map(),{strength:101}));});
