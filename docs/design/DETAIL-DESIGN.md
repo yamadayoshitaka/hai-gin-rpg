@@ -1430,3 +1430,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06承認GLB完全性: `cd3f610a` runtime_asset_integrity.pyで承認GLBのパス/実在/ルート外脱出/サイズ/SHA256を確認。`b22173a2` approve_batch.pyのCLIに必須`--asset-root`を追加し、明示承認リクエスト`activeModelSha256`と実ファイル照合後のみ承認状態を保存。Python apply()を直接呼ぶ場合はasset_root省略可能なため、直接API利用者もasset_root指定必須の運用とする（今後強制化予定）。`faef54b2`テスト、`d989659a`監査CI接続。既存候補GLB再生成なし。run 51197166769監査成功、椅子draft検証は未解決。
 
 - G06承認検証迂回防止: `f940d702` で approve_batch.apply() の asset_root 必須化。Python直接呼出もCLIもSHA256実ファイル照合を省略できない。`2204b3b4` で全承認回帰テストを実ファイルfixture経由に変更。監査run 51197426969成功（旧版）。椅子draft Validate失敗は既存未検証データによるもので未承認を維持。実ゲーム配線/公開/実機は未完了。
+
+- G06 GLB形式検証: `e7d86772` で承認前のGLB v2マジック`glTF`/version2/宣言ファイル長/JSONチャンク長とタイプを検証し、SHA256だけ一致する偽GLBを拒否。`a9339759` 最小GLBバイナリfixture、`ae079129` 偽GLB拒否テスト。run 51197929846は直前版の監査成功、今回版は再CI待ち。これはコンテナヘッダ検証であり全glTFシーン妥当性検証ではない。椅子登録draftの未検証項目は残存。
