@@ -1184,3 +1184,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 天候表示・人物テスト選択：`33fc1bb7` weather-overlay.mjs は軽量2Dキャンバスで雨・雪・雷雨（暗転・閃光）を描画。`9fc14a10`/`ad117fce` viewer.html は天候表示と registry.json の person ドメインから候補GLBを未承認含め選択・テスト配置（登録済み3D/2Dプレビュー両方）可能。選択人物は現状シーン内の表示テスト用であり、操作する剣士アバターの差替え・アニメーション接続ではない。公開後実機検証待ち。
 
 - 2026-12-23 スティック方向・速度の実行不一致修正。原因：scene.mjs と scene.bundle.js の移動速度が3m/s、前後軸が画面方向と不一致、カメラが移動方向に回転。`8fd0131b` ソース修正、`3ae75196` 配信バンドル同内容反映、`5b9416af` viewer.html のBUILD_ID照合とキャッシュキー更新。画面右=x正、下=z正、初期7m/s（速度スライダー3〜12）、カメラz正側固定追従。Actions/実機検証待ち。
+
+- 2026-12-23 公開画面で viewer.html がビルド版不一致エラーにより3D描画前に停止する現象（ユーザー実機スクリーンショット）を確認。`a4ebab10` viewer.html のビルド版厳密不一致によるthrowを警告へ変更し、3D表示を継続、キャッシュキーr5へ変更。これはフェイルオープン暫定措置。公開されたviewer.htmlとscene.bundle.jsの内容一致、歩行操作、公開Actionsの成功を別途検証すること。
