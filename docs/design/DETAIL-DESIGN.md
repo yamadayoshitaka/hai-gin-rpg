@@ -1101,3 +1101,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Persistent map compilation: map-studio/compile.mjs 71bbb865 exports compileMap(map,tiles,assets) -> silver-reign-map v1 with grouped terrain vertices/indices, boundary mesh, shared model paths, transformed instances and walkCells. Editor export button e58a8474 downloads map-compiled.json. Runtime compiled-data reader, automated persistence and verification pending; no existing GLB modifications.
 
 - Compiled runtime reader: scene.mjs 1eb57041 exports showCompiled(container,compiled); showMap compiles then delegates. Direct compiled JSON import ddf333af validates basic mesh and transform bounds and reconstructs model paths from registry. Walk cell schema hardening, persistent server registration, runtime tests and publish pending.
+
+- Compiled map runtime showCompiled(container,compiled) 1eb57041 renders stored geometry directly; showMap delegates to compileMap. Editor compiled JSON import ddf333af resolves model paths from registry. Browser and build verification pending.
