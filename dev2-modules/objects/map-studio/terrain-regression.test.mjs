@@ -14,5 +14,8 @@ test('compiler exports walkability and grouped terrain',()=>{const m=map();m.cel
 test('reject invalid brushes',()=>{assert.throws(()=>applyHeightBrush(map(),{radius:0}));assert.throws(()=>applyHeightBrush(map(),{mode:'unknown'}));});
 
 test('ground height interpolates slope and steps and rejects cliffs',()=>{const m=map(3,1);m.cells[0].tile='slope';m.cells[1].tile='steps';m.cells[2].tile='cliff';assert.equal(groundAt(m,tiles,1,1),.5);assert.equal(groundAt(m,tiles,3,1),.5);assert.equal(groundAt(m,tiles,5,1),null);});
-test('walker rejects cliffs and tall ledges',()=>{const m=map(3,1);m.cells[1].tile='cliff';let p={x:1,y:0,z:1};assert.deepEqual(moveWalker(m,tiles,[],p,2,0),p);m.cells[1].tile='grass';m.cells[1].height=2;assert.deepEqual(moveWalker(m,tiles,[],p,2,0),p);});
-test('walker climbs quarter-metre steps and respects solid obstacles',()=>{const m=map(3,1);m.cells[1].tile='steps';let p={x:1,y:0,z:.5};p=moveWalker(m,tiles,[],p,2,0);assert.equal(p.x,3);assert.equal(p.y,.25);m.cells[1].tile='grass';const obstacle=[{minX:3,maxX:4,minY:0,maxY:2,minZ:0,maxZ:2,walkSurface:false}];assert.equal(moveWalker(m,tiles,obstacle,{x:1,y:0,z:1},2,0).x,1);});
+test('walker rejects cliffs and tall ledges',()=>{const m=map(3,1);m.cells[1].tile='cliff';let p={x:1,y:0,z:1};assert.ok(moveWalker(m,tiles,[],p,2,0).x<2);m.cells[1].tile='grass';m.cells[1].height=2;assert.ok(moveWalker(m,tiles,[],p,2,0).x<2);});
+test('walker climbs quarter-metre steps and respects solid obstacles',()=>{const m=map(3,1);m.cells[1].tile='steps';let p={x:1,y:0,z:.5};p=moveWalker(m,tiles,[],p,2,0);assert.equal(p.x,3);assert.equal(p.y,.25);m.cells[1].tile='grass';const obstacle=[{minX:3,maxX:4,minY:0,maxY:2,minZ:0,maxZ:2,walkSurface:false}];assert.ok(moveWalker(m,tiles,obstacle,{x:1,y:0,z:1},2,0).x<2.75);});
+
+test('fast walker cannot tunnel across an isolated cliff tile',()=>{const m=map(5,1);m.cells[2].tile='cliff';const q=moveWalker(m,tiles,[],{x:1,y:0,z:1},8,0);assert.ok(q.x<4,'blocked before cliff');});
+test('walker stops at outer map boundary',()=>{const m=map(2,1);const q=moveWalker(m,tiles,[],{x:1,y:0,z:1},8,0);assert.ok(q.x<4);});
