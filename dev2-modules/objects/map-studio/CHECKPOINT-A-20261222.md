@@ -85,3 +85,7 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Run 51078397493: terrain regression job completed success.
 - DEV2 integration workflow now also triggers on map-studio scene.bundle.js/index.html/tiles.json changes (b251541bf12e0fe2a9973fabad3e62f70d200675); this is DEV2-only and does not modify legacy branches.
 - Integration/publish for the joystick bundle still requires independent workflow and public-site verification.
+
+## DEV2 integration verified
+- Integration run 51079307429 completed success; dev2/objects/map-studio/scene.bundle.js blob SHA 95dc81f018ea7fde8070d651172312d2089eeab5 matches dev2-objects source.
+- Public repository/site verification is still pending; do not infer publication from integration.
