@@ -1428,3 +1428,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 承認処理安全性: run 51196881506 共通構造監査成功。登録Validate run 51196881569 は失敗継続、原因は CHAIR_001 draft の materials.json SHA256不一致・projection未検証・regions未検証・measurementSpec.parts未検証。未検証情報を捏造せず承認不可を維持。`9ce60d76` で approve_batch.apply を深いコピー上で処理し、後続リクエスト失敗時に元台帳を汚染しない。`a3d8f531` で回帰テスト追加。公開/実機確認は未完了。
 
 - G06承認GLB完全性: `cd3f610a` runtime_asset_integrity.pyで承認GLBのパス/実在/ルート外脱出/サイズ/SHA256を確認。`b22173a2` approve_batch.pyのCLIに必須`--asset-root`を追加し、明示承認リクエスト`activeModelSha256`と実ファイル照合後のみ承認状態を保存。Python apply()を直接呼ぶ場合はasset_root省略可能なため、直接API利用者もasset_root指定必須の運用とする（今後強制化予定）。`faef54b2`テスト、`d989659a`監査CI接続。既存候補GLB再生成なし。run 51197166769監査成功、椅子draft検証は未解決。
+
+- G06承認検証迂回防止: `f940d702` で approve_batch.apply() の asset_root 必須化。Python直接呼出もCLIもSHA256実ファイル照合を省略できない。`2204b3b4` で全承認回帰テストを実ファイルfixture経由に変更。監査run 51197426969成功（旧版）。椅子draft Validate失敗は既存未検証データによるもので未承認を維持。実ゲーム配線/公開/実機は未完了。
