@@ -111,3 +111,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Added map-studio/ui-components.json (06aba574) for reusable analog stick, action button, message window, HP meter, map button, and map-studio/screen-layouts.json (9ca0f995) for independent field/dialogue compositions.
 - Added master-reference and joystick-shape regression test (b5f8cc7f). These are declarative masters; runtime binding/editor UI is still pending. Existing game UI is not replaced by these JSON files.
 - Published map preview verified previously in run 51079871223, 142 served files match; master files require next integration/publish.
+
+## Dedicated 3D viewer screen
+- Added map-studio/viewer.html (46882459): standalone full-height 3D map preview with return link to 2D editor, accepts temporary draft/compiled data via sessionStorage and registered map path query.
+- 2D editor index.html now navigates to viewer.html rather than embedding scene; final source commit 7de50930. Same-tab navigation intentionally avoids mobile popup blocking and sessionStorage isolation.
+- Dedicated publisher workflow commit c5e86fee adds viewer.html to byte-for-byte served-file verification. Integration/publisher Actions after these commits not yet confirmed.
+- Remaining acceptance: check preview/registered-map navigation and joystick on Pixel 8a; validate browser runtime.
