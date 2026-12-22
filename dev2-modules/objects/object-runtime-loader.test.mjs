@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadApprovedRuntimeObject} from './object-runtime-loader.mjs';
 const transfer={files:[]};
-const row={id:'CHAIR_001',status:'approved',activeRevision:'r1',activeModel:'generated/CHAIR_001/approved.glb',candidateModel:'generated/CHAIR_001/candidate.glb'};
+const row={id:'CHAIR_001',status:'approved',activeRevision:'r1',activeModel:'generated/CHAIR_001/approved.glb',candidateModel:'generated/CHAIR_001/candidate.glb',activeModelSha256:'a'.repeat(64)};
 const args={registry:{items:[row]},transfers:transfer,objectId:row.id,baseUrl:'https://example.com/dev2/objects/'};
 test('approved runtime loads only approved path and retains revision',async()=>{
  let called=0;
