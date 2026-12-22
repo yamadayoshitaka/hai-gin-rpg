@@ -1186,3 +1186,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 スティック方向・速度の実行不一致修正。原因：scene.mjs と scene.bundle.js の移動速度が3m/s、前後軸が画面方向と不一致、カメラが移動方向に回転。`8fd0131b` ソース修正、`3ae75196` 配信バンドル同内容反映、`5b9416af` viewer.html のBUILD_ID照合とキャッシュキー更新。画面右=x正、下=z正、初期7m/s（速度スライダー3〜12）、カメラz正側固定追従。Actions/実機検証待ち。
 
 - 2026-12-23 公開画面で viewer.html がビルド版不一致エラーにより3D描画前に停止する現象（ユーザー実機スクリーンショット）を確認。`a4ebab10` viewer.html のビルド版厳密不一致によるthrowを警告へ変更し、3D表示を継続、キャッシュキーr5へ変更。これはフェイルオープン暫定措置。公開されたviewer.htmlとscene.bundle.jsの内容一致、歩行操作、公開Actionsの成功を別途検証すること。
+
+
+## 2026-12-23 DEV2 自然勾配・歩行衝突整合
+- 対象は `dev2-objects` のみ。2D編集→独立3Dビューア→操作人物テストの導線を維持し、既存GLBを再生成しない。
+- `compile.mjs` は `smoothTerrainCorners` と `smoothTerrainCellMesh` を使用して自然地形を実際の描画用頂点へ反映する。崖・階段・水は従来の個別形状を維持。
+- `walk.mjs` は四隅の双線形補間ではなく描画と同じ対角線で分割した2三角形の平面補間を採用。描画メッシュと接地高さの不一致を抑止。
+- `terrain-regression.test.mjs` に描画頂点と接地高さの一致テストを追加。
+- 実機の4方向スティック・3〜12m/s・カメラ・急勾配制限・人物GLB差替・失敗時復旧は継続検証。バンドル生成、DEV2統合、公開Actions、スマホ表示確認は成功証跡を別途必要とする。
