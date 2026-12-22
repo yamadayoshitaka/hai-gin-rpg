@@ -71,3 +71,5 @@ jobs:
 # Rebuild and integrate r18 smooth follow camera; preserve r17 joystick behavior.
 
 # Verify shared action-master idle/walk integration and rebuild map viewer.
+
+# Verify shared locomotion clip binding and crossfade integration (2026-12-23).
