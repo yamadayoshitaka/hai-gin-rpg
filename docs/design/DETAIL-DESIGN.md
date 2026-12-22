@@ -1426,3 +1426,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 承認CI不具合修正: 監査 run 51196667389 の Python test_explicit_approved_model で正常な承認GLBパスまで拒否。原因は approve_batch.py の raw正規表現の余分なバックスラッシュ。`5a952f9c` で修正、再監査 run 51196881506 / 登録Validate run 51196881569 を起動。結果確定前は成功と記載しない。旧環境・既存GLB変更なし。
 
 - 承認処理安全性: run 51196881506 共通構造監査成功。登録Validate run 51196881569 は失敗継続、原因は CHAIR_001 draft の materials.json SHA256不一致・projection未検証・regions未検証・measurementSpec.parts未検証。未検証情報を捏造せず承認不可を維持。`9ce60d76` で approve_batch.apply を深いコピー上で処理し、後続リクエスト失敗時に元台帳を汚染しない。`a3d8f531` で回帰テスト追加。公開/実機確認は未完了。
+
+- G06承認GLB完全性: `cd3f610a` runtime_asset_integrity.pyで承認GLBのパス/実在/ルート外脱出/サイズ/SHA256を確認。`b22173a2` approve_batch.pyのCLIに必須`--asset-root`を追加し、明示承認リクエスト`activeModelSha256`と実ファイル照合後のみ承認状態を保存。Python apply()を直接呼ぶ場合はasset_root省略可能なため、直接API利用者もasset_root指定必須の運用とする（今後強制化予定）。`faef54b2`テスト、`d989659a`監査CI接続。既存候補GLB再生成なし。run 51197166769監査成功、椅子draft検証は未解決。
