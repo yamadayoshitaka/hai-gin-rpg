@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createActionEngine} from './action-engine.mjs';
-import {createActionMotionAdapter} from './action-motion-adapter.mjs';
+import {createActionMotionAdapter,createMotionActionEngine} from './action-motion-adapter.mjs';
 import {actionGuards} from './action-guards.mjs';
 import {resolveActionTarget} from './action-targets.mjs';
 import {createActionStateStore} from './action-state.mjs';
@@ -23,3 +23,6 @@ test('missing physics fails closed',async()=>{const e=createActionEngine({master
 
 
 test('combat motion uses separate registered preview adapter and fails closed for gameplay',async()=>{let played=null;const engine=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(c=>{played=c;return true})});const binding={actionId:'slash_down',clip:'slash_down',target:{kind:'assembly',assemblyId:'PERSON_STRATEGIST_002'}};const context={instanceId:'p',objectInstance:{instanceId:'p',assemblyId:'PERSON_STRATEGIST_002',domain:'person'},previewMode:true,requestedClip:'slash_down',registeredClips:['slash_down']};assert.equal((await engine.run(binding,context)).ok,true);assert.equal(played,'slash_down');assert.equal((await engine.run(binding,{...context,previewMode:false})).ok,false);assert.equal((await engine.run(binding,{...context,registeredClips:[]})).ok,false);assert.equal((await engine.run({...binding,clip:'thrust'},context)).ok,false);});
+
+// Existing REG04 runtime adapter must remain available alongside person preview.
+test('existing motion/physics/state bridge remains compatible',async()=>{let committed=0;const e=createMotionActionEngine({master,rules,resolveTarget:()=>({path:[],instanceId:'i'}),resolveMotion:()=>({kind:'none'}),playMotion:async()=>({ok:true}),executePhysical:async()=>({ok:true}),commitState:async()=>{committed++;return {ok:true}}});assert.equal((await e.run({actionId:'inspect',target:{kind:'assembly',assemblyId:'A'}},{instanceId:'i'})).ok,true);assert.equal(committed,1);});
