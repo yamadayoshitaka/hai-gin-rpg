@@ -1235,3 +1235,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 対応: `#scene` 内のスティックを `position:fixed!important`、左16px、画面下20px＋safe area、最前面z-indexで表示。3D領域は `100dvh - 160px`、最小320pxに拡張。
 - 旧r4固定のバンドル照合条件をr15に更新。`scene.mjs` と `viewer.html` のIDは `joystick-visible-20261223-r15` で同期。
 - 開発コミット `a2123bf1`, `e92c0673`, `f727e10a`。既存GLB再生成なし。Actionsと公開反映の結果は別途確認。
+
+
+## 2026-12-23 DEV2 メニュー導線からのr15表示
+- 通常操作はメニュー→2Dマップ編集→3Dプレビュー→専用3Dビューア。
+- `map-studio/index.html` の `openViewer` と登録済みマップ遷移に `viewer.html?v=joystick-visible-20261223-r15` を付加し、メニュー経由でも新HTMLを取得させる。既存のsessionStorageデータとcompiledパラメータを維持。
+- 修正コミット `37765aec`。既存GLB再生成なし。公開Pagesでの実機表示は別途確認。
