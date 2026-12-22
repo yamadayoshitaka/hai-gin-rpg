@@ -5,6 +5,8 @@ on:
     paths:
       - 'dev2-modules/objects/object-graph*.mjs'
       - 'dev2-modules/objects/object-structure-adapter*.mjs'
+      - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/structure.html'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/asset-transfer.json'
       - 'dev2-modules/objects/generated/**/structure*.json'
@@ -21,7 +23,7 @@ jobs:
         with:
           node-version: '22'
       - name: Object graph unit tests
-        run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-structure-adapter.test.mjs
+        run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-structure-adapter.test.mjs dev2-modules/objects/object-graph-ui.test.mjs
       - name: Audit registered assets
         run: node dev2-modules/objects/object-graph-audit.mjs object-graph-audit-report.json
       - name: Upload audit report
