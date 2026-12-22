@@ -1115,3 +1115,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Smoke 51070085654 completed success for prior revision. Hierarchy editor b61d303c and navigation 9df1de30: add nodes, tree, localStorage, JSON import/export; server persistence and map opening from hierarchy pending. Latest interior/material physics/hierarchy revisions not covered by prior smoke.
 
 - Static render dirty flag e02c954c; hierarchy map link 901e903d and compiled route c6a3eefb restricted to maps/ID.json. Actual registered map files and server write pipeline pending. Latest changes not built/browser tested.
+
+- Map registration CLI 4eead98a: node register-map.mjs drafts/ID.json ID, validates 32x24 draft, registered candidate assets and footprints, writes maps/ID.draft.json and maps/ID.json exclusively. Workflow dev2-map-register.yml 622ea50a manual dispatch on dev2-objects with map_id, commits outputs then integrates. Draft upload remains manual; no run or publication verified.
