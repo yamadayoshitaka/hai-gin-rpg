@@ -1350,3 +1350,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `de8bcde0`: `avatar-motion.mjs` に `bindLocomotionClips(clips,actionMaster,overrides)` と `transitionLocomotion(previous,next,seconds=.18)` を追加。人物ごとにGLB内の実際のclip名を解決し、idle/walk/runの共通IDは維持する。GLB再生成なし。
 - `6fca62f4`: 3Dマップビューアの人物GLB読込にclip解決を接続し、idle↔walk切替を0.18秒クロスフェードへ変更。歩行速度に応じた再生倍率0.6〜1.8、物理移動・衝突・カメラは別管理。
 - 未完了：足滑りの実測補正、人物ごとのクリップ登録UI、戦闘アクションへの同一仕組み接続、実機・公開確認。既存GLBのクリップが存在しない場合は利用可能なものへフォールバック。
+
+
+## 2026-12-23 DEV2 人物アクション・モーション・音源の統一契約（必須）
+- **正本**：人間・モンスター・家具・建造物の動作IDは `dev2-modules/objects/action-master.json` に一元登録する。人間の待機/歩行/走行/戦闘/被弾/発話も同じ共通IDを使用。オブジェクト別・人物別にはIDの割当のみを保持し、同義の動作を画面やビューアに再定義しない。
+- **関連付け**：actionId → 対象別モーションクリップ（人物GLB/骨格に応じたリターゲット）＋音源マスタのsoundId（足音・剣撃・被弾・掛け声等）＋発火タイミング（foot_contact/impact/start/end）＋必要なエフェクト/物理イベント。音源ファイルのパスやライセンス情報は音源マスタ側に置き、アクションマスタへ直接重複記載しない。
+- **再生**：UI動作ボタン・人物操作・AI・戦闘は共通アクション解決器へactionIdを渡す。状態/実行条件を判定した後、モーション、イベント時刻、SE/声、衝突・ダメージを同期。音源未登録時は無音で動作を維持し、未解決IDを診断表示する。足音は移動速度ではなく足接地イベントで鳴らす。
+- **現状**：共通マスタにlocomotionとcombat_motion定義あり。map-studioはidle/walkのclip選択とクロスフェードを実装済み。旧DEVにはジョブ→アクション→モーション・SEの記録があるが、DEV2の全人物・全画面の音源同期、共通音源IDバインディング、実機再生は未完了。完了と誤認しない。
+- **必須残工程**：DEV2音源マスタの実パス・IDを棚卸し→actionId/soundId割当JSONの検証器→人間の足接地/攻撃/被弾イベントから音源再生→オブジェクト一覧・人物動作UI・戦闘の共通エンジン経由接続→テスト/統合/公開/実機受入。旧DEV・STAGE・PROD・旧OWの改変禁止。既存GLB再生成禁止。
