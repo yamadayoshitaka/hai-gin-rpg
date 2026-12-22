@@ -1,0 +1,213 @@
+{
+  "assetId": "BUILDING_REF_001",
+  "domain": "building",
+  "sourceSha256": "8866f5244d01d7f03f610206ac3811ca687357d53470c3dd333a41c90239cdc3",
+  "imageSize": [
+    653,
+    836
+  ],
+  "views": {
+    "front": {
+      "sourceRegionPx": [
+        52,
+        65,
+        192,
+        230
+      ],
+      "foregroundBoundsPx": [
+        1,
+        4,
+        135,
+        161
+      ],
+      "components": [
+        {
+          "regionPx": [
+            53,
+            69,
+            187,
+            226
+          ],
+          "pixels": 14966,
+          "medianSrgb": [
+            98,
+            80,
+            62
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "right": {
+      "sourceRegionPx": [
+        206,
+        65,
+        340,
+        230
+      ],
+      "foregroundBoundsPx": [
+        1,
+        7,
+        132,
+        161
+      ],
+      "components": [
+        {
+          "regionPx": [
+            207,
+            72,
+            338,
+            226
+          ],
+          "pixels": 16662,
+          "medianSrgb": [
+            104,
+            96,
+            95
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "back": {
+      "sourceRegionPx": [
+        344,
+        65,
+        494,
+        230
+      ],
+      "foregroundBoundsPx": [
+        5,
+        4,
+        143,
+        161
+      ],
+      "components": [
+        {
+          "regionPx": [
+            349,
+            71,
+            485,
+            226
+          ],
+          "pixels": 15604,
+          "medianSrgb": [
+            112,
+            95,
+            82
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "left": {
+      "sourceRegionPx": [
+        497,
+        65,
+        633,
+        230
+      ],
+      "foregroundBoundsPx": [
+        1,
+        7,
+        134,
+        161
+      ],
+      "components": [
+        {
+          "regionPx": [
+            498,
+            72,
+            631,
+            226
+          ],
+          "pixels": 16872,
+          "medianSrgb": [
+            92,
+            86,
+            85
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    }
+  },
+  "dimensionCandidates": [
+    {
+      "regionId": "height",
+      "sourceRegionPx": [
+        5,
+        82,
+        51,
+        230
+      ],
+      "ocrText": "| |",
+      "meters": [],
+      "axisUnverified": true
+    },
+    {
+      "regionId": "width",
+      "sourceRegionPx": [
+        55,
+        229,
+        188,
+        258
+      ],
+      "ocrText": "<< ____—__—_—>> W 6.0m",
+      "meters": [
+        6
+      ],
+      "axisUnverified": true
+    },
+    {
+      "regionId": "depth",
+      "sourceRegionPx": [
+        206,
+        230,
+        340,
+        258
+      ],
+      "ocrText": "— —_——> D8.0m",
+      "meters": [
+        8
+      ],
+      "axisUnverified": true
+    },
+    {
+      "regionId": "spec",
+      "sourceRegionPx": [
+        482,
+        520,
+        648,
+        731
+      ],
+      "ocrText": "ERT - BR ° 0 (W) :6.0m * BFF (D) : 8.0m * MX (H) :7.0m * 1ERBAHD : 2.8m * 2PBKHDZ : 2.6m + PRES : 481.0 m / 20 * FEF? :W1.0 x H2.1m +32 :W1.2xH1.5m ° HR: BR MM R- - PR - RR: BM: oh we",
+      "meters": [
+        6,
+        8,
+        7,
+        2.8,
+        2.6,
+        481,
+        2.1,
+        1.5
+      ],
+      "axisUnverified": true
+    }
+  ],
+  "reviewRequired": true,
+  "autoApprove": false,
+  "limitations": [
+    "image components are not semantic parts",
+    "OCR values require axis and unit review",
+    "occluded geometry not observed"
+  ]
+}

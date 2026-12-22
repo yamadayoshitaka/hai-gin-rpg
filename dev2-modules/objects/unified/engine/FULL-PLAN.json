@@ -1,0 +1,1486 @@
+{
+  "version": 1,
+  "policy": {
+    "maxAttempts": 5,
+    "branch": "dev2-objects",
+    "integration": "dev2",
+    "publishRepo": "hai-gin-rpg-dev2",
+    "approvalRequired": true,
+    "preserveExisting": true,
+    "noLegacyWrites": true,
+    "skipVerifiedIdenticalInput": true
+  },
+  "tasks": [
+    {
+      "id": "SR001",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "4分類共通入力テンプレート",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR002",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "原画生成プロンプト",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR003",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "不足原画補完",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR004",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "原画アップロード",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR005",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "永続登録・ハッシュ",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR006",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "自動起動",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR007",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "チェックポイント",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR008",
+      "group": "共通基盤",
+      "batch": "A",
+      "title": "重複・資産保護",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR009",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "背景除去",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR010",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "多方向画像分割",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR011",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "OCR寸法",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR012",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "輪郭特徴点",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR013",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "部品認識・分離",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR014",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "3軸・角度採寸",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR015",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "不足寸法・矛盾検査",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR016",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "材質・模様認識",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR017",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "部品接続分析",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR018",
+      "group": "画像認識",
+      "batch": "C",
+      "title": "ASSY自動生成",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR019",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "部品3D生成",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR020",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "多方向立体復元",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR021",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "曲面装飾",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR022",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "テクスチャ投影",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR023",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "組立接合",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR024",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "可動関節",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR025",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "GLB出力",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR026",
+      "group": "オブジェクト",
+      "batch": "D",
+      "title": "原画一致度",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR027",
+      "group": "建築物",
+      "batch": "E",
+      "title": "外観構造認識",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR028",
+      "group": "建築物",
+      "batch": "E",
+      "title": "壁柱梁屋根",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR029",
+      "group": "建築物",
+      "batch": "E",
+      "title": "窓ドア開閉",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR030",
+      "group": "建築物",
+      "batch": "E",
+      "title": "階層床天井",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR031",
+      "group": "建築物",
+      "batch": "E",
+      "title": "部屋間取り",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR032",
+      "group": "建築物",
+      "batch": "E",
+      "title": "階段踊り場手すり",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR033",
+      "group": "建築物",
+      "batch": "E",
+      "title": "地下屋上昇降機",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR034",
+      "group": "建築物",
+      "batch": "E",
+      "title": "家具設備",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR035",
+      "group": "建築物",
+      "batch": "E",
+      "title": "内外装テクスチャ",
+      "state": "partial",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR036",
+      "group": "建築物",
+      "batch": "E",
+      "title": "室内照明",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR037",
+      "group": "建築物",
+      "batch": "E",
+      "title": "内外通行・衝突",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR038",
+      "group": "建築物",
+      "batch": "E",
+      "title": "GLB出力",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "building"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR039",
+      "group": "地形",
+      "batch": "F",
+      "title": "地形高さ認識",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR040",
+      "group": "地形",
+      "batch": "F",
+      "title": "高低差メッシュ",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "terrain"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR041",
+      "group": "地形",
+      "batch": "F",
+      "title": "隣接境界",
+      "state": "partial",
+      "automatedChecks": [
+        "terrain"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR042",
+      "group": "地形",
+      "batch": "F",
+      "title": "道路坂階段",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR043",
+      "group": "地形",
+      "batch": "F",
+      "title": "河川湖海滝",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR044",
+      "group": "地形",
+      "batch": "F",
+      "title": "植生・岩",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR045",
+      "group": "地形",
+      "batch": "F",
+      "title": "建築物配置",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR046",
+      "group": "地形",
+      "batch": "F",
+      "title": "地形材質",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR047",
+      "group": "地形",
+      "batch": "F",
+      "title": "地形衝突歩行",
+      "state": "partial",
+      "automatedChecks": [
+        "terrain"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR048",
+      "group": "地形",
+      "batch": "F",
+      "title": "大陸統合",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR049",
+      "group": "人物",
+      "batch": "G",
+      "title": "全身多方向認識",
+      "state": "partial",
+      "automatedChecks": [
+        "recognition",
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR050",
+      "group": "人物",
+      "batch": "G",
+      "title": "顔ランドマーク",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR051",
+      "group": "人物",
+      "batch": "G",
+      "title": "顔採寸造形",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR052",
+      "group": "人物",
+      "batch": "G",
+      "title": "目瞼眉睫毛眼球",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR053",
+      "group": "人物",
+      "batch": "G",
+      "title": "鼻唇耳口腔",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR054",
+      "group": "人物",
+      "batch": "G",
+      "title": "髪毛束",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR055",
+      "group": "人物",
+      "batch": "G",
+      "title": "身体筋肉関節",
+      "state": "partial",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR056",
+      "group": "人物",
+      "batch": "G",
+      "title": "手指足指",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR057",
+      "group": "人物",
+      "batch": "G",
+      "title": "衣装装備",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR058",
+      "group": "人物",
+      "batch": "G",
+      "title": "骨格ボーン",
+      "state": "partial",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR059",
+      "group": "人物",
+      "batch": "G",
+      "title": "スキニング",
+      "state": "partial",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR060",
+      "group": "人物",
+      "batch": "G",
+      "title": "肌髪衣装テクスチャ",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR061",
+      "group": "人物",
+      "batch": "G",
+      "title": "表情瞬き視線",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR062",
+      "group": "人物",
+      "batch": "G",
+      "title": "52表情",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR063",
+      "group": "人物",
+      "batch": "G",
+      "title": "口形音声",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR064",
+      "group": "人物",
+      "batch": "G",
+      "title": "髪衣装揺れ",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR065",
+      "group": "人物",
+      "batch": "G",
+      "title": "GLB出力",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR066",
+      "group": "人物",
+      "batch": "G",
+      "title": "顔全身比較",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR067",
+      "group": "物理",
+      "batch": "H",
+      "title": "体積重量",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR068",
+      "group": "物理",
+      "batch": "H",
+      "title": "重心慣性",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR069",
+      "group": "物理",
+      "batch": "H",
+      "title": "材質耐久",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR070",
+      "group": "物理",
+      "batch": "H",
+      "title": "衝突形状",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR071",
+      "group": "物理",
+      "batch": "H",
+      "title": "重力落下反発",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR072",
+      "group": "物理",
+      "batch": "H",
+      "title": "持ち上げ運ぶ",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR073",
+      "group": "物理",
+      "batch": "H",
+      "title": "押す引きずる",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR074",
+      "group": "物理",
+      "batch": "H",
+      "title": "投げる打撃",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR075",
+      "group": "物理",
+      "batch": "H",
+      "title": "床材摩擦",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR076",
+      "group": "物理",
+      "batch": "H",
+      "title": "衝撃ダメージ",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR077",
+      "group": "物理",
+      "batch": "H",
+      "title": "部分分離",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR078",
+      "group": "物理",
+      "batch": "H",
+      "title": "全体崩壊",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR079",
+      "group": "物理",
+      "batch": "H",
+      "title": "燃焼延焼",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR080",
+      "group": "物理",
+      "batch": "H",
+      "title": "炎煙煤炭化焼失",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR081",
+      "group": "物理",
+      "batch": "H",
+      "title": "経年劣化",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR082",
+      "group": "物理",
+      "batch": "H",
+      "title": "風水外力",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR083",
+      "group": "物理",
+      "batch": "H",
+      "title": "実物理エンジン",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR084",
+      "group": "物理",
+      "batch": "H",
+      "title": "リセット",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR085",
+      "group": "アクション",
+      "batch": "I",
+      "title": "アクションマスター",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR086",
+      "group": "アクション",
+      "batch": "I",
+      "title": "部品紐付け",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR087",
+      "group": "アクション",
+      "batch": "I",
+      "title": "可動機構",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR088",
+      "group": "アクション",
+      "batch": "I",
+      "title": "待機歩行走行",
+      "state": "partial",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR089",
+      "group": "アクション",
+      "batch": "I",
+      "title": "ジャンプしゃがみ壁",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR090",
+      "group": "アクション",
+      "batch": "I",
+      "title": "武器攻撃",
+      "state": "partial",
+      "automatedChecks": [
+        "rig"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR091",
+      "group": "アクション",
+      "batch": "I",
+      "title": "防御パリィ回避",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR092",
+      "group": "アクション",
+      "batch": "I",
+      "title": "被弾ノックバックダウン",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR093",
+      "group": "アクション",
+      "batch": "I",
+      "title": "モーションブレンド",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR094",
+      "group": "アクション",
+      "batch": "I",
+      "title": "IK接触",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR095",
+      "group": "アクション",
+      "batch": "I",
+      "title": "アクション物理",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR096",
+      "group": "アクション",
+      "batch": "I",
+      "title": "ゲーム操作",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR097",
+      "group": "音源",
+      "batch": "I",
+      "title": "音源マスター",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR098",
+      "group": "音源",
+      "batch": "I",
+      "title": "音源登録",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR099",
+      "group": "音源",
+      "batch": "I",
+      "title": "材質別衝突音",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR100",
+      "group": "音源",
+      "batch": "I",
+      "title": "摩擦音",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR101",
+      "group": "音源",
+      "batch": "I",
+      "title": "破壊崩壊音",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR102",
+      "group": "音源",
+      "batch": "I",
+      "title": "燃焼環境音",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR103",
+      "group": "音源",
+      "batch": "I",
+      "title": "足音装備",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR104",
+      "group": "音源",
+      "batch": "I",
+      "title": "攻撃被弾掛け声",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR105",
+      "group": "音源",
+      "batch": "I",
+      "title": "ドア家具操作",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR106",
+      "group": "音源",
+      "batch": "I",
+      "title": "衝撃音量",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR107",
+      "group": "音源",
+      "batch": "I",
+      "title": "空間音響",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR108",
+      "group": "音源",
+      "batch": "I",
+      "title": "BGM切替",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR109",
+      "group": "音源",
+      "batch": "I",
+      "title": "物理モーション音同期",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR110",
+      "group": "音源",
+      "batch": "I",
+      "title": "Android音声",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR111",
+      "group": "最適化",
+      "batch": "K",
+      "title": "ポリゴン削減",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR112",
+      "group": "最適化",
+      "batch": "K",
+      "title": "LOD",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR113",
+      "group": "最適化",
+      "batch": "K",
+      "title": "テクスチャ統合",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR114",
+      "group": "最適化",
+      "batch": "K",
+      "title": "テクスチャ圧縮解像度",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR115",
+      "group": "最適化",
+      "batch": "K",
+      "title": "インスタンシング",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR116",
+      "group": "最適化",
+      "batch": "K",
+      "title": "静的統合",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR117",
+      "group": "最適化",
+      "batch": "K",
+      "title": "キャッシュ差分",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR118",
+      "group": "最適化",
+      "batch": "K",
+      "title": "メモリGPU",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR119",
+      "group": "最適化",
+      "batch": "K",
+      "title": "Pixel FPS",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR120",
+      "group": "最適化",
+      "batch": "K",
+      "title": "品質負荷自動調整",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR121",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "GLB整合",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR122",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "多方向確認",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR123",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "原画自動比較",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR124",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "寸法誤差",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR125",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "自動修正ループ",
+      "state": "partial",
+      "automatedChecks": [
+        "legacy-hull"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR126",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "ASSY検査",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR127",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "物理アクション試験",
+      "state": "partial",
+      "automatedChecks": [
+        "physics"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR128",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "音源試験",
+      "state": "partial",
+      "automatedChecks": [
+        "audio"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR129",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "承認管理",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR130",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "一括承認",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR131",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "永続正式登録",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR132",
+      "group": "品質承認",
+      "batch": "J",
+      "title": "版管理ロールバック",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR133",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "階層一覧",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR134",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "共通スタジオ",
+      "state": "verified_previous",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR135",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "4分類ビューア",
+      "state": "partial",
+      "automatedChecks": [
+        "viewer"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR136",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "原画比較",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR137",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "物理操作",
+      "state": "partial",
+      "automatedChecks": [
+        "viewer"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR138",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "モーション試験",
+      "state": "partial",
+      "automatedChecks": [
+        "viewer"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR139",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "音源試験",
+      "state": "partial",
+      "automatedChecks": [
+        "viewer"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR140",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "スマホUI",
+      "state": "partial",
+      "automatedChecks": [
+        "viewer"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR141",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "DEV2統合",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "publication"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR142",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "専用公開",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "publication"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR143",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "公開一致",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "publication"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR144",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "設計実行記録",
+      "state": "verified_previous",
+      "automatedChecks": [
+        "publication"
+      ],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR145",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "自動継続・再試行",
+      "state": "partial",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    },
+    {
+      "id": "SR146",
+      "group": "ビューア公開",
+      "batch": "L",
+      "title": "ゲーム接続",
+      "state": "pending",
+      "automatedChecks": [],
+      "acceptance": "actual artifact + relevant test + visual/device/approval gate where required"
+    }
+  ],
+  "executionOrder": [
+    "recognition",
+    "legacy-hull",
+    "rig",
+    "building",
+    "terrain",
+    "physics",
+    "audio",
+    "viewer",
+    "publication"
+  ],
+  "blockedAcceptance": [
+    "full semantic parts and face quality",
+    "true IK/ragdoll",
+    "realistic structural failure",
+    "Android physical device",
+    "human approval"
+  ]
+}

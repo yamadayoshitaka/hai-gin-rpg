@@ -45,7 +45,7 @@
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
     },
     "recognition-to-domain-template": {
-      "status": "partial_ci_verified",
+      "status": "partial_full_engine_local_verified",
       "referenceLinkedCandidates": [
         "BUILDING_CANDIDATE_001",
         "MAP_TILE_CANDIDATE_001",
@@ -70,6 +70,28 @@
       "job": 157418617556,
       "artifact": 17518326995,
       "reviewOnly": true
+    },
+    "runtime-physics-actions": {
+      "status": "partial_local_verified",
+      "method": "Rapier actual rigid-body test with compound colliders, events; real GLB browser verification pending"
+    },
+    "person-skin-face": {
+      "status": "partial_local_verified",
+      "boneCount": 68,
+      "animations": [
+        "stand_motion",
+        "strike_motion",
+        "walk_motion"
+      ],
+      "faceQuality": "not accepted"
+    },
+    "building-interiors": {
+      "status": "partial_local_verified",
+      "assetId": "BUILDING_DETAILED_001",
+      "meshes": 117
+    },
+    "terrain-edge-connection": {
+      "status": "partial_unit_verified"
     }
   },
   "generatedReference": {
@@ -92,5 +114,22 @@
     ],
     "nextAction": "Derive structured domain templates; validate dimensions and anatomy; retain review gate.",
     "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
+  },
+  "fullPlan": "unified/engine/FULL-PLAN.json",
+  "fullEngine": {
+    "status": "local_verified_ci_pending",
+    "baseline": "23ea31460c5493c1c3fa41f56187468473ece49b",
+    "workflow": ".github/workflows/dev2-full-engine.yml",
+    "evidence": {
+      "recognition": "registered building/person ROI OCR + connected components; measured text needs axis review",
+      "legacyHull": "8 tests and actual source reconstruction; 4 silhouette IoU 0.9079–0.9217, not face likeness",
+      "rig": "68 exported joints incl. 65 canonical + 3 helper, 14261 vertices, 3 animation clips",
+      "building": "117 meshes, 20 stairs, 4 source swatches embedded, interior fittings",
+      "terrain": "edge reconciliation test",
+      "physics": "Rapier real local lift/drop impact drag part/collapse burn test",
+      "audio": "CC0 registered routing, actual browser playback pending",
+      "viewer": "local bundle built; browser binary absent, CI test pending"
+    },
+    "next": "verify full-engine CI; integrate on success; dedicated publication only; visual quality and formal approval pending"
   }
 }

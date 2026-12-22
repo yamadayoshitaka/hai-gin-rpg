@@ -1,0 +1,183 @@
+{
+  "assetId": "PERSON_REF_001",
+  "domain": "person",
+  "sourceSha256": "2212a2dca770fd6fa1038c74c426a5e6d3620c94fc03fa150693e1c8859a7bf2",
+  "imageSize": [
+    604,
+    836
+  ],
+  "views": {
+    "front": {
+      "sourceRegionPx": [
+        66,
+        63,
+        213,
+        300
+      ],
+      "foregroundBoundsPx": [
+        5,
+        8,
+        143,
+        233
+      ],
+      "components": [
+        {
+          "regionPx": [
+            71,
+            71,
+            209,
+            296
+          ],
+          "pixels": 13931,
+          "medianSrgb": [
+            67,
+            62,
+            58
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "right": {
+      "sourceRegionPx": [
+        218,
+        63,
+        296,
+        300
+      ],
+      "foregroundBoundsPx": [
+        3,
+        7,
+        75,
+        234
+      ],
+      "components": [
+        {
+          "regionPx": [
+            221,
+            70,
+            293,
+            297
+          ],
+          "pixels": 9253,
+          "medianSrgb": [
+            61,
+            56,
+            53
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "back": {
+      "sourceRegionPx": [
+        319,
+        63,
+        469,
+        300
+      ],
+      "foregroundBoundsPx": [
+        6,
+        8,
+        146,
+        233
+      ],
+      "components": [
+        {
+          "regionPx": [
+            325,
+            71,
+            465,
+            296
+          ],
+          "pixels": 15024,
+          "medianSrgb": [
+            49,
+            49,
+            51
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    },
+    "left": {
+      "sourceRegionPx": [
+        497,
+        63,
+        580,
+        300
+      ],
+      "foregroundBoundsPx": [
+        8,
+        8,
+        79,
+        233
+      ],
+      "components": [
+        {
+          "regionPx": [
+            505,
+            71,
+            576,
+            296
+          ],
+          "pixels": 9433,
+          "medianSrgb": [
+            61,
+            58,
+            56
+          ],
+          "semanticId": null
+        }
+      ],
+      "method": "border-color threshold + connected components",
+      "metricScaleVerified": false
+    }
+  },
+  "dimensionCandidates": [
+    {
+      "regionId": "height",
+      "sourceRegionPx": [
+        9,
+        163,
+        63,
+        207
+      ],
+      "ocrText": "SR 1.75m",
+      "meters": [
+        1.75
+      ],
+      "axisUnverified": true
+    },
+    {
+      "regionId": "spec",
+      "sourceRegionPx": [
+        22,
+        676,
+        271,
+        821
+      ],
+      "ocrText": "BANSX-—F (RE) *BR:1.75m +H: 68 ke 9 BY: BM (HAM) ° AS : 8.0 MS «RB: 0.46m_~— > HH: 0.96 m -RERR:0.78m +RRE:0.82m",
+      "meters": [
+        1.75,
+        0.96,
+        0.78,
+        0.82
+      ],
+      "axisUnverified": true
+    }
+  ],
+  "reviewRequired": true,
+  "autoApprove": false,
+  "limitations": [
+    "image components are not semantic parts",
+    "OCR values require axis and unit review",
+    "occluded geometry not observed"
+  ]
+}
