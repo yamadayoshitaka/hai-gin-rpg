@@ -52,3 +52,5 @@ jobs:
 # Rebuild interactive per-part material override.
 
 # Rebuild DEV2 map bundle after independent idle/walk action state fix (2026-12-23).
+
+# Re-run after correcting terrain placementTransform smoke fixture (2026-12-23).
