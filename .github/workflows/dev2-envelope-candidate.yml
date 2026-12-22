@@ -1,0 +1,51 @@
+name: DEV2 experimental envelope candidate
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-envelope-candidate.yml']
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
+      - name: Recompute local reference measurements
+        working-directory: dev2-modules/objects/unified/person-engine
+        run: |
+          set -eu
+          (cd ../../references/PERSON_REF_SWORDSMAN_001 && sha256sum -c SHA256SUMS)
+          /usr/bin/python3 profile_silhouette.py ../../references/PERSON_REF_SWORDSMAN_001 "$RUNNER_TEMP/silhouettes.json"
+          /usr/bin/python3 multiview_dimensions.py "$RUNNER_TEMP/silhouettes.json" "$RUNNER_TEMP/dimensions.json"
+          /usr/bin/python3 compare_envelope.py sources/makehuman "$RUNNER_TEMP/dimensions.json" "$RUNNER_TEMP/comparison.json"
+          /usr/bin/python3 envelope_proposal.py "$RUNNER_TEMP/comparison.json" "$RUNNER_TEMP/proposal.json"
+          /usr/bin/python3 envelope_deform.py
+      - name: Generate separate unapproved candidate
+        run: |
+          export DEV2_EXPERIMENTAL_ENVELOPE="$RUNNER_TEMP/proposal.json"
+          /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/build_person.py
+      - name: Validate candidate structure
+        run: |
+          python - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path("dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001")
+          m=json.loads((p/"candidate.json").read_text())
+          assert m["assetId"]==p.name and not m["publicationAllowed"]
+          assert m["jointCount"]>=100 and len(m["animations"])>=16
+          b=(p/"candidate.glb").read_bytes()
+          magic,version,size,n,kind=struct.unpack_from("<4sIIII",b)
+          assert magic==b"glTF" and version==2 and size==len(b) and kind==0x4e4f534a
+          g=json.loads(b[20:20+n])
+          assert g["skins"] and len(g["animations"])>=16
+          print("GLB bytes",len(b),"skins",len(g["skins"]),"animations",len(g["animations"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-envelope-not-approved
+          path: |
+            dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001/
+            ${{ runner.temp }}/proposal.json
+          if-no-files-found: error
+          retention-days: 7
