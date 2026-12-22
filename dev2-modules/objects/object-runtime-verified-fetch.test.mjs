@@ -20,3 +20,15 @@ test('invalid GLB fails even when SHA256 matches',async()=>{
  const digest=createHash('sha256').update(invalid).digest('hex');
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
 });
+
+test('GLB with out-of-bounds JSON chunk is rejected',async()=>{
+ const malformed=bytes.slice();
+ new DataView(malformed.buffer).setUint32(12,4096,true);
+ const hash=createHash('sha256').update(malformed).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:hash,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>malformed.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
+});
+test('verified GLB requests bypass HTTP cache',async()=>{
+ let opts;
+ await fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,fetchImpl:async(_url,options)=>{opts=options;return fetchImpl()},cryptoImpl:webcrypto});
+ assert.equal(opts.cache,'no-store');
+});
