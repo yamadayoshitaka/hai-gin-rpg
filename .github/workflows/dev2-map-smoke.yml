@@ -44,3 +44,5 @@ jobs:
     needs: smoke
     if: github.ref == 'refs/heads/dev2-objects'
     uses: ./.github/workflows/dev2-integrate.yml
+
+# Rebuild compiled map reader, footprint editor and shared floor materials.
