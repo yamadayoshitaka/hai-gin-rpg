@@ -117,3 +117,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - 2D editor index.html now navigates to viewer.html rather than embedding scene; final source commit 7de50930. Same-tab navigation intentionally avoids mobile popup blocking and sessionStorage isolation.
 - Dedicated publisher workflow commit c5e86fee adds viewer.html to byte-for-byte served-file verification. Integration/publisher Actions after these commits not yet confirmed.
 - Remaining acceptance: check preview/registered-map navigation and joystick on Pixel 8a; validate browser runtime.
+
+## Viewer navigation follow-up
+- Integration run 51082436931 success. Follow-up integration 51082580144 still in progress at last check.
+- Publisher run 51082455408 still in progress at last check; do not claim deployed standalone viewer until its served-file comparison completes.
+- Fixed returning from viewer to 2D editor by restoring validated draft from sessionStorage (ff7cd6e0).
+- Hardened viewer's draft instance asset, coordinate and rotation validation (b58812d3). Source-only until subsequent integration and publication.
