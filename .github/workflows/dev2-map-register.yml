@@ -25,16 +25,22 @@ jobs:
           node-version: '22'
       - name: Compile and persist
         env:
-          MAP_ID: ${{ inputs.map_id || 'DEMO_001' }}
+          MAP_ID: ${{ inputs.map_id }}
         run: |
-          [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]]
+          set -euo pipefail
           cd dev2-modules/objects/map-studio
-          if [[ -f "maps/$MAP_ID.json" ]]; then echo "Already registered"; exit 0; fi
-          node register-map.mjs "drafts/$MAP_ID.json" "$MAP_ID"
+          shopt -s nullglob
+          if [[ -n "$MAP_ID" ]]; then [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]]; files=("drafts/$MAP_ID.json"); else files=(drafts/*.json); fi
+          for file in "${files[@]}"; do
+            id=$(basename "$file" .json)
+            [[ -f "maps/$id.json" ]] && continue
+            node register-map.mjs "$file" "$id"
+          done
+          [[ -n "$(git status --porcelain -- maps/)" ]] || exit 0
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add maps/
-          git commit -m "Register DEV2 map $MAP_ID"
+          git commit -m "Register DEV2 maps"
           git pull --rebase origin dev2-objects
           git push origin HEAD:dev2-objects
   integrate:
