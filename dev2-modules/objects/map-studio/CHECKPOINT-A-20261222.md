@@ -149,3 +149,7 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - scene.mjs (16dfde56) generates world-coordinate UVs and applies shared material textures to all terrain groups, retaining seasonal tint; disposes texture resources on teardown.
 - dev2-map-preview-build.yml (6e979aa9) now rebuilds bundle on terrain-textures.mjs changes. Regression coverage added 71694595. Must verify bundle, regression, integration and Pages deployment before claiming live texture output.
 - Visuals are procedural base textures, not scanned photorealistic PBR; future higher-fidelity atlas and texture compression may replace generator while retaining material IDs.
+
+## Terrain physics / damage foundation
+- terrain-physics.mjs ee3bb39d adds deterministic radial impact height depression (bounded -20..100 m), freeze/burning/charred states and temperature/rain transition. Mutates in-memory source map; persistence, renderer visualization, collision rebuild and authoritative editor integration are not connected.
+- terrain-regression.test.mjs 7c53290e adds impact and environment-state regression tests. This is not yet gravity, rigid-body dynamics, holes through mesh, structural fracture or spread of fire; those require separate geometry/collision and performance work.
