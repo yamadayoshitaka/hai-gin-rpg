@@ -1062,3 +1062,5 @@ e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4  equipped-back.
 - Multi-view dimensions `1cfcdb4a`, workflow `7cedbaa0`, run `51054229053` success: outfit and equipped each 87 shared scanline levels. Width/depth normalized to each image bounding height; metric scale and anatomical interpretation unknown. Next mesh envelope comparison, no direct deformation from unreviewed clothing silhouette.
 
 - Native mesh envelope comparison `ede2f861`, workflow `3717d4f3`, run `51054720729` success: 87 rows each for outfit/equipped. Native x width, y height, z depth. Base OBJ + adult male target; includes all source geometry, not an anatomical segmentation. Ratios diagnostic only; next bounded candidate correction with explicit region review and independent validation.
+
+- Regional envelope proposal `056abd0c`, workflow `70a1aa23`, run `51055257865` success: six provisional height-band regions each for outfit/equipped, median width/depth ratios bounded to ±8%. No anatomical approval or deformation yet. Next separate experimental mesh with smooth region transitions and rig regression, without overwriting approved assets.
