@@ -7,6 +7,8 @@ on:
       - 'dev2-modules/objects/object-runtime-gate*.mjs'
       - 'dev2-modules/objects/object-runtime-inventory*.mjs'
       - 'dev2-modules/objects/object-runtime-loader*.mjs'
+      - 'dev2-modules/objects/registration/approve_batch.py'
+      - 'dev2-modules/objects/registration/test_approve_runtime.py'
       - 'dev2-modules/objects/object-structure-adapter*.mjs'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/structure.html'
@@ -29,6 +31,8 @@ jobs:
           node-version: '22'
       - name: Object graph unit tests
         run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-structure-adapter.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/object-runtime-gate.test.mjs dev2-modules/objects/object-runtime-inventory.test.mjs dev2-modules/objects/object-runtime-loader.test.mjs
+      - name: Verify explicit runtime approval transaction
+        run: python3 dev2-modules/objects/registration/test_approve_runtime.py
       - name: Audit registered assets
         run: node dev2-modules/objects/object-graph-audit.mjs object-graph-audit-report.json
       - name: Audit runtime approval inventory
