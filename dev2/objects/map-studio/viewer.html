@@ -3,13 +3,14 @@
 <title>DEV2 マップ専用3Dビューア</title><style>
 body{margin:0;background:#111b25;color:#f2eee5;font:15px system-ui}
 header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d3040}
-a{color:#a5dbff}#scene{height:calc(100dvh - 110px);min-height:320px}
+a{color:#a5dbff}#scene{position:relative;height:calc(100dvh - 110px);min-height:320px}#scene [aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}
 #status{padding:8px 14px;overflow-wrap:anywhere}button{font:inherit;padding:8px}
 </style></head><body>
 <header><a href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong></header>
 <div id="scene"></div><p id="status" role="status">読み込み中…</p>
 <script type="module">
 const status=document.getElementById('status'),scene=document.getElementById('scene');
+const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('読み込み失敗: '+p);return r.json()}));
