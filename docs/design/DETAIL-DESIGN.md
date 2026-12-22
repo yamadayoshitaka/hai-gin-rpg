@@ -1017,3 +1017,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Face review overlay
 - preview_faces.py edfaa1ca draws detected boxes, landmark IDs and view hints over registered reference. Workflow 2f406417 run 51045057104 succeeded. Output face-review.jpg; visual inspection and anchor approval pending. No GLB changes.
+
+### Reference anchor review
+- anchor_review.py 4552e3d4; workflow 0a65f7d1 run 51045934380 success. anchor-review.json contains candidate-specific semantic pixel anchors with sourceVertex unset and identityReviewed false. No approved correspondence, deformation or GLB regeneration yet.
