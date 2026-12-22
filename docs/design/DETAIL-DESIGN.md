@@ -1074,3 +1074,6 @@ e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4  equipped-back.
 - Existing dev2-envelope-candidate.yml will run the validator before artifact upload, with manual dispatch on dev2-objects and existing workflow-path push trigger. Candidate and evidence are runner-local; no existing GLB replacement. Execution and review integration pending.
 
 - Workflow 95a7466e, run 51060518647: numeric checks passed, render aborted 134 due to missing libEGL.so.1. Fix 6a5cc347 adds Mesa EGL/GL, Xvfb and xauth, LIBGL_ALWAYS_SOFTWARE=1 and xvfb-run. Push-triggered retry pending verification.
+
+- Posed validation retry run 51061376747 succeeded; artifact 17547704793, archive SHA256 c10887c68d6c3b8439d1e612b3f32877e99daf2372aed3465beb6bb3e1ae086e. Three renders and >=16 sampled animation checks passed; visual approval remains false.
+- Review import .github/workflows/dev2-envelope-review-import.yml commit 1bf295b9, run 51062056450, import job 157660620433 succeeded. Verified GLB hash, persisted separate candidate and registry entry with activeRevision null. No regeneration. Integration job 157660966054 queued at checkpoint; publication not yet verified. Manual dispatch supported, existing candidate overwrite rejected.
