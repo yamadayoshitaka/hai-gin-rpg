@@ -74,3 +74,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Run 51077004314 failed due to unsupported esbuild CLI flag --node-path; confirmed from job logs.
 - Removed invalid flag, kept NODE_PATH environment for dependency lookup: b3a945c8c47327e9cf72a9ff692c866d39beb901.
 - New run 51077516956 queued at time of checkpoint; do not mark bundled preview verified before success and changed scene.bundle.js SHA.
+
+## Verified preview build and analog input
+- Preview bundle build run 51077516956 completed success, commit step succeeded; scene.bundle.js blob SHA changed from 7c0ad377acf163b97a05c41f4debcf460c0a3892 to 5d9b18ae08eb33fc12914f9a86986b4c4c647a56.
+- Replaced 4 directional buttons with a touch/pointer 360-degree analog stick in scene.mjs, SHA 2111a9f1604ef997a803668fece92488a271aed0. Movement magnitude scales with drag distance; pointer capture resets on release/cancel.
+- New joystick source requires subsequent bundle workflow success and mobile visual test; do not claim published until verified.
