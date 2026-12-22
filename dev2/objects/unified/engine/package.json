@@ -1,0 +1,1 @@
+{"name":"silver-reign-dev2-preview-engine","private":true,"type":"module","version":"0.1.0","scripts":{"test":"node physics-core.test.mjs","build":"esbuild viewer.mjs --bundle --format=esm --minify --legal-comments=external --outfile=viewer.bundle.js"},"dependencies":{"@dimforge/rapier3d-compat":"0.17.3","three":"0.170.0"},"devDependencies":{"esbuild":"0.24.2"}}

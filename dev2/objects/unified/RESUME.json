@@ -1,11 +1,16 @@
 {
   "schemaVersion": 1,
   "verified": {
-    "integration": "03bcb5a5640248df8f05033a88522cea0fa52b28",
-    "publication": "a94ec6974815df281a8fdd008dd9c9314ba2f7a3",
-    "run": 50969142361,
-    "servedFiles": 30,
-    "design": "93adb6ed81a977179e008597d704ea20399fe674"
+    "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
+    "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
+    "run": 50990173420,
+    "servedFiles": null,
+    "design": "93adb6ed81a977179e008597d704ea20399fe674",
+    "publicationJob": 157418617556,
+    "servedFileVerification": "success",
+    "artifact": 17518326995,
+    "integratedSourceRevision": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
+    "integrationRun": 50990062238
   },
   "next": "recognition-to-domain-template",
   "pending": [
@@ -40,7 +45,7 @@
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
     },
     "recognition-to-domain-template": {
-      "status": "partial_ci_verified",
+      "status": "remote_ocr_verified_generic_semantics_pending",
       "referenceLinkedCandidates": [
         "BUILDING_CANDIDATE_001",
         "MAP_TILE_CANDIDATE_001",
@@ -53,7 +58,40 @@
       "validation": "Blender 4.3.2 local GLB export and preview; remote CI pending",
       "run": 50989745699,
       "job": 157417212097,
-      "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1"
+      "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1",
+      "nextAction": "Implement generic automatic OCR/part segmentation and dimension inference for building/person; expand reference-linked image object route. Then geometry, physical runtime, and approval gates."
+    },
+    "dedicated-publication": {
+      "status": "verified",
+      "source": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
+      "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
+      "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
+      "run": 50990173420,
+      "job": 157418617556,
+      "artifact": 17518326995,
+      "reviewOnly": true
+    },
+    "runtime-physics-actions": {
+      "status": "local_browser_verified_remote_kernel_verified",
+      "method": "Rapier actual rigid-body test with compound colliders, events; real GLB browser verification pending"
+    },
+    "person-skin-face": {
+      "status": "remote_rig_verified_face_pending",
+      "boneCount": 68,
+      "animations": [
+        "stand_motion",
+        "strike_motion",
+        "walk_motion"
+      ],
+      "faceQuality": "not accepted"
+    },
+    "building-interiors": {
+      "status": "remote_generation_verified_visual_review_pending",
+      "assetId": "BUILDING_DETAILED_001",
+      "meshes": 117
+    },
+    "terrain-edge-connection": {
+      "status": "remote_unit_verified_world_pending"
     }
   },
   "generatedReference": {
@@ -76,5 +114,39 @@
     ],
     "nextAction": "Derive structured domain templates; validate dimensions and anatomy; retain review gate.",
     "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
+  },
+  "fullPlan": "unified/engine/FULL-PLAN.json",
+  "fullEngine": {
+    "status": "remote_core_verified_browser_fixed_local_ci_retry",
+    "baseline": "23ea31460c5493c1c3fa41f56187468473ece49b",
+    "workflow": ".github/workflows/dev2-full-engine.yml",
+    "evidence": {
+      "recognition": "registered building/person ROI OCR + connected components; measured text needs axis review",
+      "legacyHull": "8 tests and actual source reconstruction; 4 silhouette IoU 0.9079–0.9217, not face likeness",
+      "rig": "68 exported joints incl. 65 canonical + 3 helper, 14261 vertices, 3 animation clips",
+      "building": "117 meshes, 20 stairs, 4 source swatches embedded, interior fittings",
+      "terrain": "edge reconciliation test",
+      "physics": "Rapier real local lift/drop impact drag part/collapse burn test",
+      "audio": "CC0 registered routing, actual browser playback pending",
+      "viewer": "Chromium 131 local real GLB, lift/drop, detach, building animation, person skeleton, real registered wood audio Playback promise PASS after missing element removal; Actions repeat pending"
+    },
+    "next": "automatic integration on full CI success; dedicated publication only; visual and formal approval pending",
+    "firstRun": {
+      "id": 51015081264,
+      "job": 157500740302,
+      "artifact": 17529380173,
+      "sourceRevision": "b2bff90536eefe5c9865cac95dd49fb473d44e27",
+      "verified": [
+        "intake",
+        "OCR",
+        "legacy-hull",
+        "rig",
+        "building",
+        "terrain",
+        "WASM physics",
+        "audio registry"
+      ],
+      "failure": "viewer referenced absent assetName; initial startup timed out"
+    }
   }
 }

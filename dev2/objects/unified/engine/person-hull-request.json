@@ -1,0 +1,49 @@
+{
+  "schema": "silver-reign.character-engine.v1",
+  "character_id": "PERSON_SILHOUETTE_001",
+  "source": {
+    "image": "../../references/PERSON_REF_001/reference.png",
+    "views": {
+      "front": {
+        "rect": [
+          66,
+          63,
+          213,
+          300
+        ]
+      },
+      "right": {
+        "rect": [
+          218,
+          63,
+          296,
+          300
+        ]
+      },
+      "back": {
+        "rect": [
+          319,
+          63,
+          469,
+          300
+        ]
+      },
+      "left": {
+        "rect": [
+          497,
+          63,
+          580,
+          300
+        ]
+      }
+    }
+  },
+  "body": {
+    "height_m": 1.75
+  },
+  "settings": {
+    "resolution": 112,
+    "max_candidates": 6,
+    "min_iou": 0.95
+  }
+}

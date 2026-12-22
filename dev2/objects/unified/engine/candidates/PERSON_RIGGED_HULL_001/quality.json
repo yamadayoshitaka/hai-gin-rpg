@@ -1,0 +1,103 @@
+{
+  "static_source_iou": {
+    "front": 0.9164086687306502,
+    "right": 0.9115809706871696,
+    "back": 0.9078791469194313,
+    "left": 0.9217098943323727
+  },
+  "pre_export_iou": {
+    "front": 0.9164086687306502,
+    "right": 0.9115809706871696,
+    "back": 0.9078791469194313,
+    "left": 0.9217098943323727
+  },
+  "lod_iou": {
+    "LOD0": {
+      "front": 0.9164086687306502,
+      "right": 0.9115809706871696,
+      "back": 0.9078791469194313,
+      "left": 0.9217098943323727
+    },
+    "LOD1": {
+      "front": 0.9164086687306502,
+      "right": 0.9115809706871696,
+      "back": 0.9078791469194313,
+      "left": 0.9217098943323727
+    },
+    "LOD2": {
+      "front": 0.9161250386877128,
+      "right": 0.9115809706871696,
+      "back": 0.9076103050044418,
+      "left": 0.9217098943323727
+    },
+    "LOD3": {
+      "front": 0.9192546583850931,
+      "right": 0.914698795180723,
+      "back": 0.9083086053412462,
+      "left": 0.9239287433798749
+    }
+  },
+  "mesh": [
+    {
+      "lod": 0,
+      "vertices": 57046,
+      "triangles": 114092,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "roundtrip_triangles": 114092,
+      "bytes": 2739412,
+      "sha256": "a9b5b83fdb891a6627bdd91e8fd02917afc008f384fa05c34628ff247eb3c288"
+    },
+    {
+      "lod": 1,
+      "vertices": 31375,
+      "triangles": 62750,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "roundtrip_triangles": 62750,
+      "bytes": 1507204,
+      "sha256": "8a310de7c0bcbd26acf83d376acf30265d51dc71f59698aca3f11a819380256d"
+    },
+    {
+      "lod": 2,
+      "vertices": 14261,
+      "triangles": 28522,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "roundtrip_triangles": 28522,
+      "bytes": 685728,
+      "sha256": "972eb8593d0e8da3445fb4c2c220c20cd4c2cbf46a78432920ed0ade68a59046"
+    },
+    {
+      "lod": 3,
+      "vertices": 5704,
+      "triangles": 11408,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "roundtrip_triangles": 11408,
+      "bytes": 274984,
+      "sha256": "06d7fc53843092d1286cca594a9769ffb548605a1cf2280c514e4724b4a7870b"
+    }
+  ],
+  "unobserved_views": "six estimated only; no reference score",
+  "gates": {
+    "silhouette_95": false,
+    "native_segmentation_verified": false,
+    "semantic_parts_verified": false,
+    "landmarks_verified": false,
+    "rig_and_dynamic_verified": false,
+    "material_and_license_verified": false,
+    "mobile_verified": false,
+    "independent_character_validated": false,
+    "mesh_closed": true
+  },
+  "auto_register": false,
+  "elapsed_s": 37.717,
+  "peak_python_rss_kib": 186116,
+  "python": "3.12.16",
+  "numpy": "2.3.5"
+}
