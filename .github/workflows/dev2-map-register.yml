@@ -1,0 +1,36 @@
+name: DEV2 map registration
+on:
+  workflow_dispatch:
+    inputs:
+      map_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  register:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile and persist
+        env:
+          MAP_ID: ${{ inputs.map_id }}
+        run: |
+          [[ "$MAP_ID" =~ ^[A-Za-z0-9_-]+$ ]]
+          cd dev2-modules/objects/map-studio
+          node register-map.mjs "drafts/$MAP_ID.json" "$MAP_ID"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add maps/
+          git commit -m "Register DEV2 map $MAP_ID"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
+  integrate:
+    needs: register
+    uses: ./.github/workflows/dev2-integrate.yml
