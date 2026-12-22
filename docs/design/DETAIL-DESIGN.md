@@ -1154,3 +1154,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Viewer patch b03fb2bdefb77c7b9b9152b1028925351c8f572b: mobile viewport/touch containment, explicit preview-data missing message, retry button, console error diagnostics.
 - 2D index.html uses sessionStorage key dev2-map-viewer-v1 then navigates viewer.html; opening viewer directly without saved preview produces initialization error. Registered map ?compiled=maps/ID.json is an alternative.
 - Pending: verify 3D engine's swordsman spawn/test button, joystick actual DOM positioning, third-person camera and 360-degree movement; publish integration and real-device tests. No successful real-device test claimed.
+
+
+## DEV2 マップ3Dビューア復旧追記（2026-12-23）
+- 開発対象は `dev2-objects` 限定。既存GLB再生成、旧DEV/STAGE/PROD/OW変更は禁止。
+- 公開run `51088659705` 成功。公開元コミット `3e041be310824b8deb5d461dd81b8e71da15bf86`、成果物 `17559713622`。143ファイル一致。ただし実機成功を意味しない。
+- `viewer.html` のスマホ画面高さとタッチ領域、エラー表示と再試行を改修（b03fb2bd）。保存済み2Dデータからの復帰、メタデータのキャッシュ回避を追加（6bba2205）。
+- 操作系・剣士出現は実機未確認。既存 `scene.bundle.js` は変更していない。統合・公開後に歩行試験、360度移動、左下スティック、三人称カメラを検証する。
+- チェックポイント：`docs/design/CHECKPOINT-A-20261222.md`。残りはDEV2統合・公開・実機確認と地形物理・環境表現の接続。
