@@ -1,11 +1,12 @@
 """Apply explicit ASSY approval requests to a registry snapshot atomically."""
-import argparse, json, os, tempfile
+import argparse, copy, json, os, tempfile
 from pathlib import Path
 from revision import approve
 
 def apply(registry, requests, actor):
     if not actor or not isinstance(requests,list) or not requests:
         raise ValueError("explicit approvals required")
+    registry=copy.deepcopy(registry)
     items=registry["items"]
     by_id={x["id"]:i for i,x in enumerate(items)}
     if len(by_id)!=len(items): raise ValueError("duplicate registry IDs")
