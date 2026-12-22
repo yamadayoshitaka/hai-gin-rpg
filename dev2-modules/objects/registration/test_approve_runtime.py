@@ -1,19 +1,21 @@
 import copy
 import hashlib
+import struct
 import tempfile
 from pathlib import Path
 import unittest
 from approve_batch import apply
 
+GLB_FIXTURE=struct.pack("<4sII",b"glTF",2,24)+struct.pack("<I4s",4,b"JSON")+b"{}  "
 RID="a"*64
 def fixture():
     return {"items":[{"id":"CHAIR_001","kind":"ASSY","status":"candidate","candidateModel":"generated/CHAIR_001/candidate.glb","activeRevision":None,"candidateRevision":RID,"revisionHistory":{RID:{"kind":"ASSY","integrityReady":True,"verification":"passed","rightsMetadataReady":True,"missing":[]}}}]}
 def request(path):
-    return [{"objectId":"CHAIR_001","revisionId":RID,"expectedActiveRevision":None,"decision":"approve","evidence":"manual review","activeModel":path,"activeModelSha256":hashlib.sha256(b"GLB-test-fixture").hexdigest()}]
+    return [{"objectId":"CHAIR_001","revisionId":RID,"expectedActiveRevision":None,"decision":"approve","evidence":"manual review","activeModel":path,"activeModelSha256":hashlib.sha256(GLB_FIXTURE).hexdigest()}]
 def make_assets(root):
     path=Path(root)/"generated/CHAIR_001/approved.glb"
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_bytes(b"GLB-test-fixture")
+    path.write_bytes(GLB_FIXTURE)
 
 class ApprovalRuntimeTest(unittest.TestCase):
     def setUp(self):
