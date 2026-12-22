@@ -48,6 +48,7 @@ jobs:
         run: python multiview_dimensions.py "$RUNNER_TEMP/face-evidence/silhouettes.json" "$RUNNER_TEMP/face-evidence/dimensions.json"
       - name: Compare native mesh and reference envelope
         run: python compare_envelope.py sources/makehuman "$RUNNER_TEMP/face-evidence/dimensions.json" "$RUNNER_TEMP/face-evidence/envelope-comparison.json"
+      - run: python envelope_deform.py
       - name: Generate bounded regional correction proposals
         run: python envelope_proposal.py "$RUNNER_TEMP/face-evidence/envelope-comparison.json" "$RUNNER_TEMP/face-evidence/envelope-proposal.json"
       - name: Independent copied multi-view reference inference
