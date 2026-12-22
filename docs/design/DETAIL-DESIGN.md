@@ -1442,3 +1442,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06実ビューア配線: `a3eead22` unified/engine/viewer.mjs の approved 分岐を loadVerifiedApprovedObject→WebCrypto SHA256→GLTFLoader.parse に変更。未承認候補は従来のプレビュー専用 loadAsync を保持し、承認モデルに候補fallbackなし。`6052fc8b` approvedモデルをcandidateModel必須条件から除外し、一覧構築時もapproved専用graph.resolveを使用。ゲームフィールド本体への配線ではなくDEV2共通Three.jsビューアへの配線。既存台帳にapprovedモデルなし、実承認GLBでのブラウザ受入は未実施。bundle同期・統合・公開はCI確認が必要。
 
 - G06ビューア回帰: 監査run 51199315303失敗は object-graph-ui.test.mjs が旧 `allowCandidate:true` 固定表現を要求したため。`622519c5` で approved時に候補を許可しない新仕様に期待値変更し、検証済みパーサ接続もスモーク確認。bundle同期run 51199315307成功。full engine run 51199315338は実行中、統合/公開結果は未確定。
+
+- G06統合・公開確認（2026-12-23）: object graph audit run 51199649161 成功（SHA 622519c5）、full engine run 51199315338 verify/integrate両job成功、bundle sync run 51199315307 成功、4-domain run 51199315355 成功。dev2ブランチの dev2/objects/unified/engine/viewer.mjs に loadVerifiedApprovedObject の実配線を確認、dev2/objects/object-runtime-verified-loader.mjs も存在。公開先 hai-gin-rpg-dev2 の Publish DEV2 最新確認runは 51186183712（以前の実行）で、新しい統合後のPagesデプロイ成功は未確認。旧環境への変更禁止。公開未確認を成功扱いしない。
