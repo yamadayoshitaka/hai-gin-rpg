@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/unified/person-engine/landmark_adapter.py'
       - 'dev2-modules/objects/unified/person-engine/detect_face.py'
       - 'dev2-modules/objects/unified/person-engine/select_faces.py'
+      - 'dev2-modules/objects/unified/person-engine/classify_views.py'
       - '.github/workflows/dev2-face-fit.yml'
   workflow_dispatch:
 permissions:
@@ -70,6 +71,10 @@ jobs:
           PY
       - name: Normalize and deduplicate detected faces
         run: python select_faces.py "$RUNNER_TEMP/face-evidence/report.json" "$RUNNER_TEMP/face-evidence/selected.json"
+      - name: Estimate face view candidates
+        run: |
+          python classify_views.py "$RUNNER_TEMP/face-evidence/selected.json" "$RUNNER_TEMP/face-evidence/views.json"
+          python -c 'import json,os; from pathlib import Path; r=json.loads((Path(os.environ["RUNNER_TEMP"])/"face-evidence/views.json").read_text()); print([(c["boxPx"],c["viewHint"],c.get("noseOffsetRatio")) for c in r["candidates"]])'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,4 +82,5 @@ jobs:
           path: |
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
+            ${{ runner.temp }}/face-evidence/views.json
             ${{ runner.temp }}/face-evidence/model.sha256
