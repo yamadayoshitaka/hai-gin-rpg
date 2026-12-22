@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildObjectGraph} from './object-graph.mjs';
+const item={id:'CHAIR_001',status:'candidate',activeRevision:null};
+const graph=(s,files=[])=>buildObjectGraph({items:[item]},{files},s?{CHAIR_001:s}:{});
+test('object ID resolves preview but cannot silently approve',()=>{
+ const g=graph(null,[{id:'C1',assetId:'CHAIR_001',role:'registration-structure',path:'generated/CHAIR_001/structure/structure.json'}]);
+ assert.equal(g.resolve('CHAIR_001').ok,false);
+ assert.equal(g.resolve('CHAIR_001',{allowCandidate:true}).ok,true);
+ assert.equal(g.resolve('CHAIR_001',{allowCandidate:true}).object.refs.length,1);
+});
+test('missing object and orphan references are diagnosed',()=>{
+ const g=graph(null,[{id:'F1',assetId:'UNKNOWN',path:'x'}]);
+ assert.ok(g.diagnostics.some(d=>d.code==='ORPHAN_ASSET_TRANSFER'));
+ assert.equal(g.resolve('UNKNOWN').diagnostics[0].code,'OBJECT_NOT_FOUND');
+});
+test('missing PART and assembly cycles are diagnosed',()=>{
+ const s={objectId:'CHAIR_001',parts:[],rootAssemblyId:'root',assemblies:[{id:'root',children:[{kind:'PART',refId:'missing'},{kind:'ASSY',refId:'root'}]}]};
+ const g=graph(s);assert.ok(g.diagnostics.some(d=>d.code==='MISSING_PART'));assert.ok(g.diagnostics.some(d=>d.code==='ASSY_CYCLE'));
+});
+test('duplicate object and transfer IDs are diagnosed',()=>{
+ const g=buildObjectGraph({items:[item,item]},{files:[{id:'X',assetId:'CHAIR_001'},{id:'X',assetId:'CHAIR_001'}]});
+ assert.ok(g.diagnostics.some(d=>d.code==='DUPLICATE_ID'));
+ assert.ok(g.diagnostics.some(d=>d.code==='DUPLICATE_FILE_ID'));
+});
