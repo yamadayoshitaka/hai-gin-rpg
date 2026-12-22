@@ -1,0 +1,981 @@
+{
+  "assetId": "PERSON_CANDIDATE_001",
+  "domain": "person",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "geometry",
+      "reason": "height 1.75m, dark coat and cape; joint coordinates approximated from front/side; face, fingers, garment topology, 65 bones not reconstructed"
+    }
+  ],
+  "parts": [
+    {
+      "id": "hips",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.9200000166893005
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "root"
+    },
+    {
+      "id": "torso",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.0,
+        0.0,
+        1.2200000286102295
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "spine"
+    },
+    {
+      "id": "headMesh",
+      "parentId": null,
+      "materialId": "SKIN_WARM_DRAFT",
+      "pivotM": [
+        0.0,
+        0.0,
+        1.6100000143051147
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "head"
+    },
+    {
+      "id": "hair",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.0,
+        0.02500000037252903,
+        1.6799999475479126
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "head"
+    },
+    {
+      "id": "cape",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.0,
+        0.14499999582767487,
+        0.9100000262260437
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "spine"
+    },
+    {
+      "id": "upperL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.30000001192092896,
+        0.0,
+        1.2899999618530273
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "armL"
+    },
+    {
+      "id": "lowerL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.46000000834465027,
+        0.0,
+        1.0700000524520874
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "foreL"
+    },
+    {
+      "id": "gloveL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.5600000023841858,
+        0.0,
+        0.9399999976158142
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "handL"
+    },
+    {
+      "id": "thighL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.10000000149011612,
+        0.0,
+        0.6800000071525574
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "legL"
+    },
+    {
+      "id": "calfL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.10000000149011612,
+        0.0,
+        0.2800000011920929
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "shinL"
+    },
+    {
+      "id": "bootL",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        -0.10000000149011612,
+        -0.05000000074505806,
+        0.07000000029802322
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "footL"
+    },
+    {
+      "id": "upperR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.30000001192092896,
+        0.0,
+        1.2899999618530273
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "armR"
+    },
+    {
+      "id": "lowerR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.46000000834465027,
+        0.0,
+        1.0700000524520874
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "foreR"
+    },
+    {
+      "id": "gloveR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.5600000023841858,
+        0.0,
+        0.9399999976158142
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "handR"
+    },
+    {
+      "id": "thighR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.10000000149011612,
+        0.0,
+        0.6800000071525574
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "legR"
+    },
+    {
+      "id": "calfR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.10000000149011612,
+        0.0,
+        0.2800000011920929
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "shinR"
+    },
+    {
+      "id": "bootR",
+      "parentId": null,
+      "materialId": "FABRIC_BLACK_DRAFT",
+      "pivotM": [
+        0.10000000149011612,
+        -0.05000000074505806,
+        0.07000000029802322
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "jointId": "footR"
+    }
+  ],
+  "physics": [
+    {
+      "partId": "hips",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.9200000166893005
+      ],
+      "sizeM": [
+        0.3400000035762787,
+        0.23000000417232513,
+        0.25
+      ],
+      "massKg": 4.887500140070916,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "hips",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "root"
+    },
+    {
+      "partId": "torso",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        1.2200000286102295
+      ],
+      "sizeM": [
+        0.46000000834465027,
+        0.25,
+        0.47999998927116394
+      ],
+      "massKg": 13.799999941885465,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "torso",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "spine"
+    },
+    {
+      "partId": "headMesh",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        1.6100000143051147
+      ],
+      "sizeM": [
+        0.18000000715255737,
+        0.18000000715255737,
+        0.27000001072883606
+      ],
+      "massKg": 8.748001042842906,
+      "densityKgM3": 1000,
+      "motionType": "static",
+      "colliderNode": "headMesh",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "head"
+    },
+    {
+      "partId": "hair",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.02500000037252903,
+        1.6799999475479126
+      ],
+      "sizeM": [
+        0.20499999821186066,
+        0.20999999344348907,
+        0.14000000059604645
+      ],
+      "massKg": 1.50674994622916,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "hair",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "head"
+    },
+    {
+      "partId": "cape",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.14499999582767487,
+        0.9100000262260437
+      ],
+      "sizeM": [
+        0.550000011920929,
+        0.07000000029802322,
+        1.0299999713897705
+      ],
+      "massKg": 9.913749981708818,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "cape",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "spine"
+    },
+    {
+      "partId": "upperL",
+      "shape": "box",
+      "centerM": [
+        -0.30000001192092896,
+        0.0,
+        1.2899999618530273
+      ],
+      "sizeM": [
+        0.20000000298023224,
+        0.15000000596046448,
+        0.2800000011920929
+      ],
+      "massKg": 2.10000012367964,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "upperL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "armL"
+    },
+    {
+      "partId": "lowerL",
+      "shape": "box",
+      "centerM": [
+        -0.46000000834465027,
+        0.0,
+        1.0700000524520874
+      ],
+      "sizeM": [
+        0.17000000178813934,
+        0.11999999731779099,
+        0.25999999046325684
+      ],
+      "massKg": 1.3259999356716874,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "lowerL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "foreL"
+    },
+    {
+      "partId": "gloveL",
+      "shape": "box",
+      "centerM": [
+        -0.5600000023841858,
+        0.0,
+        0.9399999976158142
+      ],
+      "sizeM": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.15000000596046448
+      ],
+      "massKg": 0.37500002607703264,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "gloveL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "handL"
+    },
+    {
+      "partId": "thighL",
+      "shape": "box",
+      "centerM": [
+        -0.10000000149011612,
+        0.0,
+        0.6800000071525574
+      ],
+      "sizeM": [
+        0.18000000715255737,
+        0.20000000298023224,
+        0.4300000071525574
+      ],
+      "massKg": 3.8700002758204994,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "thighL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "legL"
+    },
+    {
+      "partId": "calfL",
+      "shape": "box",
+      "centerM": [
+        -0.10000000149011612,
+        0.0,
+        0.2800000011920929
+      ],
+      "sizeM": [
+        0.14000000059604645,
+        0.1599999964237213,
+        0.38999998569488525
+      ],
+      "massKg": 2.183999880373479,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "calfL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "shinL"
+    },
+    {
+      "partId": "bootL",
+      "shape": "box",
+      "centerM": [
+        -0.10000000149011612,
+        -0.05000000074505806,
+        0.07000000029802322
+      ],
+      "sizeM": [
+        0.15000000596046448,
+        0.27000001072883606,
+        0.14000000059604645
+      ],
+      "massKg": 1.4175001186877516,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "bootL",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "footL"
+    },
+    {
+      "partId": "upperR",
+      "shape": "box",
+      "centerM": [
+        0.30000001192092896,
+        0.0,
+        1.2899999618530273
+      ],
+      "sizeM": [
+        0.20000000298023224,
+        0.15000000596046448,
+        0.2800000011920929
+      ],
+      "massKg": 2.10000012367964,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "upperR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "armR"
+    },
+    {
+      "partId": "lowerR",
+      "shape": "box",
+      "centerM": [
+        0.46000000834465027,
+        0.0,
+        1.0700000524520874
+      ],
+      "sizeM": [
+        0.17000000178813934,
+        0.11999999731779099,
+        0.25999999046325684
+      ],
+      "massKg": 1.3259999356716874,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "lowerR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "foreR"
+    },
+    {
+      "partId": "gloveR",
+      "shape": "box",
+      "centerM": [
+        0.5600000023841858,
+        0.0,
+        0.9399999976158142
+      ],
+      "sizeM": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.15000000596046448
+      ],
+      "massKg": 0.37500002607703264,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "gloveR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "handR"
+    },
+    {
+      "partId": "thighR",
+      "shape": "box",
+      "centerM": [
+        0.10000000149011612,
+        0.0,
+        0.6800000071525574
+      ],
+      "sizeM": [
+        0.18000000715255737,
+        0.20000000298023224,
+        0.4300000071525574
+      ],
+      "massKg": 3.8700002758204994,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "thighR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "legR"
+    },
+    {
+      "partId": "calfR",
+      "shape": "box",
+      "centerM": [
+        0.10000000149011612,
+        0.0,
+        0.2800000011920929
+      ],
+      "sizeM": [
+        0.14000000059604645,
+        0.1599999964237213,
+        0.38999998569488525
+      ],
+      "massKg": 2.183999880373479,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "calfR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "shinR"
+    },
+    {
+      "partId": "bootR",
+      "shape": "box",
+      "centerM": [
+        0.10000000149011612,
+        -0.05000000074505806,
+        0.07000000029802322
+      ],
+      "sizeM": [
+        0.15000000596046448,
+        0.27000001072883606,
+        0.14000000059604645
+      ],
+      "massKg": 1.4175001186877516,
+      "densityKgM3": 250,
+      "motionType": "static",
+      "colliderNode": "bootR",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true,
+      "jointId": "footR"
+    }
+  ],
+  "actions": [
+    {
+      "id": "strike_motion",
+      "actionId": "strike",
+      "targets": [
+        "armR"
+      ],
+      "durationSec": 1
+    },
+    {
+      "id": "stand_motion",
+      "actionId": "stand",
+      "targets": [
+        "spine"
+      ],
+      "durationSec": 1
+    }
+  ],
+  "animations": [
+    "strike_motion",
+    "stand_motion"
+  ],
+  "glbSha256": "6d8efc54ce7a28fd092c2daa522f8eed0a6beedb0cb26fd698f9637c0019d481",
+  "meshCount": 17,
+  "skinCount": 1,
+  "rig": {
+    "joints": [
+      {
+        "id": "root",
+        "headM": [
+          0,
+          0,
+          0.88
+        ],
+        "tailM": [
+          0,
+          0,
+          1.15
+        ]
+      },
+      {
+        "id": "spine",
+        "headM": [
+          0,
+          0,
+          1.15
+        ],
+        "tailM": [
+          0,
+          0,
+          1.43
+        ],
+        "parentId": "root"
+      },
+      {
+        "id": "head",
+        "headM": [
+          0,
+          0,
+          1.43
+        ],
+        "tailM": [
+          0,
+          0,
+          1.75
+        ],
+        "parentId": "spine"
+      },
+      {
+        "id": "armL",
+        "headM": [
+          -0.21,
+          0,
+          1.4
+        ],
+        "tailM": [
+          -0.39,
+          0,
+          1.18
+        ],
+        "parentId": "spine"
+      },
+      {
+        "id": "foreL",
+        "headM": [
+          -0.39,
+          0,
+          1.18
+        ],
+        "tailM": [
+          -0.53,
+          0,
+          0.97
+        ],
+        "parentId": "armL"
+      },
+      {
+        "id": "handL",
+        "headM": [
+          -0.53,
+          0,
+          0.97
+        ],
+        "tailM": [
+          -0.59,
+          0,
+          0.9
+        ],
+        "parentId": "foreL"
+      },
+      {
+        "id": "legL",
+        "headM": [
+          -0.1,
+          0,
+          0.88
+        ],
+        "tailM": [
+          -0.1,
+          0,
+          0.47
+        ],
+        "parentId": "root"
+      },
+      {
+        "id": "shinL",
+        "headM": [
+          -0.1,
+          0,
+          0.47
+        ],
+        "tailM": [
+          -0.1,
+          0,
+          0.09
+        ],
+        "parentId": "legL"
+      },
+      {
+        "id": "footL",
+        "headM": [
+          -0.1,
+          0,
+          0.09
+        ],
+        "tailM": [
+          -0.1,
+          -0.15,
+          0.04
+        ],
+        "parentId": "shinL"
+      },
+      {
+        "id": "armR",
+        "headM": [
+          0.21,
+          0,
+          1.4
+        ],
+        "tailM": [
+          0.39,
+          0,
+          1.18
+        ],
+        "parentId": "spine"
+      },
+      {
+        "id": "foreR",
+        "headM": [
+          0.39,
+          0,
+          1.18
+        ],
+        "tailM": [
+          0.53,
+          0,
+          0.97
+        ],
+        "parentId": "armR"
+      },
+      {
+        "id": "handR",
+        "headM": [
+          0.53,
+          0,
+          0.97
+        ],
+        "tailM": [
+          0.59,
+          0,
+          0.9
+        ],
+        "parentId": "foreR"
+      },
+      {
+        "id": "legR",
+        "headM": [
+          0.1,
+          0,
+          0.88
+        ],
+        "tailM": [
+          0.1,
+          0,
+          0.47
+        ],
+        "parentId": "root"
+      },
+      {
+        "id": "shinR",
+        "headM": [
+          0.1,
+          0,
+          0.47
+        ],
+        "tailM": [
+          0.1,
+          0,
+          0.09
+        ],
+        "parentId": "legR"
+      },
+      {
+        "id": "footR",
+        "headM": [
+          0.1,
+          0,
+          0.09
+        ],
+        "tailM": [
+          0.1,
+          -0.15,
+          0.04
+        ],
+        "parentId": "shinR"
+      }
+    ]
+  },
+  "reference": {
+    "assetId": "PERSON_REF_001",
+    "sha256": "2212a2dca770fd6fa1038c74c426a5e6d3620c94fc03fa150693e1c8859a7bf2",
+    "interpretation": "AI visual transcription of generated concept; not measured real dimensions",
+    "path": "references/PERSON_REF_001/reference.png",
+    "imageSizePx": [
+      604,
+      836
+    ]
+  }
+}

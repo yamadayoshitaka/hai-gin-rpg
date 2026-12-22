@@ -38,6 +38,22 @@
     "missing-reference-image-generation": {
       "status": "generated_and_registered",
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
+    },
+    "recognition-to-domain-template": {
+      "status": "partial_ci_verified",
+      "referenceLinkedCandidates": [
+        "BUILDING_CANDIDATE_001",
+        "MAP_TILE_CANDIDATE_001",
+        "PERSON_CANDIDATE_001"
+      ],
+      "terrain": "pixel ROI sampled 9x9 0–1.2m",
+      "building": "visual transcript 2 stories, 40 meshes, open_door",
+      "person": "visual transcript 17 meshes, skinned, stand_motion and strike_motion",
+      "remaining": "generic image recognition/OCR, accurate geometry/face, runtime physics, approval and Android verification",
+      "validation": "Blender 4.3.2 local GLB export and preview; remote CI pending",
+      "run": 50989745699,
+      "job": 157417212097,
+      "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1"
     }
   },
   "generatedReference": {

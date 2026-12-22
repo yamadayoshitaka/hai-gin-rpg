@@ -26,3 +26,6 @@ ID: [英数字大文字・アンダースコア、一意]
 - 画像オブジェクト: 既存 recognition-request.json に `"mode":"image_recognition"` を追加し同じコマンド。登録済み参考画像・crop・部品ROIが必要。
 - 建築物、マップチップ、人物の新規原画認識を自動で構造化する処理は未接続。画像からの人手/AIによる構造化と候補レビューが必要。
 - 4分類の構造化テンプレート: templates/*.json。サンプルは試験用で品質評価用原画ではない。材質は既存材料マスタのPBR値、物理は推定定義。実物理・隣接地形・自然な変形等は正式承認前追加検証が必要。
+
+## 登録原画付き候補（v2）
+共通追加項目: mode=reference_structured, reference.assetId, reference.sha256, reference.interpretation。登録原画をハッシュで照合します。マップチップの heightSource は roiPx=[左,上,右,下]、gridSize、rangeM、sizeM を指定し、実際のグレースケール領域をサンプリングします。建物・人物の寸法/部品/骨は原画を目視解釈してJSON化した推定値で、自動OCR・完全形状復元ではありません。例: reference-requests/*.json。共通 run.py 経由で実行します。候補は承認不可のままレビュー表示します。

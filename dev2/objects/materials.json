@@ -23,6 +23,12 @@
     },
     {
       "id": "LEATHER"
+    },
+    {
+      "id": "SKIN"
+    },
+    {
+      "id": "VEGETATION"
     }
   ],
   "items": [
@@ -152,6 +158,186 @@
       },
       "textures": {
         "status": "reference_projection_candidate"
+      }
+    },
+    {
+      "id": "STONE_GREY_DRAFT",
+      "categoryId": "STONE",
+      "name": "灰色石材",
+      "status": "draft",
+      "physical": {
+        "density": 2400,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.35,
+          0.32,
+          0.28,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "PLASTER_WARM_DRAFT",
+      "categoryId": "STONE",
+      "name": "暖色漆喰",
+      "status": "draft",
+      "physical": {
+        "density": 1200,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.72,
+          0.6,
+          0.42,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "SLATE_DRAFT",
+      "categoryId": "STONE",
+      "name": "粘板岩",
+      "status": "draft",
+      "physical": {
+        "density": 2700,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.08,
+          0.1,
+          0.12,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "FABRIC_BLACK_DRAFT",
+      "categoryId": "FABRIC",
+      "name": "黒布",
+      "status": "draft",
+      "physical": {
+        "density": 250,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.022,
+          0.027,
+          0.034,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "SKIN_WARM_DRAFT",
+      "categoryId": "SKIN",
+      "name": "肌色仮材質",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.62,
+          0.39,
+          0.28,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.65
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "GRASS_DRAFT",
+      "categoryId": "VEGETATION",
+      "name": "草地仮材質",
+      "status": "draft",
+      "physical": {
+        "density": 1300,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.15,
+          0.3,
+          0.055,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "textures": {
+        "status": "generation_pending"
+      },
+      "mapping": {
+        "mode": "material-local"
+      },
+      "inheritance": {
+        "parts": "materialId"
       }
     }
   ]
