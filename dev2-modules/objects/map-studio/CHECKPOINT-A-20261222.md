@@ -95,3 +95,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - README.md exists on main, but index.html, dev2/index.html, objects/index.html, and tested map bundle paths were not found on main.
 - Therefore do not claim DEV2 Pages publication based solely on successful integration; inspect deployment workflow / publication branch and actual hosted URL before acceptance.
 - Source dev2/objects/map-studio/scene.bundle.js matches dev2-objects bundle blob 95dc81f018ea7fde8070d651172312d2089eeab5; integration confirmed.
+
+## Dedicated Pages publication triggered
+- Located actual publisher: yamadayoshitaka/hai-gin-rpg-dev2 main .github/workflows/publish-dev2.yml (not the development repository).
+- Updated its existing push-triggered workflow to verify served objects/map-studio/index.html and scene.bundle.js byte-for-byte, publication repo commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
+- Publishing run had not appeared in commit-indexed Actions lookup at checkpoint. Do not mark public deployment complete until Actions success and served asset checks succeed.
