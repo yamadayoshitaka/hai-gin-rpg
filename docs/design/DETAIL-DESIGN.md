@@ -1424,3 +1424,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06承認トランザクション整合: `0067a478` registration/approve_batch.pyで明示承認時に別途`activeModel`を要求、候補GLBと同一パス・危険パスを拒否し、revision.approve成功後に`status=approved`,`activeModel`を原子的レジストリ更新へ反映。`8df19e6b` Pythonテスト追加、`fe22aed2` 監査CIに接続。モデルの実在/ハッシュ/承認ファイル配置とゲーム本体実接続は未検証。既存227件を自動承認しない。直前のobject graph audit run 51196401823成功。
 
 - 承認CI不具合修正: 監査 run 51196667389 の Python test_explicit_approved_model で正常な承認GLBパスまで拒否。原因は approve_batch.py の raw正規表現の余分なバックスラッシュ。`5a952f9c` で修正、再監査 run 51196881506 / 登録Validate run 51196881569 を起動。結果確定前は成功と記載しない。旧環境・既存GLB変更なし。
+
+- 承認処理安全性: run 51196881506 共通構造監査成功。登録Validate run 51196881569 は失敗継続、原因は CHAIR_001 draft の materials.json SHA256不一致・projection未検証・regions未検証・measurementSpec.parts未検証。未検証情報を捏造せず承認不可を維持。`9ce60d76` で approve_batch.apply を深いコピー上で処理し、後続リクエスト失敗時に元台帳を汚染しない。`a3d8f531` で回帰テスト追加。公開/実機確認は未完了。
