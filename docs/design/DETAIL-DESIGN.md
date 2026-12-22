@@ -910,3 +910,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - ユーザー確定: 寸法等の情報がない場合は情報を含む原画を新しく生成して補完する。旧原画は残す。生成情報はinferredFieldsに明示。次回からプロンプト経由でこの手順を使う。
 
 - CHANDELIER_002 ローカル追加試験: 簡易マスク経路から Blender GLB 866468 bytes、21メッシュ、4材質、sway_on_strike 1クリップ、既存strikeのA_chain実ASSYパス解決を確認。正式ActionsのGrabCut・ゲーム実機・レンダー品質・承認は未確認。
+
+### 新シャンデリア実原画完走 (2026-12-22)
+- run 50963568802: GitHub上でcandidate job success確認。artifact recognition-candidate ID 17507516937、3286508 bytes。登録済み原画→五方向前景抽出→21部品候補→材質/512pxアトラス→GLB→アクションbinding→品質検証までバッチ完走。個別品質レポート・視覚忠実度・実機モーション・最終承認は未確認。
+- 旧椅子run 50963568779 はRegister validated candidateのgit pushがfetch firstで拒否、公開step skipped。リモート既存候補は上書きされなかったことをログで確認。14b1e2f1で今後は旧生成手動のみ。
+- 次の即時操作: run 50963568802 のartifact 17507516937を取得→candidate.glb・verify.json・structure-candidate.json・action-bindings.jsonを確認し、正式承認前のレビュー導線へ接続。画像の不足情報は新原画で補完する。旧環境変更禁止。
