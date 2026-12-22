@@ -11,7 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update && sudo apt-get install -y blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - name: Verify Blender Python dependencies
+        run: /usr/bin/blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Prepare synthetic correction only
         run: |
           python - <<'PY'
@@ -28,7 +30,7 @@ jobs:
       - name: Generate isolated synthetic candidate
         run: |
           export DEV2_FACE_CORRECTION="$RUNNER_TEMP/synthetic.json"
-          blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/build_person.py
+          /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/build_person.py
       - name: Verify candidate remains unapproved
         run: |
           python - <<'PY'
