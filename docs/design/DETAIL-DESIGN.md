@@ -1001,3 +1001,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Registered face inference verification
 - d631fdde run 51039890675 failed: no single face detected. 7a7519fb expanded overlapping crop search to 126 candidates and Lanczos upscaling to minimum 640px; run 51041079231 succeeded. Workflow .github/workflows/dev2-face-fit.yml, push dev2-objects. Reference PERSON_REF_001 verified SHA256. Official versioned MediaPipe model downloaded for research; independent model digest and license review pending. Artifact face-inference-evidence contains report.json and model.sha256. Next inspect candidate coordinates, select calibrated front/side regions, bind mesh landmarks and integrate Blender. No GLB regeneration or publication yet.
+
+### Face candidate normalization
+- person-engine/select_faces.py 65706041, CLI python select_faces.py REPORT OUTPUT; restores original pixel coordinates, rejects invalid points, deduplicates at IoU >0.5. Workflow connection 9711c10e; run 51041799822 success, selected.json artifact. Views remain unassigned; manual review and metric calibration required. Next identify front/side candidates and mesh bindings. No GLB changes.
