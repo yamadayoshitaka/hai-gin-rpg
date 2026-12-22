@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "separation": "screen-composition",
+  "screens": [
+    {
+      "id": "field",
+      "label": "フィールド",
+      "components": [
+        {
+          "ref": "analog-stick",
+          "anchor": "bottom-left",
+          "offsetPx": [
+            20,
+            24
+          ]
+        },
+        {
+          "ref": "action-primary",
+          "anchor": "bottom-right",
+          "offsetPx": [
+            20,
+            28
+          ]
+        },
+        {
+          "ref": "status-hp",
+          "anchor": "top-left",
+          "offsetPx": [
+            16,
+            16
+          ]
+        },
+        {
+          "ref": "map-button",
+          "anchor": "top-right",
+          "offsetPx": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dialogue",
+      "label": "会話",
+      "components": [
+        {
+          "ref": "message-window",
+          "anchor": "bottom-center",
+          "offsetPx": [
+            0,
+            20
+          ]
+        },
+        {
+          "ref": "action-primary",
+          "anchor": "bottom-right",
+          "offsetPx": [
+            20,
+            28
+          ]
+        }
+      ]
+    }
+  ]
+}
