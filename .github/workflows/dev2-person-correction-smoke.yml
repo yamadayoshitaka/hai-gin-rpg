@@ -42,3 +42,10 @@ jobs:
           assert m["jointCount"]>=100 and len(m["animations"])>=16
           assert (p/"candidate.glb").stat().st_size>0
           PY
+      - name: Retain synthetic candidate for engineering review
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-person-correction-not-approved
+          path: dev2-modules/objects/generated/PERSON_STRATEGIST_003/
+          if-no-files-found: error
+          retention-days: 7
