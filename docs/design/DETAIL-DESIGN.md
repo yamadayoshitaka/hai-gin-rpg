@@ -1119,3 +1119,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Map registration CLI 4eead98a: node register-map.mjs drafts/ID.json ID, validates 32x24 draft, registered candidate assets and footprints, writes maps/ID.draft.json and maps/ID.json exclusively. Workflow dev2-map-register.yml 622ea50a manual dispatch on dev2-objects with map_id, commits outputs then integrates. Draft upload remains manual; no run or publication verified.
 
 - Persistent registration CLI map-studio/register-map.mjs 4eead98a: node register-map.mjs drafts/ID.json ID validates draft and writes maps/ID.draft.json and maps/ID.json without overwrite. Manual workflow dev2-map-register.yml 622ea50a restricted to dev2-objects, commits output and calls integration. No registered map or successful run yet.
+
+- Map registration push trigger e1e7647c, demo draft 444b5827 (two houses and road), arbitrary pending draft batch 02027984. Smoke 51070994217 success; registration run 51071204720 in progress at check. Default branch untouched. Latest registration batch not yet verified.
