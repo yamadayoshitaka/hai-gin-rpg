@@ -45,7 +45,7 @@
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
     },
     "recognition-to-domain-template": {
-      "status": "partial_full_engine_local_verified",
+      "status": "remote_ocr_verified_generic_semantics_pending",
       "referenceLinkedCandidates": [
         "BUILDING_CANDIDATE_001",
         "MAP_TILE_CANDIDATE_001",
@@ -72,11 +72,11 @@
       "reviewOnly": true
     },
     "runtime-physics-actions": {
-      "status": "partial_local_verified",
+      "status": "local_browser_verified_remote_kernel_verified",
       "method": "Rapier actual rigid-body test with compound colliders, events; real GLB browser verification pending"
     },
     "person-skin-face": {
-      "status": "partial_local_verified",
+      "status": "remote_rig_verified_face_pending",
       "boneCount": 68,
       "animations": [
         "stand_motion",
@@ -86,12 +86,12 @@
       "faceQuality": "not accepted"
     },
     "building-interiors": {
-      "status": "partial_local_verified",
+      "status": "remote_generation_verified_visual_review_pending",
       "assetId": "BUILDING_DETAILED_001",
       "meshes": 117
     },
     "terrain-edge-connection": {
-      "status": "partial_unit_verified"
+      "status": "remote_unit_verified_world_pending"
     }
   },
   "generatedReference": {
@@ -117,7 +117,7 @@
   },
   "fullPlan": "unified/engine/FULL-PLAN.json",
   "fullEngine": {
-    "status": "local_verified_ci_pending",
+    "status": "remote_core_verified_browser_fixed_local_ci_retry",
     "baseline": "23ea31460c5493c1c3fa41f56187468473ece49b",
     "workflow": ".github/workflows/dev2-full-engine.yml",
     "evidence": {
@@ -128,8 +128,25 @@
       "terrain": "edge reconciliation test",
       "physics": "Rapier real local lift/drop impact drag part/collapse burn test",
       "audio": "CC0 registered routing, actual browser playback pending",
-      "viewer": "local bundle built; browser binary absent, CI test pending"
+      "viewer": "Chromium 131 local real GLB, lift/drop, detach, building animation, person skeleton, real registered wood audio Playback promise PASS after missing element removal; Actions repeat pending"
     },
-    "next": "verify full-engine CI; integrate on success; dedicated publication only; visual quality and formal approval pending"
+    "next": "automatic integration on full CI success; dedicated publication only; visual and formal approval pending",
+    "firstRun": {
+      "id": 51015081264,
+      "job": 157500740302,
+      "artifact": 17529380173,
+      "sourceRevision": "b2bff90536eefe5c9865cac95dd49fb473d44e27",
+      "verified": [
+        "intake",
+        "OCR",
+        "legacy-hull",
+        "rig",
+        "building",
+        "terrain",
+        "WASM physics",
+        "audio registry"
+      ],
+      "failure": "viewer referenced absent assetName; initial startup timed out"
+    }
   }
 }

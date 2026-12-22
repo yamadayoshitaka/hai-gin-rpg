@@ -37,7 +37,7 @@ function getPose(mesh){
 }
 function getMaterial(mesh,fallback){const name=[].concat(mesh.material||[]).map(m=>m.name).join(' ');return /WOOD|STONE|METAL|IRON|GLASS|FABRIC|SKIN|BRASS|SLATE|GRASS|LEATHER/i.test(name)?name:fallback;}
 async function load(id){
- if(!catalog[id])throw Error('未登録候補');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id];$('assetName').textContent=name;
+ if(!catalog[id])throw Error('未登録候補');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id];
  const root=new THREE.Group(),gltf=await new GLTFLoader().loadAsync(path);if(seq!==serial)return;
  wrapper=root;root.add(gltf.scene);scene.add(root);root.updateMatrixWorld(true);
  let models=[];root.traverse(o=>{if(o.isMesh)models.push(o);});
