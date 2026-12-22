@@ -1461,3 +1461,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 追加回帰テスト（2026-12-23）: dev2-modules/objects/object-runtime-verified-fetch.test.mjs に fail-closed 4ケースを追加。コミット 6174757aaae612456a2c68901c82ce911197d52d。対象は不正・欠落ダイジェスト、HTTP失敗、crypto.subtle欠落、GLB宣言サイズ不一致。GitHub上へのコミットは成功、テストActions実行結果は未確認。
 - この追加テストのDEV2統合・Pages再公開・Android実機確認は未完了。公開成功 Run 51201173753 は本変更より前の公開であり、本変更の公開成功と混同しない。
+
+- 統合ワークフロー改修: caf5d893885e29eeca86fb85b9cdbd1de8c4055d（GLB検証ファイルをpush監視対象へ追加）、784d891239e2d91c4e4edaec7da845b8d8018e2e（統合前に node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs を実行）。テスト失敗時は統合処理を停止する。
+- 追加テストコミット6174757aに対する既存のオブジェクト監査Run 51202897391は成功。ただし追加した4ケースの実行をこのRunだけで証明するものではない。
+- 最新ワークフロー変更コミット784d8912のpush Actions Runは照会時点で未取得。dev2へのテスト追加反映、Pages再公開、実機検証は未確認。次回はActionsのRun ID・jobログとdev2上のテストファイル差分を確認する。
