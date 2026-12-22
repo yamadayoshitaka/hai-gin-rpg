@@ -1178,3 +1178,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 `b0c9d28e`: terrain-regression.test.mjs に新規環境状態・地形衝撃提案の回帰テストを追加。既存terrain-physics.mjsに地形破壊・凍結・燃焼の実処理が存在するため重複実装を避ける。追加したterrain.mjsの純関数は独立計算APIであり、描画・衝突との統合は別工程。Actions結果待ち。
 
 - 2026-12-23 地形状態・衝撃変形案の単体回帰テスト追加 `b0c9d28e`、範囲外座標の拒否 `df7e1a15`、境界値テスト `5cf3b5e2`。状態計算・変形案はまだ描画更新に未接続。Actions結果確認を必須とする。
+
+- 2026-12-23 テクスチャ質感改良：`940ad0d5` terrain-textures.mjs に草葉ストローク・土砂雪の微細粒子・岩崖の追加亀裂を決定的乱数で描画。既存の各マテリアル128px CanvasTextureを維持し、外部画像やライセンス依存なし。`9bc4da5e` 再現性・描画密度回帰テスト追加。これは質感の段階的改良であり、フォトリアルPBR・法線マップ・共有アトラス化・実機画質検証は未完了。
