@@ -1054,3 +1054,5 @@ e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4  equipped-back.
 82f85ce5802763da09ffd91b758e8725de48738fc4c56362d365ea55062e79a5  outfit-side.png
 
 ```
+
+- Multi-view inference workflow `a95a60d4`, run `51053341404` success. Six local reference images, 15 crops each; equipped-front 2 hits, all other images 0. Back non-detection expected; side and outfit-front remain unresolved. Next: profile-specific detector or silhouette/pose-based measurements; no automatic identity approval. No DEV runtime reference.
