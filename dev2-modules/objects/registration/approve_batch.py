@@ -23,7 +23,15 @@ def apply(registry, requests, actor):
         if (revision.get("kind") or item.get("kind"))!="ASSY" or item.get("kind")=="PART" or revision.get("kind")=="PART":
             raise ValueError("explicit ASSY classification required")
         if req.get("decision")!="approve": raise ValueError("explicit approval required")
-        items[i]=approve(item,rid,req["expectedActiveRevision"],{"revisionId":rid,"decision":"approve","actor":actor,"evidence":req["evidence"]})
+        # Candidate previews are never promoted implicitly to game runtime.
+        import re
+        runtime_path=req.get("activeModel")
+        if not isinstance(runtime_path,str) or not re.fullmatch(r"generated/[A-Za-z0-9_/-]+\\.glb",runtime_path) or ".." in runtime_path or runtime_path==item.get("candidateModel"):
+            raise ValueError("separate safe approved runtime GLB path required")
+        approved=approve(item,rid,req["expectedActiveRevision"],{"revisionId":rid,"decision":"approve","actor":actor,"evidence":req["evidence"]})
+        approved["status"]="approved"
+        approved["activeModel"]=runtime_path
+        items[i]=approved
     return registry
 
 def main():
