@@ -874,3 +874,13 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - commit 308eed0f053f86da00419a25ede9322aa644045b。dev2-modules/objects/registration/register_reference.py を追加。実画像を既存 references/<objectId>/ に配置後、`python dev2-modules/objects/registration/register_reference.py OBJECT_ID FILENAME --source-name SOURCE_NAME` で形式・寸法・SHA256・バイト数を検証して asset-transfer.json に登録する。同一登録は変更なし、衝突は停止。正式承認・既存GLB変更なし。
 - ローカルの一時ディレクトリで登録・冪等性・衝突・不正ID拒否の4検査成功。Actions起動未実施。画像転送自体と共通オーケストレーション接続は未実装。次工程: 既存実バイト転送経路の再利用、共通登録起動、シャンデリア原画登録・生成・統合公開検証。
 - run 50833176451 job 156885458806 成功を再確認。ただし現在のTABLE_001 preview-status.json blob 5dc85739 は registered_assembly、正式承認なし。既存workflowのpush処理はTABLE_001固定のため、新規対象を生成する際は対象IDを明示し既存候補を再生成しない。
+
+## DEV2 画像認識方式への切替・共通入力／モーション (2026-12-22)
+- TripoSR 試行 run 50849014368 は処理成功したがユーザーの外観判定で不採用。研究扱い。現行 reference-smoke は TABLE_001 固定ASSY生成であり、新運用の入口にしない。
+- 新入口: dev2-modules/objects/recognition-request.json（書式v1）。入力作成プロンプト: docs/design/DEV2-RECOGNITION-PROMPT.md（2ed3fa20）。原画登録後、このJSONを dev2-objects に更新するだけで .github/workflows/dev2-image-recognition.yml が起動。初回 c2d8c3fb / run 50962295285（起動確認、結果未確定）。
+- 実装: recognition_job.py a0bb77f2（登録原画SHA検証、既存分割/OCR、前景交差、部品候補、材質ID、512px原画投影アトラス、GLB構造・クリップ検証）、recognition_blender.py ebe18090（部品階層・ピボット・剛体キーフレーム・GLB）、registration/run_recognition.py e325d59d（既存runner/checkpointを再利用し validate→recognition→verify、ステージ成果物ハッシュ・再開）。
+- 既存registration/structure.pyでPART/ASSY構成候補検査、action-master.jsonとregistration/action_binding.pyでアクションID→実ASSY対象→GLBモーションクリップを検証。未登録アクションは保留。現行の正式登録runnerとは候補専用の別入口であり、公開・承認・既存GLB上書きなし。
+- ローカル Blender 4.3.2 で合成3種別 object/building/person の同一テスト（297e8617）成功: 2メッシュ、埋込画像1、swingクリップ、四方向投影IoU 1.0、openアクションとの結合。未知対象の拒否確認。既存runnerの同一入力再実行時にGLB未再生成・checkpoint一致を確認。実原画の一致度や実機再生は未検証。
+- 初回実原画 TABLE_001 request 95586a41: 登録済み原画を使用、幅1.2/奥行0.7/高さ0.75m（既知OCR寸法）、材質WOOD_DARK_OAK、意味部品は未確定のためparts空、actions空。旧候補は維持。
+- 残: 実原画結果の確認→意味部品の自動対応/手動プロンプト補助→レンダー回帰・曲面形状精密化・LOD/物理→既存正式登録/承認との接続→DEV2統合公開。建物の内部・開口・通行、人物の骨格スキニング/表情、モーションの認識・自動生成、ゲーム実行時のアクション/音源接続は未実装。補助画像は現在出典保持のみ。未承認の登録・公開は禁止。
+- 次回即時モードは上記プロンプトファイルとrun IDだけを参照し、失敗工程のみ修正。旧環境・TripoSR・旧固定テーブル処理の再実行禁止。
