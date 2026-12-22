@@ -198,6 +198,26 @@ jobs:
               assert dst.read_text().splitlines()[-1]=="f 1 2 3"
               assert result["vertexCount"]==3 and result["correctedCount"]==1
           PY
+      - name: Locate actual mesh generator integration points
+        run: |
+          git ls-files | grep -E 'person-engine/.*\.py
+        if: always()
+        with:
+          name: face-inference-evidence
+          path: |
+            ${{ runner.temp }}/face-evidence/report.json
+            ${{ runner.temp }}/face-evidence/selected.json
+            ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/refined-anchors.json
+            ${{ runner.temp }}/face-evidence/projection-evaluation.json
+            ${{ runner.temp }}/face-evidence/anchor-candidates.json
+            ${{ runner.temp }}/face-evidence/anchor-review.json
+            ${{ runner.temp }}/face-evidence/face-review.jpg
+            ${{ runner.temp }}/face-evidence/ownership.json
+            ${{ runner.temp }}/face-evidence/source-vertices.json
+            ${{ runner.temp }}/face-evidence/model.sha256
+
+          git grep -n -l 'adult-male.target' -- '*.py' || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
