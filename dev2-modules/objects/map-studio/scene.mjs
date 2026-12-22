@@ -8,7 +8,7 @@ import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose} from './avatar-motion.mjs';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='avatar-locomotion-20261223-r11';
+export const MAP_VIEWER_BUILD_ID='camera-follow-20261223-r12';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -107,12 +107,12 @@ export async function showCompiled(container,compiled){
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
- if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,x*dt*(Number(window.DEV2_MAP_WALK_SPEED)||7),z*dt*(Number(window.DEV2_MAP_WALK_SPEED)||7));}
+ if(held){const [x,z]=held;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=moveWalker(map,tiles,obstacles,walker,x*dt*speedLimit,z*dt*speedLimit);}
  const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
  if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){if(avatarWalkAction){const moving=speed>.08;avatarWalkAction.paused=!moving;if(moving&&!avatarWalkAction.isRunning())avatarWalkAction.play();avatarWalkAction.setEffectiveTimeScale(Math.max(.6,Math.min(2,speed/4)));if(avatarIdleAction){avatarIdleAction.enabled=!moving;avatarWalkAction.enabled=moving;}}avatarMixer.update(dt);}
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
- swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;camera.position.set(walker.x,walker.y+2.8,walker.z+3.8);camera.lookAt(walker.x,walker.y+1.1,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
+ swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;const followDistance=4.2;camera.position.set(walker.x-Math.sin(heading)*followDistance,walker.y+2.8,walker.z-Math.cos(heading)*followDistance);camera.lookAt(walker.x,walker.y+1.2,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
 }
