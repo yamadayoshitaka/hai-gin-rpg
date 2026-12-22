@@ -63,3 +63,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Height brush now enforces UI radius 1..32 and strength 0..100: ba74887c89daad8084f44d36b389302cd063b12a.
 - Added explicit UI-limit regression: 8797a3036d1c77fee72030671719400a925b73b4.
 - Latest regression run pending; 3D preview scene.bundle.js is prebuilt and must be rebuilt/verified to reflect walk.mjs changes. Do not claim preview movement uses new collision logic until bundled.
+
+## Automatic 3D preview rebundling
+- Regression run 51076684338 succeeded for height-brush input constraints.
+- Added .github/workflows/dev2-map-preview-build.yml (SHA 023409487c0d8eb884b08a5cc57db845aea54556; CLI correction a872fb4ba9ca61875e054e3a395fac30cec1ead1).
+- Workflow targets dev2-objects only, uses pinned three@0.170.0/esbuild@0.25.12, and commits only scene.bundle.js when changed.
+- Build run and generated bundle SHA must be verified before asserting that the 3D preview contains updated collision behavior. No old branches or GLBs modified.
