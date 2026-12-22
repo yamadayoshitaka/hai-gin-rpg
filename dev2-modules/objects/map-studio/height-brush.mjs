@@ -1,7 +1,7 @@
 // Pure 2D-authoritative terrain editing; no GLB generation.
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 export function applyHeightBrush(map,{x,z,radius=2,strength=1,mode='raise'}={}){
- if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radius)||radius<=0||!Number.isFinite(strength)||strength<0||!['raise','lower','smooth','flatten'].includes(mode))throw Error('invalid height brush');
+ if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radius)||radius<1||radius>32||!Number.isFinite(strength)||strength<0||strength>100||!['raise','lower','smooth','flatten'].includes(mode))throw Error('invalid height brush');
  if(!Number.isInteger(map.width)||!Number.isInteger(map.height)||map.cells?.length!==map.width*map.height)throw Error('invalid map');
  const original=map.cells.map(c=>c.height),cells=map.cells.map(c=>({...c}));
  for(let j=0;j<map.height;j++)for(let i=0;i<map.width;i++){
