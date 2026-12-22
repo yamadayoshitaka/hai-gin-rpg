@@ -26,3 +26,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Registration/integration run 51074318504 both jobs confirmed success.
 - CI workflow run not yet indexed at latest check; test execution must be checked before acceptance.
 - Brush is a reusable module, not yet wired to map editor UI. No claims of UI availability or published map.
+
+## UI integration and automated test confirmation
+- Existing 2D map editor already had legacy sculpt UI (elevation.mjs). Replaced with the pure height-brush module and added flatten mode: 162e9b75a60ed91a86d084cd1118cbc52ef9a1ca.
+- Terrain regression workflow run 51074824626: terrain job completed successfully (six node:test cases).
+- Brush edits are checkpointed by existing undo/redo history. UI integration commit itself awaits post-push CI and published artifact confirmation.
+- Do not mistake source branch updates for deployment of dev2 public site.
