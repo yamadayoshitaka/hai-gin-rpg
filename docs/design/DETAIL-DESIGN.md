@@ -1272,3 +1272,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 統合先 `dev2/objects/map-studio/viewer.html` のblob SHA `43b67768a7a5c7411d028829c60e345514451021` は開発元の更新後blobと一致。人物切替時のrefreshクエリと登録済みマップno-storeを実ファイルで確認。
 - 公開先 `hai-gin-rpg-dev2` の直近確認可能なPublish DEV2 run `51105913941` はsuccess（2026-12-23 01:11 JST開始）だが、今回の統合コミットより前。従って今回の修正が公開されたとは判定しない。次回Publishの成功と公開HTMLの取得・BUILD_ID照合が必要。
 - 実機の上下左右移動、人物GLB歩行アニメーション、接地判定は未検証。成功を推定しない。
+
+
+## 2026-12-23 DEV2 ビューア版整合のCI回帰ゲート
+- `450533e6`：`.github/workflows/dev2-terrain-regression.yml` に Viewer build identity and mobile navigation regression を追加。scene.mjsのMAP_VIEWER_BUILD_IDとviewer.htmlおよびscene.bundle.jsの版整合、登録マップno-store、人物切替URL refresh、スティックfixed配置を検査する。既存の地形単体回帰も維持。
+- 開発元ソースの静的照合ではr15バンドルID・人物切替・登録マップ再取得の存在を確認。Actions run `51107768166` は確認時点でin_progress。成功判定は結果確定後とする。
+- ワークフロー更新は統合用配信ファイルの更新ではない。公開先の最新反映・スマホ実機の4方向移動/人物GLB/地形接地は別途確認する。
