@@ -1396,3 +1396,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G01/G03追加: `13663e2f` で object-graph-audit.mjs を実装。registry 227件と asset-transfer 23件を走査し、9件の registration-structure を読み込み、階層ASSY型と legacy型を区別。参照切れ、重複、循環、欠落部品は診断し、legacy形式は自動変換・自動承認しない。`fd62061e` で単体テスト＋監査のGitHub Actions workflowを追加。CI結果未確認のため成功と断定しない。G04全資産アダプタ/G05ビューア接続/G06実機は未完了。
 
 - G04初期: `80e83752` object-structure-adapter.mjs により旧形式 flat parts を候補PART/ASSYビューへ読み込み時変換。元ファイル/GLB/承認状態は変更しない。`078b87b9` 監査に接続、`ce8d5903` 4件の変換単体テスト、`4c229f7c` CIへ組込み。旧監査run 51191888043成功。新CIは確認時点で待機中。全資産の材質・骨格・アクション・物理・配置までの参照解決およびUI/ゲーム統合は未完了。
+
+- G02ドメイン参照拡張: `3accd6c1` で object-graph.mjs の objectId 解決結果へ candidateModel、revision、材質ID、physics、collision、animation/audio/environment/optimization profile、配置寸法、アクション割当を集約。`3424fb5d` で候補保護とモデル/材質/物理/音源参照のテスト追加。既存台帳の参照値を集約する段階であり、各マスタIDの実在検証・骨格クリップ・音源実体・画面とゲームへの接続は未完了。
