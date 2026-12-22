@@ -1,4 +1,7 @@
 import copy
+import hashlib
+import tempfile
+from pathlib import Path
 import unittest
 from approve_batch import apply
 
@@ -25,6 +28,19 @@ class ApprovalRuntimeTest(unittest.TestCase):
         requests.append({**requests[0],"objectId":"UNKNOWN"})
         with self.assertRaises(KeyError): apply(registry,requests,"reviewer")
         self.assertEqual(registry,before)
+    def test_verified_file_digest_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"generated/CHAIR_001/approved.glb"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"GLB-test-fixture")
+            req=request("generated/CHAIR_001/approved.glb")
+            req[0]["activeModelSha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+            row=apply(fixture(),req,"reviewer",tmp)["items"][0]
+            self.assertEqual(row["activeModelSha256"],req[0]["activeModelSha256"])
+            req[0]["activeModelSha256"]="0"*64
+            with self.assertRaises(ValueError): apply(fixture(),req,"reviewer",tmp)
+            path.unlink()
+            with self.assertRaises(FileNotFoundError): apply(fixture(),req,"reviewer",tmp)
     def test_missing_evidence_rejected(self):
         req=request("generated/CHAIR_001/approved.glb")
         req[0]["evidence"]=""
