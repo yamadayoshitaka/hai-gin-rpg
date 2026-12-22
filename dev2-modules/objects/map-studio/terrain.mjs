@@ -21,3 +21,16 @@ export function boundaryMesh(map,tiles){
  if(z+1<map.height){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
  }return {vertices,indices};
 }
+
+// Lightweight deterministic rock formations: one indexed low-poly mesh per cell.
+// Seeded by grid coordinates so the 2D map is the only authoritative source.
+export function rockFormationMesh(x,z,height=0,size=2){
+ if(![x,z,height,size].every(Number.isFinite)||size<=0)throw Error('invalid rock dimensions');
+ const seed=(Math.imul(x+1031,73856093)^Math.imul(z+2053,19349663))>>>0;
+ const jitter=(i)=>(((seed^(Math.imul(i+1,2654435761)))>>>0)%1000)/1000;
+ const radius=size*(.27+jitter(0)*.09),top=height+size*(.32+jitter(1)*.24),sides=7;
+ const vertices=[0,top,0],indices=[];
+ for(let ring=0;ring<2;ring++)for(let i=0;i<sides;i++){const a=i*2*Math.PI/sides,r=radius*(.75+jitter(i+ring*13+2)*.35)*(ring===0?.55:1);vertices.push(Math.cos(a)*r,height+(ring===0?size*.16:0),Math.sin(a)*r);}
+ for(let i=0;i<sides;i++){const a=1+i,b=1+(i+1)%sides;indices.push(0,a,b);const lo=1+sides+i,ln=1+sides+(i+1)%sides;indices.push(a,lo,ln,a,ln,b);}
+ return {vertices,indices};
+}
