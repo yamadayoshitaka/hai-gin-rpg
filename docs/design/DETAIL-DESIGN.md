@@ -1146,3 +1146,11 @@ B01–60: existing building inventory (5), shared ASSY (5), weapon shop (5), arm
 C01–88: UI component master (12), separate screen layout master (14), UI texture/effects (10), Elindor irregular coastline/terrain/rocks/cliffs/waterfalls (12), seasons (10), time (8), weather (10), optimization/integration (12). Copy DEV assets only, no runtime dependency. Terrain sculpt 10 steps moved into A, not counted twice.
 D01–112: OSS comparison 8, segmentation 8, landmarks 10, multiview/depth 10, face 12, hair 10, body/hands 10, clothes/equipment 12, textures 8, rig/weights/collision 8, expression/motion/autocorrection 10, regression/publication 6.
 Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not estimates. Batch changes with checkpoints; only dev2-objects development, dev2 integration and hai-gin-rpg-dev2 publication. No old environment writes. No completion claims before verification. Roadmap only, implementation status unchanged.
+
+
+## DEV2 MAP checkpoint 2026-12-23 (viewer mobile diagnosis)
+- Scope: dev2-objects only; no GLB regeneration or legacy branch modifications.
+- Published run 51088659705 in hai-gin-rpg-dev2 succeeded; 143 served files compared equal to deployment source. Deployment SHA 3e041be310824b8deb5d461dd81b8e71da15bf86.
+- Viewer patch b03fb2bdefb77c7b9b9152b1028925351c8f572b: mobile viewport/touch containment, explicit preview-data missing message, retry button, console error diagnostics.
+- 2D index.html uses sessionStorage key dev2-map-viewer-v1 then navigates viewer.html; opening viewer directly without saved preview produces initialization error. Registered map ?compiled=maps/ID.json is an alternative.
+- Pending: verify 3D engine's swordsman spawn/test button, joystick actual DOM positioning, third-person camera and 360-degree movement; publish integration and real-device tests. No successful real-device test claimed.
