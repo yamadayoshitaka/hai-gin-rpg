@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
       - run: blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Generate and verify the four candidate types
         run: |
@@ -31,12 +31,45 @@ jobs:
           python3 - <<'PY'
           import json, hashlib
           from pathlib import Path
-          candidates=list(Path('unified/examples').glob('*/candidate.json'))
+          candidates=list(Path('unified/examples').glob('DEMO_*/candidate.json'))
           assert len(candidates)==4
           for path in candidates:
               q=json.loads(path.read_text())
               assert q['approvalRequired'] and not q['publicationAllowed']
               assert hashlib.sha256((path.parent/'candidate.glb').read_bytes()).hexdigest()==q['glbSha256']
+          PY
+      - name: Rebuild and verify registered-reference candidates
+        run: |
+          set -euo pipefail
+          cd dev2-modules/objects
+          for request in unified/reference-requests/*.json; do
+            python3 unified/run.py "$request" --work "${RUNNER_TEMP}/unified"
+          done
+          python3 - <<'PY'
+          import json, hashlib, os, struct
+          from pathlib import Path
+          root=Path("unified/examples")
+          manifest=json.loads(Path("asset-transfer.json").read_text())
+          for request in Path("unified/reference-requests").glob("*.json"):
+              q=json.loads(request.read_text())
+              ident=q["assetId"]
+              saved=json.loads((root/ident/"candidate.json").read_text())
+              current=json.loads((Path(os.environ["RUNNER_TEMP"])/"unified"/ident/"candidate.json").read_text())
+              assert saved["reference"]==current["reference"]
+              assert saved["approvalRequired"] and not saved["publicationAllowed"]
+              assert current["approvalRequired"] and not current["publicationAllowed"]
+              b=(root/ident/"candidate.glb").read_bytes()
+              assert hashlib.sha256(b).hexdigest()==saved["glbSha256"]
+              assert struct.unpack("<4sII",b[:12])==(b"glTF",2,len(b))
+              assert saved["meshCount"]==current["meshCount"]
+              assert saved["animations"]==current["animations"]
+              assert saved["physics"] and current["physics"]
+              if q["domain"]=="map_tile":
+                  h=current["terrain"]["heightsM"]
+                  assert len(h)==9 and len(h[0])==9 and max(map(max,h))==1.2 and min(map(min,h))==0
+                  assert current["physics"][0]["edges"]["north"]==h[-1]
+              if q["domain"]=="person": assert current["skinCount"]>0
+              if q["domain"]=="building": assert len(current["building"]["floors"])==2
           PY
       - name: Generate submitted candidate
         if: github.event_name == 'workflow_dispatch' && inputs.request_json != ''
@@ -45,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$REQUEST_JSON" > "$RUNNER_TEMP/request.json"
-          python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert q["mode"]=="structured_prototype"' "$RUNNER_TEMP/request.json"
+          python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert q["mode"] in ("structured_prototype","reference_structured")' "$RUNNER_TEMP/request.json"
           python3 dev2-modules/objects/unified/run.py "$RUNNER_TEMP/request.json" --work "$RUNNER_TEMP/unified/submitted"
       - uses: actions/upload-artifact@v4
         with:

@@ -31,12 +31,16 @@ def material(mid):
 def box(p):
     i=p["id"]; assert re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,79}",i) and i not in nodes
     c=vec(p["centerM"]); size=vec(p["sizeM"],positive=True); pivot=vec(p.get("pivotM",p["centerM"]))
-    bpy.ops.mesh.primitive_cube_add(size=1,location=c)
+    shape=p.get("shape","box")
+    assert shape in ("box","ellipsoid")
+    rotation=vec(p.get("rotationDeg",[0,0,0]))
+    if shape=="ellipsoid":bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.5,location=c)
+    else:bpy.ops.mesh.primitive_cube_add(size=1,location=c)
     mesh=bpy.context.object; mesh.name=i+"_mesh"; mesh.scale=size
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     mesh.data.materials.append(material(p["materialId"]))
     node=bpy.data.objects.new(i,None); scene.collection.objects.link(node); node.location=pivot
-    mesh.parent=node; mesh.location=c-pivot
+    mesh.parent=node; mesh.location=c-pivot; mesh.rotation_euler=tuple(map(radians,rotation))
     nodes[i]=node
     parent=p.get("parentId")
     if parent:
@@ -44,8 +48,8 @@ def box(p):
         node.parent=nodes[parent]; node.location=pivot-nodes[parent].matrix_world.translation
     bpy.context.view_layer.update()
     density=masters[p["materialId"]]["physical"]["density"]
-    physical.append({"partId":i,"shape":"box","centerM":list(c),"sizeM":list(size),"massKg":math.prod(size)*density,"densityKgM3":density,"motionType":p.get("motionType","static"),"colliderNode":i,"estimated":True})
-    parts.append({"id":i,"parentId":parent,"materialId":p["materialId"],"pivotM":list(pivot)})
+    physical.append({"partId":i,"shape":"box","centerM":list(c),"sizeM":list(size),"massKg":math.prod(size)*density,"densityKgM3":density,"motionType":p.get("motionType","static"),"colliderNode":i,"orientationDeg":list(rotation),"estimated":True})
+    parts.append({"id":i,"parentId":parent,"materialId":p["materialId"],"pivotM":list(pivot),"shape":shape,"rotationDeg":list(rotation)})
     return mesh
 def spec(i,c,s,m,**kw):return dict(id=i,centerM=c,sizeM=s,materialId=m,**kw)
 if domain in ("object","building"):
@@ -120,7 +124,7 @@ if domain=="person":assert g.get("skins") and all("JOINTS_0" in p["attributes"] 
 names=[a["name"] for a in g.get("animations",[])]
 assert all(c["id"] in names for c in clips),(clips,names)
 meta={"assetId":q["assetId"],"domain":domain,"status":"review_required","approvalRequired":True,"registrationReady":False,"publicationAllowed":False,"sourceMode":"structured_prototype","inferredFields":q["inferredFields"],"parts":parts,"physics":physical,"actions":clips,"animations":names,"glbSha256":hashlib.sha256(b).hexdigest(),"meshCount":len(g["meshes"]),"skinCount":len(g.get("skins",[]))}
-for key in ("building","terrain","rig"): 
+for key in ("building","terrain","rig","reference","heightSource"): 
     if key in q:meta[key]=q[key]
 (out/"candidate.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2)+"\n")
 print("VERIFIED",q["assetId"],domain,len(g["meshes"]),names)

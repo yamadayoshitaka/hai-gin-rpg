@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "domain": "building",
+  "assetId": "BUILDING_CANDIDATE_001",
+  "mode": "reference_structured",
+  "reviewRequired": true,
+  "reference": {
+    "assetId": "BUILDING_REF_001",
+    "sha256": "8866f5244d01d7f03f610206ac3811ca687357d53470c3dd333a41c90239cdc3",
+    "interpretation": "AI visual transcription of generated concept; not measured real dimensions"
+  },
+  "inferredFields": [
+    {
+      "field": "geometry",
+      "reason": "6 x 8 x 7 m annotated; two stories at 2.8 and 2.6 m; approximate wall thickness, stairs, windows, and roof"
+    }
+  ],
+  "parts": [
+    {
+      "id": "floor1",
+      "centerM": [
+        0,
+        0,
+        -0.1
+      ],
+      "sizeM": [
+        6,
+        8,
+        0.2
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "west1",
+      "centerM": [
+        -2.9,
+        0,
+        1.4
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.8
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "east1",
+      "centerM": [
+        2.9,
+        0,
+        1.4
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.8
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "north1",
+      "centerM": [
+        0,
+        3.9,
+        1.4
+      ],
+      "sizeM": [
+        5.6,
+        0.2,
+        2.8
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "southL",
+      "centerM": [
+        -1.75,
+        -3.9,
+        1.4
+      ],
+      "sizeM": [
+        2.5,
+        0.2,
+        2.8
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "southR",
+      "centerM": [
+        1.75,
+        -3.9,
+        1.4
+      ],
+      "sizeM": [
+        2.5,
+        0.2,
+        2.8
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "lintel",
+      "centerM": [
+        0,
+        -3.9,
+        2.45
+      ],
+      "sizeM": [
+        1,
+        0.2,
+        0.7
+      ],
+      "materialId": "STONE_GREY_DRAFT"
+    },
+    {
+      "id": "door",
+      "centerM": [
+        0,
+        -3.9,
+        1.05
+      ],
+      "sizeM": [
+        0.96,
+        0.08,
+        2.1
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -0.48,
+        -3.9,
+        0
+      ],
+      "motionType": "kinematic"
+    },
+    {
+      "id": "beam1L",
+      "centerM": [
+        -2.75,
+        -4,
+        1.4
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.8
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "beam1R",
+      "centerM": [
+        2.75,
+        -4,
+        1.4
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.8
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "west2",
+      "centerM": [
+        -2.9,
+        0,
+        4.1
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "east2",
+      "centerM": [
+        2.9,
+        0,
+        4.1
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "north2",
+      "centerM": [
+        0,
+        3.9,
+        4.1
+      ],
+      "sizeM": [
+        5.6,
+        0.2,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "frontWall0",
+      "centerM": [
+        -2,
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        1.15,
+        0.2,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "frontWall2",
+      "centerM": [
+        0,
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        1.15,
+        0.2,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "frontWall4",
+      "centerM": [
+        2,
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        1.15,
+        0.2,
+        2.6
+      ],
+      "materialId": "PLASTER_WARM_DRAFT"
+    },
+    {
+      "id": "windowL",
+      "centerM": [
+        -1,
+        -3.9,
+        4.449999999999999
+      ],
+      "sizeM": [
+        0.85,
+        0.08,
+        1.1
+      ],
+      "materialId": "GLASS_WARM"
+    },
+    {
+      "id": "windowR",
+      "centerM": [
+        1,
+        -3.9,
+        4.449999999999999
+      ],
+      "sizeM": [
+        0.85,
+        0.08,
+        1.1
+      ],
+      "materialId": "GLASS_WARM"
+    },
+    {
+      "id": "beam2L",
+      "centerM": [
+        -2.75,
+        -4,
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "beam2C",
+      "centerM": [
+        0,
+        -4,
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "beam2R",
+      "centerM": [
+        2.75,
+        -4,
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "floor2main",
+      "centerM": [
+        -0.65,
+        0,
+        2.7
+      ],
+      "sizeM": [
+        4.7,
+        8,
+        0.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "floor2landing",
+      "centerM": [
+        2.35,
+        2.8,
+        2.7
+      ],
+      "sizeM": [
+        1.3,
+        2.4,
+        0.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "floor2south",
+      "centerM": [
+        2.35,
+        -3.5,
+        2.7
+      ],
+      "sizeM": [
+        1.3,
+        1,
+        0.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair0",
+      "centerM": [
+        2.25,
+        -2.8,
+        0.1
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        0.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair1",
+      "centerM": [
+        2.25,
+        -2.4899999999999998,
+        0.2
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        0.4
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair2",
+      "centerM": [
+        2.25,
+        -2.1799999999999997,
+        0.30000000000000004
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        0.6000000000000001
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair3",
+      "centerM": [
+        2.25,
+        -1.8699999999999999,
+        0.4
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        0.8
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair4",
+      "centerM": [
+        2.25,
+        -1.5599999999999998,
+        0.5
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        1.0
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair5",
+      "centerM": [
+        2.25,
+        -1.2499999999999998,
+        0.6000000000000001
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        1.2000000000000002
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair6",
+      "centerM": [
+        2.25,
+        -0.94,
+        0.7000000000000001
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        1.4000000000000001
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair7",
+      "centerM": [
+        2.25,
+        -0.6299999999999999,
+        0.8
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        1.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair8",
+      "centerM": [
+        2.25,
+        -0.31999999999999984,
+        0.9
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        1.8
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair9",
+      "centerM": [
+        2.25,
+        -0.009999999999999787,
+        1.0
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        2.0
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair10",
+      "centerM": [
+        2.25,
+        0.30000000000000027,
+        1.1
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        2.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair11",
+      "centerM": [
+        2.25,
+        0.6100000000000003,
+        1.2000000000000002
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        2.4000000000000004
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair12",
+      "centerM": [
+        2.25,
+        0.9199999999999999,
+        1.3
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        2.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "stair13",
+      "centerM": [
+        2.25,
+        1.2300000000000004,
+        1.4000000000000001
+      ],
+      "sizeM": [
+        1.0,
+        0.32,
+        2.8000000000000003
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "roofL",
+      "centerM": [
+        -1.5,
+        0,
+        6.2
+      ],
+      "sizeM": [
+        3.4,
+        8.25,
+        0.13
+      ],
+      "materialId": "SLATE_DRAFT",
+      "rotationDeg": [
+        0,
+        -28.07248693585296,
+        0
+      ]
+    },
+    {
+      "id": "roofR",
+      "centerM": [
+        1.5,
+        0,
+        6.2
+      ],
+      "sizeM": [
+        3.4,
+        8.25,
+        0.13
+      ],
+      "materialId": "SLATE_DRAFT",
+      "rotationDeg": [
+        0,
+        28.07248693585296,
+        0
+      ]
+    }
+  ],
+  "building": {
+    "floors": [
+      {
+        "id": "F1",
+        "elevationM": 0
+      },
+      {
+        "id": "F2",
+        "elevationM": 2.8
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "floorId": "F1",
+        "boundsM": [
+          -2.8,
+          -3.8,
+          2.8,
+          3.8
+        ]
+      },
+      {
+        "id": "R2",
+        "floorId": "F2",
+        "boundsM": [
+          -2.8,
+          -3.8,
+          1.7,
+          3.8
+        ]
+      }
+    ],
+    "openings": [
+      {
+        "partId": "door",
+        "clearWidthM": 1,
+        "clearHeightM": 2.1
+      }
+    ],
+    "stairs": [
+      {
+        "fromFloor": "F1",
+        "toFloor": "F2",
+        "steps": 14,
+        "riseM": 0.2,
+        "treadM": 0.31
+      }
+    ],
+    "dimensionsM": [
+      6,
+      8,
+      7
+    ]
+  },
+  "actions": [
+    {
+      "id": "open_door",
+      "actionId": "open",
+      "durationSec": 1,
+      "tracks": [
+        {
+          "targetId": "door",
+          "keyframes": [
+            {
+              "timeSec": 0
+            },
+            {
+              "timeSec": 1,
+              "rotationDeg": [
+                0,
+                0,
+                90
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
