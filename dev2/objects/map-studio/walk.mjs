@@ -19,6 +19,15 @@ export function moveWalker(map,tiles,obstacles,p,dx,dz){
    if(a===0&&b===0)continue;
    const x=q.x+a,z=q.z+b,base=groundAt(map,tiles,x,z);
    if(base===null)continue;
+   // Natural slopes steeper than 40 degrees are not traversable; explicit steps remain step-height governed.
+   const tile=tiles.get(map.cells[Math.floor(z/map.cellSizeM)*map.width+Math.floor(x/map.cellSizeM)].tile);
+   if(!['steps','cliff'].includes(tile?.shape)){
+    const probe=Math.min(.25,map.cellSizeM/8),samples=[[probe,0],[-probe,0],[0,probe],[0,-probe]];
+    const heights=samples.map(([px,pz])=>groundAt(map,tiles,x+px,z+pz));
+    const gx=heights[0]!==null&&heights[1]!==null?(heights[0]-heights[1])/(2*probe):0;
+    const gz=heights[2]!==null&&heights[3]!==null?(heights[2]-heights[3])/(2*probe):0;
+    if(Math.hypot(gx,gz)>Math.tan(40*Math.PI/180))continue;
+   }
    const surfaces=obstacles.filter(o=>o.walkSurface&&x>=o.minX&&x<=o.maxX&&z>=o.minZ&&z<=o.maxZ).map(o=>o.maxY);
    surfaces.push(base);
    const y=surfaces.filter(h=>Math.abs(h-q.y)<=.35).sort((a,b)=>b-a)[0];
