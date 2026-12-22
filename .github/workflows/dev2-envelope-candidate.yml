@@ -1,10 +1,12 @@
 name: DEV2 experimental envelope candidate
 on:
+  workflow_dispatch:
   push:
     branches: [dev2-objects]
     paths: ['.github/workflows/dev2-envelope-candidate.yml']
 jobs:
   candidate:
+    if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -77,6 +79,10 @@ jobs:
                   assert all(math.isfinite(x) for row in read(sampler["output"]) for x in row)
           print("Validated weighted vertices",checked,"joints",joints,"animations",len(g["animations"]))
           PY
+      - name: Render and validate posed candidate
+        run: |
+          p=dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001
+          /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/validate_posed_candidate.py -- "$p/candidate.glb" "$p/validation"
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-envelope-not-approved
