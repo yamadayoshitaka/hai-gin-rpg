@@ -100,3 +100,13 @@ test('compiled natural ground matches triangle collision height at off-diagonal 
   assert.ok(Math.abs(groundAt(m,tiles,x,z)-expected)<1e-5,'height mismatch at '+x+','+z);
  }
 });
+
+
+test('natural steep slope blocks traversal but shallow incline permits it',()=>{
+ const gentle=map(3,1);gentle.cells[1].height=.5;gentle.cells[2].height=1;
+ const walk=moveWalker(gentle,tiles,[],{x:.5,y:groundAt(gentle,tiles,.5,1),z:1},2,0);
+ assert.ok(walk.x>2,'shallow natural incline should be traversable');
+ const steep=map(3,1);steep.cells[1].height=8;steep.cells[2].height=16;
+ const blocked=moveWalker(steep,tiles,[],{x:.5,y:groundAt(steep,tiles,.5,1),z:1},2,0);
+ assert.ok(blocked.x<2,'steep natural incline should be blocked');
+});
