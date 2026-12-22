@@ -100,3 +100,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Located actual publisher: yamadayoshitaka/hai-gin-rpg-dev2 main .github/workflows/publish-dev2.yml (not the development repository).
 - Updated its existing push-triggered workflow to verify served objects/map-studio/index.html and scene.bundle.js byte-for-byte, publication repo commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
 - Publishing run had not appeared in commit-indexed Actions lookup at checkpoint. Do not mark public deployment complete until Actions success and served asset checks succeed.
+
+## Public Pages acceptance — verified
+- Dedicated publisher run 51079871223 (yamadayoshitaka/hai-gin-rpg-dev2) completed success, including configure/upload/deploy-pages and "Verify served files against deployed source".
+- Job 157721895481 logs explicitly report: "All 142 served files match; rejected models removed". Map studio index.html and scene.bundle.js were added to that exact byte-comparison list in publisher commit 57c83c2f54090519e99c8a49da704aa291d0ff04.
+- Verified public URL: https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html . This proves file delivery and source equality, not Pixel 8a touch/WebGL runtime behavior.
+- Remaining Map A acceptance: manual Pixel 8a interaction/graphics, complex mountain-cliff/waterfall and continent workflow; B building work can be planned separately.
