@@ -1032,3 +1032,9 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - Refinement run 51047805919 success: candidate 0 RMSE 17.8159 to 6.7036; candidate 1 9.4716 to 2.4152. Adaptive diagnostic, not independent validation or identity approval. export_corrected_source.py e3b69ca5 writes separate OBJ with preserved indices, requires approval; synthetic export test registered, actual rig compatibility pending.
 
 - Corrected OBJ synthetic test f713240b run 51048618063 success. Discovery workflow cac70922 run 51048789388 failed due to malformed YAML insertion; repaired 2ade8eeb, run 51048908659 pending. Actual generator integration and approval remain pending.
+
+
+### DEV2 face correction integration smoke
+- Generator `dev2-modules/objects/unified/person-engine/build_person.py`, commit `3abd2317`: optional `DEV2_FACE_CORRECTION` JSON, native offsets before transform/normals/rig; separate PERSON_STRATEGIST_003 output; source hashes and bounded offsets checked.
+- `.github/workflows/dev2-person-correction-smoke.yml`, commit `2a437fd7`, push trigger. System Blender and python3-numpy; explicit /usr/bin/blender. Initial run 51049432127 failed missing NumPy; corrected run 51049875967 job 157618990663 succeeded.
+- Synthetic nose offset only; GLB, >=100 joints, >=16 animations, publicationAllowed=false verified. Runner-local output only, no actual reference identity approval, no publication or existing GLB replacement. Next: real reference review and candidate fitting, evidence artifact retention.
