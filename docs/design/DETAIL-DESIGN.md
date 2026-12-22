@@ -943,3 +943,5 @@ User requirement: implement object, building, elevation-aware map tile, and pers
 
 ### DEV2 continuation checkpoint
 Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unified/RESUME.json. Next stage reference-intake. Generate missing reference images before recognition; do not substitute unverified geometry. Advance checkpoint only after verified success. Automated resume launcher not yet implemented.
+
+- Resume launcher `dev2-modules/objects/unified/resume.py --report work/resume/report.json` commit feedb8e2de5722f43cef75c6949ea3dd4bdfa7cc; workflow `.github/workflows/dev2-resume.yml` commit 3d3d43d18a11827aeaff22ed4bc6c44dfe190dea, push/manual on dev2-objects, read-only audit, artifact dev2-resume-report. Checks registered primary reference bytes and image integrity. Missing domain references listed conservatively; domain association still requires verification. No automatic advancement or later-stage handlers yet. CI result pending. Next generate/register building, map tile, person reference sheets; preserve existing originals. No legacy writes.
