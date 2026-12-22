@@ -114,6 +114,26 @@ jobs:
           assert records and all(r["anchors"] and not r["identityReviewed"] for r in records)
           (root/"anchor-review.json").write_text(json.dumps(records,indent=2))
           PY
+      - name: Evaluate provisional source anchor candidates
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from anchor_candidates import propose
+          root=Path(os.environ["RUNNER_TEMP"])/"face-evidence"
+          def read(n): return json.loads((root/n).read_text())
+          source=read("source-vertices.json")
+          ownership=read("ownership.json")
+          results=[]
+          for record in read("anchor-review.json"):
+              result=propose(record,source,ownership,0,1)
+              result["candidateIndex"]=record["candidateIndex"]
+              result["axesAssumed"]=[0,1]
+              assert result["anchors"] and all(not a["reviewed"] for a in result["anchors"])
+              print("candidate",result["candidateIndex"],"anchors",len(result["anchors"]))
+              results.append(result)
+          (root/"anchor-candidates.json").write_text(json.dumps(results,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -122,6 +142,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/anchor-candidates.json
             ${{ runner.temp }}/face-evidence/anchor-review.json
             ${{ runner.temp }}/face-evidence/face-review.jpg
             ${{ runner.temp }}/face-evidence/ownership.json
