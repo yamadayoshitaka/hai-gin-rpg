@@ -1,0 +1,40 @@
+name: DEV2 import recognition candidate
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-import-recognition.yml']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        type: string
+      object_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    env:
+      OBJECT_ID: ${{ inputs.object_id || 'CHANDELIER_002' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: recognition-candidate
+          path: work/import-recognition
+          run-id: ${{ inputs.run_id || '50963568802' }}
+          github-token: ${{ github.token }}
+      - name: Import verified candidate
+        run: |
+          python3 dev2-modules/objects/registration/import_recognition_candidate.py work/import-recognition "$OBJECT_ID" dev2-modules/objects
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f -- "dev2-modules/objects/generated/$OBJECT_ID" dev2-modules/objects/asset-transfer.json
+          git commit -m "Import unapproved recognition candidate $OBJECT_ID"
+          git push origin HEAD:dev2-objects
