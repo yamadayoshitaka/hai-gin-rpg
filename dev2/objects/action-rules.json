@@ -131,6 +131,182 @@
       ],
       "transition": {},
       "physicsCommand": "requestElevatorTravel"
+    },
+    "combat_idle": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "combat_walk": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "walk": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "run": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "slash_down": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "slash_diag": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "thrust": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "sword_guard": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "parry": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "arena_evade": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "hit_react": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "down": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "recover": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "draw_sword": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "sheathe_sword": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "jump_slash": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
     }
   }
 }

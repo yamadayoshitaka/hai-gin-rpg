@@ -3,6 +3,9 @@ const sufficient=(a,b)=>finite(a)&&finite(b)&&a>=b;
 const actorOwns=(c,id)=>typeof c.actor?.id==='string'&&c.actor.id.length>0&&id===c.actor.id;
 export const actionGuards={
  targetExists:c=>!!c.target,
+ targetIsCharacter:c=>c.target?.domain==='person',
+ motionPreviewAllowed:c=>c.previewMode===true,
+ targetMotionRegistered:c=>typeof c.requestedClip==='string'&&Array.isArray(c.registeredClips)&&c.registeredClips.includes(c.requestedClip),
  targetIntact:c=>c.target.intact===true,
  seatAvailable:c=>c.target.occupancy==='unoccupied',
  actorWithinReach:c=>sufficient(c.actor?.reachM,c.distanceM),
@@ -26,3 +29,4 @@ export const actionGuards={
  openingClear:c=>c.openingClear===true,
  destinationFloorValid:c=>Number.isInteger(c.destinationFloor)&&Array.isArray(c.target.floors)&&c.target.floors.includes(c.destinationFloor)
 };
+

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createActionEngine} from './action-engine.mjs';
+import {createActionMotionAdapter} from './action-motion-adapter.mjs';
 import {actionGuards} from './action-guards.mjs';
 import {resolveActionTarget} from './action-targets.mjs';
 import {createActionStateStore} from './action-state.mjs';
@@ -19,3 +20,6 @@ test('specific part resolved',()=>assert.equal(resolveActionTarget({kind:'part',
 test('unknown weight denied',()=>assert.equal(actionGuards.actorCanLiftMass({actor:{liftCapacityKg:20},target:{}}),false));
 test('state revisions and failure protection',()=>{const s=createActionStateStore();s.register('i',{held:false});assert.equal(s.commit('i',0,{ok:false}).ok,false);assert.equal(s.commit('i',0,{ok:true,statePatch:{held:true}}).ok,true);assert.equal(s.commit('i',0,{ok:true,statePatch:{held:false}}).ok,false);assert.equal(s.read('i').state.held,true);});
 test('missing physics fails closed',async()=>{const e=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionPhysicsAdapter(null)});const b=bindings.bindings.find(x=>x.actionId==='inspect');assert.equal((await e.run(b,{instanceId:'i',objectInstance:root})).reason,'physicsNotConnected');});
+
+
+test('combat motion uses separate registered preview adapter and fails closed for gameplay',async()=>{let played=null;const engine=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(c=>{played=c;return true})});const binding={actionId:'slash_down',clip:'slash_down',target:{kind:'assembly',assemblyId:'PERSON_STRATEGIST_002'}};const context={instanceId:'p',objectInstance:{instanceId:'p',assemblyId:'PERSON_STRATEGIST_002',domain:'person'},previewMode:true,requestedClip:'slash_down',registeredClips:['slash_down']};assert.equal((await engine.run(binding,context)).ok,true);assert.equal(played,'slash_down');assert.equal((await engine.run(binding,{...context,previewMode:false})).ok,false);assert.equal((await engine.run(binding,{...context,registeredClips:[]})).ok,false);assert.equal((await engine.run({...binding,clip:'thrust'},context)).ok,false);});

@@ -4,12 +4,16 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import R from '@dimforge/rapier3d-compat/rapier.es.js';
 import {createPhysics,materialClass} from './physics-core.mjs';
 import {createAudio} from './audio-router.mjs';
+import {createActionEngine} from '../../action-engine.mjs';
+import {actionGuards} from '../../action-guards.mjs';
+import {resolveActionTarget} from '../../action-targets.mjs';
+import {createActionMotionAdapter} from '../../action-motion-adapter.mjs';
 const $=id=>document.getElementById(id),scene=new THREE.Scene(),clock=new THREE.Clock();
-const catalog={},registryRows=new Map();let references=[],combatMaster=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
+const catalog={},registryRows=new Map();let references=[],combatMaster=null,combatEngine=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
 function objectPath(p){return '../../'+p;}
 async function loadRegistry(){
- const [r,t,c]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'})]);if(!r.ok||!t.ok||!c.ok)throw Error('管理台帳の取得に失敗しました');
- const registry=await r.json();references=(await t.json()).files;combatMaster=await c.json();
+ const [r,t,c,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'}),fetch('../../action-master.json'),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!c.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
+ const registry=await r.json();references=(await t.json()).files;combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&row.candidateModel&&row.status!=='retired')catalog[row.id]=[row.domain,row.name,objectPath(row.candidateModel),row.viewerMaterialId||'WOOD_DARK_OAK'];}
  if(!Object.keys(catalog).length)throw Error('有効な登録モデルなし');
 }
@@ -56,14 +60,16 @@ function updateCutaway(){
  }
 }
 function playMotion(name){
- if(!mixer||!clip)return;
- const c=clip.find(x=>x.name===name);if(!c)return;
+ if(!mixer||!clip)return false;
+ const c=clip.find(x=>x.name===name);if(!c)return false;
  const cfg=combatMaster?.actions?.find(x=>x.clip===name);const next=mixer.clipAction(c);if(activeAnimation&&activeAnimation!==next)activeAnimation.fadeOut(.13);
  next.reset();next.enabled=true;next.setEffectiveWeight(1);next.setLoop(cfg?.loop?THREE.LoopRepeat:THREE.LoopOnce,cfg?.loop?Infinity:1);next.clampWhenFinished=!cfg?.loop;next.fadeIn(.12).play();activeAnimation=next;
  $('clip').value=name;
  if(currentDomain==='person'){activePersonMotion=name;$('readout').textContent='戦闘モーション: '+(cfg?.label||name)+' / '+name;$('status').textContent='未承認の実モデル / 物理演算準備完了（人物モーション）';$('events').textContent='motion '+name+' / 骨格に結合';}
  else if(/open/i.test(name))audio?.play({eventId:'door_open',materialId:'WOOD',energyJ:1});
+ return true;
 }
+async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const result=await combatEngine.run({actionId:name,clip:name,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:name,registeredClips:clip.map(a=>a.name)});if(!result.ok)status('モーション条件不成立: '+result.reason);return result.ok;}
 async function load(id){
  if(!catalog[id])throw Error('有効な登録候補なし');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id],row=registryRows.get(id);
  const root=new THREE.Group();const gltf=await new GLTFLoader().loadAsync(path);if(seq!==serial)return;currentDomain=domain;wrapper=root;root.add(gltf.scene);scene.add(root);root.updateMatrixWorld(true);
@@ -129,7 +135,7 @@ async function init(){
  $('skeleton').onchange=()=>{if(skeleton)skeleton.visible=$('skeleton').checked;};$('cutaway').onchange=updateCutaway;$('floorView').onchange=updateCutaway;
  $('part').onchange=()=>{showPlacementLink();if(currentDomain==='person'&&$('isolate').checked)for(const [id,e] of entries)e.mesh.visible=id===$('part').value;};
  $('isolate').onchange=()=>{if(currentDomain==='person')for(const [id,e] of entries)e.mesh.visible=!$('isolate').checked||id===$('part').value;};
- $('animate').onclick=()=>playMotion($('clip').value);$('combat').addEventListener('click',e=>{if(e.target.dataset.motion)playMotion(e.target.dataset.motion);});
+ $('animate').onclick=()=>runCombatMotion($('clip').value);$('combat').addEventListener('click',e=>{if(e.target.dataset.motion)runCombatMotion(e.target.dataset.motion);});
  await load($('asset').value);render();
 }
 window.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(frame);cleanup();audio?.dispose();renderer?.dispose();});
