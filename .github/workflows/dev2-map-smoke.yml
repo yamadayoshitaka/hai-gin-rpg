@@ -58,3 +58,5 @@ jobs:
 # Re-run after updating obstacle collision margin assertion (2026-12-23).
 
 # Rebuild r16 scene bundle to match the viewer identity and cache-bust URL.
+
+# Rebuild r17 after joystick deadzone and app blur release hardening.
