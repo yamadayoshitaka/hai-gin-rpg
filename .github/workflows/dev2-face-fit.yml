@@ -7,6 +7,7 @@ on:
       - 'dev2-modules/objects/unified/person-engine/face_regions.py'
       - 'dev2-modules/objects/unified/person-engine/landmark_adapter.py'
       - 'dev2-modules/objects/unified/person-engine/detect_face.py'
+      - 'dev2-modules/objects/unified/person-engine/select_faces.py'
       - '.github/workflows/dev2-face-fit.yml'
   workflow_dispatch:
 permissions:
@@ -67,10 +68,13 @@ jobs:
           (out/"report.json").write_text(json.dumps({"results":results,"modelLicenseReviewed":False,"modelDigestIndependentlyVerified":False,"reviewRequired":True},indent=2))
           assert results, "No single face detected in candidate crops"
           PY
+      - name: Normalize and deduplicate detected faces
+        run: python select_faces.py "$RUNNER_TEMP/face-evidence/report.json" "$RUNNER_TEMP/face-evidence/selected.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: face-inference-evidence
           path: |
             ${{ runner.temp }}/face-evidence/report.json
+            ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/model.sha256
