@@ -1317,3 +1317,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開リポジトリ `yamadayoshitaka/hai-gin-rpg-dev2` の `Publish DEV2` workflow_dispatch run `51183368579` はcompleted/success。deploy-pagesおよび公開配信ファイル照合ステップともsuccess。
 - 公開ログに `Verified map viewer/bundle version: avatar-idle-walk-20261223-r16`、`All 143 served files match; rejected models removed` を確認。GitHub Pages側のviewer.htmlとscene.bundle.jsは統合ソースと一致。
 - スマホ実機の動作は未確認。確認URL: `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/viewer.html?v=r16-51183368579`。旧環境変更なし。
+
+
+## 2026-12-23 DEV2 r17 スティック誤入力防止
+- ユーザーが公開r16表示を実機確認済み。次工程としてモバイル操作の安全性を改善。
+- `2fdb9d2f`：scene.mjsの仮想スティックに7pxデッドゾーンと正規化移動量を導入。window blurおよびdocument visibilitychange(hidden)時に入力を解除。disposeで両リスナーを削除。移動軸・カメラ・衝突判定・既存GLBは変更しない。
+- `776600d3`：viewer.htmlの画面ラベル・bundle URLをr17へ更新。`78d07d1a`：scene.mjsのbuild IDをr17へ更新。
+- `15d08e26`：map smoke再起動によるscene.bundle.js再ビルドとdev2統合を要求。結果およびPages公開は確認待ち。
