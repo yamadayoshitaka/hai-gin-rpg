@@ -1072,3 +1072,5 @@ e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4  equipped-back.
 ### Posed candidate regression
 - validate_posed_candidate.py commit f4986d00; Blender CLI: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/validate_posed_candidate.py -- INPUT_GLB OUTPUT_DIR. Three orthographic PNG views, nine samples per imported NLA animation, finite evaluated vertices and stable vertex counts, displacement diagnostics, minimum 16 unique animations. No automatic approval; collision, orientation and likeness require review.
 - Existing dev2-envelope-candidate.yml will run the validator before artifact upload, with manual dispatch on dev2-objects and existing workflow-path push trigger. Candidate and evidence are runner-local; no existing GLB replacement. Execution and review integration pending.
+
+- Workflow 95a7466e, run 51060518647: numeric checks passed, render aborted 134 due to missing libEGL.so.1. Fix 6a5cc347 adds Mesa EGL/GL, Xvfb and xauth, LIBGL_ALWAYS_SOFTWARE=1 and xvfb-run. Push-triggered retry pending verification.
