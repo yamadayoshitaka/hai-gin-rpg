@@ -13,3 +13,10 @@ test('structure studio imports resolver and legacy adapter',()=>{
  assert.match(page,/normalizeObjectStructure\(data,x\.assetId\)/);
  assert.match(page,/graph\.resolve\(x\.assetId,\{allowCandidate:true\}\)/);
 });
+
+test('candidate viewer uses shared graph and safe model path',()=>{
+ const page=read('viewer.html');
+ assert.match(page,/graph\.resolve\(id,\{allowCandidate:true\}\)/);
+ assert.match(page,/candidateURL\.origin!==location\.origin/);
+ assert.match(page,/model\.src=candidateURL\.href/);
+});
