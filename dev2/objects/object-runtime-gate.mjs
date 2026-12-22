@@ -11,5 +11,7 @@ export function resolveRuntimeModel(registry,transfers,objectId){
     return {ok:false,objectId,diagnostics:[{code:'APPROVED_MODEL_PATH_MISSING_OR_INVALID',objectId}]};
   if(path===row.candidateModel)
     return {ok:false,objectId,diagnostics:[{code:'CANDIDATE_MODEL_NOT_ALLOWED_IN_RUNTIME',objectId}]};
-  return {ok:true,objectId,revision:row.activeRevision,path,bindings:result.object.bindings};
+  if(typeof row.activeModelSha256!=='string'||!/^[0-9a-f]{64}$/.test(row.activeModelSha256))
+    return {ok:false,objectId,diagnostics:[{code:'APPROVED_MODEL_DIGEST_MISSING_OR_INVALID',objectId}]};
+  return {ok:true,objectId,revision:row.activeRevision,path,sha256:row.activeModelSha256,bindings:result.object.bindings};
 }
