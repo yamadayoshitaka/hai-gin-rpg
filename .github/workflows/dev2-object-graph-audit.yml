@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/structure.html'
       - 'dev2-modules/objects/viewer.html'
+      - 'dev2-modules/objects/unified/engine/viewer.mjs'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/asset-transfer.json'
       - 'dev2-modules/objects/generated/**/structure*.json'
