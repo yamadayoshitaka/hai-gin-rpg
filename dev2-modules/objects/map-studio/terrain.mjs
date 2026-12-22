@@ -66,3 +66,21 @@ export function terrainEnvironmentState(cell,tile,{temperatureC=20,wetness=0,fir
  const erosion=rock?0:Math.min(1,Math.max(0,elapsedSeconds/86400))*moisture*.05;
  return {frozen,burning,burnProgress,moisture,erosion,walkable:tile.walkable||frozen&&water,materialState:burning?'burning':frozen?'frozen':moisture>.6?'wet':'normal'};
 }
+
+// Damage-to-terrain proposal. No map mutation: callers explicitly accept/reject edits.
+export function terrainImpactProposal(map,x,z,{force=0,radius=0.75,depth=0.5}={}){
+ if(!map||!Number.isInteger(x)||!Number.isInteger(z)||![force,radius,depth].every(Number.isFinite)||force<0||radius<=0||depth<0)throw Error('invalid terrain impact');
+ const edits=[];
+ if(force<1)return {edits,affected:0};
+ const cellRadius=Math.ceil(radius/map.cellSizeM);
+ for(let dz=-cellRadius;dz<=cellRadius;dz++)for(let dx=-cellRadius;dx<=cellRadius;dx++){
+  const px=x+dx,pz=z+dz;
+  if(px<0||pz<0||px>=map.width||pz>=map.height)continue;
+  const distance=Math.hypot(dx*map.cellSizeM,dz*map.cellSizeM);
+  if(distance>radius)continue;
+  const index=pz*map.width+px,cell=map.cells[index];
+  const delta=Math.min(depth,force*.15)*(1-distance/radius);
+  if(delta>0&&Number.isFinite(cell.height))edits.push({index,x:px,z:pz,oldHeight:cell.height,newHeight:Math.max(-20,Math.round((cell.height-delta)*100)/100)});
+ }
+ return {edits,affected:edits.length};
+}
