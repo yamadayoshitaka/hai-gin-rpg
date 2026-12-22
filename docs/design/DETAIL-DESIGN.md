@@ -1097,3 +1097,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Terrain boundaryMesh 281b1809 generates internal vertical seams between adjacent tile heights; scene e9371b02 renders seams and replaces whole-object bounds with per-mesh AABBs. No exact triangle collision or interior floor traversal yet. Build and visual verification pending.
 
 - 2D authoritative map editor undo/redo (30 snapshots), safe import/restore and move reset: 3793942e. Current 3D preview generates scene at runtime; final persistent optimized 3D output remains pending. No browser test yet.
+
+- Persistent map compilation: map-studio/compile.mjs 71bbb865 exports compileMap(map,tiles,assets) -> silver-reign-map v1 with grouped terrain vertices/indices, boundary mesh, shared model paths, transformed instances and walkCells. Editor export button e58a8474 downloads map-compiled.json. Runtime compiled-data reader, automated persistence and verification pending; no existing GLB modifications.
