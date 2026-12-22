@@ -896,3 +896,10 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 
 ### 実原画初回バッチ完走 (2026-12-22)
 - run 50962295285, job 157327416552: GitHub上で全工程成功確認（依存導入、回帰、登録済みTABLE_001実原画、成果物保存）。artifact recognition-candidate ID 17506543472、2481714 bytes。未承認候補、視覚品質や実機動作は未確認。公開なし。即時再開時はこのrunを直接参照し、対象を新規原画へ切り替える。
+
+### 不足情報補完・新規木製シャンデリア (2026-12-22)
+- ユーザー指示「ないものは補完して」に対応。f33161b6/8fcd3065: inferredFields に補完項目と根拠を記録し、品質検証に inferred_information_review を追加。原画事実・推定・承認を混同しない。実寸欠落は仮全高・原画比率で候補化、形状/材料/モーションは用途から補完可。
+- CHANDELIER_002 新規原画生成・登録・実行入力コミット 45885ae00705726619aee13f3f55609d983b624e。原画 references/CHANDELIER_002/reference.png、blob 83fd48783aa30fbe5aa315a011a6c354c9bfacf5、SHA256 4235510ee01079725532b4f90b862c73ee698063c53ad616e861674c87dc5695、1536×1024、1451639 bytes。旧001原画は保持。
+- 五方向図・寸法表の新設計（幅0.9/奥行0.9/高さ1.0m、6灯）。方向欄は実画像に対応する明示cropPxを指定しOCR誤分類を避ける。素材追加はdraft（黒鉄、真鍮、暖色ガラス）、主要材はダークオーク。部品21（天井ベース・鎖・中心軸・腕6・受皿6・灯6）、top拘束付き領域推定、strike→sway_on_strikeクリップ（剛体仮モーション）。既存action masterを使用。材質・寸法・領域・動きは候補。物理・照明・衝突・正式承認は未検証。
+- ローカル画像の白背景簡易マスクで21部品構成生成・既存ASSY検証成功、5方向投影IoU front .974/right .966/back .981/left .967/top 1.0（レンダー一致度ではない、正式のGrabCut経路はActionsで確認する）。
+- 次: 45885ae0のpush run確認→GLB/品質/モーション確認→承認工程。旧候補・公開サイトは変更しない。
