@@ -38,7 +38,7 @@ try{
   }
  }
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
- if(walkButton){walkButton.click();status.textContent='剣士の歩行試験を開始しました。左下スティックで移動してください。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
+ if(walkButton){walkButton.click();const started=walkButton.textContent.trim()==='俯瞰に戻る';status.textContent=(started?'剣士の歩行試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
  else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
 }catch(e){status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>
