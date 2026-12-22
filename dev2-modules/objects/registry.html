@@ -2,7 +2,7 @@
 import {loadJSON,element,objectId,href} from './studio-ui.mjs';
 const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
 try{
- const registry=await loadJSON('./registry.json');
+ const registry=await loadJSON('./registry.json?v='+Date.now());
  const items=registry.items.filter(x=>x.candidateRevision||x.activeRevision);
  if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
  const categoryLabel=id=>id==='furniture'?'家具':id;
