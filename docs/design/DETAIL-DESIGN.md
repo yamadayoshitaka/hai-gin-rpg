@@ -1284,3 +1284,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `91047c67`：`scene.mjs` のAnimationMixer更新処理で歩行Actionと待機Actionを独立制御。従来は待機Actionのpaused更新が歩行Action存在時の内側にあり、歩行クリップのないモデルで待機制御されなかった。歩行速度閾値0.08m/s、速度係数0.6〜2倍、既存モデル・カメラ・移動方向は維持。
 - `9628b870`：`dev2-map-smoke.yml` のpush起動を利用して既存バンドルを再ビルド・統合する。Actions run `51108041017` は確認時点でqueued。成功・統合・公開は未確認。
 - 先行CI `51107768166`（viewer版整合）はsuccess。GLB実機アニメーションは未検証。旧環境変更・既存GLB再生成なし。
+
+
+## 2026-12-23 DEV2 マップSmoke失敗の原因修正と再実行
+- `51108055179` map smoke失敗をActionsジョブログで特定。`terrain.test.mjs` が `placementTransform(p,map)` と2引数で呼び出しており、実装の第3引数 `tiles` がundefinedとなり `.get` でTypeError。地形本体の不具合ではなくテストfixtureの呼出契約違反。
+- `de21362a`：テスト用マップセルに `tile:'grass'` を追加し、実タイル定義から作成したMapを第3引数へ渡す。既存の期待値と地形ロジックは維持。
+- `8b57e5ef`：`.github/workflows/dev2-map-smoke.yml` を更新してpushトリガーの再試行を起動。新run `51108271669` は確認時点queued。成功、バンドル生成、統合・公開は結果確定後に判定。
+- 別の `DEV2 map preview bundle` run `51108041017` はsuccess。これはsmokeの成功と同義ではない。旧環境・GLB変更なし。
