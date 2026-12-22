@@ -1194,3 +1194,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `walk.mjs` は四隅の双線形補間ではなく描画と同じ対角線で分割した2三角形の平面補間を採用。描画メッシュと接地高さの不一致を抑止。
 - `terrain-regression.test.mjs` に描画頂点と接地高さの一致テストを追加。
 - 実機の4方向スティック・3〜12m/s・カメラ・急勾配制限・人物GLB差替・失敗時復旧は継続検証。バンドル生成、DEV2統合、公開Actions、スマホ表示確認は成功証跡を別途必要とする。
+
+
+## 2026-12-23 DEV2 地形勾配歩行制限 r10
+- `walk.mjs`: 通常地形は接地高さのX/Z中央差分から傾斜を推定し、40度超の斜面への進入を抑止。明示的な階段は既存の段差判定を優先し、崖は歩行不可のまま。
+- `terrain-regression.test.mjs`: 緩斜面の通行と急斜面の進入阻止を検証。
+- `scene.mjs` ビルドID `terrain-slope-limit-20261223-r10`、`viewer.html` r10、JSクエリキーを一致させる。既存GLB再生成なし。
+- 公開先 `hai-gin-rpg-dev2` の `publish-dev2.yml` に残る固定r9ラベル検証を可変ラベル検証へ修正（公開先ワークフローのみ）。コミット `d6765447`。
+- Actions成功・公開ファイル・実機操作の最終確認は実行結果に基づき別途記録する。
