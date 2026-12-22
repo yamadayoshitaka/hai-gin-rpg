@@ -26,7 +26,7 @@ try{
  for(const x of entries){const a=element('article','');const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
  if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
  else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
- a.append(element('div',state(x)));d.append(a);}
+ a.append(element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));a.append(element('div',state(x)));d.append(a);}
  return d;
  }));
  return section;
