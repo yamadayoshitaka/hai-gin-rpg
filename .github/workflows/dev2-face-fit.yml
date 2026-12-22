@@ -14,6 +14,7 @@ on:
       - 'dev2-modules/objects/unified/person-engine/source_vertices.py'
       - 'dev2-modules/objects/unified/person-engine/calibrate_projection.py'
       - 'dev2-modules/objects/unified/person-engine/project_bindings.py'
+      - 'dev2-modules/objects/unified/person-engine/preview_faces.py'
       - '.github/workflows/dev2-face-fit.yml'
   workflow_dispatch:
 permissions:
@@ -98,6 +99,8 @@ jobs:
           r=propose({"landmarksPx":{"1":[30,30]}},{"coordinates":{"7":[1,0,0]}},{"owners":{"nose":[7]}},{"regions":{"nose":[1]}},p,1)
           assert r["regions"]["nose"]["1"]["vertex"]==7 and not r["approved"]
           PY
+      - name: Render registered face review overlay
+        run: python preview_faces.py ../../references/PERSON_REF_001/reference.png "$RUNNER_TEMP/face-evidence/views.json" "$RUNNER_TEMP/face-evidence/face-review.jpg"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -106,6 +109,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/face-review.jpg
             ${{ runner.temp }}/face-evidence/ownership.json
             ${{ runner.temp }}/face-evidence/source-vertices.json
             ${{ runner.temp }}/face-evidence/model.sha256
