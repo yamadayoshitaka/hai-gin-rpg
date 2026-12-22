@@ -182,6 +182,22 @@ jobs:
               results.append(result)
           (root/"refined-anchors.json").write_text(json.dumps(results,indent=2))
           PY
+      - name: Test separate corrected OBJ export
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from export_corrected_source import export
+          with TemporaryDirectory() as tmp:
+              src=Path(tmp)/"base.obj"
+              dst=Path(tmp)/"candidate.obj"
+              original="v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
+              src.write_text(original)
+              result=export(src,dst,{"0":[0,0,0]},{"coordinates":{"0":[0.05,0,0]}},{"approved":True,"identityReviewed":True},0.1)
+              assert src.read_text()==original
+              assert dst.read_text().splitlines()[-1]=="f 1 2 3"
+              assert result["vertexCount"]==3 and result["correctedCount"]==1
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
