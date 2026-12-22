@@ -1250,3 +1250,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 開発コミット 55b6eccc：.github/workflows/dev2-integrate.yml で world.previewEntry を objects/map-studio/hierarchy.html に設定し、worldを共通候補ビューアへ強制上書きする処理を除外。既存世界階層ファイルの存在確認を条件とする。
 - 開発先 dev2-objects 限定、統合先 dev2、公開先 hai-gin-rpg-dev2 限定。旧DEV/STAGE/PROD/OWへの書込・既存GLB再生成は禁止。
 - 注意：統合ワークフローは push 時に動くが、実行結果・dev2反映・公開反映・実機遷移成功は個別に確認すること。
+
+
+## 2026-12-23 DEV2 r13残留表示の実機解消記録
+- ユーザー実機ではマップ専用3Dビューアの表示が `人物読込状態修正版 r13` / `avatar-feedback-20261223-r13` に残留していた。
+- GitHub読取検査：`dev2-objects` と統合先 `dev2` の `viewer.html` はいずれも `スティック表示修正版 r15（画面固定）`。統合先 `scene.bundle.js` もr15。公開先 `hai-gin-rpg-dev2` のPublish DEV2 run `51105913941` はsuccess。
+- `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/viewer.html?v=r15-20261223` を案内後、ユーザーが「直りました」と報告。r13残留表示の解消を実機確認済みとして記録する。公開ファイル内容の直接照合と4方向操作・人物モデル切替の実機合格は別途必要。
+- 原因は公開切替タイミングまたはHTMLキャッシュの可能性があるが未確定。今後はメニュー遷移URLのバージョンキー・公開HTML・bundle BUILD_ID・Actions成功を一組で照合し、再発時はキャッシュ削除を求める前に配信経路を調査する。
+- 既存GLB再生成なし。旧DEV/STAGE/PROD/OW変更禁止。
