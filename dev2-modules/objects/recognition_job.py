@@ -37,6 +37,9 @@ def validate(req, materials):
     horizontal=req.get("horizontalConstraintViews",[])
     if not isinstance(horizontal,list) or any(v not in ("top","bottom") for v in horizontal) or len(set(horizontal))!=len(horizontal): raise ValueError("invalid horizontalConstraintViews")
     if not req.get("sources"): raise ValueError("sources required")
+    for item in req.get("inferredFields",[]):
+        if not isinstance(item,dict) or not all(isinstance(item.get(k),str) and item[k].strip() for k in ("field","reason")):
+            raise ValueError("inference provenance requires field and reason")
     for s in req["sources"]:
         if s["role"] not in ROLES: raise ValueError("unknown source role")
     parts = req.get("parts",[])
@@ -216,11 +219,12 @@ def build(req, output, evidence, lineage, materials, resolution=64):
     if any(p["overlapVoxels"] for p in rows): blockers.append("part_overlap_review")
     if not set(VIEWS)<=set(images): blockers.append("missing_directional_views")
     if dimension_source.startswith("provisional"): blockers.append("provisional_dimensions")
+    if req.get("inferredFields"): blockers.append("inferred_information_review")
     if req["domain"]=="building": blockers.append("interior_structural_review")
     if req["domain"]=="person": blockers.append("deformable_skin_and_face_review")
     plan={"objectId":req["objectId"],"domain":req["domain"],"dimensionsM":dims,"dimensionSource":dimension_source,"horizontalConstraintViews":req.get("horizontalConstraintViews",[]),
           "ocrDimensions":candidates,"dimensionConflicts":dimension_conflicts,"gridShape":shape,"parts":rows,"actions":req.get("actions",[]),
-          "sourceLineage":lineage,"quality":{"projectionComparison":comparisons,"method":"voxel projection, not rendered image comparison","blockingIssues":blockers},
+          "sourceLineage":lineage,"inferredFields":req.get("inferredFields",[]),"quality":{"projectionComparison":comparisons,"method":"voxel projection, not rendered image comparison","blockingIssues":blockers},
           "status":"candidate","registrationReady":False,"reviewRequired":True}
     write(output/"recognition-plan.json",plan)
     return plan
