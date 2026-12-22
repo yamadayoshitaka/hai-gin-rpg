@@ -1,0 +1,294 @@
+{
+  "assetId": "DEMO_BUILDING",
+  "domain": "building",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "floor",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        -0.10000000149011612
+      ]
+    },
+    {
+      "id": "west",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -1.9500000476837158,
+        0.0,
+        1.5
+      ]
+    },
+    {
+      "id": "east",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        1.9500000476837158,
+        0.0,
+        1.5
+      ]
+    },
+    {
+      "id": "north",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        1.9500000476837158,
+        1.5
+      ]
+    },
+    {
+      "id": "southL",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -1.25,
+        -1.9500000476837158,
+        1.5
+      ]
+    },
+    {
+      "id": "southR",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        1.25,
+        -1.9500000476837158,
+        1.5
+      ]
+    },
+    {
+      "id": "lintel",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        -1.9500000476837158,
+        2.700000047683716
+      ]
+    },
+    {
+      "id": "door",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -0.47999998927116394,
+        -1.9500000476837158,
+        0.0
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "floor",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        -0.10000000149011612
+      ],
+      "sizeM": [
+        4.0,
+        4.0,
+        0.20000000298023224
+      ],
+      "massKg": 2240.000033378601,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "floor",
+      "estimated": true
+    },
+    {
+      "partId": "west",
+      "shape": "box",
+      "centerM": [
+        -1.9500000476837158,
+        0.0,
+        1.5
+      ],
+      "sizeM": [
+        0.10000000149011612,
+        4.0,
+        3.0
+      ],
+      "massKg": 840.0000125169754,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "west",
+      "estimated": true
+    },
+    {
+      "partId": "east",
+      "shape": "box",
+      "centerM": [
+        1.9500000476837158,
+        0.0,
+        1.5
+      ],
+      "sizeM": [
+        0.10000000149011612,
+        4.0,
+        3.0
+      ],
+      "massKg": 840.0000125169754,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "east",
+      "estimated": true
+    },
+    {
+      "partId": "north",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        1.9500000476837158,
+        1.5
+      ],
+      "sizeM": [
+        4.0,
+        0.10000000149011612,
+        3.0
+      ],
+      "massKg": 840.0000125169754,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "north",
+      "estimated": true
+    },
+    {
+      "partId": "southL",
+      "shape": "box",
+      "centerM": [
+        -1.25,
+        -1.9500000476837158,
+        1.5
+      ],
+      "sizeM": [
+        1.5,
+        0.10000000149011612,
+        3.0
+      ],
+      "massKg": 315.0000046938658,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "southL",
+      "estimated": true
+    },
+    {
+      "partId": "southR",
+      "shape": "box",
+      "centerM": [
+        1.25,
+        -1.9500000476837158,
+        1.5
+      ],
+      "sizeM": [
+        1.5,
+        0.10000000149011612,
+        3.0
+      ],
+      "massKg": 315.0000046938658,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "southR",
+      "estimated": true
+    },
+    {
+      "partId": "lintel",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        -1.9500000476837158,
+        2.700000047683716
+      ],
+      "sizeM": [
+        1.0,
+        0.10000000149011612,
+        0.6000000238418579
+      ],
+      "massKg": 42.00000229477885,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "lintel",
+      "estimated": true
+    },
+    {
+      "partId": "door",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        -1.9500000476837158,
+        1.0499999523162842
+      ],
+      "sizeM": [
+        0.9599999785423279,
+        0.05999999865889549,
+        2.0999999046325684
+      ],
+      "massKg": 84.671992369652,
+      "densityKgM3": 700,
+      "motionType": "kinematic",
+      "colliderNode": "door",
+      "estimated": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "open_door",
+      "actionId": "open",
+      "targets": [
+        "door"
+      ],
+      "durationSec": 1
+    }
+  ],
+  "animations": [
+    "open_door"
+  ],
+  "glbSha256": "e152e3cd2a0ec9512d4a6aa54cbb9f85bbca4772397e9e31ba963203d26263ed",
+  "meshCount": 8,
+  "skinCount": 0,
+  "building": {
+    "floors": [
+      {
+        "id": "F1",
+        "elevationM": 0
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "floorId": "F1",
+        "boundsM": [
+          -1.9,
+          -1.9,
+          1.9,
+          1.9
+        ]
+      }
+    ],
+    "openings": [
+      {
+        "partId": "door",
+        "clearWidthM": 1,
+        "clearHeightM": 2.4
+      }
+    ]
+  }
+}

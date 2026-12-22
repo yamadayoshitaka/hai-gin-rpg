@@ -1,0 +1,93 @@
+{
+  "assetId": "DEMO_OBJECT",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.11999999731779099
+      ]
+    },
+    {
+      "id": "lid",
+      "parentId": "base",
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.30000001192092896,
+        0.23999999463558197
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "base",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.11999999731779099
+      ],
+      "sizeM": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.23999999463558197
+      ],
+      "massKg": 60.4800034546852,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "base",
+      "estimated": true
+    },
+    {
+      "partId": "lid",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.28999999165534973
+      ],
+      "sizeM": [
+        0.6000000238418579,
+        0.6000000238418579,
+        0.10000000149011612
+      ],
+      "massKg": 25.200002378225395,
+      "densityKgM3": 700,
+      "motionType": "kinematic",
+      "colliderNode": "lid",
+      "estimated": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "open_lid",
+      "actionId": "open",
+      "targets": [
+        "lid"
+      ],
+      "durationSec": 1
+    }
+  ],
+  "animations": [
+    "open_lid"
+  ],
+  "glbSha256": "a3a2daf1ca06620de7a97070cfd1a489b8473668c1da5d97ea15c700ba28e317",
+  "meshCount": 2,
+  "skinCount": 0
+}

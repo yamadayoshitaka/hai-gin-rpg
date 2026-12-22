@@ -1,0 +1,244 @@
+{
+  "assetId": "DEMO_MAP_TILE",
+  "domain": "map_tile",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "terrain",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK"
+    }
+  ],
+  "physics": [
+    {
+      "partId": "terrain",
+      "shape": "triangle_mesh",
+      "verticesM": [
+        [
+          0.0,
+          0.0,
+          0
+        ],
+        [
+          1.0,
+          0.0,
+          0
+        ],
+        [
+          2.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          1.0,
+          0
+        ],
+        [
+          1.0,
+          1.0,
+          0.3
+        ],
+        [
+          2.0,
+          1.0,
+          0.6
+        ],
+        [
+          0.0,
+          2.0,
+          0
+        ],
+        [
+          1.0,
+          2.0,
+          0.4
+        ],
+        [
+          2.0,
+          2.0,
+          0.8
+        ]
+      ],
+      "triangles": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          5,
+          4
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          7,
+          6
+        ],
+        [
+          4,
+          5,
+          8
+        ],
+        [
+          4,
+          8,
+          7
+        ]
+      ],
+      "motionType": "static",
+      "walkability": [
+        {
+          "triangle": [
+            0,
+            1,
+            4
+          ],
+          "slopeDeg": 16.69925073762194,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            0,
+            4,
+            3
+          ],
+          "slopeDeg": 16.69925073762194,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            1,
+            2,
+            5
+          ],
+          "slopeDeg": 24.094841259581056,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            1,
+            5,
+            4
+          ],
+          "slopeDeg": 22.98976958583906,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            3,
+            4,
+            7
+          ],
+          "slopeDeg": 17.548398638258146,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            3,
+            7,
+            6
+          ],
+          "slopeDeg": 21.801408877810637,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            4,
+            5,
+            8
+          ],
+          "slopeDeg": 19.827030000097146,
+          "walkable": true
+        },
+        {
+          "triangle": [
+            4,
+            8,
+            7
+          ],
+          "slopeDeg": 22.406867581691834,
+          "walkable": true
+        }
+      ],
+      "edges": {
+        "north": [
+          0,
+          0.4,
+          0.8
+        ],
+        "south": [
+          0,
+          0,
+          0.2
+        ],
+        "west": [
+          0,
+          0,
+          0
+        ],
+        "east": [
+          0.2,
+          0.6,
+          0.8
+        ]
+      }
+    }
+  ],
+  "actions": [],
+  "animations": [],
+  "glbSha256": "628368329dcfaf6b4a10eede09163cf9ae369fe69acb92c7e0c01be407a9f1d1",
+  "meshCount": 1,
+  "skinCount": 0,
+  "terrain": {
+    "heightsM": [
+      [
+        0,
+        0,
+        0.2
+      ],
+      [
+        0,
+        0.3,
+        0.6
+      ],
+      [
+        0,
+        0.4,
+        0.8
+      ]
+    ],
+    "cellSizeM": [
+      1,
+      1
+    ],
+    "maxSlopeDeg": 35,
+    "materialId": "WOOD_DARK_OAK"
+  }
+}

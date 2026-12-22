@@ -1,0 +1,38 @@
+name: DEV2 four-domain candidate verification
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/**'
+      - '.github/workflows/dev2-unified.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Generate and verify the four candidate types
+        run: |
+          set -euo pipefail
+          cd dev2-modules/objects
+          for request in unified/templates/*.json; do
+            python3 unified/run.py "$request" --work "${RUNNER_TEMP}/unified"
+          done
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          candidates=list(Path('unified/examples').glob('*/candidate.json'))
+          assert len(candidates)==4
+          for path in candidates:
+              q=json.loads(path.read_text())
+              assert q['approvalRequired'] and not q['publicationAllowed']
+              assert hashlib.sha256((path.parent/'candidate.glb').read_bytes()).hexdigest()==q['glbSha256']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: four-domain-candidates
+          path: ${{ runner.temp }}/unified

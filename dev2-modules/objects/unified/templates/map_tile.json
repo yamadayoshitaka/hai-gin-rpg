@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "domain": "map_tile",
+  "assetId": "DEMO_MAP_TILE",
+  "mode": "structured_prototype",
+  "reviewRequired": true,
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "terrain": {
+    "heightsM": [
+      [
+        0,
+        0,
+        0.2
+      ],
+      [
+        0,
+        0.3,
+        0.6
+      ],
+      [
+        0,
+        0.4,
+        0.8
+      ]
+    ],
+    "cellSizeM": [
+      1,
+      1
+    ],
+    "maxSlopeDeg": 35,
+    "materialId": "WOOD_DARK_OAK"
+  },
+  "actions": []
+}

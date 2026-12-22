@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "domain": "building",
+  "assetId": "DEMO_BUILDING",
+  "mode": "structured_prototype",
+  "reviewRequired": true,
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "floor",
+      "centerM": [
+        0,
+        0,
+        -0.1
+      ],
+      "sizeM": [
+        4,
+        4,
+        0.2
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "west",
+      "centerM": [
+        -1.95,
+        0,
+        1.5
+      ],
+      "sizeM": [
+        0.1,
+        4,
+        3
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "east",
+      "centerM": [
+        1.95,
+        0,
+        1.5
+      ],
+      "sizeM": [
+        0.1,
+        4,
+        3
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "north",
+      "centerM": [
+        0,
+        1.95,
+        1.5
+      ],
+      "sizeM": [
+        4,
+        0.1,
+        3
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "southL",
+      "centerM": [
+        -1.25,
+        -1.95,
+        1.5
+      ],
+      "sizeM": [
+        1.5,
+        0.1,
+        3
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "southR",
+      "centerM": [
+        1.25,
+        -1.95,
+        1.5
+      ],
+      "sizeM": [
+        1.5,
+        0.1,
+        3
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "lintel",
+      "centerM": [
+        0,
+        -1.95,
+        2.7
+      ],
+      "sizeM": [
+        1,
+        0.1,
+        0.6
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "door",
+      "centerM": [
+        0,
+        -1.95,
+        1.05
+      ],
+      "sizeM": [
+        0.96,
+        0.06,
+        2.1
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -0.48,
+        -1.95,
+        0
+      ],
+      "motionType": "kinematic"
+    }
+  ],
+  "building": {
+    "floors": [
+      {
+        "id": "F1",
+        "elevationM": 0
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R1",
+        "floorId": "F1",
+        "boundsM": [
+          -1.9,
+          -1.9,
+          1.9,
+          1.9
+        ]
+      }
+    ],
+    "openings": [
+      {
+        "partId": "door",
+        "clearWidthM": 1,
+        "clearHeightM": 2.4
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "open_door",
+      "actionId": "open",
+      "durationSec": 1,
+      "tracks": [
+        {
+          "targetId": "door",
+          "keyframes": [
+            {
+              "timeSec": 0
+            },
+            {
+              "timeSec": 1,
+              "rotationDeg": [
+                0,
+                0,
+                90
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
