@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {terrainMesh,placementTransform} from './terrain.mjs';
+const {tiles}=JSON.parse(readFileSync(new URL('./tiles.json',import.meta.url)));
+assert.equal(tiles.length,10);for(const tile of tiles){const m=terrainMesh(tile,2,2);assert(m.vertices.every(Number.isFinite));assert(m.indices.every(i=>Number.isInteger(i)&&i>=0&&i<m.vertices.length/3));assert.equal(m.indices.length%3,0);assert.equal(m.walkable,tile.walkable);}
+assert.throws(()=>terrainMesh(tiles[0],NaN));assert.deepEqual(placementTransform({x:0,z:0,rotation:90},{width:1,cellSizeM:2,cells:[{height:3}]}),{position:[1,3,1],rotationY:-Math.PI/2});console.log('terrain tests passed');
+
+import {groundAt,moveWalker} from './walk.mjs';const palette=new Map(tiles.map(t=>[t.id,t]));const map={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:0},{tile:'water',height:0},{tile:'grass',height:2}]};assert.equal(groundAt(map,palette,2.5,1),null);assert.deepEqual(moveWalker(map,palette,[],{x:1.9,y:0,z:1},.2,0),{x:1.9,y:0,z:1});assert.deepEqual(moveWalker(map,palette,[{minX:1.5,maxX:2,minZ:0,maxZ:2,minY:0,maxY:3}],{x:1,y:0,z:1},.4,0),{x:1,y:0,z:1});console.log('walk tests passed');
