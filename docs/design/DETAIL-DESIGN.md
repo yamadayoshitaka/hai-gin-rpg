@@ -1436,3 +1436,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06実行ゲートSHA256整合: `c48a119b` 残存していた非GLBテストfixtureをGLB v2に修正（前回監査run 51198150297の失敗原因）。`1416bf7f` で object-runtime-gate.mjs が approved の activeModelSha256 を必須とし、`3bae1c10` でモデル読み込みcallbackへsha256を渡す。`d0b76949`/`504b9d34`/`a2906eaf`/`e6c73627` テスト整合・欠落拒否テスト。ブラウザでのダウンロードバイト照合は呼出側責任、実ゲームへの接続未完了。既存候補の承認なし。
 
 - G06ブラウザ取得GLB検証: run 51198564995 の監査失敗は inventory.test.mjs の承認fixtureにSHA256欠落。`28a0fa84`修正。`775ce796` object-runtime-verified-fetch.mjs にWebCrypto SHA-256で取得GLB実バイトと承認digestを照合する関数追加（glTF v2ヘッダ簡易検証、照合前パーサ投入禁止）。`f41fe892` テスト、`362c1ab2` 監査CI接続。ゲーム本体への使用接続は未完了、モデル取得callbackで使用が必要。候補モデルを承認しない。
+
+- G06承認GLBパーサ接続: `5f877ad0` object-runtime-verified-loader.mjs を追加。loadApprovedRuntimeObject→fetchVerifiedRuntimeGlb（WebCrypto SHA256）→parseGlbの順で接続し、候補/改ざんファイルをパーサへ渡さない。`07a226bd` 回帰テスト、`ea1a7963` 監査CI接続。ゲーム本体の実シーン/GLTFLoaderへの組込は別工程で未実施。直前監査 run 51198752933成功、run 51198855091実行中。旧環境変更なし。
