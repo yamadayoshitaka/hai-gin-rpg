@@ -1228,3 +1228,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 不具合: r12/r13の移動方向追従カメラが入力方向へ回転し、下入力でも常に前進に見える。
 - `scene.mjs`: カメラの水平向きをワールド固定（人物のZ+側から注視）に変更し、人物位置のみ追従。スティック下は画面手前、上は画面奥、左右は画面左右へ移動。人物の向きは移動方向に回転する。
 - ビルド `screen-direction-20261223-r14`、ビューアラベルr14。既存GLB再生成なし。実機で上下左右と公開反映を確認する。
+
+
+## 2026-12-23 DEV2 スティック表示修正 r15
+- 原因: `viewer.html` の `#scene [aria-label=...]` が `position:absolute!important` を指定し、後から追加した固定配置指定より優先される。画面領域の高さも小さい。
+- 対応: `#scene` 内のスティックを `position:fixed!important`、左16px、画面下20px＋safe area、最前面z-indexで表示。3D領域は `100dvh - 160px`、最小320pxに拡張。
+- 旧r4固定のバンドル照合条件をr15に更新。`scene.mjs` と `viewer.html` のIDは `joystick-visible-20261223-r15` で同期。
+- 開発コミット `a2123bf1`, `e92c0673`, `f727e10a`。既存GLB再生成なし。Actionsと公開反映の結果は別途確認。
