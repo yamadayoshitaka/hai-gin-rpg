@@ -1258,3 +1258,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/viewer.html?v=r15-20261223` を案内後、ユーザーが「直りました」と報告。r13残留表示の解消を実機確認済みとして記録する。公開ファイル内容の直接照合と4方向操作・人物モデル切替の実機合格は別途必要。
 - 原因は公開切替タイミングまたはHTMLキャッシュの可能性があるが未確定。今後はメニュー遷移URLのバージョンキー・公開HTML・bundle BUILD_ID・Actions成功を一組で照合し、再発時はキャッシュ削除を求める前に配信経路を調査する。
 - 既存GLB再生成なし。旧DEV/STAGE/PROD/OW変更禁止。
+
+
+## 2026-12-23 DEV2 ビューア人物切替・スマホヘッダー修正
+- `521fd262`：`dev2-modules/objects/map-studio/viewer.html` の人物選択変更時、`sessionStorage` を保持したままURLの `avatar` と `refresh` クエリを更新して `location.replace` する。古いHTMLを再利用しやすい単純reloadを避け、選択した未承認を含む人物候補の再読込を促す。実機モデル描画・アニメーション切替成功は未確認。
+- 登録済みマップJSONの取得に `cache:'no-store'` を指定し、2D更新後に旧JSONを読むリスクを低減。既存のcompiledパラメータを維持。
+- スマホ幅でheaderを折返し、文字列が横方向にはみ出さないCSSを追加。スティック・エンジンBUILD_ID r15は変更しない。
+- dev2-objectsへのコミットのみ実施。統合・公開Actions成功と実機検証は別途確認。既存GLB再生成なし。
