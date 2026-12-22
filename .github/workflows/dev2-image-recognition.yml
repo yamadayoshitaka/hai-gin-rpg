@@ -1,0 +1,60 @@
+name: DEV2 image recognition candidate
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/recognition-request.json'
+      - '.github/workflows/dev2-image-recognition.yml'
+      - 'dev2-modules/objects/recognition_job.py'
+      - 'dev2-modules/objects/recognition_blender.py'
+      - 'dev2-modules/objects/registration/run_recognition.py'
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Previous recognition run ID (optional)
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dev2-image-recognition
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy tesseract-ocr tesseract-ocr-eng tesseract-ocr-jpn
+          python -m pip install 'numpy<2' pillow 'opencv-python-headless<4.12' 'paddlepaddle==2.6.2' 'paddleocr==2.9.1'
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+      - name: Regression tests
+        run: |
+          python -m compileall -q dev2-modules/objects
+          python dev2-modules/objects/test_recognition_job.py
+      - name: Restore candidate checkpoint
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: recognition-candidate
+          path: work/recognition
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+      - name: Run registered image candidate
+        run: python dev2-modules/objects/registration/run_recognition.py dev2-modules/objects/recognition-request.json
+      - name: Preserve review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recognition-candidate
+          path: work/recognition/
+          if-no-files-found: warn
+          retention-days: 14
