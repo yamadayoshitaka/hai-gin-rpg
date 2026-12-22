@@ -1,4 +1,5 @@
 import materialMaster from '../../map-studio/materials.json';
+import {buildObjectGraph} from '../../object-graph.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -14,9 +15,17 @@ const catalog={},registryRows=new Map();let references=[],combatMaster=null,comb
 function objectPath(p){return '../../'+p;}
 async function loadRegistry(){
  const [r,t,c,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'}),fetch('../../action-master.json'),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!c.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
- const registry=await r.json();references=(await t.json()).files;combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
+ const registry=await r.json();const transfer=await t.json();references=transfer.files;
+ const graph=buildObjectGraph(registry,transfer);
+ if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
- for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&row.candidateModel&&row.status!=='retired')catalog[row.id]=[row.domain,row.name,objectPath(row.candidateModel),row.viewerMaterialId||'WOOD_DARK_OAK'];}
+ for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&row.candidateModel&&row.status!=='retired'){
+   const resolved=graph.resolve(row.id,{allowCandidate:true});
+   if(!resolved.ok)continue;
+   const path=resolved.object.bindings.model.candidate;
+   if(typeof path!=='string'||!/^(?:generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path)||path.includes('..'))continue;
+   catalog[row.id]=[row.domain,row.name,objectPath(path),resolved.object.bindings.material.viewerMaterialId||'WOOD_DARK_OAK'];
+  }}
  if(!Object.keys(catalog).length)throw Error('有効な登録モデルなし');
 }
 const req=new URLSearchParams(location.search),selected=req.get('assetId');let renderer,camera,controls,sim,wrapper,mixer,audio,asset,entries,clip,serial=0,acc=0,frame=0,disposed=false,groundGrid,skeleton,fireGroup,activeAnimation=null;
