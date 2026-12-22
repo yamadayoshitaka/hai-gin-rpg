@@ -34,3 +34,21 @@ export function rockFormationMesh(x,z,height=0,size=2){
  for(let i=0;i<sides;i++){const a=1+i,b=1+(i+1)%sides;indices.push(0,a,b);const lo=1+sides+i,ln=1+sides+(i+1)%sides;indices.push(a,lo,ln,a,ln,b);}
  return {vertices,indices};
 }
+
+// Waterfall sheet is generated only at a water-to-lower-ground boundary.
+// Single vertical quad per edge: no particles, transparency sorting, or GLB.
+export function waterfallMesh(map,tiles){
+ const vertices=[],indices=[],s=map.cellSizeM;
+ const add=(a,b,c,d)=>{const n=vertices.length/3;vertices.push(...a,...b,...c,...d);indices.push(n,n+1,n+2,n,n+2,n+3);};
+ for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
+  const cell=map.cells[z*map.width+x];if(tiles.get(cell.tile)?.id!=='water')continue;
+  for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const nx=x+dx,nz=z+dz;if(nx<0||nz<0||nx>=map.width||nz>=map.height)continue;
+   const next=map.cells[nz*map.width+nx];if(tiles.get(next.tile)?.id==='water'||cell.height-next.height<.75)continue;
+   const top=cell.height-.02,bottom=next.height+.03;
+   if(dx){const X=(dx>0?x+1:x)*s,za=z*s+.12*s,zb=(z+1)*s-.12*s;add([X,top,za],[X,bottom,za],[X,bottom,zb],[X,top,zb]);}
+   else{const Z=(dz>0?z+1:z)*s,xa=x*s+.12*s,xb=(x+1)*s-.12*s;add([xa,top,Z],[xa,bottom,Z],[xb,bottom,Z],[xb,top,Z]);}
+  }
+ }
+ return {vertices,indices};
+}
