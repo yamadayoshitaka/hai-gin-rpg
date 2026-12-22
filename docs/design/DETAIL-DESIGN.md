@@ -1042,3 +1042,15 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - Retention workflow commit `93be8f0f`, successful run `51050407539`, artifact `17543068863`, 867170 bytes, SHA256 `8440e6ee3583608c1be96a654249c73279f9b33f2cf2e29954203cc07c79d669`; expires 2026-12-29. Synthetic engineering candidate only. Real reference review remains pending.
 
 - Readiness gate `person-engine/review_gate.py` commit `6cf59e3a`, workflow `.github/workflows/dev2-face-fit.yml` commit `9a1ef9ae`, successful push run `51051403924`. CLI views.json refined-anchors.json readiness.json. Actual front candidates: RMSE 6.703602/2.415204 px, normalized 0.03795585/0.03223652. Adaptive diagnostic only. Identity/correspondence review, independent validation and calibrated side reference remain missing; ready=false, approved=false. No real deformation or publication.
+
+### One-time DEV reference migration
+Source DEV commit `0375604bc704ece78c36f3d7d5bfca538d4b1935`, `assets/ai-reference/swordsman/{equipped,outfit}-{front,side,back}.png`. Destination `dev2-modules/objects/references/PERSON_REF_SWORDSMAN_001/`, copy commit `74d736d5`, run `51052800904`, all six hashes verified. Temporary workflow removed `8f0bc556`. No ongoing DEV dependency. New swordsman reference is a separate identity, not assumed to match PERSON_REF_001.
+```
+e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4  equipped-back.png
+7d1cd84796be12741f363dd65e813f53b9f936eb05231f4c8840769d9b08a99f  equipped-front.png
+0e413220f9f7a8a75a84a48b86f8ed431edeff6822d7262bd9bc533fa08f3deb  equipped-side.png
+9f9bd3a11fea00c22c6b51985d6f298cc384a8d2d733259b5c5e15d57ccde8d5  outfit-back.png
+176dbb70a08f38cb7954913a0488f2ac84f799876592732afc72644216b31670  outfit-front.png
+82f85ce5802763da09ffd91b758e8725de48738fc4c56362d365ea55062e79a5  outfit-side.png
+
+```
