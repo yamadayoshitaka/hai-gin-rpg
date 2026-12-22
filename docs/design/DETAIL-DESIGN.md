@@ -1434,3 +1434,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06 GLB形式検証: `e7d86772` で承認前のGLB v2マジック`glTF`/version2/宣言ファイル長/JSONチャンク長とタイプを検証し、SHA256だけ一致する偽GLBを拒否。`a9339759` 最小GLBバイナリfixture、`ae079129` 偽GLB拒否テスト。run 51197929846は直前版の監査成功、今回版は再CI待ち。これはコンテナヘッダ検証であり全glTFシーン妥当性検証ではない。椅子登録draftの未検証項目は残存。
 
 - G06実行ゲートSHA256整合: `c48a119b` 残存していた非GLBテストfixtureをGLB v2に修正（前回監査run 51198150297の失敗原因）。`1416bf7f` で object-runtime-gate.mjs が approved の activeModelSha256 を必須とし、`3bae1c10` でモデル読み込みcallbackへsha256を渡す。`d0b76949`/`504b9d34`/`a2906eaf`/`e6c73627` テスト整合・欠落拒否テスト。ブラウザでのダウンロードバイト照合は呼出側責任、実ゲームへの接続未完了。既存候補の承認なし。
+
+- G06ブラウザ取得GLB検証: run 51198564995 の監査失敗は inventory.test.mjs の承認fixtureにSHA256欠落。`28a0fa84`修正。`775ce796` object-runtime-verified-fetch.mjs にWebCrypto SHA-256で取得GLB実バイトと承認digestを照合する関数追加（glTF v2ヘッダ簡易検証、照合前パーサ投入禁止）。`f41fe892` テスト、`362c1ab2` 監査CI接続。ゲーム本体への使用接続は未完了、モデル取得callbackで使用が必要。候補モデルを承認しない。
