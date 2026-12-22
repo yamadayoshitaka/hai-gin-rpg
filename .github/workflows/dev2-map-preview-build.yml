@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/map-studio/compile.mjs'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/environment.mjs'
+      - 'dev2-modules/objects/map-studio/avatar-motion.mjs'
       - 'dev2-modules/objects/map-studio/terrain-physics.mjs'
       - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
       - '.github/workflows/dev2-map-preview-build.yml'
