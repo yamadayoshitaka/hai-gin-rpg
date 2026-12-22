@@ -134,6 +134,22 @@ jobs:
               results.append(result)
           (root/"anchor-candidates.json").write_text(json.dumps(results,indent=2))
           PY
+      - name: Evaluate held-out projection accuracy
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from evaluate_projection import evaluate
+          root=Path(os.environ["RUNNER_TEMP"])/"face-evidence"
+          source=json.loads((root/"source-vertices.json").read_text())
+          results=[]
+          for record in json.loads((root/"anchor-candidates.json").read_text()):
+              result=evaluate(record,source)
+              result["candidateIndex"]=record["candidateIndex"]
+              print(json.dumps(result))
+              results.append(result)
+          (root/"projection-evaluation.json").write_text(json.dumps(results,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -142,6 +158,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/projection-evaluation.json
             ${{ runner.temp }}/face-evidence/anchor-candidates.json
             ${{ runner.temp }}/face-evidence/anchor-review.json
             ${{ runner.temp }}/face-evidence/face-review.jpg
