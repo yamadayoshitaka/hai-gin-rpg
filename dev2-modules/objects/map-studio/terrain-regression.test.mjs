@@ -43,3 +43,26 @@ test('terrain physics state and world settings survive compile boundary',async()
 test('swordsman movement heading and gait remain finite and idle-safe',async()=>{const {movementHeading,gaitPose}=await import('./avatar-motion.mjs');assert.equal(movementHeading(0,0,1.2),1.2);assert.ok(Math.abs(movementHeading(1,0)-Math.PI/2)<1e-8);assert.equal(movementHeading(0,1),0);const idle=gaitPose(1,0);assert.equal(idle.leftLeg,0);assert.equal(idle.bob,0);const moving=gaitPose(.25,3);assert.ok(Math.abs(moving.leftLeg)>0);assert.equal(moving.leftLeg,-moving.rightLeg);assert.throws(()=>gaitPose(NaN,1));});
 
 test('gravity accelerates fall, clamps terminal speed and lands without tunnelling',async()=>{const {advanceVertical}=await import('./gravity.mjs');let p={y:4,vy:0,grounded:false};for(let i=0;i<40;i++)p=advanceVertical(p,0,.05);assert.equal(p.y,0);assert.equal(p.vy,0);assert.equal(p.grounded,true);assert.ok(p.landed||p.y===0);const fall=advanceVertical({y:50,vy:-100,grounded:false},null,.05);assert.equal(fall.vy,-35);assert.throws(()=>advanceVertical({y:0},0,1));});
+
+test('terrain environment state covers freezing, wetness and fire deterministically',async()=>{
+ const {terrainEnvironmentState}=await import('./terrain.mjs');
+ const water={id:'water',walkable:false},grass={id:'grass',walkable:true};
+ const ice=terrainEnvironmentState({height:0},water,{temperatureC:-4});
+ assert.equal(ice.frozen,true);assert.equal(ice.walkable,true);assert.equal(ice.materialState,'frozen');
+ const flame=terrainEnvironmentState({height:0},grass,{temperatureC:20,fireSeconds:15,wetness:0});
+ assert.equal(flame.burning,true);assert.equal(flame.burnProgress,.5);
+ const wet=terrainEnvironmentState({height:0},grass,{wetness:1,elapsedSeconds:86400});
+ assert.equal(wet.materialState,'wet');assert.ok(wet.erosion>0);
+ assert.throws(()=>terrainEnvironmentState({},grass,{temperatureC:NaN}));
+});
+test('terrain impact proposal does not mutate map and clamps height',async()=>{
+ const {terrainImpactProposal}=await import('./terrain.mjs');
+ const m=map(3,3);m.cells[4].height=-19.9;
+ const snapshot=JSON.stringify(m);
+ const result=terrainImpactProposal(m,1,1,{force:10,radius:2,depth:2});
+ assert.equal(result.affected,1);assert.equal(result.edits[0].index,4);
+ assert.equal(result.edits[0].newHeight,-20);
+ assert.equal(JSON.stringify(m),snapshot);
+ assert.equal(terrainImpactProposal(m,1,1,{force:0}).affected,0);
+ assert.throws(()=>terrainImpactProposal(m,1,1,{force:-1}));
+});
