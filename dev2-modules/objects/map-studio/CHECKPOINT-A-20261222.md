@@ -165,3 +165,7 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - index.html 5b2e2889: impact crater, frozen, burning, effect reset editing modes; impact strength/radius reuses existing brush controls. Added persistent season/weather/time/base-temperature world panel. Draws translucent effect overlays, supports undo/redo and existing JSON/localStorage export. Validates world and terrain states.
 - compile.mjs carries world settings, deformed heights, and terrain effects to 3D viewer; test e305c64a verifies. Existing scene supports shared clock and freeze/fire state transitions.
 - Still missing runtime recompile of 3D geometry after impact, physically based gravity, flame/ice shader, real-time fire spread, and hardware acceptance. Don't claim these completed.
+
+## Temporary traversal swordsman
+- scene.mjs 132ada74: third-person low-poly swordsman avatar constructed from lightweight shared primitive geometry, armor, head, legs, arms and sword. Spawned only during walking test; hidden in overhead mode. Follows walker's ground position and heading. Existing joystick and terrain collision remain in use; no existing character GLB modified.
+- Placeholder avatar is intentionally not final character quality, rigged animation, combat or skinned mesh. Verify esbuild, integrated bundle, published Pages and Android touch manually.
