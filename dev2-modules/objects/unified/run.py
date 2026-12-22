@@ -4,6 +4,8 @@ from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument("request",type=Path);p.add_argument("--work",type=Path,required=True)
 a=p.parse_args();q=json.loads(a.request.read_text());module=Path(__file__).resolve().parent.parent
 if q.get("mode")=="reference_structured":
+    import re
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}",q["assetId"]):raise ValueError("invalid assetId")
     from reference_request import resolve
     q=resolve(q,module)
     resolved=a.work/"resolved"/(q["assetId"]+".json")
