@@ -42,5 +42,25 @@
         "person"
       ]
     }
+  },
+  "generatedReference": {
+    "fileId": "file_00000000b1ec81fd8d78ecbc35cfec23",
+    "generationId": "386c1378-568f-4374-b82f-2fbb26298ab5",
+    "status": "generated_not_registered",
+    "assets": [
+      {
+        "assetId": "BUILDING_REF_001",
+        "domain": "building"
+      },
+      {
+        "assetId": "MAP_TILE_REF_001",
+        "domain": "map_tile"
+      },
+      {
+        "assetId": "PERSON_REF_001",
+        "domain": "person"
+      }
+    ],
+    "nextAction": "Transfer actual PNG bytes, split panels without rescaling where possible, register with digest; generated design dimensions require validation."
   }
 }
