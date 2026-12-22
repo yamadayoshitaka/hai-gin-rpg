@@ -50,3 +50,5 @@ jobs:
 # Verify latest hierarchy, registration, walking and material physics revisions.
 
 # Rebuild interactive per-part material override.
+
+# Rebuild DEV2 map bundle after independent idle/walk action state fix (2026-12-23).
