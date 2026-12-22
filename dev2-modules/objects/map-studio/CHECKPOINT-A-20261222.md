@@ -39,3 +39,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Final test correction SHA 1b16f0b56a79c25b65b6adade3f77f876e57b150.
 - New walking tests await GitHub Actions execution; no claim of successful test before the run.
 - No production publication verified. Old branches and GLBs remain untouched.
+
+## High-speed collision safety
+- Walking regression run 51075349331 completed success for pre-substep walker.
+- Added substep traversal with max 1/8 tile distance per axis, SHA eee994169b91197d2086c240013b2c7f8c40cb22.
+- Updated collision tests to assert no crossing instead of zero displacement and added fast-cliff/boundary tests, SHA 46881ebb0973da20d4d5b2a7c202d0cc5f0cd9cd.
+- Latest substep tests await CI completion; source branch only, not yet a published verification.
