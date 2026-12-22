@@ -1394,3 +1394,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G01/G02初期実装チェックポイント: `42f92952` で `dev2-modules/objects/object-graph.mjs` を追加。registry.items を objectId で索引化し、asset-transfer の参照を結び、候補/承認状態を区別する。欠落参照・重複ID・ASSY循環・PART欠落を診断。`9886e9d6` で4つの単体テストを追加。未対応: 既存全資産の移行、実際の画面/ゲーム接続、revision解決、全マスタ横断参照、CI成功確認。完了扱い禁止。
 
 - G01/G03追加: `13663e2f` で object-graph-audit.mjs を実装。registry 227件と asset-transfer 23件を走査し、9件の registration-structure を読み込み、階層ASSY型と legacy型を区別。参照切れ、重複、循環、欠落部品は診断し、legacy形式は自動変換・自動承認しない。`fd62061e` で単体テスト＋監査のGitHub Actions workflowを追加。CI結果未確認のため成功と断定しない。G04全資産アダプタ/G05ビューア接続/G06実機は未完了。
+
+- G04初期: `80e83752` object-structure-adapter.mjs により旧形式 flat parts を候補PART/ASSYビューへ読み込み時変換。元ファイル/GLB/承認状態は変更しない。`078b87b9` 監査に接続、`ce8d5903` 4件の変換単体テスト、`4c229f7c` CIへ組込み。旧監査run 51191888043成功。新CIは確認時点で待機中。全資産の材質・骨格・アクション・物理・配置までの参照解決およびUI/ゲーム統合は未完了。
