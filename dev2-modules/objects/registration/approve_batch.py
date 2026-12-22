@@ -26,7 +26,7 @@ def apply(registry, requests, actor):
         # Candidate previews are never promoted implicitly to game runtime.
         import re
         runtime_path=req.get("activeModel")
-        if not isinstance(runtime_path,str) or not re.fullmatch(r"generated/[A-Za-z0-9_/-]+\\.glb",runtime_path) or ".." in runtime_path or runtime_path==item.get("candidateModel"):
+        if not isinstance(runtime_path,str) or not re.fullmatch(r"generated/[A-Za-z0-9_/-]+\.glb",runtime_path) or ".." in runtime_path or runtime_path==item.get("candidateModel"):
             raise ValueError("separate safe approved runtime GLB path required")
         approved=approve(item,rid,req["expectedActiveRevision"],{"revisionId":rid,"decision":"approve","actor":actor,"evidence":req["evidence"]})
         approved["status"]="approved"
