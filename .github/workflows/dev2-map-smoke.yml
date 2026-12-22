@@ -56,3 +56,5 @@ jobs:
 # Re-run after correcting terrain placementTransform smoke fixture (2026-12-23).
 
 # Re-run after updating obstacle collision margin assertion (2026-12-23).
+
+# Rebuild r16 scene bundle to match the viewer identity and cache-bust URL.
