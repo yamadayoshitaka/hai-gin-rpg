@@ -10,6 +10,6 @@ test('approved record missing active model fails audit rather than silently ship
  assert.equal(report.ok,false);assert.equal(report.rejected.length,1);
 });
 test('approved model is counted only when separate from candidate',()=>{
- const report=auditRuntimeInventory({items:[{id:'A',status:'approved',activeRevision:'v1',activeModel:'generated/A/approved.glb',candidateModel:'generated/A/candidate.glb'}]},{files:[]});
+ const report=auditRuntimeInventory({items:[{id:'A',status:'approved',activeRevision:'v1',activeModel:'generated/A/approved.glb',candidateModel:'generated/A/candidate.glb',activeModelSha256:'a'.repeat(64)}]},{files:[]});
  assert.equal(report.ok,true);assert.equal(report.runtimeReady,1);assert.equal(report.previewOnly,0);
 });
