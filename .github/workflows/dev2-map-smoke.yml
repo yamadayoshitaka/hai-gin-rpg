@@ -5,7 +5,7 @@ on:
     branches: [dev2-objects]
     paths: ['.github/workflows/dev2-map-smoke.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   smoke:
     if: github.ref == 'refs/heads/dev2-objects'
@@ -21,8 +21,25 @@ jobs:
           npm ci
           npm test
           npm run build
+          ./node_modules/.bin/esbuild ../../map-studio/scene.mjs --bundle --format=esm --minify --legal-comments=inline --outfile=../../map-studio/scene.bundle.js
+      - name: Persist verified bundles
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add dev2-modules/objects/unified/engine/viewer.bundle.js dev2-modules/objects/map-studio/scene.bundle.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build DEV2 map preview bundles'
+            git push origin HEAD:dev2-objects
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: dev2-map-viewer-build
-          path: dev2-modules/objects/unified/engine/viewer.bundle.js
+          path: |
+            dev2-modules/objects/unified/engine/viewer.bundle.js
+            dev2-modules/objects/map-studio/scene.bundle.js
           if-no-files-found: error
+
+  integrate:
+    needs: smoke
+    if: github.ref == 'refs/heads/dev2-objects'
+    uses: ./.github/workflows/dev2-integrate.yml
