@@ -1311,3 +1311,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `5922eb77`：scene.mjsのMAP_VIEWER_BUILD_IDを同一のr16文字列に変更。
 - `76d87731`：dev2-map-smoke.ymlのpush起動によりバンドル再ビルドと統合を要求。Actions成功・公開・実機でのr16表示は未確認。
 - 公開repoのPublish DEV2最新成功は確認時点run `51105913941` のまま。旧DEV/STAGE/PROD/旧OW、既存GLBに変更なし。
+
+
+## 2026-12-23 DEV2 r16 Pages配信確定
+- 公開リポジトリ `yamadayoshitaka/hai-gin-rpg-dev2` の `Publish DEV2` workflow_dispatch run `51183368579` はcompleted/success。deploy-pagesおよび公開配信ファイル照合ステップともsuccess。
+- 公開ログに `Verified map viewer/bundle version: avatar-idle-walk-20261223-r16`、`All 143 served files match; rejected models removed` を確認。GitHub Pages側のviewer.htmlとscene.bundle.jsは統合ソースと一致。
+- スマホ実機の動作は未確認。確認URL: `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/viewer.html?v=r16-51183368579`。旧環境変更なし。
