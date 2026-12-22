@@ -65,6 +65,24 @@ export async function showCompiled(container,compiled){
  part(new THREE.BoxGeometry(.25,.05,.1),steel,.42,.45,.1);
  scene.add(swordsman);
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
+ let selectedAvatar=null,avatarMixer=null;
+ if(typeof compiled.testAvatarModel==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(compiled.testAvatarModel)&&!compiled.testAvatarModel.includes('..')){
+  try{
+   const gltf=await loader.loadAsync(new URL('../'+compiled.testAvatarModel,location.href).href);
+   const avatar=gltf.scene;
+   const bounds=new THREE.Box3().setFromObject(avatar);
+   const height=bounds.max.y-bounds.min.y;
+   if(!Number.isFinite(height)||height<.01)throw Error('人物の寸法を取得できません');
+   avatar.scale.multiplyScalar(1.8/height);
+   avatar.updateMatrixWorld(true);
+   const scaled=new THREE.Box3().setFromObject(avatar);
+   avatar.position.y-=scaled.min.y;
+   swordsman.add(avatar);selectedAvatar=avatar;
+   for(const child of [...swordsman.children])if(child!==avatar)child.visible=false;
+   if(gltf.animations?.length){avatarMixer=new THREE.AnimationMixer(avatar);avatarMixer.clipAction(gltf.animations[0]).play();}
+  }catch(e){errors.push('操作人物GLB: '+e.message);}
+ }
+
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;scene.add(obj);obj.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now(),gaitElapsed=0;const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='剣士・左下スティック修正版 2026-12-22';panel.append(versionTag);
@@ -93,7 +111,7 @@ export async function showCompiled(container,compiled){
  const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
- if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);
+ if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer)avatarMixer.update(dt);
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
  swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;camera.position.set(walker.x,walker.y+2.8,walker.z+3.8);camera.lookAt(walker.x,walker.y+1.1,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
