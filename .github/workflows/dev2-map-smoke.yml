@@ -67,3 +67,5 @@ jobs:
 # Rebuild r16 scene bundle to match the viewer identity and cache-bust URL.
 
 # Rebuild r17 after joystick deadzone and app blur release hardening.
+
+# Rebuild and integrate r18 smooth follow camera; preserve r17 joystick behavior.
