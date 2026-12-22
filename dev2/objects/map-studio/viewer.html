@@ -23,8 +23,8 @@ try{
  const attachPerson=data=>{const person=persons.find(p=>p.id===personSelect.value);if(!person)return;data.models={...(data.models||{}),[person.id]:person.candidateModel};data.instances=[...(data.instances||[]),{assetId:person.id,position:[data.width*data.cellSizeM/2+2,0,data.height*data.cellSizeM/2+2],rotationY:0}];};
  const showWeather=async world=>{const {mountWeatherOverlay}=await import('./weather-overlay.mjs');mountWeatherOverlay(scene,world?.weather||'clear')};
  const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=walk-speed-control-20261223-r1');
- if(MAP_VIEWER_BUILD_ID!=='swordsman-bottomleft-20261222-r3')throw Error('3D描画プログラムが旧版です。公開反映を確認してください（取得版: '+String(MAP_VIEWER_BUILD_ID)+'）');
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=joystick-cardinal-speed-20261223-r4');
+ if(MAP_VIEWER_BUILD_ID!=='joystick-cardinal-speed-20261223-r4')throw Error('3D描画プログラムが旧版です。公開反映を確認してください（取得版: '+String(MAP_VIEWER_BUILD_ID)+'）');
  let result;
  if(registered){
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
