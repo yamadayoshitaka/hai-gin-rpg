@@ -57,3 +57,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Map registration persistence now rolls back a newly written draft if compiled JSON write fails: abd6e010daeec6273a93880b2cb9a905a6777ab4.
 - Registration workflow is restricted to dev2-objects, and integrates via dev2-integrate.yml. The new rollback commit and public deployment are not yet independently verified.
 - Remaining A acceptance: registration rollback CI/test, published map link and user visual confirmation, environmental map/continent integration. No changes to existing GLB.
+
+## Latest validation and UI bound consistency
+- CI run 51076563603: terrain regression succeeded after registration rollback change (this run does not directly exercise rollback).
+- Height brush now enforces UI radius 1..32 and strength 0..100: ba74887c89daad8084f44d36b389302cd063b12a.
+- Added explicit UI-limit regression: 8797a3036d1c77fee72030671719400a925b73b4.
+- Latest regression run pending; 3D preview scene.bundle.js is prebuilt and must be rebuilt/verified to reflect walk.mjs changes. Do not claim preview movement uses new collision logic until bundled.
