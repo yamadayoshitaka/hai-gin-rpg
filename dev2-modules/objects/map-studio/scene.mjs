@@ -4,13 +4,16 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
 import {compileMap} from './compile.mjs';
 import {createTerrainTextures} from './terrain-textures.mjs';
+import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
+import {stepTerrainEffects} from './terrain-physics.mjs';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,compileMap(map,tiles,assets));}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,tile:c.shape+':'+c.walkable}))};
  const tiles=new Map(compiled.walkCells.map(c=>[c.shape+':'+c.walkable,c]));
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);
  // Shared mobile-friendly environment presets; materials are not duplicated.
- const environment={season:'summer',weather:'clear',time:'day'};
+ let world=worldConditions(compiled.world||{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20});
+ const environment={season:world.season,weather:world.weather,time:world.isNight?'night':'day'};
  const environmentPresets={
   spring:{ground:0xa6b98c},summer:{ground:0xffffff},autumn:{ground:0xc7aa87},winter:{ground:0xc5d7e7}
  };
@@ -51,12 +54,20 @@ export async function showCompiled(container,compiled){
   panel.append(select);
  }
  seasonSelect.value=environment.season;weatherSelect.value=environment.weather;timeSelect.value=environment.time;
- const updateEnvironment=()=>{environment.season=seasonSelect.value;environment.weather=weatherSelect.value;environment.time=timeSelect.value;applyEnvironment();dirty=true;};
+ const updateEnvironment=()=>{environment.season=seasonSelect.value;environment.weather=weatherSelect.value;world=worldConditions({...world,season:environment.season,weather:environment.weather,minutes:timeSelect.value==='night'?1320:720});environment.time=world.isNight?'night':'day';applyEnvironment();dirty=true;};
  seasonSelect.onchange=weatherSelect.onchange=timeSelect.onchange=updateEnvironment;
+ const clockLabel=document.createElement('output');clockLabel.setAttribute('aria-label','ゲーム内日時と気温');panel.append(clockLabel);
+ const syncClock=()=>{clockLabel.textContent='第'+world.day+'日 '+formatWorldTime(world)+' / '+world.temperatureC.toFixed(1)+'℃';};syncClock();
+ const clockButton=document.createElement('button');clockButton.textContent='時間進行: 停止';panel.append(clockButton);
+ let clockRunning=false,clockAccumulator=0;
+ clockButton.onclick=()=>{clockRunning=!clockRunning;clockButton.textContent=clockRunning?'時間進行: 再生':'時間進行: 停止';};
+
 
  const stick=document.createElement('div');stick.setAttribute('aria-label','360度移動スティック');stick.style.cssText='position:relative;width:112px;height:112px;border-radius:50%;border:2px solid #8198aa;background:radial-gradient(circle,#384c5f,#18232b);touch-action:none;user-select:none;flex:none';const knob=document.createElement('div');knob.style.cssText='position:absolute;width:44px;height:44px;left:34px;top:34px;border-radius:50%;background:linear-gradient(135deg,#d5e5f2,#6688a6);box-shadow:0 2px 8px #0009;pointer-events:none';stick.append(knob);panel.append(stick);let stickPointer=null;const resetStick=()=>{held=null;stickPointer=null;knob.style.transform='translate(0px,0px)'};stick.onpointerdown=e=>{if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)};function updateStick(e){if(e.pointerId!==stickPointer)return;const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),length=Math.hypot(dx,dy),scale=Math.min(1,42/(length||1));const x=dx*scale/42,z=-dy*scale/42;held=[x,z];knob.style.transform='translate('+dx*scale+'px,'+dy*scale+'px)'}stick.onpointermove=updateStick;stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(e.pointerId===stickPointer)resetStick()};
 
  toggle.onclick=()=>{if(walker){walker=null;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}for(let j=0;j<map.height&&!walker;j++)for(let i=0;i<map.width&&!walker;i++){const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){controls.enabled=false;toggle.textContent='俯瞰に戻る';}};
- const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;if(walker){if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,(Math.cos(heading)*x+Math.sin(heading)*z)*dt*3,(-Math.sin(heading)*x+Math.cos(heading)*z)*dt*3)}camera.position.set(walker.x,walker.y+1.65,walker.z);camera.lookAt(walker.x+Math.sin(heading),walker.y+1.65,walker.z+Math.cos(heading));}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
+ const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+ if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
+ if(walker){if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,(Math.cos(heading)*x+Math.sin(heading)*z)*dt*3,(-Math.sin(heading)*x+Math.cos(heading)*z)*dt*3)}camera.position.set(walker.x,walker.y+1.65,walker.z);camera.lookAt(walker.x+Math.sin(heading),walker.y+1.65,walker.z+Math.cos(heading));}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
 }
