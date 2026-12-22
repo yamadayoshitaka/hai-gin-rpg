@@ -68,3 +68,11 @@ test('terrain impact proposal does not mutate map and clamps height',async()=>{
  assert.throws(()=>terrainImpactProposal(m,-1,1,{force:2}));
  assert.throws(()=>terrainImpactProposal(m,3,1,{force:2}));
 });
+
+test('procedural terrain materials draw repeatable material-specific microdetail',async()=>{
+ const {drawTerrainTexture}=await import('./terrain-textures.mjs');
+ const trace=id=>{const commands=[];const ctx={fillRect(){},beginPath(){},ellipse(){},fill(){},moveTo(...v){commands.push(['M',...v])},lineTo(...v){commands.push(['L',...v])},stroke(){},quadraticCurveTo(){}};drawTerrainTexture(id,ctx,128);return commands};
+ for(const id of ['grass','slope','rock','cliff','soil','sand','snow']){
+  const first=trace(id);assert.ok(first.length>=180,'insufficient microdetail '+id);assert.deepEqual(first,trace(id),'non-deterministic '+id);
+ }
+});
