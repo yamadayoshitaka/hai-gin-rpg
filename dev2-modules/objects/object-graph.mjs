@@ -40,6 +40,22 @@ export function buildObjectGraph(registry, transfers, structures = {}) {
     };
     if(structure.rootAssemblyId)walk(structure.rootAssemblyId);
   }
+  for(const node of nodes.values()) {
+    const d=node.data;
+    node.bindings={
+      model:{candidate:d.candidateModel??null,activeRevision:d.activeRevision??null,candidateRevision:d.candidateRevision??null},
+      material:{viewerMaterialId:d.viewerMaterialId??null},
+      physics:d.physics??null,collision:d.collision??null,
+      profiles:d.profileRefs??{},
+      animation:{profile:d.profileRefs?.animation??null},
+      audio:{profile:d.profileRefs?.audio??null},
+      environment:{profile:d.profileRefs?.environment??null},
+      optimization:{profile:d.profileRefs?.optimization??null},
+      placement:{dimensions:d.dimensions??null},
+      action:{bindings:d.actionBindings??null}
+    };
+    if(node.structure)node.bindings.structure={rootAssemblyId:node.structure.rootAssemblyId??null,parts:node.structure.parts?.length??0,assemblies:node.structure.assemblies?.length??0};
+  }
   return {nodes,diagnostics,resolve(id,{allowCandidate=false}={}){
     const node=nodes.get(id);
     if(!node)return {ok:false,diagnostics:[{code:'OBJECT_NOT_FOUND',id}]};
