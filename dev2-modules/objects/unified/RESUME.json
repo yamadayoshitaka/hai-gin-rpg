@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "verified": {
+    "integration": "03bcb5a5640248df8f05033a88522cea0fa52b28",
+    "publication": "a94ec6974815df281a8fdd008dd9c9314ba2f7a3",
+    "run": 50969142361,
+    "servedFiles": 30,
+    "design": "93adb6ed81a977179e008597d704ea20399fe674"
+  },
+  "next": "reference-intake",
+  "pending": [
+    "reference-intake",
+    "missing-reference-image-generation",
+    "recognition-to-domain-template",
+    "building-interiors",
+    "terrain-edge-connection",
+    "person-skin-face",
+    "runtime-physics-actions",
+    "quality-regression",
+    "approval-registration",
+    "android-verification"
+  ],
+  "policy": {
+    "branch": "dev2-objects",
+    "integration": "dev2",
+    "publication": "hai-gin-rpg-dev2",
+    "preserveExisting": true,
+    "generateMissingImages": true,
+    "approvalRequired": true
+  },
+  "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success."
+}
