@@ -6,7 +6,8 @@ import {compileMap} from './compile.mjs';
 import {createTerrainTextures} from './terrain-textures.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
-import {movementHeading,gaitPose} from './avatar-motion.mjs';
+import {movementHeading,gaitPose,locomotionAction} from './avatar-motion.mjs';
+import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
 export const MAP_VIEWER_BUILD_ID='camera-follow-20261223-r18';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
@@ -111,7 +112,7 @@ export async function showCompiled(container,compiled){
  const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
- if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){const moving=speed>.08;if(avatarWalkAction){if(moving&&!avatarWalkAction.isRunning())avatarWalkAction.play();avatarWalkAction.paused=!moving;avatarWalkAction.setEffectiveTimeScale(Math.max(.6,Math.min(2,speed/4)));}if(avatarIdleAction){if(!moving&&!avatarIdleAction.isRunning())avatarIdleAction.play();avatarIdleAction.paused=moving;}avatarMixer.update(dt);}
+ if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){const action=locomotionAction(speed,actionMaster);const moving=action.id!=='idle';if(avatarWalkAction){if(moving&&!avatarWalkAction.isRunning())avatarWalkAction.play();avatarWalkAction.paused=!moving;avatarWalkAction.setEffectiveTimeScale(Math.max(.6,Math.min(2,speed/4)));}if(avatarIdleAction){if(!moving&&!avatarIdleAction.isRunning())avatarIdleAction.play();avatarIdleAction.paused=moving;}avatarMixer.update(dt);}
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
  swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;const followDistance=4.2;const cameraBlend=1-Math.exp(-10*dt);camera.position.lerp(new THREE.Vector3(walker.x,walker.y+2.8,walker.z+followDistance),cameraBlend);camera.lookAt(walker.x,walker.y+1.2,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
