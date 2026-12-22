@@ -6,6 +6,7 @@ import {compileMap} from './compile.mjs';
 import {createTerrainTextures} from './terrain-textures.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
+import {movementHeading,gaitPose} from './avatar-motion.mjs';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,compileMap(map,tiles,assets));}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -54,17 +55,17 @@ export async function showCompiled(container,compiled){
  part(new THREE.CylinderGeometry(.22,.27,.7,8),armor,0,1.15,0);
  part(new THREE.SphereGeometry(.16,8,6),skin,0,1.65,0);
  part(new THREE.ConeGeometry(.21,.28,8),armor,0,1.87,0);
- part(new THREE.BoxGeometry(.13,.66,.15),cloth,-.13,.43,0);
- part(new THREE.BoxGeometry(.13,.66,.15),cloth,.13,.43,0);
- part(new THREE.BoxGeometry(.12,.62,.13),armor,-.32,1.17,0);
- part(new THREE.BoxGeometry(.12,.62,.13),armor,.32,1.17,0);
+ const leftLeg=part(new THREE.BoxGeometry(.13,.66,.15),cloth,-.13,.43,0);
+ const rightLeg=part(new THREE.BoxGeometry(.13,.66,.15),cloth,.13,.43,0);
+ const leftArm=part(new THREE.BoxGeometry(.12,.62,.13),armor,-.32,1.17,0);
+ const rightArm=part(new THREE.BoxGeometry(.12,.62,.13),armor,.32,1.17,0);
  const blade=part(new THREE.BoxGeometry(.065,.8,.045),steel,.42,.83,.1);
  part(new THREE.BoxGeometry(.25,.05,.1),steel,.42,.45,.1);
  scene.add(swordsman);
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;scene.add(obj);obj.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  applyEnvironment();
-  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);
+  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap';container.before(panel);let walker=null,heading=0,held=null,last=performance.now(),gaitElapsed=0;const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
  for(const [select,values] of [[seasonSelect,[['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬']]],[weatherSelect,[['clear','晴れ'],['rain','雨'],['storm','嵐']]],[timeSelect,[['day','昼'],['night','夜']]]]){
   for(const [value,label] of values)select.add(new Option(label,value));
@@ -85,6 +86,12 @@ export async function showCompiled(container,compiled){
  toggle.onclick=()=>{if(walker){walker=null;swordsman.visible=false;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}for(let j=0;j<map.height&&!walker;j++)for(let i=0;i<map.width&&!walker;i++){const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){swordsman.visible=true;controls.enabled=false;toggle.textContent='俯瞰に戻る';}};
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
- if(walker){if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,(Math.cos(heading)*x+Math.sin(heading)*z)*dt*3,(-Math.sin(heading)*x+Math.cos(heading)*z)*dt*3)}swordsman.position.set(walker.x,walker.y,walker.z);swordsman.rotation.y=heading;camera.position.set(walker.x-Math.sin(heading)*3.5,walker.y+2.7,walker.z-Math.cos(heading)*3.5);camera.lookAt(walker.x,walker.y+1.25,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
+ if(walker){const beforeX=walker.x,beforeZ=walker.z;
+ if(held){const [x,z]=held;walker=moveWalker(map,tiles,obstacles,walker,x*dt*3,z*dt*3);}
+ const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
+ heading=movementHeading(dx,dz,heading);
+ if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);
+ leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
+ swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;camera.position.set(walker.x-Math.sin(heading)*3.5,walker.y+2.7,walker.z-Math.cos(heading)*3.5);camera.lookAt(walker.x,walker.y+1.25,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
 }
