@@ -46,3 +46,5 @@ jobs:
     uses: ./.github/workflows/dev2-integrate.yml
 
 # Rebuild compiled map reader, footprint editor and shared floor materials.
+
+# Verify latest hierarchy, registration, walking and material physics revisions.
