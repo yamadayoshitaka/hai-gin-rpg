@@ -67,7 +67,12 @@ jobs:
           from pathlib import Path
           if Path('dev2/objects/unified/index.html').is_file():
               p=Path('dev2/manifest.json'); m=json.loads(p.read_text())
-              links={'world':'map_tile','buildings':'building','characters':'person','motion':'person'}
+              links={'buildings':'building','characters':'person','motion':'person'}
+              world=next(x for x in m['modules'] if x['id']=='world')
+              if Path('dev2/objects/map-studio/hierarchy.html').is_file():
+                  world['previewEntry']='objects/map-studio/hierarchy.html'
+                  world['entryAvailable']=True
+                  world['status']='preview-ready'
               for x in m['modules']:
                   if x['id'] in links and not x.get('entryAvailable'):
                       x['previewEntry']='objects/unified/index.html?domain='+links[x['id']]
