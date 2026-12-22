@@ -1103,3 +1103,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Compiled runtime reader: scene.mjs 1eb57041 exports showCompiled(container,compiled); showMap compiles then delegates. Direct compiled JSON import ddf333af validates basic mesh and transform bounds and reconstructs model paths from registry. Walk cell schema hardening, persistent server registration, runtime tests and publish pending.
 
 - Compiled map runtime showCompiled(container,compiled) 1eb57041 renders stored geometry directly; showMap delegates to compileMap. Editor compiled JSON import ddf333af resolves model paths from registry. Browser and build verification pending.
+
+- Footprint module d6863e5a and editor 58efb84f: provisional house 6x8m, rotated bounds, other assets one cell, overlap/out-of-map rejection for place/move/rotate. Imported map overlap validation and GLB measured bounds pending. Material master map-studio/materials.json 054ccad7: five provisional material definitions, runtime connection pending. No tests or publish verified.
