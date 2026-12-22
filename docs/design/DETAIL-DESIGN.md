@@ -1418,3 +1418,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G05フルエンジン検証成功: GitHub Actions run 51195231655、verify job 158124180473成功、integrate job 158124802529成功。統合先dev2 commit `24830b4c3321911ce0b07d15a2223704a122006e`。統合ログに object-graph.mjs, object-runtime-gate.mjs, tests 等の配置を確認。公開リポジトリ hai-gin-rpg-dev2 のPublish DEV2はmain push/repository_dispatch/10分cronで動く構成だが、当該統合に対応する公開run成功は未確認。Android実機受入も未完了。
 
 - G06実行承認棚卸し: `f52e1b1e` object-runtime-inventory.mjs、`ef2ff84c` 回帰テスト、`120298f7` CIレポート/異常承認ブロック。2026-12-23時点registry.json全227件、status=approvedは0件、activeModel指定0件。候補プレビューを正式ゲームモデルと誤認しない。現状runtimeReady=0は設計どおりで、承認処理・本体ロード配線は未実装。フルエンジンRun 51195231655はverifyとintegrateとも成功、dev2統合24830b4c。公開先の当該統合版デプロイ成功は未確認。
+
+- G06ゲーム実行用ローダAPI: `870f7c0e` `object-runtime-loader.mjs` に `loadApprovedRuntimeObject({registry,transfers,objectId,baseUrl,loadModel})` を追加。`resolveRuntimeModel` の承認・独立activeModel検証成功後だけ、同一origin・base配下のGLB URLを組み立てて外部ローダcallbackを呼ぶ。候補・未承認・不正パスはcallback未実行。`da71e21a` 回帰4件、`774bebf6` 監査CIへ接続。実ゲーム側のローダ呼出接続と実機確認は別途必要。既存227件の承認済み0件を自動承認しない。公開先最新runは今回の統合後未確認。
