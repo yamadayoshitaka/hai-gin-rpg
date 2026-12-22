@@ -915,3 +915,9 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - run 50963568802: GitHub上でcandidate job success確認。artifact recognition-candidate ID 17507516937、3286508 bytes。登録済み原画→五方向前景抽出→21部品候補→材質/512pxアトラス→GLB→アクションbinding→品質検証までバッチ完走。個別品質レポート・視覚忠実度・実機モーション・最終承認は未確認。
 - 旧椅子run 50963568779 はRegister validated candidateのgit pushがfetch firstで拒否、公開step skipped。リモート既存候補は上書きされなかったことをログで確認。14b1e2f1で今後は旧生成手動のみ。
 - 次の即時操作: run 50963568802 のartifact 17507516937を取得→candidate.glb・verify.json・structure-candidate.json・action-bindings.jsonを確認し、正式承認前のレビュー導線へ接続。画像の不足情報は新原画で補完する。旧環境変更禁止。
+
+
+### CHANDELIER_002 candidate registration and preview (2026-12-22)
+- Import: `.github/workflows/dev2-import-recognition.yml` push 47bba643; run 50964691355 success. Inputs run_id=50963568802, object_id=CHANDELIER_002. Importer `dev2-modules/objects/registration/import_recognition_candidate.py` b33618ab; args artifact path, object ID, module path. No GLB regeneration or approval.
+- Registry candidate 04ea7a83; dynamic studio 9dcaa62c; integration ee3b056e run 50965014835 success; public repo main f47ce281 run 50965148972 success. User reported stale two-item list. Integrated registry blob cb9ec701 contains three candidates.
+- Cache bypass registry.html 7b83996a; integration push 959fed6a run 50965629345 success; public repo main a318aeb0 run 50965750602 pending at last check. Cache cause unconfirmed. Remaining: publication verification and visual inspection. Old environments untouched.
