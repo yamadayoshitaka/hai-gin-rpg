@@ -101,6 +101,19 @@ jobs:
           PY
       - name: Render registered face review overlay
         run: python preview_faces.py ../../references/PERSON_REF_001/reference.png "$RUNNER_TEMP/face-evidence/views.json" "$RUNNER_TEMP/face-evidence/face-review.jpg"
+      - name: Prepare unapproved anchor review records
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from anchor_review import prepare
+          root=Path(os.environ["RUNNER_TEMP"])/"face-evidence"
+          report=json.loads((root/"views.json").read_text())
+          semantics=json.loads(Path("face_semantics.json").read_text())
+          records=[prepare(report,semantics,i) for i in range(len(report["candidates"]))]
+          assert records and all(r["anchors"] and not r["identityReviewed"] for r in records)
+          (root/"anchor-review.json").write_text(json.dumps(records,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -109,6 +122,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
+            ${{ runner.temp }}/face-evidence/anchor-review.json
             ${{ runner.temp }}/face-evidence/face-review.jpg
             ${{ runner.temp }}/face-evidence/ownership.json
             ${{ runner.temp }}/face-evidence/source-vertices.json
