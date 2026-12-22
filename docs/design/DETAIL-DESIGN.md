@@ -908,3 +908,5 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 45885ae0 push run 50963568802（DEV2 image recognition candidate）起動確認。原画のリモートblob一致確認。現時点は進行中、正式登録・公開なし。
 - 材質追加で旧dev2-object-generate.ymlが不要起動（run 50963568779）。旧バッチのpush条件を廃止し明示object_idの手動起動専用に変更（14b1e2f1、skip ci）。当該runは既に起動済み、ログインなしのブラウザでは停止不可。旧runのリモート保存・公開有無は未確認、branchは後続コミット済み。既存候補の保全確認を行う。
 - ユーザー確定: 寸法等の情報がない場合は情報を含む原画を新しく生成して補完する。旧原画は残す。生成情報はinferredFieldsに明示。次回からプロンプト経由でこの手順を使う。
+
+- CHANDELIER_002 ローカル追加試験: 簡易マスク経路から Blender GLB 866468 bytes、21メッシュ、4材質、sway_on_strike 1クリップ、既存strikeのA_chain実ASSYパス解決を確認。正式ActionsのGrabCut・ゲーム実機・レンダー品質・承認は未確認。
