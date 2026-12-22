@@ -1,11 +1,15 @@
 """DEV2 original character candidate. CC0 MakeHuman body/rig/weights; independent original costume & motions."""
-import bpy, json, math, sys, hashlib, struct, random
+import bpy, json, math, sys, hashlib, struct, random, os
 import numpy as np
 from pathlib import Path
 from mathutils import Vector, Quaternion
 from math import pi, sin, cos
 root=Path(__file__).resolve().parents[2];src=Path(__file__).resolve().parent/'sources'/'makehuman'
-out=root/'generated'/'PERSON_STRATEGIST_002';out.mkdir(parents=True,exist_ok=True)
+correction=os.environ.get('DEV2_FACE_CORRECTION')
+asset_id='PERSON_STRATEGIST_003' if correction else 'PERSON_STRATEGIST_002'
+out=root/'generated'/asset_id
+if correction and out.exists(): raise ValueError('corrected candidate output already exists')
+out.mkdir(parents=True,exist_ok=True)
 rig=json.loads((src/'default.mhskel').read_text());weights=json.loads((src/'default_weights.mhw').read_text())['weights']
 vs=[];uvs=[];faces=[];grp=''
 for l in (src/'base.obj').read_text().splitlines():
@@ -18,6 +22,14 @@ v=np.array(vs,dtype=float)
 for l in (src/'adult-male.target').read_text().splitlines():
  if l and not l.startswith('#'):
   j,*d=l.split();v[int(j)]+=np.array(d,dtype=float)
+if correction:
+ payload=json.loads(Path(correction).read_text())
+ if payload.get('identityReviewed') is not True or payload.get('approved') is not True: raise ValueError('reviewed correction required')
+ if payload.get('baseSha256')!=hashlib.sha256((src/'base.obj').read_bytes()).hexdigest() or payload.get('targetSha256')!=hashlib.sha256((src/'adult-male.target').read_bytes()).hexdigest(): raise ValueError('source mismatch')
+ for key,delta in payload['offsets'].items():
+  i=int(key);d=np.asarray(delta,dtype=float)
+  if i<0 or i>=len(v) or d.shape!=(3,) or not np.isfinite(d).all() or np.linalg.norm(d)>.05: raise ValueError('invalid native correction')
+  v[i]+=d
 used=sorted({i for f in faces for i,t in f});floor=v[used,1].min();scale=1.75/(v[used,1].max()-floor)
 xyz=np.column_stack((v[:,0]*scale,-v[:,2]*scale,(v[:,1]-floor)*scale))
 bodyMin,bodyMax=xyz[used].min(0),xyz[used].max(0)
@@ -237,7 +249,7 @@ for pb in a.pose.bones:pb.rotation_quaternion=(1,0,0,0);pb.location=(0,0,0)
 scene.frame_set(1);bpy.ops.export_scene.gltf(filepath=str(out/'candidate.glb'),export_format='GLB',export_animations=True,export_animation_mode='NLA_TRACKS',export_extras=True)
 raw=(out/'candidate.glb').read_bytes();g=json.loads(raw[20:20+struct.unpack('<I',raw[12:16])[0]]);names=[a['name'] for a in g.get('animations',[])];assert set(x[0] for x in clips)<=set(names),(names,clips)
 assert len(g['skins'][0]['joints'])>=100
-doc=dict(schemaVersion=2,assetId='PERSON_STRATEGIST_002',referenceAssetId='PERSON_REF_001',referenceSha256=hashlib.sha256((root/'references/PERSON_REF_001/reference.png').read_bytes()).hexdigest(),source='MakeHuman CC0 body and default weights, new DEV2 original garments/hair/weapon/motions',heightM=1.75,bodyMorph='adult male draft; facial identity not reconstructed',parts=parts,faceRegions={k:dict(partGroup=k,sourceVertexIds=sorted(v),binding='HEAD_SKIN; region definition, not separate disconnected mesh',reviewRequired=True) for k,v in faceRegions.items()},boneDefinitions=[dict(id=k,parentId=b['parent'],restHeadM=list(joints[b['head']]),restTailM=list(joints[b['tail']])) for k,b in rig['bones'].items()],jointCount=len(g['skins'][0]['joints']),animations=names,reviewRequired=True,approvalGranted=False)
+doc=dict(schemaVersion=2,assetId=asset_id,referenceAssetId='PERSON_REF_001',referenceSha256=hashlib.sha256((root/'references/PERSON_REF_001/reference.png').read_bytes()).hexdigest(),source='MakeHuman CC0 body and default weights, new DEV2 original garments/hair/weapon/motions',heightM=1.75,bodyMorph='adult male draft; facial identity not reconstructed',parts=parts,faceRegions={k:dict(partGroup=k,sourceVertexIds=sorted(v),binding='HEAD_SKIN; region definition, not separate disconnected mesh',reviewRequired=True) for k,v in faceRegions.items()},boneDefinitions=[dict(id=k,parentId=b['parent'],restHeadM=list(joints[b['head']]),restTailM=list(joints[b['tail']])) for k,b in rig['bones'].items()],jointCount=len(g['skins'][0]['joints']),animations=names,reviewRequired=True,approvalGranted=False)
 (out/'parts.json').write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
 meta=dict(assetId=doc['assetId'],domain='person',status='review_required',approvalRequired=True,registrationReady=False,publicationAllowed=False,sourceMode='new_dev2_cc0_anatomical_rig',glbSha256=hashlib.sha256(raw).hexdigest(),meshCount=len(g['meshes']),skinCount=len(g['skins']),jointCount=doc['jointCount'],animations=names,partsManifest='parts.json',reference=dict(assetId=doc['referenceAssetId'],sha256=doc['referenceSha256'],interpretation='reference-inspired draft; no facial likeness approval'),inferredFields=['face identity, clothing fit, hair, motion contacts, material, equipment placement'],motionQuality='authored direction poses; no contact IK or gameplay approval')
 (out/'candidate.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
