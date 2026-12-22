@@ -15,7 +15,8 @@ try{
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('読み込み失敗: '+p);return r.json()}));
  const tiles=new Map(tileData.tiles.map(t=>[t.id,t]));
  const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
- const {showMap,showCompiled}=await import('./scene.bundle.js?v=mobile-swordsman-20261222-b');
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=swordsman-bottomleft-20261222-r3');
+ if(MAP_VIEWER_BUILD_ID!=='swordsman-bottomleft-20261222-r3')throw Error('3D描画プログラムが旧版です。公開反映を確認してください（取得版: '+String(MAP_VIEWER_BUILD_ID)+'）');
  let result;
  if(registered){
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
