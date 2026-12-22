@@ -8,11 +8,16 @@ const status=document.querySelector('#status'),list=document.querySelector('#lis
 async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json();}
 try{
 if(!id||!/^[A-Za-z0-9_-]+$/.test(id))throw Error('objectIdが不正です');
-const [master,bindings,rules]=await Promise.all([load('./action-master.json'),load('./designs/'+id+'.actions.json'),load('./action-rules.json')]);
-if(bindings.objectId!==id)throw Error('オブジェクトID不一致');
+const [master,registry,rules]=await Promise.all([load('./action-master.json'),load('./registry.json'),load('./action-rules.json')]);
+const item=registry.items.find(x=>x.id===id);if(!item)throw Error('未登録オブジェクト');
+const bindings=await load('./designs/'+id+'.actions.json').catch(()=>null);
+const person=item.categoryId==='person'||item.domain==='person';
+if(bindings&&bindings.objectId!==id)throw Error('オブジェクトID不一致');
+const actionBindings=bindings?.bindings||(person?master.actions.filter(a=>['locomotion','combat_motion'].includes(a.category)).map(a=>({actionId:a.id,target:{kind:'assembly',assemblyId:id}})):[]);
+if(!bindings&&!person)throw Error('アクション割当未登録');
 const engine=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionPhysicsAdapter(null)});
-status.textContent=id+' — 条件判定接続済み・実物理未接続';
-for(const b of bindings.bindings){
+status.textContent=id+(person?' — 人物共通アクション一覧（実行は3Dビューア）':' — 条件判定接続済み・実物理未接続');
+for(const b of actionBindings){
 const a=master.actions.find(x=>x.id===b.actionId),rule=rules.rules[b.actionId];
 if(!a||!rule)throw Error('未定義ACTION '+b.actionId);
 const item=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('pre'),btn=document.createElement('button');
