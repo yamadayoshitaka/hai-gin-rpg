@@ -1093,3 +1093,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Smoke run 51068033365 job 157681106038: terrain and Rapier regression passed, viewer bundle built, scene bundle failed resolving three from sibling directory. Fix 62392482 sets NODE_PATH to engine/node_modules and rebases before bundle push. Retry triggered by workflow change; success not yet verified. npm reported one moderate vulnerability, review pending.
 
 - Retry run 51068337214 completed successfully (bundle build and integration workflow). Map editor move/rotate existing placements added 279179cf; new edit not yet integrated or browser tested. Remaining estimate ~65 of 100 provisional steps, not audited. Publication not verified.
+
+- Terrain boundaryMesh 281b1809 generates internal vertical seams between adjacent tile heights; scene e9371b02 renders seams and replaces whole-object bounds with per-mesh AABBs. No exact triangle collision or interior floor traversal yet. Build and visual verification pending.
