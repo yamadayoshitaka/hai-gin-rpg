@@ -165,3 +165,23 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - index.html 5b2e2889: impact crater, frozen, burning, effect reset editing modes; impact strength/radius reuses existing brush controls. Added persistent season/weather/time/base-temperature world panel. Draws translucent effect overlays, supports undo/redo and existing JSON/localStorage export. Validates world and terrain states.
 - compile.mjs carries world settings, deformed heights, and terrain effects to 3D viewer; test e305c64a verifies. Existing scene supports shared clock and freeze/fire state transitions.
 - Still missing runtime recompile of 3D geometry after impact, physically based gravity, flame/ice shader, real-time fire spread, and hardware acceptance. Don't claim these completed.
+
+## Temporary traversal swordsman
+- scene.mjs 132ada74: third-person low-poly swordsman avatar constructed from lightweight shared primitive geometry, armor, head, legs, arms and sword. Spawned only during walking test; hidden in overhead mode. Follows walker's ground position and heading. Existing joystick and terrain collision remain in use; no existing character GLB modified.
+- Placeholder avatar is intentionally not final character quality, rigged animation, combat or skinned mesh. Verify esbuild, integrated bundle, published Pages and Android touch manually.
+
+## Swordsman walking motion batch
+- Previous preview bundle run 51085142607 SUCCESS; previous terrain regression 51084925127 SUCCESS.
+- avatar-motion.mjs a2eb84b3: movement direction and bounded sinusoidal limb gait, deterministic and reusable.
+- scene.mjs 4d67f1d4: actual displacement now controls swordsman facing and limb movement; 360-degree joystick moves on world axes, camera follows behind facing direction. Existing map ground collision remains active.
+- Test d3384109 validates idle, heading and gait. Build workflow d5f358cb watches avatar-motion.mjs. Latest bundle/test/integration/publication not yet verified.
+- This is procedural placeholder gait, not skeletal animation, authored sword attacks, foot IK or final human quality.
+
+## Mobile screenshot fix
+- scene.mjs 9bc665a5: analog stick moved from toolbar to bottom-left overlay of 3D viewport with safe-area inset; swordsman spawn searches walkable cells nearest map center, initializes avatar position before rendering and marks frame dirty. Third-person camera targets torso. Release removes stick. Screenshot showed old toolbar stick and no visible avatar; bundle/publication verification pending.
+
+## Next batch: swordsman vertical gravity
+- gravity.mjs c5348155: bounded gravity, terminal fall speed and landing, reusable by other entities.
+- scene.mjs 45214751: swordsman walking loop uses gravity when standing above authoritative terrain height; grounded landing resets vertical speed. Horizontal step/collision behavior remains existing walk.mjs.
+- Regression 939ff587 tests falling, landing and terminal velocity. Build trigger cacf5e78 watches gravity.mjs.
+- Limits: horizontal walk still disallows most >0.35m drops, no jump/airborne horizontal navigation, collision shape is simplified; no real-device verification.
