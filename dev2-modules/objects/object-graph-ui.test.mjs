@@ -20,3 +20,10 @@ test('candidate viewer uses shared graph and safe model path',()=>{
  assert.match(page,/candidateURL\.origin!==location\.origin/);
  assert.match(page,/model\.src=candidateURL\.href/);
 });
+
+test('physics and action viewer loads catalog via shared graph',()=>{
+ const source=read('unified/engine/viewer.mjs');
+ assert.match(source,/buildObjectGraph\(registry,transfer\)/);
+ assert.match(source,/graph\.resolve\(row\.id,\{allowCandidate:true\}\)/);
+ assert.match(source,/resolved\.object\.bindings\.model\.candidate/);
+});
