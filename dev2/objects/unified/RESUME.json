@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "verified": {
+    "integration": "03bcb5a5640248df8f05033a88522cea0fa52b28",
+    "publication": "a94ec6974815df281a8fdd008dd9c9314ba2f7a3",
+    "run": 50969142361,
+    "servedFiles": 30,
+    "design": "93adb6ed81a977179e008597d704ea20399fe674"
+  },
+  "next": "recognition-to-domain-template",
+  "pending": [
+    "recognition-to-domain-template",
+    "building-interiors",
+    "terrain-edge-connection",
+    "person-skin-face",
+    "runtime-physics-actions",
+    "quality-regression",
+    "approval-registration",
+    "android-verification"
+  ],
+  "policy": {
+    "branch": "dev2-objects",
+    "integration": "dev2",
+    "publication": "hai-gin-rpg-dev2",
+    "preserveExisting": true,
+    "generateMissingImages": true,
+    "approvalRequired": true
+  },
+  "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success.",
+  "stageEvidence": {
+    "reference-intake": {
+      "status": "verified_bytes_review_required",
+      "verifiedReferenceCount": 7,
+      "missingDomains": [],
+      "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3",
+      "run": "50988914249"
+    },
+    "missing-reference-image-generation": {
+      "status": "generated_and_registered",
+      "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
+    }
+  },
+  "generatedReference": {
+    "fileId": "file_00000000b1ec81fd8d78ecbc35cfec23",
+    "generationId": "386c1378-568f-4374-b82f-2fbb26298ab5",
+    "status": "registered_review_required",
+    "assets": [
+      {
+        "assetId": "BUILDING_REF_001",
+        "domain": "building"
+      },
+      {
+        "assetId": "MAP_TILE_REF_001",
+        "domain": "map_tile"
+      },
+      {
+        "assetId": "PERSON_REF_001",
+        "domain": "person"
+      }
+    ],
+    "nextAction": "Derive structured domain templates; validate dimensions and anatomy; retain review gate.",
+    "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
+  }
+}
