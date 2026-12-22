@@ -29,3 +29,45 @@ jobs:
       - run: python -m py_compile detect_face.py
       - run: python -m pip install mediapipe==0.10.21
       - run: python -c "from mediapipe.tasks.python import vision; from mediapipe.tasks.python import BaseOptions; assert vision.FaceLandmarker and BaseOptions.Delegate.CPU is not None"
+      - name: Acquire official versioned model for research verification
+        run: |
+          mkdir -p "$RUNNER_TEMP/face-evidence"
+          curl --fail --location --retry 3 https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task -o "$RUNNER_TEMP/face-evidence/face_landmarker.task"
+          sha256sum "$RUNNER_TEMP/face-evidence/face_landmarker.task" > "$RUNNER_TEMP/face-evidence/model.sha256"
+      - name: Registered reference inference
+        run: |
+          python - <<'PY'
+          import os, hashlib, json
+          from pathlib import Path
+          from PIL import Image
+          from detect_face import detect
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          src = root / "dev2-modules/objects/references/PERSON_REF_001/reference.png"
+          assert hashlib.sha256(src.read_bytes()).hexdigest() == "2212a2dca770fd6fa1038c74c426a5e6d3620c94fc03fa150693e1c8859a7bf2"
+          out = Path(os.environ["RUNNER_TEMP"]) / "face-evidence"
+          model = out / "face_landmarker.task"
+          digest = hashlib.sha256(model.read_bytes()).hexdigest()
+          im = Image.open(src).convert("RGB")
+          w,h = im.size
+          results = []
+          for cols in (1,2,3,4):
+              for i in range(cols):
+                  box = (i*w//cols,0,(i+1)*w//cols,h)
+                  crop = out / f"crop-{cols}-{i}.png"
+                  im.crop(box).save(crop)
+                  try:
+                      report = detect(crop,model,digest)
+                      report["cropPx"] = box
+                      results.append(report)
+                  except ValueError:
+                      continue
+          (out/"report.json").write_text(json.dumps({"results":results,"modelLicenseReviewed":False,"modelDigestIndependentlyVerified":False,"reviewRequired":True},indent=2))
+          assert results, "No single face detected in candidate crops"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: face-inference-evidence
+          path: |
+            ${{ runner.temp }}/face-evidence/report.json
+            ${{ runner.temp }}/face-evidence/model.sha256
