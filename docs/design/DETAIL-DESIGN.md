@@ -1422,3 +1422,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06ゲーム実行用ローダAPI: `870f7c0e` `object-runtime-loader.mjs` に `loadApprovedRuntimeObject({registry,transfers,objectId,baseUrl,loadModel})` を追加。`resolveRuntimeModel` の承認・独立activeModel検証成功後だけ、同一origin・base配下のGLB URLを組み立てて外部ローダcallbackを呼ぶ。候補・未承認・不正パスはcallback未実行。`da71e21a` 回帰4件、`774bebf6` 監査CIへ接続。実ゲーム側のローダ呼出接続と実機確認は別途必要。既存227件の承認済み0件を自動承認しない。公開先最新runは今回の統合後未確認。
 
 - G06承認トランザクション整合: `0067a478` registration/approve_batch.pyで明示承認時に別途`activeModel`を要求、候補GLBと同一パス・危険パスを拒否し、revision.approve成功後に`status=approved`,`activeModel`を原子的レジストリ更新へ反映。`8df19e6b` Pythonテスト追加、`fe22aed2` 監査CIに接続。モデルの実在/ハッシュ/承認ファイル配置とゲーム本体実接続は未検証。既存227件を自動承認しない。直前のobject graph audit run 51196401823成功。
+
+- 承認CI不具合修正: 監査 run 51196667389 の Python test_explicit_approved_model で正常な承認GLBパスまで拒否。原因は approve_batch.py の raw正規表現の余分なバックスラッシュ。`5a952f9c` で修正、再監査 run 51196881506 / 登録Validate run 51196881569 を起動。結果確定前は成功と記載しない。旧環境・既存GLB変更なし。
