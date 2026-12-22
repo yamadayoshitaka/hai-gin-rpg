@@ -8,7 +8,7 @@ import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose} from './avatar-motion.mjs';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='terrain-slope-limit-20261223-r10';
+export const MAP_VIEWER_BUILD_ID='avatar-locomotion-20261223-r11';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -65,7 +65,7 @@ export async function showCompiled(container,compiled){
  part(new THREE.BoxGeometry(.25,.05,.1),steel,.42,.45,.1);
  scene.add(swordsman);
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
- let selectedAvatar=null,avatarMixer=null;
+ let selectedAvatar=null,avatarMixer=null,avatarIdleAction=null,avatarWalkAction=null;
  if(typeof compiled.testAvatarModel==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(compiled.testAvatarModel)&&!compiled.testAvatarModel.includes('..')){
   try{
    const gltf=await loader.loadAsync(new URL('../'+compiled.testAvatarModel,location.href).href);
@@ -79,7 +79,7 @@ export async function showCompiled(container,compiled){
    avatar.position.y-=scaled.min.y;
    swordsman.add(avatar);selectedAvatar=avatar;
    for(const child of [...swordsman.children])if(child!==avatar)child.visible=false;
-   if(gltf.animations?.length){avatarMixer=new THREE.AnimationMixer(avatar);avatarMixer.clipAction(gltf.animations[0]).play();}
+   if(gltf.animations?.length){avatarMixer=new THREE.AnimationMixer(avatar);const clips=gltf.animations;const walk=clips.find(c=>/walk|run|locomotion|歩行|移動/i.test(c.name));const idle=clips.find(c=>/idle|stand|待機|静止/i.test(c.name));avatarWalkAction=walk?avatarMixer.clipAction(walk):null;avatarIdleAction=idle?avatarMixer.clipAction(idle):null;if(avatarIdleAction)avatarIdleAction.play();else if(avatarWalkAction){avatarWalkAction.play();avatarWalkAction.paused=true;}else avatarMixer.clipAction(clips[0]).play();}
   }catch(e){errors.push('操作人物GLB: '+e.message);}
  }
 
@@ -111,7 +111,7 @@ export async function showCompiled(container,compiled){
  const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
- if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer)avatarMixer.update(dt);
+ if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){if(avatarWalkAction){const moving=speed>.08;avatarWalkAction.paused=!moving;if(moving&&!avatarWalkAction.isRunning())avatarWalkAction.play();avatarWalkAction.setEffectiveTimeScale(Math.max(.6,Math.min(2,speed/4)));if(avatarIdleAction){avatarIdleAction.enabled=!moving;avatarWalkAction.enabled=moving;}}avatarMixer.update(dt);}
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
  swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;camera.position.set(walker.x,walker.y+2.8,walker.z+3.8);camera.lookAt(walker.x,walker.y+1.1,walker.z);}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
