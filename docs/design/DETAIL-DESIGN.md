@@ -1344,3 +1344,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `74f0a489`：avatar-motion.mjsにlocomotionAction(speed,master)を追加。`1e00737c`：scene.mjsから共通action-master.jsonを読み、idle/walk選択を適用（GLB再生成なし）。
 - `49f842df`：待機/歩行/走行無効の回帰テスト追加。`d03cfd66`：map smoke・統合再起動。検証・公開結果は確認待ち。
 - **次の必須工程**：モーションマスタ/GLB clipBindingの人物別マッピング、ブレンド・足滑り補正、戦闘モーションとの接続、実機検証。未実装部分を完了扱いにしない。
+
+
+## 2026-12-23 DEV2 共通アクションマスタ：人物別歩行モーション接続
+- `de8bcde0`: `avatar-motion.mjs` に `bindLocomotionClips(clips,actionMaster,overrides)` と `transitionLocomotion(previous,next,seconds=.18)` を追加。人物ごとにGLB内の実際のclip名を解決し、idle/walk/runの共通IDは維持する。GLB再生成なし。
+- `6fca62f4`: 3Dマップビューアの人物GLB読込にclip解決を接続し、idle↔walk切替を0.18秒クロスフェードへ変更。歩行速度に応じた再生倍率0.6〜1.8、物理移動・衝突・カメラは別管理。
+- 未完了：足滑りの実測補正、人物ごとのクリップ登録UI、戦闘アクションへの同一仕組み接続、実機・公開確認。既存GLBのクリップが存在しない場合は利用可能なものへフォールバック。
