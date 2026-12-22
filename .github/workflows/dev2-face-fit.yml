@@ -44,6 +44,8 @@ jobs:
           sha256sum "$RUNNER_TEMP/face-evidence/face_landmarker.task" > "$RUNNER_TEMP/face-evidence/model.sha256"
       - name: Measure multi-view silhouettes independently of face detection
         run: python profile_silhouette.py ../../references/PERSON_REF_SWORDSMAN_001 "$RUNNER_TEMP/face-evidence/silhouettes.json"
+      - name: Compare normalized front side and back envelopes
+        run: python multiview_dimensions.py "$RUNNER_TEMP/face-evidence/silhouettes.json" "$RUNNER_TEMP/face-evidence/dimensions.json"
       - name: Independent copied multi-view reference inference
         run: |
           python - <<'PY'
@@ -250,6 +252,7 @@ jobs:
             ${{ runner.temp }}/face-evidence/report.json
             ${{ runner.temp }}/face-evidence/multiview.json
             ${{ runner.temp }}/face-evidence/silhouettes.json
+            ${{ runner.temp }}/face-evidence/dimensions.json
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
             ${{ runner.temp }}/face-evidence/refined-anchors.json
