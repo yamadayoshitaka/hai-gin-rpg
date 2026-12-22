@@ -1241,3 +1241,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 通常操作はメニュー→2Dマップ編集→3Dプレビュー→専用3Dビューア。
 - `map-studio/index.html` の `openViewer` と登録済みマップ遷移に `viewer.html?v=joystick-visible-20261223-r15` を付加し、メニュー経由でも新HTMLを取得させる。既存のsessionStorageデータとcompiledパラメータを維持。
 - 修正コミット `37765aec`。既存GLB再生成なし。公開Pagesでの実機表示は別途確認。
+
+
+## 2026-12-23 DEV2 世界管理メニュー誤遷移・継続実行ルール
+- 既定ルール：ユーザーの「次」「なるべく一気に」は、可能な独立小工程をまとめて実装・検証・統合・公開確認まで進める指示。工程ごとに停止して次の指示を待たず、SHA・Actions・公開検証を記録する。成功未確認は未確認と記載。
+- 原因確認：dev2/manifest.json の world.previewEntry が objects/unified/index.html?domain=map_tile を指していたため、「世界管理」がオブジェクト共通生成ビューアへ遷移。ブランチ分離自体ではなく統合メニューの暫定リンクが原因。
+- 開発コミット ff0b9710：dev2-modules/objects/registry.html の戻りリンク修正と世界階層への導線追加。
+- 開発コミット 55b6eccc：.github/workflows/dev2-integrate.yml で world.previewEntry を objects/map-studio/hierarchy.html に設定し、worldを共通候補ビューアへ強制上書きする処理を除外。既存世界階層ファイルの存在確認を条件とする。
+- 開発先 dev2-objects 限定、統合先 dev2、公開先 hai-gin-rpg-dev2 限定。旧DEV/STAGE/PROD/OWへの書込・既存GLB再生成は禁止。
+- 注意：統合ワークフローは push 時に動くが、実行結果・dev2反映・公開反映・実機遷移成功は個別に確認すること。
