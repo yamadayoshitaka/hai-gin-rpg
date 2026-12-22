@@ -1406,3 +1406,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G05 3D候補ビューア部分接続: `7c4e449b` viewer.html に共通object graphを接続。登録済み候補モデルはID参照と同一origin・generated配下URLを検証し、未承認プレビューとしてのみ読み込む。`1188dfec` UIスモークテスト、`65a08564` CIトリガ更新。旧形式試作の未登録プレビューは既存動作維持。unified/engine/viewer.bundle.js・ゲームランタイムは未接続、実機受入未確認。
 
 - G05物理・アクション検証ビューア: `0272ab18` で unified/engine/viewer.mjs の候補モデルカタログを object graph経由へ接続。candidateModelと材質を共通bindingsから取得、候補プレビューのみを許可し、不正なモデルパスは除外。`30cb98be` UI回帰テスト、`cd67b71d` CI監査対象更新。既存bundle sync workflowがviewer.mjs更新で起動する設計。生成済bundleの反映・full engine pipelineの成功を確認するまで公開成功扱い禁止。ゲーム本体の承認済み専用runtime gateとAndroid実機検証は未完了。
+
+- G05バンドル同期競合修正: run 51193430534 はviewer.bundle.js生成後、dev2-objectsへのpushがnon-fast-forwardで失敗。run 51193430513 はbundle差分チェックで失敗し統合skip。`fe343104` にてdev2-engine-bundle-sync.ymlのpush前fetch/rebaseと最大5回再試行を追加。run 51193787762起動を確認。成功・再統合・公開は別途確認が必要。旧環境変更なし。
