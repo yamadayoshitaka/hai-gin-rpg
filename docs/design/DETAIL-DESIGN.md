@@ -1438,3 +1438,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G06ブラウザ取得GLB検証: run 51198564995 の監査失敗は inventory.test.mjs の承認fixtureにSHA256欠落。`28a0fa84`修正。`775ce796` object-runtime-verified-fetch.mjs にWebCrypto SHA-256で取得GLB実バイトと承認digestを照合する関数追加（glTF v2ヘッダ簡易検証、照合前パーサ投入禁止）。`f41fe892` テスト、`362c1ab2` 監査CI接続。ゲーム本体への使用接続は未完了、モデル取得callbackで使用が必要。候補モデルを承認しない。
 
 - G06承認GLBパーサ接続: `5f877ad0` object-runtime-verified-loader.mjs を追加。loadApprovedRuntimeObject→fetchVerifiedRuntimeGlb（WebCrypto SHA256）→parseGlbの順で接続し、候補/改ざんファイルをパーサへ渡さない。`07a226bd` 回帰テスト、`ea1a7963` 監査CI接続。ゲーム本体の実シーン/GLTFLoaderへの組込は別工程で未実施。直前監査 run 51198752933成功、run 51198855091実行中。旧環境変更なし。
+
+- G06実ビューア配線: `a3eead22` unified/engine/viewer.mjs の approved 分岐を loadVerifiedApprovedObject→WebCrypto SHA256→GLTFLoader.parse に変更。未承認候補は従来のプレビュー専用 loadAsync を保持し、承認モデルに候補fallbackなし。`6052fc8b` approvedモデルをcandidateModel必須条件から除外し、一覧構築時もapproved専用graph.resolveを使用。ゲームフィールド本体への配線ではなくDEV2共通Three.jsビューアへの配線。既存台帳にapprovedモデルなし、実承認GLBでのブラウザ受入は未実施。bundle同期・統合・公開はCI確認が必要。
