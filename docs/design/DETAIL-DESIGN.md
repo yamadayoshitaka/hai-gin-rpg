@@ -1416,3 +1416,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - CI競合是正: run 51194676918 はフルエンジンの `git diff --exit-code -- viewer.bundle.js viewer.bundle.js.LEGAL.txt` で失敗。独立したバンドル同期 run 51194676882 は成功。`d398b52b` でフルエンジン検証をローカル再生成bundleの構文検査とブラウザ実行検証に変更し、非同期syncのコミット時刻に依存する差分チェックを廃止。bundleのコミット責務はdev2-engine-bundle-sync.ymlが維持。統合・公開の成功は別途確認。
 
 - G05フルエンジン検証成功: GitHub Actions run 51195231655、verify job 158124180473成功、integrate job 158124802529成功。統合先dev2 commit `24830b4c3321911ce0b07d15a2223704a122006e`。統合ログに object-graph.mjs, object-runtime-gate.mjs, tests 等の配置を確認。公開リポジトリ hai-gin-rpg-dev2 のPublish DEV2はmain push/repository_dispatch/10分cronで動く構成だが、当該統合に対応する公開run成功は未確認。Android実機受入も未完了。
+
+- G06実行承認棚卸し: `f52e1b1e` object-runtime-inventory.mjs、`ef2ff84c` 回帰テスト、`120298f7` CIレポート/異常承認ブロック。2026-12-23時点registry.json全227件、status=approvedは0件、activeModel指定0件。候補プレビューを正式ゲームモデルと誤認しない。現状runtimeReady=0は設計どおりで、承認処理・本体ロード配線は未実装。フルエンジンRun 51195231655はverifyとintegrateとも成功、dev2統合24830b4c。公開先の当該統合版デプロイ成功は未確認。
