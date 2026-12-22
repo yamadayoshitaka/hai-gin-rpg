@@ -11,6 +11,7 @@ on:
       - 'dev2-modules/objects/unified/person-engine/classify_views.py'
       - 'dev2-modules/objects/unified/person-engine/region_ownership.py'
       - 'dev2-modules/objects/unified/person-engine/mesh_bindings.py'
+      - 'dev2-modules/objects/unified/person-engine/source_vertices.py'
       - '.github/workflows/dev2-face-fit.yml'
   workflow_dispatch:
 permissions:
@@ -81,6 +82,8 @@ jobs:
         run: |
           python region_ownership.py ../../generated/PERSON_STRATEGIST_002/parts.json "$RUNNER_TEMP/face-evidence/ownership.json"
           python -m py_compile mesh_bindings.py
+      - name: Verify source mesh coordinate extraction
+        run: python source_vertices.py sources/makehuman ../../generated/PERSON_STRATEGIST_002/parts.json "$RUNNER_TEMP/face-evidence/source-vertices.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -90,4 +93,5 @@ jobs:
             ${{ runner.temp }}/face-evidence/selected.json
             ${{ runner.temp }}/face-evidence/views.json
             ${{ runner.temp }}/face-evidence/ownership.json
+            ${{ runner.temp }}/face-evidence/source-vertices.json
             ${{ runner.temp }}/face-evidence/model.sha256
