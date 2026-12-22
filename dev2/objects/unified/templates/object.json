@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "domain": "object",
+  "assetId": "DEMO_OBJECT",
+  "mode": "structured_prototype",
+  "reviewRequired": true,
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "centerM": [
+        0,
+        0,
+        0.12
+      ],
+      "sizeM": [
+        0.6,
+        0.6,
+        0.24
+      ],
+      "materialId": "WOOD_DARK_OAK"
+    },
+    {
+      "id": "lid",
+      "centerM": [
+        0,
+        0,
+        0.29
+      ],
+      "sizeM": [
+        0.6,
+        0.6,
+        0.1
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "parentId": "base",
+      "pivotM": [
+        0,
+        0.3,
+        0.24
+      ],
+      "motionType": "kinematic"
+    }
+  ],
+  "actions": [
+    {
+      "id": "open_lid",
+      "actionId": "open",
+      "durationSec": 1,
+      "tracks": [
+        {
+          "targetId": "lid",
+          "keyframes": [
+            {
+              "timeSec": 0
+            },
+            {
+              "timeSec": 1,
+              "rotationDeg": [
+                -70,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

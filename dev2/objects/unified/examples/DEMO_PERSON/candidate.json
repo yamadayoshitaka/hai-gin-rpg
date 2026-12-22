@@ -1,0 +1,308 @@
+{
+  "assetId": "DEMO_PERSON",
+  "domain": "person",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "all",
+      "reason": "synthetic test geometry; not reference-image reconstruction"
+    }
+  ],
+  "parts": [
+    {
+      "id": "torso",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "jointId": "root"
+    },
+    {
+      "id": "headMesh",
+      "parentId": null,
+      "materialId": "GLASS_WARM",
+      "pivotM": [
+        0.0,
+        0.0,
+        1.4800000190734863
+      ],
+      "jointId": "head"
+    },
+    {
+      "id": "rightArm",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.4399999976158142,
+        0.0,
+        1.2300000190734863
+      ],
+      "jointId": "armR"
+    },
+    {
+      "id": "leftArm",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -0.4399999976158142,
+        0.0,
+        1.2300000190734863
+      ],
+      "jointId": "armL"
+    },
+    {
+      "id": "rightLeg",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.10000000149011612,
+        0.0,
+        0.44999998807907104
+      ],
+      "jointId": "legR"
+    },
+    {
+      "id": "leftLeg",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        -0.10000000149011612,
+        0.0,
+        0.44999998807907104
+      ],
+      "jointId": "legL"
+    }
+  ],
+  "physics": [
+    {
+      "partId": "torso",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "sizeM": [
+        0.41999998688697815,
+        0.2199999988079071,
+        0.5
+      ],
+      "massKg": 32.339998815059666,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "torso",
+      "estimated": true,
+      "jointId": "root"
+    },
+    {
+      "partId": "headMesh",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        1.4800000190734863
+      ],
+      "sizeM": [
+        0.25,
+        0.2199999988079071,
+        0.30000001192092896
+      ],
+      "massKg": 41.250001415610306,
+      "densityKgM3": 2500,
+      "motionType": "static",
+      "colliderNode": "headMesh",
+      "estimated": true,
+      "jointId": "head"
+    },
+    {
+      "partId": "rightArm",
+      "shape": "box",
+      "centerM": [
+        0.4399999976158142,
+        0.0,
+        1.2300000190734863
+      ],
+      "sizeM": [
+        0.4399999976158142,
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "massKg": 6.036800018692016,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "rightArm",
+      "estimated": true,
+      "jointId": "armR"
+    },
+    {
+      "partId": "leftArm",
+      "shape": "box",
+      "centerM": [
+        -0.4399999976158142,
+        0.0,
+        1.2300000190734863
+      ],
+      "sizeM": [
+        0.4399999976158142,
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "massKg": 6.036800018692016,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "leftArm",
+      "estimated": true,
+      "jointId": "armL"
+    },
+    {
+      "partId": "rightLeg",
+      "shape": "box",
+      "centerM": [
+        0.10000000149011612,
+        0.0,
+        0.44999998807907104
+      ],
+      "sizeM": [
+        0.1599999964237213,
+        0.1899999976158142,
+        0.699999988079071
+      ],
+      "massKg": 14.895999226450934,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "rightLeg",
+      "estimated": true,
+      "jointId": "legR"
+    },
+    {
+      "partId": "leftLeg",
+      "shape": "box",
+      "centerM": [
+        -0.10000000149011612,
+        0.0,
+        0.44999998807907104
+      ],
+      "sizeM": [
+        0.1599999964237213,
+        0.1899999976158142,
+        0.699999988079071
+      ],
+      "massKg": 14.895999226450934,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "leftLeg",
+      "estimated": true,
+      "jointId": "legL"
+    }
+  ],
+  "actions": [
+    {
+      "id": "strike_motion",
+      "actionId": "strike",
+      "targets": [
+        "armR"
+      ],
+      "durationSec": 1
+    }
+  ],
+  "animations": [
+    "strike_motion"
+  ],
+  "glbSha256": "007e0107cbc1c4d445a58018e0007465fad698b68fc28d9921c9aca7fc5df48d",
+  "meshCount": 6,
+  "skinCount": 1,
+  "rig": {
+    "joints": [
+      {
+        "id": "root",
+        "headM": [
+          0,
+          0,
+          0.8
+        ],
+        "tailM": [
+          0,
+          0,
+          1.3
+        ]
+      },
+      {
+        "id": "head",
+        "parentId": "root",
+        "headM": [
+          0,
+          0,
+          1.3
+        ],
+        "tailM": [
+          0,
+          0,
+          1.65
+        ]
+      },
+      {
+        "id": "armR",
+        "parentId": "root",
+        "headM": [
+          0.22,
+          0,
+          1.23
+        ],
+        "tailM": [
+          0.65,
+          0,
+          1.23
+        ]
+      },
+      {
+        "id": "armL",
+        "parentId": "root",
+        "headM": [
+          -0.22,
+          0,
+          1.23
+        ],
+        "tailM": [
+          -0.65,
+          0,
+          1.23
+        ]
+      },
+      {
+        "id": "legR",
+        "parentId": "root",
+        "headM": [
+          0.1,
+          0,
+          0.8
+        ],
+        "tailM": [
+          0.1,
+          0,
+          0.1
+        ]
+      },
+      {
+        "id": "legL",
+        "parentId": "root",
+        "headM": [
+          -0.1,
+          0,
+          0.8
+        ],
+        "tailM": [
+          -0.1,
+          0,
+          0.1
+        ]
+      }
+    ]
+  }
+}

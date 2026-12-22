@@ -17,14 +17,15 @@
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
       "status": "pending",
-      "entryAvailable": false
+      "entryAvailable": false,
+      "previewEntry": "objects/unified/index.html?domain=map_tile"
     },
     {
       "id": "objects",
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "959fed6a8aa72d6d61d4530bb9a3e7cf58d8c875",
+      "sourceRevision": "93de56250a5283a08c4fd0c8b91531bf240780cf",
       "publishedRevision": null,
       "status": "integrated",
       "entryAvailable": true
@@ -39,7 +40,8 @@
       "sourceRevision": "242dccf17252069b419726b91c79842148dee594",
       "publishedRevision": null,
       "status": "integrated",
-      "entryAvailable": false
+      "entryAvailable": false,
+      "previewEntry": "objects/unified/index.html?domain=building"
     },
     {
       "id": "characters",
@@ -51,7 +53,8 @@
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
       "status": "pending",
-      "entryAvailable": false
+      "entryAvailable": false,
+      "previewEntry": "objects/unified/index.html?domain=person"
     },
     {
       "id": "battle",
@@ -78,7 +81,8 @@
       "sourceRevision": "21564e541876f77cdfb2e2e3ee6f9d2ad38e4a9f",
       "publishedRevision": null,
       "status": "pending",
-      "entryAvailable": false
+      "entryAvailable": false,
+      "previewEntry": "objects/unified/index.html?domain=person"
     },
     {
       "id": "audio",
