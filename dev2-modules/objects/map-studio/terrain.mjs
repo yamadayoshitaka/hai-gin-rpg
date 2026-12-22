@@ -69,7 +69,7 @@ export function terrainEnvironmentState(cell,tile,{temperatureC=20,wetness=0,fir
 
 // Damage-to-terrain proposal. No map mutation: callers explicitly accept/reject edits.
 export function terrainImpactProposal(map,x,z,{force=0,radius=0.75,depth=0.5}={}){
- if(!map||!Number.isInteger(x)||!Number.isInteger(z)||![force,radius,depth].every(Number.isFinite)||force<0||radius<=0||depth<0)throw Error('invalid terrain impact');
+ if(!map||!Number.isInteger(map.width)||!Number.isInteger(map.height)||!Number.isFinite(map.cellSizeM)||map.cellSizeM<=0||!Array.isArray(map.cells)||map.cells.length!==map.width*map.height||!Number.isInteger(x)||!Number.isInteger(z)||x<0||z<0||x>=map.width||z>=map.height||![force,radius,depth].every(Number.isFinite)||force<0||radius<=0||depth<0)throw Error('invalid terrain impact');
  const edits=[];
  if(force<1)return {edits,affected:0};
  const cellRadius=Math.ceil(radius/map.cellSizeM);
