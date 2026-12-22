@@ -6,7 +6,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 VIEWS = ("front", "right", "back", "left")
-ROLES = (*VIEWS, "sheet", "top", "bottom", "floorplan", "section", "interior", "detail", "face", "motion")
+ALL_VIEWS = (*VIEWS, "top", "bottom")
+ROLES = (*ALL_VIEWS, "sheet", "floorplan", "section", "interior", "detail", "face", "motion")
 DOMAINS = ("object", "building", "person")
 
 def write(p, value):
@@ -30,6 +31,11 @@ def validate(req, materials):
     if req.get("materialId") is not None and req["materialId"] not in ids:
         raise ValueError("unregistered default material")
     if req.get("dimensionsM") is not None: vec(req["dimensionsM"],positive=True)
+    if req.get("previewHeightM") is not None:
+        vec([req["previewHeightM"]],1,positive=True)
+        if req.get("dimensionsM") is not None: raise ValueError("choose dimensionsM or previewHeightM")
+    horizontal=req.get("horizontalConstraintViews",[])
+    if not isinstance(horizontal,list) or any(v not in ("top","bottom") for v in horizontal) or len(set(horizontal))!=len(horizontal): raise ValueError("invalid horizontalConstraintViews")
     if not req.get("sources"): raise ValueError("sources required")
     for s in req["sources"]:
         if s["role"] not in ROLES: raise ValueError("unknown source role")
@@ -43,7 +49,7 @@ def validate(req, materials):
         if not {"front","right"} <= set(p["regions"]): raise ValueError("part needs front/right regions")
         for v,b in p["regions"].items():
             vec(b,4)
-            if v not in VIEWS or not (0<=b[0]<b[2]<=1 and 0<=b[1]<b[3]<=1): raise ValueError("invalid region")
+            if v not in ALL_VIEWS or not (0<=b[0]<b[2]<=1 and 0<=b[1]<b[3]<=1): raise ValueError("invalid region")
         seen={p["id"]}; parent=p.get("parentId")
         while parent is not None:
             if parent in seen: raise ValueError("cyclic part hierarchy")
@@ -92,13 +98,13 @@ def extract(req, output, module):
                 subprocess.run(args,check=True)
             report=json.loads((d/"classified-panels.json").read_text())
             sheetdirs.append(d)
-            for v in VIEWS:
+            for v in ALL_VIEWS:
                 matches=[q for q in report["panels"] if q.get("view")==v and not q.get("documentRoles")]
                 if len(matches)>1: raise ValueError("ambiguous sheet direction "+v)
                 if matches:
                     if v in selected: raise ValueError("duplicate view "+v)
                     selected[v]=d/matches[0]["file"]
-        elif role in VIEWS:
+        elif role in ALL_VIEWS:
             if role in selected: raise ValueError("duplicate view "+role)
             selected[role]=p
     if not {"front","right"}<=selected.keys(): raise ValueError("front and right required; no synthetic fallback")
@@ -128,7 +134,7 @@ def foreground(path):
     return im.crop(box)
 
 def build(req, output, evidence, lineage, materials, resolution=64):
-    images={v:foreground(output/v/"foreground.png") for v in VIEWS if (output/v/"foreground.png").exists()}
+    images={v:foreground(output/v/"foreground.png") for v in ALL_VIEWS if (output/v/"foreground.png").exists()}
     # OCR geometry only when unique; supplied dimensions are always a reviewable assertion.
     dims=req.get("dimensionsM")
     dimension_conflicts=[]
@@ -138,6 +144,11 @@ def build(req, output, evidence, lineage, materials, resolution=64):
         candidates[label]=vals
         if len(vals)>1: dimension_conflicts.append(label)
         if dims and any(abs(dims[axis]-v)/v>0.10 for v in vals if v>0): dimension_conflicts.append(label)
+    dimension_source="request" if dims else "ocr"
+    if dims is None and req.get("previewHeightM") is not None:
+        height=req["previewHeightM"]
+        dims=[height*images["front"].width/images["front"].height,height*images["right"].width/images["right"].height,height]
+        dimension_source="provisional_preview_height_and_image_ratios"
     if dims is None:
         if dimension_conflicts or any(len(v)!=1 for v in candidates.values()): raise ValueError("absolute dimensions unresolved; supply dimensionsM or unique OCR dimensions")
         dims=[candidates[k][0] for k in ("全幅","奥行","全高")]
@@ -145,13 +156,16 @@ def build(req, output, evidence, lineage, materials, resolution=64):
     # One voxel grid across all parts retains shared coordinates and intersections.
     shape=tuple(max(4,round(resolution*d/max(dims))) for d in dims)
     x,y,z=np.indices(shape)
-    uvs={"front":(x,z),"right":(y,z),"back":(shape[0]-1-x,z),"left":(shape[1]-1-y,z)}
+    uvs={"front":(x,z),"right":(y,z),"back":(shape[0]-1-x,z),"left":(shape[1]-1-y,z),"top":(x,y),"bottom":(x,shape[1]-1-y)}
+    active_views=set(VIEWS)|set(req.get("horizontalConstraintViews",[]))
+    if not set(req.get("horizontalConstraintViews",[]))<=images.keys(): raise ValueError("horizontal constraint view unavailable")
+    def grid_size(v): return (shape[0],shape[1]) if v in ("top","bottom") else (shape[0 if v in ("front","back") else 1],shape[2])
     grids={}; view_masks={}
     for v,im in images.items():
-        u,w=uvs[v]; nu=shape[0 if v in ("front","back") else 1]
-        m=np.asarray(im.getchannel("A").resize((nu,shape[2]),Image.Resampling.NEAREST))>=128
+        u,w=uvs[v]; nu,nw=grid_size(v)
+        m=np.asarray(im.getchannel("A").resize((nu,nw),Image.Resampling.NEAREST))>=128
         view_masks[v]=m
-        grids[v]=m[shape[2]-1-w,u]
+        if v in active_views: grids[v]=m[nw-1-w,u]
     base=np.logical_and.reduce(list(grids.values()))
     if not base.any(): raise ValueError("inconsistent silhouettes")
     parts=req.get("parts") or [{"id":"unsegmented","regions":{v:[0,0,1,1] for v in images}}]
@@ -161,8 +175,8 @@ def build(req, output, evidence, lineage, materials, resolution=64):
         region=base.copy()
         for v,b in p["regions"].items():
             if v not in images: raise ValueError("region view unavailable "+v)
-            u,w=uvs[v]; nu=shape[0 if v in ("front","back") else 1]
-            U=(u+.5)/nu; W=1-(w+.5)/shape[2]
+            u,w=uvs[v]; nu,nw=grid_size(v)
+            U=(u+.5)/nu; W=1-(w+.5)/nw
             region &= (U>=b[0])&(U<=b[2])&(W>=b[1])&(W<=b[3])
         if not region.any(): raise ValueError("part contains no recognized volume: "+p["id"])
         coords=np.argwhere(region)
@@ -187,8 +201,12 @@ def build(req, output, evidence, lineage, materials, resolution=64):
     atlas.save(output/"reference-atlas.jpg",quality=90)
     comparisons={}
     for v,m in view_masks.items():
-        pred=combined.any(axis=1 if v in ("front","back") else 0).T[::-1,:]
-        if v in ("back","left"): pred=pred[:,::-1]
+        if v in ("top","bottom"):
+            pred=combined.any(axis=2).T[::-1,:]
+            if v=="bottom": pred=pred[::-1,:]
+        else:
+            pred=combined.any(axis=1 if v in ("front","back") else 0).T[::-1,:]
+            if v in ("back","left"): pred=pred[:,::-1]
         comparisons[v]={"iou":float((pred&m).sum()/(pred|m).sum()),"missingPixels":int((m&~pred).sum()),"excessPixels":int((pred&~m).sum())}
     blockers=["human_geometry_material_review","physical_validation_pending"]
     if not req.get("parts"): blockers.append("semantic_parts_unresolved")
@@ -196,10 +214,11 @@ def build(req, output, evidence, lineage, materials, resolution=64):
     if dimension_conflicts: blockers.append("dimension_conflict")
     if any(x["iou"]<.85 for x in comparisons.values()): blockers.append("silhouette_mismatch")
     if any(p["overlapVoxels"] for p in rows): blockers.append("part_overlap_review")
-    if set(images)!=set(VIEWS): blockers.append("missing_directional_views")
+    if not set(VIEWS)<=set(images): blockers.append("missing_directional_views")
+    if dimension_source.startswith("provisional"): blockers.append("provisional_dimensions")
     if req["domain"]=="building": blockers.append("interior_structural_review")
     if req["domain"]=="person": blockers.append("deformable_skin_and_face_review")
-    plan={"objectId":req["objectId"],"domain":req["domain"],"dimensionsM":dims,"dimensionSource":"request" if req.get("dimensionsM") else "ocr",
+    plan={"objectId":req["objectId"],"domain":req["domain"],"dimensionsM":dims,"dimensionSource":dimension_source,"horizontalConstraintViews":req.get("horizontalConstraintViews",[]),
           "ocrDimensions":candidates,"dimensionConflicts":dimension_conflicts,"gridShape":shape,"parts":rows,"actions":req.get("actions",[]),
           "sourceLineage":lineage,"quality":{"projectionComparison":comparisons,"method":"voxel projection, not rendered image comparison","blockingIssues":blockers},
           "status":"candidate","registrationReady":False,"reviewRequired":True}
