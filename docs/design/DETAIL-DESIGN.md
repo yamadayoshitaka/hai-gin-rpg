@@ -1008,3 +1008,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 ### DEV2 facial semantic bindings checkpoint
 - classify_views.py 5bbcd140; workflow aae23301; run 51042230784 success, two front candidates, no side candidate. Heuristic only.
 - face_semantics.json a6f0294e; mesh_bindings.py 697cd83f (reviewed topology-specific mapping validator, syntax checked only); region_ownership.py abb3c119; workflow c97e4dc0 run 51043082953 success on generated/PERSON_STRATEGIST_002/parts.json blob d69c2565. CLI python region_ownership.py PARTS OUTPUT. Ownership priority provisional eyelids/lips/nose/eyebrows/ears/eyes/head; original memberships retained. ownership.json emitted. No metric fit or GLB changes. Next obtain source coordinates and establish reviewed landmark correspondences; side view and model license still pending.
+
+### Face source coordinates
+- source_vertices.py cd9ef675; CLI python source_vertices.py SOURCE PARTS OUTPUT. Verifies provenance file hashes, parses OBJ vertex order and adult target at weight 1, extracts face source IDs. Workflow 5f5a5986 run 51043971298 success; source-vertices.json. Native coordinates only; actual generator transform/morph weight correspondence not verified. Next calibrated projected landmark correspondence, review and Blender integration. Existing GLB unchanged.
