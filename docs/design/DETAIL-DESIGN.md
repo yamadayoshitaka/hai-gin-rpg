@@ -889,3 +889,7 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - commit dd7b6e063c1ceec5919d00679173015e5d60f5c1。原画実バイトを references/CHANDELIER_001/reference.png へ登録し、既存 register_reference.py で manifest 登録。同一コミットで反映。blob 4fcc4a0f65fe3c99ed6714038852de373b054cc4 をリモート再確認。1536×1024、1047563 bytes、SHA256 8aa3e6281f221814068c5e0ca51abb47ec998f5a6daf98768ba79d1e4c9bb477。
 - 正面・右側面・上面・背面入り。寸法表記なし。木材指定と金色の原画は別概念として扱い、材質/実寸はユーザー指定・確認待ち。生成は未実施。既存候補・旧環境は変更なし。
 - ローカル追加検証: 2部品へ同時トラック、open/close の2アクション/2クリップのGLB出力成功。実行時のアクション発火は未検証。
+
+### 上下面・仮寸法入力追加 (2026-12-22)
+- dff36d47: 上下面の方向入力と比較、horizontalConstraintViews による任意拘束、previewHeightM による仮全高からの暫定幅/奥行推定を追加。仮寸法はblockingIssuesに明示し正式登録不可。既存四方向のローカル3種別回帰・上面拘束付き仮寸法テスト成功。実上面図での生成未検証。
+- プロンプト更新 96851c5f。初回の実原画 run 50962295285 は依存導入と回帰テスト成功、実原画処理進行中。追加コードは不要なテーブル再起動を避けskip ci、次回入力更新で起動する。
