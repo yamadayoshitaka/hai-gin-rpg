@@ -5,6 +5,8 @@ on:
     paths:
       - 'dev2-modules/objects/unified/engine/**'
       - 'dev2-modules/objects/unified/person-engine/**'
+      - 'dev2-modules/objects/action-*.json'
+      - 'dev2-modules/objects/action-*.mjs'
       - '.github/workflows/dev2-full-engine.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +26,8 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: dev2-modules/objects/unified/engine/package-lock.json
+      - name: Verify shared action rules and motion adapter regression
+        run: node --test dev2-modules/objects/action-engine.test.mjs
       - name: Verify registered assets, actual room references, source art and anatomical parts
         run: |
           set -euo pipefail

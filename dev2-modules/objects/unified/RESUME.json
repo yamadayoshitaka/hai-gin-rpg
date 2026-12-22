@@ -183,7 +183,7 @@
   },
   "fullCheckpoint": "unified/FULL-CHECKPOINT.json",
   "roomPersonRevision": {
-    "status": "local_generation_and_browser_verified_remote_pending",
+    "status": "remote_model_browser_verified_action_rule_repair_pending",
     "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
     "furniture": {
       "newObjects": [
@@ -213,6 +213,12 @@
       "quality": "human anatomy established, not target likeness. Hair, face, garment seams, cloth, animation realism and IK remain."
     },
     "localBrowser": "PASS registry→house; cutaway and first floor; 10 registry object links; chair lift/drop/audio; character 16 combat buttons and actual skeleton",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "firstCI": {
+      "revision": "39ec25c3096534a4648e0b7a57ac9fe8a26d4d9b",
+      "run": 51026897559,
+      "integration": "18c361f4d63aa68a3f91874ae124dc0aab07412e",
+      "status": "engine and integration success; separate action regression failure 51026897465 because rule missing for new motion IDs. Fixed action-rules, guards, motion adapter, tests, browser passed locally."
+    }
   }
 }
