@@ -1,8 +1,12 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
 import {loadJSON,element,objectId,href} from './studio-ui.mjs';
+import {buildObjectGraph} from './object-graph.mjs';
 const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
 try{
  const registry=await loadJSON('./registry.json?v='+Date.now());
+ const transfer=await loadJSON('./asset-transfer.json');
+ const graph=buildObjectGraph(registry,transfer);
+ if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
  const items=registry.items.filter(x=>(x.candidateRevision||x.activeRevision)&&x.status!=='retired');
  if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
  const categoryLabel=id=>({furniture:'家具',building:'建築物',map_tile:'高低差マップチップ',person:'人物'})[id]||id;
@@ -14,7 +18,7 @@ try{
  const rows=items.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
  status.textContent=rows.length+' / '+items.length+' 件';
  const sections=['未承認','承認済'];
- const state=x=>/failed|error/i.test(String(x.status))?'生成失敗':x.candidateRevision&&x.candidateRevision!==x.activeRevision?'未承認':x.activeRevision?'承認済':'生成待ち';
+ const state=x=>/failed|error/i.test(String(x.status))?'生成失敗':graph.resolve(x.id).ok?'承認済':'未承認';
  list.replaceChildren(...sections.map(label=>{
  const section=element('section','');const subset=rows.filter(x=>state(x)===label);section.append(element('h2',label+' ('+subset.length+'件)'));
  const groups=new Map();
