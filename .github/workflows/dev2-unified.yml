@@ -6,6 +6,11 @@ on:
       - 'dev2-modules/objects/unified/**'
       - '.github/workflows/dev2-unified.yml'
   workflow_dispatch:
+    inputs:
+      request_json:
+        description: 'Optional request JSON from the unified studio; blank runs four fixture tests'
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -14,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Generate and verify the four candidate types
         run: |
           set -euo pipefail
@@ -32,6 +38,15 @@ jobs:
               assert q['approvalRequired'] and not q['publicationAllowed']
               assert hashlib.sha256((path.parent/'candidate.glb').read_bytes()).hexdigest()==q['glbSha256']
           PY
+      - name: Generate submitted candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.request_json != ''
+        env:
+          REQUEST_JSON: ${{ inputs.request_json }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REQUEST_JSON" > "$RUNNER_TEMP/request.json"
+          python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert q["mode"]=="structured_prototype"' "$RUNNER_TEMP/request.json"
+          python3 dev2-modules/objects/unified/run.py "$RUNNER_TEMP/request.json" --work "$RUNNER_TEMP/unified/submitted"
       - uses: actions/upload-artifact@v4
         with:
           name: four-domain-candidates
