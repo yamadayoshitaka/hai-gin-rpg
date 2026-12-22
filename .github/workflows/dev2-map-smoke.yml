@@ -54,3 +54,5 @@ jobs:
 # Rebuild DEV2 map bundle after independent idle/walk action state fix (2026-12-23).
 
 # Re-run after correcting terrain placementTransform smoke fixture (2026-12-23).
+
+# Re-run after updating obstacle collision margin assertion (2026-12-23).
