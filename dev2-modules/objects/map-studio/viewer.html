@@ -37,6 +37,8 @@ try{
    result=await showMap(scene,data,tiles,assets);
   }
  }
- status.textContent=result.errors?.length?result.errors.join(' / '):'3D表示中。歩行試験を押すと剣士が出現します。';
+ const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
+ if(walkButton){walkButton.click();status.textContent='剣士の歩行試験を開始しました。左下スティックで移動してください。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
+ else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
 }catch(e){status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>
