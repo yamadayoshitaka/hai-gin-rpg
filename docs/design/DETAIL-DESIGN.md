@@ -1109,3 +1109,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Shared floor visual master connection cdd8c212 (esbuild JSON import); friction remains existing physics-core values, density and combustion not yet connected. Regression tests a62cefd5 for compile and footprint. Smoke workflow retrigger cd34ac77; result pending. No existing GLB changes.
 
 - Physics material master connection 0812c86b: friction and combustible flags shared with visual master via JSON import attributes. Existing explicit masses preserved. Prior smoke run 51070085654 in progress when checked; new physics revision requires separate regression.
+
+- Walkable collider tops 78276272 and scene mesh-name heuristic cd6927b7: floor/tread/landing thin mesh AABB surfaces, max step .35m; actual building mesh names, stair traversal and overhead clearance unverified. Hierarchy validator 68bc11a4 enforces world/continent/town/block/map levels and map paths; UI/persistence pending. Prior smoke 51070085654 still in progress at check.
