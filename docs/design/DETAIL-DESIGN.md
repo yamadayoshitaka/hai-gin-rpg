@@ -1392,3 +1392,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 現時点: 既存の個別構造/参照はあるが、全ドメイン横断の共通解決器と完全な受入は未確認。ここに記載した設計方針は実装完了を意味しない。開発ブランチdev2-objectsのみ、統合dev2、公開hai-gin-rpg-dev2のみ。既存GLB再生成禁止。
 
 - G01/G02初期実装チェックポイント: `42f92952` で `dev2-modules/objects/object-graph.mjs` を追加。registry.items を objectId で索引化し、asset-transfer の参照を結び、候補/承認状態を区別する。欠落参照・重複ID・ASSY循環・PART欠落を診断。`9886e9d6` で4つの単体テストを追加。未対応: 既存全資産の移行、実際の画面/ゲーム接続、revision解決、全マスタ横断参照、CI成功確認。完了扱い禁止。
+
+- G01/G03追加: `13663e2f` で object-graph-audit.mjs を実装。registry 227件と asset-transfer 23件を走査し、9件の registration-structure を読み込み、階層ASSY型と legacy型を区別。参照切れ、重複、循環、欠落部品は診断し、legacy形式は自動変換・自動承認しない。`fd62061e` で単体テスト＋監査のGitHub Actions workflowを追加。CI結果未確認のため成功と断定しない。G04全資産アダプタ/G05ビューア接続/G06実機は未完了。
