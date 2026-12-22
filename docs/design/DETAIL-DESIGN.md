@@ -903,3 +903,8 @@ Reviewed build_design.py, measure_reference.py and dev2-reference-smoke.yml afte
 - 五方向図・寸法表の新設計（幅0.9/奥行0.9/高さ1.0m、6灯）。方向欄は実画像に対応する明示cropPxを指定しOCR誤分類を避ける。素材追加はdraft（黒鉄、真鍮、暖色ガラス）、主要材はダークオーク。部品21（天井ベース・鎖・中心軸・腕6・受皿6・灯6）、top拘束付き領域推定、strike→sway_on_strikeクリップ（剛体仮モーション）。既存action masterを使用。材質・寸法・領域・動きは候補。物理・照明・衝突・正式承認は未検証。
 - ローカル画像の白背景簡易マスクで21部品構成生成・既存ASSY検証成功、5方向投影IoU front .974/right .966/back .981/left .967/top 1.0（レンダー一致度ではない、正式のGrabCut経路はActionsで確認する）。
 - 次: 45885ae0のpush run確認→GLB/品質/モーション確認→承認工程。旧候補・公開サイトは変更しない。
+
+### 再開情報と旧自動起動抑止
+- 45885ae0 push run 50963568802（DEV2 image recognition candidate）起動確認。原画のリモートblob一致確認。現時点は進行中、正式登録・公開なし。
+- 材質追加で旧dev2-object-generate.ymlが不要起動（run 50963568779）。旧バッチのpush条件を廃止し明示object_idの手動起動専用に変更（14b1e2f1、skip ci）。当該runは既に起動済み、ログインなしのブラウザでは停止不可。旧runのリモート保存・公開有無は未確認、branchは後続コミット済み。既存候補の保全確認を行う。
+- ユーザー確定: 寸法等の情報がない場合は情報を含む原画を新しく生成して補完する。旧原画は残す。生成情報はinferredFieldsに明示。次回からプロンプト経由でこの手順を使う。
