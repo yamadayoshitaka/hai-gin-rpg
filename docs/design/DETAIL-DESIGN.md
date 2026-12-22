@@ -1291,3 +1291,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `de21362a`：テスト用マップセルに `tile:'grass'` を追加し、実タイル定義から作成したMapを第3引数へ渡す。既存の期待値と地形ロジックは維持。
 - `8b57e5ef`：`.github/workflows/dev2-map-smoke.yml` を更新してpushトリガーの再試行を起動。新run `51108271669` は確認時点queued。成功、バンドル生成、統合・公開は結果確定後に判定。
 - 別の `DEV2 map preview bundle` run `51108041017` はsuccess。これはsmokeの成功と同義ではない。旧環境・GLB変更なし。
+
+
+## 2026-12-23 DEV2 マップSmoke第2失敗の修正
+- 再試行run `51108271669` はfailure。ジョブ `157821418713` ログでは地形テスト通過後、障害物回帰の期待値 `{x:1}` に対し実値 `{x:1.2}` でassertion failure。`moveWalker` はセル1/8刻みで障害物の手前まで移動し、障害物minX=1.5と余白0.25を越えないため、旧期待値は現在の実装契約と一致しない。
+- `fb6ecd2c`：terrain.test.mjsの障害物検証を、初期x以上かつ衝突余白境界x<1.25で停止し、y/zを維持する検証へ変更。地形・歩行・衝突実装には変更なし。
+- `784497c9`：map smokeワークフローのpush再起動。結果確定待ち。過去の失敗を成功扱いしない。
