@@ -69,3 +69,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - Added .github/workflows/dev2-map-preview-build.yml (SHA 023409487c0d8eb884b08a5cc57db845aea54556; CLI correction a872fb4ba9ca61875e054e3a395fac30cec1ead1).
 - Workflow targets dev2-objects only, uses pinned three@0.170.0/esbuild@0.25.12, and commits only scene.bundle.js when changed.
 - Build run and generated bundle SHA must be verified before asserting that the 3D preview contains updated collision behavior. No old branches or GLBs modified.
+
+## Preview bundle build correction
+- Run 51077004314 failed due to unsupported esbuild CLI flag --node-path; confirmed from job logs.
+- Removed invalid flag, kept NODE_PATH environment for dependency lookup: b3a945c8c47327e9cf72a9ff692c866d39beb901.
+- New run 51077516956 queued at time of checkpoint; do not mark bundled preview verified before success and changed scene.bundle.js SHA.
