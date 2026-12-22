@@ -23,3 +23,16 @@ test('duplicate object and transfer IDs are diagnosed',()=>{
  assert.ok(g.diagnostics.some(d=>d.code==='DUPLICATE_ID'));
  assert.ok(g.diagnostics.some(d=>d.code==='DUPLICATE_FILE_ID'));
 });
+
+test('model, material, collision and physics bind to object root',()=>{
+ const data={...item,candidateModel:'generated/CHAIR_001/candidate.glb',viewerMaterialId:'WOOD_DARK_OAK',physics:{bodyType:'static'},collision:{type:'box'},profileRefs:{audio:'material:wood',environment:'indoor'}};
+ const g=buildObjectGraph({items:[data]},{files:[]});
+ const node=g.resolve('CHAIR_001',{allowCandidate:true}).object;
+ assert.equal(node.bindings.model.candidate,'generated/CHAIR_001/candidate.glb');
+ assert.equal(node.bindings.material.viewerMaterialId,'WOOD_DARK_OAK');
+ assert.equal(node.bindings.physics.bodyType,'static');
+ assert.equal(node.bindings.collision.type,'box');
+ assert.equal(node.bindings.audio.profile,'material:wood');
+ assert.equal(node.bindings.environment.profile,'indoor');
+ assert.equal(g.resolve('CHAIR_001').ok,false);
+});
