@@ -1,5 +1,6 @@
 import materialMaster from '../../map-studio/materials.json';
 import {buildObjectGraph} from '../../object-graph.mjs';
+import {loadVerifiedApprovedObject} from '../../object-runtime-verified-loader.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -11,11 +12,11 @@ import {actionGuards} from '../../action-guards.mjs';
 import {resolveActionTarget} from '../../action-targets.mjs';
 import {createActionMotionAdapter} from '../../action-motion-adapter.mjs';
 const $=id=>document.getElementById(id),scene=new THREE.Scene(),clock=new THREE.Clock();
-const catalog={},registryRows=new Map();let references=[],combatMaster=null,combatEngine=null,actionSounds=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
+const catalog={},registryRows=new Map();let runtimeRegistry=null,runtimeTransfer=null;let references=[],combatMaster=null,combatEngine=null,actionSounds=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
 function objectPath(p){return '../../'+p;}
 async function loadRegistry(){
  const [r,t,c,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'}),fetch('../../action-master.json'),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!c.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
- const registry=await r.json();const transfer=await t.json();references=transfer.files;
+ const registry=await r.json();const transfer=await t.json();runtimeRegistry=registry;runtimeTransfer=transfer;references=transfer.files;
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
@@ -83,7 +84,20 @@ function playMotion(name){
 async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const result=await combatEngine.run({actionId:name,clip:name,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:name,registeredClips:clip.map(a=>a.name)});if(result.ok){const sound=actionSounds?.actions?.[name];if(sound?.soundId&&sound.event!=='foot_contact')audio?.playId(sound.soundId,'action_preview');}else status('モーション条件不成立: '+result.reason);return result.ok;}
 async function load(id){
  if(!catalog[id])throw Error('有効な登録候補なし');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id],row=registryRows.get(id);
- const root=new THREE.Group();const gltf=await new GLTFLoader().loadAsync(path);if(seq!==serial)return;currentDomain=domain;wrapper=root;root.add(gltf.scene);scene.add(root);root.updateMatrixWorld(true);
+ const root=new THREE.Group();let gltf;
+ if(row.status==='approved'){
+  const verified=await loadVerifiedApprovedObject({
+   registry:runtimeRegistry,transfers:runtimeTransfer,objectId:id,
+   baseUrl:new URL('../../',import.meta.url).href,
+   parseGlb:bytes=>new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject))
+  });
+  if(!verified.ok)throw Error('承認済みモデルの実行ゲート拒否: '+JSON.stringify(verified.diagnostics));
+  gltf=verified.model;
+ }else{
+  // Candidate-only preview; never use this path for approved runtime.
+  gltf=await new GLTFLoader().loadAsync(path);
+ }
+ if(seq!==serial)return;currentDomain=domain;wrapper=root;root.add(gltf.scene);scene.add(root);root.updateMatrixWorld(true);
  $('downloadModel').href=path;if(row.partDefinition){$('partDefinition').hidden=false;$('partDefinition').href=objectPath(row.partDefinition);}showReference(row);
  let meta=null;try{if(row.candidateMetadata){const mr=await fetch(objectPath(row.candidateMetadata));if(mr.ok)meta=await mr.json();}}catch{}if(seq!==serial)return;
  instanceRows=meta?.assembly?.instances||[];
