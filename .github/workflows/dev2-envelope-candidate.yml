@@ -12,7 +12,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 xvfb xauth
       - name: Recompute local reference measurements
         working-directory: dev2-modules/objects/unified/person-engine
         run: |
@@ -80,9 +80,11 @@ jobs:
           print("Validated weighted vertices",checked,"joints",joints,"animations",len(g["animations"]))
           PY
       - name: Render and validate posed candidate
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           p=dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001
-          /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/validate_posed_candidate.py -- "$p/candidate.glb" "$p/validation"
+          xvfb-run -a /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/validate_posed_candidate.py -- "$p/candidate.glb" "$p/validation"
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-envelope-not-approved
