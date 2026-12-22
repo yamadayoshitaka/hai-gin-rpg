@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "cellSizeM": 2,
+  "tiles": [
+    {
+      "id": "grass",
+      "name": "草地",
+      "color": "#819d61",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "soil",
+      "name": "土",
+      "color": "#856348",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "sand",
+      "name": "砂",
+      "color": "#d4bd87",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "rock",
+      "name": "岩",
+      "color": "#858783",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "snow",
+      "name": "雪",
+      "color": "#e4edf1",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "water",
+      "name": "水",
+      "color": "#4688ac",
+      "shape": "flat",
+      "walkable": false
+    },
+    {
+      "id": "road",
+      "name": "石畳",
+      "color": "#aaa69c",
+      "shape": "flat",
+      "walkable": true
+    },
+    {
+      "id": "slope",
+      "name": "斜面",
+      "color": "#77935b",
+      "shape": "slope",
+      "walkable": true
+    },
+    {
+      "id": "steps",
+      "name": "階段",
+      "color": "#a29a89",
+      "shape": "steps",
+      "walkable": true
+    },
+    {
+      "id": "cliff",
+      "name": "崖",
+      "color": "#77736b",
+      "shape": "cliff",
+      "walkable": false
+    }
+  ]
+}
