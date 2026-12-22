@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "source": "shared-action-master",
+  "description": "DEV2 preview sound IDs; playback only when registered, licensed assets are available",
+  "actions": {
+    "walk": {
+      "event": "foot_contact",
+      "soundId": "kenney_impact_footstep_concrete_000"
+    },
+    "run": {
+      "event": "foot_contact",
+      "soundId": "kenney_impact_footstep_concrete_000"
+    },
+    "slash_down": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactMetal_medium_000"
+    },
+    "slash_diag": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactMetal_medium_000"
+    },
+    "thrust": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactMetal_medium_000"
+    },
+    "sword_guard": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactMetal_medium_000"
+    },
+    "parry": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactMetal_medium_000"
+    },
+    "hit_react": {
+      "event": "impact",
+      "soundId": "kenney_impact_impactSoft_medium_000"
+    },
+    "draw_sword": {
+      "event": "start",
+      "soundId": "kenney_rpg_metalLatch"
+    },
+    "sheathe_sword": {
+      "event": "start",
+      "soundId": "kenney_rpg_metalLatch"
+    }
+  }
+}
