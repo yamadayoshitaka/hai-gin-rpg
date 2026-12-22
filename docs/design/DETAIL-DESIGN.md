@@ -1020,3 +1020,6 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 
 ### Reference anchor review
 - anchor_review.py 4552e3d4; workflow 0a65f7d1 run 51045934380 success. anchor-review.json contains candidate-specific semantic pixel anchors with sourceVertex unset and identityReviewed false. No approved correspondence, deformation or GLB regeneration yet.
+
+### Provisional source anchor correspondence
+- anchor_candidates.py cf803c18; workflow b34c2140 run 51046558220 success. Region-normalized nearest unique vertex proposals, assumed native axes X/Y, output anchor-candidates.json. This is heuristic, not calibrated or approved. Identity, orientation and visual correspondence still require verification. No mesh deformation or GLB changes.
