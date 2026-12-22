@@ -160,3 +160,8 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - scene.mjs d7e8c1f6 and 685a3bdb: 3D viewer clock/temperature UI, pause/play time, weather/season selections, and time-driven terrain state transitions. Current transitions mutate viewer's in-memory cells; persistent edit/export and visual ice/fire effects not yet connected.
 - Regression 887fd8fe for clock rollovers and temperature. Build trigger e0770727 watches environment and terrain physics changes.
 - Gravity, rigid body motion, crater runtime mesh rebuilding and fire/ice visuals remain future tasks; don't label as completed.
+
+## Batch: 2D editor physics and world integration
+- index.html 5b2e2889: impact crater, frozen, burning, effect reset editing modes; impact strength/radius reuses existing brush controls. Added persistent season/weather/time/base-temperature world panel. Draws translucent effect overlays, supports undo/redo and existing JSON/localStorage export. Validates world and terrain states.
+- compile.mjs carries world settings, deformed heights, and terrain effects to 3D viewer; test e305c64a verifies. Existing scene supports shared clock and freeze/fire state transitions.
+- Still missing runtime recompile of 3D geometry after impact, physically based gravity, flame/ice shader, real-time fire spread, and hardware acceptance. Don't claim these completed.
