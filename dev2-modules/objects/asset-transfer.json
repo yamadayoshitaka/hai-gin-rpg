@@ -51,6 +51,16 @@
       "mediaType": "image/png",
       "sizeBytes": 1618094,
       "sha256": "ae727b17d3b566261f06048d3bd154f313927c436b419cbaca68f107c5605dcc"
+    },
+    {
+      "id": "CHANDELIER_001_DETAIL",
+      "assetId": "CHANDELIER_001",
+      "role": "reference-primary",
+      "path": "references/CHANDELIER_001/reference.png",
+      "sourceName": "シャンデリア原画.png",
+      "mediaType": "image/png",
+      "sizeBytes": 1047563,
+      "sha256": "8aa3e6281f221814068c5e0ca51abb47ec998f5a6daf98768ba79d1e4c9bb477"
     }
   ],
   "registration-structure": {
