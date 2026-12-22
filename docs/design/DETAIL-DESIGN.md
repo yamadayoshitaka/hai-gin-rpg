@@ -1278,3 +1278,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `450533e6`：`.github/workflows/dev2-terrain-regression.yml` に Viewer build identity and mobile navigation regression を追加。scene.mjsのMAP_VIEWER_BUILD_IDとviewer.htmlおよびscene.bundle.jsの版整合、登録マップno-store、人物切替URL refresh、スティックfixed配置を検査する。既存の地形単体回帰も維持。
 - 開発元ソースの静的照合ではr15バンドルID・人物切替・登録マップ再取得の存在を確認。Actions run `51107768166` は確認時点でin_progress。成功判定は結果確定後とする。
 - ワークフロー更新は統合用配信ファイルの更新ではない。公開先の最新反映・スマホ実機の4方向移動/人物GLB/地形接地は別途確認する。
+
+
+## 2026-12-23 DEV2 人物GLB歩行・待機アクション修正
+- `91047c67`：`scene.mjs` のAnimationMixer更新処理で歩行Actionと待機Actionを独立制御。従来は待機Actionのpaused更新が歩行Action存在時の内側にあり、歩行クリップのないモデルで待機制御されなかった。歩行速度閾値0.08m/s、速度係数0.6〜2倍、既存モデル・カメラ・移動方向は維持。
+- `9628b870`：`dev2-map-smoke.yml` のpush起動を利用して既存バンドルを再ビルド・統合する。Actions run `51108041017` は確認時点でqueued。成功・統合・公開は未確認。
+- 先行CI `51107768166`（viewer版整合）はsuccess。GLB実機アニメーションは未検証。旧環境変更・既存GLB再生成なし。
