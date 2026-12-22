@@ -1400,3 +1400,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - G02ドメイン参照拡張: `3accd6c1` で object-graph.mjs の objectId 解決結果へ candidateModel、revision、材質ID、physics、collision、animation/audio/environment/optimization profile、配置寸法、アクション割当を集約。`3424fb5d` で候補保護とモデル/材質/物理/音源参照のテスト追加。既存台帳の参照値を集約する段階であり、各マスタIDの実在検証・骨格クリップ・音源実体・画面とゲームへの接続は未完了。
 
 - G02/G03安全性強化: `2fa2e503` でゲーム実行許可を status=approved かつ activeRevision存在の両条件へ厳格化。候補に古いactiveRevisionが残っても実行を許可しない。`fb7bbfd7` に回帰テスト追加。`6a25f5f8` で候補GLBパスの存在監査（報告のみ、再生成・承認・削除なし）を追加。最新CIの結果と監査レポート確認が必要。G05 UI/ゲーム接続、G06実機受入は未完了。
+
+- G05部分実装: `0a70fae5` で structure.html に共通resolverと旧形式adapterを接続し、PART/ASSY表示前に候補モードで整合性チェック。`3bee91fe` で registry.html の承認判定を共通resolverへ統一。`8a913c7d` UIソース接続スモークテスト、`0f4d832a` CIへ追加。旧DEV/STAGE/PROD/OW・GLB変更なし。3Dビューアとゲーム実行の接続、ブラウザ実機受入は未完了。監査CIの成功確認待ち。
