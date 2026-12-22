@@ -176,3 +176,6 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - scene.mjs 4d67f1d4: actual displacement now controls swordsman facing and limb movement; 360-degree joystick moves on world axes, camera follows behind facing direction. Existing map ground collision remains active.
 - Test d3384109 validates idle, heading and gait. Build workflow d5f358cb watches avatar-motion.mjs. Latest bundle/test/integration/publication not yet verified.
 - This is procedural placeholder gait, not skeletal animation, authored sword attacks, foot IK or final human quality.
+
+## Mobile screenshot fix
+- scene.mjs 9bc665a5: analog stick moved from toolbar to bottom-left overlay of 3D viewport with safe-area inset; swordsman spawn searches walkable cells nearest map center, initializes avatar position before rendering and marks frame dirty. Third-person camera targets torso. Release removes stick. Screenshot showed old toolbar stick and no visible avatar; bundle/publication verification pending.
