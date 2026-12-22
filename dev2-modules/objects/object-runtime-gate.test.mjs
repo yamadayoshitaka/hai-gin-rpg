@@ -26,3 +26,9 @@ test('path traversal and missing object are blocked',()=>{
  assert.equal(check({status:'approved',activeRevision:'rev1',activeModel:'generated/../private.glb'}).ok,false);
  assert.equal(resolveRuntimeModel({items:[]},transfers,'CHAIR_001').ok,false);
 });
+
+test('approved model without reviewed digest fails closed',()=>{
+ const result=check({status:'approved',activeRevision:'rev1',activeModel:'generated/CHAIR_001/approved.glb'});
+ assert.equal(result.ok,false);
+ assert.equal(result.diagnostics[0].code,'APPROVED_MODEL_DIGEST_MISSING_OR_INVALID');
+});
