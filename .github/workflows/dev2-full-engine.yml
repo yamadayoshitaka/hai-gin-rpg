@@ -1,4 +1,5 @@
 name: DEV2 full engine pipeline
+# Bundle synchronized at d81d8aae; rerun full verify and DEV2-only integration.
 on:
   push:
     branches: [dev2-objects]
