@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DEV2 マップ専用3Dビューア</title><style>
 body{margin:0;background:#111b25;color:#f2eee5;font:15px system-ui}
-header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d3040}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d3040;flex-wrap:wrap;box-sizing:border-box}header>*{min-width:0;overflow-wrap:anywhere}
 a{color:#a5dbff}#scene{position:relative;height:calc(100dvh - 160px);min-height:320px;overflow:hidden;touch-action:none}#scene [aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important;touch-action:none!important;visibility:visible!important;opacity:1!important}
 #status{padding:8px 14px;overflow-wrap:anywhere}.walk-speed{display:flex;align-items:center;gap:8px;padding:6px 14px;background:#1d3040;flex-wrap:wrap;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.walk-speed label{max-width:100%}.walk-speed select{max-width:min(90vw,280px)}.walk-speed input{width:min(40vw,180px);touch-action:pan-x}.walk-speed output{min-width:2.5em}button{font:inherit;padding:8px}
 </style></head><body>
@@ -18,7 +18,7 @@ try{
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
  const tiles=new Map(tileData.tiles.map(t=>[t.id,t]));
  const persons=registry.items.filter(a=>a.domain==='person'&&typeof a.candidateModel==='string'&&a.candidateModel.endsWith('.glb'));const selectedPerson=sessionStorage.getItem('dev2-map-test-person')||'';
- const personSelect=document.createElement('select');personSelect.setAttribute('aria-label','テスト人物モデル');personSelect.innerHTML='<option value="">標準剣士（簡易モデル）</option>';for(const person of persons){const option=document.createElement('option');option.value=person.id;option.textContent=person.name+' ['+person.status+']';personSelect.append(option)}personSelect.value=persons.some(p=>p.id===selectedPerson)?selectedPerson:'';personSelect.onchange=()=>{sessionStorage.setItem('dev2-map-test-person',personSelect.value);location.reload()};const personLabel=document.createElement('label');personLabel.textContent='テスト人物（未承認含む） ';personLabel.append(personSelect);document.querySelector('.walk-speed').append(personLabel);
+ const personSelect=document.createElement('select');personSelect.setAttribute('aria-label','テスト人物モデル');personSelect.innerHTML='<option value="">標準剣士（簡易モデル）</option>';for(const person of persons){const option=document.createElement('option');option.value=person.id;option.textContent=person.name+' ['+person.status+']';personSelect.append(option)}personSelect.value=persons.some(p=>p.id===selectedPerson)?selectedPerson:'';personSelect.onchange=()=>{sessionStorage.setItem('dev2-map-test-person',personSelect.value);const url=new URL(location.href);url.searchParams.set('avatar',personSelect.value||'default');url.searchParams.set('refresh',String(Date.now()));location.replace(url.href)};const personLabel=document.createElement('label');personLabel.textContent='テスト人物（未承認含む） ';personLabel.append(personSelect);document.querySelector('.walk-speed').append(personLabel);
 
  const attachPerson=data=>{const person=persons.find(p=>p.id===personSelect.value);if(person)data.testAvatarModel=person.candidateModel;};
  const showWeather=async world=>{const {mountWeatherOverlay}=await import('./weather-overlay.mjs');mountWeatherOverlay(scene,world?.weather||'clear')};
@@ -29,7 +29,7 @@ try{
  let result;
  if(registered){
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
-  const response=await fetch(registered);if(!response.ok)throw Error('登録マップがありません');
+  const response=await fetch(registered,{cache:'no-store'});if(!response.ok)throw Error('登録マップがありません');
   const data=await response.json();if(data.format!=='silver-reign-map'||data.version!==1)throw Error('不正な登録マップ');
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
