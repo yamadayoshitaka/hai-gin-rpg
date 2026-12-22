@@ -54,10 +54,10 @@ def main():
         state["generatedReference"]["sourceSha256"]=intake["sourceSha256"]
         state["pending"]=[s for s in state["pending"] if s not in ("reference-intake","missing-reference-image-generation")]
         state["next"]=state["pending"][0]
-        (root/"unified/RESUME.json").write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n")
+        (root/"unified/RESUME.json").write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n")
         doc=root.parents[1]/"docs/design/DETAIL-DESIGN.md"
         with doc.open("a",encoding="utf-8") as f:
-            f.write("\\n- DEV2 reference intake verified: "+str(len(verified))+" primary references, source SHA256 "+intake["sourceSha256"]+"; run "+str(__import__("os").environ.get("GITHUB_RUN_ID"))+". Three generated panels registered, byte and crop equality checked. Next recognition-to-domain-template. Dimensions and geometry remain review-required, no automatic approval.\\n")
+            f.write("\n- DEV2 reference intake verified: "+str(len(verified))+" primary references, source SHA256 "+intake["sourceSha256"]+"; run "+str(__import__("os").environ.get("GITHUB_RUN_ID"))+". Three generated panels registered, byte and crop equality checked. Next recognition-to-domain-template. Dimensions and geometry remain review-required, no automatic approval.\n")
         advanced=True
     report={"stage":state["next"],"status":"review_required","verifiedReferences":verified,
             "missingDomainReferences":missing,

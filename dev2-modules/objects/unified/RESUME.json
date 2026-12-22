@@ -58,7 +58,7 @@
         "domain": "person"
       }
     ],
-    "nextAction": "Transfer actual PNG bytes, split panels without rescaling where possible, register with digest; generated design dimensions require validation.",
+    "nextAction": "Derive structured domain templates; validate dimensions and anatomy; retain review gate.",
     "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
   }
-}\n
+}
