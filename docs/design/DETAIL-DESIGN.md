@@ -1040,3 +1040,5 @@ Commit 1df1ffd3a2bf0cefb7d41ec40c400485cb9c7663 adds dev2-modules/objects/unifie
 - Synthetic nose offset only; GLB, >=100 joints, >=16 animations, publicationAllowed=false verified. Runner-local output only, no actual reference identity approval, no publication or existing GLB replacement. Next: real reference review and candidate fitting, evidence artifact retention.
 
 - Retention workflow commit `93be8f0f`, successful run `51050407539`, artifact `17543068863`, 867170 bytes, SHA256 `8440e6ee3583608c1be96a654249c73279f9b33f2cf2e29954203cc07c79d669`; expires 2026-12-29. Synthetic engineering candidate only. Real reference review remains pending.
+
+- Readiness gate `person-engine/review_gate.py` commit `6cf59e3a`, workflow `.github/workflows/dev2-face-fit.yml` commit `9a1ef9ae`, successful push run `51051403924`. CLI views.json refined-anchors.json readiness.json. Actual front candidates: RMSE 6.703602/2.415204 px, normalized 0.03795585/0.03223652. Adaptive diagnostic only. Identity/correspondence review, independent validation and calibrated side reference remain missing; ready=false, approved=false. No real deformation or publication.
