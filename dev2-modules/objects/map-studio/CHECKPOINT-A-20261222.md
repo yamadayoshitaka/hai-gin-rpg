@@ -132,3 +132,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - terrain.mjs deterministic indexed low-poly rockFormationMesh per rock tile, commit 889da0f2.
 - compile.mjs groups rock details into a single rock-detail terrain mesh/draw call (d4e41e3a), no new GLB or source map mutation.
 - terrain-regression.test.mjs adds deterministic geometry/grouping checks (18458c9d). Integration, test Actions and public deploy must be verified after this checkpoint. Rock geometry is an initial lightweight approximation, not final photorealistic cliff/waterfall assets.
+
+## Lightweight waterfall geometry
+- Rock terrain regression run 51083168614 SUCCESS.
+- waterfallMesh generates indexed vertical sheets only for water-to-lower-nonwater edges (b7a172ac); compiler groups all waterfall sheets into one material group (a9b41ce4). Test added (48fedf25).
+- Integration workflow now watches terrain.mjs and compile.mjs (2d8bff82) to ensure changes reach dev2. New waterfall test/integration/publisher results are not yet confirmed.
+- Waterfall currently static opaque geometry; physically based water shader, foam, animation, audio and mobile runtime acceptance are pending.
