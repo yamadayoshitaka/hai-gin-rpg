@@ -1121,3 +1121,8 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Persistent registration CLI map-studio/register-map.mjs 4eead98a: node register-map.mjs drafts/ID.json ID validates draft and writes maps/ID.draft.json and maps/ID.json without overwrite. Manual workflow dev2-map-register.yml 622ea50a restricted to dev2-objects, commits output and calls integration. No registered map or successful run yet.
 
 - Map registration push trigger e1e7647c, demo draft 444b5827 (two houses and road), arbitrary pending draft batch 02027984. Smoke 51070994217 success; registration run 51071204720 in progress at check. Default branch untouched. Latest registration batch not yet verified.
+
+## Extended backlog: UI and environmental masters
+- UI component master, screen layout master, texture atlas, state/action/effect bindings; mobile layout editor and JSON runtime. Separate physical lever/switch object and event links to doors/lifts. Existing master inventory to be verified before implementation.
+- Terrain sculpt brush 46ce99ae / a29340a6; continuous heightfield, slope collision, terrain PBR blending, compressed textures, LOD and instancing pending.
+- Environment master: season, calendar/time, sun/moon lighting, weather transitions, rain/snow/fog/wind, regional climate, wetness/snow material overlays, performance presets; shared simulation clock and persistence. DEV2 only, existing GLBs preserved. Proposed backlog, not implemented.
