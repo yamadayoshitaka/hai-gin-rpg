@@ -39,4 +39,14 @@ jobs:
           git add dev2-modules/objects/unified/engine/viewer.bundle.js dev2-modules/objects/unified/engine/viewer.bundle.js.LEGAL.txt
           if git diff --cached --quiet; then echo 'Bundle already synchronized'; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'build(dev2): synchronize engine bundle with action audio source'
-          git push origin HEAD:dev2-objects
+          for attempt in 1 2 3 4 5; do
+            git fetch origin dev2-objects
+            git rebase origin/dev2-objects
+            if git push origin HEAD:dev2-objects; then
+              echo "Bundle synchronized on attempt $attempt"
+              exit 0
+            fi
+            sleep "$attempt"
+          done
+          echo 'Bundle push rejected after five safe retries' >&2
+          exit 1
