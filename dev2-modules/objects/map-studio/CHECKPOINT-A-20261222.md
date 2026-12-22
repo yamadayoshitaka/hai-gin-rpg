@@ -169,3 +169,10 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 ## Temporary traversal swordsman
 - scene.mjs 132ada74: third-person low-poly swordsman avatar constructed from lightweight shared primitive geometry, armor, head, legs, arms and sword. Spawned only during walking test; hidden in overhead mode. Follows walker's ground position and heading. Existing joystick and terrain collision remain in use; no existing character GLB modified.
 - Placeholder avatar is intentionally not final character quality, rigged animation, combat or skinned mesh. Verify esbuild, integrated bundle, published Pages and Android touch manually.
+
+## Swordsman walking motion batch
+- Previous preview bundle run 51085142607 SUCCESS; previous terrain regression 51084925127 SUCCESS.
+- avatar-motion.mjs a2eb84b3: movement direction and bounded sinusoidal limb gait, deterministic and reusable.
+- scene.mjs 4d67f1d4: actual displacement now controls swordsman facing and limb movement; 360-degree joystick moves on world axes, camera follows behind facing direction. Existing map ground collision remains active.
+- Test d3384109 validates idle, heading and gait. Build workflow d5f358cb watches avatar-motion.mjs. Latest bundle/test/integration/publication not yet verified.
+- This is procedural placeholder gait, not skeletal animation, authored sword attacks, foot IK or final human quality.
