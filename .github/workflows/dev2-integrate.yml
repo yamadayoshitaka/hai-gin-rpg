@@ -65,3 +65,5 @@ jobs:
 # Integrate real-reference TABLE_001 candidate after successful run 50833176451.
 
 # Integrate verified TABLE_001 material-aware candidate from run 50839214064
+
+# Integrate CHANDELIER_002 candidate and dynamic studio 9dcaa62c
