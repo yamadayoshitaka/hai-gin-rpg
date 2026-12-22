@@ -23,7 +23,7 @@ async function loadRegistry(){
    const resolved=graph.resolve(row.id,{allowCandidate:true});
    if(!resolved.ok)continue;
    const path=resolved.object.bindings.model.candidate;
-   if(!/^generated\/[A-Za-z0-9_/-]+\.glb$/.test(path)||path.includes('..'))continue;
+   if(typeof path!=='string'||! /^(?:generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path)||path.includes('..'))continue;
    catalog[row.id]=[row.domain,row.name,objectPath(path),resolved.object.bindings.material.viewerMaterialId||'WOOD_DARK_OAK'];
   }}
  if(!Object.keys(catalog).length)throw Error('有効な登録モデルなし');
