@@ -18,7 +18,7 @@ test('approved runtime cannot load candidate path',()=>{
  assert.equal(result.diagnostics[0].code,'CANDIDATE_MODEL_NOT_ALLOWED_IN_RUNTIME');
 });
 test('approved revision and separate safe model path resolves',()=>{
- const result=check({status:'approved',activeRevision:'rev1',activeModel:'generated/CHAIR_001/approved.glb'});
+ const result=check({status:'approved',activeRevision:'rev1',activeModel:'generated/CHAIR_001/approved.glb',activeModelSha256:'a'.repeat(64)});
  assert.equal(result.ok,true);
  assert.equal(result.revision,'rev1');
 });
