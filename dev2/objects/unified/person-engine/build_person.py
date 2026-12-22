@@ -6,9 +6,11 @@ from mathutils import Vector, Quaternion
 from math import pi, sin, cos
 root=Path(__file__).resolve().parents[2];src=Path(__file__).resolve().parent/'sources'/'makehuman'
 correction=os.environ.get('DEV2_FACE_CORRECTION')
-asset_id='PERSON_STRATEGIST_003' if correction else 'PERSON_STRATEGIST_002'
+envelope=os.environ.get('DEV2_EXPERIMENTAL_ENVELOPE')
+if envelope and correction: raise ValueError('choose one correction mode')
+asset_id='PERSON_ENVELOPE_EXPERIMENT_001' if envelope else ('PERSON_STRATEGIST_003' if correction else 'PERSON_STRATEGIST_002')
 out=root/'generated'/asset_id
-if correction and out.exists(): raise ValueError('corrected candidate output already exists')
+if (correction or envelope) and out.exists(): raise ValueError('corrected candidate output already exists')
 out.mkdir(parents=True,exist_ok=True)
 rig=json.loads((src/'default.mhskel').read_text());weights=json.loads((src/'default_weights.mhw').read_text())['weights']
 vs=[];uvs=[];faces=[];grp=''
@@ -30,6 +32,11 @@ if correction:
   i=int(key);d=np.asarray(delta,dtype=float)
   if i<0 or i>=len(v) or d.shape!=(3,) or not np.isfinite(d).all() or np.linalg.norm(d)>.05: raise ValueError('invalid native correction')
   v[i]+=d
+if envelope:
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from envelope_deform import deform
+ payload=json.loads(Path(envelope).read_text())
+ v=deform(v,payload['outfit'],experimental=True)
 used=sorted({i for f in faces for i,t in f});floor=v[used,1].min();scale=1.75/(v[used,1].max()-floor)
 xyz=np.column_stack((v[:,0]*scale,-v[:,2]*scale,(v[:,1]-floor)*scale))
 bodyMin,bodyMax=xyz[used].min(0),xyz[used].max(0)
