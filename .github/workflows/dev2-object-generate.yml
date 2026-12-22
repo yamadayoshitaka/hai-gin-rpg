@@ -7,13 +7,6 @@ on:
         required: true
         default: CHAIR_001
         type: string
-  push:
-    branches: [dev2-objects]
-    paths:
-      - '.github/workflows/dev2-object-generate.yml'
-      - 'dev2-modules/objects/generate.py'
-      - 'dev2-modules/objects/designs/**'
-      - 'dev2-modules/objects/materials.json'
 permissions:
   contents: write
   actions: write
