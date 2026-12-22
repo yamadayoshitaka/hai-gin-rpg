@@ -1303,3 +1303,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `DEV2 map smoke` run `51108513562` はcompleted/success。smokeジョブ・workflow_callのintegrateジョブともsuccess。地形テスト、共通engine npm test/build、マップscene.bundle.jsのesbuild生成、統合まで完走。
 - 統合先dev2の確認HEAD `a8fac210a98e6da5a7767d409ebfcac942b8220e`。`dev2-modules/objects/map-studio/scene.bundle.js` と `dev2/objects/map-studio/scene.bundle.js` のblob SHAはともに `98af093d4e69ade6e4e7f467f6081a5c4af1c073`。待機/歩行Action修正を含むバンドルの同一性を確認。
 - 公開リポジトリ `hai-gin-rpg-dev2` の直近Publish DEV2成功runは依然 `51105913941`。公開ワークフローは10分ごとのscheduleでdev2/source-revision差分を検査する。最新統合版のPages配信はまだ未確認。旧環境変更なし。
+
+
+## 2026-12-23 DEV2 r15表示残留の直接修正
+- ユーザー実機で依然「15」と表示。ソース確認によりviewer.htmlのヘッダー文言が「スティック表示修正版 r15」、scene.mjsのMAP_VIEWER_BUILD_IDがr15、HTMLのbundleクエリもr15のままだった。従って公開遅延だけでなく、コード自体に旧版ラベルが固定されていた。
+- `f63a43b9`：viewer.htmlの表示を「DEV2 r16（人物待機・歩行修正／統合済み）」へ変更し、bundle URLのcache-bustを `avatar-idle-walk-20261223-r16` に変更。
+- `5922eb77`：scene.mjsのMAP_VIEWER_BUILD_IDを同一のr16文字列に変更。
+- `76d87731`：dev2-map-smoke.ymlのpush起動によりバンドル再ビルドと統合を要求。Actions成功・公開・実機でのr16表示は未確認。
+- 公開repoのPublish DEV2最新成功は確認時点run `51105913941` のまま。旧DEV/STAGE/PROD/旧OW、既存GLBに変更なし。
