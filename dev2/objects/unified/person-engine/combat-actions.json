@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "domain": "person",
+  "defaultAction": "combat_idle",
+  "actions": [
+    {
+      "id": "combat_idle",
+      "label": "戦闘待機",
+      "clip": "combat_idle",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
+    },
+    {
+      "id": "combat_walk",
+      "label": "戦闘移動",
+      "clip": "combat_walk",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
+    },
+    {
+      "id": "walk",
+      "label": "歩行",
+      "clip": "walk",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
+    },
+    {
+      "id": "run",
+      "label": "走る",
+      "clip": "run",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
+    },
+    {
+      "id": "slash_down",
+      "label": "縦斬り",
+      "clip": "slash_down",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "slash_diag",
+      "label": "斜め斬り",
+      "clip": "slash_diag",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "thrust",
+      "label": "突き",
+      "clip": "thrust",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "sword_guard",
+      "label": "防御",
+      "clip": "sword_guard",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
+    },
+    {
+      "id": "parry",
+      "label": "パリィ",
+      "clip": "parry",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "arena_evade",
+      "label": "回避",
+      "clip": "arena_evade",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "hit_react",
+      "label": "被弾",
+      "clip": "hit_react",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "down",
+      "label": "ダウン",
+      "clip": "down",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "recover",
+      "label": "起き上がり",
+      "clip": "recover",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "draw_sword",
+      "label": "抜刀",
+      "clip": "draw_sword",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "sheathe_sword",
+      "label": "納刀",
+      "clip": "sheathe_sword",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    },
+    {
+      "id": "jump_slash",
+      "label": "ジャンプ斬り",
+      "clip": "jump_slash",
+      "loop": false,
+      "target": "human_skeleton",
+      "returnTo": "combat_idle",
+      "contactVerified": false
+    }
+  ]
+}

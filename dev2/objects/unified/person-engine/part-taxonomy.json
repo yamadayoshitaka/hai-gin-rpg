@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "Blender Z-up metres, glTF Y-up",
+  "policy": "Reusable part types with per-asset mesh bindings, region vertex bindings, material IDs and skeletal attachment. Do not fabricate parts absent from the model or split contiguous anatomy into disconnected pieces.",
+  "partTypes": [
+    {"id":"head","kind":"mesh","required":true}, {"id":"eyes","kind":"mesh+region","required":true},
+    {"id":"eyelids","kind":"region","required":true},{"id":"eyebrows","kind":"mesh+region","required":true},
+    {"id":"nose","kind":"region","required":true},{"id":"lips","kind":"region","required":true},
+    {"id":"mouthInterior","kind":"mesh","required":false,"currentStatus":"not_ready"},
+    {"id":"ears","kind":"region","required":true},{"id":"hair","kind":"mesh","required":true},
+    {"id":"neck","kind":"mesh","required":true},{"id":"body","kind":"skinned anatomical source","required":true},
+    {"id":"clothing","kind":"skinned mesh","required":true},{"id":"armor","kind":"skinned mesh","required":false},
+    {"id":"equipment","kind":"mesh+bone attachment","required":false},{"id":"decoration","kind":"mesh+bone attachment","required":false},
+    {"id":"weapon","kind":"mesh+bone attachment","required":false},{"id":"skeleton","kind":"bone hierarchy","required":true}
+  ],
+  "instanceDefinition": ["partId","groupId","nodeName","materialIds","sourceVertexIds","jointIds","reviewRequired"],
+  "variantInputs": ["sourceReferenceAssetId","heightM","bodyMorphCoefficients","facialRegionMorphs","hairPartIds","clothingPartIds","equipmentPartIds","materialOverrides","combatProfile"],
+  "remaining": ["source reference fitting and face identity","region morph authoring and validation","mouth interior/ARKit52","garment fitting and cloth physics","IK/weapon contact and gameplay motion state machine"]
+}

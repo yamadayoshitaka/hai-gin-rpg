@@ -1,0 +1,314 @@
+{
+  "assetId": "BENCH_001",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "reference_structured",
+  "inferredFields": [
+    "geometry/dimensions from concept, review required"
+  ],
+  "parts": [
+    {
+      "id": "Seat",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.465
+      ],
+      "sizeM": [
+        1.25,
+        0.42,
+        0.1
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg-1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg-1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Stretcher",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.19
+      ],
+      "sizeM": [
+        1.04,
+        0.08,
+        0.09
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Apron-0.16",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        -0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Apron0.16",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "Seat",
+      "shape": "box",
+      "centerM": [
+        0,
+        0,
+        0.465
+      ],
+      "sizeM": [
+        1.25,
+        0.42,
+        0.1
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BenchLeg-1_-1",
+      "shape": "box",
+      "centerM": [
+        -0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BenchLeg-1_1",
+      "shape": "box",
+      "centerM": [
+        -0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BenchLeg1_-1",
+      "shape": "box",
+      "centerM": [
+        0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BenchLeg1_1",
+      "shape": "box",
+      "centerM": [
+        0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Stretcher",
+      "shape": "box",
+      "centerM": [
+        0,
+        0,
+        0.19
+      ],
+      "sizeM": [
+        1.04,
+        0.08,
+        0.09
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Apron-0.16",
+      "shape": "box",
+      "centerM": [
+        0,
+        -0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Apron0.16",
+      "shape": "box",
+      "centerM": [
+        0,
+        0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    }
+  ],
+  "animations": [],
+  "glbSha256": "d0ea88e5794a5b02e7f30997e7e60c56fb9c7fc0252be699a8d908e668d9a034",
+  "meshCount": 8,
+  "skinCount": 0,
+  "reference": {
+    "assetId": "BENCH_001",
+    "sha256": "f44e20ba6afebfad81b30de6309656fa60dc6b00409285410edd475947902cae",
+    "interpretation": "manual structured draft from generated reference sheet"
+  },
+  "name": "木製ベンチ"
+}

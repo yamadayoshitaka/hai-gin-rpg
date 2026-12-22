@@ -5,26 +5,23 @@
   "approvalRequired": true,
   "registrationReady": false,
   "publicationAllowed": false,
-  "sourceMode": "structured_prototype",
+  "sourceMode": "reference_structured",
   "inferredFields": [
-    {
-      "field": "geometry",
-      "reason": "6 x 8 x 7 m annotated; two stories at 2.8 and 2.6 m; approximate wall thickness, stairs, windows, and roof"
-    },
-    {
-      "field": "buildingDetails",
-      "reason": "layout and details approximated from reference; windows, stairs, roof, furnishings explicitly modeled"
-    }
+    "geometry/dimensions from concept, review required"
   ],
   "parts": [
     {
       "id": "floor1",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
         0,
-        -0.10000000149011612
+        -0.1
+      ],
+      "sizeM": [
+        6,
+        8,
+        0.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -35,12 +32,16 @@
     },
     {
       "id": "west1",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
-        -2.9000000953674316,
+      "centerM": [
+        -2.9,
         0,
-        1.399999976158142
+        1.4
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -51,12 +52,16 @@
     },
     {
       "id": "east1",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
-        2.9000000953674316,
+      "centerM": [
+        2.9,
         0,
-        1.399999976158142
+        1.4
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -67,12 +72,16 @@
     },
     {
       "id": "north1",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        3.9000000953674316,
-        1.399999976158142
+        3.9,
+        1.4
+      ],
+      "sizeM": [
+        5.6,
+        0.2,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -83,12 +92,16 @@
     },
     {
       "id": "southL",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         -1.75,
-        -3.9000000953674316,
-        1.399999976158142
+        -3.9,
+        1.4
+      ],
+      "sizeM": [
+        2.5,
+        0.2,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -99,12 +112,16 @@
     },
     {
       "id": "southR",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         1.75,
-        -3.9000000953674316,
-        1.399999976158142
+        -3.9,
+        1.4
+      ],
+      "sizeM": [
+        2.5,
+        0.2,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -115,12 +132,16 @@
     },
     {
       "id": "lintel",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        -3.9000000953674316,
-        2.450000047683716
+        -3.9,
+        2.45
+      ],
+      "sizeM": [
+        1,
+        0.2,
+        0.7
       ],
       "shape": "box",
       "rotationDeg": [
@@ -131,12 +152,16 @@
     },
     {
       "id": "door",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.47999998927116394,
-        -3.9000000953674316,
-        0
+      "centerM": [
+        0,
+        -3.9,
+        1.05
+      ],
+      "sizeM": [
+        0.96,
+        0.08,
+        2.1
       ],
       "shape": "box",
       "rotationDeg": [
@@ -147,12 +172,16 @@
     },
     {
       "id": "beam1L",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -2.75,
         -4,
-        1.399999976158142
+        1.4
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -163,12 +192,16 @@
     },
     {
       "id": "beam1R",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.75,
         -4,
-        1.399999976158142
+        1.4
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.8
       ],
       "shape": "box",
       "rotationDeg": [
@@ -179,12 +212,16 @@
     },
     {
       "id": "west2",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
-        -2.9000000953674316,
+      "centerM": [
+        -2.9,
         0,
-        4.099999904632568
+        4.1
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -195,12 +232,16 @@
     },
     {
       "id": "east2",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
-        2.9000000953674316,
+      "centerM": [
+        2.9,
         0,
-        4.099999904632568
+        4.1
+      ],
+      "sizeM": [
+        0.2,
+        8,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -211,12 +252,16 @@
     },
     {
       "id": "north2",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        3.9000000953674316,
-        4.099999904632568
+        3.9,
+        4.1
+      ],
+      "sizeM": [
+        5.6,
+        0.2,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -227,12 +272,16 @@
     },
     {
       "id": "beam2L",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -2.75,
         -4,
-        4.099999904632568
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -243,12 +292,16 @@
     },
     {
       "id": "beam2C",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
         -4,
-        4.099999904632568
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -259,12 +312,16 @@
     },
     {
       "id": "beam2R",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.75,
         -4,
-        4.099999904632568
+        4.1
+      ],
+      "sizeM": [
+        0.17,
+        0.14,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -275,12 +332,16 @@
     },
     {
       "id": "floor2main",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.6499999761581421,
+      "materialId": "WOOD_FLOOR_OAK",
+      "centerM": [
+        -0.65,
         0,
-        2.700000047683716
+        2.7
+      ],
+      "sizeM": [
+        4.7,
+        8,
+        0.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -291,12 +352,16 @@
     },
     {
       "id": "floor2landing",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        2.3499999046325684,
-        2.799999952316284,
-        2.700000047683716
+      "materialId": "WOOD_FLOOR_OAK",
+      "centerM": [
+        2.35,
+        2.8,
+        2.7
+      ],
+      "sizeM": [
+        1.3,
+        2.4,
+        0.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -307,12 +372,16 @@
     },
     {
       "id": "floor2south",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        2.3499999046325684,
+      "materialId": "WOOD_FLOOR_OAK",
+      "centerM": [
+        2.35,
         -3.5,
-        2.700000047683716
+        2.7
+      ],
+      "sizeM": [
+        1.3,
+        1,
+        0.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -323,44 +392,56 @@
     },
     {
       "id": "roofL",
-      "parentId": null,
       "materialId": "SLATE_DRAFT",
-      "pivotM": [
+      "centerM": [
         -1.5,
         0,
-        6.199999809265137
+        6.2
+      ],
+      "sizeM": [
+        3.4,
+        8.25,
+        0.13
       ],
       "shape": "box",
       "rotationDeg": [
         0,
-        -28.072486877441406,
+        -28.07248693585296,
         0
       ]
     },
     {
       "id": "roofR",
-      "parentId": null,
       "materialId": "SLATE_DRAFT",
-      "pivotM": [
+      "centerM": [
         1.5,
         0,
-        6.199999809265137
+        6.2
+      ],
+      "sizeM": [
+        3.4,
+        8.25,
+        0.13
       ],
       "shape": "box",
       "rotationDeg": [
         0,
-        28.072486877441406,
+        28.07248693585296,
         0
       ]
     },
     {
       "id": "step0",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -2.799999952316284,
-        0.07000000029802322
+        -2.8,
+        0.07
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -371,12 +452,16 @@
     },
     {
       "id": "stairBaluster0",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -2.799999952316284,
-        0.5899999737739563
+      "centerM": [
+        1.74,
+        -2.8,
+        0.5900000000000001
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -387,12 +472,16 @@
     },
     {
       "id": "step1",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -2.5799999237060547,
-        0.20999999344348907
+        -2.5799999999999996,
+        0.21000000000000002
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -403,12 +492,16 @@
     },
     {
       "id": "step2",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -2.359999895095825,
-        0.3499999940395355
+        -2.36,
+        0.35000000000000003
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -419,12 +512,16 @@
     },
     {
       "id": "step3",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -2.140000104904175,
-        0.49000000953674316
+        -2.1399999999999997,
+        0.49000000000000005
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -435,12 +532,16 @@
     },
     {
       "id": "stairBaluster3",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -2.140000104904175,
-        1.0099999904632568
+      "centerM": [
+        1.74,
+        -2.1399999999999997,
+        1.01
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -451,12 +552,16 @@
     },
     {
       "id": "step4",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -1.9199999570846558,
-        0.6299999952316284
+        -1.92,
+        0.6300000000000001
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -467,12 +572,16 @@
     },
     {
       "id": "step5",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -1.7000000476837158,
-        0.7699999809265137
+        -1.6999999999999997,
+        0.77
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -483,12 +592,16 @@
     },
     {
       "id": "step6",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -1.4800000190734863,
-        0.9100000262260437
+        -1.4799999999999998,
+        0.9100000000000001
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -499,12 +612,16 @@
     },
     {
       "id": "stairBaluster6",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -1.4800000190734863,
-        1.4299999475479126
+      "centerM": [
+        1.74,
+        -1.4799999999999998,
+        1.4300000000000002
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -515,12 +632,16 @@
     },
     {
       "id": "step7",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -1.2599999904632568,
-        1.0499999523162842
+        -1.2599999999999998,
+        1.05
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -531,12 +652,16 @@
     },
     {
       "id": "step8",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -1.0399999618530273,
-        1.190000057220459
+        -1.0399999999999998,
+        1.1900000000000002
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -547,12 +672,16 @@
     },
     {
       "id": "step9",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -0.8199999928474426,
-        1.3300000429153442
+        -0.8199999999999998,
+        1.33
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -563,12 +692,16 @@
     },
     {
       "id": "stairBaluster9",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -0.8199999928474426,
-        1.850000023841858
+      "centerM": [
+        1.74,
+        -0.8199999999999998,
+        1.85
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -579,12 +712,16 @@
     },
     {
       "id": "step10",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -0.6000000238418579,
-        1.4700000286102295
+        -0.5999999999999996,
+        1.47
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -595,12 +732,16 @@
     },
     {
       "id": "step11",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -0.3799999952316284,
-        1.6100000143051147
+        -0.3799999999999999,
+        1.61
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -611,12 +752,16 @@
     },
     {
       "id": "step12",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        -0.1599999964237213,
-        1.75
+        -0.1599999999999997,
+        1.7500000000000002
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -627,12 +772,16 @@
     },
     {
       "id": "stairBaluster12",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -0.1599999964237213,
-        2.2699999809265137
+      "centerM": [
+        1.74,
+        -0.1599999999999997,
+        2.2700000000000005
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -643,12 +792,16 @@
     },
     {
       "id": "step13",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        0.05999999865889549,
-        1.8899999856948853
+        0.06000000000000005,
+        1.8900000000000001
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -659,12 +812,16 @@
     },
     {
       "id": "step14",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        0.2800000011920929,
-        2.0299999713897705
+        0.28000000000000025,
+        2.0300000000000002
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -675,12 +832,16 @@
     },
     {
       "id": "step15",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
         0.5,
-        2.1700000762939453
+        2.1700000000000004
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -691,12 +852,16 @@
     },
     {
       "id": "stairBaluster15",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
+      "centerM": [
+        1.74,
         0.5,
-        2.690000057220459
+        2.6900000000000004
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -707,12 +872,16 @@
     },
     {
       "id": "step16",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        0.7200000286102295,
-        2.309999942779541
+        0.7200000000000002,
+        2.3100000000000005
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -723,12 +892,16 @@
     },
     {
       "id": "step17",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        0.9399999976158142,
-        2.450000047683716
+        0.9400000000000004,
+        2.4500000000000006
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -739,12 +912,16 @@
     },
     {
       "id": "step18",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        1.159999966621399,
-        2.5899999141693115
+        1.1600000000000001,
+        2.5900000000000003
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -755,12 +932,16 @@
     },
     {
       "id": "stairBaluster18",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        1.159999966621399,
-        3.109999895095825
+      "centerM": [
+        1.74,
+        1.1600000000000001,
+        3.1100000000000003
+      ],
+      "sizeM": [
+        0.07,
+        0.07,
+        0.9
       ],
       "shape": "box",
       "rotationDeg": [
@@ -771,12 +952,16 @@
     },
     {
       "id": "step19",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         2.25,
-        1.3799999952316284,
-        2.7300000190734863
+        1.38,
+        2.7300000000000004
+      ],
+      "sizeM": [
+        1,
+        0.235,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -787,28 +972,36 @@
     },
     {
       "id": "stairHandrail",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7400000095367432,
-        -0.7099999785423279,
-        2.3499999046325684
+      "centerM": [
+        1.74,
+        -0.71,
+        2.35
+      ],
+      "sizeM": [
+        0.095,
+        4.954593827954013,
+        0.095
       ],
       "shape": "box",
       "rotationDeg": [
-        32.47119140625,
+        32.47119229084849,
         0,
         0
       ]
     },
     {
       "id": "landingRail",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7200000286102295,
-        2.799999952316284,
+      "centerM": [
+        1.72,
+        2.8,
         3.25
+      ],
+      "sizeM": [
+        0.09,
+        2.4,
+        0.1
       ],
       "shape": "box",
       "rotationDeg": [
@@ -819,12 +1012,16 @@
     },
     {
       "id": "landingPost17",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7200000286102295,
-        1.7000000476837158,
-        3.0199999809265137
+      "centerM": [
+        1.72,
+        1.7,
+        3.02
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -835,12 +1032,16 @@
     },
     {
       "id": "landingPost23",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7200000286102295,
-        2.299999952316284,
-        3.0199999809265137
+      "centerM": [
+        1.72,
+        2.3,
+        3.02
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -851,12 +1052,16 @@
     },
     {
       "id": "landingPost29",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7200000286102295,
-        2.9000000953674316,
-        3.0199999809265137
+      "centerM": [
+        1.72,
+        2.9,
+        3.02
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -867,12 +1072,16 @@
     },
     {
       "id": "landingPost35",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.7200000286102295,
+      "centerM": [
+        1.72,
         3.5,
-        3.0199999809265137
+        3.02
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -883,12 +1092,16 @@
     },
     {
       "id": "upperWall_left",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
-        -2.140000104904175,
-        -3.9000000953674316,
-        4.099999904632568
+      "centerM": [
+        -2.14,
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        1.32,
+        0.2,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -899,12 +1112,16 @@
     },
     {
       "id": "upperWall_mid",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        -3.9000000953674316,
-        4.099999904632568
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        0.8,
+        0.2,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -915,12 +1132,16 @@
     },
     {
       "id": "upperWall_right",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
-        2.140000104904175,
-        -3.9000000953674316,
-        4.099999904632568
+      "centerM": [
+        2.14,
+        -3.9,
+        4.1
+      ],
+      "sizeM": [
+        1.32,
+        0.2,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -931,12 +1152,16 @@
     },
     {
       "id": "upperSillL",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         -1,
-        -3.9000000953674316,
-        3.3399999141693115
+        -3.9,
+        3.34
+      ],
+      "sizeM": [
+        1.2,
+        0.2,
+        1.08
       ],
       "shape": "box",
       "rotationDeg": [
@@ -947,12 +1172,16 @@
     },
     {
       "id": "upperHeaderL",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         -1,
-        -3.9000000953674316,
-        5.150000095367432
+        -3.9,
+        5.15
+      ],
+      "sizeM": [
+        1.2,
+        0.2,
+        0.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -963,12 +1192,16 @@
     },
     {
       "id": "windowGlassL",
-      "parentId": null,
       "materialId": "GLASS_WARM",
-      "pivotM": [
+      "centerM": [
         -1,
-        -3.9100000858306885,
-        4.400000095367432
+        -3.91,
+        4.4
+      ],
+      "sizeM": [
+        1.15,
+        0.08,
+        1.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -979,12 +1212,16 @@
     },
     {
       "id": "windowFrameVLL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.5800000429153442,
-        -4.034999847412109,
-        4.400000095367432
+      "centerM": [
+        -1.58,
+        -4.035,
+        4.4
+      ],
+      "sizeM": [
+        0.09,
+        0.12,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -995,12 +1232,16 @@
     },
     {
       "id": "windowFrameHLL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -1,
-        -4.034999847412109,
-        3.680000066757202
+        -4.035,
+        3.6800000000000006
+      ],
+      "sizeM": [
+        1.25,
+        0.12,
+        0.09
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1011,12 +1252,16 @@
     },
     {
       "id": "windowFrameVLR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.41999998688697815,
-        -4.034999847412109,
-        4.400000095367432
+      "centerM": [
+        -0.42000000000000004,
+        -4.035,
+        4.4
+      ],
+      "sizeM": [
+        0.09,
+        0.12,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1027,12 +1272,16 @@
     },
     {
       "id": "windowFrameHLR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -1,
-        -4.034999847412109,
-        5.119999885559082
+        -4.035,
+        5.12
+      ],
+      "sizeM": [
+        1.25,
+        0.12,
+        0.09
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1043,12 +1292,16 @@
     },
     {
       "id": "windowMullionL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
+      ],
+      "sizeM": [
+        0.06,
+        0.09,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1059,12 +1312,16 @@
     },
     {
       "id": "windowCrossL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
+      ],
+      "sizeM": [
+        1.2,
+        0.09,
+        0.06
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1075,12 +1332,16 @@
     },
     {
       "id": "upperSillR",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         1,
-        -3.9000000953674316,
-        3.3399999141693115
+        -3.9,
+        3.34
+      ],
+      "sizeM": [
+        1.2,
+        0.2,
+        1.08
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1091,12 +1352,16 @@
     },
     {
       "id": "upperHeaderR",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         1,
-        -3.9000000953674316,
-        5.150000095367432
+        -3.9,
+        5.15
+      ],
+      "sizeM": [
+        1.2,
+        0.2,
+        0.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1107,12 +1372,16 @@
     },
     {
       "id": "windowGlassR",
-      "parentId": null,
       "materialId": "GLASS_WARM",
-      "pivotM": [
+      "centerM": [
         1,
-        -3.9100000858306885,
-        4.400000095367432
+        -3.91,
+        4.4
+      ],
+      "sizeM": [
+        1.15,
+        0.08,
+        1.44
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1123,12 +1392,16 @@
     },
     {
       "id": "windowFrameVRL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        0.41999998688697815,
-        -4.034999847412109,
-        4.400000095367432
+      "centerM": [
+        0.42000000000000004,
+        -4.035,
+        4.4
+      ],
+      "sizeM": [
+        0.09,
+        0.12,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1139,12 +1412,16 @@
     },
     {
       "id": "windowFrameHRL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         1,
-        -4.034999847412109,
-        3.680000066757202
+        -4.035,
+        3.6800000000000006
+      ],
+      "sizeM": [
+        1.25,
+        0.12,
+        0.09
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1155,12 +1432,16 @@
     },
     {
       "id": "windowFrameVRR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.5800000429153442,
-        -4.034999847412109,
-        4.400000095367432
+      "centerM": [
+        1.58,
+        -4.035,
+        4.4
+      ],
+      "sizeM": [
+        0.09,
+        0.12,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1171,12 +1452,16 @@
     },
     {
       "id": "windowFrameHRR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         1,
-        -4.034999847412109,
-        5.119999885559082
+        -4.035,
+        5.12
+      ],
+      "sizeM": [
+        1.25,
+        0.12,
+        0.09
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1187,12 +1472,16 @@
     },
     {
       "id": "windowMullionR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
+      ],
+      "sizeM": [
+        0.06,
+        0.09,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1203,12 +1492,16 @@
     },
     {
       "id": "windowCrossR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
+      ],
+      "sizeM": [
+        1.2,
+        0.09,
+        0.06
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1219,12 +1512,16 @@
     },
     {
       "id": "frontBeltlower",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
-        -4.059999942779541,
-        2.799999952316284
+        -4.06,
+        2.8
+      ],
+      "sizeM": [
+        6.15,
+        0.18,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1235,12 +1532,16 @@
     },
     {
       "id": "backBeltlower",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
-        4.059999942779541,
-        2.799999952316284
+        4.06,
+        2.8
+      ],
+      "sizeM": [
+        6.15,
+        0.18,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1251,12 +1552,16 @@
     },
     {
       "id": "sideBeltlowerL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -3,
         0,
-        2.799999952316284
+        2.8
+      ],
+      "sizeM": [
+        0.18,
+        8.1,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1267,12 +1572,16 @@
     },
     {
       "id": "sideBeltlowerR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         3,
         0,
-        2.799999952316284
+        2.8
+      ],
+      "sizeM": [
+        0.18,
+        8.1,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1283,12 +1592,16 @@
     },
     {
       "id": "frontBeltupper",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
-        -4.059999942779541,
-        5.400000095367432
+        -4.06,
+        5.4
+      ],
+      "sizeM": [
+        6.15,
+        0.18,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1299,12 +1612,16 @@
     },
     {
       "id": "backBeltupper",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
-        4.059999942779541,
-        5.400000095367432
+        4.06,
+        5.4
+      ],
+      "sizeM": [
+        6.15,
+        0.18,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1315,12 +1632,16 @@
     },
     {
       "id": "sideBeltupperL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         -3,
         0,
-        5.400000095367432
+        5.4
+      ],
+      "sizeM": [
+        0.18,
+        8.1,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1331,12 +1652,16 @@
     },
     {
       "id": "sideBeltupperR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         3,
         0,
-        5.400000095367432
+        5.4
+      ],
+      "sizeM": [
+        0.18,
+        8.1,
+        0.22
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1347,12 +1672,16 @@
     },
     {
       "id": "cornerPostLF",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -2.6500000953674316,
-        -4.039999961853027,
-        4.099999904632568
+      "centerM": [
+        -2.65,
+        -4.04,
+        4.1
+      ],
+      "sizeM": [
+        0.19,
+        0.19,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1363,12 +1692,16 @@
     },
     {
       "id": "braceLF",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.9079999923706055,
-        -4.039999961853027,
-        4.150000095367432
+      "centerM": [
+        -1.908,
+        -4.04,
+        4.15
+      ],
+      "sizeM": [
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1379,12 +1712,16 @@
     },
     {
       "id": "cornerPostLB",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -2.6500000953674316,
-        4.039999961853027,
-        4.099999904632568
+      "centerM": [
+        -2.65,
+        4.04,
+        4.1
+      ],
+      "sizeM": [
+        0.19,
+        0.19,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1395,12 +1732,16 @@
     },
     {
       "id": "braceLB",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.9079999923706055,
-        4.039999961853027,
-        4.150000095367432
+      "centerM": [
+        -1.908,
+        4.04,
+        4.15
+      ],
+      "sizeM": [
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1411,12 +1752,16 @@
     },
     {
       "id": "cornerPostRF",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        2.6500000953674316,
-        -4.039999961853027,
-        4.099999904632568
+      "centerM": [
+        2.65,
+        -4.04,
+        4.1
+      ],
+      "sizeM": [
+        0.19,
+        0.19,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1427,12 +1772,16 @@
     },
     {
       "id": "braceRF",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.9079999923706055,
-        -4.039999961853027,
-        4.150000095367432
+      "centerM": [
+        1.908,
+        -4.04,
+        4.15
+      ],
+      "sizeM": [
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1443,12 +1792,16 @@
     },
     {
       "id": "cornerPostRB",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        2.6500000953674316,
-        4.039999961853027,
-        4.099999904632568
+      "centerM": [
+        2.65,
+        4.04,
+        4.1
+      ],
+      "sizeM": [
+        0.19,
+        0.19,
+        2.6
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1459,12 +1812,16 @@
     },
     {
       "id": "braceRB",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        1.9079999923706055,
-        4.039999961853027,
-        4.150000095367432
+      "centerM": [
+        1.908,
+        4.04,
+        4.15
+      ],
+      "sizeM": [
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1475,12 +1832,16 @@
     },
     {
       "id": "gableF",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        -3.940000057220459,
-        6.199999809265137
+        -3.94,
+        6.2
+      ],
+      "sizeM": [
+        5.95,
+        0.2,
+        1.6
       ],
       "shape": "gable",
       "rotationDeg": [
@@ -1491,12 +1852,16 @@
     },
     {
       "id": "gableB",
-      "parentId": null,
       "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
-        3.940000057220459,
-        6.199999809265137
+        3.94,
+        6.2
+      ],
+      "sizeM": [
+        5.95,
+        0.2,
+        1.6
       ],
       "shape": "gable",
       "rotationDeg": [
@@ -1507,12 +1872,16 @@
     },
     {
       "id": "roofRidge",
-      "parentId": null,
       "materialId": "SLATE_DRAFT",
-      "pivotM": [
+      "centerM": [
         0,
         0,
-        7.019999980926514
+        7.02
+      ],
+      "sizeM": [
+        0.19,
+        8.4,
+        0.15
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1523,12 +1892,16 @@
     },
     {
       "id": "chimney",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         2,
         2.5,
-        6.699999809265137
+        6.7
+      ],
+      "sizeM": [
+        0.6,
+        0.68,
+        1.5
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1539,12 +1912,16 @@
     },
     {
       "id": "chimneyCap",
-      "parentId": null,
       "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
+      "centerM": [
         2,
         2.5,
-        7.480000019073486
+        7.48
+      ],
+      "sizeM": [
+        0.76,
+        0.84,
+        0.14
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1555,12 +1932,16 @@
     },
     {
       "id": "doorJambL",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.550000011920929,
-        -4.059999942779541,
-        1.100000023841858
+      "centerM": [
+        -0.55,
+        -4.06,
+        1.1
+      ],
+      "sizeM": [
+        0.1,
+        0.12,
+        2.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1571,12 +1952,16 @@
     },
     {
       "id": "doorJambR",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        0.550000011920929,
-        -4.059999942779541,
-        1.100000023841858
+      "centerM": [
+        0.55,
+        -4.06,
+        1.1
+      ],
+      "sizeM": [
+        0.1,
+        0.12,
+        2.2
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1587,12 +1972,16 @@
     },
     {
       "id": "doorHead",
-      "parentId": null,
       "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
+      "centerM": [
         0,
-        -4.059999942779541,
-        2.200000047683716
+        -4.06,
+        2.2
+      ],
+      "sizeM": [
+        1.2,
+        0.12,
+        0.12
       ],
       "shape": "box",
       "rotationDeg": [
@@ -1603,284 +1992,16 @@
     },
     {
       "id": "doorKnob",
-      "parentId": "door",
       "materialId": "METAL_BRASS",
-      "pivotM": [
-        0.3499999940395355,
-        -4.03000020980835,
-        1.0199999809265137
+      "centerM": [
+        0.35,
+        -4.03,
+        1.02
       ],
-      "shape": "ellipsoid",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "tableTop",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.699999988079071,
-        -0.699999988079071,
-        0.7400000095367432
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "tableLeg101",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.149999976158142,
-        -0.9800000190734863,
-        0.3400000035762787
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "tableLeg102",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.149999976158142,
-        -0.41999998688697815,
-        0.3400000035762787
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "tableLeg103",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.25,
-        -0.9800000190734863,
-        0.3400000035762787
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "tableLeg104",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.25,
-        -0.41999998688697815,
-        0.3400000035762787
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "benchSeat",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.699999988079071,
-        0.4000000059604645,
-        0.44999998807907104
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "benchLeg106",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.1399999856948853,
-        0.4000000059604645,
-        0.20999999344348907
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "benchLeg107",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -0.25999999046325684,
-        0.4000000059604645,
-        0.20999999344348907
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "kitchenCounter",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -2.3499999046325684,
-        2.549999952316284,
-        0.46000000834465027
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "hearth",
-      "parentId": null,
-      "materialId": "STONE_GREY_DRAFT",
-      "pivotM": [
-        -2.25,
-        3.200000047683716,
-        1
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "bedFrame",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.7000000476837158,
-        0.800000011920929,
-        3.0799999237060547
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "bedLinen",
-      "parentId": null,
-      "materialId": "FABRIC_BLACK_DRAFT",
-      "pivotM": [
-        -1.7000000476837158,
-        0.800000011920929,
-        3.369999885559082
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "bedPillow",
-      "parentId": null,
-      "materialId": "PLASTER_WARM_DRAFT",
-      "pivotM": [
-        -1.7000000476837158,
-        1.5499999523162842,
-        3.549999952316284
-      ],
-      "shape": "ellipsoid",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "bedHead",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -1.7000000476837158,
-        1.9199999570846558,
-        3.549999952316284
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "wardrobe",
-      "parentId": null,
-      "materialId": "WOOD_DARK_OAK",
-      "pivotM": [
-        -2.0999999046325684,
-        -2.5,
-        3.8499999046325684
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "rug",
-      "parentId": null,
-      "materialId": "FABRIC_BLACK_DRAFT",
-      "pivotM": [
-        -0.800000011920929,
-        -0.5,
-        2.819999933242798
-      ],
-      "shape": "box",
-      "rotationDeg": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "ceilingLight",
-      "parentId": null,
-      "materialId": "METAL_BRASS",
-      "pivotM": [
-        -0.5,
-        0,
-        2.5399999618530273
+      "sizeM": [
+        0.08,
+        0.08,
+        0.08
       ],
       "shape": "ellipsoid",
       "rotationDeg": [
@@ -1897,70 +2018,46 @@
       "centerM": [
         0,
         0,
-        -0.10000000149011612
+        -0.1
       ],
       "sizeM": [
         6,
         8,
-        0.20000000298023224
+        0.2
       ],
-      "massKg": 23040.000343322754,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "floor1",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "west1",
       "shape": "box",
       "centerM": [
-        -2.9000000953674316,
+        -2.9,
         0,
-        1.399999976158142
+        1.4
       ],
       "sizeM": [
-        0.20000000298023224,
+        0.2,
         8,
-        2.799999952316284
+        2.8
       ],
-      "massKg": 10751.999977111813,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "west1",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "east1",
       "shape": "box",
       "centerM": [
-        2.9000000953674316,
+        2.9,
         0,
-        1.399999976158142
+        1.4
       ],
       "sizeM": [
-        0.20000000298023224,
+        0.2,
         8,
-        2.799999952316284
+        2.8
       ],
-      "massKg": 10751.999977111813,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "east1",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -1968,23 +2065,15 @@
       "shape": "box",
       "centerM": [
         0,
-        3.9000000953674316,
-        1.399999976158142
+        3.9,
+        1.4
       ],
       "sizeM": [
-        5.599999904632568,
-        0.20000000298023224,
-        2.799999952316284
+        5.6,
+        0.2,
+        2.8
       ],
-      "massKg": 7526.399855804441,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "north1",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -1992,23 +2081,15 @@
       "shape": "box",
       "centerM": [
         -1.75,
-        -3.9000000953674316,
-        1.399999976158142
+        -3.9,
+        1.4
       ],
       "sizeM": [
         2.5,
-        0.20000000298023224,
-        2.799999952316284
+        0.2,
+        2.8
       ],
-      "massKg": 3359.9999928474417,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "southL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2016,23 +2097,15 @@
       "shape": "box",
       "centerM": [
         1.75,
-        -3.9000000953674316,
-        1.399999976158142
+        -3.9,
+        1.4
       ],
       "sizeM": [
         2.5,
-        0.20000000298023224,
-        2.799999952316284
+        0.2,
+        2.8
       ],
-      "massKg": 3359.9999928474417,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "southR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2040,23 +2113,15 @@
       "shape": "box",
       "centerM": [
         0,
-        -3.9000000953674316,
-        2.450000047683716
+        -3.9,
+        2.45
       ],
       "sizeM": [
         1,
-        0.20000000298023224,
-        0.699999988079071
+        0.2,
+        0.7
       ],
-      "massKg": 335.99999928474415,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "lintel",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2064,23 +2129,15 @@
       "shape": "box",
       "centerM": [
         0,
-        -3.9000000953674316,
-        1.0499999523162842
+        -3.9,
+        1.05
       ],
       "sizeM": [
-        0.9599999785423279,
-        0.07999999821186066,
-        2.0999999046325684
+        0.96,
+        0.08,
+        2.1
       ],
-      "massKg": 112.89598982620268,
-      "densityKgM3": 700,
-      "motionType": "kinematic",
-      "colliderNode": "door",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
+      "motionType": "static",
       "estimated": true
     },
     {
@@ -2089,22 +2146,14 @@
       "centerM": [
         -2.75,
         -4,
-        1.399999976158142
+        1.4
       ],
       "sizeM": [
-        0.17000000178813934,
-        0.14000000059604645,
-        2.799999952316284
+        0.17,
+        0.14,
+        2.8
       ],
-      "massKg": 46.6479998948574,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "beam1L",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2113,70 +2162,46 @@
       "centerM": [
         2.75,
         -4,
-        1.399999976158142
+        1.4
       ],
       "sizeM": [
-        0.17000000178813934,
-        0.14000000059604645,
-        2.799999952316284
+        0.17,
+        0.14,
+        2.8
       ],
-      "massKg": 46.6479998948574,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "beam1R",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "west2",
       "shape": "box",
       "centerM": [
-        -2.9000000953674316,
+        -2.9,
         0,
-        4.099999904632568
+        4.1
       ],
       "sizeM": [
-        0.20000000298023224,
+        0.2,
         8,
-        2.5999999046325684
+        2.6
       ],
-      "massKg": 4991.999891281125,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "west2",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "east2",
       "shape": "box",
       "centerM": [
-        2.9000000953674316,
+        2.9,
         0,
-        4.099999904632568
+        4.1
       ],
       "sizeM": [
-        0.20000000298023224,
+        0.2,
         8,
-        2.5999999046325684
+        2.6
       ],
-      "massKg": 4991.999891281125,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "east2",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2184,23 +2209,15 @@
       "shape": "box",
       "centerM": [
         0,
-        3.9000000953674316,
-        4.099999904632568
+        3.9,
+        4.1
       ],
       "sizeM": [
-        5.599999904632568,
-        0.20000000298023224,
-        2.5999999046325684
+        5.6,
+        0.2,
+        2.6
       ],
-      "massKg": 3494.3998643875116,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "north2",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2209,22 +2226,14 @@
       "centerM": [
         -2.75,
         -4,
-        4.099999904632568
+        4.1
       ],
       "sizeM": [
-        0.17000000178813934,
-        0.14000000059604645,
-        2.5999999046325684
+        0.17,
+        0.14,
+        2.6
       ],
-      "massKg": 43.31599905121324,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "beam2L",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2233,22 +2242,14 @@
       "centerM": [
         0,
         -4,
-        4.099999904632568
+        4.1
       ],
       "sizeM": [
-        0.17000000178813934,
-        0.14000000059604645,
-        2.5999999046325684
+        0.17,
+        0.14,
+        2.6
       ],
-      "massKg": 43.31599905121324,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "beam2C",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2257,94 +2258,62 @@
       "centerM": [
         2.75,
         -4,
-        4.099999904632568
+        4.1
       ],
       "sizeM": [
-        0.17000000178813934,
-        0.14000000059604645,
-        2.5999999046325684
+        0.17,
+        0.14,
+        2.6
       ],
-      "massKg": 43.31599905121324,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "beam2R",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "floor2main",
       "shape": "box",
       "centerM": [
-        -0.6499999761581421,
+        -0.65,
         0,
-        2.700000047683716
+        2.7
       ],
       "sizeM": [
-        4.699999809265137,
+        4.7,
         8,
-        0.20000000298023224
+        0.2
       ],
-      "massKg": 5263.999864816662,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "floor2main",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "floor2landing",
       "shape": "box",
       "centerM": [
-        2.3499999046325684,
-        2.799999952316284,
-        2.700000047683716
+        2.35,
+        2.8,
+        2.7
       ],
       "sizeM": [
-        1.2999999523162842,
-        2.4000000953674316,
-        0.20000000298023224
+        1.3,
+        2.4,
+        0.2
       ],
-      "massKg": 436.80000784397066,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "floor2landing",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "floor2south",
       "shape": "box",
       "centerM": [
-        2.3499999046325684,
+        2.35,
         -3.5,
-        2.700000047683716
+        2.7
       ],
       "sizeM": [
-        1.2999999523162842,
+        1.3,
         1,
-        0.20000000298023224
+        0.2
       ],
-      "massKg": 181.999996036291,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "floor2south",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2353,22 +2322,14 @@
       "centerM": [
         -1.5,
         0,
-        6.199999809265137
+        6.2
       ],
       "sizeM": [
-        3.4000000953674316,
+        3.4,
         8.25,
-        0.12999999523162842
+        0.13
       ],
-      "massKg": 9845.549915027608,
-      "densityKgM3": 2700,
       "motionType": "static",
-      "colliderNode": "roofL",
-      "orientationDeg": [
-        0,
-        -28.072486877441406,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2377,22 +2338,14 @@
       "centerM": [
         1.5,
         0,
-        6.199999809265137
+        6.2
       ],
       "sizeM": [
-        3.4000000953674316,
+        3.4,
         8.25,
-        0.12999999523162842
+        0.13
       ],
-      "massKg": 9845.549915027608,
-      "densityKgM3": 2700,
       "motionType": "static",
-      "colliderNode": "roofR",
-      "orientationDeg": [
-        0,
-        28.072486877441406,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2400,47 +2353,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -2.799999952316284,
-        0.07000000029802322
+        -2.8,
+        0.07
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step0",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster0",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -2.799999952316284,
-        0.5899999737739563
+        1.74,
+        -2.8,
+        0.5900000000000001
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster0",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2448,23 +2385,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -2.5799999237060547,
-        0.20999999344348907
+        -2.5799999999999996,
+        0.21000000000000002
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step1",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2472,23 +2401,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -2.359999895095825,
-        0.3499999940395355
+        -2.36,
+        0.35000000000000003
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step2",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2496,47 +2417,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -2.140000104904175,
-        0.49000000953674316
+        -2.1399999999999997,
+        0.49000000000000005
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step3",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster3",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -2.140000104904175,
-        1.0099999904632568
+        1.74,
+        -2.1399999999999997,
+        1.01
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster3",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2544,23 +2449,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -1.9199999570846558,
-        0.6299999952316284
+        -1.92,
+        0.6300000000000001
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step4",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2568,23 +2465,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -1.7000000476837158,
-        0.7699999809265137
+        -1.6999999999999997,
+        0.77
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step5",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2592,47 +2481,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -1.4800000190734863,
-        0.9100000262260437
+        -1.4799999999999998,
+        0.9100000000000001
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step6",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster6",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -1.4800000190734863,
-        1.4299999475479126
+        1.74,
+        -1.4799999999999998,
+        1.4300000000000002
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster6",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2640,23 +2513,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -1.2599999904632568,
-        1.0499999523162842
+        -1.2599999999999998,
+        1.05
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step7",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2664,23 +2529,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -1.0399999618530273,
-        1.190000057220459
+        -1.0399999999999998,
+        1.1900000000000002
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step8",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2688,47 +2545,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -0.8199999928474426,
-        1.3300000429153442
+        -0.8199999999999998,
+        1.33
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step9",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster9",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -0.8199999928474426,
-        1.850000023841858
+        1.74,
+        -0.8199999999999998,
+        1.85
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster9",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2736,23 +2577,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -0.6000000238418579,
-        1.4700000286102295
+        -0.5999999999999996,
+        1.47
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step10",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2760,23 +2593,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -0.3799999952316284,
-        1.6100000143051147
+        -0.3799999999999999,
+        1.61
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step11",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2784,47 +2609,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        -0.1599999964237213,
-        1.75
+        -0.1599999999999997,
+        1.7500000000000002
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step12",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster12",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -0.1599999964237213,
-        2.2699999809265137
+        1.74,
+        -0.1599999999999997,
+        2.2700000000000005
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster12",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2832,23 +2641,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        0.05999999865889549,
-        1.8899999856948853
+        0.06000000000000005,
+        1.8900000000000001
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step13",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2856,23 +2657,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        0.2800000011920929,
-        2.0299999713897705
+        0.28000000000000025,
+        2.0300000000000002
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step14",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2881,46 +2674,30 @@
       "centerM": [
         2.25,
         0.5,
-        2.1700000762939453
+        2.1700000000000004
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step15",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster15",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
+        1.74,
         0.5,
-        2.690000057220459
+        2.6900000000000004
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster15",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2928,23 +2705,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        0.7200000286102295,
-        2.309999942779541
+        0.7200000000000002,
+        2.3100000000000005
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step16",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2952,23 +2721,15 @@
       "shape": "box",
       "centerM": [
         2.25,
-        0.9399999976158142,
-        2.450000047683716
+        0.9400000000000004,
+        2.4500000000000006
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step17",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -2976,47 +2737,31 @@
       "shape": "box",
       "centerM": [
         2.25,
-        1.159999966621399,
-        2.5899999141693115
+        1.1600000000000001,
+        2.5900000000000003
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step18",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairBaluster18",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        1.159999966621399,
-        3.109999895095825
+        1.74,
+        1.1600000000000001,
+        3.1100000000000003
       ],
       "sizeM": [
-        0.07000000029802322,
-        0.07000000029802322,
-        0.8999999761581421
+        0.07,
+        0.07,
+        0.9
       ],
-      "massKg": 3.086999944508075,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairBaluster18",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3024,191 +2769,127 @@
       "shape": "box",
       "centerM": [
         2.25,
-        1.3799999952316284,
-        2.7300000190734863
+        1.38,
+        2.7300000000000004
       ],
       "sizeM": [
         1,
-        0.23499999940395355,
-        0.14000000059604645
+        0.235,
+        0.14
       ],
-      "massKg": 23.030000039637088,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "step19",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "stairHandrail",
       "shape": "box",
       "centerM": [
-        1.7400000095367432,
-        -0.7099999785423279,
-        2.3499999046325684
+        1.74,
+        -0.71,
+        2.35
       ],
       "sizeM": [
-        0.0949999988079071,
-        4.954593658447266,
-        0.0949999988079071
+        0.095,
+        4.954593827954013,
+        0.095
       ],
-      "massKg": 31.30064465169793,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "stairHandrail",
-      "orientationDeg": [
-        32.47119140625,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "landingRail",
       "shape": "box",
       "centerM": [
-        1.7200000286102295,
-        2.799999952316284,
+        1.72,
+        2.8,
         3.25
       ],
       "sizeM": [
-        0.09000000357627869,
-        2.4000000953674316,
-        0.10000000149011612
+        0.09,
+        2.4,
+        0.1
       ],
-      "massKg": 15.120001426935238,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "landingRail",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "landingPost17",
       "shape": "box",
       "centerM": [
-        1.7200000286102295,
-        1.7000000476837158,
-        3.0199999809265137
+        1.72,
+        1.7,
+        3.02
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.4399999976158142
+        0.09,
+        0.09,
+        0.44
       ],
-      "massKg": 2.49480018475056,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "landingPost17",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "landingPost23",
       "shape": "box",
       "centerM": [
-        1.7200000286102295,
-        2.299999952316284,
-        3.0199999809265137
+        1.72,
+        2.3,
+        3.02
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.4399999976158142
+        0.09,
+        0.09,
+        0.44
       ],
-      "massKg": 2.49480018475056,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "landingPost23",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "landingPost29",
       "shape": "box",
       "centerM": [
-        1.7200000286102295,
-        2.9000000953674316,
-        3.0199999809265137
+        1.72,
+        2.9,
+        3.02
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.4399999976158142
+        0.09,
+        0.09,
+        0.44
       ],
-      "massKg": 2.49480018475056,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "landingPost29",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "landingPost35",
       "shape": "box",
       "centerM": [
-        1.7200000286102295,
+        1.72,
         3.5,
-        3.0199999809265137
+        3.02
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.4399999976158142
+        0.09,
+        0.09,
+        0.44
       ],
-      "massKg": 2.49480018475056,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "landingPost35",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "upperWall_left",
       "shape": "box",
       "centerM": [
-        -2.140000104904175,
-        -3.9000000953674316,
-        4.099999904632568
+        -2.14,
+        -3.9,
+        4.1
       ],
       "sizeM": [
-        1.3200000524520874,
-        0.20000000298023224,
-        2.5999999046325684
+        1.32,
+        0.2,
+        2.6
       ],
-      "massKg": 823.6800147914876,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperWall_left",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3216,47 +2897,31 @@
       "shape": "box",
       "centerM": [
         0,
-        -3.9000000953674316,
-        4.099999904632568
+        -3.9,
+        4.1
       ],
       "sizeM": [
-        0.800000011920929,
-        0.20000000298023224,
-        2.5999999046325684
+        0.8,
+        0.2,
+        2.6
       ],
-      "massKg": 499.19999656677203,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperWall_mid",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "upperWall_right",
       "shape": "box",
       "centerM": [
-        2.140000104904175,
-        -3.9000000953674316,
-        4.099999904632568
+        2.14,
+        -3.9,
+        4.1
       ],
       "sizeM": [
-        1.3200000524520874,
-        0.20000000298023224,
-        2.5999999046325684
+        1.32,
+        0.2,
+        2.6
       ],
-      "massKg": 823.6800147914876,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperWall_right",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3264,23 +2929,15 @@
       "shape": "box",
       "centerM": [
         -1,
-        -3.9000000953674316,
-        3.3399999141693115
+        -3.9,
+        3.34
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.20000000298023224,
-        1.0800000429153442
+        1.2,
+        0.2,
+        1.08
       ],
-      "massKg": 311.04002935409636,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperSillL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3288,23 +2945,15 @@
       "shape": "box",
       "centerM": [
         -1,
-        -3.9000000953674316,
-        5.150000095367432
+        -3.9,
+        5.15
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.20000000298023224,
+        1.2,
+        0.2,
         0.5
       ],
-      "massKg": 144.0000078678132,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperHeaderL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3312,47 +2961,31 @@
       "shape": "box",
       "centerM": [
         -1,
-        -3.9100000858306885,
-        4.400000095367432
+        -3.91,
+        4.4
       ],
       "sizeM": [
-        1.149999976158142,
-        0.07999999821186066,
-        1.440000057220459
+        1.15,
+        0.08,
+        1.44
       ],
-      "massKg": 331.1999988913532,
-      "densityKgM3": 2500,
       "motionType": "static",
-      "colliderNode": "windowGlassL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "windowFrameVLL",
       "shape": "box",
       "centerM": [
-        -1.5800000429153442,
-        -4.034999847412109,
-        4.400000095367432
+        -1.58,
+        -4.035,
+        4.4
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.11999999731779099,
+        0.09,
+        0.12,
         1.5
       ],
-      "massKg": 11.340000197142352,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameVLL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3360,47 +2993,31 @@
       "shape": "box",
       "centerM": [
         -1,
-        -4.034999847412109,
-        3.680000066757202
+        -4.035,
+        3.6800000000000006
       ],
       "sizeM": [
         1.25,
-        0.11999999731779099,
-        0.09000000357627869
+        0.12,
+        0.09
       ],
-      "massKg": 9.450000164285294,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameHLL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "windowFrameVLR",
       "shape": "box",
       "centerM": [
-        -0.41999998688697815,
-        -4.034999847412109,
-        4.400000095367432
+        -0.42000000000000004,
+        -4.035,
+        4.4
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.11999999731779099,
+        0.09,
+        0.12,
         1.5
       ],
-      "massKg": 11.340000197142352,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameVLR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3408,23 +3025,15 @@
       "shape": "box",
       "centerM": [
         -1,
-        -4.034999847412109,
-        5.119999885559082
+        -4.035,
+        5.12
       ],
       "sizeM": [
         1.25,
-        0.11999999731779099,
-        0.09000000357627869
+        0.12,
+        0.09
       ],
-      "massKg": 9.450000164285294,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameHLR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3432,23 +3041,15 @@
       "shape": "box",
       "centerM": [
         -1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
       ],
       "sizeM": [
-        0.05999999865889549,
-        0.09000000357627869,
+        0.06,
+        0.09,
         1.5
       ],
-      "massKg": 5.670000098571176,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowMullionL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3456,23 +3057,15 @@
       "shape": "box",
       "centerM": [
         -1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.09000000357627869,
-        0.05999999865889549
+        1.2,
+        0.09,
+        0.06
       ],
-      "massKg": 4.53600025910139,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowCrossL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3480,23 +3073,15 @@
       "shape": "box",
       "centerM": [
         1,
-        -3.9000000953674316,
-        3.3399999141693115
+        -3.9,
+        3.34
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.20000000298023224,
-        1.0800000429153442
+        1.2,
+        0.2,
+        1.08
       ],
-      "massKg": 311.04002935409636,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperSillR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3504,23 +3089,15 @@
       "shape": "box",
       "centerM": [
         1,
-        -3.9000000953674316,
-        5.150000095367432
+        -3.9,
+        5.15
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.20000000298023224,
+        1.2,
+        0.2,
         0.5
       ],
-      "massKg": 144.0000078678132,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "upperHeaderR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3528,47 +3105,31 @@
       "shape": "box",
       "centerM": [
         1,
-        -3.9100000858306885,
-        4.400000095367432
+        -3.91,
+        4.4
       ],
       "sizeM": [
-        1.149999976158142,
-        0.07999999821186066,
-        1.440000057220459
+        1.15,
+        0.08,
+        1.44
       ],
-      "massKg": 331.1999988913532,
-      "densityKgM3": 2500,
       "motionType": "static",
-      "colliderNode": "windowGlassR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "windowFrameVRL",
       "shape": "box",
       "centerM": [
-        0.41999998688697815,
-        -4.034999847412109,
-        4.400000095367432
+        0.42000000000000004,
+        -4.035,
+        4.4
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.11999999731779099,
+        0.09,
+        0.12,
         1.5
       ],
-      "massKg": 11.340000197142352,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameVRL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3576,47 +3137,31 @@
       "shape": "box",
       "centerM": [
         1,
-        -4.034999847412109,
-        3.680000066757202
+        -4.035,
+        3.6800000000000006
       ],
       "sizeM": [
         1.25,
-        0.11999999731779099,
-        0.09000000357627869
+        0.12,
+        0.09
       ],
-      "massKg": 9.450000164285294,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameHRL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "windowFrameVRR",
       "shape": "box",
       "centerM": [
-        1.5800000429153442,
-        -4.034999847412109,
-        4.400000095367432
+        1.58,
+        -4.035,
+        4.4
       ],
       "sizeM": [
-        0.09000000357627869,
-        0.11999999731779099,
+        0.09,
+        0.12,
         1.5
       ],
-      "massKg": 11.340000197142352,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameVRR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3624,23 +3169,15 @@
       "shape": "box",
       "centerM": [
         1,
-        -4.034999847412109,
-        5.119999885559082
+        -4.035,
+        5.12
       ],
       "sizeM": [
         1.25,
-        0.11999999731779099,
-        0.09000000357627869
+        0.12,
+        0.09
       ],
-      "massKg": 9.450000164285294,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowFrameHRR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3648,23 +3185,15 @@
       "shape": "box",
       "centerM": [
         1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
       ],
       "sizeM": [
-        0.05999999865889549,
-        0.09000000357627869,
+        0.06,
+        0.09,
         1.5
       ],
-      "massKg": 5.670000098571176,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowMullionR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3672,23 +3201,15 @@
       "shape": "box",
       "centerM": [
         1,
-        -4.059999942779541,
-        4.400000095367432
+        -4.06,
+        4.4
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.09000000357627869,
-        0.05999999865889549
+        1.2,
+        0.09,
+        0.06
       ],
-      "massKg": 4.53600025910139,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "windowCrossR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3696,23 +3217,15 @@
       "shape": "box",
       "centerM": [
         0,
-        -4.059999942779541,
-        2.799999952316284
+        -4.06,
+        2.8
       ],
       "sizeM": [
-        6.150000095367432,
-        0.18000000715255737,
-        0.2199999988079071
+        6.15,
+        0.18,
+        0.22
       ],
-      "massKg": 170.47800849401958,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "frontBeltlower",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3720,23 +3233,15 @@
       "shape": "box",
       "centerM": [
         0,
-        4.059999942779541,
-        2.799999952316284
+        4.06,
+        2.8
       ],
       "sizeM": [
-        6.150000095367432,
-        0.18000000715255737,
-        0.2199999988079071
+        6.15,
+        0.18,
+        0.22
       ],
-      "massKg": 170.47800849401958,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "backBeltlower",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3745,22 +3250,14 @@
       "centerM": [
         -3,
         0,
-        2.799999952316284
+        2.8
       ],
       "sizeM": [
-        0.18000000715255737,
-        8.100000381469727,
-        0.2199999988079071
+        0.18,
+        8.1,
+        0.22
       ],
-      "massKg": 224.53201827979117,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "sideBeltlowerL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3769,22 +3266,14 @@
       "centerM": [
         3,
         0,
-        2.799999952316284
+        2.8
       ],
       "sizeM": [
-        0.18000000715255737,
-        8.100000381469727,
-        0.2199999988079071
+        0.18,
+        8.1,
+        0.22
       ],
-      "massKg": 224.53201827979117,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "sideBeltlowerR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3792,23 +3281,15 @@
       "shape": "box",
       "centerM": [
         0,
-        -4.059999942779541,
-        5.400000095367432
+        -4.06,
+        5.4
       ],
       "sizeM": [
-        6.150000095367432,
-        0.18000000715255737,
-        0.2199999988079071
+        6.15,
+        0.18,
+        0.22
       ],
-      "massKg": 170.47800849401958,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "frontBeltupper",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3816,23 +3297,15 @@
       "shape": "box",
       "centerM": [
         0,
-        4.059999942779541,
-        5.400000095367432
+        4.06,
+        5.4
       ],
       "sizeM": [
-        6.150000095367432,
-        0.18000000715255737,
-        0.2199999988079071
+        6.15,
+        0.18,
+        0.22
       ],
-      "massKg": 170.47800849401958,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "backBeltupper",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3841,22 +3314,14 @@
       "centerM": [
         -3,
         0,
-        5.400000095367432
+        5.4
       ],
       "sizeM": [
-        0.18000000715255737,
-        8.100000381469727,
-        0.2199999988079071
+        0.18,
+        8.1,
+        0.22
       ],
-      "massKg": 224.53201827979117,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "sideBeltupperL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -3865,214 +3330,142 @@
       "centerM": [
         3,
         0,
-        5.400000095367432
+        5.4
       ],
       "sizeM": [
-        0.18000000715255737,
-        8.100000381469727,
-        0.2199999988079071
+        0.18,
+        8.1,
+        0.22
       ],
-      "massKg": 224.53201827979117,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "sideBeltupperR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "cornerPostLF",
       "shape": "box",
       "centerM": [
-        -2.6500000953674316,
-        -4.039999961853027,
-        4.099999904632568
+        -2.65,
+        -4.04,
+        4.1
       ],
       "sizeM": [
-        0.1899999976158142,
-        0.1899999976158142,
-        2.5999999046325684
+        0.19,
+        0.19,
+        2.6
       ],
-      "massKg": 65.70199594116218,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "cornerPostLF",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "braceLF",
       "shape": "box",
       "centerM": [
-        -1.9079999923706055,
-        -4.039999961853027,
-        4.150000095367432
+        -1.908,
+        -4.04,
+        4.15
       ],
       "sizeM": [
-        0.12999999523162842,
-        0.1599999964237213,
-        2.4413111209869385
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
-      "massKg": 35.54548782326544,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "braceLF",
-      "orientationDeg": [
-        0,
-        35,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "cornerPostLB",
       "shape": "box",
       "centerM": [
-        -2.6500000953674316,
-        4.039999961853027,
-        4.099999904632568
+        -2.65,
+        4.04,
+        4.1
       ],
       "sizeM": [
-        0.1899999976158142,
-        0.1899999976158142,
-        2.5999999046325684
+        0.19,
+        0.19,
+        2.6
       ],
-      "massKg": 65.70199594116218,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "cornerPostLB",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "braceLB",
       "shape": "box",
       "centerM": [
-        -1.9079999923706055,
-        4.039999961853027,
-        4.150000095367432
+        -1.908,
+        4.04,
+        4.15
       ],
       "sizeM": [
-        0.12999999523162842,
-        0.1599999964237213,
-        2.4413111209869385
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
-      "massKg": 35.54548782326544,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "braceLB",
-      "orientationDeg": [
-        0,
-        -35,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "cornerPostRF",
       "shape": "box",
       "centerM": [
-        2.6500000953674316,
-        -4.039999961853027,
-        4.099999904632568
+        2.65,
+        -4.04,
+        4.1
       ],
       "sizeM": [
-        0.1899999976158142,
-        0.1899999976158142,
-        2.5999999046325684
+        0.19,
+        0.19,
+        2.6
       ],
-      "massKg": 65.70199594116218,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "cornerPostRF",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "braceRF",
       "shape": "box",
       "centerM": [
-        1.9079999923706055,
-        -4.039999961853027,
-        4.150000095367432
+        1.908,
+        -4.04,
+        4.15
       ],
       "sizeM": [
-        0.12999999523162842,
-        0.1599999964237213,
-        2.4413111209869385
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
-      "massKg": 35.54548782326544,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "braceRF",
-      "orientationDeg": [
-        0,
-        -35,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "cornerPostRB",
       "shape": "box",
       "centerM": [
-        2.6500000953674316,
-        4.039999961853027,
-        4.099999904632568
+        2.65,
+        4.04,
+        4.1
       ],
       "sizeM": [
-        0.1899999976158142,
-        0.1899999976158142,
-        2.5999999046325684
+        0.19,
+        0.19,
+        2.6
       ],
-      "massKg": 65.70199594116218,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "cornerPostRB",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "braceRB",
       "shape": "box",
       "centerM": [
-        1.9079999923706055,
-        4.039999961853027,
-        4.150000095367432
+        1.908,
+        4.04,
+        4.15
       ],
       "sizeM": [
-        0.12999999523162842,
-        0.1599999964237213,
-        2.4413111209869385
+        0.13,
+        0.16,
+        2.4413111231467406
       ],
-      "massKg": 35.54548782326544,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "braceRB",
-      "orientationDeg": [
-        0,
-        35,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4080,23 +3473,15 @@
       "shape": "box",
       "centerM": [
         0,
-        -3.940000057220459,
-        6.199999809265137
+        -3.94,
+        6.2
       ],
       "sizeM": [
-        5.949999809265137,
-        0.20000000298023224,
-        1.600000023841858
+        5.95,
+        0.2,
+        1.6
       ],
-      "massKg": 2284.799994850157,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "gableF",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4104,23 +3489,15 @@
       "shape": "box",
       "centerM": [
         0,
-        3.940000057220459,
-        6.199999809265137
+        3.94,
+        6.2
       ],
       "sizeM": [
-        5.949999809265137,
-        0.20000000298023224,
-        1.600000023841858
+        5.95,
+        0.2,
+        1.6
       ],
-      "massKg": 2284.799994850157,
-      "densityKgM3": 1200,
       "motionType": "static",
-      "colliderNode": "gableB",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4129,22 +3506,14 @@
       "centerM": [
         0,
         0,
-        7.019999980926514
+        7.02
       ],
       "sizeM": [
-        0.1899999976158142,
-        8.399999618530273,
-        0.15000000596046448
+        0.19,
+        8.4,
+        0.15
       ],
-      "massKg": 646.3799882197369,
-      "densityKgM3": 2700,
       "motionType": "static",
-      "colliderNode": "roofRidge",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4153,22 +3522,14 @@
       "centerM": [
         2,
         2.5,
-        6.699999809265137
+        6.7
       ],
       "sizeM": [
-        0.6000000238418579,
-        0.6800000071525574,
+        0.6,
+        0.68,
         1.5
       ],
-      "massKg": 1468.8000738143928,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "chimney",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4177,70 +3538,46 @@
       "centerM": [
         2,
         2.5,
-        7.480000019073486
+        7.48
       ],
       "sizeM": [
-        0.7599999904632568,
-        0.8399999737739563,
-        0.14000000059604645
+        0.76,
+        0.84,
+        0.14
       ],
-      "massKg": 214.50239152450564,
-      "densityKgM3": 2400,
       "motionType": "static",
-      "colliderNode": "chimneyCap",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "doorJambL",
       "shape": "box",
       "centerM": [
-        -0.550000011920929,
-        -4.059999942779541,
-        1.100000023841858
+        -0.55,
+        -4.06,
+        1.1
       ],
       "sizeM": [
-        0.10000000149011612,
-        0.11999999731779099,
-        2.200000047683716
+        0.1,
+        0.12,
+        2.2
       ],
-      "massKg": 18.480000262856475,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "doorJambL",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "doorJambR",
       "shape": "box",
       "centerM": [
-        0.550000011920929,
-        -4.059999942779541,
-        1.100000023841858
+        0.55,
+        -4.06,
+        1.1
       ],
       "sizeM": [
-        0.10000000149011612,
-        0.11999999731779099,
-        2.200000047683716
+        0.1,
+        0.12,
+        2.2
       ],
-      "massKg": 18.480000262856475,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "doorJambR",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
@@ -4248,473 +3585,40 @@
       "shape": "box",
       "centerM": [
         0,
-        -4.059999942779541,
-        2.200000047683716
+        -4.06,
+        2.2
       ],
       "sizeM": [
-        1.2000000476837158,
-        0.11999999731779099,
-        0.11999999731779099
+        1.2,
+        0.12,
+        0.12
       ],
-      "massKg": 12.095999939918503,
-      "densityKgM3": 700,
       "motionType": "static",
-      "colliderNode": "doorHead",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
     },
     {
       "partId": "doorKnob",
       "shape": "box",
       "centerM": [
-        0.3499999940395355,
-        -4.03000020980835,
-        1.0199999809265137
+        0.35,
+        -4.03,
+        1.02
       ],
       "sizeM": [
-        0.07999999821186066,
-        0.07999999821186066,
-        0.07999999821186066
+        0.08,
+        0.08,
+        0.08
       ],
-      "massKg": 4.351999708175665,
-      "densityKgM3": 8500,
       "motionType": "static",
-      "colliderNode": "doorKnob",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
       "estimated": true
-    },
-    {
-      "partId": "tableTop",
-      "shape": "box",
-      "centerM": [
-        -0.699999988079071,
-        -0.699999988079071,
-        0.7400000095367432
-      ],
-      "sizeM": [
-        1.149999976158142,
-        0.75,
-        0.12999999523162842
-      ],
-      "massKg": 78.48749549388891,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "tableTop",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "tableLeg101",
-      "shape": "box",
-      "centerM": [
-        -1.149999976158142,
-        -0.9800000190734863,
-        0.3400000035762787
-      ],
-      "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.6800000071525574
-      ],
-      "massKg": 3.8556003469705673,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "tableLeg101",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "tableLeg102",
-      "shape": "box",
-      "centerM": [
-        -1.149999976158142,
-        -0.41999998688697815,
-        0.3400000035762787
-      ],
-      "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.6800000071525574
-      ],
-      "massKg": 3.8556003469705673,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "tableLeg102",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "tableLeg103",
-      "shape": "box",
-      "centerM": [
-        -0.25,
-        -0.9800000190734863,
-        0.3400000035762787
-      ],
-      "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.6800000071525574
-      ],
-      "massKg": 3.8556003469705673,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "tableLeg103",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "tableLeg104",
-      "shape": "box",
-      "centerM": [
-        -0.25,
-        -0.41999998688697815,
-        0.3400000035762787
-      ],
-      "sizeM": [
-        0.09000000357627869,
-        0.09000000357627869,
-        0.6800000071525574
-      ],
-      "massKg": 3.8556003469705673,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "tableLeg104",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "benchSeat",
-      "shape": "box",
-      "centerM": [
-        -0.699999988079071,
-        0.4000000059604645,
-        0.44999998807907104
-      ],
-      "sizeM": [
-        1.2000000476837158,
-        0.3499999940395355,
-        0.12999999523162842
-      ],
-      "massKg": 38.21999946594232,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "benchSeat",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "benchLeg106",
-      "shape": "box",
-      "centerM": [
-        -1.1399999856948853,
-        0.4000000059604645,
-        0.20999999344348907
-      ],
-      "sizeM": [
-        0.11999999731779099,
-        0.30000001192092896,
-        0.41999998688697815
-      ],
-      "massKg": 10.583999853551372,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "benchLeg106",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "benchLeg107",
-      "shape": "box",
-      "centerM": [
-        -0.25999999046325684,
-        0.4000000059604645,
-        0.20999999344348907
-      ],
-      "sizeM": [
-        0.11999999731779099,
-        0.30000001192092896,
-        0.41999998688697815
-      ],
-      "massKg": 10.583999853551372,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "benchLeg107",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "kitchenCounter",
-      "shape": "box",
-      "centerM": [
-        -2.3499999046325684,
-        2.549999952316284,
-        0.46000000834465027
-      ],
-      "sizeM": [
-        0.8199999928474426,
-        2.0999999046325684,
-        0.9200000166893005
-      ],
-      "massKg": 1108.9679600825302,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "kitchenCounter",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "hearth",
-      "shape": "box",
-      "centerM": [
-        -2.25,
-        3.200000047683716,
-        1
-      ],
-      "sizeM": [
-        0.8999999761581421,
-        0.6000000238418579,
-        2
-      ],
-      "massKg": 2592.0000343322727,
-      "densityKgM3": 2400,
-      "motionType": "static",
-      "colliderNode": "hearth",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "bedFrame",
-      "shape": "box",
-      "centerM": [
-        -1.7000000476837158,
-        0.800000011920929,
-        3.0799999237060547
-      ],
-      "sizeM": [
-        1.5,
-        2.200000047683716,
-        0.5
-      ],
-      "massKg": 1155.0000250339508,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "bedFrame",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "bedLinen",
-      "shape": "box",
-      "centerM": [
-        -1.7000000476837158,
-        0.800000011920929,
-        3.369999885559082
-      ],
-      "sizeM": [
-        1.399999976158142,
-        2.049999952316284,
-        0.2199999988079071
-      ],
-      "massKg": 157.84999278485785,
-      "densityKgM3": 250,
-      "motionType": "static",
-      "colliderNode": "bedLinen",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "bedPillow",
-      "shape": "box",
-      "centerM": [
-        -1.7000000476837158,
-        1.5499999523162842,
-        3.549999952316284
-      ],
-      "sizeM": [
-        1.149999976158142,
-        0.5,
-        0.17000000178813934
-      ],
-      "massKg": 117.29999880194661,
-      "densityKgM3": 1200,
-      "motionType": "static",
-      "colliderNode": "bedPillow",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "bedHead",
-      "shape": "box",
-      "centerM": [
-        -1.7000000476837158,
-        1.9199999570846558,
-        3.549999952316284
-      ],
-      "sizeM": [
-        1.5499999523162842,
-        0.10000000149011612,
-        1
-      ],
-      "massKg": 108.49999827891583,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "bedHead",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "wardrobe",
-      "shape": "box",
-      "centerM": [
-        -2.0999999046325684,
-        -2.5,
-        3.8499999046325684
-      ],
-      "sizeM": [
-        1.100000023841858,
-        0.5799999833106995,
-        2.0999999046325684
-      ],
-      "massKg": 937.8599507498737,
-      "densityKgM3": 700,
-      "motionType": "static",
-      "colliderNode": "wardrobe",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "rug",
-      "shape": "box",
-      "centerM": [
-        -0.800000011920929,
-        -0.5,
-        2.819999933242798
-      ],
-      "sizeM": [
-        1.2999999523162842,
-        2,
-        0.02500000037252903
-      ],
-      "massKg": 16.249999646097415,
-      "densityKgM3": 250,
-      "motionType": "static",
-      "colliderNode": "rug",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    },
-    {
-      "partId": "ceilingLight",
-      "shape": "box",
-      "centerM": [
-        -0.5,
-        0,
-        2.5399999618530273
-      ],
-      "sizeM": [
-        0.30000001192092896,
-        0.30000001192092896,
-        0.2800000011920929
-      ],
-      "massKg": 214.20001793503803,
-      "densityKgM3": 8500,
-      "motionType": "static",
-      "colliderNode": "ceilingLight",
-      "orientationDeg": [
-        0,
-        0,
-        0
-      ],
-      "estimated": true
-    }
-  ],
-  "actions": [
-    {
-      "id": "open_door",
-      "actionId": "open",
-      "targets": [
-        "door"
-      ],
-      "durationSec": 1
     }
   ],
   "animations": [
-    "open_door"
+    "open_door",
+    "sway_on_strike"
   ],
-  "glbSha256": "0af4b8fd75978350bd51725ebfc1e15123adda4d4d00ecce59d00945508ae247",
-  "meshCount": 117,
+  "glbSha256": "ca790db7085e980b631892fdc3a95055ceb1fdc5482b7d813340477335b4356d",
+  "meshCount": 262,
   "skinCount": 0,
   "building": {
     "floors": [
@@ -4736,6 +3640,15 @@
           -3.8,
           2.8,
           3.8
+        ],
+        "objectInstances": [
+          "R1_TABLE",
+          "R1_CHAIR_A",
+          "R1_CHAIR_B",
+          "R1_BENCH",
+          "R1_COUNTER",
+          "R1_HEARTH",
+          "R1_LIGHT"
         ]
       },
       {
@@ -4746,6 +3659,11 @@
           -3.8,
           1.7,
           3.8
+        ],
+        "objectInstances": [
+          "R2_BED",
+          "R2_WARDROBE",
+          "R2_RUG"
         ]
       }
     ],
@@ -4772,13 +3690,15 @@
     ],
     "details": {
       "furniture": [
-        "table",
-        "bench",
-        "kitchen",
-        "hearth",
-        "bed",
-        "wardrobe",
-        "rug"
+        "BED_001",
+        "BENCH_001",
+        "CHAIR_001",
+        "CHANDELIER_002",
+        "HEARTH_001",
+        "KITCHEN_COUNTER_001",
+        "RUG_001",
+        "TABLE_001",
+        "WARDROBE_001"
       ],
       "roofShape": "gable",
       "stairs": "20 steps + handrail",
@@ -4791,5 +3711,392 @@
     "assetId": "BUILDING_REF_001",
     "sha256": "8866f5244d01d7f03f610206ac3811ca687357d53470c3dd333a41c90239cdc3",
     "interpretation": "AI visual transcription of generated concept; not measured real dimensions"
-  }
+  },
+  "assembly": {
+    "assetId": "BUILDING_DETAILED_001",
+    "instances": [
+      {
+        "instanceId": "R1_TABLE",
+        "objectId": "TABLE_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -0.7,
+          -0.68,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/TABLE_001/candidate.glb",
+        "sourceSha256": "1dd7e2fabea87ec1a7f44079e48128e2e203bc0003f6593e09ad399f241be5b3",
+        "sourceRegistryRevision": "a9c4e1265d1a37bd0992d3fd76523fa4055f4c66",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 9
+      },
+      {
+        "instanceId": "R1_CHAIR_A",
+        "objectId": "CHAIR_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -0.7,
+          -1.43,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          180
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/CHAIR_001/candidate.glb",
+        "sourceSha256": "7d8ca7b03b8ee60c1cbc8a98a76959a783c8312c8c71449096df71897c42488a",
+        "sourceRegistryRevision": "af0668b7b499e07c82bc4a4a24df45bd5a0a07ac",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 18
+      },
+      {
+        "instanceId": "R1_CHAIR_B",
+        "objectId": "CHAIR_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          0.2,
+          -0.68,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          90
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/CHAIR_001/candidate.glb",
+        "sourceSha256": "7d8ca7b03b8ee60c1cbc8a98a76959a783c8312c8c71449096df71897c42488a",
+        "sourceRegistryRevision": "af0668b7b499e07c82bc4a4a24df45bd5a0a07ac",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 18
+      },
+      {
+        "instanceId": "R1_BENCH",
+        "objectId": "BENCH_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -0.7,
+          0.48,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/BENCH_001/candidate.glb",
+        "sourceSha256": "d0ea88e5794a5b02e7f30997e7e60c56fb9c7fc0252be699a8d908e668d9a034",
+        "sourceRegistryRevision": "d0ea88e5794a5b02e7f30997e7e60c56fb9c7fc0252be699a8d908e668d9a034",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 8
+      },
+      {
+        "instanceId": "R1_COUNTER",
+        "objectId": "KITCHEN_COUNTER_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -2.35,
+          2.05,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          90
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/KITCHEN_COUNTER_001/candidate.glb",
+        "sourceSha256": "7fd3664dc7d4557a265a17e22febb6104b0797a1280f2ef6ddb99051871fe121",
+        "sourceRegistryRevision": "7fd3664dc7d4557a265a17e22febb6104b0797a1280f2ef6ddb99051871fe121",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 26
+      },
+      {
+        "instanceId": "R1_HEARTH",
+        "objectId": "HEARTH_001",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -1.35,
+          3.32,
+          0
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/HEARTH_001/candidate.glb",
+        "sourceSha256": "e8e02d045c5c625beef19edbdef4986c079e352c5ad89d38c48e092c5e664fa9",
+        "sourceRegistryRevision": "e8e02d045c5c625beef19edbdef4986c079e352c5ad89d38c48e092c5e664fa9",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 16
+      },
+      {
+        "instanceId": "R2_BED",
+        "objectId": "BED_001",
+        "roomId": "R2",
+        "floorId": "F2",
+        "positionM": [
+          -1.65,
+          1.1,
+          2.8
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/BED_001/candidate.glb",
+        "sourceSha256": "2a5019b93ba077a6b961af53b5fc4a7d45d13f1aae5969c586513135507046c8",
+        "sourceRegistryRevision": "2a5019b93ba077a6b961af53b5fc4a7d45d13f1aae5969c586513135507046c8",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 22
+      },
+      {
+        "instanceId": "R2_WARDROBE",
+        "objectId": "WARDROBE_001",
+        "roomId": "R2",
+        "floorId": "F2",
+        "positionM": [
+          -1.65,
+          -3.18,
+          2.8
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          180
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/WARDROBE_001/candidate.glb",
+        "sourceSha256": "a79d7006831f5cb258a71786e5f442da4f44a649ebf0edb15e0b99ecb719c9e3",
+        "sourceRegistryRevision": "a79d7006831f5cb258a71786e5f442da4f44a649ebf0edb15e0b99ecb719c9e3",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 23
+      },
+      {
+        "instanceId": "R2_RUG",
+        "objectId": "RUG_001",
+        "roomId": "R2",
+        "floorId": "F2",
+        "positionM": [
+          -0.45,
+          -0.65,
+          2.8
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "floor",
+        "sourceModel": "generated/RUG_001/candidate.glb",
+        "sourceSha256": "a3b076ee997dc576d0083739102ce16ab9574de8ea1ec834c1d3f9199aa3dc94",
+        "sourceRegistryRevision": "a3b076ee997dc576d0083739102ce16ab9574de8ea1ec834c1d3f9199aa3dc94",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 1
+      },
+      {
+        "instanceId": "R1_LIGHT",
+        "objectId": "CHANDELIER_002",
+        "roomId": "R1",
+        "floorId": "F1",
+        "positionM": [
+          -0.7,
+          -0.68,
+          2.72
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ],
+        "anchor": "ceiling",
+        "sourceModel": "generated/CHANDELIER_002/candidate.glb",
+        "sourceSha256": "604a99eb185f23b50848e518d9114a68477eb8612ffd36986981297de1eeaa71",
+        "sourceRegistryRevision": "6b8a7f2c201cd6d0ab06760f69031d0ad0753977",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "reviewRequired": true,
+        "meshCount": 21
+      }
+    ],
+    "generatedIntrinsicParts": [
+      "floor1",
+      "west1",
+      "east1",
+      "north1",
+      "southL",
+      "southR",
+      "lintel",
+      "door",
+      "beam1L",
+      "beam1R",
+      "west2",
+      "east2",
+      "north2",
+      "beam2L",
+      "beam2C",
+      "beam2R",
+      "floor2main",
+      "floor2landing",
+      "floor2south",
+      "roofL",
+      "roofR",
+      "step0",
+      "stairBaluster0",
+      "step1",
+      "step2",
+      "step3",
+      "stairBaluster3",
+      "step4",
+      "step5",
+      "step6",
+      "stairBaluster6",
+      "step7",
+      "step8",
+      "step9",
+      "stairBaluster9",
+      "step10",
+      "step11",
+      "step12",
+      "stairBaluster12",
+      "step13",
+      "step14",
+      "step15",
+      "stairBaluster15",
+      "step16",
+      "step17",
+      "step18",
+      "stairBaluster18",
+      "step19",
+      "stairHandrail",
+      "landingRail",
+      "landingPost17",
+      "landingPost23",
+      "landingPost29",
+      "landingPost35",
+      "upperWall_left",
+      "upperWall_mid",
+      "upperWall_right",
+      "upperSillL",
+      "upperHeaderL",
+      "windowGlassL",
+      "windowFrameVLL",
+      "windowFrameHLL",
+      "windowFrameVLR",
+      "windowFrameHLR",
+      "windowMullionL",
+      "windowCrossL",
+      "upperSillR",
+      "upperHeaderR",
+      "windowGlassR",
+      "windowFrameVRL",
+      "windowFrameHRL",
+      "windowFrameVRR",
+      "windowFrameHRR",
+      "windowMullionR",
+      "windowCrossR",
+      "frontBeltlower",
+      "backBeltlower",
+      "sideBeltlowerL",
+      "sideBeltlowerR",
+      "frontBeltupper",
+      "backBeltupper",
+      "sideBeltupperL",
+      "sideBeltupperR",
+      "cornerPostLF",
+      "braceLF",
+      "cornerPostLB",
+      "braceLB",
+      "cornerPostRF",
+      "braceRF",
+      "cornerPostRB",
+      "braceRB",
+      "gableF",
+      "gableB",
+      "roofRidge",
+      "chimney",
+      "chimneyCap",
+      "doorJambL",
+      "doorJambR",
+      "doorHead",
+      "doorKnob"
+    ]
+  },
+  "actions": [
+    {
+      "id": "open_door",
+      "actionId": "open",
+      "targets": [
+        "door"
+      ],
+      "durationSec": 1
+    }
+  ]
 }

@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "verified": {
-    "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
-    "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
-    "run": 50990173420,
-    "servedFiles": null,
-    "design": "93adb6ed81a977179e008597d704ea20399fe674",
-    "publicationJob": 157418617556,
+    "integration": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
+    "publication": "a8c3d961acefd16a45b906504d98404e5fe10684",
+    "run": 51016793091,
+    "publicationJob": 157506532389,
     "servedFileVerification": "success",
-    "artifact": 17518326995,
-    "integratedSourceRevision": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
-    "integrationRun": 50990062238
+    "servedFiles": 83,
+    "artifact": 17528917429,
+    "integratedSourceRevision": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
+    "integrationRun": 51016147372,
+    "design": "29adb0a4b7b6b8268d7fbc3de90db264be670643"
   },
-  "next": "recognition-to-domain-template",
+  "next": "person-reference-fitting-and-room-quality",
   "pending": [
-    "recognition-to-domain-template",
-    "building-interiors",
-    "terrain-edge-connection",
-    "person-skin-face",
-    "runtime-physics-actions",
+    "person-reference-fitting-and-room-quality",
+    "generic-semantic-entity-recognition",
+    "room-navigation-and-collision",
+    "combat-ik-weapon-contact",
+    "terrain-world-connection",
     "quality-regression",
-    "approval-registration",
-    "android-verification"
+    "android-verification",
+    "approval-registration"
   ],
   "policy": {
     "branch": "dev2-objects",
@@ -29,7 +29,10 @@
     "publication": "hai-gin-rpg-dev2",
     "preserveExisting": true,
     "generateMissingImages": true,
-    "approvalRequired": true
+    "approvalRequired": true,
+    "sourceIsolation": "DEV2 only; no old DEV assets or runtime/source dependencies in new pipeline. External CC0 assets newly acquired and provenance recorded.",
+    "roomMaster": "Define and register each object before room ASSY; no anonymous furniture in structural geometry.",
+    "viewer": "Object registry is canonical navigation; old demo building/person retired from display."
   },
   "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success.",
   "stageEvidence": {
@@ -45,7 +48,7 @@
       "sourceSha256": "ad70332685a2f8d967900f897f6928c6ecc45811b36770b86ce5111a43eb0cc3"
     },
     "recognition-to-domain-template": {
-      "status": "remote_ocr_verified_generic_semantics_pending",
+      "status": "ocr_and_source_extraction_verified_semantic_mapping_pending",
       "referenceLinkedCandidates": [
         "BUILDING_CANDIDATE_001",
         "MAP_TILE_CANDIDATE_001",
@@ -54,44 +57,45 @@
       "terrain": "pixel ROI sampled 9x9 0–1.2m",
       "building": "visual transcript 2 stories, 40 meshes, open_door",
       "person": "visual transcript 17 meshes, skinned, stand_motion and strike_motion",
-      "remaining": "generic image recognition/OCR, accurate geometry/face, runtime physics, approval and Android verification",
+      "remaining": "Automatic semantic parts, multi-domain dimensional correspondence, face identity and geometry accuracy; no human approval. Current OCR/connected-components requires ROI configuration.",
       "validation": "Blender 4.3.2 local GLB export and preview; remote CI pending",
       "run": 50989745699,
       "job": 157417212097,
       "sourceRevision": "56f117610285df0c9056bfe1f9ec09ad9da969d1",
-      "nextAction": "Implement generic automatic OCR/part segmentation and dimension inference for building/person; expand reference-linked image object route. Then geometry, physical runtime, and approval gates."
+      "nextAction": "Implement generic multi-view semantic part mapping to existing common typed templates, retaining raw OCR and inferred-versus-confirmed fields."
     },
     "dedicated-publication": {
       "status": "verified",
-      "source": "2e4fd8fb26225905797ffb794ba54b953fe5d6a7",
-      "integration": "ecf53979a4275265cfd1b1287c0b4b272b894e06",
-      "publication": "8ee8ebcb8d2c96a4cc3f8a6441015c705255ffa1",
-      "run": 50990173420,
-      "job": 157418617556,
-      "artifact": 17518326995,
+      "source": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
+      "integration": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
+      "publication": "a8c3d961acefd16a45b906504d98404e5fe10684",
+      "run": 51016793091,
+      "job": 157506532389,
+      "artifact": 17528917429,
+      "servedFiles": 83,
       "reviewOnly": true
     },
     "runtime-physics-actions": {
-      "status": "local_browser_verified_remote_kernel_verified",
-      "method": "Rapier actual rigid-body test with compound colliders, events; real GLB browser verification pending"
+      "status": "candidate_runtime_verified",
+      "run": 51016147372,
+      "method": "WASM + actual Chromium physical movement and material sound playback; production interaction, articulated physics and accuracy pending"
     },
     "person-skin-face": {
-      "status": "remote_rig_verified_face_pending",
-      "boneCount": 68,
-      "animations": [
-        "stand_motion",
-        "strike_motion",
-        "walk_motion"
-      ],
-      "faceQuality": "not accepted"
+      "status": "new_anatomical_candidate_local_verified",
+      "boneCount": 163,
+      "partCount": 76,
+      "clips": 16,
+      "faceQuality": "not accepted; identity/face/eyelids/mouth/hair and materials require refinement"
     },
     "building-interiors": {
-      "status": "remote_generation_verified_visual_review_pending",
-      "assetId": "BUILDING_DETAILED_001",
-      "meshes": 117
+      "status": "registered_furniture_assy_local_verified",
+      "instances": 10,
+      "independentNewObjects": 6,
+      "materials": "metric UV and tileable base/normal",
+      "pending": "room collision/lighting, quality review and publication"
     },
     "terrain-edge-connection": {
-      "status": "remote_unit_verified_world_pending"
+      "status": "unit_and_candidate_viewer_verified_world_pending"
     }
   },
   "generatedReference": {
@@ -117,7 +121,7 @@
   },
   "fullPlan": "unified/engine/FULL-PLAN.json",
   "fullEngine": {
-    "status": "remote_core_verified_browser_fixed_local_ci_retry",
+    "status": "verified_candidate_runtime_and_dev2_public_review",
     "baseline": "23ea31460c5493c1c3fa41f56187468473ece49b",
     "workflow": ".github/workflows/dev2-full-engine.yml",
     "evidence": {
@@ -126,11 +130,11 @@
       "rig": "68 exported joints incl. 65 canonical + 3 helper, 14261 vertices, 3 animation clips",
       "building": "117 meshes, 20 stairs, 4 source swatches embedded, interior fittings",
       "terrain": "edge reconciliation test",
-      "physics": "Rapier real local lift/drop impact drag part/collapse burn test",
-      "audio": "CC0 registered routing, actual browser playback pending",
-      "viewer": "Chromium 131 local real GLB, lift/drop, detach, building animation, person skeleton, real registered wood audio Playback promise PASS after missing element removal; Actions repeat pending"
+      "physics": "GitHub actual Rapier WASM unit tests and Chromium lift/drop/detach passed; compound approximate box colliders, static triangle terrain. Person whole-body rigid separate from skeletal clips; no articulated ragdoll/IK.",
+      "audio": "GitHub CC0 routing/sample-byte verification and browser audio playback promise PASS; Android listening, spatial audio and BGM not verified.",
+      "viewer": "GitHub Chromium real GLB and registered audio test passed; chair lift/drop and part detach; building motion/cutaway; character rig display. Additional exact local DEV2 GLB browser load: TABLE_001, CHANDELIER_002, MAP_TILE_CANDIDATE_001; fixed terrain action guard."
     },
-    "next": "automatic integration on full CI success; dedicated publication only; visual and formal approval pending",
+    "next": "Complete generic semantics to structured requests, person face/anatomical skin quality, building geometry/interior/terrain integration, action-motion contact, mobile, approval. Resume from FULL-CHECKPOINT.json.",
     "firstRun": {
       "id": 51015081264,
       "job": 157500740302,
@@ -147,6 +151,68 @@
         "audio registry"
       ],
       "failure": "viewer referenced absent assetName; initial startup timed out"
+    },
+    "verifiedRun": {
+      "source": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
+      "runId": 51016147372,
+      "verifyJob": 157504331279,
+      "integrationJob": 157506025241,
+      "artifactId": 17528827505,
+      "checks": [
+        "intake",
+        "recognition",
+        "legacy-hull",
+        "rig",
+        "building",
+        "terrain",
+        "physics",
+        "audio",
+        "viewer",
+        "integration"
+      ]
+    },
+    "publication": {
+      "source": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
+      "revision": "a8c3d961acefd16a45b906504d98404e5fe10684",
+      "runId": 51016793091,
+      "jobId": 157506532389,
+      "artifactId": 17528917429,
+      "servedFiles": 83,
+      "reviewOnly": true
     }
+  },
+  "fullCheckpoint": "unified/FULL-CHECKPOINT.json",
+  "roomPersonRevision": {
+    "status": "local_generation_and_browser_verified_remote_pending",
+    "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
+    "furniture": {
+      "newObjects": [
+        "BENCH_001",
+        "KITCHEN_COUNTER_001",
+        "HEARTH_001",
+        "BED_001",
+        "WARDROBE_001",
+        "RUG_001"
+      ],
+      "existingObjects": [
+        "CHAIR_001",
+        "TABLE_001",
+        "CHANDELIER_002"
+      ],
+      "instanceCount": 10,
+      "sourceArt": "unified/reference-inputs/room-furniture-r2.png",
+      "materials": "9 original 512px basecolor+normal material maps with metric UV"
+    },
+    "building": "BUILDING_DETAILED_001",
+    "person": {
+      "id": "PERSON_STRATEGIST_002",
+      "parts": 76,
+      "bones": 163,
+      "clips": 16,
+      "source": "MakeHuman CC0 official + new DEV2 original geometry and pose tracks",
+      "quality": "human anatomy established, not target likeness. Hair, face, garment seams, cloth, animation realism and IK remain."
+    },
+    "localBrowser": "PASS registry→house; cutaway and first floor; 10 registry object links; chair lift/drop/audio; character 16 combat buttons and actual skeleton",
+    "reviewOnly": true
   }
 }

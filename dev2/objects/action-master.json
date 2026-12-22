@@ -73,6 +73,150 @@
       "label": "階数選択",
       "category": "interaction",
       "requestedState": null
+    },
+    {
+      "id": "combat_idle",
+      "label": "戦闘待機",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "combat_idle",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "combat_walk",
+      "label": "戦闘移動",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "combat_walk",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "walk",
+      "label": "歩行",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "walk",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "run",
+      "label": "走る",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "run",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "slash_down",
+      "label": "縦斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "slash_down",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "slash_diag",
+      "label": "斜め斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "slash_diag",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "thrust",
+      "label": "突き",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "thrust",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "sword_guard",
+      "label": "防御",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "sword_guard",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "parry",
+      "label": "パリィ",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "parry",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "arena_evade",
+      "label": "回避",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "arena_evade",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "hit_react",
+      "label": "被弾",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "hit_react",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "down",
+      "label": "ダウン",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "down",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "recover",
+      "label": "起き上がり",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "recover",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "draw_sword",
+      "label": "抜刀",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "draw_sword",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "sheathe_sword",
+      "label": "納刀",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "sheathe_sword",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "jump_slash",
+      "label": "ジャンプ斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "jump_slash",
+      "loop": false,
+      "contactVerified": false
     }
   ],
   "policy": {

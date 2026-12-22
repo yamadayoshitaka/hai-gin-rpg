@@ -1,0 +1,62 @@
+{
+  "assetId": "RUG_001",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "reference_structured",
+  "inferredFields": [
+    "geometry/dimensions from concept, review required"
+  ],
+  "parts": [
+    {
+      "id": "WovenRug",
+      "materialId": "FABRIC_RUG_RED",
+      "centerM": [
+        0,
+        0,
+        0.012
+      ],
+      "sizeM": [
+        1.3,
+        2,
+        0.025
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "WovenRug",
+      "shape": "box",
+      "centerM": [
+        0,
+        0,
+        0.012
+      ],
+      "sizeM": [
+        1.3,
+        2,
+        0.025
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    }
+  ],
+  "animations": [],
+  "glbSha256": "a3b076ee997dc576d0083739102ce16ab9574de8ea1ec834c1d3f9199aa3dc94",
+  "meshCount": 1,
+  "skinCount": 0,
+  "reference": {
+    "assetId": "RUG_001",
+    "sha256": "9e9776b52c10a876aeafb672a36fb5cf7a7a45e43a378b77cb0d88899e67c1b5",
+    "interpretation": "manual structured draft from generated reference sheet"
+  },
+  "name": "織物絨毯"
+}

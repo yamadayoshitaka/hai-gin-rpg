@@ -1,0 +1,818 @@
+{
+  "assetId": "BED_001",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "reference_structured",
+  "inferredFields": [
+    "geometry/dimensions from concept, review required"
+  ],
+  "parts": [
+    {
+      "id": "BedLeg-1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.675,
+        -0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BedLeg-1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.675,
+        0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BedLeg1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.675,
+        -0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BedLeg1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.675,
+        0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Base",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.43
+      ],
+      "sizeM": [
+        1.48,
+        2.12,
+        0.22
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "SideRail-0.69",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.69,
+        0,
+        0.5
+      ],
+      "sizeM": [
+        0.1,
+        2.15,
+        0.24
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Post-0.69-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.69,
+        -1,
+        0.315
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        0.63
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Finial-0.69-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.69,
+        -1,
+        0.665
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Post-0.691",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.69,
+        1,
+        0.54
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        1.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Finial-0.691",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.69,
+        1,
+        1.115
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "SideRail0.69",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.69,
+        0,
+        0.5
+      ],
+      "sizeM": [
+        0.1,
+        2.15,
+        0.24
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Post0.69-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.69,
+        -1,
+        0.315
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        0.63
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Finial0.69-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.69,
+        -1,
+        0.665
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Post0.691",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.69,
+        1,
+        0.54
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        1.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Finial0.691",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.69,
+        1,
+        1.115
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Headboard",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        1.02,
+        0.8
+      ],
+      "sizeM": [
+        1.3,
+        0.11,
+        0.48
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Footboard",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        -1.02,
+        0.46
+      ],
+      "sizeM": [
+        1.3,
+        0.11,
+        0.3
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Mattress",
+      "materialId": "FABRIC_LINEN",
+      "centerM": [
+        0,
+        0,
+        0.63
+      ],
+      "sizeM": [
+        1.32,
+        1.93,
+        0.21
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Blanket",
+      "materialId": "FABRIC_TEAL",
+      "centerM": [
+        0,
+        -0.26,
+        0.76
+      ],
+      "sizeM": [
+        1.34,
+        1.4,
+        0.09
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BlanketSideL",
+      "materialId": "FABRIC_TEAL",
+      "centerM": [
+        -0.65,
+        -0.26,
+        0.61
+      ],
+      "sizeM": [
+        0.055,
+        1.4,
+        0.27
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BlanketSideR",
+      "materialId": "FABRIC_TEAL",
+      "centerM": [
+        0.65,
+        -0.26,
+        0.61
+      ],
+      "sizeM": [
+        0.055,
+        1.4,
+        0.27
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pillow",
+      "materialId": "FABRIC_LINEN",
+      "centerM": [
+        0,
+        0.69,
+        0.81
+      ],
+      "sizeM": [
+        1.03,
+        0.45,
+        0.18
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "BedLeg-1_-1",
+      "shape": "box",
+      "centerM": [
+        -0.675,
+        -0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BedLeg-1_1",
+      "shape": "box",
+      "centerM": [
+        -0.675,
+        0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BedLeg1_-1",
+      "shape": "box",
+      "centerM": [
+        0.675,
+        -0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BedLeg1_1",
+      "shape": "box",
+      "centerM": [
+        0.675,
+        0.9950000000000001,
+        0.2
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.4
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Base",
+      "shape": "box",
+      "centerM": [
+        0,
+        0,
+        0.43
+      ],
+      "sizeM": [
+        1.48,
+        2.12,
+        0.22
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "SideRail-0.69",
+      "shape": "box",
+      "centerM": [
+        -0.69,
+        0,
+        0.5
+      ],
+      "sizeM": [
+        0.1,
+        2.15,
+        0.24
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Post-0.69-1",
+      "shape": "box",
+      "centerM": [
+        -0.69,
+        -1,
+        0.315
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        0.63
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Finial-0.69-1",
+      "shape": "box",
+      "centerM": [
+        -0.69,
+        -1,
+        0.665
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Post-0.691",
+      "shape": "box",
+      "centerM": [
+        -0.69,
+        1,
+        0.54
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        1.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Finial-0.691",
+      "shape": "box",
+      "centerM": [
+        -0.69,
+        1,
+        1.115
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "SideRail0.69",
+      "shape": "box",
+      "centerM": [
+        0.69,
+        0,
+        0.5
+      ],
+      "sizeM": [
+        0.1,
+        2.15,
+        0.24
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Post0.69-1",
+      "shape": "box",
+      "centerM": [
+        0.69,
+        -1,
+        0.315
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        0.63
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Finial0.69-1",
+      "shape": "box",
+      "centerM": [
+        0.69,
+        -1,
+        0.665
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Post0.691",
+      "shape": "box",
+      "centerM": [
+        0.69,
+        1,
+        0.54
+      ],
+      "sizeM": [
+        0.13,
+        0.13,
+        1.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Finial0.691",
+      "shape": "box",
+      "centerM": [
+        0.69,
+        1,
+        1.115
+      ],
+      "sizeM": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Headboard",
+      "shape": "box",
+      "centerM": [
+        0,
+        1.02,
+        0.8
+      ],
+      "sizeM": [
+        1.3,
+        0.11,
+        0.48
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Footboard",
+      "shape": "box",
+      "centerM": [
+        0,
+        -1.02,
+        0.46
+      ],
+      "sizeM": [
+        1.3,
+        0.11,
+        0.3
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Mattress",
+      "shape": "box",
+      "centerM": [
+        0,
+        0,
+        0.63
+      ],
+      "sizeM": [
+        1.32,
+        1.93,
+        0.21
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Blanket",
+      "shape": "box",
+      "centerM": [
+        0,
+        -0.26,
+        0.76
+      ],
+      "sizeM": [
+        1.34,
+        1.4,
+        0.09
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BlanketSideL",
+      "shape": "box",
+      "centerM": [
+        -0.65,
+        -0.26,
+        0.61
+      ],
+      "sizeM": [
+        0.055,
+        1.4,
+        0.27
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "BlanketSideR",
+      "shape": "box",
+      "centerM": [
+        0.65,
+        -0.26,
+        0.61
+      ],
+      "sizeM": [
+        0.055,
+        1.4,
+        0.27
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    },
+    {
+      "partId": "Pillow",
+      "shape": "box",
+      "centerM": [
+        0,
+        0.69,
+        0.81
+      ],
+      "sizeM": [
+        1.03,
+        0.45,
+        0.18
+      ],
+      "motionType": "dynamic",
+      "estimated": true
+    }
+  ],
+  "animations": [],
+  "glbSha256": "2a5019b93ba077a6b961af53b5fc4a7d45d13f1aae5969c586513135507046c8",
+  "meshCount": 22,
+  "skinCount": 0,
+  "reference": {
+    "assetId": "BED_001",
+    "sha256": "24a93b4f42e6635e9d1a094361a3af4bf119189c8d8ffa9db6b10d0f70444d12",
+    "interpretation": "manual structured draft from generated reference sheet"
+  },
+  "name": "木製ベッド"
+}

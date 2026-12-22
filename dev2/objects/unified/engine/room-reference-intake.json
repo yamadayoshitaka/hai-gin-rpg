@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BENCH_001",
+    "roiPx": [
+      6,
+      6,
+      506,
+      506
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "f44e20ba6afebfad81b30de6309656fa60dc6b00409285410edd475947902cae",
+    "path": "references/BENCH_001/reference.jpg"
+  },
+  {
+    "id": "KITCHEN_COUNTER_001",
+    "roiPx": [
+      518,
+      6,
+      1018,
+      506
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "43eb757797a198d65f6526d675d7af345f5e042afd1ff0d1ea3d08e1ff281543",
+    "path": "references/KITCHEN_COUNTER_001/reference.jpg"
+  },
+  {
+    "id": "HEARTH_001",
+    "roiPx": [
+      1030,
+      6,
+      1530,
+      506
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "74bcd26b65ab566bb76469f8fa67e5e79049bc71eafe691dc30291692f6e362c",
+    "path": "references/HEARTH_001/reference.jpg"
+  },
+  {
+    "id": "BED_001",
+    "roiPx": [
+      6,
+      518,
+      506,
+      1018
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "24a93b4f42e6635e9d1a094361a3af4bf119189c8d8ffa9db6b10d0f70444d12",
+    "path": "references/BED_001/reference.jpg"
+  },
+  {
+    "id": "WARDROBE_001",
+    "roiPx": [
+      518,
+      518,
+      1018,
+      1018
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "b52df26989645f3235fe00c0e34e8a7f064fa188e1901737bab61640f5f29953",
+    "path": "references/WARDROBE_001/reference.jpg"
+  },
+  {
+    "id": "RUG_001",
+    "roiPx": [
+      1030,
+      518,
+      1530,
+      1018
+    ],
+    "sourceSha256": "abe60773970085c22f305689ce454c6072a58dab181d0be384bb6ff1a85769dc",
+    "sha256": "9e9776b52c10a876aeafb672a36fb5cf7a7a45e43a378b77cb0d88899e67c1b5",
+    "path": "references/RUG_001/reference.jpg"
+  }
+]

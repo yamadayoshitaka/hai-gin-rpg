@@ -29,3 +29,13 @@ ID: [英数字大文字・アンダースコア、一意]
 
 ## 登録原画付き候補（v2）
 共通追加項目: mode=reference_structured, reference.assetId, reference.sha256, reference.interpretation。登録原画をハッシュで照合します。マップチップの heightSource は roiPx=[左,上,右,下]、gridSize、rangeM、sizeM を指定し、実際のグレースケール領域をサンプリングします。建物・人物の寸法/部品/骨は原画を目視解釈してJSON化した推定値で、自動OCR・完全形状復元ではありません。例: reference-requests/*.json。共通 run.py 経由で実行します。候補は承認不可のままレビュー表示します。
+
+## 実エンジン検証（v3・DEV2のみ）
+共通入力のフォーマットと従来のrun.pyは維持する。登録原画はハッシュ、各方向ROI、OCR寸法候補、輪郭、部品・材質・接続情報、推定/確認区分、アクション・対象部品/骨、物理・音イベントを明記する。人物は正面・右・背面・左、顔詳細、骨格/衣装要件。建物は外観多方向・断面・平面図、内装、階段/ドア/高さ。マップは高さ元画像または高さ行列と隣接辺。原画が不足する場合はChatGPTで補完画像を作成して実バイナリを登録し、元原画を保存する。画像から意味的な部品・正確な寸法を完全自動判定する機能は未完成であり、現行OCR/輪郭エンジンはROIと構造化入力が必要。
+- 既存試作の検証: `.github/workflows/dev2-full-engine.yml`（dev2-objectsのengine関連push、成功後DEV2自動統合）。失敗時は同ワークフローのログとstage-evidence.jsonを確認し修正対象のみ変更。正式承認は禁止、レビュー用専用公開のみ。
+- 物理・モーション候補ビューア: `objects/unified/engine/index.html?assetId=ID`。実Rapier/実GLB、別個の人物骨格アニメーション。対象カテゴリによって無効アクションを制御する。
+- 実行順と再開: `RESUME.json` + `FULL-CHECKPOINT.json` + `engine/FULL-PLAN.json`。各工程の成功SHA・run・品質上の残りをDETAIL-DESIGN.mdに追記する。A〜Iを全部承認済みとは扱わない。
+
+## 室内ASSY・人物部品（v4）
+旧DEVは参照・移植しない。室内家具は個別に原画・材質・部品構成・GLBを登録し、registry.jsonのobject ID・candidate revision・部屋ID・位置m・回転deg・床/天井アンカーを組立定義へ渡す。建築構造の中に未登録家具を直接造形しない。原画が無い場合は新規画像を作成し、登録後に組み込む。
+人物は共通part-taxonomy.jsonに沿って頭部、顔領域、眼球・眉・髪、身体、衣装、装備、武器、骨格を独立定義し、個々のGLB node名・sourceVertexIds・materialId・jointIdsを登録する。外部のCC0素材は出典・SHA・ライセンスを記録。combat-actions.jsonの実clip名と骨格を検査し、人物には物体持ち上げ等の汎用操作でなく戦闘用モーションを表示する。正式承認は別工程。

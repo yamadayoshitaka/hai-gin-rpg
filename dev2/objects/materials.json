@@ -50,16 +50,16 @@
           1
         ],
         "metallic": 0,
-        "roughness": 0.55
+        "roughness": 0.72
       },
       "textures": {
-        "baseColor": null,
-        "normal": null,
+        "baseColor": "textures/room-r2/WOOD_DARK_OAK/basecolor.jpg",
+        "normal": "textures/room-r2/WOOD_DARK_OAK/normal.png",
         "roughness": null,
         "metallic": null,
         "height": null,
         "endGrain": null,
-        "status": "generation_pending",
+        "status": "candidate_generated",
         "generation": {
           "type": "procedural_wood",
           "width": 512,
@@ -67,14 +67,23 @@
           "format": "JPEG",
           "quality": 85,
           "seed": 42
-        }
+        },
+        "sha256": {
+          "basecolor.jpg": "a3ca4ec137bb0c3cd13c9dbb5cd41b20af92fc1b04b935065619eac071905792",
+          "normal.png": "34cdca4da21d2fd0426d68d0030230ddbe545395eb21820c6ac5964d8a739cda"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
       },
       "mapping": {
         "mode": "material-local",
         "grainAxis": "Z",
         "tileSizeM": [
-          0.5,
-          0.5
+          0.9,
+          0.48
         ],
         "cutSurface": "endGrain"
       },
@@ -178,13 +187,28 @@
           1
         ],
         "metallic": 0,
-        "roughness": 0.88
+        "roughness": 0.92
       },
       "textures": {
-        "status": "generation_pending"
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/STONE_GREY_DRAFT/basecolor.jpg",
+        "normal": "textures/room-r2/STONE_GREY_DRAFT/normal.png",
+        "sha256": {
+          "basecolor.jpg": "59f865bda4c6d9ebb5551245eaa15ccb23121b670378282ef827470523654e47",
+          "normal.png": "cd2aee428c81196b21afadd174840e9c082991e443f5c0a64f601655dcc64b44"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
       },
       "mapping": {
-        "mode": "material-local"
+        "mode": "material-local",
+        "tileSizeM": [
+          1.5,
+          1.0
+        ]
       },
       "inheritance": {
         "parts": "materialId"
@@ -208,13 +232,28 @@
           1
         ],
         "metallic": 0,
-        "roughness": 0.9
+        "roughness": 0.91
       },
       "textures": {
-        "status": "generation_pending"
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/PLASTER_WARM_DRAFT/basecolor.jpg",
+        "normal": "textures/room-r2/PLASTER_WARM_DRAFT/normal.png",
+        "sha256": {
+          "basecolor.jpg": "6e49cfb52d5e31ea05a4e3e1dd789e9600b99352784b78161f40fb5808e45a97",
+          "normal.png": "e8fea337ec39f21076a7221d7701e2605208789a46557695f605b739a1930d13"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
       },
       "mapping": {
-        "mode": "material-local"
+        "mode": "material-local",
+        "tileSizeM": [
+          1.1,
+          1.1
+        ]
       },
       "inheritance": {
         "parts": "materialId"
@@ -238,13 +277,28 @@
           1
         ],
         "metallic": 0,
-        "roughness": 0.8
+        "roughness": 0.85
       },
       "textures": {
-        "status": "generation_pending"
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/SLATE_DRAFT/basecolor.jpg",
+        "normal": "textures/room-r2/SLATE_DRAFT/normal.png",
+        "sha256": {
+          "basecolor.jpg": "ac26ceb2b38d87e3306a43eefa04dd4e58b891f7454ce2aa88affd5c1850d2ec",
+          "normal.png": "f38786c4368c987f407a30debf63f78d81664c06154b04f8562a30f7b30999bb"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
       },
       "mapping": {
-        "mode": "material-local"
+        "mode": "material-local",
+        "tileSizeM": [
+          1.6,
+          1.7
+        ]
       },
       "inheritance": {
         "parts": "materialId"
@@ -268,13 +322,28 @@
           1
         ],
         "metallic": 0,
-        "roughness": 0.85
+        "roughness": 0.95
       },
       "textures": {
-        "status": "generation_pending"
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/FABRIC_BLACK_DRAFT/basecolor.jpg",
+        "normal": "textures/room-r2/FABRIC_BLACK_DRAFT/normal.png",
+        "sha256": {
+          "basecolor.jpg": "1da03c51c2c538dece7e594229cb3c6948e15b263f9da4841f69ee3228d2db53",
+          "normal.png": "9d524415d0ddf5ab87bbeda49f9e0bdcec7cc0d8b156278b49c198479670209f"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
       },
       "mapping": {
-        "mode": "material-local"
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
       },
       "inheritance": {
         "parts": "materialId"
@@ -338,6 +407,613 @@
       },
       "inheritance": {
         "parts": "materialId"
+      }
+    },
+    {
+      "id": "WOOD_FLOOR_OAK",
+      "categoryId": "WOOD",
+      "name": "オーク板床",
+      "status": "draft",
+      "physical": {
+        "density": 700,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.3,
+          0.19,
+          0.09,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.76
+      },
+      "textures": {
+        "baseColor": "textures/room-r2/WOOD_FLOOR_OAK/basecolor.jpg",
+        "normal": "textures/room-r2/WOOD_FLOOR_OAK/normal.png",
+        "roughness": null,
+        "metallic": null,
+        "height": null,
+        "endGrain": null,
+        "status": "candidate_generated",
+        "generation": {
+          "type": "procedural_wood",
+          "width": 512,
+          "height": 512,
+          "format": "JPEG",
+          "quality": 85,
+          "seed": 42
+        },
+        "sha256": {
+          "basecolor.jpg": "7d68c9e8660a1e6335dfd054d74f078b256b2ecfa16a8ae6eb60e1b724e15dd7",
+          "normal.png": "2396af808014c32c25ce35772d594d63a3f85b6b1ce0ca01436c93fd53ade93c"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "grainAxis": "Z",
+        "tileSizeM": [
+          1.8,
+          0.8
+        ],
+        "cutSurface": "endGrain"
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "grainAxis",
+          "uvRotationDeg",
+          "uvScale"
+        ],
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "FABRIC_LINEN",
+      "categoryId": "FABRIC",
+      "name": "麻布",
+      "status": "draft",
+      "physical": {
+        "density": 250,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.7,
+          0.62,
+          0.44,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.96
+      },
+      "textures": {
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/FABRIC_LINEN/basecolor.jpg",
+        "normal": "textures/room-r2/FABRIC_LINEN/normal.png",
+        "sha256": {
+          "basecolor.jpg": "4df6e17a3d4f62d786887a14b4025d9b9fbd9f57d0fa9dd179db2eaec826d3d5",
+          "normal.png": "9d524415d0ddf5ab87bbeda49f9e0bdcec7cc0d8b156278b49c198479670209f"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "FABRIC_TEAL",
+      "categoryId": "FABRIC",
+      "name": "青緑織布",
+      "status": "draft",
+      "physical": {
+        "density": 250,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.08,
+          0.18,
+          0.16,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "textures": {
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/FABRIC_TEAL/basecolor.jpg",
+        "normal": "textures/room-r2/FABRIC_TEAL/normal.png",
+        "sha256": {
+          "basecolor.jpg": "30ffc0266e43719a449741c5dd0ff9b09b38a08b9a33db5ae732871995cdecbe",
+          "normal.png": "9d524415d0ddf5ab87bbeda49f9e0bdcec7cc0d8b156278b49c198479670209f"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "FABRIC_RUG_RED",
+      "categoryId": "FABRIC",
+      "name": "赤色織物",
+      "status": "draft",
+      "physical": {
+        "density": 250,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.3,
+          0.08,
+          0.04,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.96
+      },
+      "textures": {
+        "status": "candidate_generated",
+        "baseColor": "textures/room-r2/FABRIC_RUG_RED/basecolor.jpg",
+        "normal": "textures/room-r2/FABRIC_RUG_RED/normal.png",
+        "sha256": {
+          "basecolor.jpg": "8a9ed7eaee2d76b4004e3f3c9467f4b344f2efdfe9962b287460ee8ce994494f",
+          "normal.png": "9d524415d0ddf5ab87bbeda49f9e0bdcec7cc0d8b156278b49c198479670209f"
+        },
+        "resolutionPx": [
+          512,
+          512
+        ],
+        "source": "original deterministic periodic material generation"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          1.3,
+          2.0
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId"
+      }
+    },
+    {
+      "id": "HAIR_CHARCOAL",
+      "name": "髪・黒",
+      "categoryId": "HAIR",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.015,
+          0.014,
+          0.017,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.6
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "HAIR_HIGHLIGHT",
+      "name": "髪・反射",
+      "categoryId": "HAIR",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.027,
+          0.025,
+          0.031,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.58
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "FABRIC_NAVY_COAT",
+      "name": "紺色外套",
+      "categoryId": "FABRIC",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.014,
+          0.022,
+          0.032,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "FABRIC_DARK_TROUSER",
+      "name": "濃色ズボン",
+      "categoryId": "FABRIC",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.045,
+          0.047,
+          0.051,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "LEATHER_DARK",
+      "name": "濃色革",
+      "categoryId": "LEATHER",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.065,
+          0.044,
+          0.032,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.58
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "METAL_STEEL",
+      "name": "鋼",
+      "categoryId": "METAL",
+      "status": "draft",
+      "physical": {
+        "density": 7800,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.35,
+          0.4,
+          0.44,
+          1
+        ],
+        "metallic": 0.9,
+        "roughness": 0.26
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "EYE_WHITE",
+      "name": "白目",
+      "categoryId": "SKIN",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.74,
+          0.71,
+          0.64,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.3
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "EYE_IRIS",
+      "name": "虹彩",
+      "categoryId": "SKIN",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.05,
+          0.065,
+          0.075,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.28
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "EYE_PUPIL",
+      "name": "瞳孔",
+      "categoryId": "SKIN",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.008,
+          0.009,
+          0.01,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.24
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "LIP_MUTED",
+      "name": "唇",
+      "categoryId": "SKIN",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": false,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.38,
+          0.15,
+          0.12,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.52
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "BOOK_LEATHER",
+      "name": "書物革表紙",
+      "categoryId": "LEATHER",
+      "status": "draft",
+      "physical": {
+        "density": 1000,
+        "flammable": true,
+        "valuesStatus": "estimated"
+      },
+      "pbr": {
+        "baseColor": [
+          0.16,
+          0.07,
+          0.035,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.65
+      },
+      "textures": {
+        "baseColor": null,
+        "normal": null,
+        "status": "detail_pending"
+      },
+      "mapping": {
+        "mode": "material-local",
+        "tileSizeM": [
+          0.45,
+          0.45
+        ]
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "shareTextures": true
       }
     }
   ]
