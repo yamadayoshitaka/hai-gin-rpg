@@ -153,3 +153,10 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 ## Terrain physics / damage foundation
 - terrain-physics.mjs ee3bb39d adds deterministic radial impact height depression (bounded -20..100 m), freeze/burning/charred states and temperature/rain transition. Mutates in-memory source map; persistence, renderer visualization, collision rebuild and authoritative editor integration are not connected.
 - terrain-regression.test.mjs 7c53290e adds impact and environment-state regression tests. This is not yet gravity, rigid-body dynamics, holes through mesh, structural fracture or spread of fire; those require separate geometry/collision and performance work.
+
+## Shared world clock and temperature
+- environment.mjs 3dedebbc: normalized day/minutes, season, clear/rain/storm/snow, temperature, daylight, and default 1 game minute per real second. Pure functions for future gameplay reuse.
+- compile.mjs e3b8203e and 442d806a: serialize world settings and per-cell freeze/burn effect into compiled map payload.
+- scene.mjs d7e8c1f6 and 685a3bdb: 3D viewer clock/temperature UI, pause/play time, weather/season selections, and time-driven terrain state transitions. Current transitions mutate viewer's in-memory cells; persistent edit/export and visual ice/fire effects not yet connected.
+- Regression 887fd8fe for clock rollovers and temperature. Build trigger e0770727 watches environment and terrain physics changes.
+- Gravity, rigid body motion, crater runtime mesh rebuilding and fire/ice visuals remain future tasks; don't label as completed.
