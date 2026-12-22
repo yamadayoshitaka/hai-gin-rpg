@@ -2,7 +2,7 @@
   "version": 2,
   "sourceRevision": "3cbad88a55e9a774fad4632692dc8f4ca095ec0f",
   "verifiedAt": "2026-12-22 JST",
-  "state": "candidate-engine-verified-and-review-published",
+  "state": "room-person-r2-local-verified-ci-pending",
   "plan": "engine/FULL-PLAN.json",
   "policy": "A group check passing is evidence of tested scope only; do not upgrade full task acceptance or auto-approve. Restart from next pending task; do not regenerate successful assets unnecessarily.",
   "checks": {
@@ -1230,36 +1230,78 @@
     }
   ],
   "nextPending": [
+    "SR011",
     "SR013",
     "SR014",
     "SR017",
     "SR018",
+    "SR031",
+    "SR036",
+    "SR037",
     "SR050",
     "SR051",
     "SR052",
     "SR053",
     "SR054",
+    "SR055",
     "SR056",
+    "SR060",
     "SR061",
     "SR062",
     "SR063",
-    "SR033",
-    "SR036",
-    "SR037",
-    "SR042",
-    "SR045",
-    "SR048",
+    "SR064",
+    "SR088",
+    "SR090",
+    "SR091",
+    "SR092",
+    "SR093",
     "SR094",
     "SR095",
+    "SR103",
+    "SR104",
+    "SR109",
     "SR119",
     "SR129",
     "SR131",
     "SR146"
   ],
-  "nextAction": "Complete generic semantics to structured requests, person face/anatomical skin quality, building geometry/interior/terrain integration, action-motion contact, mobile, approval. Resume from FULL-CHECKPOINT.json.",
+  "nextAction": "person-reference-fitting-and-room-quality",
   "approvalGranted": false,
   "integratedRevision": "94c76806c096b658e1979f81cc0e24cf5e1d7cdb",
   "publicationRevision": "a8c3d961acefd16a45b906504d98404e5fe10684",
   "publicationRun": 51016793091,
-  "servedFiles": 83
+  "servedFiles": 83,
+  "roomPersonRevision": {
+    "status": "local_generation_and_browser_verified_remote_pending",
+    "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
+    "furniture": {
+      "newObjects": [
+        "BENCH_001",
+        "KITCHEN_COUNTER_001",
+        "HEARTH_001",
+        "BED_001",
+        "WARDROBE_001",
+        "RUG_001"
+      ],
+      "existingObjects": [
+        "CHAIR_001",
+        "TABLE_001",
+        "CHANDELIER_002"
+      ],
+      "instanceCount": 10,
+      "sourceArt": "unified/reference-inputs/room-furniture-r2.png",
+      "materials": "9 original 512px basecolor+normal material maps with metric UV"
+    },
+    "building": "BUILDING_DETAILED_001",
+    "person": {
+      "id": "PERSON_STRATEGIST_002",
+      "parts": 76,
+      "bones": 163,
+      "clips": 16,
+      "source": "MakeHuman CC0 official + new DEV2 original geometry and pose tracks",
+      "quality": "human anatomy established, not target likeness. Hair, face, garment seams, cloth, animation realism and IK remain."
+    },
+    "localBrowser": "PASS registry→house; cutaway and first floor; 10 registry object links; chair lift/drop/audio; character 16 combat buttons and actual skeleton",
+    "reviewOnly": true
+  }
 }

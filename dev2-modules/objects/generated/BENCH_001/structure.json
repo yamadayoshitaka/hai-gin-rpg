@@ -1,0 +1,169 @@
+{
+  "assetId": "BENCH_001",
+  "assemblyId": "BENCH_001_ASSY",
+  "status": "candidate",
+  "reviewRequired": true,
+  "parts": [
+    {
+      "id": "Seat",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.465
+      ],
+      "sizeM": [
+        1.25,
+        0.42,
+        0.1
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg-1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg-1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.51,
+        -0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "BenchLeg1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.51,
+        0.11499999999999999,
+        0.2075
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.415
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Stretcher",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.19
+      ],
+      "sizeM": [
+        1.04,
+        0.08,
+        0.09
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Apron-0.16",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        -0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Apron0.16",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0.16,
+        0.37
+      ],
+      "sizeM": [
+        1.1,
+        0.05,
+        0.12
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "sourceModel": "candidate.glb"
+}

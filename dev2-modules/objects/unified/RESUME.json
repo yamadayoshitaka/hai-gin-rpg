@@ -12,16 +12,16 @@
     "integrationRun": 51016147372,
     "design": "29adb0a4b7b6b8268d7fbc3de90db264be670643"
   },
-  "next": "recognition-to-domain-template",
+  "next": "person-reference-fitting-and-room-quality",
   "pending": [
-    "recognition-to-domain-template",
-    "building-interiors",
-    "terrain-edge-connection",
-    "person-skin-face",
-    "runtime-physics-actions",
+    "person-reference-fitting-and-room-quality",
+    "generic-semantic-entity-recognition",
+    "room-navigation-and-collision",
+    "combat-ik-weapon-contact",
+    "terrain-world-connection",
     "quality-regression",
-    "approval-registration",
-    "android-verification"
+    "android-verification",
+    "approval-registration"
   ],
   "policy": {
     "branch": "dev2-objects",
@@ -29,7 +29,10 @@
     "publication": "hai-gin-rpg-dev2",
     "preserveExisting": true,
     "generateMissingImages": true,
-    "approvalRequired": true
+    "approvalRequired": true,
+    "sourceIsolation": "DEV2 only; no old DEV assets or runtime/source dependencies in new pipeline. External CC0 assets newly acquired and provenance recorded.",
+    "roomMaster": "Define and register each object before room ASSY; no anonymous furniture in structural geometry.",
+    "viewer": "Object registry is canonical navigation; old demo building/person retired from display."
   },
   "resume": "Read DETAIL-DESIGN.md and unified/PROMPT.md; verify checkpoint against current branch; execute next pending stage, record actual SHA and tests, advance only on success.",
   "stageEvidence": {
@@ -78,19 +81,18 @@
       "method": "WASM + actual Chromium physical movement and material sound playback; production interaction, articulated physics and accuracy pending"
     },
     "person-skin-face": {
-      "status": "rig_and_candidate_viewer_verified_face_quality_pending",
-      "boneCount": 68,
-      "animations": [
-        "stand_motion",
-        "strike_motion",
-        "walk_motion"
-      ],
-      "faceQuality": "not accepted"
+      "status": "new_anatomical_candidate_local_verified",
+      "boneCount": 163,
+      "partCount": 76,
+      "clips": 16,
+      "faceQuality": "not accepted; identity/face/eyelids/mouth/hair and materials require refinement"
     },
     "building-interiors": {
-      "status": "generation_and_candidate_viewer_verified_quality_pending",
-      "assetId": "BUILDING_DETAILED_001",
-      "meshes": 117
+      "status": "registered_furniture_assy_local_verified",
+      "instances": 10,
+      "independentNewObjects": 6,
+      "materials": "metric UV and tileable base/normal",
+      "pending": "room collision/lighting, quality review and publication"
     },
     "terrain-edge-connection": {
       "status": "unit_and_candidate_viewer_verified_world_pending"
@@ -179,5 +181,38 @@
       "reviewOnly": true
     }
   },
-  "fullCheckpoint": "unified/FULL-CHECKPOINT.json"
+  "fullCheckpoint": "unified/FULL-CHECKPOINT.json",
+  "roomPersonRevision": {
+    "status": "local_generation_and_browser_verified_remote_pending",
+    "sourcePolicy": "No old DEV use. Staged old-source experiment removed from current tree; independently obtained MakeHuman CC0 base, weights and rig.",
+    "furniture": {
+      "newObjects": [
+        "BENCH_001",
+        "KITCHEN_COUNTER_001",
+        "HEARTH_001",
+        "BED_001",
+        "WARDROBE_001",
+        "RUG_001"
+      ],
+      "existingObjects": [
+        "CHAIR_001",
+        "TABLE_001",
+        "CHANDELIER_002"
+      ],
+      "instanceCount": 10,
+      "sourceArt": "unified/reference-inputs/room-furniture-r2.png",
+      "materials": "9 original 512px basecolor+normal material maps with metric UV"
+    },
+    "building": "BUILDING_DETAILED_001",
+    "person": {
+      "id": "PERSON_STRATEGIST_002",
+      "parts": 76,
+      "bones": 163,
+      "clips": 16,
+      "source": "MakeHuman CC0 official + new DEV2 original geometry and pose tracks",
+      "quality": "human anatomy established, not target likeness. Hair, face, garment seams, cloth, animation realism and IK remain."
+    },
+    "localBrowser": "PASS registry→house; cutaway and first floor; 10 registry object links; chair lift/drop/audio; character 16 combat buttons and actual skeleton",
+    "reviewOnly": true
+  }
 }

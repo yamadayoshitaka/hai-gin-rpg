@@ -3,10 +3,11 @@ import {loadJSON,element,objectId,href} from './studio-ui.mjs';
 const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
 try{
  const registry=await loadJSON('./registry.json?v='+Date.now());
- const items=registry.items.filter(x=>x.candidateRevision||x.activeRevision);
+ const items=registry.items.filter(x=>(x.candidateRevision||x.activeRevision)&&x.status!=='retired');
  if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
- const categoryLabel=id=>id==='furniture'?'家具':id;
+ const categoryLabel=id=>({furniture:'家具',building:'建築物',map_tile:'高低差マップチップ',person:'人物'})[id]||id;
  for(const category of [...new Set(items.map(x=>x.categoryId))].sort())c.append(element('option',categoryLabel(category),{value:category}));
+ const params=new URLSearchParams(location.search);if(params.get('domain')){const category={object:'furniture',building:'building',map_tile:'map_tile',person:'person'}[params.get('domain')];if(category)c.value=category;}
  const expanded=new Set();
  function render(){
  const term=q.value.trim().toLowerCase();
@@ -22,7 +23,10 @@ try{
  const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
  d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
  d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
- for(const x of entries){const a=element('article','');a.append(element('a',x.name+' ('+x.id+')',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}),element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}),element('div',state(x)));d.append(a);}
+ for(const x of entries){const a=element('article','');const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
+ if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
+ else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
+ a.append(element('div',state(x)));d.append(a);}
  return d;
  }));
  return section;

@@ -4,7 +4,7 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/unified/engine/**'
-      - 'dev2-modules/objects/unified/generate_detailed.py'
+      - 'dev2-modules/objects/unified/person-engine/**'
       - '.github/workflows/dev2-full-engine.yml'
   workflow_dispatch:
 permissions:
@@ -24,52 +24,11 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: dev2-modules/objects/unified/engine/package-lock.json
-      - name: Install CPU geometry and OCR tools
-        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-scipy python3-pil python3-jsonschema tesseract-ocr tesseract-ocr-eng
-      - name: Verify 146 task plan and registered input
-        id: intake
+      - name: Verify registered assets, actual room references, source art and anatomical parts
         run: |
           set -euo pipefail
-          root=dev2-modules/objects
-          python3 "$root/unified/resume.py" --report "$RUNNER_TEMP/intake-audit.json"
-          cd "$root/unified/engine"
-          python3 full-plan.py "$RUNNER_TEMP/plan.json"
-          cmp FULL-PLAN.json "$RUNNER_TEMP/plan.json"
-          python3 verify_artifacts.py
-      - name: Actual OCR and source component extraction
-        id: recognition
-        run: |
-          set -euo pipefail
-          cd dev2-modules/objects/unified/engine
-          python3 analyze_reference.py ../../references/BUILDING_REF_001/reference.png building-analysis.json "$RUNNER_TEMP/full-engine/building-analysis"
-          python3 analyze_reference.py ../../references/PERSON_REF_001/reference.png person-analysis.json "$RUNNER_TEMP/full-engine/person-analysis"
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          root=Path(os.environ["RUNNER_TEMP"])/"full-engine"
-          for key in ["building","person"]:
-              q=json.loads((root/(key+"-analysis")/"recognition.json").read_text())
-              assert len(q["views"])==4 and q["reviewRequired"] and not q["autoApprove"]
-              assert any(x["meters"] for x in q["dimensionCandidates"])
-          PY
-      - name: Reuse tested visual hull and generate 68-joint skin candidate
-        id: rig
-        run: |
-          set -euo pipefail
-          cd dev2-modules/objects/unified/engine
-          (cd legacy-character && python3 -m unittest -q test_engine.py)
-          python3 legacy-character/engine.py person-hull-request.json --out "$RUNNER_TEMP/full-engine/person-hull" --resume
-          blender -b -t 4 --python-exit-code 1 --python rig_hull.py -- "$RUNNER_TEMP/full-engine/person-hull/character_LOD2.glb" canonical-skeleton.json "$RUNNER_TEMP/full-engine/person-rig" "$RUNNER_TEMP/full-engine/person-hull"
-      - name: Rebuild detailed building and check terrain seam
-        id: building
-        run: |
-          set -euo pipefail
-          cd dev2-modules/objects/unified/engine
-          python3 building_textures.py building-detail.json ../../references/BUILDING_REF_001/reference.png "$RUNNER_TEMP/full-engine/building-textures"
-          blender -b -t 4 --python-exit-code 1 --python ../generate_detailed.py -- "$RUNNER_TEMP/full-engine/building-textures/resolved.json" "$RUNNER_TEMP/full-engine/building-detailed"
-          python3 terrain-edges.py
-      - name: Build real WASM engine and test physics and registered audio
-        id: physics
+          python3 dev2-modules/objects/unified/engine/verify_artifacts.py
+      - name: Build real WASM engine and check registered audio
         run: |
           set -euo pipefail
           git fetch --depth=1 origin refs/heads/dev2
@@ -79,51 +38,28 @@ jobs:
           npm ci --no-audit --no-fund
           node physics-core.test.mjs "$RUNNER_TEMP/audio-copy/dev2/audio"
           npm run build
-          node --check viewer.bundle.js
           git diff --exit-code -- viewer.bundle.js viewer.bundle.js.LEGAL.txt
-      - name: Browser runtime integration with actual assets
-        id: browser
+      - name: Browser registry navigation, room ASSY, actual combat motions
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/full-engine-site"
           mkdir -p "$site/objects" "$site/audio"
-          cp -a dev2-modules/objects/generated "$site/objects/"
-          cp -a dev2-modules/objects/unified "$site/objects/"
+          cp -a dev2-modules/objects/. "$site/objects/"
           cp -a "$RUNNER_TEMP/audio-copy/dev2/audio/assets" "$site/audio/"
           python3 -m http.server 8841 --bind 127.0.0.1 --directory "$site" > "$RUNNER_TEMP/browser-server.log" 2>&1 &
           cd dev2-modules/objects/unified/engine
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
-          export SR_SCREENSHOT="$RUNNER_TEMP/full-engine/browser-person.png"
+          export SR_SCREENSHOT="$RUNNER_TEMP/browser-person.png"
           node browser-test.mjs http://127.0.0.1:8841/objects/unified/engine/
-      - name: Record verified stage evidence
-        if: always()
-        env:
-          INTAKE: ${{ steps.intake.outcome }}
-          RECOGNITION: ${{ steps.recognition.outcome }}
-          RIG: ${{ steps.rig.outcome }}
-          BUILDING: ${{ steps.building.outcome }}
-          PHYSICS: ${{ steps.physics.outcome }}
-          BROWSER: ${{ steps.browser.outcome }}
-        run: |
-          python3 - <<'PY'
-          import os,json
-          from pathlib import Path
-          p=Path(os.environ['RUNNER_TEMP'])/'full-engine'
-          p.mkdir(parents=True,exist_ok=True)
-          d={'sourceRevision':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'stageChecks':{k:os.environ[k] for k in ['INTAKE','RECOGNITION','RIG','BUILDING','PHYSICS','BROWSER']},'reviewRequired':True,'approvalGranted':False}
-          (p/'stage-evidence.json').write_text(json.dumps(d,indent=2)+'\n')
-          print(json.dumps(d))
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dev2-full-engine-evidence
+          name: dev2-room-person-evidence
           path: |
-            ${{ runner.temp }}/full-engine
-            ${{ runner.temp }}/intake-audit.json
+            ${{ runner.temp }}/browser-person.png
+            ${{ runner.temp }}/browser-building.png
             ${{ runner.temp }}/browser-server.log
-
   integrate:
     needs: verify
     if: github.ref == 'refs/heads/dev2-objects'

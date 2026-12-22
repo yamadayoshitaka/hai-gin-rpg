@@ -35,3 +35,7 @@ ID: [英数字大文字・アンダースコア、一意]
 - 既存試作の検証: `.github/workflows/dev2-full-engine.yml`（dev2-objectsのengine関連push、成功後DEV2自動統合）。失敗時は同ワークフローのログとstage-evidence.jsonを確認し修正対象のみ変更。正式承認は禁止、レビュー用専用公開のみ。
 - 物理・モーション候補ビューア: `objects/unified/engine/index.html?assetId=ID`。実Rapier/実GLB、別個の人物骨格アニメーション。対象カテゴリによって無効アクションを制御する。
 - 実行順と再開: `RESUME.json` + `FULL-CHECKPOINT.json` + `engine/FULL-PLAN.json`。各工程の成功SHA・run・品質上の残りをDETAIL-DESIGN.mdに追記する。A〜Iを全部承認済みとは扱わない。
+
+## 室内ASSY・人物部品（v4）
+旧DEVは参照・移植しない。室内家具は個別に原画・材質・部品構成・GLBを登録し、registry.jsonのobject ID・candidate revision・部屋ID・位置m・回転deg・床/天井アンカーを組立定義へ渡す。建築構造の中に未登録家具を直接造形しない。原画が無い場合は新規画像を作成し、登録後に組み込む。
+人物は共通part-taxonomy.jsonに沿って頭部、顔領域、眼球・眉・髪、身体、衣装、装備、武器、骨格を独立定義し、個々のGLB node名・sourceVertexIds・materialId・jointIdsを登録する。外部のCC0素材は出典・SHA・ライセンスを記録。combat-actions.jsonの実clip名と骨格を検査し、人物には物体持ち上げ等の汎用操作でなく戦闘用モーションを表示する。正式承認は別工程。

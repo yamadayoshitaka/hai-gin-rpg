@@ -1,0 +1,529 @@
+{
+  "assetId": "KITCHEN_COUNTER_001",
+  "assemblyId": "KITCHEN_COUNTER_001_ASSY",
+  "status": "candidate",
+  "reviewRequired": true,
+  "parts": [
+    {
+      "id": "CabinetLeg-1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.685,
+        -0.245,
+        0.07
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.14
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "CabinetLeg-1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.685,
+        0.245,
+        0.07
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.14
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "CabinetLeg1_-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.685,
+        -0.245,
+        0.07
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.14
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "CabinetLeg1_1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.685,
+        0.245,
+        0.07
+      ],
+      "sizeM": [
+        0.09,
+        0.09,
+        0.14
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Body",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.51
+      ],
+      "sizeM": [
+        1.44,
+        0.57,
+        0.75
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Worktop",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0,
+        0,
+        0.94
+      ],
+      "sizeM": [
+        1.58,
+        0.67,
+        0.1
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Panel",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.36,
+        -0.31,
+        0.47
+      ],
+      "sizeM": [
+        0.66,
+        0.045,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Stile-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.655,
+        -0.334,
+        0.47
+      ],
+      "sizeM": [
+        0.055,
+        0.035,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Rail-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.36,
+        -0.334,
+        0.22499999999999995
+      ],
+      "sizeM": [
+        0.66,
+        0.035,
+        0.055
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Hinge-1",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        -0.6299999999999999,
+        -0.362,
+        0.3076
+      ],
+      "sizeM": [
+        0.14,
+        0.025,
+        0.034
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Stile1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.06499999999999995,
+        -0.334,
+        0.47
+      ],
+      "sizeM": [
+        0.055,
+        0.035,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Rail1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.36,
+        -0.334,
+        0.715
+      ],
+      "sizeM": [
+        0.66,
+        0.035,
+        0.055
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Hinge1",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        -0.6299999999999999,
+        -0.362,
+        0.6324
+      ],
+      "sizeM": [
+        0.14,
+        0.025,
+        0.034
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door-0.36Pull",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        -0.15539999999999998,
+        -0.38,
+        0.47
+      ],
+      "sizeM": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Drawer-0.36",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        -0.36,
+        -0.31,
+        0.8
+      ],
+      "sizeM": [
+        0.66,
+        0.055,
+        0.15
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "DrawerPull-0.36",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        -0.36,
+        -0.36,
+        0.8
+      ],
+      "sizeM": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Panel",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.36,
+        -0.31,
+        0.47
+      ],
+      "sizeM": [
+        0.66,
+        0.045,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Stile-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.06499999999999995,
+        -0.334,
+        0.47
+      ],
+      "sizeM": [
+        0.055,
+        0.035,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Rail-1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.36,
+        -0.334,
+        0.22499999999999995
+      ],
+      "sizeM": [
+        0.66,
+        0.035,
+        0.055
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Hinge-1",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        0.08999999999999997,
+        -0.362,
+        0.3076
+      ],
+      "sizeM": [
+        0.14,
+        0.025,
+        0.034
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Stile1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.655,
+        -0.334,
+        0.47
+      ],
+      "sizeM": [
+        0.055,
+        0.035,
+        0.56
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Rail1",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.36,
+        -0.334,
+        0.715
+      ],
+      "sizeM": [
+        0.66,
+        0.035,
+        0.055
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Hinge1",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        0.08999999999999997,
+        -0.362,
+        0.6324
+      ],
+      "sizeM": [
+        0.14,
+        0.025,
+        0.034
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Door0.36Pull",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        0.5646,
+        -0.38,
+        0.47
+      ],
+      "sizeM": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Drawer0.36",
+      "materialId": "WOOD_DARK_OAK",
+      "centerM": [
+        0.36,
+        -0.31,
+        0.8
+      ],
+      "sizeM": [
+        0.66,
+        0.055,
+        0.15
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "DrawerPull0.36",
+      "materialId": "METAL_DARK_IRON",
+      "centerM": [
+        0.36,
+        -0.36,
+        0.8
+      ],
+      "sizeM": [
+        0.045,
+        0.045,
+        0.045
+      ],
+      "shape": "ellipsoid",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "sourceModel": "candidate.glb"
+}

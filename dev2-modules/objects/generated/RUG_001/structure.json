@@ -1,0 +1,29 @@
+{
+  "assetId": "RUG_001",
+  "assemblyId": "RUG_001_ASSY",
+  "status": "candidate",
+  "reviewRequired": true,
+  "parts": [
+    {
+      "id": "WovenRug",
+      "materialId": "FABRIC_RUG_RED",
+      "centerM": [
+        0,
+        0,
+        0.012
+      ],
+      "sizeM": [
+        1.3,
+        2,
+        0.025
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "sourceModel": "candidate.glb"
+}
