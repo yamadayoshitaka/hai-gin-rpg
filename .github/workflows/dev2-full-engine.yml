@@ -43,7 +43,9 @@ jobs:
           npm ci --no-audit --no-fund
           node physics-core.test.mjs "$RUNNER_TEMP/audio-copy/dev2/audio"
           npm run build
-          git diff --exit-code -- viewer.bundle.js viewer.bundle.js.LEGAL.txt
+          # Browser tests use the freshly built bundle in this job.
+          # The separate DEV2 engine bundle sync workflow commits the generated bundle.
+          node --check viewer.bundle.js
       - name: Browser registry navigation, room ASSY, actual combat motions
         run: |
           set -euo pipefail
