@@ -1458,3 +1458,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - dev2/objects/object-runtime-verified-fetch.mjs と dev2-modules/objects/object-runtime-verified-fetch.mjs のblob SHAはともに28cd21fcf0c7ec58192072cb08c2bf844064de74。cache:'no-store'、GLBヘッダ・サイズ・SHA256検証を確認。
 - 未完了: 承認済みGLBの実データによるGLTFLoader.parse実ブラウザ試験、Android実機の表示・操作試験、ゲームフィールド本体への接続。未承認モデルの自動承認・正式経路フォールバックは禁止。
 - 本節はGitHub連携による確認結果。公開先の個別端末ブラウザ動作を保証するものではない。
+
+- 追加回帰テスト（2026-12-23）: dev2-modules/objects/object-runtime-verified-fetch.test.mjs に fail-closed 4ケースを追加。コミット 6174757aaae612456a2c68901c82ce911197d52d。対象は不正・欠落ダイジェスト、HTTP失敗、crypto.subtle欠落、GLB宣言サイズ不一致。GitHub上へのコミットは成功、テストActions実行結果は未確認。
+- この追加テストのDEV2統合・Pages再公開・Android実機確認は未完了。公開成功 Run 51201173753 は本変更より前の公開であり、本変更の公開成功と混同しない。
