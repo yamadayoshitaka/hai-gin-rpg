@@ -194,3 +194,7 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 - User confirms 2D editor updated while 3D view still shows top toolbar joystick and no swordsman. Source and integrated scene.bundle.js blob f0a24d6e matched, but live Pages bundle was not verified.
 - scene.mjs 75c34ad4 exports MAP_VIEWER_BUILD_ID='swordsman-bottomleft-20261222-r3'; viewer.html ea902cc2 imports a new cache-busted URL and rejects missing/old bundle explicitly. New bundle run 51087931706 started.
 - Do not claim live fix until build, dev2 integration, Pages deployment and user device verified.
+
+## Mobile screenshot 23:55
+- Screenshot confirms refreshed 3D environment controls but analog stick remains in toolbar; walking button reads 歩行試験, so avatar visibility cannot be judged before walking mode is activated.
+- viewer.html 54c5410d enforces bottom-left joystick via CSS selector on aria-label independently of scene bundle inline style. Recheck published CSS and touch device after integration.
