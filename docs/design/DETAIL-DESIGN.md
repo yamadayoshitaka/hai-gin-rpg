@@ -1107,3 +1107,5 @@ User approved map-chip and map construction work; defer person quality backlog (
 - Footprint module d6863e5a and editor 58efb84f: provisional house 6x8m, rotated bounds, other assets one cell, overlap/out-of-map rejection for place/move/rotate. Imported map overlap validation and GLB measured bounds pending. Material master map-studio/materials.json 054ccad7: five provisional material definitions, runtime connection pending. No tests or publish verified.
 
 - Shared floor visual master connection cdd8c212 (esbuild JSON import); friction remains existing physics-core values, density and combustion not yet connected. Regression tests a62cefd5 for compile and footprint. Smoke workflow retrigger cd34ac77; result pending. No existing GLB changes.
+
+- Physics material master connection 0812c86b: friction and combustible flags shared with visual master via JSON import attributes. Existing explicit masses preserved. Prior smoke run 51070085654 in progress when checked; new physics revision requires separate regression.
