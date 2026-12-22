@@ -179,3 +179,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 
 ## Mobile screenshot fix
 - scene.mjs 9bc665a5: analog stick moved from toolbar to bottom-left overlay of 3D viewport with safe-area inset; swordsman spawn searches walkable cells nearest map center, initializes avatar position before rendering and marks frame dirty. Third-person camera targets torso. Release removes stick. Screenshot showed old toolbar stick and no visible avatar; bundle/publication verification pending.
+
+## Next batch: swordsman vertical gravity
+- gravity.mjs c5348155: bounded gravity, terminal fall speed and landing, reusable by other entities.
+- scene.mjs 45214751: swordsman walking loop uses gravity when standing above authoritative terrain height; grounded landing resets vertical speed. Horizontal step/collision behavior remains existing walk.mjs.
+- Regression 939ff587 tests falling, landing and terminal velocity. Build trigger cacf5e78 watches gravity.mjs.
+- Limits: horizontal walk still disallows most >0.35m drops, no jump/airborne horizontal navigation, collision shape is simplified; no real-device verification.
