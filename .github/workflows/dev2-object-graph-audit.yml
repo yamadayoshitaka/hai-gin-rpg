@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/object-runtime-inventory*.mjs'
       - 'dev2-modules/objects/object-runtime-loader*.mjs'
       - 'dev2-modules/objects/registration/approve_batch.py'
+      - 'dev2-modules/objects/registration/runtime_asset_integrity.py'
       - 'dev2-modules/objects/registration/test_approve_runtime.py'
       - 'dev2-modules/objects/object-structure-adapter*.mjs'
       - 'dev2-modules/objects/registry.html'
