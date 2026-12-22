@@ -1,7 +1,7 @@
-import {terrainMesh,boundaryMesh,placementTransform,rockFormationMesh,waterfallMesh} from './terrain.mjs';
+import {terrainMesh,boundaryMesh,placementTransform,rockFormationMesh,waterfallMesh,smoothTerrainCorners,smoothTerrainCellMesh} from './terrain.mjs';
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
- const groups=new Map(),s=map.cellSizeM;
+ const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
  map.cells.forEach((c,i)=>{const tile=tiles.get(c.tile),m=terrainMesh(tile,c.height,s),x=(i%map.width+.5)*s,z=(Math.floor(i/map.width)+.5)*s;let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,vertices:[],indices:[]};groups.set(tile.id,g)}const offset=g.vertices.length/3;for(let k=0;k<m.vertices.length;k+=3)g.vertices.push(m.vertices[k]+x,m.vertices[k+1],m.vertices[k+2]+z);g.indices.push(...m.indices.map(n=>n+offset));});
  // Rock detail is grouped into one draw call; collision remains on the source terrain.
  const rocks={id:'rock-detail',color:'#747b79',vertices:[],indices:[]};

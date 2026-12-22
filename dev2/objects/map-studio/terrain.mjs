@@ -14,11 +14,12 @@ export function placementTransform(p,map,tiles){const c=map.cells[p.z*map.width+
 
 export function boundaryMesh(map,tiles){
  const vertices=[],indices=[],s=map.cellSizeM;
+ const hard=(x,z)=>['cliff','steps','water'].includes(tiles.get(map.cells[z*map.width+x].tile)?.shape);
  const edge=(x,z,u)=>{const c=map.cells[z*map.width+x],shape=tiles.get(c.tile).shape;return c.height+(shape==='slope'?u:shape==='steps'?Math.min(3,Math.floor(u*4))*.25:shape==='cliff'?2:0)};
  const wall=(a,b,c,d)=>{if(Math.abs(a[1]-d[1])<1e-8&&Math.abs(b[1]-c[1])<1e-8)return;const i=vertices.length/3;vertices.push(...a,...b,...c,...d);indices.push(i,i+1,i+2,i,i+2,i+3)};
  for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
- if(x+1<map.width)for(let k=0;k<4;k++){const u=k/4,v=(k+1)/4,X=(x+1)*s;wall([X,edge(x,z,u+1e-7),(z+u)*s],[X,edge(x,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,u+1e-7),(z+u)*s]);}
- if(z+1<map.height){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
+ if(x+1<map.width&&(hard(x,z)||hard(x+1,z)))for(let k=0;k<4;k++){const u=k/4,v=(k+1)/4,X=(x+1)*s;wall([X,edge(x,z,u+1e-7),(z+u)*s],[X,edge(x,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,v-1e-7),(z+v)*s],[X,edge(x+1,z,u+1e-7),(z+u)*s]);}
+ if(z+1<map.height&&(hard(x,z)||hard(x,z+1))){const Z=(z+1)*s,a=edge(x,z,1),b=edge(x,z+1,0);wall([x*s,a,Z],[(x+1)*s,a,Z],[(x+1)*s,b,Z],[x*s,b,Z]);}
  }return {vertices,indices};
 }
 
@@ -83,4 +84,28 @@ export function terrainImpactProposal(map,x,z,{force=0,radius=0.75,depth=0.5}={}
   if(delta>0&&Number.isFinite(cell.height))edits.push({index,x:px,z:pz,oldHeight:cell.height,newHeight:Math.max(-20,Math.round((cell.height-delta)*100)/100)});
  }
  return {edits,affected:edits.length};
+}
+
+// Continuous shared-vertex elevation for natural ground; preserve explicit cliffs and stairs.
+export function smoothTerrainCorners(map,tiles){
+ const {width,height,cells}=map,at=(x,z)=>cells[z*width+x];
+ const corners=new Float32Array((width+1)*(height+1));
+ for(let z=0;z<=height;z++)for(let x=0;x<=width;x++){
+  const neighbors=[];
+  for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
+   const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
+   const c=at(cx,cz),shape=tiles.get(c.tile)?.shape;
+   if(shape==='cliff'||shape==='steps'||shape==='water')continue;
+   neighbors.push(c.height+(shape==='slope'?.5:0));
+  }
+  corners[z*(width+1)+x]=neighbors.length?neighbors.reduce((a,b)=>a+b,0)/neighbors.length:0;
+ }
+ return corners;
+}
+export function smoothTerrainCellMesh(map,tiles,x,z,corners){
+ const c=map.cells[z*map.width+x],tile=tiles.get(c.tile);
+ if(['cliff','steps','water'].includes(tile.shape))return terrainMesh(tile,c.height,map.cellSizeM);
+ const h=map.cellSizeM/2,w=map.width+1;
+ const a=corners[z*w+x],b=corners[z*w+x+1],d=corners[(z+1)*w+x],e=corners[(z+1)*w+x+1];
+ return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
 }

@@ -76,3 +76,14 @@ test('procedural terrain materials draw repeatable material-specific microdetail
   const first=trace(id);assert.ok(first.length>=(['rock','cliff'].includes(id)?100:180),'insufficient microdetail '+id);assert.deepEqual(first,trace(id),'non-deterministic '+id);
  }
 });
+
+test('natural elevation uses continuous shared corners without block boundary walls',async()=>{
+ const {smoothTerrainCorners,smoothTerrainCellMesh,boundaryMesh}=await import('./terrain.mjs');
+ const m={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:0},{tile:'grass',height:2}]};
+ const tiles=new Map([['grass',{id:'grass',shape:'flat',walkable:true}]]);
+ const corners=smoothTerrainCorners(m,tiles);
+ const left=smoothTerrainCellMesh(m,tiles,0,0,corners),right=smoothTerrainCellMesh(m,tiles,1,0,corners);
+ assert.equal(left.vertices[4],right.vertices[1]);
+ assert.equal(left.vertices[7],right.vertices[10]);
+ assert.equal(boundaryMesh(m,tiles).indices.length,0);
+});
