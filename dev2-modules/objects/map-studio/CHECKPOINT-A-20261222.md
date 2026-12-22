@@ -89,3 +89,9 @@ Branch: dev2-objects only. Integration target: dev2. Publication: hai-gin-rpg-de
 ## DEV2 integration verified
 - Integration run 51079307429 completed success; dev2/objects/map-studio/scene.bundle.js blob SHA 95dc81f018ea7fde8070d651172312d2089eeab5 matches dev2-objects source.
 - Public repository/site verification is still pending; do not infer publication from integration.
+
+## Public deployment investigation
+- Verified target repository yamadayoshitaka/hai-gin-rpg-dev2 exists, public, default branch main.
+- README.md exists on main, but index.html, dev2/index.html, objects/index.html, and tested map bundle paths were not found on main.
+- Therefore do not claim DEV2 Pages publication based solely on successful integration; inspect deployment workflow / publication branch and actual hosted URL before acceptance.
+- Source dev2/objects/map-studio/scene.bundle.js matches dev2-objects bundle blob 95dc81f018ea7fde8070d651172312d2089eeab5; integration confirmed.
