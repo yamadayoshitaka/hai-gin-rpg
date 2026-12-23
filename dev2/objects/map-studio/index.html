@@ -2,7 +2,7 @@
 import {writeTransfer,deleteTransfer} from './map-transfer.mjs';
 import {requireRegisteredScreen} from './screen-root-guard.mjs';
 await requireRegisteredScreen('objects/map-studio/index','./screen-object-master.json');
-const $=id=>document.getElementById(id),W=96,H=72,S=8,ctx=$('map').getContext('2d'),key='dev2-map-placement-v3'; // Fresh Erindor layout is loaded from the registered 2D layout when no local draft exists.
+const $=id=>document.getElementById(id),W=96,H=72,S=8,ctx=$('map').getContext('2d'),key='dev2-map-placement-v4'; // Fresh Erindor layout is loaded from the registered 2D layout when no local draft exists.
 let items=[],placements=[],history=[],selected=null,editLocked=localStorage.getItem('dev2-map-edit-locked-v1')==='1';
 function updateEditLock(){const b=$('edit-lock');b.textContent=editLocked?'🔒 ロック解除':'🔓 編集ロック';b.setAttribute('aria-pressed',String(editLocked));for(const id of ['asset','mode','height','yaw','pitch','roll','layer','undo','clear'])$(id).disabled=editLocked;$('map').style.cursor=editLocked?'not-allowed':'crosshair'}
 $('edit-lock').onclick=()=>{editLocked=!editLocked;localStorage.setItem('dev2-map-edit-locked-v1',editLocked?'1':'0');updateEditLock();draw()};updateEditLock();
