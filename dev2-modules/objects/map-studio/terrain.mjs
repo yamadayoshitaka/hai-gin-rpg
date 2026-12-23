@@ -166,3 +166,20 @@ export function riverLayerMeshes(map,x,z){
  }
  return {water,bed};
 }
+
+// River flow follows the lowest adjacent water cell; isolated pools remain still.
+// Direction is metadata only, so no additional per-cell geometry or draw calls.
+export function riverFlowAt(map,x,z){
+ const index=z*map.width+x,cell=map.cells[index];
+ if(!cell||cell.tile!=='water')return {dx:0,dz:0,speed:0};
+ let target=null,drop=0;
+ for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){
+  const nx=x+dx,nz=z+dz;
+  if(nx<0||nz<0||nx>=map.width||nz>=map.height)continue;
+  const neighbor=map.cells[nz*map.width+nx];
+  if(neighbor.tile!=='water')continue;
+  const delta=cell.height-neighbor.height;
+  if(delta>drop+1e-6){drop=delta;target={dx,dz};}
+ }
+ return target?{...target,speed:Math.min(2.5,.12+Math.sqrt(drop)*.65)}:{dx:0,dz:0,speed:0};
+}
