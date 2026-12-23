@@ -1753,3 +1753,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Code commit: `4faf3941eb1a75606630516baaeabdfef40d692d`.
 - Status: committed, Actions regression and public deployment not yet verified.
 - Remaining: source 4x4 atlas unavailable in repository; generate 16 candidates, approve only after review, verify material connection and Pixel FPS.
+
+### 2026-12-23 DEV2 atlas generator input guards
+- Root cause: direct CLI invocation bypassed workflow-only dimension validation and could crop invalid 4x4 sources or write nonsensical output settings.
+- Changes: `dev2-modules/objects/map-tiles/build_terrain_atlas.py` validates even tile size >=32, WebP quality 1..100, nonnegative border, and minimum 4x4 source size before creating the output directory. Removed unused Pillow ImageFilter import.
+- Regression: `dev2-modules/objects/map-tiles/test_terrain_atlas.py` adds invalid tile size, quality, and border cases, requiring no output directory on rejection.
+- Commits: implementation `6f51d841ec46d1566cbff51c031618953080aac1`; tests `663585244773d9f1c6aa779a36bdc5c4d4102b3d`.
+- Verification: commits written; GitHub Actions run and actual 16-image generation not yet confirmed. No GLB regeneration or old branch edits.
+- Publication: pending source atlas, candidate generation, approval, viewer integration, Pixel performance and visual QA.
