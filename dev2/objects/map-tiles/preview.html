@@ -107,6 +107,28 @@ impactControl.value=String(Math.max(configuredImpactMin,Math.min(configuredImpac
 const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null,rockInstances=null,rockFragments=null,rockContact=null,rockBreakTime=0,fragmentBodies=[];
+let rockTextureRevision=0;
+async function applyRockCandidateTexture(id,revision){
+ try{
+  let tex=externalTextures.get(id);
+  if(!tex){
+   const url='./generated/'+encodeURIComponent(id)+'.webp';
+   const res=await fetch(url,{method:'HEAD'});
+   if(!res.ok)return;
+   tex=await new THREE.TextureLoader().loadAsync(url);
+   tex.colorSpace=THREE.SRGBColorSpace;
+   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+   tex.repeat.set(3,3);
+   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+   externalTextures.set(id,tex);
+  }
+  if(revision===rockTextureRevision&&rockMesh&&rockMesh.material){
+   rockMesh.material.map=tex;
+   rockMesh.material.needsUpdate=true;
+  }
+ }catch(e){console.warn('rock candidate texture unavailable',id,e)}
+}
+
 const rockDummy=new THREE.Object3D();
 function rockFootprintHeight(x,z,halfW,halfD){
  // Sample terrain under the center and four footprint corners to reduce slope clipping.
@@ -122,9 +144,11 @@ function updateRock(){
  rockBreakTime=0;fragmentBodies=[];
  if(rockMesh){rockGroup.remove(rockMesh);rockMesh.geometry.dispose();rockMesh.material.dispose();rockMesh=null}
  if(rockInstances){rockGroup.remove(rockInstances);rockInstances.dispose();rockInstances=null}
+ const textureRevision=++rockTextureRevision;
  if(!rockControls[0].checked)return;
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
  const id=rockControls[4].value,mat=pbrMaterial(id);
+ void applyRockCandidateTexture(id,textureRevision);
  // Object-space UV repeat scales with size to keep approximate texel density.
  const geometry=rockGeometry.clone(),uv=geometry.attributes.uv;
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/2,uv.getY(i)*h/2);
