@@ -2556,3 +2556,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `actions.html` の `TERRAIN_MATERIAL_###` 固定パターンによるマスタ外対象通過を削除し、共通registryに登録された有効オブジェクトのみ許可 SHA `b29816f88ff6cadc45fe81532d6b3acfa6375e2c`。
 - `detail.html` で deleted/retired/disabled/active=false を拒否 SHA `ab6ab9dc1adc9f28e4d4687d3a5b84f07282cd84`。回帰テスト SHA `d0be08b20e940d2c66315487a65c147759555587`。
 - 残り: その他画面の固定参照撤去と共通イベント実接続、最新CI/統合/公開・スマホ検証。
+
+### 2026-12-23 3画面のマスタ参照統一
+- `behavior.html` は対象を共通registryの有効IDのみとし、固定CHAIR_001導線を撤去 SHA `1d4fec37ad1f1a22cb8b12bd431231e12259aecc`。
+- `review.html` は無効・削除済み対象およびASSY承認候補を除外 SHA `a32ee9fc118ef97f8aa2ce14fa13ae4f2d8f7713`。
+- `structure.html` は共通registryに未登録/無効なIDを拒否 SHA `e0d7c0547998e9d816e7692133729ba08bba3b26`。
+- 残り: 他画面・3Dビューアの統一、全イベント配線、CI/統合公開/実機検証。
