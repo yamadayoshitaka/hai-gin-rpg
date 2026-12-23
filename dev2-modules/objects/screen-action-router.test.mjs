@@ -25,3 +25,14 @@ test('screen layout and UI component masters compose without independent screen 
  assert.equal(calls[0].actionId,'walk');
  assert.throws(()=>composeScreenMaster({screens:[{id:'new',components:[{ref:'unregistered'}]}]},ui),/unregistered/);
 });
+
+test('registry changes propagate without rebuilding the screen router',async()=>{
+ const registry={items:[{id:'one',status:'candidate'},{id:'two',status:'candidate'}]};
+ const router=createScreenActionRouter({screenMaster,actionMaster,objectMaster:registry,dispatch:async()=>({ok:true})});
+ assert.equal(router.visibleObjects().length,2);
+ registry.items.splice(0,1);
+ assert.deepEqual(router.visibleObjects().map(x=>x.id),['two']);
+ assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'one'})).reason,'deletedOrUnknownObject');
+ registry.items[0].status='disabled';
+ assert.equal(router.resolveObject('two'),null);
+});
