@@ -1695,3 +1695,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 r40素材生成安全性修正: build_terrain_atlas.pyのmanifest.tilesにapproved:falseを明示（SHA abdf0572）。16素材の分割・WebP出力・全素材未承認を合成画像で検査するtest_terrain_atlas.py追加（SHA b92eab14）。dev2-integrate.ymlへPillow導入とPython回帰試験を追加（SHA 46346750）。実素材画像バイナリはGitHub未登録、実素材への切替は未実施。前回の岩近傍最適化回帰run 51255190190と統合run 51255190038はsuccess。今回の素材生成テストと統合は結果未確認。残: 画像実体登録、材質の承認、四角い水際形状修正、草の風アニメ、Android実機FPS計測。
 
 - 2026-12-23 r40ローダー不具合修正: terrain-candidate-loader.mjsのWebPファイル名正規表現が過剰エスケープで通常のgrass.webpを拒否していたため、英数字・ハイフン・アンダースコア+.webpの明示パターンに修正（SHA cb50acea）。非同期材質ロード完了後にdirty=trueとして描画更新を要求（scene.mjs SHA 59666b5e）。承認済み画像未登録のため実WebP切替の実動作未確認。前回atlas回帰試験を含む統合run 51256113680は照会時pending。旧環境変更なし。
+
+## 2026-12-23 川の重ね描画・30秒ロード許容
+- ユーザー仕様: マップチップ重複可、スマホ最適化優先、ロード30秒許容、川は周囲より低い川底に水が流れる構成。
+- terrain.mjsにriverLayerMeshes追加（SHA 718771ba）。川セルを6x6の低い土の川底（waterHeight-0.10m）と水面（waterHeight+0.015m）に分離。水以外の隣接セル側のみ水面端を約14%内側へ曲げて四角い水際を緩和。水セル同士は共有境界を保持し、面を連続させる。compile.mjsに重ね描画接続（SHA 12481411）。地面と水面は既存の共有マテリアルでバッチ化しGLB追加なし。
+- terrain.test.mjsに川底/水面の上下関係、水際内寄せ、コンパイル後の土/水材質存在確認を追加（SHA bd7313ae）。この変更後のActions・実機表示は未確認。30秒ロード許容は要求仕様として記録した段階で、実際の30秒ロード待機制御は未実装。既存の境界壁や滝と接続した際の見え方も要検証。
+- r40のWebP読込修正SHA cb50aceaの地形回帰run 51256232917 success、DEV2統合run 51256232933 success。ユーザー申告の別失敗は未特定。旧DEV/STAGE/PROD/OWと既存GLBは変更なし。
