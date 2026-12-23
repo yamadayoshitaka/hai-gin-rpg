@@ -1,4 +1,7 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アクション管理</title><style>body{background:#181c22;color:#eee;font:16px system-ui;padding:16px}a{color:#acd}article{border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><a href="./index.html">オブジェクト詳細へ戻る</a><h1>アクション管理</h1><p><a href="./registry.html">オブジェクト一覧へ戻る</a></p><p><a id="soundManager" href="../../audio-asset-viewer.html">音源管理へ</a></p><p><a id="physicalRuntime" href="./unified/engine/index.html">実物理アクション試験へ</a></p><p id="status">読込中</p><main id="list"></main><script type="module">
+import {requireRegisteredScreen} from 'map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/actions','map-studio/screen-object-master.json');
+
 import {createActionEngine} from './action-engine.mjs';
 import {actionGuards} from './action-guards.mjs';
 import {resolveActionTarget} from './action-targets.mjs';
