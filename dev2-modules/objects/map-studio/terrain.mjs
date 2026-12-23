@@ -146,7 +146,7 @@ export function smoothTerrainCellMesh(map,tiles,x,z,corners,rockNearby3=null){
 // Neighboring water cells share full edges; shore cells retract the water edge.
 export function riverLayerMeshes(map,x,z){
  const i=z*map.width+x,cell=map.cells[i];if(cell?.tile!=='water')throw Error('river cell required');
- const s=map.cellSizeM,h=s/2,n=6;
+ const s=map.cellSizeM,h=s/2,n=3;
  const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
  const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
  const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
