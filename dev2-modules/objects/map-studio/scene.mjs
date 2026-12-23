@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='facing-axis-20261223-r37';
+export const MAP_VIEWER_BUILD_ID='terrain-detail-20261223-r38';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -36,23 +36,37 @@ export async function showCompiled(container,compiled){
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
  const terrainTextures=createTerrainTextures(THREE);
+ // Reuse one GPU material per terrain class. No per-cell material allocation.
+ const terrainMaterialCache=new Map();
  for(const g of compiled.terrain){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);if(Array.isArray(g.normals)&&g.normals.length===g.vertices.length)geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));else geo.computeVertexNormals();
-  const uv=[];const vertical=['cliff','boundary','waterfall','rock-detail'].includes(g.id);
+  const uv=[],colors=[],vertical=['cliff','boundary','waterfall','rock-detail'].includes(g.id);
+  const normals=geo.getAttribute('normal');
   for(let i=0;i<g.vertices.length;i+=3){
-   const x=g.vertices[i],y=g.vertices[i+1],z=g.vertices[i+2];
+   const x=g.vertices[i],y=g.vertices[i+1],z=g.vertices[i+2],n=i/3;
+   // Continuous world-space UVs prevent texture resets at map-chip edges.
    uv.push((vertical?z:x)/2,(vertical?y:z)/2);
+   // Subtle low-frequency variation reduces repeated texture grid appearance.
+   // The function depends only on world coordinates, so shared edges agree.
+   const variation=.92+.08*Math.sin(x*.17+Math.sin(z*.11))*Math.cos(z*.19-x*.07);
+   const slope=Math.max(0,1-Math.abs(normals.getY(n)));
+   const shade=Math.max(.69,Math.min(1.06,variation*(1-slope*.16)));
+   colors.push(shade,shade,shade);
   }
-  // Prefer compiler UVs for ground surfaces; use vertical projection for walls.
   const authoredUvs=Array.isArray(g.uvs)&&g.uvs.length===g.vertices.length/3*2&&!vertical?g.uvs:uv;
   geo.setAttribute('uv',new THREE.Float32BufferAttribute(authoredUvs,2));
-  const mapTexture=terrainTextures.get(g.id);
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   const terrainMaterialId=g.materialId||null;
-  const roughnessByMaterial={TERRAIN_GRASS:.98,TERRAIN_SOIL:1,TERRAIN_SAND:1,TERRAIN_SNOW:.94,TERRAIN_WATER:.08,STONE:.9};
-  const normalTexture=terrainTextures.get(g.id+':normal')||null;
-  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,normalMap:normalTexture,normalScale:new THREE.Vector2(.45,.45),roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,side:THREE.DoubleSide});
-  material.userData.materialId=terrainMaterialId;
-  const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(mapTexture?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
+  const key=g.id+'|'+(terrainMaterialId||'')+'|'+(g.color||'');
+  let material=terrainMaterialCache.get(key);
+  if(!material){
+   const mapTexture=terrainTextures.get(g.id);
+   const roughnessByMaterial={TERRAIN_GRASS:.98,TERRAIN_SOIL:1,TERRAIN_SAND:1,TERRAIN_SNOW:.94,TERRAIN_WATER:.08,STONE:.9};
+   const normalTexture=terrainTextures.get(g.id+':normal')||null;
+   material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,normalMap:normalTexture,normalScale:new THREE.Vector2(.45,.45),roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,vertexColors:true,side:vertical?THREE.DoubleSide:THREE.FrontSide});
+   material.userData.materialId=terrainMaterialId;terrainMaterialCache.set(key,material);
+  }
+  const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(terrainTextures.has(g.id)?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
  }
  // Lightweight temporary swordsman for traversal testing; no character GLB is modified.
  const swordsman=new THREE.Group();swordsman.visible=false;
