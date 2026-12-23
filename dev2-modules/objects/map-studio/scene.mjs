@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='camera-drag-front-20261223-r22';
+export const MAP_VIEWER_BUILD_ID='camera-controls-20261223-r23';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -121,6 +121,9 @@ export async function showCompiled(container,compiled){
  renderer.domElement.addEventListener('pointermove',onCameraMove);
  renderer.domElement.addEventListener('pointerup',onCameraUp);
  renderer.domElement.addEventListener('pointercancel',onCameraUp);
+ const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
+ cameraReset.onclick=()=>{if(walker){followYaw=0;followPitch=.38;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
+ container.append(cameraReset);
  const followCamera=(instant=false)=>{const distance=4.5,px=walker.x+Math.sin(followYaw)*distance*Math.cos(followPitch),py=walker.y+1.4+Math.sin(followPitch)*distance,pz=walker.z+Math.cos(followYaw)*distance*Math.cos(followPitch);const target=new THREE.Vector3(px,py,pz);if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-10*dtFollow));camera.lookAt(walker.x,walker.y+1.4,walker.z);};
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
