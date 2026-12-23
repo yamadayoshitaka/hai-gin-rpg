@@ -22,3 +22,15 @@ export function createScreenActionRouter({screenMaster,actionMaster,objectMaster
   }
  });
 }
+
+// Compose the existing layout and component registries into the screen root.
+// Unknown UI components fail closed, including components introduced by future screens.
+export function composeScreenMaster(layouts,uiComponents,eventBindings={}){
+ const components=(uiComponents?.components||[]).map(c=>({...c,events:eventBindings[c.id]||c.events||{}}));
+ const known=new Set(components.map(c=>c.id));
+ const screens=(layouts?.screens||[]).map(screen=>{
+  for(const slot of screen.components||[])if(!known.has(slot.ref||slot.id))throw Error('unregistered screen component '+(slot.ref||slot.id));
+  return {...screen};
+ });
+ return {screens,components};
+}
