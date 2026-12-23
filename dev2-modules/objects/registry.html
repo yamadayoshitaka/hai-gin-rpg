@@ -21,7 +21,7 @@ for(const g of ['map_tile','building','person','furniture',...counts.keys()]){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
-for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_tile'?'./viewer.html?v=20261223-fix3&objectId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
+for(const x of subset){const a=document.createElement('article');const target=(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./viewer.html?v=20261223-fix4&objectId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
 a.append(link((x.name||x.id)+' ('+x.id+')',target));if(x.viewerEnabled)a.append(link('3Dビューアを開く',target));
 const state=document.createElement('div');state.textContent=x.categoryId==='map_tile'&&x.surface?.repoPath?'登録済み':(x.status||'未承認');a.append(state);d.append(a);}
 list.append(d);
