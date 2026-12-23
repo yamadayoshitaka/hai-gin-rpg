@@ -196,11 +196,12 @@ export function riverLayerMeshes(map,x,z){
   water.vertices.push(wx,level+.015,wz);
   // Lift the exposed riverbed towards the adjacent bank elevation; keep the
   // center submerged and avoid hard vertical cuts at water-to-land borders.
-  let bank=level-.10;
-  if(westBank!==null)bank=Math.max(bank,level-.10+(westBank-level+.10)*Math.pow(1-u,4));
-  if(eastBank!==null)bank=Math.max(bank,level-.10+(eastBank-level+.10)*Math.pow(u,4));
-  if(northBank!==null)bank=Math.max(bank,level-.10+(northBank-level+.10)*Math.pow(1-v,4));
-  if(southBank!==null)bank=Math.max(bank,level-.10+(southBank-level+.10)*Math.pow(v,4));
+  const depth=.12+Math.max(0,Math.min(.22,(1-Math.abs(2*u-1))*(1-Math.abs(2*v-1))*.22));
+  let bank=level-depth;
+  if(westBank!==null)bank=Math.max(bank,level-depth+(westBank-level+depth)*Math.pow(1-u,4));
+  if(eastBank!==null)bank=Math.max(bank,level-depth+(eastBank-level+depth)*Math.pow(u,4));
+  if(northBank!==null)bank=Math.max(bank,level-depth+(northBank-level+depth)*Math.pow(1-v,4));
+  if(southBank!==null)bank=Math.max(bank,level-depth+(southBank-level+depth)*Math.pow(v,4));
   // Keep the riverbed submerged: raised bank triangles must never pierce the water surface.
   // The visible shoreline is handled by the neighboring land mesh, not an exposed bed cap.
   bed.vertices.push(wx,Math.min(bank,level-.045),wz);
