@@ -2941,3 +2941,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 修正: 試験マップボタン/生成関数/自動再配置を削除。2D色はマスタのpreviewColorまたは中立色、歩行セルは未配置を非通行、通行可否は登録資産のwalkable属性で判断。カテゴリJSONは分類階層だけ保持し固定itemsを空にした。配置可能オブジェクトは従来どおり共通registry.jsonから動的取得。
 - 対象: `dev2-modules/objects/map-studio/index.html` (`9568a716098664b46af453b7e5c371271199d1c9`)、`dev2-modules/objects/map-studio/placement-catalog.json` (`34b995b9dfe5f4a49931da2e19a9c8ec4ec92ddf`)。
 - 検証: GitHub書込成功。Actions、公開、実機は未確認。既存ロード画面・3Dビューア・ユーザー保存済み配置は意図的に維持。登録資産にwalkable未定義の場合は非通行となるため、共通マスタの属性整備が必要。
+
+
+### 2026-12-23 共通マスタ回帰・候補ビューア修正
+- 実績: 旧固定チップ件数に依存した統合バッチ修正 `b38465695c86e1ded40f1aab55b02b68b5ea0ded`、統合Actions run `51353332237` 成功。
+- オブジェクト一覧の画面構成マスタ検証 `6aba2c74765511ddae9f8907f4f8b468c2c7c969`、共通グラフ接続 `1d6e805f86faee5be9ab072c4f3392fb8959e415`、候補許可テスト更新 `d7064d2f4abaab36dde4d22d294a449033710b2b`。
+- 2D配置画面の画面構成マスタガード `75cddddd66c982f47a4a27e2a753b5a1ac1ef438`、旧マップチップ案内画面のガード `350f5c77ed8a99c0854e03c06cf16d94627211d6`、廃止済み流水音テスト撤去 `1799b6ad97755ac0fd3e281f950ebf00b5c9eeff`。
+- object graph audit run `51353475728` で候補ビューアのグラフ検証欠落が検出されたため、`dev2-modules/objects/viewer.html` に共通グラフ解決、画面構成マスタ検証、同一オリジンGLB URL検査を追加 (`0895308dcae0c33dd1c1266992d6f3b004dcea45`)。
+- 残件: 最新コミットのActions再実行結果、DEV2統合・公開反映・実機検証は未確認。旧テスト固定条件の追加調査が必要。
