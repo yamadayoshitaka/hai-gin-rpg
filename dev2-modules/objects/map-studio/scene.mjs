@@ -14,7 +14,7 @@ export async function showMap(container,map,tiles,assets){return showCompiled(co
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
  const tiles=new Map(compiled.walkCells.map(c=>[c.shape+':'+c.walkable,c]));
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,.0018);
  // Shared mobile-friendly environment presets; materials are not duplicated.
  let world=worldConditions(compiled.world||{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20});
  const environment={season:world.season,weather:world.weather,time:world.isNight?'night':'day'};
@@ -31,10 +31,10 @@ export async function showCompiled(container,compiled){
  };
  const terrainMeshes=[];
 
- const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));container.replaceChildren(renderer.domElement);
+ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;container.replaceChildren(renderer.domElement);
  const camera=new THREE.PerspectiveCamera(55,1,.1,500),controls=new OrbitControls(camera,renderer.domElement);
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
- const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,2);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,60,20);scene.add(sun);
+ const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
  const terrainTextures=createTerrainTextures(THREE);
  for(const g of compiled.terrain){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);if(Array.isArray(g.normals)&&g.normals.length===g.vertices.length)geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));else geo.computeVertexNormals();
