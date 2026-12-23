@@ -3073,3 +3073,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 画面構成マスタ `screen-object-master.json` に `map-editor-edit-lock` を登録。SHA `9ebbc7f078383721eb8c20d523a9603f41d254ed`。
 - 共通アクションマスタ `action-master.json` に `map_editor_toggle_edit_lock` を登録。SHA `76099d6451939ac4277ef60adf6d3ce936f4dd73`。
 - DEV2統合/公開/Android実機動作は未確認。
+
+
+### 2026-12-23 2D編集ロック アクションルール修正
+- `DEV2 Action Test` run `51360866872` と `DEV2 full engine pipeline` run `51360866678` は、追加した `map_editor_toggle_edit_lock` に `action-rules.json` のルールがなく、`action-engine.test.mjs` のマスタ整合性検証に失敗。
+- `dev2-modules/objects/action-rules.json` に guards 空配列、editLocked toggle遷移を追加。コミット `9309bc5a94efb7cdd3f769c8c8b2570d6b3e8c30`。
+- 前回の地形回帰およびREG04/05/07は成功。新規アクションルール修正後の再検証、DEV2公開と実機動作は未確認。
