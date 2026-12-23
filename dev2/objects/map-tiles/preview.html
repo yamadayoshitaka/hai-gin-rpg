@@ -33,9 +33,29 @@ function previewTexture(id){
   const gx=x/8,gy=y/8,ix=Math.floor(gx)%16,iy=Math.floor(gy)%16,fx=gx%1,fy=gy%1;
   const smooth=t=>t*t*(3-2*t),sx=smooth(fx),sy=smooth(fy);
   const v=(coarse[iy*16+ix]*(1-sx)+coarse[iy*16+(ix+1)%16]*sx)*(1-sy)+(coarse[((iy+1)%16)*16+ix]*(1-sx)+coarse[((iy+1)%16)*16+(ix+1)%16]*sx)*sy;
-  const delta=(v-.5)*70+(rand()-.5)*30;
+  // Multi-scale albedo variation, material-specific inclusions, and periodic coarse noise.
+  const grain=rand(),fine=rand(),ridge=Math.abs(v-.5)*2;
+  let delta=(v-.5)*58+(fine-.5)*20;
+  if(/grass|meadow|clover|flower_grass/.test(id)){
+   const bare= v<.28 && grain<.55;
+   if(bare)delta-=46;
+   else delta+=(grain>.82?23:-5);
+  }else if(/rock|boulder|moss_rock/.test(id)){
+   const crack=ridge>.72&&grain>.62;
+   if(crack)delta-=67;
+   if(id==='moss_rock'&&v>.57&&grain>.46)delta-=20;
+  }else if(/soil/.test(id)){
+   delta+=(grain>.86?24:0)-(id==='dark_soil'?15:0);
+  }else if(/gravel|pebble/.test(id)){
+   delta+=grain>.72?38:grain<.18?-34:0;
+  }else if(id==='sand')delta+=(grain-.5)*19;
   const k=(y*128+x)*4;
-  for(let ch=0;ch<3;ch++)im.data[k+ch]=Math.max(0,Math.min(255,base[ch]+delta));
+  for(let ch=0;ch<3;ch++){
+   let tint=0;
+   if(id==='moss_rock'&&v>.57&&grain>.46)tint=ch===1?28:ch===0?-20:-8;
+   if(/grass|meadow|clover/.test(id)&&v<.28&&grain<.55)tint=ch===0?24:ch===1?-12:-2;
+   im.data[k+ch]=Math.max(0,Math.min(255,base[ch]+delta+tint));
+  }
   im.data[k+3]=255;
  }
  c.putImageData(im,0,0);
