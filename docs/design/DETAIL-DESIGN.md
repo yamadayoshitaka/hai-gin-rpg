@@ -2454,3 +2454,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 確認URL: `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/registry.html?domain=map_tile`、`https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html?tile=grassland_surface`。DEV2統合公開の反映・端末動作は別途確認が必要。
 - 失敗run `51297503062`: `tests/map-tile-registry.test.mjs` が削除済みの旧16種類GLB・ID・材質定義を必須とするため失敗。現在の静的サーフェス登録（objectId・tileId・未承認・静的surface）に対応した検証へ変更。SHA `91281d2e4e156118b25dc3d5f2e0a9a3f40bb8e9`。
 - 画像・GLBのGitHub実体は未登録。表示できるのは2D配置色とメタデータのみであり、3Dで実テクスチャ表示は未対応。公開成功や実機確認を推定しない。
+
+### 2026-12-23 ユーザー指示: 現在のマップチップ6件（流水含む）と関連GLB削除
+- `dev2-modules/objects/map-tiles/ASSY_WATER_FLOW_001.json` 削除 SHA `4b20a32a`、`ASSY_ROCK_001.json` 削除 SHA `e97a782e`。
+- `dev2-modules/objects/unified/examples/MAP_TILE_CANDIDATE_001/` の `candidate.glb` 削除 SHA `957088ec`、`candidate.json` 削除 SHA `16962d19`、`preview.jpg` 削除 SHA `b70387ba`。
+- `map-tiles/tile-registry.json` を空配列へ SHA `989becde`、`objects/registry.json` のdomain/categoryId=map_tile候補を除外 SHA `123a553e`。
+- `map-studio/placement-catalog.json` の削除済みASSY参照を撤去 SHA `ba2cf584`、旧ASSY存在を前提としたテストを更新 SHA `e76592a5`。
+- 非マップチップGLBと2D編集画面・一般地形ツールは保持。生成済みZIPはチャット添付でありGitHub未登録。公開反映・テスト成功は未検証。
