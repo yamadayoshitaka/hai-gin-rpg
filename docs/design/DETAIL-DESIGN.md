@@ -2615,3 +2615,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: 3D歩行試験開始を `screenRouter.invoke` に変更 SHA `7ea2fac4392850919cbfd0802018dc661d4ca25b`。
 - 回帰テスト SHA `c03deeb0063ef33089aecf71ef1b0cb9de50d984`。
 - 第1工程は未完了: スティックの軸入力や他画面UIの共通アクション配線が残る。
+
+### 2026-12-23 テスト人物選択の共通アクション実接続
+- `action-master.json`: `select_test_avatar` 登録 SHA `0f8af06f7d8bb81f46e96753814fe10772112637`。
+- `screen-object-master.json`: `test-avatar-select` 登録 SHA `a60c6b6f42b14e3b790ba01481a3399d033073ba`。
+- `map-studio/viewer.html`: 人物選択変更を `screenRouter.invoke` 経由へ変更し、無効化/削除済みモデルはURL遷移前に拒否 SHA `9234670a0bc5ec1018b8fa8acfc3642dbab63423`。
+- 回帰テスト SHA `59be98c3d207125b2aa64112ef53232f6cbadf6a`。
+- 第1工程残: スティック軸入力と他画面イベントの共通アクション接続。公開・スマホ実機検証は未確認。
