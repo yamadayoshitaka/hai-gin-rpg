@@ -1612,3 +1612,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - compile.mjs: rockFormationMesh由来の円錐岩重畳生成を削除し、岩チップを連続地形メッシュに統合。SHA 56092ec7。
 - scene.mjs ビルドID graded-rock-20261223-r29（bbf9f243）、viewer.html r29（f5cbcc4c）。既存人物GLB・旧環境変更なし。
 - 制約/未解決: cliff/steps/waterは従来の非連続地形扱い。歩行衝突用groundAtは新しい岩盤隆起に未追従のため岩盤で足元のずれが起こり得る。岩盤表面の材質ブレンド・LOD・遠景・スマホ実機テスト・公開確認未完了。実機で地形と歩行を確認し、次は衝突高さを共有関数へ統合する。
+
+- 2026-12-23 r29 Actions失敗の原因と修正: 地形回帰run 51245620809でテスト16/28/29が失敗。旧テスト16は廃止したrock-detail円錐メッシュ(63 indices)を期待。テスト28/29は通常草地の4頂点/三角形補間を期待していたが全タイル4x4細分化で破壊。terrain.mjsで通常地形は旧4頂点構造に戻し岩チップだけ細分化（74fa932c）。terrain-regression.test.mjsの旧円錐岩テストを連続岩盤・決定論性・オーバーレイ不在の検証に置換（c18334aa）。新runの結果は未確認。岩の視覚的隆起と歩行用groundAtの整合は引き続き未解決。
