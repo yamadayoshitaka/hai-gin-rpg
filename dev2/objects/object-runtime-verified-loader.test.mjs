@@ -24,3 +24,24 @@ test('candidate never fetches or parses',async()=>{
  const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,status:'candidate'}]},fetchImpl:()=>{count++;},parseGlb:()=>{count++;}});
  assert.equal(result.ok,false);assert.equal(count,0);
 });
+
+test('non-HTTP runtime base is rejected before network and parsing',async()=>{
+ let count=0;
+ await assert.rejects(loadVerifiedApprovedObject({...base,baseUrl:'file:///dev2/objects/',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}}),err=>err instanceof TypeError && err.message==='HTTP(S) base URL required');
+ assert.equal(count,0);
+});
+test('approved model with invalid digest never fetches or parses',async()=>{
+ let count=0;
+ const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,activeModelSha256:'invalid'}]},fetchImpl:()=>{count++;},parseGlb:()=>{count++;}});
+ assert.equal(result.ok,false);
+ assert.equal(result.loaded,false);
+ assert.equal(count,0);
+ assert.equal(result.diagnostics[0].code,'APPROVED_MODEL_DIGEST_MISSING_OR_INVALID');
+});
+test('candidate GLB path cannot masquerade as approved model',async()=>{
+ let count=0;
+ const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,activeModel:row.candidateModel}]},fetchImpl:()=>{count++;},parseGlb:()=>{count++;}});
+ assert.equal(result.ok,false);
+ assert.equal(count,0);
+ assert.equal(result.diagnostics[0].code,'CANDIDATE_MODEL_NOT_ALLOWED_IN_RUNTIME');
+});
