@@ -3422,3 +3422,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r58 地表境界: map-studio/terrain-blend.mjs を共通sceneに接続、既存承認CC0 PBRのbasecolor/normal/roughnessを最大4×4、512px/材質のアトラスにまとめ、登録2D配置由来のindex lookupで4隣接材質を滑らかに混合。流水と上層ASSYは独立。新テクスチャ素材追加なし。実描画・FPS・スマホ負荷は未検証。10倍写実化の合格未達。
 
 - r57 51465394993 を含む10起動run全成功確認。r58ローカル66テスト成功、構文検査成功。CIで実描画とシェーダコンソールエラーを確認する。
+
+- r58 commit 08fc780c14a51b04e2810aae63dd100940503e7b、batch 51466027617 generate159043050662/render159043700349/integrate159043702549成功、artifact17717454743（area25、登録ASSY選択true、JS/GLSLエラー0）。実画像は地表境界改善したがミップマップなしによる俯瞰ノイズが顕著で品質不合格。r59で512px atlas slotに16px周期gutter、480px内部、mipmap/anisotropy4、未ラップ座標微分textureGradに変更。旧15部品ASSYを同一登録IDの25部品（幅10m、長さ10m、最大約3.9m）に更新、幅方向5区画の連続した屋根・斜面を共用マップチップで構成。2D配置原本は不変。実描画で同一区画に一時配置・undoも検証する。承認なし・端末FPS未測定。

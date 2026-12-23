@@ -868,23 +868,37 @@
       "approved": false,
       "viewerEnabled": false,
       "dimensions": {
-        "widthM": 6,
+        "widthM": 10,
         "depthM": 10,
-        "heightM": 3.4
+        "heightM": 3.9
       },
       "mapAssembly": {
         "version": 1,
         "parts": [
           {
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -2,
+            "z": -2,
+            "height": 1.275,
+            "cornerOffsetsM": [
+              -1.275,
+              1.165,
+              -1.275,
+              1.3850000000000002
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": -1,
             "z": -2,
-            "height": 1.7,
+            "height": 3.025,
             "cornerOffsetsM": [
-              -1.7,
-              1.7,
-              -1.7,
-              1.7
+              -0.585,
+              0.36499999999999977,
+              -0.36499999999999977,
+              0.585
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -893,11 +907,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 0,
             "z": -2,
-            "height": 3.4,
+            "height": 3.5749999999999997,
             "cornerOffsetsM": [
-              0,
-              0,
-              0
+              -0.18500000000000005,
+              -0.0349999999999997,
+              0.03500000000000014,
+              0.1850000000000005
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -906,12 +921,40 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 1,
             "z": -2,
-            "height": 1.7,
+            "height": 3.125,
             "cornerOffsetsM": [
-              1.7,
-              -1.7,
-              1.7,
-              -1.7
+              0.41500000000000004,
+              -0.6350000000000002,
+              0.6350000000000002,
+              -0.41500000000000004
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 2,
+            "z": -2,
+            "height": 1.2999999999999998,
+            "cornerOffsetsM": [
+              1.19,
+              -1.2999999999999998,
+              1.4100000000000001,
+              -1.2999999999999998
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -2,
+            "z": -1,
+            "height": 1.35,
+            "cornerOffsetsM": [
+              -1.35,
+              1.31,
+              -1.35,
+              1.3900000000000001
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -920,12 +963,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": -1,
             "z": -1,
-            "height": 1.7,
+            "height": 3.175,
             "cornerOffsetsM": [
-              -1.7,
-              1.7,
-              -1.7,
-              1.7
+              -0.5149999999999997,
+              0.43500000000000005,
+              -0.4349999999999996,
+              0.5150000000000001
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -934,11 +977,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 0,
             "z": -1,
-            "height": 3.4,
+            "height": 3.725,
             "cornerOffsetsM": [
-              0,
-              0,
-              0
+              -0.11500000000000021,
+              0.03500000000000014,
+              -0.03500000000000014,
+              0.11500000000000021
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -947,12 +991,40 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 1,
             "z": -1,
-            "height": 1.7,
+            "height": 3.2750000000000004,
             "cornerOffsetsM": [
-              1.7,
-              -1.7,
-              1.7,
-              -1.7
+              0.4849999999999999,
+              -0.5650000000000004,
+              0.565,
+              -0.4850000000000003
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 2,
+            "z": -1,
+            "height": 1.375,
+            "cornerOffsetsM": [
+              1.335,
+              -1.375,
+              1.415,
+              -1.375
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -2,
+            "z": 0,
+            "height": 1.3275000000000001,
+            "cornerOffsetsM": [
+              -1.3275000000000001,
+              1.4125,
+              -1.3275000000000001,
+              1.2425000000000002
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -961,12 +1033,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": -1,
             "z": 0,
-            "height": 1.7,
+            "height": 3.13,
             "cornerOffsetsM": [
-              -1.7,
-              1.7,
-              -1.7,
-              1.7
+              -0.3899999999999997,
+              0.56,
+              -0.5599999999999996,
+              0.3900000000000001
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -975,11 +1047,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 0,
             "z": 0,
-            "height": 3.4,
+            "height": 3.68,
             "cornerOffsetsM": [
-              0,
-              0,
-              0
+              0.009999999999999787,
+              0.16000000000000014,
+              -0.16000000000000014,
+              -0.009999999999999787
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -988,12 +1061,40 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 1,
             "z": 0,
-            "height": 1.7,
+            "height": 3.2300000000000004,
             "cornerOffsetsM": [
-              1.7,
-              -1.7,
-              1.7,
-              -1.7
+              0.6099999999999999,
+              -0.4400000000000004,
+              0.43999999999999995,
+              -0.6100000000000003
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 2,
+            "z": 0,
+            "height": 1.3525,
+            "cornerOffsetsM": [
+              1.4375,
+              -1.3525,
+              1.2675,
+              -1.3525
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -2,
+            "z": 1,
+            "height": 1.3425000000000002,
+            "cornerOffsetsM": [
+              -1.3425000000000002,
+              1.2275,
+              -1.3425000000000002,
+              1.4575
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1002,12 +1103,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": -1,
             "z": 1,
-            "height": 1.7,
+            "height": 3.16,
             "cornerOffsetsM": [
-              -1.7,
-              1.7,
-              -1.7,
-              1.7
+              -0.5899999999999999,
+              0.3599999999999999,
+              -0.3599999999999999,
+              0.5899999999999999
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1016,11 +1117,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 0,
             "z": 1,
-            "height": 3.4,
+            "height": 3.7100000000000004,
             "cornerOffsetsM": [
-              0,
-              0,
-              0
+              -0.1900000000000004,
+              -0.040000000000000036,
+              0.03999999999999959,
+              0.18999999999999995
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1029,12 +1131,40 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 1,
             "z": 1,
-            "height": 1.7,
+            "height": 3.2600000000000002,
             "cornerOffsetsM": [
-              1.7,
-              -1.7,
-              1.7,
-              -1.7
+              0.41000000000000014,
+              -0.6400000000000001,
+              0.6400000000000001,
+              -0.41000000000000014
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 2,
+            "z": 1,
+            "height": 1.3675000000000002,
+            "cornerOffsetsM": [
+              1.2525,
+              -1.3675000000000002,
+              1.4825,
+              -1.3675000000000002
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -2,
+            "z": 2,
+            "height": 1.3175000000000001,
+            "cornerOffsetsM": [
+              -1.3175000000000001,
+              1.4825000000000002,
+              -1.3175000000000001,
+              1.1525
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1043,12 +1173,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": -1,
             "z": 2,
-            "height": 1.7,
+            "height": 3.1100000000000003,
             "cornerOffsetsM": [
-              -1.7,
-              1.7,
-              -1.7,
-              1.7
+              -0.31000000000000005,
+              0.6399999999999997,
+              -0.6400000000000001,
+              0.3099999999999996
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1057,11 +1187,12 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 0,
             "z": 2,
-            "height": 3.4,
+            "height": 3.66,
             "cornerOffsetsM": [
-              0,
-              0,
-              0
+              0.08999999999999986,
+              0.2400000000000002,
+              -0.2400000000000002,
+              -0.08999999999999986
             ],
             "surfaceRole": "shell",
             "layer": 1
@@ -1070,12 +1201,26 @@
             "assetId": "MAP_TILE_SEAMLESS_ROCK",
             "x": 1,
             "z": 2,
-            "height": 1.7,
+            "height": 3.21,
             "cornerOffsetsM": [
-              1.7,
-              -1.7,
-              1.7,
-              -1.7
+              0.6900000000000004,
+              -0.3599999999999999,
+              0.3600000000000003,
+              -0.69
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 2,
+            "z": 2,
+            "height": 1.3425,
+            "cornerOffsetsM": [
+              1.5075,
+              -1.3425,
+              1.1775,
+              -1.3425
             ],
             "surfaceRole": "shell",
             "layer": 1

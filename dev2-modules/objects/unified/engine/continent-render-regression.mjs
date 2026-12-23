@@ -23,7 +23,7 @@ try{for(const t of targets){
   await page.goto('http://127.0.0.1:8841/objects/map-studio/index.html?layout='+t.name);
   await page.waitForFunction(n=>document.querySelector('#status')?.textContent.includes(n+' 件'),t.data.placements.length,{timeout:30000});
   await page.screenshot({path:out+'/'+t.role+'-2d.png',fullPage:true});
-  if(t.role==='map_passage'){const assy=registry.items.find(r=>r.placementRole===t.role);await page.locator('#category').selectOption(assy.categoryId);await page.locator('#asset').selectOption(assy.id);assert.equal(await page.locator('#asset').inputValue(),assy.id);report.assemblySelection=true;}
+  if(t.role==='map_passage'){const assy=registry.items.find(r=>r.placementRole===t.role);await page.locator('#category').selectOption(assy.categoryId);await page.locator('#asset').selectOption(assy.id);assert.equal(await page.locator('#asset').inputValue(),assy.id);report.assemblySelection=true;const map=page.locator('#map'),box=await map.boundingBox();const point={x:box.x+box.width*.25,y:box.y+box.height*.25};await map.click({position:{x:box.width*.25,y:box.height*.25}});await page.waitForFunction(n=>document.querySelector('#status')?.textContent.includes(n+' 件'),t.data.placements.length+1,{timeout:10000});report.assemblyPlaced=true;await page.locator('#undo').click();await page.waitForFunction(n=>document.querySelector('#status')?.textContent.includes(n+' 件'),t.data.placements.length,{timeout:10000});report.assemblyUndo=true;}
 
   await page.locator('#preview').click();
   await page.waitForFunction(()=>document.querySelector('#loading-progress')?.value===100,{},{timeout:90000});

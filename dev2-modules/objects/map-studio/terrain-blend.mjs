@@ -3,14 +3,14 @@
 import * as THREE from 'three';
 export function terrainBlendMaterial(compiled, materials){
  const ids=[...materials.keys()],n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4)return null;
- const size=512,side=size*n,canvases={};const make=(key,fill,space)=>{
+ const size=512,inner=480,gutter=16,side=size*n,canvases={};const make=(key,fill,space)=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=side;const ctx=canvas.getContext('2d');
   for(const [i,id] of ids.entries()){
    const x=i%n*size,y=Math.floor(i/n)*size,mat=materials.get(id),image=mat[key]?.image;
    ctx.fillStyle=fill(mat);ctx.fillRect(x,y,size,size);
-   if(image)ctx.drawImage(image,x,y,size,size);
+   if(image){ctx.save();ctx.beginPath();ctx.rect(x,y,size,size);ctx.clip();for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)ctx.drawImage(image,x+gutter+dx*inner,y+gutter+dz*inner,inner,inner);ctx.restore();}
   }
-  const t=new THREE.CanvasTexture(canvas);t.flipY=false;t.colorSpace=space;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=2;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;canvases[key]=t;return t;
+  const t=new THREE.CanvasTexture(canvas);t.flipY=false;t.colorSpace=space;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;canvases[key]=t;return t;
  };
  const map=make('map',m=>'#'+m.color.getHexString(),THREE.SRGBColorSpace),normal=make('normalMap',()=> '#8080ff',THREE.NoColorSpace),rough=make('roughnessMap',m=>'rgb(255,'+Math.round((m.roughness??1)*255)+',0)',THREE.NoColorSpace);
  const data=new Uint8Array(compiled.width*compiled.height*4);
@@ -23,8 +23,8 @@ export function terrainBlendMaterial(compiled, materials){
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
     varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
-    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));return (t+(fract(terrainXZ/4.)*(510./512.)+1./512.))/terrainAtlas;}
-    vec4 terrainTex(sampler2D tex,float id,float fallbackId){return texture2D(tex,terrainUV(id<.5?fallbackId:id));}
+    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));return (t+(fract(terrainXZ/4.)*(480./512.)+16./512.))/terrainAtlas;}
+    vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);vec2 coord=terrainXZ/4.*(480./512.)/terrainAtlas;return textureGrad(tex,uv,dFdx(coord),dFdy(coord));}
     vec4 terrainSample(sampler2D tex){vec2 coord=terrainXZ/terrainCell-.5,p=floor(coord);vec2 f=smoothstep(vec2(.18),vec2(.82),fract(coord));float own=max(1.,terrainId(floor(terrainXZ/terrainCell)));
     return mix(mix(terrainTex(tex,terrainId(p),own),terrainTex(tex,terrainId(p+vec2(1.,0.)),own),f.x),mix(terrainTex(tex,terrainId(p+vec2(0.,1.)),own),terrainTex(tex,terrainId(p+vec2(1.)),own),f.x),f.y);}
   `);
