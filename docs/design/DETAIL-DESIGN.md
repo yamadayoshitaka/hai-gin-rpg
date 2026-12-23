@@ -2677,3 +2677,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html` の共通アクション通知軸値を `screen-object-master.json` の `analog-stick` の `diameterPx` と `deadZone` に基づき算出するよう変更。既存 `scene.mjs` の42px操作半径/7pxデッドゾーンと揃えるため `deadZone=1/6` とし、42px半径を維持。入力は従来どおりsceneが移動物理へ適用し、共通ルーターは通知・検証に限定する。
 - コミット: `66c45005c588447944bf2790d2bb6a6ed7ba270c`、`25227c962af9696087bb3beb2a43c87bfff6de7e`、`57f721f038f3f259b3fc04e8f60ab4f5afeb330f`。
 - 未検証: CI・公開・実機。将来、シーン側の操作半径もマスタから供給して重複定数を解消する。scene.bundle.jsは未変更。
+
+### 2026-12-23 スティック軸アクション入力型の厳格化
+- `dev2-modules/objects/map-studio/viewer.html` の `walk` dispatchで `Number(...)` の暗黙変換を廃止。`null`・空文字・文字列・真偽値・非有限数値を拒否し、有限なnumber型のx/zと単位円内の大きさのみ受理。入力不正時は `invalidStickAxes` を返す。
+- コードSHA `8089707e46c67587e4eefa0decb48e94fb186932`。GitHub書込成功。scene.bundle.js/scene.mjsは変更なし。CI/統合/公開/スマホ実機は未検証。物理移動のアクション一本化は未完了。
