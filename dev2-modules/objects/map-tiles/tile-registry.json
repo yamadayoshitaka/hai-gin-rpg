@@ -1,46 +1,7 @@
 {
   "schemaVersion": 1,
-  "status": "candidate",
+  "status": "cleared",
   "type": "procedural-terrain-preview",
-  "note": "Surface-only static texture tiles; texture and GLB files built in conversation artifact, not yet pushed to GitHub.",
-  "tiles": [
-    {
-      "objectId": "MAP_TILE_GRASSLAND_001",
-      "name": "平原・草地サーフェス",
-      "categoryId": "map_tile",
-      "status": "artifact-generated-awaiting-repository-upload",
-      "approved": false,
-      "geometry": "existing-surface",
-      "texture": {
-        "format": "webp",
-        "sizePx": 512,
-        "quality": 80,
-        "filename": "grassland.webp",
-        "seamValidation": "edge-blended; periodic seam verification pending",
-        "repoPath": null
-      },
-      "seams": {
-        "sameWorldOrigin": true,
-        "sharedUvScale": true,
-        "edgePaddingPx": 8,
-        "mipmaps": true,
-        "blendToAdjacentMaterials": "mask-based",
-        "normalContinuity": "required"
-      },
-      "glbPath": null,
-      "publicationAllowed": false,
-      "surface": {
-        "widthM": 4,
-        "heightM": 4,
-        "triangles": 2,
-        "static": true,
-        "glbFilename": "grassland.glb",
-        "repoPath": null
-      },
-      "tileId": "grassland_surface",
-      "color": "#719d42",
-      "walkable": true,
-      "viewer": "../map-tiles/preview.html"
-    }
-  ]
+  "note": "All current map tile registrations including grassland and water removed at user request; no GLB assets remain in map tile candidate example.",
+  "tiles": []
 }
