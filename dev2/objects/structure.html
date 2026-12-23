@@ -8,6 +8,8 @@ try{
  document.querySelector('#back').href='./registry.html';
  document.querySelector('#back').textContent='オブジェクト一覧へ戻る';
  main.append(element('a','専用3Dビューアを開く',{href:'./viewer.html?'+new URLSearchParams({objectId:id})}));
+ const registry=await loadJSON('./registry.json');
+ if(!registry.items.some(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false))throw Error('未登録または無効なオブジェクト');
  const refsForId=await generationAssets(id);
  status.textContent=id+' — 候補確認専用・保存なし';
  const refs=element('section','');main.append(refs);

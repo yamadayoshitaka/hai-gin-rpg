@@ -5,6 +5,7 @@ const model=document.querySelector('#model'),status=document.querySelector('#sta
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  const registry=await loadJSON('./registry.json');
+ if(!registry.items.some(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false))throw Error('未登録または無効なオブジェクト');
  const transfer=await loadJSON('./asset-transfer.json');
  const graph=buildObjectGraph(registry,transfer);
  const resolved=graph.resolve(id,{allowCandidate:true});

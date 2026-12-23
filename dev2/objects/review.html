@@ -5,11 +5,11 @@ function panel(parent,label,value){const s=element('section','');s.append(elemen
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  document.querySelector('#back').href=href('detail',id);
- const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id);
+ const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);
  if(!item)throw Error('未登録ID');
  status.textContent=id+' — 確認専用';
  const choices=document.querySelector('#choices'),button=document.querySelector('#exportApproval'),evidence=document.querySelector('#evidence'),selected=new Map();
- const ready=registry.items.filter(x=>{const r=x.revisionHistory?.[x.candidateRevision];return (r?.kind||x.kind)==='ASSY'&&x.kind!=='PART'&&r?.kind!=='PART'&&r?.verification==='passed'&&r.integrityReady===true&&r.rightsMetadataReady===true&&Array.isArray(r.missing)&&r.missing.length===0;});
+ const ready=registry.items.filter(x=>{if(['retired','deleted','disabled'].includes(x.status)||x.active===false)return false;const r=x.revisionHistory?.[x.candidateRevision];return (r?.kind||x.kind)==='ASSY'&&x.kind!=='PART'&&r?.kind!=='PART'&&r?.verification==='passed'&&r.integrityReady===true&&r.rightsMetadataReady===true&&Array.isArray(r.missing)&&r.missing.length===0;});
  const refresh=()=>button.disabled=!selected.size||!evidence.value.trim();
  for(const x of ready){const label=element('label',''),check=element('input','',{type:'checkbox'});check.checked=x.id===id;if(check.checked)selected.set(x.id,x);check.onchange=()=>{if(check.checked)selected.set(x.id,x);else selected.delete(x.id);refresh();};label.append(check,document.createTextNode(x.name+' / '+x.id));choices.append(label,element('div',''));}
  if(!ready.length)choices.append(element('p','承認可能な候補なし'));

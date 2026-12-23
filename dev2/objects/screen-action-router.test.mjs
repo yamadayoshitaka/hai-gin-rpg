@@ -81,3 +81,12 @@ test('action and detail pages cannot bypass deleted object master records',async
   assert.match(html,/active!==false/);
  }
 });
+
+test('object studio cannot inject unregistered IDs or hardcode a chair target',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+ assert.doesNotMatch(html,/actions\.html\?objectId=CHAIR_001/);
+ assert.doesNotMatch(html,/objectSelect\.add\(new Option\('未登録:/);
+ assert.match(html,/['"]deleted['"]/);
+ assert.match(html,/active!==false/);
+});
