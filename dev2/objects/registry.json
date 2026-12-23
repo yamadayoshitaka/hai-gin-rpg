@@ -453,6 +453,40 @@
         "walkable": false
       },
       "viewerEnabled": true
+    },
+    {
+      "id": "PERSON_STRATEGIST_002",
+      "name": "軍師（人体・戦闘モーション新試作）",
+      "categoryId": "person",
+      "domain": "person",
+      "candidateModel": "generated/PERSON_STRATEGIST_002/candidate.glb",
+      "candidateRevision": "3030abb52a93a039ad459a3b54ae913bcbc2b38811e0e2ca0d0a1b2c835a3ffc",
+      "activeRevision": null,
+      "status": "candidate",
+      "registrationReady": false,
+      "behaviorVerification": "review_required",
+      "viewerEnabled": true,
+      "referenceAssetId": "PERSON_REF_001",
+      "viewerMaterialId": "FABRIC_NAVY_COAT",
+      "candidateMetadata": "generated/PERSON_STRATEGIST_002/candidate.json",
+      "partDefinition": "generated/PERSON_STRATEGIST_002/parts.json"
+    },
+    {
+      "id": "PERSON_ENVELOPE_EXPERIMENT_001",
+      "name": "剣士（体型補正・未承認試作）",
+      "categoryId": "person",
+      "domain": "person",
+      "candidateModel": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb",
+      "candidateRevision": "7493021244bf8b0a36276641f999539c4d426aeb671476b310c501c7d96766e2",
+      "activeRevision": null,
+      "status": "candidate",
+      "registrationReady": false,
+      "behaviorVerification": "review_required",
+      "viewerEnabled": true,
+      "referenceAssetId": "PERSON_REF_SWORDSMAN_001",
+      "viewerMaterialId": "FABRIC_NAVY_COAT",
+      "candidateMetadata": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.json",
+      "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json"
     }
   ]
 }
