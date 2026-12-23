@@ -121,3 +121,15 @@ import {riverFlowAt} from './terrain.mjs';
  }
  console.log('indexed layered river surface compaction passed');
 }
+
+// Different-height water cells must meet at one shared elevation.
+{
+ const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:2},{tile:'water',height:0}]};
+ const left=riverLayerMeshes(map,0,0).water.vertices,right=riverLayerMeshes(map,1,0).water.vertices;
+ for(let iz=0;iz<=3;iz++){
+  const a=(iz*4+3)*3,b=(iz*4)*3;
+  assert(Math.abs(left[a+1]-right[b+1])<1e-9,'sloping river cells must meet without cracks');
+ }
+ assert(left[1]>left[4],'upstream surface must slope toward downstream');
+ console.log('sloping river edge continuity passed');
+}
