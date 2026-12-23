@@ -2506,3 +2506,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 必須経路: UI入力 → 画面構成マスタ → アクションマスタ → 共通アクション実行エンジン → オブジェクトマスタで解決した対象。
 - 画面固有の動作ロジック、固定オブジェクトID、独立オブジェクト一覧、未登録アクション実行を禁止。削除済み対象は全画面非表示・アクション拒否。新規画面も登録がない場合は検証エラー。
 - `map-studio/screen-object-master.json` にarchitecture契約を登録 SHA `51f295b5a4ae1f92ffd8d64b0a69ec595d628a92`。これは契約定義であり、全画面のランタイム配線/自動検証は未実装。
+
+### 2026-12-23 全画面ルート統一の実装開始
+- 共通 `screen-action-router.mjs` を追加 SHA `1c62099498ee55afdd94ec3ab747f80648625972`。画面構成マスタの画面/部品/イベントを照合し、アクションマスタに存在するIDのみ共通dispatchへ渡す。削除・retiredオブジェクトは一覧から除外し操作拒否。個別人物/地形ロジックなし。
+- `map-studio/screen-object-master.json` に共通ルーター・検証・削除連動の契約を追加 SHA `9f950932d6302ecf5015740b546244ec0d5d354b`。
+- 共通ルーターの契約テスト追加 SHA `a692a87ee76cff8eec9924fe7fe88aa1a71ccd62`。
+- 未完了: 画面構成マスタの全画面/全操作部品の登録、各画面から共通ルーターへの実接続、固定実装の棚卸しと撤去、Actions成功・DEV2統合公開・実機検証。現時点で全画面修正済みとは扱わない。
