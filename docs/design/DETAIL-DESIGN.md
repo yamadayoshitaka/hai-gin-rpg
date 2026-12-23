@@ -2622,3 +2622,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: 人物選択変更を `screenRouter.invoke` 経由へ変更し、無効化/削除済みモデルはURL遷移前に拒否 SHA `9234670a0bc5ec1018b8fa8acfc3642dbab63423`。
 - 回帰テスト SHA `59be98c3d207125b2aa64112ef53232f6cbadf6a`。
 - 第1工程残: スティック軸入力と他画面イベントの共通アクション接続。公開・スマホ実機検証は未確認。
+
+### 2026-12-23 全画面共通の部品登録整合検証
+- `map-studio/screen-root-guard.mjs`: 画面IDの未登録・重複、共通画面部品IDの重複、画面への未登録部品参照・重複配置を起動前に拒否 SHA `ea5a37ff4159f8ce752afeed83876fb71622356e`。既存16画面すべてが同一ガードを呼ぶ。
+- 回帰テスト SHA `c4b3d11898e0379f6251f141959a8f6ae506788a`。
+- 残り: 各画面イベントの共通アクション実接続（特にスティック）、統合/公開/スマホ検証。
