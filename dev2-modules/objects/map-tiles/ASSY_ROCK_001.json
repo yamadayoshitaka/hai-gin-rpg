@@ -34,7 +34,7 @@
   ],
   "optimization": {
     "geometryReuse": true,
-    "gpuInstancing": "planned",
+    "gpuInstancing": "preview-implemented",
     "lod": "planned"
   },
   "interfaces": {
@@ -51,7 +51,24 @@
   "implementationStatus": {
     "definition": "implemented",
     "preview": "implemented",
-    "physics": "not-connected",
+    "physics": "preview-only",
     "productionMap": "not-connected"
+  },
+  "physicsPreview": {
+    "gravityMps2": 9.81,
+    "fragmentCount": 16,
+    "impactRange": [
+      1,
+      100
+    ],
+    "fractureThresholdByMaterial": {
+      "rock": 45,
+      "moss_rock": 30,
+      "gravel": 12
+    },
+    "restitution": 0.24,
+    "horizontalDamping": 0.72,
+    "frameDeltaMaxSeconds": 0.033,
+    "simulation": "kinematic-preview-only"
   }
 }
