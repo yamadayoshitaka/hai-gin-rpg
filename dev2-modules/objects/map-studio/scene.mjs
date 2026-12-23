@@ -124,6 +124,16 @@ export async function showCompiled(container,compiled){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
   const targetW=(t.placementType==='map_tile'?1:t.widthCells)*map.cellSizeM,targetD=(t.placementType==='map_tile'?1:t.depthCells)*map.cellSizeM;
   if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
+  if(t.placementType==='map_tile'){
+   // GLB origins are not guaranteed to be the surface centre. Anchor the
+   // scaled geometry to the actual 2D cell centre and to its authored height.
+   obj.updateMatrixWorld(true);
+   const fitted=new THREE.Box3().setFromObject(obj);
+   const centre=fitted.getCenter(new THREE.Vector3());
+   obj.position.x+=t.position[0]-centre.x;
+   obj.position.z+=t.position[2]-centre.z;
+   obj.position.y+=t.position[1]-fitted.min.y;
+  }
  }
  if(t.placementType==='map_tile'){
   // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
