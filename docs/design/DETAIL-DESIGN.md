@@ -1,3 +1,9 @@
+### 2026-12-23 川の流向視覚化・メモリ解放
+- UV対応GLB再生成Actions run `51270961127` success。REG04/05/07と地形回帰も同SHAでsuccess、統合は確認時点でin_progress。
+- `dev2-modules/objects/map-tiles/preview.html` SHA `f0a5dfe06b1bd5cc3bda544a9a4cfcf2b0fcb028`：川の水面に128x128軽量テクスチャを追加し、UVオフセットを時間で移動させ下流方向の流れを可視化。波の上下動と併用。
+- 同ファイル SHA `ddb9c2032498b17a31daac05cbbc52dc6d6c0d3a`：材質・形状変更時に水面テクスチャGPUリソースをdispose。
+- 物理流体・本編接続・原画WebP・実機検証は未完了。流向と勾配は視覚上の試験であり、現地形との実機整合は要確認。
+
 ### 2026-12-23 GLB16件実生成成功・個別ビューア読込
 - Actions run `51270582858` completed success。`dev2-modules/objects/map-tiles/generated-glb/` に候補GLB実ファイルが存在することをGitHub contentsで確認。生成候補は正式原画復元ではない。
 - `dev2-modules/objects/map-tiles/preview.html` SHA `8ac238d239aedd2de632775936e24e1a4256a1a6`：GLTFLoaderで実GLBを読み込み、斜面表示のgeometryを置換。読込失敗時は手続き型メッシュにフォールバック。非同期競合防止、川・崖などは従来の試験用形状を維持。
