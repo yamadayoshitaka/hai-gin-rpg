@@ -3303,3 +3303,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - c8ea3f8c: 水専用候補生成run 51448382832。
 - b9f8a413: water-replace workflow。3件のGLB検証・ハッシュ一致後に既存IDの資産置換、流水有効化、共通検証。
 - b3648a61: 候補run成功待ちを追加。実機品質承認ではない。登録・統合・公開未確認。旧環境変更なし。
+
+
+### 2026-12-24 全16種資産刷新・統合
+- 水系生成51448382832、登録51448564054成功。dev2-objects registryでriver/shallows/waterfallのactiveRevisionとruntimeEnabled=true確認。13種写真PBR+3種独自水面候補。
+- 統合先正規パスはdev2ブランチ dev2/objects/registry.json。統合前は水系runtimeEnabled=false確認。675b9ccdで統合起動。公開・実機品質未確認。旧環境変更なし。
