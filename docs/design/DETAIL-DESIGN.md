@@ -3188,3 +3188,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 写真PBR崖候補の高さ保持
 - `build_photo_glb.py` (`cc2dd995`)：崖候補を平面から4m×4m、高さ2.5mの上面・4側面へ変更。面別UV/法線を付与。既存登録寸法の高さを維持するための暫定形状で、自然な岩肌の輪郭・勾配・個別品質確認は未完了。承認済みGLB/registryは未変更。生成run 51371510513は確認時実行中。
+
+
+### 2026-12-24 写真PBR GLB規格検証・接線修正
+- Khronos gltf-validatorを候補生成Actionsに接続 (`0ed1dffa`)。run 51372071746 成功、11候補全てエラー0、各1件のMESH_PRIMITIVE_GENERATED_TANGENT_SPACE警告。artifact 17679956291。
+- `build_photo_glb.py` (`b6fdcfd4`) で各面のUV方向から正規化TANGENT VEC4とhandednessを生成・埋込。端末間の法線マップ描画差を抑制する目的。再検証未確認。登録・承認・公開・実機品質未確認。
