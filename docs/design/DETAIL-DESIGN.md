@@ -3015,3 +3015,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー指示により世界直下の6大陸を `world-hierarchy.json` に定義: `erindor` エリンドル、`zepharis` ゼファリス、`lagnas` ラグナス、`nordia` ノルディア、`orvana` オルヴァーナ、`aster` アステル。
 - 全ノードは `kind: continent`, `parentId: silver-reign-world`。エリンドルのみ既存 `layoutPath: erindor-layout.json` を維持、配置0件。ほか5大陸の地形/配置は未作成。
 - 実装コミット `a4273717108212a5caa0a643f0240546ed39cb7e`。変更対象は dev2-objects のみ。公開・実機表示は未確認。
+
+
+### 2026-12-23 大陸配下の既存施設階層登録
+- `docs/design/world/manifest.json` の既存34施設と `design/silver-reign/world-setting.json` の国家→大陸対応を確認。既存34施設はすべてエリンドル大陸所属（町・都市13、洞窟7、ダンジョン7、塔7）。他5大陸の施設定義は当該台帳に存在せず追加しない。
+- `map-studio/hierarchy.mjs` に `site` ノード（continent直下）の検証を追加。SHA `d49a18e836f404ce9129c280c8ce8127733a1c68`。
+- `map-studio/world-hierarchy.json` に既存施設のID・名称・種別・所属国家を登録。SHA `20a03fba0c6fa2d9677d3ead7cf4b9aa6b925f8e`。
+- 施設は `assetStatus: legacy-reference-only` とし、旧DEV/旧OWのGLBや固定配置をDEV2へ移植・参照しない。エリンドル2D配置は0件のまま。公開・実機検証は未確認。
