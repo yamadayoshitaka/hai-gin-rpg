@@ -48,3 +48,15 @@ test('real DEV2 field and dialogue screens are registered in the UI root',async(
  assert.ok(root.screens.some(x=>x.id==='field'));
  assert.ok(root.screens.some(x=>x.id==='dialogue'));
 });
+
+test('every DEV2 object HTML page is declared in the screen root',async()=>{
+ const {readFile,readdir}=await import('node:fs/promises');
+ const {join,relative}=await import('node:path');
+ const {fileURLToPath}=await import('node:url');
+ const base=fileURLToPath(new URL('./',import.meta.url));
+ const root=JSON.parse(await readFile(join(base,'map-studio/screen-object-master.json'),'utf8'));
+ const registered=new Set(root.screens.filter(x=>x.path).map(x=>x.path.replace(/^\.\.\//,'')));
+ const walk=async(dir)=>{const result=[];for(const entry of await readdir(dir,{withFileTypes:true})){const path=join(dir,entry.name);if(entry.isDirectory())result.push(...await walk(path));else if(entry.name.endsWith('.html'))result.push(relative(base,path).replaceAll('\\','/'));}return result;};
+ const pages=await walk(base);
+ for(const path of pages)assert.ok(registered.has(path),'unregistered HTML screen '+path);
+});
