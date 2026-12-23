@@ -1,3 +1,7 @@
+### 2026-12-23 16地形材質の軽量テクスチャ試験
+- `dev2-modules/objects/map-tiles/preview.html` SHA `28a24f16043213c719c5d3748ec1034999efe050`。16材質に決定的シードの128x128 CanvasTextureを作成し、繰返しと材質別キャッシュを適用。単色メッシュからテクスチャ試験メッシュへ移行。Android負荷を考慮してアニソトロピック上限4、各材質テクスチャを再利用。
+- 原画像の写真テクスチャ・WebP16枚・正式GLBではなく、手続き型のプレビュー素材。継ぎ目の実機視覚検証、FPS・実機動作、承認は未完了。旧DEV/STAGE/PROD/OWには変更なし。
+
 ### 2026-12-23 地形チップの正式な仮登録マスタ化・整合性試験
 - `dev2-modules/objects/map-tiles/tile-registry.json` 新設 SHA `9ddc39505680f54061023b5b677f323113ba850b`。16種類の材質候補を安定ID `TERRAIN_MATERIAL_001..016`、材質名、個別ビューアURL、未承認状態で明示的に登録。**GLBや正式テクスチャが生成済みという意味ではない**。
 - `dev2-modules/objects/registry.html` SHA `376101f1d8adcbfd1babdb499f37e47e5a689c65`。一覧でその場生成していた仮IDをやめ、tile-registry.jsonを唯一の登録元として参照。各チップの個別3D・音試聴リンクは維持。
