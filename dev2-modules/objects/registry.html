@@ -22,23 +22,19 @@ try{
  const term=q.value.trim().toLowerCase();
  const rows=allItems.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
  status.textContent=rows.length+' / '+allItems.length+' 件（地形材質は未承認）';
- const sections=['未承認','承認済'];
  const state=x=>x.status==='material-draft'?'未承認':/failed|error/i.test(String(x.status))?'生成失敗':graph.resolve(x.id).ok?'承認済':'未承認';
- list.replaceChildren(...sections.map(label=>{
- const section=element('section','');const subset=rows.filter(x=>state(x)===label);section.append(element('h2',label+' ('+subset.length+'件)'));
  const groups=new Map();
- for(const x of subset){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
- section.append(...[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([key,entries])=>{
- const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
+ for(const x of rows){const k=x.categoryId||'未分類';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
+ const order=['map_tile','building','person','furniture'];
+ list.replaceChildren(...[...groups].sort(([a],[b])=>(order.indexOf(a)<0?999:order.indexOf(a))-(order.indexOf(b)<0?999:order.indexOf(b))||a.localeCompare(b)).map(([key,entries])=>{
+ const d=element('details','');d.open=!!term||!!c.value||key==='map_tile'||expanded.has(key);
  d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
- d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
+ d.addEventListener('toggle',()=>{if(d.open)expanded.add(key);else expanded.delete(key);});
  for(const x of entries){const a=element('article','');if(x.status==='material-draft'){a.append(element('div',x.name+' ('+x.materialName+')'),element('div','地形材質候補・画像未登録／未承認'),element('a','マップチップ仕様を見る',{href:'./map-tiles/README.md'}),element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));d.append(a);continue;}const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
  if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
  else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
  a.append(element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));a.append(element('div',state(x)));d.append(a);}
  return d;
- }));
- return section;
  }));
  }
  const prototype=await loadJSON('./generated/TABLE_001/preview-status.json').catch(()=>null);
