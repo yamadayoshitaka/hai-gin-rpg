@@ -2396,3 +2396,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: 表示番号をr46（旧3Dマップ表示停止）に更新。scene.bundleのビルドIDもr46で一致させる。
 - SHA: `beb15572948e9754e186183ae69e0a24b10c1f34`, `1854afdd5e6c0da78adbee23ce0b24f298d8cd54`。
 - 検証: GitHub書込成功。Actions統合/公開/実機表示は未確認。新ASSYの置換が完了するまで旧地形は表示しない。旧DEV/STAGE/PROD/OW変更禁止。
+
+### 2026-12-23 ユーザー明示指示：旧3Dマップをデータごと撤去
+- 直前のr46「描画だけ停止」では不十分との指示を受け、`dev2-modules/objects/map-studio/compile.mjs` から旧3D地形/水/泡/岩/崖/滝/境界メッシュの生成処理と水面ASSY生成メタデータを撤去。`terrain:[]`, `waterAssembly:null`, `waterFlow:{dx:0,dz:0}` を出力。旧3Dメッシュデータを新たに生成しない。
+- 2D原本セル、地形高度/歩行・衝突メタデータ、3Dビューア、カメラ/スティック、人物・独立オブジェクト配置は維持。流水ASSY候補や2Dマップデータは削除しない。`terrain.mjs` 等の旧関数定義は他参照の可能性があるため現時点では残存し、使用経路から切断した。
+- `terrain.test.mjs` は旧生成形状の期待値を削除し、3Dメッシュが空・2D/歩行/配置は維持する回帰検査へ更新。
+- SHA: `5daeaf5d4027d70659e4e893782630450a2ec83b`, `9a0e70c1f9001592755c2357e8db4acdc184c38a`。
+- 検証: GitHub書込成功。Actions/公開/実機表示は未確認。既存公開済みマップJSONに埋め込まれた3D地形データの物理削除は未実施。旧DEV/STAGE/PROD/OWは変更しない。
