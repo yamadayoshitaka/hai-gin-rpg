@@ -3308,3 +3308,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 全16種資産刷新・統合
 - 水系生成51448382832、登録51448564054成功。dev2-objects registryでriver/shallows/waterfallのactiveRevisionとruntimeEnabled=true確認。13種写真PBR+3種独自水面候補。
 - 統合先正規パスはdev2ブランチ dev2/objects/registry.json。統合前は水系runtimeEnabled=false確認。675b9ccdで統合起動。公開・実機品質未確認。旧環境変更なし。
+
+
+### 2026-12-24 全16種統合成功
+- run 51448864215 success。dev2/objects/registry.jsonで水系3件のactiveRevision一致とruntimeEnabled=true確認。公開・実機品質未確認。旧環境変更なし。
