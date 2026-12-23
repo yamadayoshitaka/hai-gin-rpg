@@ -96,7 +96,19 @@ export async function showCompiled(container,compiled){
   const targetW=t.widthCells*map.cellSizeM,targetD=t.depthCells*map.cellSizeM;
   if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
  }
- scene.add(obj);obj.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
+ scene.add(obj);obj.updateMatrixWorld(true);
+ // Existing ASSY child GLBs are rendered as independent parts at local offsets.
+ if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
+  const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);scene.add(assembly);
+  await Promise.all(p.assemblyParts.map(async part=>{try{
+   if(!/^[A-Za-z0-9_./-]+\\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
+   if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
+   const child=(await cache.get(part.model)).scene.clone(true);
+   child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
+   assembly.add(child);
+  }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
+ }
+obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now(),gaitElapsed=0;const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 人物GLB読込成功':compiled.testAvatarModel?' / 人物GLB失敗・代替剣士':' / テスト剣士');versionTag.setAttribute('role','status');panel.append(versionTag);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
