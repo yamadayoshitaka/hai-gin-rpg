@@ -3128,3 +3128,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Android実機で地面の暗さが残るため、`dev2-modules/objects/map-studio/scene.mjs` の `map_tile` ロード時にGLB材質を複製・共通補正。材質の乗算色を白、metalness=0、roughness>=0.82、テクスチャをsRGB指定、anisotropy上限4に設定。元の承認GLB・共通オブジェクトマスタは変更しない。コミット `505575616d547aae7822dc79ca6400d955f55e1f`。
 - 同一ソース材質の補正済み材質をMapで共有し、1,200チップで材質を無駄に複製しないよう修正。コミット `3371af657d5cbd724ce6e806d45a70b4a4732344`。
 - この補正は材質の乗算暗化に対する措置であり、元GLBのUV異常・テクスチャ画像の品質が解消したとは判定しない。DEV2統合・公開・実機再検証待ち。
+
+
+### 2026-12-24 実機r49地形浮遊・大穴表示への対策
+- Android r49画像で草状の巨大な壁、空色の大穴、UVの伸びを確認。従前のXZ寸法合わせのみではGLB内部の原点ずれを補正できないため、セル中心と地面基準高さへ実際のBox3から位置合わせする修正を `scene.mjs` に追加。コミット `c140db4de157ee1dd71c36034f50ff594e917f22`。
+- `scene.mjs`/`viewer.html` のビルド識別をr50へ更新。コミット `8e9e917b2a912dff0607c62f140bbb4bcdcb4737` / `73cb90c42a5d3999807807f5838fa17cb8247268`。
+- 元GLBの頂点形状・UV・地形タイル同士の隙間については未検証。空洞と巨大壁が必ず解消するとは断定しない。統合・公開・実機確認待ち。
