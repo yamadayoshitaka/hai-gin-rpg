@@ -1508,3 +1508,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 32件GLBランタイム統合Run 51217373631 (#98) success、tests 32 / pass 32 / fail 0、dev2/manifest.json objects.sourceRevision=6b43d391fb538d7571b365d0c1f11f7241c29507。追加でbaseUrlのquery/fragmentがモデルURLに混入しないことを検証する回帰テストを追加（f49087243f7c6c6d3a1177c3c0084faca694e609）、計33件構成。新規統合RunとPages公開の結果は未確認。
 
 - 2026-12-23 Run 51218292765 (#99) success、tests 33 / pass 33 / fail 0。GLB取得時のHTTPリダイレクトが別originへ移る場合はレスポンス本文読取前に拒否し、同一originリダイレクトはSHA256照合を継続する安全対策を実装（988bb7be19f3fce07884d84554b13e3cf85f25f8）し、回帰2件追加（c17c39ce73a56c863cef7655239017b37eb4723f）。35件構成。GLB JSON/BIN検証案は既存合成fixtureとの互換性を確認できず撤回（e8e09ccf→32fbc3c7）、実装現行に含めない。新規RunとPages配信は未確認。
+
+- 2026-12-23 DEV2統合Run 51219908522 (#103) success、tests 35 / pass 35 / fail 0。objects.sourceRevision=f98052ed0db2c728a0da79871986850175204886。承認済みGLB取得のHTTPリダイレクトをブラウザfetchオプション `redirect:'error'` で明示的に禁止（bce72f4480db1495d217bc3bf84810dc65b58a51）。既存のcross-origin最終URL検証も保持。テスト1件追加（1435c2a15af0075c2eaa380cb3174803440ea27c）、36件構成。新規統合結果とPages配信は未確認。
