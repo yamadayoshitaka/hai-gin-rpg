@@ -3154,3 +3154,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開先 `.github/workflows/publish-dev2.yml` の `Verify served files against deployed source` が全ファイル逐次curl（各最大30秒、12回再試行）で長時間実行し、後続公開が待機。公開run `51366468422` が照合ステップで長時間実行。
 - 公開先mainの同ワークフロー1ファイルのみを変更。Python ThreadPoolExecutor(max_workers=12)で全対象をSHA-256並列照合し、失敗ファイルのみ最大12回再試行、20秒/取得、15秒/回待機。退役済みモデル404/410検証も並列実行。公開先コミット `8547e01de6da7538417d4d7dfc7d4e1c9ad7458b`。新run `51367920133` 待機中。
 - r51のDEV2統合・地形回帰・REG04/05/07・ビューアビルド成功。Pages最終公開とAndroid実機品質は未検証。旧DEV/STAGE/PROD変更なし。
+
+
+### 2026-12-24 DEV2 Pages公開キュー滞留への対策
+- 旧逐次照合の公開run `51366468422` が長時間in_progressで、新並列照合run `51367920133` がpending。旧runログ取得はGitHub側BlobNotFound (404) で失敗し、原因ログを確認できない。
+- 公開先の許可済みワークフロー `.github/workflows/publish-dev2.yml` の concurrency `cancel-in-progress: false` を `true` に変更。後続の新しい公開を優先し、旧公開照合の滞留によるブロックを避ける。公開先コミット `33cbdc746d3bb436cc66ce2527a61b47b2eeeff4`、起動run `51368145798`。古い公開runの実際のキャンセル・新runの成功は未確認。
+- `dev2-objects`以外の開発ソース、旧DEV/STAGE/PROD変更なし。
