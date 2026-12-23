@@ -17,7 +17,7 @@ const domain=new URLSearchParams(location.search).get('domain');if(domain&&count
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
 status.textContent=rows.length+' / '+items.length+' 件';list.replaceChildren();
-for(const g of ['map_tile','building','person','furniture',...counts.keys()]){
+for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
