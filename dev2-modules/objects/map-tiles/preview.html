@@ -132,7 +132,13 @@ function updateRock(){
  }
  rockInstances.instanceMatrix.needsUpdate=true;rockGroup.add(rockInstances);
 }
-rockControls.forEach(e=>e.addEventListener('input',updateRock));
+let rockUpdatePending=false;
+function scheduleRockUpdate(){
+ if(rockUpdatePending)return;
+ rockUpdatePending=true;
+ requestAnimationFrame(()=>{rockUpdatePending=false;updateRock()});
+}
+rockControls.forEach(e=>e.addEventListener('input',scheduleRockUpdate));
 document.getElementById('rockRestore').addEventListener('click',updateRock);
 document.getElementById('rockImpact').addEventListener('click',()=>{
  if(!rockMesh)return;
