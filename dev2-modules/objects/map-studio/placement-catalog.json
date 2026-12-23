@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "DEV2 unified hierarchical 2D placement catalog; tile IDs remain compatible",
+  "description": "Presentation-only category hierarchy; object membership is resolved exclusively from the common object registry at runtime.",
   "categories": [
     {
       "id": "terrain",
@@ -9,30 +9,17 @@
         {
           "id": "ground",
           "name": "地表",
-          "items": [
-            "grass",
-            "soil",
-            "sand",
-            "snow",
-            "road"
-          ]
+          "items": []
         },
         {
           "id": "terrain-shape",
           "name": "地形形状",
-          "items": [
-            "rock",
-            "slope",
-            "steps",
-            "cliff"
-          ]
+          "items": []
         },
         {
           "id": "water",
           "name": "水系",
-          "items": [
-            "water"
-          ]
+          "items": []
         }
       ]
     },
