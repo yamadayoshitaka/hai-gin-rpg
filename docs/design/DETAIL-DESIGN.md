@@ -2768,3 +2768,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-tiles/preview.html` に既存の地形材質・川・崖・流水・岩石ASSYの品質確認画面があり、`?material=` クエリで初期材質を指定可能だったが、共通オブジェクト一覧のmaterial-draft行にはリンクがなかった。
 - `dev2-modules/objects/registry.html` の共通registry由来のマップチップ各行に「マップチップ3D・テクスチャ確認」リンクを追加。材質名はregistryの `texture.filename` から拡張子を除去して引き渡す。SHA `23ca4d3bdaeeed8c204f4c32b7fffb43e283a34e`。
 - 既存プレビューは登録済みWebPがない場合手続き型テクスチャへフォールバックする。registryのtexture.repoPathは現時点null、生成済みWebPの登録完了を意味しない。既存マスタ・GLB・旧環境変更なし。公開/実機確認は未了。
+
+### 2026-12-23 マップチップ土壌などのプレビューID不一致
+- 共通registryのマップチップ `soil.webp` は3Dプレビュー `material-map.json` に同名IDがなく、プレビュー側は `dry_soil` / `dark_soil` を持つ。`grassland`等も名称不一致でリンク後に別材質が選ばれる。
+- `dev2-modules/objects/registry.html` のプレビューURLを既存材質IDに変換（soil→dry_soil、grassland→grass、dense_grass→meadow、grass_soil→forest_floor、streambed→pebbles等）。SHA `341d04a1df821bbb1492f29fc8737ff52e971a42`、静水を砂に代替する誤マッピングを除去した修正SHA `a9dd964625af9d5f883c6ee8e16d87a3ca1aea8d`。
+- これらは近似プレビュー材質であり、元の正式WebPや静水の専用3D材質を登録したことを意味しない。旧環境・共通registry・GLB変更なし。公開検証未了。
