@@ -2216,3 +2216,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `a8b52f489413e077f5b3fd57785a403222ee1bb1`、テスト `f3c14892b8f997a87347d45e443db9dfd2b46ca5`。
 - 検証: 前回 `cfb3a403d5` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions/公開/実機結果は未確認。
 - 未解決: 3Dビューアの実画面による形状品質確認、実写PBRセット、本編フィールドASSY接続、Pixel実機計測。
+
+
+### 2026-12-23 マップ配置カタログへの岩石ASSY候補登録
+- 原因: 岩石ASSYは独立3Dプレビューで確認できるが、2Dマップ配置カタログの「自然物/独立岩」が空で、配置導線に候補が表示されなかった。
+- 対象: `dev2-modules/objects/map-studio/placement-catalog.json`、`tests/map-tile-registry.test.mjs`。
+- 変更: `nature/rocks` に `ASSY_ROCK_001` を追加し、定義JSON/専用3Dプレビュー/材質選択/寸法変更可を参照。未承認候補のため `approved:false`、`productionPlacement:false` を明示。テストでASSY定義との材質一致と本編採用禁止を検証。
+- コミット: カタログ `cd5b9c4775e6d21cef75ecd4a23a7d34af908503`、テスト `a94d7256f30bf7b81b006b410c6c17fd1ac8dd92`。
+- 検証: 前回 `a8b52f4894` の地形回帰/REG04/REG05/REG07/統合はsuccess。今回のActions/公開は未確認。
+- 未解決: 2D配置操作のUI接続、正式な3Dフィールド配置、衝突・破壊連動、Pixel実機品質評価。カタログ登録は本編配置完了を意味しない。
