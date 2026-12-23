@@ -2949,3 +2949,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2D配置画面の画面構成マスタガード `75cddddd66c982f47a4a27e2a753b5a1ac1ef438`、旧マップチップ案内画面のガード `350f5c77ed8a99c0854e03c06cf16d94627211d6`、廃止済み流水音テスト撤去 `1799b6ad97755ac0fd3e281f950ebf00b5c9eeff`。
 - object graph audit run `51353475728` で候補ビューアのグラフ検証欠落が検出されたため、`dev2-modules/objects/viewer.html` に共通グラフ解決、画面構成マスタ検証、同一オリジンGLB URL検査を追加 (`0895308dcae0c33dd1c1266992d6f3b004dcea45`)。
 - 残件: 最新コミットのActions再実行結果、DEV2統合・公開反映・実機検証は未確認。旧テスト固定条件の追加調査が必要。
+
+
+### 2026-12-23 2D配置→3D歩行セルの固定範囲撤去
+- 原因: `map-studio/index.html` の2D配置からの3D転送で、1配置を無条件に2×2セルへ広げ、`walkable===true` の明示値がない登録済み地形を歩行不可にしていた。
+- 対応: 2Dエディタの配置単位1セルに合わせて転送範囲を修正。登録オブジェクトの `walkable!==false` と `shape||'flat'` を使用。未配置セルは引き続き歩行不可。対象 `dev2-modules/objects/map-studio/index.html`、SHA `dd41e4571562823b8879bc3b19b8a3c7c5552b44`。
+- 検証: コミット完了。最新Actions、3Dビューアでの歩行・高低差・端末実機、公開反映は未確認。
