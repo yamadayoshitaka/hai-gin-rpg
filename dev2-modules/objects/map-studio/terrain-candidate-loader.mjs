@@ -12,15 +12,15 @@ export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/gene
   },()=>{if(!finished){finished=true;clearTimeout(timer);resolve(null);}});
  });
  const base=new URL(root,import.meta.url);
- const response=await bounded(fetch(new URL('manifest.json',base),{cache:'no-store'}).catch(()=>null));
+ const response=await bounded(Promise.resolve().then(()=>fetch(new URL('manifest.json',base),{cache:'no-store'})));
  if(!response?.ok)return new Map();
- const manifest=await bounded(response.json().catch(()=>null));
+ const manifest=await bounded(Promise.resolve().then(()=>response.json()));
  if(!manifest||!Array.isArray(manifest.tiles))return new Map();
  const available=new Map(manifest.tiles.filter(x=>x&&x.approved===true&&typeof x.material==='string'&&typeof x.texture==='string').map(x=>[x.material,x.texture]));
  const loader=new THREE.TextureLoader(),result=new Map();
  await Promise.all(Object.entries(CANDIDATE_MATERIALS).map(async ([id,name])=>{
   const file=available.get(name);if(!file||!/^[-a-zA-Z0-9_]+[.]webp$/.test(file))return;
-  const texture=await bounded(loader.loadAsync(new URL(file,base).href).catch(()=>null),late=>late?.dispose?.());
+  const texture=await bounded(Promise.resolve().then(()=>loader.loadAsync(new URL(file,base).href)),late=>late?.dispose?.());
   if(!texture)return;
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
   texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;result.set(id,texture);
