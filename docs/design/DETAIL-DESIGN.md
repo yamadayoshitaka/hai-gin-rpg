@@ -2822,3 +2822,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/index.html`: 共通 `registry.json` の `categoryId=map_tile`、`surface.static`、`surface.repoPath`、`texture.repoPath`、`approved===true` の全条件を満たすものだけ `registeredTiles` に採用。0件なら例外で以後の配置・コンパイル初期化を中止。SHA `540ae6beb4319c6fa9aeeb672917e4a3785bb3da`。
 - `registry.html`: 同じGLB/WebPパス・承認条件に一覧表示を揃えた。SHA `65e355a3527ef8afaee2c6cb781afdd5320148af`。
 - 注意: 現状はマスタの登録値によるガード。URL実体のHEAD確認・すべての外部バッチ/他画面における同条件の強制は未実装。現時点で登録チップ0件は正しい。旧環境変更なし。
+
+### 2026-12-23 全画面の共通マスタ参照ガード（途中実装）
+- 要件: オブジェクト一覧の共通正本に存在しないIDを全画面・処理で拒否。マップチップは承認済みGLB/WebP必須。旧ステージ先行登録禁止。
+- DEV2の複数HTMLにURL `objectId` / `assetId` / `materialId` を `registry.json` と照合し、未登録・廃止IDおよびGLB/WebP未登録マップチップを拒否する画面側ガードを順次追加。途中でツール呼び出し上限に到達したため、全画面完了は未確認。既存 `map-studio/index.html` は前回 fail-closed ガードあり。
+- 注意: 非同期画面側チェックは完全な処理前ブロックを保証しない。バッチ/サーバー/生成パイプラインの共通検証は未実装。実装状況を確認してから残り画面と共通処理へ展開すること。
