@@ -38,6 +38,22 @@ jobs:
               assert q['approvalRequired'] and not q['publicationAllowed']
               assert hashlib.sha256((path.parent/'candidate.glb').read_bytes()).hexdigest()==q['glbSha256']
           PY
+      - name: Generate first water-channel map tile using existing building-capable Blender generator
+        run: |
+          set -euo pipefail
+          python3 dev2-modules/objects/unified/run.py dev2-modules/objects/unified/templates/ASSY_WATER_FLOW_001_TILE.json --work "${RUNNER_TEMP}/unified"
+          python3 - <<'PY'
+          import json,hashlib,struct,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"unified/ASSY_WATER_FLOW_001_TILE"
+          meta=json.loads((out/"candidate.json").read_text())
+          blob=(out/"candidate.glb").read_bytes()
+          assert meta["domain"]=="map_tile" and meta["approvalRequired"] and not meta["publicationAllowed"]
+          assert meta["meshCount"]>0 and meta["physics"]
+          assert hashlib.sha256(blob).hexdigest()==meta["glbSha256"]
+          assert struct.unpack("<4sII",blob[:12])==(b"glTF",2,len(blob))
+          print("WATER CHANNEL CANDIDATE VERIFIED",len(blob))
+          PY
       - name: Rebuild and verify registered-reference candidates
         run: |
           set -euo pipefail
