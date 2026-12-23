@@ -87,32 +87,57 @@ export function terrainImpactProposal(map,x,z,{force=0,radius=0.75,depth=0.5}={}
 }
 
 // Continuous shared-vertex elevation for natural ground; preserve explicit cliffs and stairs.
+// Shared corner heights ensure adjacent map chips have identical boundary vertices.
 export function smoothTerrainCorners(map,tiles){
  const {width,height,cells}=map,at=(x,z)=>cells[z*width+x];
  const corners=new Float32Array((width+1)*(height+1));
  for(let z=0;z<=height;z++)for(let x=0;x<=width;x++){
-  const neighbors=[];
+  const neighbors=[],nearby=[];
   for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
    const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
-   const c=at(cx,cz),shape=tiles.get(c.tile)?.shape;
-   if(shape==='cliff'||shape==='steps'||shape==='water')continue;
-   neighbors.push(c.height+(shape==='slope'?.5:0));
-  }
-  // At cliff/water-only junctions retain the local ground elevation, never fall to sea level.
-  const nearby=[];
-  if(!neighbors.length)for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
-   const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
-   const cell=at(cx,cz);if(Number.isFinite(cell.height))nearby.push(cell.height);
+   const cell=at(cx,cz),shape=tiles.get(cell.tile)?.shape;
+   if(Number.isFinite(cell.height))nearby.push(cell.height);
+   if(shape!=='cliff'&&shape!=='steps'&&shape!=='water')neighbors.push(cell.height+(shape==='slope'?.5:0));
   }
   const heights=neighbors.length?neighbors:nearby;
   corners[z*(width+1)+x]=heights.length?heights.reduce((a,b)=>a+b,0)/heights.length:0;
  }
  return corners;
 }
+// Smooth raised rock terrain from adjacent rock chips, rather than repeating cones.
+// The same world-coordinate height function is sampled at every shared tile edge.
+export function rockTerrainRise(map,x,z){
+ const cellX=Math.floor(x),cellZ=Math.floor(z),radius=2.2;
+ let sum=0,weight=0;
+ for(let cz=Math.max(0,cellZ-3);cz<=Math.min(map.height-1,cellZ+3);cz++)
+ for(let cx=Math.max(0,cellX-3);cx<=Math.min(map.width-1,cellX+3);cx++){
+  const cell=map.cells[cz*map.width+cx];if(cell.tile!=='rock')continue;
+  const dx=x-cx-.5,dz=z-cz-.5,d=Math.hypot(dx,dz);
+  const w=Math.max(0,1-d/radius);if(!w)continue;
+  const smooth=w*w*(3-2*w);
+  const seed=Math.sin((cx+7)*12.9898+(cz+11)*78.233)*43758.5453;
+  const variation=.8+(seed-Math.floor(seed))*.5;
+  sum+=smooth*variation;weight+=smooth;
+ }
+ if(!weight)return 0;
+ const ripple=Math.sin(x*2.3+z*.7)*Math.cos(z*1.9-x*.4)*.11;
+ return Math.min(1.5,sum*.43)*(1+ripple);
+}
 export function smoothTerrainCellMesh(map,tiles,x,z,corners){
  const c=map.cells[z*map.width+x],tile=tiles.get(c.tile);
  if(['cliff','steps','water'].includes(tile.shape))return terrainMesh(tile,c.height,map.cellSizeM);
  const h=map.cellSizeM/2,w=map.width+1;
  const a=corners[z*w+x],b=corners[z*w+x+1],d=corners[(z+1)*w+x],e=corners[(z+1)*w+x+1];
- return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
+ if(!['rock'].includes(c.tile))return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
+ const n=4,vertices=[],indices=[];
+ for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
+  const u=ix/n,v=iz/n,wx=x+u,wz=z+v;
+  const base=a*(1-u)*(1-v)+b*u*(1-v)+d*(1-u)*v+e*u*v;
+  const rock=rockTerrainRise(map,wx,wz);
+  vertices.push(-h+u*map.cellSizeM,base+rock,-h+v*map.cellSizeM);
+ }
+ for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
+  const k=iz*(n+1)+ix;indices.push(k,k+n+1,k+n+2,k,k+n+2,k+1);
+ }
+ return {vertices,indices,walkable:tile.walkable};
 }

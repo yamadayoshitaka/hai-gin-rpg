@@ -27,7 +27,17 @@ test('brush rejects radius or strength outside UI limits',()=>{assert.throws(()=
 
 test('UI component master and screen layout references are separated and valid',async()=>{const {readFile}=await import('node:fs/promises');const base=new URL('./',import.meta.url);const components=JSON.parse(await readFile(new URL('ui-components.json',base),'utf8'));const layouts=JSON.parse(await readFile(new URL('screen-layouts.json',base),'utf8'));const ids=new Set(components.components.map(x=>x.id));assert.equal(ids.size,components.components.length);assert.ok(components.components.some(x=>x.id==='analog-stick'&&x.kind==='analog'&&x.axes===2));for(const screen of layouts.screens)for(const slot of screen.components){assert.ok(ids.has(slot.ref),'unknown component '+slot.ref);assert.ok(Array.isArray(slot.offsetPx)&&slot.offsetPx.length===2);}});
 
-test('rock detail is deterministic and grouped in one draw call',()=>{const a=rockFormationMesh(1,2,4,2),b=rockFormationMesh(1,2,4,2);assert.deepEqual(a,b);assert.equal(a.indices.length,63);const m=map(3,1);m.cells[0].tile='rock';m.cells[1].tile='rock';const compiled=compileMap(m,new Map([...tiles,['rock',{id:'rock',shape:'flat',walkable:true,color:'#888'}]]),new Map());const rock=compiled.terrain.find(g=>g.id==='rock-detail');assert.ok(rock);assert.equal(rock.vertices.length,2*a.vertices.length);assert.equal(rock.indices.length,2*a.indices.length);});
+test('rock chips form deterministic continuous graded terrain without cone overlays',()=>{
+ const m=map(3,1);m.cells[0].tile='rock';m.cells[1].tile='rock';
+ const ts=new Map([...tiles,['rock',{id:'rock',shape:'flat',walkable:true,color:'#888'}]]);
+ const a=compileMap(m,ts,new Map()),b=compileMap(m,ts,new Map());
+ assert.deepEqual(a.terrain,b.terrain);
+ assert.equal(a.terrain.some(g=>g.id==='rock-detail'),false);
+ const rock=a.terrain.find(g=>g.id==='rock');assert.ok(rock);
+ assert.ok(rock.vertices.length>24,'rock surface should be subdivided');
+ const first=a.terrain.find(g=>g.id==='rock');
+ assert.ok(first.vertices.some((h,i)=>i%3===1&&h>0),'rock tiles should form a raised surface');
+});
 
 test('waterfall sheets only appear where water overlooks lower non-water cells',()=>{const ts=new Map([...tiles,['water',{id:'water',shape:'flat',walkable:false,color:'#4688ac'}]]);const m=map(2,1);m.cells[0]={tile:'water',height:4};m.cells[1]={tile:'grass',height:0};assert.equal(waterfallMesh(m,ts).indices.length,6);assert.equal(compileMap(m,ts,new Map()).terrain.find(g=>g.id==='waterfall').indices.length,6);m.cells[1].height=4;assert.equal(waterfallMesh(m,ts).indices.length,0);m.cells[1]={tile:'water',height:0};assert.equal(waterfallMesh(m,ts).indices.length,0);});
 
