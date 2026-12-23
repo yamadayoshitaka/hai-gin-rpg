@@ -12,5 +12,10 @@ try{
  assert.deepEqual([...result.keys()],['rock']);
  assert.equal(loads.length,1);
  assert(loads[0].endsWith('/map-tiles/generated/rock.webp'));
- console.log('candidate terrain approval and fallback tests passed');
+ globalThis.fetch=async()=>new Promise(()=>{});
+ const started=Date.now();
+ const timed=await loadCandidateTerrainTextures(THREE,'../map-tiles/generated/',15);
+ assert.equal(timed.size,0,'timed-out manifest must fall back to procedural materials');
+ assert(Date.now()-started<1000,'optional asset timeout must not hang the viewer');
+ console.log('candidate terrain approval, timeout and fallback tests passed');
 }finally{globalThis.fetch=original;}

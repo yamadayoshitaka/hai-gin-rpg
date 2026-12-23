@@ -2,8 +2,9 @@
 export const CANDIDATE_MATERIALS={grass:'grass',soil:'dry_soil',rock:'rock',sand:'sand',snow:'snow'};
 // Bound optional texture loading so a missing remote asset cannot block the viewer.
 export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/generated/',timeoutMs=30000){
+ const deadline=Date.now()+Math.max(1,timeoutMs);
  const bounded=(promise)=>new Promise(resolve=>{
-  const timer=setTimeout(()=>resolve(null),timeoutMs);
+  const timer=setTimeout(()=>resolve(null),Math.max(1,deadline-Date.now()));
   Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},()=>{clearTimeout(timer);resolve(null);});
  });
  const base=new URL(root,import.meta.url);
