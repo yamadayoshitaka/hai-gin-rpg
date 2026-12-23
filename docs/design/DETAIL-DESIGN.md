@@ -3399,3 +3399,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通品質ビューア追加監査: unified/engine/viewer.mjs は従来combat-actions.jsonをボタン/ループ/直再生の起点としていた。action-master.json既存policyにpersonPreview（default/returnTo）を定義し、共通masterのclipBinding/id/label/loopだけで全人物の候補ボタンと再生・終了後の戻しを決定。初期・終了後もcreateActionEngineを経由。個別combat-actions.jsonは実行時参照廃止（既存歴史ファイルは削除せず）。人物以外の旧個別試験アクションは別途監査対象。
 
 - 大陸batch 初回Actions 51460464826/job159024232387はCIのBlender glTF exporter依存numpy未導入で停止（ローカルBlender生成は成功）。既存成功dev2-unified.ymlと同じ blender python3-numpy python3-pilを導入、Blender内importを明示検証し再試行。人物ビューア接続/転送テスト修正SHA 8359aef9eab82a05fd323f48785b04bc9fccabb1。全エンジン51460464634成功。大陸50区画の永続出力はまだ未達。
+
+- 大陸バッチ依存修正 2a5bc92c09153473f5b3d9a2916c46a9d68cade6、run 51461006306 を再実行中。terrain-regression 51460837501 の旧readTransfer固定KEY assertも検出したため、map-transfer.mjs に既存DBの共通mapTransferKeyを追加し、2D書込/3D読込は同関数で区画別名前空間を導出。旧erindor-layout.jsonは従来KEY保持、区画1/2の非衝突と不正パス拒否を直接テストする。共通人物品質ビューアbundle 8fa09156ab8ccb556423b56bb79121f40c472607、action test 51460837444・統合51460842556成功。
