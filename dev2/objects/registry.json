@@ -47,7 +47,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "a824e1098bd70310fb9fc94f95c2632292b06ab8b3abfc39f31f795d4fb09798",
+      "materialSource": "Grass001",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_SOIL",
@@ -74,7 +77,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "0f5e0a77241cda7a241be285fd498594d1b987a65b5aca44bf6726720e289b58",
+      "materialSource": "Ground037",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_COBBLESTONE",
@@ -101,7 +107,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "245a8390afff4a7d6bae0110c6c5a8a0d56dd687d15ce92e4403999448fd0e58",
+      "materialSource": "PavingStones036",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_ROCK",
@@ -128,7 +137,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "41bcadf93a93c096c9262f952e4d7226d22c94b6326224eac0b952354eb3a777",
+      "materialSource": "Rock030",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_SAND",
@@ -155,7 +167,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "aedd634dbfb5484255b45852e613f0abbf06485bec28900cd9bfea7a8a5a74dc",
+      "materialSource": "Ground048",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_SNOW",
@@ -182,7 +197,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "c70d12f24c165fbcc5050597b2512ef227c603e4ab21ad4c12421e9c18859c81",
+      "materialSource": "Snow001",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_ICE",
@@ -236,7 +254,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "49648586ebb7280f27e44de112167d00dd4cdd5f496775af014c374f6ca6b281",
+      "materialSource": "Ground023",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_RIVER",
@@ -344,7 +365,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "ffc293a3c58eda100c7a9c66a5bd4885dfcd7482ce03d47d970e69f48e2b51d4",
+      "materialSource": "Ground054",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_FLOWER_MEADOW",
@@ -371,7 +395,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "dfe5830207473ed16ff570b847ce9c46d172139c7082fbab1f6da0f90a227af8",
+      "materialSource": "Grass004",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_WASTELAND",
@@ -398,7 +425,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "0f5e0a77241cda7a241be285fd498594d1b987a65b5aca44bf6726720e289b58",
+      "materialSource": "Ground037",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_LAVA",
@@ -452,7 +482,10 @@
         "type": "mesh",
         "walkable": false
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "61a25e8b3871f12e9c6ba7bf066af98b121790d325f0a769372e74e36d2ee8a0",
+      "materialSource": "Rock030",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "PERSON_STRATEGIST_002",
