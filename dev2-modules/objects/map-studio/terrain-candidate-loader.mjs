@@ -16,7 +16,7 @@ export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/gene
  if(!response?.ok)return new Map();
  const manifest=await bounded(Promise.resolve().then(()=>response.json()));
  if(!manifest||!Array.isArray(manifest.tiles))return new Map();
- const available=new Map(manifest.tiles.filter(x=>x&&x.approved===true&&typeof x.material==='string'&&typeof x.texture==='string').map(x=>[x.material,x.texture]));
+ const available=new Map(manifest.tiles.filter(x=>x&&x.approved===true&&typeof x.material==='string'&&typeof x.texture==='string'&&/^[-a-zA-Z0-9_]+[.]webp$/.test(x.texture)).map(x=>[x.material,x.texture]));
  const loader=new THREE.TextureLoader(),result=new Map();
  await Promise.all(Object.entries(CANDIDATE_MATERIALS).map(async ([id,name])=>{
   const file=available.get(name);if(!file||!/^[-a-zA-Z0-9_]+[.]webp$/.test(file))return;
