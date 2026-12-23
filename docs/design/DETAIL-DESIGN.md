@@ -1585,3 +1585,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 修正: dev2-integrate.yml の即時公開ステップをtoken未設定時 ::error:: + exit 1 に変更（cef46201）。dev2統合コミットは残るが公開未起動を明確に失敗表示する。トークン設定前は自動公開自体は成立しない。
 - 一度だけ必要な外部設定: 開発元 yamadayoshitaka/hai-gin-rpg の Settings→Secrets and variables→Actions に DEV2_PUBLISH_TOKEN を追加。公開先 yamadayoshitaka/hai-gin-rpg-dev2 の Actions:write 権限を持つ有効なGitHubトークンを設定する。秘密値を設計書/チャット/コードに記載しない。設定後は統合成功→repository_dispatch(dev2-integrated)→公開先Publish DEV2→GitHub Pagesを検証する。
 - 以後の判定: 統合Actions成功だけでは公開完了としない。公開先Actionsの新runと画面の版（r26以降）を確認する。
+
+- 2026-12-23 自動公開トークン: ユーザーがDEV2_PUBLISH_TOKENのSecret登録完了を申告。秘密値は取得・記録しない。検証トリガーとしてdev2-modules/objects/map-studio/viewer.htmlへ非機能HTMLコメント追加（293a9167）。dev2-objectsの統合run 51241329380がqueuedになったことを確認。公開先Publish DEV2の新runは確認時点で未発生。以後runの成功/失敗・公開版r26表示まで検証する。旧run 51238983428はtoken未設定時のfail-fastにより失敗。
