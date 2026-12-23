@@ -182,3 +182,11 @@ test('screen root guard rejects unknown and duplicated components before UI star
  assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'unknown'}]}]},'demo'));
  assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'ok'},{ref:'ok'}]}]},'demo'));
 });
+
+test('router rejects UI bindings to missing actions and validates actual masters',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ assert.throws(()=>createScreenActionRouter({screenMaster:{screens:[{id:'x',components:[{ref:'b'}]}],components:[{id:'b',events:{press:'missing_action'}}]},actionMaster,objectMaster,dispatch:async()=>({ok:true})}),/unregistered action binding/);
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ assert.doesNotThrow(()=>createScreenActionRouter({screenMaster:root,actionMaster:actions,objectMaster,dispatch:async()=>({ok:true})}));
+});
