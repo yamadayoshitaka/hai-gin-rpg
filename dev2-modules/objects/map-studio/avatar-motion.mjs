@@ -25,13 +25,14 @@ export function locomotionAction(speed,master){
 
 // Resolve a character's actual GLB clip names without changing the shared action IDs.
 export function bindLocomotionClips(clips,master,overrides={}){
+ if(!Array.isArray(clips)||!Array.isArray(master?.actions))throw Error('action master or clips missing');
  const result={};
- for(const id of ['idle','walk','run']){
-  const action=master?.actions?.find(a=>a.id===id);
+ const ids=[...new Set(Object.values(master?.policy?.locomotion||{}).filter(v=>typeof v==='string'&&master.actions.some(a=>a.id===v)))];
+ for(const id of ids){
+  const action=master.actions.find(a=>a.id===id);
   if(!action?.clipBinding)throw Error('missing action clip binding: '+id);
-  const candidates=[overrides[id],action.clipBinding,id].filter(Boolean);
-  const aliases=id==='idle'?/idle|stand|待機|静止/i:id==='walk'?/walk|locomotion|歩行|移動/i:/run|sprint|走行|走る/i;
-  result[id]=clips.find(c=>candidates.some(name=>c.name.toLowerCase()===name.toLowerCase()))||clips.find(c=>aliases.test(c.name))||null;
+  const candidates=[overrides[id],action.clipBinding].filter(Boolean);
+  result[id]=clips.find(c=>candidates.some(name=>c.name.toLowerCase()===name.toLowerCase()))||null;
  }
  return result;
 }
