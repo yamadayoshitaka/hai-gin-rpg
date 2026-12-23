@@ -7,7 +7,9 @@ const {tiles}=JSON.parse(readFileSync(new URL('./tiles.json',import.meta.url)));
 const palette=new Map(tiles.map(t=>[t.id,t]));
 const draft={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0}],instances:[]};
 const compiled=compileMap(draft,palette,new Map());
-assert.deepEqual(compiled.terrain,[],'legacy 3D map geometry must be deleted');
+assert.equal(compiled.terrain.length,2,'terrain cells compile from the tile master');
+assert.equal(compiled.terrain[0].tileId,'grass');
+assert.equal(compiled.terrain[1].tileId,'water');
 assert.equal(compiled.waterAssembly,null,'legacy water assembly must not be compiled');
 assert.deepEqual(compiled.waterFlow,{dx:0,dz:0});
 assert.equal(compiled.walkCells.length,2,'2D terrain/collision metadata is preserved');
@@ -17,4 +19,4 @@ assert.deepEqual(placementTransform({x:0,z:0,rotation:90},draft,palette),{positi
 const model=compileMap({...draft,instances:[{assetId:'TEST',x:0,z:0,rotation:0}]},palette,new Map([['TEST',{candidateModel:'test.glb'}]]));
 assert.equal(model.instances.length,1,'independent 3D objects remain supported');
 assert.equal(model.models.TEST,'test.glb');
-console.log('legacy 3D map data removed; 2D, collision and object placement retained');
+console.log('master-driven terrain cells, 2D collision and object placement retained');
