@@ -16,10 +16,26 @@ def build(entry):
         a={'bufferView':v,'componentType':5126,'count':count,'type':kind}
         if mins is not None:a.update(min=mins,max=maxs)
         access.append(a);return len(access)-1
-    pos=attr([-2,0,-2,-2,0,2,2,0,2,2,0,-2],'VEC3',4,[-2,0,-2],[2,0,2])
-    norm=attr([0,1,0]*4,'VEC3',4)
-    uv=attr([0,0,0,1,1,1,1,0],'VEC2',4)
-    idx=len(access);access.append({'bufferView':view(struct.pack('<6H',0,1,2,0,2,3),34963),'componentType':5123,'count':6,'type':'SCALAR'})
+    # Preserve a distinct cliff profile; all other candidates remain walkable planes.
+    positions=[];normals=[];uvs=[];indices=[]
+    def quad(points,normal):
+        start=len(positions)//3
+        for point,uv in zip(points,[(0,0),(0,1),(1,1),(1,0)]):
+            positions.extend(point);normals.extend(normal);uvs.extend(uv)
+        indices.extend([start,start+1,start+2,start,start+2,start+3])
+    if tile=='cliff':
+        quad([(-2,2.5,-2),(-2,2.5,2),(2,2.5,2),(2,2.5,-2)],(0,1,0))
+        quad([(-2,0,2),(2,0,2),(2,2.5,2),(-2,2.5,2)],(0,0,1))
+        quad([(2,0,-2),(-2,0,-2),(-2,2.5,-2),(2,2.5,-2)],(0,0,-1))
+        quad([(-2,0,-2),(-2,0,2),(-2,2.5,2),(-2,2.5,-2)],(-1,0,0))
+        quad([(2,0,2),(2,0,-2),(2,2.5,-2),(2,2.5,2)],(1,0,0))
+    else:
+        quad([(-2,0,-2),(-2,0,2),(2,0,2),(2,0,-2)],(0,1,0))
+    count=len(positions)//3
+    pos=attr(positions,'VEC3',count,[-2,0,-2],[2,2.5 if tile=='cliff' else 0,2])
+    norm=attr(normals,'VEC3',count)
+    uv=attr(uvs,'VEC2',count)
+    idx=len(access);access.append({'bufferView':view(struct.pack('<'+'H'*len(indices),*indices),34963),'componentType':5123,'count':len(indices),'type':'SCALAR'})
     for kind in ('basecolor','normal','roughness'):
         data=(ROOT/entry['maps'][kind]['path']).read_bytes()
         if kind=='roughness':
@@ -31,7 +47,7 @@ def build(entry):
     raw=json.dumps(doc,separators=(',',':')).encode();raw+=b' '*((-len(raw))%4)
     out=b'glTF'+struct.pack('<II',2,28+len(raw)+len(blob))+struct.pack('<I4s',len(raw),b'JSON')+raw+struct.pack('<I4s',len(blob),b'BIN\0')+blob
     dest=ROOT/tile/'candidate.glb';dest.write_bytes(out)
-    return {'tileId':tile,'path':str(dest.relative_to(ROOT)),'bytes':len(out),'sha256':hashlib.sha256(out).hexdigest(),'approved':False,'geometry':'flat surface candidate'}
+    return {'tileId':tile,'path':str(dest.relative_to(ROOT)),'bytes':len(out),'sha256':hashlib.sha256(out).hexdigest(),'approved':False,'geometry':'cliff profile candidate' if tile=='cliff' else 'flat surface candidate'}
 def main():
     manifest=json.loads((ROOT/'manifest.json').read_text())
     results=[build(e) for e in manifest['entries']]
