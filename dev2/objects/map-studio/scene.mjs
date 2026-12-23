@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='terrain-waterbed-20261223-r45';
+export const MAP_VIEWER_BUILD_ID='terrain-empty-20261223-r46';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -43,7 +43,9 @@ export async function showCompiled(container,compiled){
  let waterFrameAccumulator=0;
  // Reuse one GPU material per terrain class. No per-cell material allocation.
  const terrainMaterialCache=new Map();
- for(const g of compiled.terrain){
+ // Temporarily remove the old visible 3D map while preserving source data, viewer controls and collision metadata.
+ const renderLegacyTerrain=false;
+ for(const g of (renderLegacyTerrain?compiled.terrain:[])){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);if(Array.isArray(g.normals)&&g.normals.length===g.vertices.length)geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));else geo.computeVertexNormals();
   const uv=[],colors=[],vertical=['cliff','boundary','waterfall','rock-detail'].includes(g.id);
   const normals=geo.getAttribute('normal');
