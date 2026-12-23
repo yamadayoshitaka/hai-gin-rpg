@@ -284,7 +284,16 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "materialCandidateRequirements": {
+        "status": "pending",
+        "surfaceType": "water",
+        "flowDirection": "placement",
+        "transparent": true,
+        "flowSpeedMps": 1,
+        "geometry": "horizontal",
+        "runtimeEnabled": false
+      }
     },
     {
       "id": "MAP_TILE_SEAMLESS_WATERFALL",
@@ -311,7 +320,16 @@
         "type": "mesh",
         "walkable": false
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "materialCandidateRequirements": {
+        "status": "pending",
+        "surfaceType": "water",
+        "flowDirection": "placement",
+        "transparent": true,
+        "flowSpeedMps": 3,
+        "geometry": "vertical",
+        "runtimeEnabled": false
+      }
     },
     {
       "id": "MAP_TILE_SEAMLESS_SHALLOWS",
@@ -338,7 +356,16 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "materialCandidateRequirements": {
+        "status": "pending",
+        "surfaceType": "water",
+        "flowDirection": "placement",
+        "transparent": true,
+        "flowSpeedMps": 0.25,
+        "geometry": "horizontal",
+        "runtimeEnabled": false
+      }
     },
     {
       "id": "MAP_TILE_SEAMLESS_FOREST_FLOOR",
