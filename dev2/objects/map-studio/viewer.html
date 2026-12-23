@@ -138,20 +138,7 @@ try{
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
  if(!registered&&!transferred&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-wide-v2')){
-  const width=96,height=72,cellSizeM=2;
-  const cells=Array.from({length:width*height},(_,i)=>{
-   const x=i%width,z=Math.floor(i/width);
-   const ridge=Math.max(0,1-Math.abs(x-65)/31),north=Math.max(0,1-Math.abs(z-23)/28);
-   const mountain=25*ridge*ridge*north;
-   const trail=36+Math.round(10*Math.sin(x/22)),road=Math.abs(z-trail)<=2;
-   const cave=x>=73&&x<=81&&z>=17&&z<=23;
-   const cliff=mountain>13&&!road&&(x+z)%13<3;
-   const tile=cave?'rock':road?'road':cliff?'cliff':mountain>9?'rock':mountain>2?'slope':'grass';
-   return {tile:tiles.has(tile)?tile:'grass',height:Math.round((cave?12:road?Math.min(12,mountain):mountain)*4)/4,effect:'normal'};
-  });
-  const sample={version:1,width,height,cellSizeM,cells,instances:[],world:{season:'summer',weather:'clear',minutes:720,temperatureC:20}};
-  status.textContent='試験マップ：街道・山岳勾配・洞窟入口予定地（洞窟内部は未実装）';
-  attachPerson(sample);result=await showMap(scene,sample,tiles,assets);await showWeather(sample.world);
+  throw Error('マップ未選択です。2Dマップ編集からエリンドル大陸の配置を読み込み、3D表示を実行してください。');
  }else if(registered){
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
   const response=await fetch(registered,{cache:'no-store'});if(!response.ok)throw Error('登録マップがありません');
