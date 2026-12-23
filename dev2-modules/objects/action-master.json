@@ -232,6 +232,18 @@
       "label": "流水音の再生・停止",
       "category": "audio",
       "requestedState": null
+    },
+    {
+      "id": "set_walk_speed",
+      "label": "歩行速度設定",
+      "category": "locomotion",
+      "requestedState": null
+    },
+    {
+      "id": "reload_map_viewer",
+      "label": "3Dマップ再試行",
+      "category": "navigation",
+      "requestedState": null
     }
   ],
   "policy": {
