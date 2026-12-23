@@ -2484,3 +2484,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 既存の動作・描画を一括削除して破壊するのではなく、マスタ化した機能ごとに固定処理を撤去する。旧環境の変更は禁止。
 - 第一段階: `map-studio/avatar-motion.mjs` のクリップ名の正規表現による人物専用推定（idle/walk/run/日本語別名）と固定ID配列を廃止し、アクションマスタのlocomotionポリシーとclipBindingだけで解決。SHA `aa949ed6e143718e519c3c329843abf318d09b19`。
 - 残課題: ビューア内の固定キャラクタ挙動/地形生成/各オブジェクトの個別処理を棚卸しし、順次マスタ駆動へ移行。全固定コード削除、実機/Actions検証は未完了。
+
+### 2026-12-23 新規マップチップ10件を共通オブジェクトマスタに統合
+- `dev2-modules/objects/registry.json` に `MAP_TILE_SURFACE_001`〜`010` を登録。ID/分類/名称/タイルID/材質・GLB予定名/歩行可否/未承認・アップロード待ちを管理。SHA `bf515656ea77ee8cf4ae5aec7048130b46956fd1`。
+- `registry.html` のtile-registry別注入・流水ASSY固定注入を撤去。オブジェクト一覧は共通registry.jsonのみを起点にする。旧流水・破壊音固定試験リンクも撤去。SHA `d9a37136c41f2dac455e2c75507100e7ea52f046`。
+- `tile-registry.json` は現時点で2Dスタジオ互換の配置カタログとして残存。次工程で共通マスタから生成/参照する形に一本化すること。WebP/GLB実体のGitHubアップロード、統合・公開、画面検証は未完了。
