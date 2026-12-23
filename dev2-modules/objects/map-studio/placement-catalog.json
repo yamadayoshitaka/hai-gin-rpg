@@ -48,9 +48,7 @@
         {
           "id": "rocks",
           "name": "独立岩",
-          "items": [
-            "ASSY_ROCK_001"
-          ]
+          "items": []
         },
         {
           "id": "vegetation",
