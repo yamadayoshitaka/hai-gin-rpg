@@ -1,3 +1,9 @@
+### 2026-12-23 2Dマップ配置の共通オブジェクトマスタ一元化
+- ユーザー指摘：存在しないオブジェクトは表示しない。個別画面の固定候補は廃止し、共通オブジェクト一覧を唯一の管理起点とする。
+- `dev2-modules/objects/map-studio/index.html` 修正コミット `b32e623b056aefab0bebdbf77a8fab3f66f6236a`：`registry.json` の分類から選択UIを動的生成。map_tile固定フィルタを廃止。削除/廃止/無効化・モデルパス欠落を除外。候補は未承認と明記。
+- dev2-objectsのGit treeとregistry.json照合時点で21件の登録候補すべてにモデルパスが存在。実GLBのロード成功、材質・承認、3D配置、Pages公開は未検証。
+- 残課題：3D側のcandidate限定フィルタ、モデル承認状態と配置可能状態の厳密統一、2D→3Dの歩行セル不足、公開・実機検証。登録マスタ自体は無断削除しない。
+
 ### 2026-12-23 DEV2マップ初期化構文エラーと地形試験復旧
 - ユーザーAndroid画面で「Uncaught SyntaxError: Illegal return statement」を確認。原因：`dev2-modules/objects/map-studio/viewer.html` のtype=moduleスクリプトのトップレベルtryブロック内に `return;` があり、JavaScript構文として不正。
 - 修正コミット `826eebd0081f28efb75ed292a9de6d06d51900ef`：不正returnを削除し、マップ未保存時に96×72セルの草地・岩・斜面・山岳勾配・曲線街道・洞窟入口予定地を試験生成して既存showMapへ渡す。
