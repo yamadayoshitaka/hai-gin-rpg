@@ -9,23 +9,27 @@ try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  const registry=await loadJSON('./registry.json');
  if(!registry.items.some(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false))throw Error('未登録または無効なオブジェクト');
- const transfer=await loadJSON('./asset-transfer.json');
- const graph=buildObjectGraph(registry,transfer);
- const resolved=graph.resolve(id,{allowCandidate:true});
- const item=resolved.object?.data;
- if(item&&!resolved.ok)throw Error('参照不整合: '+resolved.diagnostics.map(x=>x.code).join(','));
+ const item=registry.items.find(x=>x.id===id);
+ if(item?.categoryId!=='map_tile'){
+  const transfer=await loadJSON('./asset-transfer.json');
+  const graph=buildObjectGraph(registry,transfer);
+  const resolved=graph.resolve(id,{allowCandidate:true});
+  if(!resolved.ok)throw Error('参照不整合: '+resolved.diagnostics.map(x=>x.code).join(','));
+ }
  document.querySelector('#name').textContent=item?.name??id;
  const refs=item?.generationAssetRefs??[];
  const assetId=objectId(refs.find(x=>x.status==='candidate')?.assetId??id);
  const root='./generated/'+assetId+'/';
- const candidatePath=item?.candidateModel??('generated/'+assetId+'/candidate.glb');
+ const tilePath=item?.surface?.repoPath;
+ const candidatePath=tilePath?.startsWith('dev2-modules/objects/')?tilePath.slice('dev2-modules/objects/'.length):(item?.candidateModel??('generated/'+assetId+'/candidate.glb'));
  const candidateURL=new URL(candidatePath,location.href);
- if(candidateURL.origin!==location.origin||!candidateURL.pathname.startsWith(new URL('./generated/',location.href).pathname))throw Error('GLB参照先不正');
+ const allowedRoot=new URL('./',location.href).pathname;
+ if(candidateURL.origin!==location.origin||!candidateURL.pathname.startsWith(allowedRoot)||candidatePath.includes('..')||!candidatePath.endsWith('.glb'))throw Error('GLB参照先不正');
  const preview=await loadJSON(root+'preview-status.json').catch(()=>null);
  if(!item&&preview?.status!=='prototype_only')throw Error('未登録モデル');
  const response=await fetch(candidateURL.href,{method:'HEAD'});
  if(!response.ok)throw Error('GLB未登録: HTTP '+response.status);
- const label=preview?.status==='prototype_only'?'未承認・試作モデル':'候補モデル・正式版未照合';
+ const label=item?.categoryId==='map_tile'?'登録済みマップチップ':(preview?.status==='prototype_only'?'未承認・試作モデル':'候補モデル・正式版未照合');
  model.addEventListener('load',()=>status.textContent=label+' / 表示成功');
  model.addEventListener('error',()=>status.textContent='GLB読込失敗');
  status.textContent=label+' / 読込中';
