@@ -43,6 +43,36 @@ function previewTexture(id){
  texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
  textureCache.set(id,texture);return texture;
 }
+// Candidate-independent micro-normal map: repeatable, low-cost PBR relief for all 16 surfaces.
+const normalCache=new Map();
+function surfaceNormal(id){
+ if(normalCache.has(id))return normalCache.get(id);
+ const source=previewTexture(id).image, w=source.width,h=source.height;
+ const ctx=source.getContext('2d'),pixels=ctx.getImageData(0,0,w,h).data;
+ const out=document.createElement('canvas');out.width=w;out.height=h;
+ const oc=out.getContext('2d'),im=oc.createImageData(w,h);
+ const luminance=(x,y)=>{const i=(((y+h)%h)*w+(x+w)%w)*4;return (pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255};
+ const strength=/rock|boulder|gravel|pebble/.test(id)?3.2:/soil|sand/.test(id)?1.7:1.25;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const dx=(luminance(x+1,y)-luminance(x-1,y))*strength;
+  const dy=(luminance(x,y+1)-luminance(x,y-1))*strength;
+  const inv=1/Math.hypot(dx,dy,1),i=(y*w+x)*4;
+  im.data[i]=Math.round(127.5*(1-dx*inv));im.data[i+1]=Math.round(127.5*(1-dy*inv));
+  im.data[i+2]=Math.round(127.5*(1+inv));im.data[i+3]=255;
+ }
+ oc.putImageData(im,0,0);
+ const tex=new THREE.CanvasTexture(out);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+ tex.repeat.set(3,3);tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ normalCache.set(id,tex);return tex;
+}
+function pbrMaterial(id){
+ return new THREE.MeshStandardMaterial({
+  map:previewTexture(id),normalMap:surfaceNormal(id),
+  normalScale:new THREE.Vector2(.65,.65),
+  roughness:/water/.test(id)?.22:/rock|boulder/.test(id)?.86:/dark_soil|moss/.test(id)?.91:.97,
+  metalness:0,side:THREE.DoubleSide
+ });
+}
 function height(x,z){const base=.27*Math.sin(x*.6)*Math.cos(z*.52)+.15*Math.sin(x*1.4+z*.5);const slope=-z*.13;const river=Math.exp(-Math.pow((x-.6*Math.sin(z*.45))/Math.max(.4,waterWidth*.48),4));if(shape.value==='river')return slope+base*.45-1.5*river;if(shape.value==='flat')return base*.16;if(shape.value==='cliff')return base+1.6*Math.tanh(x*2);return slope+base;}
 async function applyCandidateTexture(id,revision){if(externalTextures.has(id)){if(revision===buildRevision&&terrain){terrain.material.map=externalTextures.get(id);terrain.material.needsUpdate=true}return}try{const url='./generated/'+encodeURIComponent(id)+'.webp';const res=await fetch(url,{method:'HEAD'});if(!res.ok)return;const tex=await new THREE.TextureLoader().loadAsync(url);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(3,3);tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());externalTextures.set(id,tex);if(revision===buildRevision&&terrain){terrain.material.map=tex;terrain.material.needsUpdate=true;stats.textContent+=' / 登録済みWebP候補を適用（未承認）'}}catch(e){console.warn('candidate texture unavailable',id,e)}}
 async function applyCandidateGlb(id,revision){
@@ -60,7 +90,7 @@ async function applyCandidateGlb(id,revision){
  }catch(e){console.warn('GLB candidate unavailable, using procedural mesh',id,e)}
 }
 function build(){const revision=++buildRevision;if(terrain){scene.remove(terrain);terrain.geometry.dispose();terrain.material.dispose()}if(foam){scene.remove(foam);foam.geometry.dispose();foam.material.dispose();foam=null}if(water){scene.remove(water);water.geometry.dispose();water.material.dispose();waterFlowTexture?.dispose();water=null;waterFlowTexture=null}
-const geo=new THREE.PlaneGeometry(size,size,grid,grid);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,height(pos.getX(i),pos.getZ(i)));geo.computeVertexNormals();terrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:previewTexture(sel.value),roughness:1,side:THREE.DoubleSide}));scene.add(terrain);void applyCandidateTexture(sel.value,revision);void applyCandidateGlb(sel.value,revision);
+const geo=new THREE.PlaneGeometry(size,size,grid,grid);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,height(pos.getX(i),pos.getZ(i)));geo.computeVertexNormals();terrain=new THREE.Mesh(geo,pbrMaterial(sel.value));scene.add(terrain);void applyCandidateTexture(sel.value,revision);void applyCandidateGlb(sel.value,revision);
 if(shape.value==='river'){const g=new THREE.PlaneGeometry(Math.min(11,waterWidth*.82),size,12,48);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const z=p.getZ(i),x=p.getX(i);p.setXYZ(i,x+.6*Math.sin(z*.45),-z*.13-0.75,z)}g.computeVertexNormals();
 const c=document.createElement('canvas');c.width=c.height=128;const ctx2=c.getContext('2d');ctx2.fillStyle='#4b9bb0';ctx2.fillRect(0,0,128,128);
 for(let i=0;i<150;i++){const x=(i*67)%128,y=(i*43)%128;ctx2.strokeStyle=i%3?'rgba(178,232,241,.19)':'rgba(22,89,114,.16)';ctx2.lineWidth=i%3?1:2;ctx2.beginPath();ctx2.moveTo(x,y);ctx2.lineTo(x+3,y+8);ctx2.stroke()}
