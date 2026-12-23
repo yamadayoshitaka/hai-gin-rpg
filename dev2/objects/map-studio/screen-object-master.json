@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "source": {
+    "branch": "dev",
+    "file": "index.html",
+    "method": "copied-and-adapted",
+    "design": "dark navy radial-gradient background, gold type and framed panel",
+    "note": "DEV source style copied into DEV2 assets; no runtime dependency on dev"
+  },
+  "components": [
+    {
+      "id": "loading-overlay",
+      "name": "ロード画面",
+      "screen": "map-3d-viewer",
+      "overlay": true,
+      "theme": {
+        "background": "radial-gradient(ellipse at 50% 28%,#293f5b,#070d1b 73%)",
+        "foreground": "#f4e8d0",
+        "accent": "#ffe2a3",
+        "border": "#9b8559"
+      },
+      "elements": [
+        "title",
+        "stage",
+        "progressbar",
+        "progressText"
+      ],
+      "states": [
+        "loading",
+        "complete",
+        "error"
+      ],
+      "maxWaitSeconds": 30
+    }
+  ],
+  "rules": {
+    "blockUntilSceneReady": true,
+    "progressMode": "stage-based-not-byte-accurate",
+    "hideOnSuccess": true,
+    "showErrorOnFailure": true
+  }
+}

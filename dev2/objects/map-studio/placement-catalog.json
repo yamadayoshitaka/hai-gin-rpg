@@ -127,5 +127,20 @@
     "building": "buildings",
     "object": "nature",
     "map_tile": "terrain"
+  },
+  "assemblyReferences": {
+    "ASSY_ROCK_001": {
+      "definition": "../map-tiles/ASSY_ROCK_001.json",
+      "preview": "../map-tiles/preview.html?material=rock",
+      "status": "candidate",
+      "approved": false,
+      "productionPlacement": false,
+      "materialOptions": [
+        "rock",
+        "moss_rock",
+        "gravel"
+      ],
+      "dimensionsEditable": true
+    }
   }
 }
