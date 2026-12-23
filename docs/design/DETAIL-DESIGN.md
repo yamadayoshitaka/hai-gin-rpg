@@ -3320,3 +3320,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 流水視認性修正
 - ab7de5e2 scene.mjs: 単色basecolorのUV移動をnormalMapのUV移動へ変更。既存マスタ速度・有効化条件維持。統合・実機未確認。滝のUV方向と反射品質は別途確認。旧環境変更なし。
+
+
+### 2026-12-24 滝UV軸補正
+- 7e611665: scene.mjs 水平水面はV軸、既存滝GLBは傾斜に沿うU軸をスクロール。GLB再生成なし。流れの符号・反射・実機描画は未検証。旧環境変更なし。
