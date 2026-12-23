@@ -36,7 +36,11 @@
         "static": true,
         "glbFilename": "grassland.glb",
         "repoPath": null
-      }
+      },
+      "tileId": "grassland_surface",
+      "color": "#719d42",
+      "walkable": true,
+      "viewer": "../map-tiles/preview.html"
     }
   ]
 }
