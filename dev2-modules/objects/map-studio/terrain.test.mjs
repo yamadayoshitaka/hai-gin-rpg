@@ -108,3 +108,16 @@ import {riverFlowAt} from './terrain.mjs';
  assert.deepEqual(pond.waterFlow,{dx:0,dz:0},'flat pond must not scroll');
  console.log('compiled river GPU flow vector passed');
 }
+
+// Indexed river surfaces reuse vertices instead of duplicating every triangle.
+{
+ const river={width:1,height:1,cellSizeM:2,cells:[{tile:'water',height:0}],instances:[]};
+ const compiled=compileMap(river,palette,new Map());
+ for(const id of ['water','soil']){
+  const group=compiled.terrain.find(g=>g.id===id);
+  assert.equal(group.vertices.length/3,16, '3x3 indexed surface has 16 unique vertices');
+  assert.equal(group.indices.length,54,'3x3 surface has 18 triangles');
+  assert.equal(group.uvs.length,32,'UVs are assigned per unique vertex');
+ }
+ console.log('indexed layered river surface compaction passed');
+}
