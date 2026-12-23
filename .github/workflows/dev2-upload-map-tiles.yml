@@ -4,6 +4,8 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/upload-inbox/*.zip'
+      - 'dev2-modules/objects/scripts/import_tile_zip.py'
+      - '.github/workflows/dev2-upload-map-tiles.yml'
   workflow_dispatch:
 permissions:
   contents: write
