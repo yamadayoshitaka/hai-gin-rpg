@@ -75,6 +75,16 @@ import {riverLayerMeshes} from './terrain.mjs';
  console.log('layered riverbed and irregular shoreline tests passed');
 }
 
+// ASSY water presets must change actual water geometry, not only UV flow speed.
+{
+ const base={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}]};
+ const stream=riverLayerMeshes({...base,waterPreset:'stream'},1,0).water.vertices;
+ const wide=riverLayerMeshes({...base,waterPreset:'wideRiver'},1,0).water.vertices;
+ assert(stream[0]>wide[0],'stream shoreline must inset more than wide river');
+ assert(stream.every(Number.isFinite)&&wide.every(Number.isFinite));
+ console.log('water ASSY preset geometry widths passed');
+}
+
 // Adjacent river tiles must share a continuous water edge, including elevation.
 {
  const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:0},{tile:'water',height:0}],instances:[]};
