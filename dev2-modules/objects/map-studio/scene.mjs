@@ -107,7 +107,7 @@ export async function showCompiled(container,compiled){
    // A merged parent mesh cannot be safely decomposed: keep the parent as authoritative.
    const names=[];obj.traverse(node=>{if(node.isMesh)names.push((node.name||'').toLowerCase())});
    const id=(part.assetId||'').toLowerCase();
-   const alreadyIncluded=id&&names.some(name=>name.includes(id)||name.includes(id.replace(/_\\d+$/,'')));
+   const alreadyIncluded=id&&names.some(name=>name.includes(id)||name.includes(id.replace(/_\d+$/,'')));
    if(alreadyIncluded)return;
    const child=(await cache.get(part.model)).scene.clone(true);
    child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
