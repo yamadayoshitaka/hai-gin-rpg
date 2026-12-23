@@ -2126,3 +2126,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `82177357110ed102a2bcf11789499bb7939a6049`、テスト `77bf82698e2f240aab6f3df11bd0e335f19868df`。
 - 検証: 前回の `b8e48a7275` に対する地形回帰/REG04/REG05/REG07/統合は全success。今回の変更のActions/公開/実機性能は未確認。公開run `51277859430` は確認時in_progress。
 - 未解決: 実機描画計測、リアルPBR素材、本編フィールド接続、正式な物理システム。
+
+
+### 2026-12-23 岩石と地形のめり込み緩和
+- 原因: 岩石中心のY位置が高さの0.45〜0.50倍で、凹凸や回転時に地面へ深く埋まりやすい。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 主岩および散布岩の高さ基準を地形サンプルの高さ＋岩高さの0.6倍へ変更。地形サンプル参照は維持。回帰テスト追加。
+- コミット: 実装 `df9cc6ac9ca1dcde24b377cbf3dd05b32c76389d`、テスト `7f0ba6731de6e411d6858e8d189eb9b5369f480f`。
+- 検証: 直前のPBR共有 `82177357110e` は地形回帰/REG04/REG05/REG07/統合がすべてsuccess。公開run `51278066203` はsuccess。今回のActions/公開/実機は未確認。
+- 制約と未解決: 今回はプレビュー配置の緩和のみ。岩石の接地面を正確に求める地形コリジョン対応、斜面に沿う回転、岩石と地形の自然な融合、実写PBR素材、本編配置は未実装。
