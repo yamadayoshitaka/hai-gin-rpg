@@ -38,5 +38,28 @@
     "progressMode": "stage-based-not-byte-accurate",
     "hideOnSuccess": true,
     "showErrorOnFailure": true
+  },
+  "architecture": {
+    "role": "ui-root",
+    "mandatoryForAllScreens": true,
+    "screenDefinitionSource": "screen-object-master.json",
+    "objectMaster": "../registry.json",
+    "actionMaster": "../action-master.json",
+    "actionRules": "../action-rules.json",
+    "dispatchContract": "screen master component event binding -> action master ID -> generic action runtime -> live object master",
+    "prohibit": [
+      "hardcoded-object-id-in-screen",
+      "screen-local-behavior-logic",
+      "independent-object-catalog",
+      "unregistered-action-dispatch"
+    ],
+    "unregisteredScreenPolicy": "reject",
+    "unregisteredActionPolicy": "reject",
+    "deletedObjectPolicy": "hide-and-reject-action",
+    "scope": "all-existing-and-future-screens",
+    "router": "../screen-action-router.mjs",
+    "screenLayouts": "screen-layouts.json",
+    "validation": "reject unknown screen/component/action/object",
+    "deletionPropagation": "all UI queries and dispatches resolve against live object master"
   }
 }

@@ -102,194 +102,6 @@
       "behaviorVerification": "pending"
     },
     {
-      "id": "slope-gentle",
-      "name": "緩勾配",
-      "categoryId": "slope",
-      "dimensions": {
-        "width": 5,
-        "depth": 5,
-        "height": 1
-      },
-      "profileRefs": {
-        "optimization": "static",
-        "environment": "outdoor",
-        "animation": "none",
-        "audio": "none"
-      },
-      "collision": {
-        "type": "surface",
-        "walkable": true
-      },
-      "physics": {
-        "materialProfile": "stone",
-        "bodyType": "static",
-        "gravityEnabled": false,
-        "massKg": null,
-        "massMode": "estimated-volume",
-        "solidFraction": 0.5,
-        "centerOfMass": "geometry",
-        "sleepEnabled": true,
-        "collisionEnabled": true,
-        "destructionBodyType": null,
-        "destructionGravityEnabled": false,
-        "solidFractionSource": "analytic-wedge",
-        "estimatedVolumeM3": 12.5,
-        "estimatedMassKg": 32500,
-        "estimatedMassSource": "analytic-wedge"
-      },
-      "destructible": false,
-      "flammable": false,
-      "legacyModel": {
-        "type": "ramp",
-        "status": "pending"
-      },
-      "activeRevision": null,
-      "candidateRevision": null,
-      "status": "legacy-imported",
-      "behaviorVerification": "pending"
-    },
-    {
-      "id": "slope-steep",
-      "name": "急勾配",
-      "categoryId": "slope",
-      "dimensions": {
-        "width": 5,
-        "depth": 5,
-        "height": 3
-      },
-      "profileRefs": {
-        "optimization": "static",
-        "environment": "outdoor",
-        "animation": "none",
-        "audio": "none"
-      },
-      "collision": {
-        "type": "surface",
-        "walkable": true
-      },
-      "physics": {
-        "materialProfile": "stone",
-        "bodyType": "static",
-        "gravityEnabled": false,
-        "massKg": null,
-        "massMode": "estimated-volume",
-        "solidFraction": 0.5,
-        "centerOfMass": "geometry",
-        "sleepEnabled": true,
-        "collisionEnabled": true,
-        "destructionBodyType": null,
-        "destructionGravityEnabled": false,
-        "solidFractionSource": "analytic-wedge",
-        "estimatedVolumeM3": 37.5,
-        "estimatedMassKg": 97500,
-        "estimatedMassSource": "analytic-wedge"
-      },
-      "destructible": false,
-      "flammable": false,
-      "legacyModel": {
-        "type": "ramp",
-        "status": "pending"
-      },
-      "activeRevision": null,
-      "candidateRevision": null,
-      "status": "legacy-imported",
-      "behaviorVerification": "pending"
-    },
-    {
-      "id": "step-stone",
-      "name": "石段差",
-      "categoryId": "slope",
-      "dimensions": {
-        "width": 5,
-        "depth": 5,
-        "height": 0.3
-      },
-      "profileRefs": {
-        "optimization": "static",
-        "environment": "outdoor",
-        "animation": "none",
-        "audio": "none"
-      },
-      "collision": {
-        "type": "surface",
-        "walkable": true
-      },
-      "physics": {
-        "materialProfile": "stone",
-        "bodyType": "static",
-        "gravityEnabled": false,
-        "massKg": null,
-        "massMode": "estimated-volume",
-        "solidFraction": 1,
-        "centerOfMass": "geometry",
-        "sleepEnabled": true,
-        "collisionEnabled": true,
-        "destructionBodyType": null,
-        "destructionGravityEnabled": false,
-        "solidFractionSource": "current-box-geometry",
-        "estimatedVolumeM3": 7.5,
-        "estimatedMassKg": 19500,
-        "estimatedMassSource": "current-box-geometry"
-      },
-      "destructible": false,
-      "flammable": false,
-      "legacyModel": {
-        "type": "step",
-        "status": "pending"
-      },
-      "activeRevision": null,
-      "candidateRevision": null,
-      "status": "legacy-imported",
-      "behaviorVerification": "pending"
-    },
-    {
-      "id": "cliff-rock",
-      "name": "岩の崖",
-      "categoryId": "slope",
-      "dimensions": {
-        "width": 5,
-        "depth": 5,
-        "height": 5
-      },
-      "profileRefs": {
-        "optimization": "static",
-        "environment": "outdoor",
-        "animation": "none",
-        "audio": "none"
-      },
-      "collision": {
-        "type": "surface",
-        "walkable": false
-      },
-      "physics": {
-        "materialProfile": "stone",
-        "bodyType": "static",
-        "gravityEnabled": false,
-        "massKg": null,
-        "massMode": "estimated-volume",
-        "solidFraction": 1,
-        "centerOfMass": "geometry",
-        "sleepEnabled": true,
-        "collisionEnabled": true,
-        "destructionBodyType": null,
-        "destructionGravityEnabled": false,
-        "solidFractionSource": "current-box-geometry",
-        "estimatedVolumeM3": 125,
-        "estimatedMassKg": 325000,
-        "estimatedMassSource": "current-box-geometry"
-      },
-      "destructible": false,
-      "flammable": false,
-      "legacyModel": {
-        "type": "cliff",
-        "status": "pending"
-      },
-      "activeRevision": null,
-      "candidateRevision": null,
-      "status": "legacy-imported",
-      "behaviorVerification": "pending"
-    },
-    {
       "id": "stairs-stone",
       "name": "石階段",
       "categoryId": "floor",
@@ -10555,22 +10367,6 @@
       "partDefinition": "unified/engine/candidates/BUILDING_DETAILED_001/assembly.json"
     },
     {
-      "id": "MAP_TILE_CANDIDATE_001",
-      "name": "高低差マップチップ",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "candidateModel": "unified/examples/MAP_TILE_CANDIDATE_001/candidate.glb",
-      "candidateRevision": "9c35ca754a2e5366711c6902f2c78f161cdbcffec87bcd0160e4194162201f1c",
-      "activeRevision": null,
-      "status": "candidate",
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "viewerEnabled": true,
-      "referenceAssetId": "MAP_TILE_REF_001",
-      "viewerMaterialId": "GRASS_DRAFT",
-      "candidateMetadata": "unified/examples/MAP_TILE_CANDIDATE_001/candidate.json"
-    },
-    {
       "id": "PERSON_STRATEGIST_002",
       "name": "軍師（人体・戦闘モーション新試作）",
       "categoryId": "person",
@@ -10603,6 +10399,356 @@
       "viewerMaterialId": "FABRIC_NAVY_COAT",
       "candidateMetadata": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.json",
       "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json"
+    },
+    {
+      "id": "MAP_TILE_SURFACE_001",
+      "name": "平原・草地",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_grassland",
+      "status": "material-draft",
+      "materialName": "grassland.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "grassland.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "grassland.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_002",
+      "name": "密生草地",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_dense_grass",
+      "status": "material-draft",
+      "materialName": "dense_grass.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "dense_grass.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "dense_grass.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_003",
+      "name": "草地・土混合",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_grass_soil",
+      "status": "material-draft",
+      "materialName": "grass_soil.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "grass_soil.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "grass_soil.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_004",
+      "name": "土壌",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_soil",
+      "status": "material-draft",
+      "materialName": "soil.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "soil.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "soil.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_005",
+      "name": "砂利",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_gravel",
+      "status": "material-draft",
+      "materialName": "gravel.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "gravel.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "gravel.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_006",
+      "name": "岩肌",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_rock",
+      "status": "material-draft",
+      "materialName": "rock.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "rock.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "rock.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_007",
+      "name": "雪原",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_snow",
+      "status": "material-draft",
+      "materialName": "snow.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "snow.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "snow.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_008",
+      "name": "川底",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_streambed",
+      "status": "material-draft",
+      "materialName": "streambed.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "streambed.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "streambed.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_009",
+      "name": "静的水面",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_water_static",
+      "status": "material-draft",
+      "materialName": "water_static.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "water_static.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "water_static.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": false
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SURFACE_010",
+      "name": "苔岩",
+      "domain": "map_tile",
+      "categoryId": "map_tile",
+      "tileId": "surface_moss_rock",
+      "status": "material-draft",
+      "materialName": "moss_rock.webp",
+      "placeable": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "assetStatus": "upload-pending",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "moss_rock.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "moss_rock.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "collision": {
+        "type": "surface",
+        "walkable": true
+      },
+      "actionBindings": [],
+      "activeRevision": null,
+      "candidateRevision": null
     }
   ]
 }
