@@ -2799,3 +2799,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-tiles/preview.html` の旧手続き型岩・地形・流水UI/描画処理を撤去し、廃止案内の静的ページに置換（SHA `6560b846949a87b71dc1ec8f1c2d5566a6592fbe`）。
 - `registry.html` の旧テストビューアリンク・未承認の個別テストメッシュリンクを撤去（SHA `bf53ca8fc9860a8a0994694e9818125596a2e21d`）。共通マスタの新16候補は保持し、旧10候補は復活させない。
 - 新16 GLB/WebPはローカルZIPのみ。GitHubへの画像・GLB実体アップロード、公開・回帰テストは未完了。旧DEV/STAGE/PROD/旧OW変更なし。
+
+### 2026-12-23 マップチップ一覧の実体存在フィルタ（ユーザー受入条件）
+- 要件: 先ほど生成したWebP貼付済みGLBのみオブジェクト一覧から個別参照。GLB・テクスチャのいずれかがないマップチップ候補は項目自体を非表示。旧10件は削除維持。建物・人物・家具の一覧には影響させない。
+- `registry.html` の共通正本 `registry.json` から一覧を組む箇所に、マップチップだけ `surface.repoPath` と `texture.repoPath` の両方が存在する条件を追加。SHA `73e8b486c392c746cb50ce5cab48bafdf53ee94f`。未公開16候補は登録正本に残るが一覧には表示されない。
+- 現在GitHubに新16種のGLB/WebP実ファイル未登録のため、表示対象0件が正しい。ローカルZIP `silver_reign_map_tiles_16_glb.zip` に生成済み。GitHub転送手段が未確立で、個別GLBビューア接続・公開・実機検証は未完了。虚偽の公開表示を避ける。
