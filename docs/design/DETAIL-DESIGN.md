@@ -1774,3 +1774,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Implementation commit: `0d52d2b87e00441d1ead35ae32765360f756d70b`.
 - Critical deployment dependency: `viewer.html` imports `scene.bundle.js?v=terrain-loading-20261223-r43`, not `scene.mjs` directly. Changes to source modules require rebuilding and committing `scene.bundle.js` before they affect the published viewer. No bundle rebuild or CI execution was performed in this change.
 - Status: source-only change; not yet tested or published. No approval of candidate textures, no GLB regeneration, no changes to old branches.
+
+### 2026-12-23 DEV2 r43 showcase river grade and animation correction
+- User report/screenshot: showcase river appears static and lacks a carved downstream channel.
+- Root cause: `demo-map.mjs` generated the river from the same uncarved terrain elevation as neighboring cells and returned no `waterFlow`; scene water UV animation therefore defaulted to `{dx:0,dz:0}`.
+- Change: carve a smooth river channel in `heightAt`, add a mild downstream elevation gradient, place the river surface above its channel, and return a nonzero downstream `waterFlow` to the existing shared GPU water UV animator.
+- Code commit: `3a811ce1cd12af203f811c5517f5750e3458068d`; regression tests `1632b5347ef3bbb52f453c11fa4003d3926653a8`, fixture isolation `609fa2c22d93236ef9ac626d029ba7ffc829b014`.
+- Scope: DEV2 showcase map only. Registered editable maps retain their own terrain generation and river flow logic; no old branch or GLB changed.
+- Validation: source and test committed; Actions result, integration/publication and visual flow on Android not yet confirmed. Remaining: verify UV movement visually and adjust local river banks, foam, waterfalls, texture realism.
