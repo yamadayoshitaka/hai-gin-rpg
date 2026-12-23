@@ -2430,3 +2430,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `.github/workflows/dev2-unified.yml` からこの仮チップを生成する専用stepと一時的なループ除外を削除（SHA `70a2ec4f355b2d86e35ede8abd9e26b5ed92fbe1`）。既存の建築物・マップチップ共通生成エンジンは維持。
 - 既存流水ASSY `map-tiles/ASSY_WATER_FLOW_001.json` とプレビュー `map-tiles/preview.html` は削除しない。Actions一時成果物はGitの追跡ファイルとは別であり、過去の実行artifactの削除は未実施。
 - 今後は画像・参照を基準に既存バッチへ入力し、仮形状を完成品として登録しない。
+
+### 2026-12-23 平原サーフェス・マップチップの登録（画像実体は未登録）
+- `dev2-modules/objects/map-tiles/tile-registry.json` に `MAP_TILE_GRASSLAND_001`（平原・草地サーフェス）を `pending-texture-asset` / 未承認として登録。SHA `7d0eab9d73fb301931b4947b7f4333cf70808eb2`。
+- 同一ワールドUV原点・同一UVスケール4m・repeat・mipmap・境界アルファマスクによる異材質混合を継ぎ目対策条件とする。隣接タイル間の法線連続性検証も必須。
+- このチャットで生成した画像は素材一覧の概念シートであり、個別のシームレス画像ファイルをGitHubに格納できていない。`albedoPath` 等はnull、GLBも未生成。シームレス性は未検証。公開・本編配置禁止。
+- 次工程: 平原草地の単一正方形シームレスAlbedo素材を作成・GitHubへ実体登録し、既存サーフェスに貼って4方向繰り返しの継ぎ目検証。新規生成エンジンは追加しない。
