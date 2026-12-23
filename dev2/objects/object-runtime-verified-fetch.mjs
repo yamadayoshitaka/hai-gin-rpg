@@ -4,6 +4,8 @@ export async function fetchVerifiedRuntimeGlb(url,{sha256,fetchImpl=fetch,crypto
  if(!cryptoImpl?.subtle?.digest)throw new Error('SHA256_UNAVAILABLE');
  const response=await fetchImpl(url,{cache:'no-store',credentials:'same-origin'});
  if(!response.ok)throw new Error('APPROVED_MODEL_FETCH_FAILED');
+ // Reject redirects outside the requested origin when the fetch response exposes its final URL.
+ if(response.url&&new URL(response.url).origin!==new URL(url).origin)throw new Error('APPROVED_MODEL_CROSS_ORIGIN_REDIRECT');
  const bytes=await response.arrayBuffer();
  if(bytes.byteLength<24||bytes.byteLength>128*1024*1024)throw new Error('INVALID_GLB_SIZE');
  const view=new DataView(bytes);

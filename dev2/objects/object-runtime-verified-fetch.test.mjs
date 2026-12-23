@@ -105,3 +105,13 @@ test('GLB JSON chunk shorter than four bytes is rejected',async()=>{
  const hash=createHash('sha256').update(invalid).digest('hex');
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/empty-json.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
 });
+
+test('cross-origin redirected approved GLB is rejected before reading body',async()=>{
+ let read=false;
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/model.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,url:'https://attacker.test/model.glb',arrayBuffer:async()=>{read=true;return bytes.buffer}})}),/APPROVED_MODEL_CROSS_ORIGIN_REDIRECT/);
+ assert.equal(read,false);
+});
+test('same-origin redirect keeps GLB verification enabled',async()=>{
+ const result=await fetchVerifiedRuntimeGlb('https://example.test/model.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,url:'https://example.test/moved.glb',arrayBuffer:async()=>bytes.buffer.slice(0)})});
+ assert.equal(result.byteLength,bytes.byteLength);
+});
