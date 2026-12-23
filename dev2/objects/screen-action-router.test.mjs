@@ -129,7 +129,7 @@ test('map viewer never offers deleted or disabled character models',async()=>{
  const {readFile}=await import('node:fs/promises');
  const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
  assert.match(html,/a\.domain==='person'&&!\['retired','deleted','disabled'\]\.includes\(a\.status\)&&a\.active!==false/);
- assert.match(html,/a\.status==='candidate'&&a\.active!==false/);
+ assert.match(html,/\[a\.candidateModel,a\.activeModel,a\.surface\?\.repoPath\]\.some/);
 });
 
 test('compiled map removes instances not present in the live object master before rendering',async()=>{
