@@ -2866,3 +2866,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 マップチップ16種類のテクスチャローダ接続
 - `map-tiles/generated/manifest.json` に登録済みの16種（草原・土・砂・岩・雪・川・石畳・崖・滝・浅瀬・氷・溶岩・泥・林床・花草原・荒地）を `map-studio/terrain-candidate-loader.mjs` の CANDIDATE_MATERIALS に接続。SHA `73c57bff56f0de0541772eee4de82d46b3c9ab9c`。既存テクスチャ共有・遅延処理は維持。
 - GLBの地形配置、動的水流、物理・アクション検証UI、統合・公開・実機確認は未完了。画像生成からGitHubへの自動アップロードとBlender生成・公開までの一気通貫は必須仕様として今後実装する。
+
+### 2026-12-23 マップチップ一覧→3Dビューア修正（最優先）
+- ユーザー指示：水流・勾配などの機能拡張を一旦停止。まず16種類をオブジェクト一覧に登録し、一覧から選択してGLBを表示する。登録済み16件は `registry.json` に存在するため重複登録しない。
+- `registry.html` が全viewerEnabledを `unified/engine/index.html?assetId=...` に遷移させていたため、map_tileのみ `viewer.html?objectId=...` に切り替え。登録済み状態表示を追加し、誤った『地形材質は未承認』固定文言を削除。SHA `ae2d7380435810f5530186332b51f2ed1ccaae41`。
+- 先行修正 `viewer.html` SHA `240affa6f9e82b15fc37a94338428b5c491479a1` でsurface.repoPathを読み込む。公開環境での16件表示・GLB描画は未検証。今後はこの表示確認が最優先。
