@@ -71,3 +71,15 @@ test('non-aligned GLB JSON chunk is rejected',async()=>{
  const digest=createHash('sha256').update(malformed).digest('hex');
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/unaligned.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>malformed.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
 });
+
+test('approved GLB request uses same-origin credentials only',async()=>{
+ let options;
+ await fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async(_url,opts)=>{options=opts;return fetchImpl()}});
+ assert.equal(options.credentials,'same-origin');
+ assert.equal(options.cache,'no-store');
+});
+test('non-success HTTP responses reject without reading body',async()=>{
+ let bodyRead=false;
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:false,status:503,arrayBuffer:async()=>{bodyRead=true;return bytes.buffer;}})}),/APPROVED_MODEL_FETCH_FAILED/);
+ assert.equal(bodyRead,false);
+});
