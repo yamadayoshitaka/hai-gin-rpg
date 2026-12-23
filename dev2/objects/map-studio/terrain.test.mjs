@@ -179,3 +179,15 @@ import {riverFlowAt} from './terrain.mjs';
  }
  console.log('asymmetric north-south river seam continuity passed');
 }
+
+// Water ASSY foam is compiled only along land-facing river banks, never interior seams.
+{
+ const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:0},{tile:'water',height:0}],instances:[]};
+ const compiled=compileMap(map,palette,new Map());
+ const foam=compiled.terrain.find(g=>g.id==='water-foam');
+ assert(foam&&foam.vertices.length>0,'shoreline foam must be compiled');
+ assert.equal(foam.vertices.length/3,144,'two adjacent water cells have 36 exposed boundary segments');
+ assert.equal(foam.indices.length,216,'foam is batched into indexed quads');
+ assert(foam.vertices.every(Number.isFinite));
+ console.log('batched water ASSY shoreline foam passed');
+}
