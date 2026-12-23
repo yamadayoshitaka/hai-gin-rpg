@@ -2862,3 +2862,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 必須仕様（2026-12-23確定）チャット生成画像の自動3D化・公開
 - ユーザー必須要件：ChatGPTのチャットで画像を作成し、DEV2の `dev2-objects` へ画像をアップロードし、画像解析・採寸・部品構造化・Blender GLB生成・テクスチャ生成・共通registry登録・dev2統合・DEV2 Pages公開・表示検証まで自動連携する。マップチップ・人物・建物を対象とし、旧DEV/STAGE/PROD/旧OWを変更しない。実際のチャット→GitHub画像アップロード接続は未実装/未検証であり完了扱いしない。
 - 先行処理：登録済み16マップチップのWebP実体に対して `dev2-modules/objects/map-tiles/generated/manifest.json` を新規作成し、既存 `terrain-candidate-loader.mjs` がテクスチャを取得できるよう material名と既存atlas変種の別名を紐付けた。SHA `e2b9d696da0c989b45abc444e75bdd0a0cbac5e1`。GLBは16種類が `map-tiles/glb/` に登録済み。なお、実際のフィールド地形にGLBを配置する処理、川の勾配・流動表現、物理検証画面の全種表示、Pages公開・実機動作は未検証。
+
+### 2026-12-23 マップチップ16種類のテクスチャローダ接続
+- `map-tiles/generated/manifest.json` に登録済みの16種（草原・土・砂・岩・雪・川・石畳・崖・滝・浅瀬・氷・溶岩・泥・林床・花草原・荒地）を `map-studio/terrain-candidate-loader.mjs` の CANDIDATE_MATERIALS に接続。SHA `73c57bff56f0de0541772eee4de82d46b3c9ab9c`。既存テクスチャ共有・遅延処理は維持。
+- GLBの地形配置、動的水流、物理・アクション検証UI、統合・公開・実機確認は未完了。画像生成からGitHubへの自動アップロードとBlender生成・公開までの一気通貫は必須仕様として今後実装する。
