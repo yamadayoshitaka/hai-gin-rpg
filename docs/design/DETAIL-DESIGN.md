@@ -3198,3 +3198,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真PBR候補マスタ登録工程
 - run 51372395478で11件全てglTFエラー0・警告0、artifact 17679502716。
 - `.github/workflows/dev2-terrain-photo-register.yml` (`940957b1`, `39ef54eb`) を追加。検証済みartifactを取得、SHA256・検証結果確認、photo-candidates配下へGLB/メタデータ保存、共通registryへMAP_TILE_PHOTO_*を未承認候補として追加。既存MAP_TILE_SEAMLESS_*を保持。dev2-objects限定。push起動/dispatch対応。実行成功・統合・ビューア表示は未確認。
+
+
+### 2026-12-24 写真PBR候補登録成功
+- run 51373128799 成功、登録SHA 45ed601。registry.jsonにMAP_TILE_PHOTO_* 11件のcandidateModelを確認。既存承認済み資産は保持。
+- GITHUB_TOKENによる登録pushは通常のpush Actionsを起動しないため、dev2-integrate.ymlへのコメント変更 (`a4ca23da`) で統合起動。統合・Pages・個別視覚品質は未確認。次は候補一覧表示・材質確認。
