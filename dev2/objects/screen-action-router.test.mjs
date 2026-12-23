@@ -13,3 +13,60 @@ test('screen master is sole dispatch entry and deleted objects are rejected',asy
  assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'hero'})).ok,true);
  assert.equal(calls.length,1);
 });
+
+test('screen layout and UI component masters compose without independent screen IDs',async()=>{
+ const {composeScreenMaster}=await import('./screen-action-router.mjs');
+ const layouts={screens:[{id:'field',components:[{ref:'button'}]}]};
+ const ui={components:[{id:'button'}]};
+ const root=composeScreenMaster(layouts,ui,{button:{press:'walk'}});
+ const calls=[];
+ const router=createScreenActionRouter({screenMaster:root,actionMaster,objectMaster,dispatch:async x=>(calls.push(x),{ok:true})});
+ assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'hero'})).ok,true);
+ assert.equal(calls[0].actionId,'walk');
+ assert.throws(()=>composeScreenMaster({screens:[{id:'new',components:[{ref:'unregistered'}]}]},ui),/unregistered/);
+});
+
+test('registry changes propagate without rebuilding the screen router',async()=>{
+ const registry={items:[{id:'one',status:'candidate'},{id:'two',status:'candidate'}]};
+ const router=createScreenActionRouter({screenMaster,actionMaster,objectMaster:registry,dispatch:async()=>({ok:true})});
+ assert.equal(router.visibleObjects().length,2);
+ registry.items.splice(0,1);
+ assert.deepEqual(router.visibleObjects().map(x=>x.id),['two']);
+ assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'one'})).reason,'deletedOrUnknownObject');
+ registry.items[0].status='disabled';
+ assert.equal(router.resolveObject('two'),null);
+});
+
+test('real DEV2 field and dialogue screens are registered in the UI root',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url),'utf8'));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url),'utf8'));
+ const known=new Set(root.components.map(x=>x.id));
+ const actionIds=new Set(actions.actions.map(x=>x.id));
+ for(const screen of root.screens){for(const slot of screen.components){assert.ok(known.has(slot.ref||slot.id));}}
+ for(const component of root.components){for(const action of Object.values(component.events||{}))assert.ok(actionIds.has(action),'missing action '+action);}
+ assert.ok(root.screens.some(x=>x.id==='field'));
+ assert.ok(root.screens.some(x=>x.id==='dialogue'));
+});
+
+test('every DEV2 object HTML page is declared in the screen root',async()=>{
+ const {readFile,readdir}=await import('node:fs/promises');
+ const {join,relative}=await import('node:path');
+ const {fileURLToPath}=await import('node:url');
+ const base=fileURLToPath(new URL('./',import.meta.url));
+ const root=JSON.parse(await readFile(join(base,'map-studio/screen-object-master.json'),'utf8'));
+ const registered=new Set(root.screens.filter(x=>x.path).map(x=>x.path.replace(/^\.\.\//,'')));
+ const walk=async(dir)=>{const result=[];for(const entry of await readdir(dir,{withFileTypes:true})){const path=join(dir,entry.name);if(entry.isDirectory())result.push(...await walk(path));else if(entry.name.endsWith('.html'))result.push(relative(base,path).replaceAll('\\','/'));}return result;};
+ const pages=await walk(base);
+ for(const path of pages)assert.ok(registered.has(path),'unregistered HTML screen '+path);
+});
+
+test('object registry UI uses screen root and never resurrects a fixed prototype',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('./registry.html',import.meta.url),'utf8');
+ assert.match(html,/screen-object-master\.json/);
+ assert.match(html,/objects\/registry/);
+ assert.doesNotMatch(html,/generated\/TABLE_001\/preview-status\.json/);
+ assert.match(html,/['"]deleted['"]/);
+ assert.match(html,/active!==false/);
+});

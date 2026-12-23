@@ -31,6 +31,57 @@
         "error"
       ],
       "maxWaitSeconds": 30
+    },
+    {
+      "id": "analog-stick",
+      "kind": "analog",
+      "label": "移動スティック",
+      "axes": 2,
+      "deadZone": 0.12,
+      "diameterPx": 112,
+      "thumbPx": 44,
+      "position": "bottom-left",
+      "touchAction": "none",
+      "events": {
+        "move": "walk"
+      }
+    },
+    {
+      "id": "action-primary",
+      "kind": "button",
+      "label": "アクション",
+      "position": "bottom-right",
+      "diameterPx": 64,
+      "events": {
+        "press": "inspect"
+      }
+    },
+    {
+      "id": "message-window",
+      "kind": "window",
+      "label": "メッセージ",
+      "position": "bottom-center",
+      "maxWidthPx": 560,
+      "background": "#142030E8",
+      "border": "#C3A56B",
+      "textColor": "#F5F0E6",
+      "events": {}
+    },
+    {
+      "id": "status-hp",
+      "kind": "meter",
+      "label": "HP",
+      "position": "top-left",
+      "color": "#C34D52",
+      "events": {}
+    },
+    {
+      "id": "map-button",
+      "kind": "button",
+      "label": "地図",
+      "position": "top-right",
+      "diameterPx": 52,
+      "events": {}
     }
   ],
   "rules": {
@@ -60,6 +111,182 @@
     "router": "../screen-action-router.mjs",
     "screenLayouts": "screen-layouts.json",
     "validation": "reject unknown screen/component/action/object",
-    "deletionPropagation": "all UI queries and dispatches resolve against live object master"
-  }
+    "deletionPropagation": "all UI queries and dispatches resolve against live object master",
+    "uiComponentSource": "ui-components.json",
+    "registeredHtmlScreenCount": 16
+  },
+  "screens": [
+    {
+      "id": "field",
+      "label": "フィールド",
+      "components": [
+        {
+          "ref": "analog-stick",
+          "anchor": "bottom-left",
+          "offsetPx": [
+            20,
+            24
+          ]
+        },
+        {
+          "ref": "action-primary",
+          "anchor": "bottom-right",
+          "offsetPx": [
+            20,
+            28
+          ]
+        },
+        {
+          "ref": "status-hp",
+          "anchor": "top-left",
+          "offsetPx": [
+            16,
+            16
+          ]
+        },
+        {
+          "ref": "map-button",
+          "anchor": "top-right",
+          "offsetPx": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dialogue",
+      "label": "会話",
+      "components": [
+        {
+          "ref": "message-window",
+          "anchor": "bottom-center",
+          "offsetPx": [
+            0,
+            20
+          ]
+        },
+        {
+          "ref": "action-primary",
+          "anchor": "bottom-right",
+          "offsetPx": [
+            20,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "objects/actions",
+      "path": "../actions.html",
+      "label": "actions.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/behavior",
+      "path": "../behavior.html",
+      "label": "behavior.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/detail",
+      "path": "../detail.html",
+      "label": "detail.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/index",
+      "path": "../index.html",
+      "label": "index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/hierarchy",
+      "path": "../map-studio/hierarchy.html",
+      "label": "map-studio/hierarchy.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/index",
+      "path": "../map-studio/index.html",
+      "label": "map-studio/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/viewer",
+      "path": "../map-studio/viewer.html",
+      "label": "map-studio/viewer.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-tiles/preview",
+      "path": "../map-tiles/preview.html",
+      "label": "map-tiles/preview.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/model-inspection",
+      "path": "../model-inspection.html",
+      "label": "model-inspection.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/register",
+      "path": "../register.html",
+      "label": "register.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/registry",
+      "path": "../registry.html",
+      "label": "registry.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/review",
+      "path": "../review.html",
+      "label": "review.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/structure",
+      "path": "../structure.html",
+      "label": "structure.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/unified/engine/index",
+      "path": "../unified/engine/index.html",
+      "label": "unified/engine/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/unified/index",
+      "path": "../unified/index.html",
+      "label": "unified/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/viewer",
+      "path": "../viewer.html",
+      "label": "viewer.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    }
+  ]
 }
