@@ -1,3 +1,9 @@
+### 2026-12-23 GLB16件実生成成功・個別ビューア読込
+- Actions run `51270582858` completed success。`dev2-modules/objects/map-tiles/generated-glb/` に候補GLB実ファイルが存在することをGitHub contentsで確認。生成候補は正式原画復元ではない。
+- `dev2-modules/objects/map-tiles/preview.html` SHA `8ac238d239aedd2de632775936e24e1a4256a1a6`：GLTFLoaderで実GLBを読み込み、斜面表示のgeometryを置換。読込失敗時は手続き型メッシュにフォールバック。非同期競合防止、川・崖などは従来の試験用形状を維持。
+- `dev2-modules/objects/map-tiles/build_tile_glb.py` SHA `7718eacba178b06b6b978adf5797faca7c46ffa6`：GLBにUV属性を追加し、候補テクスチャを貼れるように改修。更新後の再生成・CI検証は別途確認が必要。
+- 未解決：原画ベースのリアル画像16枚、本編共通物理/音源/アクション接続、Pixel実機確認。
+
 ### 2026-12-23 16マップチップGLB候補生成バッチ
 - `dev2-modules/objects/map-tiles/build_tile_glb.py` SHA `db7bd01b8da1fe7e5d361aa1738fd3f9ae8d8b2f`：標準ライブラリのみで16種類の手続き型地形候補をglTF 2.0 GLBとして出力。24分割、共有頂点、三角形インデックス、未承認manifestを生成。**実原画の再構成や正式テクスチャを含む完成品ではない**。
 - `.github/workflows/dev2-map-tile-glb.yml` SHA `d8c458043745dbaed211fc44e2884ad00d421150`：dev2-objects限定、生成・GLBヘッダ/バイト数/件数検査・候補を同ブランチにコミットするワークフロー。push/手動起動対応。
