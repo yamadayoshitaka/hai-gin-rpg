@@ -2,8 +2,11 @@
 // Kept separate from the editable 32x24 map format.
 export function createTerrainShowcase(tiles){
  const width=96,height=72,cellSizeM=2,terrain=new Map(),walkCells=[];
+ const tileRegistry=[...tiles.values()].filter(t=>t.id&&t.materialId).map(t=>({id:t.id,materialId:t.materialId,shape:t.shape,walkable:t.walkable}));
  const placedTiles=[];
  const heightAt=(x,z)=>{const nx=x/width,nz=z/height;const ridge=Math.max(0,1-Math.abs(nx-.68)*3.1)*Math.max(0,1-Math.abs(nz-.42)*2.8);return Math.max(-1,8*ridge+2.8*Math.sin(nx*13)*Math.cos(nz*10)+1.2*Math.sin(nx*29+nz*13));};
+ const vertexHeight=Array.from({length:(width+1)*(height+1)},(_,i)=>heightAt(i%(width+1),Math.floor(i/(width+1))));
+ const at=(x,z)=>vertexHeight[z*(width+1)+x];
  const preferred=['grass','slope','soil','sand','rock','cliff','snow','water','road','steps'];
  const available=preferred.filter(id=>tiles.has(id));
  if(!available.length)throw Error('テスト用地形チップがありません');
@@ -25,7 +28,7 @@ export function createTerrainShowcase(tiles){
   const registeredTile=tiles.get(id);
   if(!registeredTile||!registeredTile.materialId)throw Error('未登録の地形材質: '+id);
   const g=groupFor(id),offset=g.vertices.length/3,cx=x*cellSizeM,cz=z*cellSizeM;
-  const y00=heightAt(x,z),y10=heightAt(x+1,z),y11=heightAt(x+1,z+1),y01=heightAt(x,z+1);
+  const y00=at(x,z),y10=at(x+1,z),y11=at(x+1,z+1),y01=at(x,z+1);
   g.vertices.push(cx,y00,cz,cx+cellSizeM,y10,cz,cx+cellSizeM,y11,cz+cellSizeM,cx,y01,cz+cellSizeM);
   g.uvs.push(cx/2,cz/2,(cx+cellSizeM)/2,cz/2,(cx+cellSizeM)/2,(cz+cellSizeM)/2,cx/2,(cz+cellSizeM)/2);
   g.indices.push(offset,offset+3,offset+2,offset,offset+2,offset+1);
@@ -33,5 +36,5 @@ export function createTerrainShowcase(tiles){
   walkCells.push({height:y,effect:'normal',shape:t.shape,walkable:t.walkable,tile:id});
   placedTiles.push({x,z,tileId:id,height:y});
  }
- return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20},terrain:[...terrain.values()],walkCells,placedTiles,models:{},instances:[]};
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20},terrain:[...terrain.values()],walkCells,placedTiles,tileRegistry,models:{},instances:[]};
 }
