@@ -35,7 +35,7 @@ function previewTexture(id){
   const v=(coarse[iy*16+ix]*(1-sx)+coarse[iy*16+(ix+1)%16]*sx)*(1-sy)+(coarse[((iy+1)%16)*16+ix]*(1-sx)+coarse[((iy+1)%16)*16+(ix+1)%16]*sx)*sy;
   // Multi-scale albedo variation, material-specific inclusions, and periodic coarse noise.
   const grain=rand(),fine=rand(),ridge=Math.abs(v-.5)*2;
-  const rockStrata=Math.sin(x*.31+y*.085+v*6.5)*.55+Math.sin(x*.09-y*.19+v*11)*.45;
+  const rockStrata=Math.sin(Math.PI*2*(x*3+y)/128+v*6.5)*.55+Math.sin(Math.PI*2*(x-y*4)/128+v*11)*.45;
   let delta=(v-.5)*58+(fine-.5)*20;
   if(/grass|meadow|clover|flower_grass/.test(id)){
    const bare= v<.28 && grain<.55;
