@@ -2403,3 +2403,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `terrain.test.mjs` は旧生成形状の期待値を削除し、3Dメッシュが空・2D/歩行/配置は維持する回帰検査へ更新。
 - SHA: `5daeaf5d4027d70659e4e893782630450a2ec83b`, `9a0e70c1f9001592755c2357e8db4acdc184c38a`。
 - 検証: GitHub書込成功。Actions/公開/実機表示は未確認。既存公開済みマップJSONに埋め込まれた3D地形データの物理削除は未実施。旧DEV/STAGE/PROD/OWは変更しない。
+
+### 2026-12-23 マップチップ流水以外・2Dマップの実データ削除（ユーザー明示指示）
+- 対象ブランチ: `dev2-objects` のみ。マップチップ流水ASSY `dev2-modules/objects/map-tiles/ASSY_WATER_FLOW_001.json` と個別プレビュー `preview.html` は保持。人物・家具・他分野のGLBは削除しない。
+- 物理削除: `dev2-modules/objects/map-tiles/generated-glb/` の非流水候補16 GLB（boulders,clover,dark_soil,dirty_snow,dry_soil,flower_grass,forest_floor,grass,gravel,meadow,moss,moss_rock,pebbles,rock,sand,snow）、`map-studio/maps/DEMO_001.json`・`DEMO_001.draft.json`・`drafts/DEMO_001.json` の保存2Dマップ3件。
+- 参照整理: `map-tiles/tile-registry.json` の非流水タイル候補を空にし、`generated-glb/manifest.json` を空にした。`map-studio/demo-map.mjs` の旧自動生成を停止。`viewer.html` は旧データ未指定時にマップを再生成せず、削除済みメッセージを表示。r47に更新、`scene.mjs` のID同期。
+- 再生成防止: `.github/workflows/dev2-map-tile-glb.yml` の候補生成jobを無効化。
+- 主なSHA: GLB最終削除 `bd4c338e`、レジストリ `30a062b2`、manifest `d97c3939`、demo停止 `dd972578`、生成workflow停止 `7593562c`、viewer `465c2039`、scene `ed747511`。
+- 未解決: `map-studio/tiles.json` に旧2Dタイル種別定義が残る（画面・操作・衝突の依存を壊さないため）。`map-studio/terrain.mjs` 等の旧アルゴリズム定義は未使用/参照調査対象。ブラウザlocalStorage内のユーザー端末2D下書き、他ブランチ・公開先の過去ファイル、Git履歴までは削除できていない。今回のActions/公開/実機確認は未完了。
