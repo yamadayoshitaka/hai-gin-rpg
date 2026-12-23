@@ -2961,3 +2961,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actions run `51354008829` 地形回帰テストで31件中1件失敗。原因は廃止済み流水ASSYの `waterAssembly` が現行コンパイラで未定義 `undefined` となるのに、テストが `null` 固定を期待したため。滝の暗黙生成がないこと自体は合格。
 - 対応: `dev2-modules/objects/map-studio/terrain-regression.test.mjs` を `compiled.waterAssembly??null` に変更し、未定義・nullをともに「廃止済み流水ASSYなし」と判定。SHA `f331392b98df957bd502e7ec2786292dc6c493be`。
 - 直前の検証: 統合 run `51354009161` 成功、object graph audit run `51353906899` 成功、REG04/05/07 成功。修正後の地形回帰テスト、公開反映、実機検証は未確認。
+
+
+### 2026-12-23 エリンドル2Dマップ実配置
+- `dev2-modules/objects/map-studio/erindor-layout.json` に登録済みオブジェクトのみを参照する594件の2D配置を作成。街道（土・石畳）、草原、山の岩・高低差、崖を含む。SHA `2a73893b67cf22ef0a9348c8f04f01097232ff5e`。
+- `dev2-modules/objects/map-studio/index.html` の初回読込に上記2D配置を接続。端末保存済み配置が存在する場合は上書きせず、明示的に空配列で保存された場合も復活させない。登録マスタに存在しない資産は読み込まない。SHA `0fb71689d1d7f19399f96bd3e13f108f02219ec8`。
+- 洞窟専用モデルは登録マスタに存在しないため未配置。崖を洞窟と偽装しない。残件: Actions/公開確認、2D描画・3D表示・歩行検証、洞窟の正式オブジェクト登録。
