@@ -1982,3 +1982,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実装コミット: `a08bbc46463742202d0f236b0eac04c0cca40002`（dev2-objectsのみ）。
 - 検証: GitHubファイル更新成功。ブラウザ視覚評価・Pixel 8a性能測定・Actions・dev2統合・Pages公開は未検証。
 - 未解決: 色ノイズ由来の法線は本格的な岩亀裂/草密度差/湿潤土/砂利粒径差ではない。外部WebP候補には同じNormalMapを使う暫定実装。高品質PBR BaseColor/Normal/Roughnessの正式生成、流水透明度、岩石ASSY、公開検証は次工程。
+
+
+### 2026-12-23 岩石ASSY候補・水面透過プレビュー
+- 原因: 岩石の寸法/材質操作がなく、水面が不透明寄りで川底が見えにくい。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`, `dev2-modules/objects/map-tiles/ASSY_ROCK_001.json`。
+- 変更: 岩石表示ON/OFF、幅/高さ/奥行き各スライダー、岩/苔岩/砂利材質選択を個別3Dプレビューへ追加。法線PBRを再利用、UV密度を寸法依存に調整、岩の地形追従、再生成時のgeometry/material破棄を追加。水面opacityを0.78から0.52、roughnessを0.25から0.18へ変更。未承認の岩石ASSY定義と物理接続口を作成。
+- コミット: `3e3e18a377331b240851e0d055cc9a260b328499`, `3f339e5508be814070da99b13ca39b4c7201e967`, `24646c0183a6259e613b1521cda9c0a0f6b04279`。
+- 検証: GitHub API書込成功。ブラウザでの視覚動作、Actions、統合、公開、Pixel 8a性能は未検証。
+- 未解決: 岩石は単一プレビューメッシュでGPUインスタンシング・破壊物理・本編配置は未接続。UV寸法変更は暫定で、テクスチャ画像側のタイリング最適化は未完了。流水音、浮力、上流下流接続は未完了。
