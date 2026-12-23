@@ -1,3 +1,9 @@
+### 2026-12-23 16マップチップGLB候補生成バッチ
+- `dev2-modules/objects/map-tiles/build_tile_glb.py` SHA `db7bd01b8da1fe7e5d361aa1738fd3f9ae8d8b2f`：標準ライブラリのみで16種類の手続き型地形候補をglTF 2.0 GLBとして出力。24分割、共有頂点、三角形インデックス、未承認manifestを生成。**実原画の再構成や正式テクスチャを含む完成品ではない**。
+- `.github/workflows/dev2-map-tile-glb.yml` SHA `d8c458043745dbaed211fc44e2884ad00d421150`：dev2-objects限定、生成・GLBヘッダ/バイト数/件数検査・候補を同ブランチにコミットするワークフロー。push/手動起動対応。
+- `dev2-modules/objects/map-tiles/tile-registry.json` SHA `52446ca5e6dffb90692dbd71a11bfe0538881598`：候補GLBパスを16件に接続。Actionsが成功して実ファイルがコミットされるまで生成済みとみなさない。
+- 未完了：GLB実生成run確認、個別ビューアへのGLB読込、原画由来WebP、音・物理の本編統合、公開・実機検証。
+
 ### 2026-12-23 マップチップCI実行接続・説明整合
 - `.github/workflows/dev2-terrain-regression.yml` SHA `df5bfb79ea8544f85a7f6e981d6ef98565e42cb5`：map-tiles/、registry.html、登録テスト変更時に `node --test tests/map-tile-registry.test.mjs` を実行するように変更。従来のmap-studio回帰も維持。
 - `dev2-modules/objects/map-tiles/preview.html` SHA `9517cf3e609a3e31229314b55cafdbff753e7adf`：画面の旧説明を修正し、候補WebP／合成音／未完成の正式GLB・物理の区別を明示。
