@@ -2099,3 +2099,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `df0faa76d07110bbc3bb8abf95df41ae25d9eacd`。
 - 検証: 直前の `3f0a9815c52d` に対する地形回帰・REG04/05/07・DEV2統合はすべてsuccess。公開run `51276529160` はsuccess、後続 `51277192540` は確認時in_progress。今回のテストは実行結果待ち。
 - 未解決: 最新の後続公開の最終成功とPages上の対象ファイル一致、リアルテクスチャ品質、正式物理、本編マップ接続。
+
+
+### 2026-12-23 岩石破砕後の待機GPU負荷削減
+- 原因: 全破片が静止した後も毎フレーム全InstancedMesh行列を更新し、スマートフォンで無駄なGPU転送が続く。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 全破片がsettledなら行列再計算・instanceMatrix転送を停止。破砕時はfragmentBodiesを再生成するため次回破砕で更新再開。回帰テストに停止条件を追加。
+- コミット: 実装修正 `e7b6b7e73051769c90d771a49c7f4d8507689efa`、テスト `058c82e29645b14136f86591c7b130cec3a7c6ee`。
+- 検証: 直前の公開run `51277192540` と `51276529160` はsuccess。今回の変更に対するActions/公開反映/Pixel実機負荷計測は未確認。
+- 未解決: 実機fps/メモリ計測、正式な剛体物理、PBR実素材、フィールド配置。
