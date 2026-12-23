@@ -2062,3 +2062,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `e79eaa11bee7301930cb7edd67611d4352b6d7b2`。
 - 検証: GitHub書込成功。前工程 `086bb5bd` 地形回帰/REG04/REG05成功、REG07実行中、統合pending。今回のActions/公開/実機は未確認。
 - 未解決: impactRange変更時のUIスライダー目盛同期、正式物理、本編配置、Pixel 8a実機計測。
+
+
+### 2026-12-23 岩石ASSY回帰テストと公開遅延調査
+- 原因: 岩石ASSY JSONとビューア参照が乖離しても既存テストでは検知できず、公開の進捗もActions上で遅延。
+- 対象: `tests/map-tile-registry.test.mjs`。
+- 変更: 未承認候補・プレビュー物理状態・GPUインスタンシング状態・破片数・重力・反発・減衰・材質別閾値・操作UI・JSON接続コードを回帰テストへ追加。
+- コミット: `ad7702afa7c6926ae5da42e35c56b4d1c512d204`。
+- Actions調査: `dev2-integrate.yml` はdev2へモジュール統合後、`DEV2_PUBLISH_TOKEN` を用いたrepository_dispatchで公開先のPublish DEV2を起動する構成。公開先の`publish-dev2.yml` はdev2ブランチをcheckoutしPagesへ配信する。公開Actionsにpending/in_progressとcancelledが混在し、旧公開リポジトリHEADが維持されているが、原因は未確定。公開先リポジトリ・MAIN/DEV/STAGE/PRODは変更していない。
+- 検証: GitHub書込成功。今回の回帰テスト実行・統合・公開・実機は未確認。
+- 未解決: Actionsジョブの完了結果とPages反映確認、正式物理、本編配置、PBR実素材。
