@@ -1,7 +1,7 @@
 """Import actual CC0 photographic PBR maps from ambientCG; never synthesize colors.
 Candidate only. No registry or approved asset mutation.
 """
-import io,json,hashlib,urllib.request,zipfile
+import io,json,hashlib,urllib.request,zipfile,os
 from pathlib import Path
 from PIL import Image
 ROOT=Path('/tmp/dev2-photo-pbr')
@@ -12,7 +12,8 @@ def fetch(url):
 def main():
     ROOT.mkdir(parents=True,exist_ok=True)
     entries=[]; failures=[]; cache={}
-    for tile,asset in SOURCES.items():
+    sources=json.loads(os.environ['DEV2_PBR_SOURCES']) if os.environ.get('DEV2_PBR_SOURCES') else SOURCES
+    for tile,asset in sources.items():
         try:
             url=f'https://ambientcg.com/get?file={asset}_1K-JPG.zip'
             if asset not in cache:cache[asset]=fetch(url)
