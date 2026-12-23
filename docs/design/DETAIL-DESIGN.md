@@ -1729,3 +1729,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 滝アニメとビューア版更新: scene.mjsで河川のUV流向と滝の縦方向UVスクロールを分離し、川の平均流向がゼロでも滝は独立して流れるよう変更（SHA 3c5d338a）。viewer.htmlをr42に更新しscene.bundle.jsのクエリとビルドIDを揃えた（SHA 37f936d1）。前回候補素材30秒制限のActions run 51257896415は照会時in_progress、統合run 51257896237 pending。今回のActions/統合/公開/実機確認は未了。旧環境変更なし。
 
 - 2026-12-23 承認WebP水面アニメ接続: scene.mjsで候補テクスチャが非同期でmaterial.mapへ置換された際、水面・滝のGPU UVアニメ対象配列にも新テクスチャを登録するよう改修（SHA 211e8f13）。従来は手続き生成の旧textureだけをアニメーションしており、承認済み画像に置換すると動きが失われる不具合を防ぐ。viewer.htmlのビルドID/キャッシュをr43へ更新（SHA 30c34292）。前回r42地形回帰run 51258001603 success、統合run 51258001616は照会時in_progress。今回のActions・公開・実機は未確認。WebP画像本体は未登録、承認フラグのある候補だけを利用する。旧環境変更なし。
+
+- 2026-12-23 WebPロード遅延時のGPUリソース解放: terrain-candidate-loader.mjsの共通30秒タイムアウト後にTextureLoaderが遅れて完了した場合、返却テクスチャをdisposeしてGPU/メモリの不要保持を防止（SHA a229a50c）。terrain-candidate-loader.test.mjsに遅延完了の疑似TextureLoaderを用いたdispose回数検証を追加（SHA 268a9942）。前回r43地形回帰run 51258099045 success、統合run 51258099025は照会時in_progress。今回のActions・実機は未確認。生成16画像のGitHub本体登録と承認は未了。旧環境変更なし。
