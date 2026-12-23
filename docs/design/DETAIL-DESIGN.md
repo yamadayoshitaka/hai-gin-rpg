@@ -2736,3 +2736,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通registry `dev2-modules/objects/registry.json` を照合すると、検証requiredのうち `MAP_TILE_CANDIDATE_001` は登録されていない。削除済み候補の再登録はせず、`dev2-modules/objects/unified/engine/verify_artifacts.py` の旧必須候補IDを除去。SHA `e12010c154ab8e059daac8560b1e598dd20f331c`。
 - `.github/workflows/dev2-integrate.yml` のpush pathsに検証スクリプトを追加し、修正のdev2統合を起動可能にした。SHA `dd25dbb50788bbf34ed13da73bddff043432c42b`。
 - 公開workflowには別の固定候補検証も存在するため、次の公開runログで後続エラーを必ず確認する。今回修正後の公開成功/スマホ実機は未確認。
+
+### 2026-12-23 Pages公開の後続ブロッカーを先行修正
+- `dd25dbb5` の統合run `51315130854` は確認時in_progress。公開先の最新runは依然 `51314830505` failure（古い候補ID検証）。
+- 公開workflow `.github/workflows/publish-dev2.yml` はviewerの `scene.bundle.js?v=VERSION` と実際のbundle内部に含まれるVERSIONが一致することを必須としている。先行変更ではviewer importのみ `shared-walk-20261223-r48`、sceneの `MAP_VIEWER_BUILD_ID` とviewer期待値はr47のままで、公開検証の後続失敗要因だった。
+- `dev2-modules/objects/map-studio/scene.mjs` のbuild IDを `shared-walk-20261223-r48` に変更（SHA `f26efc0f0b06f384436d3785e35200ba9c47d540`）、`viewer.html` の比較値もr48へ更新（SHA `f7645eac8835c9d0ea871ec08cf1a5d849351e19`）。統合CIがscene.bundle.jsを再生成する前提。
+- 最新修正の統合、公開run成功およびスマホ実機動作は未確認。
