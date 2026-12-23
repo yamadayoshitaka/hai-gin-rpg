@@ -114,6 +114,14 @@
       "events": {
         "press": "start_walk_test"
       }
+    },
+    {
+      "id": "test-avatar-select",
+      "kind": "select",
+      "label": "テスト人物モデル",
+      "events": {
+        "change": "select_test_avatar"
+      }
     }
   ],
   "rules": {
@@ -266,6 +274,9 @@
         },
         {
           "ref": "walk-test-button"
+        },
+        {
+          "ref": "test-avatar-select"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"
