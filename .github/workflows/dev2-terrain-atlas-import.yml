@@ -35,11 +35,15 @@ jobs:
           EXPECTED_SHA256: ${{ inputs.sha256 }}
         run: |
           python - <<'PY'
-          import os, urllib.parse, urllib.request, hashlib, pathlib
+          import os, urllib.parse, urllib.request, hashlib, pathlib, ipaddress, socket
           url=os.environ['ATLAS_URL']
           parsed=urllib.parse.urlparse(url)
           if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password:
               raise SystemExit('Only direct HTTPS URLs are allowed')
+          # Never fetch loopback, private, link-local or other non-public addresses.
+          addresses=socket.getaddrinfo(parsed.hostname,443,type=socket.SOCK_STREAM)
+          if not addresses or any(not ipaddress.ip_address(entry[4][0]).is_global for entry in addresses):
+              raise SystemExit('Atlas URL must resolve only to public addresses')
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): raise ValueError('Redirects are not permitted')
           opener=urllib.request.build_opener(NoRedirect)
