@@ -2967,3 +2967,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/erindor-layout.json` に登録済みオブジェクトのみを参照する594件の2D配置を作成。街道（土・石畳）、草原、山の岩・高低差、崖を含む。SHA `2a73893b67cf22ef0a9348c8f04f01097232ff5e`。
 - `dev2-modules/objects/map-studio/index.html` の初回読込に上記2D配置を接続。端末保存済み配置が存在する場合は上書きせず、明示的に空配列で保存された場合も復活させない。登録マスタに存在しない資産は読み込まない。SHA `0fb71689d1d7f19399f96bd3e13f108f02219ec8`。
 - 洞窟専用モデルは登録マスタに存在しないため未配置。崖を洞窟と偽装しない。残件: Actions/公開確認、2D描画・3D表示・歩行検証、洞窟の正式オブジェクト登録。
+
+
+### 2026-12-23 DEV2 2D→3D オブジェクトマスタ参照修正（継続）
+- 原因: `map-studio/viewer.html` が3D描画対象を `status==='candidate'` かつ `candidateModel` 保有に限定していた。登録済み (`status='registered'`) マップチップは `surface.repoPath` を持つため、2Dで配置しても3Dビューア側の `assets` に含まれず `instances` が除外された。
+- 対象: `dev2-modules/objects/map-studio/viewer.html`。有効かつ削除・廃止・無効化されていないマスタ登録行を対象とし、モデルパス優先順位を `surface.repoPath` → `candidateModel` → `activeModel` に統一。`surface.repoPath` は `dev2-modules/objects/` を除去して既存ビューアの相対ロード契約に合わせた。
+- 修正コミット: `71fe25f8ab8c777fdcb5f95e9669f18460b285c0` (dev2-objects)。旧DEV/STAGE/PROD/旧OW変更なし。
+- 静的データ確認: `erindor-layout.json` 594配置、参照IDは5種すべて `registry.json` に存在し、登録済みGLBパスを保持。
+- 検証: 既存の統合Actions成功は旧SHA `0fb71689` の結果。今回の修正SHAに対するActions成功・dev2統合・公開反映・実機描画は未確認。完了と誤認しない。
+- 残件: 3D実機表示、初期配置・保存再読込、山岳勾配と洞窟入口の見た目、旧固定試験マップ分岐撤去、公開検証。
