@@ -3252,3 +3252,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run 51380206324 failure。氷・溶岩ともurlopen timeout、成功0件。artifact 17683481558 は失敗manifestのみ。
 - import_photo_pbr.py 修正 f5a64aabe6b7b8195d3be0a46cc0324cad13e530：120秒、最大5試行、指数バックオフ、一時HTTPエラーのみ再試行。
 - dev2-terrain-special-materials.yml 修正 966720317f3fce0f35dd5e5ec0c8e6be6aa2e741：30分上限、push起動対象。取得成功・GLB・公開未確認。
+
+
+### 2026-12-24 氷・溶岩取得成功とGLB生成
+- run 51381107343 success（2素材取得必須条件通過）。
+- .github/workflows/dev2-terrain-special-glb.yml 追加 a42f81cf582a20d5231cd8d3d32fee850500cadb。取得成果物をdownload-artifactで引き継ぎ、共通build_photo_glb.py、Khronos validatorで2件・エラー警告0を要求。成果物 dev2-special-terrain-glb。生成・登録・公開結果は未確認。
