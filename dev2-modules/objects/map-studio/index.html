@@ -35,6 +35,12 @@ $('waterPreset').onchange=()=>{checkpoint();state.waterPreset=$('waterPreset').v
 // Keep the blank 2D draft; the user deleted all old maps.
 $('map').width=W*S;$('map').height=H*S;
 $('tile').replaceChildren(...t.tiles.map(x=>new Option(x.name,x.id)));$('asset').replaceChildren(...Array.from(assets.values(),x=>new Option(x.name,x.id)));refreshSubcategories();
+const requestedTile=new URLSearchParams(location.search).get('tile');
+if(requestedTile&&tiles.has(requestedTile)){
+  $('category').value='terrain';$('subcategory').value='ground';refreshCatalog();
+  $('tile').value=requestedTile;$('mode').value='terrain';
+  $('catalogStatus').textContent+=' / '+tiles.get(requestedTile).name+' を選択中';
+}
 let pathStart=null;
 function drawPath(start,end,tileId){
  const dx=Math.abs(end.x-start.x),dz=Math.abs(end.z-start.z),sx=start.x<end.x?1:-1,sz=start.z<end.z?1:-1;
