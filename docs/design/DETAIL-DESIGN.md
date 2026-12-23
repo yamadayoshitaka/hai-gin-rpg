@@ -2804,3 +2804,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 要件: 先ほど生成したWebP貼付済みGLBのみオブジェクト一覧から個別参照。GLB・テクスチャのいずれかがないマップチップ候補は項目自体を非表示。旧10件は削除維持。建物・人物・家具の一覧には影響させない。
 - `registry.html` の共通正本 `registry.json` から一覧を組む箇所に、マップチップだけ `surface.repoPath` と `texture.repoPath` の両方が存在する条件を追加。SHA `73e8b486c392c746cb50ce5cab48bafdf53ee94f`。未公開16候補は登録正本に残るが一覧には表示されない。
 - 現在GitHubに新16種のGLB/WebP実ファイル未登録のため、表示対象0件が正しい。ローカルZIP `silver_reign_map_tiles_16_glb.zip` に生成済み。GitHub転送手段が未確立で、個別GLBビューア接続・公開・実機検証は未完了。虚偽の公開表示を避ける。
+
+### 2026-12-23 継ぎ目補正16種GLBテストステージ（GLB転送待ち）
+- 入力: チャット生成 `silver_reign_seamless_16_tiles.zip`（WebP 16枚/GLB 16個、4mタイル、512三角形）。実体はチャットローカルZIPでGitHubには未登録。
+- `dev2-modules/objects/map-tiles/seamless-stage.html` を追加（SHA `3fb82734b13e80b0c6f832691d376b8eb9a53497`）。`./glb/{id}.glb` のみを読み込み4×4配置。GLB未存在は代替モデルを出さず未登録数を表示。
+- 共通 `registry.json` に `MAP_TILE_SEAMLESS_TEST_STAGE` を未承認のテストステージとして登録（SHA `d589dda3505cab96eb00398813cc83665d2911f9`）。`registry.html` はテストステージを一覧に表示、個別チップはGLB+WebP両方登録済みのみ表示（SHA `647d22dd4a80588fda24f7aaf80f4c53e9a0f774`）。画面構成マスタに登録（SHA `9b0b7f78d678bf48047631b4f7030231c53eae5b`）。
+- 未完了: GLB/WebPバイナリのGitHub転送、各チップの正本 `repoPath` 接続、個別GLBビューア、公開/実機受入。旧DEV/STAGE/PROD/旧OW変更なし。
