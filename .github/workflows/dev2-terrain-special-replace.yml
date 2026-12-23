@@ -1,0 +1,60 @@
+name: DEV2 replace special terrain
+on:
+  workflow_run:
+    workflows: ['DEV2 special terrain GLB candidates']
+    types: [completed]
+    branches: [dev2-objects]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  replace:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'dev2-objects')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: '51446920386'
+          name: dev2-special-terrain-glb
+          path: /tmp/dev2-photo-pbr
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import json, hashlib, shutil
+          from pathlib import Path
+          from PIL import Image
+          root=Path('/tmp/dev2-photo-pbr')
+          registry=Path('dev2-modules/objects/registry.json')
+          doc=json.loads(registry.read_text())
+          rows=json.loads((root/'glb-manifest.json').read_text())
+          sources={r['tileId']:r for r in json.loads((root/'manifest.json').read_text())['entries']}
+          validation={r['tileId']:r for r in json.loads((root/'validation.json').read_text())}
+          assert {r['tileId'] for r in rows}=={'ice','lava'}
+          for r in rows:
+              tile=r['tileId']
+              assert validation[tile]['errors']==validation[tile]['warnings']==0
+              old=next(x for x in doc['items'] if x.get('tileId')==tile and x.get('active') and x.get('approved'))
+              src=root/r['path']
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==r['sha256']
+              m=sources[tile]['maps']['basecolor']
+              image=root/m['path']
+              assert hashlib.sha256(image.read_bytes()).hexdigest()==m['sha256']
+              shutil.copyfile(src,old['surface']['repoPath'])
+              Image.open(image).convert('RGB').save(old['texture']['repoPath'],'WEBP',quality=85)
+              old.update(activeRevision=r['sha256'],materialSource=sources[tile]['sourceAsset'],materialLicense='CC0-1.0')
+          registry.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+          PY
+          python dev2-modules/objects/unified/engine/verify_artifacts.py
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f dev2-modules/objects/map-tiles/glb dev2-modules/objects/map-tiles/generated dev2-modules/objects/registry.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Replace validated ice and lava terrain assets"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
