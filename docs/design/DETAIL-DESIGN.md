@@ -2562,3 +2562,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `review.html` は無効・削除済み対象およびASSY承認候補を除外 SHA `a32ee9fc118ef97f8aa2ce14fa13ae4f2d8f7713`。
 - `structure.html` は共通registryに未登録/無効なIDを拒否 SHA `e0d7c0547998e9d816e7692133729ba08bba3b26`。
 - 残り: 他画面・3Dビューアの統一、全イベント配線、CI/統合公開/実機検証。
+
+### 2026-12-23 モデル確認・登録・3Dビューアの対象一元管理
+- `model-inspection.html` を共通registryの有効IDのみ閲覧可能に変更 SHA `bd01d4d83ff094b447b77e08e79a4adde58bfc81`。
+- `register.html` の候補登録要求画面で未登録/削除済み/無効な対象を拒否 SHA `817a4b948ba90588952f5f59c6ca6350d2602e7c`。
+- `viewer.html` で3Dモデルのグラフ解決前に共通registry有効IDを確認 SHA `55c9579e77218eba139b42ed6f504cc1bb71b481`。
+- 残り: ほかの画面/マップ専用3Dビューアの完全配線、共通アクションイベント統合、最新CI/公開/実機確認。
