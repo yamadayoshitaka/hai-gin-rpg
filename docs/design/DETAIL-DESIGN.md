@@ -2646,3 +2646,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/hierarchy.html`: 4操作を共通 `createScreenActionRouter.invoke` 経由に切替。世界階層データは従来通り専用の階層構造として保持 SHA `5c15fda284308a498fef1cd774f3c7c6f6ca1979`。
 - 回帰テスト SHA `f0c9eb214ae0fe3d588fa07659cfb80e0f5ec988`。
 - 未完了: スティック軸入力と他画面UIの共通アクション配線、公開・スマホ実機検証。
+
+### 2026-12-23 世界階層の3Dマップ遷移修正
+- 原因: `map-studio/hierarchy.html` の「3Dマップを開く」が `index.html?compiled=` を参照し、2D編集へ戻っていた。
+- `action-master.json`: `open_compiled_map` 登録 SHA `cc1216622267d18e4b088d24715f0ff8e81dbff7`。
+- `screen-object-master.json`: `hierarchy-open-map` 登録 SHA `3e20cad500fed4927b79ea37770ce79a08915bad`。
+- `hierarchy.html`: 遷移先を `viewer.html?compiled=` に修正、共通アクション経由で登録マップパスを検証して遷移 SHA `53c25faf64408b39cb693b968c99bb4574bf15a0`。
+- 回帰テスト SHA `186313708f9d6cfe47dda30d0010c78d6bad23fa`。公開/実機は未確認。
