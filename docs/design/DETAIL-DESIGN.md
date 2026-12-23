@@ -1625,3 +1625,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - scene.mjs: avatarEyeHeightで選択モデルのバウンディングボックス高さから目線位置を算出。三人称は目線フォーカスを維持し、Raycasterでカメラとの間の地形遮蔽を検出して手前へ寄せる。一人称も同じ目線高を使用。ビルド camera-collision-20261223-r31。SHA 2589f94c。
 - viewer.html: r31ラベルとビルドIDに更新。SHA fec251f9。
 - 注意: cameraMeshesは初期sceneのメッシュから収集。動的追加された建物/人物や近接面でのレイ判定、カメラの滑らかさ、実機検証は未完了。既存GLB・旧環境変更なし。公開Actions確認待ち。
+
+- 2026-12-23 r31公開遅延の確認: source dev2-objects r31 integration run 51246730965 success、terrain regression 51246731109 success。しかし公開先 Publish DEV2 run 51246885726 pending、51246808866 cancelled、51246656679 cancelled、51246545752 in_progress（確認時）。端末r30表示は公開ジョブの重複・待機と整合。ソース側成功を公開成功と誤認しない。r30実機で岩埋没継続、衝突/メッシュ一致は未検証。公開完了後にr31を再確認し、継続時は接地高さを描画三角形に厳密一致させる。
