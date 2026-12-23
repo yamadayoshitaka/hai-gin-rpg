@@ -1587,3 +1587,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 以後の判定: 統合Actions成功だけでは公開完了としない。公開先Actionsの新runと画面の版（r26以降）を確認する。
 
 - 2026-12-23 自動公開トークン: ユーザーがDEV2_PUBLISH_TOKENのSecret登録完了を申告。秘密値は取得・記録しない。検証トリガーとしてdev2-modules/objects/map-studio/viewer.htmlへ非機能HTMLコメント追加（293a9167）。dev2-objectsの統合run 51241329380がqueuedになったことを確認。公開先Publish DEV2の新runは確認時点で未発生。以後runの成功/失敗・公開版r26表示まで検証する。旧run 51238983428はtoken未設定時のfail-fastにより失敗。
+
+- 2026-12-23 自動公開検証結果（重要）: Secret登録後、dev2-objects検証コミット293a9167で統合run 51241329380実行。1回目はdispatchでHTTP403 Resource not accessible by personal access token。ユーザーがfine-grained PATのContents Read and write追加を申告したためfailed jobs再実行（attempt 2）したが、再び同一403（03:54:39 UTC）。統合・ビルド工程は成功、公開先hai-gin-rpg-dev2に新Publish DEV2 runなし。PATの実際のRepository access対象、Resource owner、Contents権限の保存・承認状態、Actions Secretに保存されたトークンの同一性をユーザー側で再点検。トークンの文字列は取得・記録しない。原因が確定するまで自動公開成功扱い禁止。
