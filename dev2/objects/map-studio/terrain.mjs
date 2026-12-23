@@ -150,6 +150,9 @@ export function riverLayerMeshes(map,x,z){
  const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
  const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
  const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
+ const shore=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile!=='water'?map.cells[zz*map.width+xx].height:null;};
+ const westBank=!west?shore(-1,0):null,eastBank=!east?shore(1,0):null;
+ const northBank=!north?shore(0,-1):null,southBank=!south?shore(0,1):null;
  // Canonical river corner elevations are computed once per cell.
   const corner=(gx,gz)=>{
    let total=0,count=0;
@@ -167,10 +170,36 @@ export function riverLayerMeshes(map,x,z){
   const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
   const left=west?0:.14+bendX,right=east?0:.14-bendX;
   const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
-  const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
+  let wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
+  // Shared vertical water edges use a canonical shoreline profile computed
+  // from global grid coordinates, independent of the owning cell.
+  if((ix===0&&west)||(ix===n&&east)){
+   const gx=x+(ix===n?1:0);
+   const topOpen=isWater(gx-x-1,-1)||isWater(gx-x,-1);
+   const bottomOpen=isWater(gx-x-1,1)||isWater(gx-x,1);
+   const bend=.035*Math.sin(gx*8.73-(z+v)*3.4);
+   const t=topOpen?0:.14+bend,b=bottomOpen?0:.14-bend;
+   wz=-h+s*(t+(1-t-b)*v);
+  }
+  // Apply the same canonical rule to shared horizontal water edges.
+  if((iz===0&&north)||(iz===n&&south)){
+   const gz=z+(iz===n?1:0);
+   const leftOpen=isWater(-1,gz-z-1)||isWater(-1,gz-z);
+   const rightOpen=isWater(1,gz-z-1)||isWater(1,gz-z);
+   const bend=.035*Math.sin(gz*9.17+(x+u)*4.1);
+   const l=leftOpen?0:.14+bend,r=rightOpen?0:.14-bend;
+   wx=-h+s*(l+(1-l-r)*u);
+  }
   const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
   water.vertices.push(wx,level+.015,wz);
-  bed.vertices.push(-h+s*u,level-.10,-h+s*v);
+  // Lift the exposed riverbed towards the adjacent bank elevation; keep the
+  // center submerged and avoid hard vertical cuts at water-to-land borders.
+  let bank=level-.10;
+  if(westBank!==null)bank=Math.max(bank,level-.10+(westBank-level+.10)*Math.pow(1-u,4));
+  if(eastBank!==null)bank=Math.max(bank,level-.10+(eastBank-level+.10)*Math.pow(u,4));
+  if(northBank!==null)bank=Math.max(bank,level-.10+(northBank-level+.10)*Math.pow(1-v,4));
+  if(southBank!==null)bank=Math.max(bank,level-.10+(southBank-level+.10)*Math.pow(v,4));
+  bed.vertices.push(-h+s*u,bank,-h+s*v);
  }
  for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
   const k=iz*(n+1)+ix;

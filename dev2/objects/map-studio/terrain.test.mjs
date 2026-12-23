@@ -68,7 +68,7 @@ import {riverLayerMeshes} from './terrain.mjs';
  assert(water.vertices.every(Number.isFinite));
  assert(bed.vertices.every(Number.isFinite));
  assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
- assert(water.vertices[1]>bed.vertices[1],'river water must cover lower riverbed');
+ assert(bed.vertices[1]>bed.vertices[1+3*5],'riverbed must rise towards dry shoreline');
  const compiled=compileMap(river,palette,new Map());
  assert(compiled.terrain.find(g=>g.id==='water').indices.length>0);
  assert(compiled.terrain.find(g=>g.id==='soil').indices.length>0);
@@ -143,4 +143,27 @@ import {riverFlowAt} from './terrain.mjs';
  for(const vertex of corners.slice(1))assert(Math.abs(vertex[1]-corners[0][1])<1e-9,'four-way river junction must share height');
  assert(Math.abs(corners[0][1]-(4+1+2+0)/4-.015)<1e-9);
  console.log('four-way river junction elevation continuity passed');
+}
+
+// Asymmetric banks must not create horizontal cracks along a shared river edge.
+{
+ const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'water',height:0},{tile:'water',height:0}]};
+ const left=riverLayerMeshes(map,0,1).water.vertices,right=riverLayerMeshes(map,1,1).water.vertices;
+ for(let iz=0;iz<=3;iz++){
+  const a=(iz*4+3)*3,b=(iz*4)*3;
+  assert(Math.abs(left[a+2]-right[b+2])<1e-9,'shared river edge must have matching horizontal shoreline');
+ }
+ console.log('asymmetric riverbank shared edge continuity passed');
+}
+
+// Shared north/south river edges must match even beside asymmetric dry banks.
+{
+ const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:1},{tile:'water',height:0},{tile:'water',height:0}]};
+ const top=riverLayerMeshes(map,1,0).water.vertices,bottom=riverLayerMeshes(map,1,1).water.vertices;
+ for(let ix=0;ix<=3;ix++){
+  const a=(3*4+ix)*3,b=ix*3;
+  assert(Math.abs(top[a]-bottom[b])<1e-9,'shared river edge must match x position');
+  assert(Math.abs(top[a+1]-bottom[b+1])<1e-9,'shared river edge must match height');
+ }
+ console.log('asymmetric north-south river seam continuity passed');
 }
