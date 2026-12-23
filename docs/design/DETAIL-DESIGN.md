@@ -2189,3 +2189,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 変更: 層理を128px周期の整数周波数へ変更（`603f97f9dae32cdeae04782d002459d747c110f0`）。接合リングの色属性をRGBA4へ変更し外周へ向かって透明度を0にする（`e57b80042485fc926644bbaf293c95b41bbc2490`、楕円形状に合わせた補正 `f0debc00483f2cd178e05d1310038c1ab6be8143`）。回帰テスト `e7c9f0fc0df589b89890cfaa659861aeb383b8b5`。
 - 検証: 前回 `795283e963` の地形回帰/REG04/REG05/REG07/統合はsuccess。今回のActions・公開・Pixel実機の結果は未確認。
 - 制約: アルベドの層理成分は周期化したが細粒ランダムノイズ等を含め完全なシームレス画像を保証しない。接合リングは視覚効果でありメッシュ融合ではない。実写PBR素材と本編接続は未解決。
+
+
+### 2026-12-23 岩石ASSYプレビューへのWebP候補適用
+- 原因: 地形プレビューはgenerated/{material}.webpを読み込めるが、岩石ASSYは常に低解像度の手続き型アルベドで、登録した岩石WebP候補の品質確認ができなかった。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: `applyRockCandidateTexture` を追加し、岩石材質IDの未承認WebP候補が存在する場合に主岩とインスタンス岩で共有するマテリアルへ適用。候補がなければ従来のPBR手続き型材質を維持。rockTextureRevisionで岩石切替後の古い非同期読み込み結果を破棄。既存のexternalTexturesキャッシュを共有。
+- コミット: 実装 `a433a10d87d648222487160ae0902739aca389c3`、回帰テスト `b28231e02e71c34eb1d8601e28634e9233545773`。
+- 検証: 前回 `f0debc0048` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions・公開・実機は未確認。公開 `51280244502` はsuccess。
+- 制約: WebPは候補（未承認）のプレビュー用途。ノーマル/ラフネスの実写PBRセット、実機見た目確認、本編ASSY接続は未解決。
