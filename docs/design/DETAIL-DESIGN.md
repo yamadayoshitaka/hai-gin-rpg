@@ -2849,3 +2849,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開Run `51331889885` の `Verify source and compare published tree` が `CHANDELIER_002` の共通マスタ登録を必須とする古いassertで失敗。ユーザーが削除指示した旧221件を再登録しない。
 - 公開先リポジトリ `hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml` を、現行registryのID一意性・非空・登録マップチップの承認およびGLB/WebP実ファイル検査に置換。公開側コミット `287f9861357ea883f0186050afc5e1dd8ab90917`。
 - 新公開Run `51333039007` が起動。公開成功・実画面の17件反映は未確認。
+
+### 2026-12-23 人物登録の誤削除を復旧
+- 222件→1件の共通registry整理で人物2件まで誤って除外した。ユーザーのスクリーンショットで人物が消えたと報告。アーカイブ `docs/design/archive/registry-before-single-house-20261223.json` から `PERSON_STRATEGIST_002` と `PERSON_ENVELOPE_EXPERIMENT_001` の元レコードを復旧した。registry SHA `e31cf0de883cfed9fac6453769e7f35854b87818`。現行19件（家1＋マップチップ16＋人物2）。人物GLB再生成なし。公開画面・人物動作は未検証。
+- 物理・アクション検証画面の `MAP_TILE_SEAMLESS_ROCK` について「3Dモデル未登録」表示。マップチップのsurface.repoPathと従来のcandidateModelを混同している可能性。画面側の読み込み実装と公開反映を別途検証する。
