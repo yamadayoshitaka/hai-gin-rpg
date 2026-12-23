@@ -12,6 +12,8 @@ on:
       - 'dev2-modules/objects/object-runtime-gate.mjs'
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
       - 'dev2-modules/objects/map-studio/scene.bundle.js'
+      - 'dev2-modules/objects/map-studio/scene.mjs'
+      - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
       - 'dev2-modules/objects/map-studio/viewer.html'
       - 'dev2-modules/objects/map-studio/ui-components.json'
