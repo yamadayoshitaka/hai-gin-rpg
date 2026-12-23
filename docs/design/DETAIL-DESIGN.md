@@ -2234,3 +2234,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: UI `3b9083d0b0624909b46a87d080d56d1df3eea916`、回帰テスト `a6bc8ad87f82f55daf97e78e20ba4f858a6aef2f`。
 - 検証: 前回のカタログ追加 `cd5b9c4775` は確認時Actions進行中。今回のテスト・統合・公開は未確認。
 - 未解決: 候補承認後の2D配置・保存・3D変換、衝突/破壊、本編フィールド接続、Pixel実機品質。
+
+
+### 2026-12-23 DEVロード画面デザイン移植・画面オブジェクトマスタ・マップ転送容量修正
+- 原因: 2D→3D画面遷移は大きな変換済みJSONをsessionStorageに保存しており、スマホのQuotaExceededErrorで停止。3D初期化中のロード画面も未実装。
+- DEV移植元: `dev` ブランチ `index.html` のダークネイビー放射状背景・金色文字・枠付きパネルのCSSデザイントークンを確認。DEVコードを実行参照せずDEV2へコピー・適応した。DEVの既存ローディング実装自体は特定できず、進捗表示ロジックはDEV2で新規実装。誤ってDEVの既存ロード処理を丸ごと移植したとは扱わない。
+- 対象: `dev2-modules/objects/map-studio/screen-object-master.json`（新規）、`viewer.html`、`map-transfer.mjs`（新規）、`index.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 画面オブジェクトマスタにロード画面の色・状態・表示要素を定義。3DビューアにDEV由来の外観をコピーしたフルスクリーンロードオーバーレイと段階表示（進捗は実バイト率ではなく段階表示）を実装。成功時に消去、失敗時にエラーと再試行ボタンを表示。2D→3D大容量マップ転送をsessionStorageからIndexedDBに変更し、旧sessionStorage読み込みフォールバックを維持。
+- コミット: マスタ `b837bed36025fe010533fed5bb29c876a1c09a12`、ロードUI `afb25fc46268fe18e04fb9e7e7ed5319c826c8f7`、転送モジュール `f89e3b8952f583af718865b6fa50c2250b3f3eff`、2D編集 `c48aab232c87f88831519ab1ed63cbb3075ec416`、3D読込 `bb3e66d0c11a64201e8d2f7f858fcca5cf6278b2`、テスト `002db03a091326fc26b0e8e7ea431a38f12087bd`。
+- 検証: Actions・公開・実機は未確認。前回の統合失敗は別途要調査。
+- 未解決: DEVの元ロード画面実装そのものの特定、進捗実測、IndexedDBが無効な環境の代替、実機の容量・表示確認。
