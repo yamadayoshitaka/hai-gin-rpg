@@ -3160,3 +3160,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 旧逐次照合の公開run `51366468422` が長時間in_progressで、新並列照合run `51367920133` がpending。旧runログ取得はGitHub側BlobNotFound (404) で失敗し、原因ログを確認できない。
 - 公開先の許可済みワークフロー `.github/workflows/publish-dev2.yml` の concurrency `cancel-in-progress: false` を `true` に変更。後続の新しい公開を優先し、旧公開照合の滞留によるブロックを避ける。公開先コミット `33cbdc746d3bb436cc66ce2527a61b47b2eeeff4`、起動run `51368145798`。古い公開runの実際のキャンセル・新runの成功は未確認。
 - `dev2-objects`以外の開発ソース、旧DEV/STAGE/PROD変更なし。
+
+
+### 2026-12-24 r52 3Dマップチップの縞模様・欠損修正
+- Android r51実機画像で草地が強い横縞に変形、石畳が不自然、空色の欠損セル・浮遊崖を確認。r51 UV 4方向回転とカラーマップ流用バンプは品質を悪化させるため撤去。
+- `dev2-modules/objects/map-studio/scene.mjs`：登録GLBのオリジナルUVを保持、誤ったバンプを撤去。配置済みセルを収集し、未配置セルだけに登録済みマップチップ材質を再利用する2m平面のInstancedMeshを生成して空抜けを暫定防止。2D歩行セルの標高を使用し、2Dソース/登録マスタ/GLB原本は変更しない。修正SHA `e3c89fb9`。
+- `viewer.html` をr52へ更新してキャッシュ区別。SHA `66b1582b`。
+- 未解決：既存GLBのテクスチャ自体の伸び・反復、崖の接合/空中浮遊、地形勾配、実機検証。補完平面は未配置セルのみであり根本的な地形再構成ではない。CI/Pages公開の完了を別途確認する。
