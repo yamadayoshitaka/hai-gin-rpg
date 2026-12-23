@@ -83,3 +83,14 @@ test('non-success HTTP responses reject without reading body',async()=>{
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:false,status:503,arrayBuffer:async()=>{bodyRead=true;return bytes.buffer;}})}),/APPROVED_MODEL_FETCH_FAILED/);
  assert.equal(bodyRead,false);
 });
+
+test('GLB version other than 2 is rejected despite matching SHA256',async()=>{
+ const invalid=bytes.slice();new DataView(invalid.buffer).setUint32(4,1,true);
+ const hash=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/v1.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
+});
+test('wrong first GLB chunk type is rejected despite matching SHA256',async()=>{
+ const invalid=bytes.slice();new DataView(invalid.buffer).setUint32(16,0x004e4942,true);
+ const hash=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/chunk.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
+});
