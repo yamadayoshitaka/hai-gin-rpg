@@ -40,6 +40,26 @@ def run(source, output, tile_size=512, quality=82, border=5):
                 a=pixels[x,(shift-width-1)%tile_size]
                 b=pixels[x,(shift+width)%tile_size]
                 pixels[x,y]=tuple(round(a[ch]*(1-t)+b[ch]*t) for ch in range(3))
+        # Force periodic boundary continuity on both axes. Without this step,
+        # offsetting the source alone leaves mismatched outermost texels.
+        px=shifted.load()
+        edge_width=max(2,min(tile_size//16,16))
+        for y in range(tile_size):
+            left=px[0,y]; right=px[tile_size-1,y]
+            shared=tuple((left[c]+right[c])//2 for c in range(3))
+            for k in range(edge_width):
+                t=(edge_width-k)/edge_width
+                for xx in (k,tile_size-1-k):
+                    original=px[xx,y]
+                    px[xx,y]=tuple(round(original[c]*(1-t)+shared[c]*t) for c in range(3))
+        for x in range(tile_size):
+            top=px[x,0]; bottom=px[x,tile_size-1]
+            shared=tuple((top[c]+bottom[c])//2 for c in range(3))
+            for k in range(edge_width):
+                t=(edge_width-k)/edge_width
+                for yy in (k,tile_size-1-k):
+                    original=px[x,yy]
+                    px[x,yy]=tuple(round(original[c]*(1-t)+shared[c]*t) for c in range(3))
         filename=f"{name}.webp"; shifted.save(output/filename,"WEBP",quality=quality,method=6)
         manifest["tiles"].append({"id":f"TERRAIN_{i+1:03d}","material":name,"texture":filename,"repeat":True,"approved":False})
     (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
