@@ -25,13 +25,10 @@ test('candidate never fetches or parses',async()=>{
  assert.equal(result.ok,false);assert.equal(count,0);
 });
 
-test('approved model outside runtime base is rejected before network and parsing',async()=>{
+test('non-HTTP runtime base is rejected before network and parsing',async()=>{
  let count=0;
- const result=await loadVerifiedApprovedObject({...base,baseUrl:'https://example.test/dev2/objects/preview/',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}});
- assert.equal(result.ok,false);
- assert.equal(result.loaded,false);
+ await assert.rejects(loadVerifiedApprovedObject({...base,baseUrl:'file:///dev2/objects/',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}}),/HTTP\\(S\\) base URL required/);
  assert.equal(count,0);
- assert.equal(result.diagnostics[0].code,'RUNTIME_MODEL_URL_OUTSIDE_BASE');
 });
 test('approved model with invalid digest never fetches or parses',async()=>{
  let count=0;
