@@ -1804,3 +1804,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Code commits: `91e0d75aa7bd9f370a8da97d3475cd81794506c2`, `7b42ea2ee276e3874af1a4de8934b561d24a77a5`.
 - Verification: commits saved; Actions, integration and published navigation not yet verified. The sound viewer may not yet consume objectId for filtering; passing the query does not imply per-object sound binding is complete.
 - Deletion: no item removed; 'first item' identity still unconfirmed.
+
+### 2026-12-23 DEV2 object-specific sound editor handoff
+- Root cause: Actions screen forwarded `objectId` to the audio studio but the audio studio ignored it, forcing manual re-entry and risking binding the wrong object.
+- Change: `audio-asset-viewer.html` validates objectId query, displays target, sets sound binding scope to `masters` and bindingId to objectId, and provides return link to the originating Actions screen.
+- Code SHA: `b79e8d9e235f73c71b10100c9c7f9c6fa4d2b5ab`.
+- Validation: committed to dev2-objects; no browser interaction, CI or publication verification yet. Audio editor still saves locally/exports JSON; server-side persistence and actual game playback wiring remain separate tasks.
+- Remaining stages: (1) list all registered objects and 16 draft materials (implemented, publication unverified); (2) Actions links and missing bindings state (implemented, publication unverified); (3) object-scoped sound binding handoff (implemented); (4) persistence and approval workflows; (5) runtime sound playback; (6) integration/publish/Android E2E validation.
