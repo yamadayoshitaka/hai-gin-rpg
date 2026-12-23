@@ -3029,3 +3029,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 新規ノードは `definitionStatus: planned`, `assetStatus: definition-only`, `source: dev2-world-planning` として、名称は仮称。各大陸に所属する国家IDは `design/silver-reign/world-setting.json` の既存定義に従う。
 - GLB・2D配置・3Dマップは一切作成せず、エリンドルの削除済み594配置も復元しない。実装コミット `233348571281e9a5d2aaec0261e934a1c3dcabce`。
 - GitHub Pages統合・公開とAndroid実機表示は未検証。
+
+
+### 2026-12-23 2D→3Dプレビュー導線の限定修正・検証状況
+- `map-studio/index.html` は2D配置を `silver-reign-map` 形式へコンパイルし、IndexedDBキー `dev2-map-viewer-v2` へ書き込み後 `viewer.html?editor=1` へ遷移する既存実装を確認。
+- `map-studio/viewer.html` は `editor=1` のときだけ同キーを読み込み、直接表示時の旧プレビューデータ再利用を遮断。条件式 `&&true` を除去。コミット `3d6c9a4dabf67d7f993c25609502f2c70d01b32a`。
+- 空の2Dマップも転送可能なコード構造。GitHub Actions一覧では `23334857` の登録検証3件成功、地形回帰1件失敗を確認。今回コミットの公開・実機3D描画成功は未確認。今後はブラウザ実描画と統合公開を確認すること。
