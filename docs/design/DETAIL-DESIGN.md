@@ -1504,3 +1504,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 GLB形式31件検証の確定結果: DEV2 isolated module integration Run 51215024224 (#96) success、ジョブログ tests 31 / pass 31 / fail 0。dev2への統合済み。公開先Pagesのsource-revision.txtは外部取得に失敗し配信反映未検証。公開側workflow_dispatchは現在の接続ツールに起動APIがなく、公開を成功扱いしない。承認済みGLBの実機E2Eはapproved登録なしのため保留。
 
 - 2026-12-23 実装修正: `object-runtime-loader.mjs` の承認済みGLB URL組立で、baseUrlが `/dev2/objects` のように末尾スラッシュなしの場合 `new URL(relative,base)` が親階層を指してモデルを読み込めない不具合を修正。末尾スラッシュを補正したbasePathから解決し、同一originとbasePath内の検証は維持。実装SHA 76de56e7bb758dc26916e326b5d2570ae776acfa、回帰テストSHA 81d4900af2d40aa338dca72cb87dca1ba52b47a9。32件構成、Actions結果未確認。旧環境/既存GLB/承認状態変更なし。
+
+- 2026-12-23 32件GLBランタイム統合Run 51217373631 (#98) success、tests 32 / pass 32 / fail 0、dev2/manifest.json objects.sourceRevision=6b43d391fb538d7571b365d0c1f11f7241c29507。追加でbaseUrlのquery/fragmentがモデルURLに混入しないことを検証する回帰テストを追加（f49087243f7c6c6d3a1177c3c0084faca694e609）、計33件構成。新規統合RunとPages公開の結果は未確認。
