@@ -1,20 +1,20 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アクション管理</title><style>body{background:#181c22;color:#eee;font:16px system-ui;padding:16px}a{color:#acd}article{border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><a href="./index.html">オブジェクト詳細へ戻る</a><h1>アクション管理</h1><p><a id="physicalRuntime" href="./unified/engine/index.html">実物理アクション試験へ</a></p><p id="status">読込中</p><main id="list"></main><script type="module">
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アクション管理</title><style>body{background:#181c22;color:#eee;font:16px system-ui;padding:16px}a{color:#acd}article{border:1px solid #555;border-radius:8px;padding:12px;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><a href="./index.html">オブジェクト詳細へ戻る</a><h1>アクション管理</h1><p><a href="./registry.html">オブジェクト一覧へ戻る</a></p><p><a id="soundManager" href="../../audio-asset-viewer.html">音源管理へ</a></p><p><a id="physicalRuntime" href="./unified/engine/index.html">実物理アクション試験へ</a></p><p id="status">読込中</p><main id="list"></main><script type="module">
 import {createActionEngine} from './action-engine.mjs';
 import {actionGuards} from './action-guards.mjs';
 import {resolveActionTarget} from './action-targets.mjs';
 import {createActionPhysicsAdapter} from './action-physics-adapter.mjs';
-const id=new URLSearchParams(location.search).get('objectId');document.getElementById('physicalRuntime').href='./unified/engine/index.html?assetId='+encodeURIComponent(id||'CHAIR_001');
+const id=new URLSearchParams(location.search).get('objectId');document.getElementById('soundManager').href='../../audio-asset-viewer.html?'+new URLSearchParams({objectId:id||''});document.getElementById('physicalRuntime').href='./unified/engine/index.html?assetId='+encodeURIComponent(id||'CHAIR_001');
 const status=document.querySelector('#status'),list=document.querySelector('#list');
 async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json();}
 try{
 if(!id||!/^[A-Za-z0-9_-]+$/.test(id))throw Error('objectIdが不正です');
 const [master,registry,rules]=await Promise.all([load('./action-master.json'),load('./registry.json'),load('./action-rules.json')]);
-const item=registry.items.find(x=>x.id===id);if(!item)throw Error('未登録オブジェクト');
+const item=registry.items.find(x=>x.id===id);if(!item&& !/^TERRAIN_MATERIAL_\d{3}$/.test(id))throw Error('未登録オブジェクト');
 const bindings=await load('./designs/'+id+'.actions.json').catch(()=>null);
-const person=item.categoryId==='person'||item.domain==='person';
+const person=item?.categoryId==='person'||item?.domain==='person';
 if(bindings&&bindings.objectId!==id)throw Error('オブジェクトID不一致');
 const actionBindings=bindings?.bindings||(person?master.actions.filter(a=>['locomotion','combat_motion'].includes(a.category)).map(a=>({actionId:a.id,target:{kind:'assembly',assemblyId:id}})):[]);
-if(!bindings&&!person)throw Error('アクション割当未登録');
+if(!bindings&&!person){status.textContent=id+' — アクション未割当。音源管理から関連音源を確認できます。';}
 const engine=createActionEngine({master,rules,guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionPhysicsAdapter(null)});
 status.textContent=id+(person?' — 人物共通アクション一覧（実行は3Dビューア）':' — 条件判定接続済み・実物理未接続');
 for(const b of actionBindings){
