@@ -2081,3 +2081,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 推奨する今後の安全対処: dev2の更新停止時間帯に単一のPublish DEV2を完了させ、ジョブがチェックアウトしたdev2 SHAと配信済みsource-revision/manifestを比較。新規統合で配信元が更新された場合は旧runの検証失敗を最新runの結果と混同しない。
 - 変更対象: 本設計書のみ。旧DEV/STAGE/PROD/MAIN/旧OW/公開先リポジトリは変更していない。
 - 未解決: 最新公開ジョブ完了とPagesの実際の更新時刻・配信一致。
+
+
+### 2026-12-23 岩石ASSY衝撃UI・物理刻み幅の同期
+- 原因: ASSYのimpactRangeとframeDeltaMaxSecondsがビューアに反映されず、設定値変更時にUIとシミュレーションが乖離する。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 起動時にASSYのimpactRangeを衝撃力スライダーのmin/maxへ反映し、現在値を範囲内へ補正。フレーム間隔上限をASSYのframeDeltaMaxSecondsから取得。
+- コミット: `3f0a9815c52d4c2ad0525940e9f3c2f01ecd26f9`。
+- 検証: GitHub更新成功。前回の岩石ASSY回帰テスト `ad7702afa7` 成功。公開run `51276529160` のPagesデプロイステップ成功、配信ファイル一致検証は実行中。今回のActions/公開反映/実機は未確認。
+- 未解決: 正式剛体物理、全画面での共通ASSY利用、本編配置、実機性能計測。
