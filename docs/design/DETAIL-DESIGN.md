@@ -1521,3 +1521,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 地形レンダラ実反映の自動化: `dev2-integrate.yml` の地形/GLBテスト後に `esbuild@0.25.12` と `three@0.180.0` を一時ディレクトリへ導入し、`dev2/objects/map-studio/scene.mjs` を `scene.bundle.js` に毎回ビルドして `node --check` で構文検査、統合コミットへ含める工程を追加（ee52ab9b、CLI引数修正af9091ad）。既存のソースとバンドルの乖離解消が目的。依存取得・バンドル生成・GitHub Actions成功・公開Pagesはこの時点で未検証。GLB36件と地形材質テストの直近成功Run #111=51222530202。旧環境変更なし。
 
 - 2026-12-23 Run #113 (51227271857) はGLB36/36と地形テスト成功後、esbuild CLI未対応 `--node-path` で失敗。バンドル生成用依存を一時node_modulesへ導入しシンボリックリンクでThree.js解決する方式へ修正（b017340f→82a1bb35）。地形手続き型テクスチャを128pxから256pxへ拡大し、mipmap/三線形縮小フィルタ・異方性2を指定（7b89332c）。13種類を256x256 RGBAで保持する場合、ミップマップ込みGPU使用量概算は約4.3MiB（13×256²×4×4/3）であり実測値ではない。**写真品質PBR画像・法線マップは未実装、256px手続き型テクスチャは中間改善。** Actions再検証とPages反映は未確認。
+
+- 2026-12-23 地形法線マップ追加: `terrain-textures.mjs` の13種類256px手続き型ベースカラーのうち水/滝を除く11種類に、画像輝度差から算出したタイル繰返し可能なタンジェント空間ノーマルマップを追加（f4609aca）。`scene.mjs` の MeshStandardMaterial.normalMap / normalScale(.45,.45) に接続（8425bbef）。地形シーンソース・テクスチャ変更で統合起動するようパスフィルタを追加（0c40ea0c）。法線マップ込み概算GPU容量約7.9MiB（24枚256px RGBA mipmap）で実測ではない。画像写真ベースPBR素材とは異なり自作手続き型の凹凸表現。統合/公開/実機検証は別途確認。
