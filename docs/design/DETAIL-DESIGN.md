@@ -1782,3 +1782,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Code commit: `3a811ce1cd12af203f811c5517f5750e3458068d`; regression tests `1632b5347ef3bbb52f453c11fa4003d3926653a8`, fixture isolation `609fa2c22d93236ef9ac626d029ba7ffc829b014`.
 - Scope: DEV2 showcase map only. Registered editable maps retain their own terrain generation and river flow logic; no old branch or GLB changed.
 - Validation: source and test committed; Actions result, integration/publication and visual flow on Android not yet confirmed. Remaining: verify UV movement visually and adjust local river banks, foam, waterfalls, texture realism.
+
+### 2026-12-23 DEV2 river visual motion tuning
+- User report: river looked static on r43 Android viewer. Root causes: showcase lacked flow vector (fixed in `3a811ce1`), and shared UV scroll speed `.025` repeats/sec per flow unit was visually subtle.
+- Change: `dev2-modules/objects/map-studio/scene.mjs` increases water UV flow scalar from `.025` to `.12` and waterfall scalar from `.045` to `.18` while preserving 24Hz accumulator and shared GPU texture architecture.
+- Code SHA: `0583604ab6e9b65cb8b2ec2f07e5ba541b0d1c62`.
+- Validation: previous showcase river slope regression run `51259891092` succeeded before this speed adjustment. New code not yet verified by Actions or Android visual QA. Integration rebuilds `scene.bundle.js` from `scene.mjs`; publication must be checked separately.
+- Remaining: realistic curved river shoreline geometry, waterfall foam, source atlas registration, mobile FPS and visible flow confirmation.
