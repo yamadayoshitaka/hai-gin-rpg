@@ -110,7 +110,7 @@ function updateRock(){
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null}
  rockBreakTime=0;fragmentBodies=[];
  if(rockMesh){rockGroup.remove(rockMesh);rockMesh.geometry.dispose();rockMesh.material.dispose();rockMesh=null}
- if(rockInstances){rockGroup.remove(rockInstances);rockInstances.dispose();rockInstances.material.dispose();rockInstances=null}
+ if(rockInstances){rockGroup.remove(rockInstances);rockInstances.dispose();rockInstances=null}
  if(!rockControls[0].checked)return;
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
  const id=rockControls[4].value,mat=pbrMaterial(id);
@@ -121,7 +121,7 @@ function updateRock(){
  rockMesh.position.set(-2.5,h*.5+height(-2.5,-2),-2);
  rockMesh.rotation.y=.28;rockGroup.add(rockMesh);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
- rockInstances=new THREE.InstancedMesh(rockGeometry,pbrMaterial(id),12);
+ rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
  for(let i=0;i<12;i++){
   const angle=i*2.39996,r=2.5+Math.sqrt(i)*.6,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
   const k=.12+(i%4)*.055;
