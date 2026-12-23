@@ -79,7 +79,7 @@ const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null;
 function updateRock(){
- if(rockMesh){rockGroup.remove(rockMesh);rockMesh.material.dispose();rockMesh=null}
+ if(rockMesh){rockGroup.remove(rockMesh);rockMesh.geometry.dispose();rockMesh.material.dispose();rockMesh=null}
  if(!rockControls[0].checked)return;
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
  const id=rockControls[4].value,mat=pbrMaterial(id);
