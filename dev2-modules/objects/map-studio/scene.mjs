@@ -43,9 +43,14 @@ export async function showCompiled(container,compiled){
    const x=g.vertices[i],y=g.vertices[i+1],z=g.vertices[i+2];
    uv.push((vertical?z:x)/2,(vertical?y:z)/2);
   }
-  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  // Prefer compiler UVs for ground surfaces; use vertical projection for walls.
+  const authoredUvs=Array.isArray(g.uvs)&&g.uvs.length===g.vertices.length/3*2&&!vertical?g.uvs:uv;
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(authoredUvs,2));
   const mapTexture=terrainTextures.get(g.id);
-  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,roughness:.92,side:THREE.DoubleSide});
+  const terrainMaterialId=g.materialId||null;
+  const roughnessByMaterial={TERRAIN_GRASS:.98,TERRAIN_SOIL:1,TERRAIN_SAND:1,TERRAIN_SNOW:.94,TERRAIN_WATER:.08,STONE:.9};
+  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,side:THREE.DoubleSide});
+  material.userData.materialId=terrainMaterialId;
   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(mapTexture?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
  }
  // Lightweight temporary swordsman for traversal testing; no character GLB is modified.
