@@ -80,7 +80,7 @@ let routedStickPointer=null;
 function routeAnalogStickInput(event,reset=false){
  const stick=document.querySelector('[aria-label="360度移動スティック"]');
  if(!stick)return;
- if(!reset&&event.target!==stick&&!stick.contains(event.target))return;
+ if(!reset&&routedStickPointer===null&&event.target!==stick&&!stick.contains(event.target))return;
  const rect=stick.getBoundingClientRect();
  const dx=reset?0:event.clientX-(rect.left+rect.width/2);
  const dz=reset?0:event.clientY-(rect.top+rect.height/2);
@@ -88,7 +88,7 @@ function routeAnalogStickInput(event,reset=false){
  const payload={x:length>deadzone?dx/length*magnitude:0,z:length>deadzone?dz/length*magnitude:0};
  void screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'analog-stick',eventId:'move',payload}).then(result=>{if(!result.ok)console.warn('stick action rejected',result.reason)});
 }
-document.addEventListener('pointerdown',event=>{if(event.target.closest?.('[aria-label="360度移動スティック"]')){routedStickPointer=event.pointerId;routeAnalogStickInput(event)}},true);
+document.addEventListener('pointerdown',event=>{if(routedStickPointer===null&&event.target.closest?.('[aria-label="360度移動スティック"]')){routedStickPointer=event.pointerId;routeAnalogStickInput(event)}},true);
 document.addEventListener('pointermove',event=>{if(event.pointerId===routedStickPointer)routeAnalogStickInput(event)},true);
 for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>{if(event.pointerId===routedStickPointer){routeAnalogStickInput(event,true);routedStickPointer=null}},true);
 window.addEventListener('blur',()=>{if(routedStickPointer!==null){const stick=document.querySelector('[aria-label="360度移動スティック"]');if(stick)routeAnalogStickInput({target:stick},true);routedStickPointer=null}});
