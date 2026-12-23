@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {footprint,canPlace} from './footprint.mjs';
+const map={cellSizeM:2,width:96,height:72,instances:[]};
+const p={assetId:'TREE_001',x:5,z:5,rotation:0,widthCells:3,depthCells:2};
+assert.equal(footprint(p).maxX-footprint(p).minX,6);
+assert.equal(footprint({...p,rotation:90}).maxX-footprint({...p,rotation:90}).minX,4);
+assert.equal(canPlace(map,p),true);
+map.instances.push(p);
+assert.equal(canPlace(map,{...p,x:6}),false);
+assert.equal(canPlace(map,{...p,x:20}),true);
+assert.equal(canPlace(map,{...p,x:0}),false);
+assert.equal(footprint({assetId:'BUILDING_DETAILED_001',x:8,z:8,rotation:0}).maxZ-footprint({assetId:'BUILDING_DETAILED_001',x:8,z:8,rotation:0}).minZ,8);
+console.log('variable placement footprint tests passed');
