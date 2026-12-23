@@ -19,5 +19,9 @@ with tempfile.TemporaryDirectory() as root:
     assert all(t['approved'] is False for t in manifest['tiles'])
     for tile in manifest['tiles']:
         p=out/tile['texture']; assert p.is_file()
-        with Image.open(p) as im: assert im.size==(64,64)
+        with Image.open(p) as im:
+            assert im.size==(64,64)
+            assert im.format=='WEBP'
+            assert max(abs(a-b) for a,b in zip(im.getpixel((0,32)),im.getpixel((63,32))))<32
+            assert max(abs(a-b) for a,b in zip(im.getpixel((32,0)),im.getpixel((32,63))))<32
     print('terrain atlas 16 material generation / unapproved gate passed')
