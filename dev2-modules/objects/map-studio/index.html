@@ -8,8 +8,10 @@ import {normalizeWorld,worldConditions,formatWorldTime} from './environment.mjs'
 // Never cache JSON registry/tile responses across a published revision.
 const $=id=>document.getElementById(id),W=96,H=72,S=8,key='dev2-map-draft-wide-v2',ctx=$('map').getContext('2d');let state={version:1,width:W,height:H,cellSizeM:2,waterPreset:'river',cells:Array.from({length:W*H},()=>({tile:'grass',height:0})),instances:[],world:normalizeWorld()};
 try{
-const [t,r,tileRegistry]=await Promise.all(['tiles.json','../registry.json','../map-tiles/tile-registry.json'].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p);return res.json()}));const registeredTiles=(tileRegistry.tiles||[]).filter(x=>x.surface?.static).map(x=>({id:x.tileId||x.objectId,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.walkable!==false,materialId:x.objectId,registeredObjectId:x.objectId}));
-t.tiles.push(...registeredTiles.filter(x=>!t.tiles.some(y=>y.id===x.id)));
+const [t,r]=await Promise.all(['tiles.json','../registry.json'].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p);return res.json()}));
+const liveObjects=new Map((r.items||[]).filter(x=>x.status!=='retired').map(x=>[x.id,x]));
+const registeredTiles=[...liveObjects.values()].filter(x=>x.categoryId==='map_tile'&&x.surface?.static).map(x=>({id:x.tileId||x.id,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.collision?.walkable!==false,materialId:x.id,registeredObjectId:x.id}));
+t.tiles=registeredTiles;
 const tiles=new Map(t.tiles.map(x=>[x.id,x])),assets=new Map(r.items.filter(x=>x.candidateModel&&x.status==='candidate'&&['building','object','map_tile'].includes(x.domain)).map(x=>[x.id,x]));
 // Resolve existing assembly metadata without changing registry approval or GLB assets.
 const assemblyCache=new Map();
@@ -22,7 +24,7 @@ const catalogResponse=await fetch('./placement-catalog.json',{cache:'no-store'})
 const catalogCategories=placementCatalog.categories;
 $('category').replaceChildren(...catalogCategories.map(c=>new Option(c.name,c.id)));
 function refreshSubcategories(){const c=catalogCategories.find(x=>x.id===$('category').value);$('subcategory').replaceChildren(...(c?.children||[]).map(x=>new Option(x.name,x.id)));refreshCatalog();}
-function refreshCatalog(){const category=catalogCategories.find(x=>x.id===$('category').value);const sub=category?.children.find(x=>x.id===$('subcategory').value);const ids=new Set(sub?.items||[]);
+function refreshCatalog(){const category=catalogCategories.find(x=>x.id===$('category').value);const sub=category?.children.find(x=>x.id===$('subcategory').value);const ids=new Set((sub?.items||[]).filter(id=>liveObjects.has(id)||registeredTiles.some(t=>t.id===id)));
 if(category?.id==='terrain'&&sub?.id==='ground')for(const tile of registeredTiles)ids.add(tile.id);
 if(category?.id==='terrain'){const matches=t.tiles.filter(t=>ids.has(t.id));$('tile').replaceChildren(...matches.map(t=>new Option(t.name,t.id)));$('mode').value='terrain';$('placementType').value='single-cell';}
 else{const domain=category?.id==='buildings'?'building':category?.id==='nature'?'object':category?.id==='interior'?'object':category?.id==='characters'?'person':category?.id==='effects'?'effect':null;const matches=[...assets.values()].filter(a=>{if(domain&&a.domain!==domain)return false;const key=(a.categoryId||'').toLowerCase();const name=(a.name||'').toLowerCase();const rules={'trees':/tree|樹|木/,'rocks':/rock|stone|岩|石/,'vegetation':/grass|flower|plant|草|花/,'structures':/castle|house|building|bridge|tower|城|家|橋|塔|建物/,'infrastructure':/fence|rail|road|wall|gate|柵|道路|壁|門/,'furniture':/chair|table|furniture|椅子|机|家具/,'people':/human|person|character|人物|兵士/,'creatures':/monster|animal|creature|獣|魔物/,'environment':/light|weather|effect|sound|光|雨|雪|音/};const pattern=rules[sub?.id];return !pattern||pattern.test(key+' '+name)||ids.has(a.id);});$('asset').replaceChildren(...matches.map(a=>new Option(a.name,a.id)));$('mode').value='place';$('placementType').value='free';}
