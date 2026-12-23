@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='terrain-loading-20261223-r42';
+export const MAP_VIEWER_BUILD_ID='terrain-loading-20261223-r43';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -78,7 +78,7 @@ export async function showCompiled(container,compiled){
  const candidateTextures=new Map();
  void loadCandidateTerrainTextures(THREE).then(loaded=>{
   if(candidateDisposed){for(const t of loaded.values())t.dispose();return;}
-  for(const [id,texture] of loaded){candidateTextures.set(id,texture);for(const [key,material] of terrainMaterialCache){if(key.startsWith(id+'|')){material.map=texture;material.needsUpdate=true;dirty=true;}}}
+  for(const [id,texture] of loaded){candidateTextures.set(id,texture);if(id==='water')animatedWaterTextures.push(texture);if(id==='waterfall')animatedWaterfallTextures.push(texture);for(const [key,material] of terrainMaterialCache){if(key.startsWith(id+'|')){material.map=texture;material.needsUpdate=true;dirty=true;}}}
  }).catch(error=>console.warn('Terrain candidate fallback:',error));
  // Lightweight temporary swordsman for traversal testing; no character GLB is modified.
  const swordsman=new THREE.Group();swordsman.visible=false;
