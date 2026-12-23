@@ -2591,3 +2591,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html` の実クリックを `createScreenActionRouter.invoke` 経由に切り替え、登録アクションのみ既存音声処理を実行 SHA `3b2f964351532baaa2daa611e640689dd61aeecb`。
 - マスタと実クリックの整合回帰テスト SHA `338be4f2147870a601903cb09356525b61b9123f`。
 - 残り: その他ボタン/スティックの共通アクション実接続、CI/統合公開、スマホ実機確認。
+
+### 2026-12-23 マップ操作イベント2種の共通アクション実接続
+- `action-master.json`: `set_walk_speed` と `reload_map_viewer` 登録 SHA `185ce1a1d57c7e459c825ac3d0cdbdd1c9c90492`。
+- `screen-object-master.json`: `walk-speed-slider` / `map-retry-button` を3Dマップ画面に登録 SHA `9b273a3beedc63b8dfdb50dc237f7c1eb3df014d`。
+- `map-studio/viewer.html`: 速度変更、通常/エラー画面再試行ボタンの実イベントを `screenRouter.invoke` 経由へ変更 SHA `ad7f59b6a819d441c93a4b348a112d28a3595db2`。
+- 回帰テスト SHA `55a0098aa359989e4557205a89ae8879efcdc964`。
+- 未完了: 全UI（移動スティック・他スタジオ操作等）のマスタ経由統一、公開先と実機の確認。CI実行結果は別途確認。
