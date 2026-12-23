@@ -137,3 +137,10 @@ test('map speed and retry UI events use registered common actions',async()=>{
   assert.match(html,new RegExp('componentId:[\\x27\\x22]'+component));
  }
 });
+
+test('map viewer never offers deleted or disabled character models',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ assert.match(html,/a\.domain==='person'&&!\['retired','deleted','disabled'\]\.includes\(a\.status\)&&a\.active!==false/);
+ assert.match(html,/a\.status==='candidate'&&a\.active!==false/);
+});
