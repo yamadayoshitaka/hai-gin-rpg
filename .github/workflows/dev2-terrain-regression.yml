@@ -4,6 +4,9 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/map-studio/**'
+      - 'dev2-modules/objects/map-tiles/**'
+      - 'dev2-modules/objects/registry.html'
+      - 'tests/map-tile-registry.test.mjs'
       - '.github/workflows/dev2-terrain-regression.yml'
   workflow_dispatch:
 jobs:
@@ -16,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Map tile registry and audio-event integrity
+        run: node --test tests/map-tile-registry.test.mjs
       - name: Terrain unit regression
         run: node --test dev2-modules/objects/map-studio/terrain-regression.test.mjs
       - name: Viewer build identity and mobile navigation regression
