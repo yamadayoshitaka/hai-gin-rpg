@@ -1715,3 +1715,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 r41川描画軽量化: terrain.mjsのriverLayerMeshesで川底と水面の各セル分割を6x6から3x3へ変更（SHA 5ffa36d4）。各レイヤー72→18三角形、2層合計144→36三角形/セル（75%削減）。水際の凹凸・共有境界・水位差の処理は保持。terrain.test.mjsの水面・川底トポロジーと共有境界テストを3x3へ更新（SHA 3e75b42b、a3562850）。低速端末のFPS実測と岸辺画質は未検証。r41川UVアニメテストrun 51256828622は照会時in_progress、統合run 51256828595はqueued。旧環境変更なし。
 
 - 2026-12-23 川メッシュ頂点共有最適化: compile.mjsでriverLayerMeshesの水面/川底を三角形ごとに頂点複製するaddTriangle経路から、16共有頂点/54インデックス/レイヤーの直接結合へ変更（SHA 72bec1e2）。3x3各レイヤー54頂点→16頂点で頂点属性約70.4%削減、三角形数と外形は不変。terrain.test.mjsに単一川セルの水・土各16頂点、54インデックス、32UV回帰テスト追加（SHA a32fbb44）。実機FPSと今回のActionsは未確認。前回の地形回帰run 51256934321、統合run 51256934323は照会時in_progress。旧環境変更なし。
+
+- 2026-12-23 川の段差亀裂対策: terrain.mjs riverLayerMeshesで水セルの高さを隣接水セルの高さと辺方向の重みにより補間し、落差のある隣接セルで水面・川底が共有境界を持つよう変更（SHA 69f4cb40）。terrain.test.mjsに2m落差の隣接水セルの共有辺高さ一致と流下勾配の検査を追加（SHA 9b555252）。現状は2セル間の辺接続を検証するもので、複数の水セルが交差する四隅の完全連続性・滝の接続・実機描画は未検証。直前のActions run 51257056910/51257056747は照会時in_progress。今回のActions結果は未確認。旧環境変更なし。
