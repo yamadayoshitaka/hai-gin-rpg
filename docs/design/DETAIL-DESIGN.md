@@ -1,3 +1,8 @@
+### 2026-12-23 マップチップアクション→音源（試聴段階）
+- Three.js OrbitControls の裸の `three` import がブラウザで解決できない問題を importmap で修正。マップチップ個別3Dビューア `dev2-modules/objects/map-tiles/preview.html` SHA `5e70249d0def8dfcc1dd788b94312a3dad6a54c9`。
+- イベントマスタ `dev2-modules/objects/map-tiles/action-sound-master.json` SHA `f7319ec2016288ff481504b33deb55105038646d` を新設。`water.flow`→ループ合成流水音、`rock.break`→単発合成破壊音。ボタンによるユーザー操作時のみWebAudio起動、音量調整、流水停止対応。イベントIDと音源IDを分離。
+- **制限**：合成音は試聴用で正式な効果音アセットではない。破壊ジオメトリ・物理流体と自動連動していない。既存全体アクションマスタ・音源管理画面への統合は未完了。公開/Android検証は未確認。次工程は共通イベントバス接続と正式SE登録。
+
 
 ### 2026-12-23 マップチップ個別3D表示（アクション→音の前段）
 - `dev2-modules/objects/map-tiles/preview.html` を追加（SHA `164e75349b435cd045538e92e2f82610024c2324`）。Three.js WebGLによる個別地形検証用メッシュ。平地・自然斜面・崖・低地を通る下り勾配の川、簡易流水アニメーション、回転・ズーム、16材質の色プレビューに対応。
