@@ -2886,3 +2886,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2D編集UIの階層選択・重ね配置・角度・勾配編集の全接続、および残る流水専用処理の全削除、公開表示検証は未完了。
 
 - 2026-12-23 DEV2統合失敗run 51345071600：`terrain.test.mjs` が削除済み `waterAssembly` / `waterFlow` の旧出力を期待してAssertionError。テストを両フィールド不在の検証に修正。SHA `2103074343576dea3d318227f3e721510755da7a`。再統合・公開確認待ち。
+
+- 2026-12-23 オブジェクト一覧19件（マップチップ16件）は表示確認済み。個別3Dビューアは『読込中』のままとの実機報告。`registry.html` のマップチップ3Dリンクに版数クエリを追加して旧HTMLキャッシュを回避（e47d4169）。`viewer.html` の初期状態・登録情報取得状態を明示し、model-viewer CDN未登録の8秒検出を追加（dafb172a）。描画成功は実機未確認。
