@@ -1619,3 +1619,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r29実機: 岩盤が空中に浮き裏面露出、剣士が地面に埋没。原因: compile.mjsがwalkCellsから元のtile IDを落とし、scene.mjsがshape:walkableだけで復元したため岩盤判定が失われた。岩盤隆起をwalk.mjsのgroundAtに反映していなかった。周辺通常チップを4頂点に戻したため岩盤の細分化境界と不一致。
 - compile.mjs: walkCellsへ元のtile IDを保存（34d84c21）。scene.mjs: 元IDで復元、r30ビルド（86ca1243）。walk.mjs: rockTerrainRiseを共有し岩および隣接地形の接地高さを同期（9a2d3304、554e2830）。terrain.mjs: 岩から3セル以内の地形も細分化して境界頂点を共有（c0bd216c）。viewer.html r30（549cae17）。
 - 未解決: 岩とcliff/steps/waterの非連続境界、近接岩がある通常地形での三角形補間とbilinear補間の微差、衝突と重力の実機検証、岩の見た目品質。公開Actionsの成功を確認するまで完了扱い禁止。既存GLB・旧環境は変更なし。
+
+## 2026-12-23 r31 カメラ修正
+- 原因: r30まで三人称カメラは固定目線高1.65mで、地形とカメラの間の遮蔽判定がなく、岩盤を貫通する。モデル差替え時も目線高が固定。
+- scene.mjs: avatarEyeHeightで選択モデルのバウンディングボックス高さから目線位置を算出。三人称は目線フォーカスを維持し、Raycasterでカメラとの間の地形遮蔽を検出して手前へ寄せる。一人称も同じ目線高を使用。ビルド camera-collision-20261223-r31。SHA 2589f94c。
+- viewer.html: r31ラベルとビルドIDに更新。SHA fec251f9。
+- 注意: cameraMeshesは初期sceneのメッシュから収集。動的追加された建物/人物や近接面でのレイ判定、カメラの滑らかさ、実機検証は未完了。既存GLB・旧環境変更なし。公開Actions確認待ち。
