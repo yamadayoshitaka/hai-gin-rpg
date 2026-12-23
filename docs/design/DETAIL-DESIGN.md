@@ -1487,3 +1487,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 20件GLBランタイム回帰テスト: DEV2統合Run 51212613721 (#91) success、job 158182768093ログに tests 20 / pass 20 / fail 0。dev2/manifest.json objects.sourceRevision=056411ea8f5e389255442607206a8f654db02e71。最新テストはdev2に統合済み。
 - 公開フロー調査: 公開先hai-gin-rpg-dev2の .github/workflows/publish-dev2.yml は main push / workflow_dispatch / repository_dispatch(dev2-integrated) / 10分cronで起動し、dev2をcheckout、source-revision.txtを生成、Pages deploy後に配信ファイルの実バイト一致を検証する。公開先mainの最新コミット559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58は変更なし。現在の環境にworkflow_dispatch発火手段がないため公開実行を捏造せず、スケジュール実行の結果とsource-revision.txtの一致確認を残課題とする。
+
+- 2026-12-23 DEV2ランタイムGLB検証追加: 20件成功Run 51212613721を基準に、パーサ未指定の即時拒否、ネットワーク失敗時のパーサ未実行、legacy-imported未承認オブジェクトの取得/パース禁止の3テストを追加。テストファイルコミット98f5ccc2781fa3315ebc0fa6a2a8990b702e0445、計23件構成。新規Actionsの成功は別途確認する。
