@@ -28,7 +28,7 @@ export function createTerrainShowcase(tiles){
   const y00=heightAt(x,z),y10=heightAt(x+1,z),y11=heightAt(x+1,z+1),y01=heightAt(x,z+1);
   g.vertices.push(cx,y00,cz,cx+cellSizeM,y10,cz,cx+cellSizeM,y11,cz+cellSizeM,cx,y01,cz+cellSizeM);
   g.uvs.push(cx/2,cz/2,(cx+cellSizeM)/2,cz/2,(cx+cellSizeM)/2,(cz+cellSizeM)/2,cx/2,(cz+cellSizeM)/2);
-  g.indices.push(offset,offset+1,offset+2,offset,offset+2,offset+3);
+  g.indices.push(offset,offset+3,offset+2,offset,offset+2,offset+1);
   const t=tiles.get(id);
   walkCells.push({height:y,effect:'normal',shape:t.shape,walkable:t.walkable,tile:id});
   placedTiles.push({x,z,tileId:id,height:y});
