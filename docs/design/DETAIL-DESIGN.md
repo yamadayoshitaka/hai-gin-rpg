@@ -2466,3 +2466,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー指示により、削除した旧6件・流水ASSYは復旧せず、チャット成果物 `map_tile_surfaces.zip` に存在する10件（grassland,dense_grass,grass_soil,soil,gravel,rock,snow,streambed,water_static,moss_rock）を `map-tiles/tile-registry.json` に新規登録。SHA `29b28bef238f33138675e74be8d4903d4c5fbaf7`。
 - `registry.html` で2D配置導線を保持し、GLB未配置なのに3D品質確認リンクを表示する問題を回避。SHA `534074cb19cbbfe690c2754186ac669e4ba66186`。
 - 現在は10件のメタデータのみ登録。WebP/GLBのバイナリはZIP内にありGitHubには未転送、未承認、公開利用禁止。2Dスタジオは既存のtile-registry読み込みで候補を列挙できる設計だがDEV2公開反映・実機操作は未検証。旧流水ASSYを復活させない。
+
+### 2026-12-23 DEV2 terrain regression 修正
+- 失敗run `51298230460` (SHA `1fdd0dff`): `tests/map-tile-registry.test.mjs` が削除済み `ASSY_ROCK_001.json` を参照し ENOENT。後続 SHA `e76592a5` で旧ASSY参照を撤去済み。
+- 後続失敗run `51298447477` (SHA `534074cb`): 旧登録0件を前提とした `assert.equal(...tiles.length,0)` が新規静的サーフェス10件と衝突。10件を期待するよう修正 SHA `940be7be7a2797b26edce8734e1e3417a3b39bda`。
+- 修正後のActions成功・DEV2統合公開は未確認。次のrunで検証すること。
