@@ -2090,3 +2090,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `3f0a9815c52d4c2ad0525940e9f3c2f01ecd26f9`。
 - 検証: GitHub更新成功。前回の岩石ASSY回帰テスト `ad7702afa7` 成功。公開run `51276529160` のPagesデプロイステップ成功、配信ファイル一致検証は実行中。今回のActions/公開反映/実機は未確認。
 - 未解決: 正式剛体物理、全画面での共通ASSY利用、本編配置、実機性能計測。
+
+
+### 2026-12-23 岩石ASSY同期回帰テスト拡張と公開成功確認
+- 原因: 衝撃力UI範囲と物理時間刻みのASSY参照が後続改修で失われる恐れがあった。
+- 対象: `tests/map-tile-registry.test.mjs`。
+- 変更: impactControlのmin/maxへのASSY範囲反映とframeDeltaMaxSeconds参照を回帰テスト対象に追加。
+- コミット: `df0faa76d07110bbc3bb8abf95df41ae25d9eacd`。
+- 検証: 直前の `3f0a9815c52d` に対する地形回帰・REG04/05/07・DEV2統合はすべてsuccess。公開run `51276529160` はsuccess、後続 `51277192540` は確認時in_progress。今回のテストは実行結果待ち。
+- 未解決: 最新の後続公開の最終成功とPages上の対象ファイル一致、リアルテクスチャ品質、正式物理、本編マップ接続。
