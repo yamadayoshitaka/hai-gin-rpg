@@ -162,6 +162,14 @@
       "events": {
         "change": "hierarchy_import"
       }
+    },
+    {
+      "id": "hierarchy-open-map",
+      "kind": "button",
+      "label": "登録3Dマップを開く",
+      "events": {
+        "press": "open_compiled_map"
+      }
     }
   ],
   "rules": {
@@ -300,6 +308,9 @@
         },
         {
           "ref": "hierarchy-import"
+        },
+        {
+          "ref": "hierarchy-open-map"
         }
       ],
       "registrationStatus": "registered-pending-runtime-binding"
