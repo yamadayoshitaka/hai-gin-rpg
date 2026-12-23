@@ -2461,3 +2461,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-tiles/tile-registry.json` を空配列へ SHA `989becde`、`objects/registry.json` のdomain/categoryId=map_tile候補を除外 SHA `123a553e`。
 - `map-studio/placement-catalog.json` の削除済みASSY参照を撤去 SHA `ba2cf584`、旧ASSY存在を前提としたテストを更新 SHA `e76592a5`。
 - 非マップチップGLBと2D編集画面・一般地形ツールは保持。生成済みZIPはチャット添付でありGitHub未登録。公開反映・テスト成功は未検証。
+
+### 2026-12-23 新規静的サーフェス10件を旧候補の代わりに登録
+- ユーザー指示により、削除した旧6件・流水ASSYは復旧せず、チャット成果物 `map_tile_surfaces.zip` に存在する10件（grassland,dense_grass,grass_soil,soil,gravel,rock,snow,streambed,water_static,moss_rock）を `map-tiles/tile-registry.json` に新規登録。SHA `29b28bef238f33138675e74be8d4903d4c5fbaf7`。
+- `registry.html` で2D配置導線を保持し、GLB未配置なのに3D品質確認リンクを表示する問題を回避。SHA `534074cb19cbbfe690c2754186ac669e4ba66186`。
+- 現在は10件のメタデータのみ登録。WebP/GLBのバイナリはZIP内にありGitHubには未転送、未承認、公開利用禁止。2Dスタジオは既存のtile-registry読み込みで候補を列挙できる設計だがDEV2公開反映・実機操作は未検証。旧流水ASSYを復活させない。
