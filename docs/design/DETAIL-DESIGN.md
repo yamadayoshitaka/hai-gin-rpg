@@ -2996,3 +2996,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `hierarchy.html` で `continent` ノードの登録 `layoutPath` から「大陸2Dマップを編集」リンクを構築。SHA `b928b82b296fd806ca0e7457fdc8397868c1cf03`。
 - `index.html` はクエリ `layout` で渡されたファイル名を検証して初期配置を取得。SHA `72019199c78d28a679f30ed73f028236565674c4`。
 - 既存の端末保存配置は引き続き優先するため、保存データがある端末では初期配置が置き換わらない仕様。公開/実機検証は未確認。
+
+
+### 2026-12-23 ユーザー承認による旧エリンドル配置594件の全削除
+- ユーザーがDEV2の既存594配置の完全削除を明示許可。
+- `dev2-modules/objects/map-studio/erindor-layout.json` の `placements` を594件から空配列に変更。大陸メタデータと共通オブジェクトマスタは維持。SHA `69cdb2acf737b6c5cc7563c056545ac31bb0a76a`。
+- `map-studio/index.html` の端末保存キーを `dev2-map-placement-v1` から `dev2-map-placement-v2` に切り替え、旧端末保存の594配置が自動復活しないように変更。SHA `6566c30b94c1b352967a64fe3e860118d1202427`。
+- 注意: 旧保存キー自体はユーザー端末内に残る可能性があるが、現行エディタは参照しない。既存の3Dプレビュー転送キャッシュの完全消去や公開/実機検証は未完了。
