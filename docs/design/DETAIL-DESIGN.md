@@ -2291,3 +2291,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 変更: リテラル `\\n` を実際の改行へ置換。既存のfull viewport overlay・エラー時再試行・画面マスタのスタイルは維持。
 - コミット: `40386cbe6d5e70fe53109b3bf1439b7a8f9c013c`。
 - 検証: ソース内の不正な `\\n#loading-overlay` 消失を確認。公開・実機表示は未確認。
+
+### 2026-12-23 r44 河床三角形の水面突き抜け修正
+- ユーザー実機画像: DEV2 r43で河岸に茶色の三角形が多数露出。原因候補を`terrain.mjs`の`riverLayerMeshes`で特定。隣接陸地高度まで引き上げるriverbedのbankがwater levelを超過していた。
+- 対象: `dev2-modules/objects/map-studio/terrain.mjs`, `scene.mjs`, `viewer.html`。
+- 変更: 河床の各頂点を水面より最低4.5cm下に制限し、露出した河床三角形を抑止。sceneビルドIDとviewer表示・バンドルクエリをr44へ統一。
+- コミット: `5b11b1f4a7fd192642c8c7ac803dcaa5e97789ba`, `e1b9200b6dd8da61e2d6959298e6644066eb7890`, `8e5356281a1ab93f073efdf73cea988312b61c2c`。
+- 検証: GitHub書込成功。bundle再生成/統合/公開/実機確認待ち。
+- 未解決: 陸側との完全な岸辺接合、流水ASSYの幅・物理・音・泡は別途必要。
