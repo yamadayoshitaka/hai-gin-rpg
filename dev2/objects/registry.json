@@ -21,6 +21,438 @@
       "viewerMaterialId": "STONE_GREY_DRAFT",
       "candidateMetadata": "unified/engine/candidates/BUILDING_DETAILED_001/candidate.json",
       "partDefinition": "unified/engine/candidates/BUILDING_DETAILED_001/assembly.json"
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_GRASS",
+      "name": "草原",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "grass",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/grass.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/grass.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_SOIL",
+      "name": "土",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "soil",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/soil.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/soil.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_COBBLESTONE",
+      "name": "石畳",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "cobblestone",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/cobblestone.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/cobblestone.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_ROCK",
+      "name": "岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "rock",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/rock.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/rock.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_SAND",
+      "name": "砂",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "sand",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/sand.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/sand.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_SNOW",
+      "name": "雪",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "snow",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/snow.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/snow.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_ICE",
+      "name": "氷",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "ice",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/ice.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/ice.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_MUD",
+      "name": "泥",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "mud",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/mud.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/mud.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_RIVER",
+      "name": "川",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "river",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/river.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/river.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_WATERFALL",
+      "name": "滝",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "waterfall",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/waterfall.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/waterfall.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 2,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_SHALLOWS",
+      "name": "浅瀬",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "shallows",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/shallows.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/shallows.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_FOREST_FLOOR",
+      "name": "森林地面",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "forest_floor",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/forest_floor.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/forest_floor.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_FLOWER_MEADOW",
+      "name": "花畑",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "flower_meadow",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/flower_meadow.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/flower_meadow.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_WASTELAND",
+      "name": "荒地",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "wasteland",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/wasteland.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/wasteland.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_LAVA",
+      "name": "溶岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "lava",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/lava.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/lava.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "viewerEnabled": true
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_CLIFF",
+      "name": "崖",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "tileId": "cliff",
+      "status": "registered",
+      "active": true,
+      "approved": true,
+      "surface": {
+        "static": true,
+        "repoPath": "dev2-modules/objects/map-tiles/glb/cliff.glb"
+      },
+      "texture": {
+        "repoPath": "dev2-modules/objects/map-tiles/generated/cliff.webp"
+      },
+      "dimensions": {
+        "width": 4,
+        "height": 2.5,
+        "depth": 4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "viewerEnabled": true
     }
   ]
 }
