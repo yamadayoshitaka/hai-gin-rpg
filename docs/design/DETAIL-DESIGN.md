@@ -2545,3 +2545,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 全画面登録ゲートCI接続
 - `.github/workflows/dev2-terrain-regression.yml` に `screen-action-router.test.mjs` 実行ステップを追加し、画面構成マスタ未登録HTML、未登録UI部品/アクション、オブジェクトマスタ削除反映の回帰検査をCIに組み込んだ SHA `6797fa05ae961c39cac638f38b800446a5bedb89`。
 - CIはrun 51304498553で実行中（記録時点）。全画面のイベント実配線、固定ID撤去、統合公開・実機検証は未完了。
+
+### 2026-12-23 オブジェクト一覧の画面マスタ強制・固定試作復活防止
+- `registry.html` でマスタ外の TABLE_001 試作プレビューを直接注入する固定処理を削除 SHA `6bfdf15165d2fd90f69590a94dcc30f75c3b644a`。
+- 同画面のロード時に `screen-object-master.json` の画面登録を検査し、共通オブジェクトマスタの retired/deleted/disabled/active=false を非表示にする SHA `c2c1ee2e06bde03990ff73cb28b7614d20c87aac`。
+- 回帰テスト追加 SHA `67d8089b99dcfe5b37d7a16d98fe98b50143b9bf`。CI run 51304769901と統合run 51304770244は記録時点で進行中。
+- 未完了: 残る15 HTML画面と3Dビューアの実イベント配線・固定データ撤去、全画面動作確認、最新統合/公開/スマホ検証。
