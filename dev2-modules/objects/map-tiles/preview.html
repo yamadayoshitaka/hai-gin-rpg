@@ -132,15 +132,18 @@ rockControls.forEach(e=>e.addEventListener('input',updateRock));
 document.getElementById('rockRestore').addEventListener('click',updateRock);
 document.getElementById('rockImpact').addEventListener('click',()=>{
  if(!rockMesh)return;
- const impulse=Number(document.getElementById('rockImpulse').value);
+ const impactSlider=document.getElementById('rockImpulse');
+ const [minImpact,maxImpact]=rockPhysics.impactRange||[1,100];
+ const impulse=Math.max(minImpact,Math.min(maxImpact,Number(impactSlider.value)));
  const threshold=rockPhysics.fractureThresholdByMaterial[rockControls[4].value]??45;
  if(impulse<threshold){status.textContent='岩石は破砕せず（衝撃 '+impulse+' / 閾値 '+threshold+'）';return;}
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null;}
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
  const origin=rockMesh.position.clone();
  rockMesh.visible=false;fragmentBodies=[];
- rockFragments=new THREE.InstancedMesh(rockGeometry,pbrMaterial(rockControls[4].value),16);
- for(let i=0;i<16;i++){
+ const fragmentCount=Math.max(1,Math.min(64,Math.round(rockPhysics.fragmentCount||16)));
+ rockFragments=new THREE.InstancedMesh(rockGeometry,pbrMaterial(rockControls[4].value),fragmentCount);
+ for(let i=0;i<fragmentCount;i++){
   const angle=i*2.39996,spread=.08+Math.sqrt(i)*.12;
   rockDummy.position.set(origin.x+Math.cos(angle)*spread,origin.y+(i%4)*.12,origin.z+Math.sin(angle)*spread);
   rockDummy.rotation.set(i*.7,i*.43,i*.22);
