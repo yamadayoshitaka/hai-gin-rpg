@@ -16,8 +16,8 @@ function playWater(){const c=ctx();const def=soundConfig?.events?.['water.flow']
 events.on('water.flow.start',()=>playWater());events.on('water.flow.stop',()=>stopWater());soundBtn.onclick=()=>{if(noiseSource)events.emit('water.flow.stop');else if(shape.value==='river'&&flow.checked)events.emit('water.flow.start');else status.textContent='流水アクションは川モードかつ水流ONで実行できます'};volume.oninput=()=>{if(noiseGain)noiseGain.gain.value=(soundConfig?.events?.['water.flow']?.gain??.1)*Number(volume.value)/100};
 events.on('rock.break',()=>{if(terrain){terrain.scale.y=.82;setTimeout(()=>{if(terrain)terrain.scale.y=1},300)}const c=ctx(),def=soundConfig?.events?.['rock.break'];if(!def){status.textContent='破壊音イベント未定義';return}const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(def.startHz,t);o.frequency.exponentialRampToValueAtTime(def.endHz,t+def.duration);g.gain.setValueAtTime(def.gain*Number(volume.value)/100,t);g.gain.exponentialRampToValueAtTime(.0001,t+def.duration);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+def.duration);status.textContent='イベント rock.break → 合成破壊音（試聴用）'});document.querySelector('#impact').onclick=()=>events.emit('rock.break',{material:sel.value});
 const params=new URLSearchParams(location.search),initial=params.get('material');
-const names={grass:'草地',meadow:'草原',flower_grass:'花の草地',forest_floor:'林床',clover:'クローバー',dry_soil:'乾いた土',dark_soil:'湿った土',rock:'岩肌',moss_rock:'苔岩',moss:'苔',boulders:'巨岩',sand:'砂',gravel:'砂利',pebbles:'小石',snow:'雪',dirty_snow:'汚れた雪'};
-let ids=Object.keys(names);try{const r=await fetch('./material-map.json',{cache:'no-store'});if(r.ok){const data=await r.json();ids=Object.values(data.materials).flat();}}catch{}
+const names={streambed:'川底（浅瀬）',water_flow:'水面（流れ）',water_static:'水面（静水）',ice:'氷（凍結）',cobblestone:'石畳',dirt_road:'道（土路）',stone_road:'道（石路）',grass:'草地',meadow:'草原',flower_grass:'花の草地',forest_floor:'林床',clover:'クローバー',dry_soil:'乾いた土',dark_soil:'湿った土',rock:'岩肌',moss_rock:'苔岩',moss:'苔',boulders:'巨岩',sand:'砂',gravel:'砂利',pebbles:'小石',snow:'雪',dirty_snow:'汚れた雪'};
+let ids=['dry_soil','dark_soil','grass','flower_grass','sand','gravel','rock','moss_rock','snow','ice','streambed','water_flow','water_static','cobblestone','dirt_road','stone_road'];
 sel.replaceChildren(...ids.map(id=>new Option(names[id]||id,id)));if(ids.includes(initial))sel.value=initial;const initialShape=params.get('shape');if(['flat','slope','river','cliff'].includes(initialShape))shape.value=initialShape;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab5d0);const camera=new THREE.PerspectiveCamera(55,1,.05,150);camera.position.set(12,11,15);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=false;stage.append(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;scene.add(new THREE.HemisphereLight(0xffffff,0x4e5960,2.4));const sun=new THREE.DirectionalLight(0xffffff,2.0);sun.position.set(8,16,5);scene.add(sun);
 let terrain,water,waterBase,waterFlowTexture,foam,buildRevision=0;const presetSelect=document.querySelector('#waterPreset'),widthInput=document.querySelector('#riverWidth');let assyConfig=null,waterWidth=8,waterSpeed=1.3;try{const r=await fetch('./ASSY_WATER_FLOW_001.json',{cache:'no-store'});if(r.ok)assyConfig=await r.json()}catch(e){console.warn('ASSY config fallback',e)}function setWaterPreset(){const p=assyConfig?.presets?.[presetSelect.value]||({stream:{widthM:1.5,speedMps:.7},river:{widthM:8,speedMps:1.3},wideRiver:{widthM:35,speedMps:1.8},stillWater:{widthM:15,speedMps:0}}[presetSelect.value]);waterWidth=p.widthM;waterSpeed=p.speedMps;widthInput.value=String(Math.min(12,Math.max(.5,waterWidth)));widthInput.title='ASSY幅 '+waterWidth+'m（プレビュー最大12m）'}setWaterPreset();const flowMonitor=document.querySelector('#flowMonitor');let lastFlowMonitor=-1;const externalTextures=new Map(),gltfLoader=new GLTFLoader();const clock=new THREE.Clock();const grid=48,size=12;const matColors={grass:0x507e3a,meadow:0x71964c,flower_grass:0x648e4a,forest_floor:0x574d34,clover:0x387a3a,dry_soil:0x8b6c4c,dark_soil:0x514337,rock:0x737a7c,moss_rock:0x5d7560,moss:0x557d45,boulders:0x6a7176,sand:0xb6a076,gravel:0x85817a,pebbles:0x8e8c82,snow:0xd8e3eb,dirty_snow:0xb5b7b1};
@@ -91,7 +91,7 @@ function surfaceNormal(id){
 }
 function pbrMaterial(id){
  return new THREE.MeshStandardMaterial({
-  map:previewTexture(id),normalMap:surfaceNormal(id),
+  map:null,normalMap:null,color:0x89948d,
   normalScale:new THREE.Vector2(.65,.65),
   roughness:/water/.test(id)?.22:/rock|boulder/.test(id)?.86:/dark_soil|moss/.test(id)?.91:.97,
   metalness:0,side:THREE.DoubleSide
@@ -248,6 +248,7 @@ function height(x,z){const base=.27*Math.sin(x*.6)*Math.cos(z*.52)+.15*Math.sin(
 async function applyCandidateTexture(id,revision){
  try{
   const tex=await loadCandidateTexture(id);
+  if(!tex&&revision===buildRevision&&terrain){stats.textContent+=' / 新テクスチャ未登録：旧手続き型画像は使用しません';return;}
   if(tex&&revision===buildRevision&&terrain){
    terrain.material.map=tex;
    terrain.material.needsUpdate=true;
