@@ -2198,3 +2198,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `a433a10d87d648222487160ae0902739aca389c3`、回帰テスト `b28231e02e71c34eb1d8601e28634e9233545773`。
 - 検証: 前回 `f0debc0048` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions・公開・実機は未確認。公開 `51280244502` はsuccess。
 - 制約: WebPは候補（未承認）のプレビュー用途。ノーマル/ラフネスの実写PBRセット、実機見た目確認、本編ASSY接続は未解決。
+
+
+### 2026-12-23 地形・岩石WebP候補読み込みの共通化
+- 原因: 地形と岩石ASSYが同一WebP候補をほぼ同時に要求すると、各々HEAD+画像取得が発生し通信・デコード・GPUテクスチャが重複しうる。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: `loadCandidateTexture(id)` を追加し、既存`externalTextures`キャッシュと進行中Promiseの`candidateTextureRequests`を共用。地形・岩石双方の候補読み込みを一本化。存在しない候補はnullでフォールバックし、エラー時はPromise登録を解除して再試行可能。双方の非同期世代チェックを維持。
+- コミット: 実装 `cfb3a403d5e4479dc9aed482440e2dd1899349be`、回帰テスト `64e391af03ffb0062b12f0a2b0a0d5854e46bd3e`。
+- 検証: 前回 `a433a10d87` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions・公開・実機は未確認。
+- 未解決: 実写PBRセット、登録候補の承認、正式な本編フィールドASSY接続、Pixel実機の通信/メモリ/描画測定。
