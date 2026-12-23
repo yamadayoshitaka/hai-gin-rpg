@@ -2934,3 +2934,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 修正: 旧10件登録を要求するアサーションを撤去し、廃止状態と空配列を検査。削除済みオブジェクトは復活させず、共通マスタ一元管理方針を維持。
 - 対象: `tests/map-tile-registry.test.mjs`。コミット `41d31d125b82ace115ed1a4f612901c7535b7071`。
 - 検証: GitHub書込成功。修正後のActions/公開/Pixel実機表示は未確認。ロード画面・既存3Dビューアは変更なし。
+
+
+### 2026-12-23 DEV2固定マップ生成・固定オブジェクトID撤去
+- 原因: 2Dマップ画面に旧固定チップ色辞書、固定タイルIDを要求する試験マップ生成、ページ起動時の強制サンプル再配置、grassを暗黙に埋める歩行セル、固定タイル名の通行可否判定が残存。placement-catalog.jsonも固定ID列挙。
+- 修正: 試験マップボタン/生成関数/自動再配置を削除。2D色はマスタのpreviewColorまたは中立色、歩行セルは未配置を非通行、通行可否は登録資産のwalkable属性で判断。カテゴリJSONは分類階層だけ保持し固定itemsを空にした。配置可能オブジェクトは従来どおり共通registry.jsonから動的取得。
+- 対象: `dev2-modules/objects/map-studio/index.html` (`9568a716098664b46af453b7e5c371271199d1c9`)、`dev2-modules/objects/map-studio/placement-catalog.json` (`34b995b9dfe5f4a49931da2e19a9c8ec4ec92ddf`)。
+- 検証: GitHub書込成功。Actions、公開、実機は未確認。既存ロード画面・3Dビューア・ユーザー保存済み配置は意図的に維持。登録資産にwalkable未定義の場合は非通行となるため、共通マスタの属性整備が必要。
