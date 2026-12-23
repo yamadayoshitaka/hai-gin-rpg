@@ -119,14 +119,19 @@ function updateRock(){
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/2,uv.getY(i)*h/2);
  rockMesh=new THREE.Mesh(geometry,mat);rockMesh.scale.set(w/2,h/2,d/2);
  rockMesh.position.set(-2.5,h*.6+height(-2.5,-2),-2);
- rockMesh.rotation.y=.28;rockGroup.add(rockMesh);
+ const slopeX=(height(-2.5+.2,-2)-height(-2.5-.2,-2))/.4;
+ const slopeZ=(height(-2.5,-2+.2)-height(-2.5,-2-.2))/.4;
+ rockMesh.rotation.set(Math.atan(slopeZ)*.45,.28,-Math.atan(slopeX)*.45);
+ rockGroup.add(rockMesh);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
  rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
  for(let i=0;i<12;i++){
   const angle=i*2.39996,r=2.5+Math.sqrt(i)*.6,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
   const k=.12+(i%4)*.055;
   rockDummy.position.set(x,height(x,z)+h*k*.6,z);
-  rockDummy.rotation.set(i*.13,i*1.7,i*.09);
+  const sx=(height(x+.2,z)-height(x-.2,z))/.4;
+  const sz=(height(x,z+.2)-height(x,z-.2))/.4;
+  rockDummy.rotation.set(Math.atan(sz)*.45+i*.06,i*1.7,-Math.atan(sx)*.45+i*.04);
   rockDummy.scale.set(w*k,h*k,d*k);
   rockDummy.updateMatrix();rockInstances.setMatrixAt(i,rockDummy.matrix);
  }
