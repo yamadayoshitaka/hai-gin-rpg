@@ -1,0 +1,52 @@
+{
+  "source": {
+    "tileId": "sand",
+    "sourceAsset": "Ground048",
+    "sourceUrl": "https://ambientcg.com/get?file=Ground048_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://ambientcg.com/index.php?title=License",
+    "maps": {
+      "basecolor": {
+        "path": "sand/basecolor.jpg",
+        "sha256": "a9769ea32073d35c0268a17ecebf7ce22d2d96ed0778b29a3e417d8a348032b5",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "sand/normal.jpg",
+        "sha256": "074a268b982c0ff2fbd99c02bc48d56021ff54002f7ade47eed82d7eb4f4840f",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "sand/roughness.jpg",
+        "sha256": "a350e9d8b648ea6012a3918deb25ab8f4f431a6a8c6d43d7b356fbd782748eea",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "path": "sand/height.jpg",
+        "sha256": "0f39a7baeca934fa5d37c13aa3ae2de44f7e80902d1c31de138e820e59c3f6b5",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "approved": false
+  },
+  "validation": {
+    "tileId": "sand",
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "replaces": "MAP_TILE_SEAMLESS_SAND",
+  "approved": false
+}

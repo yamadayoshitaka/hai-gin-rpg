@@ -1,0 +1,52 @@
+{
+  "source": {
+    "tileId": "flower_meadow",
+    "sourceAsset": "Grass004",
+    "sourceUrl": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://ambientcg.com/index.php?title=License",
+    "maps": {
+      "basecolor": {
+        "path": "flower_meadow/basecolor.jpg",
+        "sha256": "76f7999bf99e22601ed101c3ac013286c771cd365de66002e8476aa9ac5a31a7",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "flower_meadow/normal.jpg",
+        "sha256": "dbf0966569615caf51bb39e14b2310370f78cd8c313ba8934c40199a7b501efe",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "flower_meadow/roughness.jpg",
+        "sha256": "1fc4f1873b0f281822383765de6f2393680f1bab0b613c6909b18dd3ca2b3a0f",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "path": "flower_meadow/height.jpg",
+        "sha256": "438380363293d24b087ac528e530cc810906937e247bf9871d472d4d01011294",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "approved": false
+  },
+  "validation": {
+    "tileId": "flower_meadow",
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "replaces": "MAP_TILE_SEAMLESS_FLOWER_MEADOW",
+  "approved": false
+}

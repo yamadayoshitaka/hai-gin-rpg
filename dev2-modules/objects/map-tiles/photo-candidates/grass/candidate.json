@@ -1,0 +1,52 @@
+{
+  "source": {
+    "tileId": "grass",
+    "sourceAsset": "Grass001",
+    "sourceUrl": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://ambientcg.com/index.php?title=License",
+    "maps": {
+      "basecolor": {
+        "path": "grass/basecolor.jpg",
+        "sha256": "1a0379fce24675c8a0cbb06490b3e70594f95ce4b408cb3e479fd2f2736c1f0c",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "grass/normal.jpg",
+        "sha256": "a32ec389a86be12839e50554a7cfc8e6d721ad0de35cb141df762929d036d7a0",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "grass/roughness.jpg",
+        "sha256": "4556c9cfb1953db6446bbb7456ec1a0a2957a26453a44c24a41b59eab0d82c02",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "path": "grass/height.jpg",
+        "sha256": "146ce928e1c6f8ba4650b17585421d0d07784e54eb08944d8ef772cbc3514a87",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "approved": false
+  },
+  "validation": {
+    "tileId": "grass",
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "replaces": "MAP_TILE_SEAMLESS_GRASS",
+  "approved": false
+}
