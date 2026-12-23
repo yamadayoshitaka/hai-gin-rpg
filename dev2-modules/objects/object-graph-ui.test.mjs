@@ -5,8 +5,8 @@ const root=new URL('./',import.meta.url);
 const read=name=>readFileSync(new URL(name,root),'utf8');
 test('object list imports shared resolver and uses its approval result',()=>{
  const page=read('registry.html');
+ assert.ok(page.includes("import {buildObjectGraph} from './object-graph.mjs'"));
  assert.ok(page.includes('graph.resolve(x.id,{allowCandidate:true}).ok'));
- assert.match(page,/graph\\.resolve\\(x\\.id,\\{allowCandidate:true\\}\\)\\.ok/);
 });
 test('structure studio imports resolver and legacy adapter',()=>{
  const page=read('structure.html');
