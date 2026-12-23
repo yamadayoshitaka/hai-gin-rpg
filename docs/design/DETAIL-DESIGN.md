@@ -1679,3 +1679,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 ブランチ棚卸し: dev2は統合先であり削除禁止。dev2-objectsほかdev2-world/buildings/characters/battle/motion/audio/ui/game/pipelineは独立開発ブランチ。3日前の旧DEV2資産の削除対象は未特定であり無削除。ChatGPT生成16素材と既存材質の候補対応をmap-tiles/material-map.jsonに登録（SHA 5d120401）。画像バイナリ・実際のビューア材質差替は未実施。
 - r39検証: viewer更新SHA dfcf2fc5のpushに対するDEV2 terrain regression run 51253986121はsuccess。DEV2 isolated module integration run 51253986249は照会時in_progress。公開先の成功・r39実機表示は未確認。
+
+- 2026-12-23 地形コンパイル高速化: compile.mjsの岩近傍判定で各タイルごとにmap.cells.someを全走査していたO(N²)相当処理を、岩セル周囲2セルのUint8Array近傍マスクを一度構築してO(1)照会する方式へ変更（SHA c2f4c455）。同じ近傍条件を維持。地形生成時のCPU負荷軽減が目的。回帰テスト・実機FPSは未確認。r39統合run 51253986249はsuccess、terrain regression run 51253986121もsuccess（いずれも今回の高速化前）。
