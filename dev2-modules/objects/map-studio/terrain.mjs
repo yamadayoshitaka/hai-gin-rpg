@@ -168,8 +168,10 @@ export function riverLayerMeshes(map,x,z){
   const u=ix/n,v=iz/n;
   // Shared edge between water cells stays exact; shore edges bend inward.
   const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
-  const left=west?0:.14+bendX,right=east?0:.14-bendX;
-  const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
+  const preset=map.waterPreset||'river';
+  const shoreInset={stream:.27,river:.14,wideRiver:.045,stillWater:.08}[preset]??.14;
+  const left=west?0:shoreInset+bendX,right=east?0:shoreInset-bendX;
+  const top=north?0:shoreInset+bendZ,bottom=south?0:shoreInset-bendZ;
   let wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
   // Shared vertical water edges use a canonical shoreline profile computed
   // from global grid coordinates, independent of the owning cell.
@@ -178,7 +180,7 @@ export function riverLayerMeshes(map,x,z){
    const topOpen=isWater(gx-x-1,-1)||isWater(gx-x,-1);
    const bottomOpen=isWater(gx-x-1,1)||isWater(gx-x,1);
    const bend=.035*Math.sin(gx*8.73-(z+v)*3.4);
-   const t=topOpen?0:.14+bend,b=bottomOpen?0:.14-bend;
+   const t=topOpen?0:shoreInset+bend,b=bottomOpen?0:shoreInset-bend;
    wz=-h+s*(t+(1-t-b)*v);
   }
   // Apply the same canonical rule to shared horizontal water edges.
@@ -187,7 +189,7 @@ export function riverLayerMeshes(map,x,z){
    const leftOpen=isWater(-1,gz-z-1)||isWater(-1,gz-z);
    const rightOpen=isWater(1,gz-z-1)||isWater(1,gz-z);
    const bend=.035*Math.sin(gz*9.17+(x+u)*4.1);
-   const l=leftOpen?0:.14+bend,r=rightOpen?0:.14-bend;
+   const l=leftOpen?0:shoreInset+bend,r=rightOpen?0:shoreInset-bend;
    wx=-h+s*(l+(1-l-r)*u);
   }
   const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
