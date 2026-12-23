@@ -256,6 +256,12 @@
       "label": "テスト人物モデル選択",
       "category": "inspection",
       "requestedState": null
+    },
+    {
+      "id": "open_map_editor",
+      "label": "2Dマップ編集に戻る",
+      "category": "navigation",
+      "requestedState": null
     }
   ],
   "policy": {
