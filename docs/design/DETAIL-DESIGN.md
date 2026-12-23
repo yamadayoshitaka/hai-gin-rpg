@@ -3203,3 +3203,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真PBR候補登録成功
 - run 51373128799 成功、登録SHA 45ed601。registry.jsonにMAP_TILE_PHOTO_* 11件のcandidateModelを確認。既存承認済み資産は保持。
 - GITHUB_TOKENによる登録pushは通常のpush Actionsを起動しないため、dev2-integrate.ymlへのコメント変更 (`a4ca23da`) で統合起動。統合・Pages・個別視覚品質は未確認。次は候補一覧表示・材質確認。
+
+
+### 2026-12-24 写真PBR未承認候補の個別閲覧
+- registry.htmlのactive=false除外により候補が表示されず、viewer.htmlも同条件およびmap_tileのsurface限定パスで候補GLBを開けないことを確認。status=candidateかつviewerEnabled=trueのみ閲覧許可し、candidateModelを参照。registry `b641e91b`、viewer `63eaaa8a6`。承認・配置権限は変更しない。共通resolver側の候補許可、公開、実機は未確認。
