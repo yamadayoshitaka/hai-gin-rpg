@@ -77,7 +77,7 @@ export async function showCompiled(container,compiled){
  const candidateTextures=new Map();
  void loadCandidateTerrainTextures(THREE).then(loaded=>{
   if(candidateDisposed){for(const t of loaded.values())t.dispose();return;}
-  for(const [id,texture] of loaded){candidateTextures.set(id,texture);for(const [key,material] of terrainMaterialCache){if(key.startsWith(id+'|')){material.map=texture;material.needsUpdate=true;}}}
+  for(const [id,texture] of loaded){candidateTextures.set(id,texture);for(const [key,material] of terrainMaterialCache){if(key.startsWith(id+'|')){material.map=texture;material.needsUpdate=true;dirty=true;}}}
  }).catch(error=>console.warn('Terrain candidate fallback:',error));
  // Lightweight temporary swordsman for traversal testing; no character GLB is modified.
  const swordsman=new THREE.Group();swordsman.visible=false;
