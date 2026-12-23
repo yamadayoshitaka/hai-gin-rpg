@@ -30,6 +30,10 @@ on:
       - 'dev2-modules/objects/map-studio/footprint.test.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
       - 'dev2-modules/objects/map-studio/viewer.html'
+      - 'dev2-modules/objects/map-studio/screen-object-master.json'
+      - 'dev2-modules/objects/screen-action-router.mjs'
+      - 'dev2-modules/objects/action-master.json'
+      - 'dev2-modules/objects/tests/screen-action-analog.test.mjs'
       - 'dev2-modules/objects/map-studio/ui-components.json'
       - 'dev2-modules/objects/map-studio/screen-layouts.json'
       - 'dev2-modules/objects/map-studio/tiles.json'
@@ -108,7 +112,7 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
-          node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs
+          node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs dev2/objects/tests/screen-action-analog.test.mjs
           node dev2/objects/map-studio/terrain.test.mjs
           node dev2/objects/map-studio/terrain-candidate-loader.test.mjs
           python3 -m pip install --quiet Pillow
