@@ -3,8 +3,8 @@ import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
  // Precompute a 2-cell rock neighborhood once; avoid a full-map scan for each tile.
- const rockNearby=new Uint8Array(map.cells.length);
- map.cells.forEach((cell,i)=>{if(cell.tile!=='rock')return;const rx=i%map.width,rz=Math.floor(i/map.width);for(let z=Math.max(0,rz-2);z<=Math.min(map.height-1,rz+2);z++)for(let x=Math.max(0,rx-2);x<=Math.min(map.width-1,rx+2);x++)rockNearby[z*map.width+x]=1;});
+ const rockNearby=new Uint8Array(map.cells.length),rockNearby3=new Uint8Array(map.cells.length);
+ map.cells.forEach((cell,i)=>{if(cell.tile!=='rock')return;const rx=i%map.width,rz=Math.floor(i/map.width);for(let z=Math.max(0,rz-2);z<=Math.min(map.height-1,rz+2);z++)for(let x=Math.max(0,rx-2);x<=Math.min(map.width-1,rx+2);x++)rockNearby[z*map.width+x]=1;for(let z=Math.max(0,rz-3);z<=Math.min(map.height-1,rz+3);z++)for(let x=Math.max(0,rx-3);x<=Math.min(map.width-1,rx+3);x++)rockNearby3[z*map.width+x]=1;});
  // Terrain transitions are classified per triangle using a deterministic warped
  // world-space boundary, avoiding straight rectangular grass/rock tile seams.
  const addTriangle=(tile,positions)=>{let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
@@ -21,7 +21,7 @@ export function compileMap(map,tiles,assets){
  };
  map.cells.forEach((cell,i)=>{
   const tx=i%map.width,tz=Math.floor(i/map.width),tile=tiles.get(cell.tile);
-  const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners),cx=(tx+.5)*s,cz=(tz+.5)*s;
+  const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners,rockNearby3),cx=(tx+.5)*s,cz=(tz+.5)*s;
   const vertices=mesh.vertices;
   const mixed=tile.id==='rock'||(['grass','soil'].includes(tile.id)&&rockNearby[i]===1);
   if(!mixed){let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
