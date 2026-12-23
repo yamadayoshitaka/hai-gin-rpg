@@ -49,7 +49,8 @@ export async function showCompiled(container,compiled){
   const mapTexture=terrainTextures.get(g.id);
   const terrainMaterialId=g.materialId||null;
   const roughnessByMaterial={TERRAIN_GRASS:.98,TERRAIN_SOIL:1,TERRAIN_SAND:1,TERRAIN_SNOW:.94,TERRAIN_WATER:.08,STONE:.9};
-  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,side:THREE.DoubleSide});
+  const normalTexture=terrainTextures.get(g.id+':normal')||null;
+  const material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,normalMap:normalTexture,normalScale:new THREE.Vector2(.45,.45),roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,side:THREE.DoubleSide});
   material.userData.materialId=terrainMaterialId;
   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(mapTexture?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
  }
