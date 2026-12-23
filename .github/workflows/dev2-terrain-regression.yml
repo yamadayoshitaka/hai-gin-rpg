@@ -25,6 +25,8 @@ jobs:
         run: node --test tests/map-tile-registry.test.mjs
       - name: Screen master and action routing regression
         run: node --test dev2-modules/objects/screen-action-router.test.mjs
+      - name: Registered GLB geometry and UV audit
+        run: node dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs
       - name: Terrain unit regression
         run: node --test dev2-modules/objects/map-studio/terrain-regression.test.mjs
       - name: Viewer build identity and mobile navigation regression
