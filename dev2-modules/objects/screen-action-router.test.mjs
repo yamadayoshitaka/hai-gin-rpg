@@ -190,3 +190,13 @@ test('router rejects UI bindings to missing actions and validates actual masters
  const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
  assert.doesNotThrow(()=>createScreenActionRouter({screenMaster:root,actionMaster:actions,objectMaster,dispatch:async()=>({ok:true})}));
 });
+
+test('map editor back navigation routes through screen and action masters',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(c=>c.id==='map-editor-back').events.press,'open_map_editor');
+ assert.ok(actions.actions.some(a=>a.id==='open_map_editor'));
+ assert.match(html,/componentId:'map-editor-back',eventId:'press'/);
+});
