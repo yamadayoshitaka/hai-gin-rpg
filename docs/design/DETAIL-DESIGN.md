@@ -2832,3 +2832,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/zip-register.html` 新規。ZIP manifestの16種類のGLB/WebPの存在とマジックバイトを確認。ユーザーが提供したGitHub fine-grained token（Contents write）を画面メモリ内でのみ使用し、GitHub Git Data APIへ32バイナリblobとregistry.jsonを同一tree/commitで登録。重複ID拒否、非強制ref更新。コミット `34aab809ae99a2c63eb10c288beeb19162d46453`。
 - `registry.html` から登録ページへのリンクを追加。コミット `329dd88b4d08cad29473419e27723d4ccd8c8fc6`。
 - 未検証: ブラウザ実機でのZIP展開・GitHub API書き込み、公開パス解決、統合/Pages反映、個別GLBビューア。ユーザーが認証して実行するまで16件は未登録。ブラウザにGitHubトークンを永続保存しない。GitHub Pagesから認証なしの書込は不可。
+
+### 2026-12-23 GitHub標準アップロード＋DEV2バッチ方式へ変更
+- ブラウザでトークン入力する `zip-register.html` を削除 SHA `4b0a812e`。オブジェクト一覧からGitHub標準アップロード画面とバッチActionsへリンク SHA `976e1ce3`。
+- ZIP投入先 `dev2-modules/objects/upload-inbox/` を新設 SHA `1e62313e`。GitHub上でZIPを選択して `dev2-objects` にコミットすると `.github/workflows/dev2-upload-map-tiles.yml` が起動 SHA `dc59d4a8`。
+- `dev2-modules/objects/scripts/import_tile_zip.py` SHA `d696518c`：manifestの16種類、各GLB/WebPの実体・形式・サイズ・重複IDを確認し、32実ファイルと共通 `registry.json` を更新。正常終了後ZIPを削除。Actionsが同一コミットで反映。
+- 注意: バッチ実行・実際のZIPアップロード・GitHub Pages公開・個別ビューアの動作は未検証。ZIPの自動承認はこの特定の16種マニフェストに限定する。旧DEV/STAGE/PROD変更なし。
