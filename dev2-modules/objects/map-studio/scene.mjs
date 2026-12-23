@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='rock-collision-20261223-r30';
+export const MAP_VIEWER_BUILD_ID='camera-collision-20261223-r31';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -162,7 +162,22 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
  cameraReset.onclick=()=>{if(walker){followYaw=0;followPitch=0;followDistance=3.8;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
  container.append(cameraReset);
- const followCamera=(instant=false)=>{if(eyeMode){const target=new THREE.Vector3(walker.x,walker.y+1.65,walker.z);if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-16*dtFollow));camera.lookAt(walker.x-Math.sin(followYaw)*12,walker.y+1.65-Math.tan(followPitch)*12,walker.z-Math.cos(followYaw)*12);return;}const distance=followDistance,px=walker.x+Math.sin(followYaw)*distance*Math.cos(followPitch),py=walker.y+1.65+Math.sin(followPitch)*distance,pz=walker.z+Math.cos(followYaw)*distance*Math.cos(followPitch);const target=new THREE.Vector3(px,py,pz);if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-10*dtFollow));camera.lookAt(walker.x,walker.y+1.55,walker.z);};
+ const avatarEyeHeight=()=>{if(!selectedAvatar)return 1.65;const bounds=new THREE.Box3().setFromObject(selectedAvatar);const height=bounds.max.y-bounds.min.y;return Number.isFinite(height)&&height>.5&&height<5?Math.max(1,Math.min(2.5,height*.87)):1.65;};
+ const cameraRay=new THREE.Raycaster(),cameraMeshes=[];
+ scene.traverse(o=>{if(o.isMesh&&o!==swordsman&&!swordsman.getObjectById(o.id)&&o.geometry?.attributes?.position)cameraMeshes.push(o);});
+ const followCamera=(instant=false)=>{
+  if(!walker)return;
+  const eye=avatarEyeHeight(),focus=new THREE.Vector3(walker.x,walker.y+eye,walker.z);
+  const forward=new THREE.Vector3(-Math.sin(followYaw)*Math.cos(followPitch),-Math.sin(followPitch),-Math.cos(followYaw)*Math.cos(followPitch));
+  if(eyeMode){if(instant)camera.position.copy(focus);else camera.position.lerp(focus,1-Math.exp(-16*dtFollow));camera.lookAt(focus.clone().addScaledVector(forward,12));return;}
+  const offset=new THREE.Vector3(-forward.x*followDistance,Math.max(.18,-forward.y*followDistance+.35),-forward.z*followDistance);
+  let target=focus.clone().add(offset);
+  const ray=target.clone().sub(focus),length=ray.length();cameraRay.set(focus,ray.normalize());cameraRay.far=length;
+  const hits=cameraRay.intersectObjects(cameraMeshes,false).filter(hit=>hit.distance>.15);
+  if(hits.length)target=focus.clone().addScaledVector(ray,Math.max(.25,hits[0].distance-.22));
+  if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-12*dtFollow));
+  camera.lookAt(focus);
+ };
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
