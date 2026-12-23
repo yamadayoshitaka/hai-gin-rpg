@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stage": "preview",
+  "description": "Preview-only synthesized audio bindings. Replace with approved audio assets in sound master.",
+  "events": {
+    "water.flow": {
+      "actionId": "water.flow",
+      "soundId": "SFX_WATER_FLOW_PREVIEW",
+      "type": "noise-loop",
+      "filterHz": 850,
+      "gain": 0.18
+    },
+    "rock.break": {
+      "actionId": "rock.break",
+      "soundId": "SFX_ROCK_BREAK_PREVIEW",
+      "type": "synth-impact",
+      "startHz": 190,
+      "endHz": 48,
+      "duration": 0.32,
+      "gain": 0.38
+    }
+  }
+}
