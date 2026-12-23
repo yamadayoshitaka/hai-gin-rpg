@@ -15,3 +15,70 @@ export function compileMap(map,tiles,assets){
  const terrain=map.cells.map((c,i)=>{const tile=tiles.get(c.tile);if(!tile)throw Error('unregistered map tile '+c.tile);return {x:i%map.width,z:Math.floor(i/map.width),tileId:c.tile,objectId:tile.registeredObjectId||tile.materialId||null,height:Number(c.height)||0,shape:tile.shape||'flat',walkable:tile.walkable!==false,model:tile.glbPath||null,texture:tile.texturePath||null};});
  return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain,models,instances,walkCells:map.cells.map(c=>({tile:c.tile,height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile)?.shape||'flat',walkable:tiles.get(c.tile)?.walkable!==false}))};
 }
+
+/** Explicit 2D placement compiler. No inserted asset IDs or fallback tiles.
+ * Single-layer untransformed ground forms shared-corner material chunks;
+ * independently placed GLBs retain their transforms. The source is persisted
+ * to permit recompilation against the newest object master before preview.
+ */
+export function compilePlacements(placements, assets, {width=96,height=72,cellSizeM=2,world}={}) {
+ if(!Array.isArray(placements)||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>100000||!(cellSizeM>0))throw Error('invalid placement grid');
+ const diagnostics=[],models={},instances=[],sourcePlacements=[],cells=Array.from({length:width*height},()=>({tile:null,height:0,walkable:false,shape:'empty',effect:'normal'}));
+ const ordered=placements.map((p,index)=>({p,index})).sort((a,b)=>(Number(a.p?.layer)||0)-(Number(b.p?.layer)||0)||a.index-b.index);
+ const ground=new Map(),overlap=new Set();
+ for(const {p,index} of ordered){
+  const a=assets.get(p?.assetId);
+  const scale=p?.scale??[1,1,1];
+  if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||['rotation','pitch','roll','layer'].some(k=>p[k]!=null&&!Number.isFinite(p[k]))){
+   diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
+  }
+  const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
+  const tile=a.categoryId==='map_tile',water=a.materialCandidateRequirements?.surfaceType==='water';
+  const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
+  const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM,p.height+layer*.02,(p.z+.5)*cellSizeM];
+  const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
+  models[p.assetId]=a.model;instances.push(instance);sourcePlacements.push({...p,scale:[...scale]});
+  if(tile){
+   // Only the uppermost tile is the walk surface. Collisions come from the registry, not ID strings.
+   const transformed=pitch!==0||roll!==0||scale.some(v=>v!==1);
+   cells[i]={tile:p.assetId,height:position[1],walkable:a.collision?.walkable===true&&!transformed,shape:water?'water':'flat',effect:'normal',heightCorners:[position[1],position[1],position[1],position[1]]};
+   if(transformed)diagnostics.push({index,assetId:p.assetId,reason:'transformed_collision_requires_review'});
+   if(surface&&!ground.has(i)&&!overlap.has(i))ground.set(i,{instance,x:p.x,z:p.z,y:p.height});
+   else if(surface){ground.delete(i);overlap.add(i);} // overlapping surfaces retain authored individual GLBs
+  }
+ }
+ if(!instances.some(p=>p.placementType==='map_tile'))throw Error('配置可能な地形がありません');
+ // Shared corner heights derived only from occupied base-layer land cells.
+ const corners=new Map();
+ const corner=(x,z)=>{
+  if(x<0||z<0||x>width||z>height)return null;
+  const key=z*(width+1)+x;
+  if(!corners.has(key)){
+   let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
+    const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
+    const g=ground.get(cz*width+cx);if(g){sum+=g.y;n++;}
+   }
+   corners.set(key,n?sum/n:null);
+  }return corners.get(key);
+ };
+ const groups=new Map(),s=cellSizeM;
+ for(const [i,g] of ground){
+  const {x,z,instance}=g;
+  if(cells[i].tile!==instance.assetId||cells[i].height!==g.y)continue; // upper water/terrain or overlap controls collision
+  const h=[corner(x,z),corner(x+1,z),corner(x,z+1),corner(x+1,z+1)];
+  cells[i].heightCorners=h;instance.compiledSurface=true;
+  const key=instance.assetId+':'+Math.floor(x/16)+':'+Math.floor(z/16);
+  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',assetId:instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
+  const batch=groups.get(key),offset=batch.vertices.length/3;
+  const normal=(cx,cz,base)=>{
+   const a=corner(cx-1,cz)??base,b=corner(cx+1,cz)??base,c=corner(cx,cz-1)??base,d=corner(cx,cz+1)??base;
+   const gx=(b-a)/(2*s),gz=(d-c)/(2*s),len=Math.hypot(gx,1,gz);return [-gx/len,1/len,-gz/len];
+  };
+  for(const [k,dx,dz] of [[0,0,0],[1,1,0],[2,0,1],[3,1,1]]){
+   batch.vertices.push((x+dx)*s,h[k],(z+dz)*s);batch.normals.push(...normal(x+dx,z+dz,h[k]));
+   batch.uvs.push((x+dx)*s/4,(z+dz)*s/4);
+  }
+  batch.indices.push(offset,offset+2,offset+3,offset,offset+3,offset+1);
+ }
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],walkCells:cells,models,instances,sourcePlacements,diagnostics};
+}

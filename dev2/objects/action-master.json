@@ -299,6 +299,69 @@
       "category": "map_editor",
       "requestedState": "toggle_edit_locked",
       "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_category",
+      "label": "分類",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_asset",
+      "label": "配置オブジェクト",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_mode",
+      "label": "操作",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_transform",
+      "label": "高さ",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_cell",
+      "label": "配置セル",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_undo",
+      "label": "元に戻す",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_save",
+      "label": "保存",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_preview",
+      "label": "3D表示",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_clear",
+      "label": "全配置削除",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
     }
   ],
   "policy": {

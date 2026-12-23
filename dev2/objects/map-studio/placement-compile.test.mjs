@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mapPreviewObjects} from '../object-graph.mjs';
+import {compilePlacements} from './compile.mjs';
+import {groundAt} from './walk.mjs';
+import {readFileSync} from 'node:fs';
+const row=(id,walkable=true)=>({id,categoryId:'map_tile',status:'registered',active:true,approved:true,surface:{repoPath:'dev2-modules/objects/map-tiles/glb/'+id+'.glb'},collision:{walkable}});
+const p=(assetId,x,z,height)=>({assetId,x,z,height,layer:0,rotation:0,pitch:0,roll:0});
+const master={items:[row('a'),row('b',false),{...row('gone'),active:false},row('water')]};
+master.items[3].materialCandidateRequirements={surfaceType:'water',runtimeEnabled:true};
+test('compiler shares material boundaries and never creates unplaced geometry',()=>{
+ const c=compilePlacements([p('a',0,0,0),p('b',1,0,4),p('gone',2,0,0)],mapPreviewObjects(master),{width:3,height:2,cellSizeM:2});
+ assert.equal(c.instances.length,2);assert.equal(c.diagnostics.length,1);assert.equal(c.terrain.length,2);
+ assert.deepEqual(c.walkCells[0].heightCorners,[0,2,0,2]);assert.deepEqual(c.walkCells[1].heightCorners,[2,4,2,4]);
+ assert.equal(c.walkCells[1].walkable,false);assert.equal(c.walkCells[2].tile,null);assert.equal(c.walkCells[2].walkable,false);
+ const map={width:3,height:2,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}],['b',{walkable:false}]]);
+ assert.equal(groundAt(map,tiles,1,1),1);assert.equal(groundAt(map,tiles,2.1,1),null);
+});
+test('retired and disabled object cannot be reintroduced from transfer data',()=>{
+ const c=compilePlacements([p('a',0,0,0),p('gone',1,0,0)],mapPreviewObjects(master),{width:2,height:1});
+ assert.deepEqual(c.sourcePlacements.map(x=>x.assetId),['a']);
+ const updated={items:[{...row('a'),status:'deleted'}]};
+ assert.throws(()=>compilePlacements(c.sourcePlacements,mapPreviewObjects(updated),{width:2,height:1}),/地形/);
+});
+test('water stays independent, transform preserved, uncertain collision blocked',()=>{
+ const c=compilePlacements([p('a',0,0,0),{...p('water',1,0,-.5),rotation:90},{...p('b',2,0,2),pitch:10,roll:5,scale:[2,1,1]}],mapPreviewObjects(master),{width:3,height:1});
+ assert.equal(c.terrain.length,1);assert.equal(c.instances[1].compiledSurface,false);assert.equal(c.instances[1].rotationY,-Math.PI/2);
+ assert.equal(c.instances[2].rotationX,10*Math.PI/180);assert.deepEqual(c.instances[2].scale,[2,1,1]);assert.equal(c.walkCells[2].walkable,false);
+});
+test('actual Erindor layout uses 16 registered types and preserves 1200 positions',()=>{
+ const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url))),layout=JSON.parse(readFileSync(new URL('./erindor-layout.json',import.meta.url)));
+ const c=compilePlacements(layout.placements,mapPreviewObjects(registry));
+ assert.equal(c.instances.length,1200);assert.equal(Object.keys(c.models).length,16);assert.equal(c.sourcePlacements.length,1200);
+ assert.equal(c.diagnostics.length,0);
+ assert.equal(c.walkCells.filter(x=>x.tile).length,1200);
+ assert.equal(c.walkCells.filter(x=>x.tile&&x.walkable===false).length,128);
+ assert(c.terrain.length>0&&c.terrain.length<1200);
+});

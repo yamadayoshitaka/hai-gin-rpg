@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const out=process.env.DEV2_VISUAL_OUTPUT||'/tmp/dev2-map-visual';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const reports=[];
+try{
+ for(const label of ['before','after']){
+  const page=await browser.newPage({viewport:{width:412,height:915},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const report={label,execution:'GitHub CPU SwiftShader mobile viewport; not device FPS',errors};
+  try{
+   await page.goto('http://127.0.0.1:8841/'+label+'/objects/map-studio/index.html?layout=erindor-layout.json');
+   await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('1200 件'),{},{timeout:30000});
+   if(label==='after')await page.waitForFunction(()=>document.querySelectorAll('#legend span').length>=16&&!document.querySelector('#legend').textContent.includes('画像未取得'),{},{timeout:30000});
+   await page.screenshot({path:out+'/'+label+'-2d.png',fullPage:true});
+   const start=Date.now();await page.locator('#preview').click();
+   await page.waitForFunction(()=>document.querySelector('#loading-progress')?.value===100||document.querySelector('#status')?.textContent.includes('表示できません'),{},{timeout:90000});
+   report.loadMs=Date.now()-start;
+   report.status=await page.locator('#status').textContent();
+   if(await page.locator('#loading-overlay').isVisible())await page.locator('#loading-overlay').waitFor({state:'hidden',timeout:10000}).catch(()=>{});
+   await page.screenshot({path:out+'/'+label+'-3d.png'});
+   report.canvas=await page.locator('#scene canvas').count();
+   if(report.canvas===1&&await page.locator('#loading-overlay').isHidden()){
+    report.rafFps=await page.evaluate(()=>new Promise(resolve=>{let n=0,start=performance.now();function tick(now){n++;if(now-start>=2000)resolve(n*1000/(now-start));else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
+   }
+   if(label==='after'){assert.equal(report.canvas,1);assert(await page.locator('#loading-overlay').isHidden());assert(!/代替なし|表示できません|地形 .*代替なし/.test(report.status));assert.deepEqual(errors,[]);}
+  }catch(e){report.failure=String(e);await page.screenshot({path:out+'/'+label+'-failure.png'}).catch(()=>{});}
+  reports.push(report);await writeFile(out+'/metrics.json',JSON.stringify(reports,null,2));await page.close();
+ }
+}finally{await browser.close()}
+console.log(JSON.stringify(reports,null,2));if(reports.find(x=>x.label==='after')?.failure)process.exitCode=1;
