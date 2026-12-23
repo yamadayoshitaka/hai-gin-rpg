@@ -2541,3 +2541,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/` 配下で現存する16 HTML画面を `map-studio/screen-object-master.json` の `screens` に登録 SHA `1392dbc4841a7238ef588712b7ee4db7184f846d`。既存field/dialogueと合わせて18画面定義。各HTML画面のイベント接続は未実装で `registered-pending-runtime-binding` と明示。
 - 今後新規HTML画面を追加した際に、画面構成マスタ未登録なら失敗する再帰検証テストを追加 SHA `e1fe951f2fdb27ca4b86ea6d60126504c63440a2`。CIへの接続・テスト成功は未確認。
 - 残り: 全画面の実UIイベント配線、固定ID/独立一覧撤去、監査テストCI実行、統合/公開、スマホ確認。
+
+### 2026-12-23 全画面登録ゲートCI接続
+- `.github/workflows/dev2-terrain-regression.yml` に `screen-action-router.test.mjs` 実行ステップを追加し、画面構成マスタ未登録HTML、未登録UI部品/アクション、オブジェクトマスタ削除反映の回帰検査をCIに組み込んだ SHA `6797fa05ae961c39cac638f38b800446a5bedb89`。
+- CIはrun 51304498553で実行中（記録時点）。全画面のイベント実配線、固定ID撤去、統合公開・実機検証は未完了。
