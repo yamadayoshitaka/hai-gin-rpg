@@ -1525,3 +1525,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 地形法線マップ追加: `terrain-textures.mjs` の13種類256px手続き型ベースカラーのうち水/滝を除く11種類に、画像輝度差から算出したタイル繰返し可能なタンジェント空間ノーマルマップを追加（f4609aca）。`scene.mjs` の MeshStandardMaterial.normalMap / normalScale(.45,.45) に接続（8425bbef）。地形シーンソース・テクスチャ変更で統合起動するようパスフィルタを追加（0c40ea0c）。法線マップ込み概算GPU容量約7.9MiB（24枚256px RGBA mipmap）で実測ではない。画像写真ベースPBR素材とは異なり自作手続き型の凹凸表現。統合/公開/実機検証は別途確認。
 
 - 2026-12-23 実測Actions結果: Run #115 (51227479312) success、GLB36/36、esbuildでscene.bundle.js 1.7MB生成、dev2統合コミットa7f93e7。法線マップを含むRun #116は確認時in_progress。スマホ配信サイズを抑えるため統合時のesbuildに`--minify`追加（c0a88b71）。圧縮後サイズ・Pages反映・実機fpsは未検証。
+
+- 2026-12-23 Run #116 (51227637483) success、GLB36/36、法線マップ含む統合コミット4ab5bc4。Run #117は確認時queued。`viewer.html` が旧r18の固定クエリと旧r15の期待版を使用していたため、scene.mjsのビルド識別子とビューア表示・import URL・期待版をr19に統一（dfc5f43c、52e6edec）。これにより旧キャッシュ参照を回避するが、Pages配信/実機表示は未検証。
