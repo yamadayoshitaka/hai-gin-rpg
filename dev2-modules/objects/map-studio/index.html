@@ -13,10 +13,10 @@ const $=id=>document.getElementById(id),W=96,H=72,S=8,key='dev2-map-draft-wide-v
 try{
 const [t,r]=await Promise.all(['tiles.json','../registry.json'].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p);return res.json()}));
 const liveObjects=new Map((r.items||[]).filter(x=>x.status!=='retired').map(x=>[x.id,x]));
-const registeredTiles=[...liveObjects.values()].filter(x=>x.categoryId==='map_tile'&&x.surface?.static).map(x=>({id:x.tileId||x.id,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.collision?.walkable!==false,materialId:x.id,registeredObjectId:x.id}));
+const registeredTiles=[...liveObjects.values()].filter(x=>x.categoryId==='map_tile'&&x.surface?.static&&x.surface?.repoPath&&x.texture?.repoPath&&x.approved===true).map(x=>({id:x.tileId||x.id,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.collision?.walkable!==false,materialId:x.id,registeredObjectId:x.id}));
 t.tiles=registeredTiles;
 const defaultTile=registeredTiles[0]?.id;
-if(!defaultTile)throw Error('共通オブジェクトマスタに有効な地形がありません');
+if(!defaultTile)throw Error('登録・承認済みGLBとWebPが存在しないため、マップチップの配置・生成・ステージ処理を禁止します。オブジェクト一覧から登録してください');
 const orphanedTileIds=new Set();
 function reconcileMapTiles(map){if(!Array.isArray(map?.cells))return map;for(const cell of map.cells){if(!registeredTiles.some(t=>t.id===cell.tile)){orphanedTileIds.add(cell.tile);cell.orphanedTileId=cell.tile;cell.tile=defaultTile;}}return map;}
 reconcileMapTiles(state);
