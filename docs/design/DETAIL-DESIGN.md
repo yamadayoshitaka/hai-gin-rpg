@@ -2639,3 +2639,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html` の戻るリンクを `screenRouter.invoke` 経由へ変更 SHA `dce649d5f82221017f7eb55b12aa46a80838b1e6`。
 - 回帰テスト SHA `d293a7acda6016f028ef831acc75e7b7288a8f5d`。
 - 第1工程未完了: スティック軸入力・他画面操作の共通アクション接続。
+
+### 2026-12-23 世界階層管理画面の操作4種を共通アクション実接続
+- `action-master.json`: 階層追加/保存/JSON出力/JSON読込の4アクション登録 SHA `c70b6fb42b4139d231b6db5587e9ca780967aa38`。
+- `screen-object-master.json`: 4操作部品とイベント登録 SHA `49a512271880eaa02d611776fa29ae0153dc3922`。
+- `map-studio/hierarchy.html`: 4操作を共通 `createScreenActionRouter.invoke` 経由に切替。世界階層データは従来通り専用の階層構造として保持 SHA `5c15fda284308a498fef1cd774f3c7c6f6ca1979`。
+- 回帰テスト SHA `f0c9eb214ae0fe3d588fa07659cfb80e0f5ec988`。
+- 未完了: スティック軸入力と他画面UIの共通アクション配線、公開・スマホ実機検証。
