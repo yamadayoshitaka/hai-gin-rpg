@@ -2117,3 +2117,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `b8e48a7275fe9f6587dfc04cee06c16d5f804c9a`、テスト `78d16288b9e17844781966ba649ae3d91a1c77fd`。
 - 検証: 直前 `e7b6b7e730` の地形回帰/REG04/REG05/REG07/統合は全成功。公開run `51277859430` は確認時in_progress。今回の変更のActions・公開・実機は未確認。
 - 未解決: ドラッグ時の実機GPU時間測定、正式物理、本編配置、実写品質のPBR素材。
+
+
+### 2026-12-23 岩石PBRマテリアルの共有による再生成負荷削減
+- 原因: 主岩メッシュと散布岩InstancedMeshが同一素材にもかかわらず別々のMeshStandardMaterialを作成・破棄していた。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 主岩と散布岩で同一のPBRマテリアルを共有。再構築時は主岩側で一度だけdisposeし、散布岩側で二重disposeしない。回帰テスト追加。
+- コミット: 実装 `82177357110ed102a2bcf11789499bb7939a6049`、テスト `77bf82698e2f240aab6f3df11bd0e335f19868df`。
+- 検証: 前回の `b8e48a7275` に対する地形回帰/REG04/REG05/REG07/統合は全success。今回の変更のActions/公開/実機性能は未確認。公開run `51277859430` は確認時in_progress。
+- 未解決: 実機描画計測、リアルPBR素材、本編フィールド接続、正式な物理システム。
