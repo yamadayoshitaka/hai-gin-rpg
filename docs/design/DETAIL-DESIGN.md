@@ -2225,3 +2225,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: カタログ `cd5b9c4775e6d21cef75ecd4a23a7d34af908503`、テスト `a94d7256f30bf7b81b006b410c6c17fd1ac8dd92`。
 - 検証: 前回 `a8b52f4894` の地形回帰/REG04/REG05/REG07/統合はsuccess。今回のActions/公開は未確認。
 - 未解決: 2D配置操作のUI接続、正式な3Dフィールド配置、衝突・破壊連動、Pixel実機品質評価。カタログ登録は本編配置完了を意味しない。
+
+
+### 2026-12-23 2D配置カタログから岩石ASSY品質確認への導線
+- 原因: `placement-catalog.json` に岩石ASSYを登録しても、2D編集UIの資産選択はassetsからのみ生成され、候補ASSYの3Dビューア導線が表示されない。
+- 対象: `dev2-modules/objects/map-studio/index.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 「自然物→独立岩」選択時に `assemblyReferences.ASSY_ROCK_001.preview` を参照する3D品質確認リンクを表示。未承認候補であることを表示し、岩石ASSY自体を配置選択肢から除外するゲートを維持。
+- コミット: UI `3b9083d0b0624909b46a87d080d56d1df3eea916`、回帰テスト `a6bc8ad87f82f55daf97e78e20ba4f858a6aef2f`。
+- 検証: 前回のカタログ追加 `cd5b9c4775` は確認時Actions進行中。今回のテスト・統合・公開は未確認。
+- 未解決: 候補承認後の2D配置・保存・3D変換、衝突/破壊、本編フィールド接続、Pixel実機品質。
