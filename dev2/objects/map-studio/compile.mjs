@@ -58,7 +58,10 @@ export function compileMap(map,tiles,assets){
   const flow=riverFlowAt(map,x,z);
   if(flow.speed>0){flowX+=flow.dx*flow.speed;flowZ+=flow.dz*flow.speed;flowCount++;}
  }
- const waterFlow=flowCount?{dx:flowX/flowCount,dz:flowZ/flowCount}:{dx:0,dz:0};
+ const presetSpeeds={stream:0.7,river:1.3,wideRiver:1.8,stillWater:0};
+ const selectedPreset=Object.hasOwn(presetSpeeds,map.waterPreset)?map.waterPreset:'river';
+ const flowMultiplier=presetSpeeds[selectedPreset]/1.3;
+ const waterFlow=flowCount?{dx:flowX/flowCount*flowMultiplier,dz:flowZ/flowCount*flowMultiplier}:{dx:0,dz:0};
  const models={},instances=map.instances.map(p=>{const row=assets.get(p.assetId);if(!row?.candidateModel)throw Error('missing asset '+p.assetId);models[p.assetId]=row.candidateModel;return {assetId:p.assetId,widthCells:p.widthCells??null,depthCells:p.depthCells??null,placementType:p.placementType||'free',...placementTransform(p,map,tiles),assemblyParts:(p.placementType==='assembly'&&Array.isArray(row.assemblyParts))?row.assemblyParts.filter(part=>part&&typeof part.model==='string'&&Array.isArray(part.position)&&part.position.length===3).map(part=>({assetId:part.assetId,model:part.model,position:part.position,rotation:part.rotation||[0,0,0],scale:part.scale||[1,1,1]})):[]}});
- return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain:[...groups.values()],waterFlow,models,instances,walkCells:map.cells.map(c=>({tile:c.tile,height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile).shape,walkable:tiles.get(c.tile).walkable}))};
+ return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain:[...groups.values()],waterAssembly:{id:'ASSY_WATER_FLOW_001',preset:selectedPreset,approved:false},waterFlow,models,instances,walkCells:map.cells.map(c=>({tile:c.tile,height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile).shape,walkable:tiles.get(c.tile).walkable}))};
 }
