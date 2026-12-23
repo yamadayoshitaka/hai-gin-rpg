@@ -63,24 +63,36 @@ import {riverLayerMeshes} from './terrain.mjs';
 {
  const river={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}],instances:[]};
  const {water,bed}=riverLayerMeshes(river,1,0);
- assert.equal(water.indices.length,54);
- assert.equal(bed.indices.length,54);
+ assert.equal(water.indices.length,216);
+ assert.equal(bed.indices.length,216);
  assert(water.vertices.every(Number.isFinite));
  assert(bed.vertices.every(Number.isFinite));
  assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
  assert(bed.vertices.every((value,i)=>i%3!==1||value<=water.vertices[i]-.04),'riverbed must remain submerged beneath water surface');
+ assert(bed.vertices[(3*7+3)*3+1]<bed.vertices[(1*7+3)*3+1],'riverbed center must form a deeper recessed channel');
+ for(let i=0;i<water.vertices.length;i+=3){assert.equal(bed.vertices[i],water.vertices[i],'riverbed X must share water shoreline');assert.equal(bed.vertices[i+2],water.vertices[i+2],'riverbed Z must share water shoreline');}
  const compiled=compileMap(river,palette,new Map());
  assert(compiled.terrain.find(g=>g.id==='water').indices.length>0);
  assert(compiled.terrain.find(g=>g.id==='soil').indices.length>0);
  console.log('layered riverbed and irregular shoreline tests passed');
 }
 
+// ASSY water presets must change actual water geometry, not only UV flow speed.
+{
+ const base={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}]};
+ const stream=riverLayerMeshes({...base,waterPreset:'stream'},1,0).water.vertices;
+ const wide=riverLayerMeshes({...base,waterPreset:'wideRiver'},1,0).water.vertices;
+ assert(stream[0]>wide[0],'stream shoreline must inset more than wide river');
+ assert(stream.every(Number.isFinite)&&wide.every(Number.isFinite));
+ console.log('water ASSY preset geometry widths passed');
+}
+
 // Adjacent river tiles must share a continuous water edge, including elevation.
 {
  const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:0},{tile:'water',height:0}],instances:[]};
  const left=riverLayerMeshes(map,0,0).water.vertices,right=riverLayerMeshes(map,1,0).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert.equal(left[a],1,'left water east edge must reach cell boundary');
   assert.equal(right[b],-1,'right water west edge must reach cell boundary');
   assert.equal(left[a+1],right[b+1],'adjacent water elevations must match');
@@ -115,9 +127,9 @@ import {riverFlowAt} from './terrain.mjs';
  const compiled=compileMap(river,palette,new Map());
  for(const id of ['water','soil']){
   const group=compiled.terrain.find(g=>g.id===id);
-  assert.equal(group.vertices.length/3,16, '3x3 indexed surface has 16 unique vertices');
-  assert.equal(group.indices.length,54,'3x3 surface has 18 triangles');
-  assert.equal(group.uvs.length,32,'UVs are assigned per unique vertex');
+  assert.equal(group.vertices.length/3,49, '6x6 indexed surface has 49 unique vertices');
+  assert.equal(group.indices.length,216,'6x6 surface has 72 triangles');
+  assert.equal(group.uvs.length,98,'UVs are assigned per unique vertex');
  }
  console.log('indexed layered river surface compaction passed');
 }
@@ -126,8 +138,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:2},{tile:'water',height:0}]};
  const left=riverLayerMeshes(map,0,0).water.vertices,right=riverLayerMeshes(map,1,0).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert(Math.abs(left[a+1]-right[b+1])<1e-9,'sloping river cells must meet without cracks');
  }
  assert(left[1]>left[4],'upstream surface must slope toward downstream');
@@ -138,8 +150,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'water',height:4},{tile:'water',height:1},{tile:'water',height:2},{tile:'water',height:0}]};
  const meshes=[riverLayerMeshes(map,0,0).water,riverLayerMeshes(map,1,0).water,riverLayerMeshes(map,0,1).water,riverLayerMeshes(map,1,1).water];
- const at=(mesh,u,v)=>mesh.vertices.slice((v*4+u)*3,(v*4+u)*3+3);
- const corners=[at(meshes[0],3,3),at(meshes[1],0,3),at(meshes[2],3,0),at(meshes[3],0,0)];
+ const at=(mesh,u,v)=>mesh.vertices.slice((v*7+u)*3,(v*7+u)*3+3);
+ const corners=[at(meshes[0],6,6),at(meshes[1],0,6),at(meshes[2],6,0),at(meshes[3],0,0)];
  for(const vertex of corners.slice(1))assert(Math.abs(vertex[1]-corners[0][1])<1e-9,'four-way river junction must share height');
  assert(Math.abs(corners[0][1]-(4+1+2+0)/4-.015)<1e-9);
  console.log('four-way river junction elevation continuity passed');
@@ -149,8 +161,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'water',height:0},{tile:'water',height:0}]};
  const left=riverLayerMeshes(map,0,1).water.vertices,right=riverLayerMeshes(map,1,1).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert(Math.abs(left[a+2]-right[b+2])<1e-9,'shared river edge must have matching horizontal shoreline');
  }
  console.log('asymmetric riverbank shared edge continuity passed');
@@ -160,8 +172,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:1},{tile:'water',height:0},{tile:'water',height:0}]};
  const top=riverLayerMeshes(map,1,0).water.vertices,bottom=riverLayerMeshes(map,1,1).water.vertices;
- for(let ix=0;ix<=3;ix++){
-  const a=(3*4+ix)*3,b=ix*3;
+ for(let ix=0;ix<=6;ix++){
+  const a=(6*7+ix)*3,b=ix*3;
   assert(Math.abs(top[a]-bottom[b])<1e-9,'shared river edge must match x position');
   assert(Math.abs(top[a+1]-bottom[b+1])<1e-9,'shared river edge must match height');
  }

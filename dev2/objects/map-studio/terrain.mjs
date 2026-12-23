@@ -146,7 +146,7 @@ export function smoothTerrainCellMesh(map,tiles,x,z,corners,rockNearby3=null){
 // Neighboring water cells share full edges; shore cells retract the water edge.
 export function riverLayerMeshes(map,x,z){
  const i=z*map.width+x,cell=map.cells[i];if(cell?.tile!=='water')throw Error('river cell required');
- const s=map.cellSizeM,h=s/2,n=3;
+ const s=map.cellSizeM,h=s/2,n=6; // Higher-resolution continuous channel mesh for replacement water tile
  const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
  const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
  const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
@@ -168,8 +168,10 @@ export function riverLayerMeshes(map,x,z){
   const u=ix/n,v=iz/n;
   // Shared edge between water cells stays exact; shore edges bend inward.
   const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
-  const left=west?0:.14+bendX,right=east?0:.14-bendX;
-  const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
+  const preset=map.waterPreset||'river';
+  const shoreInset={stream:.27,river:.14,wideRiver:.045,stillWater:.08}[preset]??.14;
+  const left=west?0:shoreInset+bendX,right=east?0:shoreInset-bendX;
+  const top=north?0:shoreInset+bendZ,bottom=south?0:shoreInset-bendZ;
   let wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
   // Shared vertical water edges use a canonical shoreline profile computed
   // from global grid coordinates, independent of the owning cell.
@@ -178,7 +180,7 @@ export function riverLayerMeshes(map,x,z){
    const topOpen=isWater(gx-x-1,-1)||isWater(gx-x,-1);
    const bottomOpen=isWater(gx-x-1,1)||isWater(gx-x,1);
    const bend=.035*Math.sin(gx*8.73-(z+v)*3.4);
-   const t=topOpen?0:.14+bend,b=bottomOpen?0:.14-bend;
+   const t=topOpen?0:shoreInset+bend,b=bottomOpen?0:shoreInset-bend;
    wz=-h+s*(t+(1-t-b)*v);
   }
   // Apply the same canonical rule to shared horizontal water edges.
@@ -187,21 +189,22 @@ export function riverLayerMeshes(map,x,z){
    const leftOpen=isWater(-1,gz-z-1)||isWater(-1,gz-z);
    const rightOpen=isWater(1,gz-z-1)||isWater(1,gz-z);
    const bend=.035*Math.sin(gz*9.17+(x+u)*4.1);
-   const l=leftOpen?0:.14+bend,r=rightOpen?0:.14-bend;
+   const l=leftOpen?0:shoreInset+bend,r=rightOpen?0:shoreInset-bend;
    wx=-h+s*(l+(1-l-r)*u);
   }
   const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
   water.vertices.push(wx,level+.015,wz);
   // Lift the exposed riverbed towards the adjacent bank elevation; keep the
   // center submerged and avoid hard vertical cuts at water-to-land borders.
-  let bank=level-.10;
-  if(westBank!==null)bank=Math.max(bank,level-.10+(westBank-level+.10)*Math.pow(1-u,4));
-  if(eastBank!==null)bank=Math.max(bank,level-.10+(eastBank-level+.10)*Math.pow(u,4));
-  if(northBank!==null)bank=Math.max(bank,level-.10+(northBank-level+.10)*Math.pow(1-v,4));
-  if(southBank!==null)bank=Math.max(bank,level-.10+(southBank-level+.10)*Math.pow(v,4));
+  const depth=.12+Math.max(0,Math.min(.22,(1-Math.abs(2*u-1))*(1-Math.abs(2*v-1))*.22));
+  let bank=level-depth;
+  if(westBank!==null)bank=Math.max(bank,level-depth+(westBank-level+depth)*Math.pow(1-u,4));
+  if(eastBank!==null)bank=Math.max(bank,level-depth+(eastBank-level+depth)*Math.pow(u,4));
+  if(northBank!==null)bank=Math.max(bank,level-depth+(northBank-level+depth)*Math.pow(1-v,4));
+  if(southBank!==null)bank=Math.max(bank,level-depth+(southBank-level+depth)*Math.pow(v,4));
   // Keep the riverbed submerged: raised bank triangles must never pierce the water surface.
   // The visible shoreline is handled by the neighboring land mesh, not an exposed bed cap.
-  bed.vertices.push(-h+s*u,Math.min(bank,level-.045),-h+s*v);
+  bed.vertices.push(wx,Math.min(bank,level-.045),wz);
  }
  for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
   const k=iz*(n+1)+ix;
