@@ -1685,3 +1685,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 追加高速化: smoothTerrainCellMeshが岩から3セル以内かどうかを各セルでmap.cells.some全走査していたため、compile.mjsで半径3セルのrockNearby3 Uint8Arrayを事前計算して渡す方式へ変更。terrain.mjsは引数省略時に旧判定を維持し既存呼び出しと互換（SHA ed951d86）、compile.mjs接続（SHA c6f125a2）。半径2セルの材質遷移マスクも維持。前回の半径2セル高速化はterrain regression run 51254791662 success、integrate run 51254791434 success。今回変更後のテスト・統合・実機FPSは未確認。旧環境・GLB変更なし。
 
 - 2026-12-23 近傍最適化の回帰試験追加: terrain.test.mjsで9x7地形の岩1セルと全セルについて、旧全走査と新Uint8Arrayマスクの頂点・インデックス完全一致をassertするテストを追加（SHA b6505a1a）。最適化前の地形回帰テスト成功と区別し、追加試験のActions実行結果は未確認。直前の半径3セル変更に対するrun 51255116716は照会時in_progress、統合run 51255115697はpending。旧DEV/STAGE/PROD/OWは変更なし。
+
+## 2026-12-23 r40 地形WebP候補の承認制ビューア接続
+- 既存生成画像の本番バイナリ未登録という制約を維持し、承認済みのWebPのみ遅延読込するterrain-candidate-loader.mjsを追加（SHA 01e1f43e、manifest構造に合わせた修正804db3d5）。相対参照はobjects/map-tiles/generated/。manifest.jsonのtiles[].material/texture/approved===trueを使用。未承認、欠落、ロード失敗は従来の共有procedural textureへフォールバック。ファイル名は英数字・アンダースコア・ハイフンのwebp限定。
+- scene.mjsで初回描画を待たず非同期読込、既存terrainMaterialCacheの共有マテリアルを差替、dispose後ロード完了時はGPU textureを破棄（SHA 02f4a82d）。sceneビルドr40（de3edf89）、viewer表示とキャッシュキーr40（9354abfc）。
+- dev2-integrate.ymlのpush対象にmap-tiles/**と候補ローダーを追加（SHA d61d9df5）。ローダーの未承認スキップ・不正ファイル名拒否・欠落フォールバック試験追加（SHA 99a5edc0）、統合前に実行するよう設定（SHA 72fd8f1f）。
+- 重要: 画像16枚のWebPはまだGitHubへバイナリ登録されていない。manifestの承認フラグもfalseのため、現時点でリアル素材への置換は発生しない。承認・画像登録なしで表示品質改善済みと判断しない。r40のActions、公開先、実機表示は未確認。旧DEV/STAGE/PROD/OW・既存GLB変更なし。
