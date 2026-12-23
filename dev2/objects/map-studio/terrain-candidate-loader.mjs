@@ -1,5 +1,5 @@
 // Optional candidate terrain materials. Missing files never affect the approved procedural fallback.
-export const CANDIDATE_MATERIALS={grass:'grass',soil:'dry_soil',rock:'rock',sand:'sand',snow:'snow'};
+export const CANDIDATE_MATERIALS={grass:'grass',soil:'soil',rock:'rock',sand:'sand',snow:'snow',water:'river',road:'cobblestone',cliff:'cliff',river:'river',waterfall:'waterfall',shallows:'shallows',ice:'ice',lava:'lava',mud:'mud',forest_floor:'forest_floor',flower_meadow:'flower_meadow',wasteland:'wasteland'};
 export const ATLAS_VARIANTS=['grass','meadow','flower_grass','forest_floor','dry_soil','dark_soil','rock','moss_rock','sand','gravel','moss','clover','snow','dirty_snow','pebbles','boulders'];
 // Bound optional texture loading so a missing remote asset cannot block the viewer.
 export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/generated/',timeoutMs=30000){
