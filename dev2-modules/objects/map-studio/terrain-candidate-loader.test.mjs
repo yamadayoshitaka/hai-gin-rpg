@@ -17,5 +17,13 @@ try{
  const timed=await loadCandidateTerrainTextures(THREE,'../map-tiles/generated/',15);
  assert.equal(timed.size,0,'timed-out manifest must fall back to procedural materials');
  assert(Date.now()-started<1000,'optional asset timeout must not hang the viewer');
- console.log('candidate terrain approval, timeout and fallback tests passed');
+ let release,disposed=0;
+ class LateTextureLoader{async loadAsync(){return new Promise(resolve=>{release=()=>resolve({dispose(){disposed++;}});});}}
+ globalThis.fetch=async()=>({ok:true,json:async()=>({tiles:[{material:'rock',texture:'rock.webp',approved:true}]})});
+ const late=await loadCandidateTerrainTextures({...THREE,TextureLoader:LateTextureLoader},'../map-tiles/generated/',15);
+ assert.equal(late.size,0,'late texture must not be activated');
+ release();
+ await new Promise(resolve=>setTimeout(resolve,0));
+ assert.equal(disposed,1,'late GPU texture must be disposed');
+ console.log('candidate terrain approval, timeout, late-disposal and fallback tests passed');
 }finally{globalThis.fetch=original;}
