@@ -124,8 +124,8 @@ test('natural steep slope blocks traversal but shallow incline permits it',()=>{
 
 test('showcase river has a carved bed, downstream grade and visible water-flow vector',async()=>{
  const {createTerrainShowcase}=await import('./demo-map.mjs');
- const ts=new Map([...tiles,['water',{id:'water',shape:'water',walkable:false,color:'#4688ac',materialId:'TERRAIN_WATER'}]]);
- for(const tile of ts.values())tile.materialId||='TERRAIN_GRASS';
+ const ts=new Map([...tiles].map(([id,t])=>[id,{...t,materialId:'TERRAIN_GRASS'}]));
+ ts.set('water',{id:'water',shape:'water',walkable:false,color:'#4688ac',materialId:'TERRAIN_WATER'});
  const demo=createTerrainShowcase(ts);
  assert.ok(demo.waterFlow.dz>0,'showcase water must flow downstream');
  const river=demo.placedTiles.filter(c=>c.tileId==='water'&&c.z<60);
