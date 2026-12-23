@@ -40,3 +40,20 @@ for(const group of materialCompiled.terrain){assert(knownMaterials.has(group.mat
 assert.equal(materialCompiled.terrain.find(g=>g.id==='grass').materialId,'TERRAIN_GRASS');
 assert.equal(materialCompiled.terrain.find(g=>g.id==='rock').materialId,'STONE');
 console.log('terrain PBR material and UV binding tests passed');
+
+// Optimized precomputed radius-three rock mask must preserve the legacy mesh exactly.
+{
+ const w=9,h=7,cells=Array.from({length:w*h},(_,i)=>({tile:i===3*w+4?'rock':'grass',height:Math.sin(i*.3)*.4}));
+ const map={width:w,height:h,cellSizeM:2,cells};
+ const corners=smoothTerrainCorners(map,palette),mask=new Uint8Array(w*h);
+ for(let z=0;z<h;z++)for(let x=0;x<w;x++)if(cells[z*w+x].tile==='rock')for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){
+  const xx=x+dx,zz=z+dz;if(xx>=0&&xx<w&&zz>=0&&zz<h)mask[zz*w+xx]=1;
+ }
+ for(let z=0;z<h;z++)for(let x=0;x<w;x++){
+  const original=smoothTerrainCellMesh(map,palette,x,z,corners);
+  const optimized=smoothTerrainCellMesh(map,palette,x,z,corners,mask);
+  assert.deepEqual(optimized.vertices,original.vertices,'rock mask must preserve vertex heights');
+  assert.deepEqual(optimized.indices,original.indices,'rock mask must preserve topology');
+ }
+ console.log('optimized rock neighborhood mesh parity passed');
+}
