@@ -2521,3 +2521,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 旧固定川デモを前提とする地形回帰テストを、削除済み旧地形が再生成されない検証へ置換 SHA `896317641c0bbdf0ea1171c93acd4401ffaace8e`。
 - 2Dマップの初期セルに旧 `grass` IDが残る不具合を修正。共通マスタの最初の有効な地形を初期値とし、孤立した旧IDを `orphanedTileId` に保持して有効地形へ置換 SHA `d3ed91503acfbcca4087df49d3cf228fc637dc9e`。既存保存データの全読込経路の検証は未完了。
 - 統合 Actions は SHA `34fbc61f` 時点で成功。以降の変更の統合/公開成功は未確認。全画面のルーター実接続と固定コード除去は未完了。
+
+### 2026-12-23 一元管理継続: 地形回帰と画面ルート接続
+- `terrain-regression.test.mjs` の旧固定岩/滝メッシュ・旧メッシュ頂点前提の3テストを、共通マスタ駆動コンパイルの地形セルメタデータと旧生成物非復活の検証に変更 SHA `6af32e8049050dbcd51adaa63d2eebb34be0007e`。Actions成功は未確認。
+- `screen-action-router.mjs` に既存 `screen-layouts.json` と `ui-components.json` の合成機能を追加。未登録UI部品を持つ新規画面は拒否 SHA `b16589bd507f2954a4a2872deeef5992483b531c`。検証追加 SHA `a209cc91c8ee7528dc5f1a294c6922b241b14a0f`。
+- 全画面の実イベント接続・固定ID撤去・公開検証は未完了。新規画面の登録検証は共通関数の単体テスト段階。
