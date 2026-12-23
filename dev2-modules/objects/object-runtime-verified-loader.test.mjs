@@ -99,3 +99,10 @@ test('module base without trailing slash resolves approved GLB inside module',as
  assert.equal(result.loaded,true);
  assert.equal(requested,'https://example.test/dev2/objects/generated/CHAIR_001/approved.glb');
 });
+
+test('module base URL with query and fragment still resolves approved GLB correctly',async()=>{
+ let requested;
+ const result=await loadVerifiedApprovedObject({...base,baseUrl:'https://example.test/dev2/objects?cache=old#section',fetchImpl:async(url)=>{requested=url;return fetchImpl()},parseGlb:()=>({parsed:true})});
+ assert.equal(result.loaded,true);
+ assert.equal(requested,'https://example.test/dev2/objects/generated/CHAIR_001/approved.glb');
+});
