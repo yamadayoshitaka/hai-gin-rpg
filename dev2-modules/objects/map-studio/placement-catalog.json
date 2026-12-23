@@ -141,6 +141,20 @@
         "gravel"
       ],
       "dimensionsEditable": true
+    },
+    "ASSY_WATER_FLOW_001": {
+      "definition": "../map-tiles/ASSY_WATER_FLOW_001.json",
+      "preview": "../map-tiles/preview.html",
+      "status": "candidate",
+      "approved": false,
+      "productionPlacement": false,
+      "presets": [
+        "stream",
+        "river",
+        "wideRiver",
+        "stillWater"
+      ],
+      "terrainIndependent": true
     }
   }
 }
