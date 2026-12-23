@@ -2725,3 +2725,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 共有歩行バンドルのキャッシュ更新
 - `dev2-modules/objects/map-studio/viewer.html`: scene.bundle.jsのimport URLクエリを旧 `terrain-cleared-20261223-r47` から `shared-walk-20261223-r48` に更新。統合CIが新scene.mjsを再ビルドしても同一URLのブラウザキャッシュが旧移動ロジックを返す危険を低減。`MAP_VIEWER_BUILD_ID` のソース内部照合値r47は変えず、互換検査を維持。
 - SHA `be77ae5532d79f4efdec0cbb0259dcc344aed99c`。先行するデッドゾーン修正の統合run `51314601419` は確認時実行中、REG05は成功、他の検証は実行中。今回のキャッシュ更新に対するActions・公開・スマホ実機は未確認。
+
+### 2026-12-23 最新共有歩行版の統合確認
+- デッドゾーン修正 `52973a6c` に対するDEV2統合run `51314601419`、REG04/05/07、地形回帰は全件success。
+- キャッシュ更新 `be77ae55` に対するDEV2統合run `51314718640`、REG04 `51314718647`、REG05 `51314718686`、REG07 `51314718750`、地形回帰 `51314718827` は全件success。統合job `158522597367` でImportとRequest immediate DEV2 Pages publicationもsuccess。
+- `dev2` ブランチの `dev2/objects/map-studio/viewer.html` をGitHub APIから直接取得し、`shared-walk-20261223-r48` と `DEV2_MAP_SHARED_WALK` の存在を確認。公開専用repo `yamadayoshitaka/hai-gin-rpg-dev2` の対象ファイルはGitHub APIで404（パス/公開先の可視性等未確定）。公開サイトの反映とスマホ実機動作は未確認。
