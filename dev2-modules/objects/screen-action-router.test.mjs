@@ -99,3 +99,15 @@ test('map 3D viewer, world hierarchy and tile preview enforce screen master at r
   assert.match(html,/screen-root-guard\.mjs/,'missing shared screen guard: '+page);
  }
 });
+
+test('all 16 DEV2 HTML pages load the canonical screen root before their UI runtime',async()=>{
+ const {readFile,readdir}=await import('node:fs/promises');
+ const {join,relative}=await import('node:path');
+ const {fileURLToPath}=await import('node:url');
+ const base=fileURLToPath(new URL('./',import.meta.url));
+ const walk=async dir=>{const result=[];for(const e of await readdir(dir,{withFileTypes:true})){const path=join(dir,e.name);if(e.isDirectory())result.push(...await walk(path));else if(e.name.endsWith('.html'))result.push(relative(base,path).replaceAll('\\','/'));}return result;};
+ for(const path of await walk(base)){
+  const html=await readFile(join(base,path),'utf8');
+  assert.match(html,/requireRegisteredScreen\(/,'screen runtime not guarded: '+path);
+ }
+});
