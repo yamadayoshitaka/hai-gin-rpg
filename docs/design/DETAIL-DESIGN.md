@@ -1495,3 +1495,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 DEV2 25件テスト統合Run 51213361512 (#93) success、ログ tests 25 / pass 25 / fail 0、dev2/manifest.json objects.sourceRevision=75cf82f1c02833f3e65e0762bed9034e679b6d14。
 - GLB取得の通信安全性テスト2件追加（same-origin credentials + no-store、HTTP 503時にレスポンスbodyを読まず拒否）。変更SHA f00778d4c7b1b27be07c3a16e07d84bc23189a64。計27件構成。最新統合RunとPages公開照合は未確認。
+
+- 2026-12-23 DEV2 GLBランタイム統合Run 51213551033 (#94) success、tests 27 / pass 27 / fail 0、dev2/manifest.json objects.sourceRevision=a98c1a44d9556818c6a1d2ce6133adf7fd51f2af。
+- GLB v2以外のバージョン拒否、先頭チャンク種別がJSON以外のGLB拒否の2テストを追加（361a9f42aa08303eb21ff193f4d3ab85d46c3dc4）。計29件構成。新規Actions成功とPages最新反映は未確認。公開側repoの既知mainコミットに対するworkflow実行検索では、直近のDEV2統合後の公開を裏付けるrunを発見できなかった。
