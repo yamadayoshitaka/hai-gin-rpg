@@ -120,3 +120,19 @@ test('natural steep slope blocks traversal but shallow incline permits it',()=>{
  const blocked=moveWalker(steep,tiles,[],{x:.5,y:groundAt(steep,tiles,.5,1),z:1},2,0);
  assert.ok(blocked.x<2,'steep natural incline should be blocked');
 });
+
+
+test('showcase river has a carved bed, downstream grade and visible water-flow vector',async()=>{
+ const {createTerrainShowcase}=await import('./demo-map.mjs');
+ const ts=new Map([...tiles].map(([id,t])=>[id,{...t,materialId:'TERRAIN_GRASS'}]));
+ ts.set('water',{id:'water',shape:'water',walkable:false,color:'#4688ac',materialId:'TERRAIN_WATER'});
+ const demo=createTerrainShowcase(ts);
+ assert.ok(demo.waterFlow.dz>0,'showcase water must flow downstream');
+ const river=demo.placedTiles.filter(c=>c.tileId==='water'&&c.z<60);
+ assert.ok(river.length>20,'river must occupy multiple downstream cells');
+ const first=river.filter(c=>c.z<12),last=river.filter(c=>c.z>48);
+ assert.ok(first.length&&last.length);
+ const riverMesh=demo.terrain.find(g=>g.id==='water');assert.ok(riverMesh&&riverMesh.indices.length>0);
+ const heights=riverMesh.vertices.filter((_,i)=>i%3===1);
+ assert.ok(Math.max(...heights)-Math.min(...heights)>.25,'river surface must not be perfectly level');
+});
