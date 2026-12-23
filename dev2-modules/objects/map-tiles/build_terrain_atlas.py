@@ -28,8 +28,6 @@ def run(source, output, tile_size=512, quality=82, border=5):
         for k in range(-width,width):
             t=(k+width)/(2*width)
             x=(shift+k)%tile_size
-            left=pixels[(shift-width-1)%tile_size,k%tile_size]
-            right=pixels[(shift+width)%tile_size,k%tile_size]
             # Horizontal seam uses the original image content plus a subtle crossfade.
             for y in range(tile_size):
                 a=pixels[(shift-width-1)%tile_size,y]
@@ -43,7 +41,7 @@ def run(source, output, tile_size=512, quality=82, border=5):
                 b=pixels[x,(shift+width)%tile_size]
                 pixels[x,y]=tuple(round(a[ch]*(1-t)+b[ch]*t) for ch in range(3))
         filename=f"{name}.webp"; shifted.save(output/filename,"WEBP",quality=quality,method=6)
-        manifest["tiles"].append({"id":f"TERRAIN_{i+1:03d}","material":name,"texture":filename,"repeat":True})
+        manifest["tiles"].append({"id":f"TERRAIN_{i+1:03d}","material":name,"texture":filename,"repeat":True,"approved":False})
     (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
