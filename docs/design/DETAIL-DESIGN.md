@@ -3022,3 +3022,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/hierarchy.mjs` に `site` ノード（continent直下）の検証を追加。SHA `d49a18e836f404ce9129c280c8ce8127733a1c68`。
 - `map-studio/world-hierarchy.json` に既存施設のID・名称・種別・所属国家を登録。SHA `20a03fba0c6fa2d9677d3ead7cf4b9aa6b925f8e`。
 - 施設は `assetStatus: legacy-reference-only` とし、旧DEV/旧OWのGLBや固定配置をDEV2へ移植・参照しない。エリンドル2D配置は0件のまま。公開・実機検証は未確認。
+
+
+### 2026-12-23 6大陸に各34施設を定義（新規5大陸は計画プレースホルダ）
+- ユーザーの「他も同じぐらい定義だけ」に基づき `map-studio/world-hierarchy.json` に5大陸×34=170件の `site` を追加。各大陸は都市・町13、洞窟7、ダンジョン7、塔7。既存エリンドル34件を合わせ合計204施設。
+- 新規ノードは `definitionStatus: planned`, `assetStatus: definition-only`, `source: dev2-world-planning` として、名称は仮称。各大陸に所属する国家IDは `design/silver-reign/world-setting.json` の既存定義に従う。
+- GLB・2D配置・3Dマップは一切作成せず、エリンドルの削除済み594配置も復元しない。実装コミット `233348571281e9a5d2aaec0261e934a1c3dcabce`。
+- GitHub Pages統合・公開とAndroid実機表示は未検証。
