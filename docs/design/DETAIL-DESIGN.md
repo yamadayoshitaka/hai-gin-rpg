@@ -2778,3 +2778,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/index.html` の配置角度UIが0/90/180/270度の4択で、斜め配置できなかった。
 - 配置角度を0〜359度・1度単位の数値入力に変更し、既存配置の「配置済み回転」も入力角度を使用するよう変更。読み込みJSONの角度検証も任意の有限角度0〜359度を許容。SHA `b35bc5b7bbc6b3d39ad6efea768932dffc0dd190`。
 - マップチップ候補10件は既存共通registryに登録済み。チャット生成の新規画像アトラス（基本材質・継ぎ目パターン）はGitHubのWebPバイナリへ未登録。画像実体がないためテクスチャ張替・新規画像承認・公開完了は未達。旧DEV/STAGE/PROD/OW変更なし。2D→3Dの任意角度描画は実機確認未了。
+
+### 2026-12-23 低品質手続き型マップチップ表示の廃止（段階1）
+- ユーザーが旧マップチップの低品質なテクスチャ削除を許可。対象はDEV2のみ。人物・建物・家具等は変更しない。
+- `dev2-modules/objects/map-tiles/preview.html` で地形MeshStandardMaterialに手続き型 `previewTexture` と `surfaceNormal` を適用していたため、新画像がGitHub未登録の間も旧草地が表示され誤認を生んだ。地形のデフォルトを中立単色へ変更し、WebPが存在しないときは「新テクスチャ未登録」を表示。新規16材質の選択肢をZIPに合わせて定義。SHA `6c26541d627f795697ddcf160260c955b23f3341`。
+- チャット内の `silver_reign_terrain_tiles_16.zip` はローカルに実在（16 WebP）するがGitHubへのバイナリ転送は未完了。従って正式画像の登録、3Dへの画像適用、旧テクスチャ生成コードの完全削除、公開・実機検証は未完了。画像が揃うまで旧画質を表示しない暫定措置。旧環境は変更していない。
