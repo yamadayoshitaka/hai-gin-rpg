@@ -1489,3 +1489,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開フロー調査: 公開先hai-gin-rpg-dev2の .github/workflows/publish-dev2.yml は main push / workflow_dispatch / repository_dispatch(dev2-integrated) / 10分cronで起動し、dev2をcheckout、source-revision.txtを生成、Pages deploy後に配信ファイルの実バイト一致を検証する。公開先mainの最新コミット559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58は変更なし。現在の環境にworkflow_dispatch発火手段がないため公開実行を捏造せず、スケジュール実行の結果とsource-revision.txtの一致確認を残課題とする。
 
 - 2026-12-23 DEV2ランタイムGLB検証追加: 20件成功Run 51212613721を基準に、パーサ未指定の即時拒否、ネットワーク失敗時のパーサ未実行、legacy-imported未承認オブジェクトの取得/パース禁止の3テストを追加。テストファイルコミット98f5ccc2781fa3315ebc0fa6a2a8990b702e0445、計23件構成。新規Actionsの成功は別途確認する。
+
+- 2026-12-23 23件GLBランタイム回帰テストはRun 51212907985 (#92) success、job 158182768093ログで tests 23 / pass 23 / fail 0、dev2/manifest.json objects.sourceRevision=0baa40315aa4420a8490aeebc0bbf9c4177b96f1。
+- 追加で承認済みモデルの相対パスに含むディレクトリ遡りと外部絶対URLを拒否する2テストを実装（c2a280a547cc4864f709589ecb1b86dd1b7fbf28）。計25件構成、最新Runの結果待ち。未承認候補の承認・GLB再生成・公開先repo変更は行わない。
