@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='camera-controls-20261223-r23';
+export const MAP_VIEWER_BUILD_ID='camera-controls-20261223-r24';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -118,7 +118,7 @@ export async function showCompiled(container,compiled){
 
  toggle.onclick=()=>{if(walker){walker=null;swordsman.visible=false;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}const spawnOrder=Array.from({length:map.width*map.height},(_,index)=>({i:index%map.width,j:Math.floor(index/map.width)})).sort((a,b)=>Math.hypot(a.i-map.width/2,a.j-map.height/2)-Math.hypot(b.i-map.width/2,b.j-map.height/2));for(const {i,j} of spawnOrder){if(walker)break;const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){walker.vy=0;walker.grounded=true;swordsman.visible=true;swordsman.position.set(walker.x,walker.y,walker.z);followYaw=0;followPitch=.38;followCamera(true);controls.enabled=false;toggle.textContent='俯瞰に戻る';dirty=true;}else{toggle.textContent='歩行可能な地形なし';}};
  // Right-side touch drag rotates the follow camera without stealing the left joystick.
- let followYaw=0,followPitch=.38,dragPointer=null,dragX=0,dragY=0;
+ let followYaw=0,followPitch=.38,followDistance=4.5,dragPointer=null,dragX=0,dragY=0;
  const onCameraDown=e=>{if(!walker||e.button!==0||e.clientX<renderer.domElement.getBoundingClientRect().left+120)return;dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);};
  const onCameraMove=e=>{if(e.pointerId!==dragPointer)return;followYaw-=(e.clientX-dragX)*.006;followPitch=Math.max(.12,Math.min(1.15,followPitch+(e.clientY-dragY)*.004));dragX=e.clientX;dragY=e.clientY;dirty=true;};
  const onCameraUp=e=>{if(e.pointerId===dragPointer)dragPointer=null;};
@@ -127,10 +127,12 @@ export async function showCompiled(container,compiled){
  renderer.domElement.addEventListener('pointermove',onCameraMove);
  renderer.domElement.addEventListener('pointerup',onCameraUp);
  renderer.domElement.addEventListener('pointercancel',onCameraUp);
+ const onCameraWheel=e=>{if(!walker)return;e.preventDefault();followDistance=Math.max(2.8,Math.min(11,followDistance+Math.sign(e.deltaY)*.65));dirty=true;};
+ renderer.domElement.addEventListener('wheel',onCameraWheel,{passive:false});
  const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
- cameraReset.onclick=()=>{if(walker){followYaw=0;followPitch=.38;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
+ cameraReset.onclick=()=>{if(walker){followYaw=0;followPitch=.38;followDistance=4.5;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
  container.append(cameraReset);
- const followCamera=(instant=false)=>{const distance=4.5,px=walker.x+Math.sin(followYaw)*distance*Math.cos(followPitch),py=walker.y+1.4+Math.sin(followPitch)*distance,pz=walker.z+Math.cos(followYaw)*distance*Math.cos(followPitch);const target=new THREE.Vector3(px,py,pz);if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-10*dtFollow));camera.lookAt(walker.x,walker.y+1.4,walker.z);};
+ const followCamera=(instant=false)=>{const distance=followDistance,px=walker.x+Math.sin(followYaw)*distance*Math.cos(followPitch),py=walker.y+1.4+Math.sin(followPitch)*distance,pz=walker.z+Math.cos(followYaw)*distance*Math.cos(followPitch);const target=new THREE.Vector3(px,py,pz);if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-10*dtFollow));camera.lookAt(walker.x,walker.y+1.4,walker.z);};
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
