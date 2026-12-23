@@ -3079,3 +3079,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `DEV2 Action Test` run `51360866872` と `DEV2 full engine pipeline` run `51360866678` は、追加した `map_editor_toggle_edit_lock` に `action-rules.json` のルールがなく、`action-engine.test.mjs` のマスタ整合性検証に失敗。
 - `dev2-modules/objects/action-rules.json` に guards 空配列、editLocked toggle遷移を追加。コミット `9309bc5a94efb7cdd3f769c8c8b2570d6b3e8c30`。
 - 前回の地形回帰およびREG04/05/07は成功。新規アクションルール修正後の再検証、DEV2公開と実機動作は未確認。
+
+
+### 2026-12-23 共通アクション整合性追加修正・公開停止調査
+- `DEV2 Action Test` run `51361293418`、`DEV2 full engine pipeline` run `51361293138` が `action-engine.test.mjs` の `assert.ok(rules.rules[a.id])` で再失敗。共通マスタの画面操作11件に `action-rules.json` が存在しないことを確認。
+- `dev2-modules/objects/action-rules.json` に11件のUIアクションルールを登録（guards=[], transition={}, uiAction=true）。コミット `f542de86d566524aa7c75f5c133d8facbf24f718`。
+- 公開側 `Publish DEV2` run `51361087771` は `Verify source and compare published tree` ステップで exit 1。ログに例外詳細がなく原因は未確定。公開完了は未確認。旧DEV/STAGE/PROD変更なし。
