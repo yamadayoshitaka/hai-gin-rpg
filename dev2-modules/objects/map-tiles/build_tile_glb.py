@@ -15,21 +15,22 @@ def height(x,z,shape):
     return -z*.13+wave
 def generate(path,material,shape='slope',segments=24):
     if material not in MATERIALS or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
-    verts=[];indices=[];n=segments
+    verts=[];uvs=[];indices=[];n=segments
     for j in range(n+1):
         z=(j/n-.5)*12
         for i in range(n+1):
             x=(i/n-.5)*12
-            verts.extend((x,height(x,z,shape),z))
+            verts.extend((x,height(x,z,shape),z));uvs.extend((i/n,j/n))
     for j in range(n):
         for i in range(n):
             a=j*(n+1)+i;b=a+1;c=a+n+1;d=c+1
             indices.extend((a,c,b,b,c,d))
     vertex_bytes=struct.pack('<%sf'%len(verts),*verts)
+    uv_bytes=struct.pack('<%sf'%len(uvs),*uvs)
     index_bytes=struct.pack('<%sI'%len(indices),*indices)
-    blob=vertex_bytes+index_bytes
+    blob=vertex_bytes+uv_bytes+index_bytes
     mins=[min(verts[k::3]) for k in range(3)];maxs=[max(verts[k::3]) for k in range(3)]
-    doc={'asset':{'version':'2.0','generator':'SILVER REIGN DEV2 procedural candidate (unapproved)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0,'name':material+'_'+shape}],'meshes':[{'primitives':[{'attributes':{'POSITION':0},'indices':1,'mode':4}]}],'buffers':[{'byteLength':len(blob)}],'bufferViews':[{'buffer':0,'byteOffset':0,'byteLength':len(vertex_bytes),'target':34962},{'buffer':0,'byteOffset':len(vertex_bytes),'byteLength':len(index_bytes),'target':34963}],'accessors':[{'bufferView':0,'componentType':5126,'count':len(verts)//3,'type':'VEC3','min':mins,'max':maxs},{'bufferView':1,'componentType':5125,'count':len(indices),'type':'SCALAR'}]}
+    doc={'asset':{'version':'2.0','generator':'SILVER REIGN DEV2 procedural candidate (unapproved)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0,'name':material+'_'+shape}],'meshes':[{'primitives':[{'attributes':{'POSITION':0,'TEXCOORD_0':1},'indices':2,'mode':4}]}],'buffers':[{'byteLength':len(blob)}],'bufferViews':[{'buffer':0,'byteOffset':0,'byteLength':len(vertex_bytes),'target':34962},{'buffer':0,'byteOffset':len(vertex_bytes),'byteLength':len(uv_bytes),'target':34962},{'buffer':0,'byteOffset':len(vertex_bytes)+len(uv_bytes),'byteLength':len(index_bytes),'target':34963}],'accessors':[{'bufferView':0,'componentType':5126,'count':len(verts)//3,'type':'VEC3','min':mins,'max':maxs},{'bufferView':1,'componentType':5126,'count':len(uvs)//2,'type':'VEC2'},{'bufferView':2,'componentType':5125,'count':len(indices),'type':'SCALAR'}]}
     j=json.dumps(doc,separators=(',',':')).encode();j+=b' ' *((-len(j))%4)
     blob+=b'\0'*((-len(blob))%4)
     out=b'glTF'+struct.pack('<II',2,12+8+len(j)+8+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob
