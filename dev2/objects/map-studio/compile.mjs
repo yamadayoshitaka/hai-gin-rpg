@@ -2,6 +2,9 @@ import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainC
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
+ // Precompute a 2-cell rock neighborhood once; avoid a full-map scan for each tile.
+ const rockNearby=new Uint8Array(map.cells.length);
+ map.cells.forEach((cell,i)=>{if(cell.tile!=='rock')return;const rx=i%map.width,rz=Math.floor(i/map.width);for(let z=Math.max(0,rz-2);z<=Math.min(map.height-1,rz+2);z++)for(let x=Math.max(0,rx-2);x<=Math.min(map.width-1,rx+2);x++)rockNearby[z*map.width+x]=1;});
  // Terrain transitions are classified per triangle using a deterministic warped
  // world-space boundary, avoiding straight rectangular grass/rock tile seams.
  const addTriangle=(tile,positions)=>{let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
@@ -20,7 +23,7 @@ export function compileMap(map,tiles,assets){
   const tx=i%map.width,tz=Math.floor(i/map.width),tile=tiles.get(cell.tile);
   const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners),cx=(tx+.5)*s,cz=(tz+.5)*s;
   const vertices=mesh.vertices;
-  const mixed=tile.id==='rock'||(tile.id==='grass'||tile.id==='soil')&&map.cells.some((v,j)=>v.tile==='rock'&&Math.abs(j%map.width-tx)<=2&&Math.abs(Math.floor(j/map.width)-tz)<=2);
+  const mixed=tile.id==='rock'||(['grass','soil'].includes(tile.id)&&rockNearby[i]===1);
   if(!mixed){let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
    const offset=g.vertices.length/3;for(let k=0;k<vertices.length;k+=3){const wx=vertices[k]+cx,wz=vertices[k+2]+cz;g.vertices.push(wx,vertices[k+1],wz);g.uvs.push(wx/2,wz/2)}g.indices.push(...mesh.indices.map(id=>id+offset));return;
   }
