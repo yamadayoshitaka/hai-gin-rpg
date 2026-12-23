@@ -122,17 +122,12 @@ test('natural steep slope blocks traversal but shallow incline permits it',()=>{
 });
 
 
-test('showcase river has a carved bed, downstream grade and visible water-flow vector',async()=>{
+test('removed legacy showcase never recreates deleted tiles',async()=>{
  const {createTerrainShowcase}=await import('./demo-map.mjs');
- const ts=new Map([...tiles].map(([id,t])=>[id,{...t,materialId:'TERRAIN_GRASS'}]));
- ts.set('water',{id:'water',shape:'water',walkable:false,color:'#4688ac',materialId:'TERRAIN_WATER'});
- const demo=createTerrainShowcase(ts);
- assert.ok(demo.waterFlow.dz>0,'showcase water must flow downstream');
- const river=demo.placedTiles.filter(c=>c.tileId==='water'&&c.z<60);
- assert.ok(river.length>20,'river must occupy multiple downstream cells');
- const first=river.filter(c=>c.z<12),last=river.filter(c=>c.z>48);
- assert.ok(first.length&&last.length);
- const riverMesh=demo.terrain.find(g=>g.id==='water');assert.ok(riverMesh&&riverMesh.indices.length>0);
- const heights=riverMesh.vertices.filter((_,i)=>i%3===1);
- assert.ok(Math.max(...heights)-Math.min(...heights)>.25,'river surface must not be perfectly level');
+ const demo=createTerrainShowcase(new Map([['surface_grassland',{id:'surface_grassland'}]]));
+ assert.equal(demo.cells.length,0);
+ assert.equal(demo.instances.length,0);
+ assert.equal(demo.terrain.length,0);
+ assert.equal(demo.walkCells.length,demo.width*demo.height);
+ assert.ok(demo.walkCells.every(c=>c.tile==='surface_grassland'));
 });

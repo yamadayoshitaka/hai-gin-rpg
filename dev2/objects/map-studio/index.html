@@ -12,6 +12,11 @@ const [t,r]=await Promise.all(['tiles.json','../registry.json'].map(async p=>{co
 const liveObjects=new Map((r.items||[]).filter(x=>x.status!=='retired').map(x=>[x.id,x]));
 const registeredTiles=[...liveObjects.values()].filter(x=>x.categoryId==='map_tile'&&x.surface?.static).map(x=>({id:x.tileId||x.id,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.collision?.walkable!==false,materialId:x.id,registeredObjectId:x.id}));
 t.tiles=registeredTiles;
+const defaultTile=registeredTiles[0]?.id;
+if(!defaultTile)throw Error('共通オブジェクトマスタに有効な地形がありません');
+const orphanedTileIds=new Set();
+function reconcileMapTiles(map){if(!Array.isArray(map?.cells))return map;for(const cell of map.cells){if(!registeredTiles.some(t=>t.id===cell.tile)){orphanedTileIds.add(cell.tile);cell.orphanedTileId=cell.tile;cell.tile=defaultTile;}}return map;}
+reconcileMapTiles(state);
 const tiles=new Map(t.tiles.map(x=>[x.id,x])),assets=new Map(r.items.filter(x=>x.candidateModel&&x.status==='candidate'&&['building','object','map_tile'].includes(x.domain)).map(x=>[x.id,x]));
 // Resolve existing assembly metadata without changing registry approval or GLB assets.
 const assemblyCache=new Map();
