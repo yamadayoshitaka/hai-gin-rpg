@@ -17,6 +17,7 @@ on:
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/viewer.html'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/actions.html'
       - 'dev2-modules/objects/action-sound-bindings.json'
