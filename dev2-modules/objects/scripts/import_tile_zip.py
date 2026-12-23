@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DEV2-only ZIP import: verify all assets before publishing them in registry."""
 import json, pathlib, re, shutil, sys, zipfile
-ROOT=pathlib.Path(__file__).resolve().parents[2]
+ROOT=pathlib.Path(__file__).resolve().parents[3]
 INBOX=ROOT/'dev2-modules/objects/upload-inbox'
 OUT=ROOT/'dev2-modules/objects/map-tiles'
 REG=ROOT/'dev2-modules/objects/registry.json'
