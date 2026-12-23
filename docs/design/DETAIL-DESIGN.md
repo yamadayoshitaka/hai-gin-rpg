@@ -2706,3 +2706,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/scene.mjs`: 共通歩行フラグが有効な場合、物理更新の移動入力を `DEV2_MAP_ACTION_AXES` のみから取得。既存スティックからの独立 `held` は非共通起動時の互換動作として保持。blur/visibilitychange/シーンdisposeで軸値ゼロへ戻す。カメラyaw、速度制限、地形衝突処理は維持。
 - SHA: viewer `f4e1431d1efa676c08517ccc06e7cd300cbaa7d5`、scene `dbc6d3f17f6b5249922e664c21f91ab0543677a0`、dispose補正 `bff588b0173ca1659ec8ab102a40ca905a4fd2b2`。
 - CIはscene.mjs変更で統合を起動し、統合ワークフロー内でesbuildによりscene.bundle.jsを再生成する。今回のCI成功/公開完了/スマホ実機は未確認。共有軸値の状態は現状window経由であり、将来は専用ランタイムへ切り出す余地がある。
+
+### 2026-12-23 共通歩行物理統合のCI成功とエラー時停止
+- `bff588b0173ca1659ec8ab102a40ca905a4fd2b2` pushのActions結果: DEV2統合 run `51313738557` success（job `158519492608`、Import/Request immediate publication両step success）、マップバンドル run `51313738595` success、地形回帰 run `51313738478` success、REG04 `51313738505`、REG05 `51313738625`、REG07 `51313738676` 全件success。
+- `dev2-modules/objects/map-studio/viewer.html`: 共通ルーターのwalkイベントが拒否/例外となった際は `DEV2_MAP_ACTION_AXES={x:0,z:0}` にして移動停止する安全側処理を追加。コードSHA `5c8c1776ca9796e4a07b8cbc24824bac7da4cb3a`。
+- 未確認: 公開先Pagesの実際の反映、スマホでの前後左右移動・カメラ追従。新たなエラー停止変更に対するCIも別途確認が必要。
