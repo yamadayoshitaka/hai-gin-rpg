@@ -171,3 +171,14 @@ test('avatar selection is a master-routed action rejecting deleted assets',async
  assert.match(html,/componentId:'test-avatar-select',eventId:'change',objectId:id\|\|undefined/);
  assert.match(html,/if\(id&&!asset\)return \{ok:false,reason:'deletedOrUnknownObject'\}/);
 });
+
+test('screen root guard rejects unknown and duplicated components before UI starts',async()=>{
+ const {validateRegisteredScreen}=await import('./map-studio/screen-root-guard.mjs');
+ const root={components:[{id:'ok'}],screens:[{id:'demo',components:[{ref:'ok'}]}]};
+ assert.equal(validateRegisteredScreen(root,'demo').id,'demo');
+ assert.throws(()=>validateRegisteredScreen(root,'missing'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[...root.screens,...root.screens]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,components:[...root.components,...root.components]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'unknown'}]}]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'ok'},{ref:'ok'}]}]},'demo'));
+});
