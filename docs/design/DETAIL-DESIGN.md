@@ -3278,3 +3278,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 水系描画接続
 - viewer.html cca05f7b31475082a45aadd58dcae4c8c698e5d7: 共通registryの承認済み水系材質要件を渡す。
 - scene.mjs 3b8d153efb922ff252ee07905b6d1f4529541c32: runtimeEnabledによる有効化、共有材質、透明度・粗さ・UV流速更新。旧GLBの画像を暫定利用。流向はローカルUV軸、配置角度との実機整合未検証。runtimeEnabledは未変更。新規高品質水素材、実機検証、公開未完了。旧環境変更なし。
+
+
+### 2026-12-24 水系素材取得
+- .github/workflows/dev2-terrain-water-materials.yml 76cf374bd9df84b4f4787a741836bab4130187e1。Water001を川・浅瀬・滝の候補として取得する試験。素材の存在・必要マップ・ライセンスは取得結果で確認し、不足時は不採用。3件成功を必須とする。既存ID・旧環境変更なし。
