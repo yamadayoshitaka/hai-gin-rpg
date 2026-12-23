@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='river-flow-20261223-r41';
+export const MAP_VIEWER_BUILD_ID='terrain-loading-20261223-r42';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -38,7 +38,8 @@ export async function showCompiled(container,compiled){
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
  const terrainTextures=createTerrainTextures(THREE);
  // Shared GPU texture UV animation: water flows without per-cell meshes or texture regeneration.
- const animatedWaterTextures=['water','waterfall'].map(id=>terrainTextures.get(id)).filter(Boolean);
+ const animatedWaterTextures=['water'].map(id=>terrainTextures.get(id)).filter(Boolean);
+ const animatedWaterfallTextures=['waterfall'].map(id=>terrainTextures.get(id)).filter(Boolean);
  let waterFrameAccumulator=0;
  // Reuse one GPU material per terrain class. No per-cell material allocation.
  const terrainMaterialCache=new Map();
@@ -206,7 +207,7 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
- if(waterFrameAccumulator>=1/24){const flow=compiled.waterFlow||{dx:0,dz:0};for(const texture of animatedWaterTextures){texture.offset.x=(texture.offset.x+waterFrameAccumulator*flow.dx*.025)%1;texture.offset.y=(texture.offset.y+waterFrameAccumulator*flow.dz*.025)%1;}waterFrameAccumulator=0;if(flow.dx||flow.dz)dirty=true;}
+ if(waterFrameAccumulator>=1/24){const flow=compiled.waterFlow||{dx:0,dz:0};for(const texture of animatedWaterTextures){texture.offset.x=(texture.offset.x+waterFrameAccumulator*flow.dx*.025)%1;texture.offset.y=(texture.offset.y+waterFrameAccumulator*flow.dz*.025)%1;}for(const texture of animatedWaterfallTextures){texture.offset.y=(texture.offset.y-waterFrameAccumulator*.045)%1;}waterFrameAccumulator=0;if(flow.dx||flow.dz||animatedWaterfallTextures.length)dirty=true;}
 
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
