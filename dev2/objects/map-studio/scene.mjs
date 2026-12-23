@@ -103,6 +103,12 @@ export async function showCompiled(container,compiled){
   await Promise.all(p.assemblyParts.map(async part=>{try{
    if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
    if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
+   // Prevent duplicated furniture when the parent GLB already contains a named instance.
+   // A merged parent mesh cannot be safely decomposed: keep the parent as authoritative.
+   const names=[];obj.traverse(node=>{if(node.isMesh)names.push((node.name||'').toLowerCase())});
+   const id=(part.assetId||'').toLowerCase();
+   const alreadyIncluded=id&&names.some(name=>name.includes(id)||name.includes(id.replace(/_\d+$/,'')));
+   if(alreadyIncluded)return;
    const child=(await cache.get(part.model)).scene.clone(true);
    child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
    assembly.add(child);
