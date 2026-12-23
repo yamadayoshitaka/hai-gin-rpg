@@ -2700,3 +2700,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 同コミットのREG04 run `51313386262`、REG05 run `51313386247`、REG07 run `51313386264` はいずれも success。
 - 公開先リポジトリのPagesデプロイ完了・実機画面は未確認。統合成功は公開完了を意味しない。
 - 物理移動の単一路線化、全画面イベントの共通化、端末検証は残作業。
+
+### 2026-12-23 3Dマップ歩行物理の共通アクション軸への接続
+- `dev2-modules/objects/map-studio/viewer.html`: `screenRouter` の `walk` dispatchから、共通ルーターが検証した `payload.x/z` を `window.DEV2_MAP_ACTION_AXES` に渡す。起動時 `DEV2_MAP_SHARED_WALK=true` とゼロ軸を初期化。
+- `dev2-modules/objects/map-studio/scene.mjs`: 共通歩行フラグが有効な場合、物理更新の移動入力を `DEV2_MAP_ACTION_AXES` のみから取得。既存スティックからの独立 `held` は非共通起動時の互換動作として保持。blur/visibilitychange/シーンdisposeで軸値ゼロへ戻す。カメラyaw、速度制限、地形衝突処理は維持。
+- SHA: viewer `f4e1431d1efa676c08517ccc06e7cd300cbaa7d5`、scene `dbc6d3f17f6b5249922e664c21f91ab0543677a0`、dispose補正 `bff588b0173ca1659ec8ab102a40ca905a4fd2b2`。
+- CIはscene.mjs変更で統合を起動し、統合ワークフロー内でesbuildによりscene.bundle.jsを再生成する。今回のCI成功/公開完了/スマホ実機は未確認。共有軸値の状態は現状window経由であり、将来は専用ランタイムへ切り出す余地がある。
