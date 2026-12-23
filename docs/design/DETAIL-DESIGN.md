@@ -3009,3 +3009,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 旧594配置削除後も `viewer.html` に `dev2-map-viewer-v1` (IndexedDB/SessionStorage) および `dev2-map-draft-wide-v2` (LocalStorage) からのフォールバックが残存。旧配置を復活させる危険があった。
 - `index.html` と `viewer.html` の転送キーを `dev2-map-viewer-v2` に更新。3Dビューアは旧SessionStorage/LocalStorageフォールバックを使わず、現在のIndexedDB転送または明示的な登録マップだけを読み込む。コミット `540babeca860e06e590ce6419c99797b822c4b7c`, `0ca2e34e5443ee125bb8ac43654a55e866051fcb`。
 - 旧データの端末ストレージ実体は残存し得るが、現行2D/3D導線では参照しない。実機描画・統合・公開は未検証。
+
+
+### 2026-12-23 DEV2世界階層：6大陸確定
+- ユーザー指示により世界直下の6大陸を `world-hierarchy.json` に定義: `erindor` エリンドル、`zepharis` ゼファリス、`lagnas` ラグナス、`nordia` ノルディア、`orvana` オルヴァーナ、`aster` アステル。
+- 全ノードは `kind: continent`, `parentId: silver-reign-world`。エリンドルのみ既存 `layoutPath: erindor-layout.json` を維持、配置0件。ほか5大陸の地形/配置は未作成。
+- 実装コミット `a4273717108212a5caa0a643f0240546ed39cb7e`。変更対象は dev2-objects のみ。公開・実機表示は未確認。
