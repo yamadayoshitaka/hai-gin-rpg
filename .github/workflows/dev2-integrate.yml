@@ -18,6 +18,7 @@ on:
       - 'dev2-modules/objects/map-studio/screen-layouts.json'
       - 'dev2-modules/objects/map-studio/tiles.json'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
+      - 'dev2-modules/objects/map-studio/terrain.test.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
 permissions:
   contents: write
@@ -91,6 +92,7 @@ jobs:
                   p.write_text(s)
           PY
           node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs
+          node dev2/objects/map-studio/terrain.test.mjs
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
