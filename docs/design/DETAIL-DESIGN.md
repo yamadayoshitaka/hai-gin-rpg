@@ -2664,3 +2664,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 既存scene.mjs/scene.bundle.jsの移動・カメラ・スティック処理は変更しない。今回のアクションdispatchは軸値検証までであり、移動物理の入力源を共通アクションランタイムに一本化したわけではない（二重移動はさせない）。
 - SHA: `fe14ef6c63c365e3cbda2494137bcfa7d3bddd5e`。
 - 未完了: 実移動処理の共通ランタイムへの統一、他UIイベント、回帰CI・統合・公開・スマホ実機確認。
+
+### 2026-12-23 スティック捕捉ポインタの連続入力補正
+- `map-studio/viewer.html`: captureされた同一pointerIdの移動は、指がスティック表示領域の外へ出ても共通アクションルートへ通知する。別指のpointerdownによる操作ポインタ上書きを防止。
+- コミット `ddb1d89eb1b563edaa6c6edd2cb1c1ad491f0765`。GitHub保存成功。実機・ビルド・公開未検証。scene.bundle.jsは変更していないため移動物理共通化は未完了。
