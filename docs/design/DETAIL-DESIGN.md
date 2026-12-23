@@ -3003,3 +3003,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/erindor-layout.json` の `placements` を594件から空配列に変更。大陸メタデータと共通オブジェクトマスタは維持。SHA `69cdb2acf737b6c5cc7563c056545ac31bb0a76a`。
 - `map-studio/index.html` の端末保存キーを `dev2-map-placement-v1` から `dev2-map-placement-v2` に切り替え、旧端末保存の594配置が自動復活しないように変更。SHA `6566c30b94c1b352967a64fe3e860118d1202427`。
 - 注意: 旧保存キー自体はユーザー端末内に残る可能性があるが、現行エディタは参照しない。既存の3Dプレビュー転送キャッシュの完全消去や公開/実機検証は未完了。
+
+
+### 2026-12-23 旧2D→3D転送キャッシュの参照遮断
+- 旧594配置削除後も `viewer.html` に `dev2-map-viewer-v1` (IndexedDB/SessionStorage) および `dev2-map-draft-wide-v2` (LocalStorage) からのフォールバックが残存。旧配置を復活させる危険があった。
+- `index.html` と `viewer.html` の転送キーを `dev2-map-viewer-v2` に更新。3Dビューアは旧SessionStorage/LocalStorageフォールバックを使わず、現在のIndexedDB転送または明示的な登録マップだけを読み込む。コミット `540babeca860e06e590ce6419c99797b822c4b7c`, `0ca2e34e5443ee125bb8ac43654a55e866051fcb`。
+- 旧データの端末ストレージ実体は残存し得るが、現行2D/3D導線では参照しない。実機描画・統合・公開は未検証。
