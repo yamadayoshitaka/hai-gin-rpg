@@ -3085,3 +3085,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `DEV2 Action Test` run `51361293418`、`DEV2 full engine pipeline` run `51361293138` が `action-engine.test.mjs` の `assert.ok(rules.rules[a.id])` で再失敗。共通マスタの画面操作11件に `action-rules.json` が存在しないことを確認。
 - `dev2-modules/objects/action-rules.json` に11件のUIアクションルールを登録（guards=[], transition={}, uiAction=true）。コミット `f542de86d566524aa7c75f5c133d8facbf24f718`。
 - 公開側 `Publish DEV2` run `51361087771` は `Verify source and compare published tree` ステップで exit 1。ログに例外詳細がなく原因は未確定。公開完了は未確認。旧DEV/STAGE/PROD変更なし。
+
+
+### 2026-12-23 DEV2 Pages公開停止の原因確定（公開リポジトリ側）
+- 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml`、`Verify source and compare published tree` ステップに `grep -q 'dev2-map-placement-v1' dev2/objects/map-studio/index.html` が残存。
+- 現行 `dev2-modules/objects/map-studio/index.html` の保存キーは `dev2-map-placement-v3`。旧 `v1` キーは存在しない。`set -euo pipefail` により grep不一致が exit 1 となり、公開が停止する。公開run `51361087771` の検証ステップ失敗と整合。
+- 正しい修正箇所は公開側ワークフローの旧キー固定検査。`v1` をDEV2アプリに復活させて回避しない。公開側リポジトリは本作業の変更許可範囲外のため未変更。公開未完了。
