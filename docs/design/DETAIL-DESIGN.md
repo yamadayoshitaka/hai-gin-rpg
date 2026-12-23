@@ -1,3 +1,7 @@
+### 2026-12-23 マップチップ試験イベントの追加同期
+- `map-tiles/preview.html` SHA `dca45842a4ee8d74ec0c0354f2467cfe8751644a`：ブラウザ音声開始操作後、水流ON/川モード切替時に water.flow.start を発火して合成音を自動同期。rock.break 時に短時間の地形スケール変化を加え、イベントによる視覚反応を試験。
+- **注意**：スケール変化は破砕・物理破壊ではない。正式SE・実流体・正式GLB・テクスチャの登録、スマホ表示確認は未完了。旧環境は変更していない。
+
 ### 2026-12-23 マップチップアクションイベントバス接続
 - `dev2-modules/objects/map-tiles/tile-event-bus.mjs` を追加 SHA `b8b61b45dbd1cdb2a1711c4cfa14765945e05aeb`。購読・解除・発火を独立モジュール化。
 - `map-tiles/preview.html` SHA `4f7a91a449a4cfb12d31d55bd40b357f0154e90c`。`water.flow.start`、`water.flow.stop`、`rock.break` イベントから合成音再生へ接続。水流OFF/地形変更は停止イベントを発火。
