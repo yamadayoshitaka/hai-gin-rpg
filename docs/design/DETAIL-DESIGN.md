@@ -2888,3 +2888,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 DEV2統合失敗run 51345071600：`terrain.test.mjs` が削除済み `waterAssembly` / `waterFlow` の旧出力を期待してAssertionError。テストを両フィールド不在の検証に修正。SHA `2103074343576dea3d318227f3e721510755da7a`。再統合・公開確認待ち。
 
 - 2026-12-23 オブジェクト一覧19件（マップチップ16件）は表示確認済み。個別3Dビューアは『読込中』のままとの実機報告。`registry.html` のマップチップ3Dリンクに版数クエリを追加して旧HTMLキャッシュを回避（e47d4169）。`viewer.html` の初期状態・登録情報取得状態を明示し、model-viewer CDN未登録の8秒検出を追加（dafb172a）。描画成功は実機未確認。
+
+- 2026-12-23 `dev2-modules/objects/map-studio/index.html` を全面刷新。旧流水ASSY・世界環境・地形ブラシ・多種の不要操作UIを廃止。登録済みマップチップ階層から選択、2Dタップ配置、同座標重ね配置、Y高さ、Y向き、X/Z勾配、層、選択編集、削除、Undo、端末保存、3Dプレビューに絞った。既存登録マスタから16チップを取得。3D転送は `dev2-map-viewer-v1` を使用。SHA `2cabaae9d9c068d5bca4e537a5b0da85925f5ec0`。統合・公開・3Dビューアとの互換実機検証は未完了。
