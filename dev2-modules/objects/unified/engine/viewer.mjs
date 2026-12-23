@@ -173,7 +173,7 @@ async function init(){
  $('part').onchange=()=>{showPlacementLink();if(currentDomain==='person'&&$('isolate').checked)for(const [id,e] of entries)e.mesh.visible=id===$('part').value;};
  $('isolate').onchange=()=>{if(currentDomain==='person')for(const [id,e] of entries)e.mesh.visible=!$('isolate').checked||id===$('part').value;};
  $('animate').onclick=()=>runCombatMotion($('clip').value);$('combat').addEventListener('click',e=>{if(e.target.dataset.motion)runCombatMotion(e.target.dataset.motion);});
- await load($('asset').value);render();
+ if(catalog[$('asset').value])await load($('asset').value);else status(selected?'3Dモデル未登録: '+selected:'3Dモデルを選択してください');render();
 }
 window.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(frame);cleanup();audio?.dispose();renderer?.dispose();});
 init().catch(e=>{status('初期化失敗: '+e.message);$('buttons').disabled=true;});
