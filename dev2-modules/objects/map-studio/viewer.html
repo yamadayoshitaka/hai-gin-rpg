@@ -34,6 +34,7 @@ async function toggleWaterAudio(){
   }catch(e){console.warn('water audio unavailable',e);button.textContent='流水音を再生';}
 }
 const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
+ if(actionId==='walk'){const x=Number(payload.x),z=Number(payload.z);return Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)<=1.001?{ok:true}:{ok:false,reason:'invalidStickAxes'};}
  if(actionId==='toggle_water_audio'){await toggleWaterAudio();return {ok:true};}
  if(actionId==='set_walk_speed'){const value=Number(payload.value);if(!Number.isFinite(value)||value<3||value>12)return {ok:false,reason:'invalidSpeed'};window.DEV2_MAP_WALK_SPEED=value;document.getElementById('walk-speed-value').value=String(value);try{localStorage.setItem('dev2-map-walk-speed-v1',String(value))}catch{}return {ok:true};}
  if(actionId==='reload_map_viewer'){location.reload();return {ok:true};}
@@ -74,6 +75,23 @@ if(initialRevision){
 
 document.getElementById('retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});
 const speedSlider=document.getElementById('walk-speed');let storedSpeed=null;try{storedSpeed=localStorage.getItem('dev2-map-walk-speed-v1')}catch(e){console.warn('速度設定の読み込みをスキップ',e)}const savedSpeed=storedSpeed===null?NaN:Number(storedSpeed);if(Number.isFinite(savedSpeed)&&savedSpeed>=3&&savedSpeed<=12)speedSlider.value=String(savedSpeed);window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;speedSlider.oninput=async()=>{const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-speed-slider',eventId:'change',payload:{value:Number(speedSlider.value)}});if(!result.ok)status.textContent='速度変更できません: '+result.reason};
+// Capture the existing stick input without replacing scene movement or camera behavior.
+let routedStickPointer=null;
+function routeAnalogStickInput(event,reset=false){
+ const stick=document.querySelector('[aria-label="360度移動スティック"]');
+ if(!stick)return;
+ if(!reset&&event.target!==stick&&!stick.contains(event.target))return;
+ const rect=stick.getBoundingClientRect();
+ const dx=reset?0:event.clientX-(rect.left+rect.width/2);
+ const dz=reset?0:event.clientY-(rect.top+rect.height/2);
+ const length=Math.hypot(dx,dz),deadzone=7,magnitude=Math.min(1,Math.max(0,(length-deadzone)/35));
+ const payload={x:length>deadzone?dx/length*magnitude:0,z:length>deadzone?dz/length*magnitude:0};
+ void screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'analog-stick',eventId:'move',payload}).then(result=>{if(!result.ok)console.warn('stick action rejected',result.reason)});
+}
+document.addEventListener('pointerdown',event=>{if(event.target.closest?.('[aria-label="360度移動スティック"]')){routedStickPointer=event.pointerId;routeAnalogStickInput(event)}},true);
+document.addEventListener('pointermove',event=>{if(event.pointerId===routedStickPointer)routeAnalogStickInput(event)},true);
+for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>{if(event.pointerId===routedStickPointer){routeAnalogStickInput(event,true);routedStickPointer=null}},true);
+window.addEventListener('blur',()=>{if(routedStickPointer!==null){const stick=document.querySelector('[aria-label="360度移動スティック"]');if(stick)routeAnalogStickInput({target:stick},true);routedStickPointer=null}});
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const {readTransfer}=await import('./map-transfer.mjs');
