@@ -1796,3 +1796,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Commit: `41d735b1e3e99aee2459c267d05919fba4ab1787` (`dev2-modules/objects/registry.html`).
 - Validation/publication: code committed; Actions and deployment not yet verified.
 - Deletion request: user mentioned deleting the 'first item' but no screenshot or precise ID identifying the item in the displayed list was supplied; no deletion performed to prevent removal of the wrong object. Confirm ID before retirement.
+
+### 2026-12-23 DEV2 object-first action and sound navigation
+- Canonical user rule: all registered objects, including pending/no-revision objects, appear in Object List; Object List -> per-object Actions -> Sound Management. Approval/GLB generation is a status, not a visibility gate.
+- Root cause: `registry.html` filtered out objects without `candidateRevision` or `activeRevision`; sound management had no link from `actions.html`.
+- Changes: `registry.html` lists all non-retired registry items plus separately identified 16 unapproved terrain material drafts, with per-item Actions link. `actions.html` links to root `audio-asset-viewer.html` with objectId query and back to Object List, and treats absent action bindings as an unassigned state rather than a fatal error. Terrain material draft IDs can open the Actions screen.
+- Code commits: `91e0d75aa7bd9f370a8da97d3475cd81794506c2`, `7b42ea2ee276e3874af1a4de8934b561d24a77a5`.
+- Verification: commits saved; Actions, integration and published navigation not yet verified. The sound viewer may not yet consume objectId for filtering; passing the query does not imply per-object sound binding is complete.
+- Deletion: no item removed; 'first item' identity still unconfirmed.
