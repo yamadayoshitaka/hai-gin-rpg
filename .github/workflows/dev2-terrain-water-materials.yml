@@ -53,3 +53,5 @@ jobs:
           name: dev2-water-terrain-glb
           path: /tmp/dev2-photo-pbr
           retention-days: 14
+
+# Rebuild using water-specific geometry and alpha material 9463c97f.
