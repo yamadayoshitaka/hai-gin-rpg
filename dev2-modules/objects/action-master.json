@@ -250,6 +250,12 @@
       "label": "歩行試験開始",
       "category": "locomotion",
       "requestedState": null
+    },
+    {
+      "id": "select_test_avatar",
+      "label": "テスト人物モデル選択",
+      "category": "inspection",
+      "requestedState": null
     }
   ],
   "policy": {
