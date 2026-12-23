@@ -1,3 +1,9 @@
+### 2026-12-23 Android 3Dビューア空表示・不要な流水音UI
+- Android実機画像で3Dビューアに空背景のみ、地形・人物が見えないことを確認。2D→3Dプレビューの `walkCells:[]` が不正なデータ接続であることを確認。
+- `dev2-modules/objects/map-studio/index.html` SHA `dbbe21cf9c52a882079a6953548dd51bd50f3e77`：2D配置から96×72の歩行セルと配置高さを構築し、3Dデータに含める。
+- `dev2-modules/objects/map-studio/viewer.html` SHA `1a589455770a529a9bf6f4e83046bcc094b0296e`：不要な流水音試験ボタンを非表示。
+- 注意：`scene.mjs` は旧地形描画を明示的に無効化しており、地形GLBのロード成功は未検証。上記修正のみで空表示解消とは断定しない。DEV2統合・公開・実機再確認未完了。
+
 ### 2026-12-23 2D試験マップ初回自動配置の修正
 - Android実画面で配置0件を確認。原因は2D試験マップがボタン押下時のみ生成され、初回ロードで自動配置されなかったこと。
 - `dev2-modules/objects/map-studio/index.html` 修正SHA `e3a9c43719b1ff404fcde56188679c2d164c0b02`：保存済み配置が空で削除抑止フラグがない初回起動時にbuildSampleMap()を実行。既存配置は維持し、全配置削除時は自動復元しない。
