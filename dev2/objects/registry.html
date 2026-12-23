@@ -12,7 +12,9 @@ try{
  const atlas=await loadJSON('./map-tiles/tile-registry.json').catch(()=>null);
  const materialNames={grass:'草地',meadow:'草原',flower_grass:'花の草地',forest_floor:'林床',clover:'クローバー',dry_soil:'乾いた土',dark_soil:'湿った土',rock:'岩肌',moss_rock:'苔岩',moss:'苔',boulders:'巨岩',sand:'砂',gravel:'砂利',pebbles:'小石',snow:'雪',dirty_snow:'汚れた雪'};
  const atlasItems=Array.isArray(atlas?.tiles)?atlas.tiles.map(x=>({id:x.id,name:materialNames[x.material]||x.material,categoryId:'map_tile',status:'material-draft',materialName:x.material,viewer:x.viewer})):[];
- const allItems=[...items,...atlasItems];
+ const waterAssy=await loadJSON('./map-tiles/ASSY_WATER_FLOW_001.json').catch(()=>null);
+ const assyItems=waterAssy?[{id:waterAssy.objectId,name:waterAssy.name,categoryId:'map_tile',status:'material-draft',viewer:'./map-tiles/preview.html?shape=river',materialName:'流水ASSY定義（描画接続待ち）'}]:[];
+ const allItems=[...items,...atlasItems,...assyItems];
  if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
  const taxonomy=await loadJSON('./object-categories.json');
  const groupOf=x=>taxonomy.groups[x.categoryId]||x.categoryId||'other';
