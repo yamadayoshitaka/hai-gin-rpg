@@ -3262,3 +3262,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 特殊地形登録バッチ
 - .github/workflows/dev2-terrain-special-replace.yml 追加 80b41cb9bbccd2168bce57d7af6961e10cdadad7。run 51446920386 の成果物から氷・溶岩の既存IDを維持しGLB/WebP/registry更新。SHA256照合、Khronosエラー警告0、共通verify_artifacts必須。
 - 生成run 51446920386 は確認時in_progress。workflow_runはデフォルトブランチ配置が必要なため孤立ブランチで自動起動未保証。次回はpush起動に変更し、成功成果物確認後に登録する。旧環境変更なし。登録・公開未確認。
+
+
+### 2026-12-24 氷・溶岩GLB検証成功
+- run 51446920386 success、2件・Khronosエラー警告0の条件通過。
+- dev2-terrain-special-replace.yml をpush起動に変更 deb750fb87e20a25b17349a2ee81a39ecb857bda。dev2-objects限定。既存ID維持、検証済み成果物のみ使用。登録結果・統合・公開未確認。
