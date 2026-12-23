@@ -1468,3 +1468,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 確認済: DEV2統合Run 51203101419（トリガー変更）および51203124766（テストゲート追加）はともにsuccess。後者のjob 158151066717ログで node --test 実行、tests 12 / pass 12 / fail 0 を確認。dev2/objects/object-runtime-verified-fetch.test.mjs に追加4ケース反映済み（blob SHA 3b36bfe5c6736d9beb9e347d2b600d9edf1ef239）。
 - 公開先の直近確認可能な成功Runは51201173753（今回の統合より前）。今回のdev2変更が公開サイトへ反映されたことは未確認。実モデル・Android実機検証も未完了。
+
+- 2026-12-23 GLB検証回帰テスト追加3件: truncated / oversized（128MBを確保しない軽量モック） / non-aligned JSON chunk。コミット59884d21513a46cf52067b79b31e73c4c4d1f28e、軽量化dd94d7d2a0809039b7495cf62e976ff29a18acbc。既存12件と合わせ15件構成。
+- Actions実行開始を確認: 統合Run 51205001604（#87、queued）、51205021384（#88、pending）。この時点では成功未確認。公開サイト反映・実モデル/Android実機検証は引き続き未確認。
