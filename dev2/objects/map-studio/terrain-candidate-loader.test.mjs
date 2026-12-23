@@ -9,8 +9,9 @@ try{
  assert.equal((await loadCandidateTerrainTextures(THREE)).size,0);
  globalThis.fetch=async()=>({ok:true,json:async()=>({tiles:[{material:'grass',texture:'grass.webp',approved:false},{material:'rock',texture:'rock.webp',approved:true},{material:'snow',texture:'../unsafe.webp',approved:true}]})});
  const result=await loadCandidateTerrainTextures(THREE);
- assert.deepEqual([...result.keys()],['rock']);
- assert.equal(loads.length,1);
+ assert.deepEqual([...result.keys()].sort(),['atlas:rock','rock']);
+ assert.strictEqual(result.get('rock'),result.get('atlas:rock'),'base alias must share one GPU texture');
+ assert.equal(loads.length,1,'approved atlas aliases must not duplicate GPU loads');
  assert(loads[0].endsWith('/map-tiles/generated/rock.webp'));
  globalThis.fetch=async()=>new Promise(()=>{});
  const started=Date.now();
