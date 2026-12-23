@@ -1761,3 +1761,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Commits: implementation `6f51d841ec46d1566cbff51c031618953080aac1`; tests `663585244773d9f1c6aa779a36bdc5c4d4102b3d`.
 - Verification: commits written; GitHub Actions run and actual 16-image generation not yet confirmed. No GLB regeneration or old branch edits.
 - Publication: pending source atlas, candidate generation, approval, viewer integration, Pixel performance and visual QA.
+
+### 2026-12-23 DEV2 16-variant candidate material loading
+- Issue: candidate loader only exposed five base materials, so the 16-tile atlas could not be selected by its distinct material names.
+- Change: `dev2-modules/objects/map-studio/terrain-candidate-loader.mjs` exports `ATLAS_VARIANTS` and exposes approved atlas materials as `atlas:<material>` keys while preserving five legacy base aliases and procedural fallback. Texture loads are deduplicated by filename to avoid duplicate GPU memory allocations.
+- Tests: `dev2-modules/objects/map-studio/terrain-candidate-loader.test.mjs` asserts shared texture identity and one network load for base/atlas aliases.
+- Code commits: `1ee577845de5bd21d45322a162ef0d7ac743af14`, `37c7c5c4742ba237a7ee62fb25c2a8c8dba26141`; test commit `daa0952dc588c75fe271da4ae7b829c96be5fa3f`.
+- Verification: commits saved; CI run and visual verification not yet performed. Atlas candidates still require source image, generation, explicit approval, and material selection in the viewer. No GLB or old-branch modifications.
