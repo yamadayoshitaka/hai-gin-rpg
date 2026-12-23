@@ -2816,3 +2816,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `registry.json`: `MAP_TILE_ATLAS_*` 16候補と `MAP_TILE_SEAMLESS_TEST_STAGE` 1件を物理削除、239→222件（SHA `321f61aff024e3df175be3ce2f04d80ec9aec5a3`）。旧10件も引き続き不在。
 - `map-studio/screen-object-master.json`: テストステージの画面登録を削除（SHA `7b1fe9b2f80ee71124cb9ce9347dbebb2029ad84`）。`map-tiles/seamless-stage.html` の実ファイルを削除（SHA `b3be6cf0c575f3f80e58769fff692b9d22f136ca`）。
 - 既存の建物211件・人物2件・家具9件は維持。共通アクションマスタは維持。新16GLB/WebPはチャット内ZIPにのみ存在しGitHub未登録。DEV2統合/公開は未確認。
+
+### 2026-12-23 オブジェクト一覧未登録チップの処理禁止（fail closed）
+- ユーザー要件: オブジェクト一覧に実体登録されたチップでなければ配置・生成・ステージ処理を行わせない。未登録候補の先行ステージ登録禁止。
+- `map-studio/index.html`: 共通 `registry.json` の `categoryId=map_tile`、`surface.static`、`surface.repoPath`、`texture.repoPath`、`approved===true` の全条件を満たすものだけ `registeredTiles` に採用。0件なら例外で以後の配置・コンパイル初期化を中止。SHA `540ae6beb4319c6fa9aeeb672917e4a3785bb3da`。
+- `registry.html`: 同じGLB/WebPパス・承認条件に一覧表示を揃えた。SHA `65e355a3527ef8afaee2c6cb781afdd5320148af`。
+- 注意: 現状はマスタの登録値によるガード。URL実体のHEAD確認・すべての外部バッチ/他画面における同条件の強制は未実装。現時点で登録チップ0件は正しい。旧環境変更なし。
