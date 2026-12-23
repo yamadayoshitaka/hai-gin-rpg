@@ -99,7 +99,7 @@ jobs:
           # Rebuild the actual browser payload from the tested scene source; avoid stale bundles.
           npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0
           ln -s /tmp/dev2-scene-build/node_modules node_modules
-          /tmp/dev2-scene-build/node_modules/.bin/esbuild dev2/objects/map-studio/scene.mjs --bundle --format=esm --platform=browser --target=es2022 --outfile=dev2/objects/map-studio/scene.bundle.js
+          /tmp/dev2-scene-build/node_modules/.bin/esbuild dev2/objects/map-studio/scene.mjs --bundle --minify --format=esm --platform=browser --target=es2022 --outfile=dev2/objects/map-studio/scene.bundle.js
           rm node_modules
           node --check dev2/objects/map-studio/scene.bundle.js
           git add -- dev2/
