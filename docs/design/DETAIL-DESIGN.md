@@ -2284,3 +2284,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `d049399e3604312dc1c0f62024b9ae483aeb9241`, `5db48b10e3be540a5a4c72340913a6cb60aabe1f`。
 - 検証: GitHub書込成功。compile.mjs変更による自動scene.bundle.js再生成、回帰、統合、公開の結果は要確認。
 - 未解決: プリセット別川幅・水面形状・泡・物理・音・個別ASSY配置は未接続。現在は既存水面メッシュの流速のみ。実機確認待ち。
+
+### 2026-12-23 ロード画面CSS構文修正
+- 原因: `viewer.html` のstyle中、メディアクエリ後に実際の改行ではなくリテラル `\\n#loading-overlay` が存在。CSSセレクタが不正となり、全画面固定表示が効かずヘッダ下にパネルが流れる原因。
+- 対象: `dev2-modules/objects/map-studio/viewer.html`。
+- 変更: リテラル `\\n` を実際の改行へ置換。既存のfull viewport overlay・エラー時再試行・画面マスタのスタイルは維持。
+- コミット: `40386cbe6d5e70fe53109b3bf1439b7a8f9c013c`。
+- 検証: ソース内の不正な `\\n#loading-overlay` 消失を確認。公開・実機表示は未確認。
