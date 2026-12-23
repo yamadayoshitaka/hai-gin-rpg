@@ -1,0 +1,27 @@
+name: DEV2 water terrain material candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-terrain-special-materials.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - name: Acquire water normal and surface candidates
+        env:
+          DEV2_PBR_SOURCES: '{"river":"Water001","shallows":"Water001","waterfall":"Water001"}'
+        run: python dev2-modules/objects/map-tiles/import_photo_pbr.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-water-terrain-materials
+          path: /tmp/dev2-photo-pbr
+      - name: Require all water sources
+        run: python -c "import json; d=json.load(open('/tmp/dev2-photo-pbr/manifest.json')); assert len(d['entries'])==3 and not d['failures'], d"
