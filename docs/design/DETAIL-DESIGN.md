@@ -1,3 +1,9 @@
+### 2026-12-23 地形チップの正式な仮登録マスタ化・整合性試験
+- `dev2-modules/objects/map-tiles/tile-registry.json` 新設 SHA `9ddc39505680f54061023b5b677f323113ba850b`。16種類の材質候補を安定ID `TERRAIN_MATERIAL_001..016`、材質名、個別ビューアURL、未承認状態で明示的に登録。**GLBや正式テクスチャが生成済みという意味ではない**。
+- `dev2-modules/objects/registry.html` SHA `376101f1d8adcbfd1babdb499f37e47e5a689c65`。一覧でその場生成していた仮IDをやめ、tile-registry.jsonを唯一の登録元として参照。各チップの個別3D・音試聴リンクは維持。
+- `tests/map-tile-registry.test.mjs` SHA `9e7cd219d194df1590d4a8a80128728f4db566fd`。16件のID重複・材質一致・リンク・未承認状態・音イベントIDを検証するNodeテスト追加。CIへの組込みは未確認。
+- 正式GLB・WebP実データ・本編物理・正式音源マスタへの統合は未完了。公開とスマホ実機検証は未確認。
+
 ### 2026-12-23 マップチップ試験イベントの追加同期
 - `map-tiles/preview.html` SHA `dca45842a4ee8d74ec0c0354f2467cfe8751644a`：ブラウザ音声開始操作後、水流ON/川モード切替時に water.flow.start を発火して合成音を自動同期。rock.break 時に短時間の地形スケール変化を加え、イベントによる視覚反応を試験。
 - **注意**：スケール変化は破砕・物理破壊ではない。正式SE・実流体・正式GLB・テクスチャの登録、スマホ表示確認は未完了。旧環境は変更していない。
