@@ -3328,3 +3328,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 水面軽量反射
 - a2199e33 scene.mjs: 水面専用共有64x32空色DataTexture、EquirectangularReflectionMapping、envMapIntensity=.7、metalness=0。追加リアルタイム反射パスなし。近似空色で周囲の実景反射ではない。統合・公開・実機品質未確認。旧環境変更なし。
+
+
+### 2026-12-24 水面反射公開検証完了
+- a2199e33 のpush Actions全6件成功、統合51450330132成功。公開51450592403 job158990761356 全工程成功（Pages deployおよび公開ファイル照合含む）。実機画質、流水方向、FPS未確認。旧環境変更なし。
