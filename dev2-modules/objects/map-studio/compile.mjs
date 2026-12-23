@@ -54,6 +54,26 @@ export function compileMap(map,tiles,assets){
    if(!wet(tx+1,tz))for(let k=0;k<n;k++)addFoam(k*(n+1)+n,(k+1)*(n+1)+n);
    if(!wet(tx,tz-1))for(let k=0;k<n;k++)addFoam(k,k+1);
    if(!wet(tx,tz+1))for(let k=0;k<n;k++)addFoam(n*(n+1)+k,n*(n+1)+k+1);
+   // Sparse deterministic bank stones: one shared indexed rock mesh, no draw call per stone.
+   const stones=groups.get('water-bank-rock')||{id:'water-bank-rock',color:'#817e73',materialId:'STONE',vertices:[],indices:[],uvs:[]};
+   groups.set('water-bank-rock',stones);
+   const addStone=(u,v,seed)=>{
+    const k=(Math.round(v*6)*7+Math.round(u*6))*3;
+    const x=water[k]+cx,z=water[k+2]+cz;
+    const scale=s*(.07+.025*Math.sin(seed*2.7)**2);
+    const y=water[k+1]-.035;
+    const start=stones.vertices.length/3;
+    const pts=[[0,scale*.8,0],[-scale,0,-scale*.55],[scale*.85,-scale*.15,-scale*.4],[scale*.55,-scale*.08,scale],[-scale*.75,-scale*.12,scale*.65]];
+    for(const [px,py,pz] of pts){stones.vertices.push(x+px,y+py,z+pz);stones.uvs.push((x+px)/2,(z+pz)/2);}
+    for(const [a,b,c] of [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[1,4,3],[1,3,2]])stones.indices.push(start+a,start+b,start+c);
+   };
+   const hash=(tx*73856093^tz*19349663)>>>0;
+   if(hash%3===0){
+    if(!wet(tx-1,tz))addStone(0,.5,hash);
+    else if(!wet(tx+1,tz))addStone(1,.5,hash);
+    else if(!wet(tx,tz-1))addStone(.5,0,hash);
+    else if(!wet(tx,tz+1))addStone(.5,1,hash);
+   }
    return;
   }
   const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners,rockNearby3),cx=(tx+.5)*s,cz=(tz+.5)*s;
