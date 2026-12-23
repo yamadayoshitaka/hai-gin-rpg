@@ -227,7 +227,10 @@
         "type": "mesh",
         "walkable": true
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "1b15b7a47347d38994ccc86f9b1943c6717305448211f4e2e051a9647db052b6",
+      "materialSource": "Ice001",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_MUD",
@@ -482,7 +485,10 @@
         "type": "mesh",
         "walkable": false
       },
-      "viewerEnabled": true
+      "viewerEnabled": true,
+      "activeRevision": "662017b4008fa0e91ab22b648a17c45341e1746833c25ee749bebdf7a663e290",
+      "materialSource": "Lava001",
+      "materialLicense": "CC0-1.0"
     },
     {
       "id": "MAP_TILE_SEAMLESS_CLIFF",
