@@ -27,7 +27,7 @@ test('candidate never fetches or parses',async()=>{
 
 test('non-HTTP runtime base is rejected before network and parsing',async()=>{
  let count=0;
- await assert.rejects(loadVerifiedApprovedObject({...base,baseUrl:'file:///dev2/objects/',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}}),/HTTP\\(S\\) base URL required/);
+ await assert.rejects(loadVerifiedApprovedObject({...base,baseUrl:'file:///dev2/objects/',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}}),err=>err instanceof TypeError && err.message==='HTTP(S) base URL required');
  assert.equal(count,0);
 });
 test('approved model with invalid digest never fetches or parses',async()=>{
