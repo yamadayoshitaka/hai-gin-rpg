@@ -143,8 +143,16 @@ function updateRock(){
   contactPos.setXYZ(i,px,height(px,pz)+.025,pz);
  }
  contactGeometry.computeVertexNormals();
+ // Per-vertex alpha fades the contact halo into the surrounding terrain.
+ const contactColors=new Float32Array(contactPos.count*4);
+ for(let i=0;i<contactPos.count;i++){
+  const radial=Math.hypot(contactPos.getX(i)+2.5,contactPos.getZ(i)+2);
+  const normalized=radial/Math.max(w*.55,d*.55,.001);
+  contactColors.set([1,1,1,normalized<.95?.2:0],i*4);
+ }
+ contactGeometry.setAttribute('color',new THREE.BufferAttribute(contactColors,4));
  const contactColor=matColors[id]||0x777777;
- rockContact=new THREE.Mesh(contactGeometry,new THREE.MeshBasicMaterial({color:contactColor,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));
+ rockContact=new THREE.Mesh(contactGeometry,new THREE.MeshBasicMaterial({color:contactColor,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
  rockContact.renderOrder=1;rockGroup.add(rockContact);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
  rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
