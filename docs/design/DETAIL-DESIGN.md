@@ -2688,3 +2688,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/tests/screen-action-analog.test.mjs`: node:test回帰テストを追加。正常な軸、文字列/null/NaN/Infinity/欠損/範囲超過、未登録画面を対象とする。
 - SHA: ルーター `275694185ea3938815de6a227d1b236e35e34385`、ビューア `a470ee5b4a413bbf189cf0bce432be602277018a`、テスト `a5a22a5125da777bf40eb8b706bbe0462e821d13`。
 - GitHub書込は成功。テスト実行・CI・DEV2統合・公開・実機動作は未確認。移動物理の共通ランタイム一本化は未完了。
+
+### 2026-12-23 共通スティック操作のDEV2統合CI接続・削除伝播テスト
+- `.github/workflows/dev2-integrate.yml`: `screen-object-master.json`、`screen-action-router.mjs`、`action-master.json`、`tests/screen-action-analog.test.mjs` のpushを統合トリガーへ追加。既存 `node --test` にアナログ操作回帰テストを追加し、統合前に失敗を検出する。
+- `dev2-modules/objects/tests/screen-action-analog.test.mjs`: 廃止済みオブジェクトと、登録後に削除状態へ変化したオブジェクトの操作拒否を検証するケースを追加。アクション実行時にlive masterを再評価することを確認する意図。
+- SHA: CI `dc3a19b10f3e16f731dca937e52dc49b671c5998`、テスト `fdc045c288fcebe1fe8f2f5516fbe7779c6922aa`。
+- GitHub保存成功。CI実行結果・統合コミット・公開・実機は未確認。スティック入力とsceneの物理更新の単一路線化、その他画面のアクション接続は残作業。
