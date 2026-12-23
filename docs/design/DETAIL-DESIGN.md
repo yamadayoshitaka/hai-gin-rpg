@@ -2471,3 +2471,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 失敗run `51298230460` (SHA `1fdd0dff`): `tests/map-tile-registry.test.mjs` が削除済み `ASSY_ROCK_001.json` を参照し ENOENT。後続 SHA `e76592a5` で旧ASSY参照を撤去済み。
 - 後続失敗run `51298447477` (SHA `534074cb`): 旧登録0件を前提とした `assert.equal(...tiles.length,0)` が新規静的サーフェス10件と衝突。10件を期待するよう修正 SHA `940be7be7a2797b26edce8734e1e3417a3b39bda`。
 - 修正後のActions成功・DEV2統合公開は未確認。次のrunで検証すること。
+
+### 2026-12-23 マスタ駆動マップ再構築開始
+- ユーザー指示: 旧地形・旧流水ASSYの固定実装を廃し、マスタから2D配置・3D生成を連携。既存3Dビューアのカメラ/操作/ロード画面は維持。
+- `map-studio/compile.mjs`: 固定 `terrain:[]` を撤去。各セルを `tiles` マスタから解決し、未登録IDはエラーにする。terrainへ座標・タイルID・objectId・高低差・歩行可否・GLB/テクスチャ参照を出力。SHA `9efba88cc0f93b3eab41b0d202fc66764ec3bd59`。
+- 未完了: ビューア側のterrain描画接続、WebP/GLB実体アップロード、旧デモ依存テスト刷新、Actions検証。これらが完了するまで3D表示成功を主張しない。
