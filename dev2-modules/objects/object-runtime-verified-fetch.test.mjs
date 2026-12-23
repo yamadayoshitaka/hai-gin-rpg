@@ -62,7 +62,7 @@ test('truncated GLB is rejected before hashing or parsing',async()=>{
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/short.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>truncated.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_SIZE/);
 });
 test('oversized GLB is rejected before hashing or parsing',async()=>{
- const oversized=new ArrayBuffer(128*1024*1024+1);
+ const oversized={byteLength:128*1024*1024+1};
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/huge.glb',{sha256,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>oversized}),cryptoImpl:webcrypto}),/INVALID_GLB_SIZE/);
 });
 test('non-aligned GLB JSON chunk is rejected',async()=>{
