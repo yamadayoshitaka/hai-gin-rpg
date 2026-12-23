@@ -160,3 +160,14 @@ test('map walking test starts via common screen and action masters',async()=>{
  assert.ok(actions.actions.some(a=>a.id==='start_walk_test'));
  assert.match(html,/componentId:'walk-test-button',eventId:'press'/);
 });
+
+test('avatar selection is a master-routed action rejecting deleted assets',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(c=>c.id==='test-avatar-select').events.change,'select_test_avatar');
+ assert.ok(actions.actions.some(a=>a.id==='select_test_avatar'));
+ assert.match(html,/componentId:'test-avatar-select',eventId:'change',objectId:id\|\|undefined/);
+ assert.match(html,/if\(id&&!asset\)return \{ok:false,reason:'deletedOrUnknownObject'\}/);
+});
