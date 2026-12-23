@@ -2573,3 +2573,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/index.html` のアクション管理リンク固定CHAIR_001を撤去。選択肢は共通registryの有効IDのみとし、URLに指定された未登録IDをselectへ追加する復活処理を禁止 SHA `8a8f8df4159301df2d6855c5829f1f5d029b9fcb`。
 - 退行防止テスト追加 SHA `3daa5e83ad1159a0bd8fe689054753dfe1d313cc`。
 - 残り: マップ専用3Dビューア・階層画面等の統一、UIアクション実接続、CI/統合公開/実機確認。
+
+### 2026-12-23 3Dマップ/世界階層/マップチップ画面の実行時登録ゲート
+- 共通画面構成マスタを `cache:no-store` で読み、画面ID未登録なら起動を拒否する `map-studio/screen-root-guard.mjs` 新設 SHA `aec9c80c3f87ebc686797c26f9e834d26e0ebe26`。
+- 3Dマップビューア SHA `311a6ca47b4178808c34414961e38e3546d0691b`、世界階層画面 SHA `4ff796f33f438e645af8afdd1da983681b7c6dd1`、マップチップ品質ビューア SHA `68b45967f4256bb0e3cc59667b64c5b4eca347bb` に実行時ゲートを接続。
+- 回帰テスト SHA `1149c739f03430051967c096ee478af6d0c90efa`。
+- 未完了: 全画面への共通アクション実イベント配線、固定管理処理の全廃、最新統合/公開/スマホ実機検証。
