@@ -226,6 +226,12 @@
       "clipBinding": "jump_slash",
       "loop": false,
       "contactVerified": false
+    },
+    {
+      "id": "toggle_water_audio",
+      "label": "流水音の再生・停止",
+      "category": "audio",
+      "requestedState": null
     }
   ],
   "policy": {
