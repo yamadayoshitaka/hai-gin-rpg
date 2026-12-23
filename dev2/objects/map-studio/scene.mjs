@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r50';
+export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r51';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -119,6 +119,32 @@ export async function showCompiled(container,compiled){
  }
 
  const correctedTileMaterials=new Map();
+ // Four UV orientations per registered tile mesh, reused across all placements.
+ // This changes neither the approved GLB nor its collision/position geometry.
+ const tileUvVariants=new WeakMap();
+ const uvGeometry=(source,variant)=>{
+  if(!source?.attributes?.uv||variant===0)return source;
+  let variants=tileUvVariants.get(source);
+  if(!variants){variants=new Map();tileUvVariants.set(source,variants);}
+  if(variants.has(variant))return variants.get(variant);
+  const geo=source.clone(),uv=geo.attributes.uv;
+  for(let i=0;i<uv.count;i++){
+   const u=uv.getX(i)-.5,v=uv.getY(i)-.5;
+   const x=variant===1?-v:variant===2?-u:v;
+   const y=variant===1?u:variant===2?-v:-u;
+   uv.setXY(i,x+.5,y+.5);
+  }
+  uv.needsUpdate=true;
+  variants.set(variant,geo);
+  return geo;
+ };
+ const uvVariationFor=(t)=>{
+  if(!t.assetId?.startsWith('MAP_TILE_SEAMLESS_'))return 0;
+  if(/RIVER|WATERFALL|SHALLOWS|CLIFF/.test(t.assetId))return 0;
+  const gx=Math.round(t.position[0]/map.cellSizeM);
+  const gz=Math.round(t.position[2]/map.cellSizeM);
+  return (Math.imul(gx,73856093)^Math.imul(gz,19349663))&3;
+ };
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
@@ -139,6 +165,7 @@ export async function showCompiled(container,compiled){
   // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
   obj.traverse(child=>{
    if(!child.isMesh)return;
+   child.geometry=uvGeometry(child.geometry,uvVariationFor(t));
    const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
    child.material=mats.map(source=>{
     if(!source)return source;
@@ -147,7 +174,15 @@ export async function showCompiled(container,compiled){
     if(mat.color)mat.color.setRGB(1,1,1);
     if('metalness' in mat)mat.metalness=0;
     if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
-    if(mat.map){mat.map.colorSpace=THREE.SRGBColorSpace;mat.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
+    if(mat.map){
+     mat.map.colorSpace=THREE.SRGBColorSpace;
+     mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     // Restrict relief shading to hard surfaces; vegetation and water stay flat.
+     if(/COBBLESTONE|ROCK|CLIFF/.test(t.assetId||'')){
+      mat.bumpMap=mat.map;
+      mat.bumpScale=.018;
+     }
+    }
     correctedTileMaterials.set(source,mat);
     return mat;
    });
