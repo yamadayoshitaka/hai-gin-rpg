@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidates:
-    if: github.ref == 'refs/heads/dev2-objects'
+    if: false # disabled: all non-water map tile GLBs were explicitly deleted
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
