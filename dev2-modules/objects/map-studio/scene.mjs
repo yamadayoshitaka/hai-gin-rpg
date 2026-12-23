@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r51';
+export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r52';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -119,32 +119,10 @@ export async function showCompiled(container,compiled){
  }
 
  const correctedTileMaterials=new Map();
- // Four UV orientations per registered tile mesh, reused across all placements.
- // This changes neither the approved GLB nor its collision/position geometry.
- const tileUvVariants=new WeakMap();
- const uvGeometry=(source,variant)=>{
-  if(!source?.attributes?.uv||variant===0)return source;
-  let variants=tileUvVariants.get(source);
-  if(!variants){variants=new Map();tileUvVariants.set(source,variants);}
-  if(variants.has(variant))return variants.get(variant);
-  const geo=source.clone(),uv=geo.attributes.uv;
-  for(let i=0;i<uv.count;i++){
-   const u=uv.getX(i)-.5,v=uv.getY(i)-.5;
-   const x=variant===1?-v:variant===2?-u:v;
-   const y=variant===1?u:variant===2?-v:-u;
-   uv.setXY(i,x+.5,y+.5);
-  }
-  uv.needsUpdate=true;
-  variants.set(variant,geo);
-  return geo;
- };
- const uvVariationFor=(t)=>{
-  if(!t.assetId?.startsWith('MAP_TILE_SEAMLESS_'))return 0;
-  if(/RIVER|WATERFALL|SHALLOWS|CLIFF/.test(t.assetId))return 0;
-  const gx=Math.round(t.position[0]/map.cellSizeM);
-  const gz=Math.round(t.position[2]/map.cellSizeM);
-  return (Math.imul(gx,73856093)^Math.imul(gz,19349663))&3;
- };
+ // r52: disable per-cell UV rotation. It made the existing grass atlas visibly striped.
+ const tileSurfaceMaterials=new Map();
+ const placedTileCells=new Set();
+ const tileCellKey=(x,z)=>x+':'+z;
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
@@ -165,7 +143,7 @@ export async function showCompiled(container,compiled){
   // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
   obj.traverse(child=>{
    if(!child.isMesh)return;
-   child.geometry=uvGeometry(child.geometry,uvVariationFor(t));
+   // Preserve the approved GLB's original UVs.
    const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
    child.material=mats.map(source=>{
     if(!source)return source;
@@ -177,17 +155,21 @@ export async function showCompiled(container,compiled){
     if(mat.map){
      mat.map.colorSpace=THREE.SRGBColorSpace;
      mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-     // Restrict relief shading to hard surfaces; vegetation and water stay flat.
-     if(/COBBLESTONE|ROCK|CLIFF/.test(t.assetId||'')){
-      mat.bumpMap=mat.map;
-      mat.bumpScale=.018;
-     }
+     // Color texture is not a valid height map; r51 bump caused false relief.
     }
     correctedTileMaterials.set(source,mat);
     return mat;
    });
+   if(!tileSurfaceMaterials.has(t.assetId)){
+    const candidate=Array.isArray(child.material)?child.material[0]:child.material;
+    if(candidate?.map)tileSurfaceMaterials.set(t.assetId,candidate);
+   }
    if(!Array.isArray(matsOriginal))child.material=child.material[0];
   });
+ }
+ if(t.placementType==='map_tile'){
+  const gx=Math.floor(t.position[0]/map.cellSizeM),gz=Math.floor(t.position[2]/map.cellSizeM);
+  placedTileCells.add(tileCellKey(gx,gz));
  }
  scene.add(obj);obj.updateMatrixWorld(true);
  // Existing ASSY child GLBs are rendered as independent parts at local offsets.
@@ -208,6 +190,24 @@ export async function showCompiled(container,compiled){
   }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
  }
 if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
+ // A missing registered tile must never expose the sky beneath the walk grid.
+ // Backfill only cells with no tile instance, using a loaded registered surface material.
+ // Keep the 2D walk-cell heights authoritative and do not add a second asset registry.
+ const fallbackMaterial=tileSurfaceMaterials.get('MAP_TILE_SEAMLESS_GRASS')||
+  [...tileSurfaceMaterials.values()][0]||new THREE.MeshStandardMaterial({color:0x647b53,roughness:1});
+ const backfillGeometry=new THREE.PlaneGeometry(map.cellSizeM,map.cellSizeM);
+ backfillGeometry.rotateX(-Math.PI/2);
+ const backfillCells=[];
+ for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
+  if(!placedTileCells.has(tileCellKey(x,z)))backfillCells.push({x,z,y:Number(map.cells[z*map.width+x]?.height)||0});
+ }
+ if(backfillCells.length){
+  const backing=new THREE.InstancedMesh(backfillGeometry,fallbackMaterial,backfillCells.length);
+  const matrix=new THREE.Matrix4();
+  backfillCells.forEach((c,i)=>{matrix.makeTranslation((c.x+.5)*map.cellSizeM,c.y-.035,(c.z+.5)*map.cellSizeM);backing.setMatrixAt(i,matrix);});
+  backing.instanceMatrix.needsUpdate=true;backing.frustumCulled=false;
+  scene.add(backing);
+ }
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now(),gaitElapsed=0;const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 人物GLB読込成功':compiled.testAvatarModel?' / 人物GLB失敗・代替剣士':' / テスト剣士');versionTag.setAttribute('role','status');panel.append(versionTag);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
