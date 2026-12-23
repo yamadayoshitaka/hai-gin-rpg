@@ -1646,3 +1646,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー明示仕様: キャラが右向きなら右方向が画面の前、後ろ向きなら後ろ方向が画面の前。画面に十字キーは不要。r32の十字キーは誤実装。
 - scene.mjs: cameraRotateの4方向ボタンを完全削除。移動方向から身体のheadingを算出し、カメラ後方Yawをatan2(-dx,-dz)に追従させる補間速度を5/s→12/sへ変更。視点リセットはheading+PIに一致させる。コミット4e163607、662b7157。viewer.html r35（89092586）。ビルドbody-facing-camera-20261223-r35。
 - 未検証: 旋回中の追従遅延、後退/横移動と身体向きの仕様分離、手動スワイプ競合、公開と実機。旧環境変更なし。
+
+## 2026-12-23 r36 カメラ自動追従で移動方向が反転する問題
+- r35実機: 人物GLB表示成功、カメラ追従中に意図と逆方向へ移動。原因: moveWalkerの入力変換に毎フレームfollowYawを使い、移動→カメラ旋回→移動座標回転の正帰還が発生。特にスティック下入力で方向が反転。
+- scene.mjs: スティックpointerdown時のfollowYawをstickMoveYawとして保存。ドラッグ継続中の移動ベクトル変換には固定stickMoveYawを使用し、カメラ自動旋回と入力座標系を分離。pointerupで次ジェスチャから新方向を採用。SHA e56e933f。viewer.html r36 SHA a404c34f。ビルドstick-heading-lock-20261223-r36。
+- 未解決: キャラモデルの正面軸（GLB）とheading+PIの整合、手動カメラ回転中の操作仕様、実機検証・公開待ち。旧環境変更なし。
