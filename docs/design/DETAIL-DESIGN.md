@@ -2144,3 +2144,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `f529984585abe4ecbaddbd59746e270a2a08b054`、テスト `2afb1ba34da9ed7416d97c0e55f134a8c65dc679`。
 - 検証: 前回 `df9cc6ac9c` の地形回帰・REG04/05/07はsuccess、統合は確認時in_progress。公開 `51278274460` はsuccess。今回のActions・公開・実機は未確認。
 - 未解決: 厳密な接地判定、地形と岩石のメッシュ融合、実写PBR素材、本編マップ配置、実機性能計測。
+
+
+### 2026-12-23 岩石の設置面サンプリング
+- 原因: 中心1点の地形高度だけで岩石を配置すると、斜面や凹凸の高い側で岩石が地面に食い込む。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: `rockFootprintHeight` で中心と四隅（岩石幅/奥行に比例）の地形高度を計5点サンプリングし、最高地点を設置基準とする。主岩・散布岩に適用。勾配追従回転は維持し、回帰テストを更新。
+- コミット: 実装 `e85279dcd89669951b21b2b7e9a1d953443d9270`、テスト `beeacffc9fb211251fcd9c7e8e9ae1cb6f041ab3`。
+- 検証: 前回 `f529984585` は地形回帰/REG04/REG05/REG07/統合すべてsuccess。今回のActions/公開/実機は未確認。公開run `51278743440` は確認時in_progress。
+- 制約: 高い側へのめり込み緩和を優先するため低い側では浮きが増える可能性あり。厳密なメッシュ接地/衝突判定、地形と岩石の融合、実写PBR素材、本編接続は未解決。
