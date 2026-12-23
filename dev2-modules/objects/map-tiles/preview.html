@@ -106,6 +106,12 @@ const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null,rockInstances=null,rockFragments=null,rockBreakTime=0,fragmentBodies=[];
 const rockDummy=new THREE.Object3D();
+function rockFootprintHeight(x,z,halfW,halfD){
+ // Sample terrain under the center and four footprint corners to reduce slope clipping.
+ let top=height(x,z);
+ for(const dx of [-halfW,halfW])for(const dz of [-halfD,halfD])top=Math.max(top,height(x+dx,z+dz));
+ return top;
+}
 function updateRock(){
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null}
  rockBreakTime=0;fragmentBodies=[];
@@ -118,7 +124,7 @@ function updateRock(){
  const geometry=rockGeometry.clone(),uv=geometry.attributes.uv;
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/2,uv.getY(i)*h/2);
  rockMesh=new THREE.Mesh(geometry,mat);rockMesh.scale.set(w/2,h/2,d/2);
- rockMesh.position.set(-2.5,h*.6+height(-2.5,-2),-2);
+ rockMesh.position.set(-2.5,h*.55+rockFootprintHeight(-2.5,-2,w*.35,d*.35),-2);
  const slopeX=(height(-2.5+.2,-2)-height(-2.5-.2,-2))/.4;
  const slopeZ=(height(-2.5,-2+.2)-height(-2.5,-2-.2))/.4;
  rockMesh.rotation.set(Math.atan(slopeZ)*.45,.28,-Math.atan(slopeX)*.45);
@@ -128,7 +134,7 @@ function updateRock(){
  for(let i=0;i<12;i++){
   const angle=i*2.39996,r=2.5+Math.sqrt(i)*.6,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
   const k=.12+(i%4)*.055;
-  rockDummy.position.set(x,height(x,z)+h*k*.6,z);
+  rockDummy.position.set(x,rockFootprintHeight(x,z,w*k*.35,d*k*.35)+h*k*.55,z);
   const sx=(height(x+.2,z)-height(x-.2,z))/.4;
   const sz=(height(x,z+.2)-height(x,z-.2))/.4;
   rockDummy.rotation.set(Math.atan(sz)*.45+i*.06,i*1.7,-Math.atan(sx)*.45+i*.04);
