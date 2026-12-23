@@ -92,3 +92,10 @@ test('absolute URL in approved model field is blocked before network',async()=>{
  assert.equal(calls,0);
  assert.equal(result.diagnostics[0].code,'APPROVED_MODEL_PATH_MISSING_OR_INVALID');
 });
+
+test('module base without trailing slash resolves approved GLB inside module',async()=>{
+ let requested;
+ const result=await loadVerifiedApprovedObject({...base,baseUrl:'https://example.test/dev2/objects',fetchImpl:async(url)=>{requested=url;return fetchImpl()},parseGlb:()=>({ok:true})});
+ assert.equal(result.loaded,true);
+ assert.equal(requested,'https://example.test/dev2/objects/generated/CHAIR_001/approved.glb');
+});
