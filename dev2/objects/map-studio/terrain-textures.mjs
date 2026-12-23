@@ -1,5 +1,5 @@
 // Commercially self-contained procedural tile textures; no third-party image licensing.
-// One reusable 128x128 canvas per tile material. Generated at runtime, not per map cell.
+// One reusable 256x256 canvas per tile material. Generated at runtime, not per map cell.
 export const TERRAIN_TEXTURE_IDS=['grass','soil','sand','rock','snow','water','road','slope','steps','cliff','rock-detail','waterfall','boundary'];
 const palettes={
  grass:['#526d37','#789b50','#9bb66c'],soil:['#57402c','#866044','#ae8661'],
@@ -11,7 +11,7 @@ const palettes={
  boundary:['#5d5146','#817362','#ac9980']
 };
 function rand(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
-export function drawTerrainTexture(id,ctx,size=128){
+export function drawTerrainTexture(id,ctx,size=256){
  if(!palettes[id])throw Error('unknown terrain texture '+id);
  const r=rand([...id].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),2166136261)),colors=palettes[id];
  ctx.fillStyle=colors[1];ctx.fillRect(0,0,size,size);
@@ -60,12 +60,15 @@ export function drawTerrainTexture(id,ctx,size=128){
 export function createTerrainTextures(THREE){
  const result=new Map();
  for(const id of TERRAIN_TEXTURE_IDS){
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
   drawTerrainTexture(id,canvas.getContext('2d'));
   const texture=new THREE.CanvasTexture(canvas);
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
   texture.colorSpace=THREE.SRGBColorSpace;
   texture.anisotropy=2;
+  texture.generateMipmaps=true;
+  texture.minFilter=THREE.LinearMipmapLinearFilter;
+  texture.magFilter=THREE.LinearFilter;
   result.set(id,texture);
  }
  return result;
