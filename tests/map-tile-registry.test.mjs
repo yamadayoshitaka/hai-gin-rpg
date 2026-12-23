@@ -93,3 +93,13 @@ const mapStudioHtml=readFileSync(new URL('../dev2-modules/objects/map-studio/ind
 assert.ok(mapStudioHtml.includes('id="assemblyPreview"'),'2D catalog must expose candidate 3D viewer link');
 assert.ok(mapStudioHtml.includes('placementCatalog.assemblyReferences?.ASSY_ROCK_001'),'2D catalog must resolve rock ASSY reference');
 assert.ok(mapStudioHtml.includes("o.value!=='ASSY_ROCK_001'"),'unapproved ASSY must not be selectable for production placement');
+
+const loadingViewer=readFileSync(new URL('../dev2-modules/objects/map-studio/viewer.html',import.meta.url),'utf8');
+const screenMaster=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-studio/screen-object-master.json',import.meta.url),'utf8'));
+const transferSource=readFileSync(new URL('../dev2-modules/objects/map-studio/map-transfer.mjs',import.meta.url),'utf8');
+assert.ok(screenMaster.components.some(x=>x.id==='loading-overlay'));
+assert.ok(loadingViewer.includes('id="loading-progress"'));
+assert.ok(loadingViewer.includes("loadingOverlay.hidden=true"));
+assert.ok(transferSource.includes("indexedDB.open(DB,1)"));
+assert.ok(mapStudioHtml.includes('await writeTransfer(viewerKey,data)'));
+assert.ok(loadingViewer.includes("await readTransfer('dev2-map-viewer-v1')"));
