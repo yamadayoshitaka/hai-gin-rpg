@@ -2793,3 +2793,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー明示指示により旧 `MAP_TILE_SURFACE_001`〜`010` の10件を `dev2-modules/objects/registry.json` から物理削除。SHA `b028f7dd5bb72ebeb55288d9e4cf3cd2e1a2048a`。共通オブジェクト総数248→238、新 `MAP_TILE_ATLAS_*` 16件は維持。
 - `dev2-modules/objects/map-tiles/tile-registry.json` に残っていた同10件も削除し空配列・retired互換ファイル化。SHA `d7a81a7e5f2a71aa8490ec46518d5aea92ce09d2`。旧候補の再取込みは禁止。人物・家具・建造物・旧環境は変更なし。
 - 新16件のWebPバイナリ転送・画像反映・公開確認は未完了。削除はdev2-objects上でコミット済み、dev2への統合と公開はCI結果確認待ち。
+
+### 2026-12-23 旧マップチップ試験画面の撤去
+- ユーザー実機で全リンクが同じ旧岩テストシーンを表示した。原因: registry.html のマップチップリンクが共通の `map-tiles/preview.html` に材質IDだけを渡し、実GLBを開いていなかった。
+- `map-tiles/preview.html` の旧手続き型岩・地形・流水UI/描画処理を撤去し、廃止案内の静的ページに置換（SHA `6560b846949a87b71dc1ec8f1c2d5566a6592fbe`）。
+- `registry.html` の旧テストビューアリンク・未承認の個別テストメッシュリンクを撤去（SHA `bf53ca8fc9860a8a0994694e9818125596a2e21d`）。共通マスタの新16候補は保持し、旧10候補は復活させない。
+- 新16 GLB/WebPはローカルZIPのみ。GitHubへの画像・GLB実体アップロード、公開・回帰テストは未完了。旧DEV/STAGE/PROD/旧OW変更なし。
