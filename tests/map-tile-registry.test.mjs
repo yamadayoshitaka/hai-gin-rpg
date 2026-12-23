@@ -26,18 +26,9 @@ test('preview action-sound IDs are explicit and unique',()=>{
 
 
 const placementCatalog=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-studio/placement-catalog.json',import.meta.url),'utf8'));
-const rockAssy=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-tiles/ASSY_ROCK_001.json',import.meta.url),'utf8'));
-const rockCategory=placementCatalog.categories.find(c=>c.id==='nature').children.find(c=>c.id==='rocks');
-assert.ok(!rockCategory.items.includes('ASSY_ROCK_001'),'unapproved rock ASSY must stay outside terrain-only item list');
-assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.approved,false,'unapproved rock ASSY must remain candidate');
-assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.productionPlacement,false,'unapproved rock ASSY must not auto-enter production');
-assert.deepEqual(placementCatalog.assemblyReferences.ASSY_ROCK_001.materialOptions,rockAssy.parts[0].parameters.materialOptions);
-
-
 const mapStudioHtml=readFileSync(new URL('../dev2-modules/objects/map-studio/index.html',import.meta.url),'utf8');
-assert.ok(mapStudioHtml.includes('id="assemblyPreview"'),'2D catalog must expose candidate 3D viewer link');
-assert.ok(mapStudioHtml.includes('placementCatalog.assemblyReferences?.ASSY_ROCK_001'),'2D catalog must resolve rock ASSY reference');
-assert.ok(mapStudioHtml.includes("o.value!=='ASSY_ROCK_001'"),'unapproved ASSY must not be selectable for production placement');
+assert.equal(load('tile-registry.json').tiles.length,0,'all map tile candidates removed');
+assert.ok(!placementCatalog.assemblyReferences,'deleted ASSY must not appear in 2D catalog');
 
 const loadingViewer=readFileSync(new URL('../dev2-modules/objects/map-studio/viewer.html',import.meta.url),'utf8');
 const screenMaster=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-studio/screen-object-master.json',import.meta.url),'utf8'));
