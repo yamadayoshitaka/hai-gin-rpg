@@ -1595,3 +1595,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 検証: 開発元dev2-objects統合run 51241329380のattempt 3がsuccess。公開先hai-gin-rpg-dev2のPublish DEV2 run 51242721780がrepository_dispatch経由で自動起動しsuccess（2026-12-23 03:59:44 UTC）。手動公開不要の経路を実証。
 - 再発防止: dev2-integrate.ymlのトークン未設定時fail-fast（cef46201）維持。PAT更新・失効時は対象repo/Contents write/Secret値を確認。統合成功と公開先run成功の両方を確認し、ブラウザの実表示版も検証する。秘密値は保存しない。
 - 公開画面のr26表示・2D→3D遷移・カメラ・アクション・地形継ぎ目のスマホ実機確認は未完了。
+
+## 2026-12-23 r27 カメラ注視点・マップチップ品質
+- ユーザー実機r26: スワイプは可能だが目線方向にカメラが向かず、キャラが画面最下部に配置。原因: カメラの注視点がwalkerから4m前方へずれ、視点角度の下限もpitch=.12に固定。scene.mjsで注視点をwalkerの頭部高さ+1.55mへ戻し、カメラ高さ+1.65m、初期pitch=0、上下角度範囲-.35〜.9へ修正（61fad628）。
+- 岩マップチップ: rockFormationMeshの規則的な尖った円錐状の輪郭を、頂点オフセット・半径/リング高さの決定論的変化を加えた9角形の不規則な岩へ改善（464d437a）。軽量単一メッシュ維持。人物GLB変更なし。
+- viewer.htmlをr27表示・r27バンドル参照に更新。テクスチャの反復・地形境界の継ぎ目・自然物の品質10倍という目標は継続課題。今回の変更後のActions・自動公開・スマホ実機確認は未完了。
