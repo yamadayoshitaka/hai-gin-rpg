@@ -118,7 +118,7 @@ try{
  const assets=new Map(registry.items.filter(a=>a.candidateModel&&a.status==='candidate'&&a.active!==false&&['building','object','map_tile'].includes(a.domain)).map(a=>[a.id,a]));
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=terrain-cleared-20261223-r47');
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261223-r48');
  if(MAP_VIEWER_BUILD_ID!=='terrain-cleared-20261223-r47'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
