@@ -1614,3 +1614,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 制約/未解決: cliff/steps/waterは従来の非連続地形扱い。歩行衝突用groundAtは新しい岩盤隆起に未追従のため岩盤で足元のずれが起こり得る。岩盤表面の材質ブレンド・LOD・遠景・スマホ実機テスト・公開確認未完了。実機で地形と歩行を確認し、次は衝突高さを共有関数へ統合する。
 
 - 2026-12-23 r29 Actions失敗の原因と修正: 地形回帰run 51245620809でテスト16/28/29が失敗。旧テスト16は廃止したrock-detail円錐メッシュ(63 indices)を期待。テスト28/29は通常草地の4頂点/三角形補間を期待していたが全タイル4x4細分化で破壊。terrain.mjsで通常地形は旧4頂点構造に戻し岩チップだけ細分化（74fa932c）。terrain-regression.test.mjsの旧円錐岩テストを連続岩盤・決定論性・オーバーレイ不在の検証に置換（c18334aa）。新runの結果は未確認。岩の視覚的隆起と歩行用groundAtの整合は引き続き未解決。
+
+## 2026-12-23 r30 実機スクリーンショットによる地形破綻修正
+- r29実機: 岩盤が空中に浮き裏面露出、剣士が地面に埋没。原因: compile.mjsがwalkCellsから元のtile IDを落とし、scene.mjsがshape:walkableだけで復元したため岩盤判定が失われた。岩盤隆起をwalk.mjsのgroundAtに反映していなかった。周辺通常チップを4頂点に戻したため岩盤の細分化境界と不一致。
+- compile.mjs: walkCellsへ元のtile IDを保存（34d84c21）。scene.mjs: 元IDで復元、r30ビルド（86ca1243）。walk.mjs: rockTerrainRiseを共有し岩および隣接地形の接地高さを同期（9a2d3304、554e2830）。terrain.mjs: 岩から3セル以内の地形も細分化して境界頂点を共有（c0bd216c）。viewer.html r30（549cae17）。
+- 未解決: 岩とcliff/steps/waterの非連続境界、近接岩がある通常地形での三角形補間とbilinear補間の微差、衝突と重力の実機検証、岩の見た目品質。公開Actionsの成功を確認するまで完了扱い禁止。既存GLB・旧環境は変更なし。
