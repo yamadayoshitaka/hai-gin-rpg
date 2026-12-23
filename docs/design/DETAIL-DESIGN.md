@@ -2584,3 +2584,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 前回3画面に続き、残る13画面にも `screen-root-guard.mjs` を接続。アクション/挙動/詳細/生成スタジオ/モデル確認/登録/一覧/レビュー/構造/3Dビューア/2Dマップ/共通スタジオ/物理エンジン。物理エンジンは登録確認後に bundle を動的importする。
 - 代表SHA: 画面 `7924b041f`, `7214b1fed`, `06ca998d`, `4465db666`, `f332fef3a8b8dcf1ffcbf795636e0de8c3478d83`。全HTML走査で未接続画面を検出する回帰テスト SHA `f6e2514e63c0d1034358d173cc9be92f6acbfce5`。
 - 画面登録ゲートは実装完了。ただし各ボタン/スティックの共通アクションマスタ実イベント配線は未完了。最新CI/統合公開とスマホ動作は未確認。
+
+### 2026-12-23 3Dマップ流水音の共通アクション実接続
+- 共通 `action-master.json` に `toggle_water_audio` を追加 SHA `75eda43529edc7282cfbe7862d5f2462f232b051`。
+- `screen-object-master.json` に `water-sound-button` と3Dマップビューアへの配置を追加 SHA `892bed1da37ae8327b2c3b211a0af4e89aef20cc`。
+- `map-studio/viewer.html` の実クリックを `createScreenActionRouter.invoke` 経由に切り替え、登録アクションのみ既存音声処理を実行 SHA `3b2f964351532baaa2daa611e640689dd61aeecb`。
+- マスタと実クリックの整合回帰テスト SHA `338be4f2147870a601903cb09356525b61b9123f`。
+- 残り: その他ボタン/スティックの共通アクション実接続、CI/統合公開、スマホ実機確認。
