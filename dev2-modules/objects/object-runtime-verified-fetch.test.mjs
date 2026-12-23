@@ -94,3 +94,14 @@ test('wrong first GLB chunk type is rejected despite matching SHA256',async()=>{
  const hash=createHash('sha256').update(invalid).digest('hex');
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/chunk.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
 });
+
+test('GLB with incorrect magic is rejected even when digest matches',async()=>{
+ const invalid=bytes.slice();new DataView(invalid.buffer).setUint32(0,0,true);
+ const hash=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/magic.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
+});
+test('GLB JSON chunk shorter than four bytes is rejected',async()=>{
+ const invalid=bytes.slice();new DataView(invalid.buffer).setUint32(12,0,true);
+ const hash=createHash('sha256').update(invalid).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/empty-json.glb',{sha256:hash,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer})}),/INVALID_GLB_HEADER/);
+});
