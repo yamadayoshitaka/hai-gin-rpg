@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r52';
+export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r53';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -197,9 +197,19 @@ if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const
   [...tileSurfaceMaterials.values()][0]||new THREE.MeshStandardMaterial({color:0x647b53,roughness:1});
  const backfillGeometry=new THREE.PlaneGeometry(map.cellSizeM,map.cellSizeM);
  backfillGeometry.rotateX(-Math.PI/2);
+ // Ground under every registered chip also closes subpixel seams at fitted GLB edges.
+ // The 2D height grid remains authoritative; these are only visual supports.
  const backfillCells=[];
+ const cliffSupports=[];
+ const cliffCellKeys=new Set(compiled.instances.filter(p=>p.placementType==='map_tile'&&/CLIFF|WATERFALL/.test(p.assetId||'')).map(p=>tileCellKey(Math.floor(p.position[0]/map.cellSizeM),Math.floor(p.position[2]/map.cellSizeM))));
  for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
-  if(!placedTileCells.has(tileCellKey(x,z)))backfillCells.push({x,z,y:Number(map.cells[z*map.width+x]?.height)||0});
+  const y=Number(map.cells[z*map.width+x]?.height)||0;
+  backfillCells.push({x,z,y});
+  if(cliffCellKeys.has(tileCellKey(x,z))){
+   const neighbors=[[x-1,z],[x+1,z],[x,z-1],[x,z+1]].filter(([nx,nz])=>nx>=0&&nz>=0&&nx<map.width&&nz<map.height);
+   const low=Math.min(y,...neighbors.map(([nx,nz])=>Number(map.cells[nz*map.width+nx]?.height)||0));
+   if(y-low>.1)cliffSupports.push({x,z,top:y-.05,bottom:low-.12});
+  }
  }
  if(backfillCells.length){
   const backing=new THREE.InstancedMesh(backfillGeometry,fallbackMaterial,backfillCells.length);
@@ -207,6 +217,21 @@ if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const
   backfillCells.forEach((c,i)=>{matrix.makeTranslation((c.x+.5)*map.cellSizeM,c.y-.035,(c.z+.5)*map.cellSizeM);backing.setMatrixAt(i,matrix);});
   backing.instanceMatrix.needsUpdate=true;backing.frustumCulled=false;
   scene.add(backing);
+ }
+ if(cliffSupports.length){
+  const supportGeometry=new THREE.BoxGeometry(map.cellSizeM*.995,1,map.cellSizeM*.995);
+  const supportMaterial=tileSurfaceMaterials.get('MAP_TILE_SEAMLESS_ROCK')||fallbackMaterial;
+  const supports=new THREE.InstancedMesh(supportGeometry,supportMaterial,cliffSupports.length);
+  const transform=new THREE.Matrix4(),scale=new THREE.Matrix4(),translate=new THREE.Matrix4();
+  cliffSupports.forEach((c,i)=>{
+   const depth=c.top-c.bottom;
+   scale.makeScale(1,depth,1);
+   translate.makeTranslation((c.x+.5)*map.cellSizeM,(c.top+c.bottom)/2,(c.z+.5)*map.cellSizeM);
+   transform.multiplyMatrices(translate,scale);
+   supports.setMatrixAt(i,transform);
+  });
+  supports.instanceMatrix.needsUpdate=true;supports.frustumCulled=false;
+  scene.add(supports);
  }
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now(),gaitElapsed=0;const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 人物GLB読込成功':compiled.testAvatarModel?' / 人物GLB失敗・代替剣士':' / テスト剣士');versionTag.setAttribute('role','status');panel.append(versionTag);
