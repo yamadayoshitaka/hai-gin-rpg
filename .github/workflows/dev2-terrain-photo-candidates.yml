@@ -1,0 +1,27 @@
+name: DEV2 photographic terrain candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-terrain-photo-candidates.yml'
+      - 'dev2-modules/objects/map-tiles/import_photo_pbr.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidates:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python dev2-modules/objects/map-tiles/import_photo_pbr.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-photo-pbr-candidates
+          path: /tmp/dev2-photo-pbr
+          retention-days: 14
