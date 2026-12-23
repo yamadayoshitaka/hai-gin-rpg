@@ -1768,3 +1768,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Tests: `dev2-modules/objects/map-studio/terrain-candidate-loader.test.mjs` asserts shared texture identity and one network load for base/atlas aliases.
 - Code commits: `1ee577845de5bd21d45322a162ef0d7ac743af14`, `37c7c5c4742ba237a7ee62fb25c2a8c8dba26141`; test commit `daa0952dc588c75fe271da4ae7b829c96be5fa3f`.
 - Verification: commits saved; CI run and visual verification not yet performed. Atlas candidates still require source image, generation, explicit approval, and material selection in the viewer. No GLB or old-branch modifications.
+
+### 2026-12-23 DEV2 atlas shared-texture lifecycle and bundle caveat
+- Change: `dev2-modules/objects/map-studio/scene.mjs` disposes unique candidate texture objects via `Set` when loading completes after scene disposal and on normal scene disposal; avoids double disposal after the 16-variant loader introduced aliases.
+- Implementation commit: `0d52d2b87e00441d1ead35ae32765360f756d70b`.
+- Critical deployment dependency: `viewer.html` imports `scene.bundle.js?v=terrain-loading-20261223-r43`, not `scene.mjs` directly. Changes to source modules require rebuilding and committing `scene.bundle.js` before they affect the published viewer. No bundle rebuild or CI execution was performed in this change.
+- Status: source-only change; not yet tested or published. No approval of candidate textures, no GLB regeneration, no changes to old branches.
