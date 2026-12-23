@@ -262,6 +262,30 @@
       "label": "2Dマップ編集に戻る",
       "category": "navigation",
       "requestedState": null
+    },
+    {
+      "id": "hierarchy_add",
+      "label": "世界階層追加",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_save",
+      "label": "世界階層保存",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_export",
+      "label": "世界階層JSON出力",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_import",
+      "label": "世界階層JSON読込",
+      "category": "world_hierarchy",
+      "requestedState": null
     }
   ],
   "policy": {
