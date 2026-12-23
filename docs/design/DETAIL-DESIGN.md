@@ -1651,3 +1651,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r35実機: 人物GLB表示成功、カメラ追従中に意図と逆方向へ移動。原因: moveWalkerの入力変換に毎フレームfollowYawを使い、移動→カメラ旋回→移動座標回転の正帰還が発生。特にスティック下入力で方向が反転。
 - scene.mjs: スティックpointerdown時のfollowYawをstickMoveYawとして保存。ドラッグ継続中の移動ベクトル変換には固定stickMoveYawを使用し、カメラ自動旋回と入力座標系を分離。pointerupで次ジェスチャから新方向を採用。SHA e56e933f。viewer.html r36 SHA a404c34f。ビルドstick-heading-lock-20261223-r36。
 - 未解決: キャラモデルの正面軸（GLB）とheading+PIの整合、手動カメラ回転中の操作仕様、実機検証・公開待ち。旧環境変更なし。
+
+## 2026-12-23 r37 上下スティック時の身体向き逆転
+- 実機画像はr35表示でr36未反映。根本原因: movementHeading(dx,dz)=atan2(dx,dz)に対し、scene.mjsでswordsman.rotation.y=heading+PIと180度反転を加えていた。カメラのdesiredYaw=atan2(-dx,-dz)とは別に身体が逆方向を向く。
+- scene.mjs: swordsman.rotation.y=headingへ変更し、入力方向と身体正面を一致させる。SHA a3a120c0。viewer.html r37 SHA 3549ec0b。ビルド facing-axis-20261223-r37。
+- 注意: 既存簡易剣士と外部GLBの正面軸が同じとは限らず、個別モデルの軸補正が必要になる場合がある。r37公開/実機検証は未完了。旧環境変更なし。
