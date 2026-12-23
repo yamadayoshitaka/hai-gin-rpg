@@ -1,46 +1,34 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
-import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
-await requireRegisteredScreen('objects/registry','map-studio/screen-object-master.json');
-
-import {loadJSON,element,objectId,href} from './studio-ui.mjs';
-import {buildObjectGraph} from './object-graph.mjs';
-const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script>
+(function(){
+const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
+const valid=x=>x&&x.active!==false&&!['retired','deleted','disabled'].includes(x.status);
+const group=x=>x.categoryId==='map_tile'?'map_tile':x.categoryId||'other';
+const labels={map_tile:'マップチップ',person:'人物',building:'建物',furniture:'家具'};
+const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
+const fetchTimeout=async(url,ms=12000)=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}};
+async function start(){
 try{
- 
- const registry=await loadJSON('./registry.json?v='+Date.now());
- const transfer=await loadJSON('./asset-transfer.json').catch(()=>({files:[]}));
- const graph=buildObjectGraph(registry,transfer);
- if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
- const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false&&(x.testStage===true||(x.categoryId!=='map_tile'&&x.domain!=='map_tile')||(!!x.surface?.repoPath&&!!x.texture?.repoPath&&x.approved===true)));
- // Canonical registry is the only object-list source; no hard-coded tile or ASSY injection.
- const allItems=items;
- if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
- const taxonomy=await loadJSON('./object-categories.json').catch(()=>({groups:{},labels:{}}));
- const groupOf=x=>x.categoryId==='map_tile'?'map_tile':taxonomy.groups?.[x.categoryId]||x.categoryId||'other';
- const categoryLabel=id=>id==='map_tile'?'マップチップ':taxonomy.labels?.[id]||id;
- for(const category of [...new Set(allItems.map(groupOf))].sort())c.append(element('option',categoryLabel(category),{value:category}));
- const params=new URLSearchParams(location.search);if(params.get('domain')){const category={object:'furniture',building:'building',map_tile:'map_tile',person:'person'}[params.get('domain')];if(category)c.value=category;}
- const expanded=new Set(['map_tile','building','person','furniture','other']);
- function render(){
- const term=q.value.trim().toLowerCase();
- const rows=allItems.filter(x=>(!c.value||groupOf(x)===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
- status.textContent=rows.length+' / '+allItems.length+' 件';
- const state=x=>x.status==='material-draft'?'未承認':/failed|error/i.test(String(x.status))?'生成失敗':x.categoryId==='map_tile'&&x.approved===true&&x.surface?.repoPath?'登録済み':graph.resolve(x.id).ok?'承認済':'未承認';
- const groups=new Map();
- for(const x of rows){const k=groupOf(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
- const order=['map_tile','building','person','furniture','other'];
- list.replaceChildren(...[...groups].sort(([a],[b])=>(order.indexOf(a)<0?999:order.indexOf(a))-(order.indexOf(b)<0?999:order.indexOf(b))||a.localeCompare(b)).map(([key,entries])=>{
- const d=element('details','');d.open=!!term||!!c.value||expanded.has(key)||(!expanded.size&&key==='map_tile');
- d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
- d.addEventListener('toggle',()=>{if(d.open)expanded.add(key);else expanded.delete(key);});
- for(const x of entries){const a=element('article','');if(x.testStage===true){a.append(element('a',x.name,{href:x.viewer}),element('div','GLB未登録のチップは非表示／登録後に16種類を検証'));d.append(a);continue;}if(x.status==='material-draft'){a.append(element('div',x.name+' ('+x.materialName+')'),element('div',x.placeable?'2D配置可能・画像/GLBのGitHub実体登録待ち／未承認':'地形材質候補・画像未登録／未承認'),...(x.placeable?[element('a','2Dマップに配置',{href:'./map-studio/index.html?'+new URLSearchParams({tile:x.tileId})})]:[]),element('div','新規GLB・WebPの公開待ち'),element('a','マップチップ仕様を見る',{href:'./map-tiles/README.md'}),element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));d.append(a);continue;}const target=x.categoryId==='map_tile'?'./viewer.html?'+new URLSearchParams({objectId:x.id}):x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
- if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
- else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
- a.append(element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));a.append(element('div',state(x)));d.append(a);}
- return d;
- }));
- }
- // Unregistered generated prototypes must not appear outside the common object master.
- q.addEventListener('input',render);c.addEventListener('change',render);render();
-}catch(e){status.textContent='読込失敗: '+e.message;console.error('DEV2 registry load failure',e);}
+const data=await fetchTimeout('./registry.json?v='+Date.now());
+if(!Array.isArray(data.items))throw Error('registry.items不正');
+const items=data.items.filter(valid);
+const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
+for(const g of counts.keys()){const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
+const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
+function render(){
+const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
+status.textContent=rows.length+' / '+items.length+' 件';list.replaceChildren();
+for(const g of ['map_tile','building','person','furniture',...counts.keys()]){
+if(list.querySelector('[data-group="'+g+'"]'))continue;
+const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
+const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
+for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_tile'?'./viewer.html?objectId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
+a.append(link((x.name||x.id)+' ('+x.id+')',target));if(x.viewerEnabled)a.append(link('3Dビューアを開く',target));
+const state=document.createElement('div');state.textContent=x.categoryId==='map_tile'&&x.surface?.repoPath?'登録済み':(x.status||'未承認');a.append(state);d.append(a);}
+list.append(d);
+}}
+q.addEventListener('input',render);category.addEventListener('change',render);render();
+}catch(e){status.textContent='読込失敗: '+(e.name==='AbortError'?'通信タイムアウト':e.message);}
+}
+start();
+})();
 </script></body></html>
