@@ -2374,3 +2374,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - SHA: `d55d354aca9ab66fe1cc9ad22cae7bd62a0b6584`, `dc1ab50dba97ab2afae9f58d4d613edc6fb42ffb`, `be0b451300b3fa4c74f09f7e57f46f72e40c665c`。
 - 検証: GitHubコミット成功。前段の統合run `51289845787` 成功。今回の泡変更のActions・公開・実機目視は未確認。
 - 残: 岩のASSY移植、泡の見た目・水材質・透過ソートの実機検証。旧品質オブジェクトの完全置換は未完了。
+
+### 2026-12-23 流水ASSYの軽量川岸岩を本編に段階追加
+- `map-studio/compile.mjs`: 水チップの陸側境界に、決定的ハッシュで疎に5頂点/6面の岩を配置。`water-bank-rock`共有STONEマテリアル・単一indexed meshへ統合。泡・水面・河床の既存グループと独立し、画面/カメラ/操作は変更しない。
+- `terrain.test.mjs`: 1セル水面の岩5頂点/18 indexと有限座標を回帰確認。
+- SHA: `f1c037b087719bb06d048982d8895ef877c6ae39`, `eb0d9079dbaa79e0cddd1bfa712e4963c03ea2d3`。
+- 検証: GitHub書込成功。直前の泡変更の地形回帰run `51290273233` は成功、統合run `51290273228` は確認時点でqueued。今回の岩変更後の統合/公開/実機目視は未確認。
+- 制約: 今回は軽量手続き生成岩であり、高品質候補GLBの完全置換ではない。岩材質/造形品質、泡の実機表示、公開状態を継続検証。
