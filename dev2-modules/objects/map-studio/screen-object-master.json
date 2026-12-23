@@ -328,6 +328,14 @@
       "label": "map-studio/viewer.html",
       "components": [
         {
+          "ref": "analog-stick",
+          "anchor": "bottom-left",
+          "offsetPx": [
+            16,
+            24
+          ]
+        },
+        {
           "ref": "water-sound-button"
         },
         {
