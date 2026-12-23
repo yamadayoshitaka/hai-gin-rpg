@@ -46,7 +46,7 @@
     "objectMaster": "../registry.json",
     "actionMaster": "../action-master.json",
     "actionRules": "../action-rules.json",
-    "dispatchContract": "UI event -> screen component binding -> registered action ID -> action runtime -> object master target",
+    "dispatchContract": "screen master component event binding -> action master ID -> generic action runtime -> live object master",
     "prohibit": [
       "hardcoded-object-id-in-screen",
       "screen-local-behavior-logic",
@@ -56,6 +56,10 @@
     "unregisteredScreenPolicy": "reject",
     "unregisteredActionPolicy": "reject",
     "deletedObjectPolicy": "hide-and-reject-action",
-    "scope": "all-existing-and-future-screens"
+    "scope": "all-existing-and-future-screens",
+    "router": "../screen-action-router.mjs",
+    "screenLayouts": "screen-layouts.json",
+    "validation": "reject unknown screen/component/action/object",
+    "deletionPropagation": "all UI queries and dispatches resolve against live object master"
   }
 }
