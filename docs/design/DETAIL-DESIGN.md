@@ -1973,3 +1973,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - On narrow mobile screens, the model-state message below a 48vh viewer is easy to miss. Added an in-viewport status overlay for no selection, loading, missing/unpublished GLB and load errors; hide overlay on successful GLB load. Local GLB preview remains supported.
 - Commit `907f3e1c55c2ad46efb1f81a10ebc3def2a45311` (`dev2-modules/objects/index.html`).
 - Prior `a9c45f8185` integration/REG04/05/07 success verified (integration run 51264025922). Public Publish DEV2 run 51264186070 was in progress; this latest overlay change is not yet verified as deployed.
+
+
+### 2026-12-23 DEV2 マップチップPBR微細法線の第一段階
+- 原因: 個別3Dプレビューの手続き型地形は128px色ノイズのみ、roughness固定1で、岩・土・草の微細な陰影が不足。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 既存16材質ID・WebP候補・流水ASSYを維持し、プレビュー用色テクスチャから周期境界サンプリングで微細NormalMapを生成。材質別法線強度とroughnessを指定し、同じNormalMapをキャッシュ。UV repeat=3、最大異方性4、128pxを維持。
+- 実装コミット: `a08bbc46463742202d0f236b0eac04c0cca40002`（dev2-objectsのみ）。
+- 検証: GitHubファイル更新成功。ブラウザ視覚評価・Pixel 8a性能測定・Actions・dev2統合・Pages公開は未検証。
+- 未解決: 色ノイズ由来の法線は本格的な岩亀裂/草密度差/湿潤土/砂利粒径差ではない。外部WebP候補には同じNormalMapを使う暫定実装。高品質PBR BaseColor/Normal/Roughnessの正式生成、流水透明度、岩石ASSY、公開検証は次工程。
