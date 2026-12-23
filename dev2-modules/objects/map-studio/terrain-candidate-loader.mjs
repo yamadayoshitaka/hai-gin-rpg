@@ -3,9 +3,13 @@ export const CANDIDATE_MATERIALS={grass:'grass',soil:'dry_soil',rock:'rock',sand
 // Bound optional texture loading so a missing remote asset cannot block the viewer.
 export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/generated/',timeoutMs=30000){
  const deadline=Date.now()+Math.max(1,timeoutMs);
- const bounded=(promise)=>new Promise(resolve=>{
-  const timer=setTimeout(()=>resolve(null),Math.max(1,deadline-Date.now()));
-  Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},()=>{clearTimeout(timer);resolve(null);});
+ const bounded=(promise,onLate)=>new Promise(resolve=>{
+  let finished=false;
+  const timer=setTimeout(()=>{finished=true;resolve(null);},Math.max(1,deadline-Date.now()));
+  Promise.resolve(promise).then(value=>{
+   if(finished){onLate?.(value);return;}
+   finished=true;clearTimeout(timer);resolve(value);
+  },()=>{if(!finished){finished=true;clearTimeout(timer);resolve(null);}});
  });
  const base=new URL(root,import.meta.url);
  const response=await bounded(fetch(new URL('manifest.json',base),{cache:'no-store'}).catch(()=>null));
@@ -16,7 +20,7 @@ export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/gene
  const loader=new THREE.TextureLoader(),result=new Map();
  await Promise.all(Object.entries(CANDIDATE_MATERIALS).map(async ([id,name])=>{
   const file=available.get(name);if(!file||!/^[-a-zA-Z0-9_]+[.]webp$/.test(file))return;
-  const texture=await bounded(loader.loadAsync(new URL(file,base).href).catch(()=>null));
+  const texture=await bounded(loader.loadAsync(new URL(file,base).href).catch(()=>null),late=>late?.dispose?.());
   if(!texture)return;
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
   texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;result.set(id,texture);
