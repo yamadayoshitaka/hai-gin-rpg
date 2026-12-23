@@ -3193,3 +3193,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真PBR GLB規格検証・接線修正
 - Khronos gltf-validatorを候補生成Actionsに接続 (`0ed1dffa`)。run 51372071746 成功、11候補全てエラー0、各1件のMESH_PRIMITIVE_GENERATED_TANGENT_SPACE警告。artifact 17679956291。
 - `build_photo_glb.py` (`b6fdcfd4`) で各面のUV方向から正規化TANGENT VEC4とhandednessを生成・埋込。端末間の法線マップ描画差を抑制する目的。再検証未確認。登録・承認・公開・実機品質未確認。
+
+
+### 2026-12-24 写真PBR候補マスタ登録工程
+- run 51372395478で11件全てglTFエラー0・警告0、artifact 17679502716。
+- `.github/workflows/dev2-terrain-photo-register.yml` (`940957b1`, `39ef54eb`) を追加。検証済みartifactを取得、SHA256・検証結果確認、photo-candidates配下へGLB/メタデータ保存、共通registryへMAP_TILE_PHOTO_*を未承認候補として追加。既存MAP_TILE_SEAMLESS_*を保持。dev2-objects限定。push起動/dispatch対応。実行成功・統合・ビューア表示は未確認。
