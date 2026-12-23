@@ -25,5 +25,10 @@ try{
  release();
  await new Promise(resolve=>setTimeout(resolve,0));
  assert.equal(disposed,1,'late GPU texture must be disposed');
- console.log('candidate terrain approval, timeout, late-disposal and fallback tests passed');
+ class ThrowingTextureLoader{loadAsync(){throw Error('decode setup failed');}}
+ const throwing=await loadCandidateTerrainTextures({...THREE,TextureLoader:ThrowingTextureLoader},'../map-tiles/generated/',15);
+ assert.equal(throwing.size,0,'synchronous texture loader failure must preserve procedural fallback');
+ globalThis.fetch=()=>{throw Error('fetch setup failed');};
+ assert.equal((await loadCandidateTerrainTextures(THREE,'../map-tiles/generated/',15)).size,0,'synchronous fetch failure must preserve fallback');
+ console.log('candidate terrain approval, timeout, late-disposal, sync-error and fallback tests passed');
 }finally{globalThis.fetch=original;}
