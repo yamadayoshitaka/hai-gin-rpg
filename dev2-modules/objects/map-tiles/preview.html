@@ -59,7 +59,7 @@ async function applyCandidateGlb(id,revision){
   stats.textContent='実ファイルGLB候補を読込 / 頂点 '+geometry.attributes.position.count+' / 三角形 '+geometry.index.count/3+'。正式画像・物理は未統合。';
  }catch(e){console.warn('GLB candidate unavailable, using procedural mesh',id,e)}
 }
-function build(){const revision=++buildRevision;if(terrain){scene.remove(terrain);terrain.geometry.dispose();terrain.material.dispose()}if(water){scene.remove(water);water.geometry.dispose();water.material.dispose();water=null;waterFlowTexture=null}
+function build(){const revision=++buildRevision;if(terrain){scene.remove(terrain);terrain.geometry.dispose();terrain.material.dispose()}if(water){scene.remove(water);water.geometry.dispose();water.material.dispose();waterFlowTexture?.dispose();water=null;waterFlowTexture=null}
 const geo=new THREE.PlaneGeometry(size,size,grid,grid);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,height(pos.getX(i),pos.getZ(i)));geo.computeVertexNormals();terrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:previewTexture(sel.value),roughness:1,side:THREE.DoubleSide}));scene.add(terrain);void applyCandidateTexture(sel.value,revision);void applyCandidateGlb(sel.value,revision);
 if(shape.value==='river'){const g=new THREE.PlaneGeometry(2.4,size,12,48);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const z=p.getZ(i),x=p.getX(i);p.setXYZ(i,x+.6*Math.sin(z*.45),-z*.13-0.75,z)}g.computeVertexNormals();
 const c=document.createElement('canvas');c.width=c.height=128;const ctx2=c.getContext('2d');ctx2.fillStyle='#4b9bb0';ctx2.fillRect(0,0,128,128);
