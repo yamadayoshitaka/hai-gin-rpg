@@ -2526,3 +2526,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `terrain-regression.test.mjs` の旧固定岩/滝メッシュ・旧メッシュ頂点前提の3テストを、共通マスタ駆動コンパイルの地形セルメタデータと旧生成物非復活の検証に変更 SHA `6af32e8049050dbcd51adaa63d2eebb34be0007e`。Actions成功は未確認。
 - `screen-action-router.mjs` に既存 `screen-layouts.json` と `ui-components.json` の合成機能を追加。未登録UI部品を持つ新規画面は拒否 SHA `b16589bd507f2954a4a2872deeef5992483b531c`。検証追加 SHA `a209cc91c8ee7528dc5f1a294c6922b241b14a0f`。
 - 全画面の実イベント接続・固定ID撤去・公開検証は未完了。新規画面の登録検証は共通関数の単体テスト段階。
+
+### 2026-12-23 マスタ変更即時反映
+- 共通ルーターのオブジェクト一覧/参照/アクション検証を毎回現在の共通マスタから解決する方式に変更。生成時の固定スナップショットを撤去し、削除・retired・disabled・active=falseを即時除外 SHA `0c01cc4062fd2d35da7eef0fa157868c04a0aaf7`。
+- 同一ルーター生成後のマスタ削除・無効化連動テスト追加 SHA `405fcf2d66fa9390d7a4640c172f5b2e2b91c487`。
+- 未完了: 既存全画面への実配線、画面マスタ完全登録、固定一覧/固有アクション撤去、全画面自動監査、最新統合公開/実機検証。
