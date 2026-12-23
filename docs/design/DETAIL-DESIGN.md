@@ -2668,3 +2668,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 スティック捕捉ポインタの連続入力補正
 - `map-studio/viewer.html`: captureされた同一pointerIdの移動は、指がスティック表示領域の外へ出ても共通アクションルートへ通知する。別指のpointerdownによる操作ポインタ上書きを防止。
 - コミット `ddb1d89eb1b563edaa6c6edd2cb1c1ad491f0765`。GitHub保存成功。実機・ビルド・公開未検証。scene.bundle.jsは変更していないため移動物理共通化は未完了。
+
+### 2026-12-23 スティック入力の画面非表示時リセット
+- `dev2-modules/objects/map-studio/viewer.html`: `visibilitychange` でページ非表示時にゼロ軸通知・操作ポインタ解除を追加。`blur` と共通関数化。共通アクション通知Promiseの失敗をcatchし未処理拒否を防止。
+- コードSHA `4691aa526d758614f4fd2f7d6b6eb36881f3b286`。GitHub書込確認。CI/統合/公開/実機は未検証。scene.bundle.jsは変更していない。実移動物理の共通化は未完了。
