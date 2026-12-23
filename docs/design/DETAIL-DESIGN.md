@@ -1474,3 +1474,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 15件GLB検証統合完了: Run 51205001604 (#87) success、Run 51205021384 (#88) success。後者job 158157627951ログで tests 15 / pass 15 / fail 0 を確認。dev2/objects/object-runtime-verified-fetch.test.mjs のblob SHA 3ac06b5d034c51d2d640b16f788023bc2f00b1f8、追加3ケースと軽量モックが反映済み。dev2/manifest.json の objects.sourceRevision は 7622f9408cd7f87e6fccb3671f7075db32eefcf8。
 - 公開先GitHubリポジトリの最新コミットは559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58（変更前から同一）。Pagesの最新公開反映は別途Actions/served-file検証が必要。承認済みGLBとAndroid実機の実動作は未検証。
+
+- 2026-12-23 公開・承認データ追跡: dev2-objects の registry.json は計227件（legacy-imported 214、candidate 13、approved 0）。asset-transfer.json の .glb パス登録は0件。したがって承認済み実GLBのエンドツーエンド実読み込みは現状データでは実施不可。候補を自動承認しない。
+- 公開先 hai-gin-rpg-dev2 の確認できる直近成功 workflow_dispatch Run は51201173753（#35）。今回の15件成功統合Run 51205021384 より後の公開成功RunはGitHubのコミット紐付け照会では未確認。Pagesの実配信URLへの直接HTTP照会はこの実行環境でDNS接続できず未確認。公開成功の推定・捏造をしない。
