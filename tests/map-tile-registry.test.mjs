@@ -61,6 +61,9 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  assert.ok(html.includes('new THREE.BufferAttribute(contactColors,4)'), 'contact halo must use vertex RGBA fade');
  assert.ok(html.includes('async function applyRockCandidateTexture(id,revision)'), 'rock preview must support candidate WebP textures');
  assert.ok(html.includes('const candidateTextureRequests=new Map()'), 'candidate WebP requests must be shared');
+ assert.ok(html.includes('const rockPositions=rockGeometry.attributes.position'), 'rock geometry must expose low-poly deformation');
+ assert.ok(html.includes('rockPositions.setXYZ(i,x*radius,y*radius,z*radius)'), 'rock silhouette must be displaced');
+ assert.ok(html.includes('rockGeometry.computeVertexNormals()'), 'rock deformation must update normals');
  assert.ok(html.includes('candidateTextureRequests.has(id)'), 'concurrent candidate loads must deduplicate');
  assert.ok(html.includes('const tex=await loadCandidateTexture(id)'), 'terrain and rock previews must use shared loader');
  assert.ok(html.includes('revision===rockTextureRevision&&rockMesh'), 'rock candidate loading must ignore stale results');
