@@ -1479,3 +1479,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開先 hai-gin-rpg-dev2 の確認できる直近成功 workflow_dispatch Run は51201173753（#35）。今回の15件成功統合Run 51205021384 より後の公開成功RunはGitHubのコミット紐付け照会では未確認。Pagesの実配信URLへの直接HTTP照会はこの実行環境でDNS接続できず未確認。公開成功の推定・捏造をしない。
 
 - 2026-12-23 承認済みGLBランタイム防御テストを追加（object-runtime-verified-loader.test.mjs）: HTTP(S)以外のベースURL拒否、ダイジェスト不正時の取得/パース禁止、candidateパスの承認済み偽装拒否。最終テスト修正コミット d66ae8c8793836f3014435c989e80f475237f0d0。統合監視パスをloader/gate/testにも拡張（5d60af578355f204f431f120a23a7f53db1c1153）。既存15件と合わせて18件構成。最新Actions成功は未確認。承認済み実GLBが0件のため実モデルE2E試験は保留。
+
+- 2026-12-23 18件統合Run 51210032765 (#89) は failure（17 pass / 1 fail）。失敗は non-HTTP runtime base のテスト側正規表現 `/HTTP\\\\(S\\\\) base URL required/` の過剰エスケープであり、ランタイム処理の失敗ではない。エラーの型と文字列を直接照合するassertへ修正（コミットea46243744265502f74e5a84f8e60866d632fc99）。再実行の成功は現時点未確認。
