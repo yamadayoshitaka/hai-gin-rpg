@@ -2389,3 +2389,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `scene.mjs`: ビルドIDをr45に同期。既存3Dビューア、カメラ、スティック、2D→3D導線は維持。
 - SHA: `ee8bd6ae8156702b95af24e3a247159612014cda`, `e9e1041cb0cde68bd4ba023a131ded2881b65d8e`, `9831d535a65b15690cb7abc17654f15a6bdb5bd1`。
 - 検証: GitHubコミット成功。Actions/DEV2公開/実機音声は未確認。音声は位置連動・水量連動ではない簡易環境音。水面アニメーションと岸縁の画質改善、音量/位置制御は未解決。
+
+### 2026-12-23 ユーザー指示：旧3Dマップの一時表示停止（r46）
+- 目的: 既存の低品質3Dマップをいったん消し、今後の流水ASSY等の高品質資産への置換を分かりやすくする。
+- `map-studio/scene.mjs`: `renderLegacyTerrain=false` により `compiled.terrain` の描画メッシュ生成を停止。2D原本、地形データ、歩行判定・衝突メタデータ、人物、カメラ、スティック、既存ビューアは保持。旧3D地形の描画だけ停止し、原本データは削除しない。
+- `map-studio/viewer.html`: 表示番号をr46（旧3Dマップ表示停止）に更新。scene.bundleのビルドIDもr46で一致させる。
+- SHA: `beb15572948e9754e186183ae69e0a24b10c1f34`, `1854afdd5e6c0da78adbee23ce0b24f298d8cd54`。
+- 検証: GitHub書込成功。Actions統合/公開/実機表示は未確認。新ASSYの置換が完了するまで旧地形は表示しない。旧DEV/STAGE/PROD/OW変更禁止。
