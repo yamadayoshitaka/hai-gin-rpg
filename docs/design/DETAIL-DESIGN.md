@@ -2516,3 +2516,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 一元管理移行と統合ゲート改修継続
 - 統合run 51301172056失敗原因: `.github/workflows/dev2-integrate.yml` が廃止した固定地形デモの `placedTiles`、`tileRegistry`、固定三角形数を要求。新規空マップ契約と共通オブジェクトマスタを使う検証に変更 SHA `34fbc61f9b6c247b6b3d6c33291d3ed5ce675deb`。
 - 地形回帰run 51301738747は旧固定滝・河川デモなど4テスト失敗。未解決。全画面ルーター実接続・全画面マスタ登録・公開成功も未解決。完了報告禁止。
+
+### 2026-12-23 全画面一元管理継続・地形統合修正
+- 旧固定川デモを前提とする地形回帰テストを、削除済み旧地形が再生成されない検証へ置換 SHA `896317641c0bbdf0ea1171c93acd4401ffaace8e`。
+- 2Dマップの初期セルに旧 `grass` IDが残る不具合を修正。共通マスタの最初の有効な地形を初期値とし、孤立した旧IDを `orphanedTileId` に保持して有効地形へ置換 SHA `d3ed91503acfbcca4087df49d3cf228fc637dc9e`。既存保存データの全読込経路の検証は未完了。
+- 統合 Actions は SHA `34fbc61f` 時点で成功。以降の変更の統合/公開成功は未確認。全画面のルーター実接続と固定コード除去は未完了。
