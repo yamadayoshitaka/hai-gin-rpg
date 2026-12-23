@@ -1589,3 +1589,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 自動公開トークン: ユーザーがDEV2_PUBLISH_TOKENのSecret登録完了を申告。秘密値は取得・記録しない。検証トリガーとしてdev2-modules/objects/map-studio/viewer.htmlへ非機能HTMLコメント追加（293a9167）。dev2-objectsの統合run 51241329380がqueuedになったことを確認。公開先Publish DEV2の新runは確認時点で未発生。以後runの成功/失敗・公開版r26表示まで検証する。旧run 51238983428はtoken未設定時のfail-fastにより失敗。
 
 - 2026-12-23 自動公開検証結果（重要）: Secret登録後、dev2-objects検証コミット293a9167で統合run 51241329380実行。1回目はdispatchでHTTP403 Resource not accessible by personal access token。ユーザーがfine-grained PATのContents Read and write追加を申告したためfailed jobs再実行（attempt 2）したが、再び同一403（03:54:39 UTC）。統合・ビルド工程は成功、公開先hai-gin-rpg-dev2に新Publish DEV2 runなし。PATの実際のRepository access対象、Resource owner、Contents権限の保存・承認状態、Actions Secretに保存されたトークンの同一性をユーザー側で再点検。トークンの文字列は取得・記録しない。原因が確定するまで自動公開成功扱い禁止。
+
+## 2026-12-23 DEV2自動公開復旧・確定記録
+- 原因: 開発元Actions Secret DEV2_PUBLISH_TOKENのfine-grained PATに公開先hai-gin-rpg-dev2へのContents: Read and writeが不足。Actions: Read and writeだけではPOST /repos/.../dispatchesがHTTP403 Resource not accessible by personal access tokenとなる。ユーザーがContents: Read and writeを追加・保存。
+- 検証: 開発元dev2-objects統合run 51241329380のattempt 3がsuccess。公開先hai-gin-rpg-dev2のPublish DEV2 run 51242721780がrepository_dispatch経由で自動起動しsuccess（2026-12-23 03:59:44 UTC）。手動公開不要の経路を実証。
+- 再発防止: dev2-integrate.ymlのトークン未設定時fail-fast（cef46201）維持。PAT更新・失効時は対象repo/Contents write/Secret値を確認。統合成功と公開先run成功の両方を確認し、ブラウザの実表示版も検証する。秘密値は保存しない。
+- 公開画面のr26表示・2D→3D遷移・カメラ・アクション・地形継ぎ目のスマホ実機確認は未完了。
