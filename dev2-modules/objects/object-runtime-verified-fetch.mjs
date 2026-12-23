@@ -2,7 +2,7 @@
 export async function fetchVerifiedRuntimeGlb(url,{sha256,fetchImpl=fetch,cryptoImpl=globalThis.crypto}={}){
  if(!/^[0-9a-f]{64}$/.test(sha256??''))throw new Error('APPROVED_MODEL_DIGEST_MISSING_OR_INVALID');
  if(!cryptoImpl?.subtle?.digest)throw new Error('SHA256_UNAVAILABLE');
- const response=await fetchImpl(url,{cache:'no-store',credentials:'same-origin'});
+ const response=await fetchImpl(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});
  if(!response.ok)throw new Error('APPROVED_MODEL_FETCH_FAILED');
  // Reject redirects outside the requested origin when the fetch response exposes its final URL.
  if(response.url&&new URL(response.url).origin!==new URL(url).origin)throw new Error('APPROVED_MODEL_CROSS_ORIGIN_REDIRECT');
