@@ -2810,3 +2810,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-tiles/seamless-stage.html` を追加（SHA `3fb82734b13e80b0c6f832691d376b8eb9a53497`）。`./glb/{id}.glb` のみを読み込み4×4配置。GLB未存在は代替モデルを出さず未登録数を表示。
 - 共通 `registry.json` に `MAP_TILE_SEAMLESS_TEST_STAGE` を未承認のテストステージとして登録（SHA `d589dda3505cab96eb00398813cc83665d2911f9`）。`registry.html` はテストステージを一覧に表示、個別チップはGLB+WebP両方登録済みのみ表示（SHA `647d22dd4a80588fda24f7aaf80f4c53e9a0f774`）。画面構成マスタに登録（SHA `9b0b7f78d678bf48047631b4f7030231c53eae5b`）。
 - 未完了: GLB/WebPバイナリのGitHub転送、各チップの正本 `repoPath` 接続、個別GLBビューア、公開/実機受入。旧DEV/STAGE/PROD/旧OW変更なし。
+
+### 2026-12-23 未生成マップチップ候補・テストステージ完全撤去（ユーザー指示）
+- ユーザー受入条件: 実GLB・テクスチャがGitHubに存在するチップだけ共通オブジェクト一覧に登録。実体なしのステージは登録しない。
+- `registry.json`: `MAP_TILE_ATLAS_*` 16候補と `MAP_TILE_SEAMLESS_TEST_STAGE` 1件を物理削除、239→222件（SHA `321f61aff024e3df175be3ce2f04d80ec9aec5a3`）。旧10件も引き続き不在。
+- `map-studio/screen-object-master.json`: テストステージの画面登録を削除（SHA `7b1fe9b2f80ee71124cb9ce9347dbebb2029ad84`）。`map-tiles/seamless-stage.html` の実ファイルを削除（SHA `b3be6cf0c575f3f80e58769fff692b9d22f136ca`）。
+- 既存の建物211件・人物2件・家具9件は維持。共通アクションマスタは維持。新16GLB/WebPはチャット内ZIPにのみ存在しGitHub未登録。DEV2統合/公開は未確認。
