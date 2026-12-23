@@ -150,3 +150,13 @@ test('compiled map removes instances not present in the live object master befor
  const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
  assert.equal(html.split('data.instances=data.instances.filter(p=>assets.has(p.assetId));').length-1,2);
 });
+
+test('map walking test starts via common screen and action masters',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(c=>c.id==='walk-test-button').events.press,'start_walk_test');
+ assert.ok(actions.actions.some(a=>a.id==='start_walk_test'));
+ assert.match(html,/componentId:'walk-test-button',eventId:'press'/);
+});
