@@ -1,3 +1,8 @@
+### 2026-12-23 マップチップCI実行接続・説明整合
+- `.github/workflows/dev2-terrain-regression.yml` SHA `df5bfb79ea8544f85a7f6e981d6ef98565e42cb5`：map-tiles/、registry.html、登録テスト変更時に `node --test tests/map-tile-registry.test.mjs` を実行するように変更。従来のmap-studio回帰も維持。
+- `dev2-modules/objects/map-tiles/preview.html` SHA `9517cf3e609a3e31229314b55cafdbff753e7adf`：画面の旧説明を修正し、候補WebP／合成音／未完成の正式GLB・物理の区別を明示。
+- CIの新テスト結果、公開反映、端末描画は確認待ち。実アトラス画像未投入、正式GLB未生成。
+
 ### 2026-12-23 地形WebP候補と個別3Dビューアの実接続
 - `dev2-modules/objects/map-tiles/preview.html` SHA `46cacd24a89bcd46f8c561b288aaf96062b81a4a`。`generated/<material>.webp` が存在する場合、非同期ロードして地形メッシュに適用。WebP未登録なら従来の128px手続き型テクスチャへフォールバック。材質切替競合をbuildRevisionで防止し、読込済み画像をキャッシュ。
 - 既存 `.github/workflows/dev2-terrain-atlas-import.yml` が4x4原画のHTTPS URLから16件WebPを生成する導線として存在。今回原画URLは未提供で、生成WebP16件が登録済みとは確認していない。GLB生成、正式音源/物理、本番承認、実機検証は残る。
