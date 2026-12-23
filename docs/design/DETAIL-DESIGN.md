@@ -1565,3 +1565,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 ASSY追補: scene.mjs の子GLBパス検証正規表現を修正（883b0321）。index.html の3Dプレビューも prepareAssembly→compileMap 経由に統一し、子部品情報を引き継ぐ。直前のActionsは統合51236600730/プレビューバンドル51236600705/REG04,05,07成功、地形回帰51236600736失敗（Terrain unit regression）。地形失敗の原因特定・修正および新コミットのActions成功確認は未完了。親GLBと子部品の二重表示は未検証。
 
 - 2026-12-23 地形回帰失敗の原因をActions 51236600736/job 158262608421のログで特定。30件中28成功、失敗2件（テクスチャ定義・決定論的マイクロディテール）は Node.js テスト用Canvasモックに createImageData/putImageData がないことによる TypeError。terrain-regression.test.mjs の2箇所のモックにUint8ClampedArray画像データ生成・書込スタブを追加（b23df233）。本番テクスチャ生成ロジックは変更なし。新Actionsの合否確認待ち。
+
+- 2026-12-23 地形回帰テスト Actions 51237171352 は成功（b23df233）。ASSYの親GLBに子部品ID/基底名を含むmesh名がある場合は子GLBの重複追加をスキップ（65c9ef23）。親GLBが結合済みでmesh名を保持しない場合の重複は引き続き要検証。今回の変更後のActions/スマホ表示は未確認。
