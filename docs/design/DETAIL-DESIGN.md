@@ -2269,3 +2269,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `4888a1f62ab259ca3f5289dc16a84b250b138b94`。
 - 検証: JSON構造の更新済み。Actions/統合/公開は未確認。
 - 未解決: 2D配置UI・保存・コンパイル・3Dレンダラー実接続、実機確認。カタログ登録のみを本編反映完了と扱わない。
+
+### 2026-12-23 2D水系カタログから流水ASSY品質確認導線
+- 対象: `dev2-modules/objects/map-studio/index.html`。
+- 変更: 地形・地表 > 水系を選択した場合、`placement-catalog.json` の `assemblyReferences.ASSY_WATER_FLOW_001` を読み取り専用3D品質確認リンクとして表示。既存の独立岩導線と共用し、未承認ASSYの通常配置は禁止。
+- コミット: `2d8a2681466c7d60a3fd54d0932cca127923b70d`。
+- 検証: GitHub書込成功。Actions/統合/公開/実機は未確認。
+- 未解決: 2D編集マップへの流水ASSY実配置・保存・compileMap・scene.bundle.js描画の一貫接続は未実装。プレビュー導線と本編反映は異なる。
