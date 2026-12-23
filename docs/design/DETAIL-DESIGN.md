@@ -2361,3 +2361,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51289553358` / job `158436986181` の統合 `Import isolated module payloads` が失敗。`terrain.test.mjs:143` の `sloping river cells must meet without cracks`。原因は3x3→6x6河川メッシュ変更後、後半の接続テストが4列/3番目の頂点参照を継続していたこと。
 - `dev2-modules/objects/map-studio/terrain.test.mjs` の勾配共有辺、4方向合流点、非対称岸の東西・南北共有辺について7列/6番目の頂点に更新。
 - SHA `2aff3be997849b5df7aed68974438430806172d3`。GitHub書込済。修正後のActions/統合/公開は未確認。旧環境は変更しない。
+
+### 2026-12-23 河川テスト修正後のDEV2統合成功確認
+- 修正コミット `2aff3be997849b5df7aed68974438430806172d3` に対する `DEV2 isolated module integration` run `51289845787` / job `158437978345` が **success**。地形回帰、REG04、REG05、REG07も同SHAでsuccess。
+- 前回の6x6河川メッシュ変更に起因する統合停止は解消。公開先Pagesの表示・実機検証は未確認。
+- 残: 流水ASSYの岩・泡の本編移植、現地形の画質と継ぎ目の目視検証。既存ビューア/操作は維持。
