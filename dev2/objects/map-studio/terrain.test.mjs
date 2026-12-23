@@ -191,3 +191,15 @@ import {riverFlowAt} from './terrain.mjs';
  assert(foam.vertices.every(Number.isFinite));
  console.log('batched water ASSY shoreline foam passed');
 }
+
+// Riverbank stones are deterministic and batched, without modifying water/soil topology.
+{
+ const map={width:1,height:1,cellSizeM:2,cells:[{tile:'water',height:0}],instances:[]};
+ const compiled=compileMap(map,palette,new Map());
+ const stones=compiled.terrain.find(g=>g.id==='water-bank-rock');
+ assert(stones,'riverbank stone group exists');
+ assert.equal(stones.vertices.length/3,5,'one exposed bank stone uses five shared vertices');
+ assert.equal(stones.indices.length,18,'stone uses six indexed faces');
+ assert(stones.vertices.every(Number.isFinite));
+ console.log('batched riverbank stone geometry passed');
+}
