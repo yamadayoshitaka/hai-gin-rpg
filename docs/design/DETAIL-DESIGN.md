@@ -2008,3 +2008,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `7b674eb8e19b4338db771acfa94763927e83a410`。
 - 検証: GitHub書込成功。前工程 `db3e7bee` のterrain regressionとREG04/05/07成功を確認、統合はpending。今回の変更のActions/ブラウザ/実機/公開は未確認。
 - 未解決: インスタンスのUV密度は単体岩石と異なり、サイズ別テクスチャ補正が未完。衝突/破壊、本編配置、LOD、描画品質計測は未接続。
+
+
+### 2026-12-23 岩石破砕・復元のプレビュー操作
+- 原因: 岩石ASSYに破壊テスト導線がなく、個別ビューアで破砕状態を確認できなかった。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 「岩石破砕テスト」「岩石復元」を追加。破砕テストは岩石本体を非表示にし、16個の共有メッシュ破片をInstancedMeshで描画。復元とスライダー変更時は破片のGPUリソースを解放し岩石を再構築。
+- コミット: `15e3db353efaefad88e90f28f41b0c3f9e76b506`。
+- 検証: GitHub書込成功。前段 `db3e7bee` のterrain regression/REG04/05/07成功。今回のActions/統合/公開/実機未確認。
+- 制限: 現状は静的破砕状態の表示切替であり、剛体シミュレーション、衝突判定、力積、落下、破砕伝播、永続化は未実装。「物理破壊完成」とは扱わない。
