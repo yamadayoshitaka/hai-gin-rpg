@@ -3054,3 +3054,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/erindor-layout.json` に登録済み `MAP_TILE_SEAMLESS_GRASS` 120件、`MAP_TILE_SEAMLESS_COBBLESTONE` 24件を配置（x=42..53, z=30..41、中央2列石畳）。合計144件、24m×24m、勾配0。コミット `fbfe2dce3327b8433c2dccfc47e31f07f7ca43c9`。
 - ユーザーの全配置削除で残った旧端末localStorage空配列を読み込まないよう、2D編集の保存キーを `dev2-map-placement-v3` に更新。コミット `d109dd8575ee90889a8cfc5d126511e12cbf6c16`。
 - 共通オブジェクトマスタの登録済みGLBのみ参照。旧594配置は復活させない。公開・実機描画・歩行は未確認。
+
+
+### 2026-12-23 DEV2地形回帰テスト失敗原因の修正
+- GitHub Actions `DEV2 terrain regression` run `51359545059` のjob `158675894355` ログで `tests/map-tile-registry.test.mjs` が `dev2-map-viewer-v1` を期待し、現行 `v2` と不整合のため失敗していることを確認。
+- `tests/map-tile-registry.test.mjs` の転送キー期待値を `v2` に更新。コミット `1667ce92c719cf058e90379956990727742e75ca`。
+- これはテスト契約の修正であり、黒い地形・実機3D歩行の修復完了を意味しない。新コミットのActions結果・公開・実機歩行は未確認。
