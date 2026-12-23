@@ -55,3 +55,19 @@ test('GLB declared length mismatch rejects even with matching digest',async()=>{
  const digest=createHash('sha256').update(invalid).digest('hex');
  await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/a.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>invalid.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
 });
+
+test('truncated GLB is rejected before hashing or parsing',async()=>{
+ const truncated=new Uint8Array(12);
+ const digest=createHash('sha256').update(truncated).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/short.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>truncated.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_SIZE/);
+});
+test('oversized GLB is rejected before hashing or parsing',async()=>{
+ const oversized={byteLength:128*1024*1024+1};
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/huge.glb',{sha256,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>oversized}),cryptoImpl:webcrypto}),/INVALID_GLB_SIZE/);
+});
+test('non-aligned GLB JSON chunk is rejected',async()=>{
+ const malformed=bytes.slice();
+ new DataView(malformed.buffer).setUint32(12,5,true);
+ const digest=createHash('sha256').update(malformed).digest('hex');
+ await assert.rejects(fetchVerifiedRuntimeGlb('https://example.test/unaligned.glb',{sha256:digest,fetchImpl:async()=>({ok:true,arrayBuffer:async()=>malformed.buffer}),cryptoImpl:webcrypto}),/INVALID_GLB_HEADER/);
+});
