@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='camera-controls-20261223-r24';
+export const MAP_VIEWER_BUILD_ID='camera-pinch-20261223-r25';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.shape+':'+c.walkable}))};
@@ -119,14 +119,23 @@ export async function showCompiled(container,compiled){
  toggle.onclick=()=>{if(walker){walker=null;swordsman.visible=false;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}const spawnOrder=Array.from({length:map.width*map.height},(_,index)=>({i:index%map.width,j:Math.floor(index/map.width)})).sort((a,b)=>Math.hypot(a.i-map.width/2,a.j-map.height/2)-Math.hypot(b.i-map.width/2,b.j-map.height/2));for(const {i,j} of spawnOrder){if(walker)break;const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){walker.vy=0;walker.grounded=true;swordsman.visible=true;swordsman.position.set(walker.x,walker.y,walker.z);followYaw=0;followPitch=.38;followCamera(true);controls.enabled=false;toggle.textContent='俯瞰に戻る';dirty=true;}else{toggle.textContent='歩行可能な地形なし';}};
  // Right-side touch drag rotates the follow camera without stealing the left joystick.
  let followYaw=0,followPitch=.38,followDistance=4.5,dragPointer=null,dragX=0,dragY=0;
- const onCameraDown=e=>{if(!walker||e.button!==0||e.clientX<renderer.domElement.getBoundingClientRect().left+120)return;dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);};
- const onCameraMove=e=>{if(e.pointerId!==dragPointer)return;followYaw-=(e.clientX-dragX)*.006;followPitch=Math.max(.12,Math.min(1.15,followPitch+(e.clientY-dragY)*.004));dragX=e.clientX;dragY=e.clientY;dirty=true;};
- const onCameraUp=e=>{if(e.pointerId===dragPointer)dragPointer=null;};
+ const cameraPointers=new Map();let pinchDistance=null;
+ const onCameraDown=e=>{if(!walker||e.clientX<renderer.domElement.getBoundingClientRect().left+120)return;
+ cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});renderer.domElement.setPointerCapture(e.pointerId);
+ if(cameraPointers.size===1){dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;}
+ if(cameraPointers.size===2){const [a,b]=[...cameraPointers.values()];pinchDistance=Math.hypot(a.x-b.x,a.y-b.y);dragPointer=null;}
+ };
+ const onCameraMove=e=>{if(!cameraPointers.has(e.pointerId))return;
+ cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(cameraPointers.size===2){const [a,b]=[...cameraPointers.values()],next=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance!==null&&next>1){followDistance=Math.max(2.8,Math.min(11,followDistance*pinchDistance/next));dirty=true;}pinchDistance=next;return;}
+ if(e.pointerId!==dragPointer)return;followYaw-=(e.clientX-dragX)*.006;followPitch=Math.max(.12,Math.min(1.15,followPitch+(e.clientY-dragY)*.004));dragX=e.clientX;dragY=e.clientY;dirty=true;};
+ const onCameraUp=e=>{cameraPointers.delete(e.pointerId);pinchDistance=null;dragPointer=null;if(cameraPointers.size===1){const [id,p]=cameraPointers.entries().next().value;dragPointer=id;dragX=p.x;dragY=p.y;}};
  renderer.domElement.style.touchAction='none';
  renderer.domElement.addEventListener('pointerdown',onCameraDown);
  renderer.domElement.addEventListener('pointermove',onCameraMove);
  renderer.domElement.addEventListener('pointerup',onCameraUp);
  renderer.domElement.addEventListener('pointercancel',onCameraUp);
+ renderer.domElement.addEventListener('lostpointercapture',onCameraUp);
  const onCameraWheel=e=>{if(!walker)return;e.preventDefault();followDistance=Math.max(2.8,Math.min(11,followDistance+Math.sign(e.deltaY)*.65));dirty=true;};
  renderer.domElement.addEventListener('wheel',onCameraWheel,{passive:false});
  const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
