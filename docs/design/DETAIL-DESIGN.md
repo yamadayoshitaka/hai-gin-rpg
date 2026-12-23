@@ -1,3 +1,9 @@
+### 2026-12-23 地形から独立した流水ASSY定義
+- `dev2-modules/objects/map-tiles/ASSY_WATER_FLOW_001.json` SHA `333e1a2f8731751a4899b0d97611666ba2007e90`：水面/流路/泡/流水音/物理の5部品、上流・下流・支流接続、地形高さ・材質の任意参照、幅の異なる4プリセットを定義。未承認、描画/物理の実装未接続。
+- `dev2-modules/objects/registry.html` SHA `83250b9f20a055ce85588ec4e2d355eaa116c4f9`：ASSYを中央オブジェクト一覧に未承認候補として表示。プレビューは従来川形状の参照でありASSY専用レンダラではない。
+- `tests/map-tile-registry.test.mjs` SHA `3c5430dca76c13ef3dcd5e0e8a1cd4f238c49a49`：部品数・地形独立・川幅プリセット検証追加。
+- 次工程：ASSYパラメータを個別ビューアと2D→3D変換へ接続、音源・物理の実装、公開実機検証。旧環境変更なし。
+
 ### 2026-12-23 流水視認不可・診断表示追加
 - ユーザーがSHA `a13e5b78` 後も「流れてない」と再報告。CI成功はWebGL描画・実機の動きの証拠にならない。
 - `dev2-modules/objects/map-tiles/preview.html` SHA `cd1b1c1f9cdd697e45998a38d41807d62eb44c70`：画面左上にアニメーション稼働秒数・水流ON/OFF・川モードを表示。稼働秒数が進まない場合は描画ループ停止／古い公開／実行エラーの切り分けが可能。
