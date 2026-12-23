@@ -1567,3 +1567,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 地形回帰失敗の原因をActions 51236600736/job 158262608421のログで特定。30件中28成功、失敗2件（テクスチャ定義・決定論的マイクロディテール）は Node.js テスト用Canvasモックに createImageData/putImageData がないことによる TypeError。terrain-regression.test.mjs の2箇所のモックにUint8ClampedArray画像データ生成・書込スタブを追加（b23df233）。本番テクスチャ生成ロジックは変更なし。新Actionsの合否確認待ち。
 
 - 2026-12-23 地形回帰テスト Actions 51237171352 は成功（b23df233）。ASSYの親GLBに子部品ID/基底名を含むmesh名がある場合は子GLBの重複追加をスキップ（65c9ef23）。親GLBが結合済みでmesh名を保持しない場合の重複は引き続き要検証。今回の変更後のActions/スマホ表示は未確認。
+
+- 2026-12-23 スマホ3Dビューア品質改善（ユーザー画面の観測: 上部UIが広い、簡易剣士、地面の反復、遠景の平坦さ、表示版r19）。viewer.html に幅700px以下のUI圧縮、版チェックをsceneのr25へ一致（37f05421）。scene.mjs にACES Filmic、sRGB出力、露出1.12、半球光調整、遠景FogExp2を導入（9e4935ac）。モデル差し替え、地形の反復模様抑制、バンドル/公開・実機描画確認は別途必要。旧環境変更なし。
