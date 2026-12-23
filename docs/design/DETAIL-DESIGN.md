@@ -2608,3 +2608,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: 登録済みマップと2Dプレビュー由来の compiled マップ双方で、3D描画前に `data.instances` を共通オブジェクトマスタの有効 `assets` に存在するものだけに絞り、削除/無効化済み資産の残存配置を除外 SHA `3e3becbd5be7d370915049b78c7153e1d8295a2b`。
 - 回帰テスト SHA `e6cb0fbf1fd9840ecdeeaec235d5663f6063787c`。
 - 残り: スティック等の共通アクション接続、最新CI・統合公開、スマホ実機検証。
+
+### 2026-12-23 歩行試験起動の共通アクション接続
+- `action-master.json`: `start_walk_test` 追加 SHA `a0bc0aa964bc4e54be0c1f9dc1501e378fe7cd59`。
+- `screen-object-master.json`: `walk-test-button` 登録 SHA `9f1c6d18d9a4ebc6c8e7a8e53e578ca45e8f2945`。
+- `map-studio/viewer.html`: 3D歩行試験開始を `screenRouter.invoke` に変更 SHA `7ea2fac4392850919cbfd0802018dc661d4ca25b`。
+- 回帰テスト SHA `c03deeb0063ef33089aecf71ef1b0cb9de50d984`。
+- 第1工程は未完了: スティックの軸入力や他画面UIの共通アクション配線が残る。
