@@ -1517,3 +1517,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 GLB最終確認: 統合Run #105 (51221925077) tests 36/pass 36/fail 0、Run #111 (51222530202) tests 36/pass 36/fail 0、地形・角連続性・PBR材質UVテストもpass。公開リポジトリmainで `source-revision.txt` と `objects/object-runtime-verified-fetch.mjs` はGitHub Contents API 404、Pages配信と人物GLBの実表示は未確認。GLB安全取得ロジックの単体/統合試験は一区切り、公開・実機E2Eは未完了。
 - 2026-12-23 地形描画接続補正: `map-studio/scene.mjs` にcompiler出力UVを優先する処理、materialId別のroughness、Three.js material.userData.materialId接続を追加（1ec33b0d）。既存 `terrain-textures.mjs` に13種類の128px Canvas手続き型テクスチャ生成があり、scene.mjsでも描画利用済みと判明。**ただしscene.bundle.jsは今回未再ビルドで、公開ビューアに今回の変更が反映されたとは言えない。** 実写品質のPBR画像/法線テクスチャも未実装。次工程はscene.bundle.js再ビルド、描画E2E、ライセンス確認済み高品質素材への差替え、スマホ性能計測。
+
+- 2026-12-23 地形レンダラ実反映の自動化: `dev2-integrate.yml` の地形/GLBテスト後に `esbuild@0.25.12` と `three@0.180.0` を一時ディレクトリへ導入し、`dev2/objects/map-studio/scene.mjs` を `scene.bundle.js` に毎回ビルドして `node --check` で構文検査、統合コミットへ含める工程を追加（ee52ab9b、CLI引数修正af9091ad）。既存のソースとバンドルの乖離解消が目的。依存取得・バンドル生成・GitHub Actions成功・公開Pagesはこの時点で未検証。GLB36件と地形材質テストの直近成功Run #111=51222530202。旧環境変更なし。
