@@ -21,21 +21,27 @@ def run(source, output, tile_size=512, quality=82, border=5):
         shifted.paste(tile.crop((0,shift,shift,tile_size)),(shift,0))
         shifted.paste(tile.crop((shift,0,tile_size,shift)),(0,shift))
         shifted.paste(tile.crop((0,0,shift,shift)),(shift,shift))
-        # Offset does not guarantee seamlessness; blend opposing margins.
+        # Blend the periodic offset seam in the center, preserving outer edge continuity.
+        # Blend across the two internal offset seams; opposite outer edges stay matched.
         pixels=shifted.load()
-        width=max(8,tile_size//10)
-        for k in range(width):
-            t=(k+1)/(width+1)
-            for j in range(tile_size):
-                a=pixels[k,j]; b=pixels[tile_size-width+k,j]
-                m=tuple(round(a[c]*(1-t)+b[c]*t) for c in range(3))
-                pixels[k,j]=m; pixels[tile_size-width+k,j]=m
-        for k in range(width):
-            t=(k+1)/(width+1)
-            for j in range(tile_size):
-                a=pixels[j,k]; b=pixels[j,tile_size-width+k]
-                m=tuple(round(a[c]*(1-t)+b[c]*t) for c in range(3))
-                pixels[j,k]=m; pixels[j,tile_size-width+k]=m
+        width=max(8,tile_size//12)
+        for k in range(-width,width):
+            t=(k+width)/(2*width)
+            x=(shift+k)%tile_size
+            left=pixels[(shift-width-1)%tile_size,k%tile_size]
+            right=pixels[(shift+width)%tile_size,k%tile_size]
+            # Horizontal seam uses the original image content plus a subtle crossfade.
+            for y in range(tile_size):
+                a=pixels[(shift-width-1)%tile_size,y]
+                b=pixels[(shift+width)%tile_size,y]
+                pixels[x,y]=tuple(round(a[ch]*(1-t)+b[ch]*t) for ch in range(3))
+        for k in range(-width,width):
+            t=(k+width)/(2*width)
+            y=(shift+k)%tile_size
+            for x in range(tile_size):
+                a=pixels[x,(shift-width-1)%tile_size]
+                b=pixels[x,(shift+width)%tile_size]
+                pixels[x,y]=tuple(round(a[ch]*(1-t)+b[ch]*t) for ch in range(3))
         filename=f"{name}.webp"; shifted.save(output/filename,"WEBP",quality=quality,method=6)
         manifest["tiles"].append({"id":f"TERRAIN_{i+1:03d}","material":name,"texture":filename,"repeat":True})
     (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
