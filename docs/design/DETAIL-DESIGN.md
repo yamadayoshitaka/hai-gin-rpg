@@ -3066,3 +3066,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actions run `51360005325` の `Screen master and action routing regression` で `screen-action-router.test.mjs` が `status==='candidate'` 限定の旧人物フィルタを要求して失敗。ビューアは現在、登録済み人物も共通マスタから選択可能に変更済み。
 - `dev2-modules/objects/screen-action-router.test.mjs` の期待値を候補/登録済みモデルパスの検証に更新。SHA `759905b1e8e2aea3183cf424c778f21a167d6d34`。
 - テストの旧仕様依存を修正したものであり、実機3D描画・歩行の成功証拠ではない。公開と実機検証は別途必要。
+
+
+### 2026-12-23 2Dマップ編集ロック
+- `dev2-modules/objects/map-studio/index.html` に「🔓 編集ロック」切替を追加。ロック中はマップタップによる配置/選択/削除、数値変更、元に戻す、全配置削除を禁止し、保存と3D表示は許可。端末localStorage `dev2-map-edit-locked-v1` に状態保持。SHA `90014c2e80c0708aa3bff8c11f97671df06b57ac`。
+- 画面構成マスタ `screen-object-master.json` に `map-editor-edit-lock` を登録。SHA `9ebbc7f078383721eb8c20d523a9603f41d254ed`。
+- 共通アクションマスタ `action-master.json` に `map_editor_toggle_edit_lock` を登録。SHA `76099d6451939ac4277ef60adf6d3ce936f4dd73`。
+- DEV2統合/公開/Android実機動作は未確認。
