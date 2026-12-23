@@ -3173,3 +3173,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r52の未配置セル限定補完では、登録GLB間のサブピクセル隙間と高所崖の下部空隙を塞げないため、`scene.mjs`で2D全セルの標高直下0.035mに薄い登録済み地表材質のInstancedMeshを敷設。共通マスタ登録GLBを改変せず、歩行/当たり判定にも追加しない。
 - 崖/滝登録チップで近傍セルより標高が高い箇所のみ、岩材質優先のBoxGeometryをInstancedMeshとして下段標高まで補助配置。GLB形状そのものの高品質化ではなく空中浮遊を軽減する暫定対策。
 - scene修正 `43680e5e`、viewer r53更新 `0099d4ec`。残課題：実機視覚検証、地形勾配/崖GLBの形状と元テクスチャ刷新、支持面の不自然な直方体外観。
+
+
+### 2026-12-24 写真由来PBRマップチップ刷新開始
+- r51～53の描画補正では元テクスチャの質感不足を解消できないため、ambientCGのCC0写真由来素材候補を1K JPGで取得し、basecolor/NormalGL/roughness/任意heightを検査・SHA256記録する独立バッチ `dev2-modules/objects/map-tiles/import_photo_pbr.py` を追加 (`ef49774a`)。候補ID・素材の適合性・取得可否はCI未検証。11種の陸地候補のみ。水・滝・浅瀬・氷・溶岩は別工程。
+- `.github/workflows/dev2-terrain-photo-candidates.yml` (`5e5205b7`) はdev2-objects限定push/dispatch、成果物のみ、承認済みGLB・registry変更なし。次は取得成功確認、素材個別レビュー、実GLB生成・登録・公開。旧環境のmain向けPBR昇格ワークフローは使用禁止。
