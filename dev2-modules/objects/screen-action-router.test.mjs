@@ -60,3 +60,13 @@ test('every DEV2 object HTML page is declared in the screen root',async()=>{
  const pages=await walk(base);
  for(const path of pages)assert.ok(registered.has(path),'unregistered HTML screen '+path);
 });
+
+test('object registry UI uses screen root and never resurrects a fixed prototype',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('./registry.html',import.meta.url),'utf8');
+ assert.match(html,/screen-object-master\.json/);
+ assert.match(html,/objects\/registry/);
+ assert.doesNotMatch(html,/generated\/TABLE_001\/preview-status\.json/);
+ assert.match(html,/['"]deleted['"]/);
+ assert.match(html,/active!==false/);
+});
