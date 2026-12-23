@@ -3312,3 +3312,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 全16種統合成功
 - run 51448864215 success。dev2/objects/registry.jsonで水系3件のactiveRevision一致とruntimeEnabled=true確認。公開・実機品質未確認。旧環境変更なし。
+
+
+### 2026-12-24 公開確認
+- DEV2公開repository_dispatch run 51449001733 success。全16種刷新の統合後公開バッチ成功。実機描画、流水視認性、質感、FPSは未検証。旧環境変更なし。
