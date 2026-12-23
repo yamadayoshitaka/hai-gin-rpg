@@ -2551,3 +2551,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 同画面のロード時に `screen-object-master.json` の画面登録を検査し、共通オブジェクトマスタの retired/deleted/disabled/active=false を非表示にする SHA `c2c1ee2e06bde03990ff73cb28b7614d20c87aac`。
 - 回帰テスト追加 SHA `67d8089b99dcfe5b37d7a16d98fe98b50143b9bf`。CI run 51304769901と統合run 51304770244は記録時点で進行中。
 - 未完了: 残る15 HTML画面と3Dビューアの実イベント配線・固定データ撤去、全画面動作確認、最新統合/公開/スマホ検証。
+
+### 2026-12-23 アクション/詳細画面の固定ID例外撤去
+- `actions.html` の `TERRAIN_MATERIAL_###` 固定パターンによるマスタ外対象通過を削除し、共通registryに登録された有効オブジェクトのみ許可 SHA `b29816f88ff6cadc45fe81532d6b3acfa6375e2c`。
+- `detail.html` で deleted/retired/disabled/active=false を拒否 SHA `ab6ab9dc1adc9f28e4d4687d3a5b84f07282cd84`。回帰テスト SHA `d0be08b20e940d2c66315487a65c147759555587`。
+- 残り: その他画面の固定参照撤去と共通イベント実接続、最新CI/統合/公開・スマホ検証。
