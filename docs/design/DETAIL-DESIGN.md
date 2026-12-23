@@ -2531,3 +2531,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通ルーターのオブジェクト一覧/参照/アクション検証を毎回現在の共通マスタから解決する方式に変更。生成時の固定スナップショットを撤去し、削除・retired・disabled・active=falseを即時除外 SHA `0c01cc4062fd2d35da7eef0fa157868c04a0aaf7`。
 - 同一ルーター生成後のマスタ削除・無効化連動テスト追加 SHA `405fcf2d66fa9390d7a4640c172f5b2e2b91c487`。
 - 未完了: 既存全画面への実配線、画面マスタ完全登録、固定一覧/固有アクション撤去、全画面自動監査、最新統合公開/実機検証。
+
+### 2026-12-23 UI画面構成マスタ実登録
+- `map-studio/screen-object-master.json` に既存 `screen-layouts.json` の field/dialogue 2画面と `ui-components.json` のスティック/アクションボタン/メッセージ/HP/地図ボタン5部品を統合登録。スティック移動→walk、アクション→inspect を共通アクションマスタIDへ紐付け。SHA `8101e94e12e2831c7fe42ddfbdf97fee5227c365`。
+- 実画面の部品参照・アクションID整合性テスト追加 SHA `c762b2dbea1c1af8d71e5c07e3f22ad57dfa1f75`。
+- 未完了: 画面数は2画面のみで全DEV2画面ではない。画面ランタイムへのイベント接続、画面遷移、固定ID撤去、全画面自動監査、統合/公開/実機検証。
