@@ -2694,3 +2694,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/tests/screen-action-analog.test.mjs`: 廃止済みオブジェクトと、登録後に削除状態へ変化したオブジェクトの操作拒否を検証するケースを追加。アクション実行時にlive masterを再評価することを確認する意図。
 - SHA: CI `dc3a19b10f3e16f731dca937e52dc49b671c5998`、テスト `fdc045c288fcebe1fe8f2f5516fbe7779c6922aa`。
 - GitHub保存成功。CI実行結果・統合コミット・公開・実機は未確認。スティック入力とsceneの物理更新の単一路線化、その他画面のアクション接続は残作業。
+
+### 2026-12-23 DEV2共通アクション統合CI実行結果
+- コミット `fdc045c288fcebe1fe8f2f5516fbe7779c6922aa` のpushに対するActionsを確認。DEV2 isolated module integration run `51313386246` の `integrate` job `158518255159` は success。`Import isolated module payloads` と `Request immediate DEV2 Pages publication` の両stepも success。
+- 同コミットのREG04 run `51313386262`、REG05 run `51313386247`、REG07 run `51313386264` はいずれも success。
+- 公開先リポジトリのPagesデプロイ完了・実機画面は未確認。統合成功は公開完了を意味しない。
+- 物理移動の単一路線化、全画面イベントの共通化、端末検証は残作業。
