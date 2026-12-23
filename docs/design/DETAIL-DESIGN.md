@@ -3235,3 +3235,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真PBR既存11種刷新の登録確認
 - dev2-objectsの共通registry.jsonで既存MAP_TILE_SEAMLESS_* 11種のactiveRevisionとmaterialSourceを確認。草原Grass001を含む。既存ID維持。氷・川・浅瀬・滝・溶岩は未刷新。
 - 今回はマスタの登録確認のみ。GLB実バイト照合、Actions結果、統合、Pages公開、実機品質は未確認。
+
+
+### 2026-12-24 特殊地形素材取得開始
+- import_photo_pbr.py に環境変数 DEV2_PBR_SOURCES による独立取得対象指定を追加（919d9953135f1a6eb6689e20f2317b47710b2ac6）。既存11種の既定値は維持。
+- .github/workflows/dev2-terrain-special-materials.yml を追加（cfd066b8ff0c57e5bab98721ae9a4c0ceaf42f4b）。dev2-objects限定、Ice001/Lava001のCC0候補取得、成果物保存、2件成功必須。run 51380206324 起動確認、確認時in_progress。素材IDの有効性、取得、GLB生成、登録、公開は未確認。
+- 川・浅瀬・滝は透明度・流動・形状を個別に扱う。旧環境変更なし。
