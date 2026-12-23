@@ -144,3 +144,14 @@ import {riverFlowAt} from './terrain.mjs';
  assert(Math.abs(corners[0][1]-(4+1+2+0)/4-.015)<1e-9);
  console.log('four-way river junction elevation continuity passed');
 }
+
+// Asymmetric banks must not create horizontal cracks along a shared river edge.
+{
+ const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'water',height:0},{tile:'water',height:0}]};
+ const left=riverLayerMeshes(map,0,1).water.vertices,right=riverLayerMeshes(map,1,1).water.vertices;
+ for(let iz=0;iz<=3;iz++){
+  const a=(iz*4+3)*3,b=(iz*4)*3;
+  assert(Math.abs(left[a+2]-right[b+2])<1e-9,'shared river edge must have matching horizontal shoreline');
+ }
+ console.log('asymmetric riverbank shared edge continuity passed');
+}
