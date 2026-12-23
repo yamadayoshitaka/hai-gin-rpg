@@ -3140,3 +3140,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs` を追加（`fe7ea284`）。共通registryの登録マップチップ全件のGLBヘッダー、メッシュPOSITION min/max、UVアクセサ有無、材質数、中心位置、縦横比を読み取りログ出力。元GLB変更・手続き型テクスチャ再生成なし。
 - `.github/workflows/dev2-terrain-regression.yml` に診断工程追加（`69f69f05`）。異常形状はログにwarningを出すが、形状修正の可否は元データ確認後に判断。CI結果待ち。
 - r50統合run `51365970281` 成功、公開run `51366080898` は進行中（前回確認時）。
+
+
+### 2026-12-24 r51 マップチップ見た目改善（暫定ランタイム改修）
+- Android r50実機画像で地形の穴・色は改善。ただし石畳の横方向の反復、草の同一模様、平面感が残存。
+- `dev2-modules/objects/map-studio/scene.mjs` に、登録マップチップのUVをセル座標由来の決定的4方向へ変える処理を追加。GLB原本・配置JSON・歩行判定は変更せず、UV変換済みBufferGeometryを元geometry別・向き別にキャッシュ。河川・滝・浅瀬・崖は回転除外。コミット `336d1b4e`。
+- 石畳・岩・崖の材質に既存カラーマップを利用した控えめなバンプ（0.018）を追加、異方性フィルタを最大8へ変更。コミット `2f903a4e`。新しい高品質画像素材・元GLBへの置換はまだ未実施で、質感改善は限定的。
+- scene/viewerのビルドIDをr51へ更新。コミット `e7438cc0` / `f79f7499`。
+- 追加のテクスチャサンプリング負荷、UV継ぎ目、実機品質を検証する。公開・実機での改善確認は未完了。
