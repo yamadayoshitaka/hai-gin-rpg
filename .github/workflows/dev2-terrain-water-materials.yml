@@ -2,7 +2,7 @@ name: DEV2 water terrain material candidates
 on:
   push:
     branches: [dev2-objects]
-    paths: ['.github/workflows/dev2-terrain-special-materials.yml']
+    paths: ['.github/workflows/dev2-terrain-water-materials.yml']
   workflow_dispatch:
 permissions:
   contents: read
