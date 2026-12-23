@@ -78,3 +78,12 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  for(const binding of ['rockPhysics.fragmentCount','rockPhysics.fractureThresholdByMaterial','rockPhysics.gravityMps2','rockPhysics.restitution','rockPhysics.horizontalDamping','rockPhysics.frameDeltaMaxSeconds','impactControl.min=String(configuredImpactMin)','impactControl.max=String(configuredImpactMax)'])
   assert.ok(html.includes(binding),binding);
 });
+
+
+const placementCatalog=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-studio/placement-catalog.json',import.meta.url),'utf8'));
+const rockAssy=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-tiles/ASSY_ROCK_001.json',import.meta.url),'utf8'));
+const rockCategory=placementCatalog.categories.find(c=>c.id==='nature').children.find(c=>c.id==='rocks');
+assert.ok(rockCategory.items.includes('ASSY_ROCK_001'),'rock ASSY must be discoverable in 2D catalog');
+assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.approved,false,'unapproved rock ASSY must remain candidate');
+assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.productionPlacement,false,'unapproved rock ASSY must not auto-enter production');
+assert.deepEqual(placementCatalog.assemblyReferences.ASSY_ROCK_001.materialOptions,rockAssy.parts[0].parameters.materialOptions);
