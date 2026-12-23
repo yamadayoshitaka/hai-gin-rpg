@@ -21,6 +21,9 @@ export function compileMap(map,tiles,assets){
   const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners),cx=(tx+.5)*s,cz=(tz+.5)*s;
   const vertices=mesh.vertices;
   const mixed=tile.id==='rock'||(tile.id==='grass'||tile.id==='soil')&&map.cells.some((v,j)=>v.tile==='rock'&&Math.abs(j%map.width-tx)<=2&&Math.abs(Math.floor(j/map.width)-tz)<=2);
+  if(!mixed){let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
+   const offset=g.vertices.length/3;for(let k=0;k<vertices.length;k+=3){const wx=vertices[k]+cx,wz=vertices[k+2]+cz;g.vertices.push(wx,vertices[k+1],wz);g.uvs.push(wx/2,wz/2)}g.indices.push(...mesh.indices.map(id=>id+offset));return;
+  }
   for(let k=0;k<mesh.indices.length;k+=3){
    const ids=mesh.indices.slice(k,k+3),points=ids.map(id=>[vertices[id*3]+cx,vertices[id*3+1],vertices[id*3+2]+cz]);
    const midX=(points[0][0]+points[1][0]+points[2][0])/3,midZ=(points[0][2]+points[1][2]+points[2][2])/3;
