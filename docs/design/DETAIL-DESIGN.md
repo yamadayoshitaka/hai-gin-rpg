@@ -2927,3 +2927,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 公開Actions 51347688230失敗原因：公開リポジトリ `publish-dev2.yml` が撤去済み旧2Dエディタ識別子 `dev2-map-draft-wide-v2` をgrepしていた。新識別子 `dev2-map-placement-v1` へ修正。公開リポジトリmainのworkflow修正SHA `9906c90b6aaa44c2760782fed3f9d5a28f66be5d`。旧DEV等は変更なし。公開成功待ち。
 
 - 2026-12-23 流水ボタンは非表示で残すのではなくソースから削除。`map-studio/viewer.html` から `water-sound` ボタンDOM、流水音生成関数、イベント、アクション分岐を削除（6cf8c39e）。`map-studio/screen-object-master.json` から対応画面オブジェクト・操作参照を削除（7aace58d）。登録済み水面GLBは削除せず通常マップチップとして保持。統合・公開確認待ち。
+
+
+### 2026-12-23 DEV2 地形回帰テスト旧10件固定期待値の修正
+- 失敗run `51351896447` job `158649394030`: `tests/map-tile-registry.test.mjs` の `0 !== 10`。旧 `map-tiles/tile-registry.json` は `status: retired`, `tiles: []` として意図的に廃止済み。
+- 修正: 旧10件登録を要求するアサーションを撤去し、廃止状態と空配列を検査。削除済みオブジェクトは復活させず、共通マスタ一元管理方針を維持。
+- 対象: `tests/map-tile-registry.test.mjs`。コミット `41d31d125b82ace115ed1a4f612901c7535b7071`。
+- 検証: GitHub書込成功。修正後のActions/公開/Pixel実機表示は未確認。ロード画面・既存3Dビューアは変更なし。
