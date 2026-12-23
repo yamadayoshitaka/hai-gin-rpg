@@ -1,3 +1,4 @@
+import {rockTerrainRise} from './terrain.mjs';
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
@@ -7,7 +8,11 @@ export function groundAt(map,tiles,x,z){
  const corner=(cx,cz)=>{let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){let ax=cx+dx,az=cz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const q=map.cells[az*map.width+ax],shape=tiles.get(q.tile)?.shape;if(['cliff','steps','water'].includes(shape))continue;sum+=q.height+(shape==='slope'?.5:0);n++}return n?sum/n:0};
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
  // Match the two rendered triangles [a,d,e] and [a,e,b], split at u=f.
- return u<=f ? a*(1-f)+d*(f-u)+e*u : a*(1-u)+e*f+b*(u-f);
+ const base=u<=f ? a*(1-f)+d*(f-u)+e*u : a*(1-u)+e*f+b*(u-f);
+ if(c.tile!=='rock')return base;
+ // Rock geometry uses bilinear corner interpolation plus the same sampled rise.
+ const bilinear=a*(1-u)*(1-f)+b*u*(1-f)+d*(1-u)*f+e*u*f;
+ return bilinear+rockTerrainRise(map,x/s,z/s);
 }
 // Substeps prevent fast movement from tunnelling through walls and blocked tiles.
 export function moveWalker(map,tiles,obstacles,p,dx,dz){
