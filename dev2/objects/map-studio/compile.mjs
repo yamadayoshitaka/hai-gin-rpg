@@ -2,7 +2,31 @@ import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainC
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
- map.cells.forEach((c,i)=>{const tile=tiles.get(c.tile),m=smoothTerrainCellMesh(map,tiles,i%map.width,Math.floor(i/map.width),corners),x=(i%map.width+.5)*s,z=(Math.floor(i/map.width)+.5)*s;let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}const offset=g.vertices.length/3;for(let k=0;k<m.vertices.length;k+=3){const worldX=m.vertices[k]+x,worldZ=m.vertices[k+2]+z;g.vertices.push(worldX,m.vertices[k+1],worldZ);g.uvs.push(worldX/2,worldZ/2)}g.indices.push(...m.indices.map(n=>n+offset));});
+ // Terrain transitions are classified per triangle using a deterministic warped
+ // world-space boundary, avoiding straight rectangular grass/rock tile seams.
+ const addTriangle=(tile,positions)=>{let g=groups.get(tile.id);if(!g){g={id:tile.id,color:tile.color,materialId:tile.materialId,vertices:[],indices:[],uvs:[]};groups.set(tile.id,g)}
+  const offset=g.vertices.length/3;for(const [vx,vy,vz] of positions){g.vertices.push(vx,vy,vz);g.uvs.push(vx/2,vz/2)}g.indices.push(offset,offset+1,offset+2);
+ };
+ const transitionTile=(x,z,origin)=>{
+  const wx=x/s,wz=z/s;
+  const warpX=Math.sin(wz*5.71+wx*1.31)*.22+Math.sin(wx*11.3+wz*3.7)*.07;
+  const warpZ=Math.cos(wx*5.13-wz*1.27)*.22+Math.cos(wz*10.7-wx*2.9)*.07;
+  const cx=Math.max(0,Math.min(map.width-1,Math.floor(wx+warpX)));
+  const cz=Math.max(0,Math.min(map.height-1,Math.floor(wz+warpZ)));
+  const other=tiles.get(map.cells[cz*map.width+cx].tile);
+  return other&&['rock','grass','soil'].includes(other.id)&&['rock','grass','soil'].includes(origin.id)?other:origin;
+ };
+ map.cells.forEach((cell,i)=>{
+  const tx=i%map.width,tz=Math.floor(i/map.width),tile=tiles.get(cell.tile);
+  const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners),cx=(tx+.5)*s,cz=(tz+.5)*s;
+  const vertices=mesh.vertices;
+  const mixed=tile.id==='rock'||(tile.id==='grass'||tile.id==='soil')&&map.cells.some((v,j)=>v.tile==='rock'&&Math.abs(j%map.width-tx)<=2&&Math.abs(Math.floor(j/map.width)-tz)<=2);
+  for(let k=0;k<mesh.indices.length;k+=3){
+   const ids=mesh.indices.slice(k,k+3),points=ids.map(id=>[vertices[id*3]+cx,vertices[id*3+1],vertices[id*3+2]+cz]);
+   const midX=(points[0][0]+points[1][0]+points[2][0])/3,midZ=(points[0][2]+points[1][2]+points[2][2])/3;
+   addTriangle(mixed?transitionTile(midX,midZ,tile):tile,points);
+  }
+ });
  // Rock chips now contribute to the continuous graded terrain mesh; no repeated cone overlays.
  const falls=waterfallMesh(map,tiles);if(falls.indices.length)groups.set('waterfall',{id:'waterfall',color:'#a5d8e8',materialId:'TERRAIN_WATER',...falls});
  const edges=boundaryMesh(map,tiles);if(edges.indices.length)groups.set('boundary',{id:'boundary',color:'#796a55',materialId:'STONE',...edges});
