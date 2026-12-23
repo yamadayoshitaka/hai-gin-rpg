@@ -2894,3 +2894,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 実機でマップチップ個別ビューアが灰色画面と『読込中』のまま再発。旧HTMLキャッシュ/スクリプト起動不全の可能性あり、確定原因は未検証。初期状態を明示し、10秒起動監視で永続読込中を停止する措置を追加。SHA `db0cdd4d9294626ca677d9720dbe6423b0deadf2`。GLB実描画の成功は未確認であり未解決扱い。
 
 - 2026-12-23 オブジェクト一覧が19件で家具0件。原因は `registry.json` にCHAIR_001/TABLE_001の登録行がなく、既存GLB `generated/CHAIR_001/candidate.glb` と `generated/TABLE_001/candidate.glb` は存在すること。GLB再生成なしで家具候補2件を復帰（a6fdc2dc）。一覧の家具リンクを単独ビューアへ接続（5d51be8d）。候補は未承認のまま。統合公開確認待ち。
+
+- 2026-12-23 公開Actions 51347688230失敗原因：公開リポジトリ `publish-dev2.yml` が撤去済み旧2Dエディタ識別子 `dev2-map-draft-wide-v2` をgrepしていた。新識別子 `dev2-map-placement-v1` へ修正。公開リポジトリmainのworkflow修正SHA `9906c90b6aaa44c2760782fed3f9d5a28f66be5d`。旧DEV等は変更なし。公開成功待ち。
