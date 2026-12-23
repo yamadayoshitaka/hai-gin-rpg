@@ -2632,3 +2632,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `screen-action-router.mjs`: 画面部品の全イベントが共通アクションマスタに存在することをルータ生成時に検証し、未登録アクション参照は起動前に拒否 SHA `aa732a5ad7e63458e7617e4e68cf3c3a4eabab76`。
 - `screen-action-router.test.mjs`: 未登録参照の拒否と本番マスタ整合をテスト SHA `5316882ff828c9ec69269cde6c742ed251e9cb55`。
 - 残り: スティック実入力を含む全画面イベントのルータ接続、公開/スマホ確認。
+
+### 2026-12-23 3D→2Dマップ戻る操作の共通アクション接続
+- `action-master.json` に `open_map_editor` 追加 SHA `c16de1d203eceb36b9c9fa9f584bb55c93b22e7d`。
+- `screen-object-master.json` に `map-editor-back` 登録 SHA `b2616bc5d1625253e1eca7eec1daf7aaa66be448`。
+- `map-studio/viewer.html` の戻るリンクを `screenRouter.invoke` 経由へ変更 SHA `dce649d5f82221017f7eb55b12aa46a80838b1e6`。
+- 回帰テスト SHA `d293a7acda6016f028ef831acc75e7b7288a8f5d`。
+- 第1工程未完了: スティック軸入力・他画面操作の共通アクション接続。
