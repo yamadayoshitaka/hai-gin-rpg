@@ -3345,3 +3345,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 写実化・人物回帰追加必須条件
 共通オブジェクトマスタとオブジェクト一覧を全資産唯一の管理起点とする。登録・更新・削除・無効化を全画面に連動。固定ID、画面独自一覧、削除資産復活禁止。画面構成マスタをUIルートとし共通アクションマスタへ接続。構成ASSY、材質、モーションの既存共通管理を維持し、重複マスタ新設禁止。現行テスト剣士を回帰対象とし、既存人物生成バッチを調査・改修して全人物に再利用可能にする。候補OSS: OpenCV/rembg/MediaPipe/NumPy/SciPy/Blender Python/Open3D/glTF Transform/Khronos validator。既存成功経路優先、CPU自動バッチ、ソフト・学習済み重み・素材の商用条件確認。原画4方向、顔髪衣装補助、採寸、部品分離、精密造形、骨格関節スキニング、表情口形、モーション、多方向レンダリング比較、自動補正（上限付き）、GLB最適化、共通登録、品質ビューア、承認、2D配置、3D表示まで一気通貫。実ゲーム画像とFPSを確認し、生成イメージで代替しない。既存剣士の原画有無と実際の参照IDは調査する。準備記録のみ、実装未着手。
+
+
+## 2026-12-24 DEV2 写実化再設計・整合性監査（現行規範／承認待ち）
+基準: dev2-objects f203be5d83c539e417002a5aedd7b01f95efed79、詳細設計 blob d3dab96626df3289a1e2e387912c77c1c4c3def2。全3348行を取得し、履歴を保存したうえで本節と直前のユーザー確定仕様を優先する。旧DEV/STAGE/PROD/MAIN/OWへの昇格・旧環境参照・即時限定の旧記述は今回のDEV2作業には適用しない。公開は従来のdev2-integrate→専用Pagesのみ。承認済みと候補・構造検証と視覚受入を区別する。
+- 2D: 公開画面で1200件と21種を直接確認したが、矩形単色。registryにはpreviewColorが全件欠落し、index.htmlが同一 #657d72 にフォールバック。1200件は x=27..66,z=20..49 の40×30領域、標高-1..4m、16種。マスタ登録WebPで描画し、未取得は明示的に区別、重ね順・標高・角度・縮尺の正本を共通コンパイルに流す。空白セルへ固定資産を生成しない。
+- 3D: build_photo_glb.py は14種が1 quad、cliffは直方体上面・側面、waterfallは傾斜1 quad。scene.mjsは全6912セルの草固定IDまたは最初の材質による補完、崖支持Box、未使用旧createTerrainTextures/candidate loader、配置角X/Zとscaleの未適用が残る。13写真PBR+水3候補の実体はあるが立体造形品質NG。対策: 2D入力の各セルに登録GLB材質のみを割り当て、同一境界頂点・地形標高・歩行高さを共有する共通コンパイルへ段階移行。既存候補を自動承認しない。個別GLB形状の共通候補生成は別工程。独立流水ASSYは本編未接続のまま完了扱いしない。
+- 人物: viewerの選択初期値は標準剣士（簡易モデル）＝登録ID/GLB/原画なし。scene.mjsが箱・円柱・球を直接作成し、GLB失敗時にも同じ仮人形。登録済候補の剣士は PERSON_ENVELOPE_EXPERIMENT_001、generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb、candidateRevision 7493021244bf8b0a36276641f999539c4d426aeb671476b310c501c7d96766e2。registryはPERSON_REF_SWORDSMAN_001を参照するがcandidate.jsonはPERSON_REF_001を参照する矛盾。前背側面6原画は存在、左右4方向・顔補助・実寸/肖像検証不足。原画差分の監査と実際にロードした登録ID明示を優先。簡易人物や異なる人物による黙示代替禁止。人物生成は既存person-engine/build_person.py、dev2-envelope-candidate.yml、dev2-face-fit.ymlを再利用し、髪の変更前にはwig-production-standard-v1.mdに従う。
+- マスタ: registry 32件（有効配置候補21、非active写真候補11）。map_tileのstatus=registered/approved:trueとobject-graphのstatus=approved判定が不整合。collision.walkableが正本なのに2Dはa.walkableを参照し崖も通過可能。転送済walkCellsをregistry更新時に再検証しない。共通resolverを段階接続し、無効化・削除・未承認の扱いを診断する。共通画面マスタは存在するが2Dの操作ボタン・項目は直接イベント、3D操作にも直接定義が残る。現行モジュールを改修し重複マスタは作らない。
+- 公開現行版r53の2D実表示、1200件をクラウドブラウザで確認。3Dは Error creating WebGL context. で失敗。クラウドGPU制約のため3D画像/FPSを測定できず、実機NGの申告とは別に扱う。既存GitHub Actionsの実ブラウザ回帰でSwiftShaderを利用した比較撮影を検討。画像生成イメージで代替しない。
+- 第1実装範囲（設計先行）: 2D登録テクスチャ描画・凡例・標高・重ね順・縮尺、共通配置コンパイルとcollisionの正本参照、登録資産パス・削除・無効化の照合、3D再読込時の正本再コンパイル。第2範囲: 旧地形・簡易剣士のフォールバック排除、共有地形面/水流の描画と比較検証。第3範囲: 全16個別GLBの候補形状・人物の原画再解析・生成バッチ。各工程でテスト・コミット・未達を記録。ユーザーの視覚承認まで未承認。
