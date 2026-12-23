@@ -6,8 +6,8 @@ header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1d
 a{color:#a5dbff}#scene{position:relative;height:calc(100dvh - 160px);min-height:320px;overflow:hidden;touch-action:none}#scene [aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important;touch-action:none!important;visibility:visible!important;opacity:1!important}
 #status{padding:8px 14px;overflow-wrap:anywhere}.walk-speed{display:flex;align-items:center;gap:8px;padding:6px 14px;background:#1d3040;flex-wrap:wrap;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.walk-speed label{max-width:100%}.walk-speed select{max-width:min(90vw,280px)}.walk-speed input{width:min(40vw,180px);touch-action:pan-x}.walk-speed output{min-width:2.5em}button{font:inherit;padding:8px}
 </style></head><body>
-<header><a href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r20（広域地形テスト）</small></header>
-<div class="walk-speed"><button id="demo-map" type="button">広域地形テスト（96×72・全面配置）</button><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
+<header><a href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r21（2D・3D編集連動）</small></header>
+<div class="walk-speed"><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
 <script type="module">
 const status=document.getElementById('status'),scene=document.getElementById('scene');
 // Poll the published source revision while the viewer is open. Reload only when a
@@ -25,7 +25,7 @@ if(initialRevision){
  },60000);
 }
 
-document.getElementById('demo-map').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('compiled');url.searchParams.set('demo','1');location.assign(url.href)};
+
 document.getElementById('retry').onclick=()=>location.reload();
 const speedSlider=document.getElementById('walk-speed');let storedSpeed=null;try{storedSpeed=localStorage.getItem('dev2-map-walk-speed-v1')}catch(e){console.warn('速度設定の読み込みをスキップ',e)}const savedSpeed=storedSpeed===null?NaN:Number(storedSpeed);if(Number.isFinite(savedSpeed)&&savedSpeed>=3&&savedSpeed<=12)speedSlider.value=String(savedSpeed);window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;speedSlider.oninput=()=>{window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;try{localStorage.setItem('dev2-map-walk-speed-v1',speedSlider.value)}catch(e){console.warn('速度設定の保存をスキップ',e)}};
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
@@ -43,7 +43,7 @@ try{
  const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=terrain-pbr-normal-20261223-r19');
  if(MAP_VIEWER_BUILD_ID!=='terrain-pbr-normal-20261223-r19'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  let result;
- if(params.get('demo')==='1'||(!registered&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-v1'))){
+ if(!registered&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-wide-v2')){
   const {createTerrainShowcase}=await import('./demo-map.mjs?v=showcase-r20');
   const data=createTerrainShowcase(tiles);attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else if(registered){
@@ -53,13 +53,13 @@ try{
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else{
-  const raw=sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-v1');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
+  const raw=sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-wide-v2');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
   const data=JSON.parse(raw);
   if(data.format==='silver-reign-map'){
    data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
    attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
   }else{
-   if(data.version!==1||data.width!==32||data.height!==24||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==768||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>768||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<32&&Number.isInteger(p.z)&&p.z>=0&&p.z<24&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
+   if(data.version!==1||data.width!==96||data.height!==72||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==6912||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>6912||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<96&&Number.isInteger(p.z)&&p.z>=0&&p.z<72&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
    attachPerson(data);result=await showMap(scene,data,tiles,assets);await showWeather(data.world);
   }
  }
