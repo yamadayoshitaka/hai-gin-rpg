@@ -3324,3 +3324,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 滝UV軸補正
 - 7e611665: scene.mjs 水平水面はV軸、既存滝GLBは傾斜に沿うU軸をスクロール。GLB再生成なし。流れの符号・反射・実機描画は未検証。旧環境変更なし。
+
+
+### 2026-12-24 水面軽量反射
+- a2199e33 scene.mjs: 水面専用共有64x32空色DataTexture、EquirectangularReflectionMapping、envMapIntensity=.7、metalness=0。追加リアルタイム反射パスなし。近似空色で周囲の実景反射ではない。統合・公開・実機品質未確認。旧環境変更なし。
