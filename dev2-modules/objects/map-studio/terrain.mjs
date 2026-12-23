@@ -150,16 +150,7 @@ export function riverLayerMeshes(map,x,z){
  const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
  const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
  const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
- for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
-  const u=ix/n,v=iz/n;
-  // Shared edge between water cells stays exact; shore edges bend inward.
-  const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
-  const left=west?0:.14+bendX,right=east?0:.14-bendX;
-  const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
-  const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
-  // A grid corner has one canonical elevation shared by all water cells.
-  // Bilinear interpolation of the four canonical corners guarantees seam
-  // continuity even at river junctions and mixed diagonal elevations.
+ // Canonical river corner elevations are computed once per cell.
   const corner=(gx,gz)=>{
    let total=0,count=0;
    for(let zz=gz-1;zz<=gz;zz++)for(let xx=gx-1;xx<=gx;xx++){
@@ -170,6 +161,13 @@ export function riverLayerMeshes(map,x,z){
    return count?total/count:cell.height;
   };
   const c00=corner(x,z),c10=corner(x+1,z),c01=corner(x,z+1),c11=corner(x+1,z+1);
+ for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
+  const u=ix/n,v=iz/n;
+  // Shared edge between water cells stays exact; shore edges bend inward.
+  const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
+  const left=west?0:.14+bendX,right=east?0:.14-bendX;
+  const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
+  const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
   const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
   water.vertices.push(wx,level+.015,wz);
   bed.vertices.push(-h+s*u,level-.10,-h+s*v);
