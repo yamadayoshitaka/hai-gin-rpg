@@ -11,6 +11,7 @@ on:
       - 'dev2-modules/objects/object-runtime-loader.mjs'
       - 'dev2-modules/objects/object-runtime-gate.mjs'
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
+      - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/actions.html'
