@@ -133,3 +133,14 @@ import {riverFlowAt} from './terrain.mjs';
  assert(left[1]>left[4],'upstream surface must slope toward downstream');
  console.log('sloping river edge continuity passed');
 }
+
+// Four river tiles at different elevations must share one central junction.
+{
+ const map={width:2,height:2,cellSizeM:2,cells:[{tile:'water',height:4},{tile:'water',height:1},{tile:'water',height:2},{tile:'water',height:0}]};
+ const meshes=[riverLayerMeshes(map,0,0).water,riverLayerMeshes(map,1,0).water,riverLayerMeshes(map,0,1).water,riverLayerMeshes(map,1,1).water];
+ const at=(mesh,u,v)=>mesh.vertices.slice((v*4+u)*3,(v*4+u)*3+3);
+ const corners=[at(meshes[0],3,3),at(meshes[1],0,3),at(meshes[2],3,0),at(meshes[3],0,0)];
+ for(const vertex of corners.slice(1))assert(Math.abs(vertex[1]-corners[0][1])<1e-9,'four-way river junction must share height');
+ assert(Math.abs(corners[0][1]-(4+1+2+0)/4-.015)<1e-9);
+ console.log('four-way river junction elevation continuity passed');
+}
