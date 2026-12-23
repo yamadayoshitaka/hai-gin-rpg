@@ -1,3 +1,8 @@
+### 2026-12-23 2D試験マップ初回自動配置の修正
+- Android実画面で配置0件を確認。原因は2D試験マップがボタン押下時のみ生成され、初回ロードで自動配置されなかったこと。
+- `dev2-modules/objects/map-studio/index.html` 修正SHA `e3a9c43719b1ff404fcde56188679c2d164c0b02`：保存済み配置が空で削除抑止フラグがない初回起動時にbuildSampleMap()を実行。既存配置は維持し、全配置削除時は自動復元しない。
+- GitHub Actions dev2-integrate run 51350085003 起動確認（確認時queued）。統合成功・公開・Android実表示は未確認。
+
 ### 2026-12-23 2Dマップ試験配置（街道・山・洞窟入口）
 - 依頼：3D直生成ではなく2Dマップエディタ上で配置すること。未登録オブジェクトを捏造しない。
 - `dev2-modules/objects/map-studio/index.html` コミット `dc08b34e113024b7fee669e2962eb16bcd80aecc`：登録済み草地・森林地面・土・石畳・岩・崖を使う96×72の2D試験配置生成ボタン追加。東側の山岳標高、蛇行街道、崖で囲む洞窟入口の平面配置を生成しlocalStorageへ保存。既存配置があれば置換確認。分類表示も共通registry.jsonを起点とする。
