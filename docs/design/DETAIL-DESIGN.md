@@ -1533,3 +1533,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 DEV2公開自動化: dev2-objects統合成功後に `DEV2_PUBLISH_TOKEN` secretが設定されている場合、公開専用repoの既存 `repository_dispatch: dev2-integrated` を直接起動するステップを追加（196a083e）。secret未設定時は通知を出して既存10分間隔cronにフォールバック。トークン設定の有無・Pages配信結果は未確認。公開repoを直接変更しない。
 
 - 2026-12-23 公開版自動追従: `viewer.html` にPages公開 `source-revision.txt` の60秒ポーリングを追加（921f301a）。ページを開いたまま新しい公開版が配信された場合、現在のクエリ（demo等）を維持して新revision付きURLへ自動遷移する。配信前の古いHTMLには遡及しない。公開の成功・実機確認は別途必要。
+
+- 2026-12-23 ユーザーがDEV2既存マップチップの更新を許可。広域地形の各セルの高さをセル中心一定から共有格子頂点の高さ関数へ変更し、隣接セルの継ぎ目の幾何学的断絶を解消する改修（a07c80cb）。6912セルの配置済みtileId・位置・高さをplacedTilesとして記録。使用チップはtiles.jsonの登録材質ID必須（723a3564）。既存マップチップ登録の全面更新、地形写真品質テクスチャ、描画結果の実機検証は未完了。
