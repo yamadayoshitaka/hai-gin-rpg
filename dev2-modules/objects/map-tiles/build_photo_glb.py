@@ -35,10 +35,12 @@ def build(entry):
         quad([(2,0,-2),(-2,0,-2),(-2,2.5,-2),(2,2.5,-2)],(0,0,-1))
         quad([(-2,0,-2),(-2,0,2),(-2,2.5,2),(-2,2.5,-2)],(-1,0,0))
         quad([(2,0,2),(2,0,-2),(2,2.5,-2),(2,2.5,2)],(1,0,0))
+    elif tile=='waterfall':
+        quad([(-2,0,2),(2,0,2),(2,2,-2),(-2,2,-2)],(0,2/math.sqrt(5),1/math.sqrt(5)))
     else:
         quad([(-2,0,-2),(-2,0,2),(2,0,2),(2,0,-2)],(0,1,0))
     count=len(positions)//3
-    pos=attr(positions,'VEC3',count,[-2,0,-2],[2,2.5 if tile=='cliff' else 0,2])
+    pos=attr(positions,'VEC3',count,[min(positions[i::3]) for i in range(3)],[max(positions[i::3]) for i in range(3)])
     norm=attr(normals,'VEC3',count)
     uv=attr(uvs,'VEC2',count)
     tangent=attr(tangents,'VEC4',count)
@@ -51,6 +53,9 @@ def build(entry):
         images.append({'bufferView':view(data),'mimeType':'image/jpeg'})
     blob.extend(b'\0'*((-len(blob))%4))
     doc={'asset':{'version':'2.0','generator':'DEV2 photo PBR candidate'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0}],'meshes':[{'primitives':[{'attributes':{'POSITION':pos,'NORMAL':norm,'TEXCOORD_0':uv,'TANGENT':tangent},'indices':idx,'material':0}]}],'materials':[{'pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicRoughnessTexture':{'index':2},'metallicFactor':0,'roughnessFactor':1},'normalTexture':{'index':1,'scale':1}}],'textures':[{'source':i,'sampler':0} for i in range(3)],'samplers':[{'wrapS':10497,'wrapT':10497,'magFilter':9729,'minFilter':9987}],'images':images,'buffers':[{'byteLength':len(blob)}],'bufferViews':views,'accessors':access}
+    if tile in ('river','shallows','waterfall'):
+        mat=doc['materials'][0];mat.update(alphaMode='BLEND',doubleSided=True)
+        mat['pbrMetallicRoughness'].update(baseColorFactor=[1,1,1,0.65 if tile!='waterfall' else 0.82],roughnessFactor=0.2)
     raw=json.dumps(doc,separators=(',',':')).encode();raw+=b' '*((-len(raw))%4)
     out=b'glTF'+struct.pack('<II',2,28+len(raw)+len(blob))+struct.pack('<I4s',len(raw),b'JSON')+raw+struct.pack('<I4s',len(blob),b'BIN\0')+blob
     dest=ROOT/tile/'candidate.glb';dest.write_bytes(out)
