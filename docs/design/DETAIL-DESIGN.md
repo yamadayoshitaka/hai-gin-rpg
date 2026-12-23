@@ -1836,3 +1836,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Fix: explicit empty 'select model' choice; preserve requested assetId even if unavailable; label missing models; skip load for missing model; no silent substitution. Keep explicit registered legacy aliases only where applicable; now aliases are not auto-applied for unsupported IDs.
 - Commits: `6fb26d30051efacc7c3a39df4d27f5253846675b`, `ee5634618e64be862d5e8b3360287395e26e0955`; integration path trigger `cfa5c6eb22701f9cc3610fc1252612e7d7ae17c1`.
 - Verification: engine bundle sync workflow and integration queued; published bundle and Android UI not yet verified. `viewer.bundle.js` must rebuild from `viewer.mjs` for actual browser change.
+
+### 2026-12-23 Object studio blank model viewport
+- User screenshot: empty grey 3D model viewport after chair fallback was removed; no visible model-status near viewport.
+- Root cause: `index.html` attempted `generated/<objectId>/candidate.glb` even for ungenerated registered objects; errors appeared below the large viewer, off-screen on mobile.
+- Fix: `modelState` status directly below viewer; HEAD-check GLB before assigning `model-viewer.src`; clearly distinguish missing/unpublished GLB from load failure and successful rendering. No fallback to CHAIR_001. Preserve local GLB preview workflow.
+- Commits: `9d0f7dc3d829856a030617745125f861da0c540a`, `210771f515ad45b123142b14d28b7a67d8f13555`.
+- Pending: DEV2 integration/publish, Android visual verification; the UI does not synthesize nonexistent GLBs.
