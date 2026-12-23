@@ -3293,3 +3293,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - a8e60595: 取得からGLB生成・Khronos検証まで連結。run 51447984520 はWater001 ZIP HTTP404で3件失敗。生成未実行。失敗artifact 17710512369/17711560782は採用禁止。
 - 9463c97f: 水系透明材質、滝傾斜面、実座標からaccessor bounds算出。未検証。
 - 5502e9d3: 最新生成コードで再起動。素材ID未解決。旧環境変更なし。
+
+
+### 2026-12-24 水面専用候補
+- feaababd build_water_materials.py: 水専用の周期波法線512px、定数色・粗さを生成。写真素材ではない。旧陸地手続き型テクスチャは復活させない。候補限定、品質・反射・流向未検証。取得404を回避するため水専用workflowへ接続。旧環境変更なし。
