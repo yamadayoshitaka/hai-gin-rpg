@@ -2171,3 +2171,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `bc3ef0cbe8b5eeafb83f9cbb8d1131faf78bc405`、テスト `4c594ab4572f68dc4ff66466cf4b86cf57434d67`。
 - 検証: 前回 `a51c280475` の地形回帰/REG04/REG05/REG07はsuccess、統合は確認時in_progress。今回のActions/公開/実機の結果は未確認。
 - 制約: 今回はプロシージャル材質の方向性追加であり、写真ベースの実写PBR素材ではない。タイルの境界連続性、正式な地形融合、本編配置、Pixel実機計測は未解決。
+
+
+### 2026-12-23 岩石・地形接合の視覚緩和
+- 原因: 岩石ASSYと地形メッシュが独立しており、境界が唐突に見える。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 岩石周囲に32分割の低ポリ透明リングを追加。リング頂点はheight()で地形に追従し、岩石材質に近い色で境界を緩和。岩石更新時はリングのgeometry/materialを明示dispose。回帰テスト追加。
+- コミット: 実装 `795283e96373442d8277d4a8d7c59d66cbda43b0`、テスト `3d06277a4d269d5a1418f07fe4426d8ca8f44147`。
+- 検証: 直前 `bc3ef0cbe8` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions・公開・実機は未確認。
+- 制約: これは視覚的な接合緩和であり、メッシュブーリアン融合や厳密な地形衝突ではない。リングが状況により目立つ可能性があるため実機画面確認が必要。
+- 未解決: 本編フィールドへのASSY接続、実写PBR素材、Pixel実機性能計測。
