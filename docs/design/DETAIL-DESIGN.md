@@ -2603,3 +2603,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: テスト人物選択から retired/deleted/disabled/active=false を除外。候補建物/物品/マップチップの3Dシーン投入も active=false を除外 SHA `6b0f8fc31dafda4e0ab19d252df5930640499829`。
 - 共通オブジェクトマスタの削除・無効化が3Dマップ候補表示に反映されることを検査する回帰テスト SHA `53fb127a2b8ac853f5ea3c19026623f429660b35`。
 - 未解決: 全スティック・その他UIイベントの共通アクション接続、最新CI・統合公開、スマホ実機検証。
+
+### 2026-12-23 登録済み3Dマップから削除オブジェクトの復活防止
+- `map-studio/viewer.html`: 登録済みマップと2Dプレビュー由来の compiled マップ双方で、3D描画前に `data.instances` を共通オブジェクトマスタの有効 `assets` に存在するものだけに絞り、削除/無効化済み資産の残存配置を除外 SHA `3e3becbd5be7d370915049b78c7153e1d8295a2b`。
+- 回帰テスト SHA `e6cb0fbf1fd9840ecdeeaec235d5663f6063787c`。
+- 残り: スティック等の共通アクション接続、最新CI・統合公開、スマホ実機検証。
