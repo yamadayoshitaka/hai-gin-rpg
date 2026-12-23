@@ -3148,3 +3148,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 石畳・岩・崖の材質に既存カラーマップを利用した控えめなバンプ（0.018）を追加、異方性フィルタを最大8へ変更。コミット `2f903a4e`。新しい高品質画像素材・元GLBへの置換はまだ未実施で、質感改善は限定的。
 - scene/viewerのビルドIDをr51へ更新。コミット `e7438cc0` / `f79f7499`。
 - 追加のテクスチャサンプリング負荷、UV継ぎ目、実機品質を検証する。公開・実機での改善確認は未完了。
+
+
+### 2026-12-24 DEV2 Pages公開照合の並列化（公開ワークフロー限定許可）
+- 公開先 `.github/workflows/publish-dev2.yml` の `Verify served files against deployed source` が全ファイル逐次curl（各最大30秒、12回再試行）で長時間実行し、後続公開が待機。公開run `51366468422` が照合ステップで長時間実行。
+- 公開先mainの同ワークフロー1ファイルのみを変更。Python ThreadPoolExecutor(max_workers=12)で全対象をSHA-256並列照合し、失敗ファイルのみ最大12回再試行、20秒/取得、15秒/回待機。退役済みモデル404/410検証も並列実行。公開先コミット `8547e01de6da7538417d4d7dfc7d4e1c9ad7458b`。新run `51367920133` 待機中。
+- r51のDEV2統合・地形回帰・REG04/05/07・ビューアビルド成功。Pages最終公開とAndroid実機品質は未検証。旧DEV/STAGE/PROD変更なし。
