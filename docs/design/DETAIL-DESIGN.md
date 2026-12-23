@@ -2350,3 +2350,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - SHA: `9892b276dc44b6f56260456f16da2b099a76a03a`, `0959adb5ee6a94db4f965ce38f138207e6a28281`。
 - 検証: GitHub書込成功。直前の`ae4089b4`地形回帰run `51289081466` は成功。今回のActions/統合/公開/実機表示は未確認。
 - 残: 岩・泡・高品質水材質の実装と、プレビュー相当の地形接続。既存ビューア/操作/ロード画面は維持。
+
+### 2026-12-23 DEV2統合失敗の原因修正（6x6河川メッシュ）
+- 障害: DEV2 isolated module integration run `51289182647` の `Import isolated module payloads` で `terrain.test.mjs:130` が失敗。`3x3 indexed surface has 16 unique vertices` の旧期待値に対し実際は49頂点。地形回帰単独runが成功していても統合内の追加テストで失敗することを確認。
+- 原因: 河川分割数3→6に更新後、indexed river surface compaction テストの頂点数16・index54・UV32が未更新。
+- 修正: `dev2-modules/objects/map-studio/terrain.test.mjs` の期待値を49頂点・216 index・98 UVに更新。コミット `0f3f50572e27a8b004a371f981e07db78ef1ecfe`。
+- 検証: GitHub書込成功。修正後の統合・公開は未確認。岩・泡の移植と水面の実機検証は継続。
