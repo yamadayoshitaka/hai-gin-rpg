@@ -2658,3 +2658,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/screen-object-master.json` の `objects/map-studio/viewer` に共通 `analog-stick` 部品参照を追加。左下配置（16px,24px）。新規スティック実装は追加せず既存入力処理を保持。
 - SHA: `f94e6d2bb8dcaa19d37b028e1caf75385d80a158`。
 - GitHub書込成功。共通アクション `walk` の軸値実配線、入力イベント実行、CI・統合・公開・スマホ実機確認は未完了。既存3D描画・人物・操作の成功を推定しない。
+
+### 2026-12-23 3D移動スティック軸入力の画面→アクションルート接続
+- `map-studio/viewer.html`: 既存3Dシーンのスティックpointer入力をcapture段階で読み、画面構成マスタの `analog-stick.move` → アクションマスタ `walk` → `screenRouter.invoke` に渡す。軸値の有限性/最大長を検証。pointerup/cancel/blurではゼロ入力を通知。
+- 既存scene.mjs/scene.bundle.jsの移動・カメラ・スティック処理は変更しない。今回のアクションdispatchは軸値検証までであり、移動物理の入力源を共通アクションランタイムに一本化したわけではない（二重移動はさせない）。
+- SHA: `fe14ef6c63c365e3cbda2494137bcfa7d3bddd5e`。
+- 未完了: 実移動処理の共通ランタイムへの統一、他UIイベント、回帰CI・統合・公開・スマホ実機確認。
