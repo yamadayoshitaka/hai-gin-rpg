@@ -162,6 +162,13 @@
       "events": {
         "press": "open_compiled_map"
       }
+    },
+    {
+      "id": "map-editor-edit-lock",
+      "type": "button",
+      "label": "2D編集ロック",
+      "actionId": "map_editor_toggle_edit_lock",
+      "stateKey": "dev2-map-edit-locked-v1"
     }
   ],
   "rules": {
@@ -311,7 +318,11 @@
       "id": "objects/map-studio/index",
       "path": "../map-studio/index.html",
       "label": "map-studio/index.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "map-editor-edit-lock"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {
