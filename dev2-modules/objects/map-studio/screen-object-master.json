@@ -37,7 +37,7 @@
       "kind": "analog",
       "label": "移動スティック",
       "axes": 2,
-      "deadZone": 0.12,
+      "deadZone": 0.16666666666666666,
       "diameterPx": 112,
       "thumbPx": 44,
       "position": "bottom-left",
