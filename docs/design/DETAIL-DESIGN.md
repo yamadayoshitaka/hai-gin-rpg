@@ -1737,3 +1737,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 16種アトラス登録バッチの安全性・素材品質チェック追加: .github/workflows/dev2-terrain-atlas-import.ymlでHTTPS URLのDNS解決先がすべてグローバルIPであることを確認し、ループバック・プライベート・リンクローカルへのアクセスを拒否（SHA 19ad9d93）。test_terrain_atlas.pyで16種WebPの画像形式・対向辺中央の色差を検査（SHA c392b946）。手元の既存生成アトラスPNGと16種WebP候補は確認できたがGitHubに直接転送できる公開URLまたはバイナリアップロード経路が未確立のため、実素材の登録は未実施。今回のActions/公開/実機確認は未了。旧環境変更なし。
 
 - 2026-12-23 候補テクスチャローダの同期例外対策: terrain-candidate-loader.mjsでfetch/response.json/TextureLoader.loadAsyncの呼出しをPromiseマイクロタスクでラップし、同期throw時も従来のprocedural fallbackへ復帰（SHA 4167245d）。以前のcatch(()=>null)によりタイムアウト後に完了したTextureLoaderの結果をdisposeできない可能性も修正。terrain-candidate-loader.test.mjsに同期fetch失敗・同期TextureLoader失敗の回帰テスト追加（SHA d7decb3c）。前回アトラス検証改修のDEV2統合run 51258510762 success。今回のActions/公開/実機は未確認。16種類WebPの実素材はローカルに存在するがGitHubへのバイナリ転送は未実施。旧環境変更なし。
+
+
+### 2026-12-23 DEV2 terrain atlas outer-edge continuity
+- Scope: `dev2-objects` only; no legacy branch changes, no GLB regeneration.
+- Cause: periodic offset plus center crossfade did not guarantee equality of opposite outermost texels, leaving visible repeating material seams.
+- Changed: `dev2-modules/objects/map-tiles/build_terrain_atlas.py` adds symmetric edge blending along both axes before WebP encoding.
+- Implementation commit: `ef93d481a7df61de87dd4028090537358348015d`.
+- Verification: code committed; atlas generation/Actions regression and Pixel device visual verification not yet run. Lossy WebP can retain small pixel deviations.
+- Publication: not verified; original 4x4 source atlas is still needed to generate the 16 real material candidates.
+- Remaining: import source atlas, run generation and regression, connect material manifest to 3D viewer, validate water/shore geometry and mobile performance.
