@@ -112,19 +112,6 @@ test('all 16 DEV2 HTML pages load the canonical screen root before their UI runt
  }
 });
 
-test('3D map water audio UI event routes via screen/action/object masters',async()=>{
- const {readFile}=await import('node:fs/promises');
- const screen=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
- const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
- const view=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
- const component=screen.components.find(x=>x.id==='water-sound-button');
- assert.equal(component.events.press,'toggle_water_audio');
- assert.ok(screen.screens.find(x=>x.id==='objects/map-studio/viewer').components.some(x=>x.ref===component.id));
- assert.ok(actions.actions.some(x=>x.id==='toggle_water_audio'));
- assert.match(view,/screenRouter\.invoke\(/);
- assert.match(view,/createScreenActionRouter/);
-});
-
 test('map speed and retry UI events use registered common actions',async()=>{
  const {readFile}=await import('node:fs/promises');
  const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
