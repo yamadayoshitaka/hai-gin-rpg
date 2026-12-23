@@ -1627,3 +1627,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 注意: cameraMeshesは初期sceneのメッシュから収集。動的追加された建物/人物や近接面でのレイ判定、カメラの滑らかさ、実機検証は未完了。既存GLB・旧環境変更なし。公開Actions確認待ち。
 
 - 2026-12-23 r31公開遅延の確認: source dev2-objects r31 integration run 51246730965 success、terrain regression 51246731109 success。しかし公開先 Publish DEV2 run 51246885726 pending、51246808866 cancelled、51246656679 cancelled、51246545752 in_progress（確認時）。端末r30表示は公開ジョブの重複・待機と整合。ソース側成功を公開成功と誤認しない。r30実機で岩埋没継続、衝突/メッシュ一致は未検証。公開完了後にr31を再確認し、継続時は接地高さを描画三角形に厳密一致させる。
+
+## 2026-12-23 r32 カメラ回転操作
+- r31実機画像では三人称背後視点を確認。ユーザーからカメラ回転の改善要求。右側ドラッグのYaw感度0.006→0.009、Pitch感度0.004→0.006、Pitch範囲-0.35..0.9→-0.85..1.15へ変更。右側に↑↓←→の独立カメラ回転ボタンを追加し、ジョイスティックと分離。scene.mjs SHA 83e85c89、viewer.html r32 SHA 90edcec5。ビルドcamera-orbit-20261223-r32。地形と人物の実機衝突、UI重なり、公開検証は未完了。旧環境変更なし。
