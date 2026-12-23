@@ -2153,3 +2153,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `e85279dcd89669951b21b2b7e9a1d953443d9270`、テスト `beeacffc9fb211251fcd9c7e8e9ae1cb6f041ab3`。
 - 検証: 前回 `f529984585` は地形回帰/REG04/REG05/REG07/統合すべてsuccess。今回のActions/公開/実機は未確認。公開run `51278743440` は確認時in_progress。
 - 制約: 高い側へのめり込み緩和を優先するため低い側では浮きが増える可能性あり。厳密なメッシュ接地/衝突判定、地形と岩石の融合、実写PBR素材、本編接続は未解決。
+
+
+### 2026-12-23 岩石の低地側浮遊抑制・旧テスト失敗の原因確定
+- 原因: 5点設置高度の最大値をそのまま使うと斜面の低い側で岩石が浮きやすい。さらにコードコミット `e85279dcd8` の時点では旧配置式を検査する回帰テストが残り失敗した。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 5点高度の中心値と最大値を70%補間し、めり込み緩和と低地側浮遊を両立する暫定配置へ調整。補間式を回帰テストで固定。
+- コミット: 実装 `a51c280475277f0cf60307532b730e3e896060bd`、テスト `d850aa1db78dfc14fc5af13363a83bbaa282e7d5`。
+- 検証: 旧失敗run `51278991669` のログは `primary rock must follow local terrain height with clearance` assertion failure。テスト更新コミット `beeacffc9fb2` の地形回帰はsuccess。今回のActions・公開・実機は未確認。
+- 未解決: 正確な接地判定と地形融合、実写PBR素材、本編フィールド接続、Pixel実機測定。
