@@ -1,14 +1,21 @@
 """Import actual CC0 photographic PBR maps from ambientCG; never synthesize colors.
 Candidate only. No registry or approved asset mutation.
 """
-import io,json,hashlib,urllib.request,zipfile,os
+import io,json,hashlib,urllib.request,zipfile,os,time
 from pathlib import Path
 from PIL import Image
 ROOT=Path('/tmp/dev2-photo-pbr')
 SOURCES={'grass':'Grass001','soil':'Ground037','cobblestone':'PavingStones036','rock':'Rock030','sand':'Ground048','snow':'Snow001','mud':'Ground023','forest_floor':'Ground054','flower_meadow':'Grass004','wasteland':'Ground037','cliff':'Rock030'}
 def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-PBR/1.0'})
-    with urllib.request.urlopen(req,timeout=60) as r:return r.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req,timeout=120) as r:return r.read()
+        except (OSError, TimeoutError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (408,429,500,502,503,504):raise
+            if attempt==4:raise
+            print(f'Fetch retry {attempt+1}/4: {exc}',flush=True)
+            time.sleep(2**attempt)
 def main():
     ROOT.mkdir(parents=True,exist_ok=True)
     entries=[]; failures=[]; cache={}
