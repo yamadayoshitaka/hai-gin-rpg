@@ -2827,3 +2827,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 要件: オブジェクト一覧の共通正本に存在しないIDを全画面・処理で拒否。マップチップは承認済みGLB/WebP必須。旧ステージ先行登録禁止。
 - DEV2の複数HTMLにURL `objectId` / `assetId` / `materialId` を `registry.json` と照合し、未登録・廃止IDおよびGLB/WebP未登録マップチップを拒否する画面側ガードを順次追加。途中でツール呼び出し上限に到達したため、全画面完了は未確認。既存 `map-studio/index.html` は前回 fail-closed ガードあり。
 - 注意: 非同期画面側チェックは完全な処理前ブロックを保証しない。バッチ/サーバー/生成パイプラインの共通検証は未実装。実装状況を確認してから残り画面と共通処理へ展開すること。
+
+### 2026-12-23 ZIP→GitHub実ファイル→オブジェクト一覧一括登録
+- `dev2-modules/objects/zip-register.html` 新規。ZIP manifestの16種類のGLB/WebPの存在とマジックバイトを確認。ユーザーが提供したGitHub fine-grained token（Contents write）を画面メモリ内でのみ使用し、GitHub Git Data APIへ32バイナリblobとregistry.jsonを同一tree/commitで登録。重複ID拒否、非強制ref更新。コミット `34aab809ae99a2c63eb10c288beeb19162d46453`。
+- `registry.html` から登録ページへのリンクを追加。コミット `329dd88b4d08cad29473419e27723d4ccd8c8fc6`。
+- 未検証: ブラウザ実機でのZIP展開・GitHub API書き込み、公開パス解決、統合/Pages反映、個別GLBビューア。ユーザーが認証して実行するまで16件は未登録。ブラウザにGitHubトークンを永続保存しない。GitHub Pagesから認証なしの書込は不可。
