@@ -2495,3 +2495,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 旧4件を共通マスタから削除 SHA `3dc352c502dff085220e142ea541fa4eb02fb187`。新サーフェス10件は保持。
 - 統合失敗run `51300245096` は `terrain.test.mjs` が旧 `terrain:[]` を要求していたため。マスタ駆動コンパイラに合わせてテスト修正 SHA `193519627fe4ef6b1e406b0ac814ac27a5faea38`。
 - 旧表示の6件のうち他2件は画面で未確認。公開統合成功・残存項目・表示10件を未検証。追加削除は実ID確認後に行う。
+
+### 2026-12-23 マスタ削除の全画面反映方針・2D導線修正
+- 問題: オブジェクト一覧以外の2D配置画面が `tiles.json` と `tile-registry.json` から旧地形候補を再投入していたため、共通オブジェクトマスタから削除しても表示が消えない。
+- `map-studio/index.html` の地形候補を共通 `registry.json` の生存オブジェクト（categoryId=map_tile, surface.static）からのみ生成するよう変更。固定 `tiles.json` の地形候補注入と `tile-registry.json` の別注入を停止。配置カタログの参照IDも生存マスタでフィルタ。SHA `ad99aeac85d4d077033aeb3dace3a9bb238e0fad`。
+- マスタ削除で一覧/2D選択候補から消えることを必須契約とする。保存済み配置の参照は破壊的自動削除ではなく未解決参照として検出・修復対象にする。全画面・3Dビューア・Actions成功検証は未完了。
