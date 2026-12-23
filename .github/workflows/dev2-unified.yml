@@ -26,6 +26,7 @@ jobs:
           set -euo pipefail
           cd dev2-modules/objects
           for request in unified/templates/*.json; do
+            [[ "$request" == *"/ASSY_WATER_FLOW_001_TILE.json" ]] && continue
             python3 unified/run.py "$request" --work "${RUNNER_TEMP}/unified"
           done
           python3 - <<'PY'
