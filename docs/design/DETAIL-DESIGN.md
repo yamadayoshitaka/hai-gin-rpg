@@ -2299,3 +2299,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `5b11b1f4a7fd192642c8c7ac803dcaa5e97789ba`, `e1b9200b6dd8da61e2d6959298e6644066eb7890`, `8e5356281a1ab93f073efdf73cea988312b61c2c`。
 - 検証: GitHub書込成功。bundle再生成/統合/公開/実機確認待ち。
 - 未解決: 陸側との完全な岸辺接合、流水ASSYの幅・物理・音・泡は別途必要。
+
+### 2026-12-23 r44統合失敗ログ確認・河床テスト契約修正
+- 失敗run: `51286628926` job `158427373716`。`Import isolated module payloads`内の `terrain.test.mjs:71` で `AssertionError: riverbed must rise towards dry shoreline`。旧テストは岸側の河床が高いことを要求し、水面突き抜けを防ぐr44の仕様と矛盾。
+- 対象: `dev2-modules/objects/map-studio/terrain.test.mjs`。
+- 変更: 旧岸上昇アサーションを、全河床頂点が対応する水面より最低4cm下にあることの検査に置換。
+- コミット: `b8245764bd01918699d623d32a84bf8ba864b0b5`。
+- 検証: GitHub書込成功。新Actions・dev2統合・Pages公開は未確認。
