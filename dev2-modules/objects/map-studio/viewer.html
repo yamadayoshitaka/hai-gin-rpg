@@ -33,9 +33,11 @@ async function toggleWaterAudio(){
   waterAudio={ctx,source};button.textContent='流水音を停止';button.setAttribute('aria-pressed','true');
   }catch(e){console.warn('water audio unavailable',e);button.textContent='流水音を再生';}
 }
-const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId})=>{
- if(actionId!=='toggle_water_audio')return {ok:false,reason:'unsupportedAction'};
- await toggleWaterAudio();return {ok:true};
+const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
+ if(actionId==='toggle_water_audio'){await toggleWaterAudio();return {ok:true};}
+ if(actionId==='set_walk_speed'){const value=Number(payload.value);if(!Number.isFinite(value)||value<3||value>12)return {ok:false,reason:'invalidSpeed'};window.DEV2_MAP_WALK_SPEED=value;document.getElementById('walk-speed-value').value=String(value);try{localStorage.setItem('dev2-map-walk-speed-v1',String(value))}catch{}return {ok:true};}
+ if(actionId==='reload_map_viewer'){location.reload();return {ok:true};}
+ return {ok:false,reason:'unsupportedAction'};
 }});
 document.getElementById('water-sound').addEventListener('click',async()=>{
  const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'water-sound-button',eventId:'press'});
@@ -66,8 +68,8 @@ if(initialRevision){
 }
 
 
-document.getElementById('retry').onclick=()=>location.reload();
-const speedSlider=document.getElementById('walk-speed');let storedSpeed=null;try{storedSpeed=localStorage.getItem('dev2-map-walk-speed-v1')}catch(e){console.warn('速度設定の読み込みをスキップ',e)}const savedSpeed=storedSpeed===null?NaN:Number(storedSpeed);if(Number.isFinite(savedSpeed)&&savedSpeed>=3&&savedSpeed<=12)speedSlider.value=String(savedSpeed);window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;speedSlider.oninput=()=>{window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;try{localStorage.setItem('dev2-map-walk-speed-v1',speedSlider.value)}catch(e){console.warn('速度設定の保存をスキップ',e)}};
+document.getElementById('retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});
+const speedSlider=document.getElementById('walk-speed');let storedSpeed=null;try{storedSpeed=localStorage.getItem('dev2-map-walk-speed-v1')}catch(e){console.warn('速度設定の読み込みをスキップ',e)}const savedSpeed=storedSpeed===null?NaN:Number(storedSpeed);if(Number.isFinite(savedSpeed)&&savedSpeed>=3&&savedSpeed<=12)speedSlider.value=String(savedSpeed);window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;speedSlider.oninput=async()=>{const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-speed-slider',eventId:'change',payload:{value:Number(speedSlider.value)}});if(!result.ok)status.textContent='速度変更できません: '+result.reason};
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const {readTransfer}=await import('./map-transfer.mjs');
@@ -114,5 +116,5 @@ try{
  if(walkButton){walkButton.click();const started=walkButton.textContent.trim()==='俯瞰に戻る';status.textContent=(started?'剣士の歩行試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
  else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
 loadingStep(100,'読み込み完了');await finishLoading();
-}catch(e){loadingStep(0,'読み込み失敗: '+e.message);loadingOverlay.hidden=false;loadingOverlay.querySelector('#loading-panel').insertAdjacentHTML('beforeend','<button id="loading-retry" type="button">再試行</button>');document.getElementById('loading-retry').onclick=()=>location.reload();status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
+}catch(e){loadingStep(0,'読み込み失敗: '+e.message);loadingOverlay.hidden=false;loadingOverlay.querySelector('#loading-panel').insertAdjacentHTML('beforeend','<button id="loading-retry" type="button">再試行</button>');document.getElementById('loading-retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>
