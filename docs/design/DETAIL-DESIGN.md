@@ -2449,3 +2449,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/index.html` は既存 `tile-registry.json` から静的surfaceチップを2D地形カタログへ追加し、URL `?tile=grassland_surface` から地表モードで選択。SHA `c1922aa3732fc253fa5038b36fe4247ceb22a873`, `31dc9267ad6df27fbfea6ae1b0c80b58fdb4f32a`。
 - 旧 `demo-map.mjs` は削除済みマップを復活させるため、2D初期化から呼び出しを撤去し空グリッドを使用。localStorageの旧2Dドラフトも自動復元せず、明示的な「復元」ボタンのみ利用。SHA `d69fcc9db6090fa74905ca1c5da0f8abc7c17ad2`。
 - 制限: WebP/GLBの実体はチャットZIPのみ、GitHubには未登録。2D編集では色付きチップを配置・保存できるが、既存3D compileMapはterrainを空で返すため3D描画には未反映。UI実機検証・DEV2統合公開は未確認。承認扱いにはしない。
+
+### 2026-12-23 2Dマップチップ確認導線と回帰テスト修正
+- 確認URL: `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/registry.html?domain=map_tile`、`https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html?tile=grassland_surface`。DEV2統合公開の反映・端末動作は別途確認が必要。
+- 失敗run `51297503062`: `tests/map-tile-registry.test.mjs` が削除済みの旧16種類GLB・ID・材質定義を必須とするため失敗。現在の静的サーフェス登録（objectId・tileId・未承認・静的surface）に対応した検証へ変更。SHA `91281d2e4e156118b25dc3d5f2e0a9a3f40bb8e9`。
+- 画像・GLBのGitHub実体は未登録。表示できるのは2D配置色とメタデータのみであり、3Dで実テクスチャ表示は未対応。公開成功や実機確認を推定しない。
