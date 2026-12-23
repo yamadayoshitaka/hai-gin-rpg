@@ -2321,3 +2321,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - SHA: `da5f6087e46f89d104c780f98ba88e2e73bd423a`、`77c7c9dc08d2c609a0b9c4e0ca7736d62593b177`。
 - 検証: GitHubへのコミット成功。Actions/公開/実機検証は未確認。
 - **未完了**: これは河川メッシュの先行改修であり、流水ASSYプレビューの高品質な岸・石・泡の本編置換ではない。次工程でプレビュー生成仕様を共通化し、旧水面/河床を置換する。旧画面/操作は変更しない。
+
+### 2026-12-23 流水ASSYプリセットの河岸形状接続（部分実装）
+- `dev2-modules/objects/map-studio/terrain.mjs`: 固定の河岸後退率0.14を、2D由来`map.waterPreset`に応じた値へ変更（stream=.27, river=.14, wideRiver=.045, stillWater=.08）。水面メッシュの幅がプリセットに応じて変化し、隣接水チップの共有辺の計算も同値を使用。旧3Dビューア/カメラ/操作は維持。
+- `terrain.test.mjs`: 小川と広い川の水面ジオメトリ幅が異なることを検査する回帰テスト追加。
+- SHA: `9bf3f9700fdfb7257eb3a613e690c8c1d957fb42`, `55edfabed0582415f3f11f2490dcb7cb587112e2`。
+- 検証: GitHub書込済。Actions、統合、公開、実機表示は未確認。
+- 未完了: プレビューの高品質な凹地・岩・泡・水材質は未移植。旧河川生成の完全置換ではない。プリセット値はチップ内相対幅であり、メートル指定の正確な川幅とはまだ異なる。
