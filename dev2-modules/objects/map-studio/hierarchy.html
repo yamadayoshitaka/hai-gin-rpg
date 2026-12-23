@@ -1,4 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>世界階層管理</title><style>body{font:16px system-ui;background:#18232b;color:#eee;padding:12px}input,select,button{font:inherit;padding:8px;margin:4px}a{color:#9cd5ff}</style><a href="index.html">2D配置スタジオ</a><h1>世界階層管理</h1><select id="kind"><option>world</option><option>continent</option><option>town</option><option>block</option><option>map</option></select><input id="id" placeholder="ID"><input id="name" placeholder="名称"><select id="parent"></select><input id="path" placeholder="maps/ID.json"><button id="add">追加</button><button id="save">端末保存</button><button id="export">JSON出力</button><input id="import" type="file" accept=".json"><div id="tree"></div><p id="status"></p><script type="module">
+import {requireRegisteredScreen} from './screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-studio/hierarchy','./screen-object-master.json');
 import {validateHierarchy} from './hierarchy.mjs';
 const $=id=>document.getElementById(id),key='dev2-hierarchy-v1',kinds=['world','continent','town','block','map'];let doc={version:1,nodes:[]};
 function guard(fn){return async()=>{try{await fn();$('status').textContent='正常'}catch(e){$('status').textContent=e.message}}}
