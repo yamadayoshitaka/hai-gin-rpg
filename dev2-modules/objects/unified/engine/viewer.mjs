@@ -146,7 +146,17 @@ function render(){
  controls.update();renderer.render(scene,camera);
 }
 async function init(){
- await loadRegistry();$('asset').replaceChildren(...Object.entries(catalog).map(([id,x])=>new Option(x[1],id)));if(catalog[selected])$('asset').value=selected;else if(selected){const aliases={BUILDING_CANDIDATE_001:'BUILDING_DETAILED_001',PERSON_CANDIDATE_001:'PERSON_STRATEGIST_002',PERSON_RIGGED_HULL_001:'PERSON_STRATEGIST_002'};if(catalog[aliases[selected]])$('asset').value=aliases[selected];}else if(catalog.CHAIR_001)$('asset').value='CHAIR_001';
+ await loadRegistry();
+ $('asset').replaceChildren(new Option('対象モデルを選択してください',''),...Object.entries(catalog).map(([id,x])=>new Option(x[1],id)));
+ if(selected){
+  if(catalog[selected])$('asset').value=selected;
+  else {
+   const known=registryRows.get(selected);
+   $('asset').add(new Option((known?.name||selected)+'（3Dモデル未登録）',selected));
+   $('asset').value=selected;
+   status('対象 '+selected+' は3Dモデル未登録です。別オブジェクトには切り替えません。');
+  }
+ }
  await R.init();
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x1b2430);$('viewport').append(renderer.domElement);camera=new THREE.PerspectiveCamera(43,1,.01,100);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
  function size(){let w=$('viewport').clientWidth,h=$('viewport').clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(size).observe($('viewport'));size();
