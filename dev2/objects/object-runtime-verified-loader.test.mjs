@@ -45,3 +45,16 @@ test('candidate GLB path cannot masquerade as approved model',async()=>{
  assert.equal(count,0);
  assert.equal(result.diagnostics[0].code,'CANDIDATE_MODEL_NOT_ALLOWED_IN_RUNTIME');
 });
+
+test('GLB parser failure propagates without substituting a candidate model',async()=>{
+ let count=0;
+ await assert.rejects(loadVerifiedApprovedObject({...base,fetchImpl,parseGlb:()=>{count++;throw new Error('GLB_PARSE_FAILED')}}),/GLB_PARSE_FAILED/);
+ assert.equal(count,1);
+});
+test('invalid runtime object ID cannot fetch or parse an approved model',async()=>{
+ let count=0;
+ const result=await loadVerifiedApprovedObject({...base,objectId:'UNKNOWN_001',fetchImpl:()=>{count++;},parseGlb:()=>{count++;}});
+ assert.equal(result.ok,false);
+ assert.equal(result.loaded,false);
+ assert.equal(count,0);
+});
