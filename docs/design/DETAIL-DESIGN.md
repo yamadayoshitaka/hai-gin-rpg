@@ -1811,3 +1811,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Code SHA: `b79e8d9e235f73c71b10100c9c7f9c6fa4d2b5ab`.
 - Validation: committed to dev2-objects; no browser interaction, CI or publication verification yet. Audio editor still saves locally/exports JSON; server-side persistence and actual game playback wiring remain separate tasks.
 - Remaining stages: (1) list all registered objects and 16 draft materials (implemented, publication unverified); (2) Actions links and missing bindings state (implemented, publication unverified); (3) object-scoped sound binding handoff (implemented); (4) persistence and approval workflows; (5) runtime sound playback; (6) integration/publish/Android E2E validation.
+
+### 2026-12-23 Object List top-level grouping fix
+- Screenshot showed 17 map tile entries nested under approval section `未承認 (17件)`, making the screen appear as one item. This was a UI grouping issue, not loss of assets.
+- Changed `dev2-modules/objects/registry.html` to group by top-level categories `map_tile`, `building`, `person`, `furniture`, then remaining categories; approval state is displayed on each object. Map tile group defaults expanded, search and category filters preserved.
+- SHA: `5be01130832d85857d6cf605ae1174ec8cd49216`.
+- CI: preceding integration workflow on `96b2064f` completed successfully. This new UI change still requires its own integration and publication confirmation.
