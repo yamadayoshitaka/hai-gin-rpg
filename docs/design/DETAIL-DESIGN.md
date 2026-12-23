@@ -2411,3 +2411,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 再生成防止: `.github/workflows/dev2-map-tile-glb.yml` の候補生成jobを無効化。
 - 主なSHA: GLB最終削除 `bd4c338e`、レジストリ `30a062b2`、manifest `d97c3939`、demo停止 `dd972578`、生成workflow停止 `7593562c`、viewer `465c2039`、scene `ed747511`。
 - 未解決: `map-studio/tiles.json` に旧2Dタイル種別定義が残る（画面・操作・衝突の依存を壊さないため）。`map-studio/terrain.mjs` 等の旧アルゴリズム定義は未使用/参照調査対象。ブラウザlocalStorage内のユーザー端末2D下書き、他ブランチ・公開先の過去ファイル、Git履歴までは削除できていない。今回のActions/公開/実機確認は未完了。
+
+### 2026-12-23 既存建築物対応バッチをマップチップ流水に転用
+- 目的: 新規エンジンを作らず既存の共通Blender生成 `dev2-modules/objects/unified/run.py`→`generate.py` と `.github/workflows/dev2-unified.yml` を使う。まず流水ASSY `ASSY_WATER_FLOW_001` に対応する河床マップチップを1件生成・検証する。
+- 新規入力 `unified/templates/ASSY_WATER_FLOW_001_TILE.json`: domain=map_tile、9x9の凹地高さ、セル1m、仮材質STONE_GREY_DRAFT、未承認。流水の水面/音/泡はこの地形GLBには未実装、既存ASSY定義を維持。
+- 既存 `dev2-unified.yml` に1件の生成・GLBヘッダ/sha256/物理/未承認検証を追加。成果物はActions artifactのみであり、検証成功前にオブジェクト一覧へ自動登録しない。既存建築物・家具・人物バッチは保持。
+- SHA: 入力 `02e5a319f115b142084b0b464abbc30deb16ef55`、workflow `54c1d823ade24eb6e899512a5746ccf2e3579158`。
+- 未確認: Actions生成成功、GLBの品質/見た目、実フィールド配置、流水ASSYの水面接続。非流水チップや削除済み2Dマップは再生成しない。
