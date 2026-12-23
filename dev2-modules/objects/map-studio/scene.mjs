@@ -160,7 +160,7 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  const eyeButton=document.createElement('button');eyeButton.textContent='目線視点へ';eyeButton.setAttribute('aria-label','目線視点と三人称を切り替え');eyeButton.style.cssText='position:absolute;right:12px;bottom:70px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746ee;color:white;border:1px solid #90a7b8;font:14px system-ui';
  eyeButton.onclick=()=>{if(!walker)return;eyeMode=!eyeMode;eyeButton.textContent=eyeMode?'三人称へ戻る':'目線視点へ';swordsman.visible=!eyeMode;followPitch=0;dirty=true;};container.append(eyeButton);
  const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
- cameraReset.onclick=()=>{if(walker){followYaw=heading;followPitch=0;followDistance=3.8;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
+ cameraReset.onclick=()=>{if(walker){followYaw=heading+Math.PI;followPitch=0;followDistance=3.8;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
  container.append(cameraReset);
  const avatarEyeHeight=()=>{if(!selectedAvatar)return 1.65;const bounds=new THREE.Box3().setFromObject(selectedAvatar);const height=bounds.max.y-bounds.min.y;return Number.isFinite(height)&&height>.5&&height<5?Math.max(1,Math.min(2.5,height*.87)):1.65;};
  const cameraRay=new THREE.Raycaster(),cameraMeshes=[];
