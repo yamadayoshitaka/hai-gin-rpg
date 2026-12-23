@@ -2742,3 +2742,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開workflow `.github/workflows/publish-dev2.yml` はviewerの `scene.bundle.js?v=VERSION` と実際のbundle内部に含まれるVERSIONが一致することを必須としている。先行変更ではviewer importのみ `shared-walk-20261223-r48`、sceneの `MAP_VIEWER_BUILD_ID` とviewer期待値はr47のままで、公開検証の後続失敗要因だった。
 - `dev2-modules/objects/map-studio/scene.mjs` のbuild IDを `shared-walk-20261223-r48` に変更（SHA `f26efc0f0b06f384436d3785e35200ba9c47d540`）、`viewer.html` の比較値もr48へ更新（SHA `f7645eac8835c9d0ea871ec08cf1a5d849351e19`）。統合CIがscene.bundle.jsを再生成する前提。
 - 最新修正の統合、公開run成功およびスマホ実機動作は未確認。
+
+### 2026-12-23 DEV2 Pages公開復旧・r48配信成功
+- `f7645eac` の統合run `51315261603` はsuccess。REG04 `51315261743`、REG05 `51315261614`、REG07 `51315261685`、地形回帰 `51315261635` もsuccess。
+- `dev2` の `dev2/objects/map-studio/viewer.html` blob `f68ade16e30ddf2f8927955996906330bdf56efb`、`scene.bundle.js` blob `3d493ab634555fb274038aa1cd7ba25f164c4eb7` に `shared-walk-20261223-r48` が存在し、旧r47は存在しないことを確認。
+- 公開先repo `yamadayoshitaka/hai-gin-rpg-dev2` のPublish DEV2 run `51315574322` はsuccess。job `158526027805` の `Run actions/deploy-pages@v4` および `Verify served files against deployed source` が両方success。先行run `51315426250` もsuccess。公開前の旧run `51315254121` はfailureだったため成功runを採用。
+- GitHub Pages公開ワークフロー上の配信照合まで完了。スマホ実機でのスティック前後左右・カメラ追従・人物切替は未検証。
