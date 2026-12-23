@@ -3,7 +3,7 @@ import {createActionEngine} from './action-engine.mjs';
 import {actionGuards} from './action-guards.mjs';
 import {resolveActionTarget} from './action-targets.mjs';
 import {createActionPhysicsAdapter} from './action-physics-adapter.mjs';
-const id=new URLSearchParams(location.search).get('objectId');document.getElementById('soundManager').href='../../audio-asset-viewer.html?'+new URLSearchParams({objectId:id||''});document.getElementById('physicalRuntime').href='./unified/engine/index.html?assetId='+encodeURIComponent(id||'CHAIR_001');
+const id=new URLSearchParams(location.search).get('objectId');document.getElementById('soundManager').href='../../audio-asset-viewer.html?'+new URLSearchParams({objectId:id||''});document.getElementById('physicalRuntime').href='./unified/engine/index.html?assetId='+encodeURIComponent(id||'');
 const status=document.querySelector('#status'),list=document.querySelector('#list');
 async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' '+r.status);return r.json();}
 try{
