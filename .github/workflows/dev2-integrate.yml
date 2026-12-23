@@ -14,6 +14,7 @@ on:
       - 'dev2-modules/objects/map-studio/scene.bundle.js'
       - 'dev2-modules/objects/map-studio/scene.mjs'
       - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
+      - 'dev2-modules/objects/map-studio/demo-map.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
       - 'dev2-modules/objects/map-studio/viewer.html'
       - 'dev2-modules/objects/map-studio/ui-components.json'
@@ -96,6 +97,7 @@ jobs:
           PY
           node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs
           node dev2/objects/map-studio/terrain.test.mjs
+          node --input-type=module -e "import {createTerrainShowcase} from './dev2/objects/map-studio/demo-map.mjs';import {readFileSync} from 'node:fs';const t=JSON.parse(readFileSync('dev2/objects/map-studio/tiles.json'));const m=createTerrainShowcase(new Map(t.tiles.map(x=>[x.id,x])));if(m.width!==96||m.height!==72||m.walkCells.length!==6912||m.terrain.reduce((n,g)=>n+g.indices.length,0)!==41472)throw Error('demo map coverage mismatch');console.log('full terrain showcase passed')"
           # Rebuild the actual browser payload from the tested scene source; avoid stale bundles.
           npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0
           ln -s /tmp/dev2-scene-build/node_modules node_modules
