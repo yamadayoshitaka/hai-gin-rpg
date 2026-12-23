@@ -64,6 +64,7 @@ import {riverLayerMeshes} from './terrain.mjs';
  const river={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}],instances:[]};
  const {water,bed}=riverLayerMeshes(river,1,0);
  assert.equal(water.indices.length,54);
+ assert.equal(bed.indices.length,54);
  assert(water.vertices.every(Number.isFinite));
  assert(bed.vertices.every(Number.isFinite));
  assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
