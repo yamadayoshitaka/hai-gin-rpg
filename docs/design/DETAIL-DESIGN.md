@@ -2773,3 +2773,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通registryのマップチップ `soil.webp` は3Dプレビュー `material-map.json` に同名IDがなく、プレビュー側は `dry_soil` / `dark_soil` を持つ。`grassland`等も名称不一致でリンク後に別材質が選ばれる。
 - `dev2-modules/objects/registry.html` のプレビューURLを既存材質IDに変換（soil→dry_soil、grassland→grass、dense_grass→meadow、grass_soil→forest_floor、streambed→pebbles等）。SHA `341d04a1df821bbb1492f29fc8737ff52e971a42`、静水を砂に代替する誤マッピングを除去した修正SHA `a9dd964625af9d5f883c6ee8e16d87a3ca1aea8d`。
 - これらは近似プレビュー材質であり、元の正式WebPや静水の専用3D材質を登録したことを意味しない。旧環境・共通registry・GLB変更なし。公開検証未了。
+
+### 2026-12-23 マップチップ配置角度入力
+- `dev2-modules/objects/map-studio/index.html` の配置角度UIが0/90/180/270度の4択で、斜め配置できなかった。
+- 配置角度を0〜359度・1度単位の数値入力に変更し、既存配置の「配置済み回転」も入力角度を使用するよう変更。読み込みJSONの角度検証も任意の有限角度0〜359度を許容。SHA `b35bc5b7bbc6b3d39ad6efea768932dffc0dd190`。
+- マップチップ候補10件は既存共通registryに登録済み。チャット生成の新規画像アトラス（基本材質・継ぎ目パターン）はGitHubのWebPバイナリへ未登録。画像実体がないためテクスチャ張替・新規画像承認・公開完了は未達。旧DEV/STAGE/PROD/OW変更なし。2D→3Dの任意角度描画は実機確認未了。
