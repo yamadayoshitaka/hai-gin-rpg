@@ -69,6 +69,31 @@ export function createTerrainTextures(THREE){
   texture.generateMipmaps=true;
   texture.minFilter=THREE.LinearMipmapLinearFilter;
   texture.magFilter=THREE.LinearFilter;
+  // Derive a compact tangent-space normal map from the same deterministic height detail.
+  // This avoids third-party assets and shares one texture per material, not per tile.
+  if(id!=='water'&&id!=='waterfall'){
+   const source=canvas.getContext('2d').getImageData(0,0,256,256).data;
+   const normalCanvas=document.createElement('canvas');normalCanvas.width=normalCanvas.height=256;
+   const nctx=normalCanvas.getContext('2d'),pixels=nctx.createImageData(256,256);
+   const luminance=(x,y)=>{const p=((y+256)%256*256+(x+256)%256)*4;return (source[p]*.2126+source[p+1]*.7152+source[p+2]*.0722)/255;};
+   const strength=id==='snow'?.55:id==='sand'?.9:2;
+   for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const dx=(luminance(x+1,y)-luminance(x-1,y))*strength;
+    const dy=(luminance(x,y+1)-luminance(x,y-1))*strength;
+    const len=Math.hypot(dx,dy,1),p=(y*256+x)*4;
+    pixels.data[p]=Math.round(127.5*(1-dx/len));
+    pixels.data[p+1]=Math.round(127.5*(1-dy/len));
+    pixels.data[p+2]=Math.round(127.5*(1+1/len));
+    pixels.data[p+3]=255;
+   }
+   nctx.putImageData(pixels,0,0);
+   const normal=new THREE.CanvasTexture(normalCanvas);
+   normal.wrapS=normal.wrapT=THREE.RepeatWrapping;
+   normal.anisotropy=2;normal.generateMipmaps=true;
+   normal.minFilter=THREE.LinearMipmapLinearFilter;
+   normal.magFilter=THREE.LinearFilter;
+   result.set(id+':normal',normal);
+  }
   result.set(id,texture);
  }
  return result;
