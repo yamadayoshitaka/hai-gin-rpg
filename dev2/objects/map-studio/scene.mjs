@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='camera-collision-20261223-r31';
+export const MAP_VIEWER_BUILD_ID='camera-orbit-20261223-r32';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -146,7 +146,7 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  const onCameraMove=e=>{if(!cameraPointers.has(e.pointerId))return;
  cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(cameraPointers.size===2){const [a,b]=[...cameraPointers.values()],next=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance!==null&&next>1){followDistance=Math.max(2.8,Math.min(11,followDistance*pinchDistance/next));dirty=true;}pinchDistance=next;return;}
- if(e.pointerId!==dragPointer)return;followYaw-=(e.clientX-dragX)*.006;followPitch=Math.max(-.35,Math.min(.9,followPitch+(e.clientY-dragY)*.004));dragX=e.clientX;dragY=e.clientY;dirty=true;};
+ if(e.pointerId!==dragPointer)return;followYaw-=(e.clientX-dragX)*.009;followPitch=Math.max(-.85,Math.min(1.15,followPitch+(e.clientY-dragY)*.006));dragX=e.clientX;dragY=e.clientY;dirty=true;};
  const onCameraUp=e=>{cameraPointers.delete(e.pointerId);pinchDistance=null;dragPointer=null;if(cameraPointers.size===1){const [id,p]=cameraPointers.entries().next().value;dragPointer=id;dragX=p.x;dragY=p.y;}};
  renderer.domElement.style.touchAction='none';
  renderer.domElement.addEventListener('pointerdown',onCameraDown);
@@ -159,6 +159,12 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  let eyeMode=false;
  const eyeButton=document.createElement('button');eyeButton.textContent='目線視点へ';eyeButton.setAttribute('aria-label','目線視点と三人称を切り替え');eyeButton.style.cssText='position:absolute;right:12px;bottom:70px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746ee;color:white;border:1px solid #90a7b8;font:14px system-ui';
  eyeButton.onclick=()=>{if(!walker)return;eyeMode=!eyeMode;eyeButton.textContent=eyeMode?'三人称へ戻る':'目線視点へ';swordsman.visible=!eyeMode;followPitch=0;dirty=true;};container.append(eyeButton);
+ const cameraRotate=document.createElement('div');cameraRotate.setAttribute('aria-label','カメラ回転操作');cameraRotate.style.cssText='position:absolute;right:12px;bottom:122px;z-index:22;display:grid;grid-template-columns:repeat(3,40px);gap:4px;pointer-events:auto';
+ for(const [symbol,dx,dy,col,row] of [['↑',0,-1,2,1],['←',-1,0,1,2],['→',1,0,3,2],['↓',0,1,2,3]]){
+  const button=document.createElement('button');button.textContent=symbol;button.setAttribute('aria-label','カメラ'+symbol+'回転');button.style.cssText='grid-column:'+col+';grid-row:'+row+';min-width:40px;min-height:40px;border:1px solid #b5c7d6;border-radius:8px;background:#203a50e8;color:#fff;font:22px system-ui;touch-action:manipulation';
+  button.onclick=()=>{if(!walker)return;followYaw+=dx*.32;followPitch=Math.max(-.85,Math.min(1.15,followPitch+dy*.22));dirty=true;};cameraRotate.append(button);
+ }
+ container.append(cameraRotate);
  const cameraReset=document.createElement('button');cameraReset.textContent='視点を正面へ';cameraReset.setAttribute('aria-label','視点カメラを初期方向に戻す');cameraReset.style.cssText='position:absolute;right:12px;bottom:18px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746dd;color:white;border:1px solid #90a7b8;font:14px system-ui';
  cameraReset.onclick=()=>{if(walker){followYaw=0;followPitch=0;followDistance=3.8;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
  container.append(cameraReset);
