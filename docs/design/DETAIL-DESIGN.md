@@ -1843,3 +1843,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Fix: `modelState` status directly below viewer; HEAD-check GLB before assigning `model-viewer.src`; clearly distinguish missing/unpublished GLB from load failure and successful rendering. No fallback to CHAIR_001. Preserve local GLB preview workflow.
 - Commits: `9d0f7dc3d829856a030617745125f861da0c540a`, `210771f515ad45b123142b14d28b7a67d8f13555`.
 - Pending: DEV2 integration/publish, Android visual verification; the UI does not synthesize nonexistent GLBs.
+
+### 2026-12-23 Object studio registry-backed model resolution
+- `index.html` previously guessed `generated/<objectId>/candidate.glb` for all registered items, including entries without candidateModel. Replaced guess with registry candidateModel or approved activeModel; missing metadata shows missing-model state without attempting a request. Existing candidate files remain untouched.
+- Code SHA `a9c45f8185656088cd8b8cadb19a532abd04ebfb`.
+- Earlier Actions integration success on `9d0f7dc3`; `210771f5` integration pending at last check. Latest commit integration/publication and Android UI remain unverified.
