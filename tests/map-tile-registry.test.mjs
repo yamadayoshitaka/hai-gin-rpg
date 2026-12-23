@@ -51,6 +51,8 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  assert.ok(html.includes("rockControls.forEach(e=>e.addEventListener('input',scheduleRockUpdate))"), 'rock control rebuilds must be frame-coalesced');
  assert.ok(html.includes('if(rockUpdatePending)return;'), 'rock rebuild must be scheduled only once per frame');
  assert.ok(html.includes('new THREE.InstancedMesh(rockGeometry,mat,12)'), 'rock scatter must reuse primary rock material');
+ assert.ok(html.includes('h*.6+height(-2.5,-2)'), 'primary rock must follow local terrain height with clearance');
+ assert.ok(html.includes('height(x,z)+h*k*.6'), 'instanced rocks must follow local terrain height with clearance');
  assert.ok(!html.includes('rockInstances.material.dispose()'), 'shared rock material must not be disposed twice');
  for(const binding of ['rockPhysics.fragmentCount','rockPhysics.fractureThresholdByMaterial','rockPhysics.gravityMps2','rockPhysics.restitution','rockPhysics.horizontalDamping','rockPhysics.frameDeltaMaxSeconds','impactControl.min=String(configuredImpactMin)','impactControl.max=String(configuredImpactMax)'])
   assert.ok(html.includes(binding),binding);
