@@ -82,6 +82,14 @@
       "position": "top-right",
       "diameterPx": 52,
       "events": {}
+    },
+    {
+      "id": "water-sound-button",
+      "kind": "button",
+      "label": "流水音",
+      "events": {
+        "press": "toggle_water_audio"
+      }
     }
   ],
   "rules": {
@@ -222,8 +230,12 @@
       "id": "objects/map-studio/viewer",
       "path": "../map-studio/viewer.html",
       "label": "map-studio/viewer.html",
-      "components": [],
-      "registrationStatus": "registered-pending-runtime-binding"
+      "components": [
+        {
+          "ref": "water-sound-button"
+        }
+      ],
+      "registrationStatus": "registered-runtime-action-bound"
     },
     {
       "id": "objects/map-tiles/preview",
