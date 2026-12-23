@@ -2568,3 +2568,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `register.html` の候補登録要求画面で未登録/削除済み/無効な対象を拒否 SHA `817a4b948ba90588952f5f59c6ca6350d2602e7c`。
 - `viewer.html` で3Dモデルのグラフ解決前に共通registry有効IDを確認 SHA `55c9579e77218eba139b42ed6f504cc1bb71b481`。
 - 残り: ほかの画面/マップ専用3Dビューアの完全配線、共通アクションイベント統合、最新CI/公開/実機確認。
+
+### 2026-12-23 オブジェクト生成スタジオの固定ID/削除復活防止
+- `dev2-modules/objects/index.html` のアクション管理リンク固定CHAIR_001を撤去。選択肢は共通registryの有効IDのみとし、URLに指定された未登録IDをselectへ追加する復活処理を禁止 SHA `8a8f8df4159301df2d6855c5829f1f5d029b9fcb`。
+- 退行防止テスト追加 SHA `3daa5e83ad1159a0bd8fe689054753dfe1d313cc`。
+- 残り: マップ専用3Dビューア・階層画面等の統一、UIアクション実接続、CI/統合公開/実機確認。
