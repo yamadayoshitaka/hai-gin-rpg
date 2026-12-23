@@ -141,3 +141,28 @@ export function smoothTerrainCellMesh(map,tiles,x,z,corners,rockNearby3=null){
  }
  return {vertices,indices,walkable:tile.walkable};
 }
+
+// Layered river tile: low riverbed plus an inset, irregular water sheet.
+// Neighboring water cells share full edges; shore cells retract the water edge.
+export function riverLayerMeshes(map,x,z){
+ const i=z*map.width+x,cell=map.cells[i];if(cell?.tile!=='water')throw Error('river cell required');
+ const s=map.cellSizeM,h=s/2,n=6;
+ const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
+ const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
+ const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
+ for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
+  const u=ix/n,v=iz/n;
+  // Shared edge between water cells stays exact; shore edges bend inward.
+  const bendX=.035*Math.sin((z+v)*9.17+(x+u)*4.1),bendZ=.035*Math.sin((x+u)*8.73-(z+v)*3.4);
+  const left=west?0:.14+bendX,right=east?0:.14-bendX;
+  const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
+  const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
+  water.vertices.push(wx,cell.height+.015,wz);
+  bed.vertices.push(-h+s*u,cell.height-.10,-h+s*v);
+ }
+ for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
+  const k=iz*(n+1)+ix;
+  for(const mesh of [water,bed])mesh.indices.push(k,k+n+1,k+n+2,k,k+n+2,k+1);
+ }
+ return {water,bed};
+}
