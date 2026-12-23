@@ -22,6 +22,11 @@ export function createScreenActionRouter({screenMaster,actionMaster,objectMaster
    const actionId=component.events?.[eventId];
    if(!actionId||!actions.has(actionId))return {ok:false,reason:'unregisteredAction'};
    if(objectId!=null&&!liveObjects().has(objectId))return {ok:false,reason:'deletedOrUnknownObject'};
+   if(component.kind==='analog'&&eventId==='move'){
+    const axes=Number(component.axes)||2;
+    const values=axes===2?[payload?.x,payload?.z]:null;
+    if(!values||values.some(value=>typeof value!=='number'||!Number.isFinite(value))||Math.hypot(...values)>1.001)return {ok:false,reason:'invalidStickAxes'};
+   }
    return dispatch({actionId,objectId:objectId??null,payload,screenId,componentId,eventId});
   }
  });
