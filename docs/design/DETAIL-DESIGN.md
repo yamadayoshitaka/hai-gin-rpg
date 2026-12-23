@@ -3048,3 +3048,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/index.html` の2D→3Dコンパイルでマップチップの `placementType` を `map_tile` と明示（コミット `f0aac237b74541e8a044d47592c858371a006d31`）。
 - `scene.mjs` と実使用 `scene.bundle.js` で `map_tile` のメッシュを歩行障害物に登録しない修正（`637e71d119607225acedafac0629f27d183a0aba`, `2595b91d2c5697b15456221b15a446054c0ad305`）。地表の歩行判定は既存 `walkCells` に委譲する。
 - 既存転送済み2Dマップには旧 `placementType` が残るため、2Dから再度3D表示する必要あり。公開・実機歩行成功は未確認。黒い材質/白い欠けは継続調査対象。
+
+
+### 2026-12-23 エリンドル2D歩行検証エリア再配置
+- `map-studio/erindor-layout.json` に登録済み `MAP_TILE_SEAMLESS_GRASS` 120件、`MAP_TILE_SEAMLESS_COBBLESTONE` 24件を配置（x=42..53, z=30..41、中央2列石畳）。合計144件、24m×24m、勾配0。コミット `fbfe2dce3327b8433c2dccfc47e31f07f7ca43c9`。
+- ユーザーの全配置削除で残った旧端末localStorage空配列を読み込まないよう、2D編集の保存キーを `dev2-map-placement-v3` に更新。コミット `d109dd8575ee90889a8cfc5d126511e12cbf6c16`。
+- 共通オブジェクトマスタの登録済みGLBのみ参照。旧594配置は復活させない。公開・実機描画・歩行は未確認。
