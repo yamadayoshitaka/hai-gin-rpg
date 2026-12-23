@@ -2788,3 +2788,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/registry.json` に `MAP_TILE_ATLAS_*` 16件を追加（乾いた土/湿った土/草/花草/砂/砂利/岩/苔岩/雪/氷/川底/流水/静水/石畳/土路/石路）。既存232件は維持、合計248件。SHA `e1a90b5f50a8ef27d9eb61027560ef74d58cafee`。
 - 16件の画像実体はチャット内ZIP `silver_reign_terrain_tiles_16.zip` にあるが、GitHub側の `map-tiles/generated/*.webp` へのバイナリ転送は未実施。`texture.repoPath=null` / `assetStatus=upload-pending` / `approved=false` と明示し、画像が公開されたと誤認させない。
 - 旧手続き型の地形プレビューは前回SHA `6c26541d627f795697ddcf160260c955b23f3341` で表示停止。旧環境変更なし。統合・公開・画像適用・実機検証は未完了。
+
+### 2026-12-23 旧マップチップ10件を完全削除
+- ユーザー明示指示により旧 `MAP_TILE_SURFACE_001`〜`010` の10件を `dev2-modules/objects/registry.json` から物理削除。SHA `b028f7dd5bb72ebeb55288d9e4cf3cd2e1a2048a`。共通オブジェクト総数248→238、新 `MAP_TILE_ATLAS_*` 16件は維持。
+- `dev2-modules/objects/map-tiles/tile-registry.json` に残っていた同10件も削除し空配列・retired互換ファイル化。SHA `d7a81a7e5f2a71aa8490ec46518d5aea92ce09d2`。旧候補の再取込みは禁止。人物・家具・建造物・旧環境は変更なし。
+- 新16件のWebPバイナリ転送・画像反映・公開確認は未完了。削除はdev2-objects上でコミット済み、dev2への統合と公開はCI結果確認待ち。
