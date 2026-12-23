@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "silver-reign-world",
+      "name": "SILVER REIGN 世界",
+      "kind": "world",
+      "parentId": null
+    },
+    {
+      "id": "erindor",
+      "name": "エリンドル",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
+    }
+  ]
+}
