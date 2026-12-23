@@ -3376,3 +3376,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実描画 51455594040、artifact 17715375211 はGitHub runner Chromium/SwiftShader、412×915 viewport、実際のr53/r54画面。2Dは単色矩形から16種の実WebP配置・凡例へ改善。3Dは未登録の簡易剣士から登録済み未承認候補GLBへ変更、起伏は確認できるがまだ低品質、直線境界・植生不足、人物造形・カメラ正面・画面下端は不合格。r53/r54画面表示までの計測は2170/768ms（実機ロード/FPSではない）、JS例外なし。テストは気象Canvasを含め2枚のため誤判定して失敗。画像は生成イメージではなく実ビューア。
 - r55: scene.mjs でWebGL描画Canvasに識別属性、+Zを向く汎用GLBに対し初期headingと追従Yawを整合。viewer.htmlを実画面高のflex配置にし、操作画面も含む下端切れを抑制。map-render-regression.mjs は描画Canvas・気象Canvasを区別し、同一ブラウザで俯瞰画像・FPS・画面内寸法を取得する。再実行は dev2-terrain-regression.yml push。新規資産・マスタなし。
 - 残工程: 16候補の実描画確認と品質判定、材質ブレンド、洞窟・山・岩・街道・草木の自然形状、川床/流水ASSY、LOD/インスタンシング、人物の左右原画・精密顔髪・骨格/表情/モーション回帰、自動誤差補正、Pixel実機測定。現時点は品質合格ではない。旧環境変更なし。
+
+### 2026-12-24 全エンジンの公開接続不整合修正
+- 51455593827 verify成功、integrate / integrate job 159009523118 の最後のpublication dispatchのみ失敗。push直起動の統合 51455593943 と専用公開 51455712345 は成功済み。原因はdev2-full-engine.ymlからdev2-integrate.ymlを呼ぶ際のDEV2_PUBLISH_TOKENの未受渡し。secret値は参照・取得せず、必要な名前のみ workflow_call.secrets へ任意宣言、呼出側から明示受け渡し。旧環境や他secretへの権限追加なし。
+- r55修正 SHA 49c69be9bab247a934b4a9485eff032772c10d5f、bundle 771604280c6798529e6d1265ebaa564aede45200、統合 51456426065 成功、実描画 51456426146 成功、専用公開 51456597244 実行中。人物候補の実生成結果: 76メッシュ、1スキン、163関節、16クリップ。candidate SHA256 38e92bb86d311122c0a5b0a2623bfb979e4d846b5296432f32a282608e9f524a、artifact 17715245378。顔/服/毛髪・IK/接地は未合格、publicationAllowed=false。地形候補 artifact 17714317030、16件GLB validator全0 error/0 warning。候補の実描画・品質は別途判定する。

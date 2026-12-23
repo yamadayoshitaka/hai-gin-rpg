@@ -73,3 +73,5 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/dev2-integrate.yml
+    secrets:
+      DEV2_PUBLISH_TOKEN: ${{ secrets.DEV2_PUBLISH_TOKEN }}

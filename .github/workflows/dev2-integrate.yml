@@ -1,6 +1,9 @@
 name: DEV2 isolated module integration
 on:
   workflow_call:
+    secrets:
+      DEV2_PUBLISH_TOKEN:
+        required: false
   # Candidate registration commits made by GITHUB_TOKEN do not trigger push workflows.
   push:
     branches: [dev2-objects]
