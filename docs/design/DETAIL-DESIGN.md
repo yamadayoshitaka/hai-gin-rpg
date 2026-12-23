@@ -2072,3 +2072,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actions調査: `dev2-integrate.yml` はdev2へモジュール統合後、`DEV2_PUBLISH_TOKEN` を用いたrepository_dispatchで公開先のPublish DEV2を起動する構成。公開先の`publish-dev2.yml` はdev2ブランチをcheckoutしPagesへ配信する。公開Actionsにpending/in_progressとcancelledが混在し、旧公開リポジトリHEADが維持されているが、原因は未確定。公開先リポジトリ・MAIN/DEV/STAGE/PRODは変更していない。
 - 検証: GitHub書込成功。今回の回帰テスト実行・統合・公開・実機は未確認。
 - 未解決: Actionsジョブの完了結果とPages反映確認、正式物理、本編配置、PBR実素材。
+
+
+### 2026-12-23 公開失敗ログの原因切り分け（実ログ）
+- 調査対象: 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` の Publish DEV2 run `51275590834`、job `158391146729`。
+- 確認結果: 失敗ステップは `Verify served files against deployed source`。公開元 `dev2/source-revision.txt` と配信URLの同名ファイルのSHA256不一致が継続し、終盤は `manifest.json` も不一致。検証リトライ後 exit code 1。マップビューア/バンドルのビルド識別子 `terrain-loading-20261223-r43` は検証ステップで確認済み。
+- 状況: 公開先の run `51276529160` は確認時 `waiting`、直前の複数runはcancelled。公開検証の競合または配信反映遅延が疑われるが、根本原因は未確定。公開先のワークフロー修正は厳禁のため行っていない。
+- 推奨する今後の安全対処: dev2の更新停止時間帯に単一のPublish DEV2を完了させ、ジョブがチェックアウトしたdev2 SHAと配信済みsource-revision/manifestを比較。新規統合で配信元が更新された場合は旧runの検証失敗を最新runの結果と混同しない。
+- 変更対象: 本設計書のみ。旧DEV/STAGE/PROD/MAIN/旧OW/公開先リポジトリは変更していない。
+- 未解決: 最新公開ジョブ完了とPagesの実際の更新時刻・配信一致。
