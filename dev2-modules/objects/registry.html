@@ -3,11 +3,13 @@ import {loadJSON,element,objectId,href} from './studio-ui.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 const q=document.querySelector('#query'),c=document.querySelector('#category'),list=document.querySelector('#list'),status=document.querySelector('#status');
 try{
+ const screenRoot=await loadJSON('./map-studio/screen-object-master.json?v='+Date.now());
+ if(!screenRoot.screens?.some(x=>x.id==='objects/registry'&&x.path==='../registry.html'))throw Error('画面構成マスタに未登録の画面');
  const registry=await loadJSON('./registry.json?v='+Date.now());
  const transfer=await loadJSON('./asset-transfer.json');
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
- const items=registry.items.filter(x=>x.status!=='retired');
+ const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);
  // Canonical registry is the only object-list source; no hard-coded tile or ASSY injection.
  const allItems=items;
  if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
