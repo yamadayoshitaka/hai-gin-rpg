@@ -1498,3 +1498,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 DEV2 GLBランタイム統合Run 51213551033 (#94) success、tests 27 / pass 27 / fail 0、dev2/manifest.json objects.sourceRevision=a98c1a44d9556818c6a1d2ce6133adf7fd51f2af。
 - GLB v2以外のバージョン拒否、先頭チャンク種別がJSON以外のGLB拒否の2テストを追加（361a9f42aa08303eb21ff193f4d3ab85d46c3dc4）。計29件構成。新規Actions成功とPages最新反映は未確認。公開側repoの既知mainコミットに対するworkflow実行検索では、直近のDEV2統合後の公開を裏付けるrunを発見できなかった。
+
+- 2026-12-23 GLB検証31件構成: GLB magic不一致・JSONチャンク長0をSHA256一致でも拒否するテスト2件を追加。コミット96c782be7b3b4bd8120cc8f937747acc65fcc80d。先行29件のRun 51214947680 (#95) は確認時in_progress、31件統合の結果は未確認。GLB再生成・未承認自動承認なし。公開先Pagesは未確認。
