@@ -1725,3 +1725,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 川底と岸辺の斜面接続: terrain.mjsで水セルの土の川底を隣接する乾いた陸地の高度へ向かって4乗減衰で持ち上げる処理を追加（SHA 1a378228）。川中央は従来の低い川底を維持し、岸辺に土が露出する。河岸高さはセル単位で事前計算して頂点ループ内の隣接探索を削減（SHA 0738b7ad）。terrain.test.mjsに南北方向の非対称岸辺テスト（SHA b81d7914）、川岸の土が中央より高いことの検査（SHA c7749fb8）。注意: 乾燥地との境界の完全な同一座標接続・交差岸辺の見た目は未検証。前回の非対称岸辺回帰run 51257519987 success、統合run 51257519958照会時pending。今回のActions・公開・実機FPSは未確認。旧環境変更なし。
 
 - 2026-12-23 任意WebP素材ロードの上限時間: terrain-candidate-loader.mjsで承認済み候補素材のmanifest取得・解析・テクスチャ取得を共通30秒締切で制限し、失敗/未到達時は既存手続き生成素材へフォールバックするよう改修（SHA ce4e6fa1、1da14181）。30秒は候補素材ロードのみの上限であり、3Dビューア全体の起動30秒保証ではない。terrain-candidate-loader.test.mjsに応答しないfetchを15msで打ち切るテストを追加（SHA 47bbe758）。前回川岸改修の地形回帰run 51257711891 success、統合run 51257711892は照会時pending。今回のActions/公開/実機は未確認。16種類の画像実体は未登録、承認フラグのない素材は表示しない。旧環境変更なし。
+
+- 2026-12-23 滝アニメとビューア版更新: scene.mjsで河川のUV流向と滝の縦方向UVスクロールを分離し、川の平均流向がゼロでも滝は独立して流れるよう変更（SHA 3c5d338a）。viewer.htmlをr42に更新しscene.bundle.jsのクエリとビルドIDを揃えた（SHA 37f936d1）。前回候補素材30秒制限のActions run 51257896415は照会時in_progress、統合run 51257896237 pending。今回のActions/統合/公開/実機確認は未了。旧環境変更なし。
