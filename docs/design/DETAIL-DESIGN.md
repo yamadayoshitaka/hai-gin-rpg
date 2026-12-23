@@ -2763,3 +2763,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - import修正 `d790fdb0` は統合先 `dev2/objects/registry.html` blob `a21a1f23bb16180b1b22715ecb83fad4dabdd42c` へ反映済みだが、ユーザーは一覧が出ないと再報告。公開run `51316936224` はsuccess（import修正を含む公開かは別途確認要）。
 - 画面 `dev2-modules/objects/registry.html` の `render()` は各カテゴリをdetailsで生成し、検索なし・分類なし・expanded空の初期状態ではすべて閉じていた。既存マスタ232件を表示するため、初期expandedを主要分類全件へ変更。読込失敗時はconsole.errorも出力。SHA `1b369dc2625cfa09f2fbf844c738597265c3cbfa`。
 - 共通マスタの件数/登録状態は変更なし。今後は公開後の実表示、status文言（件数表示か読込失敗か）を確認して切り分ける。
+
+### 2026-12-23 マップチップ一覧から既存3Dテクスチャ確認へ接続
+- `dev2-modules/objects/map-tiles/preview.html` に既存の地形材質・川・崖・流水・岩石ASSYの品質確認画面があり、`?material=` クエリで初期材質を指定可能だったが、共通オブジェクト一覧のmaterial-draft行にはリンクがなかった。
+- `dev2-modules/objects/registry.html` の共通registry由来のマップチップ各行に「マップチップ3D・テクスチャ確認」リンクを追加。材質名はregistryの `texture.filename` から拡張子を除去して引き渡す。SHA `23ca4d3bdaeeed8c204f4c32b7fffb43e283a34e`。
+- 既存プレビューは登録済みWebPがない場合手続き型テクスチャへフォールバックする。registryのtexture.repoPathは現時点null、生成済みWebPの登録完了を意味しない。既存マスタ・GLB・旧環境変更なし。公開/実機確認は未了。
