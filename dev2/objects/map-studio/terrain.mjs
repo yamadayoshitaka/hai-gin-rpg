@@ -150,6 +150,17 @@ export function riverLayerMeshes(map,x,z){
  const water={vertices:[],indices:[]},bed={vertices:[],indices:[]};
  const isWater=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile==='water';};
  const west=isWater(-1,0),east=isWater(1,0),north=isWater(0,-1),south=isWater(0,1);
+ // Canonical river corner elevations are computed once per cell.
+  const corner=(gx,gz)=>{
+   let total=0,count=0;
+   for(let zz=gz-1;zz<=gz;zz++)for(let xx=gx-1;xx<=gx;xx++){
+    if(xx<0||zz<0||xx>=map.width||zz>=map.height)continue;
+    const neighbor=map.cells[zz*map.width+xx];
+    if(neighbor.tile==='water'){total+=neighbor.height;count++;}
+   }
+   return count?total/count:cell.height;
+  };
+  const c00=corner(x,z),c10=corner(x+1,z),c01=corner(x,z+1),c11=corner(x+1,z+1);
  for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
   const u=ix/n,v=iz/n;
   // Shared edge between water cells stays exact; shore edges bend inward.
@@ -157,15 +168,7 @@ export function riverLayerMeshes(map,x,z){
   const left=west?0:.14+bendX,right=east?0:.14-bendX;
   const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
   const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
-  // Blend height to the neighboring water level at shared edges, eliminating
-  // cracks when a river descends between adjacent elevation cells.
-  let level=cell.height,weight=1;
-  const adjacent=(dx,dz)=>map.cells[(z+dz)*map.width+x+dx].height;
-  if(west){level+=adjacent(-1,0)*(1-u);weight+=1-u;}
-  if(east){level+=adjacent(1,0)*u;weight+=u;}
-  if(north){level+=adjacent(0,-1)*(1-v);weight+=1-v;}
-  if(south){level+=adjacent(0,1)*v;weight+=v;}
-  level/=weight;
+  const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
   water.vertices.push(wx,level+.015,wz);
   bed.vertices.push(-h+s*u,level-.10,-h+s*v);
  }
