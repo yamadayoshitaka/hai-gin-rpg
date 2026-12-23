@@ -2598,3 +2598,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/viewer.html`: 速度変更、通常/エラー画面再試行ボタンの実イベントを `screenRouter.invoke` 経由へ変更 SHA `ad7f59b6a819d441c93a4b348a112d28a3595db2`。
 - 回帰テスト SHA `55a0098aa359989e4557205a89ae8879efcdc964`。
 - 未完了: 全UI（移動スティック・他スタジオ操作等）のマスタ経由統一、公開先と実機の確認。CI実行結果は別途確認。
+
+### 2026-12-23 3Dマップ人物・配置資産の無効化連動
+- `map-studio/viewer.html`: テスト人物選択から retired/deleted/disabled/active=false を除外。候補建物/物品/マップチップの3Dシーン投入も active=false を除外 SHA `6b0f8fc31dafda4e0ab19d252df5930640499829`。
+- 共通オブジェクトマスタの削除・無効化が3Dマップ候補表示に反映されることを検査する回帰テスト SHA `53fb127a2b8ac853f5ea3c19026623f429660b35`。
+- 未解決: 全スティック・その他UIイベントの共通アクション接続、最新CI・統合公開、スマホ実機検証。
