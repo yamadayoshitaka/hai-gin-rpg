@@ -27,7 +27,7 @@ test('preview action-sound IDs are explicit and unique',()=>{
 
 const placementCatalog=JSON.parse(readFileSync(new URL('../dev2-modules/objects/map-studio/placement-catalog.json',import.meta.url),'utf8'));
 const mapStudioHtml=readFileSync(new URL('../dev2-modules/objects/map-studio/index.html',import.meta.url),'utf8');
-assert.equal(load('tile-registry.json').tiles.length,0,'all map tile candidates removed');
+assert.equal(load('tile-registry.json').tiles.length,10,'ten replacement static surface tiles registered');
 assert.ok(!placementCatalog.assemblyReferences,'deleted ASSY must not appear in 2D catalog');
 
 const loadingViewer=readFileSync(new URL('../dev2-modules/objects/map-studio/viewer.html',import.meta.url),'utf8');
