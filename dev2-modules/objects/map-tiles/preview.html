@@ -108,21 +108,29 @@ const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null,rockInstances=null,rockFragments=null,rockContact=null,rockBreakTime=0,fragmentBodies=[];
 let rockTextureRevision=0;
+const candidateTextureRequests=new Map();
+async function loadCandidateTexture(id){
+ if(externalTextures.has(id))return externalTextures.get(id);
+ if(candidateTextureRequests.has(id))return candidateTextureRequests.get(id);
+ const request=(async()=>{
+  const url='./generated/'+encodeURIComponent(id)+'.webp';
+  const res=await fetch(url,{method:'HEAD'});
+  if(!res.ok)return null;
+  const tex=await new THREE.TextureLoader().loadAsync(url);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.repeat.set(3,3);
+  tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  externalTextures.set(id,tex);
+  return tex;
+ })();
+ candidateTextureRequests.set(id,request);
+ try{return await request}finally{candidateTextureRequests.delete(id)}
+}
 async function applyRockCandidateTexture(id,revision){
  try{
-  let tex=externalTextures.get(id);
-  if(!tex){
-   const url='./generated/'+encodeURIComponent(id)+'.webp';
-   const res=await fetch(url,{method:'HEAD'});
-   if(!res.ok)return;
-   tex=await new THREE.TextureLoader().loadAsync(url);
-   tex.colorSpace=THREE.SRGBColorSpace;
-   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-   tex.repeat.set(3,3);
-   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-   externalTextures.set(id,tex);
-  }
-  if(revision===rockTextureRevision&&rockMesh&&rockMesh.material){
+  const tex=await loadCandidateTexture(id);
+  if(tex&&revision===rockTextureRevision&&rockMesh&&rockMesh.material){
    rockMesh.material.map=tex;
    rockMesh.material.needsUpdate=true;
   }
@@ -226,7 +234,16 @@ document.getElementById('rockImpact').addEventListener('click',()=>{
 });
 
 function height(x,z){const base=.27*Math.sin(x*.6)*Math.cos(z*.52)+.15*Math.sin(x*1.4+z*.5);const slope=-z*.13;const river=Math.exp(-Math.pow((x-.6*Math.sin(z*.45))/Math.max(.4,waterWidth*.48),4));if(shape.value==='river')return slope+base*.45-1.5*river;if(shape.value==='flat')return base*.16;if(shape.value==='cliff')return base+1.6*Math.tanh(x*2);return slope+base;}
-async function applyCandidateTexture(id,revision){if(externalTextures.has(id)){if(revision===buildRevision&&terrain){terrain.material.map=externalTextures.get(id);terrain.material.needsUpdate=true}return}try{const url='./generated/'+encodeURIComponent(id)+'.webp';const res=await fetch(url,{method:'HEAD'});if(!res.ok)return;const tex=await new THREE.TextureLoader().loadAsync(url);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(3,3);tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());externalTextures.set(id,tex);if(revision===buildRevision&&terrain){terrain.material.map=tex;terrain.material.needsUpdate=true;stats.textContent+=' / 登録済みWebP候補を適用（未承認）'}}catch(e){console.warn('candidate texture unavailable',id,e)}}
+async function applyCandidateTexture(id,revision){
+ try{
+  const tex=await loadCandidateTexture(id);
+  if(tex&&revision===buildRevision&&terrain){
+   terrain.material.map=tex;
+   terrain.material.needsUpdate=true;
+   stats.textContent+=' / 登録済みWebP候補を適用（未承認）';
+  }
+ }catch(e){console.warn('candidate texture unavailable',id,e)}
+}
 async function applyCandidateGlb(id,revision){
  if(shape.value!=='slope')return;
  try{
