@@ -2207,3 +2207,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `cfb3a403d5e4479dc9aed482440e2dd1899349be`、回帰テスト `64e391af03ffb0062b12f0a2b0a0d5854e46bd3e`。
 - 検証: 前回 `a433a10d87` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions・公開・実機は未確認。
 - 未解決: 実写PBRセット、登録候補の承認、正式な本編フィールドASSY接続、Pixel実機の通信/メモリ/描画測定。
+
+
+### 2026-12-23 岩石メッシュ輪郭の不規則化
+- 原因: 既存のicosphere LOD2は岩石が球体に近い均一な輪郭になり、材質改善後も自然物に見えにくい。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 共通icosphereの頂点を位置依存の決定論的な二周波変位で変形し、岩石の角張り・起伏を付与。頂点法線を再計算。既存の主岩と12個のInstancedMeshは変形済みジオメトリを共有しポリゴン数を増やさない。
+- コミット: 実装 `a8b52f489413e077f5b3fd57785a403222ee1bb1`、テスト `f3c14892b8f997a87347d45e443db9dfd2b46ca5`。
+- 検証: 前回 `cfb3a403d5` の地形回帰/REG04/REG05/REG07/統合は全success。今回のActions/公開/実機結果は未確認。
+- 未解決: 3Dビューアの実画面による形状品質確認、実写PBRセット、本編フィールドASSY接続、Pixel実機計測。
