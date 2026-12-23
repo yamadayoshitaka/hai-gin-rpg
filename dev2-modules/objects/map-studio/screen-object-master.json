@@ -112,7 +112,8 @@
     "screenLayouts": "screen-layouts.json",
     "validation": "reject unknown screen/component/action/object",
     "deletionPropagation": "all UI queries and dispatches resolve against live object master",
-    "uiComponentSource": "ui-components.json"
+    "uiComponentSource": "ui-components.json",
+    "registeredHtmlScreenCount": 16
   },
   "screens": [
     {
@@ -174,6 +175,118 @@
           ]
         }
       ]
+    },
+    {
+      "id": "objects/actions",
+      "path": "../actions.html",
+      "label": "actions.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/behavior",
+      "path": "../behavior.html",
+      "label": "behavior.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/detail",
+      "path": "../detail.html",
+      "label": "detail.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/index",
+      "path": "../index.html",
+      "label": "index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/hierarchy",
+      "path": "../map-studio/hierarchy.html",
+      "label": "map-studio/hierarchy.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/index",
+      "path": "../map-studio/index.html",
+      "label": "map-studio/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-studio/viewer",
+      "path": "../map-studio/viewer.html",
+      "label": "map-studio/viewer.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/map-tiles/preview",
+      "path": "../map-tiles/preview.html",
+      "label": "map-tiles/preview.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/model-inspection",
+      "path": "../model-inspection.html",
+      "label": "model-inspection.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/register",
+      "path": "../register.html",
+      "label": "register.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/registry",
+      "path": "../registry.html",
+      "label": "registry.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/review",
+      "path": "../review.html",
+      "label": "review.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/structure",
+      "path": "../structure.html",
+      "label": "structure.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/unified/engine/index",
+      "path": "../unified/engine/index.html",
+      "label": "unified/engine/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/unified/index",
+      "path": "../unified/index.html",
+      "label": "unified/index.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/viewer",
+      "path": "../viewer.html",
+      "label": "viewer.html",
+      "components": [],
+      "registrationStatus": "registered-pending-runtime-binding"
     }
   ]
 }
