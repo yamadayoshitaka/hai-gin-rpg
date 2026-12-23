@@ -98,13 +98,15 @@ try{
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
   const response=await fetch(registered,{cache:'no-store'});if(!response.ok)throw Error('登録マップがありません');
   const data=await response.json();if(data.format!=='silver-reign-map'||data.version!==1)throw Error('不正な登録マップ');
+  data.instances=data.instances.filter(p=>assets.has(p.assetId));
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else{
   const raw=transferred||sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-wide-v2');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
   const data=typeof raw==='string'?JSON.parse(raw):raw;
   if(data.format==='silver-reign-map'){
-   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
+   data.instances=data.instances.filter(p=>assets.has(p.assetId));
+  data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
    attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
   }else{
    if(data.version!==1||data.width!==96||data.height!==72||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==6912||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>6912||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<96&&Number.isInteger(p.z)&&p.z>=0&&p.z<72&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
