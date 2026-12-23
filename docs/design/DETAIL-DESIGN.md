@@ -1541,3 +1541,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 Run #130 (51230462490) success: GLB36/36、登録済みチップ参照6912/6912、統合9bd7f12、minify scene.bundle 775.1KB。追加で広域地形の共有高さ関数から頂点法線を算出し材質別境界でも同一法線を適用（566d08c6）、レンダラは有効な法線を保持し、旧形式は従来通りcomputeVertexNormalsへフォールバック（f94457ec）。視覚上の境界/配信は実機未確認。
 
 - 2026-12-23 2D→3D導線改修: 2D配置スタジオを96×72、セル8pxキャンバスへ変更し、既存tiles.json登録IDを使用した広域地形を初期配置（ad2277e6）。編集データは専用キーdev2-map-draft-wide-v2に保存し、3DプレビューはsessionStorage経由で同じ編集マップを表示。3Dビューアの広域テスト専用ボタンを廃止し、96×72入力検証に変更（515b2dca）。旧32×24端末保存は上書きしない。統合・Pages配信・実機動作は未検証。
+
+- 2026-12-23 公開/キャッシュ方針: 公開repoのscheduleを10分に戻し、既存source-revision一致時はPagesアップロード/デプロイをスキップ（900c0b2f）。更新がなければ公開しない。r21編集画面はtiles.jsonとregistry.jsonをcache:no-storeで取得し、3D画面遷移時に一意のrevisionクエリを付ける（f05ba8bf）。開いたままの3D画面は既存の60秒ポーリングで公開revision変更時のみ再読み込み。GitHub Pages HTMLのHTTPキャッシュ制御はこの変更だけでは保証できない。公開検証Run 51232501675は成功し143ファイル一致。
