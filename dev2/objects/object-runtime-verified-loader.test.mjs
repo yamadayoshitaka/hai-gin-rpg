@@ -58,3 +58,21 @@ test('invalid runtime object ID cannot fetch or parse an approved model',async()
  assert.equal(result.loaded,false);
  assert.equal(count,0);
 });
+
+test('missing parser callback rejects before any fetch',async()=>{
+ let calls=0;
+ await assert.rejects(loadVerifiedApprovedObject({...base,fetchImpl:()=>{calls++;},parseGlb:undefined}),/parseGlb callback required/);
+ assert.equal(calls,0);
+});
+test('network failure propagates without invoking GLB parser',async()=>{
+ let parsed=0;
+ await assert.rejects(loadVerifiedApprovedObject({...base,fetchImpl:async()=>{throw new Error('NETWORK_DOWN')},parseGlb:()=>{parsed++;}}),/NETWORK_DOWN/);
+ assert.equal(parsed,0);
+});
+test('unapproved legacy object never fetches or parses',async()=>{
+ let calls=0;
+ const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,status:'legacy-imported'}]},fetchImpl:()=>{calls++;},parseGlb:()=>{calls++;}});
+ assert.equal(result.ok,false);
+ assert.equal(result.loaded,false);
+ assert.equal(calls,0);
+});
