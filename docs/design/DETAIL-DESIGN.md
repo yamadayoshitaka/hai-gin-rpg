@@ -1471,3 +1471,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 GLB検証回帰テスト追加3件: truncated / oversized（128MBを確保しない軽量モック） / non-aligned JSON chunk。コミット59884d21513a46cf52067b79b31e73c4c4d1f28e、軽量化dd94d7d2a0809039b7495cf62e976ff29a18acbc。既存12件と合わせ15件構成。
 - Actions実行開始を確認: 統合Run 51205001604（#87、queued）、51205021384（#88、pending）。この時点では成功未確認。公開サイト反映・実モデル/Android実機検証は引き続き未確認。
+
+- 2026-12-23 15件GLB検証統合完了: Run 51205001604 (#87) success、Run 51205021384 (#88) success。後者job 158157627951ログで tests 15 / pass 15 / fail 0 を確認。dev2/objects/object-runtime-verified-fetch.test.mjs のblob SHA 3ac06b5d034c51d2d640b16f788023bc2f00b1f8、追加3ケースと軽量モックが反映済み。dev2/manifest.json の objects.sourceRevision は 7622f9408cd7f87e6fccb3671f7075db32eefcf8。
+- 公開先GitHubリポジトリの最新コミットは559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58（変更前から同一）。Pagesの最新公開反映は別途Actions/served-file検証が必要。承認済みGLBとAndroid実機の実動作は未検証。
