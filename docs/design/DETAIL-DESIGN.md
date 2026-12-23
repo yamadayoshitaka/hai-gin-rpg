@@ -3041,3 +3041,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 3Dビューアのテスト人物選択条件を `candidateModel` 限定から `candidateModel` / `activeModel` / `surface.repoPath` に拡張。`testAvatarModel` に解決済みモデルパスを渡す。対象 `map-studio/viewer.html`、コミット `8a8d2cdefc4ba6d6e352c64e03bf494d74309eb3`。
 - 2Dエディタの3D表示実行前に、共通マスタ上の `map_tile` に該当する配置が1件以上あることを検証し、空マップを歩行可能と誤認させない。対象 `map-studio/index.html`、コミット `8bc83e1e0c5ae5f528d7c2bc5da38f374fb71730`。
 - 現状、実機での3D描画・人物モデル読込・歩行操作の成功は未確認。登録マップチップを2Dに配置し、3D表示後に人物を選択してスティック歩行を確認する必要あり。旧594配置は復元しない。
+
+
+### 2026-12-23 実機画像：黒いマップチップ・歩行不可の調査
+- ユーザーのAndroid画面で黒い地表・白い格子状の欠け・`歩行可能な地形なし` を確認。画像だけでは材質/UV/GLB破損の原因は未確定。
+- `map-studio/index.html` の2D→3Dコンパイルでマップチップの `placementType` を `map_tile` と明示（コミット `f0aac237b74541e8a044d47592c858371a006d31`）。
+- `scene.mjs` と実使用 `scene.bundle.js` で `map_tile` のメッシュを歩行障害物に登録しない修正（`637e71d119607225acedafac0629f27d183a0aba`, `2595b91d2c5697b15456221b15a446054c0ad305`）。地表の歩行判定は既存 `walkCells` に委譲する。
+- 既存転送済み2Dマップには旧 `placementType` が残るため、2Dから再度3D表示する必要あり。公開・実機歩行成功は未確認。黒い材質/白い欠けは継続調査対象。
