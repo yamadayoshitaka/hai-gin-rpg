@@ -1999,3 +1999,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `db3e7bee0d4e883fb35a9e264eb09c11e7c85e60`。
 - 検証: GitHub更新成功。前コミットのActionsは実行中/待機中で統合未確認。視覚評価/Pixel 8a実機未検証。
 - 制限: 色ベースの擬似亀裂で、写真測量/高さマップ/本格的PBRアセットではない。UVシーム、長距離タイリング、実機性能を検証すること。
+
+
+### 2026-12-23 岩石GPUインスタンシング・プレビュー
+- 原因: 岩石ASSYプレビューが単体メッシュのみで、複数岩石の描画負荷を検証できなかった。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 岩石表示時に単体可変岩石に加えて12個の散布岩石を `THREE.InstancedMesh` 1個で描画。共通IcosahedronGeometryを共有、位置・回転・縮尺をインスタンス行列で設定。再構築時にインスタンス用GPUリソースと材質を解放。
+- コミット: `7b674eb8e19b4338db771acfa94763927e83a410`。
+- 検証: GitHub書込成功。前工程 `db3e7bee` のterrain regressionとREG04/05/07成功を確認、統合はpending。今回の変更のActions/ブラウザ/実機/公開は未確認。
+- 未解決: インスタンスのUV密度は単体岩石と異なり、サイズ別テクスチャ補正が未完。衝突/破壊、本編配置、LOD、描画品質計測は未接続。
