@@ -1691,3 +1691,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - scene.mjsで初回描画を待たず非同期読込、既存terrainMaterialCacheの共有マテリアルを差替、dispose後ロード完了時はGPU textureを破棄（SHA 02f4a82d）。sceneビルドr40（de3edf89）、viewer表示とキャッシュキーr40（9354abfc）。
 - dev2-integrate.ymlのpush対象にmap-tiles/**と候補ローダーを追加（SHA d61d9df5）。ローダーの未承認スキップ・不正ファイル名拒否・欠落フォールバック試験追加（SHA 99a5edc0）、統合前に実行するよう設定（SHA 72fd8f1f）。
 - 重要: 画像16枚のWebPはまだGitHubへバイナリ登録されていない。manifestの承認フラグもfalseのため、現時点でリアル素材への置換は発生しない。承認・画像登録なしで表示品質改善済みと判断しない。r40のActions、公開先、実機表示は未確認。旧DEV/STAGE/PROD/OW・既存GLB変更なし。
+
+- 2026-12-23 r40素材生成安全性修正: build_terrain_atlas.pyのmanifest.tilesにapproved:falseを明示（SHA abdf0572）。16素材の分割・WebP出力・全素材未承認を合成画像で検査するtest_terrain_atlas.py追加（SHA b92eab14）。dev2-integrate.ymlへPillow導入とPython回帰試験を追加（SHA 46346750）。実素材画像バイナリはGitHub未登録、実素材への切替は未実施。前回の岩近傍最適化回帰run 51255190190と統合run 51255190038はsuccess。今回の素材生成テストと統合は結果未確認。残: 画像実体登録、材質の承認、四角い水際形状修正、草の風アニメ、Android実機FPS計測。
