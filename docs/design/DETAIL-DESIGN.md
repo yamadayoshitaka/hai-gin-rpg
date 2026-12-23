@@ -2875,3 +2875,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 オブジェクト一覧のマップチップ16件表示を優先。`registry.html` の画面マスタ依存を除去し、分類マスタ・転送情報取得失敗時も登録済み一覧を描画できるようフォールバックを追加。map_tileを独立分類「マップチップ」で表示。SHA `f69c06d47465437b4f273e56b0bbb551e8921036`。公開表示は未検証。
 
 - 2026-12-23 オブジェクト一覧の『読込中』停止対策：`registry.html` を登録マスタ単独取得の軽量スクリプトへ変更。画面ガード/モジュールimport/転送台帳/グラフへの初期表示依存を除去し、12秒タイムアウトとエラー表示を追加。16種類マップチップと人物・建物をマスタから表示し、GLBビューアへ遷移。SHA `a83ff2124680a6c80a3b19840ffbee559c61a8d0`。公開・端末表示は未確認。
+
+- 2026-12-23 3Dビューアが灰色画面・『読込中』で停止。`objects/viewer.html` の初期module import・画面ガードへの依存を除去し、単独でregistryからsurface.repoPath/candidateModel/activeModelを解決。GLB HEAD検証、12秒通信タイムアウト、20秒描画待機通知、load/error表示を実装。SHA `bdfb9a29486972f7c1109c2a7ca39473ede8b51d`。公開実機確認待ち。
