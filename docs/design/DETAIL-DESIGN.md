@@ -2730,3 +2730,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - デッドゾーン修正 `52973a6c` に対するDEV2統合run `51314601419`、REG04/05/07、地形回帰は全件success。
 - キャッシュ更新 `be77ae55` に対するDEV2統合run `51314718640`、REG04 `51314718647`、REG05 `51314718686`、REG07 `51314718750`、地形回帰 `51314718827` は全件success。統合job `158522597367` でImportとRequest immediate DEV2 Pages publicationもsuccess。
 - `dev2` ブランチの `dev2/objects/map-studio/viewer.html` をGitHub APIから直接取得し、`shared-walk-20261223-r48` と `DEV2_MAP_SHARED_WALK` の存在を確認。公開専用repo `yamadayoshitaka/hai-gin-rpg-dev2` の対象ファイルはGitHub APIで404（パス/公開先の可視性等未確定）。公開サイトの反映とスマホ実機動作は未確認。
+
+### 2026-12-23 公開失敗の根本原因と修正
+- 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` のmainツリーにはREADMEと公開workflowのみ存在し、PagesはActionsのartifactから配信する構成。公開run `51314830505` job `158522979277` は `Verify source and compare published tree` でfailure。ログの `dev2/objects/unified/engine/verify_artifacts.py` line13 `assert required<=set(active)` が原因。これまでの統合側 `Request immediate DEV2 Pages publication` success は公開成功を意味しない。
+- 共通registry `dev2-modules/objects/registry.json` を照合すると、検証requiredのうち `MAP_TILE_CANDIDATE_001` は登録されていない。削除済み候補の再登録はせず、`dev2-modules/objects/unified/engine/verify_artifacts.py` の旧必須候補IDを除去。SHA `e12010c154ab8e059daac8560b1e598dd20f331c`。
+- `.github/workflows/dev2-integrate.yml` のpush pathsに検証スクリプトを追加し、修正のdev2統合を起動可能にした。SHA `dd25dbb50788bbf34ed13da73bddff043432c42b`。
+- 公開workflowには別の固定候補検証も存在するため、次の公開runログで後続エラーを必ず確認する。今回修正後の公開成功/スマホ実機は未確認。
