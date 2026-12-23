@@ -1,9 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一括登録要求</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}textarea{width:100%;box-sizing:border-box;min-height:45vh}button,input{font:inherit;max-width:100%}label{display:block;margin:12px 0}</style></head><body><a id="back" href="./registry.html">一覧へ戻る</a><h1>一括登録要求</h1><p id="status" role="status"></p><label>既存入力JSON<input id="file" type="file" accept=".json"></label><label>登録入力データ<textarea id="data" spellcheck="false"></textarea></label><button id="check">不足項目確認</button> <button id="export" disabled>入力JSON保存</button><p>保存したJSONはリポジトリへ登録し、Actionsのinput_pathに指定してください。この画面からは起動しません。</p><pre id="report"></pre><script type="module">
-import {objectId,href} from './studio-ui.mjs';
+import {objectId,href,loadJSON} from './studio-ui.mjs';
 const status=document.querySelector('#status'),data=document.querySelector('#data'),report=document.querySelector('#report'),out=document.querySelector('#export');
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  document.querySelector('#back').href=href('detail',id);
+ const registry=await loadJSON('./registry.json');
+ if(!registry.items.some(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false))throw Error('未登録または無効なオブジェクト');
  status.textContent=id+' — 候補登録要求';
  const keys=['request','regions','measurementSpec','structureSpec','materialMaster','collisionSpec','durabilitySpec','supports','weatheringSpec','triangleCounts','lodSpec','actionMaster','actionBindings','eventContract','effectRegistry','actionRules','existingDefinitions','candidateDefinitions','assets','masterRecords','masterRoots','objectRegistry'];
  data.value=JSON.stringify(Object.fromEntries(keys.map(k=>[k,k==='request'?{objectId:id}:null])),null,2);
