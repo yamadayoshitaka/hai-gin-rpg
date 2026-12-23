@@ -76,3 +76,19 @@ test('unapproved legacy object never fetches or parses',async()=>{
  assert.equal(result.loaded,false);
  assert.equal(calls,0);
 });
+
+test('path traversal in approved GLB is blocked before network',async()=>{
+ let calls=0;
+ const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,activeModel:'generated/../secret.glb'}]},fetchImpl:()=>{calls++;},parseGlb:()=>{calls++;}});
+ assert.equal(result.ok,false);
+ assert.equal(result.loaded,false);
+ assert.equal(calls,0);
+ assert.equal(result.diagnostics[0].code,'APPROVED_MODEL_PATH_MISSING_OR_INVALID');
+});
+test('absolute URL in approved model field is blocked before network',async()=>{
+ let calls=0;
+ const result=await loadVerifiedApprovedObject({...base,registry:{items:[{...row,activeModel:'https://attacker.test/model.glb'}]},fetchImpl:()=>{calls++;},parseGlb:()=>{calls++;}});
+ assert.equal(result.ok,false);
+ assert.equal(calls,0);
+ assert.equal(result.diagnostics[0].code,'APPROVED_MODEL_PATH_MISSING_OR_INVALID');
+});
