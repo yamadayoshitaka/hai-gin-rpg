@@ -2711,3 +2711,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `bff588b0173ca1659ec8ab102a40ca905a4fd2b2` pushのActions結果: DEV2統合 run `51313738557` success（job `158519492608`、Import/Request immediate publication両step success）、マップバンドル run `51313738595` success、地形回帰 run `51313738478` success、REG04 `51313738505`、REG05 `51313738625`、REG07 `51313738676` 全件success。
 - `dev2-modules/objects/map-studio/viewer.html`: 共通ルーターのwalkイベントが拒否/例外となった際は `DEV2_MAP_ACTION_AXES={x:0,z:0}` にして移動停止する安全側処理を追加。コードSHA `5c8c1776ca9796e4a07b8cbc24824bac7da4cb3a`。
 - 未確認: 公開先Pagesの実際の反映、スマホでの前後左右移動・カメラ追従。新たなエラー停止変更に対するCIも別途確認が必要。
+
+### 2026-12-23 共通歩行エラー停止の再検証とページ離脱停止
+- `5c8c1776ca9796e4a07b8cbc24824bac7da4cb3a` pushのActions: DEV2統合 `51314059202`、REG07 `51314059203`、REG04 `51314059138`、REG05 `51314059040`、地形回帰 `51314059143` は全件success。統合job `158520382301` のImportおよびRequest immediate DEV2 Pages publicationもsuccess。
+- `dev2-modules/objects/map-studio/viewer.html`: `pagehide` で `DEV2_MAP_ACTION_AXES` をゼロに戻し、ページ離脱・履歴遷移時に入力が残ることを防止。SHA `a87f5e43044c121cfc3ffde63856a24e1f4a3a77`。
+- 公開先Pagesの実表示およびスマホ実機操作は未確認。新しいpagehide変更に対するCI結果も別途確認する。
