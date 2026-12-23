@@ -146,9 +146,9 @@ function updateRock(){
  // Per-vertex alpha fades the contact halo into the surrounding terrain.
  const contactColors=new Float32Array(contactPos.count*4);
  for(let i=0;i<contactPos.count;i++){
-  const radial=Math.hypot(contactPos.getX(i)+2.5,contactPos.getZ(i)+2);
-  const normalized=radial/Math.max(w*.55,d*.55,.001);
-  contactColors.set([1,1,1,normalized<.95?.2:0],i*4);
+  const dx=(contactPos.getX(i)+2.5)/(w*.55),dz=(contactPos.getZ(i)+2)/(d*.55);
+  const normalized=Math.hypot(dx,dz);
+  contactColors.set([1,1,1,Math.max(0,Math.min(1,(1.25-normalized)/.7))*.2],i*4);
  }
  contactGeometry.setAttribute('color',new THREE.BufferAttribute(contactColors,4));
  const contactColor=matColors[id]||0x777777;
