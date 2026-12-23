@@ -1701,3 +1701,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - terrain.mjsにriverLayerMeshes追加（SHA 718771ba）。川セルを6x6の低い土の川底（waterHeight-0.10m）と水面（waterHeight+0.015m）に分離。水以外の隣接セル側のみ水面端を約14%内側へ曲げて四角い水際を緩和。水セル同士は共有境界を保持し、面を連続させる。compile.mjsに重ね描画接続（SHA 12481411）。地面と水面は既存の共有マテリアルでバッチ化しGLB追加なし。
 - terrain.test.mjsに川底/水面の上下関係、水際内寄せ、コンパイル後の土/水材質存在確認を追加（SHA bd7313ae）。この変更後のActions・実機表示は未確認。30秒ロード許容は要求仕様として記録した段階で、実際の30秒ロード待機制御は未実装。既存の境界壁や滝と接続した際の見え方も要検証。
 - r40のWebP読込修正SHA cb50aceaの地形回帰run 51256232917 success、DEV2統合run 51256232933 success。ユーザー申告の別失敗は未特定。旧DEV/STAGE/PROD/OWと既存GLBは変更なし。
+
+- 2026-12-23 川の隣接接続回帰テスト追加（SHA e2f31ae1）: 横に連続する水セルの共有境界についてx座標・高さ・zサンプリングが一致することを検査。テスト結果は未確認。川重ね描画に対するterrain regression run 51256493811はsuccess、integrate run 51256493714は照会時queued。
+- マップ改修残工程概算8区分: (1)川・岸辺・高低差の接続、(2)流速/方向/滝、(3)16画像本体登録と承認、(4)草木/風/水面、(5)地形/崖/岩の継ぎ目、(6)30秒ロード、(7)Android LOD/描画負荷、(8)統合公開実機総合検証。区分は概算で細分化により増減あり。旧環境変更なし。
