@@ -3103,3 +3103,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` の Publish DEV2 run `51362305206` が成功。`deploy-pages@v4` および `Verify served files against deployed source` 成功。公開画面 `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html?layout=erindor-layout.json`。
 - `DEV2 Action Test` run `51361742150`、REG04 `51361742189`、REG05 `51361743209`、REG07 `51361742211` 成功。フルエンジンrun `51361742106` は verify成功、integrate jobで `DEV2_PUBLISH_TOKEN` 未設定により自動公開要求失敗。手動/公開先pushのPages公開は成功済み。
 - Android実機での2D編集ロックと3D人物歩行の操作検証は未実施。
+
+
+### 2026-12-24 エリンドル全16種チップ配置・洞窟試作
+- `dev2-modules/objects/map-studio/erindor-layout.json` を1,200件の2D配置に更新。共通 `registry.json` に登録済みの承認マップチップ16種を全て使用。範囲 x=27..66,z=20..49。街道・河川・浅瀬・滝・森林・花畑・砂地・湿地・雪山・氷・溶岩・岩壁・洞窟通路を配置。コミット `a463e77ec8844290f7b7565cb0ab1a471f1db728`。
+- 洞窟は岩壁（高さ3）に挟まれた岩床の通路を2Dで表現した試作。天井・内部照明・専用洞窟モデルは未実装であり、完成した3D洞窟と誤認しない。
+- 古いローカル保存配置が新しいマップを隠さないよう `dev2-modules/objects/map-studio/index.html` のローカル配置キーをv3からv4へ変更。コミット `50f3272057f2540d1110140ad21b41fb8774942d`。編集ロック保存キーは変更なし。
+- ユーザーが変更許可した公開ワークフロー1ファイルの検証キーもv4へ追従。公開先 `.github/workflows/publish-dev2.yml` コミット `4b43ae4c80592e8a7ebcdc2bb56aee7082d65a25`。
+- dev2統合・公開・Android実機での洞窟/歩行の表示検証は結果確認待ち。
