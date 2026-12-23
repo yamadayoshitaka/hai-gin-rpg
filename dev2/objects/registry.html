@@ -7,18 +7,23 @@ try{
  const transfer=await loadJSON('./asset-transfer.json');
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
- const items=registry.items.filter(x=>(x.candidateRevision||x.activeRevision)&&x.status!=='retired');
- if(!Array.isArray(items)||new Set(items.map(x=>objectId(x.id))).size!==items.length)throw Error('マスタ不整合');
+ const items=registry.items.filter(x=>x.status!=='retired');
+ // Texture materials are not GLB objects: list them as unapproved map-tile assets without fabricating approvals.
+ const atlas=await loadJSON('./map-tiles/material-map.json').catch(()=>null);
+ const materialNames={grass:'草地',meadow:'草原',flower_grass:'花の草地',forest_floor:'林床',clover:'クローバー',dry_soil:'乾いた土',dark_soil:'湿った土',rock:'岩肌',moss_rock:'苔岩',moss:'苔',boulders:'巨岩',sand:'砂',gravel:'砂利',pebbles:'小石',snow:'雪',dirty_snow:'汚れた雪'};
+ const atlasItems=atlas?.materials?Object.values(atlas.materials).flat().map((id,i)=>({id:'TERRAIN_MATERIAL_'+String(i+1).padStart(3,'0'),name:materialNames[id]||id,categoryId:'map_tile',status:'material-draft',materialName:id})):[];
+ const allItems=[...items,...atlasItems];
+ if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
  const categoryLabel=id=>({furniture:'家具',building:'建築物',map_tile:'高低差マップチップ',person:'人物'})[id]||id;
- for(const category of [...new Set(items.map(x=>x.categoryId))].sort())c.append(element('option',categoryLabel(category),{value:category}));
+ for(const category of [...new Set(allItems.map(x=>x.categoryId))].sort())c.append(element('option',categoryLabel(category),{value:category}));
  const params=new URLSearchParams(location.search);if(params.get('domain')){const category={object:'furniture',building:'building',map_tile:'map_tile',person:'person'}[params.get('domain')];if(category)c.value=category;}
  const expanded=new Set();
  function render(){
  const term=q.value.trim().toLowerCase();
- const rows=items.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
- status.textContent=rows.length+' / '+items.length+' 件';
+ const rows=allItems.filter(x=>(!c.value||x.categoryId===c.value)&&[x.id,x.name].some(v=>String(v).toLowerCase().includes(term)));
+ status.textContent=rows.length+' / '+allItems.length+' 件（地形材質は未承認）';
  const sections=['未承認','承認済'];
- const state=x=>/failed|error/i.test(String(x.status))?'生成失敗':graph.resolve(x.id).ok?'承認済':'未承認';
+ const state=x=>x.status==='material-draft'?'未承認':/failed|error/i.test(String(x.status))?'生成失敗':graph.resolve(x.id).ok?'承認済':'未承認';
  list.replaceChildren(...sections.map(label=>{
  const section=element('section','');const subset=rows.filter(x=>state(x)===label);section.append(element('h2',label+' ('+subset.length+'件)'));
  const groups=new Map();
@@ -27,7 +32,7 @@ try{
  const d=element('details','');d.open=!!term||!!c.value||expanded.has(label+'/'+key);
  d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
  d.addEventListener('toggle',()=>{if(d.open)expanded.add(label+'/'+key);else expanded.delete(label+'/'+key);});
- for(const x of entries){const a=element('article','');const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
+ for(const x of entries){const a=element('article','');if(x.status==='material-draft'){a.append(element('div',x.name+' ('+x.materialName+')'),element('div','地形材質候補・画像未登録／未承認'),element('a','マップチップ仕様を見る',{href:'./map-tiles/README.md'}),element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));d.append(a);continue;}const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
  if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
  else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
  a.append(element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));a.append(element('div',state(x)));d.append(a);}
