@@ -90,6 +90,22 @@
       "events": {
         "press": "toggle_water_audio"
       }
+    },
+    {
+      "id": "walk-speed-slider",
+      "kind": "slider",
+      "label": "移動速度",
+      "events": {
+        "change": "set_walk_speed"
+      }
+    },
+    {
+      "id": "map-retry-button",
+      "kind": "button",
+      "label": "3D表示を再試行",
+      "events": {
+        "press": "reload_map_viewer"
+      }
     }
   ],
   "rules": {
@@ -233,6 +249,12 @@
       "components": [
         {
           "ref": "water-sound-button"
+        },
+        {
+          "ref": "walk-speed-slider"
+        },
+        {
+          "ref": "map-retry-button"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"
