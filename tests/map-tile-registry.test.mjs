@@ -39,5 +39,5 @@ assert.ok(screenMaster.components.some(x=>x.id==='loading-overlay'));
 assert.ok(loadingViewer.includes('id="loading-progress"'));
 assert.ok(loadingViewer.includes("loadingOverlay.hidden=true"));
 assert.ok(transferSource.includes("indexedDB.open(DB,1)"));
-assert.match(mapStudioHtml,/await\s+writeTransfer\s*\(\s*['"]dev2-map-viewer-v1['"]\s*,\s*compiled\s*\)/,'2D editor must write compiled map to viewer transfer storage');
-assert.ok(loadingViewer.includes("await readTransfer('dev2-map-viewer-v1')"));
+assert.match(mapStudioHtml,/await\s+writeTransfer\s*\(\s*['"]dev2-map-viewer-v2['"]\s*,\s*compiled\s*\)/,'2D editor must write compiled map to viewer transfer storage');
+assert.ok(loadingViewer.includes("await readTransfer('dev2-map-viewer-v2')"));
