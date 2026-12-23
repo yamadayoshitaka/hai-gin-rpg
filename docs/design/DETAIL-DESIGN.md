@@ -1,3 +1,9 @@
+### 2026-12-23 DEV2マップ初期化構文エラーと地形試験復旧
+- ユーザーAndroid画面で「Uncaught SyntaxError: Illegal return statement」を確認。原因：`dev2-modules/objects/map-studio/viewer.html` のtype=moduleスクリプトのトップレベルtryブロック内に `return;` があり、JavaScript構文として不正。
+- 修正コミット `826eebd0081f28efb75ed292a9de6d06d51900ef`：不正returnを削除し、マップ未保存時に96×72セルの草地・岩・斜面・山岳勾配・曲線街道・洞窟入口予定地を試験生成して既存showMapへ渡す。
+- `index.html` の2D配置候補は `registry.json` の `categoryId==='map_tile'` かつ `surface.repoPath` がある有効登録物に限定され、全カテゴリは未表示。分類階層を含む全資産配置は別途実装が必要。
+- 未検証：GitHub Actions、dev2統合・Pages公開、Android実描画、歩行可能な斜面・洞窟内部空洞・衝突。洞窟は入口予定地のみで完成扱い禁止。旧環境変更なし。
+
 ### 2026-12-23 流水ASSYの3Dプレビュー実接続
 - `dev2-modules/objects/map-tiles/preview.html` SHA `4e0258889e90d74050736f1f401f37ac0e5d2b6a`：`ASSY_WATER_FLOW_001.json` の4プリセットを読込。川幅・流速を地形の掘り込み、水面メッシュ、泡の移動速度、UVアニメーションに反映。材質選択は独立維持。川幅スライダーを追加。幅35mの大河は12mプレビュー領域で最大幅にクリップする。
 - 同ファイル SHA `3498f9839098dd83bfcb9644441ad0fd4f128237`：静水は泡の移動を非表示、泡を流路内に制限。
