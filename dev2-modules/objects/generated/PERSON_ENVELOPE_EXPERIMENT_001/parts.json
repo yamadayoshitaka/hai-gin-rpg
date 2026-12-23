@@ -1,8 +1,31 @@
 {
   "schemaVersion": 2,
   "assetId": "PERSON_ENVELOPE_EXPERIMENT_001",
-  "referenceAssetId": "PERSON_REF_001",
-  "referenceSha256": "2212a2dca770fd6fa1038c74c426a5e6d3620c94fc03fa150693e1c8859a7bf2",
+  "referenceAssetId": "PERSON_REF_SWORDSMAN_001",
+  "referenceSha256": "918771697eb2c0d4dd24aaf00f455c46829fc4e57a83003e33419f46a21d422a",
+  "referenceIntake": {
+    "approvalGranted": false,
+    "assetId": "PERSON_ENVELOPE_EXPERIMENT_001",
+    "directions": {
+      "back": true,
+      "front": true,
+      "left": false,
+      "right": false,
+      "side": true
+    },
+    "fourDirectionComplete": false,
+    "images": {
+      "equipped-back.png": "e419cf2ea19c73c7db879ec5af9a3cfeefc9c8a747d38b8868f18fe9512da5e4",
+      "equipped-front.png": "7d1cd84796be12741f363dd65e813f53b9f936eb05231f4c8840769d9b08a99f",
+      "equipped-side.png": "0e413220f9f7a8a75a84a48b86f8ed431edeff6822d7262bd9bc533fa08f3deb",
+      "outfit-back.png": "9f9bd3a11fea00c22c6b51985d6f298cc384a8d2d733259b5c5e15d57ccde8d5",
+      "outfit-front.png": "176dbb70a08f38cb7954913a0488f2ac84f799876592732afc72644216b31670",
+      "outfit-side.png": "82f85ce5802763da09ffd91b758e8725de48738fc4c56362d365ea55062e79a5"
+    },
+    "referenceAssetId": "PERSON_REF_SWORDSMAN_001",
+    "referenceChecksumManifestVerified": true,
+    "reviewRequired": true
+  },
   "source": "MakeHuman CC0 body and default weights, new DEV2 original garments/hair/weapon/motions",
   "heightM": 1.75,
   "bodyMorph": "adult male draft; facial identity not reconstructed",
@@ -22826,6 +22849,7 @@
   ],
   "jointCount": 163,
   "animations": [
+    "idle",
     "combat_idle",
     "combat_walk",
     "walk",

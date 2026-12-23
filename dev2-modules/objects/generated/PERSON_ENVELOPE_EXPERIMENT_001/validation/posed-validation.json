@@ -554,39 +554,39 @@
       "samples": [
         {
           "frame": 1.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 4.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 7.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 10.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 13.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 16.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 19.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 22.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 25.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         }
       ]
     },
@@ -596,39 +596,39 @@
       "samples": [
         {
           "frame": 1.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 4.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 7.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 10.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 13.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 16.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 19.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 22.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         },
         {
           "frame": 25.0,
-          "maxDisplacement": 0.536037777119222
+          "maxDisplacement": 0.6076448995523778
         }
       ]
     },
@@ -673,9 +673,51 @@
           "maxDisplacement": 0.536037777119222
         }
       ]
+    },
+    {
+      "rig": "DEV2_Human_Rig",
+      "animation": "idle",
+      "samples": [
+        {
+          "frame": 1.0,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 5.800000190734863,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 10.600000381469727,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 15.40000057220459,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 20.200000762939453,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 25.000000953674316,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 29.80000114440918,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 34.60000133514404,
+          "maxDisplacement": 0.536037777119222
+        },
+        {
+          "frame": 39.400001525878906,
+          "maxDisplacement": 0.536037777119222
+        }
+      ]
     }
   ],
-  "uniqueAnimations": 16,
+  "uniqueAnimations": 17,
   "visualApproval": false,
   "checks": [
     "finite evaluated vertices",

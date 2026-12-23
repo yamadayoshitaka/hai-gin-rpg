@@ -552,7 +552,7 @@
       "categoryId": "person",
       "domain": "person",
       "candidateModel": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb",
-      "candidateRevision": "7493021244bf8b0a36276641f999539c4d426aeb671476b310c501c7d96766e2",
+      "candidateRevision": "1cd98e69397170b3fe438611c9adbb0f697a843884689b758d0190e13f822c48",
       "activeRevision": null,
       "status": "candidate",
       "registrationReady": false,
