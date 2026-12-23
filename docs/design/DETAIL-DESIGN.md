@@ -3217,3 +3217,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 DEV2 Pages候補公開判定修正
 - 統合run 51374099714成功。公開run 51373869940失敗、MAP_TILE_PHOTO_GRASSのapproved=True固定assertが原因。
 - 公開専用リポジトリ hai-gin-rpg-dev2 のmain上 `.github/workflows/publish-dev2.yml` (`651eddd7`) を修正。候補は非承認・非active・閲覧許可・ファイル存在・パス範囲・SHA256で検証し、承認済みsurface/texture検証を維持。開発元main・旧環境は未変更。公開再実行結果・実機は未確認。
+
+
+### 2026-12-24 共通成果物検証の候補対応
+- Pages run 51374560087失敗。公開側の修正後、共通verify_artifacts.py内のmap_tile approved固定assertでMAP_TILE_PHOTO_GRASSが拒否された。
+- `unified/engine/verify_artifacts.py` (`91f01fe4`) に非active・未承認候補専用のGLBヘッダ、長さ、SHA256、パス範囲、メタデータ規格検証結果の検証を追加。既存承認済み検証維持。統合・再公開結果未確認。
