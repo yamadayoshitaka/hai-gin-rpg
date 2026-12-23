@@ -2053,3 +2053,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `f8902225931d0b05ce199c82225050aacc7a0b56`, `086bb5bd616725534ecd37e4a11f22ee44cfb663`。
 - 検証: GitHub書込成功。Actions、DEV2統合、公開、ブラウザ、実機は今回未確認。
 - 未解決: `fragmentCount` など一部パラメータは固定値のままで未接続。正式物理・本編配置・承認管理は未完了。
+
+
+### 2026-12-23 岩石ASSY破片数・衝撃範囲接続
+- 原因: ASSYの `fragmentCount` と `impactRange` は定義済みだがプレビュー側に固定16個・スライダー値直結が残っていた。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 破片数をASSYのfragmentCountから取得し、描画負荷保護のため1〜64へクランプ。InstancedMesh個数と破片生成ループを一致させる。衝撃力をASSYのimpactRangeにクランプ。
+- コミット: `e79eaa11bee7301930cb7edd67611d4352b6d7b2`。
+- 検証: GitHub書込成功。前工程 `086bb5bd` 地形回帰/REG04/REG05成功、REG07実行中、統合pending。今回のActions/公開/実機は未確認。
+- 未解決: impactRange変更時のUIスライダー目盛同期、正式物理、本編配置、Pixel 8a実機計測。
