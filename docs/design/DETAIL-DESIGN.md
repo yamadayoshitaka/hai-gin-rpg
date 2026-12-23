@@ -2976,3 +2976,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 静的データ確認: `erindor-layout.json` 594配置、参照IDは5種すべて `registry.json` に存在し、登録済みGLBパスを保持。
 - 検証: 既存の統合Actions成功は旧SHA `0fb71689` の結果。今回の修正SHAに対するActions成功・dev2統合・公開反映・実機描画は未確認。完了と誤認しない。
 - 残件: 3D実機表示、初期配置・保存再読込、山岳勾配と洞窟入口の見た目、旧固定試験マップ分岐撤去、公開検証。
+
+
+### 2026-12-23 エリンドル大陸の分類・固定試験地形削除
+- `dev2-modules/objects/map-studio/viewer.html`: マスタ登録オブジェクトと無関係に街道・山・洞窟を数式で作る固定3D試験マップ分岐を削除。マップ未選択時は2D編集からの遷移を促す明示エラーに変更。コミット `c8bd0684ffb7203c546a05450263c67afce396bf`。
+- `dev2-modules/objects/map-studio/erindor-layout.json`: `mapType: continent`, `continentId: erindor`, `continentName: エリンドル`, `coordinateSystem: continent-local` を追加。既存594件の配置は維持。コミット `7473019cfabc549bee141d2d438baf8de057d3a9`。
+- 変更範囲は `dev2-objects` のみ。大陸分類は2D配置ファイルのメタデータとして定義。世界・大陸一覧の共通マスタへの接続は別途検証が必要。
+- 静的検査: 固定試験分岐を除去したことと大陸属性追加をコード上で確認。Actions・公開・実機表示は未検証。
