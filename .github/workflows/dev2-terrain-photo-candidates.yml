@@ -22,7 +22,28 @@ jobs:
       - run: pip install Pillow
       - run: python dev2-modules/objects/map-tiles/import_photo_pbr.py
       - run: python dev2-modules/objects/map-tiles/build_photo_glb.py
+      - name: Validate GLB structure with Khronos validator
+        run: |
+          npm install --prefix /tmp/dev2-validator gltf-validator
+          node --input-type=commonjs <<'JS'
+          const fs=require('fs'),path=require('path'),v=require('/tmp/dev2-validator/node_modules/gltf-validator');
+          (async()=>{
+            const root='/tmp/dev2-photo-pbr';
+            const rows=JSON.parse(fs.readFileSync(path.join(root,'glb-manifest.json')));
+            if(rows.length!==11)throw Error('Expected 11 candidates');
+            const results=[];
+            for(const row of rows){
+              const bytes=fs.readFileSync(path.join(root,row.path));
+              const report=await v.validateBytes(new Uint8Array(bytes),{uri:row.path});
+              results.push({tileId:row.tileId,errors:report.issues.numErrors,warnings:report.issues.numWarnings,messages:report.issues.messages});
+            }
+            fs.writeFileSync(path.join(root,'validation.json'),JSON.stringify(results,null,2));
+            console.log(JSON.stringify(results));
+            if(results.some(r=>r.errors))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: dev2-photo-pbr-candidates
           path: /tmp/dev2-photo-pbr
