@@ -214,3 +214,15 @@ test('world hierarchy add/save/import/export are routed through the common actio
  }
  assert.match(html,/router\.invoke\(/);
 });
+
+test('world hierarchy map links navigate to the 3D viewer through a registered action',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/hierarchy.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(x=>x.id==='hierarchy-open-map').events.press,'open_compiled_map');
+ assert.ok(actions.actions.some(x=>x.id==='open_compiled_map'));
+ assert.match(html,/a\.href='viewer\.html\?compiled='/);
+ assert.match(html,/componentId:'hierarchy-open-map',eventId:'press'/);
+ assert.doesNotMatch(html,/a\.href='index\.html\?compiled='/);
+});
