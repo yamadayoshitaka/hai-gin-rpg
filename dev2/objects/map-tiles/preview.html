@@ -106,7 +106,7 @@ impactControl.min=String(configuredImpactMin);impactControl.max=String(configure
 impactControl.value=String(Math.max(configuredImpactMin,Math.min(configuredImpactMax,Number(impactControl.value))));
 const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
-let rockMesh=null,rockInstances=null,rockFragments=null,rockBreakTime=0,fragmentBodies=[];
+let rockMesh=null,rockInstances=null,rockFragments=null,rockContact=null,rockBreakTime=0,fragmentBodies=[];
 const rockDummy=new THREE.Object3D();
 function rockFootprintHeight(x,z,halfW,halfD){
  // Sample terrain under the center and four footprint corners to reduce slope clipping.
@@ -117,6 +117,7 @@ function rockFootprintHeight(x,z,halfW,halfD){
  return center+(top-center)*.7;
 }
 function updateRock(){
+ if(rockContact){rockGroup.remove(rockContact);rockContact.geometry.dispose();rockContact.material.dispose();rockContact=null}
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null}
  rockBreakTime=0;fragmentBodies=[];
  if(rockMesh){rockGroup.remove(rockMesh);rockMesh.geometry.dispose();rockMesh.material.dispose();rockMesh=null}
@@ -133,6 +134,18 @@ function updateRock(){
  const slopeZ=(height(-2.5,-2+.2)-height(-2.5,-2-.2))/.4;
  rockMesh.rotation.set(Math.atan(slopeZ)*.45,.28,-Math.atan(slopeX)*.45);
  rockGroup.add(rockMesh);
+ // Soft, transparent contact halo: terrain-following vertices prevent a square seam.
+ const contactGeometry=new THREE.RingGeometry(.55,1.25,32,1);
+ contactGeometry.rotateX(-Math.PI/2);
+ const contactPos=contactGeometry.attributes.position;
+ for(let i=0;i<contactPos.count;i++){
+  const px=contactPos.getX(i)*w*.55-2.5,pz=contactPos.getZ(i)*d*.55-2;
+  contactPos.setXYZ(i,px,height(px,pz)+.025,pz);
+ }
+ contactGeometry.computeVertexNormals();
+ const contactColor=matColors[id]||0x777777;
+ rockContact=new THREE.Mesh(contactGeometry,new THREE.MeshBasicMaterial({color:contactColor,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));
+ rockContact.renderOrder=1;rockGroup.add(rockContact);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
  rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
  for(let i=0;i<12;i++){
