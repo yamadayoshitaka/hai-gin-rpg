@@ -3267,3 +3267,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 氷・溶岩GLB検証成功
 - run 51446920386 success、2件・Khronosエラー警告0の条件通過。
 - dev2-terrain-special-replace.yml をpush起動に変更 deb750fb87e20a25b17349a2ee81a39ecb857bda。dev2-objects限定。既存ID維持、検証済み成果物のみ使用。登録結果・統合・公開未確認。
+
+
+### 2026-12-24 氷・溶岩登録成功
+- run 51447237468 success。registry.jsonの氷 Ice001 revision 1b15b7a47347d38994ccc86f9b1943c6717305448211f4e2e051a9647db052b6、溶岩 Lava001 revision 662017b4008fa0e91ab22b648a17c45341e1746833c25ee749bebdf7a663e290 を確認。13/16刷新。
+- 統合起動 6e2f337fe0f6c167298702461bdf20c1226ca897。公開未確認。
+- scene.mjsに旧手続き型createTerrainTexturesと候補非同期ロードが残存。配置GLBは別経路。水系3種は共通マスタの材質定義を配置GLB側にも接続する必要あり。旧環境変更なし。
