@@ -22,6 +22,8 @@ export function createTerrainShowcase(tiles){
   if(Math.abs(nx-.52)<.018&&nz>.28&&nz<.52)id='steps';
   if(!tiles.has(id))id=available[(x+z)%available.length];
   const y=heightAt(x+.5,z+.5);
+  const registeredTile=tiles.get(id);
+  if(!registeredTile||!registeredTile.materialId)throw Error('未登録の地形材質: '+id);
   const g=groupFor(id),offset=g.vertices.length/3,cx=x*cellSizeM,cz=z*cellSizeM;
   const y00=heightAt(x,z),y10=heightAt(x+1,z),y11=heightAt(x+1,z+1),y01=heightAt(x,z+1);
   g.vertices.push(cx,y00,cz,cx+cellSizeM,y10,cz,cx+cellSizeM,y11,cz+cellSizeM,cx,y01,cz+cellSizeM);
