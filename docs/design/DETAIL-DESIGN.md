@@ -2783,3 +2783,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザーが旧マップチップの低品質なテクスチャ削除を許可。対象はDEV2のみ。人物・建物・家具等は変更しない。
 - `dev2-modules/objects/map-tiles/preview.html` で地形MeshStandardMaterialに手続き型 `previewTexture` と `surfaceNormal` を適用していたため、新画像がGitHub未登録の間も旧草地が表示され誤認を生んだ。地形のデフォルトを中立単色へ変更し、WebPが存在しないときは「新テクスチャ未登録」を表示。新規16材質の選択肢をZIPに合わせて定義。SHA `6c26541d627f795697ddcf160260c955b23f3341`。
 - チャット内の `silver_reign_terrain_tiles_16.zip` はローカルに実在（16 WebP）するがGitHubへのバイナリ転送は未完了。従って正式画像の登録、3Dへの画像適用、旧テクスチャ生成コードの完全削除、公開・実機検証は未完了。画像が揃うまで旧画質を表示しない暫定措置。旧環境は変更していない。
+
+### 2026-12-23 16種の新規マップチップ候補を共通オブジェクトマスタへ登録
+- `dev2-modules/objects/registry.json` に `MAP_TILE_ATLAS_*` 16件を追加（乾いた土/湿った土/草/花草/砂/砂利/岩/苔岩/雪/氷/川底/流水/静水/石畳/土路/石路）。既存232件は維持、合計248件。SHA `e1a90b5f50a8ef27d9eb61027560ef74d58cafee`。
+- 16件の画像実体はチャット内ZIP `silver_reign_terrain_tiles_16.zip` にあるが、GitHub側の `map-tiles/generated/*.webp` へのバイナリ転送は未実施。`texture.repoPath=null` / `assetStatus=upload-pending` / `approved=false` と明示し、画像が公開されたと誤認させない。
+- 旧手続き型の地形プレビューは前回SHA `6c26541d627f795697ddcf160260c955b23f3341` で表示停止。旧環境変更なし。統合・公開・画像適用・実機検証は未完了。
