@@ -105,6 +105,15 @@ const [configuredImpactMin,configuredImpactMax]=rockPhysics.impactRange||[1,100]
 impactControl.min=String(configuredImpactMin);impactControl.max=String(configuredImpactMax);
 impactControl.value=String(Math.max(configuredImpactMin,Math.min(configuredImpactMax,Number(impactControl.value))));
 const rockGeometry=new THREE.IcosahedronGeometry(1,2);
+// Deterministic faceted displacement breaks the spherical silhouette without adding polygons.
+const rockPositions=rockGeometry.attributes.position;
+for(let i=0;i<rockPositions.count;i++){
+ const x=rockPositions.getX(i),y=rockPositions.getY(i),z=rockPositions.getZ(i);
+ const ridge=Math.sin(x*7.3+y*3.1+z*5.7)*Math.cos(z*6.2-x*2.4);
+ const radius=1+.13*ridge+.07*Math.sin(y*11.1+x*4.7);
+ rockPositions.setXYZ(i,x*radius,y*radius,z*radius);
+}
+rockGeometry.computeVertexNormals();
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null,rockInstances=null,rockFragments=null,rockContact=null,rockBreakTime=0,fragmentBodies=[];
 let rockTextureRevision=0;
