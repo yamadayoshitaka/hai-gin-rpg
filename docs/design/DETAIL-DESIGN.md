@@ -1,3 +1,8 @@
+### 2026-12-23 マップチップアクションイベントバス接続
+- `dev2-modules/objects/map-tiles/tile-event-bus.mjs` を追加 SHA `b8b61b45dbd1cdb2a1711c4cfa14765945e05aeb`。購読・解除・発火を独立モジュール化。
+- `map-tiles/preview.html` SHA `4f7a91a449a4cfb12d31d55bd40b357f0154e90c`。`water.flow.start`、`water.flow.stop`、`rock.break` イベントから合成音再生へ接続。水流OFF/地形変更は停止イベントを発火。
+- **注意**：このバスは個別プレビューの試作スコープ。ゲーム本編の action-master.json、正式audioマスタ、実破壊物理との共通連携は未完了。公開/実機検証も未確認。
+
 ### 2026-12-23 水流アクションと試聴音の条件連動
 - `map-tiles/preview.html` SHA `4f406a4ed05d812ccad11c644d3ca6abaa07525e`: 川モードかつ水流ONの場合のみ流水音の開始を許可し、水流OFF・川以外へ切替時は再生を停止。ブラウザの音声再生制限に従い開始操作はユーザーのボタン押下で行う。
 - これは試聴音の状態連動であり、共通イベントバス・正式音源・物理流体連動ではない。3D実機表示・公開反映も未検証。
