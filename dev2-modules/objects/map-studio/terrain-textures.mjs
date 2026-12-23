@@ -71,6 +71,21 @@ export function drawTerrainTexture(id,ctx,size=256){
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+(r()-.5)*9);ctx.lineTo(x+dx+4,y+(r()-.5)*15);ctx.stroke();
   }
  }
+ // Fine stratification and weathering: generated once per shared texture.
+ if(['rock','cliff','rock-detail'].includes(id)){
+  for(let i=0;i<48;i++){
+   let x=r()*size,y=r()*size;const length=10+r()*38;
+   ctx.beginPath();ctx.moveTo(x,y);
+   for(let j=1;j<=4;j++)ctx.lineTo(x+length*j/4,y+Math.sin(j*1.7+i)*2+(r()-.5)*5);
+   ctx.strokeStyle=r()<.55?colors[0]:colors[2];ctx.lineWidth=.45+r()*1.1;ctx.globalAlpha=.12+r()*.2;ctx.stroke();
+  }
+ }else if(['grass','slope'].includes(id)){
+  for(let i=0;i<260;i++){
+   const x=r()*size,y=r()*size,rad=1+r()*3;
+   ctx.fillStyle=r()<.5?colors[0]:colors[2];ctx.globalAlpha=.08+r()*.14;
+   ctx.beginPath();ctx.ellipse(x,y,rad,rad*.45,r()*6.28,0,Math.PI*2);ctx.fill();
+  }
+ }
  ctx.globalAlpha=1;
 }
 export function createTerrainTextures(THREE){
