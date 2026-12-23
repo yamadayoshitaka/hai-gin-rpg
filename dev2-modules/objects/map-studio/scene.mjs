@@ -118,6 +118,7 @@ export async function showCompiled(container,compiled){
   }catch(e){errors.push('操作人物GLB: '+e.message);}
  }
 
+ const correctedTileMaterials=new Map();
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
@@ -131,11 +132,13 @@ export async function showCompiled(container,compiled){
    const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
    child.material=mats.map(source=>{
     if(!source)return source;
+    if(correctedTileMaterials.has(source))return correctedTileMaterials.get(source);
     const mat=source.clone();
     if(mat.color)mat.color.setRGB(1,1,1);
     if('metalness' in mat)mat.metalness=0;
     if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
     if(mat.map){mat.map.colorSpace=THREE.SRGBColorSpace;mat.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
+    correctedTileMaterials.set(source,mat);
     return mat;
    });
    if(!Array.isArray(matsOriginal))child.material=child.material[0];
