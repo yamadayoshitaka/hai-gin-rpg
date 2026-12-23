@@ -286,6 +286,12 @@
       "label": "世界階層JSON読込",
       "category": "world_hierarchy",
       "requestedState": null
+    },
+    {
+      "id": "open_compiled_map",
+      "label": "登録マップを3D表示",
+      "category": "navigation",
+      "requestedState": null
     }
   ],
   "policy": {
