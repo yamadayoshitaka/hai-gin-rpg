@@ -13,3 +13,15 @@ test('screen master is sole dispatch entry and deleted objects are rejected',asy
  assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'hero'})).ok,true);
  assert.equal(calls.length,1);
 });
+
+test('screen layout and UI component masters compose without independent screen IDs',async()=>{
+ const {composeScreenMaster}=await import('./screen-action-router.mjs');
+ const layouts={screens:[{id:'field',components:[{ref:'button'}]}]};
+ const ui={components:[{id:'button'}]};
+ const root=composeScreenMaster(layouts,ui,{button:{press:'walk'}});
+ const calls=[];
+ const router=createScreenActionRouter({screenMaster:root,actionMaster,objectMaster,dispatch:async x=>(calls.push(x),{ok:true})});
+ assert.equal((await router.invoke({screenId:'field',componentId:'button',eventId:'press',objectId:'hero'})).ok,true);
+ assert.equal(calls[0].actionId,'walk');
+ assert.throws(()=>composeScreenMaster({screens:[{id:'new',components:[{ref:'unregistered'}]}]},ui),/unregistered/);
+});
