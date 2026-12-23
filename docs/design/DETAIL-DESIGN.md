@@ -3297,3 +3297,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 水面専用候補
 - feaababd build_water_materials.py: 水専用の周期波法線512px、定数色・粗さを生成。写真素材ではない。旧陸地手続き型テクスチャは復活させない。候補限定、品質・反射・流向未検証。取得404を回避するため水専用workflowへ接続。旧環境変更なし。
+
+
+### 2026-12-24 水系登録接続
+- c8ea3f8c: 水専用候補生成run 51448382832。
+- b9f8a413: water-replace workflow。3件のGLB検証・ハッシュ一致後に既存IDの資産置換、流水有効化、共通検証。
+- b3648a61: 候補run成功待ちを追加。実機品質承認ではない。登録・統合・公開未確認。旧環境変更なし。
