@@ -318,6 +318,67 @@
       "transition": {},
       "motionCommand": "playClip",
       "contactRequiredForDamage": true
+    },
+    "map_editor_toggle_edit_lock": {
+      "guards": [],
+      "transition": {
+        "editLocked": "toggle"
+      }
+    },
+    "toggle_water_audio": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "set_walk_speed": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "reload_map_viewer": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "start_walk_test": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "select_test_avatar": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "open_map_editor": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "hierarchy_add": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "hierarchy_save": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "hierarchy_export": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "hierarchy_import": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "open_compiled_map": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
     }
   }
 }
