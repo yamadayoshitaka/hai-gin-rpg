@@ -124,6 +124,23 @@ export async function showCompiled(container,compiled){
   const targetW=(t.placementType==='map_tile'?1:t.widthCells)*map.cellSizeM,targetD=(t.placementType==='map_tile'?1:t.depthCells)*map.cellSizeM;
   if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
  }
+ if(t.placementType==='map_tile'){
+  // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
+  obj.traverse(child=>{
+   if(!child.isMesh)return;
+   const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
+   child.material=mats.map(source=>{
+    if(!source)return source;
+    const mat=source.clone();
+    if(mat.color)mat.color.setRGB(1,1,1);
+    if('metalness' in mat)mat.metalness=0;
+    if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
+    if(mat.map){mat.map.colorSpace=THREE.SRGBColorSpace;mat.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
+    return mat;
+   });
+   if(!Array.isArray(matsOriginal))child.material=child.material[0];
+  });
+ }
  scene.add(obj);obj.updateMatrixWorld(true);
  // Existing ASSY child GLBs are rendered as independent parts at local offsets.
  if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
