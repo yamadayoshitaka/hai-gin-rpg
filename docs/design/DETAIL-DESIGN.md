@@ -3222,3 +3222,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 共通成果物検証の候補対応
 - Pages run 51374560087失敗。公開側の修正後、共通verify_artifacts.py内のmap_tile approved固定assertでMAP_TILE_PHOTO_GRASSが拒否された。
 - `unified/engine/verify_artifacts.py` (`91f01fe4`) に非active・未承認候補専用のGLBヘッダ、長さ、SHA256、パス範囲、メタデータ規格検証結果の検証を追加。既存承認済み検証維持。統合・再公開結果未確認。
+
+
+### 2026-12-24 統合前成果物検証追加
+- dev2-integrate.yml (`4d6e080c`) に共通verify_artifacts.pyの実行を追加。Pagesで初めて検出される承認・GLB整合性エラーを統合前に検出する。確認時REG04/05成功、公開run 51375196938待機中。新統合結果・公開・実機未確認。
