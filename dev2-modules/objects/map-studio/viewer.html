@@ -18,7 +18,7 @@ let waterAudio=null;
 document.getElementById('water-sound').addEventListener('click',async()=>{
  const button=document.getElementById('water-sound');
  try{
-  if(waterAudio){await waterAudio.ctx.suspend();waterAudio=null;button.textContent='流水音を再生';button.setAttribute('aria-pressed','false');return;}
+  if(waterAudio){waterAudio.source.stop();await waterAudio.ctx.close();waterAudio=null;button.textContent='流水音を再生';button.setAttribute('aria-pressed','false');return;}
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
   const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),samples=buffer.getChannelData(0);
   let prev=0;for(let i=0;i<samples.length;i++){prev=(prev*.985)+(Math.random()*2-1)*.015;samples[i]=prev;}
