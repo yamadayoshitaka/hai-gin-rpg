@@ -318,6 +318,12 @@
       "transition": {},
       "motionCommand": "playClip",
       "contactRequiredForDamage": true
+    },
+    "map_editor_toggle_edit_lock": {
+      "guards": [],
+      "transition": {
+        "editLocked": "toggle"
+      }
     }
   }
 }
