@@ -3178,3 +3178,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真由来PBRマップチップ刷新開始
 - r51～53の描画補正では元テクスチャの質感不足を解消できないため、ambientCGのCC0写真由来素材候補を1K JPGで取得し、basecolor/NormalGL/roughness/任意heightを検査・SHA256記録する独立バッチ `dev2-modules/objects/map-tiles/import_photo_pbr.py` を追加 (`ef49774a`)。候補ID・素材の適合性・取得可否はCI未検証。11種の陸地候補のみ。水・滝・浅瀬・氷・溶岩は別工程。
 - `.github/workflows/dev2-terrain-photo-candidates.yml` (`5e5205b7`) はdev2-objects限定push/dispatch、成果物のみ、承認済みGLB・registry変更なし。次は取得成功確認、素材個別レビュー、実GLB生成・登録・公開。旧環境のmain向けPBR昇格ワークフローは使用禁止。
+
+
+### 2026-12-24 写真PBR候補GLB生成
+- 素材取得run 51369995181 成功11件、失敗0件、artifact 17676824693 (27013546 bytes)。
+- `build_photo_glb.py` (`986e69f3`) を追加。4m四方の平面、正規化UV、法線、写真basecolor/NormalGL/roughness埋込、glTF G=roughness/B=0、非金属、候補SHA256記録。形状は平面候補のみで崖等の立体形状は未実装。
+- `.github/workflows/dev2-terrain-photo-candidates.yml` (`be2d0749`) にGLB生成接続。承認済み資産やregistryは未変更。CI生成結果・個別品質・公開未確認。
