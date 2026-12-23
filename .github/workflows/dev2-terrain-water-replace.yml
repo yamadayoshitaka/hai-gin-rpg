@@ -11,10 +11,16 @@ jobs:
   replace:
     if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           ref: dev2-objects
+      - name: Wait for candidate validation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run watch 51448382832 --repo "$GITHUB_REPOSITORY" --exit-status
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
