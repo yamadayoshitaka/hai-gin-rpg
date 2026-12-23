@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "objectId": "ASSY_ROCK_001",
+  "name": "岩石アセンブリ",
+  "categoryId": "map_tile",
+  "status": "candidate",
+  "approved": false,
+  "type": "assembly",
+  "units": "m",
+  "parts": [
+    {
+      "id": "ROCK_BODY",
+      "kind": "mesh",
+      "geometry": "icosphere-lod2",
+      "materialId": "rock",
+      "parameters": {
+        "widthM": 2,
+        "heightM": 2,
+        "depthM": 2,
+        "position": [
+          -2.5,
+          0,
+          -2
+        ],
+        "rotationYRad": 0.28,
+        "uvDensity": "size-dependent",
+        "materialOptions": [
+          "rock",
+          "moss_rock",
+          "gravel"
+        ]
+      }
+    }
+  ],
+  "optimization": {
+    "geometryReuse": true,
+    "gpuInstancing": "planned",
+    "lod": "planned"
+  },
+  "interfaces": {
+    "terrain": [
+      "heightSampler",
+      "worldTransform"
+    ],
+    "physics": [
+      "collision",
+      "fracture",
+      "impulse"
+    ]
+  },
+  "implementationStatus": {
+    "definition": "implemented",
+    "preview": "implemented",
+    "physics": "not-connected",
+    "productionMap": "not-connected"
+  }
+}
