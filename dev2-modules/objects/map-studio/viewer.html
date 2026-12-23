@@ -37,6 +37,8 @@ document.getElementById('retry').onclick=()=>location.reload();
 const speedSlider=document.getElementById('walk-speed');let storedSpeed=null;try{storedSpeed=localStorage.getItem('dev2-map-walk-speed-v1')}catch(e){console.warn('速度設定の読み込みをスキップ',e)}const savedSpeed=storedSpeed===null?NaN:Number(storedSpeed);if(Number.isFinite(savedSpeed)&&savedSpeed>=3&&savedSpeed<=12)speedSlider.value=String(savedSpeed);window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;speedSlider.oninput=()=>{window.DEV2_MAP_WALK_SPEED=Number(speedSlider.value);document.getElementById('walk-speed-value').value=speedSlider.value;try{localStorage.setItem('dev2-map-walk-speed-v1',speedSlider.value)}catch(e){console.warn('速度設定の保存をスキップ',e)}};
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
+ const {readTransfer}=await import('./map-transfer.mjs');
+ const transferred=await readTransfer('dev2-map-viewer-v1');
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
@@ -53,7 +55,7 @@ try{
  if(MAP_VIEWER_BUILD_ID!=='terrain-loading-20261223-r43'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
- if(!registered&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-wide-v2')){
+ if(!registered&&!transferred&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-wide-v2')){
   const {createTerrainShowcase}=await import('./demo-map.mjs?v=showcase-r20');
   const data=createTerrainShowcase(tiles);attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else if(registered){
@@ -63,8 +65,8 @@ try{
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else{
-  const raw=sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-wide-v2');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
-  const data=JSON.parse(raw);
+  const raw=transferred||sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-wide-v2');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
+  const data=typeof raw==='string'?JSON.parse(raw):raw;
   if(data.format==='silver-reign-map'){
    data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,assets.get(p.assetId)?.candidateModel]).filter(([,v])=>v));
    attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
