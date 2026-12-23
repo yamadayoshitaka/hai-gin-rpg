@@ -31,7 +31,7 @@ export function drawTerrainTexture(id,ctx,size=256){
   base.data[p+3]=255;
  }
  ctx.putImageData(base,0,0);
- const dots=id==='sand'||id==='snow'?700:450;
+ const dots=id==='sand'||id==='snow'?1800:1100;
  for(let i=0;i<dots;i++){
   const x=r()*size,y=r()*size,rad=(id==='rock'||id==='cliff'?2:1.4)+r()*3;
   ctx.fillStyle=colors[r()<.55?0:2];ctx.globalAlpha=.12+r()*.4;
@@ -56,17 +56,17 @@ export function drawTerrainTexture(id,ctx,size=256){
  }
  // Material-specific microstructure: deterministic, tileable-looking detail without image downloads.
  if(['grass','slope'].includes(id)){
-  for(let i=0;i<310;i++){const x=r()*size,y=r()*size,len=2+r()*7;
+  for(let i=0;i<1700;i++){const x=r()*size,y=r()*size,len=2+r()*7;
    ctx.strokeStyle=colors[r()<.72?0:2];ctx.globalAlpha=.2+r()*.45;ctx.lineWidth=.5+r()*.6;
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(r()-.5)*3,y-len);ctx.stroke();
   }
  }else if(['soil','sand','snow'].includes(id)){
-  for(let i=0;i<180;i++){const x=r()*size,y=r()*size;
+  for(let i=0;i<650;i++){const x=r()*size,y=r()*size;
    ctx.strokeStyle=colors[r()<.6?0:2];ctx.globalAlpha=.13+r()*.22;ctx.lineWidth=.4+r()*.8;
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+1+r()*4,y+(r()-.5)*2);ctx.stroke();
   }
  }else if(['rock','cliff','rock-detail','boundary'].includes(id)){
-  for(let i=0;i<42;i++){const x=r()*size,y=r()*size,dx=4+r()*16;
+  for(let i=0;i<150;i++){const x=r()*size,y=r()*size,dx=4+r()*16;
    ctx.strokeStyle=r()<.55?colors[0]:colors[2];ctx.globalAlpha=.2+r()*.35;ctx.lineWidth=.5+r()*1.2;
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+(r()-.5)*9);ctx.lineTo(x+dx+4,y+(r()-.5)*15);ctx.stroke();
   }
