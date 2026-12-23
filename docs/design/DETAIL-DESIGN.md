@@ -2838,3 +2838,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ZIP投入先 `dev2-modules/objects/upload-inbox/` を新設 SHA `1e62313e`。GitHub上でZIPを選択して `dev2-objects` にコミットすると `.github/workflows/dev2-upload-map-tiles.yml` が起動 SHA `dc59d4a8`。
 - `dev2-modules/objects/scripts/import_tile_zip.py` SHA `d696518c`：manifestの16種類、各GLB/WebPの実体・形式・サイズ・重複IDを確認し、32実ファイルと共通 `registry.json` を更新。正常終了後ZIPを削除。Actionsが同一コミットで反映。
 - 注意: バッチ実行・実際のZIPアップロード・GitHub Pages公開・個別ビューアの動作は未検証。ZIPの自動承認はこの特定の16種マニフェストに限定する。旧DEV/STAGE/PROD変更なし。
+
+### 2026-12-23 オブジェクト一覧222→1件整理
+- ユーザー指示により共通 `dev2-modules/objects/registry.json` を222件から `BUILDING_DETAILED_001`（2階建て民家）1件のみに変更。SHA `e9c1124b681b48ceb0ea088634dc9febafc7c1c6`。
+- 元の222件は復旧用 `docs/design/archive/registry-before-single-house-20261223.json` に保存 SHA `c1cc996c16d3ea56baca7bad85387c2cf6f30c74`。旧モデルのGLBや別の設計ファイル自体は削除していない。
+- 残した家は `unified/engine/candidates/BUILDING_DETAILED_001/candidate.glb` のGitHub実体を確認済み。ただし `status=candidate`、`registrationReady=false` のため承認済みとは扱わない。
+- DEV2統合・Pages公開・表示件数1の実画面確認は未完了。既存の別マスタ/データ生成バッチから再追加されないか監査が必要。
