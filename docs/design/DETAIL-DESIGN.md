@@ -2489,3 +2489,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/registry.json` に `MAP_TILE_SURFACE_001`〜`010` を登録。ID/分類/名称/タイルID/材質・GLB予定名/歩行可否/未承認・アップロード待ちを管理。SHA `bf515656ea77ee8cf4ae5aec7048130b46956fd1`。
 - `registry.html` のtile-registry別注入・流水ASSY固定注入を撤去。オブジェクト一覧は共通registry.jsonのみを起点にする。旧流水・破壊音固定試験リンクも撤去。SHA `d9a37136c41f2dac455e2c75507100e7ea52f046`。
 - `tile-registry.json` は現時点で2Dスタジオ互換の配置カタログとして残存。次工程で共通マスタから生成/参照する形に一本化すること。WebP/GLB実体のGitHubアップロード、統合・公開、画面検証は未完了。
+
+### 2026-12-23 公開画面に旧地形が残る不具合
+- ユーザー画面では「マップチップ・地形(6件)」と旧緩勾配・急勾配・石段差・岩の崖が表示。DEV2公開は旧版のまま。原因: DEV2統合失敗と、共通registry.jsonに旧slope4件が残存。
+- 旧4件を共通マスタから削除 SHA `3dc352c502dff085220e142ea541fa4eb02fb187`。新サーフェス10件は保持。
+- 統合失敗run `51300245096` は `terrain.test.mjs` が旧 `terrain:[]` を要求していたため。マスタ駆動コンパイラに合わせてテスト修正 SHA `193519627fe4ef6b1e406b0ac814ac27a5faea38`。
+- 旧表示の6件のうち他2件は画面で未確認。公開統合成功・残存項目・表示10件を未検証。追加削除は実ID確認後に行う。
