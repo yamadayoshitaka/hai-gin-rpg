@@ -9,7 +9,7 @@ a{color:#a5dbff}#scene{position:relative;height:calc(100dvh - 160px);min-height:
 #loading-overlay{position:fixed!important;inset:0!important;width:100vw;height:100dvh;z-index:2147483646!important;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 28%,#293f5b,#070d1b 73%);color:#f4e8d0}#loading-overlay[hidden]{display:none!important}#loading-panel{width:min(88vw,480px);padding:26px;text-align:center;border:1px solid #9b8559;border-radius:12px;background:#0f2034db;box-shadow:0 15px 50px #0008}#loading-panel h2{font:700 clamp(22px,5vw,32px)/1.4 Georgia,serif;color:#ffe2a3;letter-spacing:.08em}#loading-panel progress{width:100%;height:12px;accent-color:#d6b775}#loading-stage{min-height:1.5em}
 </style></head><body>
 <!-- DEV2 auto-publication verification: integration must dispatch Publish DEV2 after secret registration. -->
-<header><a id="map-editor-back" href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r49（地形チップ補正・表示診断）</small></header>
+<header><a id="map-editor-back" href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r50（地形チップ原点補正）</small></header>
 <div id="loading-overlay" role="status" aria-live="polite"><div id="loading-panel"><h2>SILVER REIGN</h2><p>エリンドル・フィールド構築中</p><p id="loading-stage">地形データを準備しています…</p><progress id="loading-progress" max="100" value="5"></progress><p id="loading-percent">5%</p></div></div><div class="walk-speed"><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
 <script>
 // Independent boot watchdog: module imports/master guards may fail before the viewer can update 5%.
@@ -133,8 +133,8 @@ try{
  const modelPath=a=>a?.surface?.repoPath?.replace(/^dev2-modules\/objects\//,'')||a?.candidateModel||a?.activeModel;
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261224-r49');
- if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261224-r49'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261224-r50');
+ if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261224-r50'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
  if(!registered&&!transferred){
