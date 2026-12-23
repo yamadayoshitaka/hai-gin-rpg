@@ -2753,3 +2753,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - スマホでロード5%停止報告。`viewer.html` の初期表示が5%で、ES module先頭の `screen-root-guard.mjs` import / `requireRegisteredScreen` / 共通action/object master取得が `loadingStep` 定義と最初の18%更新より前に実行される。そこで例外やネットワーク遅延が起こると、従来の後段catchでは拾えず5%のままになる構造を確認。具体的な失敗API/例外は実機ログ未取得につき未特定。
 - `dev2-modules/objects/map-studio/viewer.html` に独立した通常scriptの起動監視を追加。起動時5%のままの同期error・unhandledrejectionを表示し、30秒経過時も停止理由と再読み込みボタンを提示。正常ロード18%以上には介入しない。ヘッダーをr48へ変更。SHA `2a02a8595c0a7cad4767999622de9467fb641803`。
 - これは障害の可視化・再試行導線であり、5%停止の根本原因解消は未確定。CI/公開/実機の結果は未確認。
+
+### 2026-12-23 オブジェクト一覧が全件消えた表示不具合
+- ユーザー報告：オブジェクト一覧が空。`dev2-modules/objects/registry.json` と統合先 `dev2/objects/registry.json` は同一blob `3f72bf1dc5cb723851f038035bc5a30e87cbcf46`、232件あり、マスタデータは消失していない。
+- `dev2-modules/objects/registry.html` のES module importが `from 'map-studio/screen-root-guard.mjs'` というbare specifierになっており、ブラウザではimport map無しでは解決できず、一覧描画前に停止する。正しく `from './map-studio/screen-root-guard.mjs'` に変更。SHA `d790fdb003dd685ba395751855db231b7be5f6e7`。
+- オブジェクトの復活・再生成・共通マスタ変更は行わない。公開とスマホ表示の確認は別途必要。
