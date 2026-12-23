@@ -3097,3 +3097,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザーが公開先リポジトリの公開ワークフロー1ファイルに限り変更を明示許可。
 - 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` `main` の `.github/workflows/publish-dev2.yml` で `grep -q 'dev2-map-placement-v1'` を現行 `grep -q 'dev2-map-placement-v3'` に変更。公開先コミット `dfeec3e0b91c094f0c9107280b79601678d4fb8a`。
 - 新しい Publish DEV2 run `51362305206` 起動。結果待ち。公開先のその他ファイル・旧DEV/STAGE/PRODは変更なし。
+
+
+### 2026-12-23 DEV2 Pages公開成功・自動トリガー課題
+- 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` の Publish DEV2 run `51362305206` が成功。`deploy-pages@v4` および `Verify served files against deployed source` 成功。公開画面 `https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/objects/map-studio/index.html?layout=erindor-layout.json`。
+- `DEV2 Action Test` run `51361742150`、REG04 `51361742189`、REG05 `51361743209`、REG07 `51361742211` 成功。フルエンジンrun `51361742106` は verify成功、integrate jobで `DEV2_PUBLISH_TOKEN` 未設定により自動公開要求失敗。手動/公開先pushのPages公開は成功済み。
+- Android実機での2D編集ロックと3D人物歩行の操作検証は未実施。
