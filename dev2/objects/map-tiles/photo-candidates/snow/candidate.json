@@ -1,0 +1,52 @@
+{
+  "source": {
+    "tileId": "snow",
+    "sourceAsset": "Snow001",
+    "sourceUrl": "https://ambientcg.com/get?file=Snow001_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://ambientcg.com/index.php?title=License",
+    "maps": {
+      "basecolor": {
+        "path": "snow/basecolor.jpg",
+        "sha256": "d024c1325a6d1c249e225b6bb40d035bff7a1f1d7af52c502a429d8417abf413",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "snow/normal.jpg",
+        "sha256": "bcaefb1f381e3441f278a78849af554f9d2a07a123192b2b872abc8c8032af0e",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "snow/roughness.jpg",
+        "sha256": "239261f0fbc8399bbd45d20726ab127a6b04a12784ea2fa9b1908bb69713ebb5",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "path": "snow/height.jpg",
+        "sha256": "e4cb998f39510906ce4eb4e6712bc748d118072ab53d6947899633c0d136feb4",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "approved": false
+  },
+  "validation": {
+    "tileId": "snow",
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "replaces": "MAP_TILE_SEAMLESS_SNOW",
+  "approved": false
+}

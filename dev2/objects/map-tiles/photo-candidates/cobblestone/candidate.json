@@ -1,0 +1,52 @@
+{
+  "source": {
+    "tileId": "cobblestone",
+    "sourceAsset": "PavingStones036",
+    "sourceUrl": "https://ambientcg.com/get?file=PavingStones036_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://ambientcg.com/index.php?title=License",
+    "maps": {
+      "basecolor": {
+        "path": "cobblestone/basecolor.jpg",
+        "sha256": "d9a9f6a1c454d961aeab49e5fa7c67eb2f7e922e82b70efcc2c8b25591631944",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "cobblestone/normal.jpg",
+        "sha256": "de188284fffbbc0ba5af4b1c7df6a38c2c5947866ad342621aa956436755a7c0",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "cobblestone/roughness.jpg",
+        "sha256": "56ad0d8e6807342a9a182c467ceb8e16577713c4e3a9737bc9f0caedd005e7fc",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "path": "cobblestone/height.jpg",
+        "sha256": "3768e2ed3ffe0fed47f07bc9a995e3803635d4709e302b319503622e54dd03b8",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "approved": false
+  },
+  "validation": {
+    "tileId": "cobblestone",
+    "errors": 0,
+    "warnings": 0,
+    "messages": []
+  },
+  "replaces": "MAP_TILE_SEAMLESS_COBBLESTONE",
+  "approved": false
+}
