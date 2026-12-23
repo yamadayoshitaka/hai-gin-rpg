@@ -1,0 +1,64 @@
+name: DEV2 register photographic terrain candidates
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        default: '51372395478'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: dev2-photo-register
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.run_id }}
+          name: dev2-photo-pbr-candidates
+          path: /tmp/dev2-photo-pbr
+      - name: Register verified candidates only
+        run: |
+          python - <<'PY'
+          import json,hashlib,shutil
+          from pathlib import Path
+          root=Path('/tmp/dev2-photo-pbr')
+          base=Path('dev2-modules/objects')
+          registry=base/'registry.json'
+          doc=json.loads(registry.read_text())
+          rows=json.loads((root/'glb-manifest.json').read_text())
+          checks={r['tileId']:r for r in json.loads((root/'validation.json').read_text())}
+          sources={r['tileId']:r for r in json.loads((root/'manifest.json').read_text())['entries']}
+          assert len(rows)==11 and len(checks)==11
+          for row in rows:
+              tile=row['tileId']
+              assert checks[tile]['errors']==checks[tile]['warnings']==0
+              src=root/row['path']
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==row['sha256']
+              original=next(r for r in doc['items'] if r.get('id')=='MAP_TILE_SEAMLESS_'+tile.upper())
+              ident='MAP_TILE_PHOTO_'+tile.upper()
+              folder=base/'map-tiles'/'photo-candidates'/tile
+              folder.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(src,folder/'candidate.glb')
+              (folder/'candidate.json').write_text(json.dumps({'source':sources[tile],'validation':checks[tile],'replaces':original['id'],'approved':False},ensure_ascii=False,indent=2))
+              entry={'id':ident,'name':original['name']+'（写真PBR候補）','categoryId':original['categoryId'],'domain':original['domain'],'status':'candidate','active':False,'approved':False,'viewerEnabled':True,'registrationReady':False,'behaviorVerification':'review_required','candidateModel':str((folder/'candidate.glb').relative_to(base)),'candidateMetadata':str((folder/'candidate.json').relative_to(base)),'candidateRevision':row['sha256'],'activeRevision':None,'dimensions':original['dimensions'],'replacesObjectId':original['id']}
+              doc['items']=[r for r in doc['items'] if r.get('id')!=ident]+[entry]
+          registry.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Commit candidates to DEV2 objects
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f dev2-modules/objects/map-tiles/photo-candidates dev2-modules/objects/registry.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Register validated photographic terrain candidates for review"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
