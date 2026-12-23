@@ -3091,3 +3091,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml`、`Verify source and compare published tree` ステップに `grep -q 'dev2-map-placement-v1' dev2/objects/map-studio/index.html` が残存。
 - 現行 `dev2-modules/objects/map-studio/index.html` の保存キーは `dev2-map-placement-v3`。旧 `v1` キーは存在しない。`set -euo pipefail` により grep不一致が exit 1 となり、公開が停止する。公開run `51361087771` の検証ステップ失敗と整合。
 - 正しい修正箇所は公開側ワークフローの旧キー固定検査。`v1` をDEV2アプリに復活させて回避しない。公開側リポジトリは本作業の変更許可範囲外のため未変更。公開未完了。
+
+
+### 2026-12-23 公開ワークフロー限定修正（ユーザー個別許可）
+- ユーザーが公開先リポジトリの公開ワークフロー1ファイルに限り変更を明示許可。
+- 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` `main` の `.github/workflows/publish-dev2.yml` で `grep -q 'dev2-map-placement-v1'` を現行 `grep -q 'dev2-map-placement-v3'` に変更。公開先コミット `dfeec3e0b91c094f0c9107280b79601678d4fb8a`。
+- 新しい Publish DEV2 run `51362305206` 起動。結果待ち。公開先のその他ファイル・旧DEV/STAGE/PRODは変更なし。
