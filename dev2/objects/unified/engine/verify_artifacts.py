@@ -1,12 +1,23 @@
 """Validate current DEV2 canonical registry; never require removed legacy candidates."""
-import json, struct
+import json, struct, hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 rows=json.loads((root/'registry.json').read_text(encoding='utf-8'))['items']
 assert rows and len(rows)==len({x['id'] for x in rows}), 'empty/duplicate registry'
 for item in rows:
     ident=item['id']
-    if item.get('categoryId')=='map_tile':
+    if item.get('categoryId')=='map_tile' and item.get('status')=='candidate':
+        assert item.get('approved') is False and item.get('active') is False and item.get('viewerEnabled') is True, ident
+        asset=(root/item['candidateModel']).resolve()
+        metadata=(root/item['candidateMetadata']).resolve()
+        assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident
+        data=asset.read_bytes()
+        assert len(data)>=12 and data[:4]==b'glTF', ident
+        assert struct.unpack('<II',data[4:12])==(2,len(data)), ident
+        assert hashlib.sha256(data).hexdigest()==item['candidateRevision'], ident
+        info=json.loads(metadata.read_text())
+        assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
+    elif item.get('categoryId')=='map_tile':
         assert item.get('approved') is True, ident
         for field,magic in (('surface',b'glTF'),('texture',b'RIFF')):
             path=item.get(field,{}).get('repoPath','')
