@@ -2536,3 +2536,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/screen-object-master.json` に既存 `screen-layouts.json` の field/dialogue 2画面と `ui-components.json` のスティック/アクションボタン/メッセージ/HP/地図ボタン5部品を統合登録。スティック移動→walk、アクション→inspect を共通アクションマスタIDへ紐付け。SHA `8101e94e12e2831c7fe42ddfbdf97fee5227c365`。
 - 実画面の部品参照・アクションID整合性テスト追加 SHA `c762b2dbea1c1af8d71e5c07e3f22ad57dfa1f75`。
 - 未完了: 画面数は2画面のみで全DEV2画面ではない。画面ランタイムへのイベント接続、画面遷移、固定ID撤去、全画面自動監査、統合/公開/実機検証。
+
+### 2026-12-23 DEV2全HTML画面のマスタ登録
+- `dev2-modules/objects/` 配下で現存する16 HTML画面を `map-studio/screen-object-master.json` の `screens` に登録 SHA `1392dbc4841a7238ef588712b7ee4db7184f846d`。既存field/dialogueと合わせて18画面定義。各HTML画面のイベント接続は未実装で `registered-pending-runtime-binding` と明示。
+- 今後新規HTML画面を追加した際に、画面構成マスタ未登録なら失敗する再帰検証テストを追加 SHA `e1fe951f2fdb27ca4b86ea6d60126504c63440a2`。CIへの接続・テスト成功は未確認。
+- 残り: 全画面の実UIイベント配線、固定ID/独立一覧撤去、監査テストCI実行、統合/公開、スマホ確認。
