@@ -2135,3 +2135,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `df9cc6ac9ca1dcde24b377cbf3dd05b32c76389d`、テスト `7f0ba6731de6e411d6858e8d189eb9b5369f480f`。
 - 検証: 直前のPBR共有 `82177357110e` は地形回帰/REG04/REG05/REG07/統合がすべてsuccess。公開run `51278066203` はsuccess。今回のActions/公開/実機は未確認。
 - 制約と未解決: 今回はプレビュー配置の緩和のみ。岩石の接地面を正確に求める地形コリジョン対応、斜面に沿う回転、岩石と地形の自然な融合、実写PBR素材、本編配置は未実装。
+
+
+### 2026-12-23 岩石の斜面追従プレビュー
+- 原因: 岩石の回転が固定/ランダムで、地形勾配に対して浮きやめり込みが目立つ。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 岩石中心近傍のheight()をX/Zそれぞれ±0.2mサンプリングし、中央差分勾配から岩石のX/Z回転を補正。主岩・散布岩に適用。過剰な傾きを避けるため勾配角を0.45倍、散布岩の微小な姿勢変化を維持。回帰テスト追加。
+- コミット: 実装 `f529984585abe4ecbaddbd59746e270a2a08b054`、テスト `2afb1ba34da9ed7416d97c0e55f134a8c65dc679`。
+- 検証: 前回 `df9cc6ac9c` の地形回帰・REG04/05/07はsuccess、統合は確認時in_progress。公開 `51278274460` はsuccess。今回のActions・公開・実機は未確認。
+- 未解決: 厳密な接地判定、地形と岩石のメッシュ融合、実写PBR素材、本編マップ配置、実機性能計測。
