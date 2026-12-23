@@ -1817,3 +1817,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Changed `dev2-modules/objects/registry.html` to group by top-level categories `map_tile`, `building`, `person`, `furniture`, then remaining categories; approval state is displayed on each object. Map tile group defaults expanded, search and category filters preserved.
 - SHA: `5be01130832d85857d6cf605ae1174ec8cd49216`.
 - CI: preceding integration workflow on `96b2064f` completed successfully. This new UI change still requires its own integration and publication confirmation.
+
+### 2026-12-23 Object List Japanese category taxonomy
+- Screenshot issue: flat raw category IDs (bridge, castle, dam, fence, floor) appeared in English and furniture appeared among all-object listings; no top-level category hierarchy.
+- Change: new `dev2-modules/objects/object-categories.json` maps legacy category IDs into Japanese top-level categories map tiles/terrain, buildings/structural parts, people, furniture/equipment. `registry.html` reads taxonomy to populate filter and groups; original object IDs/categories preserved. Groups default collapsed, avoiding 243-object wall of text.
+- Commits: `58cd7c06b200a6b31bae76be83fa628b7cd0ec39` (UI), `4d9a565f88b74ed3fdd7e288a5020e7c5a4411e7` (master).
+- Validation/publication: pending new integration run and mobile visual confirmation. Existing furniture entries remain visible only in Furniture group or All view, not map tiles filter.
