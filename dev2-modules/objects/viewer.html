@@ -18,8 +18,6 @@ const url=new URL('./'+path,location.href);
 status.textContent='GLB読込中: '+(item.name||id);
 model.addEventListener('load',()=>status.textContent='表示成功: '+(item.name||id),{once:true});
 model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id,{once:true});
-const head=await timeout(fetch(url.href,{method:'HEAD',cache:'no-store'}));
-if(!head.ok)throw Error('GLB取得失敗 HTTP '+head.status);
 model.src=url.href;
 setTimeout(()=>{if(status.textContent.startsWith('GLB読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
