@@ -35,6 +35,7 @@ async function toggleWaterAudio(){
 }
 window.DEV2_MAP_SHARED_WALK=true;
 window.DEV2_MAP_ACTION_AXES={x:0,z:0};
+window.addEventListener('pagehide',()=>{window.DEV2_MAP_ACTION_AXES={x:0,z:0}});
 const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
  if(actionId==='walk'){window.DEV2_MAP_ACTION_AXES={x:payload.x,z:payload.z};return {ok:true};} // validated by shared router
  if(actionId==='toggle_water_audio'){await toggleWaterAudio();return {ok:true};}
