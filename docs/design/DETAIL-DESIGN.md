@@ -1561,3 +1561,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 DEV2継続: Actions 51235480105 は success（head 5e2207bd）。2D階層カタログの非地形小分類について、登録済み候補を categoryId/name の分類語と既存items IDにより絞り込み、件数を表示。登録/承認/GLBは変更しない。分類語による暫定マッピングであり、正式なオブジェクト分類IDマスタ接続、ASSY展開、実機検証は未完了。
 
 - 2026-12-23 ASSY追加: map-studio/index.html は配置種類assemblyで参照される登録済み partDefinition の assembly.json を3D出力時に読み込み、instances の sourceModel/positionM/rotationDeg/scale を compiled.instances[].assemblyParts に変換。compile.mjs が展開メタデータを保持、scene.mjs が親GLBと子GLBを別Groupで読み込む。既存GLB・承認状態は不変。プレビュー（未コンパイルマップ）ではASSY子部品を読み込まない。親モデル内に同じ家具が含まれる場合は二重表示の可能性があるため要検証。GitHub Actions/実機は未検証。
+
+- 2026-12-23 ASSY追補: scene.mjs の子GLBパス検証正規表現を修正（883b0321）。index.html の3Dプレビューも prepareAssembly→compileMap 経由に統一し、子部品情報を引き継ぐ。直前のActionsは統合51236600730/プレビューバンドル51236600705/REG04,05,07成功、地形回帰51236600736失敗（Terrain unit regression）。地形失敗の原因特定・修正および新コミットのActions成功確認は未完了。親GLBと子部品の二重表示は未検証。
