@@ -1492,3 +1492,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 23件GLBランタイム回帰テストはRun 51212907985 (#92) success、job 158182768093ログで tests 23 / pass 23 / fail 0、dev2/manifest.json objects.sourceRevision=0baa40315aa4420a8490aeebc0bbf9c4177b96f1。
 - 追加で承認済みモデルの相対パスに含むディレクトリ遡りと外部絶対URLを拒否する2テストを実装（c2a280a547cc4864f709589ecb1b86dd1b7fbf28）。計25件構成、最新Runの結果待ち。未承認候補の承認・GLB再生成・公開先repo変更は行わない。
+
+- 2026-12-23 DEV2 25件テスト統合Run 51213361512 (#93) success、ログ tests 25 / pass 25 / fail 0、dev2/manifest.json objects.sourceRevision=75cf82f1c02833f3e65e0762bed9034e679b6d14。
+- GLB取得の通信安全性テスト2件追加（same-origin credentials + no-store、HTTP 503時にレスポンスbodyを読まず拒否）。変更SHA f00778d4c7b1b27be07c3a16e07d84bc23189a64。計27件構成。最新統合RunとPages公開照合は未確認。
