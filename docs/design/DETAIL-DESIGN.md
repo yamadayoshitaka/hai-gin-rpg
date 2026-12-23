@@ -2983,3 +2983,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/erindor-layout.json`: `mapType: continent`, `continentId: erindor`, `continentName: エリンドル`, `coordinateSystem: continent-local` を追加。既存594件の配置は維持。コミット `7473019cfabc549bee141d2d438baf8de057d3a9`。
 - 変更範囲は `dev2-objects` のみ。大陸分類は2D配置ファイルのメタデータとして定義。世界・大陸一覧の共通マスタへの接続は別途検証が必要。
 - 静的検査: 固定試験分岐を除去したことと大陸属性追加をコード上で確認。Actions・公開・実機表示は未検証。
+
+
+### 2026-12-23 エリンドル大陸を世界階層へ接続
+- `dev2-modules/objects/map-studio/world-hierarchy.json` を追加。既存の `hierarchy.mjs` スキーマに従い、`silver-reign-world` (world) → `erindor` (continent) の親子を定義。コミット `223c3aad691e4966981295d14949ec5933800716`。
+- `dev2-modules/objects/map-studio/hierarchy.html` は世界階層JSONを起動時に取得・検証。端末保存分の追加ノードをマージし、マスタ定義済みノードを優先する。コミット `18e0151c102eff1f7476fa9dcdb01fff79e89dcf`。
+- 注意: 大陸配下のtown/block/map登録や3D描画の公開・実機検証は未完了。世界階層の基礎接続までを実装した段階。
