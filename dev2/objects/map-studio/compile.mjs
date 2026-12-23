@@ -1,4 +1,4 @@
-import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainCorners,smoothTerrainCellMesh} from './terrain.mjs';
+import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainCorners,smoothTerrainCellMesh,riverLayerMeshes} from './terrain.mjs';
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
@@ -21,6 +21,17 @@ export function compileMap(map,tiles,assets){
  };
  map.cells.forEach((cell,i)=>{
   const tx=i%map.width,tz=Math.floor(i/map.width),tile=tiles.get(cell.tile);
+  if(tile.id==='water'){
+   const layers=riverLayerMeshes(map,tx,tz),cx=(tx+.5)*s,cz=(tz+.5)*s;
+   const bedTile=tiles.get('soil')||tile;
+   for(const [mesh,material] of [[layers.bed,bedTile],[layers.water,tile]]){
+    for(let k=0;k<mesh.indices.length;k+=3){
+     const pts=mesh.indices.slice(k,k+3).map(j=>[mesh.vertices[j*3]+cx,mesh.vertices[j*3+1],mesh.vertices[j*3+2]+cz]);
+     addTriangle(material,pts);
+    }
+   }
+   return;
+  }
   const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners,rockNearby3),cx=(tx+.5)*s,cz=(tz+.5)*s;
   const vertices=mesh.vertices;
   const mixed=tile.id==='rock'||(['grass','soil'].includes(tile.id)&&rockNearby[i]===1);

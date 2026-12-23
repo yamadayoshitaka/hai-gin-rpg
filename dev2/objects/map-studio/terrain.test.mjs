@@ -57,3 +57,19 @@ console.log('terrain PBR material and UV binding tests passed');
  }
  console.log('optimized rock neighborhood mesh parity passed');
 }
+
+// Water is an overlapping layer above a lower riverbed, with inset shorelines.
+import {riverLayerMeshes} from './terrain.mjs';
+{
+ const river={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}],instances:[]};
+ const {water,bed}=riverLayerMeshes(river,1,0);
+ assert.equal(water.indices.length,216);
+ assert(water.vertices.every(Number.isFinite));
+ assert(bed.vertices.every(Number.isFinite));
+ assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
+ assert(water.vertices[1]>bed.vertices[1],'river water must cover lower riverbed');
+ const compiled=compileMap(river,palette,new Map());
+ assert(compiled.terrain.find(g=>g.id==='water').indices.length>0);
+ assert(compiled.terrain.find(g=>g.id==='soil').indices.length>0);
+ console.log('layered riverbed and irregular shoreline tests passed');
+}
