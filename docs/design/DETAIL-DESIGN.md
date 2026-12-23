@@ -3207,3 +3207,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 写真PBR未承認候補の個別閲覧
 - registry.htmlのactive=false除外により候補が表示されず、viewer.htmlも同条件およびmap_tileのsurface限定パスで候補GLBを開けないことを確認。status=candidateかつviewerEnabled=trueのみ閲覧許可し、candidateModelを参照。registry `b641e91b`、viewer `63eaaa8a6`。承認・配置権限は変更しない。共通resolver側の候補許可、公開、実機は未確認。
+
+
+### 2026-12-24 個別ビューア候補パス修正
+- viewer.htmlのGLB許可パスにmap-tiles/photo-candidatesを追加 (`72c9114b`)。同一origin、マスタ参照、パストラバーサル禁止を維持。object-graphのallowCandidate対応を確認。
+- dev2-integrate.ymlにviewer.htmlのpushトリガー追加 (`be5f8515`)。直前統合run 51373701968成功。今回の統合・Pages・実機描画は未確認。
