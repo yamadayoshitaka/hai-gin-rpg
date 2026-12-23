@@ -9,7 +9,7 @@ export function groundAt(map,tiles,x,z){
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
  // Match the two rendered triangles [a,d,e] and [a,e,b], split at u=f.
  const base=u<=f ? a*(1-f)+d*(f-u)+e*u : a*(1-u)+e*f+b*(u-f);
- if(c.tile!=='rock')return base;
+ if(c.tile!=='rock'&&!map.cells.some((v,k)=>v.tile==='rock'&&Math.abs(k%map.width-i)<=3&&Math.abs(Math.floor(k/map.width)-j)<=3))return base;
  // Rock geometry uses bilinear corner interpolation plus the same sampled rise.
  const bilinear=a*(1-u)*(1-f)+b*u*(1-f)+d*(1-u)*f+e*u*f;
  return bilinear+rockTerrainRise(map,x/s,z/s);
