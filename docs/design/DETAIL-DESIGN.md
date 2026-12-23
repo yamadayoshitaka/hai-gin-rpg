@@ -2162,3 +2162,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装 `a51c280475277f0cf60307532b730e3e896060bd`、テスト `d850aa1db78dfc14fc5af13363a83bbaa282e7d5`。
 - 検証: 旧失敗run `51278991669` のログは `primary rock must follow local terrain height with clearance` assertion failure。テスト更新コミット `beeacffc9fb2` の地形回帰はsuccess。今回のActions・公開・実機は未確認。
 - 未解決: 正確な接地判定と地形融合、実写PBR素材、本編フィールド接続、Pixel実機測定。
+
+
+### 2026-12-23 岩石の層理アルベド表現
+- 原因: 岩石テクスチャが単調なノイズ中心で、地質の層理・方向性が不足していた。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: 岩石系マテリアルの既存128px手続き型アルベドに二周波の層理変調を追加。既存の亀裂・苔色・PBR法線・テクスチャキャッシュを維持。回帰テスト追加。
+- コミット: 実装 `bc3ef0cbe8b5eeafb83f9cbb8d1131faf78bc405`、テスト `4c594ab4572f68dc4ff66466cf4b86cf57434d67`。
+- 検証: 前回 `a51c280475` の地形回帰/REG04/REG05/REG07はsuccess、統合は確認時in_progress。今回のActions/公開/実機の結果は未確認。
+- 制約: 今回はプロシージャル材質の方向性追加であり、写真ベースの実写PBR素材ではない。タイルの境界連続性、正式な地形融合、本編配置、Pixel実機計測は未解決。
