@@ -2252,3 +2252,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 変更: ASSY_ROCK_001を地形タイル専用itemsから除去し、別管理 `assemblyReferences.ASSY_ROCK_001` は保持。2D品質確認導線はnature/rocks選択時に参照し、未承認ASSYを通常配置選択に追加しない。回帰テストも地形カタログ不変条件に合わせて修正。
 - コミット: カタログ `57cc04e40debd230900cd8ae6627a4525b22619f`、UI `a189e61dbe92c1d1701229ac452ee30eeaf7e8b4`、回帰テスト `2bdb8091da7f5e236ad1229c4c7e6c60d5f6cf3c`。
 - 検証: 原因はActionsログで確認。今回の統合再実行結果・公開反映・実機は未確認。
+
+### 2026-12-23 DEV2ロード画面スマホ全画面修正
+- 報告: Pixel実機でr43表示、2D経由と直接起動の双方でロード画面が上枠のみと報告。
+- 原因候補: ロードオーバーレイの全画面固定と描画時間の不足、画面オブジェクトマスタの定義が表示へ未適用。
+- 対象: `dev2-modules/objects/map-studio/viewer.html`。
+- 変更: 100dvh/100vwと最上位z-indexで全画面化、最低650msと二回の描画フレームを確保、ロード失敗時のオーバーレイ内再試行、マスタのテーマ値を実表示へ適用。
+- コミット: `27b39c897b7cee3d20fad665b260615483b8bc36`, `36a0912b57b16077e6a8a19f109874e0d9ad2971`。
+- 検証: GitHub Actions・公開・Pixel実機の反映はこれから確認。静的コード変更のみ実施。
+- 未解決: Pixel実機での全画面表示とIndexedDB大容量遷移の再検証、実バイト進捗表示。
