@@ -1,16 +1,15 @@
 name: DEV2 replace special terrain
 on:
-  workflow_run:
-    workflows: ['DEV2 special terrain GLB candidates']
-    types: [completed]
+  push:
     branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-terrain-special-replace.yml']
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
   replace:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'dev2-objects')
+    if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
