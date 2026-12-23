@@ -200,3 +200,29 @@ test('map editor back navigation routes through screen and action masters',async
  assert.ok(actions.actions.some(a=>a.id==='open_map_editor'));
  assert.match(html,/componentId:'map-editor-back',eventId:'press'/);
 });
+
+test('world hierarchy add/save/import/export are routed through the common action master',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const master=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/hierarchy.html',import.meta.url),'utf8');
+ for(const [id,event,action] of [['hierarchy-add','press','hierarchy_add'],['hierarchy-save','press','hierarchy_save'],['hierarchy-export','press','hierarchy_export'],['hierarchy-import','change','hierarchy_import']]){
+  assert.equal(root.components.find(x=>x.id===id).events[event],action);
+  assert.ok(root.screens.find(x=>x.id==='objects/map-studio/hierarchy').components.some(x=>x.ref===id));
+  assert.ok(master.actions.some(x=>x.id===action));
+  assert.ok(html.includes("'"+id+"','"+action+"'"));
+ }
+ assert.match(html,/router\.invoke\(/);
+});
+
+test('world hierarchy map links navigate to the 3D viewer through a registered action',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/hierarchy.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(x=>x.id==='hierarchy-open-map').events.press,'open_compiled_map');
+ assert.ok(actions.actions.some(x=>x.id==='open_compiled_map'));
+ assert.match(html,/a\.href='viewer\.html\?compiled='/);
+ assert.match(html,/componentId:'hierarchy-open-map',eventId:'press'/);
+ assert.doesNotMatch(html,/a\.href='index\.html\?compiled='/);
+});
