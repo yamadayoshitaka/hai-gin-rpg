@@ -3184,3 +3184,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 素材取得run 51369995181 成功11件、失敗0件、artifact 17676824693 (27013546 bytes)。
 - `build_photo_glb.py` (`986e69f3`) を追加。4m四方の平面、正規化UV、法線、写真basecolor/NormalGL/roughness埋込、glTF G=roughness/B=0、非金属、候補SHA256記録。形状は平面候補のみで崖等の立体形状は未実装。
 - `.github/workflows/dev2-terrain-photo-candidates.yml` (`be2d0749`) にGLB生成接続。承認済み資産やregistryは未変更。CI生成結果・個別品質・公開未確認。
+
+
+### 2026-12-24 写真PBR崖候補の高さ保持
+- `build_photo_glb.py` (`cc2dd995`)：崖候補を平面から4m×4m、高さ2.5mの上面・4側面へ変更。面別UV/法線を付与。既存登録寸法の高さを維持するための暫定形状で、自然な岩肌の輪郭・勾配・個別品質確認は未完了。承認済みGLB/registryは未変更。生成run 51371510513は確認時実行中。
