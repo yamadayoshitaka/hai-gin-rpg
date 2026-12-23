@@ -53,7 +53,7 @@ $('map').addEventListener('pointerdown',e=>{const b=e.currentTarget.getBoundingC
 $('applyWorld').onclick=()=>{try{const minutes=Number($('minutes').value),baseTemperatureC=Number($('temperature').value);if(!Number.isInteger(minutes)||minutes<0||minutes>=1440||!Number.isFinite(baseTemperatureC)||baseTemperatureC< -50||baseTemperatureC>60)throw Error('時刻または気温が範囲外');checkpoint();state.world=normalizeWorld({...state.world,season:$('season').value,weather:$('weather').value,minutes,baseTemperatureC});draw();}catch(e){$('status').textContent=e.message}};
 const viewerKey='dev2-map-viewer-v1';
 function openViewer(data){sessionStorage.setItem(viewerKey,JSON.stringify(data));location.assign('./viewer.html?v=wide-editor-r21&editor=1&revision='+Date.now());}
-$('preview').onclick=()=>{try{openViewer(validate(structuredClone(state)))}catch(e){$('status').textContent=e.message}};
+$('preview').onclick=guard(async()=>{await prepareAssembly();const draft=validate(structuredClone(state));openViewer({...compileMap(draft,tiles,assets),testAvatarModel:draft.testAvatarModel});});
 $('compiledImport').onchange=guard(async()=>{const file=$('compiledImport').files[0];if(!file)return;const c=JSON.parse(await file.text());if(c.format!=='silver-reign-map'||c.version!==1||c.width!==W||c.height!==H||c.cellSizeM!==2||!Array.isArray(c.terrain)||!Array.isArray(c.instances)||!Array.isArray(c.walkCells)||c.walkCells.length!==W*H)throw Error('不正な3Dマップ');openViewer(c)});
 $('mode').onchange=()=>{moving=null;pathStart=null};
 function guard(fn){return async()=>{try{await fn()}catch(e){$('status').textContent=e.message}}}

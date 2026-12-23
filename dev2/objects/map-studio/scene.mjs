@@ -101,7 +101,7 @@ export async function showCompiled(container,compiled){
  if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
   const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);scene.add(assembly);
   await Promise.all(p.assemblyParts.map(async part=>{try{
-   if(!/^[A-Za-z0-9_./-]+\\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
+   if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
    if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
    const child=(await cache.get(part.model)).scene.clone(true);
    child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
