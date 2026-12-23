@@ -27,6 +27,8 @@ jobs:
         run: node --test dev2-modules/objects/screen-action-router.test.mjs
       - name: Registered GLB geometry and UV audit
         run: node dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs
+      - name: Live registry placement compiler regression
+        run: node --test dev2-modules/objects/map-studio/placement-compile.test.mjs
       - name: Terrain unit regression
         run: node --test dev2-modules/objects/map-studio/terrain-regression.test.mjs
       - name: Viewer build identity and mobile navigation regression
@@ -50,3 +52,30 @@ jobs:
           assert 'aria-label="テスト人物モデル"' not in html or 'テスト人物モデル' in html
           print('DEV2 viewer build and navigation OK:',build)
           PY
+
+      - name: Render actual before and after map viewers (software WebGL)
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          engine="$GITHUB_WORKSPACE/dev2-modules/objects/unified/engine"
+          npm ci --prefix "$engine" --no-audit --no-fund
+          cd "$engine"
+          npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p /tmp/dev2-map-http/before /tmp/dev2-map-http/after
+          git fetch --depth=1 origin f203be5d83c539e417002a5aedd7b01f95efed79
+          git archive FETCH_HEAD dev2-modules/objects | tar -x -C /tmp/dev2-map-http/before
+          mv /tmp/dev2-map-http/before/dev2-modules/objects /tmp/dev2-map-http/before/objects
+          ln -s "$GITHUB_WORKSPACE/dev2-modules/objects" /tmp/dev2-map-http/after/objects
+          for version in before after; do
+            NODE_PATH="$engine/node_modules" "$engine/node_modules/.bin/esbuild" "/tmp/dev2-map-http/$version/objects/map-studio/scene.mjs" --bundle --format=esm --minify --outfile="/tmp/dev2-map-http/$version/objects/map-studio/scene.bundle.js"
+          done
+          python3 -m http.server 8841 --directory /tmp/dev2-map-http >/tmp/dev2-map-http.log 2>&1 &
+          node "$engine/map-render-regression.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-real-map-comparison
+          path: /tmp/dev2-map-visual/
+          if-no-files-found: warn
+          retention-days: 14

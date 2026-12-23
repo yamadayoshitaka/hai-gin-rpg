@@ -168,7 +168,114 @@
       "type": "button",
       "label": "2D編集ロック",
       "actionId": "map_editor_toggle_edit_lock",
-      "stateKey": "dev2-map-edit-locked-v1"
+      "stateKey": "dev2-map-edit-locked-v1",
+      "events": {
+        "click": "map_editor_toggle_edit_lock"
+      }
+    },
+    {
+      "id": "map-editor-category",
+      "kind": "input",
+      "label": "分類",
+      "events": {
+        "change": "map_editor_category"
+      }
+    },
+    {
+      "id": "map-editor-asset",
+      "kind": "input",
+      "label": "配置オブジェクト",
+      "events": {
+        "change": "map_editor_asset"
+      }
+    },
+    {
+      "id": "map-editor-mode",
+      "kind": "input",
+      "label": "操作",
+      "events": {
+        "change": "map_editor_mode"
+      }
+    },
+    {
+      "id": "map-editor-height",
+      "kind": "input",
+      "label": "高さ",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-yaw",
+      "kind": "input",
+      "label": "向き",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-pitch",
+      "kind": "input",
+      "label": "前後勾配",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-roll",
+      "kind": "input",
+      "label": "左右勾配",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-layer",
+      "kind": "input",
+      "label": "重ね順",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-canvas",
+      "kind": "canvas",
+      "label": "配置セル",
+      "events": {
+        "pointerdown": "map_editor_cell"
+      }
+    },
+    {
+      "id": "map-editor-undo",
+      "kind": "button",
+      "label": "元に戻す",
+      "events": {
+        "click": "map_editor_undo"
+      }
+    },
+    {
+      "id": "map-editor-save",
+      "kind": "button",
+      "label": "保存",
+      "events": {
+        "click": "map_editor_save"
+      }
+    },
+    {
+      "id": "map-editor-preview",
+      "kind": "button",
+      "label": "3D表示",
+      "events": {
+        "click": "map_editor_preview"
+      }
+    },
+    {
+      "id": "map-editor-clear",
+      "kind": "button",
+      "label": "全配置削除",
+      "events": {
+        "click": "map_editor_clear"
+      }
     }
   ],
   "rules": {
@@ -321,9 +428,48 @@
       "components": [
         {
           "ref": "map-editor-edit-lock"
+        },
+        {
+          "ref": "map-editor-category"
+        },
+        {
+          "ref": "map-editor-asset"
+        },
+        {
+          "ref": "map-editor-mode"
+        },
+        {
+          "ref": "map-editor-height"
+        },
+        {
+          "ref": "map-editor-yaw"
+        },
+        {
+          "ref": "map-editor-pitch"
+        },
+        {
+          "ref": "map-editor-roll"
+        },
+        {
+          "ref": "map-editor-layer"
+        },
+        {
+          "ref": "map-editor-canvas"
+        },
+        {
+          "ref": "map-editor-undo"
+        },
+        {
+          "ref": "map-editor-save"
+        },
+        {
+          "ref": "map-editor-preview"
+        },
+        {
+          "ref": "map-editor-clear"
         }
       ],
-      "registrationStatus": "registered-pending-runtime-binding"
+      "registrationStatus": "registered-runtime-action-bound"
     },
     {
       "id": "objects/map-studio/viewer",

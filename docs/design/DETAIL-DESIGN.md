@@ -3355,3 +3355,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - マスタ: registry 32件（有効配置候補21、非active写真候補11）。map_tileのstatus=registered/approved:trueとobject-graphのstatus=approved判定が不整合。collision.walkableが正本なのに2Dはa.walkableを参照し崖も通過可能。転送済walkCellsをregistry更新時に再検証しない。共通resolverを段階接続し、無効化・削除・未承認の扱いを診断する。共通画面マスタは存在するが2Dの操作ボタン・項目は直接イベント、3D操作にも直接定義が残る。現行モジュールを改修し重複マスタは作らない。
 - 公開現行版r53の2D実表示、1200件をクラウドブラウザで確認。3Dは Error creating WebGL context. で失敗。クラウドGPU制約のため3D画像/FPSを測定できず、実機NGの申告とは別に扱う。既存GitHub Actionsの実ブラウザ回帰でSwiftShaderを利用した比較撮影を検討。画像生成イメージで代替しない。
 - 第1実装範囲（設計先行）: 2D登録テクスチャ描画・凡例・標高・重ね順・縮尺、共通配置コンパイルとcollisionの正本参照、登録資産パス・削除・無効化の照合、3D再読込時の正本再コンパイル。第2範囲: 旧地形・簡易剣士のフォールバック排除、共有地形面/水流の描画と比較検証。第3範囲: 全16個別GLBの候補形状・人物の原画再解析・生成バッチ。各工程でテスト・コミット・未達を記録。ユーザーの視覚承認まで未承認。
+
+### 2026-12-24 r54 共通2D配置コンパイル・写実地形の第1候補実装（承認待ち）
+- 2D index.html: registry由来WebP、素材別件数凡例、重ね順・標高の明暗、回転・拡縮を描画。未取得画像はハッチで明示。編集操作14部品を既存screen-object-master/action-masterへ接続。新規独立マスタなし。既存の端末保存・全削除を維持。
+- object-graph.mjs: mapPreviewObjectsで非active/削除/廃止/無効/不正パス、未承認地形の配置を拒否。未承認人物は開発試験のみ。compile.mjs compilePlacements: 元配置を正本として転送、最新registryで再コンパイル、collision.walkable参照、共有境界頂点・法線・16セルチャンク。x=27..66,z=20..49の1200件・16種を維持し、128非歩行セル（崖/溶岩/滝）を正しく判定。水系は独立GLBを維持。複雑な回転・拡縮・勾配のコリジョンは保守的に制限して未解決診断。
+- scene.mjs/viewer.html: r54。地形GLBのPBR材質を共通地形チャンクに再利用、旧手続き型テクスチャのランタイム呼出・6912セル草補完・固定ID・Box支持・簡易剣士を撤去。既存剣士候補にmapPreviewDefaultをregistryで指定し、ID/ロード失敗を明示。候補失敗時人物無し。水系アニメーションと季節・時間・温度接続は維持。2D地表形状の改修で、個別GLBや草木/洞窟・水流ASSY・人物造形は未刷新。
+- tests: placement-compile.test.mjs +既存terrain-regression、object-graph、screen-action-router: ローカル61/61成功 (Node v24.24.0)。HTML moduleとscene.mjs構文検査成功。CI .github/workflows/dev2-terrain-regression.yml に旧f203be5dと現行から実ページ2D/3DをCPU SwiftShaderで描画、比較PNG、metrics.json、ロード/RAFを保存するテストを追加。Pixel実機FPSではない。既存Three.js/Playwright/esbuild利用、ツール追加なし。Actions/公開/実視覚結果未確認。
+- 残工程: 個別全16GLB形状候補生成・材質混合/自然物/洞窟/流水ASSY、人物原画不一致修正と共通自動回帰生成、GPU instancing/LOD、画面全域のaction routing、統合・公開・比較画像、実機品質承認。チェックポイント: r54共通コンパイル候補、承認待ち。

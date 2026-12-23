@@ -561,7 +561,8 @@
       "referenceAssetId": "PERSON_REF_SWORDSMAN_001",
       "viewerMaterialId": "FABRIC_NAVY_COAT",
       "candidateMetadata": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.json",
-      "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json"
+      "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json",
+      "mapPreviewDefault": true
     },
     {
       "id": "CHAIR_001",

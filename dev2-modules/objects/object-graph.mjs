@@ -65,3 +65,23 @@ export function buildObjectGraph(registry, transfers, structures = {}) {
     return {ok:errors.length===0,object:node,diagnostics:errors,previewOnly:!approved};
   }};
 }
+
+/** Map editor/preview resolution, separate from approved gameplay runtime.
+ * Active/inactive/deleted state is resolved from the live central registry.
+ */
+export function mapPreviewObjects(registry) {
+ const graph=buildObjectGraph(registry,{files:[]});
+ const blocked=new Set(['retired','deleted','disabled']);
+ const clean=(path,extensions)=> {
+  if(typeof path!=='string')return null;
+  path=path.replace(/^dev2-modules\/objects\//,'');
+  return /^[A-Za-z0-9_./-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&extensions.some(ext=>path.endsWith(ext))?path:null;
+ };
+ return new Map((registry.items||[]).flatMap(row=>{
+  if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
+  const model=clean(row.surface?.repoPath||row.activeModel||row.candidateModel,['.glb']);
+  if(!model)return [];
+  if(row.categoryId==='map_tile'&&(!row.approved||!row.surface?.repoPath))return [];
+  return [[row.id,{...row,model,previewTexture:clean(row.texture?.repoPath,['.webp','.png','.jpg','.jpeg'])}]];
+ }));
+}

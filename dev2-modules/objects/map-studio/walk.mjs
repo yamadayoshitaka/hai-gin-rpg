@@ -2,8 +2,9 @@ import {rockTerrainRise} from './terrain.mjs';
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
- const c=map.cells[j*map.width+i],t=tiles.get(c.tile);if(!t?.walkable)return null;
+ const c=map.cells[j*map.width+i],t=tiles.get(c.tile);if(c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
  const f=z/s-j;
+ if(Array.isArray(c.heightCorners)&&c.heightCorners.length===4){const [a,b,d,e]=c.heightCorners,u=x/s-i;return u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);}
  if(t.shape==='steps'||t.shape==='cliff'||t.shape==='water')return c.height+(t.shape==='steps'?Math.floor(f*4)*.25:t.shape==='cliff'?2:0);
  const corner=(cx,cz)=>{let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){let ax=cx+dx,az=cz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const q=map.cells[az*map.width+ax],shape=tiles.get(q.tile)?.shape;if(['cliff','steps','water'].includes(shape))continue;sum+=q.height+(shape==='slope'?.5:0);n++}return n?sum/n:0};
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
