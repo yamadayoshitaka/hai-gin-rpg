@@ -2627,3 +2627,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/screen-root-guard.mjs`: 画面IDの未登録・重複、共通画面部品IDの重複、画面への未登録部品参照・重複配置を起動前に拒否 SHA `ea5a37ff4159f8ce752afeed83876fb71622356e`。既存16画面すべてが同一ガードを呼ぶ。
 - 回帰テスト SHA `c4b3d11898e0379f6251f141959a8f6ae506788a`。
 - 残り: 各画面イベントの共通アクション実接続（特にスティック）、統合/公開/スマホ検証。
+
+### 2026-12-23 共通アクションマスタ参照整合の起動時検証
+- `screen-action-router.mjs`: 画面部品の全イベントが共通アクションマスタに存在することをルータ生成時に検証し、未登録アクション参照は起動前に拒否 SHA `aa732a5ad7e63458e7617e4e68cf3c3a4eabab76`。
+- `screen-action-router.test.mjs`: 未登録参照の拒否と本番マスタ整合をテスト SHA `5316882ff828c9ec69269cde6c742ed251e9cb55`。
+- 残り: スティック実入力を含む全画面イベントのルータ接続、公開/スマホ確認。
