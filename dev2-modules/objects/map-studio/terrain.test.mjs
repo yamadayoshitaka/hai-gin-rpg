@@ -69,6 +69,7 @@ import {riverLayerMeshes} from './terrain.mjs';
  assert(bed.vertices.every(Number.isFinite));
  assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
  assert(bed.vertices.every((value,i)=>i%3!==1||value<=water.vertices[i]-.04),'riverbed must remain submerged beneath water surface');
+ for(let i=0;i<water.vertices.length;i+=3){assert.equal(bed.vertices[i],water.vertices[i],'riverbed X must share water shoreline');assert.equal(bed.vertices[i+2],water.vertices[i+2],'riverbed Z must share water shoreline');}
  const compiled=compileMap(river,palette,new Map());
  assert(compiled.terrain.find(g=>g.id==='water').indices.length>0);
  assert(compiled.terrain.find(g=>g.id==='soil').indices.length>0);
