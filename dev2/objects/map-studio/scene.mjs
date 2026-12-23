@@ -5,12 +5,13 @@ import {groundAt,moveWalker} from './walk.mjs';
 import {compileMap} from './compile.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
-import {movementHeading,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
-import actionMaster from '../action-master.json';
+import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
+
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r55';
-export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements});}
+export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r56';
+export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
+ const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable,heightCorners:c.heightCorners,walkable:c.walkable}))};
  const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,.0018);
@@ -45,7 +46,7 @@ export async function showCompiled(container,compiled){
  // No procedural texture or unregistered primitive avatar fallback.
  const swordsman=new THREE.Group();swordsman.visible=false;scene.add(swordsman);
  const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
- let selectedAvatar=null,avatarMixer=null,avatarIdleAction=null,avatarWalkAction=null,avatarCurrentAction=null;
+ let selectedAvatar=null,avatarMixer=null,avatarActions={},avatarCurrentAction=null,avatarBindingMissing=[];
  if(typeof compiled.testAvatarModel==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(compiled.testAvatarModel)&&!compiled.testAvatarModel.includes('..')){
   try{
    const gltf=await loader.loadAsync(new URL('../'+compiled.testAvatarModel,location.href).href);
@@ -59,7 +60,14 @@ export async function showCompiled(container,compiled){
    avatar.position.y-=scaled.min.y;
    swordsman.add(avatar);selectedAvatar=avatar;
    
-   if(gltf.animations?.length){avatarMixer=new THREE.AnimationMixer(avatar);const clips=gltf.animations;const bindings=bindLocomotionClips(clips,actionMaster,compiled.avatarMotionBindings||{});avatarIdleAction=bindings.idle?avatarMixer.clipAction(bindings.idle):null;avatarWalkAction=bindings.walk?avatarMixer.clipAction(bindings.walk):null;avatarCurrentAction=avatarIdleAction||avatarWalkAction||avatarMixer.clipAction(clips[0]);avatarCurrentAction.play();if(avatarCurrentAction===avatarWalkAction&&!avatarIdleAction)avatarCurrentAction.paused=true;}
+   if(gltf.animations?.length){
+    avatarMixer=new THREE.AnimationMixer(avatar);
+    const bindings=bindLocomotionClips(gltf.animations,actionMaster,compiled.avatarMotionBindings||{});
+    for(const [id,clip] of Object.entries(bindings))if(clip)avatarActions[id]=avatarMixer.clipAction(clip);
+    avatarBindingMissing=Object.keys(bindings).filter(id=>!bindings[id]&&(id!==actionMaster.policy.locomotion.runAction||actionMaster.policy.locomotion.runEnabled));
+    const initial=resolvedLocomotion(0,actionMaster,avatarActions);
+    avatarCurrentAction=initial.clip;if(avatarCurrentAction)avatarCurrentAction.play();
+   }else avatarBindingMissing=[actionMaster.policy.locomotion.idleAction,actionMaster.policy.locomotion.walkAction];
   }catch(e){errors.push('操作人物GLB（代替なし）: '+e.message);}
  }
 
@@ -148,7 +156,7 @@ export async function showCompiled(container,compiled){
 if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  // Unplaced cells remain unplaced; missing registered models are explicit errors.
  applyEnvironment();
-  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');versionTag.setAttribute('role','status');panel.append(versionTag);
+  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
  for(const [select,values] of [[seasonSelect,[['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬']]],[weatherSelect,[['clear','晴れ'],['rain','雨'],['storm','嵐']]],[timeSelect,[['day','昼'],['night','夜']]]]){
   for(const [value,label] of values)select.add(new Option(label,value));
@@ -226,7 +234,12 @@ if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const
  // Manual orbit remains available; movement gradually returns to follow mode.
  if(speed>.08){const desiredYaw=Math.atan2(-dx,-dz);const delta=Math.atan2(Math.sin(desiredYaw-followYaw),Math.cos(desiredYaw-followYaw));followYaw+=delta*(1-Math.exp(-12*dt));}
 
- if(avatarMixer){const action=locomotionAction(speed,actionMaster);const moving=action.id!=='idle';const next=moving?(avatarWalkAction||avatarIdleAction):(avatarIdleAction||avatarWalkAction);if(next&&next!==avatarCurrentAction){if(avatarCurrentAction)avatarCurrentAction.paused=false;next.paused=false;avatarCurrentAction=transitionLocomotion(avatarCurrentAction,next);}if(avatarCurrentAction){avatarCurrentAction.paused=!moving&&!avatarIdleAction;avatarCurrentAction.setEffectiveTimeScale(moving?Math.max(.6,Math.min(1.8,speed/4)):1);}avatarMixer.update(dt);}
+ if(avatarMixer){
+  const {action,clip:next}=resolvedLocomotion(speed,actionMaster,avatarActions);
+  if(next!==avatarCurrentAction)avatarCurrentAction=transitionLocomotion(avatarCurrentAction,next);
+  if(avatarCurrentAction)avatarCurrentAction.setEffectiveTimeScale(action.id===actionMaster.policy.locomotion.idleAction?1:Math.max(.6,Math.min(1.8,speed/4)));
+  avatarMixer.update(dt);
+ }
  swordsman.position.y=walker.y;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
  return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
 }

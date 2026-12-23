@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "assetId": "FIELD_GUARDRAIL_001",
+  "name": "街道ガードレール（木・鉄・石）",
+  "domain": "object",
+  "categoryId": "building",
+  "mode": "structured_prototype",
+  "reviewRequired": true,
+  "inferredFields": [
+    {
+      "field": "shape",
+      "reason": "original parametric modular field structure; visual review required"
+    }
+  ],
+  "parts": [
+    {
+      "id": "stone_base",
+      "centerM": [
+        0,
+        0,
+        0.12
+      ],
+      "sizeM": [
+        0.26,
+        0.34,
+        0.24
+      ],
+      "materialId": "STONE_GREY_DRAFT",
+      "bevelM": 0.025
+    },
+    {
+      "id": "post",
+      "centerM": [
+        0,
+        0,
+        0.61
+      ],
+      "sizeM": [
+        0.16,
+        0.16,
+        1.0
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "bevelM": 0.018
+    },
+    {
+      "id": "cap",
+      "centerM": [
+        0,
+        0,
+        1.15
+      ],
+      "sizeM": [
+        0.22,
+        0.22,
+        0.1
+      ],
+      "materialId": "METAL_DARK_IRON",
+      "bevelM": 0.015
+    },
+    {
+      "id": "upper_rail",
+      "centerM": [
+        0,
+        0,
+        0.95
+      ],
+      "sizeM": [
+        2,
+        0.14,
+        0.16
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "bevelM": 0.022
+    },
+    {
+      "id": "lower_rail",
+      "centerM": [
+        0,
+        0,
+        0.5
+      ],
+      "sizeM": [
+        2,
+        0.12,
+        0.14
+      ],
+      "materialId": "WOOD_DARK_OAK",
+      "bevelM": 0.018
+    },
+    {
+      "id": "joint_left",
+      "centerM": [
+        -0.92,
+        0,
+        0.95
+      ],
+      "sizeM": [
+        0.12,
+        0.18,
+        0.18
+      ],
+      "materialId": "METAL_DARK_IRON",
+      "bevelM": 0.012
+    },
+    {
+      "id": "joint_right",
+      "centerM": [
+        0.92,
+        0,
+        0.95
+      ],
+      "sizeM": [
+        0.12,
+        0.18,
+        0.18
+      ],
+      "materialId": "METAL_DARK_IRON",
+      "bevelM": 0.012
+    }
+  ],
+  "actions": [],
+  "dimensions": {
+    "widthM": 2,
+    "depthM": 0.34,
+    "heightM": 1.2
+  },
+  "placementRole": "road_guardrail"
+}

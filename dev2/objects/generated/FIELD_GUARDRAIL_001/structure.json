@@ -1,0 +1,83 @@
+{
+  "objectId": "FIELD_GUARDRAIL_001",
+  "rootAssemblyId": "FIELD_GUARDRAIL_001_ROOT",
+  "parts": [
+    {
+      "id": "stone_base",
+      "materialId": "STONE_GREY_DRAFT",
+      "shape": "box"
+    },
+    {
+      "id": "post",
+      "materialId": "WOOD_DARK_OAK",
+      "shape": "box"
+    },
+    {
+      "id": "cap",
+      "materialId": "METAL_DARK_IRON",
+      "shape": "box"
+    },
+    {
+      "id": "upper_rail",
+      "materialId": "WOOD_DARK_OAK",
+      "shape": "box"
+    },
+    {
+      "id": "lower_rail",
+      "materialId": "WOOD_DARK_OAK",
+      "shape": "box"
+    },
+    {
+      "id": "joint_left",
+      "materialId": "METAL_DARK_IRON",
+      "shape": "box"
+    },
+    {
+      "id": "joint_right",
+      "materialId": "METAL_DARK_IRON",
+      "shape": "box"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "FIELD_GUARDRAIL_001_ROOT",
+      "children": [
+        {
+          "instanceId": "instance_stone_base",
+          "kind": "PART",
+          "refId": "stone_base"
+        },
+        {
+          "instanceId": "instance_post",
+          "kind": "PART",
+          "refId": "post"
+        },
+        {
+          "instanceId": "instance_cap",
+          "kind": "PART",
+          "refId": "cap"
+        },
+        {
+          "instanceId": "instance_upper_rail",
+          "kind": "PART",
+          "refId": "upper_rail"
+        },
+        {
+          "instanceId": "instance_lower_rail",
+          "kind": "PART",
+          "refId": "lower_rail"
+        },
+        {
+          "instanceId": "instance_joint_left",
+          "kind": "PART",
+          "refId": "joint_left"
+        },
+        {
+          "instanceId": "instance_joint_right",
+          "kind": "PART",
+          "refId": "joint_right"
+        }
+      ]
+    }
+  ]
+}

@@ -32,12 +32,24 @@ def box(p):
     i=p["id"]; assert re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,79}",i) and i not in nodes
     c=vec(p["centerM"]); size=vec(p["sizeM"],positive=True); pivot=vec(p.get("pivotM",p["centerM"]))
     shape=p.get("shape","box")
-    assert shape in ("box","ellipsoid")
+    assert shape in ("box","ellipsoid","indexed_mesh")
     rotation=vec(p.get("rotationDeg",[0,0,0]))
-    if shape=="ellipsoid":bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.5,location=c)
-    else:bpy.ops.mesh.primitive_cube_add(size=1,location=c)
-    mesh=bpy.context.object; mesh.name=i+"_mesh"; mesh.scale=size
-    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    if shape=="indexed_mesh":
+        verts=[tuple(vec(v)) for v in p["verticesM"]]; faces=p["faces"]
+        assert 4<=len(verts)<=4096 and 4<=len(faces)<=8192
+        assert all(3<=len(f)<=8 and all(isinstance(j,int) and 0<=j<len(verts) for j in f) for f in faces)
+        assert all(abs(v[k])<=size[k]/2+.001 for v in verts for k in range(3))
+        data=bpy.data.meshes.new(i+"_mesh");data.from_pydata(verts,[],faces);data.update()
+        mesh=bpy.data.objects.new(i+"_mesh",data);scene.collection.objects.link(mesh);mesh.location=c
+    else:
+        if shape=="ellipsoid":bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.5,location=c)
+        else:bpy.ops.mesh.primitive_cube_add(size=1,location=c)
+        mesh=bpy.context.object; mesh.name=i+"_mesh"; mesh.scale=size
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    if p.get("bevelM"):
+        amount=float(p["bevelM"]);assert 0<amount<=min(size)/4
+        bevel=mesh.modifiers.new("Edge bevel","BEVEL");bevel.width=amount;bevel.segments=2
+        normal=mesh.modifiers.new("Surface normals","WEIGHTED_NORMAL")
     mesh.data.materials.append(material(p["materialId"]))
     node=bpy.data.objects.new(i,None); scene.collection.objects.link(node); node.location=pivot
     mesh.parent=node; mesh.location=c-pivot; mesh.rotation_euler=tuple(map(radians,rotation))
@@ -48,8 +60,9 @@ def box(p):
         node.parent=nodes[parent]; node.location=pivot-nodes[parent].matrix_world.translation
     bpy.context.view_layer.update()
     density=masters[p["materialId"]]["physical"]["density"]
-    physical.append({"partId":i,"shape":"box","centerM":list(c),"sizeM":list(size),"massKg":math.prod(size)*density,"densityKgM3":density,"motionType":p.get("motionType","static"),"colliderNode":i,"orientationDeg":list(rotation),"estimated":True})
+    physical.append({"partId":i,"shape":"triangle_mesh" if shape=="indexed_mesh" else "box","centerM":list(c),"sizeM":list(size),"massKg":math.prod(size)*density,"densityKgM3":density,"motionType":p.get("motionType","static"),"colliderNode":i,"orientationDeg":list(rotation),"estimated":True})
     parts.append({"id":i,"parentId":parent,"materialId":p["materialId"],"pivotM":list(pivot),"shape":shape,"rotationDeg":list(rotation)})
+    if shape=="indexed_mesh":physical[-1].update(verticesM=verts,triangles=faces)
     return mesh
 def spec(i,c,s,m,**kw):return dict(id=i,centerM=c,sizeM=s,materialId=m,**kw)
 if domain in ("object","building"):

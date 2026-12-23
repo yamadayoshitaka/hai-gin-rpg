@@ -236,6 +236,10 @@ def pose(mode,phase):
  # Left/right bone targets chosen for readable RPG combat posture, not full IK.
  dirs={'upperarm02.L':(.23,-.60,-.74),'lowerarm01.L':(.05,-.95,.28),'lowerarm02.L':(.05,-.95,.28),'upperarm02.R':(-.35,-.60,-.68),'lowerarm01.R':(-.05,-.88,.44),'lowerarm02.R':(-.05,-.88,.44),
  'upperleg02.L':(.05,-.16,-1),'lowerleg01.L':(0,.16,-1),'lowerleg02.L':(0,.08,-1),'upperleg02.R':(-.05,.12,-1),'lowerleg01.R':(0,.24,-1),'lowerleg02.R':(0,.15,-1)}
+ if mode in ['idle','walk','run']:
+  arm_swing=.22*swing if mode!='idle' else 0
+  dirs.update({'upperarm02.L':(.12,arm_swing,-1),'lowerarm01.L':(.03,arm_swing-.06,-1),'lowerarm02.L':(.03,arm_swing-.06,-1),
+               'upperarm02.R':(-.12,-arm_swing,-1),'lowerarm01.R':(-.03,-arm_swing-.06,-1),'lowerarm02.R':(-.03,-arm_swing-.06,-1)})
  if mode in ['walk','run','combat_walk']:
   f=(.35 if mode=='walk' else .52)*swing
   dirs.update({'upperleg02.L':(.05,f,-1),'upperleg02.R':(-.05,-f,-1),'lowerleg01.L':(0,max(0,-f)*.9+.08,-1),'lowerleg01.R':(0,max(0,f)*.9+.08,-1)})
@@ -253,7 +257,9 @@ def pose(mode,phase):
   t=sin(phase*pi);dirs['upperarm02.R']=(-.35,-.28,-.8);dirs['lowerarm01.R']=(.4*t,-.55,.58);dirs['lowerarm02.R']=dirs['lowerarm01.R']
  for k,d in dirs.items():pointbone(k,d)
  if mode in ['idle','combat_idle']:a.pose.bones['spine01'].rotation_quaternion=Quaternion((0,0,1),.025*swing)
-clips=[('combat_idle',1.6),('combat_walk',1.0),('walk',1.0),('run',.75),('slash_down',.9),('slash_diag',.7),('thrust',.65),('sword_guard',1),('parry',.65),('arena_evade',.7),('hit_react',.7),('down',1.2),('recover',1),('draw_sword',1.0),('sheathe_sword',1.0),('jump_slash',1.0)]
+clips=[('idle',1.6),('combat_idle',1.6),('combat_walk',1.0),('walk',1.0),('run',.75),('slash_down',.9),('slash_diag',.7),('thrust',.65),('sword_guard',1),('parry',.65),('arena_evade',.7),('hit_react',.7),('down',1.2),('recover',1),('draw_sword',1.0),('sheathe_sword',1.0),('jump_slash',1.0)]
+master_actions={x['id']:x for x in json.loads((Path(__file__).resolve().parents[2]/'action-master.json').read_text())['actions']}
+assert all(master_actions.get(name,{}).get('clipBinding')==name for name,_ in clips), 'person clip is not bound by canonical action master'
 animated=['root','spine01','spine02','upperarm02.L','lowerarm01.L','lowerarm02.L','upperarm02.R','lowerarm01.R','lowerarm02.R','upperleg02.L','lowerleg01.L','lowerleg02.L','upperleg02.R','lowerleg01.R','lowerleg02.R']
 for name,duration in clips:
  for i in range(5):

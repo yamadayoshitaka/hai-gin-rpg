@@ -231,6 +231,86 @@
       "mediaType": "application/json",
       "sizeBytes": 449,
       "sha256": "e76efd1e3c12339b1391e28d9e9d6211f8776b2e79610011693809fe1d745174"
+    },
+    {
+      "id": "FIELD_CAVE_TUNNEL_001_REQUEST_JSON",
+      "assetId": "FIELD_CAVE_TUNNEL_001",
+      "role": "generation-request",
+      "path": "generated/FIELD_CAVE_TUNNEL_001/request.json",
+      "sourceName": "request.json",
+      "mediaType": "application/json",
+      "sizeBytes": 73334,
+      "sha256": "7b518a3aa7748332d577256ae22ededf2b11eb9e47f78ddea24a2677512b18ab"
+    },
+    {
+      "id": "FIELD_CAVE_TUNNEL_001_STRUCTURE_JSON",
+      "assetId": "FIELD_CAVE_TUNNEL_001",
+      "role": "registration-structure",
+      "path": "generated/FIELD_CAVE_TUNNEL_001/structure.json",
+      "sourceName": "structure.json",
+      "mediaType": "application/json",
+      "sizeBytes": 12974,
+      "sha256": "adf3dc00db425a417123294ab2b788e1d63cbce74aec30beea385a348822f970"
+    },
+    {
+      "id": "FIELD_CAVE_TUNNEL_001_CANDIDATE_GLB",
+      "assetId": "FIELD_CAVE_TUNNEL_001",
+      "role": "candidate-model",
+      "path": "generated/FIELD_CAVE_TUNNEL_001/candidate.glb",
+      "sourceName": "candidate.glb",
+      "mediaType": "model/gltf-binary",
+      "sizeBytes": 71256,
+      "sha256": "367284462fc64827e630abcf0b7d40368e13c3355f203a6665a20e7c825f1ed3"
+    },
+    {
+      "id": "FIELD_CAVE_TUNNEL_001_CANDIDATE_JSON",
+      "assetId": "FIELD_CAVE_TUNNEL_001",
+      "role": "candidate-metadata",
+      "path": "generated/FIELD_CAVE_TUNNEL_001/candidate.json",
+      "sourceName": "candidate.json",
+      "mediaType": "application/json",
+      "sizeBytes": 101425,
+      "sha256": "3acf0977a2d4f916f82412e141e05876179a0014477a836355ff76d582b0fd6b"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001_REQUEST_JSON",
+      "assetId": "FIELD_GUARDRAIL_001",
+      "role": "generation-request",
+      "path": "generated/FIELD_GUARDRAIL_001/request.json",
+      "sourceName": "request.json",
+      "mediaType": "application/json",
+      "sizeBytes": 2120,
+      "sha256": "3a68948c6affa9dbbe3be524ab2a650038d72a090f07bd87f44f74bcaa9e1e97"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001_STRUCTURE_JSON",
+      "assetId": "FIELD_GUARDRAIL_001",
+      "role": "registration-structure",
+      "path": "generated/FIELD_GUARDRAIL_001/structure.json",
+      "sourceName": "structure.json",
+      "mediaType": "application/json",
+      "sizeBytes": 1741,
+      "sha256": "1ecdd4b32f4135ed141e95b1cd6bb0da3fb37177950b4ade1eaa02e7be974e3f"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001_CANDIDATE_GLB",
+      "assetId": "FIELD_GUARDRAIL_001",
+      "role": "candidate-model",
+      "path": "generated/FIELD_GUARDRAIL_001/candidate.glb",
+      "sourceName": "candidate.glb",
+      "mediaType": "model/gltf-binary",
+      "sizeBytes": 11600,
+      "sha256": "9dd2bc37f501c7ef18acc7664c03e30e10026f7304ae4200cebb77e8aa843879"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001_CANDIDATE_JSON",
+      "assetId": "FIELD_GUARDRAIL_001",
+      "role": "candidate-metadata",
+      "path": "generated/FIELD_GUARDRAIL_001/candidate.json",
+      "sourceName": "candidate.json",
+      "mediaType": "application/json",
+      "sizeBytes": 5785,
+      "sha256": "2381a7e212811f36b075982be14490309fea94a8c3528fa1ef610975febb4e53"
     }
   ],
   "registration-structure": {

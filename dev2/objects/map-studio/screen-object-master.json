@@ -276,6 +276,14 @@
       "events": {
         "click": "map_editor_clear"
       }
+    },
+    {
+      "id": "hierarchy-open-area",
+      "kind": "button",
+      "label": "区画2Dマップを編集",
+      "events": {
+        "press": "open_map_editor"
+      }
     }
   ],
   "rules": {
@@ -417,6 +425,9 @@
         },
         {
           "ref": "hierarchy-open-map"
+        },
+        {
+          "ref": "hierarchy-open-area"
         }
       ],
       "registrationStatus": "registered-pending-runtime-binding"

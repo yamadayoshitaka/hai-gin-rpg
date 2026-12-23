@@ -1,0 +1,304 @@
+{
+  "assetId": "FIELD_GUARDRAIL_001",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "publicationAllowed": false,
+  "sourceMode": "structured_prototype",
+  "inferredFields": [
+    {
+      "field": "shape",
+      "reason": "original parametric modular field structure; visual review required"
+    }
+  ],
+  "parts": [
+    {
+      "id": "stone_base",
+      "parentId": null,
+      "materialId": "STONE_GREY_DRAFT",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.11999999731779099
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "post",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.6100000143051147
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "cap",
+      "parentId": null,
+      "materialId": "METAL_DARK_IRON",
+      "pivotM": [
+        0.0,
+        0.0,
+        1.149999976158142
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "upper_rail",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.949999988079071
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "lower_rail",
+      "parentId": null,
+      "materialId": "WOOD_DARK_OAK",
+      "pivotM": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "joint_left",
+      "parentId": null,
+      "materialId": "METAL_DARK_IRON",
+      "pivotM": [
+        -0.9200000166893005,
+        0.0,
+        0.949999988079071
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "joint_right",
+      "parentId": null,
+      "materialId": "METAL_DARK_IRON",
+      "pivotM": [
+        0.9200000166893005,
+        0.0,
+        0.949999988079071
+      ],
+      "shape": "box",
+      "rotationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "partId": "stone_base",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.11999999731779099
+      ],
+      "sizeM": [
+        0.25999999046325684,
+        0.3400000035762787,
+        0.23999999463558197
+      ],
+      "massKg": 50.9183975297928,
+      "densityKgM3": 2400,
+      "motionType": "static",
+      "colliderNode": "stone_base",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "post",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.6100000143051147
+      ],
+      "sizeM": [
+        0.1599999964237213,
+        0.1599999964237213,
+        1.0
+      ],
+      "massKg": 17.919999198913583,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "post",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "cap",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        1.149999976158142
+      ],
+      "sizeM": [
+        0.2199999988079071,
+        0.2199999988079071,
+        0.10000000149011612
+      ],
+      "massKg": 37.75200015342235,
+      "densityKgM3": 7800,
+      "motionType": "static",
+      "colliderNode": "cap",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "upper_rail",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.949999988079071
+      ],
+      "sizeM": [
+        2.0,
+        0.14000000059604645,
+        0.1599999964237213
+      ],
+      "massKg": 31.35999943256378,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "upper_rail",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "lower_rail",
+      "shape": "box",
+      "centerM": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "sizeM": [
+        2.0,
+        0.11999999731779099,
+        0.14000000059604645
+      ],
+      "massKg": 23.519999574422833,
+      "densityKgM3": 700,
+      "motionType": "static",
+      "colliderNode": "lower_rail",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "joint_left",
+      "shape": "box",
+      "centerM": [
+        -0.9200000166893005,
+        0.0,
+        0.949999988079071
+      ],
+      "sizeM": [
+        0.11999999731779099,
+        0.18000000715255737,
+        0.18000000715255737
+      ],
+      "massKg": 30.326401732277866,
+      "densityKgM3": 7800,
+      "motionType": "static",
+      "colliderNode": "joint_left",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    },
+    {
+      "partId": "joint_right",
+      "shape": "box",
+      "centerM": [
+        0.9200000166893005,
+        0.0,
+        0.949999988079071
+      ],
+      "sizeM": [
+        0.11999999731779099,
+        0.18000000715255737,
+        0.18000000715255737
+      ],
+      "massKg": 30.326401732277866,
+      "densityKgM3": 7800,
+      "motionType": "static",
+      "colliderNode": "joint_right",
+      "orientationDeg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated": true
+    }
+  ],
+  "actions": [],
+  "animations": [],
+  "glbSha256": "9dd2bc37f501c7ef18acc7664c03e30e10026f7304ae4200cebb77e8aa843879",
+  "meshCount": 7,
+  "skinCount": 0
+}

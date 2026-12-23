@@ -29,7 +29,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
  for(const {p,index} of ordered){
   const a=assets.get(p?.assetId);
   const scale=p?.scale??[1,1,1];
-  if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||['rotation','pitch','roll','layer'].some(k=>p[k]!=null&&!Number.isFinite(p[k]))){
+  const offsets=p?.cornerOffsetsM;
+  if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||(offsets!=null&&(!Array.isArray(offsets)||offsets.length!==4||offsets.some(n=>!Number.isFinite(n)||Math.abs(n)>20)))||['rotation','pitch','roll','layer'].some(k=>p[k]!=null&&!Number.isFinite(p[k]))){
    diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
   }
   const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
@@ -43,7 +44,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    const transformed=pitch!==0||roll!==0||scale.some(v=>v!==1);
    cells[i]={tile:p.assetId,height:position[1],walkable:a.collision?.walkable===true&&!transformed,shape:water?'water':'flat',effect:'normal',heightCorners:[position[1],position[1],position[1],position[1]]};
    if(transformed)diagnostics.push({index,assetId:p.assetId,reason:'transformed_collision_requires_review'});
-   if(surface&&!ground.has(i)&&!overlap.has(i))ground.set(i,{instance,x:p.x,z:p.z,y:p.height});
+   if(surface&&!ground.has(i)&&!overlap.has(i))ground.set(i,{instance,x:p.x,z:p.z,y:p.height,offsets});
    else if(surface){ground.delete(i);overlap.add(i);} // overlapping surfaces retain authored individual GLBs
   }
  }
@@ -56,7 +57,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   if(!corners.has(key)){
    let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
     const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
-    const g=ground.get(cz*width+cx);if(g){sum+=g.y;n++;}
+    const g=ground.get(cz*width+cx);if(g){const k=(cz===z?0:2)+(cx===x?0:1);sum+=g.y+(g.offsets?.[k]||0);n++;}
    }
    corners.set(key,n?sum/n:null);
   }return corners.get(key);
