@@ -1823,3 +1823,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Change: new `dev2-modules/objects/object-categories.json` maps legacy category IDs into Japanese top-level categories map tiles/terrain, buildings/structural parts, people, furniture/equipment. `registry.html` reads taxonomy to populate filter and groups; original object IDs/categories preserved. Groups default collapsed, avoiding 243-object wall of text.
 - Commits: `58cd7c06b200a6b31bae76be83fa628b7cd0ec39` (UI), `4d9a565f88b74ed3fdd7e288a5020e7c5a4411e7` (master).
 - Validation/publication: pending new integration run and mobile visual confirmation. Existing furniture entries remain visible only in Furniture group or All view, not map tiles filter.
+
+### 2026-12-23 Object selection incorrectly displays chair
+- User screenshot: structure, tower and other non-chair object links lead to the chair model in generation/physics preview.
+- Root cause: `dev2-modules/objects/index.html` populated its select only from candidateRevision objects, then silently fell back to first candidate if URL objectId was not in the options. Physical runtime URL and `actions.html` used `CHAIR_001` as default.
+- Fix: include all non-retired registry items in selection; retain explicit requested ID, even if not yet registered in selector; do not auto-select first item when objectId is absent; remove CHAIR_001 fallback for physical runtime/action navigation. A missing GLB now shows existing GLB load error instead of a chair.
+- Code commits `d42bfd227b1fb3fa129529c315b6aaa2e7b8d1ac`, `84d9edee22778dc31934aa18f2659e0911dcff31`; integration trigger `a46ebcdce7aab95ef0345f7d4b9d76979a446395`.
+- Validation: pending integration/publication and user screenshot; engine runtime's own asset selection and `viewer.html` should also be verified before claiming end-to-end fixed.
