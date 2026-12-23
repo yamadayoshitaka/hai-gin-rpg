@@ -2,25 +2,22 @@
   "schemaVersion": 1,
   "status": "candidate",
   "type": "procedural-terrain-preview",
-  "note": "Only a pending grassland surface definition is registered; no texture image or GLB is committed. Water ASSY remains separate.",
+  "note": "Surface-only static texture tiles; texture and GLB files built in conversation artifact, not yet pushed to GitHub.",
   "tiles": [
     {
       "objectId": "MAP_TILE_GRASSLAND_001",
       "name": "平原・草地サーフェス",
       "categoryId": "map_tile",
-      "status": "pending-texture-asset",
+      "status": "artifact-generated-awaiting-repository-upload",
       "approved": false,
       "geometry": "existing-surface",
       "texture": {
-        "source": "generated concept sheet in conversation (not committed as an image asset)",
-        "albedoPath": null,
-        "normalPath": null,
-        "roughnessPath": null,
-        "repeat": "world-space-continuous",
-        "wrapS": "repeat",
-        "wrapT": "repeat",
-        "tileableVerification": "pending",
-        "uvScaleM": 4
+        "format": "webp",
+        "sizePx": 512,
+        "quality": 80,
+        "filename": "grassland.webp",
+        "seamValidation": "edge-blended; periodic seam verification pending",
+        "repoPath": null
       },
       "seams": {
         "sameWorldOrigin": true,
@@ -31,7 +28,15 @@
         "normalContinuity": "required"
       },
       "glbPath": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "surface": {
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "static": true,
+        "glbFilename": "grassland.glb",
+        "repoPath": null
+      }
     }
   ]
 }
