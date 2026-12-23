@@ -3397,3 +3397,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - r56実装SHA f43182ce1dada888372f670d93f56e491c1f8aed、REG04/05/07及びobject graph audit、bundle、単独統合51460465096成功。terrain-regression 51460464553/job159024233516 は旧固定transfer keyを要求する静的assertで失敗。区画別transferKeyへの変更に合わせ、編集/閲覧双方の同一名前空間と旧レイアウト互換を検査するassertへ更新。
 - 共通品質ビューア追加監査: unified/engine/viewer.mjs は従来combat-actions.jsonをボタン/ループ/直再生の起点としていた。action-master.json既存policyにpersonPreview（default/returnTo）を定義し、共通masterのclipBinding/id/label/loopだけで全人物の候補ボタンと再生・終了後の戻しを決定。初期・終了後もcreateActionEngineを経由。個別combat-actions.jsonは実行時参照廃止（既存歴史ファイルは削除せず）。人物以外の旧個別試験アクションは別途監査対象。
+
+- 大陸batch 初回Actions 51460464826/job159024232387はCIのBlender glTF exporter依存numpy未導入で停止（ローカルBlender生成は成功）。既存成功dev2-unified.ymlと同じ blender python3-numpy python3-pilを導入、Blender内importを明示検証し再試行。人物ビューア接続/転送テスト修正SHA 8359aef9eab82a05fd323f48785b04bc9fccabb1。全エンジン51460464634成功。大陸50区画の永続出力はまだ未達。
