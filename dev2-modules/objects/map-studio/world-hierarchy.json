@@ -11,7 +11,8 @@
       "id": "erindor",
       "name": "エリンドル",
       "kind": "continent",
-      "parentId": "silver-reign-world"
+      "parentId": "silver-reign-world",
+      "layoutPath": "erindor-layout.json"
     }
   ]
 }
