@@ -10946,6 +10946,19 @@
       "actionBindings": [],
       "activeRevision": null,
       "candidateRevision": null
+    },
+    {
+      "id": "MAP_TILE_SEAMLESS_TEST_STAGE",
+      "name": "継ぎ目補正マップチップ・テストステージ（GLB実体確認）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "status": "asset-pending",
+      "approved": false,
+      "viewerEnabled": false,
+      "viewer": "./map-tiles/seamless-stage.html",
+      "assetStatus": "glb-upload-pending",
+      "testStage": true,
+      "tiles": 16
     }
   ]
 }
