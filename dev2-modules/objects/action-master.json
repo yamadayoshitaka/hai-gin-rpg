@@ -292,6 +292,13 @@
       "label": "登録マップを3D表示",
       "category": "navigation",
       "requestedState": null
+    },
+    {
+      "id": "map_editor_toggle_edit_lock",
+      "label": "2D編集ロック切替",
+      "category": "map_editor",
+      "requestedState": "toggle_edit_locked",
+      "screenId": "objects/map-studio/index"
     }
   ],
   "policy": {
