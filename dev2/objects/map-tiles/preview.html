@@ -35,7 +35,7 @@ function previewTexture(id){
   const v=(coarse[iy*16+ix]*(1-sx)+coarse[iy*16+(ix+1)%16]*sx)*(1-sy)+(coarse[((iy+1)%16)*16+ix]*(1-sx)+coarse[((iy+1)%16)*16+(ix+1)%16]*sx)*sy;
   // Multi-scale albedo variation, material-specific inclusions, and periodic coarse noise.
   const grain=rand(),fine=rand(),ridge=Math.abs(v-.5)*2;
-  const rockStrata=Math.sin(x*.31+y*.085+v*6.5)*.55+Math.sin(x*.09-y*.19+v*11)*.45;
+  const rockStrata=Math.sin(Math.PI*2*(x*3+y)/128+v*6.5)*.55+Math.sin(Math.PI*2*(x-y*4)/128+v*11)*.45;
   let delta=(v-.5)*58+(fine-.5)*20;
   if(/grass|meadow|clover|flower_grass/.test(id)){
    const bare= v<.28 && grain<.55;
@@ -143,8 +143,16 @@ function updateRock(){
   contactPos.setXYZ(i,px,height(px,pz)+.025,pz);
  }
  contactGeometry.computeVertexNormals();
+ // Per-vertex alpha fades the contact halo into the surrounding terrain.
+ const contactColors=new Float32Array(contactPos.count*4);
+ for(let i=0;i<contactPos.count;i++){
+  const dx=(contactPos.getX(i)+2.5)/(w*.55),dz=(contactPos.getZ(i)+2)/(d*.55);
+  const normalized=Math.hypot(dx,dz);
+  contactColors.set([1,1,1,Math.max(0,Math.min(1,(1.25-normalized)/.7))*.2],i*4);
+ }
+ contactGeometry.setAttribute('color',new THREE.BufferAttribute(contactColors,4));
  const contactColor=matColors[id]||0x777777;
- rockContact=new THREE.Mesh(contactGeometry,new THREE.MeshBasicMaterial({color:contactColor,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));
+ rockContact=new THREE.Mesh(contactGeometry,new THREE.MeshBasicMaterial({color:contactColor,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
  rockContact.renderOrder=1;rockGroup.add(rockContact);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
  rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
