@@ -2366,3 +2366,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 修正コミット `2aff3be997849b5df7aed68974438430806172d3` に対する `DEV2 isolated module integration` run `51289845787` / job `158437978345` が **success**。地形回帰、REG04、REG05、REG07も同SHAでsuccess。
 - 前回の6x6河川メッシュ変更に起因する統合停止は解消。公開先Pagesの表示・実機検証は未確認。
 - 残: 流水ASSYの岩・泡の本編移植、現地形の画質と継ぎ目の目視検証。既存ビューア/操作は維持。
+
+### 2026-12-23 流水ASSY岸際泡の本編3Dフィールド接続
+- `map-studio/compile.mjs`: 河川の陸側境界に沿って細いfoam quadを作成し、`water-foam`の単一ジオメトリグループへ統合。隣接水チップ間には泡を生成しない。6分割の河川水面頂点に追従し、描画負荷を抑える。
+- `map-studio/scene.mjs`: 泡専用の半透明マテリアル（opacity .72、depthWrite=false）を共通キャッシュで描画。水面とカメラ・操作は変更しない。
+- `terrain.test.mjs`: 隣接2水チップの外周36セグメント＝144頂点/216インデックス、有限座標を検証。
+- SHA: `d55d354aca9ab66fe1cc9ad22cae7bd62a0b6584`, `dc1ab50dba97ab2afae9f58d4d613edc6fb42ffb`, `be0b451300b3fa4c74f09f7e57f46f72e40c665c`。
+- 検証: GitHubコミット成功。前段の統合run `51289845787` 成功。今回の泡変更のActions・公開・実機目視は未確認。
+- 残: 岩のASSY移植、泡の見た目・水材質・透過ソートの実機検証。旧品質オブジェクトの完全置換は未完了。
