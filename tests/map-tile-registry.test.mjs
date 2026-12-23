@@ -21,3 +21,8 @@ test('preview action-sound IDs are explicit and unique',()=>{
  assert.equal(events['rock.break'].actionId,'rock.break');
  assert.equal(new Set(Object.values(events).map(x=>x.soundId)).size,Object.keys(events).length);
 });
+
+import {readFileSync as readWaterFile} from 'node:fs';
+const waterAssy=JSON.parse(readWaterFile(new URL('../dev2-modules/objects/map-tiles/ASSY_WATER_FLOW_001.json',import.meta.url)));
+if(waterAssy.objectId!=='ASSY_WATER_FLOW_001'||waterAssy.approved!==false||waterAssy.parts.length!==5)throw Error('water ASSY invalid');
+if(!waterAssy.interfaces.terrain.geometryIndependent||waterAssy.presets.wideRiver.widthM<=waterAssy.presets.stream.widthM)throw Error('water ASSY terrain independence / width presets invalid');
