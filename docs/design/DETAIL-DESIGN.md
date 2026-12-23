@@ -2244,3 +2244,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: マスタ `b837bed36025fe010533fed5bb29c876a1c09a12`、ロードUI `afb25fc46268fe18e04fb9e7e7ed5319c826c8f7`、転送モジュール `f89e3b8952f583af718865b6fa50c2250b3f3eff`、2D編集 `c48aab232c87f88831519ab1ed63cbb3075ec416`、3D読込 `bb3e66d0c11a64201e8d2f7f858fcca5cf6278b2`、テスト `002db03a091326fc26b0e8e7ea431a38f12087bd`。
 - 検証: Actions・公開・実機は未確認。前回の統合失敗は別途要調査。
 - 未解決: DEVの元ロード画面実装そのものの特定、進捗実測、IndexedDBが無効な環境の代替、実機の容量・表示確認。
+
+
+### 2026-12-23 DEV2統合失敗の根本原因修正
+- 原因: isolated integration run `51282746664` のImport isolated module payloads内で `placement-catalog.json` のcategories全itemsがtiles.jsonの地形タイルと一対一であることを検査。未承認ASSY_ROCK_001をnature/rocks.itemsに混入させたため `Error: placement catalog invalid`。
+- 対象: `dev2-modules/objects/map-studio/placement-catalog.json`、`index.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: ASSY_ROCK_001を地形タイル専用itemsから除去し、別管理 `assemblyReferences.ASSY_ROCK_001` は保持。2D品質確認導線はnature/rocks選択時に参照し、未承認ASSYを通常配置選択に追加しない。回帰テストも地形カタログ不変条件に合わせて修正。
+- コミット: カタログ `57cc04e40debd230900cd8ae6627a4525b22619f`、UI `a189e61dbe92c1d1701229ac452ee30eeaf7e8b4`、回帰テスト `2bdb8091da7f5e236ad1229c4c7e6c60d5f6cf3c`。
+- 検証: 原因はActionsログで確認。今回の統合再実行結果・公開反映・実機は未確認。
