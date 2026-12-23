@@ -12,7 +12,13 @@
       "metalness": 0,
       "friction": 0.78,
       "density": 2500,
-      "combustible": false
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "stone",
+        "repeatMeters": 2,
+        "normalStrength": 0.8
+      }
     },
     {
       "id": "WOOD",
@@ -53,6 +59,86 @@
       "friction": 0.3,
       "density": 2500,
       "combustible": false
+    },
+    {
+      "id": "TERRAIN_GRASS",
+      "name": "草地",
+      "color": "#718c4c",
+      "roughness": 0.98,
+      "metalness": 0,
+      "friction": 0.82,
+      "density": 1150,
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "grass",
+        "repeatMeters": 2,
+        "normalStrength": 0.6
+      }
+    },
+    {
+      "id": "TERRAIN_SOIL",
+      "name": "土壌",
+      "color": "#74553d",
+      "roughness": 1,
+      "metalness": 0,
+      "friction": 0.75,
+      "density": 1450,
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "soil",
+        "repeatMeters": 2,
+        "normalStrength": 0.6
+      }
+    },
+    {
+      "id": "TERRAIN_SAND",
+      "name": "砂地",
+      "color": "#c5af7b",
+      "roughness": 1,
+      "metalness": 0,
+      "friction": 0.58,
+      "density": 1600,
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "sand",
+        "repeatMeters": 2,
+        "normalStrength": 0.6
+      }
+    },
+    {
+      "id": "TERRAIN_SNOW",
+      "name": "積雪",
+      "color": "#dbe7ed",
+      "roughness": 0.94,
+      "metalness": 0,
+      "friction": 0.4,
+      "density": 350,
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "snow",
+        "repeatMeters": 2,
+        "normalStrength": 0.6
+      }
+    },
+    {
+      "id": "TERRAIN_WATER",
+      "name": "水面",
+      "color": "#397fa3",
+      "roughness": 0.08,
+      "metalness": 0,
+      "friction": 0.05,
+      "density": 1000,
+      "combustible": false,
+      "texture": {
+        "mode": "procedural",
+        "pattern": "water",
+        "repeatMeters": 2,
+        "normalStrength": 0.6
+      }
     }
   ]
 }

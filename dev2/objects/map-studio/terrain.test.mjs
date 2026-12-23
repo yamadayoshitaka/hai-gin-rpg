@@ -28,3 +28,15 @@ import {smoothTerrainCorners,smoothTerrainCellMesh} from './terrain.mjs';
  assert.equal(a.vertices[4],b.vertices[1]);assert.equal(a.vertices[7],b.vertices[10]);
  console.log('terrain corner continuity tests passed');
 }
+
+// Material bindings and world-space UVs must survive 2D -> 3D compilation.
+import {readFileSync as readMaterialFile} from 'node:fs';
+const materialCatalog=JSON.parse(readMaterialFile(new URL('./materials.json',import.meta.url)));
+const knownMaterials=new Map(materialCatalog.materials.map(m=>[m.id,m]));
+for(const tile of tiles){assert(knownMaterials.has(tile.materialId),`missing material for ${tile.id}`);const material=knownMaterials.get(tile.materialId);assert(Number.isFinite(material.roughness)&&material.roughness>=0&&material.roughness<=1);assert(material.density>0);assert(material.texture?.mode==='procedural',`missing texture spec ${tile.id}`);}
+const materialDraft={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:0},{tile:'rock',height:1}],instances:[]};
+const materialCompiled=compileMap(materialDraft,palette,new Map());
+for(const group of materialCompiled.terrain){assert(knownMaterials.has(group.materialId),`unbound group ${group.id}`);if(group.uvs)assert.equal(group.uvs.length,group.vertices.length/3*2);}
+assert.equal(materialCompiled.terrain.find(g=>g.id==='grass').materialId,'TERRAIN_GRASS');
+assert.equal(materialCompiled.terrain.find(g=>g.id==='rock').materialId,'STONE');
+console.log('terrain PBR material and UV binding tests passed');
