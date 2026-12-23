@@ -115,3 +115,10 @@ test('same-origin redirect keeps GLB verification enabled',async()=>{
  const result=await fetchVerifiedRuntimeGlb('https://example.test/model.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async()=>({ok:true,url:'https://example.test/moved.glb',arrayBuffer:async()=>bytes.buffer.slice(0)})});
  assert.equal(result.byteLength,bytes.byteLength);
 });
+
+test('approved GLB fetch explicitly disables HTTP redirects',async()=>{
+ let options;
+ await fetchVerifiedRuntimeGlb('https://example.test/model.glb',{sha256,cryptoImpl:webcrypto,fetchImpl:async(_url,opts)=>{options=opts;return fetchImpl()}});
+ assert.equal(options.redirect,'error');
+ assert.equal(options.credentials,'same-origin');
+});
