@@ -1578,3 +1578,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actionsの地形回帰で古いソースバンドルを照合する誤検知を修正（f7070eb1）。統合工程はscene.mjsからscene.bundle.jsを再構築する。新テスト結果未確認。
 - 同スクリーンショットで円錐状の岩の規則的反復、人工的な階段状地形、継ぎ目も観測。公開版が古いため、r26での地形品質を実機再確認してから形状生成とUV連続性を改修する。
 - 次回再開順序: 公開Actions確認→公開ファイル版r26照合→スマホ実機でカメラ/地形確認→アクション/モーション改善。改修ごとに原因・ファイル・SHA・Actions・公開確認・未解決を本書に追記する。
+
+## 2026-12-23 自動公開の必須設定・再発防止
+- 症状: 2D→3D遷移でも公開r21/r19が残る。公開先のPublish DEV2を手動実行すれば更新される。原因は画面遷移でなく、dev2統合後の公開Actions起動経路。
+- 原因: dev2-integrate.yml の DEV2_PUBLISH_TOKEN が未設定。旧実装はnoticeを出してexit 0し、公開未起動でも統合Actions全体を成功扱いしていた。定期scheduleは即時性・実行保証がなく代替にならない。
+- 修正: dev2-integrate.yml の即時公開ステップをtoken未設定時 ::error:: + exit 1 に変更（cef46201）。dev2統合コミットは残るが公開未起動を明確に失敗表示する。トークン設定前は自動公開自体は成立しない。
+- 一度だけ必要な外部設定: 開発元 yamadayoshitaka/hai-gin-rpg の Settings→Secrets and variables→Actions に DEV2_PUBLISH_TOKEN を追加。公開先 yamadayoshitaka/hai-gin-rpg-dev2 の Actions:write 権限を持つ有効なGitHubトークンを設定する。秘密値を設計書/チャット/コードに記載しない。設定後は統合成功→repository_dispatch(dev2-integrated)→公開先Publish DEV2→GitHub Pagesを検証する。
+- 以後の判定: 統合Actions成功だけでは公開完了としない。公開先Actionsの新runと画面の版（r26以降）を確認する。
