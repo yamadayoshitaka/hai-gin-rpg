@@ -3226,3 +3226,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 統合前成果物検証追加
 - dev2-integrate.yml (`4d6e080c`) に共通verify_artifacts.pyの実行を追加。Pagesで初めて検出される承認・GLB整合性エラーを統合前に検出する。確認時REG04/05成功、公開run 51375196938待機中。新統合結果・公開・実機未確認。
+
+
+### 2026-12-24 既存地形11種刷新
+- ユーザー全16種刷新指示。`.github/workflows/dev2-terrain-photo-replace.yml` (`5e4ac8b9`) を追加。run 51372395478の検証済み候補と写真素材から既存IDのGLB/WebPを差し替え、activeRevisionと素材出典を記録。共通検証後dev2-objectsへコミット。実行・統合・公開未確認。氷・川・浅瀬・滝・溶岩は残工程。
