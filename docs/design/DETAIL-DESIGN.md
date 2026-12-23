@@ -3246,3 +3246,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 水系3種の材質要件
 - registry.json の川・浅瀬・滝に materialCandidateRequirements を追加（03284f106619e90cf3b2835d919533b8b0bf5b5d）。配置方向に従う流動、透明、水平方向/垂直形状。仮流速1/0.25/3m/s。runtimeEnabled=false、既存IDと有効状態維持。
 - 描画実装・実機検証・公開未確認。旧環境変更なし。
+
+
+### 2026-12-24 特殊素材取得タイムアウト対策
+- run 51380206324 failure。氷・溶岩ともurlopen timeout、成功0件。artifact 17683481558 は失敗manifestのみ。
+- import_photo_pbr.py 修正 f5a64aabe6b7b8195d3be0a46cc0324cad13e530：120秒、最大5試行、指数バックオフ、一時HTTPエラーのみ再試行。
+- dev2-terrain-special-materials.yml 修正 966720317f3fce0f35dd5e5ec0c8e6be6aa2e741：30分上限、push起動対象。取得成功・GLB・公開未確認。
