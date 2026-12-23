@@ -2721,3 +2721,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `a87f5e43044c121cfc3ffde63856a24e1f4a3a77` のActions: REG07 `51314436719`、REG04 `51314436734`、地形回帰 `51314436671`、REG05 `51314436686` はsuccess。DEV2統合 `51314436704` のjob `158521645899` はsuccess、ImportおよびRequest immediate DEV2 Pages publicationもsuccess。
 - `dev2-modules/objects/map-studio/viewer.html`: `deadZone` のフォールバックを `||0.12` から `??(1/6)` に変更。マスタで明示された0を無効値扱いしない。未定義時の既存シーン互換デッドゾーンも7/42に統一。SHA `52973a6c2130161acb9eb5d6161833e6007b0f85`。
 - 最新補正に対するCI/公開サイト反映/スマホ実機の操作確認は未確認。
+
+### 2026-12-23 共有歩行バンドルのキャッシュ更新
+- `dev2-modules/objects/map-studio/viewer.html`: scene.bundle.jsのimport URLクエリを旧 `terrain-cleared-20261223-r47` から `shared-walk-20261223-r48` に更新。統合CIが新scene.mjsを再ビルドしても同一URLのブラウザキャッシュが旧移動ロジックを返す危険を低減。`MAP_VIEWER_BUILD_ID` のソース内部照合値r47は変えず、互換検査を維持。
+- SHA `be77ae5532d79f4efdec0cbb0259dcc344aed99c`。先行するデッドゾーン修正の統合run `51314601419` は確認時実行中、REG05は成功、他の検証は実行中。今回のキャッシュ更新に対するActions・公開・スマホ実機は未確認。
