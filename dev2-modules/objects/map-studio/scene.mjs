@@ -119,9 +119,9 @@ export async function showCompiled(container,compiled){
  }
 
  await Promise.all(compiled.instances.map(async p=>{try{const model=compiled.models[p.assetId];if(!cache.has(p.assetId))cache.set(p.assetId,loader.loadAsync(new URL('../'+model,location.href).href));const gltf=await cache.get(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.y=t.rotationY;
- if(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1)){
+ if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
-  const targetW=t.widthCells*map.cellSizeM,targetD=t.depthCells*map.cellSizeM;
+  const targetW=(t.placementType==='map_tile'?1:t.widthCells)*map.cellSizeM,targetD=(t.placementType==='map_tile'?1:t.depthCells)*map.cellSizeM;
   if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
  }
  scene.add(obj);obj.updateMatrixWorld(true);
