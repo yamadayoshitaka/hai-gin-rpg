@@ -2925,3 +2925,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 オブジェクト一覧が19件で家具0件。原因は `registry.json` にCHAIR_001/TABLE_001の登録行がなく、既存GLB `generated/CHAIR_001/candidate.glb` と `generated/TABLE_001/candidate.glb` は存在すること。GLB再生成なしで家具候補2件を復帰（a6fdc2dc）。一覧の家具リンクを単独ビューアへ接続（5d51be8d）。候補は未承認のまま。統合公開確認待ち。
 
 - 2026-12-23 公開Actions 51347688230失敗原因：公開リポジトリ `publish-dev2.yml` が撤去済み旧2Dエディタ識別子 `dev2-map-draft-wide-v2` をgrepしていた。新識別子 `dev2-map-placement-v1` へ修正。公開リポジトリmainのworkflow修正SHA `9906c90b6aaa44c2760782fed3f9d5a28f66be5d`。旧DEV等は変更なし。公開成功待ち。
+
+- 2026-12-23 流水ボタンは非表示で残すのではなくソースから削除。`map-studio/viewer.html` から `water-sound` ボタンDOM、流水音生成関数、イベント、アクション分岐を削除（6cf8c39e）。`map-studio/screen-object-master.json` から対応画面オブジェクト・操作参照を削除（7aace58d）。登録済み水面GLBは削除せず通常マップチップとして保持。統合・公開確認待ち。
