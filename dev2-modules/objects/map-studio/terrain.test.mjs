@@ -138,8 +138,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:2},{tile:'water',height:0}]};
  const left=riverLayerMeshes(map,0,0).water.vertices,right=riverLayerMeshes(map,1,0).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert(Math.abs(left[a+1]-right[b+1])<1e-9,'sloping river cells must meet without cracks');
  }
  assert(left[1]>left[4],'upstream surface must slope toward downstream');
@@ -150,8 +150,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'water',height:4},{tile:'water',height:1},{tile:'water',height:2},{tile:'water',height:0}]};
  const meshes=[riverLayerMeshes(map,0,0).water,riverLayerMeshes(map,1,0).water,riverLayerMeshes(map,0,1).water,riverLayerMeshes(map,1,1).water];
- const at=(mesh,u,v)=>mesh.vertices.slice((v*4+u)*3,(v*4+u)*3+3);
- const corners=[at(meshes[0],3,3),at(meshes[1],0,3),at(meshes[2],3,0),at(meshes[3],0,0)];
+ const at=(mesh,u,v)=>mesh.vertices.slice((v*7+u)*3,(v*7+u)*3+3);
+ const corners=[at(meshes[0],6,6),at(meshes[1],0,6),at(meshes[2],6,0),at(meshes[3],0,0)];
  for(const vertex of corners.slice(1))assert(Math.abs(vertex[1]-corners[0][1])<1e-9,'four-way river junction must share height');
  assert(Math.abs(corners[0][1]-(4+1+2+0)/4-.015)<1e-9);
  console.log('four-way river junction elevation continuity passed');
@@ -161,8 +161,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'water',height:0},{tile:'water',height:0}]};
  const left=riverLayerMeshes(map,0,1).water.vertices,right=riverLayerMeshes(map,1,1).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert(Math.abs(left[a+2]-right[b+2])<1e-9,'shared river edge must have matching horizontal shoreline');
  }
  console.log('asymmetric riverbank shared edge continuity passed');
@@ -172,8 +172,8 @@ import {riverFlowAt} from './terrain.mjs';
 {
  const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:1},{tile:'water',height:0},{tile:'water',height:0}]};
  const top=riverLayerMeshes(map,1,0).water.vertices,bottom=riverLayerMeshes(map,1,1).water.vertices;
- for(let ix=0;ix<=3;ix++){
-  const a=(3*4+ix)*3,b=ix*3;
+ for(let ix=0;ix<=6;ix++){
+  const a=(6*7+ix)*3,b=ix*3;
   assert(Math.abs(top[a]-bottom[b])<1e-9,'shared river edge must match x position');
   assert(Math.abs(top[a+1]-bottom[b+1])<1e-9,'shared river edge must match height');
  }
