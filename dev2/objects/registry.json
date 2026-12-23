@@ -289,14 +289,17 @@
       },
       "viewerEnabled": true,
       "materialCandidateRequirements": {
-        "status": "pending",
+        "status": "structurally-validated",
         "surfaceType": "water",
         "flowDirection": "placement",
         "transparent": true,
         "flowSpeedMps": 1,
         "geometry": "horizontal",
-        "runtimeEnabled": false
-      }
+        "runtimeEnabled": true
+      },
+      "activeRevision": "71b3617d5661d49e9c96ec45ed334b511994e07fb2e5b530e1374e97f3e01a1b",
+      "materialSource": "original-analytic-water-v1",
+      "materialLicense": "project-original"
     },
     {
       "id": "MAP_TILE_SEAMLESS_WATERFALL",
@@ -325,14 +328,17 @@
       },
       "viewerEnabled": true,
       "materialCandidateRequirements": {
-        "status": "pending",
+        "status": "structurally-validated",
         "surfaceType": "water",
         "flowDirection": "placement",
         "transparent": true,
         "flowSpeedMps": 3,
         "geometry": "vertical",
-        "runtimeEnabled": false
-      }
+        "runtimeEnabled": true
+      },
+      "activeRevision": "9d39d2282de4c73ae2ac3723976eec1a7ea6dde7155282f0bab38674a0645110",
+      "materialSource": "original-analytic-water-v1",
+      "materialLicense": "project-original"
     },
     {
       "id": "MAP_TILE_SEAMLESS_SHALLOWS",
@@ -361,14 +367,17 @@
       },
       "viewerEnabled": true,
       "materialCandidateRequirements": {
-        "status": "pending",
+        "status": "structurally-validated",
         "surfaceType": "water",
         "flowDirection": "placement",
         "transparent": true,
         "flowSpeedMps": 0.25,
         "geometry": "horizontal",
-        "runtimeEnabled": false
-      }
+        "runtimeEnabled": true
+      },
+      "activeRevision": "4a2341888b611cbc5eecc7d6e661ae4afff3d39c10477ea1ed708f294ee89e08",
+      "materialSource": "original-analytic-water-v1",
+      "materialLicense": "project-original"
     },
     {
       "id": "MAP_TILE_SEAMLESS_FOREST_FLOOR",
