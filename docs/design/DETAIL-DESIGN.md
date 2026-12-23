@@ -1663,3 +1663,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - terrain-textures.mjs: 共有256x256岩テクスチャに細かい風化層・亀裂、草に微細な色ムラを追加。実行時一度だけ生成、外部有料素材なし。SHA 33b69785。
 - viewer.html: r38 terrain-detail-20261223-r38。SHA 8ad4596e。
 - 注意: 既存岩草境界の三角形分割は残存し、ピクセル単位の材質ブレンドやLOD統合、GPUフレーム時間の実測は未実施。FrontSide化による地形裏面消失は仕様だが、地形三角形の巻き方向が逆なら非表示になるリスクあり。Actions・実機検証待ち。旧DEV/STAGE/PROD/OW・既存GLB変更なし。
+
+
+## 2026-12-23 DEV2 ChatGPT生成地形アトラス導入準備
+- 原因: r38実機画像で水際と草地の境界が四角く、反復模様・静止した水面が目立つ。テクスチャ変更だけでは地形メッシュの矩形境界は解消しない。
+- 生成: ChatGPT画像生成で草・土・岩・砂・雪・礫など4x4計16素材の候補アトラスを作成。候補WebP16枚とmanifest.jsonは会話内ZIPとして作成済み。GitHubにはバイナリ未登録。
+- 実装: dev2-modules/objects/map-tiles/build_terrain_atlas.py (SHA 3475c4f) を追加。4x4画像を16分割し512px WebPと安定IDのmanifestを出力する前処理。README (SHA e62cdb9) 追加。
+- 検証: GitHub書込み成功。バッチのGitHub Actions実行、画面接続、実機FPS・シーム確認は未実施。画像エッジブレンドは品質検証が必要で完全なシームレス保証はない。
+- 残課題: 生成画像のリポジトリ登録、バッチ実行、既存terrain-textures.mjs/terrain.mjs/compile.mjsへの材質参照接続、隣接セル頂点整合、地形境界のマテリアルブレンド、水際の不規則形状、水/草のシェーダーアニメーション、回帰テスト、dev2統合・公開確認。
+- 変更禁止: 旧DEV/STAGE/PROD/OW、既存GLB。公開前にr38表示のままなのは想定どおり。
