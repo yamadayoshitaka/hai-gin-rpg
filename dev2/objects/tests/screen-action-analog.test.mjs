@@ -20,3 +20,14 @@ test('shared analog router validates finite numeric unit-circle axes',async()=>{
  assert.equal(received.length,3);
  assert.deepEqual(await router.invoke({screenId:'missing',componentId:'analog-stick',eventId:'move',payload:{x:0,z:0}}),{ok:false,reason:'unregisteredScreen'});
 });
+
+test('deleted object cannot be controlled by analog action',async()=>{
+ const items=[{id:'active',status:'approved',active:true},{id:'retired',status:'retired',active:true}];
+ let count=0;
+ const router=createScreenActionRouter({screenMaster,actionMaster,objectMaster:{items},dispatch:async()=>{count++;return {ok:true}}});
+ assert.deepEqual(await router.invoke({screenId:'viewer',componentId:'analog-stick',eventId:'move',objectId:'retired',payload:{x:0,z:0}}),{ok:false,reason:'deletedOrUnknownObject'});
+ assert.equal((await router.invoke({screenId:'viewer',componentId:'analog-stick',eventId:'move',objectId:'active',payload:{x:0,z:0}})).ok,true);
+ items[0].status='deleted';
+ assert.deepEqual(await router.invoke({screenId:'viewer',componentId:'analog-stick',eventId:'move',objectId:'active',payload:{x:0,z:0}}),{ok:false,reason:'deletedOrUnknownObject'});
+ assert.equal(count,1);
+});
