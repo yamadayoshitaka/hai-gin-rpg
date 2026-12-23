@@ -128,7 +128,7 @@ export function smoothTerrainCellMesh(map,tiles,x,z,corners){
  if(['cliff','steps','water'].includes(tile.shape))return terrainMesh(tile,c.height,map.cellSizeM);
  const h=map.cellSizeM/2,w=map.width+1;
  const a=corners[z*w+x],b=corners[z*w+x+1],d=corners[(z+1)*w+x],e=corners[(z+1)*w+x+1];
- if(!['rock'].includes(c.tile))return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
+ if(c.tile!=='rock'&&!map.cells.some((v,i)=>v.tile==='rock'&&Math.abs(i%map.width-x)<=3&&Math.abs(Math.floor(i/map.width)-z)<=3))return {vertices:[-h,a,-h,h,b,-h,h,e,h,-h,d,h],indices:[0,3,2,0,2,1],walkable:tile.walkable};
  const n=4,vertices=[],indices=[];
  for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
   const u=ix/n,v=iz/n,wx=x+u,wz=z+v;
