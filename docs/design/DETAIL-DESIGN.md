@@ -2653,3 +2653,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `screen-object-master.json`: `hierarchy-open-map` 登録 SHA `3e20cad500fed4927b79ea37770ce79a08915bad`。
 - `hierarchy.html`: 遷移先を `viewer.html?compiled=` に修正、共通アクション経由で登録マップパスを検証して遷移 SHA `53c25faf64408b39cb693b968c99bb4574bf15a0`。
 - 回帰テスト SHA `186313708f9d6cfe47dda30d0010c78d6bad23fa`。公開/実機は未確認。
+
+### 2026-12-23 3Dマップスティック画面構成マスタ登録
+- `dev2-modules/objects/map-studio/screen-object-master.json` の `objects/map-studio/viewer` に共通 `analog-stick` 部品参照を追加。左下配置（16px,24px）。新規スティック実装は追加せず既存入力処理を保持。
+- SHA: `f94e6d2bb8dcaa19d37b028e1caf75385d80a158`。
+- GitHub書込成功。共通アクション `walk` の軸値実配線、入力イベント実行、CI・統合・公開・スマホ実機確認は未完了。既存3D描画・人物・操作の成功を推定しない。
