@@ -1465,3 +1465,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 統合ワークフロー改修: caf5d893885e29eeca86fb85b9cdbd1de8c4055d（GLB検証ファイルをpush監視対象へ追加）、784d891239e2d91c4e4edaec7da845b8d8018e2e（統合前に node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs を実行）。テスト失敗時は統合処理を停止する。
 - 追加テストコミット6174757aに対する既存のオブジェクト監査Run 51202897391は成功。ただし追加した4ケースの実行をこのRunだけで証明するものではない。
 - 最新ワークフロー変更コミット784d8912のpush Actions Runは照会時点で未取得。dev2へのテスト追加反映、Pages再公開、実機検証は未確認。次回はActionsのRun ID・jobログとdev2上のテストファイル差分を確認する。
+
+- 2026-12-23 確認済: DEV2統合Run 51203101419（トリガー変更）および51203124766（テストゲート追加）はともにsuccess。後者のjob 158151066717ログで node --test 実行、tests 12 / pass 12 / fail 0 を確認。dev2/objects/object-runtime-verified-fetch.test.mjs に追加4ケース反映済み（blob SHA 3b36bfe5c6736d9beb9e347d2b600d9edf1ef239）。
+- 公開先の直近確認可能な成功Runは51201173753（今回の統合より前）。今回のdev2変更が公開サイトへ反映されたことは未確認。実モデル・Android実機検証も未完了。
