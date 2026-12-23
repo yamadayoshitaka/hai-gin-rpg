@@ -9,6 +9,6 @@ export function compileMap(map,tiles,assets){
  if(rocks.indices.length)groups.set('rock-detail',rocks);
  const falls=waterfallMesh(map,tiles);if(falls.indices.length)groups.set('waterfall',{id:'waterfall',color:'#a5d8e8',materialId:'TERRAIN_WATER',...falls});
  const edges=boundaryMesh(map,tiles);if(edges.indices.length)groups.set('boundary',{id:'boundary',color:'#796a55',materialId:'STONE',...edges});
- const models={},instances=map.instances.map(p=>{const row=assets.get(p.assetId);if(!row?.candidateModel)throw Error('missing asset '+p.assetId);models[p.assetId]=row.candidateModel;return {assetId:p.assetId,...placementTransform(p,map,tiles)}});
+ const models={},instances=map.instances.map(p=>{const row=assets.get(p.assetId);if(!row?.candidateModel)throw Error('missing asset '+p.assetId);models[p.assetId]=row.candidateModel;return {assetId:p.assetId,widthCells:p.widthCells??null,depthCells:p.depthCells??null,placementType:p.placementType||'free',...placementTransform(p,map,tiles)}});
  return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain:[...groups.values()],models,instances,walkCells:map.cells.map(c=>({height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile).shape,walkable:tiles.get(c.tile).walkable}))};
 }
