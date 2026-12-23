@@ -37,7 +37,7 @@ export async function showCompiled(container,compiled){
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,2);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(30,60,20);scene.add(sun);
  const terrainTextures=createTerrainTextures(THREE);
  for(const g of compiled.terrain){
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);geo.computeVertexNormals();
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setIndex(g.indices);if(Array.isArray(g.normals)&&g.normals.length===g.vertices.length)geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));else geo.computeVertexNormals();
   const uv=[];const vertical=['cliff','boundary','waterfall','rock-detail'].includes(g.id);
   for(let i=0;i<g.vertices.length;i+=3){
    const x=g.vertices[i],y=g.vertices[i+1],z=g.vertices[i+2];
