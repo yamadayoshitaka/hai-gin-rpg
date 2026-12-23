@@ -2442,3 +2442,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - チャット生成の素材一覧画像を元に、草地・濃い草地・草土混合・土・砂利・岩・雪・川底・静的水面・苔岩の10種類のWebP(512x512,品質80)と4m四方2三角形のGLBをローカル生成し `map_tile_surfaces.zip` に格納。画像一覧の切り出し・境界ブレンドによる試作品であり完全シームレスは未検証。GitHubへのバイナリ登録・DEV2公開は未実施。
 - `dev2-modules/objects/map-tiles/tile-registry.json` の既存 `MAP_TILE_GRASSLAND_001` を `artifact-generated-awaiting-repository-upload` に更新（SHA `217c2df90099b7b27eb52b87d9f371178c3209e6`）。GLB実体はチャット成果物にのみ存在するためrepoPathはnull。未承認・公開禁止。
 - 注意: 既存流水ASSY定義は残るが、実フィールドでは動的流速・泡・音・物理を接続せず静的水面素材を使用する方針。正式登録にはGitHubへのバイナリ配置、繰り返し境界の実測、ビューア確認が必要。
+
+### 2026-12-23 静的サーフェスマップチップのオブジェクト一覧→2D配置接続
+- `map-tiles/tile-registry.json` の既存 `MAP_TILE_GRASSLAND_001` に一意な2D tileId `grassland_surface`、walkable、2D表示色を付与。SHA `970daa9d614c289d0faf3eb4f523b5161e6b3fbc`。
+- `registry.html` は従来 `x.id/x.material` のみを期待し、objectId登録チップが一覧で undefined 表示となっていた。`objectId/name/texture/surface` に対応し、未承認のまま「2Dマップに配置」リンクを表示。SHA `15d3fd02bee6d0bc7ae5e41dabaf77e0e3a8caa7`。
+- `map-studio/index.html` は既存 `tile-registry.json` から静的surfaceチップを2D地形カタログへ追加し、URL `?tile=grassland_surface` から地表モードで選択。SHA `c1922aa3732fc253fa5038b36fe4247ceb22a873`, `31dc9267ad6df27fbfea6ae1b0c80b58fdb4f32a`。
+- 旧 `demo-map.mjs` は削除済みマップを復活させるため、2D初期化から呼び出しを撤去し空グリッドを使用。localStorageの旧2Dドラフトも自動復元せず、明示的な「復元」ボタンのみ利用。SHA `d69fcc9db6090fa74905ca1c5da0f8abc7c17ad2`。
+- 制限: WebP/GLBの実体はチャットZIPのみ、GitHubには未登録。2D編集では色付きチップを配置・保存できるが、既存3D compileMapはterrainを空で返すため3D描画には未反映。UI実機検証・DEV2統合公開は未確認。承認扱いにはしない。
