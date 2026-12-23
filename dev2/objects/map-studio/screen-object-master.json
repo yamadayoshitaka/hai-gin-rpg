@@ -122,6 +122,14 @@
       "events": {
         "change": "select_test_avatar"
       }
+    },
+    {
+      "id": "map-editor-back",
+      "kind": "button",
+      "label": "2Dマップ編集へ戻る",
+      "events": {
+        "press": "open_map_editor"
+      }
     }
   ],
   "rules": {
@@ -277,6 +285,9 @@
         },
         {
           "ref": "test-avatar-select"
+        },
+        {
+          "ref": "map-editor-back"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"

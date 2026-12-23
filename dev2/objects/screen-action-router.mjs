@@ -4,6 +4,10 @@ export function createScreenActionRouter({screenMaster,actionMaster,objectMaster
  const screens=new Map((screenMaster?.screens||[]).map(x=>[x.id,x]));
  const components=new Map((screenMaster?.components||[]).map(x=>[x.id,x]));
  const actions=new Map((actionMaster?.actions||[]).map(x=>[x.id,x]));
+ // Reject dangling UI event bindings instead of silently leaving broken controls.
+ for(const component of components.values())for(const [eventId,actionId] of Object.entries(component.events||{})){
+  if(!actions.has(actionId))throw Error('unregistered action binding '+component.id+'.'+eventId+' -> '+actionId);
+ }
  const liveObjects=()=>new Map((objectMaster?.items||[]).filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false).map(x=>[x.id,x]));
  return Object.freeze({
   visibleObjects:()=>[...liveObjects().values()],

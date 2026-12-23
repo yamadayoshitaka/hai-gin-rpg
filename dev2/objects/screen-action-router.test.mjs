@@ -171,3 +171,32 @@ test('avatar selection is a master-routed action rejecting deleted assets',async
  assert.match(html,/componentId:'test-avatar-select',eventId:'change',objectId:id\|\|undefined/);
  assert.match(html,/if\(id&&!asset\)return \{ok:false,reason:'deletedOrUnknownObject'\}/);
 });
+
+test('screen root guard rejects unknown and duplicated components before UI starts',async()=>{
+ const {validateRegisteredScreen}=await import('./map-studio/screen-root-guard.mjs');
+ const root={components:[{id:'ok'}],screens:[{id:'demo',components:[{ref:'ok'}]}]};
+ assert.equal(validateRegisteredScreen(root,'demo').id,'demo');
+ assert.throws(()=>validateRegisteredScreen(root,'missing'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[...root.screens,...root.screens]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,components:[...root.components,...root.components]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'unknown'}]}]},'demo'));
+ assert.throws(()=>validateRegisteredScreen({...root,screens:[{id:'demo',components:[{ref:'ok'},{ref:'ok'}]}]},'demo'));
+});
+
+test('router rejects UI bindings to missing actions and validates actual masters',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ assert.throws(()=>createScreenActionRouter({screenMaster:{screens:[{id:'x',components:[{ref:'b'}]}],components:[{id:'b',events:{press:'missing_action'}}]},actionMaster,objectMaster,dispatch:async()=>({ok:true})}),/unregistered action binding/);
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ assert.doesNotThrow(()=>createScreenActionRouter({screenMaster:root,actionMaster:actions,objectMaster,dispatch:async()=>({ok:true})}));
+});
+
+test('map editor back navigation routes through screen and action masters',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ assert.equal(root.components.find(c=>c.id==='map-editor-back').events.press,'open_map_editor');
+ assert.ok(actions.actions.some(a=>a.id==='open_map_editor'));
+ assert.match(html,/componentId:'map-editor-back',eventId:'press'/);
+});
