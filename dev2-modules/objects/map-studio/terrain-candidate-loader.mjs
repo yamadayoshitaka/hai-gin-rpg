@@ -18,12 +18,13 @@ export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/gene
  const manifest=await bounded(Promise.resolve().then(()=>response.json()));
  if(!manifest||!Array.isArray(manifest.tiles))return new Map();
  const available=new Map(manifest.tiles.filter(x=>x&&x.approved===true&&typeof x.material==='string'&&typeof x.texture==='string'&&/^[-a-zA-Z0-9_]+[.]webp$/.test(x.texture)).map(x=>[x.material,x.texture]));
- const loader=new THREE.TextureLoader(),result=new Map();
+ const loader=new THREE.TextureLoader(),result=new Map(),cache=new Map();
  const requested=new Map(ATLAS_VARIANTS.map(name=>['atlas:'+name,name]));
  for(const [id,name] of Object.entries(CANDIDATE_MATERIALS))requested.set(id,name);
  await Promise.all([...requested].map(async ([id,name])=>{
   const file=available.get(name);if(!file||!/^[-a-zA-Z0-9_]+[.]webp$/.test(file))return;
-  const texture=await bounded(Promise.resolve().then(()=>loader.loadAsync(new URL(file,base).href)),late=>late?.dispose?.());
+  if(!cache.has(file))cache.set(file,bounded(Promise.resolve().then(()=>loader.loadAsync(new URL(file,base).href)),late=>late?.dispose?.()));
+  const texture=await cache.get(file);
   if(!texture)return;
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
   texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;result.set(id,texture);
