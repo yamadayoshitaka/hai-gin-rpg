@@ -15,6 +15,22 @@ export function drawTerrainTexture(id,ctx,size=256){
  if(!palettes[id])throw Error('unknown terrain texture '+id);
  const r=rand([...id].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),2166136261)),colors=palettes[id];
  ctx.fillStyle=colors[1];ctx.fillRect(0,0,size,size);
+ // Seamless multiscale color variation: periodic value noise wraps on both axes.
+ // A single CPU generation per material; no per-frame texture processing.
+ const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const shades=colors.map(rgb),seed=[...id].reduce((n,c)=>Math.imul(n,33)^c.charCodeAt(0),5381)>>>0;
+ const hash=(x,y)=>{let v=(seed^Math.imul(x,374761393)^Math.imul(y,668265263))>>>0;v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295;};
+ const noise=(x,y,n)=>{const u=x*n/size,v=y*n/size,ix=Math.floor(u),iy=Math.floor(v),a=u-ix,b=v-iy;
+  const sx=a*a*(3-2*a),sy=b*b*(3-2*b),h=(dx,dy)=>hash((ix+dx)%n,(iy+dy)%n);
+  return (h(0,0)*(1-sx)+h(1,0)*sx)*(1-sy)+(h(0,1)*(1-sx)+h(1,1)*sx)*sy;};
+ const base=ctx.createImageData(size,size);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const v=.55*noise(x,y,4)+.3*noise(x,y,12)+.15*noise(x,y,32);
+  const t=Math.max(0,Math.min(1,v*1.7-.35)),lo=t<.5?shades[0]:shades[1],hi=t<.5?shades[1]:shades[2],w=t<.5?t*2:(t-.5)*2,p=(y*size+x)*4;
+  for(let c=0;c<3;c++)base.data[p+c]=Math.round(lo[c]*(1-w)+hi[c]*w);
+  base.data[p+3]=255;
+ }
+ ctx.putImageData(base,0,0);
  const dots=id==='sand'||id==='snow'?700:450;
  for(let i=0;i<dots;i++){
   const x=r()*size,y=r()*size,rad=(id==='rock'||id==='cliff'?2:1.4)+r()*3;
