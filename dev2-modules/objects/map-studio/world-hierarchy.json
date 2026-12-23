@@ -43,6 +43,346 @@
       "name": "アステル",
       "kind": "continent",
       "parentId": "silver-reign-world"
+    },
+    {
+      "id": "celestia-town",
+      "name": "白銀の宿場町",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "celestia",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "celestia-cave",
+      "name": "星見の洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "celestia",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "celestia-dungeon",
+      "name": "旧王国地下遺構",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "celestia",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "celestia-tower",
+      "name": "黎明の塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "celestia",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "norvein-capital",
+      "name": "王都ノルヴェイン",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "norvein",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "norvein-town",
+      "name": "霜麦の村",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "norvein",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "norvein-cave",
+      "name": "凍風洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "norvein",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "norvein-dungeon",
+      "name": "北境砦地下牢",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "norvein",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "norvein-tower",
+      "name": "白狼の監視塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "norvein",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "valgras-capital",
+      "name": "帝都ヴァルグラス",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "valgras",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "valgras-town",
+      "name": "黒鉄の鉱山町",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "valgras",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "valgras-cave",
+      "name": "赤鉄坑道",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "valgras",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "valgras-dungeon",
+      "name": "帝国旧兵器庫",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "valgras",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "valgras-tower",
+      "name": "黒鷲の塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "valgras",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "leandor-capital",
+      "name": "公都レアンドル",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "leandor",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "leandor-town",
+      "name": "風車の町",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "leandor",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "leandor-cave",
+      "name": "風鳴りの洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "leandor",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "leandor-dungeon",
+      "name": "自由騎士の廃砦",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "leandor",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "leandor-tower",
+      "name": "西境の灯塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "leandor",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "iris-capital",
+      "name": "聖都イリス",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "iris",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "iris-town",
+      "name": "巡礼宿場",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "iris",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "iris-cave",
+      "name": "聖泉洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "iris",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "iris-dungeon",
+      "name": "封印の地下聖堂",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "iris",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "iris-tower",
+      "name": "月祈りの塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "iris",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "almarest-capital",
+      "name": "商都アルマレスト",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "almarest",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "almarest-town",
+      "name": "黄金市の町",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "almarest",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "almarest-cave",
+      "name": "琥珀の洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "almarest",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "almarest-dungeon",
+      "name": "没落貴族の地下宮殿",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "almarest",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "almarest-tower",
+      "name": "黄金の塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "almarest",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "estria-capital",
+      "name": "港都エストリア",
+      "kind": "site",
+      "siteType": "capital",
+      "nationId": "estria",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "estria-town",
+      "name": "潮風の町",
+      "kind": "site",
+      "siteType": "town",
+      "nationId": "estria",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "estria-cave",
+      "name": "海蝕洞窟",
+      "kind": "site",
+      "siteType": "cave",
+      "nationId": "estria",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "estria-dungeon",
+      "name": "密輸団の地下水路",
+      "kind": "site",
+      "siteType": "dungeon",
+      "nationId": "estria",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
+    },
+    {
+      "id": "estria-tower",
+      "name": "海峡の灯塔",
+      "kind": "site",
+      "siteType": "tower",
+      "nationId": "estria",
+      "parentId": "erindor",
+      "source": "docs/design/world/manifest.json",
+      "assetStatus": "legacy-reference-only"
     }
   ]
 }
