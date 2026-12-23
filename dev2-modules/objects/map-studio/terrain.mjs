@@ -189,7 +189,17 @@ export function riverLayerMeshes(map,x,z){
   }
   const level=c00*(1-u)*(1-v)+c10*u*(1-v)+c01*(1-u)*v+c11*u*v;
   water.vertices.push(wx,level+.015,wz);
-  bed.vertices.push(-h+s*u,level-.10,-h+s*v);
+  // Lift the exposed riverbed towards the adjacent bank elevation; keep the
+  // center submerged and avoid hard vertical cuts at water-to-land borders.
+  let bank=level-.10;
+  const shore=(dx,dz)=>{const xx=x+dx,zz=z+dz;return xx>=0&&zz>=0&&xx<map.width&&zz<map.height&&map.cells[zz*map.width+xx].tile!=='water'?map.cells[zz*map.width+xx].height:null;};
+  const westBank=!west?shore(-1,0):null,eastBank=!east?shore(1,0):null;
+  const northBank=!north?shore(0,-1):null,southBank=!south?shore(0,1):null;
+  if(westBank!==null)bank=Math.max(bank,level-.10+(westBank-level+.10)*Math.pow(1-u,4));
+  if(eastBank!==null)bank=Math.max(bank,level-.10+(eastBank-level+.10)*Math.pow(u,4));
+  if(northBank!==null)bank=Math.max(bank,level-.10+(northBank-level+.10)*Math.pow(1-v,4));
+  if(southBank!==null)bank=Math.max(bank,level-.10+(southBank-level+.10)*Math.pow(v,4));
+  bed.vertices.push(-h+s*u,bank,-h+s*v);
  }
  for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
   const k=iz*(n+1)+ix;
