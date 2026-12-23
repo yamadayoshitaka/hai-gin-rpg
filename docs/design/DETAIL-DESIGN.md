@@ -2844,3 +2844,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 元の222件は復旧用 `docs/design/archive/registry-before-single-house-20261223.json` に保存 SHA `c1cc996c16d3ea56baca7bad85387c2cf6f30c74`。旧モデルのGLBや別の設計ファイル自体は削除していない。
 - 残した家は `unified/engine/candidates/BUILDING_DETAILED_001/candidate.glb` のGitHub実体を確認済み。ただし `status=candidate`、`registrationReady=false` のため承認済みとは扱わない。
 - DEV2統合・Pages公開・表示件数1の実画面確認は未完了。既存の別マスタ/データ生成バッチから再追加されないか監査が必要。
+
+### 2026-12-23 17件登録後の公開失敗調査
+- 公開Run `51331889885` の `Verify source and compare published tree` が `CHANDELIER_002` の共通マスタ登録を必須とする古いassertで失敗。ユーザーが削除指示した旧221件を再登録しない。
+- 公開先リポジトリ `hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml` を、現行registryのID一意性・非空・登録マップチップの承認およびGLB/WebP実ファイル検査に置換。公開側コミット `287f9861357ea883f0186050afc5e1dd8ab90917`。
+- 新公開Run `51333039007` が起動。公開成功・実画面の17件反映は未確認。
