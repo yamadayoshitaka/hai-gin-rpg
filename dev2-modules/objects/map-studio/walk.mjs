@@ -38,6 +38,8 @@ export function moveWalker(map,tiles,obstacles,p,dx,dz){
    surfaces.push(base);
    const y=surfaces.filter(h=>Math.abs(h-q.y)<=.35).sort((a,b)=>b-a)[0];
    if(y===undefined)continue;
+   // Shared shell clearance, independent of object ID. Check a body-radius footprint.
+   const obstructed=[[0,0],[.25,0],[-.25,0],[0,.25],[0,-.25]].some(([dx,dz])=>{const X=(x+dx)/map.cellSizeM,Z=(z+dz)/map.cellSizeM,i=Math.floor(X),j=Math.floor(Z);if(i<0||i>=map.width||j<0||j>=map.height)return true;return (map.cells[j*map.width+i].shells||[]).some(([a,b,d,e])=>{const u=X-i,f=Z-j,h=u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);return h>=y-.15&&h<y+1.8;});});if(obstructed)continue;
    if(obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25&&y<o.maxY-1e-5&&y+1.7>o.minY))continue;
    q={x,y,z};
   }

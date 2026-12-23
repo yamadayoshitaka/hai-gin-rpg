@@ -80,7 +80,11 @@ export function mapPreviewObjects(registry) {
  return new Map((registry.items||[]).flatMap(row=>{
   if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
   const model=clean(row.surface?.repoPath||row.activeModel||row.candidateModel,['.glb']);
-  if(!model)return [];
+  if(!model){
+   if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
+   const valid=row.mapAssembly.parts.every(p=>registry.items.some(child=>child.id===p.assetId&&child.categoryId==='map_tile'&&child.active!==false&&!blocked.has(child.status)&&child.approved&&clean(child.surface?.repoPath,['.glb'])));
+   return valid?[[row.id,{...row,model:null,previewTexture:null}]]:[];
+  }
   if(row.categoryId==='map_tile'&&(!row.approved||!row.surface?.repoPath))return [];
   return [[row.id,{...row,model,previewTexture:clean(row.texture?.repoPath,['.webp','.png','.jpg','.jpeg'])}]];
  }));

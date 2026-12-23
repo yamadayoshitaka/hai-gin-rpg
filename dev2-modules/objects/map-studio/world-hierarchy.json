@@ -12,7 +12,7 @@
       "name": "エリンドル",
       "kind": "continent",
       "parentId": "silver-reign-world",
-      "layoutPath": "erindor-layout.json"
+      "layoutPath": "erindor-area-25.json"
     },
     {
       "id": "zepharis",

@@ -831,34 +831,6 @@
       "replacesObjectId": "MAP_TILE_SEAMLESS_CLIFF"
     },
     {
-      "id": "FIELD_CAVE_TUNNEL_001",
-      "name": "岩の洞窟（通行可能トンネル候補）",
-      "categoryId": "building",
-      "domain": "object",
-      "status": "candidate",
-      "active": true,
-      "approved": false,
-      "viewerEnabled": true,
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "candidateModel": "generated/FIELD_CAVE_TUNNEL_001/candidate.glb",
-      "candidateMetadata": "generated/FIELD_CAVE_TUNNEL_001/candidate.json",
-      "candidateRevision": "367284462fc64827e630abcf0b7d40368e13c3355f203a6665a20e7c825f1ed3",
-      "activeRevision": null,
-      "dimensions": {
-        "widthM": 6.9,
-        "depthM": 10,
-        "heightM": 4.8
-      },
-      "placementRole": "cave_tunnel",
-      "partDefinition": "generated/FIELD_CAVE_TUNNEL_001/structure.json",
-      "collision": {
-        "type": "mesh",
-        "walkable": false
-      },
-      "sourceMode": "structured_prototype"
-    },
-    {
       "id": "FIELD_GUARDRAIL_001",
       "name": "街道ガードレール（木・鉄・石）",
       "categoryId": "building",
@@ -885,6 +857,236 @@
         "walkable": false
       },
       "sourceMode": "structured_prototype"
+    },
+    {
+      "id": "MAP_ASSY_ROCK_PASSAGE_001",
+      "name": "岩山の通路（マップASSY）",
+      "categoryId": "map_assembly",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "dimensions": {
+        "widthM": 6,
+        "depthM": 10,
+        "heightM": 3.4
+      },
+      "mapAssembly": {
+        "version": 1,
+        "parts": [
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -1,
+            "z": -2,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              -1.7,
+              1.7,
+              -1.7,
+              1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 0,
+            "z": -2,
+            "height": 3.4,
+            "cornerOffsetsM": [
+              0,
+              0,
+              0
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 1,
+            "z": -2,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              1.7,
+              -1.7,
+              1.7,
+              -1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -1,
+            "z": -1,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              -1.7,
+              1.7,
+              -1.7,
+              1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 0,
+            "z": -1,
+            "height": 3.4,
+            "cornerOffsetsM": [
+              0,
+              0,
+              0
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 1,
+            "z": -1,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              1.7,
+              -1.7,
+              1.7,
+              -1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -1,
+            "z": 0,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              -1.7,
+              1.7,
+              -1.7,
+              1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 0,
+            "z": 0,
+            "height": 3.4,
+            "cornerOffsetsM": [
+              0,
+              0,
+              0
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 1,
+            "z": 0,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              1.7,
+              -1.7,
+              1.7,
+              -1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -1,
+            "z": 1,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              -1.7,
+              1.7,
+              -1.7,
+              1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 0,
+            "z": 1,
+            "height": 3.4,
+            "cornerOffsetsM": [
+              0,
+              0,
+              0
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 1,
+            "z": 1,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              1.7,
+              -1.7,
+              1.7,
+              -1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": -1,
+            "z": 2,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              -1.7,
+              1.7,
+              -1.7,
+              1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 0,
+            "z": 2,
+            "height": 3.4,
+            "cornerOffsetsM": [
+              0,
+              0,
+              0
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          },
+          {
+            "assetId": "MAP_TILE_SEAMLESS_ROCK",
+            "x": 1,
+            "z": 2,
+            "height": 1.7,
+            "cornerOffsetsM": [
+              1.7,
+              -1.7,
+              1.7,
+              -1.7
+            ],
+            "surfaceRole": "shell",
+            "layer": 1
+          }
+        ]
+      },
+      "collision": {
+        "type": "surface_shell",
+        "walkable": false
+      },
+      "placementRole": "map_passage"
     }
   ]
 }

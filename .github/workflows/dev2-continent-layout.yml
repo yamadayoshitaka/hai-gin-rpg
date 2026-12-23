@@ -42,8 +42,8 @@ jobs:
           const fs=require('fs'),path=require('path'),v=require(path.join(process.env.RUNNER_TEMP,'validator/node_modules/gltf-validator'));
           (async()=>{
             const root='dev2-modules/objects', registry=JSON.parse(fs.readFileSync(root+'/registry.json'));
-            const rows=registry.items.filter(r=>['road_guardrail','cave_tunnel'].includes(r.placementRole));
-            if(rows.length!==2)throw Error('field structures missing');
+            const rows=registry.items.filter(r=>['road_guardrail'].includes(r.placementRole));
+            if(rows.length!==1)throw Error('field structures missing');
             const results=[];
             for(const r of rows){
               if(r.approved||r.status!=='candidate')throw Error('unapproved candidate gate');

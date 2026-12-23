@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mapPreviewObjects} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
-import {groundAt} from './walk.mjs';
+import {groundAt,moveWalker} from './walk.mjs';
 import {readFileSync} from 'node:fs';
 const row=(id,walkable=true)=>({id,categoryId:'map_tile',status:'registered',active:true,approved:true,surface:{repoPath:'dev2-modules/objects/map-tiles/glb/'+id+'.glb'},collision:{walkable}});
 const p=(assetId,x,z,height)=>({assetId,x,z,height,layer:0,rotation:0,pitch:0,roll:0});
@@ -35,4 +35,17 @@ test('actual Erindor layout uses 16 registered types and preserves 1200 position
  assert.equal(c.walkCells.filter(x=>x.tile).length,1200);
  assert.equal(c.walkCells.filter(x=>x.tile&&x.walkable===false).length,128);
  assert(c.terrain.length>0&&c.terrain.length<1200);
+});
+
+test('registered map ASSY expands shell geometry, preserves source and floor, enforces shared clearance',()=>{
+ const r=structuredClone(master);r.items.push({id:'shell',categoryId:'map_assembly',status:'candidate',active:true,mapAssembly:{parts:[{assetId:'a',x:0,z:0,height:3,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]},{assetId:'a',x:1,z:0,height:1,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]}]}});
+ const src=[p('a',0,0,0),p('a',1,0,0),{...p('shell',0,0,0),layer:1}];
+ const c=compilePlacements(src,mapPreviewObjects(r),{width:2,height:1});
+ assert.equal(c.diagnostics.length,0);assert.equal(c.sourcePlacements.length,3);
+ assert.equal(c.terrain.filter(g=>g.surfaceRole==='shell').length,1);
+ assert.deepEqual(c.walkCells[0].shells,[[3,3,3,3]]);
+ const map={width:2,height:1,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}]]);
+ assert.equal(groundAt(map,tiles,1,1),0);
+ assert(moveWalker(map,tiles,[],{x:1,y:0,z:1},2,0).x<2);
+ r.items[0].active=false;assert(!mapPreviewObjects(r).has('shell'));
 });

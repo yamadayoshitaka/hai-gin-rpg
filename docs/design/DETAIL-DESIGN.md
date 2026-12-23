@@ -3410,3 +3410,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 専用Pages 51461434360 成功（50区画とr56公開）、追加の人物候補公開51461852132は後続51462040644によりキャンセル。後続実行中、人物更新の配信版確認は残。同時full engine51461648906成功。再開時最新公開runと実機表示を照合する。
 
 - 最終確認: 専用Pages公開51462040644/job159029704749成功。新未承認剣士候補の統合以降の公開要求を完了。r56実機の見た目と操作評価、新idleの実画面確認は未実施。完了チェックポイント。
+
+### 2026-12-24 r57 最新確定（旧洞窟専用モデル仕様に優先）
+- ユーザー確定: 洞窟は既存マップチップに勾配を付けて重ねるマップASSYとして共通オブジェクトマスタに登録、DEV2のステージ（旧STAGEではない）で選択・配置・削除する。専用洞窟GLBと生成レシピ・転送登録を削除。新ASSY MAP_ASSY_ROCK_PASSAGE_001は専用GLBなし、登録済みrockチップ15部品、未承認。既存area25の専用洞窟配置だけを同位置のASSY参照に移行。50区画・60000地形配置・800×300mと既存レール維持。新規テストマップ禁止。
+- 変更: registry.json、asset-transfer.json、object-graph.mjs、map-studio/{compile,walk,scene,generate-continent}.mjs、index/viewer/hierarchy.html、world-hierarchy.json、placement-compile/continent-regression.test.mjs、registry.html、unified/world-requests/prepare_recipes.py、unified/engine/continent-render-regression.mjs、dev2-continent-layout.yml。旧FIELD_CAVE_TUNNEL_001の4成果物削除。共通コンパイラでASSYを展開し、上層shellの実三角形と共通クリアランスで床を維持する。部品が削除・無効ならASSYの配置不可。初期2Dは世界階層の登録済み大陸区画へ遷移。人物動作は既存共通action binding維持。
+- 検証・起動: node --test map-studio/placement-compile.test.mjs map-studio/continent-regression.test.mjs（objects配下）。既存dev2-continent-layout.ymlのpush起動→生成・50区画検証・実レンダリング・統合。OSS追加なし（既存Three.js/Blender/Playwright）。承認・実機合格なし。幅長さ補正、任意回転、写真PBR境界・16種画質向上は継続課題。コミット/Actions結果は後続追記。
