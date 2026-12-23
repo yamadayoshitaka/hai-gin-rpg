@@ -3212,3 +3212,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 個別ビューア候補パス修正
 - viewer.htmlのGLB許可パスにmap-tiles/photo-candidatesを追加 (`72c9114b`)。同一origin、マスタ参照、パストラバーサル禁止を維持。object-graphのallowCandidate対応を確認。
 - dev2-integrate.ymlにviewer.htmlのpushトリガー追加 (`be5f8515`)。直前統合run 51373701968成功。今回の統合・Pages・実機描画は未確認。
+
+
+### 2026-12-24 DEV2 Pages候補公開判定修正
+- 統合run 51374099714成功。公開run 51373869940失敗、MAP_TILE_PHOTO_GRASSのapproved=True固定assertが原因。
+- 公開専用リポジトリ hai-gin-rpg-dev2 のmain上 `.github/workflows/publish-dev2.yml` (`651eddd7`) を修正。候補は非承認・非active・閲覧許可・ファイル存在・パス範囲・SHA256で検証し、承認済みsurface/texture検証を維持。開発元main・旧環境は未変更。公開再実行結果・実機は未確認。
