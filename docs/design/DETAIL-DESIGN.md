@@ -2955,3 +2955,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 原因: `map-studio/index.html` の2D配置からの3D転送で、1配置を無条件に2×2セルへ広げ、`walkable===true` の明示値がない登録済み地形を歩行不可にしていた。
 - 対応: 2Dエディタの配置単位1セルに合わせて転送範囲を修正。登録オブジェクトの `walkable!==false` と `shape||'flat'` を使用。未配置セルは引き続き歩行不可。対象 `dev2-modules/objects/map-studio/index.html`、SHA `dd41e4571562823b8879bc3b19b8a3c7c5552b44`。
 - 検証: コミット完了。最新Actions、3Dビューアでの歩行・高低差・端末実機、公開反映は未確認。
+
+
+### 2026-12-23 地形回帰テスト最終1件の修正
+- Actions run `51354008829` 地形回帰テストで31件中1件失敗。原因は廃止済み流水ASSYの `waterAssembly` が現行コンパイラで未定義 `undefined` となるのに、テストが `null` 固定を期待したため。滝の暗黙生成がないこと自体は合格。
+- 対応: `dev2-modules/objects/map-studio/terrain-regression.test.mjs` を `compiled.waterAssembly??null` に変更し、未定義・nullをともに「廃止済み流水ASSYなし」と判定。SHA `f331392b98df957bd502e7ec2786292dc6c493be`。
+- 直前の検証: 統合 run `51354009161` 成功、object graph audit run `51353906899` 成功、REG04/05/07 成功。修正後の地形回帰テスト、公開反映、実機検証は未確認。
