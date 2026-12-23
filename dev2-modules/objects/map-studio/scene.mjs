@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='camera-orbit-20261223-r32';
+export const MAP_VIEWER_BUILD_ID='heading-follow-20261223-r33';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -192,6 +192,10 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
+ // Keep the camera behind the character when its movement heading changes.
+ // Manual orbit remains available; movement gradually returns to follow mode.
+ if(speed>.08){const desiredYaw=Math.atan2(-dx,-dz);const delta=Math.atan2(Math.sin(desiredYaw-followYaw),Math.cos(desiredYaw-followYaw));followYaw+=delta*(1-Math.exp(-5*dt));}
+
  if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){const action=locomotionAction(speed,actionMaster);const moving=action.id!=='idle';const next=moving?(avatarWalkAction||avatarIdleAction):(avatarIdleAction||avatarWalkAction);if(next&&next!==avatarCurrentAction){if(avatarCurrentAction)avatarCurrentAction.paused=false;next.paused=false;avatarCurrentAction=transitionLocomotion(avatarCurrentAction,next);}if(avatarCurrentAction){avatarCurrentAction.paused=!moving&&!avatarIdleAction;avatarCurrentAction.setEffectiveTimeScale(moving?Math.max(.6,Math.min(1.8,speed/4)):1);}avatarMixer.update(dt);}
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
  swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading+Math.PI;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
