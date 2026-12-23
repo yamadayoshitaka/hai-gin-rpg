@@ -3257,3 +3257,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 氷・溶岩取得成功とGLB生成
 - run 51381107343 success（2素材取得必須条件通過）。
 - .github/workflows/dev2-terrain-special-glb.yml 追加 a42f81cf582a20d5231cd8d3d32fee850500cadb。取得成果物をdownload-artifactで引き継ぎ、共通build_photo_glb.py、Khronos validatorで2件・エラー警告0を要求。成果物 dev2-special-terrain-glb。生成・登録・公開結果は未確認。
+
+
+### 2026-12-24 特殊地形登録バッチ
+- .github/workflows/dev2-terrain-special-replace.yml 追加 80b41cb9bbccd2168bce57d7af6961e10cdadad7。run 51446920386 の成果物から氷・溶岩の既存IDを維持しGLB/WebP/registry更新。SHA256照合、Khronosエラー警告0、共通verify_artifacts必須。
+- 生成run 51446920386 は確認時in_progress。workflow_runはデフォルトブランチ配置が必要なため孤立ブランチで自動起動未保証。次回はpush起動に変更し、成功成果物確認後に登録する。旧環境変更なし。登録・公開未確認。
