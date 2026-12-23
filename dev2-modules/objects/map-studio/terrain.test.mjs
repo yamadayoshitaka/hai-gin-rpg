@@ -155,3 +155,15 @@ import {riverFlowAt} from './terrain.mjs';
  }
  console.log('asymmetric riverbank shared edge continuity passed');
 }
+
+// Shared north/south river edges must match even beside asymmetric dry banks.
+{
+ const map={width:2,height:2,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:1},{tile:'water',height:0},{tile:'water',height:0}]};
+ const top=riverLayerMeshes(map,1,0).water.vertices,bottom=riverLayerMeshes(map,1,1).water.vertices;
+ for(let ix=0;ix<=3;ix++){
+  const a=(3*4+ix)*3,b=ix*3;
+  assert(Math.abs(top[a]-bottom[b])<1e-9,'shared river edge must match x position');
+  assert(Math.abs(top[a+1]-bottom[b+1])<1e-9,'shared river edge must match height');
+ }
+ console.log('asymmetric north-south river seam continuity passed');
+}
