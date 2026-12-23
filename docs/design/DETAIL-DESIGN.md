@@ -2418,3 +2418,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 既存 `dev2-unified.yml` に1件の生成・GLBヘッダ/sha256/物理/未承認検証を追加。成果物はActions artifactのみであり、検証成功前にオブジェクト一覧へ自動登録しない。既存建築物・家具・人物バッチは保持。
 - SHA: 入力 `02e5a319f115b142084b0b464abbc30deb16ef55`、workflow `54c1d823ade24eb6e899512a5746ccf2e3579158`。
 - 未確認: Actions生成成功、GLBの品質/見た目、実フィールド配置、流水ASSYの水面接続。非流水チップや削除済み2Dマップは再生成しない。
+
+### 2026-12-23 流水マップチップ生成エラー修正・画像入力の扱い
+- 失敗run `51292508164` の `verify` job `158447077000`: `FileExistsError: /home/runner/work/_temp/unified/ASSY_WATER_FLOW_001_TILE`。原因は共通 `unified/templates/*.json` ループと個別流水検証stepが同一assetIdを2回生成したため。画像欠落がこのエラーの直接原因ではない。
+- `.github/workflows/dev2-unified.yml` の共通テンプレートループから流水専用JSONを除外し、専用検証stepで一度だけ生成する。修正SHA `879936e1f3abac9852dc60cfe6fe1a2727fd5b1f`。
+- 現在の入力は9x9高さ配列・仮STONE材質のみで画像参照がないため、完成品質の流水・岩・河岸・質感を再現できない。生成成功でも仮形状候補としてのみ扱う。次の本制作は画像/参照素材と既存流水ASSYの部品解析・採寸・材質を既存共通バッチへ入力する。ユーザー許可なく別生成エンジンや非流水マップチップを追加しない。
+- 修正後Actions/公開/品質検証は未確認。
