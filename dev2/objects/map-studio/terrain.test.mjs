@@ -97,3 +97,13 @@ import {riverFlowAt} from './terrain.mjs';
  assert.deepEqual(riverFlowAt({width:1,height:1,cells:[{tile:'grass',height:0}]},0,0),{dx:0,dz:0,speed:0});
  console.log('river downhill flow direction and speed passed');
 }
+
+{
+ const river={width:3,height:1,cellSizeM:2,cells:[{tile:'water',height:3},{tile:'water',height:2},{tile:'water',height:1}],instances:[]};
+ const compiled=compileMap(river,palette,new Map());
+ assert(compiled.waterFlow.dx>0,'shared river UV must move downhill');
+ assert.equal(compiled.waterFlow.dz,0);
+ const pond=compileMap({...river,cells:river.cells.map(c=>({...c,height:1}))},palette,new Map());
+ assert.deepEqual(pond.waterFlow,{dx:0,dz:0},'flat pond must not scroll');
+ console.log('compiled river GPU flow vector passed');
+}

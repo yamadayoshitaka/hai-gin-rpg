@@ -1,4 +1,4 @@
-import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainCorners,smoothTerrainCellMesh,riverLayerMeshes} from './terrain.mjs';
+import {terrainMesh,boundaryMesh,placementTransform,waterfallMesh,smoothTerrainCorners,smoothTerrainCellMesh,riverLayerMeshes,riverFlowAt} from './terrain.mjs';
 import {normalizeWorld} from './environment.mjs';
 export function compileMap(map,tiles,assets){
  const groups=new Map(),s=map.cellSizeM,corners=smoothTerrainCorners(map,tiles);
@@ -47,6 +47,13 @@ export function compileMap(map,tiles,assets){
  // Rock chips now contribute to the continuous graded terrain mesh; no repeated cone overlays.
  const falls=waterfallMesh(map,tiles);if(falls.indices.length)groups.set('waterfall',{id:'waterfall',color:'#a5d8e8',materialId:'TERRAIN_WATER',...falls});
  const edges=boundaryMesh(map,tiles);if(edges.indices.length)groups.set('boundary',{id:'boundary',color:'#796a55',materialId:'STONE',...edges});
+ // One dominant flow vector per compiled region, preserving one shared animated water texture.
+ let flowX=0,flowZ=0,flowCount=0;
+ for(let z=0;z<map.height;z++)for(let x=0;x<map.width;x++){
+  const flow=riverFlowAt(map,x,z);
+  if(flow.speed>0){flowX+=flow.dx*flow.speed;flowZ+=flow.dz*flow.speed;flowCount++;}
+ }
+ const waterFlow=flowCount?{dx:flowX/flowCount,dz:flowZ/flowCount}:{dx:0,dz:0};
  const models={},instances=map.instances.map(p=>{const row=assets.get(p.assetId);if(!row?.candidateModel)throw Error('missing asset '+p.assetId);models[p.assetId]=row.candidateModel;return {assetId:p.assetId,widthCells:p.widthCells??null,depthCells:p.depthCells??null,placementType:p.placementType||'free',...placementTransform(p,map,tiles),assemblyParts:(p.placementType==='assembly'&&Array.isArray(row.assemblyParts))?row.assemblyParts.filter(part=>part&&typeof part.model==='string'&&Array.isArray(part.position)&&part.position.length===3).map(part=>({assetId:part.assetId,model:part.model,position:part.position,rotation:part.rotation||[0,0,0],scale:part.scale||[1,1,1]})):[]}});
- return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain:[...groups.values()],models,instances,walkCells:map.cells.map(c=>({tile:c.tile,height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile).shape,walkable:tiles.get(c.tile).walkable}))};
+ return {format:'silver-reign-map',version:1,world:normalizeWorld(map.world),width:map.width,height:map.height,cellSizeM:s,terrain:[...groups.values()],waterFlow,models,instances,walkCells:map.cells.map(c=>({tile:c.tile,height:c.height,effect:c.effect||'normal',shape:tiles.get(c.tile).shape,walkable:tiles.get(c.tile).walkable}))};
 }
