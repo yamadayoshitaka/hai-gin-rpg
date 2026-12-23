@@ -42,6 +42,12 @@ export async function showCompiled(container,compiled){
  const animatedWaterfallTextures=['waterfall'].map(id=>terrainTextures.get(id)).filter(Boolean);
  let waterFrameAccumulator=0;
  const placedWaterTextures=new Map();
+ // Shared low-resolution sky reflection, no per-frame reflection render pass.
+ const waterSkyPixels=new Uint8Array(64*32*4);
+ for(let y=0;y<32;y++)for(let x=0;x<64;x++){const h=Math.sin(Math.PI*y/31),i=(y*64+x)*4;waterSkyPixels[i]=Math.round(65+110*h);waterSkyPixels[i+1]=Math.round(100+100*h);waterSkyPixels[i+2]=Math.round(145+85*h);waterSkyPixels[i+3]=255;}
+ const waterSky=new THREE.DataTexture(waterSkyPixels,64,32,THREE.RGBAFormat);
+ waterSky.mapping=THREE.EquirectangularReflectionMapping;waterSky.colorSpace=THREE.SRGBColorSpace;waterSky.needsUpdate=true;
+
  // Reuse one GPU material per terrain class. No per-cell material allocation.
  const terrainMaterialCache=new Map();
  // Temporarily remove the old visible 3D map while preserving source data, viewer controls and collision metadata.
@@ -154,7 +160,7 @@ export async function showCompiled(container,compiled){
     if('metalness' in mat)mat.metalness=0;
     if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
     const water=compiled.surfaceRequirements?.[t.assetId];
-    if(water?.surfaceType==='water'&&water.runtimeEnabled===true){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.side=THREE.DoubleSide;if(mat.normalMap){mat.normalMap=mat.normalMap.clone();mat.normalMap.wrapS=mat.normalMap.wrapT=THREE.RepeatWrapping;mat.normalMap.needsUpdate=true;placedWaterTextures.set(mat.normalMap,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
+    if(water?.surfaceType==='water'&&water.runtimeEnabled===true){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.metalness=0;mat.envMap=waterSky;mat.envMapIntensity=.7;mat.side=THREE.DoubleSide;if(mat.normalMap){mat.normalMap=mat.normalMap.clone();mat.normalMap.wrapS=mat.normalMap.wrapT=THREE.RepeatWrapping;mat.normalMap.needsUpdate=true;placedWaterTextures.set(mat.normalMap,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
     if(mat.map){
      mat.map.colorSpace=THREE.SRGBColorSpace;
      mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
