@@ -10555,22 +10555,6 @@
       "partDefinition": "unified/engine/candidates/BUILDING_DETAILED_001/assembly.json"
     },
     {
-      "id": "MAP_TILE_CANDIDATE_001",
-      "name": "高低差マップチップ",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "candidateModel": "unified/examples/MAP_TILE_CANDIDATE_001/candidate.glb",
-      "candidateRevision": "9c35ca754a2e5366711c6902f2c78f161cdbcffec87bcd0160e4194162201f1c",
-      "activeRevision": null,
-      "status": "candidate",
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "viewerEnabled": true,
-      "referenceAssetId": "MAP_TILE_REF_001",
-      "viewerMaterialId": "GRASS_DRAFT",
-      "candidateMetadata": "unified/examples/MAP_TILE_CANDIDATE_001/candidate.json"
-    },
-    {
       "id": "PERSON_STRATEGIST_002",
       "name": "軍師（人体・戦闘モーション新試作）",
       "categoryId": "person",
