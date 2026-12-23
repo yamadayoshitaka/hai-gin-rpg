@@ -118,14 +118,14 @@ function updateRock(){
  const geometry=rockGeometry.clone(),uv=geometry.attributes.uv;
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/2,uv.getY(i)*h/2);
  rockMesh=new THREE.Mesh(geometry,mat);rockMesh.scale.set(w/2,h/2,d/2);
- rockMesh.position.set(-2.5,h*.5+height(-2.5,-2),-2);
+ rockMesh.position.set(-2.5,h*.6+height(-2.5,-2),-2);
  rockMesh.rotation.y=.28;rockGroup.add(rockMesh);
  // A small scatter uses one shared geometry/material and a single instanced draw call.
  rockInstances=new THREE.InstancedMesh(rockGeometry,mat,12);
  for(let i=0;i<12;i++){
   const angle=i*2.39996,r=2.5+Math.sqrt(i)*.6,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
   const k=.12+(i%4)*.055;
-  rockDummy.position.set(x,height(x,z)+h*k*.45,z);
+  rockDummy.position.set(x,height(x,z)+h*k*.6,z);
   rockDummy.rotation.set(i*.13,i*1.7,i*.09);
   rockDummy.scale.set(w*k,h*k,d*k);
   rockDummy.updateMatrix();rockInstances.setMatrixAt(i,rockDummy.matrix);
