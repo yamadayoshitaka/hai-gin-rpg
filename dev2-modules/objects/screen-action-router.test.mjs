@@ -36,3 +36,15 @@ test('registry changes propagate without rebuilding the screen router',async()=>
  registry.items[0].status='disabled';
  assert.equal(router.resolveObject('two'),null);
 });
+
+test('real DEV2 field and dialogue screens are registered in the UI root',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url),'utf8'));
+ const actions=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url),'utf8'));
+ const known=new Set(root.components.map(x=>x.id));
+ const actionIds=new Set(actions.actions.map(x=>x.id));
+ for(const screen of root.screens){for(const slot of screen.components){assert.ok(known.has(slot.ref||slot.id));}}
+ for(const component of root.components){for(const action of Object.values(component.events||{}))assert.ok(actionIds.has(action),'missing action '+action);}
+ assert.ok(root.screens.some(x=>x.id==='field'));
+ assert.ok(root.screens.some(x=>x.id==='dialogue'));
+});
