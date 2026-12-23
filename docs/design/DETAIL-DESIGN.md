@@ -1656,3 +1656,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実機画像はr35表示でr36未反映。根本原因: movementHeading(dx,dz)=atan2(dx,dz)に対し、scene.mjsでswordsman.rotation.y=heading+PIと180度反転を加えていた。カメラのdesiredYaw=atan2(-dx,-dz)とは別に身体が逆方向を向く。
 - scene.mjs: swordsman.rotation.y=headingへ変更し、入力方向と身体正面を一致させる。SHA a3a120c0。viewer.html r37 SHA 3549ec0b。ビルド facing-axis-20261223-r37。
 - 注意: 既存簡易剣士と外部GLBの正面軸が同じとは限らず、個別モデルの軸補正が必要になる場合がある。r37公開/実機検証は未完了。旧環境変更なし。
+
+## 2026-12-23 r38 マップチップのリアル化・スマホ軽量化
+- 要望: マップチップをさらにリアルに、ただしAndroidスマホで軽量に。10倍は定量的な達成値ではなく品質目標。現時点で10倍達成とは判定しない。
+- scene.mjs: 地形材質をID/マテリアルごとに共有キャッシュしてマテリアル生成とGPU状態切替を削減。地表面はFrontSide、壁・崖など必要な面のみDoubleSide。ワールド座標連続UVを維持し、法線傾斜と低周波ワールド座標ノイズで頂点カラーを生成、法線マップと併用して地形の陰影と繰り返し感を改善。SHA 7a58b6c4。
+- terrain-textures.mjs: 共有256x256岩テクスチャに細かい風化層・亀裂、草に微細な色ムラを追加。実行時一度だけ生成、外部有料素材なし。SHA 33b69785。
+- viewer.html: r38 terrain-detail-20261223-r38。SHA 8ad4596e。
+- 注意: 既存岩草境界の三角形分割は残存し、ピクセル単位の材質ブレンドやLOD統合、GPUフレーム時間の実測は未実施。FrontSide化による地形裏面消失は仕様だが、地形三角形の巻き方向が逆なら非表示になるリスクあり。Actions・実機検証待ち。旧DEV/STAGE/PROD/OW・既存GLB変更なし。
