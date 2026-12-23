@@ -51,8 +51,9 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  assert.ok(html.includes("rockControls.forEach(e=>e.addEventListener('input',scheduleRockUpdate))"), 'rock control rebuilds must be frame-coalesced');
  assert.ok(html.includes('if(rockUpdatePending)return;'), 'rock rebuild must be scheduled only once per frame');
  assert.ok(html.includes('new THREE.InstancedMesh(rockGeometry,mat,12)'), 'rock scatter must reuse primary rock material');
- assert.ok(html.includes('h*.6+height(-2.5,-2)'), 'primary rock must follow local terrain height with clearance');
- assert.ok(html.includes('height(x,z)+h*k*.6'), 'instanced rocks must follow local terrain height with clearance');
+ assert.ok(html.includes('rockFootprintHeight(-2.5,-2,w*.35,d*.35)'), 'primary rock must follow local terrain height with clearance');
+ assert.ok(html.includes('rockFootprintHeight(x,z,w*k*.35,d*k*.35)'), 'instanced rocks must follow local terrain height with clearance');
+ assert.ok(html.includes('function rockFootprintHeight(x,z,halfW,halfD)'), 'rock footprint sampling must exist');
  assert.ok(html.includes('const slopeX=(height(-2.5+.2,-2)-height(-2.5-.2,-2))/.4'), 'main rock must sample terrain slope');
  assert.ok(html.includes('const sx=(height(x+.2,z)-height(x-.2,z))/.4'), 'scatter rocks must sample terrain slope');
  assert.ok(!html.includes('rockInstances.material.dispose()'), 'shared rock material must not be disposed twice');
