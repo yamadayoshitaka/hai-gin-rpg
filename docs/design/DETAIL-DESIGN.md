@@ -1,3 +1,7 @@
+### 2026-12-23 地形WebP候補と個別3Dビューアの実接続
+- `dev2-modules/objects/map-tiles/preview.html` SHA `46cacd24a89bcd46f8c561b288aaf96062b81a4a`。`generated/<material>.webp` が存在する場合、非同期ロードして地形メッシュに適用。WebP未登録なら従来の128px手続き型テクスチャへフォールバック。材質切替競合をbuildRevisionで防止し、読込済み画像をキャッシュ。
+- 既存 `.github/workflows/dev2-terrain-atlas-import.yml` が4x4原画のHTTPS URLから16件WebPを生成する導線として存在。今回原画URLは未提供で、生成WebP16件が登録済みとは確認していない。GLB生成、正式音源/物理、本番承認、実機検証は残る。
+
 ### 2026-12-23 16地形材質の軽量テクスチャ試験
 - `dev2-modules/objects/map-tiles/preview.html` SHA `28a24f16043213c719c5d3748ec1034999efe050`。16材質に決定的シードの128x128 CanvasTextureを作成し、繰返しと材質別キャッシュを適用。単色メッシュからテクスチャ試験メッシュへ移行。Android負荷を考慮してアニソトロピック上限4、各材質テクスチャを再利用。
 - 原画像の写真テクスチャ・WebP16枚・正式GLBではなく、手続き型のプレビュー素材。継ぎ目の実機視覚検証、FPS・実機動作、承認は未完了。旧DEV/STAGE/PROD/OWには変更なし。
