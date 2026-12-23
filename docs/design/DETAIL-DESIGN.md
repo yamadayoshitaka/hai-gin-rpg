@@ -3060,3 +3060,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - GitHub Actions `DEV2 terrain regression` run `51359545059` のjob `158675894355` ログで `tests/map-tile-registry.test.mjs` が `dev2-map-viewer-v1` を期待し、現行 `v2` と不整合のため失敗していることを確認。
 - `tests/map-tile-registry.test.mjs` の転送キー期待値を `v2` に更新。コミット `1667ce92c719cf058e90379956990727742e75ca`。
 - これはテスト契約の修正であり、黒い地形・実機3D歩行の修復完了を意味しない。新コミットのActions結果・公開・実機歩行は未確認。
+
+
+### 2026-12-23 地形回帰テスト二段階の失敗原因修正
+- Actions run `51360005325` の `Screen master and action routing regression` で `screen-action-router.test.mjs` が `status==='candidate'` 限定の旧人物フィルタを要求して失敗。ビューアは現在、登録済み人物も共通マスタから選択可能に変更済み。
+- `dev2-modules/objects/screen-action-router.test.mjs` の期待値を候補/登録済みモデルパスの検証に更新。SHA `759905b1e8e2aea3183cf424c778f21a167d6d34`。
+- テストの旧仕様依存を修正したものであり、実機3D描画・歩行の成功証拠ではない。公開と実機検証は別途必要。
