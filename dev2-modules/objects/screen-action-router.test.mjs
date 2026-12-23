@@ -124,3 +124,16 @@ test('3D map water audio UI event routes via screen/action/object masters',async
  assert.match(view,/screenRouter\.invoke\(/);
  assert.match(view,/createScreenActionRouter/);
 });
+
+test('map speed and retry UI events use registered common actions',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url)));
+ const master=JSON.parse(await readFile(new URL('./action-master.json',import.meta.url)));
+ const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
+ for(const [component,event,action] of [['walk-speed-slider','change','set_walk_speed'],['map-retry-button','press','reload_map_viewer']]){
+  assert.equal(root.components.find(c=>c.id===component).events[event],action);
+  assert.ok(root.screens.find(s=>s.id==='objects/map-studio/viewer').components.some(c=>c.ref===component));
+  assert.ok(master.actions.some(a=>a.id===action));
+  assert.match(html,new RegExp('componentId:[\\x27\\x22]'+component));
+ }
+});
