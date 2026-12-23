@@ -26,3 +26,27 @@ import {readFileSync as readWaterFile} from 'node:fs';
 const waterAssy=JSON.parse(readWaterFile(new URL('../dev2-modules/objects/map-tiles/ASSY_WATER_FLOW_001.json',import.meta.url)));
 if(waterAssy.objectId!=='ASSY_WATER_FLOW_001'||waterAssy.approved!==false||waterAssy.parts.length!==5)throw Error('water ASSY invalid');
 if(!waterAssy.interfaces.terrain.geometryIndependent||waterAssy.presets.wideRiver.widthM<=waterAssy.presets.stream.widthM)throw Error('water ASSY terrain independence / width presets invalid');
+
+
+test('rock assembly preview physics and viewer wiring are consistent',()=>{
+ const rock=load('ASSY_ROCK_001.json');
+ assert.equal(rock.objectId,'ASSY_ROCK_001');
+ assert.equal(rock.approved,false);
+ assert.equal(rock.implementationStatus.physics,'preview-only');
+ assert.equal(rock.optimization.gpuInstancing,'preview-implemented');
+ const physics=rock.physicsPreview;
+ assert.ok(physics.fragmentCount>=1&&physics.fragmentCount<=64);
+ assert.ok(physics.gravityMps2>0);
+ assert.ok(physics.restitution>=0&&physics.restitution<=1);
+ assert.ok(physics.horizontalDamping>=0&&physics.horizontalDamping<=1);
+ for(const material of rock.parts[0].parameters.materialOptions){
+  assert.ok(Number.isFinite(physics.fractureThresholdByMaterial[material]));
+  assert.ok(physics.fractureThresholdByMaterial[material]>=physics.impactRange[0]);
+  assert.ok(physics.fractureThresholdByMaterial[material]<=physics.impactRange[1]);
+ }
+ const html=readFileSync(new URL('preview.html',root),'utf8');
+ for(const id of ['rockEnabled','rockWidth','rockHeight','rockDepth','rockMaterial','rockImpact','rockRestore','rockImpulse'])
+  assert.ok(html.includes('id="'+id+'"'),id);
+ for(const binding of ['rockPhysics.fragmentCount','rockPhysics.fractureThresholdByMaterial','rockPhysics.gravityMps2','rockPhysics.restitution','rockPhysics.horizontalDamping'])
+  assert.ok(html.includes(binding),binding);
+});
