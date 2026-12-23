@@ -23,10 +23,10 @@ function refreshSubcategories(){const c=catalogCategories.find(x=>x.id===$('cate
 function refreshCatalog(){const category=catalogCategories.find(x=>x.id===$('category').value);const sub=category?.children.find(x=>x.id===$('subcategory').value);const ids=new Set(sub?.items||[]);
 if(category?.id==='terrain'){const matches=t.tiles.filter(t=>ids.has(t.id));$('tile').replaceChildren(...matches.map(t=>new Option(t.name,t.id)));$('mode').value='terrain';$('placementType').value='single-cell';}
 else{const domain=category?.id==='buildings'?'building':category?.id==='nature'?'object':category?.id==='interior'?'object':category?.id==='characters'?'person':category?.id==='effects'?'effect':null;const matches=[...assets.values()].filter(a=>{if(domain&&a.domain!==domain)return false;const key=(a.categoryId||'').toLowerCase();const name=(a.name||'').toLowerCase();const rules={'trees':/tree|樹|木/,'rocks':/rock|stone|岩|石/,'vegetation':/grass|flower|plant|草|花/,'structures':/castle|house|building|bridge|tower|城|家|橋|塔|建物/,'infrastructure':/fence|rail|road|wall|gate|柵|道路|壁|門/,'furniture':/chair|table|furniture|椅子|机|家具/,'people':/human|person|character|人物|兵士/,'creatures':/monster|animal|creature|獣|魔物/,'environment':/light|weather|effect|sound|光|雨|雪|音/};const pattern=rules[sub?.id];return !pattern||pattern.test(key+' '+name)||ids.has(a.id);});$('asset').replaceChildren(...matches.map(a=>new Option(a.name,a.id)));$('mode').value='place';$('placementType').value='free';}
-const candidate=sub?.id==='rocks'&&category?.id==='nature'?placementCatalog.assemblyReferences?.ASSY_ROCK_001:null;
+const candidate=sub?.id==='rocks'&&category?.id==='nature'?placementCatalog.assemblyReferences?.ASSY_ROCK_001:sub?.id==='water'&&category?.id==='terrain'?placementCatalog.assemblyReferences?.ASSY_WATER_FLOW_001:null;
 $('assemblyPreview').hidden=!candidate;
 if(candidate){$('assemblyPreview').href=candidate.preview;$('asset').replaceChildren(...[...$('asset').options].filter(o=>o.value!=='ASSY_ROCK_001')); }
-$('catalogStatus').textContent=category?.name+' / '+(sub?.name||'')+'（該当登録 '+(category?.id==='terrain'?$('tile').options.length:$('asset').options.length)+' 件）'+(candidate?' / 岩石ASSYは未承認のため3D確認のみ':'');}
+$('catalogStatus').textContent=category?.name+' / '+(sub?.name||'')+'（該当登録 '+(category?.id==='terrain'?$('tile').options.length:$('asset').options.length)+' 件）'+(candidate?' / 未承認ASSYは専用3D品質確認のみ':'');}
 $('category').onchange=refreshSubcategories;$('subcategory').onchange=refreshCatalog;
 
 const showcase=createTerrainShowcase(tiles);
