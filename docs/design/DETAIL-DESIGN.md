@@ -3134,3 +3134,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Android r49画像で草状の巨大な壁、空色の大穴、UVの伸びを確認。従前のXZ寸法合わせのみではGLB内部の原点ずれを補正できないため、セル中心と地面基準高さへ実際のBox3から位置合わせする修正を `scene.mjs` に追加。コミット `c140db4de157ee1dd71c36034f50ff594e917f22`。
 - `scene.mjs`/`viewer.html` のビルド識別をr50へ更新。コミット `8e9e917b2a912dff0607c62f140bbb4bcdcb4737` / `73cb90c42a5d3999807807f5838fa17cb8247268`。
 - 元GLBの頂点形状・UV・地形タイル同士の隙間については未検証。空洞と巨大壁が必ず解消するとは断定しない。統合・公開・実機確認待ち。
+
+
+### 2026-12-24 全マップチップGLB寸法・UV診断の追加
+- `dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs` を追加（`fe7ea284`）。共通registryの登録マップチップ全件のGLBヘッダー、メッシュPOSITION min/max、UVアクセサ有無、材質数、中心位置、縦横比を読み取りログ出力。元GLB変更・手続き型テクスチャ再生成なし。
+- `.github/workflows/dev2-terrain-regression.yml` に診断工程追加（`69f69f05`）。異常形状はログにwarningを出すが、形状修正の可否は元データ確認後に判断。CI結果待ち。
+- r50統合run `51365970281` 成功、公開run `51366080898` は進行中（前回確認時）。
