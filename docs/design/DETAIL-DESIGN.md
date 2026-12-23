@@ -3241,3 +3241,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - import_photo_pbr.py に環境変数 DEV2_PBR_SOURCES による独立取得対象指定を追加（919d9953135f1a6eb6689e20f2317b47710b2ac6）。既存11種の既定値は維持。
 - .github/workflows/dev2-terrain-special-materials.yml を追加（cfd066b8ff0c57e5bab98721ae9a4c0ceaf42f4b）。dev2-objects限定、Ice001/Lava001のCC0候補取得、成果物保存、2件成功必須。run 51380206324 起動確認、確認時in_progress。素材IDの有効性、取得、GLB生成、登録、公開は未確認。
 - 川・浅瀬・滝は透明度・流動・形状を個別に扱う。旧環境変更なし。
+
+
+### 2026-12-24 水系3種の材質要件
+- registry.json の川・浅瀬・滝に materialCandidateRequirements を追加（03284f106619e90cf3b2835d919533b8b0bf5b5d）。配置方向に従う流動、透明、水平方向/垂直形状。仮流速1/0.25/3m/s。runtimeEnabled=false、既存IDと有効状態維持。
+- 描画実装・実機検証・公開未確認。旧環境変更なし。
