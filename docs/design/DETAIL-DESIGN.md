@@ -1523,3 +1523,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 Run #113 (51227271857) はGLB36/36と地形テスト成功後、esbuild CLI未対応 `--node-path` で失敗。バンドル生成用依存を一時node_modulesへ導入しシンボリックリンクでThree.js解決する方式へ修正（b017340f→82a1bb35）。地形手続き型テクスチャを128pxから256pxへ拡大し、mipmap/三線形縮小フィルタ・異方性2を指定（7b89332c）。13種類を256x256 RGBAで保持する場合、ミップマップ込みGPU使用量概算は約4.3MiB（13×256²×4×4/3）であり実測値ではない。**写真品質PBR画像・法線マップは未実装、256px手続き型テクスチャは中間改善。** Actions再検証とPages反映は未確認。
 
 - 2026-12-23 地形法線マップ追加: `terrain-textures.mjs` の13種類256px手続き型ベースカラーのうち水/滝を除く11種類に、画像輝度差から算出したタイル繰返し可能なタンジェント空間ノーマルマップを追加（f4609aca）。`scene.mjs` の MeshStandardMaterial.normalMap / normalScale(.45,.45) に接続（8425bbef）。地形シーンソース・テクスチャ変更で統合起動するようパスフィルタを追加（0c40ea0c）。法線マップ込み概算GPU容量約7.9MiB（24枚256px RGBA mipmap）で実測ではない。画像写真ベースPBR素材とは異なり自作手続き型の凹凸表現。統合/公開/実機検証は別途確認。
+
+- 2026-12-23 実測Actions結果: Run #115 (51227479312) success、GLB36/36、esbuildでscene.bundle.js 1.7MB生成、dev2統合コミットa7f93e7。法線マップを含むRun #116は確認時in_progress。スマホ配信サイズを抑えるため統合時のesbuildに`--minify`追加（c0a88b71）。圧縮後サイズ・Pages反映・実機fpsは未検証。
