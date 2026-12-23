@@ -108,9 +108,11 @@ let rockMesh=null,rockInstances=null,rockFragments=null,rockBreakTime=0,fragment
 const rockDummy=new THREE.Object3D();
 function rockFootprintHeight(x,z,halfW,halfD){
  // Sample terrain under the center and four footprint corners to reduce slope clipping.
- let top=height(x,z);
+ const center=height(x,z);
+ let top=center;
  for(const dx of [-halfW,halfW])for(const dz of [-halfD,halfD])top=Math.max(top,height(x+dx,z+dz));
- return top;
+ // Blend toward the center to avoid visibly hovering above the downhill edge.
+ return center+(top-center)*.7;
 }
 function updateRock(){
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null}
