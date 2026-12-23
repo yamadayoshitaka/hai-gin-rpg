@@ -127,9 +127,9 @@ import {riverFlowAt} from './terrain.mjs';
  const compiled=compileMap(river,palette,new Map());
  for(const id of ['water','soil']){
   const group=compiled.terrain.find(g=>g.id===id);
-  assert.equal(group.vertices.length/3,16, '3x3 indexed surface has 16 unique vertices');
-  assert.equal(group.indices.length,54,'3x3 surface has 18 triangles');
-  assert.equal(group.uvs.length,32,'UVs are assigned per unique vertex');
+  assert.equal(group.vertices.length/3,49, '6x6 indexed surface has 49 unique vertices');
+  assert.equal(group.indices.length,216,'6x6 surface has 72 triangles');
+  assert.equal(group.uvs.length,98,'UVs are assigned per unique vertex');
  }
  console.log('indexed layered river surface compaction passed');
 }
