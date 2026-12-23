@@ -63,8 +63,8 @@ import {riverLayerMeshes} from './terrain.mjs';
 {
  const river={width:3,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0},{tile:'grass',height:1}],instances:[]};
  const {water,bed}=riverLayerMeshes(river,1,0);
- assert.equal(water.indices.length,54);
- assert.equal(bed.indices.length,54);
+ assert.equal(water.indices.length,216);
+ assert.equal(bed.indices.length,216);
  assert(water.vertices.every(Number.isFinite));
  assert(bed.vertices.every(Number.isFinite));
  assert(Math.min(...water.vertices.filter((_,i)=>i%3===0))>-1,'river shoreline must retract');
@@ -79,8 +79,8 @@ import {riverLayerMeshes} from './terrain.mjs';
 {
  const map={width:2,height:1,cellSizeM:2,cells:[{tile:'water',height:0},{tile:'water',height:0}],instances:[]};
  const left=riverLayerMeshes(map,0,0).water.vertices,right=riverLayerMeshes(map,1,0).water.vertices;
- for(let iz=0;iz<=3;iz++){
-  const a=(iz*4+3)*3,b=(iz*4)*3;
+ for(let iz=0;iz<=6;iz++){
+  const a=(iz*7+6)*3,b=(iz*7)*3;
   assert.equal(left[a],1,'left water east edge must reach cell boundary');
   assert.equal(right[b],-1,'right water west edge must reach cell boundary');
   assert.equal(left[a+1],right[b+1],'adjacent water elevations must match');
