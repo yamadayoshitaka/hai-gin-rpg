@@ -3282,3 +3282,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 水系素材取得
 - .github/workflows/dev2-terrain-water-materials.yml 76cf374bd9df84b4f4787a741836bab4130187e1。Water001を川・浅瀬・滝の候補として取得する試験。素材の存在・必要マップ・ライセンスは取得結果で確認し、不足時は不採用。3件成功を必須とする。既存ID・旧環境変更なし。
+
+
+### 2026-12-24 水系描画回帰成功・取得起動修正
+- 3b8d153e の6 Actions全成功（統合51447600567、回帰51447600628、bundle51447600535、REG04/05/07）。公開・実機未確認。
+- 水素材取得workflowのpush pathsが旧特殊地形ファイルを指していたため未起動。6dc20aa9495bdcd7d10f3f56e388b243a0496cbfで自身のパスへ修正。取得成功は未確認。旧環境変更なし。
