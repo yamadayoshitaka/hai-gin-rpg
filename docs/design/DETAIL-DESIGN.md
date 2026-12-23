@@ -1,3 +1,8 @@
+### 2026-12-23 地形材質16件の一覧からの品質検証導線
+- `registry.html` に登録済み16件の未承認地形材質候補から、個別3D試験・流水/破壊音試聴への導線を追加。SHA `7b3be7dc81e98015271baafb90ef9103ea672261`。
+- `map-tiles/preview.html` は URL の `material` と `shape` を読み込み、一覧から川モードを指定可能。SHA `f1bf65d6e832233371b1494fab2ae61cc2e0eb0f`。
+- 16件は材質候補の仮登録であり、正式なGLB/テクスチャ完成品ではない。個別アクション・音源正式マスタとの統合、実機品質確認は未完了。公開反映はActionsで確認が必要。
+
 ### 2026-12-23 マップチップアクション→音源（試聴段階）
 - Three.js OrbitControls の裸の `three` import がブラウザで解決できない問題を importmap で修正。マップチップ個別3Dビューア `dev2-modules/objects/map-tiles/preview.html` SHA `5e70249d0def8dfcc1dd788b94312a3dad6a54c9`。
 - イベントマスタ `dev2-modules/objects/map-tiles/action-sound-master.json` SHA `f7319ec2016288ff481504b33deb55105038646d` を新設。`water.flow`→ループ合成流水音、`rock.break`→単発合成破壊音。ボタンによるユーザー操作時のみWebAudio起動、音量調整、流水停止対応。イベントIDと音源IDを分離。
