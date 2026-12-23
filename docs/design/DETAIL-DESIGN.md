@@ -2989,3 +2989,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/map-studio/world-hierarchy.json` を追加。既存の `hierarchy.mjs` スキーマに従い、`silver-reign-world` (world) → `erindor` (continent) の親子を定義。コミット `223c3aad691e4966981295d14949ec5933800716`。
 - `dev2-modules/objects/map-studio/hierarchy.html` は世界階層JSONを起動時に取得・検証。端末保存分の追加ノードをマージし、マスタ定義済みノードを優先する。コミット `18e0151c102eff1f7476fa9dcdb01fff79e89dcf`。
 - 注意: 大陸配下のtown/block/map登録や3D描画の公開・実機検証は未完了。世界階層の基礎接続までを実装した段階。
+
+
+### 2026-12-23 エリンドル大陸→2D配置エディタ導線
+- `world-hierarchy.json` の `erindor` 大陸ノードに `layoutPath: erindor-layout.json` を設定。SHA `4ecc1e7bc5b89c2fe2ffb30cf2466444031c502c`。
+- `hierarchy.html` で `continent` ノードの登録 `layoutPath` から「大陸2Dマップを編集」リンクを構築。SHA `b928b82b296fd806ca0e7457fdc8397868c1cf03`。
+- `index.html` はクエリ `layout` で渡されたファイル名を検証して初期配置を取得。SHA `72019199c78d28a679f30ed73f028236565674c4`。
+- 既存の端末保存配置は引き続き優先するため、保存データがある端末では初期配置が置き換わらない仕様。公開/実機検証は未確認。
