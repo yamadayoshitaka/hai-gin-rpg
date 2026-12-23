@@ -36,6 +36,9 @@ export async function showCompiled(container,compiled){
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
  const terrainTextures=createTerrainTextures(THREE);
+ // Shared GPU texture UV animation: water flows without per-cell meshes or texture regeneration.
+ const animatedWaterTextures=['water','waterfall'].map(id=>terrainTextures.get(id)).filter(Boolean);
+ let waterFrameAccumulator=0;
  // Reuse one GPU material per terrain class. No per-cell material allocation.
  const terrainMaterialCache=new Map();
  for(const g of compiled.terrain){
@@ -194,6 +197,9 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  };
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+ waterFrameAccumulator+=dt;
+ if(waterFrameAccumulator>=1/24){for(const texture of animatedWaterTextures){texture.offset.x=(texture.offset.x+waterFrameAccumulator*.012)%1;texture.offset.y=(texture.offset.y+waterFrameAccumulator*.025)%1;}waterFrameAccumulator=0;dirty=true;}
+
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
  if(held){const [x,z]=held;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=moveWalker(map,tiles,obstacles,walker,(x*Math.cos(stickMoveYaw)+z*Math.sin(stickMoveYaw))*dt*speedLimit,(z*Math.cos(stickMoveYaw)-x*Math.sin(stickMoveYaw))*dt*speedLimit);}
