@@ -47,6 +47,7 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  const html=readFileSync(new URL('preview.html',root),'utf8');
  for(const id of ['rockEnabled','rockWidth','rockHeight','rockDepth','rockMaterial','rockImpact','rockRestore','rockImpulse'])
   assert.ok(html.includes('id="'+id+'"'),id);
+ assert.ok(html.includes('fragmentBodies.some(b=>!b.settled)'), 'settled fragments must not trigger perpetual GPU matrix uploads');
  for(const binding of ['rockPhysics.fragmentCount','rockPhysics.fractureThresholdByMaterial','rockPhysics.gravityMps2','rockPhysics.restitution','rockPhysics.horizontalDamping','rockPhysics.frameDeltaMaxSeconds','impactControl.min=String(configuredImpactMin)','impactControl.max=String(configuredImpactMax)'])
   assert.ok(html.includes(binding),binding);
 });
