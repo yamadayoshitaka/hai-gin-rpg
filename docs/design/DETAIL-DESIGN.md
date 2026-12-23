@@ -2716,3 +2716,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `5c8c1776ca9796e4a07b8cbc24824bac7da4cb3a` pushのActions: DEV2統合 `51314059202`、REG07 `51314059203`、REG04 `51314059138`、REG05 `51314059040`、地形回帰 `51314059143` は全件success。統合job `158520382301` のImportおよびRequest immediate DEV2 Pages publicationもsuccess。
 - `dev2-modules/objects/map-studio/viewer.html`: `pagehide` で `DEV2_MAP_ACTION_AXES` をゼロに戻し、ページ離脱・履歴遷移時に入力が残ることを防止。SHA `a87f5e43044c121cfc3ffde63856a24e1f4a3a77`。
 - 公開先Pagesの実表示およびスマホ実機操作は未確認。新しいpagehide変更に対するCI結果も別途確認する。
+
+### 2026-12-23 pagehide停止統合検証とデッドゾーン設定補正
+- `a87f5e43044c121cfc3ffde63856a24e1f4a3a77` のActions: REG07 `51314436719`、REG04 `51314436734`、地形回帰 `51314436671`、REG05 `51314436686` はsuccess。DEV2統合 `51314436704` のjob `158521645899` はsuccess、ImportおよびRequest immediate DEV2 Pages publicationもsuccess。
+- `dev2-modules/objects/map-studio/viewer.html`: `deadZone` のフォールバックを `||0.12` から `??(1/6)` に変更。マスタで明示された0を無効値扱いしない。未定義時の既存シーン互換デッドゾーンも7/42に統一。SHA `52973a6c2130161acb9eb5d6161833e6007b0f85`。
+- 最新補正に対するCI/公開サイト反映/スマホ実機の操作確認は未確認。
