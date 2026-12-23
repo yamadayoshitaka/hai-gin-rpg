@@ -120,8 +120,8 @@ window.addEventListener('blur',releaseRoutedStick);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseRoutedStick()});
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
- const {readTransfer}=await import('./map-transfer.mjs');
- const layout=new URLSearchParams(location.search).get('layout')||'erindor-layout.json';if(!/^[A-Za-z0-9_-]+\.json$/.test(layout))throw Error('不正な配置パス');const transferred=new URLSearchParams(location.search).get('editor')==='1'?await readTransfer(layout==='erindor-layout.json'?'dev2-map-viewer-v2':'dev2-map-viewer-v2:'+layout):null;
+ const {readTransfer,mapTransferKey}=await import('./map-transfer.mjs');
+ const layout=new URLSearchParams(location.search).get('layout')||'erindor-layout.json';if(!/^[A-Za-z0-9_-]+\.json$/.test(layout))throw Error('不正な配置パス');const transferred=new URLSearchParams(location.search).get('editor')==='1'?await readTransfer(mapTransferKey(layout)):null;
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
