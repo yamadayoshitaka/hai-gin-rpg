@@ -2853,3 +2853,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 人物登録の誤削除を復旧
 - 222件→1件の共通registry整理で人物2件まで誤って除外した。ユーザーのスクリーンショットで人物が消えたと報告。アーカイブ `docs/design/archive/registry-before-single-house-20261223.json` から `PERSON_STRATEGIST_002` と `PERSON_ENVELOPE_EXPERIMENT_001` の元レコードを復旧した。registry SHA `e31cf0de883cfed9fac6453769e7f35854b87818`。現行19件（家1＋マップチップ16＋人物2）。人物GLB再生成なし。公開画面・人物動作は未検証。
 - 物理・アクション検証画面の `MAP_TILE_SEAMLESS_ROCK` について「3Dモデル未登録」表示。マップチップのsurface.repoPathと従来のcandidateModelを混同している可能性。画面側の読み込み実装と公開反映を別途検証する。
+
+### 2026-12-23 共通3Dビューアのマップチップ参照対応
+- `dev2-modules/objects/viewer.html` は従来 `candidateModel` または generated候補のみを参照し、`surface.repoPath` の登録済みマップチップ16種を読めなかった。`map_tile` は `surface.repoPath` を優先し、GLBパスの同一origin/配下/拡張子を検査する。従来人物・建物は候補モデルの参照を維持。修正SHA `240affa6f9e82b15fc37a94338428b5c491479a1`。
+- `MAP_TILE_SEAMLESS_GRASS` の登録例は `map-tiles/glb/grass.glb` と `map-tiles/generated/grass.webp`。モデルの再生成は行わない。
+- 物理・アクション検証画面の「3Dモデル未登録」表示は別画面の実装であり、今回のviewer.html修正だけで解消したとはみなさない。統合・公開・実機表示未検証。
