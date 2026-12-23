@@ -97,9 +97,11 @@ function pbrMaterial(id){
 const rockControls=['rockEnabled','rockWidth','rockHeight','rockDepth','rockMaterial'].map(id=>document.getElementById(id));
 const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
-let rockMesh=null;
+let rockMesh=null,rockInstances=null;
+const rockDummy=new THREE.Object3D();
 function updateRock(){
  if(rockMesh){rockGroup.remove(rockMesh);rockMesh.geometry.dispose();rockMesh.material.dispose();rockMesh=null}
+ if(rockInstances){rockGroup.remove(rockInstances);rockInstances.dispose();rockInstances.material.dispose();rockInstances=null}
  if(!rockControls[0].checked)return;
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
  const id=rockControls[4].value,mat=pbrMaterial(id);
@@ -109,6 +111,17 @@ function updateRock(){
  rockMesh=new THREE.Mesh(geometry,mat);rockMesh.scale.set(w/2,h/2,d/2);
  rockMesh.position.set(-2.5,h*.5+height(-2.5,-2),-2);
  rockMesh.rotation.y=.28;rockGroup.add(rockMesh);
+ // A small scatter uses one shared geometry/material and a single instanced draw call.
+ rockInstances=new THREE.InstancedMesh(rockGeometry,pbrMaterial(id),12);
+ for(let i=0;i<12;i++){
+  const angle=i*2.39996,r=2.5+Math.sqrt(i)*.6,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
+  const k=.12+(i%4)*.055;
+  rockDummy.position.set(x,height(x,z)+h*k*.45,z);
+  rockDummy.rotation.set(i*.13,i*1.7,i*.09);
+  rockDummy.scale.set(w*k,h*k,d*k);
+  rockDummy.updateMatrix();rockInstances.setMatrixAt(i,rockDummy.matrix);
+ }
+ rockInstances.instanceMatrix.needsUpdate=true;rockGroup.add(rockInstances);
 }
 rockControls.forEach(e=>e.addEventListener('input',updateRock));
 function height(x,z){const base=.27*Math.sin(x*.6)*Math.cos(z*.52)+.15*Math.sin(x*1.4+z*.5);const slope=-z*.13;const river=Math.exp(-Math.pow((x-.6*Math.sin(z*.45))/Math.max(.4,waterWidth*.48),4));if(shape.value==='river')return slope+base*.45-1.5*river;if(shape.value==='flat')return base*.16;if(shape.value==='cliff')return base+1.6*Math.tanh(x*2);return slope+base;}
