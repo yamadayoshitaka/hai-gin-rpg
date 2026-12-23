@@ -2261,3 +2261,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `27b39c897b7cee3d20fad665b260615483b8bc36`, `36a0912b57b16077e6a8a19f109874e0d9ad2971`。
 - 検証: GitHub Actions・公開・Pixel実機の反映はこれから確認。静的コード変更のみ実施。
 - 未解決: Pixel実機での全画面表示とIndexedDB大容量遷移の再検証、実バイト進捗表示。
+
+### 2026-12-23 流水ASSYの2Dカタログ独立登録
+- 原因: 流水ASSYは専用プレビューに接続済みだが、本編3Dマップのscene.bundle.jsにASSY_WATER_FLOW_001参照がなく配置未接続。
+- 対象: `dev2-modules/objects/map-studio/placement-catalog.json`。
+- 変更: `assemblyReferences.ASSY_WATER_FLOW_001` を追加。4プリセットと未承認状態を保持し、通常地形タイルのitems不変条件を維持。
+- コミット: `4888a1f62ab259ca3f5289dc16a84b250b138b94`。
+- 検証: JSON構造の更新済み。Actions/統合/公開は未確認。
+- 未解決: 2D配置UI・保存・コンパイル・3Dレンダラー実接続、実機確認。カタログ登録のみを本編反映完了と扱わない。
