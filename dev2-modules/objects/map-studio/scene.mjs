@@ -10,7 +10,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='candidate-loader-20261223-r40';
+export const MAP_VIEWER_BUILD_ID='river-flow-20261223-r41';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -206,7 +206,7 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
- if(waterFrameAccumulator>=1/24){for(const texture of animatedWaterTextures){texture.offset.x=(texture.offset.x+waterFrameAccumulator*.012)%1;texture.offset.y=(texture.offset.y+waterFrameAccumulator*.025)%1;}waterFrameAccumulator=0;dirty=true;}
+ if(waterFrameAccumulator>=1/24){const flow=compiled.waterFlow||{dx:0,dz:0};for(const texture of animatedWaterTextures){texture.offset.x=(texture.offset.x+waterFrameAccumulator*flow.dx*.025)%1;texture.offset.y=(texture.offset.y+waterFrameAccumulator*flow.dz*.025)%1;}waterFrameAccumulator=0;if(flow.dx||flow.dz)dirty=true;}
 
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
