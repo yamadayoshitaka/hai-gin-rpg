@@ -3035,3 +3035,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/index.html` は2D配置を `silver-reign-map` 形式へコンパイルし、IndexedDBキー `dev2-map-viewer-v2` へ書き込み後 `viewer.html?editor=1` へ遷移する既存実装を確認。
 - `map-studio/viewer.html` は `editor=1` のときだけ同キーを読み込み、直接表示時の旧プレビューデータ再利用を遮断。条件式 `&&true` を除去。コミット `3d6c9a4dabf67d7f993c25609502f2c70d01b32a`。
 - 空の2Dマップも転送可能なコード構造。GitHub Actions一覧では `23334857` の登録検証3件成功、地形回帰1件失敗を確認。今回コミットの公開・実機3D描画成功は未確認。今後はブラウザ実描画と統合公開を確認すること。
+
+
+### 2026-12-23 2D→3D→人物選択→歩行導線の追加修正
+- 3Dビューアのテスト人物選択条件を `candidateModel` 限定から `candidateModel` / `activeModel` / `surface.repoPath` に拡張。`testAvatarModel` に解決済みモデルパスを渡す。対象 `map-studio/viewer.html`、コミット `8a8d2cdefc4ba6d6e352c64e03bf494d74309eb3`。
+- 2Dエディタの3D表示実行前に、共通マスタ上の `map_tile` に該当する配置が1件以上あることを検証し、空マップを歩行可能と誤認させない。対象 `map-studio/index.html`、コミット `8bc83e1e0c5ae5f528d7c2bc5da38f374fb71730`。
+- 現状、実機での3D描画・人物モデル読込・歩行操作の成功は未確認。登録マップチップを2Dに配置し、3D表示後に人物を選択してスティック歩行を確認する必要あり。旧594配置は復元しない。
