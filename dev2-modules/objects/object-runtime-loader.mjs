@@ -7,8 +7,9 @@ export async function loadApprovedRuntimeObject({registry,transfers,objectId,bas
  if(!resolved.ok)return {...resolved,loaded:false};
  const base=new URL(baseUrl);
  if(!['https:','http:'].includes(base.protocol))throw new TypeError('HTTP(S) base URL required');
- const url=new URL(resolved.path,base);
- if(url.origin!==base.origin||!url.pathname.startsWith(base.pathname.endsWith('/')?base.pathname:base.pathname+'/'))
+ const basePath=base.pathname.endsWith('/')?base.pathname:base.pathname+'/';
+ const url=new URL(resolved.path,new URL(basePath,base));
+ if(url.origin!==base.origin||!url.pathname.startsWith(basePath))
   return {ok:false,loaded:false,objectId,diagnostics:[{code:'RUNTIME_MODEL_URL_OUTSIDE_BASE',objectId}]};
  const model=await loadModel(url.href,{objectId,revision:resolved.revision,sha256:resolved.sha256,bindings:resolved.bindings});
  return {...resolved,loaded:true,url:url.href,model};
