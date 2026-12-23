@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dev2-modules/objects/map-tiles/glb dev2-modules/objects/map-tiles/generated dev2-modules/objects/registry.json dev2-modules/objects/upload-inbox
+          git add -A -- dev2-modules/objects/map-tiles dev2-modules/objects/registry.json dev2-modules/objects/upload-inbox
           if git diff --cached --quiet; then
             echo "No new assets"
             exit 0
