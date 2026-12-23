@@ -24,4 +24,12 @@ with tempfile.TemporaryDirectory() as root:
             assert im.format=='WEBP'
             assert max(abs(a-b) for a,b in zip(im.getpixel((0,32)),im.getpixel((63,32))))<32
             assert max(abs(a-b) for a,b in zip(im.getpixel((32,0)),im.getpixel((32,63))))<32
-    print('terrain atlas 16 material generation / unapproved gate passed')
+    for kwargs in ({'tile_size':31},{'tile_size':63},{'quality':0},{'border':32}):
+        try:
+            run(src,root/'invalid',**kwargs)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'invalid atlas settings accepted: {kwargs}')
+    assert not (root/'invalid').exists(), 'invalid settings must not write candidate files'
+    print('terrain atlas 16 material generation / unapproved gate / invalid input tests passed')
