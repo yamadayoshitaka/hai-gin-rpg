@@ -35,6 +35,25 @@ export function compileMap(map,tiles,assets){
     }
     for(const index of mesh.indices)g.indices.push(offset+index);
    }
+   // Lightweight shared foam ribbons along exposed river banks (one batched mesh).
+   const foam=groups.get('water-foam')||{id:'water-foam',color:'#d9f5f1',materialId:'TERRAIN_WATER',vertices:[],indices:[],uvs:[]};
+   groups.set('water-foam',foam);
+   const n=6,water=layers.water.vertices;
+   const addFoam=(a,b)=>{
+    const ax=water[a*3]+cx,az=water[a*3+2]+cz,bx=water[b*3]+cx,bz=water[b*3+2]+cz;
+    const dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);
+    if(len<.001)return;
+    const nx=-dz/len*.035,nz=dx/len*.035,ay=water[a*3+1]+.026,by=water[b*3+1]+.026;
+    const k=foam.vertices.length/3;
+    foam.vertices.push(ax-nx,ay,az-nz,ax+nx,ay,az+nz,bx-nx,by,bz-nz,bx+nx,by,bz+nz);
+    foam.uvs.push(0,0,1,0,0,1,1,1);
+    foam.indices.push(k,k+2,k+1,k+1,k+2,k+3);
+   };
+   const wet=(x,z)=>x>=0&&z>=0&&x<map.width&&z<map.height&&map.cells[z*map.width+x].tile==='water';
+   if(!wet(tx-1,tz))for(let k=0;k<n;k++)addFoam(k*(n+1),(k+1)*(n+1));
+   if(!wet(tx+1,tz))for(let k=0;k<n;k++)addFoam(k*(n+1)+n,(k+1)*(n+1)+n);
+   if(!wet(tx,tz-1))for(let k=0;k<n;k++)addFoam(k,k+1);
+   if(!wet(tx,tz+1))for(let k=0;k<n;k++)addFoam(n*(n+1)+k,n*(n+1)+k+1);
    return;
   }
   const mesh=smoothTerrainCellMesh(map,tiles,tx,tz,corners,rockNearby3),cx=(tx+.5)*s,cz=(tz+.5)*s;
