@@ -68,7 +68,7 @@ export async function showCompiled(container,compiled){
    const mapTexture=terrainTextures.get(g.id);
    const roughnessByMaterial={TERRAIN_GRASS:.98,TERRAIN_SOIL:1,TERRAIN_SAND:1,TERRAIN_SNOW:.94,TERRAIN_WATER:.08,STONE:.9};
    const normalTexture=terrainTextures.get(g.id+':normal')||null;
-   material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,normalMap:normalTexture,normalScale:new THREE.Vector2(.45,.45),roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,vertexColors:true,side:vertical?THREE.DoubleSide:THREE.FrontSide});
+   material=new THREE.MeshStandardMaterial({color:mapTexture?0xffffff:g.color,map:mapTexture||null,normalMap:normalTexture,normalScale:new THREE.Vector2(.45,.45),roughness:roughnessByMaterial[terrainMaterialId]??.92,metalness:0,vertexColors:true,transparent:g.id==='water',opacity:g.id==='water'?.68:1,depthWrite:g.id!=='water',side:vertical?THREE.DoubleSide:THREE.FrontSide});
    material.userData.materialId=terrainMaterialId;terrainMaterialCache.set(key,material);
   }
   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(terrainTextures.has(g.id)?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
