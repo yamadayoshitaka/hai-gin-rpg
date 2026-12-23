@@ -2681,3 +2681,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 スティック軸アクション入力型の厳格化
 - `dev2-modules/objects/map-studio/viewer.html` の `walk` dispatchで `Number(...)` の暗黙変換を廃止。`null`・空文字・文字列・真偽値・非有限数値を拒否し、有限なnumber型のx/zと単位円内の大きさのみ受理。入力不正時は `invalidStickAxes` を返す。
 - コードSHA `8089707e46c67587e4eefa0decb48e94fb186932`。GitHub書込成功。scene.bundle.js/scene.mjsは変更なし。CI/統合/公開/スマホ実機は未検証。物理移動のアクション一本化は未完了。
+
+### 2026-12-23 共通画面ルーターへのアナログ軸入力検証集約
+- `dev2-modules/objects/screen-action-router.mjs`: アナログ部品のmoveイベントについてnumber型・有限値・単位円内のx/z軸値を共通ルーターで検証し、異常入力は `invalidStickAxes` を返してdispatchしない。画面/部品/アクション/削除済みオブジェクト検証も従来どおり保持。
+- `dev2-modules/objects/map-studio/viewer.html`: 重複していたwalk軸値検証を除去し、ルーターを唯一の検証起点とした。scene.bundle.jsおよび移動物理は変更なし。
+- `dev2-modules/objects/tests/screen-action-analog.test.mjs`: node:test回帰テストを追加。正常な軸、文字列/null/NaN/Infinity/欠損/範囲超過、未登録画面を対象とする。
+- SHA: ルーター `275694185ea3938815de6a227d1b236e35e34385`、ビューア `a470ee5b4a413bbf189cf0bce432be602277018a`、テスト `a5a22a5125da777bf40eb8b706bbe0462e821d13`。
+- GitHub書込は成功。テスト実行・CI・DEV2統合・公開・実機動作は未確認。移動物理の共通ランタイム一本化は未完了。
