@@ -157,8 +157,17 @@ export function riverLayerMeshes(map,x,z){
   const left=west?0:.14+bendX,right=east?0:.14-bendX;
   const top=north?0:.14+bendZ,bottom=south?0:.14-bendZ;
   const wx=-h+s*(left+(1-left-right)*u),wz=-h+s*(top+(1-top-bottom)*v);
-  water.vertices.push(wx,cell.height+.015,wz);
-  bed.vertices.push(-h+s*u,cell.height-.10,-h+s*v);
+  // Blend height to the neighboring water level at shared edges, eliminating
+  // cracks when a river descends between adjacent elevation cells.
+  let level=cell.height,weight=1;
+  const adjacent=(dx,dz)=>map.cells[(z+dz)*map.width+x+dx].height;
+  if(west){level+=adjacent(-1,0)*(1-u);weight+=1-u;}
+  if(east){level+=adjacent(1,0)*u;weight+=u;}
+  if(north){level+=adjacent(0,-1)*(1-v);weight+=1-v;}
+  if(south){level+=adjacent(0,1)*v;weight+=v;}
+  level/=weight;
+  water.vertices.push(wx,level+.015,wz);
+  bed.vertices.push(-h+s*u,level-.10,-h+s*v);
  }
  for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
   const k=iz*(n+1)+ix;
