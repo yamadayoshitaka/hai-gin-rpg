@@ -12,7 +12,7 @@ try{
  const transfer=await loadJSON('./asset-transfer.json');
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
- const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false&&((x.categoryId!=='map_tile'&&x.domain!=='map_tile')||(!!x.surface?.repoPath&&!!x.texture?.repoPath)));
+ const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false&&(x.testStage===true||(x.categoryId!=='map_tile'&&x.domain!=='map_tile')||(!!x.surface?.repoPath&&!!x.texture?.repoPath)));
  // Canonical registry is the only object-list source; no hard-coded tile or ASSY injection.
  const allItems=items;
  if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
@@ -34,7 +34,7 @@ try{
  const d=element('details','');d.open=!!term||!!c.value||expanded.has(key)||(!expanded.size&&key==='map_tile');
  d.append(element('summary',categoryLabel(key)+' ('+entries.length+'件)'));
  d.addEventListener('toggle',()=>{if(d.open)expanded.add(key);else expanded.delete(key);});
- for(const x of entries){const a=element('article','');if(x.status==='material-draft'){a.append(element('div',x.name+' ('+x.materialName+')'),element('div',x.placeable?'2D配置可能・画像/GLBのGitHub実体登録待ち／未承認':'地形材質候補・画像未登録／未承認'),...(x.placeable?[element('a','2Dマップに配置',{href:'./map-studio/index.html?'+new URLSearchParams({tile:x.tileId})})]:[]),element('div','新規GLB・WebPの公開待ち'),element('a','マップチップ仕様を見る',{href:'./map-tiles/README.md'}),element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));d.append(a);continue;}const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
+ for(const x of entries){const a=element('article','');if(x.testStage===true){a.append(element('a',x.name,{href:x.viewer}),element('div','GLB未登録のチップは非表示／登録後に16種類を検証'));d.append(a);continue;}if(x.status==='material-draft'){a.append(element('div',x.name+' ('+x.materialName+')'),element('div',x.placeable?'2D配置可能・画像/GLBのGitHub実体登録待ち／未承認':'地形材質候補・画像未登録／未承認'),...(x.placeable?[element('a','2Dマップに配置',{href:'./map-studio/index.html?'+new URLSearchParams({tile:x.tileId})})]:[]),element('div','新規GLB・WebPの公開待ち'),element('a','マップチップ仕様を見る',{href:'./map-tiles/README.md'}),element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));d.append(a);continue;}const target=x.viewerEnabled?'./unified/engine/index.html?'+new URLSearchParams({assetId:x.id}):'./structure.html?'+new URLSearchParams({objectId:x.id});a.append(element('a',x.name+' ('+x.id+')',{href:target}));
  if(x.viewerEnabled){a.append(element('a','3Dビューアを開く',{href:target}));if(x.partDefinition)a.append(element('a','部品・ASSY定義',{href:'./'+x.partDefinition}));else if(x.domain==='object'&&!x.candidateMetadata)a.append(element('a','ASSY構成',{href:'./structure.html?'+new URLSearchParams({objectId:x.id})}));}
  else a.append(element('a','編集・生成',{href:'./index.html?'+new URLSearchParams({objectId:x.id})}),element('a','管理詳細',{href:href('detail',x.id)}));
  a.append(element('a','アクション管理',{href:'./actions.html?'+new URLSearchParams({objectId:x.id})}));a.append(element('div',state(x)));d.append(a);}
