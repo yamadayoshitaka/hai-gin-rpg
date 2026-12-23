@@ -90,3 +90,12 @@ test('object studio cannot inject unregistered IDs or hardcode a chair target',a
  assert.match(html,/['"]deleted['"]/);
  assert.match(html,/active!==false/);
 });
+
+test('map 3D viewer, world hierarchy and tile preview enforce screen master at runtime',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ for(const page of ['map-studio/viewer.html','map-studio/hierarchy.html','map-tiles/preview.html']){
+  const html=await readFile(new URL('./'+page,import.meta.url),'utf8');
+  assert.match(html,/requireRegisteredScreen\(/,'missing screen-root guard: '+page);
+  assert.match(html,/screen-root-guard\.mjs/,'missing shared screen guard: '+page);
+ }
+});
