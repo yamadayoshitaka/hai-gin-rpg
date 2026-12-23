@@ -55,6 +55,8 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  assert.ok(html.includes('rockFootprintHeight(x,z,w*k*.35,d*k*.35)'), 'instanced rocks must follow local terrain height with clearance');
  assert.ok(html.includes('function rockFootprintHeight(x,z,halfW,halfD)'), 'rock footprint sampling must exist');
  assert.ok(html.includes('return center+(top-center)*.7;'), 'footprint placement must balance clearance against hovering');
+ assert.ok(html.includes('const rockStrata=Math.sin('), 'rock material must contain layered strata variation');
+ assert.ok(html.includes('delta+=rockStrata*23;'), 'rock strata must contribute to procedural albedo');
  assert.ok(html.includes('const slopeX=(height(-2.5+.2,-2)-height(-2.5-.2,-2))/.4'), 'main rock must sample terrain slope');
  assert.ok(html.includes('const sx=(height(x+.2,z)-height(x-.2,z))/.4'), 'scatter rocks must sample terrain slope');
  assert.ok(!html.includes('rockInstances.material.dispose()'), 'shared rock material must not be disposed twice');
