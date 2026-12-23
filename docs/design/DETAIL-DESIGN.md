@@ -2044,3 +2044,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `7c9945a86608393c32d34380e6108565e18613cf`。
 - 検証: GitHub書込成功。前回 `ba9544c41e` の地形回帰/REG04/05/07/DEV2統合すべて成功。今回のActions/ブラウザ/公開/実機は未確認。
 - 未解決: 閾値はゲームバランス用の暫定値で、現実の破壊強度単位ではない。正式な材質マスタ・衝突物理・耐久度・永続破壊への接続は未実装。
+
+
+### 2026-12-23 岩石ASSY物理パラメータの定義一元化
+- 原因: 破砕閾値と重力・反発係数がビューアにハードコードされ、ASSY定義と乖離する恐れがあった。
+- 対象: `dev2-modules/objects/map-tiles/ASSY_ROCK_001.json`, `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: ASSY定義へ `physicsPreview`（重力、破片数、衝撃範囲、材質別閾値、反発、水平減衰、フレーム上限）を登録。プレビュー起動時にJSON取得し、破砕閾値・重力・反発・水平減衰を参照。取得失敗時は従来値へフォールバック。GPUインスタンシングをpreview-implemented、物理をpreview-onlyと明記。
+- コミット: `f8902225931d0b05ce199c82225050aacc7a0b56`, `086bb5bd616725534ecd37e4a11f22ee44cfb663`。
+- 検証: GitHub書込成功。Actions、DEV2統合、公開、ブラウザ、実機は今回未確認。
+- 未解決: `fragmentCount` など一部パラメータは固定値のままで未接続。正式物理・本編配置・承認管理は未完了。
