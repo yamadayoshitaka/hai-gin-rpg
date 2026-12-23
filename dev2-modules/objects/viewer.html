@@ -1,4 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
+import {buildObjectGraph} from './object-graph.mjs';
+import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/viewer','./map-studio/screen-object-master.json');
 setTimeout(()=>{const s=document.getElementById('status');if(s&&/起動中|登録情報を取得しています/.test(s.textContent))s.textContent='3Dビューアの起動に失敗しました。ページを再読み込みしてください。';},10000);
 (async()=>{
 const status=document.getElementById('status'),model=document.getElementById('model');
@@ -10,17 +13,20 @@ if(!id||!/^[A-Za-z0-9_-]{1,100}$/.test(id))throw Error('不正なオブジェク
 const res=await timeout(fetch('./registry.json?v='+Date.now(),{cache:'no-store'}));
 if(!res.ok)throw Error('登録マスタ HTTP '+res.status);
 const registry=await timeout(res.json());
-const item=registry.items?.find(x=>x.id===id&&x.active!==false&&!['retired','deleted','disabled'].includes(x.status));
+const graph=buildObjectGraph(registry,{files:[]});
+const resolved=graph.resolve(id,{allowCandidate:true});
+const item=resolved.ok&&resolved.object.data.active!==false&&!['retired','deleted','disabled'].includes(resolved.object.data.status)?resolved.object.data:null;
 if(!item)throw Error('オブジェクト未登録: '+id);
 document.getElementById('name').textContent=item.name||id;
 let path=item.categoryId==='map_tile'?item.surface?.repoPath:item.candidateModel||item.activeModel;
 if(path?.startsWith('dev2-modules/objects/'))path=path.slice('dev2-modules/objects/'.length);
 if(!path||!(/^(?:map-tiles\/glb|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
-const url=new URL('./'+path,location.href);
+const candidateURL=new URL('./'+path,location.href);
+if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
 model.addEventListener('load',()=>status.textContent='表示成功: '+(item.name||id),{once:true});
 model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id,{once:true});
-model.src=url.href;
+model.src=candidateURL.href;
 setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描画ライブラリの読み込みに失敗しました（通信制限・CDN接続を確認）';},8000);
 setTimeout(()=>{if(status.textContent.startsWith('GLB読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
