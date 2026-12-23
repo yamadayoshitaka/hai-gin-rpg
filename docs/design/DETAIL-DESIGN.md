@@ -2108,3 +2108,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: 実装修正 `e7b6b7e73051769c90d771a49c7f4d8507689efa`、テスト `058c82e29645b14136f86591c7b130cec3a7c6ee`。
 - 検証: 直前の公開run `51277192540` と `51276529160` はsuccess。今回の変更に対するActions/公開反映/Pixel実機負荷計測は未確認。
 - 未解決: 実機fps/メモリ計測、正式な剛体物理、PBR実素材、フィールド配置。
+
+
+### 2026-12-23 岩石操作のフレーム単位再構築統合
+- 原因: 岩石のサイズ・材質スライダー入力イベントごとにメッシュ/マテリアル/インスタンスを再生成し、同一描画フレーム内で重複GPU作業が発生する。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`、`tests/map-tile-registry.test.mjs`。
+- 変更: `scheduleRockUpdate()` によって入力イベントをrequestAnimationFrameで統合し、フレームごとに最大1回だけ`updateRock()`実行。復元ボタンの即時再構築は維持。回帰テスト追加。
+- コミット: 実装 `b8e48a7275fe9f6587dfc04cee06c16d5f804c9a`、テスト `78d16288b9e17844781966ba649ae3d91a1c77fd`。
+- 検証: 直前 `e7b6b7e730` の地形回帰/REG04/REG05/REG07/統合は全成功。公開run `51277859430` は確認時in_progress。今回の変更のActions・公開・実機は未確認。
+- 未解決: ドラッグ時の実機GPU時間測定、正式物理、本編配置、実写品質のPBR素材。
