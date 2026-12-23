@@ -418,13 +418,6 @@
       "label": "viewer.html",
       "components": [],
       "registrationStatus": "registered-pending-runtime-binding"
-    },
-    {
-      "id": "objects/map-tiles/seamless-stage",
-      "path": "../map-tiles/seamless-stage.html",
-      "label": "継ぎ目補正テストステージ",
-      "components": [],
-      "registrationStatus": "registered-pending-glb-upload"
     }
   ]
 }
