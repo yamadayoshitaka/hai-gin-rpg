@@ -27,19 +27,24 @@ test('brush rejects radius or strength outside UI limits',()=>{assert.throws(()=
 
 test('UI component master and screen layout references are separated and valid',async()=>{const {readFile}=await import('node:fs/promises');const base=new URL('./',import.meta.url);const components=JSON.parse(await readFile(new URL('ui-components.json',base),'utf8'));const layouts=JSON.parse(await readFile(new URL('screen-layouts.json',base),'utf8'));const ids=new Set(components.components.map(x=>x.id));assert.equal(ids.size,components.components.length);assert.ok(components.components.some(x=>x.id==='analog-stick'&&x.kind==='analog'&&x.axes===2));for(const screen of layouts.screens)for(const slot of screen.components){assert.ok(ids.has(slot.ref),'unknown component '+slot.ref);assert.ok(Array.isArray(slot.offsetPx)&&slot.offsetPx.length===2);}});
 
-test('rock chips form deterministic continuous graded terrain without cone overlays',()=>{
+test('compiler keeps registered rock cells as data, without deleted procedural rock overlays',()=>{
  const m=map(3,1);m.cells[0].tile='rock';m.cells[1].tile='rock';
  const ts=new Map([...tiles,['rock',{id:'rock',shape:'flat',walkable:true,color:'#888'}]]);
  const a=compileMap(m,ts,new Map()),b=compileMap(m,ts,new Map());
  assert.deepEqual(a.terrain,b.terrain);
- assert.equal(a.terrain.some(g=>g.id==='rock-detail'),false);
- const rock=a.terrain.find(g=>g.id==='rock');assert.ok(rock);
- assert.ok(rock.vertices.length>24,'rock surface should be subdivided');
- const first=a.terrain.find(g=>g.id==='rock');
- assert.ok(first.vertices.some((h,i)=>i%3===1&&h>0),'rock tiles should form a raised surface');
+ assert.deepEqual(a.terrain.map(c=>c.tileId),['rock','rock','grass']);
+ assert.ok(a.terrain.every(c=>!('vertices' in c)&&!('indices' in c)));
 });
 
-test('waterfall sheets only appear where water overlooks lower non-water cells',()=>{const ts=new Map([...tiles,['water',{id:'water',shape:'flat',walkable:false,color:'#4688ac'}]]);const m=map(2,1);m.cells[0]={tile:'water',height:4};m.cells[1]={tile:'grass',height:0};assert.equal(waterfallMesh(m,ts).indices.length,6);assert.equal(compileMap(m,ts,new Map()).terrain.find(g=>g.id==='waterfall').indices.length,6);m.cells[1].height=4;assert.equal(waterfallMesh(m,ts).indices.length,0);m.cells[1]={tile:'water',height:0};assert.equal(waterfallMesh(m,ts).indices.length,0);});
+test('waterfall geometry is not silently recreated by 2D map compilation',()=>{
+ const ts=new Map([...tiles,['water',{id:'water',shape:'flat',walkable:false,color:'#4688ac'}]]);
+ const m=map(2,1);m.cells[0]={tile:'water',height:4};m.cells[1]={tile:'grass',height:0};
+ const compiled=compileMap(m,ts,new Map());
+ assert.equal(compiled.terrain.length,2);
+ assert.equal(compiled.terrain[0].tileId,'water');
+ assert.equal(compiled.terrain.some(c=>c.id==='waterfall'),false);
+ assert.equal(compiled.waterAssembly,null);
+});
 
 test('all ten map tile types have reusable texture definitions',async()=>{const {TERRAIN_TEXTURE_IDS,drawTerrainTexture}=await import('./terrain-textures.mjs');const {readFile}=await import('node:fs/promises');const tilesData=JSON.parse(await readFile(new URL('./tiles.json',import.meta.url),'utf8'));for(const tile of tilesData.tiles)assert.ok(TERRAIN_TEXTURE_IDS.includes(tile.id),'missing '+tile.id);assert.equal(new Set(TERRAIN_TEXTURE_IDS).size,TERRAIN_TEXTURE_IDS.length);const calls=[];const ctx={fillRect:(...x)=>calls.push(x),beginPath(){},ellipse(){},fill(){},moveTo(){},lineTo(){},stroke(){},quadraticCurveTo(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){}};for(const tile of tilesData.tiles){calls.length=0;drawTerrainTexture(tile.id,ctx,128);assert.equal(calls.length,1);}assert.throws(()=>drawTerrainTexture('unknown',ctx));});
 
@@ -99,18 +104,13 @@ test('natural elevation uses continuous shared corners without block boundary wa
 });
 
 
-test('compiled natural ground matches triangle collision height at off-diagonal samples',()=>{
+test('compiled natural ground preserves height metadata for collision and rendering',()=>{
  const m=map(2,2);m.cells[0].height=0;m.cells[1].height=4;m.cells[2].height=2;m.cells[3].height=8;
- const compiled=compileMap(m,tiles,new Map());const mesh=compiled.terrain.find(g=>g.id==='grass');
- const cornerHeights=(x,z)=>{const corners=[0,1,2,3].map(k=>mesh.vertices[k*3+1]);return corners};
- for(const [x,z] of [[.4,.2],[1.6,.4],[.4,1.6],[1.7,1.8]]){
-  const u=x/2,f=z/2;const v=mesh.vertices;
-  const a=v[1],b=v[4],e=v[7],d=v[10];
-  const expected=u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);
-  assert.ok(Math.abs(groundAt(m,tiles,x,z)-expected)<1e-5,'height mismatch at '+x+','+z);
- }
+ const compiled=compileMap(m,tiles,new Map());
+ assert.deepEqual(compiled.terrain.map(c=>c.height),[0,4,2,8]);
+ assert.deepEqual(compiled.walkCells.map(c=>c.height),[0,4,2,8]);
+ assert.ok(compiled.terrain.every(c=>!('vertices' in c)));
 });
-
 
 test('natural steep slope blocks traversal but shallow incline permits it',()=>{
  const gentle=map(3,1);gentle.cells[1].height=.5;gentle.cells[2].height=1;
