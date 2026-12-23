@@ -3117,3 +3117,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Android画面で草・石畳などの地面が黒くちらつき、溶岩状に見える報告。登録マスタのチップ `dimensions.width/depth=4m` に対し、2Dコンパイルは2mセル間隔でGLBを並べていた。scene.mjsのロード処理はマップチップを縮小せず、隣接4mメッシュが2mずつ重なりZ-fightingを起こす構造だった。
 - `dev2-modules/objects/map-studio/scene.mjs` で `placementType=map_tile` のGLBを実寸バウンディングボックスから `map.cellSizeM`（2m）へXZ自動スケールするよう修正。建造物のwidthCells/depthCells既存処理は維持。コミット `6069150f04fa1a9d5f0aa854b4cb07dfc2df21ba`。
 - 本修正は地形メッシュの重なりを減らす対策。スクリーンショットの見え方の全原因がこれだけかは実機再確認待ち。DEV2統合・公開・実機再検証は未確認。
+
+
+### 2026-12-24 Android実機の地形表示再確認・ビューア版表示
+- 実機スクリーンショットで石畳・草花が暗く、地表テクスチャに伸び/反復が残る。チップのXZサイズ補正後も見た目の不具合は未解消。素材GLBのUV/テクスチャ/材質とライティングを別途検証する。単なるキャッシュ問題と断定しない。
+- ビューアの表示ラベルおよび動的importのバージョンが旧 `shared-walk-20261223-r48` 固定だったため、`shared-walk-20261224-r49` へ統一。`scene.mjs` コミット `b870ec42913a27c00458f980b23743a66b6d3e90`、`viewer.html` コミット `cfd69cb8c8714d4d0e8457adf053fe77838055d5`。統合・公開・実機検証は未確認。
