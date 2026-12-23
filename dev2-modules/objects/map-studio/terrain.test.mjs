@@ -87,3 +87,13 @@ import {riverLayerMeshes} from './terrain.mjs';
  }
  console.log('adjacent layered river continuity passed');
 }
+
+import {riverFlowAt} from './terrain.mjs';
+{
+ const map={width:3,height:1,cellSizeM:2,cells:[{tile:'water',height:4},{tile:'water',height:2},{tile:'water',height:1}]};
+ assert.deepEqual(riverFlowAt(map,0,0).dx,1);
+ assert(riverFlowAt(map,0,0).speed>riverFlowAt(map,1,0).speed);
+ assert.deepEqual(riverFlowAt(map,2,0),{dx:0,dz:0,speed:0});
+ assert.deepEqual(riverFlowAt({width:1,height:1,cells:[{tile:'grass',height:0}]},0,0),{dx:0,dz:0,speed:0});
+ console.log('river downhill flow direction and speed passed');
+}
