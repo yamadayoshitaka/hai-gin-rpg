@@ -2026,3 +2026,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `6bdc43f831315e4f2d553c6162a9e76ce9fbae59`。
 - 検証: GitHub更新成功。ブラウザ実行、Actions、DEV2統合、Pages公開、Pixel 8a性能は未確認。
 - 未解決: 剛体間衝突、正確な回転慣性、連続衝突検出、衝撃値による破壊閾値、保存、本編物理エンジン接続は未実装。これは簡易プレビュー物理であり正式物理ではない。
+
+
+### 2026-12-23 岩石ASSY表示・地形更新順序の修正
+- 原因: 岩石プレビュー初期値がOFFで成果を確認しづらく、地形再構築前に岩石を更新するため変更後の高さに追従しない恐れがあった。
+- 対象: `dev2-modules/objects/map-tiles/preview.html`。
+- 変更: 岩石ASSYを初期表示ONにし、地形ジオメトリを再構築・sceneへ追加した直後にupdateRock()を呼ぶ順序へ変更。build()直前の重複初期化を除去。
+- コミット: `ba9544c41e077fcbd9a79be7059a784b12a25cc5`。
+- 検証: GitHub書込成功。Actions/DEV2統合/Pages公開/Pixel 8aの視覚検証は未確認。
+- 未解決: 岩石散布位置の地形追従は簡易heightサンプルで、正式な本編配置・岩石間衝突は未接続。
