@@ -2512,3 +2512,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/screen-object-master.json` に共通ルーター・検証・削除連動の契約を追加 SHA `9f950932d6302ecf5015740b546244ec0d5d354b`。
 - 共通ルーターの契約テスト追加 SHA `a692a87ee76cff8eec9924fe7fe88aa1a71ccd62`。
 - 未完了: 画面構成マスタの全画面/全操作部品の登録、各画面から共通ルーターへの実接続、固定実装の棚卸しと撤去、Actions成功・DEV2統合公開・実機検証。現時点で全画面修正済みとは扱わない。
+
+### 2026-12-23 一元管理移行と統合ゲート改修継続
+- 統合run 51301172056失敗原因: `.github/workflows/dev2-integrate.yml` が廃止した固定地形デモの `placedTiles`、`tileRegistry`、固定三角形数を要求。新規空マップ契約と共通オブジェクトマスタを使う検証に変更 SHA `34fbc61f9b6c247b6b3d6c33291d3ed5ce675deb`。
+- 地形回帰run 51301738747は旧固定滝・河川デモなど4テスト失敗。未解決。全画面ルーター実接続・全画面マスタ登録・公開成功も未解決。完了報告禁止。
