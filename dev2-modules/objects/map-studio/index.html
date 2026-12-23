@@ -8,19 +8,22 @@ import {normalizeWorld,worldConditions,formatWorldTime} from './environment.mjs'
 // Never cache JSON registry/tile responses across a published revision.
 const $=id=>document.getElementById(id),W=96,H=72,S=8,key='dev2-map-draft-wide-v2',ctx=$('map').getContext('2d');let state={version:1,width:W,height:H,cellSizeM:2,waterPreset:'river',cells:Array.from({length:W*H},()=>({tile:'grass',height:0})),instances:[],world:normalizeWorld()};
 try{
-const [t,r]=await Promise.all(['tiles.json','../registry.json'].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p);return res.json()}));const tiles=new Map(t.tiles.map(x=>[x.id,x])),assets=new Map(r.items.filter(x=>x.candidateModel&&x.status==='candidate'&&['building','object','map_tile'].includes(x.domain)).map(x=>[x.id,x]));
+const [t,r,tileRegistry]=await Promise.all(['tiles.json','../registry.json','../map-tiles/tile-registry.json'].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p);return res.json()}));const registeredTiles=(tileRegistry.tiles||[]).filter(x=>x.surface?.static).map(x=>({id:x.tileId||x.objectId,name:x.name,color:x.color||'#819d61',shape:'flat',walkable:x.walkable!==false,materialId:x.objectId,registeredObjectId:x.objectId}));
+t.tiles.push(...registeredTiles.filter(x=>!t.tiles.some(y=>y.id===x.id)));
+const tiles=new Map(t.tiles.map(x=>[x.id,x])),assets=new Map(r.items.filter(x=>x.candidateModel&&x.status==='candidate'&&['building','object','map_tile'].includes(x.domain)).map(x=>[x.id,x]));
 // Resolve existing assembly metadata without changing registry approval or GLB assets.
 const assemblyCache=new Map();
 async function loadAssembly(assetId){const row=assets.get(assetId);if(!row?.partDefinition||!row.partDefinition.endsWith('/assembly.json'))return [];
 if(assemblyCache.has(assetId))return assemblyCache.get(assetId);
 const promise=(async()=>{const path=row.partDefinition;if(path.includes('..')||! /^[a-zA-Z0-9_./-]+$/.test(path))return [];const response=await fetch('../'+path,{cache:'no-store'});if(!response.ok)return [];const definition=await response.json();return (definition.instances||[]).filter(p=>typeof p.sourceModel==='string'&&Array.isArray(p.positionM)&&p.positionM.length===3).map(p=>({assetId:p.objectId,model:p.sourceModel,position:[p.positionM[0],p.positionM[2],p.positionM[1]],rotation:[0,0,(p.rotationDeg?.[2]||0)*Math.PI/180],scale:p.scale||[1,1,1]}));})();assemblyCache.set(assetId,promise);return promise;}
 async function prepareAssembly(){for(const p of state.instances.filter(p=>p.placementType==='assembly')){const row=assets.get(p.assetId);if(row)row.assemblyParts=await loadAssembly(p.assetId);}}
-const {createTerrainShowcase}=await import('./demo-map.mjs?v=wide-editor-r21');
+// Deleted legacy demo maps must never be recreated; start from an empty editable grid.
 const catalogResponse=await fetch('./placement-catalog.json',{cache:'no-store'});if(!catalogResponse.ok)throw Error('配置カタログの読み込みに失敗');const placementCatalog=await catalogResponse.json();
 const catalogCategories=placementCatalog.categories;
 $('category').replaceChildren(...catalogCategories.map(c=>new Option(c.name,c.id)));
 function refreshSubcategories(){const c=catalogCategories.find(x=>x.id===$('category').value);$('subcategory').replaceChildren(...(c?.children||[]).map(x=>new Option(x.name,x.id)));refreshCatalog();}
 function refreshCatalog(){const category=catalogCategories.find(x=>x.id===$('category').value);const sub=category?.children.find(x=>x.id===$('subcategory').value);const ids=new Set(sub?.items||[]);
+if(category?.id==='terrain'&&sub?.id==='ground')for(const tile of registeredTiles)ids.add(tile.id);
 if(category?.id==='terrain'){const matches=t.tiles.filter(t=>ids.has(t.id));$('tile').replaceChildren(...matches.map(t=>new Option(t.name,t.id)));$('mode').value='terrain';$('placementType').value='single-cell';}
 else{const domain=category?.id==='buildings'?'building':category?.id==='nature'?'object':category?.id==='interior'?'object':category?.id==='characters'?'person':category?.id==='effects'?'effect':null;const matches=[...assets.values()].filter(a=>{if(domain&&a.domain!==domain)return false;const key=(a.categoryId||'').toLowerCase();const name=(a.name||'').toLowerCase();const rules={'trees':/tree|樹|木/,'rocks':/rock|stone|岩|石/,'vegetation':/grass|flower|plant|草|花/,'structures':/castle|house|building|bridge|tower|城|家|橋|塔|建物/,'infrastructure':/fence|rail|road|wall|gate|柵|道路|壁|門/,'furniture':/chair|table|furniture|椅子|机|家具/,'people':/human|person|character|人物|兵士/,'creatures':/monster|animal|creature|獣|魔物/,'environment':/light|weather|effect|sound|光|雨|雪|音/};const pattern=rules[sub?.id];return !pattern||pattern.test(key+' '+name)||ids.has(a.id);});$('asset').replaceChildren(...matches.map(a=>new Option(a.name,a.id)));$('mode').value='place';$('placementType').value='free';}
 const candidate=sub?.id==='rocks'&&category?.id==='nature'?placementCatalog.assemblyReferences?.ASSY_ROCK_001:sub?.id==='water'&&category?.id==='terrain'?placementCatalog.assemblyReferences?.ASSY_WATER_FLOW_001:null;
@@ -29,8 +32,7 @@ if(candidate){$('assemblyPreview').href=candidate.preview;$('asset').replaceChil
 $('catalogStatus').textContent=category?.name+' / '+(sub?.name||'')+'（該当登録 '+(category?.id==='terrain'?$('tile').options.length:$('asset').options.length)+' 件）'+(candidate?' / 未承認ASSYは専用3D品質確認のみ':'');}
 $('waterPreset').onchange=()=>{checkpoint();state.waterPreset=$('waterPreset').value;draw();};$('category').onchange=refreshSubcategories;$('subcategory').onchange=refreshCatalog;
 
-const showcase=createTerrainShowcase(tiles);
-state.cells=showcase.walkCells.map(c=>({tile:c.tile,height:c.height,effect:'normal'}));
+// Keep the blank 2D draft; the user deleted all old maps.
 $('map').width=W*S;$('map').height=H*S;
 $('tile').replaceChildren(...t.tiles.map(x=>new Option(x.name,x.id)));$('asset').replaceChildren(...Array.from(assets.values(),x=>new Option(x.name,x.id)));refreshSubcategories();
 let pathStart=null;
