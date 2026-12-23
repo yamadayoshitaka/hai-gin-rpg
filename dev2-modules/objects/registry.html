@@ -12,7 +12,7 @@ try{
  const transfer=await loadJSON('./asset-transfer.json');
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('共通ID重複');
- const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);
+ const items=registry.items.filter(x=>!['retired','deleted','disabled'].includes(x.status)&&x.active!==false&&((x.categoryId!=='map_tile'&&x.domain!=='map_tile')||(!!x.surface?.repoPath&&!!x.texture?.repoPath)));
  // Canonical registry is the only object-list source; no hard-coded tile or ASSY injection.
  const allItems=items;
  if(!Array.isArray(items)||new Set(allItems.map(x=>objectId(x.id))).size!==allItems.length)throw Error('マスタ不整合');
