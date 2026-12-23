@@ -121,8 +121,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$DEV2_PUBLISH_TOKEN" ]; then
-            echo "::notice::DEV2_PUBLISH_TOKEN is not configured; scheduled publication runs every 10 minutes."
-            exit 0
+            echo "::error::DEV2_PUBLISH_TOKEN is missing. DEV2 was integrated but automatic Pages publication was NOT triggered. Configure a repository Actions secret with access to yamadayoshitaka/hai-gin-rpg-dev2 (Actions:write), then rerun integration. Manual Publish DEV2 remains available."
+            exit 1
           fi
           curl --fail-with-body --retry 3 --retry-delay 3 -sS -X POST \
             -H "Authorization: Bearer $DEV2_PUBLISH_TOKEN" \
