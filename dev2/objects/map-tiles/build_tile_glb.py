@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Generate unapproved 16 compact GLB terrain candidates using Python stdlib only.
+No source artwork is implied; these are geometric prototypes for review.
+"""
+import json,math,struct,argparse
+from pathlib import Path
+MATERIALS=['grass','meadow','flower_grass','forest_floor','clover','dry_soil','dark_soil','rock','moss_rock','moss','boulders','sand','gravel','pebbles','snow','dirty_snow']
+def height(x,z,shape):
+    wave=.22*math.sin(x*.6)*math.cos(z*.52)+.12*math.sin(x*1.4+z*.5)
+    if shape=='river':
+        channel=math.exp(-((x-.6*math.sin(z*.45))/1.6)**4)
+        return -z*.13+wave*.45-1.5*channel
+    if shape=='cliff':return wave+1.6*math.tanh(x*2)
+    if shape=='flat':return wave*.16
+    return -z*.13+wave
+def generate(path,material,shape='slope',segments=24):
+    if material not in MATERIALS or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
+    verts=[];indices=[];n=segments
+    for j in range(n+1):
+        z=(j/n-.5)*12
+        for i in range(n+1):
+            x=(i/n-.5)*12
+            verts.extend((x,height(x,z,shape),z))
+    for j in range(n):
+        for i in range(n):
+            a=j*(n+1)+i;b=a+1;c=a+n+1;d=c+1
+            indices.extend((a,c,b,b,c,d))
+    vertex_bytes=struct.pack('<%sf'%len(verts),*verts)
+    index_bytes=struct.pack('<%sI'%len(indices),*indices)
+    blob=vertex_bytes+index_bytes
+    mins=[min(verts[k::3]) for k in range(3)];maxs=[max(verts[k::3]) for k in range(3)]
+    doc={'asset':{'version':'2.0','generator':'SILVER REIGN DEV2 procedural candidate (unapproved)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0,'name':material+'_'+shape}],'meshes':[{'primitives':[{'attributes':{'POSITION':0},'indices':1,'mode':4}]}],'buffers':[{'byteLength':len(blob)}],'bufferViews':[{'buffer':0,'byteOffset':0,'byteLength':len(vertex_bytes),'target':34962},{'buffer':0,'byteOffset':len(vertex_bytes),'byteLength':len(index_bytes),'target':34963}],'accessors':[{'bufferView':0,'componentType':5126,'count':len(verts)//3,'type':'VEC3','min':mins,'max':maxs},{'bufferView':1,'componentType':5125,'count':len(indices),'type':'SCALAR'}]}
+    j=json.dumps(doc,separators=(',',':')).encode();j+=b' ' *((-len(j))%4)
+    blob+=b'\0'*((-len(blob))%4)
+    out=b'glTF'+struct.pack('<II',2,12+8+len(j)+8+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(out)
+    return {'material':material,'shape':shape,'glb':path.name,'bytes':len(out),'approved':False,'geometryStatus':'procedural-candidate','vertices':len(verts)//3,'triangles':len(indices)//3}
+def main():
+    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--segments',type=int,default=24);args=p.parse_args()
+    folder=Path(args.output);entries=[]
+    for m in MATERIALS:entries.append(generate(folder/(m+'.glb'),m,segments=args.segments))
+    (folder/'manifest.json').write_text(json.dumps({'schemaVersion':1,'status':'unapproved','entries':entries},indent=2)+'\n')
+if __name__=='__main__':main()
