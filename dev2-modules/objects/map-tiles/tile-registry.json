@@ -1,7 +1,288 @@
 {
   "schemaVersion": 1,
-  "status": "cleared",
-  "type": "procedural-terrain-preview",
-  "note": "All current map tile registrations including grassland and water removed at user request; no GLB assets remain in map tile candidate example.",
-  "tiles": []
+  "status": "asset-upload-pending",
+  "type": "static-surface-map-tiles",
+  "note": "Ten new static textured surface map tile candidates from the conversation ZIP. Source WebP/GLB binaries are not yet uploaded to GitHub. Do not claim 3D previews work or approve for publication.",
+  "tiles": [
+    {
+      "objectId": "MAP_TILE_SURFACE_001",
+      "tileId": "surface_grassland",
+      "name": "平原・草地",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#719d42",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "grassland.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "grassland.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_002",
+      "tileId": "surface_dense_grass",
+      "name": "密生草地",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#567e35",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "dense_grass.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "dense_grass.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_003",
+      "tileId": "surface_grass_soil",
+      "name": "草地・土混合",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#817e4a",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "grass_soil.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "grass_soil.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_004",
+      "tileId": "surface_soil",
+      "name": "土壌",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#876344",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "soil.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "soil.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_005",
+      "tileId": "surface_gravel",
+      "name": "砂利",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#8a8b83",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "gravel.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "gravel.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_006",
+      "tileId": "surface_rock",
+      "name": "岩肌",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#777c79",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "rock.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "rock.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_007",
+      "tileId": "surface_snow",
+      "name": "雪原",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#e1e8e9",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "snow.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "snow.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_008",
+      "tileId": "surface_streambed",
+      "name": "川底",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#7e8179",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "streambed.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "streambed.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_009",
+      "tileId": "surface_water_static",
+      "name": "静的水面",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#488aab",
+      "walkable": false,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "water_static.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "water_static.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    },
+    {
+      "objectId": "MAP_TILE_SURFACE_010",
+      "tileId": "surface_moss_rock",
+      "name": "苔岩",
+      "categoryId": "map_tile",
+      "status": "asset-upload-pending",
+      "approved": false,
+      "publicationAllowed": false,
+      "color": "#617659",
+      "walkable": true,
+      "geometry": "static-surface",
+      "surface": {
+        "static": true,
+        "widthM": 4,
+        "heightM": 4,
+        "triangles": 2,
+        "glbFilename": "moss_rock.glb",
+        "repoPath": null
+      },
+      "texture": {
+        "format": "webp",
+        "sizePx": 512,
+        "filename": "moss_rock.webp",
+        "repoPath": null,
+        "seamValidation": "pending"
+      },
+      "viewer": null
+    }
+  ]
 }
