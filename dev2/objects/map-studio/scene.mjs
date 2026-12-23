@@ -4,12 +4,13 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
 import {compileMap} from './compile.mjs';
 import {createTerrainTextures} from './terrain-textures.mjs';
+import {loadCandidateTerrainTextures} from './terrain-candidate-loader.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,gaitPose,locomotionAction,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 import actionMaster from '../action-master.json';
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='water-motion-20261223-r39';
+export const MAP_VIEWER_BUILD_ID='candidate-loader-20261223-r40';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel});}
 export async function showCompiled(container,compiled){
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable}))};
@@ -71,6 +72,13 @@ export async function showCompiled(container,compiled){
   }
   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=new THREE.Color(terrainTextures.has(g.id)?0xffffff:g.color);terrainMeshes.push(mesh);scene.add(mesh);
  }
+ // Candidate textures are loaded only after explicit per-tile approval; never block first frame.
+ let candidateDisposed=false;
+ const candidateTextures=new Map();
+ void loadCandidateTerrainTextures(THREE).then(loaded=>{
+  if(candidateDisposed){for(const t of loaded.values())t.dispose();return;}
+  for(const [id,texture] of loaded){candidateTextures.set(id,texture);for(const [key,material] of terrainMaterialCache){if(key.startsWith(id+'|')){material.map=texture;material.needsUpdate=true;}}}
+ }).catch(error=>console.warn('Terrain candidate fallback:',error));
  // Lightweight temporary swordsman for traversal testing; no character GLB is modified.
  const swordsman=new THREE.Group();swordsman.visible=false;
  const armor=new THREE.MeshStandardMaterial({color:0x687f96,metalness:.5,roughness:.48});
@@ -213,5 +221,5 @@ obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObjec
  if(speed>.01)gaitElapsed+=dt;const pose=gaitPose(gaitElapsed,speed);if(avatarMixer){const action=locomotionAction(speed,actionMaster);const moving=action.id!=='idle';const next=moving?(avatarWalkAction||avatarIdleAction):(avatarIdleAction||avatarWalkAction);if(next&&next!==avatarCurrentAction){if(avatarCurrentAction)avatarCurrentAction.paused=false;next.paused=false;avatarCurrentAction=transitionLocomotion(avatarCurrentAction,next);}if(avatarCurrentAction){avatarCurrentAction.paused=!moving&&!avatarIdleAction;avatarCurrentAction.setEffectiveTimeScale(moving?Math.max(.6,Math.min(1.8,speed/4)):1);}avatarMixer.update(dt);}
  leftLeg.rotation.x=pose.leftLeg;rightLeg.rotation.x=pose.rightLeg;leftArm.rotation.x=pose.leftArm;rightArm.rotation.x=pose.rightArm;
  swordsman.position.y=walker.y+pose.bob;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
- return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
+ return {errors,dispose(){candidateDisposed=true;for(const t of candidateTextures.values())t.dispose();renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());for(const texture of terrainTextures.values())texture.dispose();renderer.dispose();container.replaceChildren();}};
 }
