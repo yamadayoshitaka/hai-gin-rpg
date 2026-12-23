@@ -1848,3 +1848,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `index.html` previously guessed `generated/<objectId>/candidate.glb` for all registered items, including entries without candidateModel. Replaced guess with registry candidateModel or approved activeModel; missing metadata shows missing-model state without attempting a request. Existing candidate files remain untouched.
 - Code SHA `a9c45f8185656088cd8b8cadb19a532abd04ebfb`.
 - Earlier Actions integration success on `9d0f7dc3`; `210771f5` integration pending at last check. Latest commit integration/publication and Android UI remain unverified.
+
+### 2026-12-23 Mobile 3D viewport overlay
+- On narrow mobile screens, the model-state message below a 48vh viewer is easy to miss. Added an in-viewport status overlay for no selection, loading, missing/unpublished GLB and load errors; hide overlay on successful GLB load. Local GLB preview remains supported.
+- Commit `907f3e1c55c2ad46efb1f81a10ebc3def2a45311` (`dev2-modules/objects/index.html`).
+- Prior `a9c45f8185` integration/REG04/05/07 success verified (integration run 51264025922). Public Publish DEV2 run 51264186070 was in progress; this latest overlay change is not yet verified as deployed.
