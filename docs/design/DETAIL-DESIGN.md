@@ -1830,3 +1830,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Fix: include all non-retired registry items in selection; retain explicit requested ID, even if not yet registered in selector; do not auto-select first item when objectId is absent; remove CHAIR_001 fallback for physical runtime/action navigation. A missing GLB now shows existing GLB load error instead of a chair.
 - Code commits `d42bfd227b1fb3fa129529c315b6aaa2e7b8d1ac`, `84d9edee22778dc31934aa18f2659e0911dcff31`; integration trigger `a46ebcdce7aab95ef0345f7d4b9d76979a446395`.
 - Validation: pending integration/publication and user screenshot; engine runtime's own asset selection and `viewer.html` should also be verified before claiming end-to-end fixed.
+
+### 2026-12-23 Physics viewer chair fallback removal
+- Verified `dev2-modules/objects/unified/engine/viewer.mjs` initialized asset selector to CHAIR_001 whenever no assetId query was supplied, and silently left first candidate selected when a requested ID was not in the catalog. This caused unrelated objects to appear as a chair.
+- Fix: explicit empty 'select model' choice; preserve requested assetId even if unavailable; label missing models; skip load for missing model; no silent substitution. Keep explicit registered legacy aliases only where applicable; now aliases are not auto-applied for unsupported IDs.
+- Commits: `6fb26d30051efacc7c3a39df4d27f5253846675b`, `ee5634618e64be862d5e8b3360287395e26e0955`; integration path trigger `cfa5c6eb22701f9cc3610fc1252612e7d7ae17c1`.
+- Verification: engine bundle sync workflow and integration queued; published bundle and Android UI not yet verified. `viewer.bundle.js` must rebuild from `viewer.mjs` for actual browser change.
