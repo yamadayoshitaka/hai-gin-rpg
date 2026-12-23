@@ -57,6 +57,9 @@ test('rock assembly preview physics and viewer wiring are consistent',()=>{
  assert.ok(html.includes('return center+(top-center)*.7;'), 'footprint placement must balance clearance against hovering');
  assert.ok(html.includes('const rockStrata=Math.sin('), 'rock material must contain layered strata variation');
  assert.ok(html.includes('delta+=rockStrata*23;'), 'rock strata must contribute to procedural albedo');
+ assert.ok(html.includes('Math.PI*2*(x*3+y)/128'), 'rock strata must tile periodically across texture boundaries');
+ assert.ok(html.includes('new THREE.BufferAttribute(contactColors,4)'), 'contact halo must use vertex RGBA fade');
+ assert.ok(html.includes('vertexColors:true,transparent:true'), 'contact halo material must honor vertex alpha');
  assert.ok(html.includes('new THREE.RingGeometry(.55,1.25,32,1)'), 'rock contact halo must use a bounded low-poly ring');
  assert.ok(html.includes('height(px,pz)+.025'), 'rock contact halo must follow terrain height');
  assert.ok(html.includes('rockContact.geometry.dispose()'), 'rock contact halo geometry must be released');
