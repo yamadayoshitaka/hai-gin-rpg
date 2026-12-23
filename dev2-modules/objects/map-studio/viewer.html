@@ -119,7 +119,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseRout
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const {readTransfer}=await import('./map-transfer.mjs');
- const transferred=await readTransfer('dev2-map-viewer-v1');
+ const transferred=await readTransfer('dev2-map-viewer-v2');
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
@@ -137,7 +137,7 @@ try{
  if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261223-r48'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
- if(!registered&&!transferred&&!sessionStorage.getItem('dev2-map-viewer-v1')&&!localStorage.getItem('dev2-map-draft-wide-v2')){
+ if(!registered&&!transferred&&true){
   throw Error('マップ未選択です。2Dマップ編集からエリンドル大陸の配置を読み込み、3D表示を実行してください。');
  }else if(registered){
   if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
@@ -147,7 +147,7 @@ try{
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,modelPath(assets.get(p.assetId))]).filter(([,v])=>v));
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else{
-  const raw=transferred||sessionStorage.getItem('dev2-map-viewer-v1')||localStorage.getItem('dev2-map-draft-wide-v2');if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
+  const raw=transferred;if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
   const data=typeof raw==='string'?JSON.parse(raw):raw;
   if(data.format==='silver-reign-map'){
    data.instances=data.instances.filter(p=>assets.has(p.assetId));
