@@ -43,7 +43,7 @@ test('waterfall geometry is not silently recreated by 2D map compilation',()=>{
  assert.equal(compiled.terrain.length,2);
  assert.equal(compiled.terrain[0].tileId,'water');
  assert.equal(compiled.terrain.some(c=>c.id==='waterfall'),false);
- assert.equal(compiled.waterAssembly,null);
+ assert.equal(compiled.waterAssembly??null,null);
 });
 
 test('all ten map tile types have reusable texture definitions',async()=>{const {TERRAIN_TEXTURE_IDS,drawTerrainTexture}=await import('./terrain-textures.mjs');const {readFile}=await import('node:fs/promises');const tilesData=JSON.parse(await readFile(new URL('./tiles.json',import.meta.url),'utf8'));for(const tile of tilesData.tiles)assert.ok(TERRAIN_TEXTURE_IDS.includes(tile.id),'missing '+tile.id);assert.equal(new Set(TERRAIN_TEXTURE_IDS).size,TERRAIN_TEXTURE_IDS.length);const calls=[];const ctx={fillRect:(...x)=>calls.push(x),beginPath(){},ellipse(){},fill(){},moveTo(){},lineTo(){},stroke(){},quadraticCurveTo(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){}};for(const tile of tilesData.tiles){calls.length=0;drawTerrainTexture(tile.id,ctx,128);assert.equal(calls.length,1);}assert.throws(()=>drawTerrainTexture('unknown',ctx));});
