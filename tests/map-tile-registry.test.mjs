@@ -87,3 +87,9 @@ assert.ok(rockCategory.items.includes('ASSY_ROCK_001'),'rock ASSY must be discov
 assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.approved,false,'unapproved rock ASSY must remain candidate');
 assert.equal(placementCatalog.assemblyReferences.ASSY_ROCK_001.productionPlacement,false,'unapproved rock ASSY must not auto-enter production');
 assert.deepEqual(placementCatalog.assemblyReferences.ASSY_ROCK_001.materialOptions,rockAssy.parts[0].parameters.materialOptions);
+
+
+const mapStudioHtml=readFileSync(new URL('../dev2-modules/objects/map-studio/index.html',import.meta.url),'utf8');
+assert.ok(mapStudioHtml.includes('id="assemblyPreview"'),'2D catalog must expose candidate 3D viewer link');
+assert.ok(mapStudioHtml.includes('placementCatalog.assemblyReferences?.ASSY_ROCK_001'),'2D catalog must resolve rock ASSY reference');
+assert.ok(mapStudioHtml.includes("o.value!=='ASSY_ROCK_001'"),'unapproved ASSY must not be selectable for production placement');
