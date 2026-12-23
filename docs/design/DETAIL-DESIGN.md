@@ -1681,3 +1681,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - r39検証: viewer更新SHA dfcf2fc5のpushに対するDEV2 terrain regression run 51253986121はsuccess。DEV2 isolated module integration run 51253986249は照会時in_progress。公開先の成功・r39実機表示は未確認。
 
 - 2026-12-23 地形コンパイル高速化: compile.mjsの岩近傍判定で各タイルごとにmap.cells.someを全走査していたO(N²)相当処理を、岩セル周囲2セルのUint8Array近傍マスクを一度構築してO(1)照会する方式へ変更（SHA c2f4c455）。同じ近傍条件を維持。地形生成時のCPU負荷軽減が目的。回帰テスト・実機FPSは未確認。r39統合run 51253986249はsuccess、terrain regression run 51253986121もsuccess（いずれも今回の高速化前）。
+
+- 2026-12-23 追加高速化: smoothTerrainCellMeshが岩から3セル以内かどうかを各セルでmap.cells.some全走査していたため、compile.mjsで半径3セルのrockNearby3 Uint8Arrayを事前計算して渡す方式へ変更。terrain.mjsは引数省略時に旧判定を維持し既存呼び出しと互換（SHA ed951d86）、compile.mjs接続（SHA c6f125a2）。半径2セルの材質遷移マスクも維持。前回の半径2セル高速化はterrain regression run 51254791662 success、integrate run 51254791434 success。今回変更後のテスト・統合・実機FPSは未確認。旧環境・GLB変更なし。
