@@ -20,7 +20,7 @@ if(!item)throw Error('オブジェクト未登録: '+id);
 document.getElementById('name').textContent=item.name||id;
 let path=item.categoryId==='map_tile'?(item.status==='candidate'?item.candidateModel:item.surface?.repoPath):item.candidateModel||item.activeModel;
 if(path?.startsWith('dev2-modules/objects/'))path=path.slice('dev2-modules/objects/'.length);
-if(!path||!(/^(?:map-tiles\/glb|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
+if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates)|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
 const candidateURL=new URL('./'+path,location.href);
 if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
