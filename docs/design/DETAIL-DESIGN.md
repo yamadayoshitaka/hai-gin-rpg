@@ -2672,3 +2672,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-23 スティック入力の画面非表示時リセット
 - `dev2-modules/objects/map-studio/viewer.html`: `visibilitychange` でページ非表示時にゼロ軸通知・操作ポインタ解除を追加。`blur` と共通関数化。共通アクション通知Promiseの失敗をcatchし未処理拒否を防止。
 - コードSHA `4691aa526d758614f4fd2f7d6b6eb36881f3b286`。GitHub書込確認。CI/統合/公開/実機は未検証。scene.bundle.jsは変更していない。実移動物理の共通化は未完了。
+
+### 2026-12-23 3D移動スティック軸のマスタ設定整合
+- `map-studio/viewer.html` の共通アクション通知軸値を `screen-object-master.json` の `analog-stick` の `diameterPx` と `deadZone` に基づき算出するよう変更。既存 `scene.mjs` の42px操作半径/7pxデッドゾーンと揃えるため `deadZone=1/6` とし、42px半径を維持。入力は従来どおりsceneが移動物理へ適用し、共通ルーターは通知・検証に限定する。
+- コミット: `66c45005c588447944bf2790d2bb6a6ed7ba270c`、`25227c962af9696087bb3beb2a43c87bfff6de7e`、`57f721f038f3f259b3fc04e8f60ab4f5afeb330f`。
+- 未検証: CI・公開・実機。将来、シーン側の操作半径もマスタから供給して重複定数を解消する。scene.bundle.jsは未変更。
