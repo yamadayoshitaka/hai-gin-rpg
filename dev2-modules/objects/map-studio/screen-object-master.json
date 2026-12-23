@@ -130,6 +130,38 @@
       "events": {
         "press": "open_map_editor"
       }
+    },
+    {
+      "id": "hierarchy-add",
+      "kind": "button",
+      "label": "追加",
+      "events": {
+        "press": "hierarchy_add"
+      }
+    },
+    {
+      "id": "hierarchy-save",
+      "kind": "button",
+      "label": "保存",
+      "events": {
+        "press": "hierarchy_save"
+      }
+    },
+    {
+      "id": "hierarchy-export",
+      "kind": "button",
+      "label": "JSON出力",
+      "events": {
+        "press": "hierarchy_export"
+      }
+    },
+    {
+      "id": "hierarchy-import",
+      "kind": "file",
+      "label": "JSON読込",
+      "events": {
+        "change": "hierarchy_import"
+      }
     }
   ],
   "rules": {
@@ -256,7 +288,20 @@
       "id": "objects/map-studio/hierarchy",
       "path": "../map-studio/hierarchy.html",
       "label": "map-studio/hierarchy.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "hierarchy-add"
+        },
+        {
+          "ref": "hierarchy-save"
+        },
+        {
+          "ref": "hierarchy-export"
+        },
+        {
+          "ref": "hierarchy-import"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {
