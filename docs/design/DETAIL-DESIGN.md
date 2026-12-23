@@ -2424,3 +2424,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `.github/workflows/dev2-unified.yml` の共通テンプレートループから流水専用JSONを除外し、専用検証stepで一度だけ生成する。修正SHA `879936e1f3abac9852dc60cfe6fe1a2727fd5b1f`。
 - 現在の入力は9x9高さ配列・仮STONE材質のみで画像参照がないため、完成品質の流水・岩・河岸・質感を再現できない。生成成功でも仮形状候補としてのみ扱う。次の本制作は画像/参照素材と既存流水ASSYの部品解析・採寸・材質を既存共通バッチへ入力する。ユーザー許可なく別生成エンジンや非流水マップチップを追加しない。
 - 修正後Actions/公開/品質検証は未確認。
+
+### 2026-12-23 画像なし仮流水マップチップ候補の撤去
+- ユーザー指示「仮は削除していい」に従い、仮入力 `dev2-modules/objects/unified/templates/ASSY_WATER_FLOW_001_TILE.json` をGitから物理削除（SHA `45bd0d114d71e3068eec10b4b96151bce6e3682d`）。
+- `.github/workflows/dev2-unified.yml` からこの仮チップを生成する専用stepと一時的なループ除外を削除（SHA `70a2ec4f355b2d86e35ede8abd9e26b5ed92fbe1`）。既存の建築物・マップチップ共通生成エンジンは維持。
+- 既存流水ASSY `map-tiles/ASSY_WATER_FLOW_001.json` とプレビュー `map-tiles/preview.html` は削除しない。Actions一時成果物はGitの追跡ファイルとは別であり、過去の実行artifactの削除は未実施。
+- 今後は画像・参照を基準に既存バッチへ入力し、仮形状を完成品として登録しない。
