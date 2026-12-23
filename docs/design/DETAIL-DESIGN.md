@@ -2356,3 +2356,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 原因: 河川分割数3→6に更新後、indexed river surface compaction テストの頂点数16・index54・UV32が未更新。
 - 修正: `dev2-modules/objects/map-studio/terrain.test.mjs` の期待値を49頂点・216 index・98 UVに更新。コミット `0f3f50572e27a8b004a371f981e07db78ef1ecfe`。
 - 検証: GitHub書込成功。修正後の統合・公開は未確認。岩・泡の移植と水面の実機検証は継続。
+
+### 2026-12-23 DEV2統合再失敗：河川共有辺テストの旧分割数
+- run `51289553358` / job `158436986181` の統合 `Import isolated module payloads` が失敗。`terrain.test.mjs:143` の `sloping river cells must meet without cracks`。原因は3x3→6x6河川メッシュ変更後、後半の接続テストが4列/3番目の頂点参照を継続していたこと。
+- `dev2-modules/objects/map-studio/terrain.test.mjs` の勾配共有辺、4方向合流点、非対称岸の東西・南北共有辺について7列/6番目の頂点に更新。
+- SHA `2aff3be997849b5df7aed68974438430806172d3`。GitHub書込済。修正後のActions/統合/公開は未確認。旧環境は変更しない。
