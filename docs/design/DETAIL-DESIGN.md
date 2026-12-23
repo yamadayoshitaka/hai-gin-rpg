@@ -2276,3 +2276,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット: `2d8a2681466c7d60a3fd54d0932cca127923b70d`。
 - 検証: GitHub書込成功。Actions/統合/公開/実機は未確認。
 - 未解決: 2D編集マップへの流水ASSY実配置・保存・compileMap・scene.bundle.js描画の一貫接続は未実装。プレビュー導線と本編反映は異なる。
+
+### 2026-12-23 2D流水プリセット→3D変換接続（第一段階）
+- 原因: 流水ASSYの候補定義・品質プレビューと、本編2D→3D変換の流水パラメータが分離。
+- 対象: `dev2-modules/objects/map-studio/index.html`, `compile.mjs`。
+- 変更: 2D編集に4種の流水プリセットを追加。JSON保存・復元・入力検証にwaterPresetを追加し、compileMapでwaterAssemblyメタデータと既存水面テクスチャの流速係数を出力。既存water地形セルに適用するテスト機能であり、未承認ASSYの本編自動配置はしない。
+- コミット: `d049399e3604312dc1c0f62024b9ae483aeb9241`, `5db48b10e3be540a5a4c72340913a6cb60aabe1f`。
+- 検証: GitHub書込成功。compile.mjs変更による自動scene.bundle.js再生成、回帰、統合、公開の結果は要確認。
+- 未解決: プリセット別川幅・水面形状・泡・物理・音・個別ASSY配置は未接続。現在は既存水面メッシュの流速のみ。実機確認待ち。
