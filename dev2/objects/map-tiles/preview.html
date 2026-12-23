@@ -95,6 +95,9 @@ function pbrMaterial(id){
 }
 // Rock assembly candidate: one shared mesh, scalable dimensions, tiled material coordinates.
 const rockControls=['rockEnabled','rockWidth','rockHeight','rockDepth','rockMaterial'].map(id=>document.getElementById(id));
+let rockConfig=null;
+try{const response=await fetch('./ASSY_ROCK_001.json',{cache:'no-store'});if(response.ok)rockConfig=await response.json()}catch(error){console.warn('Rock ASSY fallback',error)}
+const rockPhysics=rockConfig?.physicsPreview||{gravityMps2:9.81,fragmentCount:16,impactRange:[1,100],fractureThresholdByMaterial:{rock:45,moss_rock:30,gravel:12},restitution:.24,horizontalDamping:.72};
 const rockGeometry=new THREE.IcosahedronGeometry(1,2);
 const rockGroup=new THREE.Group();scene.add(rockGroup);
 let rockMesh=null,rockInstances=null,rockFragments=null,rockBreakTime=0,fragmentBodies=[];
@@ -130,7 +133,7 @@ document.getElementById('rockRestore').addEventListener('click',updateRock);
 document.getElementById('rockImpact').addEventListener('click',()=>{
  if(!rockMesh)return;
  const impulse=Number(document.getElementById('rockImpulse').value);
- const threshold=rockControls[4].value==='moss_rock'?30:rockControls[4].value==='gravel'?12:45;
+ const threshold=rockPhysics.fractureThresholdByMaterial[rockControls[4].value]??45;
  if(impulse<threshold){status.textContent='岩石は破砕せず（衝撃 '+impulse+' / 閾値 '+threshold+'）';return;}
  if(rockFragments){rockGroup.remove(rockFragments);rockFragments.dispose();rockFragments.material.dispose();rockFragments=null;}
  const [w,h,d]=rockControls.slice(1,4).map(e=>Number(e.value));
@@ -179,7 +182,7 @@ status.textContent='表示中: '+(names[sel.value]||sel.value)+' / '+shape.optio
 presetSelect.onchange=()=>{setWaterPreset();build()};widthInput.oninput=()=>{waterWidth=Number(widthInput.value);build()};
 sel.onchange=()=>{history.replaceState(null,'','?material='+encodeURIComponent(sel.value));build()};shape.onchange=()=>{if(shape.value!=='river')events.emit('water.flow.stop');build();if(shape.value==='river'&&flow.checked&&audioCtx&&!noiseSource)events.emit('water.flow.start')};flow.onchange=()=>{if(!flow.checked)events.emit('water.flow.stop');else if(shape.value==='river'&&audioCtx)events.emit('water.flow.start');status.textContent=(flow.checked?'water.flow アクション有効':'water.flow アクション停止')+'（音は試聴ボタンで開始）'};document.querySelector('#reset').onclick=()=>{camera.position.set(12,11,15);controls.target.set(0,0,0);controls.update()};build();
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();let lastFrame=0;function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(.033,Math.max(0,t-lastFrame));lastFrame=t;
-if(rockFragments&&fragmentBodies.length){for(let i=0;i<fragmentBodies.length;i++){const b=fragmentBodies[i];if(!b.settled){b.velocity.y-=9.81*dt;b.position.addScaledVector(b.velocity,dt);const floor=height(b.position.x,b.position.z)+b.scale.y*.6;if(b.position.y<floor){b.position.y=floor;b.velocity.y=Math.abs(b.velocity.y)*.24;b.velocity.x*=.72;b.velocity.z*=.72;if(Math.abs(b.velocity.y)<.19)b.settled=true;}b.rotation.y+=dt*.8;}rockDummy.position.copy(b.position);rockDummy.rotation.copy(b.rotation);rockDummy.scale.copy(b.scale);rockDummy.updateMatrix();rockFragments.setMatrixAt(i,rockDummy.matrix)}rockFragments.instanceMatrix.needsUpdate=true;}
+if(rockFragments&&fragmentBodies.length){for(let i=0;i<fragmentBodies.length;i++){const b=fragmentBodies[i];if(!b.settled){b.velocity.y-=rockPhysics.gravityMps2*dt;b.position.addScaledVector(b.velocity,dt);const floor=height(b.position.x,b.position.z)+b.scale.y*.6;if(b.position.y<floor){b.position.y=floor;b.velocity.y=Math.abs(b.velocity.y)*rockPhysics.restitution;b.velocity.x*=rockPhysics.horizontalDamping;b.velocity.z*=rockPhysics.horizontalDamping;if(Math.abs(b.velocity.y)<.19)b.settled=true;}b.rotation.y+=dt*.8;}rockDummy.position.copy(b.position);rockDummy.rotation.copy(b.rotation);rockDummy.scale.copy(b.scale);rockDummy.updateMatrix();rockFragments.setMatrixAt(i,rockDummy.matrix)}rockFragments.instanceMatrix.needsUpdate=true;}
 if(water&&flow.checked){if(Math.floor(t)!==lastFlowMonitor){lastFlowMonitor=Math.floor(t);flowMonitor.textContent='ASSY '+presetSelect.options[presetSelect.selectedIndex].text+' / '+(waterSpeed>0?'流水 '+waterSpeed+'m/s':'静水')+' / '+Math.floor(t)+'秒'}if(waterFlowTexture)waterFlowTexture.offset.y=(t*waterSpeed*.35)%1;
 if(foam){foam.visible=waterSpeed>0;const d=foam.userData.dummy;for(let i=0;i<foam.count;i++){const z=((i*1.73+t*waterSpeed+6)%12)-6;const x=.6*Math.sin(z*.45)+Math.min(4.5,waterWidth*.28)*Math.sin(i*9.31);d.position.set(x,-z*.13-.715+.015*Math.sin(t*4+i),z);d.scale.set(.6+(i%4)*.22,1,1);d.updateMatrix();foam.setMatrixAt(i,d.matrix)}foam.instanceMatrix.needsUpdate=true}const p=water.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,waterBase[i*3+1]+.035*Math.sin(t*3+waterBase[i*3+2]*3));p.needsUpdate=true;water.geometry.computeVertexNormals()}if(!water||!flow.checked)flowMonitor.textContent=shape.value==='river'?'水流 停止中（チェックをON）':'水流表示は「川・流路」を選択';controls.update();renderer.render(scene,camera)}animate();
 </script></body></html>
