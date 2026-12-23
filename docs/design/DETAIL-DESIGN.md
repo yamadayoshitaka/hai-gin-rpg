@@ -2858,3 +2858,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/viewer.html` は従来 `candidateModel` または generated候補のみを参照し、`surface.repoPath` の登録済みマップチップ16種を読めなかった。`map_tile` は `surface.repoPath` を優先し、GLBパスの同一origin/配下/拡張子を検査する。従来人物・建物は候補モデルの参照を維持。修正SHA `240affa6f9e82b15fc37a94338428b5c491479a1`。
 - `MAP_TILE_SEAMLESS_GRASS` の登録例は `map-tiles/glb/grass.glb` と `map-tiles/generated/grass.webp`。モデルの再生成は行わない。
 - 物理・アクション検証画面の「3Dモデル未登録」表示は別画面の実装であり、今回のviewer.html修正だけで解消したとはみなさない。統合・公開・実機表示未検証。
+
+### 必須仕様（2026-12-23確定）チャット生成画像の自動3D化・公開
+- ユーザー必須要件：ChatGPTのチャットで画像を作成し、DEV2の `dev2-objects` へ画像をアップロードし、画像解析・採寸・部品構造化・Blender GLB生成・テクスチャ生成・共通registry登録・dev2統合・DEV2 Pages公開・表示検証まで自動連携する。マップチップ・人物・建物を対象とし、旧DEV/STAGE/PROD/旧OWを変更しない。実際のチャット→GitHub画像アップロード接続は未実装/未検証であり完了扱いしない。
+- 先行処理：登録済み16マップチップのWebP実体に対して `dev2-modules/objects/map-tiles/generated/manifest.json` を新規作成し、既存 `terrain-candidate-loader.mjs` がテクスチャを取得できるよう material名と既存atlas変種の別名を紐付けた。SHA `e2b9d696da0c989b45abc444e75bdd0a0cbac5e1`。GLBは16種類が `map-tiles/glb/` に登録済み。なお、実際のフィールド地形にGLBを配置する処理、川の勾配・流動表現、物理検証画面の全種表示、Pages公開・実機動作は未検証。
