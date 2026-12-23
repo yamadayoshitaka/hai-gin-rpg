@@ -154,7 +154,7 @@ export async function showCompiled(container,compiled){
     if('metalness' in mat)mat.metalness=0;
     if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
     const water=compiled.surfaceRequirements?.[t.assetId];
-    if(water?.surfaceType==='water'&&water.runtimeEnabled===true){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.side=THREE.DoubleSide;if(mat.map){mat.map=mat.map.clone();mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.needsUpdate=true;placedWaterTextures.set(mat.map,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
+    if(water?.surfaceType==='water'&&water.runtimeEnabled===true){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.side=THREE.DoubleSide;if(mat.normalMap){mat.normalMap=mat.normalMap.clone();mat.normalMap.wrapS=mat.normalMap.wrapT=THREE.RepeatWrapping;mat.normalMap.needsUpdate=true;placedWaterTextures.set(mat.normalMap,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
     if(mat.map){
      mat.map.colorSpace=THREE.SRGBColorSpace;
      mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
