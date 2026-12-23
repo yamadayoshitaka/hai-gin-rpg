@@ -25,10 +25,15 @@ export function compileMap(map,tiles,assets){
    const layers=riverLayerMeshes(map,tx,tz),cx=(tx+.5)*s,cz=(tz+.5)*s;
    const bedTile=tiles.get('soil')||tile;
    for(const [mesh,material] of [[layers.bed,bedTile],[layers.water,tile]]){
-    for(let k=0;k<mesh.indices.length;k+=3){
-     const pts=mesh.indices.slice(k,k+3).map(j=>[mesh.vertices[j*3]+cx,mesh.vertices[j*3+1],mesh.vertices[j*3+2]+cz]);
-     addTriangle(material,pts);
+    let g=groups.get(material.id);
+    if(!g){g={id:material.id,color:material.color,materialId:material.materialId,vertices:[],indices:[],uvs:[]};groups.set(material.id,g);}
+    const offset=g.vertices.length/3;
+    for(let k=0;k<mesh.vertices.length;k+=3){
+     const wx=mesh.vertices[k]+cx,wz=mesh.vertices[k+2]+cz;
+     g.vertices.push(wx,mesh.vertices[k+1],wz);
+     g.uvs.push(wx/2,wz/2);
     }
+    for(const index of mesh.indices)g.indices.push(offset+index);
    }
    return;
   }
