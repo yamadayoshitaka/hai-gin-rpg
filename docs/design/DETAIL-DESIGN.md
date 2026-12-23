@@ -1484,3 +1484,6 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 - 2026-12-23 18件GLBランタイム統合Run 51211732819 (#90) success。job 158179789945 のログで tests 18 / pass 18 / fail 0 を確認。dev2 側テスト更新確認、manifest objects.sourceRevision=ec528abc310ef1e2ded0b7b0738def75dab0f0ee。
 - 続くGLBローダー回帰テストを2件追加（パーサ例外の伝播・未知IDの取得/パース禁止）、計20件構成。追加コミット48043629cb428fcc086b9b5a0f15b0be3eb1a88e。最新20件のActions成功は未確認。公開先repoの直近コミット559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58からの更新は未確認。公開側repoへの直接変更は禁止、承認済みモデルの自動生成・自動承認もしない。
+
+- 2026-12-23 20件GLBランタイム回帰テスト: DEV2統合Run 51212613721 (#91) success、job 158182768093ログに tests 20 / pass 20 / fail 0。dev2/manifest.json objects.sourceRevision=056411ea8f5e389255442607206a8f654db02e71。最新テストはdev2に統合済み。
+- 公開フロー調査: 公開先hai-gin-rpg-dev2の .github/workflows/publish-dev2.yml は main push / workflow_dispatch / repository_dispatch(dev2-integrated) / 10分cronで起動し、dev2をcheckout、source-revision.txtを生成、Pages deploy後に配信ファイルの実バイト一致を検証する。公開先mainの最新コミット559bf49ead674fe70d5d0e67e7ddba4b6b7dfa58は変更なし。現在の環境にworkflow_dispatch発火手段がないため公開実行を捏造せず、スケジュール実行の結果とsource-revision.txtの一致確認を残課題とする。
