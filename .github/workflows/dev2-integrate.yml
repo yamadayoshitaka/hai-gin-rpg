@@ -17,6 +17,7 @@ on:
       - 'dev2-modules/objects/map-studio/ui-components.json'
       - 'dev2-modules/objects/map-studio/screen-layouts.json'
       - 'dev2-modules/objects/map-studio/tiles.json'
+      - 'dev2-modules/objects/map-studio/materials.json'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/terrain.test.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
