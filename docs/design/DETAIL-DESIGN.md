@@ -1674,3 +1674,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 変更禁止: 旧DEV/STAGE/PROD/OW、既存GLB。公開前にr38表示のままなのは想定どおり。
 
 - 2026-12-23 追加改修: アトラスの中央オフセット継ぎ目処理を修正（build_terrain_atlas.py、SHA ea60ba63）。scene.mjsの共有water/waterfall CanvasTextureにUVオフセットによる流れを追加、24Hzで更新し個別セル再生成を避ける（SHA d544130f）。静止水面改善の第一段階。未実行のため表示品質・FPS・水際形状の改善は未確認。画像素材は依然GitHub未登録、r38の画面版数も未更新。水際メッシュ形状、草木風、アトラス読込接続は未完了。
+
+- r39公開接続: scene.mjsのMAP_VIEWER_BUILD_IDをwater-motion-20261223-r39に更新（SHA 9b90e977）。viewer.htmlの表示ラベルとscene.bundle.jsのキャッシュ回避識別子を同版へ更新（SHA dfcf2fc5）。dev2-integrate.ymlはpush時にscene.mjsからesbuildでバンドルを再生成し、dev2へ統合後に公開先へrepository_dispatchする既存設計。コミット直後のSHA指定Actions検索では実行0件であり、統合・公開成功を未確認とする。地形アトラス本番登録、草の動き、水際の四角いメッシュ修正は未完了。
