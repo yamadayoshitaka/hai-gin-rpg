@@ -829,6 +829,62 @@
         "depth": 4
       },
       "replacesObjectId": "MAP_TILE_SEAMLESS_CLIFF"
+    },
+    {
+      "id": "FIELD_CAVE_TUNNEL_001",
+      "name": "岩の洞窟（通行可能トンネル候補）",
+      "categoryId": "building",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "behaviorVerification": "review_required",
+      "candidateModel": "generated/FIELD_CAVE_TUNNEL_001/candidate.glb",
+      "candidateMetadata": "generated/FIELD_CAVE_TUNNEL_001/candidate.json",
+      "candidateRevision": "367284462fc64827e630abcf0b7d40368e13c3355f203a6665a20e7c825f1ed3",
+      "activeRevision": null,
+      "dimensions": {
+        "widthM": 6.9,
+        "depthM": 10,
+        "heightM": 4.8
+      },
+      "placementRole": "cave_tunnel",
+      "partDefinition": "generated/FIELD_CAVE_TUNNEL_001/structure.json",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "sourceMode": "structured_prototype"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001",
+      "name": "街道ガードレール（木・鉄・石）",
+      "categoryId": "building",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "behaviorVerification": "review_required",
+      "candidateModel": "generated/FIELD_GUARDRAIL_001/candidate.glb",
+      "candidateMetadata": "generated/FIELD_GUARDRAIL_001/candidate.json",
+      "candidateRevision": "9dd2bc37f501c7ef18acc7664c03e30e10026f7304ae4200cebb77e8aa843879",
+      "activeRevision": null,
+      "dimensions": {
+        "widthM": 2,
+        "depthM": 0.34,
+        "heightM": 1.2
+      },
+      "placementRole": "road_guardrail",
+      "partDefinition": "generated/FIELD_GUARDRAIL_001/structure.json",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "sourceMode": "structured_prototype"
     }
   ]
 }

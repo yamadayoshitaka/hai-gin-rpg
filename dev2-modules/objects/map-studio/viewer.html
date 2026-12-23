@@ -9,7 +9,7 @@ a{color:#a5dbff}#scene{position:relative;flex:1 1 auto;height:auto;min-height:0;
 #loading-overlay{position:fixed!important;inset:0!important;width:100vw;height:100dvh;z-index:2147483646!important;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 28%,#293f5b,#070d1b 73%);color:#f4e8d0}#loading-overlay[hidden]{display:none!important}#loading-panel{width:min(88vw,480px);padding:26px;text-align:center;border:1px solid #9b8559;border-radius:12px;background:#0f2034db;box-shadow:0 15px 50px #0008}#loading-panel h2{font:700 clamp(22px,5vw,32px)/1.4 Georgia,serif;color:#ffe2a3;letter-spacing:.08em}#loading-panel progress{width:100%;height:12px;accent-color:#d6b775}#loading-stage{min-height:1.5em}
 </style></head><body>
 <!-- DEV2 auto-publication verification: integration must dispatch Publish DEV2 after secret registration. -->
-<header><a id="map-editor-back" href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r55（登録配置・連続地形試作）</small></header>
+<header><a id="map-editor-back" href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r56（区画地形・共通動作）</small></header>
 <div id="loading-overlay" role="status" aria-live="polite"><div id="loading-panel"><h2>SILVER REIGN</h2><p>エリンドル・フィールド構築中</p><p id="loading-stage">地形データを準備しています…</p><progress id="loading-progress" max="100" value="5"></progress><p id="loading-percent">5%</p></div></div><div class="walk-speed"><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
 <script>
 // Independent boot watchdog: module imports/master guards may fail before the viewer can update 5%.
@@ -61,7 +61,7 @@ const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMas
  if(actionId==='walk'){window.DEV2_MAP_ACTION_AXES={x:payload.x,z:payload.z};return {ok:true};} // validated by shared router
  if(actionId==='set_walk_speed'){const value=Number(payload.value);if(!Number.isFinite(value)||value<3||value>12)return {ok:false,reason:'invalidSpeed'};window.DEV2_MAP_WALK_SPEED=value;document.getElementById('walk-speed-value').value=String(value);try{localStorage.setItem('dev2-map-walk-speed-v1',String(value))}catch{}return {ok:true};}
  if(actionId==='reload_map_viewer'){location.reload();return {ok:true};}
- if(actionId==='open_map_editor'){location.assign('./index.html');return {ok:true};}
+ if(actionId==='open_map_editor'){const layout=new URLSearchParams(location.search).get('layout');location.assign('./index.html'+(layout?'?layout='+encodeURIComponent(layout):''));return {ok:true};}
  if(actionId==='select_test_avatar'){const id=String(payload.id||'');const asset=id?objectMaster.items.find(a=>a.id===id&&a.domain==='person'&&!['retired','deleted','disabled'].includes(a.status)&&a.active!==false&&[a.candidateModel,a.activeModel,a.surface?.repoPath].some(p=>typeof p==='string'&&p.endsWith('.glb'))):null;if(id&&!asset)return {ok:false,reason:'deletedOrUnknownObject'};sessionStorage.setItem('dev2-map-test-person',id);const url=new URL(location.href);url.searchParams.set('avatar',id||'default');url.searchParams.set('refresh',String(Date.now()));location.replace(url.href);return {ok:true};}
  if(actionId==='start_walk_test'){const button=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');if(!button)return {ok:false,reason:'walkControlUnavailable'};button.click();return {ok:true,started:button.textContent.trim()==='俯瞰に戻る'};}
  return {ok:false,reason:'unsupportedAction'};
@@ -121,7 +121,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseRout
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const {readTransfer}=await import('./map-transfer.mjs');
- const transferred=new URLSearchParams(location.search).get('editor')==='1'?await readTransfer('dev2-map-viewer-v2'):null;
+ const layout=new URLSearchParams(location.search).get('layout')||'erindor-layout.json';if(!/^[A-Za-z0-9_-]+\.json$/.test(layout))throw Error('不正な配置パス');const transferred=new URLSearchParams(location.search).get('editor')==='1'?await readTransfer(layout==='erindor-layout.json'?'dev2-map-viewer-v2':'dev2-map-viewer-v2:'+layout):null;
  const params=new URLSearchParams(location.search),registered=params.get('compiled');
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
@@ -129,14 +129,14 @@ try{
  const assets=mapPreviewObjects(registry);const persons=[...assets.values()].filter(a=>a.domain==='person');const selectedPerson=sessionStorage.getItem('dev2-map-test-person')??persons.find(a=>a.mapPreviewDefault===true)?.id??'';
  const personSelect=document.createElement('select');personSelect.setAttribute('aria-label','テスト人物モデル');personSelect.innerHTML='<option value="">人物なし（視点移動のみ）</option>';for(const person of persons){const option=document.createElement('option');option.value=person.id;option.textContent=person.name+' ['+person.status+']';personSelect.append(option)}personSelect.value=persons.some(p=>p.id===selectedPerson)?selectedPerson:'';personSelect.onchange=async()=>{const id=personSelect.value;const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'test-avatar-select',eventId:'change',objectId:id||undefined,payload:{id}});if(!result.ok)status.textContent='人物変更できません: '+result.reason};const personLabel=document.createElement('label');personLabel.textContent='テスト人物（未承認含む） ';personLabel.append(personSelect);document.querySelector('.walk-speed').append(personLabel);
 
- const attachPerson=data=>{data.surfaceRequirements=Object.fromEntries(registry.items.filter(a=>a.active!==false&&a.approved===true&&a.materialCandidateRequirements?.surfaceType==='water').map(a=>[a.id,a.materialCandidateRequirements]));const person=persons.find(p=>p.id===personSelect.value);delete data.testAvatarModel;delete data.testAvatarId;if(person){data.testAvatarModel=person.model;data.testAvatarId=person.id;}};
+ const attachPerson=data=>{data.actionMaster=actionMaster;delete data.avatarMotionBindings;data.surfaceRequirements=Object.fromEntries(registry.items.filter(a=>a.active!==false&&a.approved===true&&a.materialCandidateRequirements?.surfaceType==='water').map(a=>[a.id,a.materialCandidateRequirements]));const person=persons.find(p=>p.id===personSelect.value);delete data.testAvatarModel;delete data.testAvatarId;if(person){data.testAvatarModel=person.model;data.testAvatarId=person.id;data.avatarMotionBindings=person.motionBindings||{};}};
  const showWeather=async world=>{const {mountWeatherOverlay}=await import('./weather-overlay.mjs');mountWeatherOverlay(scene,world?.weather||'clear')};
 
  const modelPath=a=>a?.model;
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261224-r55');
- if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261224-r55'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261224-r56');
+ if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261224-r56'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
  if(!registered&&!transferred){

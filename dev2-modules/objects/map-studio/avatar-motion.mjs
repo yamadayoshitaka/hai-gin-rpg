@@ -39,7 +39,13 @@ export function bindLocomotionClips(clips,master,overrides={}){
 // Keep transitions exclusive, smooth, and deterministic; no direct physics changes.
 export function transitionLocomotion(previous,next,seconds=.18){
  if(previous===next)return next;
- if(previous)previous.fadeOut(seconds);
+ if(previous){if(next)previous.fadeOut(seconds);else previous.stop();}
  if(next){next.reset();next.enabled=true;next.setEffectiveWeight(1);next.fadeIn(seconds).play();}
  return next;
+}
+
+// Only the master-selected action can animate; missing binding means no animation.
+export function resolvedLocomotion(speed,master,bindings){
+ const action=locomotionAction(speed,master);
+ return {action,clip:bindings[action.id]||null};
 }
