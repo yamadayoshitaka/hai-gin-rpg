@@ -34,7 +34,7 @@ async function toggleWaterAudio(){
   }catch(e){console.warn('water audio unavailable',e);button.textContent='流水音を再生';}
 }
 const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
- if(actionId==='walk'){const x=Number(payload.x),z=Number(payload.z);return Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)<=1.001?{ok:true}:{ok:false,reason:'invalidStickAxes'};}
+ if(actionId==='walk'){const x=payload?.x,z=payload?.z;return typeof x==='number'&&typeof z==='number'&&Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)<=1.001?{ok:true}:{ok:false,reason:'invalidStickAxes'};}
  if(actionId==='toggle_water_audio'){await toggleWaterAudio();return {ok:true};}
  if(actionId==='set_walk_speed'){const value=Number(payload.value);if(!Number.isFinite(value)||value<3||value>12)return {ok:false,reason:'invalidSpeed'};window.DEV2_MAP_WALK_SPEED=value;document.getElementById('walk-speed-value').value=String(value);try{localStorage.setItem('dev2-map-walk-speed-v1',String(value))}catch{}return {ok:true};}
  if(actionId==='reload_map_viewer'){location.reload();return {ok:true};}
