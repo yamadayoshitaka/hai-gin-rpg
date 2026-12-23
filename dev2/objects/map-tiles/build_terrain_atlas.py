@@ -3,12 +3,16 @@
 Requires Pillow. Never touches DEV/STAGE/PROD."""
 import argparse, json
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image
 NAMES=["grass","meadow","flower_grass","forest_floor","dry_soil","dark_soil","rock","moss_rock","sand","gravel","moss","clover","snow","dirty_snow","pebbles","boulders"]
 def run(source, output, tile_size=512, quality=82, border=5):
     image=Image.open(source).convert("RGB")
-    output=Path(output); output.mkdir(parents=True,exist_ok=True)
     w,h=image.size
+    if not isinstance(tile_size,int) or tile_size<32 or tile_size%2 or not 1<=quality<=100:
+        raise ValueError("tile_size must be an even integer >=32 and quality must be 1..100")
+    if not isinstance(border,int) or border<0 or min(w,h)<4*(2*border+8):
+        raise ValueError("atlas too small for 4x4 crop and border")
+    output=Path(output); output.mkdir(parents=True,exist_ok=True)
     manifest={"version":1,"source":str(source),"tileSize":tile_size,"tiles":[],"note":"Images are material references; seamless geometry and animation require viewer integration."}
     for i,name in enumerate(NAMES):
         x,y=i%4,i//4
