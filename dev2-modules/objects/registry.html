@@ -36,8 +36,7 @@ try{
  return d;
  }));
  }
- const prototype=await loadJSON('./generated/TABLE_001/preview-status.json').catch(()=>null);
- if(prototype?.status==='prototype_only'&&!items.some(x=>x.id==='TABLE_001')){const s=element('section','');s.append(element('h2','未登録試作モデル'),element('a','テーブル (TABLE_001) — 未承認',{href:'./structure.html?objectId=TABLE_001'}));list.after(s);}
+ // Unregistered generated prototypes must not appear outside the common object master.
  q.addEventListener('input',render);c.addEventListener('change',render);render();
 }catch(e){status.textContent='読込失敗: '+e.message;}
 </script></body></html>
