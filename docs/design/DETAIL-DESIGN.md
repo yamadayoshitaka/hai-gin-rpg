@@ -1713,3 +1713,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - terrain.test.mjs: 下降方向と平坦な池の停止を検証（SHA 1819ee1a）。制約: 領域全体で支配的な流向1つのため、川が曲がる場所の局所方向は未対応。現状の16画像本体未登録、30秒ロード待機未実装、実機未確認。Actions結果も未確認。旧環境変更なし。
 
 - 2026-12-23 r41川描画軽量化: terrain.mjsのriverLayerMeshesで川底と水面の各セル分割を6x6から3x3へ変更（SHA 5ffa36d4）。各レイヤー72→18三角形、2層合計144→36三角形/セル（75%削減）。水際の凹凸・共有境界・水位差の処理は保持。terrain.test.mjsの水面・川底トポロジーと共有境界テストを3x3へ更新（SHA 3e75b42b、a3562850）。低速端末のFPS実測と岸辺画質は未検証。r41川UVアニメテストrun 51256828622は照会時in_progress、統合run 51256828595はqueued。旧環境変更なし。
+
+- 2026-12-23 川メッシュ頂点共有最適化: compile.mjsでriverLayerMeshesの水面/川底を三角形ごとに頂点複製するaddTriangle経路から、16共有頂点/54インデックス/レイヤーの直接結合へ変更（SHA 72bec1e2）。3x3各レイヤー54頂点→16頂点で頂点属性約70.4%削減、三角形数と外形は不変。terrain.test.mjsに単一川セルの水・土各16頂点、54インデックス、32UV回帰テスト追加（SHA a32fbb44）。実機FPSと今回のActionsは未確認。前回の地形回帰run 51256934321、統合run 51256934323は照会時in_progress。旧環境変更なし。
