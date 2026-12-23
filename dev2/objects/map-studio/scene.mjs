@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {terrainBlendMaterial} from './terrain-blend.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
@@ -8,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r57';
+export const MAP_VIEWER_BUILD_ID='shared-walk-20261224-r58';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
@@ -90,9 +91,12 @@ export async function showCompiled(container,compiled){
     if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;terrainMaterialCache.set(materialKey,material);
    }
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
-   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();terrainMeshes.push(mesh);scene.add(mesh);
+   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';terrainMeshes.push(mesh);scene.add(mesh);
   }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
  }));
+ const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
+ const blendedMaterial=terrainBlendMaterial(compiled,landMaterials);
+ if(blendedMaterial)for(const mesh of terrainMeshes)if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}
  await Promise.all(compiled.instances.filter(p=>!p.compiledSurface).map(async p=>{try{const gltf=await loadRegistered(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.set(0,0,0);
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);

@@ -284,6 +284,22 @@
       "events": {
         "press": "open_map_editor"
       }
+    },
+    {
+      "id": "map-editor-width-cells",
+      "kind": "input",
+      "label": "幅（セル）",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-depth-cells",
+      "kind": "input",
+      "label": "長さ（セル）",
+      "events": {
+        "change": "map_editor_transform"
+      }
     }
   ],
   "rules": {
@@ -478,6 +494,12 @@
         },
         {
           "ref": "map-editor-clear"
+        },
+        {
+          "ref": "map-editor-width-cells"
+        },
+        {
+          "ref": "map-editor-depth-cells"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"

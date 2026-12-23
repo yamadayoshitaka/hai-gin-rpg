@@ -27,6 +27,14 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
  const expanded=[];
  for(const [index,p] of placements.entries()){
   const a=assets.get(p?.assetId);
+  if(a?.categoryId==='map_tile'&&(p.widthCells!=null||p.depthCells!=null)){
+   const w=p.widthCells??1,d=p.depthCells??1,pitch=p.pitch||0,roll=p.roll||0;
+   if(![w,d].every(n=>Number.isInteger(n)&&n>=1&&n<=32)||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x+w>width||p.z+d>height||!Number.isFinite(p.height)||!Number.isFinite(pitch)||!Number.isFinite(roll)||Math.abs(pitch)>45||Math.abs(roll)>45||(p.rotation||0)!==0||(p.layer||0)!==0||a.materialCandidateRequirements?.surfaceType==='water'||(p.scale??[1,1,1]).some(n=>n!==1)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_tile_dimensions'});continue;}
+   const gx=Math.tan(roll*Math.PI/180)*cellSizeM,gz=-Math.tan(pitch*Math.PI/180)*cellSizeM;
+   sourcePlacements.push({...p});
+   for(let z=0;z<d;z++)for(let x=0;x<w;x++)expanded.push({index,assembly:true,p:{...p,x:p.x+x,z:p.z+z,height:p.height+gx*x+gz*z,pitch:0,roll:0,widthCells:undefined,depthCells:undefined,cornerOffsetsM:[(-gx-gz)/2,(gx-gz)/2,(-gx+gz)/2,(gx+gz)/2]}});
+   continue;
+  }
   if(a?.categoryId!=='map_assembly'){expanded.push({p,index});continue;}
   const yaw=p.rotation||0,scale=p.scale??[1,1,1];
   if(yaw!==0||scale.some(v=>v!==1)||p.pitch||p.roll||!Number.isFinite(p.height)||!Number.isInteger(p.x)||!Number.isInteger(p.z)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_assembly_transform'});continue;}

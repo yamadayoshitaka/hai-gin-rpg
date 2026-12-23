@@ -17,12 +17,14 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-g
 const reports=[];
 try{for(const t of targets){
  const page=await browser.newPage({viewport:{width:412,height:915},deviceScaleFactor:1,isMobile:true,hasTouch:true});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/shader|WebGLProgram|THREE\.WebGL/i.test(m.text()))errors.push(m.text())});
  const report={role:t.role,layout:t.name,execution:'CPU software WebGL; not device FPS',errors};
  try{
   await page.goto('http://127.0.0.1:8841/objects/map-studio/index.html?layout='+t.name);
   await page.waitForFunction(n=>document.querySelector('#status')?.textContent.includes(n+' 件'),t.data.placements.length,{timeout:30000});
   await page.screenshot({path:out+'/'+t.role+'-2d.png',fullPage:true});
+  if(t.role==='map_passage'){const assy=registry.items.find(r=>r.placementRole===t.role);await page.locator('#category').selectOption(assy.categoryId);await page.locator('#asset').selectOption(assy.id);assert.equal(await page.locator('#asset').inputValue(),assy.id);report.assemblySelection=true;}
+
   await page.locator('#preview').click();
   await page.waitForFunction(()=>document.querySelector('#loading-progress')?.value===100,{},{timeout:90000});
   await page.locator('#loading-overlay').waitFor({state:'hidden',timeout:10000});
