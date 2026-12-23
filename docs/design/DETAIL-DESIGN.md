@@ -2879,3 +2879,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 3Dビューアが灰色画面・『読込中』で停止。`objects/viewer.html` の初期module import・画面ガードへの依存を除去し、単独でregistryからsurface.repoPath/candidateModel/activeModelを解決。GLB HEAD検証、12秒通信タイムアウト、20秒描画待機通知、load/error表示を実装。SHA `bdfb9a29486972f7c1109c2a7ca39473ede8b51d`。公開実機確認待ち。
 
 - 2026-12-23 ユーザー指摘：一覧・GLB表示のブロッキング禁止。`viewer.html` のGLB事前HEAD待ちを廃止し、URL解決後ただちにmodel-viewer.srcへ設定、load/errorイベントで結果表示。SHA `21c049a1647f6f0239f6fc8b8c96a042067cdcdf`。公開確認待ち。
+
+### 2026-12-23 2D配置を3Dへ直接反映する確定方針
+- 2D画面で登録オブジェクトを階層選択し、重ね配置、位置・高さ・回転角度・勾配を指定。3D側は2D配置データの変換値を使いGLBを表示。水流専用の自動生成・補正処理は撤廃対象。登録済みマップチップGLB自体は維持。
+- `map-studio/compile.mjs` の配置モデル解決を `surface.repoPath` / `candidateModel` / `activeModel` に対応し、旧 `waterAssembly` と `waterFlow` の固定出力を除去。SHA `8d2d3f361ccd14f41dd97b3237ce12c431ca2915`。
+- 2D編集UIの階層選択・重ね配置・角度・勾配編集の全接続、および残る流水専用処理の全削除、公開表示検証は未完了。
