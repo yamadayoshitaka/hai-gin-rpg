@@ -1,5 +1,8 @@
 name: DEV2 register photographic terrain candidates
 on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-terrain-photo-register.yml']
   workflow_dispatch:
     inputs:
       run_id:
@@ -22,7 +25,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id || '51372395478' }}
           name: dev2-photo-pbr-candidates
           path: /tmp/dev2-photo-pbr
       - name: Register verified candidates only
