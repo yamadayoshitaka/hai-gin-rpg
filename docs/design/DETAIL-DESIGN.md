@@ -1502,3 +1502,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2026-12-23 GLB検証31件構成: GLB magic不一致・JSONチャンク長0をSHA256一致でも拒否するテスト2件を追加。コミット96c782be7b3b4bd8120cc8f937747acc65fcc80d。先行29件のRun 51214947680 (#95) は確認時in_progress、31件統合の結果は未確認。GLB再生成・未承認自動承認なし。公開先Pagesは未確認。
 
 - 2026-12-23 GLB形式31件検証の確定結果: DEV2 isolated module integration Run 51215024224 (#96) success、ジョブログ tests 31 / pass 31 / fail 0。dev2への統合済み。公開先Pagesのsource-revision.txtは外部取得に失敗し配信反映未検証。公開側workflow_dispatchは現在の接続ツールに起動APIがなく、公開を成功扱いしない。承認済みGLBの実機E2Eはapproved登録なしのため保留。
+
+- 2026-12-23 実装修正: `object-runtime-loader.mjs` の承認済みGLB URL組立で、baseUrlが `/dev2/objects` のように末尾スラッシュなしの場合 `new URL(relative,base)` が親階層を指してモデルを読み込めない不具合を修正。末尾スラッシュを補正したbasePathから解決し、同一originとbasePath内の検証は維持。実装SHA 76de56e7bb758dc26916e326b5d2570ae776acfa、回帰テストSHA 81d4900af2d40aa338dca72cb87dca1ba52b47a9。32件構成、Actions結果未確認。旧環境/既存GLB/承認状態変更なし。
