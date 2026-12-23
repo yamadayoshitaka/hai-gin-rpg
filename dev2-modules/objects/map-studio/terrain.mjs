@@ -199,7 +199,9 @@ export function riverLayerMeshes(map,x,z){
   if(eastBank!==null)bank=Math.max(bank,level-.10+(eastBank-level+.10)*Math.pow(u,4));
   if(northBank!==null)bank=Math.max(bank,level-.10+(northBank-level+.10)*Math.pow(1-v,4));
   if(southBank!==null)bank=Math.max(bank,level-.10+(southBank-level+.10)*Math.pow(v,4));
-  bed.vertices.push(-h+s*u,bank,-h+s*v);
+  // Keep the riverbed submerged: raised bank triangles must never pierce the water surface.
+  // The visible shoreline is handled by the neighboring land mesh, not an exposed bed cap.
+  bed.vertices.push(-h+s*u,Math.min(bank,level-.045),-h+s*v);
  }
  for(let iz=0;iz<n;iz++)for(let ix=0;ix<n;ix++){
   const k=iz*(n+1)+ix;
