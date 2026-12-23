@@ -10,7 +10,7 @@ a{color:#a5dbff}#scene{position:relative;height:calc(100dvh - 160px);min-height:
 </style></head><body>
 <!-- DEV2 auto-publication verification: integration must dispatch Publish DEV2 after secret registration. -->
 <header><a id="map-editor-back" href="./index.html">← 2Dマップ編集へ戻る</a><strong>専用3Dビューア</strong><small id="build-label">DEV2 r48（共通移動・起動診断）</small></header>
-<div id="loading-overlay" role="status" aria-live="polite"><div id="loading-panel"><h2>SILVER REIGN</h2><p>エリンドル・フィールド構築中</p><p id="loading-stage">地形データを準備しています…</p><progress id="loading-progress" max="100" value="5"></progress><p id="loading-percent">5%</p></div></div><div class="walk-speed"><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="water-sound" type="button" aria-pressed="false" hidden style="display:none">流水音を再生</button><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
+<div id="loading-overlay" role="status" aria-live="polite"><div id="loading-panel"><h2>SILVER REIGN</h2><p>エリンドル・フィールド構築中</p><p id="loading-stage">地形データを準備しています…</p><progress id="loading-progress" max="100" value="5"></progress><p id="loading-percent">5%</p></div></div><div class="walk-speed"><label for="walk-speed">移動速度</label><input id="walk-speed" type="range" min="3" max="12" step="1" value="7" aria-label="移動速度"><output id="walk-speed-value" for="walk-speed">7</output> m/秒</div><div id="scene"></div><button id="retry" type="button" hidden>3D表示を再試行</button><p id="status" role="status">読み込み中…</p>
 <script>
 // Independent boot watchdog: module imports/master guards may fail before the viewer can update 5%.
 (function(){
@@ -52,28 +52,11 @@ const {root:screenMaster}=await requireRegisteredScreen('objects/map-studio/view
 import {createScreenActionRouter} from '../screen-action-router.mjs';
 const [actionMaster,objectMaster]=await Promise.all(['../action-master.json','../registry.json'].map(async url=>{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('共通マスタ取得失敗: '+url);return response.json();}));
 const status=document.getElementById('status'),scene=document.getElementById('scene');
-// Browser audio requires an explicit tap; reuse a looping filtered-noise source for low-cost water ambience.
-let waterAudio=null;
-async function toggleWaterAudio(){
- const button=document.getElementById('water-sound');
- try{
-  if(waterAudio){waterAudio.source.stop();await waterAudio.ctx.close();waterAudio=null;button.textContent='流水音を再生';button.setAttribute('aria-pressed','false');return;}
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),samples=buffer.getChannelData(0);
-  let prev=0;for(let i=0;i<samples.length;i++){prev=(prev*.985)+(Math.random()*2-1)*.015;samples[i]=prev;}
-  const source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
-  const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=720;filter.Q.value=.35;
-  const gain=ctx.createGain();gain.gain.value=.12;
-  source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();await ctx.resume();
-  waterAudio={ctx,source};button.textContent='流水音を停止';button.setAttribute('aria-pressed','true');
-  }catch(e){console.warn('water audio unavailable',e);button.textContent='流水音を再生';}
-}
 window.DEV2_MAP_SHARED_WALK=true;
 window.DEV2_MAP_ACTION_AXES={x:0,z:0};
 window.addEventListener('pagehide',()=>{window.DEV2_MAP_ACTION_AXES={x:0,z:0}});
 const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
  if(actionId==='walk'){window.DEV2_MAP_ACTION_AXES={x:payload.x,z:payload.z};return {ok:true};} // validated by shared router
- if(actionId==='toggle_water_audio'){await toggleWaterAudio();return {ok:true};}
  if(actionId==='set_walk_speed'){const value=Number(payload.value);if(!Number.isFinite(value)||value<3||value>12)return {ok:false,reason:'invalidSpeed'};window.DEV2_MAP_WALK_SPEED=value;document.getElementById('walk-speed-value').value=String(value);try{localStorage.setItem('dev2-map-walk-speed-v1',String(value))}catch{}return {ok:true};}
  if(actionId==='reload_map_viewer'){location.reload();return {ok:true};}
  if(actionId==='open_map_editor'){location.assign('./index.html');return {ok:true};}
@@ -82,10 +65,6 @@ const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMas
  return {ok:false,reason:'unsupportedAction'};
 }});
 document.getElementById('map-editor-back').addEventListener('click',async event=>{event.preventDefault();const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-editor-back',eventId:'press'});if(!result.ok)status.textContent='画面遷移できません: '+result.reason;});
-document.getElementById('water-sound').addEventListener('click',async()=>{
- const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'water-sound-button',eventId:'press'});
- if(!result.ok)status.textContent='操作できません: '+result.reason;
-});
 
 const loadingOverlay=document.getElementById('loading-overlay'),loadingProgress=document.getElementById('loading-progress'),loadingStage=document.getElementById('loading-stage'),loadingPercent=document.getElementById('loading-percent');
 function loadingStep(percent,message){loadingProgress.value=percent;loadingPercent.textContent=percent+'%';loadingStage.textContent=message;}

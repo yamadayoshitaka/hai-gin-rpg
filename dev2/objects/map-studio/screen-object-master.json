@@ -84,14 +84,6 @@
       "events": {}
     },
     {
-      "id": "water-sound-button",
-      "kind": "button",
-      "label": "流水音",
-      "events": {
-        "press": "toggle_water_audio"
-      }
-    },
-    {
       "id": "walk-speed-slider",
       "kind": "slider",
       "label": "移動速度",
@@ -334,9 +326,6 @@
             16,
             24
           ]
-        },
-        {
-          "ref": "water-sound-button"
         },
         {
           "ref": "walk-speed-slider"
