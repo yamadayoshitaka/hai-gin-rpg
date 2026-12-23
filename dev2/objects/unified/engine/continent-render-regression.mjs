@@ -12,7 +12,7 @@ for(const name of await readdir(dir))if(/^erindor-area-\d+\.json$/.test(name)){
  layouts.push({name,data});
 }
 assert.equal(layouts.length,50);
-const targets=['cave_tunnel','road_guardrail'].map(role=>({role,...layouts.find(({data})=>data.placements.some(p=>roles.get(p.assetId)===role))}));
+const targets=['map_passage','road_guardrail'].map(role=>({role,...layouts.find(({data})=>data.placements.some(p=>roles.get(p.assetId)===role))}));
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const reports=[];
 try{for(const t of targets){

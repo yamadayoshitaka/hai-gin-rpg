@@ -24,9 +24,19 @@ export function compileMap(map,tiles,assets){
 export function compilePlacements(placements, assets, {width=96,height=72,cellSizeM=2,world}={}) {
  if(!Array.isArray(placements)||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>100000||!(cellSizeM>0))throw Error('invalid placement grid');
  const diagnostics=[],models={},instances=[],sourcePlacements=[],cells=Array.from({length:width*height},()=>({tile:null,height:0,walkable:false,shape:'empty',effect:'normal'}));
- const ordered=placements.map((p,index)=>({p,index})).sort((a,b)=>(Number(a.p?.layer)||0)-(Number(b.p?.layer)||0)||a.index-b.index);
- const ground=new Map(),overlap=new Set();
- for(const {p,index} of ordered){
+ const expanded=[];
+ for(const [index,p] of placements.entries()){
+  const a=assets.get(p?.assetId);
+  if(a?.categoryId!=='map_assembly'){expanded.push({p,index});continue;}
+  const yaw=p.rotation||0,scale=p.scale??[1,1,1];
+  if(yaw!==0||scale.some(v=>v!==1)||p.pitch||p.roll||!Number.isFinite(p.height)||!Number.isInteger(p.x)||!Number.isInteger(p.z)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_assembly_transform'});continue;}
+  const parts=a.mapAssembly.parts.map(q=>({...q,x:p.x+q.x,z:p.z+q.z,height:p.height+q.height,layer:(p.layer||1)+(q.layer||1)-1}));
+  if(parts.some(q=>!assets.has(q.assetId)||q.x<0||q.z<0||q.x>=width||q.z>=height)){diagnostics.push({index,assetId:p.assetId,reason:'assembly_outside_or_unavailable'});continue;}
+  sourcePlacements.push({...p,scale:[...scale]});expanded.push(...parts.map(q=>({p:q,index,assembly:true})));
+ }
+ const ordered=expanded.sort((a,b)=>(Number(a.p?.layer)||0)-(Number(b.p?.layer)||0)||a.index-b.index);
+ const ground=new Map(),overlap=new Set(),shellSurfaces=[];
+ for(const {p,index,assembly} of ordered){
   const a=assets.get(p?.assetId);
   const scale=p?.scale??[1,1,1];
   const offsets=p?.cornerOffsetsM;
@@ -38,7 +48,12 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
   const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM,p.height+layer*.02,(p.z+.5)*cellSizeM];
   const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
-  models[p.assetId]=a.model;instances.push(instance);sourcePlacements.push({...p,scale:[...scale]});
+  models[p.assetId]=a.model;instances.push(instance);if(!assembly)sourcePlacements.push({...p,scale:[...scale]});
+  if(tile&&p.surfaceRole==='shell'&&!water){
+   const h=offsets?.map(v=>p.height+v)??Array(4).fill(p.height);
+   (cells[i].shells??=[]).push(h);instance.compiledSurface=true;
+   shellSurfaces.push({assetId:p.assetId,x:p.x,z:p.z,h});continue;
+  }
   if(tile){
    // Only the uppermost tile is the walk surface. Collisions come from the registry, not ID strings.
    const transformed=pitch!==0||roll!==0||scale.some(v=>v!==1);
@@ -63,6 +78,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   }return corners.get(key);
  };
  const groups=new Map(),s=cellSizeM;
+ for(const q of shellSurfaces){const key='shell:'+q.assetId; if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'shell',assetId:q.assetId,vertices:[],normals:[],uvs:[],indices:[]});const b=groups.get(key),o=b.vertices.length/3;const gx=(q.h[1]-q.h[0])/s,gz=(q.h[2]-q.h[0])/s,l=Math.hypot(gx,1,gz);for(const [k,dx,dz] of [[0,0,0],[1,1,0],[2,0,1],[3,1,1]]){b.vertices.push((q.x+dx)*s,q.h[k],(q.z+dz)*s);b.normals.push(-gx/l,1/l,-gz/l);b.uvs.push((q.x+dx)*s/4,(q.z+dz)*s/4);}b.indices.push(o,o+2,o+3,o,o+3,o+1);}
+
  for(const [i,g] of ground){
   const {x,z,instance}=g;
   if(cells[i].tile!==instance.assetId||cells[i].height!==g.y)continue; // upper water/terrain or overlap controls collision
