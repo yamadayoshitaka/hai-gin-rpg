@@ -1693,3 +1693,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 重要: 画像16枚のWebPはまだGitHubへバイナリ登録されていない。manifestの承認フラグもfalseのため、現時点でリアル素材への置換は発生しない。承認・画像登録なしで表示品質改善済みと判断しない。r40のActions、公開先、実機表示は未確認。旧DEV/STAGE/PROD/OW・既存GLB変更なし。
 
 - 2026-12-23 r40素材生成安全性修正: build_terrain_atlas.pyのmanifest.tilesにapproved:falseを明示（SHA abdf0572）。16素材の分割・WebP出力・全素材未承認を合成画像で検査するtest_terrain_atlas.py追加（SHA b92eab14）。dev2-integrate.ymlへPillow導入とPython回帰試験を追加（SHA 46346750）。実素材画像バイナリはGitHub未登録、実素材への切替は未実施。前回の岩近傍最適化回帰run 51255190190と統合run 51255190038はsuccess。今回の素材生成テストと統合は結果未確認。残: 画像実体登録、材質の承認、四角い水際形状修正、草の風アニメ、Android実機FPS計測。
+
+- 2026-12-23 r40ローダー不具合修正: terrain-candidate-loader.mjsのWebPファイル名正規表現が過剰エスケープで通常のgrass.webpを拒否していたため、英数字・ハイフン・アンダースコア+.webpの明示パターンに修正（SHA cb50acea）。非同期材質ロード完了後にdirty=trueとして描画更新を要求（scene.mjs SHA 59666b5e）。承認済み画像未登録のため実WebP切替の実動作未確認。前回atlas回帰試験を含む統合run 51256113680は照会時pending。旧環境変更なし。
