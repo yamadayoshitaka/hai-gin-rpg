@@ -3111,3 +3111,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 古いローカル保存配置が新しいマップを隠さないよう `dev2-modules/objects/map-studio/index.html` のローカル配置キーをv3からv4へ変更。コミット `50f3272057f2540d1110140ad21b41fb8774942d`。編集ロック保存キーは変更なし。
 - ユーザーが変更許可した公開ワークフロー1ファイルの検証キーもv4へ追従。公開先 `.github/workflows/publish-dev2.yml` コミット `4b43ae4c80592e8a7ebcdc2bb56aee7082d65a25`。
 - dev2統合・公開・Android実機での洞窟/歩行の表示検証は結果確認待ち。
+
+
+### 2026-12-24 3Dマップチップ重なり（黒い溶岩状表示）修正
+- Android画面で草・石畳などの地面が黒くちらつき、溶岩状に見える報告。登録マスタのチップ `dimensions.width/depth=4m` に対し、2Dコンパイルは2mセル間隔でGLBを並べていた。scene.mjsのロード処理はマップチップを縮小せず、隣接4mメッシュが2mずつ重なりZ-fightingを起こす構造だった。
+- `dev2-modules/objects/map-studio/scene.mjs` で `placementType=map_tile` のGLBを実寸バウンディングボックスから `map.cellSizeM`（2m）へXZ自動スケールするよう修正。建造物のwidthCells/depthCells既存処理は維持。コミット `6069150f04fa1a9d5f0aa854b4cb07dfc2df21ba`。
+- 本修正は地形メッシュの重なりを減らす対策。スクリーンショットの見え方の全原因がこれだけかは実機再確認待ち。DEV2統合・公開・実機再検証は未確認。
