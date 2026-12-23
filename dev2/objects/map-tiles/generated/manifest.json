@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "source": "DEV2 registered 16 map tiles",
+  "tiles": [
+    {
+      "material": "grass",
+      "texture": "grass.webp",
+      "approved": true
+    },
+    {
+      "material": "soil",
+      "texture": "soil.webp",
+      "approved": true
+    },
+    {
+      "material": "sand",
+      "texture": "sand.webp",
+      "approved": true
+    },
+    {
+      "material": "rock",
+      "texture": "rock.webp",
+      "approved": true
+    },
+    {
+      "material": "snow",
+      "texture": "snow.webp",
+      "approved": true
+    },
+    {
+      "material": "river",
+      "texture": "river.webp",
+      "approved": true
+    },
+    {
+      "material": "cobblestone",
+      "texture": "cobblestone.webp",
+      "approved": true
+    },
+    {
+      "material": "cliff",
+      "texture": "cliff.webp",
+      "approved": true
+    },
+    {
+      "material": "waterfall",
+      "texture": "waterfall.webp",
+      "approved": true
+    },
+    {
+      "material": "shallows",
+      "texture": "shallows.webp",
+      "approved": true
+    },
+    {
+      "material": "ice",
+      "texture": "ice.webp",
+      "approved": true
+    },
+    {
+      "material": "lava",
+      "texture": "lava.webp",
+      "approved": true
+    },
+    {
+      "material": "mud",
+      "texture": "mud.webp",
+      "approved": true
+    },
+    {
+      "material": "forest_floor",
+      "texture": "forest_floor.webp",
+      "approved": true
+    },
+    {
+      "material": "flower_meadow",
+      "texture": "flower_meadow.webp",
+      "approved": true
+    },
+    {
+      "material": "wasteland",
+      "texture": "wasteland.webp",
+      "approved": true
+    },
+    {
+      "material": "dry_soil",
+      "texture": "soil.webp",
+      "approved": true
+    },
+    {
+      "material": "meadow",
+      "texture": "flower_meadow.webp",
+      "approved": true
+    },
+    {
+      "material": "flower_grass",
+      "texture": "flower_meadow.webp",
+      "approved": true
+    },
+    {
+      "material": "dark_soil",
+      "texture": "soil.webp",
+      "approved": true
+    },
+    {
+      "material": "moss_rock",
+      "texture": "rock.webp",
+      "approved": true
+    },
+    {
+      "material": "gravel",
+      "texture": "rock.webp",
+      "approved": true
+    },
+    {
+      "material": "moss",
+      "texture": "forest_floor.webp",
+      "approved": true
+    },
+    {
+      "material": "clover",
+      "texture": "grass.webp",
+      "approved": true
+    },
+    {
+      "material": "dirty_snow",
+      "texture": "snow.webp",
+      "approved": true
+    },
+    {
+      "material": "pebbles",
+      "texture": "rock.webp",
+      "approved": true
+    },
+    {
+      "material": "boulders",
+      "texture": "rock.webp",
+      "approved": true
+    }
+  ]
+}
