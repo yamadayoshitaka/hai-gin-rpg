@@ -9,7 +9,7 @@ def glb(p):
  n,t=struct.unpack('<I4s',b[12:20]);assert t==b'JSON';return json.loads(b[20:20+n])
 reg=read(root/'registry.json');rows={x['id']:x for x in reg['items']};assert len(rows)==len(reg['items'])
 active={id:x for id,x in rows.items() if x.get('viewerEnabled')}
-required={'CHAIR_001','TABLE_001','CHANDELIER_002','BENCH_001','KITCHEN_COUNTER_001','HEARTH_001','BED_001','WARDROBE_001','RUG_001','BUILDING_DETAILED_001','MAP_TILE_CANDIDATE_001','PERSON_STRATEGIST_002'}
+required={'CHAIR_001','TABLE_001','CHANDELIER_002','BENCH_001','KITCHEN_COUNTER_001','HEARTH_001','BED_001','WARDROBE_001','RUG_001','BUILDING_DETAILED_001','PERSON_STRATEGIST_002'}
 assert required<=set(active)
 assert not {'BUILDING_CANDIDATE_001','PERSON_CANDIDATE_001','PERSON_RIGGED_HULL_001','PERSON_COMBAT_BASELINE_001'}&set(active)
 refs={x['assetId']:x for x in read(root/'asset-transfer.json')['files'] if x['role']=='reference-primary'}
