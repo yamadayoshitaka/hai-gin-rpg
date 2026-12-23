@@ -49,3 +49,12 @@ test('registered map ASSY expands shell geometry, preserves source and floor, en
  assert(moveWalker(map,tiles,[],{x:1,y:0,z:1},2,0).x<2);
  r.items[0].active=false;assert(!mapPreviewObjects(r).has('shell'));
 });
+
+test('width and length in cells expand one authoritative placement, with shared slope collision',()=>{
+ const src=[{...p('a',0,0,0),widthCells:3,depthCells:2,roll:10}];
+ const c=compilePlacements(src,mapPreviewObjects(master),{width:3,height:2});
+ assert.equal(c.diagnostics.length,0);assert.equal(c.sourcePlacements.length,1);assert.equal(c.instances.length,6);
+ assert.equal(c.walkCells[0].heightCorners[1],c.walkCells[1].heightCorners[0]);
+ const map={width:3,height:2,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}]]);
+ assert(groundAt(map,tiles,5,1)>groundAt(map,tiles,1,1));
+});

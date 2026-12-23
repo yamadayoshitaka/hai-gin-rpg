@@ -3415,3 +3415,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー確定: 洞窟は既存マップチップに勾配を付けて重ねるマップASSYとして共通オブジェクトマスタに登録、DEV2のステージ（旧STAGEではない）で選択・配置・削除する。専用洞窟GLBと生成レシピ・転送登録を削除。新ASSY MAP_ASSY_ROCK_PASSAGE_001は専用GLBなし、登録済みrockチップ15部品、未承認。既存area25の専用洞窟配置だけを同位置のASSY参照に移行。50区画・60000地形配置・800×300mと既存レール維持。新規テストマップ禁止。
 - 変更: registry.json、asset-transfer.json、object-graph.mjs、map-studio/{compile,walk,scene,generate-continent}.mjs、index/viewer/hierarchy.html、world-hierarchy.json、placement-compile/continent-regression.test.mjs、registry.html、unified/world-requests/prepare_recipes.py、unified/engine/continent-render-regression.mjs、dev2-continent-layout.yml。旧FIELD_CAVE_TUNNEL_001の4成果物削除。共通コンパイラでASSYを展開し、上層shellの実三角形と共通クリアランスで床を維持する。部品が削除・無効ならASSYの配置不可。初期2Dは世界階層の登録済み大陸区画へ遷移。人物動作は既存共通action binding維持。
 - 検証・起動: node --test map-studio/placement-compile.test.mjs map-studio/continent-regression.test.mjs（objects配下）。既存dev2-continent-layout.ymlのpush起動→生成・50区画検証・実レンダリング・統合。OSS追加なし（既存Three.js/Blender/Playwright）。承認・実機合格なし。幅長さ補正、任意回転、写真PBR境界・16種画質向上は継続課題。コミット/Actions結果は後続追記。
+
+- r57 開発コミット 56a2527970cd0110ab63b18e14e30fde82ee6115。ローカル65テスト成功。Actions大陸/構造51465394993、地形51465395000、統合51465395016、bundle51465395042（起動確認・終了待ち）。
+- 共通2D寸法編集: 1～32セル（2m単位）の幅・長さを既存map_editor_transformに登録。地表の非流水・回転0度を対象に実配置の矩形を共通コンパイラで展開、勾配±45度、歩行面の共有角点を描画と当たり判定で利用。原本は1配置。任意角度および上層・流水の寸法編集は未対応。既存50区画は保存維持。
+
+- r58 地表境界: map-studio/terrain-blend.mjs を共通sceneに接続、既存承認CC0 PBRのbasecolor/normal/roughnessを最大4×4、512px/材質のアトラスにまとめ、登録2D配置由来のindex lookupで4隣接材質を滑らかに混合。流水と上層ASSYは独立。新テクスチャ素材追加なし。実描画・FPS・スマホ負荷は未検証。10倍写実化の合格未達。
+
+- r57 51465394993 を含む10起動run全成功確認。r58ローカル66テスト成功、構文検査成功。CIで実描画とシェーダコンソールエラーを確認する。

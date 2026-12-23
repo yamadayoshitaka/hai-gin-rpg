@@ -4,6 +4,9 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/map-studio/generate-continent.mjs'
+      - 'dev2-modules/objects/map-studio/terrain-blend.mjs'
+      - 'dev2-modules/objects/map-studio/compile.mjs'
+      - 'dev2-modules/objects/unified/engine/continent-render-regression.mjs'
       - 'dev2-modules/objects/map-studio/continent-regression.test.mjs'
       - 'dev2-modules/objects/unified/world-requests/**'
       - '.github/workflows/dev2-continent-layout.yml'
