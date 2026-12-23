@@ -3,16 +3,16 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 const root=new URL('../dev2-modules/objects/map-tiles/',import.meta.url);
 const load=name=>JSON.parse(readFileSync(new URL(name,root),'utf8'));
-test('all terrain materials have unique stable preview IDs and viewer links',()=>{
+test('registered static map tiles have unique IDs and 2D placement metadata',()=>{
  const tiles=load('tile-registry.json').tiles;
- const materials=Object.values(load('material-map.json').materials).flat();
- assert.equal(tiles.length,16);
- assert.equal(new Set(tiles.map(x=>x.id)).size,16);
- assert.deepEqual(tiles.map(x=>x.material),materials);
- for(const [i,t] of tiles.entries()){
-  assert.equal(t.id,'TERRAIN_MATERIAL_'+String(i+1).padStart(3,'0'));
-  assert.equal(t.viewer,'./map-tiles/preview.html?material='+t.material);
-  assert.equal(t.approved,false);
+ assert.equal(new Set(tiles.map(x=>x.objectId)).size,tiles.length);
+ for(const tile of tiles){
+  assert.equal(tile.categoryId,'map_tile');
+  assert.equal(tile.approved,false);
+  assert.equal(tile.publicationAllowed,false);
+  assert.ok(tile.tileId);
+  assert.ok(tile.surface?.static);
+  assert.ok(tile.name);
  }
 });
 test('preview action-sound IDs are explicit and unique',()=>{
