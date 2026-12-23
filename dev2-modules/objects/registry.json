@@ -487,6 +487,30 @@
       "viewerMaterialId": "FABRIC_NAVY_COAT",
       "candidateMetadata": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.json",
       "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json"
+    },
+    {
+      "id": "CHAIR_001",
+      "name": "椅子",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "candidateModel": "generated/CHAIR_001/candidate.glb",
+      "registrationReady": false
+    },
+    {
+      "id": "TABLE_001",
+      "name": "テーブル",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "candidateModel": "generated/TABLE_001/candidate.glb",
+      "registrationReady": false
     }
   ]
 }
