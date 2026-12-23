@@ -244,6 +244,12 @@
       "label": "3Dマップ再試行",
       "category": "navigation",
       "requestedState": null
+    },
+    {
+      "id": "start_walk_test",
+      "label": "歩行試験開始",
+      "category": "locomotion",
+      "requestedState": null
     }
   ],
   "policy": {
