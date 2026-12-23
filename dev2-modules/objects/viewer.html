@@ -1,13 +1,10 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="status" role="status">読込中</p><script type="module">
-import {requireRegisteredScreen} from 'map-studio/screen-root-guard.mjs';
-await requireRegisteredScreen('objects/viewer','map-studio/screen-object-master.json');
-
 import {objectId,loadJSON} from './studio-ui.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 const model=document.querySelector('#model'),status=document.querySelector('#status');
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
- const registry=await loadJSON('./registry.json');
+ const registry=await Promise.race([loadJSON('./registry.json?v='+Date.now()),new Promise((_,reject)=>setTimeout(()=>reject(Error('登録マスタ読込タイムアウト')),12000))]);
  if(!registry.items.some(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false))throw Error('未登録または無効なオブジェクト');
  const item=registry.items.find(x=>x.id===id);
  if(item?.categoryId!=='map_tile'){
@@ -25,9 +22,9 @@ try{
  const candidateURL=new URL(candidatePath,location.href);
  const allowedRoot=new URL('./',location.href).pathname;
  if(candidateURL.origin!==location.origin||!candidateURL.pathname.startsWith(allowedRoot)||candidatePath.includes('..')||!candidatePath.endsWith('.glb'))throw Error('GLB参照先不正');
- const preview=await loadJSON(root+'preview-status.json').catch(()=>null);
+ const preview=item?.categoryId==='map_tile'?null:await loadJSON(root+'preview-status.json').catch(()=>null);
  if(!item&&preview?.status!=='prototype_only')throw Error('未登録モデル');
- const response=await fetch(candidateURL.href,{method:'HEAD'});
+ const response=await fetch(candidateURL.href,{method:'HEAD',cache:'no-store'});
  if(!response.ok)throw Error('GLB未登録: HTTP '+response.status);
  const label=item?.categoryId==='map_tile'?'登録済みマップチップ':(preview?.status==='prototype_only'?'未承認・試作モデル':'候補モデル・正式版未照合');
  model.addEventListener('load',()=>status.textContent=label+' / 表示成功');
