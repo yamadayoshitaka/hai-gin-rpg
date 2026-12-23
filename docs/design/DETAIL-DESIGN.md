@@ -2884,3 +2884,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 2D画面で登録オブジェクトを階層選択し、重ね配置、位置・高さ・回転角度・勾配を指定。3D側は2D配置データの変換値を使いGLBを表示。水流専用の自動生成・補正処理は撤廃対象。登録済みマップチップGLB自体は維持。
 - `map-studio/compile.mjs` の配置モデル解決を `surface.repoPath` / `candidateModel` / `activeModel` に対応し、旧 `waterAssembly` と `waterFlow` の固定出力を除去。SHA `8d2d3f361ccd14f41dd97b3237ce12c431ca2915`。
 - 2D編集UIの階層選択・重ね配置・角度・勾配編集の全接続、および残る流水専用処理の全削除、公開表示検証は未完了。
+
+- 2026-12-23 DEV2統合失敗run 51345071600：`terrain.test.mjs` が削除済み `waterAssembly` / `waterFlow` の旧出力を期待してAssertionError。テストを両フィールド不在の検証に修正。SHA `2103074343576dea3d318227f3e721510755da7a`。再統合・公開確認待ち。
