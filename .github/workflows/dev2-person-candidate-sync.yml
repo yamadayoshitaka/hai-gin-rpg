@@ -1,0 +1,64 @@
+name: DEV2 synchronize verified person preview candidate
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/dev2-requests/person-candidate-sync.json'
+      - '.github/workflows/dev2-person-candidate-sync.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: dev2-person-candidate-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Validate generation run and request
+        id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=.github/dev2-requests/person-candidate-sync.json
+          run_id=$(jq -r '.runId' "$request")
+          artifact=$(jq -r '.artifactName' "$request")
+          object=$(jq -r '.assetId' "$request")
+          [[ "$run_id" =~ ^[0-9]+$ && "$artifact" =~ ^[A-Za-z0-9_-]+$ && "$object" =~ ^[A-Z][A-Z0-9_]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" | jq -e '.conclusion=="success" and .head_branch=="dev2-objects" and .path==".github/workflows/dev2-envelope-candidate.yml"'
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
+          echo "object=$object" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.artifact }}
+          run-id: ${{ steps.request.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/person-candidate
+      - name: Verify and register a new unapproved candidate revision
+        run: python3 dev2-modules/objects/unified/person-engine/sync_review_candidate.py .github/dev2-requests/person-candidate-sync.json "${{ runner.temp }}/person-candidate"
+      - name: Commit only current preview candidate data
+        env:
+          OBJECT: ${{ steps.request.outputs.object }}
+        run: |
+          set -euo pipefail
+          git add -- "dev2-modules/objects/generated/$OBJECT/" dev2-modules/objects/registry.json dev2-modules/objects/asset-transfer.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -m "Synchronize verified unapproved person preview candidate"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
+  integrate:
+    needs: sync
+    permissions:
+      contents: write
+    uses: ./.github/workflows/dev2-integrate.yml
+    secrets:
+      DEV2_PUBLISH_TOKEN: ${{ secrets.DEV2_PUBLISH_TOKEN }}
