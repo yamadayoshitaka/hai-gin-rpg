@@ -1,5 +1,6 @@
 // Optional candidate terrain materials. Missing files never affect the approved procedural fallback.
 export const CANDIDATE_MATERIALS={grass:'grass',soil:'dry_soil',rock:'rock',sand:'sand',snow:'snow'};
+export const ATLAS_VARIANTS=['grass','meadow','flower_grass','forest_floor','dry_soil','dark_soil','rock','moss_rock','sand','gravel','moss','clover','snow','dirty_snow','pebbles','boulders'];
 // Bound optional texture loading so a missing remote asset cannot block the viewer.
 export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/generated/',timeoutMs=30000){
  const deadline=Date.now()+Math.max(1,timeoutMs);
@@ -18,7 +19,9 @@ export async function loadCandidateTerrainTextures(THREE,root='../map-tiles/gene
  if(!manifest||!Array.isArray(manifest.tiles))return new Map();
  const available=new Map(manifest.tiles.filter(x=>x&&x.approved===true&&typeof x.material==='string'&&typeof x.texture==='string'&&/^[-a-zA-Z0-9_]+[.]webp$/.test(x.texture)).map(x=>[x.material,x.texture]));
  const loader=new THREE.TextureLoader(),result=new Map();
- await Promise.all(Object.entries(CANDIDATE_MATERIALS).map(async ([id,name])=>{
+ const requested=new Map(ATLAS_VARIANTS.map(name=>['atlas:'+name,name]));
+ for(const [id,name] of Object.entries(CANDIDATE_MATERIALS))requested.set(id,name);
+ await Promise.all([...requested].map(async ([id,name])=>{
   const file=available.get(name);if(!file||!/^[-a-zA-Z0-9_]+[.]webp$/.test(file))return;
   const texture=await bounded(Promise.resolve().then(()=>loader.loadAsync(new URL(file,base).href)),late=>late?.dispose?.());
   if(!texture)return;
