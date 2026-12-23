@@ -9,7 +9,7 @@ async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' 
 try{
 if(!id||!/^[A-Za-z0-9_-]+$/.test(id))throw Error('objectIdが不正です');
 const [master,registry,rules]=await Promise.all([load('./action-master.json'),load('./registry.json'),load('./action-rules.json')]);
-const item=registry.items.find(x=>x.id===id);if(!item&& !/^TERRAIN_MATERIAL_\d{3}$/.test(id))throw Error('未登録オブジェクト');
+const item=registry.items.find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);if(!item)throw Error('未登録または無効なオブジェクト');
 const bindings=await load('./designs/'+id+'.actions.json').catch(()=>null);
 const person=item?.categoryId==='person'||item?.domain==='person';
 if(bindings&&bindings.objectId!==id)throw Error('オブジェクトID不一致');

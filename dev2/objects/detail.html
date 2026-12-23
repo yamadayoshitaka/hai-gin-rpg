@@ -4,7 +4,7 @@ const status=document.querySelector('#status'),main=document.querySelector('#mai
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  const registry=await loadJSON('./registry.json');
- const item=registry.items.find(x=>x.id===id);
+ const item=registry.items.find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);
  if(!item)throw Error('未登録オブジェクト: '+id);
  document.querySelector('#title').textContent=item.name+' ('+id+')';
  status.textContent=item.activeRevision?'承認済':item.candidateRevision?'候補あり':'未承認';

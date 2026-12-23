@@ -70,3 +70,14 @@ test('object registry UI uses screen root and never resurrects a fixed prototype
  assert.match(html,/['"]deleted['"]/);
  assert.match(html,/active!==false/);
 });
+
+test('action and detail pages cannot bypass deleted object master records',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const actions=await readFile(new URL('./actions.html',import.meta.url),'utf8');
+ const detail=await readFile(new URL('./detail.html',import.meta.url),'utf8');
+ assert.doesNotMatch(actions,/if\(!item&&\s*!\/\^TERRAIN_MATERIAL_/);
+ for(const html of [actions,detail]){
+  assert.match(html,/['"]deleted['"]/);
+  assert.match(html,/active!==false/);
+ }
+});
