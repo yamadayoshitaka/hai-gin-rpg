@@ -7,10 +7,11 @@ export function createTerrainShowcase(tiles){
  const heightAt=(x,z)=>{const nx=x/width,nz=z/height;const ridge=Math.max(0,1-Math.abs(nx-.68)*3.1)*Math.max(0,1-Math.abs(nz-.42)*2.8);return Math.max(-1,8*ridge+2.8*Math.sin(nx*13)*Math.cos(nz*10)+1.2*Math.sin(nx*29+nz*13));};
  const vertexHeight=Array.from({length:(width+1)*(height+1)},(_,i)=>heightAt(i%(width+1),Math.floor(i/(width+1))));
  const at=(x,z)=>vertexHeight[z*(width+1)+x];
+ const normalAt=(x,z)=>{const dx=heightAt(x+.25,z)-heightAt(x-.25,z),dz=heightAt(x,z+.25)-heightAt(x,z-.25),len=Math.hypot(dx*2,1,dz*2);return [-dx*2/len,1/len,-dz*2/len];};
  const preferred=['grass','slope','soil','sand','rock','cliff','snow','water','road','steps'];
  const available=preferred.filter(id=>tiles.has(id));
  if(!available.length)throw Error('テスト用地形チップがありません');
- const groupFor=id=>{let g=terrain.get(id);if(!g){const t=tiles.get(id);g={id,color:t.color,materialId:t.materialId,vertices:[],indices:[],uvs:[]};terrain.set(id,g)}return g;};
+ const groupFor=id=>{let g=terrain.get(id);if(!g){const t=tiles.get(id);g={id,color:t.color,materialId:t.materialId,vertices:[],indices:[],uvs:[],normals:[]};terrain.set(id,g)}return g;};
  for(let z=0;z<height;z++)for(let x=0;x<width;x++){
   const nx=x/width,nz=z/height;
   const ridge=Math.max(0,1-Math.abs(nx-.68)*3.1)*Math.max(0,1-Math.abs(nz-.42)*2.8);
@@ -30,6 +31,7 @@ export function createTerrainShowcase(tiles){
   const g=groupFor(id),offset=g.vertices.length/3,cx=x*cellSizeM,cz=z*cellSizeM;
   const y00=at(x,z),y10=at(x+1,z),y11=at(x+1,z+1),y01=at(x,z+1);
   g.vertices.push(cx,y00,cz,cx+cellSizeM,y10,cz,cx+cellSizeM,y11,cz+cellSizeM,cx,y01,cz+cellSizeM);
+  g.normals.push(...normalAt(x,z),...normalAt(x+1,z),...normalAt(x+1,z+1),...normalAt(x,z+1));
   g.uvs.push(cx/2,cz/2,(cx+cellSizeM)/2,cz/2,(cx+cellSizeM)/2,(cz+cellSizeM)/2,cx/2,(cz+cellSizeM)/2);
   g.indices.push(offset,offset+3,offset+2,offset,offset+2,offset+1);
   const t=tiles.get(id);
