@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "description": "DEV2 unified hierarchical 2D placement catalog; tile IDs remain compatible",
+  "categories": [
+    {
+      "id": "terrain",
+      "name": "地形・地表",
+      "children": [
+        {
+          "id": "ground",
+          "name": "地表",
+          "items": [
+            "grass",
+            "soil",
+            "sand",
+            "snow",
+            "road"
+          ]
+        },
+        {
+          "id": "terrain-shape",
+          "name": "地形形状",
+          "items": [
+            "rock",
+            "slope",
+            "steps",
+            "cliff"
+          ]
+        },
+        {
+          "id": "water",
+          "name": "水系",
+          "items": [
+            "water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "自然物",
+      "children": [
+        {
+          "id": "trees",
+          "name": "樹木",
+          "items": []
+        },
+        {
+          "id": "rocks",
+          "name": "独立岩",
+          "items": []
+        },
+        {
+          "id": "vegetation",
+          "name": "草花",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "buildings",
+      "name": "建造物・設備",
+      "children": [
+        {
+          "id": "structures",
+          "name": "建物・橋・塔",
+          "items": []
+        },
+        {
+          "id": "infrastructure",
+          "name": "道路設備・城壁",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "室内・家具",
+      "children": [
+        {
+          "id": "furniture",
+          "name": "家具",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "name": "人物・生物",
+      "children": [
+        {
+          "id": "people",
+          "name": "人物",
+          "items": []
+        },
+        {
+          "id": "creatures",
+          "name": "生物",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "効果・環境",
+      "children": [
+        {
+          "id": "environment",
+          "name": "光・音・天候",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "placementTypes": [
+    "single-cell",
+    "multi-cell",
+    "path",
+    "assembly",
+    "free"
+  ],
+  "defaults": {
+    "tile": "single-cell",
+    "object": "free"
+  },
+  "objectCategories": {
+    "building": "buildings",
+    "object": "nature",
+    "map_tile": "terrain"
+  }
+}
