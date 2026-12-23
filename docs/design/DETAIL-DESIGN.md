@@ -1706,3 +1706,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - マップ改修残工程概算8区分: (1)川・岸辺・高低差の接続、(2)流速/方向/滝、(3)16画像本体登録と承認、(4)草木/風/水面、(5)地形/崖/岩の継ぎ目、(6)30秒ロード、(7)Android LOD/描画負荷、(8)統合公開実機総合検証。区分は概算で細分化により増減あり。旧環境変更なし。
 
 - 2026-12-23 川の流下方向データ: terrain.mjsにriverFlowAt(map,x,z)追加（SHA f90bb18e）。隣接する水セルで最も低い方向へdx/dzと落差由来のspeedを返し、同高・孤立池は速度0。純データ計算で描画負荷増なし。terrain.test.mjsで流下方向、急勾配の速度増加、停滞水、非水セルを検証（SHA 4e24fc89）。描画アニメーションへの流向接続は未実装。直前の川隣接接続テストrun 51256598783はsuccess、統合run 51256598778は照会時in_progress。新変更のActionsは未確認。残り8工程のうち工程2のデータ基盤のみ進捗。
+
+## 2026-12-23 r41 川の流下方向をGPU水面UVへ接続
+- compile.mjs: riverFlowAtの下流ベクトルをセルごとに集計しcompiled.waterFlowとして出力（SHA 76ce3891）。共有waterテクスチャ1枚のまま、追加ドローコールなし。
+- scene.mjs: 24HzのUV更新を固定斜め移動からcompiled.waterFlowに変更。流れなしの場合は水面を動かさない（SHA 2158419e）。viewer.htmlのキャッシュバージョンr41更新（SHA 8666eadf）。
+- terrain.test.mjs: 下降方向と平坦な池の停止を検証（SHA 1819ee1a）。制約: 領域全体で支配的な流向1つのため、川が曲がる場所の局所方向は未対応。現状の16画像本体未登録、30秒ロード待機未実装、実機未確認。Actions結果も未確認。旧環境変更なし。
