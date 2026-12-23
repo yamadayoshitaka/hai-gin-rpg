@@ -12,13 +12,13 @@ import {actionGuards} from '../../action-guards.mjs';
 import {resolveActionTarget} from '../../action-targets.mjs';
 import {createActionMotionAdapter} from '../../action-motion-adapter.mjs';
 const $=id=>document.getElementById(id),scene=new THREE.Scene(),clock=new THREE.Clock();
-const catalog={},registryRows=new Map();let runtimeRegistry=null,runtimeTransfer=null;let references=[],combatMaster=null,combatEngine=null,actionSounds=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
+const catalog={},registryRows=new Map();let runtimeRegistry=null,runtimeTransfer=null;let references=[],personActionMaster=null,combatEngine=null,actionSounds=null,currentDomain='',activePersonMotion='',partManifest=null,instanceRows=[];
 function objectPath(p){return '../../'+p;}
 async function loadRegistry(){
- const [r,t,c,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../person-engine/combat-actions.json',{cache:'no-cache'}),fetch('../../action-master.json'),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!c.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
+ const [r,t,am,ar]=await Promise.all([fetch('../../registry.json',{cache:'no-cache'}),fetch('../../asset-transfer.json',{cache:'no-cache'}),fetch('../../action-master.json',{cache:'no-store'}),fetch('../../action-rules.json')]);if(!r.ok||!t.ok||!am.ok||!ar.ok)throw Error('管理台帳の取得に失敗しました');
  const registry=await r.json();const transfer=await t.json();runtimeRegistry=registry;runtimeTransfer=transfer;references=transfer.files;
  const graph=buildObjectGraph(registry,transfer);
- if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');combatMaster=await c.json();combatEngine=createActionEngine({master:await am.json(),rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
+ if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');personActionMaster=await am.json();combatEngine=createActionEngine({master:personActionMaster,rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
  for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&(row.candidateModel||row.status==='approved')&&row.status!=='retired'){
    const resolved=graph.resolve(row.id,{allowCandidate:row.status!=='approved'});
@@ -74,14 +74,14 @@ function updateCutaway(){
 function playMotion(name){
  if(!mixer||!clip)return false;
  const c=clip.find(x=>x.name===name);if(!c)return false;
- const cfg=combatMaster?.actions?.find(x=>x.clip===name);const next=mixer.clipAction(c);if(activeAnimation&&activeAnimation!==next)activeAnimation.fadeOut(.13);
+ const cfg=personActionMaster?.actions?.find(x=>x.clipBinding===name);if(currentDomain==='person'&&!cfg)return false;const next=mixer.clipAction(c);if(activeAnimation&&activeAnimation!==next)activeAnimation.fadeOut(.13);
  next.reset();next.enabled=true;next.setEffectiveWeight(1);next.setLoop(cfg?.loop?THREE.LoopRepeat:THREE.LoopOnce,cfg?.loop?Infinity:1);next.clampWhenFinished=!cfg?.loop;next.fadeIn(.12).play();activeAnimation=next;
- $('clip').value=name;
+ $('clip').value=currentDomain==='person'?cfg.id:name;
  if(currentDomain==='person'){activePersonMotion=name;$('readout').textContent='戦闘モーション: '+(cfg?.label||name)+' / '+name;$('status').textContent='未承認の実モデル / 物理演算準備完了（人物モーション）';$('events').textContent='motion '+name+' / 骨格に結合';}
  else if(/open/i.test(name))audio?.play({eventId:'door_open',materialId:'WOOD',energyJ:1});
  return true;
 }
-async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const result=await combatEngine.run({actionId:name,clip:name,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:name,registeredClips:clip.map(a=>a.name)});if(result.ok){const sound=actionSounds?.actions?.[name];if(sound?.soundId&&sound.event!=='foot_contact')audio?.playId(sound.soundId,'action_preview');}else status('モーション条件不成立: '+result.reason);return result.ok;}
+async function runCombatMotion(name){if(currentDomain!=='person')return playMotion(name);const action=personActionMaster?.actions?.find(x=>x.id===name&&x.clipBinding);if(!action){status('共通アクション未登録: '+name);return false;}const result=await combatEngine.run({actionId:action.id,clip:action.clipBinding,target:{kind:'assembly',assemblyId:asset}},{instanceId:asset,objectInstance:{instanceId:asset,assemblyId:asset,domain:'person'},previewMode:true,requestedClip:action.clipBinding,registeredClips:clip.map(a=>a.name)});if(result.ok){const sound=actionSounds?.actions?.[action.id];if(sound?.soundId&&sound.event!=='foot_contact')audio?.playId(sound.soundId,'action_preview');}else status('モーション条件不成立: '+result.reason);return result.ok;}
 async function load(id){
  if(!catalog[id])throw Error('有効な登録候補なし');const seq=++serial;loading=true;cleanup();status('GLB読込中');$('buttons').disabled=true;asset=id;const [domain,name,path,fallback]=catalog[id],row=registryRows.get(id);
  const root=new THREE.Group();let gltf;
@@ -109,10 +109,10 @@ async function load(id){
   root.updateMatrixWorld(true);const bound=new THREE.Box3().setFromObject(root);root.position.y=-bound.min.y;root.updateMatrixWorld(true);
   models.forEach((o,i)=>entries.set((o.userData.partId||o.name)+'#'+i,{mesh:o,materialId:getMaterial(o,fallback),detached:null}));
   $('part').replaceChildren(...[...entries].map(([id,e])=>new Option(e.mesh.userData.partId||e.mesh.name,id)));$('physicalFields').hidden=false;$('floor').parentElement.hidden=true;
-  $('combat').replaceChildren(...combatMaster.actions.filter(x=>gltf.animations.some(c=>c.name===x.clip)).map(x=>{const b=document.createElement('button');b.dataset.motion=x.clip;b.textContent=x.label;return b;}));
-  mixer=new THREE.AnimationMixer(gltf.scene);clip=gltf.animations;$('clip').replaceChildren(...clip.map(a=>new Option(a.name,a.name)));$('animate').disabled=!clip.length;
+  const available=personActionMaster.actions.filter(x=>x.clipBinding&&gltf.animations.some(c=>c.name===x.clipBinding));$('combat').replaceChildren(...available.map(x=>{const b=document.createElement('button');b.dataset.motion=x.id;b.textContent=x.label;return b;}));
+  mixer=new THREE.AnimationMixer(gltf.scene);clip=gltf.animations;$('clip').replaceChildren(...available.map(a=>new Option(a.label,a.id)));$('animate').disabled=!available.length;
   skeleton=new THREE.SkeletonHelper(gltf.scene);skeleton.visible=false;scene.add(skeleton);$('skeleton').disabled=false;$('skeleton').checked=false;$('cutaway').disabled=true;$('cutaway').checked=false;
-  mixer.addEventListener('finished',e=>{if(e.action===activeAnimation&&activePersonMotion!=='combat_idle')playMotion('combat_idle');});loading=false;frameModel(root,domain,null);playMotion('combat_idle');return;
+  const policy=personActionMaster.policy.personPreview; if(!policy)throw Error('人物品質ビューア動作ポリシー未登録');mixer.addEventListener('finished',e=>{if(e.action===activeAnimation&&policy.returnToAction)void runCombatMotion(policy.returnToAction);});loading=false;frameModel(root,domain,null);await runCombatMotion(policy.defaultAction);return;
  }
  $('floor').parentElement.hidden=false;
  if(models.length>256)throw Error('物理試験上限256部品を超過（室内家具はASSY単位）');

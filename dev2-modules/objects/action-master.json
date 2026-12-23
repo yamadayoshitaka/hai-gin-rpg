@@ -378,6 +378,13 @@
       "runEnabled": false,
       "animationBindingsSeparate": true,
       "physicsAuthoritative": true
+    },
+    "personPreview": {
+      "defaultAction": "combat_idle",
+      "returnToAction": "combat_idle",
+      "motionIdSource": "common_action_master",
+      "unregisteredClip": "reject",
+      "previewOnly": true
     }
   }
 }
