@@ -3273,3 +3273,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run 51447237468 success。registry.jsonの氷 Ice001 revision 1b15b7a47347d38994ccc86f9b1943c6717305448211f4e2e051a9647db052b6、溶岩 Lava001 revision 662017b4008fa0e91ab22b648a17c45341e1746833c25ee749bebdf7a663e290 を確認。13/16刷新。
 - 統合起動 6e2f337fe0f6c167298702461bdf20c1226ca897。公開未確認。
 - scene.mjsに旧手続き型createTerrainTexturesと候補非同期ロードが残存。配置GLBは別経路。水系3種は共通マスタの材質定義を配置GLB側にも接続する必要あり。旧環境変更なし。
+
+
+### 2026-12-24 水系描画接続
+- viewer.html cca05f7b31475082a45aadd58dcae4c8c698e5d7: 共通registryの承認済み水系材質要件を渡す。
+- scene.mjs 3b8d153efb922ff252ee07905b6d1f4529541c32: runtimeEnabledによる有効化、共有材質、透明度・粗さ・UV流速更新。旧GLBの画像を暫定利用。流向はローカルUV軸、配置角度との実機整合未検証。runtimeEnabledは未変更。新規高品質水素材、実機検証、公開未完了。旧環境変更なし。
