@@ -14,6 +14,8 @@ on:
       - 'dev2-modules/objects/map-studio/scene.bundle.js'
       - 'dev2-modules/objects/map-studio/scene.mjs'
       - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
+      - 'dev2-modules/objects/map-studio/terrain-candidate-loader.mjs'
+      - 'dev2-modules/objects/map-tiles/**'
       - 'dev2-modules/objects/map-studio/demo-map.mjs'
       - 'dev2-modules/objects/map-studio/placement-catalog.json'
       - 'dev2-modules/objects/map-studio/footprint.mjs'
