@@ -4,9 +4,14 @@ from pathlib import Path
 def compare(data):
     result={}
     for variant in ("outfit","equipped"):
-        views={v:data.get(f"{variant}-{v}.png",{}) for v in ("front","side","back")}
-        if any(v.get("status")!="diagnostic" for v in views.values()):
-            result[variant]={"status":"missing-mask"};continue
+        def get(view):
+            return next((data[n] for n in (f'{variant}-{view}.png',f'{view}.png') if n in data),{})
+        views={v:get(v) for v in ('front','back')}
+        sides={v:get(v) for v in ('left','right','side') if get(v).get('status')=='diagnostic'}
+        complete='left' in sides and 'right' in sides
+        if any(v.get('status')!='diagnostic' for v in views.values()) or not sides:
+            result[variant]={'status':'missing-mask','fourDirectionComplete':False};continue
+        views.update(sides)
         normalized={}
         for view,record in views.items():
             box=record["boxPx"]
@@ -14,9 +19,11 @@ def compare(data):
             normalized[view]={round(r["heightFraction"]*100):r["widthPx"]/height for r in record["rows"]}
         rows=[]
         for i in sorted(set.intersection(*(set(v) for v in normalized.values()))):
-            f,s,b=(normalized[v][i] for v in ("front","side","back"))
-            rows.append(dict(heightFraction=i/100,widthOverHeight=f,depthOverHeight=s,backWidthOverHeight=b,frontBackDifference=abs(f-b)))
-        result[variant]=dict(status="diagnostic",rows=rows,reviewRequired=True,approved=False,anatomyInferred=False,metricScaleKnown=False)
+            f,b=(normalized[v][i] for v in ('front','back'))
+            side_values=[normalized[v][i] for v in sides if v!='side' or not complete]
+            depth=sum(side_values)/len(side_values)
+            rows.append(dict(heightFraction=i/100,widthOverHeight=f,depthOverHeight=depth,backWidthOverHeight=b,frontBackDifference=abs(f-b),sideDisagreement=max(side_values)-min(side_values)))
+        result[variant]=dict(status="diagnostic",rows=rows,reviewRequired=True,approved=False,anatomyInferred=False,metricScaleKnown=False,fourDirectionComplete=complete,reviewedViews=list(views))
     return result
 
 if __name__=="__main__":

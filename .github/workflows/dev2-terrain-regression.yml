@@ -60,6 +60,7 @@ jobs:
           engine="$GITHUB_WORKSPACE/dev2-modules/objects/unified/engine"
           npm ci --prefix "$engine" --no-audit --no-fund
           cd "$engine"
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.49.1 three@0.180.0 esbuild@0.25.12
           npx playwright install --with-deps chromium
           cd "$GITHUB_WORKSPACE"
           mkdir -p /tmp/dev2-map-http/before /tmp/dev2-map-http/after

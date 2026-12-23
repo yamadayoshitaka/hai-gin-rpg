@@ -6,6 +6,7 @@ on:
       - '.github/workflows/dev2-terrain-photo-candidates.yml'
       - 'dev2-modules/objects/map-tiles/import_photo_pbr.py'
       - 'dev2-modules/objects/map-tiles/build_photo_glb.py'
+      - 'dev2-modules/objects/map-tiles/build_water_materials.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +21,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install Pillow
+      - run: python dev2-modules/objects/map-tiles/test_photo_geometry.py
       - run: python dev2-modules/objects/map-tiles/import_photo_pbr.py
+      - run: DEV2_APPEND_WATER=1 python dev2-modules/objects/map-tiles/build_water_materials.py
       - run: python dev2-modules/objects/map-tiles/build_photo_glb.py
       - name: Validate GLB structure with Khronos validator
         run: |
@@ -30,7 +33,10 @@ jobs:
           (async()=>{
             const root='/tmp/dev2-photo-pbr';
             const rows=JSON.parse(fs.readFileSync(path.join(root,'glb-manifest.json')));
-            if(rows.length!==11)throw Error('Expected 11 candidates');
+            const registry=JSON.parse(fs.readFileSync('dev2-modules/objects/registry.json'));
+            const expected=registry.items.filter(r=>r.categoryId==='map_tile'&&r.active===true&&r.approved===true).map(r=>r.tileId).sort();
+            if(JSON.stringify(rows.map(r=>r.tileId).sort())!==JSON.stringify(expected))throw Error('Candidate coverage differs from central registry');
+            if(rows.some(r=>r.vertices<=4||r.triangles<=2))throw Error('Flat placeholder quad remains');
             const results=[];
             for(const row of rows){
               const bytes=fs.readFileSync(path.join(root,row.path));
@@ -39,7 +45,7 @@ jobs:
             }
             fs.writeFileSync(path.join(root,'validation.json'),JSON.stringify(results,null,2));
             console.log(JSON.stringify(results));
-            if(results.some(r=>r.errors))process.exitCode=1;
+            if(results.some(r=>r.errors||r.warnings))process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
       - uses: actions/upload-artifact@v4

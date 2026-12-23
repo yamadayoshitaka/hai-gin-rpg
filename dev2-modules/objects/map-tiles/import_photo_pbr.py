@@ -5,7 +5,10 @@ import io,json,hashlib,urllib.request,zipfile,os,time
 from pathlib import Path
 from PIL import Image
 ROOT=Path('/tmp/dev2-photo-pbr')
-SOURCES={'grass':'Grass001','soil':'Ground037','cobblestone':'PavingStones036','rock':'Rock030','sand':'Ground048','snow':'Snow001','mud':'Ground023','forest_floor':'Ground054','flower_meadow':'Grass004','wasteland':'Ground037','cliff':'Rock030'}
+REGISTRY=Path(__file__).resolve().parents[1]/'registry.json'
+def registered_sources():
+    rows=json.loads(REGISTRY.read_text())['items']
+    return {r['tileId']:r['materialSource'] for r in rows if r.get('categoryId')=='map_tile' and r.get('active') is True and r.get('approved') is True and r.get('materialLicense')=='CC0-1.0' and r.get('materialSource')}
 def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-PBR/1.0'})
     for attempt in range(5):
@@ -19,7 +22,7 @@ def fetch(url):
 def main():
     ROOT.mkdir(parents=True,exist_ok=True)
     entries=[]; failures=[]; cache={}
-    sources=json.loads(os.environ['DEV2_PBR_SOURCES']) if os.environ.get('DEV2_PBR_SOURCES') else SOURCES
+    sources=json.loads(os.environ['DEV2_PBR_SOURCES']) if os.environ.get('DEV2_PBR_SOURCES') else registered_sources()
     for tile,asset in sources.items():
         try:
             url=f'https://ambientcg.com/get?file={asset}_1K-JPG.zip'

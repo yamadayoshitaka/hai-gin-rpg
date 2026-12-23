@@ -1,9 +1,19 @@
 name: DEV2 experimental envelope candidate
 on:
   workflow_dispatch:
+    inputs:
+      object_id:
+        description: 'Registered person ID (blank: registry map-preview default)'
+        required: false
+        type: string
+        default: ''
   push:
     branches: [dev2-objects]
-    paths: ['.github/workflows/dev2-envelope-candidate.yml']
+    paths:
+      - '.github/workflows/dev2-envelope-candidate.yml'
+      - 'dev2-modules/objects/unified/person-engine/resolve_person_reference.py'
+      - 'dev2-modules/objects/unified/person-engine/build_person.py'
+      - 'dev2-modules/objects/unified/person-engine/multiview_dimensions.py'
 jobs:
   candidate:
     if: github.ref == 'refs/heads/dev2-objects'
@@ -13,16 +23,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy python3-pil libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 xvfb xauth
+      - run: python3 dev2-modules/objects/unified/person-engine/test_reference_dimensions.py
+      - name: Resolve live registry person and reference checksums
+        env:
+          REQUESTED_PERSON: ${{ inputs.object_id }}
+        run: python3 dev2-modules/objects/unified/person-engine/resolve_person_reference.py --asset-id "$REQUESTED_PERSON" --output "$RUNNER_TEMP/person-reference.json"
       - name: Recompute local reference measurements
         working-directory: dev2-modules/objects/unified/person-engine
         run: |
           set -eu
-          (cd ../../references/PERSON_REF_SWORDSMAN_001 && sha256sum -c SHA256SUMS)
-          /usr/bin/python3 profile_silhouette.py ../../references/PERSON_REF_SWORDSMAN_001 "$RUNNER_TEMP/silhouettes.json"
+          /usr/bin/python3 profile_silhouette.py "$DEV2_PERSON_REFERENCE_DIR" "$RUNNER_TEMP/silhouettes.json"
           /usr/bin/python3 multiview_dimensions.py "$RUNNER_TEMP/silhouettes.json" "$RUNNER_TEMP/dimensions.json"
           /usr/bin/python3 compare_envelope.py sources/makehuman "$RUNNER_TEMP/dimensions.json" "$RUNNER_TEMP/comparison.json"
           /usr/bin/python3 envelope_proposal.py "$RUNNER_TEMP/comparison.json" "$RUNNER_TEMP/proposal.json"
           /usr/bin/python3 envelope_deform.py
+          /usr/bin/python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p.get("outfit",{}).get("regions"), "no usable reference envelope"' "$RUNNER_TEMP/proposal.json"
       - name: Generate separate unapproved candidate
         run: |
           export DEV2_EXPERIMENTAL_ENVELOPE="$RUNNER_TEMP/proposal.json"
@@ -30,11 +45,13 @@ jobs:
       - name: Validate candidate structure
         run: |
           python - <<'PY'
-          import json,struct
+          import json,struct,os
           from pathlib import Path
-          p=Path("dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001")
+          p=Path(os.environ["DEV2_PERSON_OUTPUT_ROOT"])/os.environ["DEV2_PERSON_ASSET_ID"]
           m=json.loads((p/"candidate.json").read_text())
           assert m["assetId"]==p.name and not m["publicationAllowed"]
+          assert m["reference"]["assetId"]==os.environ["DEV2_PERSON_REFERENCE_ID"]
+          assert m["reference"]["intake"]["reviewRequired"] is True
           assert m["jointCount"]>=100 and len(m["animations"])>=16
           b=(p/"candidate.glb").read_bytes()
           magic,version,size,n,kind=struct.unpack_from("<4sIIII",b)
@@ -46,9 +63,9 @@ jobs:
       - name: Validate skin weights and animation channels
         run: |
           python - <<'PY'
-          import json,struct,math
+          import json,struct,math,os
           from pathlib import Path
-          b=Path("dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb").read_bytes()
+          b=(Path(os.environ["DEV2_PERSON_OUTPUT_ROOT"])/os.environ["DEV2_PERSON_ASSET_ID"]/"candidate.glb").read_bytes()
           n=struct.unpack_from("<I",b,12)[0]
           g=json.loads(b[20:20+n])
           binary=b[28+n:]
@@ -83,13 +100,17 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
-          p=dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001
+          p="$DEV2_PERSON_OUTPUT_ROOT/$DEV2_PERSON_ASSET_ID"
           xvfb-run -a /usr/bin/blender -b --python-exit-code 1 --python dev2-modules/objects/unified/person-engine/validate_posed_candidate.py -- "$p/candidate.glb" "$p/validation"
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-envelope-not-approved
           path: |
-            dev2-modules/objects/generated/PERSON_ENVELOPE_EXPERIMENT_001/
+            ${{ runner.temp }}/generated/
+            ${{ runner.temp }}/person-reference.json
+            ${{ runner.temp }}/silhouettes.json
+            ${{ runner.temp }}/dimensions.json
+            ${{ runner.temp }}/comparison.json
             ${{ runner.temp }}/proposal.json
           if-no-files-found: error
           retention-days: 7

@@ -43,6 +43,11 @@ jobs:
           set -euo pipefail
           cd dev2-modules/objects
           for request in unified/reference-requests/*.json; do
+            ident=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["assetId"])' "$request")
+            if [ ! -f "unified/examples/$ident/candidate.json" ]; then
+              echo "Skipped obsolete unregistered fixture $ident; do not regenerate deleted assets"
+              continue
+            fi
             python3 unified/run.py "$request" --work "${RUNNER_TEMP}/unified"
           done
           python3 - <<'PY'
@@ -53,6 +58,11 @@ jobs:
           for request in Path("unified/reference-requests").glob("*.json"):
               q=json.loads(request.read_text())
               ident=q["assetId"]
+              if not (root/ident/"candidate.json").is_file():
+                  registry=json.loads(Path("registry.json").read_text())
+                  assert not any(r["id"]==ident and r.get("active") is not False and r.get("status") not in ("retired","deleted","disabled") for r in registry["items"]), "live registry candidate missing: "+ident
+                  print("OBSOLETE fixture excluded:",ident)
+                  continue
               saved=json.loads((root/ident/"candidate.json").read_text())
               current=json.loads((Path(os.environ["RUNNER_TEMP"])/"unified"/ident/"candidate.json").read_text())
               assert saved["reference"]==current["reference"]
