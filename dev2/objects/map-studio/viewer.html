@@ -84,7 +84,7 @@ function routeAnalogStickInput(event,reset=false){
  const rect=stick.getBoundingClientRect();
  const dx=reset?0:event.clientX-(rect.left+rect.width/2);
  const dz=reset?0:event.clientY-(rect.top+rect.height/2);
- const length=Math.hypot(dx,dz),deadzone=7,magnitude=Math.min(1,Math.max(0,(length-deadzone)/35));
+ const length=Math.hypot(dx,dz),stickConfig=screenMaster.components.find(component=>component.id==='analog-stick'),radius=(Number(stickConfig?.diameterPx)||112)/2-14,deadzone=radius*(Number(stickConfig?.deadZone)||0.12),magnitude=Math.min(1,Math.max(0,(length-deadzone)/Math.max(1,radius-deadzone)));
  const payload={x:length>deadzone?dx/length*magnitude:0,z:length>deadzone?dz/length*magnitude:0};
  void screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'analog-stick',eventId:'move',payload}).then(result=>{if(!result?.ok)console.warn('stick action rejected',result?.reason)}).catch(error=>console.warn('stick action dispatch failed',error));
 }
