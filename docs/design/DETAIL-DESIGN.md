@@ -1747,3 +1747,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Verification: code committed; atlas generation/Actions regression and Pixel device visual verification not yet run. Lossy WebP can retain small pixel deviations.
 - Publication: not verified; original 4x4 source atlas is still needed to generate the 16 real material candidates.
 - Remaining: import source atlas, run generation and regression, connect material manifest to 3D viewer, validate water/shore geometry and mobile performance.
+
+### 2026-12-23 DEV2 candidate terrain material safety
+- Change: candidate manifest texture filenames are filtered for safe local `.webp` basenames before constructing material lookup; approved-only and procedural fallback behavior retained.
+- Code commit: `4faf3941eb1a75606630516baaeabdfef40d692d`.
+- Status: committed, Actions regression and public deployment not yet verified.
+- Remaining: source 4x4 atlas unavailable in repository; generate 16 candidates, approve only after review, verify material connection and Pixel FPS.
