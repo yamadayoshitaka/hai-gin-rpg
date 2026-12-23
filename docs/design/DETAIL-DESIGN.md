@@ -3230,3 +3230,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 
 ### 2026-12-24 既存地形11種刷新
 - ユーザー全16種刷新指示。`.github/workflows/dev2-terrain-photo-replace.yml` (`5e4ac8b9`) を追加。run 51372395478の検証済み候補と写真素材から既存IDのGLB/WebPを差し替え、activeRevisionと素材出典を記録。共通検証後dev2-objectsへコミット。実行・統合・公開未確認。氷・川・浅瀬・滝・溶岩は残工程。
+
+
+### 2026-12-24 写真PBR既存11種刷新の登録確認
+- dev2-objectsの共通registry.jsonで既存MAP_TILE_SEAMLESS_* 11種のactiveRevisionとmaterialSourceを確認。草原Grass001を含む。既存ID維持。氷・川・浅瀬・滝・溶岩は未刷新。
+- 今回はマスタの登録確認のみ。GLB実バイト照合、Actions結果、統合、Pages公開、実機品質は未確認。
