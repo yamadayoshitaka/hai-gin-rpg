@@ -1672,3 +1672,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 検証: GitHub書込み成功。バッチのGitHub Actions実行、画面接続、実機FPS・シーム確認は未実施。画像エッジブレンドは品質検証が必要で完全なシームレス保証はない。
 - 残課題: 生成画像のリポジトリ登録、バッチ実行、既存terrain-textures.mjs/terrain.mjs/compile.mjsへの材質参照接続、隣接セル頂点整合、地形境界のマテリアルブレンド、水際の不規則形状、水/草のシェーダーアニメーション、回帰テスト、dev2統合・公開確認。
 - 変更禁止: 旧DEV/STAGE/PROD/OW、既存GLB。公開前にr38表示のままなのは想定どおり。
+
+- 2026-12-23 追加改修: アトラスの中央オフセット継ぎ目処理を修正（build_terrain_atlas.py、SHA ea60ba63）。scene.mjsの共有water/waterfall CanvasTextureにUVオフセットによる流れを追加、24Hzで更新し個別セル再生成を避ける（SHA d544130f）。静止水面改善の第一段階。未実行のため表示品質・FPS・水際形状の改善は未確認。画像素材は依然GitHub未登録、r38の画面版数も未更新。水際メッシュ形状、草木風、アトラス読込接続は未完了。
