@@ -379,6 +379,51 @@
       "guards": [],
       "transition": {},
       "uiAction": true
+    },
+    "map_editor_category": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_asset": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_mode": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_transform": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_cell": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_undo": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_save": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_preview": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "map_editor_clear": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
     }
   }
 }
