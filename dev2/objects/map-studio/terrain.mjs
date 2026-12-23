@@ -98,7 +98,14 @@ export function smoothTerrainCorners(map,tiles){
    if(shape==='cliff'||shape==='steps'||shape==='water')continue;
    neighbors.push(c.height+(shape==='slope'?.5:0));
   }
-  corners[z*(width+1)+x]=neighbors.length?neighbors.reduce((a,b)=>a+b,0)/neighbors.length:0;
+  // At cliff/water-only junctions retain the local ground elevation, never fall to sea level.
+  const nearby=[];
+  if(!neighbors.length)for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){
+   const cx=x+dx,cz=z+dz;if(cx<0||cz<0||cx>=width||cz>=height)continue;
+   const cell=at(cx,cz);if(Number.isFinite(cell.height))nearby.push(cell.height);
+  }
+  const heights=neighbors.length?neighbors:nearby;
+  corners[z*(width+1)+x]=heights.length?heights.reduce((a,b)=>a+b,0)/heights.length:0;
  }
  return corners;
 }

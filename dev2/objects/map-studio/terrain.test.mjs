@@ -14,3 +14,17 @@ assert.equal(locomotionAction(.1,actionMaster).id,'walk');
 assert.equal(locomotionAction(7,actionMaster).id,'walk');
 assert.throws(()=>locomotionAction(-1,actionMaster));
 console.log('shared action master locomotion tests passed');
+
+import {smoothTerrainCorners,smoothTerrainCellMesh} from './terrain.mjs';
+{
+ const high={width:2,height:2,cellSizeM:2,cells:Array.from({length:4},()=>({tile:'cliff',height:42}))};
+ assert.deepEqual([...smoothTerrainCorners(high,palette)],Array(9).fill(42),'cliff junctions must not collapse to zero');
+ const wet={width:1,height:1,cellSizeM:2,cells:[{tile:'water',height:12}]};
+ assert.deepEqual([...smoothTerrainCorners(wet,palette)],[12,12,12,12],'water-only junction must preserve elevation');
+ const grass={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:10},{tile:'grass',height:12}]};
+ const corners=smoothTerrainCorners(grass,palette);
+ assert.equal(corners[1],11);assert.equal(corners[4],11);
+ const a=smoothTerrainCellMesh(grass,palette,0,0,corners),b=smoothTerrainCellMesh(grass,palette,1,0,corners);
+ assert.equal(a.vertices[4],b.vertices[1]);assert.equal(a.vertices[7],b.vertices[10]);
+ console.log('terrain corner continuity tests passed');
+}
