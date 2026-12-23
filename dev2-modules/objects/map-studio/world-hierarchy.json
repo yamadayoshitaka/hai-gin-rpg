@@ -13,6 +13,36 @@
       "kind": "continent",
       "parentId": "silver-reign-world",
       "layoutPath": "erindor-layout.json"
+    },
+    {
+      "id": "zepharis",
+      "name": "ゼファリス",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
+    },
+    {
+      "id": "lagnas",
+      "name": "ラグナス",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
+    },
+    {
+      "id": "nordia",
+      "name": "ノルディア",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
+    },
+    {
+      "id": "orvana",
+      "name": "オルヴァーナ",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
+    },
+    {
+      "id": "aster",
+      "name": "アステル",
+      "kind": "continent",
+      "parentId": "silver-reign-world"
     }
   ]
 }
