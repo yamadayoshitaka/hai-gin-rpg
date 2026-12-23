@@ -14,10 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install Pillow
-      - name: Acquire water normal and surface candidates
-        env:
-          DEV2_PBR_SOURCES: '{"river":"Water001","shallows":"Water001","waterfall":"Water001"}'
-        run: python dev2-modules/objects/map-tiles/import_photo_pbr.py
+      - name: Generate original water wave normals
+        run: python dev2-modules/objects/map-tiles/build_water_materials.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
