@@ -1789,3 +1789,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Code SHA: `0583604ab6e9b65cb8b2ec2f07e5ba541b0d1c62`.
 - Validation: previous showcase river slope regression run `51259891092` succeeded before this speed adjustment. New code not yet verified by Actions or Android visual QA. Integration rebuilds `scene.bundle.js` from `scene.mjs`; publication must be checked separately.
 - Remaining: realistic curved river shoreline geometry, waterfall foam, source atlas registration, mobile FPS and visible flow confirmation.
+
+### 2026-12-23 DEV2 object registry terrain-material visibility
+- User issue: 16 map-chip material drafts absent from Object List. Root cause: `registry.html` only enumerated `registry.json` items with candidate/active revisions, while terrain material drafts live in `map-tiles/material-map.json`.
+- Change: Object List loads terrain material map and displays 16 distinct `TERRAIN_MATERIAL_###` entries under map_tile category as clearly labeled unapproved drafts, without fabricating candidate revisions or GLB assets. Search/category filtering includes these drafts; registry remains unchanged.
+- Commit: `41d735b1e3e99aee2459c267d05919fba4ab1787` (`dev2-modules/objects/registry.html`).
+- Validation/publication: code committed; Actions and deployment not yet verified.
+- Deletion request: user mentioned deleting the 'first item' but no screenshot or precise ID identifying the item in the displayed list was supplied; no deletion performed to prevent removal of the wrong object. Confirm ID before retirement.
