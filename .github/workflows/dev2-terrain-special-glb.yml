@@ -1,0 +1,53 @@
+name: DEV2 special terrain GLB candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-terrain-special-glb.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidates:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: '51381107343'
+          name: dev2-special-terrain-materials
+          path: /tmp/dev2-photo-pbr
+      - run: python dev2-modules/objects/map-tiles/build_photo_glb.py
+      - name: Validate GLB structure with Khronos validator
+        run: |
+          npm install --prefix /tmp/dev2-validator gltf-validator
+          node --input-type=commonjs <<'JS'
+          const fs=require('fs'),path=require('path'),v=require('/tmp/dev2-validator/node_modules/gltf-validator');
+          (async()=>{
+            const root='/tmp/dev2-photo-pbr';
+            const rows=JSON.parse(fs.readFileSync(path.join(root,'glb-manifest.json')));
+            if(rows.length!==2)throw Error('Expected 2 candidates');
+            const results=[];
+            for(const row of rows){
+              const bytes=fs.readFileSync(path.join(root,row.path));
+              const report=await v.validateBytes(new Uint8Array(bytes),{uri:row.path});
+              results.push({tileId:row.tileId,errors:report.issues.numErrors,warnings:report.issues.numWarnings,messages:report.issues.messages});
+            }
+            fs.writeFileSync(path.join(root,'validation.json'),JSON.stringify(results,null,2));
+            console.log(JSON.stringify(results));
+            if(results.some(r=>r.errors||r.warnings))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-special-terrain-glb
+          path: /tmp/dev2-photo-pbr
+          retention-days: 14
