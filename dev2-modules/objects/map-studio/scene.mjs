@@ -174,7 +174,15 @@ export async function showCompiled(container,compiled){
     if(mat.color)mat.color.setRGB(1,1,1);
     if('metalness' in mat)mat.metalness=0;
     if('roughness' in mat)mat.roughness=Math.max(.82,mat.roughness||0);
-    if(mat.map){mat.map.colorSpace=THREE.SRGBColorSpace;mat.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
+    if(mat.map){
+     mat.map.colorSpace=THREE.SRGBColorSpace;
+     mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     // Restrict relief shading to hard surfaces; vegetation and water stay flat.
+     if(/COBBLESTONE|ROCK|CLIFF/.test(t.assetId||'')){
+      mat.bumpMap=mat.map;
+      mat.bumpScale=.018;
+     }
+    }
     correctedTileMaterials.set(source,mat);
     return mat;
    });
