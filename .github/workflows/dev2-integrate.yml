@@ -13,6 +13,7 @@ on:
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
       - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
+      - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/registry.json'
