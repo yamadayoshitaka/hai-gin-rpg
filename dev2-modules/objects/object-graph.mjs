@@ -63,7 +63,7 @@ export function buildObjectGraph(registry, transfers, structures = {}) {
     const errors=diagnostics.filter(d=>d.objectId===id||d.assetId===id||d.id===id);
     // Inactive candidates may be inspected in the individual GLB viewer only.
     // This never grants placement approval: mapPreviewObjects checks active and qualityReview.
-    const candidatePreview=allowCandidate&&node.data.status==='candidate'&&node.data.viewerEnabled===true;
+    const candidatePreview=allowCandidate&&node.data.status==='candidate'&&node.data.viewerEnabled===true&&!['deleted','retired','disabled'].includes(node.data.status);
     if(!approved&&!candidatePreview)errors.push({code:'INACTIVE_OR_REMOVED',id});
     return {ok:errors.length===0,object:node,diagnostics:errors,previewOnly:!approved};
   }};
