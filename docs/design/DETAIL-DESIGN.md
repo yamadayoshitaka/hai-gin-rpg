@@ -4244,3 +4244,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 原因：低コントラスト画像を品質不合格とする処理が、画像そのものの保管まで遮断した。画像が小さい・薄い・空白のどれかは目視前に確定できない。
 - `4607aa90c4607dad515cfdcfd390df84c384ee8c`：低コントラストを`tree-render-metrics.json`の`lowContrastCandidates`に記録し、`visualReviewPassed=false`と`approved=false`を維持したまま比較シートと元画像をartifactへ残す。PNG破損や画像欠落は引き続き失敗とする。
 - 検証：修正コミット反映済み。修正後Actions結果と画像の目視は未確認。写真PBR・スマホ性能・正式登録・DEV2公開は未実施。旧環境不変更。
+
+### 2026-12-24 樹木比較シートCI復旧・実画像評価
+- 修正後run `51593913543` conclusion=success。artifact `dev2-unapproved-branching-trees` id `17771801092`、サイズ1,562,557 bytesを取得。6GLB、6Cycles PNG、比較シート、metrics JSONを確認。
+- 実画像目視：葉は緑色に修正された。広葉樹nearは前回より密な樹冠。ただし広葉樹mid/farと針葉樹mid/farは枝葉が極端に疎で、針葉樹nearも自然な針葉樹樹冠ではない。実写級不合格。
+- GLB三角形数は両樹種near=8388、mid=1748、far=692。RGB標準偏差の低コントラスト候補はbroadleaf_tree/mid、broadleaf_tree/far、conifer_tree/mid、conifer_tree/farの4件。比較画像の空白判定ではなく、目視確認が必要な低コントラストとして記録。
+- 今回は確認・記録のみ。候補はapproved=false、visualReviewPassed=false。写真PBR、樹冠品質、実機FPS、共通registry登録、2D配置、DEV2公開は未達。旧環境不変更。
