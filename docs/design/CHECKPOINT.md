@@ -238,3 +238,8 @@
 - 旧自然物Run `51657424189` のジョブログを確認。`fetch_sources.py` の `urllib.request.urlopen(...,timeout=90)` が `urllib.error.URLError: <urlopen error timed out>` で失敗し、GLB生成以降は未実行。素材取得工程の障害でありBlender造形エラーではない。
 - 既存の必要素材限定取得（`68a3c698`、`c5f2a8e7`）に加え、URL取得の一時タイムアウト/URLErrorを最大3回、3秒・6秒のバックオフで再試行するよう修正。`nature/fetch_sources.py` コミット `c9a83229`。
 - 新方式Run `51657890610` は確認時点で環境構築中。今回の再試行修正を取り込んだ後続Runの成功、GLB実体、Cycles画像、個別3D、2D→3Dは未検証。
+
+## 2026-12-25 GLB生成と並列で個別3Dビューアを強化
+- 生成待ちに依存しない個別ビューア `dev2-modules/objects/viewer.html` に、マスタから解決したGLB URLの同一オリジン検証後、HEADでHTTP実体存在/空ファイルを検査してから `<model-viewer>` に読み込む前段を追加。404と空ファイルを明示表示。コミット `691012e0`。
+- `object-graph-ui.test.mjs` にHEAD先行とエラー文言の回帰テストを追加。コミット `c484ea73`。HEAD検証はGLB構文・材質・写実性・描画成功の代替ではない。
+- 並列系統: 新GLB生成Run `51657890610` は確認時点で環境準備中。旧Run `51657424189` はambientCG取得タイムアウトで失敗。2D→3D実描画は未検証。
