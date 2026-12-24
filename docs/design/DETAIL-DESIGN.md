@@ -4080,3 +4080,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dd6cfe66` の候補品質ゲートCIは Actions run `51582305127` success を確認。
 - `e7229c56e4630d442de988d198d3d29a67c0b9f2`：`qa/dev2-field-texture-import.test.py` に、写真PBR取込時のmanifest出典情報保持、registryMutation=false、品質ゲート全falseの契約検査を追加。テスト素材は人工PNGで実写品質を証明しない。
 - 新規テスト変更のActions結果は未確認。実素材取得・造形改良・実描画比較・スマホ実測・承認登録は未実施。旧環境と共通マスタ変更なし。
+
+### 2026-12-24 工程3：LOD候補の幾何構造ゲート追加
+- `484b6bc447f039b10f99f21e77f3f34006893999`：`dev2-field-prop-candidates.yml` の15 GLB検証に、POSITION数>0、3軸のAABB非ゼロ幅、異常な座標絶対値1000以上の拒否、各primitiveの三角形index数が正かつ3の倍数であることを追加。既存法線・UV・LOD単調減少の検査を維持。
+- これは形状破損の簡易ゲートであり自然なシルエット、非退化三角形、写真PBR、実描画合格を証明しない。Actionsの新変更結果待ち。候補は未承認、共通マスタと2D配置は不変更。旧環境不変更。
