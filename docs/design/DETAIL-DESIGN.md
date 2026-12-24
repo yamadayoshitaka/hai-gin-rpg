@@ -3997,3 +3997,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `55397a288df9d423485fa9c01655cd369b4c3dac`：`terrain-blend.mjs` で `shape==='water'` のセルのみ地表Atlasの登録材質存在検査から除外。水系indexは0のまま、地表へ無関係な材質を代用せず、通常地表の未登録IDは引き続き拒否する。
 - `396e2b6ee211534587dd9aaf6146e8e8ef18a775`：`scene.mjs` 診断も同じ水系除外規則に統一。
 - 検証：コードコミット成功。run `51579591001` がキュー投入されたことを確認。地表49/49のAtlas適用・シェーダコンパイル・画質・統合公開の成否は実行結果待ち。旧DEV/STAGE/PROD/OW変更なし。
+
+### 2026-12-24 水系除外後のPBR Atlas回帰成功
+- GitHub Actions `DEV2 terrain regression` run `51579591001`、commit `396e2b6e`、conclusion=success。地表49/49メッシュに共通PBR Atlas適用、シェーダ `v19-continuous-warp` の hasWarp/hasAtlas/hasTerrainIndex=true、拒否理由・地表未登録ID=[]、実行時errors=[]。
+- 水系の浅瀬・川・滝は独立描画のため地表Atlas対象外。全16種を無理に地表Atlasへ登録することはしない。
+- SwiftShader CPU測定：after loadMs=1999、rafFps≈1.79（before≈7.81）。実機FPSではなく性能回帰の懸念あり。次工程は実描画画像の目視比較とAndroid実機性能・Atlas解像度/描画負荷の検証。画質と実機性能の合格は未宣言。
+- 同commitの DEV2 isolated module integration / map preview bundle / REG04/05/07 Actionsは成功。DEV2公開表示と画像目視比較は未確認。
