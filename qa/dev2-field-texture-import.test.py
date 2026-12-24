@@ -47,4 +47,19 @@ with tempfile.TemporaryDirectory() as tmp:
     cfg.write_text(json.dumps(manifest))
     result=subprocess.run(cmd,capture_output=True,text=True)
     assert result.returncode!=0 and "invalid PNG texture header" in result.stderr
-print("PASS: 5 GLBs embed verified PNG; checksum, path traversal and invalid PNG rejected")
+    # A syntactically signed PNG with zero dimensions must still be rejected.
+    malformed=bytearray(png())
+    struct.pack_into(">I",malformed,16,0)
+    (tex/"bark.png").write_bytes(malformed)
+    manifest["materials"]["bark"]["sha256"]=hashlib.sha256(malformed).hexdigest()
+    cfg.write_text(json.dumps(manifest))
+    result=subprocess.run(cmd,capture_output=True,text=True)
+    assert result.returncode!=0 and "texture dimensions out of range" in result.stderr
+    # A file with a .jpg extension and matching digest is not necessarily JPEG.
+    (tex/"bark.jpg").write_bytes(b"not a jpeg")
+    manifest["materials"]["bark"]["baseColor"]="bark.jpg"
+    manifest["materials"]["bark"]["sha256"]=hashlib.sha256(b"not a jpeg").hexdigest()
+    cfg.write_text(json.dumps(manifest))
+    result=subprocess.run(cmd,capture_output=True,text=True)
+    assert result.returncode!=0 and "invalid JPEG texture header" in result.stderr
+print("PASS: verified PBR PNG embedding; checksum, traversal, invalid signatures and zero dimensions rejected")
