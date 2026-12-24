@@ -16,6 +16,7 @@ on:
       - 'dev2-modules/objects/object-runtime-loader.mjs'
       - 'dev2-modules/objects/object-runtime-gate.mjs'
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
+      - 'dev2-modules/objects/verify-object-glbs.mjs'
       - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
       - 'dev2-modules/objects/unified/engine/index.html'
@@ -135,7 +136,7 @@ jobs:
           PY
           node dev2/objects/verify-object-glbs.mjs
           node --test dev2/objects/map-studio/field-construction.test.mjs
-          # Block integration/public dispatch until every new asset passes visual review and the sole 2D map is populated.
+          # Fail closed on all registered GLB references before integration/publication.
           # Run candidate-review and 2D approval isolation tests even when the release gate correctly blocks publication.
           node --test dev2/objects/object-graph-ui.test.mjs dev2/objects/object-graph.test.mjs
           python3 dev2/objects/unified/engine/nature/release_gate.py --release
