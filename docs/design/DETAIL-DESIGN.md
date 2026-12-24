@@ -4238,3 +4238,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `ed5233248cce24caab9fff861a339d32bb8c2156`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` の枝レベルをnear/mid/far=24/14/8に増加、枝先葉数9/6/4、枝の配置と半径に決定論的な揺らぎを追加。広葉樹は横に広がる樹冠、針葉樹は上方ほど細くなる樹冠に分岐。GLB・Cycles・比較シート・LOD品質ゲートを継続使用。
 - 検証：GitHubへのコード反映確認。新Actionsの成功、三角形数と実際の見た目は未確認。生成メッシュ数増加によるBlender処理時間とGLBサイズの増加、モバイル負荷が懸念。葉色修正後の実画像も未確認。
 - 公開：未承認候補のみ。写真PBR・実機FPS・registry登録・2D配置・DEV2公開は未実施。旧DEV/STAGE/PROD/OW不変更。
+
+### 2026-12-24 樹木比較シートCI失敗原因と修正
+- run `51593526647` conclusion=failure。GLB生成、構造/PBR/LOD検査、Cycles6画像生成はすべてsuccess。比較シートの`qa/create_branching_tree_contact_sheet.py:27`で広葉樹mid画像のRGB標準偏差`[1.854,3.218,4.171]`が閾値5以下となりAssertionError。artifactアップロードがskippedになった。
+- 原因：低コントラスト画像を品質不合格とする処理が、画像そのものの保管まで遮断した。画像が小さい・薄い・空白のどれかは目視前に確定できない。
+- `4607aa90c4607dad515cfdcfd390df84c384ee8c`：低コントラストを`tree-render-metrics.json`の`lowContrastCandidates`に記録し、`visualReviewPassed=false`と`approved=false`を維持したまま比較シートと元画像をartifactへ残す。PNG破損や画像欠落は引き続き失敗とする。
+- 検証：修正コミット反映済み。修正後Actions結果と画像の目視は未確認。写真PBR・スマホ性能・正式登録・DEV2公開は未実施。旧環境不変更。
