@@ -3919,3 +3919,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-studio/scene.mjs` はGLTFLoaderで登録GLBをロードし、各メッシュの最初のテクスチャ付き材質を複製して `landMaterials` に渡し、`terrainBlendMaterial(compiled,landMaterials)` により地表の共通アトラスに統合して描画する。すなわち現行3D草地の色・模様は登録GLB内材質/テクスチャが実源流であり、単に `terrain-textures.mjs` を直しても改善が保証されない。
 - `terrain-candidate-loader.mjs` は別の任意候補ローダーで `manifest.tiles` の `approved===true` だけを扱う。現行登録GLBを無視して未承認のambientCG候補を自動採用しない。
 - 次工程：承認済みGLBの内包PBR材質の色・normal・roughnessを検査し、必要なら共通生成バッチを通して承認済み資産を更新。素材そのものの品質改善は未実施。旧環境変更なし。
+
+### 2026-12-24 登録済み16マップチップの材質ソース照合
+- 共通 `objects/registry.json` の承認済み登録マップチップ16種を照合。草地 `MAP_TILE_SEAMLESS_GRASS` は `materialSource:Grass001`、石畳 `MAP_TILE_SEAMLESS_COBBLESTONE` は `PavingStones036`、岩 `MAP_TILE_SEAMLESS_ROCK` と崖 `MAP_TILE_SEAMLESS_CLIFF` は `Rock030`。各登録行は `surface.repoPath` にGLB、`texture.repoPath` に生成済みwebpを持つ。
+- `map-tiles/build_photo_glb.py` は登録マスタの寸法を読み、写真PBRのbasecolor/normal/roughnessをGLBへ格納するが、出力は `/tmp/dev2-photo-pbr/<tile>/candidate.glb` の候補であり既存承認GLBの自動更新ではない。`import_photo_pbr.py` も候補生成のみで承認マスタ変更なし。
+- 現時点では登録済みGLBのバイナリ内部に埋め込まれた色画像・法線・粗さの実データを未検査。画像品質劣化の原因を素材自体と断定しない。次工程は登録済みGLBを展開してPBRマップを検査し、実描画と対照する。未承認候補の採用・旧環境変更なし。
