@@ -167,3 +167,12 @@ test('nature candidate registration persists verified Cycles JPG for individual 
  assert(source.includes("for ext in ('.glb','.png','.jpg')"));
  assert(source.includes("'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods}"));
 });
+
+test('nature release integrity gate verifies protected revision candidate GLBs and JPGs',()=>{
+ const source=read('unified/engine/nature/release_gate.py');
+ assert(source.includes("revisions=[x for x in rows if x.get('revisesObjectId')]"));
+ assert(source.includes("original['status']=='approved'"));
+ assert(source.includes("revision['active'] is False"));
+ assert(source.includes('for x in new+revisions+trees:'));
+ assert(source.includes('if x in new or x in revisions:'));
+});
