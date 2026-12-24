@@ -3964,3 +3964,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 判定：画質不合格。草地に大きな黄色い円形斑点が多数、岩山と草地の境界に明るい帯、石畳街道の白飛び気味の色、遠景の平坦さが残る。画像上の異常を確認したが根本原因（GLB原画像、シェーダー境界、2D配置）は未確定。
 - Artifact metrics.json：SwiftShader CPUモバイルビューポートのafter rafFps約6.04、loadMs 1207、errorsなし。実機PixelのFPSではなく品質合格根拠にしない。
 - v19改修後Run `51577743759` は記録時点で実行中、監査Artifact `17764826402` は取得可能。次にv19画像を同一視点で比較し、黄色い斑点と境界の改善を定量・目視評価する。撮影済み旧画像の削除は新画像確認後に限る。
+
+### 2026-12-24 v19連続UVの実描画比較・不合格
+- DEV2 terrain regression Run `51577743759` は success。Artifact `17764757905`（`dev2-real-map-comparison`）をダウンロードし、`after-3d-desktop-scene.png` と `after-3d-desktop-zoom.png` を目視確認。
+- v19画像でも草地の黄色い斑点、岩山の裾の明るい帯、街道の白さが残存。画質判定は不合格。前回取得した画像と同寸法(1280x713)でピクセル差を比較すると平均絶対RGB差約0.0063/255、20階調超の差がある画素比率約0.0095%。草地中央領域は差0。連続UV改修が見た目に反映されていない可能性が高く、レンダリング経路・シェーダー適用/キャッシュ・撮影版の検証が必要。見た目の改善は主張しない。
+- v19 metrics.json のafterはCPU SwiftShader `rafFps` 約5.15、`loadMs` 1131、errorsなし。実機性能ではない。
+- 次工程：撮影画面が対象シェーダーを使うか実行時に検証し、原PBRの黄斑点と岩裾のマスタ配置/材質境界を切り分ける。旧スクリーンショットは新旧比較の根拠として保持。
