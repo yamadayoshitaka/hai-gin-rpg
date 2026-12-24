@@ -1030,21 +1030,21 @@
       "generationRecipeKey": "river",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_RIVER/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_RIVER/candidate.json",
-      "candidateRevision": "ec506857d4b6d0b63c691c5d921815ea50bfc4f462edb981b12d3be0099d2efc",
+      "candidateRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/near.glb",
-          "sha256": "ec506857d4b6d0b63c691c5d921815ea50bfc4f462edb981b12d3be0099d2efc",
+          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
           "triangles": 16384
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/mid.glb",
-          "sha256": "26989bd41a472ad185bc3da403d7732e7ffe5937e873988f94f0857724633a4f",
+          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
           "triangles": 4096
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/far.glb",
-          "sha256": "1aec84e1bdc11dec9e07213d8a713556778f8b8aa20f405a623ef792c2c9fab6",
+          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
           "triangles": 784
         }
       },
@@ -1090,22 +1090,22 @@
       "generationRecipeKey": "waterfall",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/candidate.json",
-      "candidateRevision": "79586b43c9ac0f1b28a6a6f348916de0ee2700b4eab22aeb1cf0d65817a2fb40",
+      "candidateRevision": "c0ebd0974f7ef11721c61ad9739b73e86fee5e2d043b2abac2535d14c998f6fe",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
-          "sha256": "79586b43c9ac0f1b28a6a6f348916de0ee2700b4eab22aeb1cf0d65817a2fb40",
-          "triangles": 16384
+          "sha256": "c0ebd0974f7ef11721c61ad9739b73e86fee5e2d043b2abac2535d14c998f6fe",
+          "triangles": 17608
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
-          "sha256": "2a8febb3b1e9cb1edfe0b988e957a58960e02f36bc6f0a75c75dd92dfd950e05",
-          "triangles": 4096
+          "sha256": "6dc8298f625e63634fe985de8c1384006316e0f158dacea90ac12091448fc39a",
+          "triangles": 4704
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
-          "sha256": "88bf7cea837057eadfbc0f62d8af5cbb4ec76d5c7d671a70604fb77fadb27cf2",
-          "triangles": 784
+          "sha256": "5b1fcf018a10b4b93513bf1718a5813088ff1b41ddcca620a4e610dffafba4b5",
+          "triangles": 1048
         }
       },
       "reviewImages": {
@@ -1150,21 +1150,21 @@
       "generationRecipeKey": "shallows",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/candidate.json",
-      "candidateRevision": "b5e47d184494da14edb59782abd7ee77bedd9954d12e3e9e6a55f80f47836868",
+      "candidateRevision": "39519c418428e12fbe18815f9f3ff2f48f203120b2e627b5cde3530c710d83cc",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
-          "sha256": "b5e47d184494da14edb59782abd7ee77bedd9954d12e3e9e6a55f80f47836868",
+          "sha256": "39519c418428e12fbe18815f9f3ff2f48f203120b2e627b5cde3530c710d83cc",
           "triangles": 16384
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.glb",
-          "sha256": "69a80372019b442f27c870bf7ea06094250669cf8719b3c8c7dc6ec79dbf8767",
+          "sha256": "b4bd904251f0d6ebd675504bd70bba3262638c8e34bd92c5188465429ae12f22",
           "triangles": 4096
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.glb",
-          "sha256": "38517a62db16f87c2123c0b4c070f319ac44da1a9f987ee4ec1bc45a9778b910",
+          "sha256": "ebc1207b60f73ac42055c0e081d1753c8d614026fa599b7315e96f815730546b",
           "triangles": 784
         }
       },
@@ -1651,22 +1651,22 @@
       "generationRecipeKey": "shrub",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHRUB/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHRUB/candidate.json",
-      "candidateRevision": "198276a783fa6fc4a5c874a94795cccd397cab5a74ef5e080541d6edbdef0dcb",
+      "candidateRevision": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/near.glb",
-          "sha256": "198276a783fa6fc4a5c874a94795cccd397cab5a74ef5e080541d6edbdef0dcb",
-          "triangles": 5420
+          "sha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+          "triangles": 10944
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/mid.glb",
-          "sha256": "5ce6d9a0abe68e311008c92bd828a9cf2195523a6a5a7c57bae04101a217c122",
-          "triangles": 2612
+          "sha256": "fd6f292d14f231ffa94c3af658fa572ff6ba1d2ea044ea476e8dc56c11cf4083",
+          "triangles": 3584
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/far.glb",
-          "sha256": "39d3a3e8c998c0126c3818925d55a2400c98f010b2fb7fe36ae3065e78a72334",
-          "triangles": 560
+          "sha256": "8900bd7e657f816c320498f30ecca3584a89d2044b01e51e818dc55637192f9d",
+          "triangles": 720
         }
       },
       "reviewImages": {
