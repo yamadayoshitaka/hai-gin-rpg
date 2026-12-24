@@ -36,6 +36,8 @@ on:
       - 'dev2-modules/objects/map-studio/footprint.mjs'
       - 'dev2-modules/objects/map-studio/footprint.test.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
+      - 'dev2-modules/objects/map-studio/erindor-area-25.json'
+      - 'dev2-modules/objects/map-studio/world-hierarchy.json'
       - 'dev2-modules/objects/map-studio/viewer.html'
       - 'dev2-modules/objects/map-studio/screen-object-master.json'
       - 'dev2-modules/objects/screen-action-router.mjs'
