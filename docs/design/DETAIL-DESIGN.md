@@ -1,3 +1,8 @@
+### 2026-12-24 viewer描画パス確認：固定材質原因仮説の訂正
+- scene.mjsのterrainBlendMaterial呼出を確認。ground meshはterrainBlendMaterial(compiled,landMaterials)によるcurvedTerrainId使用の共通PBR材質を受け、seam meshのみterrainBlendMaterial(compiled,landMaterials,id,blendedMaterial)の固定登録材質を使用。前項の「ground batchが固定材質を使用する可能性」はこのviewerの通常経路では否定された。固定材質seamは透明な外側を持つ実ジオメトリの意図に沿うため、安易に削除しない。
+- placement-compile.test.mjsへground/seam材質のviewerルーティングを守る回帰を追加。SHA 368d5c4af11c61c46f1afa516d8f09ea33660f37。
+- 四角い輪郭の根本原因は未確定。次は曲線地表とseam固定材質の境界位置・z-fighting・4-way重複を実画像で比較する。今回CI/統合/公開未確認。旧環境変更なし。
+
 ### 2026-12-24 四角い境界の描画パス切り分け
 - 実画像で四角い境界が残るためterrain-blend.mjsを精査。terrainSampleはfixedIndex!=nullのときcurvedTerrainId(cell)を迂回して固定アトラス材質をサンプリングする。compile.mjsは同一タイルを固定assetIdごとに地表batch化し、別にseam overlay batchを生成する。ビューア側が地表batchに固定assetIdを渡している場合、基礎地形の曲線判定が無効になる可能性がある（現時点では未確定）。
 - placement-compile.test.mjsに固定材質迂回経路と地表・seam両batchの存在を検査する診断回帰を追加。SHA f540ac64c2e6a6e8929fb05b4ef4942411d7a636。
