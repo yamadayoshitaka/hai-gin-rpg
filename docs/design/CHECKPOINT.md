@@ -466,3 +466,8 @@
 - `97793c98`：入力検証器が `photometric_stereo` を許可。手続き型素材の拒否は維持。
 - `bf6354b3`：photometric_stereoの正常入力回帰を追加。
 - `73adb713`：`nature/photo_source_candidates.json` に候補3件と除外理由を記録。**画像の実ダウンロード・透過マスク有無・植物切り抜き・GLB生成・Cycles審査は未実施**。素材候補を承認済みアトラスと混同しない。
+
+## 2026-12-25 ambientCG実写植物素材アーカイブ検査をActions化
+- `9aa62499`：`nature/inspect_photo_sources.py` を追加。Foliage005/007/008の公式1K JPG ZIPを取得し、収録画像名・寸法・SHA256・Opacity/Alphaマップ有無をJSONに記録する。容量上限・画像デコード検証あり。
+- `42e1c953`：`dev2-photo-source-inspection.yml` 新設。実アーカイブ取得と検査結果Artifact保存をActions上で実施する。既存マスタ、2Dマップ、承認状態は変更しない。
+- **取得・実行結果未確認**。ZIPにOpacityが含まれても単体植物シルエットが利用可能とは限らず、写真切り抜き、アトラス化、GLB生成、Cycles評価は別途必要。品質不合格の3候補は配置禁止のまま。
