@@ -233,3 +233,8 @@
 - `fetch_sources.py` に `--keys` を追加し、選択レシピが必要とするCC0素材だけをダウンロード。未知キー/空キーはエラー。コミット `68a3c698`。
 - `.github/workflows/dev2-nature-rebuild.yml` でレシピキー選択を素材取得より前へ移動し、同じキーを取得・Blender生成・検証に渡す。コミット `c5f2a8e7`。
 - CIと実GLBの生成結果は後続Runで要確認。旧Runは古いworkflowを実行するため本変更の効果を示さない。品質承認・2D配置は未実施。
+
+## 2026-12-25 ambientCG通信タイムアウト対策
+- 旧自然物Run `51657424189` のジョブログを確認。`fetch_sources.py` の `urllib.request.urlopen(...,timeout=90)` が `urllib.error.URLError: <urlopen error timed out>` で失敗し、GLB生成以降は未実行。素材取得工程の障害でありBlender造形エラーではない。
+- 既存の必要素材限定取得（`68a3c698`、`c5f2a8e7`）に加え、URL取得の一時タイムアウト/URLErrorを最大3回、3秒・6秒のバックオフで再試行するよう修正。`nature/fetch_sources.py` コミット `c9a83229`。
+- 新方式Run `51657890610` は確認時点で環境構築中。今回の再試行修正を取り込んだ後続Runの成功、GLB実体、Cycles画像、個別3D、2D→3Dは未検証。
