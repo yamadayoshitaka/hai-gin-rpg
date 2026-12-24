@@ -44,7 +44,7 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
   for i in range(sides):
    j=(i+1)%sides;faces.extend(((i,j,sides+j),(i,sides+j,sides+i)))
   mesh(pts,faces,material)
- def crown(radius,y,height,material="leaves",sides=12):
+ def crown(radius,y,height,material="leaves",sides=12,x=0,z=0):
   pts=[(0,y+height,0)]
   for j in range(1,4):
    phi=math.pi*j/4
@@ -60,17 +60,26 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
     k=(i+1)%sides;faces.extend(((a+i,b+i,a+k),(a+k,b+i,b+k)))
   end=len(pts)-1;last=1+2*sides
   for i in range(sides):faces.append((last+i,end,last+(i+1)%sides))
-  mesh(pts,faces,material)
+  mesh([(px+x,py,pz+z) for px,py,pz in pts],faces,material)
  if lod not in ("near","mid","far"):raise ValueError("invalid LOD")
  if name=="broadleaf_tree":
-  cylinder(.22,3.1,sides={"near":12,"mid":8,"far":6}[lod]);crown(1.75,3.7,1.65,sides={"near":16,"mid":10,"far":6}[lod])
+  cylinder(.22,3.1,sides={"near":12,"mid":8,"far":6}[lod]);crown(1.45,3.85,1.55,sides={"near":16,"mid":10,"far":6}[lod])
+  if lod in ("near","mid"):
+   crown(1.05,3.35,1.05,sides={"near":12,"mid":8}[lod],x=-.9,z=.45)
+  if lod=="near":
+   crown(.95,3.55,1.1,sides=12,x=.85,z=-.55)
+   crown(.72,4.5,.8,sides=10,x=.35,z=.65)
  elif name=="conifer_tree":
   cylinder(.2,5.4,sides={"near":12,"mid":8,"far":6}[lod])
   tiers=[(2.3,1.8),(3.4,1.45),(4.5,1.0),(5.5,.55)]
   if lod=="far":tiers=tiers[::2]
   for y,r in tiers:crown(r,y,.85,sides={"near":16,"mid":10,"far":6}[lod])
  elif name=="shrub":
-  cylinder(.09,.45,sides={"near":10,"mid":8,"far":6}[lod]);crown(.85,.85,.65,sides={"near":14,"mid":10,"far":6}[lod])
+  cylinder(.09,.45,sides={"near":10,"mid":8,"far":6}[lod]);crown(.72,.85,.62,sides={"near":14,"mid":10,"far":6}[lod])
+  if lod in ("near","mid"):
+   crown(.5,.66,.43,sides={"near":10,"mid":8}[lod],x=-.43,z=.24)
+  if lod=="near":
+   crown(.48,.7,.46,sides=10,x=.39,z=-.27)
  elif name=="boulder":
   crown(1.1,1.1,1.05,"rock",{"near":16,"mid":10,"far":6}[lod])
  elif name=="fallen_log":
