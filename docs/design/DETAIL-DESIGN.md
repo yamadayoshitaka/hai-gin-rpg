@@ -3991,3 +3991,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `1bc1cf810eabe9394a4e6e9426384b1847492950`：`dev2-modules/objects/map-studio/scene.mjs` でAtlas生成拒否の条件（登録材質不足、4x4容量超過、walkCellsグリッド不一致、未ロード材質ID、cellSize異常）を列挙し、描画エラーと実行時診断 `atlasRejectionReasons` / `atlasMissingIds` に出力する。
 - 原因：直前の実描画でgroundMeshes=49に対してblendedGroundMeshes=0、Atlasがnullだったが、どの拒否条件か未確定だった。承認済みGLB・2D配置・共通マスタ・旧環境は変更なし。
 - 検証：GitHubへの変更コミット成功。Actions回帰・実描画・統合公開は未確認。次は新しいmetrics.jsonで拒否理由を確定し、対象条件のみ修正する。品質改善・Atlas適用成功を現段階で宣言しない。
+
+### 2026-12-24 水系セルによる地表PBR Atlas生成拒否の原因確定と修正
+- 原因確定：Actions run `51579148622` の実描画診断で地表49メッシュ、登録地表材質13種、walkCells=6912、Atlas上限4x4以内。唯一の拒否理由 `walk_cell_material_not_loaded` は `MAP_TILE_SEAMLESS_SHALLOWS`、`MAP_TILE_SEAMLESS_RIVER`、`MAP_TILE_SEAMLESS_WATERFALL` の水系3種。水系は独立描画であり地表Atlasに混入させない。
+- `55397a288df9d423485fa9c01655cd369b4c3dac`：`terrain-blend.mjs` で `shape==='water'` のセルのみ地表Atlasの登録材質存在検査から除外。水系indexは0のまま、地表へ無関係な材質を代用せず、通常地表の未登録IDは引き続き拒否する。
+- `396e2b6ee211534587dd9aaf6146e8e8ef18a775`：`scene.mjs` 診断も同じ水系除外規則に統一。
+- 検証：コードコミット成功。run `51579591001` がキュー投入されたことを確認。地表49/49のAtlas適用・シェーダコンパイル・画質・統合公開の成否は実行結果待ち。旧DEV/STAGE/PROD/OW変更なし。
