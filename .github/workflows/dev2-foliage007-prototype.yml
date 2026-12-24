@@ -1,0 +1,56 @@
+name: DEV2 Foliage007 photographed GLB prototype
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-foliage007-prototype.yml'
+      - 'dev2-modules/objects/unified/engine/nature/prepare_foliage007_prototype.py'
+      - 'dev2-modules/objects/unified/engine/nature/build_photo_atlas_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py'
+permissions:
+  contents: read
+concurrency:
+  group: dev2-foliage007-prototype
+  cancel-in-progress: true
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image inspection
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Prepare SHA256-verified photographed atlas
+        run: |
+          python dev2-modules/objects/unified/engine/nature/prepare_foliage007_prototype.py --output "$RUNNER_TEMP/foliage007-atlas"
+          python dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py "$RUNNER_TEMP/foliage007-atlas/manifest.json"
+      - name: Build unapproved near mid far GLBs
+        run: |
+          blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_photo_atlas_blender.py -- --manifest "$RUNNER_TEMP/foliage007-atlas/manifest.json" --output "$RUNNER_TEMP/foliage007-review"
+      - name: Assert all GLB LOD outputs exist and remain unapproved
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'foliage007-review'
+          d=json.loads((p/'candidate.json').read_text())
+          assert d['approved'] is False and d['visualApproved'] is False and d['registryMutation'] is False
+          assert {m['level'] for m in d['models']}=={'near','mid','far'}
+          assert all((p/m['file']).stat().st_size>1000 for m in d['models'])
+          PY
+      - name: Upload UNAPPROVED review-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-foliage007-unapproved-glb-prototype
+          path: |
+            ${{ runner.temp }}/foliage007-atlas/
+            ${{ runner.temp }}/foliage007-review/
+          retention-days: 14
