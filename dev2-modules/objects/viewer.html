@@ -60,10 +60,17 @@ if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
 const loadStarted=performance.now();
 model.addEventListener('load',()=>{const elapsed=Math.round(performance.now()-loadStarted);status.textContent='3D表示成功: '+(item.name||id)+' / '+(level||'near')+' LOD / 読込 '+elapsed+'ms（この端末・今回の計測。FPS・写実品質合格を意味しません）';},{once:true});
-model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id,{once:true});
+model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id+' / '+candidateURL.pathname+'（GLBのHTTP応答・構文・材質を確認）',{once:true});
+// Verify the registered file exists before asking model-viewer to parse it.
+// HEAD does not download the entire GLB and can run independently of Blender generation.
+const head=await timeout(fetch(candidateURL.href,{method:'HEAD',cache:'no-store'}),12000);
+if(!head.ok)throw Error('登録GLB実体 HTTP '+head.status+': '+candidateURL.pathname);
+const bytes=Number(head.headers.get('content-length'));
+if(Number.isFinite(bytes)&&bytes===0)throw Error('登録GLBが空ファイル: '+candidateURL.pathname);
+status.textContent='GLB実体確認済み・3D読込中: '+(item.name||id);
 model.src=candidateURL.href;
 setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描画ライブラリの読み込みに失敗しました（通信制限・CDN接続を確認）';},8000);
-setTimeout(()=>{if(status.textContent.startsWith('GLB読込中'))status.textContent='描画待機が長時間継続しています';},20000);
+setTimeout(()=>{if(status.textContent.includes('3D読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
 })();
 </script></body></html>
