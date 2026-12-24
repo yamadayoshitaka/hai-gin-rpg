@@ -13,6 +13,22 @@ def height(x,z,shape):
     if shape=='cliff':return wave+1.6*math.tanh(x*2)
     if shape=='flat':return wave*.16
     return -z*.13+wave
+# Material relief fades at tile edges to preserve the shared base surface.
+RELIEF = {
+    'grass':(.035,2.1),'meadow':(.065,1.5),'flower_grass':(.055,2.4),
+    'forest_floor':(.13,1.3),'clover':(.025,2.8),'dry_soil':(.08,2.2),
+    'dark_soil':(.06,1.8),'rock':(.32,1.1),'moss_rock':(.26,1.4),
+    'moss':(.045,2.0),'boulders':(.48,.8),'sand':(.075,1.1),
+    'gravel':(.09,3.0),'pebbles':(.07,3.5),'snow':(.11,.7),'dirty_snow':(.09,1.5)
+}
+def surface_height(x,z,shape,material):
+    amplitude,freq=RELIEF[material]
+    edge=max(0.,min(1.,(6-max(abs(x),abs(z)))/1.5))
+    edge=edge*edge*(3-2*edge)
+    detail=(math.sin(x*freq+math.sin(z*.73))*math.cos(z*freq*.83)
+            +.35*math.sin(x*freq*2.1+z*freq*1.7))
+    return height(x,z,shape)+amplitude*edge*detail
+
 def generate(path,material,shape='slope',segments=24):
     if material not in MATERIALS or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
     verts=[];uvs=[];indices=[];n=segments
@@ -20,7 +36,7 @@ def generate(path,material,shape='slope',segments=24):
         z=(j/n-.5)*12
         for i in range(n+1):
             x=(i/n-.5)*12
-            verts.extend((x,height(x,z,shape),z));uvs.extend((i/n,j/n))
+            verts.extend((x,surface_height(x,z,shape,material),z));uvs.extend((i/n,j/n))
     for j in range(n):
         for i in range(n):
             a=j*(n+1)+i;b=a+1;c=a+n+1;d=c+1
