@@ -1245,8 +1245,8 @@
       "status": "candidate",
       "active": false,
       "approved": false,
-      "registrationReady": false,
-      "viewerEnabled": false,
+      "registrationReady": true,
+      "viewerEnabled": true,
       "visualBaselineAccepted": true,
       "sourceGenerator": "unified/engine/build_branching_trees_blender.py",
       "sourceArtifact": {
@@ -1271,7 +1271,25 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "GLB promotion to versioned repository asset and runtime LOD binding"
+      "pending": "GLB promotion to versioned repository asset and runtime LOD binding",
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
+          "triangles": 8388,
+          "sha256": "ff3e78b0a915171586c7654f4281051e76b32f003d01986b9d3d5a1615e8afd6"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-mid.glb",
+          "triangles": 1748,
+          "sha256": "640dad2723f1e381c59a1bd7eb781b86ac488707bb8610bbc5adfd3f9f4708a1"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-far.glb",
+          "triangles": 692,
+          "sha256": "188e277992ab3e5b567900d0502ecc3dba96527a03cd2eeb423690823d1eebbd"
+        }
+      }
     },
     {
       "id": "NATURE_TREE_CONIFER_001",
@@ -1282,8 +1300,8 @@
       "status": "candidate",
       "active": false,
       "approved": false,
-      "registrationReady": false,
-      "viewerEnabled": false,
+      "registrationReady": true,
+      "viewerEnabled": true,
       "visualBaselineAccepted": true,
       "sourceGenerator": "unified/engine/build_branching_trees_blender.py",
       "sourceArtifact": {
@@ -1308,7 +1326,25 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "GLB promotion to versioned repository asset and runtime LOD binding"
+      "pending": "GLB promotion to versioned repository asset and runtime LOD binding",
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
+          "triangles": 8388,
+          "sha256": "8c3f3e372526d5ac290467558a51b95851611a2de35d965afcadd7f3a0222a43"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-mid.glb",
+          "triangles": 1748,
+          "sha256": "3c9ac5d3c95a268e75826051134828874536afe25884ec4598f286881f3e9f68"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-far.glb",
+          "triangles": 692,
+          "sha256": "dceaac4814e2b7d0385858a36783586d0857fb45d985329f206e439a383dc5dd"
+        }
+      }
     }
   ]
 }
