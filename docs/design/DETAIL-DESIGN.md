@@ -4308,3 +4308,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `8ea20f82160cda08d3ab7cb4c6fb3014b74f228b`：`map-studio/index.html`の読み込み制限96×72→256×192へ拡大し、登録済みlayoutの寸法を実際にcanvasに反映可能とした。既存2D保存キー、3DへのcompilePlacements転送、オブジェクトマスタは維持。
 - 注意：既存端末のIndexedDBにある保存済み配置が優先される仕様は変更しない。新たな空き領域は未配置であり、自動的な樹木/山の増殖や3D描画確認を意味しない。世界階層/旧DEV/STAGE/PROD/OW不変更。
 - 検証：GitHubコミット反映。Actions・ブラウザの配置操作・3D実描画・DEV2統合公開は未確認。
+
+### 2026-12-24 9倍拡張マップの配置保全回帰検査
+- `1fef7bc161f304f0469f971e9ceef0a16b63ea7f`：`qa/check_dev2_expanded_map.mjs`追加。area25が120×90・2m/セル・10,800セル、既存1,206件の座標が元40×30範囲に残り、拡張後範囲内、登録IDがすべて共通registryに存在し、2D編集画面のサイズ制限が対応していることを検査。
+- `3a98551e7d1a32a85bbc65f0934cc76b3d727aa3`：`.github/workflows/dev2-expanded-map-regression.yml`追加。dev2-objects限定で関係ファイル更新時にNode22検査。Actions run `51597444754` は確認時queued。
+- 未解決：拡張領域への実際の樹木/山配置、GLB候補承認、距離別LOD、3D実描画、DEV2公開/実機。旧環境不変更。
