@@ -3906,3 +3906,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実画像では草地の黄色い斑点と不自然な反復感が残存し、石畳の白っぽさ・山裾の不自然な境界も未改善。UVの鏡像反復廃止だけでは品質不合格。画像差分平均RGB絶対差約3.28/255、変化画素約52.3%（視点・レンダリング揺らぎを含むため品質改善指標ではない）。
 - metrics.json：afterのpage errors 0、renderer 1、ロード1588ms。SwiftShaderのrafFps約3.47は実機性能の指標としない。
 - 次工程：登録済み草地/道路/山裾のPBR素材自体、色調・模様・素材境界と地形の接合を個別検証。既存2D配置とマスタ一元管理を維持。旧撮影は比較のため保持。旧環境変更なし。
+
+### 2026-12-24 草地・石畳PBR素材の登録経路調査
+- `dev2-modules/objects/map-studio/terrain-blend.mjs` は実行時に `materials` Mapの登録済みmap/normalMap/roughnessMapを共有アトラスへ描画する。UVのみの変更で元画像の色・模様は変わらない。
+- `dev2-modules/objects/map-studio/terrain-textures.mjs` に旧手続き生成（パレット・周期ノイズ・点描）が残存する。ただし、このファイルが現在の3D描画経路で使用されているかは未確定。使用状況を調べるまでは削除・置換しない。
+- `map-tiles/photo-candidates/grass/candidate.json` はambientCG Grass001のbasecolor/normal/roughness/heightを列挙、`approved:false`。`cobblestone/candidate.json` はPavingStones036で同じく`approved:false`。候補を無断で本登録しない。
+- `map-tiles/tile-registry.json` はretired・空配列、`map-tiles/generated-glb/manifest.json` もcleared・空配列。これらを登録元として復活させない。
+- 次工程：現在の`objects/registry.json`から実際に3Dへ渡る素材参照を追跡し、承認済み資産のみを対象に写真品質と色調を改善する。旧環境変更なし。
