@@ -48,6 +48,7 @@ on:
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/terrain.test.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
+      - 'dev2-modules/objects/map-studio/terrain-blend.mjs'
 permissions:
   contents: write
 concurrency:
