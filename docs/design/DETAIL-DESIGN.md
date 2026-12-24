@@ -3953,3 +3953,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Run `51576486868` failure、job `159407656761`。ログの `registered terrain PBR UV repeats without mirrored bands` が旧 `fract(terrainXZ/4.)` を要求して失敗。前回更新した末尾のテストとは別に、同一ファイル前半にも重複した旧断言が残っていた。
 - `ac177a2011b72644c7e3b6fa3000bb6adbaa267d`：`dev2-modules/objects/map-studio/placement-compile.test.mjs` 前半の旧断言を `fract((terrainXZ+warp)/4.)` に更新。描画実装・承認済み登録・2D配置は不変。
 - 未解決：再回帰の完了、実描画比較と目視品質判定。旧テスト断言の残存を検出すること。
+
+### 2026-12-24 四方向境界テストの旧シェーダー版数修正
+- DEV2 terrain regression Run `51577589648` は failure。Live registry placement compiler regression 25件中24成功・1失敗。`four-way PBR junction prioritizes registered overlay from all four directions` が旧 `dev2-registered-pbr-v18-periodic-uv-` cache keyを要求。実装v19との不整合であり境界優先処理そのものの失敗ではない。
+- `d8b9b8ff0b770947dc999093f0835527394f6fed`：`placement-compile.test.mjs` のcache key断言を `dev2-registered-pbr-v19-continuous-warp-` に更新。四方向の登録優先順位検査は維持。描画/マスタ/2D配置は不変。
+- 未解決：修正後の全回帰、実描画撮影・画像比較・品質判定、統合公開状況。
