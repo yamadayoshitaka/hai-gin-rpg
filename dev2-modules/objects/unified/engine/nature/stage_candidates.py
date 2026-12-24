@@ -44,7 +44,17 @@ def stage(output,root=ROOT,keys=None):
         rel=directory.relative_to(root).as_posix()
         lods={m['level']:{'repoPath':'dev2-modules/objects/'+rel+'/'+m['file'],'sha256':m['sha256'],'triangles':m['triangles']} for m in meta['models']}
         shape=recipe['shape'];plant=shape in ('grass','shrub');prop=plant or shape=='boulder';water=shape in ('river','shallows','waterfall')
-        row={'id':oid,'name':recipe['name']+'（再構築候補）','categoryId':'map_tile','domain':'map_tile',
+        previous=by_id.get(oid,{})
+        previous_cycle=previous.get('photorealRevisionCycle',0)
+        assert isinstance(previous_cycle,int) and 0<=previous_cycle<=5,'invalid prior quality revision count: '+oid
+        # Five attempts are an evaluation budget, never automatic artistic approval.
+        # Existing rejected attempts remain traceable; do not silently reset them.
+        cycle=min(5,previous_cycle+1)
+        row={'photorealRevisionCycle':cycle,'photorealRevisionLimit':5,
+             'photorealRevisionState':'review_required' if cycle<5 else 'review_required_limit_reached',
+             'qualityReview':{'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False,
+                              'evidence':None},
+             'id':oid,'name':recipe['name']+'（再構築候補）','categoryId':'map_tile','domain':'map_tile',
              'assetType':'vegetation' if plant else 'natural_prop' if prop else 'terrain_surface',
              'placementRole':'natural_object' if prop else 'ground_surface',
              'generationRecipeKey':key,'candidateModel':rel+'/near.glb','candidateMetadata':rel+'/candidate.json',
