@@ -159,7 +159,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     b.normals.push(0,1,0);b.uvs.push(x*s/4,z*s/4);
    }
   }
-  for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;b.indices.push(a,d,a+1,d,d+1,a+1);}
+  for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
  }
  return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics};
 }
