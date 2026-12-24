@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "description": "Verified source-page candidates only. These are NOT imported photo atlases, NOT validated color/alpha maps and NOT approved GLBs.",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://ambientcg.com/license",
+  "candidates": [
+    {
+      "id": "Foliage005",
+      "sourceUrl": "https://ambientcg.com/view?id=Foliage005",
+      "captureMethod": "photometric_stereo",
+      "role": "foliage candidate",
+      "atlasAlphaVerified": false,
+      "downloaded": false,
+      "approved": false
+    },
+    {
+      "id": "Foliage007",
+      "sourceUrl": "https://ambientcg.com/view?id=Foliage007",
+      "captureMethod": "photometric_stereo",
+      "role": "foliage candidate",
+      "atlasAlphaVerified": false,
+      "downloaded": false,
+      "approved": false
+    },
+    {
+      "id": "Foliage008",
+      "sourceUrl": "https://ambientcg.com/view?id=Foliage008",
+      "captureMethod": "photometric_stereo",
+      "role": "grass blades candidate",
+      "atlasAlphaVerified": false,
+      "downloaded": false,
+      "approved": false
+    }
+  ],
+  "excluded": [
+    {
+      "id": "Grass002",
+      "sourceUrl": "https://ambientcg.com/view?id=Grass002",
+      "reason": "Source identifies technique as procedural, not photographed plant silhouette"
+    }
+  ]
+}
