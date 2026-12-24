@@ -17,7 +17,7 @@ for item in rows:
         assert hashlib.sha256(data).hexdigest()==item['candidateRevision'], ident
         info=json.loads(metadata.read_text())
         assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
-    elif item.get('categoryId')=='map_tile' and item.get('assetType')=='vegetation':
+    elif item.get('categoryId')=='map_tile' and (item.get('assetType')=='vegetation' or item.get('generationRecipeKey')):
         assert item.get('approved') is True and item.get('active') is True, ident
         assert item.get('surface',{}).get('repoPath')==item.get('lodModels',{}).get('near',{}).get('repoPath'), ident
         for level in ('near','mid','far'):
