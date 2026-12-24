@@ -1,0 +1,25 @@
+name: DEV2 expanded Erindor map regression
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-studio/erindor-area-25.json'
+      - 'dev2-modules/objects/map-studio/index.html'
+      - 'dev2-modules/objects/registry.json'
+      - 'qa/check_dev2_expanded_map.mjs'
+      - '.github/workflows/dev2-expanded-map-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/check_dev2_expanded_map.mjs
