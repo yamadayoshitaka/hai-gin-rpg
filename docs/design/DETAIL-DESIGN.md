@@ -4400,3 +4400,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `5e6b70f64e0e0ae461f72d49a714ec297b46a653`：一覧の`buildObjectGraph.resolve`成功のみを表示条件にする制限を解除し、無効・削除済み含む全登録資産を状態表示。選定可能なマップチップ/ASSYへ`?assetId=`付き2D配置リンクを追加。既存2Dエディタは当該queryを読み込み、対象の分類と資産を初期選択する実装を確認。
 - `36120653500abcd661fcb005e7ae57526f7bf1ea`：マップチップ/樹木の3D品質確認リンクを共通3D品質ビューアへ接続。
 - 未検証：修正後CI/DEV2統合・Pages公開・実画面での樹木2種の表示・品質ビューアの実モデル表示。旧環境不変更。
+
+### 2026-12-24 2D配置の共通オブジェクトマスタ必須制約
+- 原因：`object-graph.mjs`の`mapPreviewObjects`は登録ID・モデル存在・無効状態を検査する一方、`approved`必須ではなく、未承認候補が2D配置候補/3Dコンパイルに混入可能だった。
+- `b2dd6251bddfe89d7bf6432eaa69ddb6b36e3636`：`mapPreviewObjects`で共通registryに存在し、`status=approved`、`approved=true`、`active!==false`かつ非削除/非無効のみ返す。2Dエディタの配置候補・読込済み配置フィルタ・3Dプレビューコンパイルの共通入口として利用。未登録IDは除外する。
+- `34a37c705ef002dc0e4c6d10924871f5f88fe734`：オブジェクト一覧の2D選定リンクを同じ承認/有効条件に統一。無効・未承認資産は一覧に状態表示するが選定不可。
+- 未検証：CI/統合・Pages反映、既存マップ33本の描画。既存配置の除外・コンパイラ診断のUI通知は別途回帰検証が必要。旧環境不変更。
