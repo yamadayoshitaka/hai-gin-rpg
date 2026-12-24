@@ -1,3 +1,8 @@
+### 2026-12-24 花畑4方向オーバーレイのCI・実描画評価
+- 初回実装SHA d767b2e0のterrain regression 51533744888 success、integration 51533744635 success、ただしcontinent 51533744738 failure（途中コミットの新規テスト「flower meadow seam overlays neighboring ground from either tile direction」検査頂点選択の誤り）。修正SHA cca98c2dのterrain regression 51533793080 success、REG04/05/07 success。大陸構造バッチの修正版再実行は未確認。
+- 実描画成果物17746553991を取得・展開してafter-3d.png、after-overview.pngを実際に目視。花畑の輪郭は曲線状だがジャギーと境界の階段状切替が残る。描画errors=[]、after loadMs=1752、SwiftShader rafFps=8.00（Android実機性能ではない）。写実的な継ぎ目の受入基準は未達。
+- 次工程は曲線の地表shader側のID判定と逆方向オーバーレイの整合、四方向接続点の曲線形状を修正する。特にcurvedTerrainIdは左/上しか参照していないため、花畑が右/下にある場合のshaderとgeometryの一致を調べる。実機・公開サイト目視未検証。
+
 ### 2026-12-24 花畑の双方向曲線オーバーレイ
 - 最新erindor-layout.jsonの登録配置を直接集計：全1200配置のうちMAP_TILE_SEAMLESS_FLOWER_MEADOWは18件（以前の118件報告は誤り）。花畑の異材質接続は左17、右18、上17、下17辺（配置座標の直接集計）。
 - 原因：compile.mjsのseamは常に左/上のassetIdをソースとして右/下へ伸ばしていた。花畑が右/下にある場合は他材質が花畑へ侵入し、花畑の輪郭を意図どおり自然に外側へ延ばせなかった。
