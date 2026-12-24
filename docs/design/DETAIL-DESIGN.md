@@ -4011,3 +4011,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 植生は高密度の見た目を保ちつつ遠距離LOD・インスタンシング・透過過描画の抑制を優先。街道は損傷がない限り直線を維持し、境界の自然曲線は必要箇所の重ね合わせチップのみで実現。水は地表PBR Atlasと分離し流水/水際のアッシーとして管理。
 - 実施順：①現行登録マスタの資産棚卸しと分類 ②代表地表・樹木・岩石・街道の実写級候補生成 ③個別3D品質審査と承認登録 ④2D配置・3D再構成 ⑤実描画比較・性能回帰 ⑥残カテゴリを同じバッチで拡張。既存のPBR Atlas49/49回帰成功を維持する。
 - この追記は要求と受入条件の設計反映であり、新規GLB生成・承認登録・公開・実機検証は未実施。開発はdev2-objects限定、旧DEV/STAGE/PROD/OW変更禁止。
+
+### 2026-12-24 工程2：共通オブジェクトマスタ全件棚卸し
+- `dev2-modules/objects/registry.json`（blob `cc715dbdecf5357a603962bf5726466818fbf4c5`）の全34件を取得し、`docs/design/DEV2-FIELD-ASSET-INVENTORY.md` にID・名称・分類・状態を列挙。コミット `770da2c7f7d0c0411a1d4eaf6e4680b5af79e9d9`。
+- 登録済16件（地表・水系のみ）、候補18件（写真PBR地表11、建造物2、人物2、家具2、マップASSY1）。独立樹木・低木・草花・独立岩は共通マスタ登録0件。写真PBR候補と登録済16地表は別物。
+- 分類UI定義 `dev2-modules/objects/map-studio/placement-catalog.json` は分類のみ保持し、資産一覧の独立複製ではない。退役 `map-tiles/tile-registry.json` は復活させない。
+- 工程2の棚卸し・分類監査完了。マスタ実データの勝手な承認/削除/追加なし。次は工程3で樹木・岩石・草原・街道の実写級候補制作と品質検証。旧環境変更なし。
