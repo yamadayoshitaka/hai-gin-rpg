@@ -148,7 +148,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const reverse=targetPriority>sourcePriority;
   const overlayAssetId=reverse?target.instance.assetId:source.instance.assetId;
   const key='seam:'+overlayAssetId;
-  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:overlayAssetId,vertices:[],normals:[],uvs:[],indices:[]});
+  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:overlayAssetId,seamOverlayPriority:Math.max(sourcePriority,targetPriority),vertices:[],normals:[],uvs:[],indices:[]});
   const b=groups.get(key),base=b.vertices.length/3,steps=48;
   const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
