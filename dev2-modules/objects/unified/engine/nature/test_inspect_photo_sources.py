@@ -20,6 +20,10 @@ class SourceInspectionTest(unittest.TestCase):
                 ("Foliage005_1K-JPG_Opacity.jpg", "L", 128),
             ):
                 img = Image.new(mode, (16, 8), color)
+                if mode == "L":
+                    for x in range(8):
+                        for y in range(8):
+                            img.putpixel((x, y), 0)
                 data = io.BytesIO()
                 img.save(data, format="JPEG")
                 z.writestr(name, data.getvalue())
