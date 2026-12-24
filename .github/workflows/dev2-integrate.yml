@@ -18,6 +18,9 @@ on:
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
       - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
+      - 'dev2-modules/objects/unified/engine/index.html'
+      - 'dev2-modules/objects/object-graph.mjs'
+      - 'dev2-modules/objects/map-studio/erindor-sector-*.json'
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
@@ -132,9 +135,11 @@ jobs:
           node --input-type=module -e "import{readFileSync}from'node:fs';const c=JSON.parse(readFileSync('dev2/objects/map-studio/placement-catalog.json'));const r=JSON.parse(readFileSync('dev2/objects/registry.json'));const ids=c.categories.flatMap(x=>(x.children||[]).flatMap(y=>y.items||[]));const active=new Set((r.items||[]).filter(x=>x.active!==false&&!['deleted','disabled','retired'].includes(x.status)).map(x=>x.id));if(new Set(ids).size!==ids.length||!ids.every(id=>active.has(id))||!Array.isArray(c.placementTypes))throw Error('placement catalog must reference only registered active objects');console.log('master-driven placement catalog passed')"
           node --input-type=module -e "import {createTerrainShowcase} from './dev2/objects/map-studio/demo-map.mjs';import {readFileSync} from 'node:fs';const r=JSON.parse(readFileSync('dev2/objects/registry.json'));const m=createTerrainShowcase(new Map((r.items||[]).filter(x=>x.categoryId==='map_tile').map(x=>[x.id,x])));if(m.width!==96||m.height!==72||m.walkCells.length!==6912||!Array.isArray(m.cells)||m.cells.length!==0||!Array.isArray(m.instances)||m.instances.length!==0)throw Error('master-driven empty map contract mismatch');console.log('master-driven empty map contract passed')"
           # Rebuild the actual browser payload from the tested scene source; avoid stale bundles.
-          npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0
+          npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0 @dimforge/rapier3d-compat@0.19.3
           ln -s /tmp/dev2-scene-build/node_modules node_modules
           /tmp/dev2-scene-build/node_modules/.bin/esbuild dev2/objects/map-studio/scene.mjs --bundle --minify --format=esm --platform=browser --target=es2022 --outfile=dev2/objects/map-studio/scene.bundle.js
+          /tmp/dev2-scene-build/node_modules/.bin/esbuild dev2/objects/unified/engine/viewer.mjs --bundle --minify --format=esm --platform=browser --target=es2022 --outfile=dev2/objects/unified/engine/viewer.bundle.js
+          node --check dev2/objects/unified/engine/viewer.bundle.js
           rm node_modules
           node --check dev2/objects/map-studio/scene.bundle.js
           git add -- dev2/
