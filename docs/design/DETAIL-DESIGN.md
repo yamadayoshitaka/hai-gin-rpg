@@ -4188,3 +4188,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `e5b762793d364d4c7373e027e81fedf82bb36a89`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py`を新設。人物バッチと同様のBlenderヘッドレス/GLB出力を再利用しつつ、幹のテーパー、枝の分岐、枝先の小葉集合を木専用手続きで生成。広葉樹/針葉樹各near/mid/farの計6候補。生成物は未承認、registry非変更。現段階は簡易葉形状・単色材質で、写真PBR/実写級ではない。
 - `f7a0129d471178a9a1069eab25a7aa3bcbf6c697`：`.github/workflows/dev2-branching-trees.yml`新設。GLBヘッダー/6種網羅/未承認をCI検証し、artifactに隔離保存。実描画比較・LOD負荷・実機FPSは未検証。
 - 初回Actions結果待ち。人物バッチ/registry/2D/旧環境不変更。正式公開なし。
+
+### 2026-12-24 樹木造形・材質・Cycles実描画ゲート拡張
+- 初回樹木生成Actions run `51590102122` conclusion=success：広葉樹/針葉樹各3LODのGLB候補生成と構造検証が成功。
+- `87b9cb4c1cd21da3714797fdd553ea544044fdf5`：樹皮のノイズバンプ、葉の色ノイズ、LOD三角形数を `build_branching_trees_blender.py` に追加。これは手続き型材質で写真PBRではない。
+- `665c7752c949ec92efd3b3408fe966d4328ec9c8`：`qa/render_branching_trees_cycles.py` で6候補をCycles CPU 24samples、480x480、デノイズ有効で描画。
+- `ce73f8219cfaaca3d2d4fb989e31c8adfffd8262`：`dev2-branching-trees.yml` に6PNG検査とnear>mid>farの三角形数ゲートを追加。最新版CIの結果は未確認。
+- GLBのCyclesレンダリング時に手続き型ノードがGLBへ完全に保持されるとは限らないため、描画での実効材質は別途確認が必要。実写級品質・実機FPS・写真PBR・目視承認・registry登録・2D配置・公開は未実施。人物バッチと旧環境は変更なし。
