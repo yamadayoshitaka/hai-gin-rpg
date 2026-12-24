@@ -2,7 +2,7 @@
 """Generate isolated UNAPPROVED 3D field prototypes; never edit the canonical registry.
 Geometry-only review candidates: not photographic PBR and not production-ready.
 """
-import argparse,json,math,struct
+import argparse,json,math,struct,hashlib,mimetypes
 from pathlib import Path
 
 SPECS={
@@ -14,7 +14,7 @@ SPECS={
 }
 COLORS={"bark":[.25,.14,.08,1],"leaves":[.16,.32,.12,1],"rock":[.38,.37,.34,1]}
 
-def build(name,path):
+def build(name,path,texture_root=None,texture_manifest=None):
  verts=[];normals=[];indices=[];parts=[]
  def mesh(pts,faces,material):
   start=len(verts)//3
@@ -84,15 +84,38 @@ def build(name,path):
   acc.append({"bufferView":2,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
   primitives.append({"attributes":{"POSITION":0,"NORMAL":1},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
  doc={"asset":{"version":"2.0","generator":"DEV2 unapproved geometry prototype"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":primitives}],"materials":[{"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":0,"roughnessFactor":1},"doubleSided":True} for c in COLORS.values()],"buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
+ if texture_root is not None:
+  assert texture_manifest is not None
+  for mat_name,entry in texture_manifest.get("materials",{}).items():
+   if mat_name not in COLORS:raise ValueError("unknown material: "+mat_name)
+   relative=entry.get("baseColor")
+   if not relative:continue
+   source=(texture_root/relative).resolve()
+   if not source.is_relative_to(texture_root.resolve()) or not source.is_file():raise ValueError("invalid texture path")
+   data=source.read_bytes()
+   digest=hashlib.sha256(data).hexdigest()
+   if digest!=entry.get("sha256"):raise ValueError("texture checksum mismatch")
+   mime=mimetypes.guess_type(str(source))[0]
+   if mime not in ("image/jpeg","image/png","image/webp"):raise ValueError("unsupported texture format")
+   blob+=bytes([0])*((-len(blob))%4)
+   offset=len(blob);blob+=data
+   doc["bufferViews"].append({"buffer":0,"byteOffset":offset,"byteLength":len(data)})
+   doc.setdefault("images",[]).append({"bufferView":len(doc["bufferViews"])-1,"mimeType":mime})
+   doc.setdefault("textures",[]).append({"source":len(doc["images"])-1})
+   doc["materials"][list(COLORS).index(mat_name)]["pbrMetallicRoughness"]["baseColorTexture"]={"index":len(doc["textures"])-1}
+  doc["buffers"][0]["byteLength"]=len(blob)
  js=json.dumps(doc,separators=(",",":")).encode()
  js+=b" "*((-len(js))%4);blob+=bytes([0])*((-len(blob))%4)
  size=12+8+len(js)+8+len(blob)
  path.write_bytes(struct.pack("<4sII",b"glTF",2,size)+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),bytes([66,73,78,0]))+blob)
- return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"smooth vertex normals added; photographic PBR, LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
+ return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"vertex normals; optional verified photographic baseColor; LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
 
 def main():
- p=argparse.ArgumentParser();p.add_argument("out",type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- rows=[build(name,a.out/(name+".glb")) for name in SPECS]
+ p=argparse.ArgumentParser();p.add_argument("out",type=Path);p.add_argument("--texture-root",type=Path);p.add_argument("--texture-manifest",type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ if bool(a.texture_root)!=bool(a.texture_manifest):p.error("texture root and manifest must be supplied together")
+ manifest=json.loads(a.texture_manifest.read_text()) if a.texture_manifest else None
+ if manifest and (manifest.get("license") not in ("CC0-1.0","CC-BY-4.0") or not manifest.get("sourceUrl")):p.error("texture provenance and license required")
+ rows=[build(name,a.out/(name+".glb"),a.texture_root,manifest) for name in SPECS]
  (a.out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"source":"isolated-review-only","registryMutation":False,"entries":rows},ensure_ascii=False,indent=2))
  print(json.dumps({"candidates":len(rows),"triangles":sum(x["triangleCount"] for x in rows),"approved":0}))
 if __name__=="__main__":main()
