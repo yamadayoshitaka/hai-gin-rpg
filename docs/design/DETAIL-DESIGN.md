@@ -3900,3 +3900,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Run `51572929360` は失敗。terrainジョブの `Live registry placement compiler regression` で25件中24件成功・1件失敗。失敗は `placement-compile.test.mjs` の既存 `registered terrain PBR UV repeat mirrors tile edges...` が旧 `tilePhase=mod(...,2.)` / `1.-abs(...)` を要求していたこと。実描画工程はスキップされ撮影Artifactなし。
 - `e60feb2254ffd539e3b5e14c1c3887fa31184005`：旧仕様に依存したテストを、`fract(terrainXZ/4.)` を要求し鏡写しUVを拒否する新仕様の回帰テストへ更新。新規追加テストと矛盾しないよう整理。描画コードや2D配置は変更なし。
 - 未解決：修正後Actions完走・実画像比較、草地素材のシームレス性と写真品質、公開反映。旧環境変更なし。
+
+### 2026-12-24 UV v18実画像比較・判定
+- 修正後の地形回帰 Run `51573191202` 成功。撮影Artifact `17763386266` を取得し、`after-3d-desktop-zoom.png` をRun `51572228887` の同名画像と目視比較。
+- 実画像では草地の黄色い斑点と不自然な反復感が残存し、石畳の白っぽさ・山裾の不自然な境界も未改善。UVの鏡像反復廃止だけでは品質不合格。画像差分平均RGB絶対差約3.28/255、変化画素約52.3%（視点・レンダリング揺らぎを含むため品質改善指標ではない）。
+- metrics.json：afterのpage errors 0、renderer 1、ロード1588ms。SwiftShaderのrafFps約3.47は実機性能の指標としない。
+- 次工程：登録済み草地/道路/山裾のPBR素材自体、色調・模様・素材境界と地形の接合を個別検証。既存2D配置とマスタ一元管理を維持。旧撮影は比較のため保持。旧環境変更なし。
