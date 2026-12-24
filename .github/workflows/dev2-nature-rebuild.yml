@@ -17,6 +17,19 @@ concurrency:
   group: dev2-nature-rebuild
   cancel-in-progress: false
 jobs:
+  regression:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run registry viewer and 2D-to-3D regression checks independently of Blender
+        run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
   generate:
     if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
