@@ -16,8 +16,14 @@ out.mkdir(parents=True,exist_ok=True)
 manifest=json.loads((root/"manifest.json").read_text())
 assert manifest["registryMutation"] is False
 assert manifest["qualityGates"]["publishEligible"] is False
-bpy.context.scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in {x.identifier for x in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items} else "BLENDER_EEVEE"
+# Cycles CPU is a reference-quality review renderer, not the Android runtime renderer.
+bpy.context.scene.render.engine="CYCLES"
+bpy.context.scene.cycles.device="CPU"
+bpy.context.scene.cycles.samples=32
+bpy.context.scene.cycles.use_denoising=True
 scene=bpy.context.scene
+scene.render.threads_mode="FIXED"
+scene.render.threads=2
 scene.render.resolution_x=640
 scene.render.resolution_y=640
 scene.render.resolution_percentage=100
@@ -56,6 +62,6 @@ for name,variants in manifest["lods"].items():
   scene.render.filepath=str(target)
   bpy.ops.render.render(write_still=True)
   results.append({"name":name,"lod":lod,"file":target.name,"triangles":variants[lod]["triangleCount"]})
-(out/"render-manifest.json").write_text(json.dumps({"approved":False,"renderer":scene.render.engine,"images":results},indent=2))
+(out/"render-manifest.json").write_text(json.dumps({"renderer":scene.render.engine,"device":"CPU","samples":32,"approved":False,"images":results},indent=2))
 assert len(results)==15
 print("PASS: 15 isolated Blender render PNGs")
