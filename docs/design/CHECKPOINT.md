@@ -456,3 +456,7 @@
 - `5642e418`：Blender 4系のsurface_render_methodと旧Blender 3系のblend_methodを分岐し、透過カード生成器のAPI互換性を修正。
 - `a085da16`：自然物Actionsの独立regressionで入力回帰と生成器py_compileを実行するよう変更。**この最新コミットのCI結果は未確認**。
 - 先行Run `51667729570` はeligibility成功、regression成功、generateは意図どおりskip。実素材入手・Blender実行・Cycles写実判定・マスタ登録・2D/3D導線は未実施。
+
+## 2026-12-25 実写植物カードの群落配置改修
+- `bc35f7dd`、`af91813a`：新規実写植物カードGLB生成器の均一円盤散布を、決定的な7群落中心＋群落内ランダム分布へ変更。near/mid/farの同一seedで群落中心を共有。既存の5回不合格候補は一切変更しない。
+- この改修は配置アルゴリズムのみ。実写画像・manifest・Blender実行・Cycles撮影・個別品質審査・マスタ承認・2D配置・3D実描画は未実施。写実性向上の実証は未完了。
