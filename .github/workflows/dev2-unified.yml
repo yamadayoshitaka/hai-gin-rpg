@@ -49,19 +49,7 @@ jobs:
               continue
             fi
             # Archived candidate fixtures with no registered reference must not block current assets.
-            if ! python3 - "$request" <<'PYREF'
-import json,sys
-from pathlib import Path
-q=json.loads(Path(sys.argv[1]).read_text())
-manifest=json.loads(Path('asset-transfer.json').read_text())
-matches=[e for e in manifest['files'] if e['assetId']==q['reference']['assetId'] and e['role']=='reference-primary']
-registry=json.loads(Path('registry.json').read_text())
-live=any(x['id']==q['assetId'] and x.get('active') is not False and x.get('status') not in ('retired','deleted','disabled') for x in registry['items'])
-if len(matches)!=1:
-    assert not live, 'live candidate missing registered primary reference: '+q['assetId']
-    sys.exit(1)
-PYREF
-            then
+            if ! python3 -c 'import json,sys; from pathlib import Path; q=json.loads(Path(sys.argv[1]).read_text()); m=json.loads(Path("asset-transfer.json").read_text()); r=json.loads(Path("registry.json").read_text()); n=sum(e["assetId"]==q["reference"]["assetId"] and e["role"]=="reference-primary" for e in m["files"]); live=any(x["id"]==q["assetId"] and x.get("active") is not False and x.get("status") not in ("retired","deleted","disabled") for x in r["items"]); assert n==1 or not live, "live candidate missing registered primary reference"; sys.exit(0 if n==1 else 1)' "$request";            then
               echo "Skipped archived reference fixture $ident (not live, no registered primary reference)"
               continue
             fi
