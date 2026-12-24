@@ -30,7 +30,7 @@ for model in models:
         for primitive in mesh["primitives"]:
             attributes = primitive["attributes"]
             assert "POSITION" in attributes and "NORMAL" in attributes
-            assert primitive.get("material", -1) < len(materials)
+            assert isinstance(primitive.get("material"), int) and 0 <= primitive["material"] < len(materials)
             if "indices" in primitive:
                 accessor = gltf["accessors"][primitive["indices"]]
                 assert accessor["count"] > 0 and accessor["count"] % 3 == 0
