@@ -153,6 +153,9 @@ test('flower meadow seam overlays neighboring ground from either tile direction'
 test('PBR shader samples flower meadow from right and bottom neighbors with the same seam contour',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
  assert.match(shader,/lookup\.get\('MAP_TILE_SEAMLESS_FLOWER_MEADOW'\)/);
+ assert.match(shader,/flowerTerrainId:\{value:flowerIndex\}/);
+ assert.match(shader,/uniform float flowerTerrainId;/);
+ assert.doesNotMatch(shader,/const float flowerTerrainId=\$\{/);
  assert.match(shader,/rightId==flowerTerrainId/);
  assert.match(shader,/bottomId==flowerTerrainId/);
  assert.match(shader,/uv\.x>1\.-terrainCurve\(uv\.y,cell\)/);
