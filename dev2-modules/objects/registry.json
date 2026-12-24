@@ -1959,6 +1959,243 @@
           "far": "1aafc2a78550fdc6e6cd5b2e813e53937485990116eb12da8542833c60eecd8b"
         }
       }
+    },
+    {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "id": "NATURE_REBUILD_GRASSLAND_REVISION",
+      "name": "草原・芝生（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/candidate.json",
+      "candidateRevision": "2e9c0ae1a14f01cecf629db6b6a6c8ccda17d4e569eb6c8c018f386a4304a32a",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
+          "sha256": "2e9c0ae1a14f01cecf629db6b6a6c8ccda17d4e569eb6c8c018f386a4304a32a",
+          "triangles": 19004
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.glb",
+          "sha256": "2d570d8842a5a4f6f1ac67d2a195601b6fd9cd535c2ea202d0db57c7c95eada0",
+          "triangles": 6962
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.glb",
+          "sha256": "9e712fe681df20da8eb217b0be21e066dc94b835c6dac3535f4a23d01db876de",
+          "triangles": 1324
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.jpg"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": false,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Grass005",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.00593,
+        -0.014692,
+        -0.009864,
+        0,
+        0,
+        -0.007624,
+        -0.014127,
+        0.00647,
+        0,
+        0,
+        -0.002585,
+        -0.025178,
+        0.007314,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisesObjectId": "NATURE_REBUILD_GRASSLAND"
+    },
+    {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "id": "NATURE_REBUILD_FLOWERMEADOW_REVISION",
+      "name": "花畑（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/candidate.json",
+      "candidateRevision": "d30b61a958dc9abd78cf89e95d3ac029dd24d4872274e3062d6dc1ed5582a412",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
+          "sha256": "d30b61a958dc9abd78cf89e95d3ac029dd24d4872274e3062d6dc1ed5582a412",
+          "triangles": 20208
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.glb",
+          "sha256": "ca935a9be265de7ff346b63654e1042704bf03f383a9aa5d4d966af8e73aef43",
+          "triangles": 7508
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.glb",
+          "sha256": "5bc0687b442f3b307f05d246d49a874dacbde2825ebffa57eab8e1a368f46c22",
+          "triangles": 1506
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.jpg"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": false,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Grass003",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.009327,
+        -0.010096,
+        -0.006467,
+        0,
+        0,
+        -0.0035,
+        -0.007412,
+        0.010595,
+        0,
+        0,
+        0.000812,
+        -0.020581,
+        0.010711,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "revisesObjectId": "NATURE_REBUILD_FLOWERMEADOW"
+    },
+    {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "id": "NATURE_REBUILD_GRASS_REVISION",
+      "name": "草の群落（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "natural_object",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/candidate.json",
+      "candidateRevision": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
+          "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+          "triangles": 2100
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.glb",
+          "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
+          "triangles": 942
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.glb",
+          "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
+          "triangles": 180
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.jpg"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": false,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Grass002",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "none",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 1,
+        "depth": 1,
+        "height": 1
+      },
+      "revisesObjectId": "NATURE_REBUILD_GRASS"
     }
   ]
 }
