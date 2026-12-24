@@ -3933,3 +3933,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 登録GLB内包PBR監査の地形CI接続
 - `d17b064b2e1c21564b5afe0aef50bf88ce01817b`：`.github/workflows/dev2-terrain-regression.yml` に読取専用 `inspect_registered_glb.py` 実行ステップを追加。監査JSONを7日保持の `dev2-registered-pbr-audit` Artifactに出力する。既存のWebGL実描画比較と回帰テストは維持。
 - 確認時、コミットSHA指定のpush Actions一覧にはまだRunが返っておらず、監査の成功・登録GLBの中身・画質改善は未確認。監査ツール追加のみで素材を更新していない。次はRunの成否とJSONを確認して登録GLBの材質欠損・参照異常を判定する。
+
+### 2026-12-24 GLB材質監査の診断拡張
+- Run `51575600820` の監査・GLB形状UV・2D配置・地形単体テストの各ステップ成功を確認。実描画比較は確認時点で進行中。監査JSON Artifact `17763113304` 保存済み。監査結果の詳細数値・スクリーンショット画質判定は未確認。
+- `36f78d240242e2eeb621ee5ccedd2e603e7aa3e5`：`inspect_registered_glb.py` に、GLB内材質のbaseColor/normal/metallicRoughness欠損、参照範囲、埋込画像形式、roughnessFactorの警告を追加。欠損は診断warningsとして記録し、既存承認・登録資産を自動変更しない。範囲外参照は不正GLBとしてエラー。
+- 未解決：新コミットに対するActions再実行結果、監査JSONのwarningsの精査、草地斑点・石畳・岩の実描画改善と比較承認。
