@@ -3838,3 +3838,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - GitHub Actions確認：最新SHA `1dac1efd` でREG04/05/07、map preview bundle、isolated module integration、terrain regression（Run `51558422676`）、continent batch（Run `51558421264`、3ジョブ）がsuccess。terrain regressionはsoftware WebGL描画ステップを通過。
 - 統合Run `51558421115` の`Import isolated module payloads` と`Request immediate DEV2 Pages publication` がsuccess。公開先 `yamadayoshitaka/hai-gin-rpg-dev2` のPublish DEV2 Run `51558888040` がsuccess。
 - 未解決：Pixel実機で曲線の反復感・道の直線性・黒線・角の連続性・FPSを目視確認する。Actions成功は視覚品質の合格を意味しない。旧DEV/STAGE/PROD/OWは変更していない。
+
+### 2026-12-24 2D自由配置のX/Z位置補正とDEV2公開
+- 原因：自由配置の中心座標が2Dセル中央固定で、街道ガードレールを道路端へ微調整できなかった。標準エリンドル配置にはガードレール配置なし。`FIELD_GUARDRAIL_001` は共通オブジェクトマスタ登録済みだが候補・未承認。
+- `53bc27b4906d534b0c7a6c1434ab9c0fb10af7f3`：`dev2-modules/objects/map-studio/compile.mjs` に自由配置 `offsetXM` / `offsetZM`（±20m）を追加。マップチップは従来位置を維持。
+- `7d5427cb74302d5b445d19a5b0dab49222cff997`：`dev2-modules/objects/map-studio/index.html` にX/Z補正入力・保存・3D転送を追加。
+- `35d653b58520777d64c37e03df4df711821090ef`：`dev2-modules/objects/map-studio/screen-object-master.json` に入力コントロールを登録。
+- 検証：最新SHA `35d653b5` でREG04/05/07、terrain regression、isolated module integrationすべてsuccess。DEV2公開先のPublish DEV2 Run `51562132230` success。
+- 未解決：2Dエディタで実際にガードレールを道路端へ配置する作業、実機3D描画・位置/回転/衝突確認。ガードレール候補モデルの品質承認と道路端自動追従は未実装。旧環境変更なし。
