@@ -11,6 +11,7 @@ on:
       - 'qa/check_dev2_expanded_map.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
       - 'dev2-modules/objects/map-studio/scene.mjs'
+      - 'dev2-modules/objects/map-studio/viewer.html'
       - '.github/workflows/dev2-expanded-map-regression.yml'
   workflow_dispatch:
 permissions:
