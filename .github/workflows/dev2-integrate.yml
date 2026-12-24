@@ -20,6 +20,8 @@ on:
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
       - 'dev2-modules/objects/unified/engine/index.html'
       - 'dev2-modules/objects/object-graph.mjs'
+      - 'dev2-modules/objects/object-graph-ui.test.mjs'
+      - 'dev2-modules/objects/object-graph.test.mjs'
       - 'dev2-modules/objects/map-studio/erindor-sector-*.json'
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
@@ -125,6 +127,7 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
+          node --test dev2/objects/object-graph-ui.test.mjs dev2/objects/object-graph.test.mjs
           node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs dev2/objects/tests/screen-action-analog.test.mjs
           node dev2/objects/map-studio/terrain.test.mjs
           node dev2/objects/map-studio/terrain-candidate-loader.test.mjs
