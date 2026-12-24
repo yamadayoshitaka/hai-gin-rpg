@@ -4232,3 +4232,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `e63c2053953a134410528ab116e3e7095a30df55`：`build_branching_trees_blender.py` でGLB互換の緑色PBR baseColor fallbackを使うよう変更。写真PBRではない。
 - `55904ce91ea5d5fdc5735bca43db597bf050dec5`：上記のPythonソースに混入した文字列の改行エスケープを修正。
 - 検証：修正前の実画像は確認済み。修正後のActions・実画像は未確認。未承認のまま、registry/2D/DEV2公開/旧環境不変更。次は修正後Cycles画像を比較し、枝密度・葉群と樹種固有の樹冠、商用利用可能な写真PBRを改善する。
+
+### 2026-12-24 樹木の枝葉密度・樹種別樹冠の改善
+- 原因：実Cycles比較シートで樹木の枝葉が疎で、広葉樹と針葉樹のシルエット差が乏しく、遠距離は枯木に近い。
+- `ed5233248cce24caab9fff861a339d32bb8c2156`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` の枝レベルをnear/mid/far=24/14/8に増加、枝先葉数9/6/4、枝の配置と半径に決定論的な揺らぎを追加。広葉樹は横に広がる樹冠、針葉樹は上方ほど細くなる樹冠に分岐。GLB・Cycles・比較シート・LOD品質ゲートを継続使用。
+- 検証：GitHubへのコード反映確認。新Actionsの成功、三角形数と実際の見た目は未確認。生成メッシュ数増加によるBlender処理時間とGLBサイズの増加、モバイル負荷が懸念。葉色修正後の実画像も未確認。
+- 公開：未承認候補のみ。写真PBR・実機FPS・registry登録・2D配置・DEV2公開は未実施。旧DEV/STAGE/PROD/OW不変更。
