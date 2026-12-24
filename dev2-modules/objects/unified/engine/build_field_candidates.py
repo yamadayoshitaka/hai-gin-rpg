@@ -91,7 +91,7 @@ def build(name,path,texture_root=None,texture_manifest=None):
   for mat_name,entry in texture_manifest.get("materials",{}).items():
    if mat_name not in COLORS:raise ValueError("unknown material: "+mat_name)
    mat=doc["materials"][list(COLORS).index(mat_name)]
-   for role in ("baseColor","normal","roughness"):
+   for role in ("baseColor","normal","metallicRoughness"):
     relative=entry.get(role)
     if not relative:continue
     source=(texture_root/relative).resolve()
@@ -111,6 +111,7 @@ def build(name,path,texture_root=None,texture_manifest=None):
     if role=="baseColor":mat["pbrMetallicRoughness"]["baseColorTexture"]={"index":texture_index}
     elif role=="normal":mat["normalTexture"]={"index":texture_index}
     else:
+     # glTF 2.0 requires roughness in G and metallic in B; input must be packed.
      mat["pbrMetallicRoughness"]["metallicRoughnessTexture"]={"index":texture_index}
      mat["pbrMetallicRoughness"]["metallicFactor"]=0
   doc["buffers"][0]["byteLength"]=len(blob)
