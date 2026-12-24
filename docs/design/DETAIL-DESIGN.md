@@ -3986,3 +3986,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `terrainBlendMaterial` は材質ID数、atlas格子4x4制限、walkCellsの未登録ID/グリッド寸法でnullを返す。現時点でどの条件に該当するか未確定。
 - `856c987b80932e19851b98475bdf42d60244238e`：`scene.mjs` 実行時診断に `materialCount`, `registeredMaterialIds`, `walkCellCount`, `gridCellCount`, `missingWalkCellIds`, `atlasGridSide` を追加。次の実描画Artifactで原因条件を特定する。描画/2D配置/オブジェクト登録は未変更。
 - 未解決：Atlas生成阻害条件の修正、CI全成功、画質の再撮影比較、公開反映。
+
+### 2026-12-24 PBR Atlas生成拒否理由の可視化
+- `1bc1cf810eabe9394a4e6e9426384b1847492950`：`dev2-modules/objects/map-studio/scene.mjs` でAtlas生成拒否の条件（登録材質不足、4x4容量超過、walkCellsグリッド不一致、未ロード材質ID、cellSize異常）を列挙し、描画エラーと実行時診断 `atlasRejectionReasons` / `atlasMissingIds` に出力する。
+- 原因：直前の実描画でgroundMeshes=49に対してblendedGroundMeshes=0、Atlasがnullだったが、どの拒否条件か未確定だった。承認済みGLB・2D配置・共通マスタ・旧環境は変更なし。
+- 検証：GitHubへの変更コミット成功。Actions回帰・実描画・統合公開は未確認。次は新しいmetrics.jsonで拒否理由を確定し、対象条件のみ修正する。品質改善・Atlas適用成功を現段階で宣言しない。
