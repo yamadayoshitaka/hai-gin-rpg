@@ -129,3 +129,23 @@ test('terrain atlas indices are deterministic regardless of registered GLB async
  const source=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
  assert.match(source,/const ids=\[\.\.\.materials\.keys\(\)\]\.sort\(\)/);
 });
+
+test('flower meadow seam overlays neighboring ground from either tile direction',()=>{
+ const flower='MAP_TILE_SEAMLESS_FLOWER_MEADOW',grass='MAP_TILE_SEAMLESS_GRASS';
+ const assets=mapPreviewObjects({items:[row(flower),row(grass)]});
+ for(const [placements,axis] of [
+  [[p(flower,0,0,0),p(grass,1,0,0)],'x'],
+  [[p(grass,0,0,0),p(flower,1,0,0)],'x'],
+  [[p(flower,0,0,0),p(grass,0,1,0)],'z'],
+  [[p(grass,0,0,0),p(flower,0,1,0)],'z']
+ ]){
+  const c=compilePlacements(placements,assets,{width:2,height:2,cellSizeM:2});
+  const seam=c.terrain.find(g=>g.surfaceRole==='seam');
+  assert.ok(seam,'transition seam missing');
+  assert.equal(seam.assetId,flower,'flower should supply the overlay material');
+  const outer=seam.vertices[(24*2+1)*3+(axis==='x'?0:2)]/2;
+  const boundary=1;
+  const flowerOnPositiveSide=placements[1].assetId===flower;
+  assert.ok(flowerOnPositiveSide?outer<boundary-.3:outer>boundary+.3,'flower must extend into neighboring cell');
+ }
+});
