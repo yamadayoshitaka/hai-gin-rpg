@@ -135,7 +135,13 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
                 hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
                 if hit is None:continue  # no blades beyond the irregular terrain envelope
                 z=hit.z+.004
-            h=rng.uniform(.07,.22);width=rng.uniform(.007,.018)
+            # Avoid a straight, uniformly tall fringe at the square scatter bounds.
+            # Gradually reduce blade height/density near the tile envelope; the
+            # ground mesh itself remains unchanged and overlaps adjacent tiles.
+            edge_dist=min(1.9-abs(x),1.9-abs(y))
+            fringe=max(0.,min(1.,edge_dist/.35))
+            if rng.random()>fringe:continue
+            h=rng.uniform(.07,.22)*(.35+.65*fringe);width=rng.uniform(.007,.018)
         elif shrub:
             ang=rng.random()*math.tau;r=.65*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang)
             z=rng.uniform(.25,.85)*(1-.33*r);h=rng.uniform(.10,.24);width=rng.uniform(.025,.055)
