@@ -437,7 +437,8 @@
       "viewerEnabled": true,
       "activeRevision": "dfe5830207473ed16ff570b847ce9c46d172139c7082fbab1f6da0f90a227af8",
       "materialSource": "Grass004",
-      "materialLicense": "CC0-1.0"
+      "materialLicense": "CC0-1.0",
+      "seamOverlayPriority": 10
     },
     {
       "id": "MAP_TILE_SEAMLESS_WASTELAND",
