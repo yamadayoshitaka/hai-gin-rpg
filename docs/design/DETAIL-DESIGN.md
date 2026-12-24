@@ -3468,3 +3468,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 大陸バッチ実描画・統合・公開の追跡
 - DEV2大陸run `51471056472`：generate job `159060038494`、render job `159060825863`、integrate job `159060826449` がすべてsuccess。実描画artifact `17721861024`、構造artifact `17720834267`。
 - DEV2公開先リポジトリの最新確認run `51471447137`（Publish DEV2）がcompleted/success。ただし当該公開runと上記大陸runの厳密なコミット対応、および描画画像の目視合格は未確認。写実10倍・スマホFPS合格は主張しない。
+
+### 2026-12-24 地形GLBの面向き回帰修正
+- コミット `0758fd8225af142cf74e213a64d39bcfc9c041ed`：`dev2-modules/objects/map-tiles/build_tile_glb.py` の三角形インデックス順序を `a,c,b,b,c,d` に修正。従来の `a,b,c,b,d,c` はX/Zグリッドの面法線が下向きとなり、裏面カリングで地表が消える危険があった。
+- `validate_glb` でBIN chunk、インデックス境界、最初の三角形の上向き面方向を検証し再発を検出。未承認候補生成バッチのみ変更。承認済みGLBの再生成や公開への強制反映なし。
+- Actions実行結果・実描画の品質・統合公開は未確認。
