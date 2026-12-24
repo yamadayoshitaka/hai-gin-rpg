@@ -7,6 +7,7 @@ on:
       - '.github/workflows/dev2-branching-trees.yml'
       - 'qa/render_branching_trees_cycles.py'
       - 'qa/check_branching_tree_glb.py'
+      - 'qa/create_branching_tree_contact_sheet.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender python3-numpy libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          sudo apt-get install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
       - name: Generate six unapproved tree GLBs
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_branching_trees_blender.py -- --output "$RUNNER_TEMP/trees"
@@ -64,6 +65,8 @@ jobs:
               assert by["near"]>by["mid"]>by["far"],by
           print("PASS: 6 Cycles images and descending LOD complexity")
           PY
+      - name: Create six-tree Cycles contact sheet and reject blank renders
+        run: python3 qa/create_branching_tree_contact_sheet.py "$RUNNER_TEMP/trees"
       - uses: actions/upload-artifact@v4
         with:
           name: dev2-unapproved-branching-trees
