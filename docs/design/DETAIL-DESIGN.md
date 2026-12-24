@@ -4126,3 +4126,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51584188381` conclusion=success：画像ヘッダー修正後、GLB生成・素材埋込契約・15 GLB構造・ワイヤーフレーム・artifactアップロードの全ステップ成功。
 - `86846e80c0b055fd98359f27de5899612aeafd38`：`qa/dev2-field-texture-import.test.py` に、正しいSHA256を持つゼロ幅PNGと、JPEG拡張子を偽装した不正ペイロードの拒否テストを追加。新変更のActions結果待ち。
 - JPEGはSOI/EOIの簡易検査のみで画像全体のデコード・寸法は未検証。写真PBR実素材・レンダリング・モバイル実測・承認登録は未実施。未承認候補のみ、registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：15候補GLBの斜投影・簡易陰影プレビュー
+- run `51584356204` conclusion=success：異常寸法PNG・偽装JPEGの追加拒否テスト合格。
+- `dee822c2ce04071e1f4833bc295216cb9b773abf`：`qa/render_field_lod_contact_sheet.py` の真横からの線画プレビューを、XZを反映した斜投影・面法線から計算した簡易陰影・深度順描画へ変更。5種類×near/mid/farの15面をSVG一覧としてActions artifactに格納する意図。これにより輪郭・面の向きの確認を改善。
+- 新Actions結果待ち。これはソフトウェアによる簡易SVG描画であり、Blender等の物理ベースレンダリングでも実写真PBR評価でもない。奥行き順の近似には誤差がある。未承認候補、registry/2D/旧環境不変更。
