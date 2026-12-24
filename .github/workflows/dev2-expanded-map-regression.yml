@@ -6,6 +6,8 @@ on:
       - 'dev2-modules/objects/map-studio/erindor-area-25.json'
       - 'dev2-modules/objects/map-studio/index.html'
       - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/action-master.json'
+      - 'dev2-modules/objects/map-studio/screen-object-master.json'
       - 'qa/check_dev2_expanded_map.mjs'
       - '.github/workflows/dev2-expanded-map-regression.yml'
   workflow_dispatch:
