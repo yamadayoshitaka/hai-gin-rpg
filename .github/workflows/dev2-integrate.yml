@@ -50,7 +50,7 @@ on:
       - 'dev2-modules/objects/map-studio/erindor-field.json'
       - 'dev2-modules/objects/unified/engine/nature/**'
       - 'dev2-modules/objects/map-studio/rebuild.test.mjs'
-      - 'dev2-modules/objects/map-studio/rebuild.test.mjs'
+      - 'dev2-modules/objects/map-studio/field-construction.test.mjs'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/terrain.test.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
