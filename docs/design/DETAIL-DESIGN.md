@@ -4109,3 +4109,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `ffc9ed7155e6175fbff6466210290c09d4fab0ed` の自然物候補専用run `51583335232` conclusion=success。artifact `dev2-unapproved-field-prototypes`（id `17767117975`）生成を確認。REG04/05/07、four-domain成功、full-engineは確認時in_progress。
 - `104c321a1d12fe5555d12418369b7cc992a48d0d`：`.github/workflows/dev2-field-prop-candidates.yml` に15 GLBのBINチャンク実データを読む検査を追加。全indexがPOSITION範囲内であり、三角形の3頂点が異なることを確認する。従来の件数・境界ボックスだけの検査を補強。
 - 新検査のActions結果待ち。これは面積ゼロ・裏面向き・自然な造形・写真PBRを証明しない。未承認候補、共通registry/2D/旧環境不変更。実描画比較とスマホ実測は未実施。
+
+### 2026-12-24 工程3：PBR画像の不正ペイロード拒否
+- run `51583714674` conclusion=success：15 GLBの実インデックス参照・重複頂点検査が合格。
+- `109bd09264c5d0cc04f3bdc91c4aaf22a0575f49`：`build_field_candidates.py` でSHA256検査後にPNGシグネチャ/IHDR/寸法（1～8192）、JPEG SOI/EOI簡易ヘッダを確認し、不正画像をGLBへ埋め込まない。JPEG寸法・完全なデコード可否は検証していない。
+- `d4c0369f626757bc7c6040852ce2951bcb882bda`：正しいSHA256を申告した不正PNGでも拒否する回帰テストを追加。新Actions結果待ち。
+- 写真PBR実素材の入手・画像内容検証・実描画・実機測定・承認は未実施。未承認候補、registry/2D/旧環境不変更。
