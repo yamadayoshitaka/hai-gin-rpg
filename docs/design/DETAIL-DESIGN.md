@@ -4094,3 +4094,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51582755506` conclusion=success：前回の樹冠形状変更後、隔離候補生成・構造テスト合格。REG04/05/07も同コミットで成功。他のパイプラインは確認時実行中。
 - `4c54122df424d0d27e4d24050bfbd1768a3facf6`：`build_field_candidates.py` の巨岩モデルを球状crownから、三角関数による決定論的なXZ半径変動・高さ微差を持つ閉じたリングメッシュに置換。near/mid/farでリング5/4/3、周方向20/12/6とし、遠距離で三角形数削減。
 - 実写真PBR素材・法線マップ・自然な割れ目・実描画・モバイル実測は未実施。変更後Actions結果待ち。未承認候補のみ、registry・2D・旧環境不変更。
+
+### 2026-12-24 工程3：倒木のテーパー・曲がり・LOD形状
+- run `51582960087` conclusion=success：巨岩非対称化後の自然物候補15 GLB生成・構造検証成功。REG04/05/07、four-domain検証も成功。full engineは確認時pending。
+- `e27efa6666b3c1999d8817206949c47fd3a936ca`：`build_field_candidates.py` の倒木を単純円筒から長手方向に細くなる節分割幹へ置換。高さ・左右の微小な曲がりと両端キャップを追加。near/mid/farで6/4/2節、16/10/6側面分割。単純な円筒より自然なシルエットを狙う試作。
+- 未解決：新変更のActions合否、実描画・写真PBR・年輪や樹皮ディテール・スマホ実測。未承認候補のみ変更。registry、2D、旧環境は不変更。
