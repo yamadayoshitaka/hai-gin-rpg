@@ -4023,3 +4023,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `.github/workflows/dev2-field-prop-candidates.yml`：GLBヘッダ・JSON/BIN構造・5件未承認manifestを検証し、7日保持のActions artifactへ保存。commit `88936a97935938b9a2ffc6ce738b60c75dfc5a47`、run `51580671434` キュー投入確認。
 - 品質：形状のみのプロトタイプ。写真PBR、自然な高精度形状、LOD、衝突、実描画品質、スマホ性能は未合格。実写級完成と誤認しない。共通オブジェクトマスタには未登録、2D/3D公開への自動追加なし。既存地表・旧環境は不変更。
 - 次はCI生成の合否・GLBプレビュー確認、写真PBR材質と個別品質検証を経て候補を承認可能にする。
+
+### 2026-12-24 工程3：自然物GLB生成バッチCI検証成功
+- Actions run `51580671434` / job `159421640436` conclusion=success。5件の隔離GLB候補生成、合計570三角形、approved=0。GLBヘッダ・JSON/BINチャンク検証PASS、artifact `dev2-unapproved-field-prototypes` アップロード成功。
+- 5種類：広葉樹、針葉樹、低木、巨岩、倒木。現在は低ポリ形状試作であり、写真PBR/樹皮葉材質/自然な輪郭/LOD/衝突/実描画品質の検証は未完了。工程3は部分完了、実写級化は未達。
+- 次：商用利用可能な写真PBR素材の入手・ライセンス/ハッシュ記録、3D造形改修、候補プレビュー比較、品質検査。マスタ承認・2D配置・DEV2公開は未実施。
