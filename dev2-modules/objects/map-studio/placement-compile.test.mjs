@@ -108,3 +108,12 @@ test('broad seam curves displace the contour significantly without serration',()
  const steps=xs.slice(1).map((x,i)=>Math.abs(x-xs[i]));
  assert.ok(Math.max(...steps)<.04,'adjacent contour segments must remain smooth');
 });
+
+test('registered PBR ground material uses curved contour instead of square-only cell lookup',()=>{
+ const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ assert.match(shader,/float curvedTerrainId\(vec2 pos\)/);
+ assert.match(shader,/float terrainCurve\(float t,vec2 origin\)/);
+ assert.match(shader,/uv\.x<terrainCurve\(uv\.y,left\)/);
+ assert.match(shader,/uv\.y<terrainCurve\(uv\.x,top\)/);
+ assert.match(shader,/curvedTerrainId\(cell\)/);
+});
