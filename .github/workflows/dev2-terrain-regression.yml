@@ -25,6 +25,26 @@ jobs:
         run: node --test tests/map-tile-registry.test.mjs
       - name: Screen master and action routing regression
         run: node --test dev2-modules/objects/screen-action-router.test.mjs
+      - name: Registered grass source texture seam audit
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import json
+          registry=json.loads(Path('dev2-modules/objects/registry.json').read_text())
+          grass=next(i for i in registry['items'] if i['id']=='MAP_TILE_SEAMLESS_GRASS')
+          path=Path(grass['texture']['repoPath'])
+          assert grass['status']=='registered' and path.is_file(), 'grass source texture is missing from registry'
+          im=Image.open(path).convert('RGB')
+          w,h=im.size
+          assert w>=128 and h>=128, f'grass source too small: {w}x{h}'
+          def distance(a,b): return sum(abs(x-y) for x,y in zip(a,b))/3
+          lr=sum(distance(im.getpixel((0,y)),im.getpixel((w-1,y))) for y in range(h))/h
+          tb=sum(distance(im.getpixel((x,0)),im.getpixel((x,h-1))) for x in range(w))/w
+          print(json.dumps({'asset':grass['id'],'source':str(path),'dimensions':[w,h],
+            'mean_left_right_rgb_edge_delta':round(lr,2),'mean_top_bottom_rgb_edge_delta':round(tb,2)}))
+          PY
       - name: Registered GLB geometry and UV audit
         run: node dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs
       - name: Live registry placement compiler regression
