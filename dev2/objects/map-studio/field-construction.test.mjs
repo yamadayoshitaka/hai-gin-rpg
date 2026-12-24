@@ -10,11 +10,20 @@ test('reset map is empty and old construction plan is gone',()=>{
  assert.deepEqual(layout.placements,[]);
  assert.equal(layout.constructionPlan,undefined);
 });
-test('all 19 generated models remain resolvable without approval',()=>{
+test('19 active generated models remain resolvable; inactive revisions are preview-only',()=>{
  const graph=buildObjectGraph(registry,{files:[]});
  const rows=registry.items.filter(x=>x.id.startsWith('NATURE_REBUILD_'));
- assert.equal(rows.length,19);
- for(const row of rows)assert.equal(graph.resolve(row.id).ok,true,row.id);
+ const active=rows.filter(x=>x.active!==false);
+ const revisions=rows.filter(x=>x.id.endsWith('_REVISION'));
+ assert.equal(active.length,19);
+ assert.equal(revisions.length,3);
+ for(const row of active)assert.equal(graph.resolve(row.id).ok,true,row.id);
+ for(const row of revisions){
+  assert.equal(row.active,false,row.id);
+  assert.equal(graph.resolve(row.id).ok,false,row.id);
+  assert.equal(graph.resolve(row.id,{allowCandidate:true}).ok,true,row.id);
+  assert.equal(mapPreviewObjects(registry).has(row.id),false,row.id);
+ }
 });
 test('unreviewed map tiles remain registered but cannot be placed',()=>{
  const placeable=mapPreviewObjects(registry);

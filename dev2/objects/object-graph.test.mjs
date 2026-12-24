@@ -27,3 +27,13 @@ test('missing object, orphan transfer, duplicate IDs and cycles are diagnosed',(
  const cycle=buildObjectGraph({items:[row('TILE')]},{files:[]},{TILE:{rootAssemblyId:'root',assemblies:[{id:'root',children:[{kind:'ASSY',refId:'root'}]}]}});
  assert(cycle.diagnostics.some(x=>x.code==='ASSY_CYCLE'));
 });
+
+test('inactive registered candidate is viewable only in explicit individual preview, not 2D placement',()=>{
+ const item={...row('NATURE_REBUILD_GRASSLAND_REVISION','candidate',false),viewerEnabled:true};
+ const graph=buildObjectGraph({items:[item]},{files:[]});
+ assert.equal(graph.resolve(item.id).ok,false);
+ assert.equal(graph.resolve(item.id,{allowCandidate:true}).ok,true);
+ assert.equal(mapPreviewObjects({items:[item]}).has(item.id),false);
+ const forbidden={...item,status:'deleted'};
+ assert.equal(buildObjectGraph({items:[forbidden]},{files:[]}).resolve(item.id,{allowCandidate:true}).ok,false);
+});
