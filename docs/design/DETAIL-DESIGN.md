@@ -4522,3 +4522,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 新規: unified/engine/nature/{recipes.json,fetch_sources.py,build_nature_blender.py,validate_glb.cjs,stage_candidates.py,release_gate.py}。ambientCG CC0の新規写真由来素材16種、19レシピ、近中遠57 GLBを生成。GLB再インポート後のCycles画像57枚を作成。Khronos検査エラー・警告0、LOD・ハッシュ等検証成功。候補19件のマスタ登録はローカル確認済み。公開用の承認・登録は自動化しない。
 - registry.html/viewer.html: 未承認候補も一覧→専用3D（LOD選択）で確認可。2Dと3Dの資産解決は承認済共通グラフのみ。map-studio/compile.mjs,scene.mjs,walk.mjs: 地形変形・三角形対応衝突、自然物・水材質処理。回帰96件成功（ローカル）。CIは新生成.workflows/dev2-nature-rebuild.ymlで候補登録し、dev2-integrate.ymlで承認と単一2D配置の必須ゲートを適用。
 - 品質: 57枚の描画生成は確認済みだが、写実性の最終合格ではない。単一2D原本は空。公開環境、スマホ30秒・移動・流水・衝突の実描画は未確認。ゲート適合まで公開切替しない。旧環境不変更。コミット・Actions実行結果は後続記録で追跡。
+
+#### 再構築CI初回追跡・修正（2026-12-25）
+- 実装コミット 635461f5b84e7795ce1c682ed38afe09618bb302。生成Run 51641850804失敗: Blender組み込みPythonのNumPy欠落。python3-numpy/python3-pil導入と事前import検証を追加。統合Run 51641850702は不完全な生成件数により安全停止。scene bundle Run 51641850764は同時push競合、再試行を追加。
+- graph audit Run 51641850641は旧MAP_TILE_REF_001転送残存および採用済み樹木の旧形式activeRevision欠落で失敗。旧マップ参照先・旧参照生成経路を削除、混合原画像は建造物・人物の出典として維持。採用済み樹木の既存近中遠GLBをSHA256一致のままgenerated配下の承認済ランタイム実体に昇格。承認・モデル内容は維持し、旧候補GLBは生成原本。ローカル監査: 診断0、承認2件ともruntimeReady。候補19件の近LODブラウザ個別ビューア実描画19/19成功、一覧19件表示・2D選択肢は樹木2件のみを確認。Cycles画像は写実目標未合格（特に流水/滝と低木・境界）。自動承認なし。統合・公開・実機確認は未完。

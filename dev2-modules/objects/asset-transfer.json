@@ -93,16 +93,6 @@
       "sha256": "8866f5244d01d7f03f610206ac3811ca687357d53470c3dd333a41c90239cdc3"
     },
     {
-      "id": "MAP_TILE_REF_001_DETAIL",
-      "assetId": "MAP_TILE_REF_001",
-      "role": "reference-primary",
-      "path": "references/MAP_TILE_REF_001/reference.png",
-      "sourceName": "Generated concept sheet map_tile",
-      "mediaType": "image/png",
-      "sizeBytes": 668491,
-      "sha256": "83945e8648f9383f9fa80b39bee1f85404999ee17773e9c3c4e39542bd9e8752"
-    },
-    {
       "id": "PERSON_REF_001_DETAIL",
       "assetId": "PERSON_REF_001",
       "role": "reference-primary",

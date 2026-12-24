@@ -30,6 +30,10 @@ jobs:
           git add dev2-modules/objects/map-studio/scene.bundle.js
           if ! git diff --cached --quiet; then
             git commit -m 'build(dev2): regenerate map scene bundle from source'
-            git pull --rebase origin dev2-objects
-            git push origin HEAD:dev2-objects
+            for attempt in 1 2 3; do
+              git pull --rebase origin dev2-objects
+              if git push origin HEAD:dev2-objects; then exit 0; fi
+              sleep 3
+            done
+            exit 1
           fi

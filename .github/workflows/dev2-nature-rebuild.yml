@@ -28,9 +28,11 @@ jobs:
           node-version: '22'
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          sudo apt-get install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
           pip install Pillow
           npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+      - name: Verify Blender embedded Python dependencies
+        run: blender -b --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"
       - name: Download new licensed photogrammetry materials
         run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr"
       - name: Generate and re-import 19 x 3 Blender GLBs and Cycles renders

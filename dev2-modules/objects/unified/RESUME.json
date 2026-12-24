@@ -113,10 +113,6 @@
         "domain": "building"
       },
       {
-        "assetId": "MAP_TILE_REF_001",
-        "domain": "map_tile"
-      },
-      {
         "assetId": "PERSON_REF_001",
         "domain": "person"
       }

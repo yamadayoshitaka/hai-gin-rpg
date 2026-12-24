@@ -25,7 +25,7 @@ def main():
             size=list(im.size)
             im.verify()
         verified.append({"assetId":x["assetId"],"path":x["path"],"size":size,"sha256":x["sha256"]})
-    domains={"BUILDING_REF_001":"building","MAP_TILE_REF_001":"map_tile","PERSON_REF_001":"person"}
+    domains={"BUILDING_REF_001":"building","PERSON_REF_001":"person"}
     by_id={x["assetId"]:x for x in verified}
     intake_path=root/"unified/reference-inputs/intake-report.json"
     confirmed=[]
@@ -57,7 +57,7 @@ def main():
         (root/"unified/RESUME.json").write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n")
         doc=root.parents[1]/"docs/design/DETAIL-DESIGN.md"
         with doc.open("a",encoding="utf-8") as f:
-            f.write("\n- DEV2 reference intake verified: "+str(len(verified))+" primary references, source SHA256 "+intake["sourceSha256"]+"; run "+str(__import__("os").environ.get("GITHUB_RUN_ID"))+". Three generated panels registered, byte and crop equality checked. Next recognition-to-domain-template. Dimensions and geometry remain review-required, no automatic approval.\n")
+            f.write("\n- DEV2 reference intake verified: "+str(len(verified))+" primary references, source SHA256 "+intake["sourceSha256"]+"; run "+str(__import__("os").environ.get("GITHUB_RUN_ID"))+". Building and person panels registered, byte and crop equality checked. Next recognition-to-domain-template. Dimensions and geometry remain review-required, no automatic approval.\n")
         advanced=True
     report={"stage":state["next"],"status":"review_required","verifiedReferences":verified,
             "missingDomainReferences":missing,
