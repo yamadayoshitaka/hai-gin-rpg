@@ -5,10 +5,10 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 GEN=ROOT/"dev2-modules/objects/unified/engine/build_field_candidates.py"
 
 def png():
-    raw=b"\\x00\\xff\\x80\\x40\\xff"
+    raw=b"\x00\xff\x80\x40\xff"
     def chunk(tag,data):
         return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)
-    return b"\\x89PNG\\r\\n\\x1a\\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
 
 with tempfile.TemporaryDirectory() as tmp:
     root=pathlib.Path(tmp);tex=root/"textures";tex.mkdir()
