@@ -71,9 +71,13 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
    crown(.72,4.5,.8,sides=10,x=.35,z=.65)
  elif name=="conifer_tree":
   cylinder(.2,5.4,sides={"near":12,"mid":8,"far":6}[lod])
-  tiers=[(2.3,1.8),(3.4,1.45),(4.5,1.0),(5.5,.55)]
-  if lod=="far":tiers=tiers[::2]
-  for y,r in tiers:crown(r,y,.85,sides={"near":16,"mid":10,"far":6}[lod])
+  # Offset and overlap branch whorls instead of a symmetric stack of spheres.
+  tiers=[(2.0,1.55),(2.75,1.4),(3.5,1.15),(4.2,.92),(4.85,.67),(5.35,.43)]
+  if lod=="mid":tiers=tiers[::2]
+  if lod=="far":tiers=tiers[::3]
+  for i,(y,r) in enumerate(tiers):
+   offset=.14*math.sin(i*2.35) if lod!="far" else 0
+   crown(r,y,.88 if lod=="near" else 1.02,sides={"near":14,"mid":10,"far":6}[lod],x=offset,z=-offset*.65)
  elif name=="shrub":
   cylinder(.09,.45,sides={"near":10,"mid":8,"far":6}[lod]);crown(.72,.85,.62,sides={"near":14,"mid":10,"far":6}[lod])
   if lod in ("near","mid"):
