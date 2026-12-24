@@ -4,6 +4,7 @@ on:
     branches: [dev2-objects]
     paths:
       - 'qa/render_field_candidates_blender.py'
+      - 'qa/create_field_blender_contact_sheet.py'
       - '.github/workflows/dev2-field-blender-visual-review.yml'
   workflow_dispatch:
 permissions:
@@ -29,6 +30,10 @@ jobs:
         run: |
           mkdir -p /tmp/dev2-field-renders
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_field_candidates_blender.py -- --root /tmp/dev2-field-review --output /tmp/dev2-field-renders
+      - name: Create 5x3 Blender image contact sheet
+        run: |
+          python -m pip install 'Pillow>=10,<12'
+          python qa/create_field_blender_contact_sheet.py /tmp/dev2-field-renders
       - name: Check image count and review-only status
         run: |
           python - <<'PY'
@@ -37,7 +42,8 @@ jobs:
           report=json.loads((root/'render-manifest.json').read_text())
           assert report['approved'] is False
           assert len(report['images'])==15
-          assert len(list(root.glob('*.png')))==15
+          assert len(list(root.glob('*.png')))==16
+          assert (root/'field-blender-contact-sheet.png').stat().st_size>1000
           import struct
           for item in report['images']:
               data=(root/item['file']).read_bytes()
