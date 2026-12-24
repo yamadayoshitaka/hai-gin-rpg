@@ -1271,7 +1271,7 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "GLB promotion to versioned repository asset and runtime LOD binding",
+      "pending": "2D placement and runtime LOD selection; candidate requires explicit approval",
       "candidateModel": "unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
       "lodModels": {
         "near": {
@@ -1289,7 +1289,8 @@
           "triangles": 692,
           "sha256": "188e277992ab3e5b567900d0502ecc3dba96527a03cd2eeb423690823d1eebbd"
         }
-      }
+      },
+      "assetBytesStaged": true
     },
     {
       "id": "NATURE_TREE_CONIFER_001",
@@ -1326,7 +1327,7 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "GLB promotion to versioned repository asset and runtime LOD binding",
+      "pending": "2D placement and runtime LOD selection; candidate requires explicit approval",
       "candidateModel": "unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
       "lodModels": {
         "near": {
@@ -1344,7 +1345,8 @@
           "triangles": 692,
           "sha256": "dceaac4814e2b7d0385858a36783586d0857fb45d985329f206e439a383dc5dd"
         }
-      }
+      },
+      "assetBytesStaged": true
     }
   ]
 }
