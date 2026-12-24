@@ -4313,3 +4313,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `1fef7bc161f304f0469f971e9ceef0a16b63ea7f`：`qa/check_dev2_expanded_map.mjs`追加。area25が120×90・2m/セル・10,800セル、既存1,206件の座標が元40×30範囲に残り、拡張後範囲内、登録IDがすべて共通registryに存在し、2D編集画面のサイズ制限が対応していることを検査。
 - `3a98551e7d1a32a85bbc65f0934cc76b3d727aa3`：`.github/workflows/dev2-expanded-map-regression.yml`追加。dev2-objects限定で関係ファイル更新時にNode22検査。Actions run `51597444754` は確認時queued。
 - 未解決：拡張領域への実際の樹木/山配置、GLB候補承認、距離別LOD、3D実描画、DEV2公開/実機。旧環境不変更。
+
+### 2026-12-24 エリンドル拡張領域への地形実配置
+- 既存回帰Actions run `51597444754` / job `159477587954` completed/success（拡張後・配置追加前）。
+- `da4ac609fda1b25154657055a752bd9033e49b9c`：既存`erindor-area-25.json`の元1,206配置を保持したまま、x=42..117、z=32..87に承認済み共通registryの草原・森林床・花畑・岩・雪チップ728件を疎配置。計1,934件。新規テストマップなし。地形は2D原本のみに追加し3Dは従来コンパイラから読み込む。
+- `da44ab3761749fb88bce5cc2f8a896c48ac041eb`：回帰検査を元1,206件＋新728件の範囲・ID検査に更新。樹木GLBは未承認候補のため配置していない。自然物の正式承認/3D距離LODは未解決。
+- 注意：新728件は密な全面地表ではなく編集起点の疎配置。実ブラウザ表示・3D負荷・統合公開は未確認。旧環境不変更。
