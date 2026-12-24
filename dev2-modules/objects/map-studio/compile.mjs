@@ -60,8 +60,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   if(a.approved===true&&a.active!==false&&a.lodModels){
    const valid={};
    for(const level of ['near','mid','far']){
-    const path=a.lodModels[level]?.repoPath?.replace(/^dev2-modules\\/objects\\//,'');
-    if(typeof path==='string'&&/^[A-Za-z0-9_./-]+\\.glb$/.test(path)&&!path.split('/').includes('..'))valid[level]=path;
+    const path=a.lodModels[level]?.repoPath?.replace('dev2-modules/objects/','');
+    if(typeof path==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(path)&&!path.split('/').includes('..'))valid[level]=path;
    }
    if(valid.near&&valid.mid&&valid.far)lodModels[p.assetId]=valid;
   }
