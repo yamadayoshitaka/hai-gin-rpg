@@ -4365,3 +4365,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `2eb332af953ab81f4ebb05861eded20edf1ecd93`：dev2-integrate.ymlの監視対象へ実際の2D原本`erindor-area-25.json`と階層を追加。
 - `f941905b0f5a830f259e41ce8a222ea38774f75e`：viewer.htmlで新バンドルのキャッシュ回避クエリ`tree-lod-20261224-r60`へ更新。DEV2 isolated module integration Run `51601553332` pending、拡張マップ回帰 Run `51601553457` queuedを確認。
 - 残件：統合・公開Actionsの結果、実機描画/FPS、樹木33本の根元高さ確認。成功未確認の段階では公開完了扱いしない。
+
+### 2026-12-24 DEV2統合の樹木テクスチャ契約修正
+- Run `51601553332` は失敗。`verify_artifacts.py` が承認済み樹木 `NATURE_TREE_BROADLEAF_001` の外部 `texture.repoPath` 空欄を拒否。樹木GLBはPBR材質を内部に保持し、外部WEBPを必須としない登録仕様と検証器の契約が不一致だった。
+- `27a33aa16513459579da53fa05489f0956a05301`：`dev2-modules/objects/unified/engine/verify_artifacts.py`で `assetType=vegetation` かつ外部textureパスが空欄の場合のみ外部WEBP検査を省略。surface GLBと従来の非vegetationテクスチャ検証は維持。
+- 回帰Run `51601553457` は成功（2D拡張マップ）。修正後の統合・公開・スマホ描画/FPSは未確認。旧環境不変更。
