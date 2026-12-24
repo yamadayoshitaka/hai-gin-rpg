@@ -5,7 +5,7 @@ export function terrainBlendMaterial(compiled, materials){
  const ids=[...materials.keys()],n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
- if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>!lookup.has(cell.tile)))return null;
+ if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
  const size=512,inner=480,gutter=16,side=size*n,canvases={};const make=(key,fill,space)=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=side;const ctx=canvas.getContext('2d');
   for(const [i,id] of ids.entries()){
@@ -17,7 +17,7 @@ export function terrainBlendMaterial(compiled, materials){
  };
  const map=make('map',m=>'#'+m.color.getHexString(),THREE.SRGBColorSpace),normal=make('normalMap',()=> '#8080ff',THREE.NoColorSpace),rough=make('roughnessMap',m=>'rgb(255,'+Math.round((m.roughness??1)*255)+',0)',THREE.NoColorSpace);
  const data=new Uint8Array(compiled.width*compiled.height*4);
- for(const [i,cell] of compiled.walkCells.entries()){data[i*4]=lookup.get(cell.tile);data[i*4+3]=255;}
+ for(const [i,cell] of compiled.walkCells.entries()){data[i*4]=lookup.get(cell?.tile)||0;data[i*4+3]=255;}
  const index=new THREE.DataTexture(data,compiled.width,compiled.height);index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;
  const mat=new THREE.MeshStandardMaterial({map,normalMap:normal,roughnessMap:rough,roughness:1,metalness:0,normalScale:new THREE.Vector2(.8,.8)});
  mat.onBeforeCompile=shader=>{
@@ -35,7 +35,7 @@ export function terrainBlendMaterial(compiled, materials){
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-blend-v2-webgl1';
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-blend-v3-sparse';
  mat.userData.terrainIndex=index;
  mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
