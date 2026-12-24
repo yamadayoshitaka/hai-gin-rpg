@@ -31,7 +31,12 @@ jobs:
           root=pathlib.Path('/tmp/dev2-field-prop-candidates')
           rows=json.loads((root/'manifest.json').read_text())['entries']
           assert len(rows)==5 and all(x['approved'] is False and x['status']=='candidate' for x in rows)
-          for row in rows:
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert len(manifest['lods'])==5
+          assert all(set(v)=={'near','mid','far'} for v in manifest['lods'].values())
+          for variants in manifest['lods'].values():
+              assert variants['near']['triangleCount'] >= variants['mid']['triangleCount'] >= variants['far']['triangleCount']
+          for row in [v[level] for v in manifest['lods'].values() for level in ('near','mid','far')]:
               data=(root/row['glb']).read_bytes()
               magic,version,size=struct.unpack_from('<4sII',data)
               assert magic==b'glTF' and version==2 and size==len(data)
