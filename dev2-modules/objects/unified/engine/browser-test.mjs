@@ -5,7 +5,7 @@ try {
  const page=await browser.newPage({viewport:{width:750,height:920}}),errors=[];
  page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR',e.message)});
  const base=process.argv[2]||'http://127.0.0.1:8841/objects/unified/engine/';
- const ready=async()=>{try{await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('準備完了'),{},{timeout:35000})}catch(e){throw Error('Viewer failed: '+await page.locator('#status').textContent()+' / '+errors.join('; '),{cause:e})}};
+ const ready=async()=>{try{await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('準備完了'),{},{timeout:35000})}catch(e){throw Error('Viewer failed: '+await page.locator('#status').first().textContent()+' / '+errors.join('; '),{cause:e})}};
  await page.goto(new URL('../../registry.html?domain=building',base).href);
  await page.locator('#list a', {hasText:'2階建て民家'}).first().click();await ready();
  assert.equal(await page.locator('#asset').inputValue(),'BUILDING_DETAILED_001');
