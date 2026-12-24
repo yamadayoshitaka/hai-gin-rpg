@@ -41,4 +41,10 @@ with tempfile.TemporaryDirectory() as tmp:
     cfg.write_text(json.dumps(manifest))
     result=subprocess.run(cmd,capture_output=True,text=True)
     assert result.returncode!=0 and "invalid texture path" in result.stderr
-print("PASS: 5 GLBs embed verified PNG; checksum and path traversal rejected")
+    manifest["materials"]["bark"]["baseColor"]="bark.png"
+    (tex/"bark.png").write_bytes(b"not a png")
+    manifest["materials"]["bark"]["sha256"]=hashlib.sha256(b"not a png").hexdigest()
+    cfg.write_text(json.dumps(manifest))
+    result=subprocess.run(cmd,capture_output=True,text=True)
+    assert result.returncode!=0 and "invalid PNG texture header" in result.stderr
+print("PASS: 5 GLBs embed verified PNG; checksum, path traversal and invalid PNG rejected")
