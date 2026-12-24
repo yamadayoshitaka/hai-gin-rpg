@@ -192,7 +192,7 @@ test('four-way PBR junction prioritizes registered overlay from all four directi
  const fallback=block.indexOf('if(cell.x>0.&&leftId>.5');
  assert.equal(priorityChecks.length,4);
  assert.ok(priorityChecks.every(index=>index<fallback),'all overlay checks must precede ordinary fallback');
- assert.match(shader,/dev2-registered-pbr-v18-periodic-uv-/);
+ assert.match(shader,/dev2-registered-pbr-v19-continuous-warp-/);
 });
 
 test('registered seam priority selects the same overlay at a four-way material junction',()=>{
