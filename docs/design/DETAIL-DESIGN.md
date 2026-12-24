@@ -4390,3 +4390,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `d1cf164a63773cbb10475cb112d3e7a7e478f75b` に対するDEV2 Action Test Run `51603329688` はsuccess、DEV2 full engine pipeline Run `51603329865` はverify・integrate / integrateの両ジョブsuccess。
 - 同コミットのREG04 `51603329654`、REG05 `51603329928`、REG07 `51603329760`もsuccess。先行する孤立モジュール統合Run `51602881909`もsuccess。
 - ただし公開先Pagesの実URL応答、2D→3Dの実描画、Pixel端末FPSは未検証。旧環境不変更。
+
+### 2026-12-24 DEV2統合先の樹木LOD反映確認
+- `dev2`ブランチの`dev2/objects/map-studio/viewer.html`をGitHub APIで直接取得し、`tree-lod-20261224-r60`識別子を確認。`dev2`へのビューア反映は確認済み。
+- 公開先`yamadayoshitaka/hai-gin-rpg-dev2`の`objects/map-studio/viewer.html`取得は404、Pages実URLも外部取得不可のため、公開実体の反映は未確認。スマホ描画・LOD/FPSも未確認。旧環境不変更。
