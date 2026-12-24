@@ -100,11 +100,23 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    const a=corner(cx-1,cz)??base,b=corner(cx+1,cz)??base,c=corner(cx,cz-1)??base,d=corner(cx,cz+1)??base;
    const gx=(b-a)/(2*s),gz=(d-c)/(2*s),len=Math.hypot(gx,1,gz);return [-gx/len,1/len,-gz/len];
   };
-  for(const [k,dx,dz] of [[0,0,0],[1,1,0],[2,0,1],[3,1,1]]){
-   batch.vertices.push((x+dx)*s,h[k],(z+dz)*s);batch.normals.push(...normal(x+dx,z+dz,h[k]));
-   batch.uvs.push((x+dx)*s/4,(z+dz)*s/4);
+  // Four subdivisions per axis preserve authored corner heights while allowing
+  // continuous bilinear slopes and shared, interpolated normals across tiles.
+  const steps=4,cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
+  for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
+   const u=ix/steps,v=iz/steps,mix=(a,b,t)=>a*(1-t)+b*t;
+   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v);
+   batch.vertices.push((x+u)*s,y,(z+v)*s);
+   const nx=mix(mix(cornerNormals[0][0],cornerNormals[1][0],u),mix(cornerNormals[2][0],cornerNormals[3][0],u),v);
+   const ny=mix(mix(cornerNormals[0][1],cornerNormals[1][1],u),mix(cornerNormals[2][1],cornerNormals[3][1],u),v);
+   const nz=mix(mix(cornerNormals[0][2],cornerNormals[1][2],u),mix(cornerNormals[2][2],cornerNormals[3][2],u),v);
+   const len=Math.hypot(nx,ny,nz)||1;batch.normals.push(nx/len,ny/len,nz/len);
+   batch.uvs.push((x+u)*s/4,(z+v)*s/4);
   }
-  batch.indices.push(offset,offset+2,offset+3,offset,offset+3,offset+1);
+  for(let iz=0;iz<steps;iz++)for(let ix=0;ix<steps;ix++){
+   const a=offset+iz*(steps+1)+ix,b=a+1,d=a+steps+1,e=d+1;
+   batch.indices.push(a,d,e,a,e,b);
+  }
  }
  return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],walkCells:cells,models,instances,sourcePlacements,diagnostics};
 }
