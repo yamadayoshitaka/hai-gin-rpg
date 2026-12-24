@@ -153,3 +153,11 @@ test('regenerated approved nature assets remain protected and use isolated revie
  assert(source.includes("row.pop('generationRecipeKey',None)"));
  assert(source.includes("'status':'candidate','approved':False,'active':False"));
 });
+
+test('nature candidate registration persists verified Cycles JPG for individual visual review',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("jpg=(src/(m['level']+'.jpg')).read_bytes()"));
+ assert(source.includes("jpg[:2]==bytes.fromhex('ffd8')"));
+ assert(source.includes("for ext in ('.glb','.png','.jpg')"));
+ assert(source.includes("'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods}"));
+});
