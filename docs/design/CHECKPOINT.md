@@ -131,3 +131,8 @@
 ## 2026-12-25 個別ビューアのモデル選択修正
 - `viewer.html`: 旧実装はmap_tile以外で `candidateModel||activeModel` を選び、承認済みでも候補を表示する不一致があった。`surface.repoPath||activeModel||candidateModel` の優先順に変更。コミット `c4a8adda681b91cad5df44e0cb181274b5675214`。候補しかない登録資産は候補を閲覧可能。
 - 統合Run `51655209471` は確認時点でpending（jobs未取得）。最新ビューア修正のCI/公開反映とブラウザ実描画は未検証。
+
+## 2026-12-25 CI修正: active候補と旧検証条件
+- 統合Run `51655114215` failure。画面/3D runtime SHA検査は通過し、`unified/engine/verify_artifacts.py` が候補 `NATURE_REBUILD_COBBLESTONE` に `active is False` を強制して停止。これは現行の承認不要・有効候補をオブジェクト一覧から2D配置可能とする仕様と矛盾。
+- Python検証を `approved is False`, `active is not False`, `viewerEnabled is True` に更新し、GLB v2ヘッダ・SHA256・候補メタデータ検証は維持。コミット `17a68f16ed1b4107bc5077a5c75f03d06e2bdd9c`。
+- 後続の統合Run `51655209471`, `51655271299` は確認時点でジョブ未取得。実描画・公開未検証。
