@@ -21,7 +21,7 @@ const actionMaster=await fetchTimeout('./action-master.json');
 const router=createScreenActionRouter({screenMaster:screenRoot,actionMaster,objectMaster:data,dispatch:async ({actionId,objectId})=>{if(actionId!=='open_nature_review')return {ok:false};location.href='./review.html?objectId='+encodeURIComponent(objectId);return {ok:true};}});
 const items=data.items.filter(valid);
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
-const legacyCandidate=x=>x.categoryId==='map_tile'&&x.status==='candidate'&&!x.generationRecipeKey;
+const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
 const placeable=mapPreviewObjects(data);
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
@@ -36,7 +36,7 @@ const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
 for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_assembly'?'./map-studio/index.html?assetId='+encodeURIComponent(x.id):(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
-const selectable=!inactive&&x.active!==false&&x.status==='approved'&&x.approved===true&&graph.resolve(x.id,{allowCandidate:true}).ok;
+const selectable=!inactive&&graph.resolve(x.id,{allowCandidate:true}).ok;
 const canPlace=selectable&&placeable.has(x.id);
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&graph.resolve(x.id,{allowCandidate:true}).ok;
 if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',candidateReview&&x.categoryId==='map_tile'?'./viewer.html?objectId='+encodeURIComponent(x.id):target));
@@ -44,17 +44,14 @@ if(canPlace&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append
 if(candidateReview||selectable&&x.viewerEnabled){
  const reviewTarget='./viewer.html?objectId='+encodeURIComponent(x.id);
  a.append(link(candidateReview?'個別3D品質確認（未承認）':'3D品質確認',x.categoryId==='map_tile'?reviewTarget:target));
- if(candidateReview&&x.generationRecipeKey){
-  const control=document.createElement('button');control.textContent=screenRoot.components.find(c=>c.id==='nature-review-open').label;
-  control.onclick=async()=>{const r=await router.invoke({screenId:'objects/registry',componentId:'nature-review-open',eventId:'click',objectId:x.id});if(!r.ok)status.textContent='操作拒否: '+r.reason;};a.append(control);
- }
+ 
  if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
  }
 }
-const state=document.createElement('div');state.textContent='状態: '+(x.status||'未承認')+' / '+(selectable?'有効':candidateReview?'品質確認のみ・2D配置不可':'無効・選定不可')+' / '+(x.approved?'承認済み':'未承認');a.append(state);
+const state=document.createElement('div');state.textContent='状態: '+(inactive?'無効・削除対象':'登録済み・承認操作不要')+' / '+(x.status||'登録済み');a.append(state);
 if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
-if(candidateReview&&x.generationRecipeKey){const note=document.createElement('small');note.textContent='未承認：個別3D品質確認→検証・承認・履歴で証跡を作成。承認完了までは2D配置不可。';a.append(note);}
+
 d.append(a);}
 list.append(d);
 }}
