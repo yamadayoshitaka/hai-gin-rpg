@@ -54,7 +54,11 @@ def stage(output,root=ROOT,keys=None):
         assert isinstance(previous_cycle,int) and 0<=previous_cycle<=5,'invalid prior quality revision count: '+oid
         # Five attempts are an evaluation budget, never automatic artistic approval.
         # Existing rejected attempts remain traceable; do not silently reset them.
-        cycle=min(5,previous_cycle+1)
+        # Never silently overwrite the fifth rejected review with a sixth attempt.
+        # A new attempt after the cap requires explicit design review, not a
+        # workflow rerun that reuses the same revision ID.
+        assert previous_cycle<5, f'{oid}: five photoreal review attempts exhausted; retain rejected candidate and report causes'
+        cycle=previous_cycle+1
         row={'photorealRevisionCycle':cycle,'photorealRevisionLimit':5,
              'photorealRevisionState':'review_required' if cycle<5 else 'review_required_limit_reached',
              'qualityReview':{'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False,
