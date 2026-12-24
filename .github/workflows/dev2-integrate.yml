@@ -22,7 +22,6 @@ on:
       - 'dev2-modules/objects/object-graph.mjs'
       - 'dev2-modules/objects/object-graph-ui.test.mjs'
       - 'dev2-modules/objects/object-graph.test.mjs'
-      - 'dev2-modules/objects/map-studio/erindor-sector-*.json'
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
@@ -32,16 +31,11 @@ on:
       - 'dev2-modules/objects/action-sound-bindings.json'
       - 'dev2-modules/objects/map-studio/scene.bundle.js'
       - 'dev2-modules/objects/map-studio/scene.mjs'
-      - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
-      - 'dev2-modules/objects/map-studio/terrain-candidate-loader.mjs'
-      - 'dev2-modules/objects/map-studio/terrain-candidate-loader.test.mjs'
       - 'dev2-modules/objects/map-tiles/**'
-      - 'dev2-modules/objects/map-studio/demo-map.mjs'
       - 'dev2-modules/objects/map-studio/placement-catalog.json'
       - 'dev2-modules/objects/map-studio/footprint.mjs'
       - 'dev2-modules/objects/map-studio/footprint.test.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
-      - 'dev2-modules/objects/map-studio/erindor-area-25.json'
       - 'dev2-modules/objects/map-studio/world-hierarchy.json'
       - 'dev2-modules/objects/map-studio/viewer.html'
       - 'dev2-modules/objects/map-studio/screen-object-master.json'
@@ -52,6 +46,9 @@ on:
       - 'dev2-modules/objects/map-studio/screen-layouts.json'
       - 'dev2-modules/objects/map-studio/tiles.json'
       - 'dev2-modules/objects/map-studio/materials.json'
+      - 'dev2-modules/objects/map-studio/erindor-field.json'
+      - 'dev2-modules/objects/unified/engine/nature/**'
+      - 'dev2-modules/objects/map-studio/rebuild.test.mjs'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/terrain.test.mjs'
       - 'dev2-modules/objects/map-studio/compile.mjs'
@@ -127,16 +124,17 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
+          # Block integration/public dispatch until every new asset passes visual review and the sole 2D map is populated.
+          python3 dev2/objects/unified/engine/nature/release_gate.py --release
+          node --test dev2/objects/map-studio/rebuild.test.mjs
+          node --test dev2/objects/map-studio/placement-compile.test.mjs dev2/objects/map-studio/terrain-regression.test.mjs dev2/objects/screen-action-router.test.mjs dev2/objects/action-engine.test.mjs
           node --test dev2/objects/object-graph-ui.test.mjs dev2/objects/object-graph.test.mjs
           node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs dev2/objects/tests/screen-action-analog.test.mjs
           node dev2/objects/map-studio/terrain.test.mjs
-          node dev2/objects/map-studio/terrain-candidate-loader.test.mjs
           python3 -m pip install --quiet Pillow
-          python3 dev2/objects/map-tiles/test_terrain_atlas.py
           python3 dev2/objects/unified/engine/verify_artifacts.py
           node dev2/objects/map-studio/footprint.test.mjs
           node --input-type=module -e "import{readFileSync}from'node:fs';const c=JSON.parse(readFileSync('dev2/objects/map-studio/placement-catalog.json'));const r=JSON.parse(readFileSync('dev2/objects/registry.json'));const ids=c.categories.flatMap(x=>(x.children||[]).flatMap(y=>y.items||[]));const active=new Set((r.items||[]).filter(x=>x.active!==false&&!['deleted','disabled','retired'].includes(x.status)).map(x=>x.id));if(new Set(ids).size!==ids.length||!ids.every(id=>active.has(id))||!Array.isArray(c.placementTypes))throw Error('placement catalog must reference only registered active objects');console.log('master-driven placement catalog passed')"
-          node --input-type=module -e "import {createTerrainShowcase} from './dev2/objects/map-studio/demo-map.mjs';import {readFileSync} from 'node:fs';const r=JSON.parse(readFileSync('dev2/objects/registry.json'));const m=createTerrainShowcase(new Map((r.items||[]).filter(x=>x.categoryId==='map_tile').map(x=>[x.id,x])));if(m.width!==96||m.height!==72||m.walkCells.length!==6912||!Array.isArray(m.cells)||m.cells.length!==0||!Array.isArray(m.instances)||m.instances.length!==0)throw Error('master-driven empty map contract mismatch');console.log('master-driven empty map contract passed')"
           # Rebuild the actual browser payload from the tested scene source; avoid stale bundles.
           npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0 @dimforge/rapier3d-compat@0.19.3
           ln -s /tmp/dev2-scene-build/node_modules node_modules

@@ -318,20 +318,13 @@
       }
     },
     {
-      "id": "map-editor-merge-expansion",
-      "kind": "button",
-      "label": "拡張地形を差分取込",
-      "events": {
-        "click": "map_editor_merge_expansion"
-      }
-    },
-    {
-      "id": "map-editor-export-sector",
+      "id": "map-editor-export-map",
       "kind": "button",
       "label": "区画2DをJSON出力",
       "events": {
-        "click": "map_editor_export_sector"
-      }
+        "click": "map_editor_export_map"
+      },
+      "name": "2D配置原本出力"
     }
   ],
   "rules": {
@@ -534,7 +527,7 @@
           "ref": "map-editor-depth-cells"
         },
         {
-          "ref": "map-editor-export-sector"
+          "ref": "map-editor-export-map"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"

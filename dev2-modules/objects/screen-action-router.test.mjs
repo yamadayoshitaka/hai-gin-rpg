@@ -135,7 +135,9 @@ test('map viewer never offers deleted or disabled character models',async()=>{
 test('compiled map removes instances not present in the live object master before rendering',async()=>{
  const {readFile}=await import('node:fs/promises');
  const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
- assert.equal(html.split('data.instances=data.instances.filter(p=>assets.has(p.assetId));').length-1,2);
+ assert.match(html,/compilePlacements\(source\.placements,assets/);
+ assert.match(html,/if\(data\.diagnostics\.length\)throw Error/);
+ assert.doesNotMatch(html,/showMap\(scene|fetch\(registered/);
 });
 
 test('map walking test starts via common screen and action masters',async()=>{

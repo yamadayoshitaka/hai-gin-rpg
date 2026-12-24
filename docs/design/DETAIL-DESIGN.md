@@ -4509,3 +4509,16 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 監査51635412123は63件中1件失敗。registry.htmlの旧graph.resolve検査と一覧表示仕様が不一致。
 - 0700794c: 全登録資産の一覧表示を維持し、2D選定許可をmapPreviewObjectsと共通化。c58d6841: 統合前にobject-graph-ui.test.mjsとobject-graph.test.mjsを必須実行。失敗時は統合pushと公開dispatchを停止。
 - CI合否、公開、実描画、検査自体の保護、旧資産削除と単一2D再構築は未確認・未完了。旧環境不変更。
+
+### 2026-12-25 DEV2全面再構築（設計先行・受入待ち）
+- 依頼により旧MAP_TILE_SEAMLESS/PHOTO系およびそれらに依存する旧地形ASSY、旧区画配置・旧バッチを刷新対象とする。承認樹木2件・その既存生成器/GLB、家具、シャンデリア、人物、建造物、音源、共通マスタは保護対象。Git履歴以外のバックアップなし。
+- 基準HEAD df6b930af307f225c833654760b650e3a20d7c2f。現状42件中旧地形候補・正式27件、旧岩山ASSY1件。樹木と他ドメインを除外して監査する。現行CIは旧地形アトラスと区画固定前提があり、そのまま新規資産に適用できない。
+- 樹木生成の決定論seed/一括mesh/LOD/GLB/Cycles方式を別の共通自然物生成器に展開。写真由来のcolor/normal/roughness/displacementを新規取得、各LODの頂点形状を変える。水は物理的な屈折面＋川床の写真材質。素材原本のライセンスとハッシュを保持。生成は候補のみ。
+- **登録順序: 共通オブジェクトマスタ候補登録→一覧→個別3D・Cycles目視→承認→2D単一原本→3Dコンパイル→公開。** 未承認候補が存在する間は2Dに配置しない。機械テストで視覚承認を代替しない。規約を弱めず旧公開版は全ゲート合格時のみ切替。
+- 公開・承認・実機確認はまだ未実施。旧環境変更禁止。
+
+#### 再構築実装・ローカル検査記録（2026-12-25）
+- 正確な原本件数46件。旧地形28件（旧写真候補11・旧正式16・旧岩山ASSY1）を削除し、既存樹木2件を含む18件を保護。旧区画50件・旧セクター・旧配置を削除し、エリンドル単一原本（120×90、4m）に集約。独立タイル一覧と旧生成/配置バッチを削除した。
+- 新規: unified/engine/nature/{recipes.json,fetch_sources.py,build_nature_blender.py,validate_glb.cjs,stage_candidates.py,release_gate.py}。ambientCG CC0の新規写真由来素材16種、19レシピ、近中遠57 GLBを生成。GLB再インポート後のCycles画像57枚を作成。Khronos検査エラー・警告0、LOD・ハッシュ等検証成功。候補19件のマスタ登録はローカル確認済み。公開用の承認・登録は自動化しない。
+- registry.html/viewer.html: 未承認候補も一覧→専用3D（LOD選択）で確認可。2Dと3Dの資産解決は承認済共通グラフのみ。map-studio/compile.mjs,scene.mjs,walk.mjs: 地形変形・三角形対応衝突、自然物・水材質処理。回帰96件成功（ローカル）。CIは新生成.workflows/dev2-nature-rebuild.ymlで候補登録し、dev2-integrate.ymlで承認と単一2D配置の必須ゲートを適用。
+- 品質: 57枚の描画生成は確認済みだが、写実性の最終合格ではない。単一2D原本は空。公開環境、スマホ30秒・移動・流水・衝突の実描画は未確認。ゲート適合まで公開切替しない。旧環境不変更。コミット・Actions実行結果は後続記録で追跡。

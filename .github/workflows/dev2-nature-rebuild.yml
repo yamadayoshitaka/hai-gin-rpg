@@ -1,0 +1,65 @@
+name: DEV2 photograph-based nature rebuild candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-nature-rebuild.yml'
+      - 'dev2-modules/objects/unified/engine/nature/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dev2-nature-rebuild
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          pip install Pillow
+          npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+      - name: Download new licensed photogrammetry materials
+        run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr"
+      - name: Generate and re-import 19 x 3 Blender GLBs and Cycles renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          EGL_PLATFORM: surfaceless
+        run: |
+          blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 32
+      - name: Khronos actual GLB validation
+        run: NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review"
+      - name: Register candidate assets before 2D placement
+        run: |
+          python dev2-modules/objects/unified/engine/nature/stage_candidates.py --output "$RUNNER_TEMP/nature-review"
+          python dev2-modules/objects/unified/engine/nature/release_gate.py
+          node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-nature-review
+          path: ${{ runner.temp }}/nature-review
+          retention-days: 14
+      - name: Commit verified candidates (no approvals)
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Register 19 rebuilt nature candidates for individual 3D review"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
+          git rev-parse HEAD

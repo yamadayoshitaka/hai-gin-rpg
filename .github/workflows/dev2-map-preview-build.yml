@@ -11,7 +11,6 @@ on:
       - 'dev2-modules/objects/map-studio/avatar-motion.mjs'
       - 'dev2-modules/objects/map-studio/gravity.mjs'
       - 'dev2-modules/objects/map-studio/terrain-physics.mjs'
-      - 'dev2-modules/objects/map-studio/terrain-textures.mjs'
       - 'dev2-modules/objects/map-studio/terrain-blend.mjs'
       - '.github/workflows/dev2-map-preview-build.yml'
   workflow_dispatch:

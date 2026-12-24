@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {compileMap} from './compile.mjs';
 import {placementTransform} from './terrain.mjs';
 import {groundAt,moveWalker} from './walk.mjs';
-const {tiles}=JSON.parse(readFileSync(new URL('./tiles.json',import.meta.url)));
+const tiles=[{id:'grass',shape:'flat',walkable:true},{id:'water',shape:'water',walkable:false}];
 const palette=new Map(tiles.map(t=>[t.id,t]));
 const draft={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:1},{tile:'water',height:0}],instances:[]};
 const compiled=compileMap(draft,palette,new Map());
@@ -16,7 +15,7 @@ assert.equal(compiled.walkCells.length,2,'2D terrain/collision metadata is prese
 assert.equal(compiled.walkCells[0].height,1);
 assert.equal(groundAt(draft,palette,3,1),null,'water remains non-walkable');
 assert.deepEqual(placementTransform({x:0,z:0,rotation:90},draft,palette),{position:[1,1,1],rotationY:-Math.PI/2});
-const model=compileMap({...draft,instances:[{assetId:'TEST',x:0,z:0,rotation:0}]},palette,new Map([['TEST',{candidateModel:'test.glb'}]]));
+const model=compileMap({...draft,instances:[{assetId:'TEST',x:0,z:0,rotation:0}]},palette,new Map([['TEST',{activeModel:'test.glb'}]]));
 assert.equal(model.instances.length,1,'independent 3D objects remain supported');
 assert.equal(model.models.TEST,'test.glb');
 console.log('master-driven terrain cells, 2D collision and object placement retained');

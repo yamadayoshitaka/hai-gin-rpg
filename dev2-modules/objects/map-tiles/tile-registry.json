@@ -1,7 +1,0 @@
-{
-  "schemaVersion": 1,
-  "status": "retired",
-  "type": "static-surface-map-tiles",
-  "note": "Legacy MAP_TILE_SURFACE_001..010 candidates permanently removed. Canonical registry.json contains only the new atlas candidates; this compatibility file must not reintroduce deleted objects.",
-  "tiles": []
-}

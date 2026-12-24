@@ -1,0 +1,15 @@
+{
+  "baseCommit": "df6b930af307f225c833654760b650e3a20d7c2f",
+  "branch": "dev2-objects",
+  "localGeneratedGlb": 57,
+  "localCyclesRenders": 57,
+  "localValidatorErrors": 0,
+  "localValidatorWarnings": 0,
+  "localRegressionPassed": 96,
+  "retiredRegistryRows": 28,
+  "protectedRegistryRows": 18,
+  "visualApproval": "pending",
+  "approvedFieldPlacements": 0,
+  "integration": "blocked-until-visual-review-and-placement",
+  "published": false
+}

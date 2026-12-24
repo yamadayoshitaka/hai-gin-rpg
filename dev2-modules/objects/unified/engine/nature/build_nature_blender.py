@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Deterministic Blender nature candidates, inspired by the accepted branching-tree
+pipeline: batched meshes, seeded geometry, 3 LOD, embedded photo PBR, Cycles.
+The registry is never edited by a generation run.
+"""
+import argparse, hashlib, json, math, random, sys
+from pathlib import Path
+import bpy
+from mathutils import Vector, noise
+
+HERE=Path(__file__).resolve().parent
+p=argparse.ArgumentParser()
+p.add_argument('--sources',type=Path,required=True)
+p.add_argument('--output',type=Path,required=True)
+p.add_argument('--recipes',type=Path,default=HERE/'recipes.json')
+p.add_argument('--keys',nargs='*')
+p.add_argument('--render-size',type=int,default=360)
+p.add_argument('--samples',type=int,default=24)
+p.add_argument('--no-render',action='store_true')
+a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+LOD={'near':(64,1.0),'mid':(32,.45),'far':(14,.13)}
+
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def mesh(name,v,f,uv,mat,smooth=True):
+    m=bpy.data.meshes.new(name);m.from_pydata(v,[],f);m.update()
+    layer=m.uv_layers.new(name='UVMap')
+    for poly in m.polygons:
+        poly.use_smooth=smooth
+        for li in poly.loop_indices:layer.data[li].uv=uv[m.loops[li].vertex_index]
+    ob=bpy.data.objects.new(name,m);bpy.context.collection.objects.link(ob);m.materials.append(mat)
+    return ob
+def principled(name,color,rough=.7):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    b=m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value=(*color,1)
+    b.inputs['Roughness'].default_value=rough
+    return m,b
+def texture(m,folder,kind,srgb=False):
+    node=m.node_tree.nodes.new('ShaderNodeTexImage')
+    node.image=bpy.data.images.load(str(folder/(kind+'.jpg')),check_existing=True)
+    if not srgb:node.image.colorspace_settings.name='Non-Color'
+    node.extension='REPEAT'
+    return node
+def photo(folder,name):
+    m,b=principled(name,(.3,.3,.3))
+    t=texture(m,folder,'color',True);m.node_tree.links.new(t.outputs['Color'],b.inputs['Base Color'])
+    t=texture(m,folder,'normal');n=m.node_tree.nodes.new('ShaderNodeNormalMap')
+    m.node_tree.links.new(t.outputs['Color'],n.inputs['Color']);m.node_tree.links.new(n.outputs['Normal'],b.inputs['Normal'])
+    t=texture(m,folder,'roughness');m.node_tree.links.new(t.outputs['Color'],b.inputs['Roughness'])
+    return m
+def sampler(folder):
+    im=bpy.data.images.load(str(folder/'height.jpg'),check_existing=True);im.colorspace_settings.name='Non-Color'
+    w,h=im.size; px=list(im.pixels)
+    def sample(u,v):
+        x=int((u%1)*w)%w;y=int((v%1)*h)%h
+        return px[4*(y*w+x)]-.5
+    return sample
+def field(p):
+    return noise.fractal(Vector(p),1.0,2.0,4)
+def grid(name,n,func,mat,repeat=2):
+    v=[];uv=[];f=[]
+    for j in range(n+1):
+        for i in range(n+1):
+            u=i/n;w=j/n;v.append(func(u,w));uv.append((u*repeat,w*repeat))
+    for j in range(n):
+        for i in range(n):
+            k=j*(n+1)+i;f.append((k,k+1,k+n+2,k+n+1))
+    return mesh(name,v,f,uv,mat)
+def surface(recipe,sample,mat,n):
+    shape=recipe['shape'];amp=recipe['relief']
+    def surface_point(u,v):
+        x=(u-.5)*4;y=(v-.5)*4
+        # Smooth irregular outline for stand-alone overlap tiles, not an image on a rectangular plane.
+        # A 4.4 m envelope provides overlap; the continuous 2D compiler shares grid vertices.
+        if shape=='ground':
+            rx,ry=2*u-1,2*v-1
+            bend=1.08+.07*field((rx*3,ry*3,8))
+            x=2.15*rx*math.sqrt(max(0,1-.30*ry*ry))*bend
+            y=2.15*ry*math.sqrt(max(0,1-.30*rx*rx))*bend
+        edge=math.sin(math.pi*u)*math.sin(math.pi*v)
+        # Photogrammetry microrelief plus multiscale landform, shared zero microrelief edges.
+        z=(sample(u*2,v*2)*amp+.09*field((x*.9,y*.9,2)))*edge
+        if shape=='mountain':
+            ridge=max(0,1-math.hypot(x*.45,y*.42))**1.1
+            z+=ridge*(3.4+1.25*field((x*.6,y*.6,5))+.36*field((x*3,y*3,7)))
+        if shape=='cliff':z+=1.6*(v*v)+.22*field((x,y,3))*edge
+        if shape in ('river','shallows'):
+            z-= (.34 if shape=='river' else .14)*(.6+.4*math.cos(x*1.2))
+            z+=.09*y
+        if shape=='waterfall':
+            # Undulating steep rock face with a ledge and irregular rock wall.
+            return (x,1.15-1.7*v+.22*field((x,v*6,7)),v*3.6+z)
+        return x,y,z
+    return grid(name='PhotogrammetricRelief',n=n,func=surface_point,mat=mat)
+def boulder(sample,mat,n):
+    # Closed stratified boulder mesh: displace a sphere using the photograph height and
+    # coherent angular variation. No primitive-only final shape and no pole degeneracy.
+    bands=max(8,n//2); segments=n
+    v=[(0,0,.05)];uv=[(.5,0)];f=[]
+    for j in range(1,bands):
+        lat=math.pi*j/bands
+        for i in range(segments+1):
+            u=i/segments;theta=2*math.pi*u
+            x=math.sin(lat)*math.cos(theta);y=math.sin(lat)*math.sin(theta);z=-math.cos(lat)
+            q=1+.28*field((x*2.8,y*2.8,z*4.2))+sample(u*2,j/bands)*.25
+            v.append((x*q*1.4+.17*z,y*q*1.0,.95+z*q*.85));uv.append((u,j/bands))
+    top=len(v);v.append((0,0,1.82));uv.append((.5,1))
+    for i in range(segments):f.append((0,1+i+1,1+i))
+    for j in range(bands-2):
+        for i in range(segments):
+            k=1+j*(segments+1)+i;f.append((k,k+1,k+segments+2,k+segments+1))
+    for i in range(segments):k=1+(bands-2)*(segments+1)+i;f.append((k,k+1,top))
+    ob=mesh('StratifiedRock',v,f,uv,mat)
+    bpy.context.view_layer.objects.active=ob;ob.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
+    return ob
+def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False):
+    """Build curved blades / leafy clusters in a single mesh per material."""
+    rng=random.Random(62013)
+    v=[];f=[];uv=[]
+    base_count=2200 if recipe['shape']=='ground' else 350
+    if shrub:base_count=850
+    count=max(24,int(base_count*fraction))
+    for i in range(count):
+        az=rng.random()*math.tau
+        if recipe['shape']=='ground':
+            x,y=rng.uniform(-1.9,1.9),rng.uniform(-1.9,1.9);z=.01
+            h=rng.uniform(.07,.22);width=rng.uniform(.007,.018)
+        elif shrub:
+            ang=rng.random()*math.tau;r=.65*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang)
+            z=rng.uniform(.25,.85)*(1-.33*r);h=rng.uniform(.10,.24);width=rng.uniform(.025,.055)
+        else:
+            ang=rng.random()*math.tau;r=.45*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang);z=0
+            h=rng.uniform(.14,.53);width=rng.uniform(.012,.026)
+        d=Vector((math.cos(az),math.sin(az),0));side=Vector((-d.y,d.x,0))
+        lean=rng.uniform(.1,.65);offset=len(v)
+        points=4 if fraction>.4 else 3
+        # Tangential UV samples vary over the licensed photo.
+        s,t=rng.random(),rng.random()
+        for j in range(points):
+            q=j/(points-1);center=Vector((x,y,z+h*(q-.18*q*q)))+d*h*lean*q*q
+            w=width*(1-q**1.8)+.0003
+            v.extend((tuple(center-side*w),tuple(center+side*w)))
+            uv.extend(((s,t+q*.10),(s+.025,t+q*.10)))
+            if j:
+                k=offset+(j-1)*2;f.append((k,k+1,k+3,k+2))
+    ob=mesh('LeafBladeBatch',v,f,uv,photo_mat)
+    photo_mat.use_backface_culling=False
+    if flowers:
+        petal,b=principled('WildflowerPetal',(.83,.69,.39),.65)
+        pv=[];pf=[];pu=[]
+        for i in range(max(8,int(105*fraction))):
+            x,y=rng.uniform(-1.8,1.8),rng.uniform(-1.8,1.8);z=rng.uniform(.12,.25)
+            for k in range(5):
+                q=k*math.tau/5+rng.uniform(-.1,.1);d=Vector((math.cos(q),math.sin(q),0));s=Vector((-d.y,d.x,0))
+                c=Vector((x,y,z));idx=len(pv)
+                pv.extend([tuple(c),tuple(c+d*.035+s*.014+Vector((0,0,.007))),tuple(c+d*.058+Vector((0,0,.015))),tuple(c+d*.035-s*.014+Vector((0,0,.007)))])
+                pu.extend([(0,.5),(.5,1),(1,.5),(.5,0)]);pf.append((idx,idx+1,idx+2,idx+3))
+        mesh('WildflowerPetalBatch',pv,pf,pu,petal)
+    if shrub:
+        # Tapered clustered branches sharing a compact mesh; no floating crown.
+        bark,b=principled('ShrubTwig',(.095,.054,.027),.92)
+        vs=[];fs=[];us=[]
+        for j in range(32 if fraction>.4 else 12):
+            t=j*2.399963
+            end=Vector((.68*math.cos(t),.68*math.sin(t),rng.uniform(.40,.95)))
+            start=Vector((0,0,.07));axis=(end-start).normalized()
+            u=axis.cross(Vector((0,0,1))).normalized();w=axis.cross(u)
+            off=len(vs)
+            for center,r in [(start,.018),(end,.002)]:
+                for k in range(5):vs.append(tuple(center+r*(math.cos(k*math.tau/5)*u+math.sin(k*math.tau/5)*w)));us.append((k/5,0 if center==start else 1))
+            for k in range(5):fs.append((off+k,off+(k+1)%5,off+5+(k+1)%5,off+5+k))
+        mesh('TaperedTwigBatch',vs,fs,us,bark)
+def liquid(recipe,n,folder):
+    # Original physically based water, with a photographic bed (separate mesh).
+    mat,b=principled('WaterOpticalSurface',(.56,.78,.75),.09)
+    b.inputs['IOR'].default_value=1.333
+    b.inputs['Transmission Weight'].default_value=.94
+    b.inputs['Alpha'].default_value=1.0
+    mat.diffuse_color=(.56,.78,.75,1)
+    mat.use_backface_culling=False
+    shape=recipe['shape']
+    def point(u,v):
+        width=2.5+.15*math.sin(v*math.tau)
+        x=(u-.5)*width+.18*math.sin(v*math.tau);y=(v-.5)*4
+        wave=.012*math.sin(u*28+v*17)+.008*math.sin(v*43-u*8)
+        if shape=='waterfall':return (x,1.27-1.7*v+wave,3.6*v)
+        return x,y,.09*y+wave+(.025 if shape=='river' else -.025)
+    ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
+    # Bake original rippling bump into tangent-space normal for mobile glTF.
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=34;tex.inputs['Detail'].default_value=3
+    coords=nodes.new('ShaderNodeTexCoord');links.new(coords.outputs['UV'],tex.inputs['Vector'])
+    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.35;bump.inputs['Distance'].default_value=.014
+    links.new(tex.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],b.inputs['Normal'])
+    image=bpy.data.images.new('BakedWaterNormal',width=256 if n<30 else 512,height=256 if n<30 else 512,alpha=False)
+    image.colorspace_settings.name='Non-Color'
+    target=nodes.new('ShaderNodeTexImage');target.image=image
+    bpy.ops.object.select_all(action='DESELECT');bpy.context.view_layer.objects.active=ob;ob.select_set(True)
+    nodes.active=target;target.select=True
+    bpy.context.scene.render.engine='CYCLES';bpy.context.scene.cycles.samples=4
+    bpy.ops.object.bake(type='NORMAL',normal_space='TANGENT',margin=8)
+    image.pack()
+    links.remove(b.inputs['Normal'].links[0])
+    normal=nodes.new('ShaderNodeNormalMap');links.new(target.outputs['Color'],normal.inputs['Color']);links.new(normal.outputs['Normal'],b.inputs['Normal'])
+    return ob
+
+def render(path,mesh_objects):
+    # Re-import the exact GLB before calling this function; review exported bytes, not only authoring scene.
+    scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=a.samples
+    scene.cycles.use_denoising=False;scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size
+    scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=str(path)
+    scene.world=bpy.data.worlds.new('Daylight');scene.world.use_nodes=True
+    bg=scene.world.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.65,.78,1,1);bg.inputs['Strength'].default_value=.32
+    bpy.ops.object.light_add(type='SUN',location=(2,-3,5))
+    sun=bpy.context.object;sun.rotation_euler=Vector((-2,3,-5)).to_track_quat('-Z','Y').to_euler()
+    sun.data.energy=2.2;sun.data.angle=math.radians(4)
+    sun.data.color=(1.0,.91,.79)
+    # Neutral infinity ground, physically lit and not part of exported asset.
+    verts=[o.matrix_world@Vector(c) for o in mesh_objects for c in o.bound_box]
+    lo=Vector(tuple(min(x[i] for x in verts) for i in range(3)));hi=Vector(tuple(max(x[i] for x in verts) for i in range(3)))
+    center=(lo+hi)/2;size=max(hi-lo)
+    bpy.ops.mesh.primitive_plane_add(size=size*200,location=(0,0,lo.z-.05))
+    ground,b=principled('NeutralBackdrop',(.16,.18,.15),.9);bpy.context.object.data.materials.append(ground)
+    bpy.ops.object.camera_add(location=center+Vector((1.2,-1.8,1.5))*size)
+    cam=bpy.context.object;cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=size*1.36;cam.data.clip_end=size*250;scene.camera=cam
+    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=-.5
+    bpy.ops.render.render(write_still=True)
+
+def run(recipe):
+    root=a.output/recipe['key'];root.mkdir(parents=True,exist_ok=True)
+    folder=a.sources/recipe['source'];source=json.loads((folder/'source.json').read_text())
+    for info in [*source['images'].values(),*(i for m in source['lodImages'].values() for i in m.values())]:
+        if sha(folder/info['file'])!=info['sha256']:raise ValueError('PBR digest mismatch')
+    rows=[];surface_relief=None
+    for level,(n,fraction) in LOD.items():
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        mat=photo(folder/'lod'/level,'CC0_'+recipe['source']);s=recipe['shape']
+        h=sampler(folder)
+        if level=='near' and s in ('ground','cliff','mountain'):
+            surface_relief=[round((h(i/2,j/2)*recipe['relief']+.09*field(((i/4-.5)*3.6,(j/4-.5)*3.6,2)))*math.sin(math.pi*i/4)*math.sin(math.pi*j/4),6) for j in range(5) for i in range(5)]
+        if s=='boulder':boulder(h,mat,n)
+        elif s in ('grass','shrub'):green_blades(recipe,mat,fraction,shrub=s=='shrub')
+        else:
+            surface(recipe,h,mat,n)
+            if s in ('river','shallows','waterfall'):liquid(recipe,n,folder)
+            elif recipe.get('scatter'):green_blades(recipe,mat,fraction,flowers=recipe['scatter']=='flowers')
+        objects=[o for o in bpy.context.scene.objects if o.type=='MESH']
+        tris=sum(len(p.vertices)-2 for o in objects for p in o.data.polygons)
+        path=root/(level+'.glb')
+        bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,export_apply=True,export_texcoords=True,export_normals=True,export_tangents=True)
+        rows.append({'level':level,'file':path.name,'bytes':path.stat().st_size,'sha256':sha(path),'triangles':tris})
+        if not a.no_render:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            bpy.ops.import_scene.gltf(filepath=str(path))
+            render(root/(level+'.png'),[o for o in bpy.context.scene.objects if o.type=='MESH'])
+    meta={'recipe':recipe,'source':source,'models':rows,'visualApproved':False,'approved':False,'registryMutation':False,'cyclesRendered':not a.no_render,'surfaceRelief':surface_relief}
+    (root/'candidate.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
+    print('DONE',recipe['key'],flush=True)
+
+a.output.mkdir(parents=True,exist_ok=True)
+recipes=json.loads(a.recipes.read_text())['items']
+for r in recipes:
+    if not a.keys or r['key'] in a.keys:run(r)
