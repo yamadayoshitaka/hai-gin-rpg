@@ -4121,3 +4121,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 原因：`109bd092` のPNG/JPEGシグネチャがPythonソース上で二重バックスラッシュのbyte literalになり、正しいPNGでも一致しない実装ミス。
 - `ef7451c8fba52511285832565db72d2b67253b21`：バイト列のエスケープを正しいPythonリテラルに修正。
 - `bf7c60204edf219919ac0a96b075183e3c5e157c`：テストのsubprocessをtext=Trueとして診断性を改善。変更後のActions合否は未確認。実写真PBR・実描画・スマホ実測は未実施。共通registry/2D/旧環境は不変更。
+
+### 2026-12-24 工程3：画像検証復旧・異常寸法とJPEG偽装の回帰追加
+- run `51584188381` conclusion=success：画像ヘッダー修正後、GLB生成・素材埋込契約・15 GLB構造・ワイヤーフレーム・artifactアップロードの全ステップ成功。
+- `86846e80c0b055fd98359f27de5899612aeafd38`：`qa/dev2-field-texture-import.test.py` に、正しいSHA256を持つゼロ幅PNGと、JPEG拡張子を偽装した不正ペイロードの拒否テストを追加。新変更のActions結果待ち。
+- JPEGはSOI/EOIの簡易検査のみで画像全体のデコード・寸法は未検証。写真PBR実素材・レンダリング・モバイル実測・承認登録は未実施。未承認候補のみ、registry/2D/旧環境不変更。
