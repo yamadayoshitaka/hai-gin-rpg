@@ -4183,3 +4183,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 既存人物バッチ `.github/workflows/dev2-envelope-candidate.yml` → `dev2-modules/objects/unified/person-engine/resolve_person_reference.py` → `profile_silhouette.py` / `multiview_dimensions.py` / `compare_envelope.py` / `envelope_proposal.py` / `envelope_deform.py` → `build_person.py` の流れを実ファイルで確認。MakeHuman CC0の人体メッシュ・163関節相当の人物リグ・スキン・アニメーション生成が人体固有であり、樹木へ直接適用しても自然な枝葉は生成されない。
 - 樹木への再利用候補は画像参照の検証・採寸、Blenderヘッドレス実行、GLB検証、候補未承認管理、Cycles品質描画、LOD比較。幹の分岐成長・枝葉メッシュ生成は樹木専用アルゴリズムが必要。人物用コードの直接変更は禁止、共有可能な品質ゲートを抽出してから導入する。
 - 本調査では樹木生成器の刷新・人物バッチの改修・registry登録・公開は未実施。旧環境不変更。
+
+### 2026-12-24 樹木専用Blender枝分岐生成器の初版
+- `e5b762793d364d4c7373e027e81fedf82bb36a89`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py`を新設。人物バッチと同様のBlenderヘッドレス/GLB出力を再利用しつつ、幹のテーパー、枝の分岐、枝先の小葉集合を木専用手続きで生成。広葉樹/針葉樹各near/mid/farの計6候補。生成物は未承認、registry非変更。現段階は簡易葉形状・単色材質で、写真PBR/実写級ではない。
+- `f7a0129d471178a9a1069eab25a7aa3bcbf6c697`：`.github/workflows/dev2-branching-trees.yml`新設。GLBヘッダー/6種網羅/未承認をCI検証し、artifactに隔離保存。実描画比較・LOD負荷・実機FPSは未検証。
+- 初回Actions結果待ち。人物バッチ/registry/2D/旧環境不変更。正式公開なし。
