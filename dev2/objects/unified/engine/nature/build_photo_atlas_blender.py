@@ -1,0 +1,111 @@
+"""Blender headless builder for provenance-checked photographed foliage cards.
+
+Run: blender -b --python-exit-code 1 --python build_photo_atlas_blender.py -- \
+  --manifest /absolute/path/atlas/manifest.json --output /absolute/path/review
+This produces UNAPPROVED standalone GLBs. Never modifies registry or 2D maps.
+"""
+import argparse
+import hashlib
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from validate_vegetation_atlas import validate
+
+p = argparse.ArgumentParser()
+p.add_argument("--manifest", type=Path, required=True)
+p.add_argument("--output", type=Path, required=True)
+p.add_argument("--seed", type=int, default=62013)
+args = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+
+asset_id = validate(args.manifest)
+manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+folder = args.manifest.resolve().parent
+args.output.mkdir(parents=True, exist_ok=True)
+levels = {"near": 160, "mid": 70, "far": 20}
+rows = []
+
+for level, count in levels.items():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    rng = random.Random(args.seed)
+    material = bpy.data.materials.new("PhotographedFoliageAlphaPBR")
+    material.use_nodes = True
+    material.use_backface_culling = False
+    nodes = material.node_tree.nodes
+    links = material.node_tree.links
+    bsdf = nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.78
+    bsdf.inputs["Metallic"].default_value = 0.0
+    color = nodes.new("ShaderNodeTexImage")
+    color.image = bpy.data.images.load(str(folder / manifest["images"]["color"]["file"]))
+    color.image.pack()
+    color.image.colorspace_settings.name = "sRGB"
+    alpha = nodes.new("ShaderNodeTexImage")
+    alpha.image = bpy.data.images.load(str(folder / manifest["images"]["alpha"]["file"]))
+    alpha.image.pack()
+    alpha.image.colorspace_settings.name = "Non-Color"
+    links.new(color.outputs["Color"], bsdf.inputs["Base Color"])
+    links.new(alpha.outputs["Color"], bsdf.inputs["Alpha"])
+    material.surface_render_method = "DITHERED"
+    verts, faces, uvs = [], [], []
+    for i in range(count):
+        # Deterministic irregular patches and multi-species atlas subregions are
+        # supplied by manifest regions; never sample the entire atlas per card.
+        regions = manifest.get("regions", [])
+        if not regions:
+            raise ValueError("regions are required: photographed leaf silhouettes must be isolated")
+        region = regions[rng.randrange(len(regions))]
+        u0, v0, u1, v1 = region["uv"]
+        if not (0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1):
+            raise ValueError("invalid atlas region UV")
+        angle = rng.random() * math.tau
+        radius = 1.72 * math.sqrt(rng.random())
+        x, y = radius * math.cos(angle), radius * math.sin(angle)
+        z = rng.uniform(0.035, 0.10)
+        height = rng.uniform(0.11, 0.29)
+        width = height * rng.uniform(0.28, 0.52)
+        yaw = rng.random() * math.tau
+        right = Vector((math.cos(yaw), math.sin(yaw), 0))
+        lean = Vector((rng.uniform(-.11, .11), rng.uniform(-.11, .11), height))
+        center = Vector((x, y, z))
+        offset = len(verts)
+        for pt in (center-right*width/2, center+right*width/2,
+                   center+lean+right*width/2, center+lean-right*width/2):
+            verts.append(tuple(pt))
+        faces.append((offset, offset+1, offset+2, offset+3))
+        uvs.extend(((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
+    mesh = bpy.data.meshes.new("PhotographedFoliageMesh")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new("PhotographedFoliageCards", mesh)
+    bpy.context.collection.objects.link(obj)
+    mesh.materials.append(material)
+    uv_layer = mesh.uv_layers.new(name="AtlasUV")
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            uv_layer.data[li].uv = uvs[mesh.loops[li].vertex_index]
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    output = args.output / (level + ".glb")
+    bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
+                              use_selection=True, export_yup=True, export_texcoords=True)
+    rows.append({"level": level, "file": output.name, "triangles": count*2,
+                 "bytes": output.stat().st_size,
+                 "sha256": hashlib.sha256(output.read_bytes()).hexdigest()})
+
+(args.output / "candidate.json").write_text(json.dumps({
+    "assetId": asset_id, "sourceManifest": str(args.manifest),
+    "source": manifest, "models": rows,
+    "approved": False, "visualApproved": False,
+    "registryMutation": False, "cyclesRendered": False,
+    "status": "UNAPPROVED_ATLAS_PROTOTYPE",
+}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("PHOTO_ATLAS_GLBS_UNAPPROVED", asset_id, rows)
