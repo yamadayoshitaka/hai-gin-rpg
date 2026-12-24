@@ -4084,3 +4084,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 工程3：LOD候補の幾何構造ゲート追加
 - `484b6bc447f039b10f99f21e77f3f34006893999`：`dev2-field-prop-candidates.yml` の15 GLB検証に、POSITION数>0、3軸のAABB非ゼロ幅、異常な座標絶対値1000以上の拒否、各primitiveの三角形index数が正かつ3の倍数であることを追加。既存法線・UV・LOD単調減少の検査を維持。
 - これは形状破損の簡易ゲートであり自然なシルエット、非退化三角形、写真PBR、実描画合格を証明しない。Actionsの新変更結果待ち。候補は未承認、共通マスタと2D配置は不変更。旧環境不変更。
+
+### 2026-12-24 工程3：樹木・低木の樹冠シルエット試作改善
+- run `51582571681` conclusion=success：GLB幾何構造ゲート合格。
+- `33fd9976ade9e8391289773181c93ada3c262038`：`build_field_candidates.py` のcrownにXZオフセットを追加。広葉樹はnearで4房、midで2房、farで1房、低木はnearで3房、midで2房、farで1房とし、単一球状のシルエットを軽減。LOD削減を維持する意図の未承認候補改修。
+- 未検証：変更後Actions結果、実描画の自然さ、実写写真PBR、樹冠の枝葉造形、モバイル性能。共通registry・2D配置・旧環境は変更なし。
