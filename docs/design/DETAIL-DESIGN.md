@@ -3551,3 +3551,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実描画artifact `17732057114` の `map_passage-3d.png` と `road_guardrail-overview.png` を前回画像と同解像度412x915で比較。差分画素11234/376980、33035/376980。metrics.jsonのerrors=[]、選択/配置/Undo成功。
 - 実画像目視：草地・街道・山の格子継ぎ目が依然明瞭、通常視点の上部に黒い地形面、単色の空と不自然な境界。v4は写実品質不合格。変更画素数は改善証明ではない。
 - 次工程：登録GLBの面配置とシェーダの座標系を計測し、黒面・格子の原因を切り分ける。画像素材と2D配置はマスタ一元管理のまま維持。
+
+### 2026-12-24 地形描画メッシュの4x4細分化
+- `cb6acbf14e4569aa482e7dbba72b86071449a450`：`dev2-modules/objects/map-studio/compile.mjs` のregistered-placement-surface groundを、1チップ4頂点2三角形から25頂点32三角形へ変更。既存四隅の高さを双線形補間、隣接セルと共有する角法線を補間して正規化。高さ・配置・オブジェクトマスタ・当たり判定の意味は変更なし。
+- 目的：地形陰影の角張き低減。双線形補間のため地形起伏の追加や曲面化の完成を意味しない。メッシュ量増加のため実機性能評価が必要。
+- 起動Actions：integration `51497649855`、continent render `51497649863`、REG04 `51497649921`、terrain `51497649823`、REG05 `51497649857`、bundle `51497649887`、REG07 `51497649815`。記録時は未完了。
