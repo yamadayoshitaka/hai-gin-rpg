@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Generate isolated UNAPPROVED 3D field prototypes; never edit the canonical registry.
+Geometry-only review candidates: not photographic PBR and not production-ready.
+"""
+import argparse,json,math,struct
+from pathlib import Path
+
+SPECS={
+ "broadleaf_tree":("広葉樹", "nature/tree", 5.5),
+ "conifer_tree":("針葉樹", "nature/tree", 6.8),
+ "shrub":("低木", "nature/vegetation", 1.6),
+ "boulder":("巨岩", "nature/rock", 2.3),
+ "fallen_log":("倒木", "nature/wood", 3.6),
+}
+COLORS={"bark":[.25,.14,.08,1],"leaves":[.16,.32,.12,1],"rock":[.38,.37,.34,1]}
+
+def build(name,path):
+ verts=[];indices=[];parts=[]
+ def mesh(pts,faces,material):
+  start=len(verts)//3
+  verts.extend(v for p in pts for v in p)
+  first=len(indices)
+  indices.extend(start+i for face in faces for i in face)
+  parts.append((first,len(indices)-first,material))
+ def cylinder(radius,height,y=0,axis="y",sides=10,material="bark"):
+  pts=[]
+  for h in (0,height):
+   for i in range(sides):
+    t=2*math.pi*i/sides
+    if axis=="y":pts.append((radius*math.cos(t),y+h,radius*math.sin(t)))
+    else:pts.append((h-height/2,y+radius*math.cos(t),radius*math.sin(t)))
+  faces=[]
+  for i in range(sides):
+   j=(i+1)%sides;faces.extend(((i,j,sides+j),(i,sides+j,sides+i)))
+  mesh(pts,faces,material)
+ def crown(radius,y,height,material="leaves",sides=12):
+  pts=[(0,y+height,0)]
+  for j in range(1,4):
+   phi=math.pi*j/4
+   for i in range(sides):
+    t=2*math.pi*i/sides
+    rough=1+.08*math.sin(i*4.7+j*3.2)
+    pts.append((radius*math.sin(phi)*math.cos(t)*rough,y+height*math.cos(phi),radius*math.sin(phi)*math.sin(t)*rough))
+  pts.append((0,y-height,0));faces=[]
+  for i in range(sides):faces.append((0,1+i,1+(i+1)%sides))
+  for j in range(2):
+   a=1+j*sides;b=a+sides
+   for i in range(sides):
+    k=(i+1)%sides;faces.extend(((a+i,b+i,a+k),(a+k,b+i,b+k)))
+  end=len(pts)-1;last=1+2*sides
+  for i in range(sides):faces.append((last+i,end,last+(i+1)%sides))
+  mesh(pts,faces,material)
+ if name=="broadleaf_tree":
+  cylinder(.22,3.1);crown(1.75,3.7,1.65)
+ elif name=="conifer_tree":
+  cylinder(.2,5.4)
+  for y,r in [(2.3,1.8),(3.4,1.45),(4.5,1.0),(5.5,.55)]:crown(r,y,.85)
+ elif name=="shrub":
+  cylinder(.09,.45);crown(.85,.85,.65)
+ elif name=="boulder":
+  crown(1.1,1.1,1.05,"rock",9)
+ elif name=="fallen_log":
+  cylinder(.34,3.6,.4,"x",12)
+ else:raise ValueError(name)
+ vb=struct.pack("<"+"f"*len(verts),*verts)
+ ib=struct.pack("<"+"I"*len(indices),*indices)
+ blob=vb+ib
+ views=[{"buffer":0,"byteOffset":0,"byteLength":len(vb),"target":34962},{"buffer":0,"byteOffset":len(vb),"byteLength":len(ib),"target":34963}]
+ n=len(verts)//3
+ acc=[{"bufferView":0,"componentType":5126,"count":n,"type":"VEC3","min":[min(verts[i::3]) for i in range(3)],"max":[max(verts[i::3]) for i in range(3)]}]
+ primitives=[]
+ for first,count,mat in parts:
+  acc.append({"bufferView":1,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
+  primitives.append({"attributes":{"POSITION":0},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
+ doc={"asset":{"version":"2.0","generator":"DEV2 unapproved geometry prototype"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":primitives}],"materials":[{"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":0,"roughnessFactor":1},"doubleSided":True} for c in COLORS.values()],"buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
+ js=json.dumps(doc,separators=(",",":")).encode()
+ js+=b" "*((-len(js))%4);blob+=b"\\0"*((-len(blob))%4)
+ size=12+8+len(js)+8+len(blob)
+ path.write_bytes(struct.pack("<4sII",b"glTF",2,size)+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),b"BIN\\0")+blob)
+ return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"geometry-only; photographic PBR, LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument("out",type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ rows=[build(name,a.out/(name+".glb")) for name in SPECS]
+ (a.out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"source":"isolated-review-only","registryMutation":False,"entries":rows},ensure_ascii=False,indent=2))
+ print(json.dumps({"candidates":len(rows),"triangles":sum(x["triangleCount"] for x in rows),"approved":0}))
+if __name__=="__main__":main()
