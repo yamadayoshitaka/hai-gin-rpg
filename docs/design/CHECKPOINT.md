@@ -430,3 +430,8 @@
 - `06f5218e`：`object-graph-ui.test.mjs` に、`stage_candidates.py` の全候補preflightと5回上限判定がディレクトリ作成・GLB/画像コピーより前にあることを検査する回帰を追加。
 - 先行コミット `4b608e0f` のREG04 Run `51667261226` とREG07 Run `51667261462` は成功。他のActionsは確認時点で実行中。今回の追加テストを含む最新Runの成功は未確認。
 - 自然物3候補は品質不合格のまま非アクティブ。新方式GLB生成・2D配置・3D実描画は未実施。
+
+## 2026-12-25 第4回Cycles証跡を実画像で再確認
+- Artifact `17799663833` の保存ZIP `dev2-nature-fourth-review.zip` から near/mid/far 計9枚のJPGを再確認。草原は均一で地表の植生が人工的、花畑は花が反復的に散布され、草群落は細い針状の草で写実合格には達しない。3種類とも品質不合格・配置禁止を維持。
+- 同ZIPのcandidate.json実測triangle: grassland 33096/16816/2606、flowermeadow 36190/18664/3376、grass 10000/5944/1986（near/mid/far）。上限は守るが外観品質とは別問題。
+- `06f5218e` のobject graph audit Run `51667325538`、REG04 `51667325520`、REG05 `51667325543`、REG07 `51667325560` は成功。統合Run `51667325608` は確認時点でqueued。
