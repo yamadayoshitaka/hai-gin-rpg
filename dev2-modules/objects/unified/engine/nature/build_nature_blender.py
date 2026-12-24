@@ -126,7 +126,11 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
     v=[];f=[];uv=[]
     base_count=3600 if recipe['shape']=='ground' else 1250
     if shrub:base_count=850
+    # The release gate enforces <=4000 triangles for far LOD.
+    # Preserve near-field density, but cap distant individual blades instead
+    # of weakening the mobile polygon budget.
     count=max(24,int(base_count*(fraction**.65)))
+    if fraction<.2:count=min(count,420 if recipe['shape']=='ground' else 500)
     for i in range(count):
         az=rng.random()*math.tau
         if recipe['shape']=='ground':
