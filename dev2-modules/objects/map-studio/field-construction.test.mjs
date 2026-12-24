@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {mapPreviewObjects,buildObjectGraph} from '../object-graph.mjs';
+import {mapPreviewObjects,buildObjectGraph,isPhotorealisticApproved} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
+const reviewedQuality={photorealistic:true,geometry:true,pbrMaterials:true,seams:true,mobilePerformance:true,evidence:'individual-viewer-review/example'};
 const layout=JSON.parse(readFileSync(new URL('./erindor-field.json',import.meta.url),'utf8'));
 const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
 test('reset map is empty and old construction plan is gone',()=>{
@@ -17,12 +18,12 @@ test('all 19 generated models remain resolvable without approval',()=>{
 });
 test('unreviewed map tiles remain registered but cannot be placed',()=>{
  const placeable=mapPreviewObjects(registry);
- for(const row of registry.items.filter(x=>x.categoryId==='map_tile'&&x.qualityReview?.photorealistic!==true))
+ for(const row of registry.items.filter(x=>x.categoryId==='map_tile'&&!isPhotorealisticApproved(x)))
   assert.equal(placeable.has(row.id),false,row.id);
 });
 
 test('central registry GLBs compile from authored 2D terrain and tree placements into 3D instances',()=>{
- const reviewed={...registry,items:registry.items.map(row=>['NATURE_REBUILD_GRASSLAND','NATURE_TREE_BROADLEAF_001'].includes(row.id)?{...row,qualityReview:{photorealistic:true}}:row)};
+ const reviewed={...registry,items:registry.items.map(row=>['NATURE_REBUILD_GRASSLAND','NATURE_TREE_BROADLEAF_001'].includes(row.id)?{...row,qualityReview:reviewedQuality}:row)};
  const assets=mapPreviewObjects(reviewed);
  const source=[{assetId:'NATURE_REBUILD_GRASSLAND',x:0,z:0,height:0,rotation:0,layer:0},{assetId:'NATURE_TREE_BROADLEAF_001',x:0,z:0,height:0,rotation:0,layer:1}];
  const compiled=compilePlacements(source,assets,{width:2,height:2,cellSizeM:4});
@@ -41,4 +42,12 @@ test('quality gate never accepts an unreviewed tile by default',()=>{
  assert.equal(original.has(candidate.id),false);
  const reviewed={...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:{photorealistic:true}}:x)};
  assert.equal(mapPreviewObjects(reviewed).has(candidate.id),true);
+});
+
+test('photorealism cannot pass with a lone boolean or missing review evidence',()=>{
+ const item=registry.items.find(x=>x.id==='NATURE_REBUILD_GRASSLAND');
+ assert.equal(isPhotorealisticApproved({...item,qualityReview:{photorealistic:true}}),false);
+ assert.equal(isPhotorealisticApproved({...item,qualityReview:{...reviewedQuality,evidence:''}}),false);
+ assert.equal(isPhotorealisticApproved({...item,qualityReview:{...reviewedQuality,seams:false}}),false);
+ assert.equal(isPhotorealisticApproved({...item,qualityReview:reviewedQuality}),true);
 });
