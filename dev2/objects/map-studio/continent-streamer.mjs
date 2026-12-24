@@ -21,17 +21,18 @@ export function neighborSectors(column,row,grid=ERINDOR_GRID,radius=1){
 // An absent sector returns null; it is never replaced by synthetic unregistered terrain.
 export function createSectorStreamer({loadSector,unloadSector=()=>{},grid=ERINDOR_GRID,radius=1}){
  if(typeof loadSector!=='function')throw Error('loadSector required');
- const loaded=new Map(),pending=new Map();let generation=0,disposed=false;
+ const loaded=new Map(),pending=new Map(),missing=new Set();
+ let disposed=false,requestId=0;
  async function update(cellX,cellZ){
   if(disposed)return {current:null,loaded:[]};
   const current=sectorAtCell(cellX,cellZ,grid);
   if(!current)return {current:null,loaded:[...loaded.keys()]};
   const targets=neighborSectors(current.column,current.row,grid,radius);
   const wanted=new Set(targets.map(s=>s.key));
-  const gen=++generation;
+  const mine=++requestId;
   for(const [key,value] of loaded)if(!wanted.has(key)){loaded.delete(key);unloadSector(value,key)}
   await Promise.all(targets.map(async sector=>{
-   if(loaded.has(sector.key))return;
+   if(loaded.has(sector.key)||missing.has(sector.key))return;
    let task=pending.get(sector.key);
    if(!task){
     task=Promise.resolve().then(()=>loadSector(sector.column,sector.row));
@@ -40,10 +41,17 @@ export function createSectorStreamer({loadSector,unloadSector=()=>{},grid=ERINDO
    }
    try{
     const data=await task;
-    if(data!=null&&!disposed&&gen===generation&&wanted.has(sector.key))loaded.set(sector.key,data);
-   }catch(e){if(!disposed&&gen===generation)throw e}
+    if(disposed||mine!==requestId)return;
+    if(data==null){missing.add(sector.key);return}
+    if(wanted.has(sector.key)&&!loaded.has(sector.key))loaded.set(sector.key,data);
+   }catch(error){if(!disposed&&mine===requestId)throw error}
   }));
   return {current,loaded:[...loaded.keys()]};
  }
- return {update,loaded,dispose(){disposed=true;generation++;for(const [key,value] of loaded)unloadSector(value,key);loaded.clear();pending.clear()}};
+ return {update,loaded,dispose(){
+  if(disposed)return;
+  disposed=true;requestId++;
+  for(const [key,value] of loaded)unloadSector(value,key);
+  loaded.clear();pending.clear();missing.clear();
+ }};
 }

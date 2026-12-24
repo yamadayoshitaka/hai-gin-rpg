@@ -44,3 +44,24 @@ test('local preview coordinates map to the correct continent sector',()=>{
  assert.equal(continentCellFromLocalMeters(0,0,10,0),null);
  assert.equal(continentCellFromLocalMeters(NaN,0,0,0),null);
 });
+
+test('missing 2D sectors are not fetched repeatedly during navigation',async()=>{
+ let requests=0;
+ const streamer=createSectorStreamer({loadSector:async()=>{requests++;return null}});
+ await streamer.update(0,0);
+ await streamer.update(1,1);
+ await streamer.update(2,2);
+ assert.equal(requests,4);
+ streamer.dispose();
+});
+test('dispose prevents late async sector results from being restored',async()=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve});
+ const streamer=createSectorStreamer({loadSector:async()=>{await gate;return {id:'late'}}});
+ const request=streamer.update(0,0);
+ streamer.dispose();
+ release();
+ await request;
+ assert.equal(streamer.loaded.size,0);
+ assert.deepEqual(await streamer.update(0,0),{current:null,loaded:[]});
+});
