@@ -81,3 +81,8 @@
 - CI原因② `unified/engine/verify_artifacts.py` が全候補に `active!=false` を要求し、品質未合格の正当な非アクティブ候補を拒否。修正コミット `7f466a9b`：`_REVISION` は `active=false` かつ品質証拠なしを必須化し、通常候補・GLB構文・SHA256・Khronos検証は維持。直前統合Run `51660697778` 失敗。REG04 `51660697630`、REG05 `51660697802`、REG07 `51660697573` 成功。
 - `7f466a9b` の統合Run `51660828628` は確認時点実行中。生成Run `51660053864` は生成・回帰成功、実JPG9枚を含む `dev2-nature-review` artifact存在。ただしJPGの実目視、実機3D描画、品質合格、2D配置、公開の最終結果は未確認。未合格候補の2D配置を禁止する。
 - 対象ファイル：`dev2-modules/objects/map-studio/field-construction.test.mjs`、`dev2-modules/objects/unified/engine/verify_artifacts.py`。今回の設計更新時点で旧環境の変更は行わない。
+
+### 5I. 自然物PBR素材の出典方式と品質ゲート（2026-12-25）
+- `nature/recipes.json` の `Grass002` はambientCGの公開素材ページ上で制作方式が `Procedural` と明記されている。従来のコード内コメントにある「photogrammetry input」「authentic CC0 PBR source」を、写真測量による実写素材であるとの保証として扱ってはならない。CC0ライセンス・PBRマップの存在と写真測量由来は別条件。
+- 自然物の写実合格には出典素材の取得可否だけでなく、制作方式の確認、Cycles近中遠景の画像評価、GLB/PBR/LOD/継ぎ目の回帰、個別ビューア確認が必要。素材がProceduralなら実写素材として虚偽表示しない。品質基準を緩和しない。
+- ambientCG `get?file=...` は公式のダウンロード形式だが、DEV2 Actions上で接続タイムアウトを確認。現時点で代替URL・代替素材の取得成功は未確認。未合格候補の有効化・2D配置禁止を維持する。
