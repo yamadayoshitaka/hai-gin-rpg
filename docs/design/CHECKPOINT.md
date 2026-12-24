@@ -435,3 +435,8 @@
 - Artifact `17799663833` の保存ZIP `dev2-nature-fourth-review.zip` から near/mid/far 計9枚のJPGを再確認。草原は均一で地表の植生が人工的、花畑は花が反復的に散布され、草群落は細い針状の草で写実合格には達しない。3種類とも品質不合格・配置禁止を維持。
 - 同ZIPのcandidate.json実測triangle: grassland 33096/16816/2606、flowermeadow 36190/18664/3376、grass 10000/5944/1986（near/mid/far）。上限は守るが外観品質とは別問題。
 - `06f5218e` のobject graph audit Run `51667325538`、REG04 `51667325520`、REG05 `51667325543`、REG07 `51667325560` は成功。統合Run `51667325608` は確認時点でqueued。
+
+## 2026-12-25 実写植物アトラス入力ゲート実装
+- `eefbeb2c`、`32612849`：`unified/engine/nature/validate_vegetation_atlas.py` 新設。素材出典・作者・ライセンスURL・商用利用/再配布/改変許諾・撮影由来・取得日・カラー/透過画像SHA256・512px以上・同寸法・透過と不透過の両方の存在を事前検査。RGBA/LAはAlphaチャンネルを検査。パストラバーサルを拒否。
+- これは素材入力の検査器であり、**実写素材の入手、出典の外部真偽確認、アトラスGLB生成、Cycles実画像、個別品質合格は未達**。素材が未投入の状態で合格を宣言しない。
+- `06f5218e` DEV2 isolated integration Run `51667325608` 成功、object graph audit・REG04/05/07成功。
