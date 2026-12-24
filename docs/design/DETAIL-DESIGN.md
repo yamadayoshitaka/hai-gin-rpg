@@ -3452,3 +3452,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `82091850878b34ed65de3a01bc5f4b06a86502ff`：現行マスタの4m地表寸法に候補メッシュを一致、三角形の表裏を法線に合わせ修正、cliff専用形状、GLBヘッダ・accessor・bufferView範囲の構造検証を追加。候補のみで正式資産更新なし。
 - `6cac8f30b6312acd1fc9660a18d48dde7fa901b2`：旧削除GLBの自動再生成・コミットを禁止したまま、ワークフローを一時ディレクトリへの現行マスタ候補生成・12地表/4専用型の構造検証・短期artifactに変更。GitHub contents書込権限なし。正式登録・統合・公開はしない。
 - Actions成功/実描画/写真PBR品質/実機FPSは未確認。水・滝・浅瀬・溶岩は専用生成未実装。旧環境変更なし。
+
+### 2026-12-24 隔離地形候補CIの実行結果
+- Run `51470864481`（workflow `DEV2 canonical terrain candidate validation`、job `159059381652`）completed/success。checkout、Python、現行マスタに基づく候補生成と12地表/4専用型の検証、artifactアップロードの全ステップsuccess。承認済みGLBへの書き込みなし。
+- 合格範囲は候補GLB構造とマスタID整合性。写真PBR・実描画・FPS・公開・4専用型の完成は未検証/未完了。次は現行3D地形描画への材質接続と実画像回帰。
