@@ -161,6 +161,10 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
         pv=[];pf=[];pu=[]
         for i in range(max(8,int(105*fraction))):
             x,y=rng.uniform(-1.8,1.8),rng.uniform(-1.8,1.8);z=rng.uniform(.12,.25)
+            if terrain_bvh is not None:
+                hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
+                if hit is None:continue
+                z+=hit.z
             for k in range(5):
                 q=k*math.tau/5+rng.uniform(-.1,.1);d=Vector((math.cos(q),math.sin(q),0));s=Vector((-d.y,d.x,0))
                 c=Vector((x,y,z));idx=len(pv)
