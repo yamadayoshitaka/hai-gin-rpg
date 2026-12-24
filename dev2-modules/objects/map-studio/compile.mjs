@@ -27,7 +27,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
  const expanded=[];
  for(const [index,p] of placements.entries()){
   const a=assets.get(p?.assetId);
-  if(a?.categoryId==='map_tile'&&(p.widthCells!=null||p.depthCells!=null)){
+  if(a?.categoryId==='map_tile'&&a.assetType!=='vegetation'&&(p.widthCells!=null||p.depthCells!=null)){
    const w=p.widthCells??1,d=p.depthCells??1,pitch=p.pitch||0,roll=p.roll||0;
    if(![w,d].every(n=>Number.isInteger(n)&&n>=1&&n<=32)||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x+w>width||p.z+d>height||!Number.isFinite(p.height)||!Number.isFinite(pitch)||!Number.isFinite(roll)||Math.abs(pitch)>45||Math.abs(roll)>45||(p.rotation||0)!==0||(p.layer||0)!==0||a.materialCandidateRequirements?.surfaceType==='water'||(p.scale??[1,1,1]).some(n=>n!==1)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_tile_dimensions'});continue;}
    const gx=Math.tan(roll*Math.PI/180)*cellSizeM,gz=-Math.tan(pitch*Math.PI/180)*cellSizeM;
@@ -52,7 +52,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
   }
   const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
-  const tile=a.categoryId==='map_tile',water=a.materialCandidateRequirements?.surfaceType==='water';
+  const tile=a.categoryId==='map_tile'&&a.assetType!=='vegetation',water=a.materialCandidateRequirements?.surfaceType==='water';
   const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
   const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM+(tile?0:(p.offsetXM||0)),p.height+layer*.02,(p.z+.5)*cellSizeM+(tile?0:(p.offsetZM||0))];
   const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
