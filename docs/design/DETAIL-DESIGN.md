@@ -4115,3 +4115,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `109bd09264c5d0cc04f3bdc91c4aaf22a0575f49`：`build_field_candidates.py` でSHA256検査後にPNGシグネチャ/IHDR/寸法（1～8192）、JPEG SOI/EOI簡易ヘッダを確認し、不正画像をGLBへ埋め込まない。JPEG寸法・完全なデコード可否は検証していない。
 - `d4c0369f626757bc7c6040852ce2951bcb882bda`：正しいSHA256を申告した不正PNGでも拒否する回帰テストを追加。新Actions結果待ち。
 - 写真PBR実素材の入手・画像内容検証・実描画・実機測定・承認は未実施。未承認候補、registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：画像ヘッダー検証の回帰失敗を修正
+- run `51584008180` conclusion=failure。`Build review-only GLBs` はsuccess、`Verify licensed texture embedding and rejection gates` がfailure。テストの最初のGLB生成 subprocess が終了コード1を返した。ログは子プロセスstderrを出しておらず、直接例外文言は取得できていない。
+- 原因：`109bd092` のPNG/JPEGシグネチャがPythonソース上で二重バックスラッシュのbyte literalになり、正しいPNGでも一致しない実装ミス。
+- `ef7451c8fba52511285832565db72d2b67253b21`：バイト列のエスケープを正しいPythonリテラルに修正。
+- `bf7c60204edf219919ac0a96b075183e3c5e157c`：テストのsubprocessをtext=Trueとして診断性を改善。変更後のActions合否は未確認。実写真PBR・実描画・スマホ実測は未実施。共通registry/2D/旧環境は不変更。
