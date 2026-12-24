@@ -66,5 +66,14 @@
   ],
   "fieldPlanRegressionPassed": 146,
   "fieldPlanActualApply": "blocked; unapproved required roles",
-  "fieldPlanRender": "not performed"
+  "fieldPlanRender": "not performed",
+  "fieldPlanCommit": "52762b6069ea6edae51103abc74c3849d63766d6",
+  "fieldPlanIntegrationRun": 51646951651,
+  "fieldPlanIntegrationResult": "4/4 construction tests passed; blocked by missing grassland visual approval; publication skipped",
+  "fieldPlanRegistrationChecks": {
+    "REG04": 51646951655,
+    "REG05": 51646951758,
+    "REG07": 51646951606,
+    "result": "success"
+  }
 }
