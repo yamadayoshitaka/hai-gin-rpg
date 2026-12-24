@@ -192,7 +192,7 @@ test('four-way PBR junction prioritizes registered overlay from all four directi
  const fallback=block.indexOf('if(cell.x>0.&&leftId>.5');
  assert.equal(priorityChecks.length,4);
  assert.ok(priorityChecks.every(index=>index<fallback),'all overlay checks must precede ordinary fallback');
- assert.match(shader,/dev2-registered-pbr-v16-fourway-priority-/);
+ assert.match(shader,/dev2-registered-pbr-v17-road-edge-feather-/);
 });
 
 test('registered seam priority selects the same overlay at a four-way material junction',()=>{
@@ -254,4 +254,12 @@ test('standard roadside guardrails clear the registered road footprint',()=>{
   assert.ok(innerEdge>=roadEdge+.04&&innerEdge<=roadEdge+.15,
    'guardrail base must sit 4-15cm outside the road, row '+rail.z+': '+(innerEdge-roadEdge));
  }
+});
+
+test('registered road edge feather preserves road core and limits blending to 8cm',()=>{
+ const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ assert.match(shader,/float feather=\.08\/terrainCell/);
+ assert.match(shader,/straightTerrain\(own\)/);
+ assert.match(shader,/id!=own&&!straightTerrain\(id\)/);
+ assert.match(shader,/mixAmount=\.25\*/);
 });
