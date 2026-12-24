@@ -13,7 +13,7 @@ const continentGrid=continentNode?.continentGrid;
 if(!continentGrid||continentGrid.sectorColumns!==10||continentGrid.sectorRows!==10)throw Error('大陸区画定義がありません');
 const authored=new Map();
 for(const a of [continentGrid.loadedSector,...(continentGrid.authoredSectors||[])])if(a&&Number.isInteger(a.column)&&Number.isInteger(a.row)&&a.layoutPath)authored.set(a.column+','+a.row,a.layoutPath);
-const selectedSector=[...authored].find(([,path])=>path===layoutName)?.[0]||(/^erindor-sector-(\\d+)-(\\d+)\\.json$/.test(layoutName)?layoutName.match(/^erindor-sector-(\\d+)-(\\d+)\\.json$/).slice(1).join(','):null);
+const selectedSector=[...authored].find(([,path])=>path===layoutName)?.[0]||(/^erindor-sector-([0-9]+)-([0-9]+)[.]json$/.test(layoutName)?layoutName.match(/^erindor-sector-([0-9]+)-([0-9]+)[.]json$/).slice(1).join(','):null);
 if(selectedSector){
  const [col,row]=selectedSector.split(',').map(Number);
  if(col<0||col>=10||row<0||row>=10)throw Error('区画番号が範囲外です');
@@ -90,7 +90,7 @@ $('merge-expansion').onclick=async()=>{
 $('preview').onclick=async()=>{try{const data=await fetch('../registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('共通マスタ HTTP '+r.status);return r.json()});await saveChain;const compiled=compilePlacements(placements,mapPreviewObjects(data),{width:W,height:H,cellSizeM:2});await writeTransfer(transferKey,compiled);location.href='./viewer.html?editor=1&layout='+encodeURIComponent(layoutName)+'&v=placement-v2-'+Date.now()}catch(e){$('status').textContent='3D表示エラー: '+e.message}};
 let refreshAssets=()=>{};
 try{const response=await fetch('../registry.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('登録マスタ HTTP '+response.status);const data=await response.json();assets=mapPreviewObjects(data);items=[...assets.values()];const categories=[...new Set(items.map(a=>a.categoryId||a.domain||'other'))];const labels={map_tile:'マップチップ',map_assembly:'マップASSY',building:'建造物',furniture:'家具',person:'人物',object:'自然物・その他'};$('category').replaceChildren(...categories.map(id=>new Option(labels[id]||id,id)));refreshAssets=()=>{const category=$('category').value;const visible=items.filter(a=>(a.categoryId||a.domain||'other')===category);$('asset').replaceChildren(...visible.map(a=>new Option(a.name+(a.status==='candidate'?'（未承認）':''),a.id)));};$('category').onchange=refreshAssets;refreshAssets();const initialAsset=assets.get(new URLSearchParams(location.search).get('assetId'));if(initialAsset){$('category').value=initialAsset.categoryId||initialAsset.domain||'other';refreshAssets();$('asset').value=initialAsset.id;}loadTextures();try{
- const isUnbuilt=/^erindor-sector-\\d+-\\d+\\.json$/.test(layoutName)&&!([...authored.values()].includes(layoutName));
+ const isUnbuilt=/^erindor-sector-[0-9]+-[0-9]+[.]json$/.test(layoutName)&&!([...authored.values()].includes(layoutName));
  const layoutResponse=isUnbuilt?null:await fetch('./'+layoutName+'?v='+Date.now(),{cache:'no-store'});
  if(layoutResponse&&!layoutResponse.ok)throw Error('配置マップ HTTP '+layoutResponse.status);
  const layout=isUnbuilt?{width:continentGrid.sectorWidth,height:continentGrid.sectorHeight,placements:[]}:await layoutResponse.json();if(Number.isInteger(layout.width)&&Number.isInteger(layout.height)&&layout.width>=1&&layout.height>=1&&layout.width<=256&&layout.height<=192){W=layout.width;H=layout.height;$('map').width=W*S;$('map').height=H*S;}
