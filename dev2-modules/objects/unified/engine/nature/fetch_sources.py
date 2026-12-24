@@ -1,4 +1,4 @@
-"""Fetch new ambientCG CC0 photogrammetry input. No old terrain reuse."""
+"""Fetch licensed ambientCG CC0 PBR maps; source creation technique is not necessarily photographic."""
 import argparse, concurrent.futures, hashlib, io, json, pathlib, time, urllib.error, urllib.request, zipfile
 from PIL import Image
 HERE=pathlib.Path(__file__).resolve().parent
@@ -33,7 +33,7 @@ def fetch(asset,root):
             if len(match)!=1:
                 if key=='opacity':continue
                 raise ValueError(f'{asset} missing {key}')
-            # Preserve the actual photogrammetric bytes and provenance.
+            # Preserve the original CC0 PBR map bytes and source provenance.
             raw=z.read(match[0]); path=folder/(key+'.jpg')
             with Image.open(io.BytesIO(raw)) as im:
                 im.load()
