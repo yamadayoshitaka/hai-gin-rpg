@@ -32,7 +32,7 @@ def verify(root,release=False):
                 assert p.is_relative_to(root.resolve()) and p.is_file(),x['id']
     hierarchy=read(root/'map-studio/world-hierarchy.json')
     layout=[n['layoutPath'] for n in hierarchy['nodes'] if n.get('layoutPath')]
-    assert len(layout)==1 and re.fullmatch(r'[\\w-]+\\.json',layout[0]),'invalid single 2D map source'
+    assert len(layout)==1 and re.fullmatch(r'[A-Za-z0-9_-]+[.]json',layout[0]),'invalid single 2D map source'
     field=read(root/'map-studio'/layout[0])
     assert not list((root/'map-studio').glob('erindor-area-*.json')) and not list((root/'map-studio').glob('erindor-sector-*.json')) and not (root/'map-studio/erindor-layout.json').exists(),'old layouts remain'
     for p in field['placements']:
