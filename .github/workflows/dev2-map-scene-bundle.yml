@@ -20,7 +20,8 @@ jobs:
           node-version: '22'
       - name: Build runtime bundle
         run: |
-          npx --yes esbuild@0.25.12 dev2-modules/objects/map-studio/scene.mjs --bundle --format=esm --platform=browser --outfile=dev2-modules/objects/map-studio/scene.bundle.js
+          npm install --no-save --no-package-lock three@0.170.0 esbuild@0.25.12
+          npx esbuild dev2-modules/objects/map-studio/scene.mjs --bundle --format=esm --platform=browser --outfile=dev2-modules/objects/map-studio/scene.bundle.js
           node --check dev2-modules/objects/map-studio/scene.bundle.js
       - name: Commit generated bundle
         run: |
