@@ -275,3 +275,8 @@
 ## 2026-12-25 生成CIの同時実行キュー閉塞への対応
 - 旧Run `51657890610` がAPT更新でin_progressのまま、後続Run `51658984036` と `51659548039` はジョブなし。旧 `concurrency.group: dev2-nature-rebuild` の待機閉塞を回避するため、bounded-install版のみ `dev2-nature-rebuild-bounded-v2` に分離。`63386b66`。
 - 新グループでのジョブ開始、Blender実生成、実JPG品質、2D→3D実描画は引き続き確認が必要。旧ジョブは未停止。
+
+## 2026-12-25 実Cycles JPGをオブジェクトマスタに永続化
+- Run `51659709750`: 3種類×3LODの実GLB生成・Cycles JPG計9枚・Khronos検証が通過。登録段階で承認済み草原の上書き防止により失敗。別未承認候補IDで保護する修正 `20efe583`。
+- `stage_candidates.py` に各LODのJPEG SOI/EOI・5KB検証、GLB/PNG/JPGコピー、`reviewImages` のJPG参照を実装 `db57500b`。静的回帰テスト `f0e9ac7a`。
+- Run `51659852493` は回帰ジョブ成功、生成ジョブは依存関係構築中（確認時点）。この新修正の生成・登録成功、JPGの目視写実評価、2D→3D実描画は未検証。
