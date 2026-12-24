@@ -3516,3 +3516,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 疎な2DマップのPBRブレンド修正
 - `b0f5d245ded11fce98625f4999ef451717aebba1`：`terrain-blend.mjs` は従来 `compiled.walkCells.some(cell=>!lookup.has(cell.tile))` により未配置セルの `tile:null` も未登録扱いしてnullを返し、共有PBRブレンドを全面無効化していた。未配置セルはアトラスインデックス0とし、未登録の非nullタイルIDは引き続き拒否するよう修正。キャッシュキーv3。
 - 2Dマップに空きがある実際の編集中マップを対象とした原因修正。Actionsおよび実描画before/afterは未確認。未承認資産の自動承認なし、旧環境変更なし。
+
+### 2026-12-24 疎マップPBR修正後の実描画比較
+- `b0f5d245ded11fce98625f4999ef451717aebba1` の5 Actionsは全件success：terrain regression `51491430629`、REG04 `51491430729`、REG05 `51491430708`、REG07 `51491430669`、continent `51491430635`。大陸generate/render/integrateすべてsuccess。
+- 新実描画artifact `17729696906` をダウンロードし、前回 `17726663010` と同じ412x915ピクセルの `map_passage-3d.png` / `road_guardrail-3d.png` を比較。変更画素はそれぞれ7017/6800だが大部分の画面構図は同じで、格子境界・地表反復・単色空は残存。写実品質不合格。
+- 画像の表示ビルドはr59のまま。新しいシェーダが公開ビューアに実適用された証明は未取得。次工程は `scene.bundle.js` とモジュール読み込み導線の整合確認、共通マスタからのPBR有効化診断、品質改善後の同条件再描画。
