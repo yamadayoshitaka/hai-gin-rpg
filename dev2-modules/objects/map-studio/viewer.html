@@ -180,7 +180,19 @@ try{
  // Sector prefetch bridge: reads the active walk position, only fetches authored 2D layouts.
  // This does not yet attach sector geometry to Three.js; do not claim seamless rendering.
  const {createSectorStreamer,ERINDOR_GRID}=await import('./continent-streamer.mjs');
- const sectorLayouts=new Map([['0,0','./erindor-area-25.json']]);
+ const hierarchyResponse=await fetch('./world-hierarchy.json',{cache:'no-store'});
+ if(!hierarchyResponse.ok)throw Error('大陸マスタ取得失敗');
+ const hierarchy=await hierarchyResponse.json();
+ const continent=hierarchy.nodes?.find(n=>n.id==='erindor'&&n.kind==='continent');
+ const grid=continent?.continentGrid;
+ if(!grid||grid.sectorColumns!==10||grid.sectorRows!==10||grid.sectorWidth!==120||grid.sectorHeight!==90)throw Error('大陸区画定義が不正');
+ const sectorLayouts=new Map();
+ const first=grid.loadedSector;
+ if(first&&/^[a-z0-9-]+\.json$/i.test(first.layoutPath)&&Number.isInteger(first.column)&&Number.isInteger(first.row))sectorLayouts.set(first.column+','+first.row,'./'+first.layoutPath);
+ for(const sector of grid.authoredSectors||[]){
+  if(!Number.isInteger(sector.column)||!Number.isInteger(sector.row)||sector.column<0||sector.column>=grid.sectorColumns||sector.row<0||sector.row>=grid.sectorRows||typeof sector.layoutPath!=='string'||!/^[a-z0-9-]+\.json$/i.test(sector.layoutPath))throw Error('未登録または不正な区画定義');
+  sectorLayouts.set(sector.column+','+sector.row,'./'+sector.layoutPath);
+ }
  const sectorStreamer=createSectorStreamer({loadSector:async(column,row)=>{
   const path=sectorLayouts.get(column+','+row);if(!path)return null;
   const response=await fetch(path,{cache:'force-cache'});if(!response.ok)throw Error('区画2D取得失敗: '+path);
