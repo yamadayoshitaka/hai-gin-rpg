@@ -12,7 +12,25 @@
       "name": "エリンドル",
       "kind": "continent",
       "parentId": "silver-reign-world",
-      "layoutPath": "erindor-area-25.json"
+      "layoutPath": "erindor-area-25.json",
+      "continentGrid": {
+        "width": 1200,
+        "height": 900,
+        "cellSizeM": 2,
+        "sectorColumns": 10,
+        "sectorRows": 10,
+        "sectorWidth": 120,
+        "sectorHeight": 90,
+        "areaMultiplier": 100,
+        "sectorPolicy": "2d-authoring-only",
+        "loadedSector": {
+          "column": 0,
+          "row": 0,
+          "layoutPath": "erindor-area-25.json"
+        },
+        "unbuiltSectors": "not-yet-authored; never synthesize unregistered objects"
+      },
+      "description": "エリンドル大陸1つを100区画(10x10)に分割。現在の2D実配置は第1区画のみ。未制作区画は未配置扱い。"
     },
     {
       "id": "zepharis",
