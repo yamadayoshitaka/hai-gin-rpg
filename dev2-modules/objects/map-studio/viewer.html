@@ -200,14 +200,23 @@ try{
   if(layout.continentId!=='erindor'||layout.width!==ERINDOR_GRID.sectorWidth||layout.height!==ERINDOR_GRID.sectorHeight||!Array.isArray(layout.placements))throw Error('区画2D形式不正');
   return layout;
  }});
- let lastSectorCell='';
+ // The Three.js preview is local to one authored sector. Convert its walker
+ // coordinates into continent cells before requesting adjacent authored sectors.
+ const previewLayout=new URLSearchParams(location.search).get('layout');
+ const selectedSector=[...sectorLayouts.entries()].find(([,path])=>path==='./'+previewLayout)?.[0]
+  || (previewLayout?.match(/^erindor-sector-([0-9]+)-([0-9]+)[.]json$/)?.slice(1).join(','));
+ const [baseColumn,baseRow]=(selectedSector||'0,0').split(',').map(Number);
+ if(!Number.isInteger(baseColumn)||!Number.isInteger(baseRow)||baseColumn<0||baseColumn>=grid.sectorColumns||baseRow<0||baseRow>=grid.sectorRows)throw Error('表示区画座標が不正');
+ let lastSectorCell='',sectorBusy=false;
  const sectorTimer=setInterval(()=>{
   const position=window.DEV2_MAP_WALK_POSITION;
-  if(!position)return;
-  const x=Math.floor(position.x/ERINDOR_GRID.cellSizeM),z=Math.floor(position.z/ERINDOR_GRID.cellSizeM);
+  if(!position||sectorBusy)return;
+  const x=baseColumn*grid.sectorWidth+Math.floor(position.x/ERINDOR_GRID.cellSizeM);
+  const z=baseRow*grid.sectorHeight+Math.floor(position.z/ERINDOR_GRID.cellSizeM);
   const cell=Math.floor(x/ERINDOR_GRID.sectorWidth)+','+Math.floor(z/ERINDOR_GRID.sectorHeight);
-  if(cell===lastSectorCell)return;lastSectorCell=cell;
-  void sectorStreamer.update(x,z).catch(error=>console.warn('区画先読み:',error));
+  if(cell===lastSectorCell)return;
+  sectorBusy=true;
+  void sectorStreamer.update(x,z).then(()=>{lastSectorCell=cell}).catch(error=>console.warn('区画先読み:',error)).finally(()=>{sectorBusy=false});
  },350);
  window.addEventListener('pagehide',()=>{clearInterval(sectorTimer);sectorStreamer.dispose()},{once:true});
  loadingStep(95,'操作とカメラを準備中…');
