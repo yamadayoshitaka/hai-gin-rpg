@@ -3846,3 +3846,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `35d653b58520777d64c37e03df4df711821090ef`：`dev2-modules/objects/map-studio/screen-object-master.json` に入力コントロールを登録。
 - 検証：最新SHA `35d653b5` でREG04/05/07、terrain regression、isolated module integrationすべてsuccess。DEV2公開先のPublish DEV2 Run `51562132230` success。
 - 未解決：2Dエディタで実際にガードレールを道路端へ配置する作業、実機3D描画・位置/回転/衝突確認。ガードレール候補モデルの品質承認と道路端自動追従は未実装。旧環境変更なし。
+
+### 2026-12-24 街道外縁へのガードレール試験配置
+- `28ca49b9fe6df3bd78ebedcd96255dc508a582a5`：`dev2-modules/objects/map-studio/erindor-layout.json` に、登録済み候補 `FIELD_GUARDRAIL_001` を石畳の直線区間（x=45、z=30〜37）へ8件追加。道路外縁に合わせX補正1.12m、回転90°、重ね順1。既存1200件は維持。
+- 目的：斜めに道路から離れる柵ではなく、直線道路に平行な連続配置を2Dデータから3Dに反映する。固定描画コード追加なし。
+- 注意：モデルは未承認候補。既存の端末保存済み2D配置が優先されるため、ローカル配置を保持した端末には標準配置の8件が自動反映されない場合がある。モデルの実際の向き・寸法・地面との接触、回帰テスト、公開結果は未確認。旧環境変更なし。
