@@ -32,6 +32,10 @@ jobs:
           node-version: '22'
       - name: Run registry viewer and 2D-to-3D regression checks independently of Blender
         run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
+      - name: Validate photographic atlas provenance preflight with positive and negative fixtures
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_validate_vegetation_atlas.py' -v
   eligibility:
     if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
