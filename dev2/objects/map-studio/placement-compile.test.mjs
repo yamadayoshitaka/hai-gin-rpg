@@ -58,3 +58,17 @@ test('width and length in cells expand one authoritative placement, with shared 
  const map={width:3,height:2,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}]]);
  assert(groundAt(map,tiles,5,1)>groundAt(map,tiles,1,1));
 });
+
+test('adjacent seam overlays share exact endpoints without jagged corner phase shifts',()=>{
+ const src=[p('a',0,0,0),p('b',1,0,0),p('a',0,1,0),p('b',1,1,0)];
+ const c=compilePlacements(src,mapPreviewObjects(master),{width:2,height:2,cellSizeM:2});
+ const seam=c.terrain.find(g=>g.surfaceRole==='seam'&&g.assetId==='a');
+ assert.ok(seam,'registered source material must generate overlay');
+ assert.equal(seam.vertices.length,2*33*2*3);
+ const point=(edge,step,side)=>seam.vertices.slice(((edge*33+step)*2+side)*3,((edge*33+step)*2+side)*3+3);
+ assert.deepEqual(point(0,32,1),point(1,0,1),'neighboring outer contour endpoints must coincide');
+ assert.deepEqual(point(0,32,0),point(1,0,0),'neighboring inner contour endpoints must coincide');
+ assert.equal(point(0,0,1)[0],2*(1+.19));
+ assert.equal(point(1,32,1)[0],2*(1+.19));
+ assert.ok(seam.vertices.every(Number.isFinite));
+});

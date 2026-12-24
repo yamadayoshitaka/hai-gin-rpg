@@ -151,7 +151,10 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   for(let j=0;j<=steps;j++){
    const t=j/steps;
    // Low-frequency continuous contour: avoid sawtooth spikes and sharp corners.
-   const wave=Math.sin(t*Math.PI*2+ax*1.37+az*.91)*.035+Math.sin(t*Math.PI*4+az*.67)*.012;
+   // A zero-displacement envelope locks both endpoints to the same reach.
+   // Adjacent seam chips therefore meet without phase-dependent corner spikes.
+   const envelope=Math.sin(Math.PI*t)**2;
+   const wave=envelope*(Math.sin(t*Math.PI*2+ax*1.37+az*.91)*.035+Math.sin(t*Math.PI*4+az*.67)*.012);
    const reach=.19+wave;
    for(const offset of [-.08,reach]){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
