@@ -4335,3 +4335,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `93dcb0d35ba418f858dbb322b7d746f27b7a3319`：`map-studio/compile.mjs`で承認済み(active=true,approved=true)かつ共通オブジェクトマスタのnear/mid/far全GLBパスが妥当な資産のみ`compiled.lodModels`へ転送。候補樹木の無断表示/承認を回避。独立LODマスタを作らない。
 - `7acdd54c3d4b5edd4c5d2b602dcd9a33ee4cd7aa`：Actionsでcompile.mjsと検査スクリプトのNode構文検査を追加。
 - 残件：3D scene.mjsで実際の距離別GLB切替、樹木候補承認と2D配置、公開・実機検証。メタデータ転送だけではLOD実行完了ではない。
+
+### 2026-12-24 3D距離別LOD実装・構文不具合修正
+- `51598829957` failure：`compile.mjs`のLOD GLBパス検証正規表現に誤った二重エスケープがあり、Node22の構文検査でInvalid regular expression flags。原因をログから特定。
+- `264aaf5b339e97f1eebd02dc3434c38f6537f406`：パスprefix除去を文字列replaceへ変更、GLB拡張子正規表現修正。
+- `69b142042f580968f25bc1c2dbb2b6b08a93bd59`：`map-studio/scene.mjs`に共通コンパイラの承認済み`lodModels`を使った距離切替を実装。カメラ距離35m/85mでnear/mid/farを表示切替、同一GLBをcacheし、ロード失敗時はnearを保持しエラーを収集。マップタイルは従来処理を維持。現状モデル3段を事前ロードするため、実機メモリ/性能最適化は今後必要。
+- `d329db007bb9f76807c67be200cad6f8fa991c91`：CIでscene.mjs構文検査を追加。
+- 未完：未承認樹木の本配置、3D実機描画/負荷、統合公開確認。旧環境不変更。
