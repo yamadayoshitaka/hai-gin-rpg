@@ -11,7 +11,12 @@ const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const master=load('./action-master.json'),rules=load('./action-rules.json'),bindings=load('./designs/CHAIR_001.actions.json'),design=load('./designs/CHAIR_001.json');
 test('master references and guards exist',()=>{
  assert.equal(new Set(master.actions.map(a=>a.id)).size,master.actions.length);
- for(const a of master.actions){assert.ok(rules.rules[a.id]);for(const g of rules.rules[a.id].guards)assert.equal(typeof actionGuards[g],'function');}
+ for(const a of master.actions){
+  // UI commands are dispatched by the shared screen-action router, not the physical action engine.
+  if(a.category==='map_editor'){assert.equal(a.id,'map_editor_merge_expansion');continue;}
+  assert.ok(rules.rules[a.id],a.id);
+  for(const g of rules.rules[a.id].guards)assert.equal(typeof actionGuards[g],'function');
+ }
  for(const b of bindings.bindings){assert.ok(master.actions.some(a=>a.id===b.actionId));if(b.target.kind==='part')assert.ok(design.parts.some(p=>p.id===b.target.partId));}
 });
 const root={instanceId:'i',assemblyId:'CHAIR_001',parts:[{partId:'front-leg',instanceId:'l'},{partId:'front-leg',instanceId:'r'}]};
