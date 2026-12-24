@@ -67,3 +67,11 @@
 - `dev2-modules/objects/map-studio/approved-tile-migration.mjs` で旧16種→新自然物のID変換を定義。中央オブジェクトマスタにapproved/active/GLB/LODが揃わない場合、全件変更を拒否するfail-closed移行。コミット `73e4b49a8165c7c1b6ecec3c0b338a4a786ac2e3`。
 - `approved-tile-migration.test.mjs` に未承認時の全件停止、承認時の変換・木/座標維持を追加。コミット `9b01741935e4c58fe5a0204b38702882d8981c1d`。CI実行結果は未確認。
 - 旧地形の2D実データ変更は未実施。候補10件未承認、品質ゲート不変更。
+
+## 2026-12-25 ユーザー指定：マップ完全初期化・承認不要の個別GLB閲覧
+- `dev2-modules/objects/map-studio/erindor-field.json` の2D配置11059件を全消去し、`constructionPlan` を削除。空の配置原本として維持。commit `61d7640dacbf9c39b7dd86ea71fdbcdd887f9bb8`。
+- `field-construction.test.mjs` を空マップ、個別GLBプレビュー、未承認2D配置禁止の回帰テストに更新。commit `b84d0c4a82af0daa7f6e9cc07b58288df5d8a97c`。CI結果未確認。
+- `viewer.html` に「個別GLBは承認なしで閲覧」「候補は2D配置不可」を明示。commit `95c3ea3ccc8b2019abb0819a14ca14d7d2ffc4a3`。
+- 旧 `MAP_TILE_SEAMLESS_*` の16 GLB は `dev2/objects/map-tiles/glb/*.glb` に残存。開発ブランチ `dev2-objects` の現行モジュールには存在せず、次の正規統合の `rsync --delete` で消去対象。旧 `dev2` 直接書換えは未実施。公開中2Dの旧配置は未消去。
+- 既存承認記録を勝手に抹消せず、個別3Dビューアの閲覧だけ承認不要。2D配置の承認ゲートは維持。
+- 新候補の3Dビューアを公開するには、統合ゲートと公開反映の追加対応が必要。現時点で公開・GLB実描画未検証。
