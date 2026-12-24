@@ -3478,3 +3478,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット `0758fd82` の6ワークフロー中、REG04 `51475411869`、REG05 `51475411895`、REG07 `51475411855`、terrain regression `51475411863`、isolated integration `51475411816` はsuccess。candidate validation `51475411813` はfailure。
 - 失敗job `159074714889` のログ：`ValueError: invalid BIN chunk`。原因は検証器のBIN識別子がPythonのエスケープされた文字列 `b'BIN\\x00'` として誤記されていたこと。生成器の出力は `b'BIN\\0'` を使用。
 - 修正コミット `6d38008d10133fcce907cef770e7c4d1306b055d` で検証側を `b'BIN\\0'` に統一。再検証結果は未確認。承認済み資産・旧環境は変更なし。
+
+### 2026-12-24 BINチャンク修正後の全件回帰成功
+- `6d38008d10133fcce907cef770e7c4d1306b055d` のpushに対するActions 6件が全件completed/success。candidate validation `51479310450`、terrain regression `51479310572`、isolated integration `51479310463`、REG04 `51479310532`、REG05 `51479310758`、REG07 `51479310536`。
+- GLB候補の検証器と上向き面方向の自動テストは通過。候補の承認、写実品質、実機FPS、公開済み画像の目視評価は未完了。
