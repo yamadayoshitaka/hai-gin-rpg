@@ -23,10 +23,10 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
  const index=sharedAtlas?.userData.terrainIndex??new THREE.DataTexture(data,compiled.width,compiled.height);if(!sharedAtlas){index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;}
  const mat=new THREE.MeshStandardMaterial({map,normalMap:normal,roughnessMap:rough,roughness:1,metalness:0,normalScale:new THREE.Vector2(.8,.8)});
  mat.onBeforeCompile=shader=>{
-  Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n}});
+  Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n},flowerTerrainId:{value:flowerIndex}});
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 terrainXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nterrainXZ=position.xz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    const float flowerTerrainId=${flowerIndex.toFixed(1)};
+    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    uniform float flowerTerrainId;
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 tilePhase=mod(terrainXZ/4.,2.);vec2 repeatUV=1.-abs(tilePhase-1.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
