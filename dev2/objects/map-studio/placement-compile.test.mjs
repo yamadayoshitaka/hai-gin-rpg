@@ -192,3 +192,16 @@ test('four-way PBR junction prioritizes registered overlay from all four directi
  assert.ok(priorityChecks.every(index=>index<fallback),'all overlay checks must precede ordinary fallback');
  assert.match(shader,/dev2-registered-pbr-v16-fourway-priority-/);
 });
+
+test('registered seam priority selects the same overlay at a four-way material junction',()=>{
+ const overlay={...row('priority-meadow'),seamOverlayPriority:10};
+ const assets=mapPreviewObjects({items:[row('plain-grass'),overlay,row('rock-ground')]});
+ const c=compilePlacements([p('plain-grass',0,0,0),p('priority-meadow',1,0,0),p('rock-ground',0,1,0),p('plain-grass',1,1,0)],assets,{width:2,height:2,cellSizeM:2});
+ assert.equal(c.seamOverlayAssetId,'priority-meadow','compiled shader overlay must follow object registry');
+ const edges=c.connectionEdges.filter(e=>e.materialTransition);
+ assert.equal(edges.length,4);
+ const priorityEdges=edges.filter(e=>e.assetIds.includes('priority-meadow'));
+ assert.equal(priorityEdges.length,2);
+ assert.ok(c.terrain.some(g=>g.surfaceRole==='seam'&&g.assetId==='priority-meadow'));
+ assert.ok(c.terrain.every(g=>g.vertices.every(Number.isFinite)&&g.indices.every(Number.isInteger)));
+});
