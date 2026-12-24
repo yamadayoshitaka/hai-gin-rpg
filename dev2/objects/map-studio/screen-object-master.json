@@ -316,6 +316,14 @@
       "events": {
         "change": "map_editor_transform"
       }
+    },
+    {
+      "id": "map-editor-merge-expansion",
+      "kind": "button",
+      "label": "拡張地形を差分取込",
+      "events": {
+        "click": "map_editor_merge_expansion"
+      }
     }
   ],
   "rules": {

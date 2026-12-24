@@ -46,7 +46,7 @@ export async function showCompiled(container,compiled){
 
  // No procedural texture or unregistered primitive avatar fallback.
  const swordsman=new THREE.Group();swordsman.visible=false;scene.add(swordsman);
- const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[];
+ const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[],distanceLod=[];
  let selectedAvatar=null,avatarMixer=null,avatarActions={},avatarCurrentAction=null,avatarBindingMissing=[];
  if(typeof compiled.testAvatarModel==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(compiled.testAvatarModel)&&!compiled.testAvatarModel.includes('..')){
   try{
@@ -151,7 +151,24 @@ export async function showCompiled(container,compiled){
    if(!Array.isArray(matsOriginal))child.material=child.material[0];
   });
  }
- scene.add(obj);obj.updateMatrixWorld(true);
+ if(compiled.lodModels?.[p.assetId]&&p.placementType!=='map_tile'){
+  const levels=compiled.lodModels[p.assetId];
+  const group=new THREE.Group();
+  group.position.copy(obj.position);group.rotation.copy(obj.rotation);group.scale.copy(obj.scale);
+  const variants={near:obj,mid:null,far:null};
+  obj.position.set(0,0,0);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);
+  group.add(obj);scene.add(group);
+  for(const level of ['mid','far']){
+   try{
+    const path=levels[level];
+    if(!cache.has(path))cache.set(path,loader.loadAsync(new URL('../'+path,location.href).href));
+    const variant=(await cache.get(path)).scene.clone(true);
+    variant.visible=false;group.add(variant);variants[level]=variant;
+   }catch(error){errors.push('LOD '+p.assetId+' '+level+': '+error.message);}
+  }
+  distanceLod.push({group,variants,level:'near'});
+ }else scene.add(obj);
+ obj.updateMatrixWorld(true);
  // Existing ASSY child GLBs are rendered as independent parts at local offsets.
  if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
   const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);scene.add(assembly);
@@ -235,7 +252,15 @@ if(p.placementType!=='map_tile')obj.traverse(mesh=>{if(!mesh.isMesh)return;const
   camera.lookAt(focus);
  };
  let dtFollow=.016;
- const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+ const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{for(const entry of distanceLod){
+  const distance=camera.position.distanceTo(entry.group.position);
+  const level=distance>85?'far':distance>35?'mid':'near';
+  if(level!==entry.level&&entry.variants[level]){
+   for(const [name,variant] of Object.entries(entry.variants))if(variant)variant.visible=name===level;
+   entry.level=level;dirty=true;
+  }
+ }
+ const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
  if(waterFrameAccumulator>=1/24){for(const [texture,water] of placedWaterTextures){const axis=water.vertical?'x':'y';texture.offset[axis]=(texture.offset[axis]-waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size)dirty=true;waterFrameAccumulator=0;}
 

@@ -23,11 +23,11 @@ export function compileMap(map,tiles,assets){
  */
 export function compilePlacements(placements, assets, {width=96,height=72,cellSizeM=2,world}={}) {
  if(!Array.isArray(placements)||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>100000||!(cellSizeM>0))throw Error('invalid placement grid');
- const diagnostics=[],models={},instances=[],sourcePlacements=[],cells=Array.from({length:width*height},()=>({tile:null,height:0,walkable:false,shape:'empty',effect:'normal'}));
+ const diagnostics=[],models={},lodModels={},instances=[],sourcePlacements=[],cells=Array.from({length:width*height},()=>({tile:null,height:0,walkable:false,shape:'empty',effect:'normal'}));
  const expanded=[];
  for(const [index,p] of placements.entries()){
   const a=assets.get(p?.assetId);
-  if(a?.categoryId==='map_tile'&&(p.widthCells!=null||p.depthCells!=null)){
+  if(a?.categoryId==='map_tile'&&a.assetType!=='vegetation'&&(p.widthCells!=null||p.depthCells!=null)){
    const w=p.widthCells??1,d=p.depthCells??1,pitch=p.pitch||0,roll=p.roll||0;
    if(![w,d].every(n=>Number.isInteger(n)&&n>=1&&n<=32)||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x+w>width||p.z+d>height||!Number.isFinite(p.height)||!Number.isFinite(pitch)||!Number.isFinite(roll)||Math.abs(pitch)>45||Math.abs(roll)>45||(p.rotation||0)!==0||(p.layer||0)!==0||a.materialCandidateRequirements?.surfaceType==='water'||(p.scale??[1,1,1]).some(n=>n!==1)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_tile_dimensions'});continue;}
    const gx=Math.tan(roll*Math.PI/180)*cellSizeM,gz=-Math.tan(pitch*Math.PI/180)*cellSizeM;
@@ -52,11 +52,20 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
   }
   const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
-  const tile=a.categoryId==='map_tile',water=a.materialCandidateRequirements?.surfaceType==='water';
+  const tile=a.categoryId==='map_tile'&&a.assetType!=='vegetation',water=a.materialCandidateRequirements?.surfaceType==='water';
   const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
   const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM+(tile?0:(p.offsetXM||0)),p.height+layer*.02,(p.z+.5)*cellSizeM+(tile?0:(p.offsetZM||0))];
   const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
-  models[p.assetId]=a.model;instances.push(instance);if(!assembly)sourcePlacements.push({...p,scale:[...scale]});
+  models[p.assetId]=a.model;
+  if(a.approved===true&&a.active!==false&&a.lodModels){
+   const valid={};
+   for(const level of ['near','mid','far']){
+    const path=a.lodModels[level]?.repoPath?.replace('dev2-modules/objects/','');
+    if(typeof path==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(path)&&!path.split('/').includes('..'))valid[level]=path;
+   }
+   if(valid.near&&valid.mid&&valid.far)lodModels[p.assetId]=valid;
+  }
+  instances.push(instance);if(!assembly)sourcePlacements.push({...p,scale:[...scale]});
   if(tile&&p.surfaceRole==='shell'&&!water){
    const h=offsets?.map(v=>p.height+v)??Array(4).fill(p.height);
    (cells[i].shells??=[]).push(h);instance.compiledSurface=true;
@@ -177,5 +186,5 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
  }
  const prioritized=[...assets.values()].filter(a=>a.categoryId==='map_tile'&&(Number(a.seamOverlayPriority)||0)>0).sort((a,b)=>(Number(b.seamOverlayPriority)||0)-(Number(a.seamOverlayPriority)||0));
- return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null,straightBoundaryAssetIds:[...assets.values()].filter(a=>a.seamBoundaryMode==='straight').map(a=>a.id)};
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,lodModels,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null,straightBoundaryAssetIds:[...assets.values()].filter(a=>a.seamBoundaryMode==='straight').map(a=>a.id)};
 }
