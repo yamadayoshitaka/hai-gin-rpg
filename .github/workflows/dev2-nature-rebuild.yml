@@ -40,6 +40,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: dev2-objects
+      - name: Reject exhausted photoreal revisions before expensive Blender setup
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          data=json.loads((root/'registry.json').read_text())
+          recipes=json.loads((root/'unified/engine/nature/recipes.json').read_text())
+          by_id={x['id']:x for x in data['items']}
+          keys=[x['key'] for x in recipes['items']] if '${{ inputs.full_rebuild }}'=='true' else recipes['revisionKeys']
+          exhausted=[]
+          for key in keys:
+              canonical='NATURE_REBUILD_'+key.upper()
+              protected=by_id.get(canonical,{}).get('status')=='approved'
+              oid=canonical+'_REVISION' if protected else canonical
+              row=by_id.get(oid,{})
+              if row.get('photorealRevisionCycle',0)>=5:
+                  exhausted.append(oid)
+          if exhausted:
+              raise SystemExit('PHOTOREAL_REVIEW_LIMIT_REACHED: no sixth automatic rebuild; preserve rejected candidates and request design review: '+', '.join(exhausted))
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
