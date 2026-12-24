@@ -12,9 +12,16 @@ def verify(root,release=False):
     recipes=read(root/'unified/engine/nature/recipes.json')['items']
     new=[x for x in rows if x.get('generationRecipeKey')]
     assert len(new)==len(recipes) and {x['generationRecipeKey'] for x in new}=={x['key'] for x in recipes},'incomplete generation coverage'
+    revisions=[x for x in rows if x.get('revisesObjectId')]
+    for revision in revisions:
+        original=ids.get(revision['revisesObjectId'])
+        assert original and original['status']=='approved','revision must preserve approved original: '+revision['id']
+        assert revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False,'revision must remain unapproved and unplaceable: '+revision['id']
+        assert revision.get('generationRecipeKey') is None,'revision must not duplicate canonical recipe coverage: '+revision['id']
+        assert revision['id']!=original['id'],'revision cannot overwrite canonical model'
     trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]
     assert len(trees)==2,'protected tree assets missing'
-    for x in new+trees:
+    for x in new+revisions+trees:
         levels=x.get('lodModels') if x.get('status')=='approved' else x.get('candidateLodModels')
         assert levels and set(levels)=={'near','mid','far'},x['id']
         triangles=[]
@@ -24,7 +31,7 @@ def verify(root,release=False):
             assert path.is_relative_to(root.resolve()) and path.is_file() and sha(path)==row['sha256'],x['id']+' '+level
             triangles.append(row['triangles'])
         assert triangles[0]>triangles[1]>triangles[2]>0,x['id']
-        if x in new:
+        if x in new or x in revisions:
             meta=read(root/x['candidateMetadata'])
             assert meta['validation']['errors']==meta['validation']['warnings']==0 and meta['cyclesRendered'] is True,x['id']
             for path in x['reviewImages'].values():
