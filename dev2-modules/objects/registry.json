@@ -1961,7 +1961,7 @@
       }
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1979,22 +1979,22 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/candidate.json",
-      "candidateRevision": "2e9c0ae1a14f01cecf629db6b6a6c8ccda17d4e569eb6c8c018f386a4304a32a",
+      "candidateRevision": "71b127a7274a3b6aed150fba9ea6101c323cc786e7adfdc0ba3551fe10d9c2b0",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
-          "sha256": "2e9c0ae1a14f01cecf629db6b6a6c8ccda17d4e569eb6c8c018f386a4304a32a",
-          "triangles": 19004
+          "sha256": "71b127a7274a3b6aed150fba9ea6101c323cc786e7adfdc0ba3551fe10d9c2b0",
+          "triangles": 22608
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.glb",
-          "sha256": "2d570d8842a5a4f6f1ac67d2a195601b6fd9cd535c2ea202d0db57c7c95eada0",
-          "triangles": 6962
+          "sha256": "b4a2868cc57b4e9f0452c9df3c77bffb906c92aa2e0b7647fd7989ee1d73ffcb",
+          "triangles": 10608
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.glb",
-          "sha256": "9e712fe681df20da8eb217b0be21e066dc94b835c6dac3535f4a23d01db876de",
-          "triangles": 1324
+          "sha256": "74e8c714925d32e97955c74fea006dfdcbc3e29fed994001d448923f7a02bda5",
+          "triangles": 3212
         }
       },
       "reviewImages": {
@@ -2049,7 +2049,7 @@
       "revisesObjectId": "NATURE_REBUILD_GRASSLAND"
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2067,22 +2067,22 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/candidate.json",
-      "candidateRevision": "d30b61a958dc9abd78cf89e95d3ac029dd24d4872274e3062d6dc1ed5582a412",
+      "candidateRevision": "245f74d44fdb257cf959ea8ca8755e5a415acb848fc1fc06983c081edcd2474f",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
-          "sha256": "d30b61a958dc9abd78cf89e95d3ac029dd24d4872274e3062d6dc1ed5582a412",
-          "triangles": 20208
+          "sha256": "245f74d44fdb257cf959ea8ca8755e5a415acb848fc1fc06983c081edcd2474f",
+          "triangles": 24554
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.glb",
-          "sha256": "ca935a9be265de7ff346b63654e1042704bf03f383a9aa5d4d966af8e73aef43",
-          "triangles": 7508
+          "sha256": "ef05ec67a1872384f79633aca5ce0c89683acbd615111115e6e7660ec592466a",
+          "triangles": 11700
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.glb",
-          "sha256": "5bc0687b442f3b307f05d246d49a874dacbde2825ebffa57eab8e1a368f46c22",
-          "triangles": 1506
+          "sha256": "86a985f449deb8164338e06f8d0a77887f39ec3256c529cf9f2c421f4bcee09c",
+          "triangles": 3744
         }
       },
       "reviewImages": {
@@ -2137,7 +2137,7 @@
       "revisesObjectId": "NATURE_REBUILD_FLOWERMEADOW"
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2155,22 +2155,22 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/candidate.json",
-      "candidateRevision": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "candidateRevision": "51426811a96030012bdd4ee42a10fecc84640b1f6b3fb67566873f0b96d7e52d",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
-          "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
-          "triangles": 2100
+          "sha256": "51426811a96030012bdd4ee42a10fecc84640b1f6b3fb67566873f0b96d7e52d",
+          "triangles": 2800
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.glb",
-          "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
-          "triangles": 942
+          "sha256": "205fa2340d8008b85360620c3c932f53d88bd402836fb1c8c0f6ab62fa8807fe",
+          "triangles": 1664
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.glb",
-          "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
-          "triangles": 180
+          "sha256": "bc58b7164b74db2647bd553b175be056008ee627a25ef2cacbf19593c6289cdd",
+          "triangles": 552
         }
       },
       "reviewImages": {
