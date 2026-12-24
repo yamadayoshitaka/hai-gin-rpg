@@ -3591,3 +3591,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 PBRアトラスのUV境界保護
 - `d3976b4ecbc0bf74eadc884fb56296b62d9f0218`：`terrain-blend.mjs` の terrainUV をテクスチャ有効領域内にクランプ。繰返しUVの0/1近傍で隣接アトラスタイルを参照するリスクを軽減。マスタ・2D配置・シームジオメトリは維持。
 - 注意：原因の確定には最新の描画成果物で黒線・境界の比較が必要。画質合格は未判定。
+
+### 2026-12-24 seam 法線 NaN 修正
+- 原因：`compile.mjs` seam 法線の隣接高さ差分で `h(...)??y` を使用。基準の `y` も null のとき null-null の演算や null と高さの差が不正確になり、意図しない法線・描画異常の原因となる。
+- `37b959eb6f99bc5b2074fe6c6e6cb88be77f81cc`：欠損時の差分基準を確定済み `seamY` に統一。
+- `241eb6cabde3d5dcb66563bbc35a9bc0c91a66dd`：地形・継ぎ目の頂点と法線の有限値チェックを回帰テストへ追加。
+- 黒い破線との因果関係は実描画比較前のため未確定。旧環境変更なし。
