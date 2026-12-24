@@ -3883,3 +3883,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `d2b7e2b75aab539cdcac2dd44e602d750de699c9`：`dev2-modules/objects/map-studio/terrain-blend.mjs` の共有登録PBRシェーダで、straightTerrain(own) の道路端に隣接する非道路登録材質のみ、幅0.08m・最大25%のalbedo/normal/roughness混合を追加。道路中央、道路同士の接続、地形形状・衝突・2D配置は不変。
 - `415268a5a35b96a0be7296450a3eb8e788b0dc63`：`placement-compile.test.mjs` に混合範囲・対象の回帰アサーションを追加。PBRプログラムキーv17に更新。
 - 未解決：GitHub Actionsの再実行結果、実描画の前後比較、草地の四角模様そのものの改善。GLB実寸、実機、公開反映も未確認。旧環境変更なし。
+
+### 2026-12-24 道路外縁v17の実描画判定
+- GitHub Actions `DEV2 terrain regression` Run `51572228887` 成功、撮影Artifact `17762329032`（`dev2-real-map-comparison`）を取得し `after-3d-desktop-zoom.png` と `after-3d-guardrail-crop.png` を目視確認。
+- 判定：道路脇のガードレールは連続するが、石畳が白っぽく、草地に明るい斑点・四角い繰り返し感があり、山裾の材質境界も不自然。道路端8cmのPBR混合だけでは写実品質未合格。
+- 実行メトリクス：afterロード1280ms、page errors 0、WebGL renderer 1。SwiftShader CPU計測rafFps約5.24で実機FPSの代替値にはしない。
+- 次工程：共有PBRのテクスチャ反復・UVと境界形状を調査し、道路中央の材質・ガードレール接地を壊さずに修正。旧撮影は比較終了まで保持。旧環境変更なし。
