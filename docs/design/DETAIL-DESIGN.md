@@ -3975,3 +3975,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `scene.mjs` の登録GLB `original.clone()` を `terrainMaterialCache` に収集し、`terrainBlendMaterial(compiled,landMaterials)` を生成して `surfaceRole==='ground'` のmeshに差し替える処理をコード確認。`surfaceRole==='seam'` も固定ID atlasに差し替える。したがって実装上はv19が地形に適用される経路が存在する。
 - `terrain-blend.mjs` のvertex shaderは `terrainXZ=position.xz`、fragmentの`terrainUV`が `fract((terrainXZ+warp)/4.)`。頂点座標が世界空間であるか、GPUで実際にv19シェーダーがコンパイルされたか、画像撮影が同じ視点かは未検証。前回の画像差が微小な理由をこの時点で断定しない。
 - `map-render-regression.mjs` はSwiftShaderで2D/3Dを撮影する。次工程はレンダリング時に地形シェーダーの適用を計測・記録し、比較画像と整合させる。承認済み資産/2D配置は変更していない。
+
+### 2026-12-24 実描画GPUシェーダー適用の回帰計測追加
+- 変更：`0a0275cf5dd585435f3dbe0ffcba697a2a60b4b8` (`terrain-blend.mjs`)でonBeforeCompile時のv19 warp/atlas/indexのGLSL有無を材質userDataへ記録。`7ffc6c31451d24821aabdf0c7aa335641acff49b` (`scene.mjs`)で登録地表メッシュ数・共通atlas材質適用数・コンパイル記録を読み取り専用関数で公開。`27d5ba9098687b19ddf588c850ee86cacc8c252e` (`map-render-regression.mjs`)で実描画後に検査・metrics.jsonへ保存し、欠落をCI failureにする。
+- 目的：v19の見た目がほぼ変わらない原因を、シェーダー未適用とPBR素材の視覚特性に切り分ける。2D配置・共通マスタ・登録GLBは不変。
+- 検証・公開：本記録時点では新しいActions結果未確認。GPU描画の成否、画質改善、公開反映は未確認。未解決：画像の黄斑点・岩裾帯・街道の白さ。
