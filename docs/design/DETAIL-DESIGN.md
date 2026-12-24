@@ -4289,3 +4289,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `212a31070d4249bfa2a44a4e545f200be619cfae`：`.github/workflows/dev2-promote-tree-artifact.yml` を追加。dev2-objectsのworkflow変更pushまたは手動起動で、成功run `51595269760` のartifactをGitHub Actionsから取得、`qa/check_branching_tree_glb.py` でPBR/法線/三角形数を再検証し、既存正本`dev2-modules/objects/registry.json`の樹木候補2件へnear/mid/farの実GLBパス・SHA256・三角形数を接続する。GLB6個を`unified/engine/candidates/NATURE_TREE_*/tree-{near,mid,far}.glb`へ格納し、Actions botがdev2-objectsだけへコミットする。
 - 安全：既存registryだけを更新し独立マスタなし。status=candidate、active=false、approved=falseを維持。GLBの実体登録後も2D配置/公開への自動採用は行わない。旧環境不変更。
 - 検証：ワークフロー作成コミット確認。Actions実行・GLBコミット・2D/3D読込・実機FPS・DEV2統合公開は未確認。
+
+### 2026-12-24 樹木GLB実体登録成功
+- Actions run `51596235744` / job `159473530664` completed/success。artifactダウンロード・6GLB検証・候補配置・共通registry更新・git commit/pushの全step成功。
+- `dev2-modules/objects/registry.json` の樹木2件に `candidateModel`、`lodModels.near/mid/far.repoPath`、SHA256、三角形数が実際に登録され、registrationReady=true、viewerEnabled=true。active=false、approved=false、status=candidateは維持。
+- `8acb15552bc411fcaf2e83c8a8613458236709f3`：古いpending説明を修正し、GLB実体登録済みを記録。未完了は明示承認、2D配置と3D距離別LOD切替、公開/実機確認。
+- 2Dエディタ`map-studio/index.html`は`mapPreviewObjects`から登録済み候補を選択するが、現状のactive=false候補は表示対象外。3D`map-studio/scene.mjs`は`compiled.models[id]`の単一GLBを読み込む。LODの自動距離切替は未実装。承認状態を迂回して公開済みと誤認させない。
