@@ -79,10 +79,10 @@ export function mapPreviewObjects(registry) {
  };
  return new Map((registry.items||[]).flatMap(row=>{
   if(!row?.id||blocked.has(row.status)||row.active===false||row.status!=='approved'||row.approved!==true||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
-  const model=clean(row.surface?.repoPath||row.activeModel||row.candidateModel,['.glb']);
+  const model=clean(row.categoryId==='map_tile'?row.surface?.repoPath:(row.surface?.repoPath||row.activeModel),['.glb']);
   if(!model){
    if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
-   const valid=row.mapAssembly.parts.every(p=>registry.items.some(child=>child.id===p.assetId&&child.categoryId==='map_tile'&&child.active!==false&&!blocked.has(child.status)&&child.approved&&clean(child.surface?.repoPath,['.glb'])));
+   const valid=row.mapAssembly.parts.every(p=>registry.items.some(child=>child.id===p.assetId&&child.categoryId==='map_tile'&&child.active!==false&&child.status==='approved'&&!blocked.has(child.status)&&child.approved===true&&clean(child.surface?.repoPath,['.glb'])));
    return valid?[[row.id,{...row,model:null,previewTexture:null}]]:[];
   }
   if(row.categoryId==='map_tile'&&(!row.approved||!row.surface?.repoPath))return [];
