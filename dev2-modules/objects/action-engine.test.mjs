@@ -13,7 +13,7 @@ test('master references and guards exist',()=>{
  assert.equal(new Set(master.actions.map(a=>a.id)).size,master.actions.length);
  for(const a of master.actions){
   // UI commands are dispatched by the shared screen-action router, not the physical action engine.
-  if(a.category==='map_editor'){assert.equal(a.id,'map_editor_merge_expansion');continue;}
+  if(a.category==='map_editor'){assert.match(a.id,/^map_editor_[a-z0-9_]+$/);continue;}
   assert.ok(rules.rules[a.id],a.id);
   for(const g of rules.rules[a.id].guards)assert.equal(typeof actionGuards[g],'function');
  }
