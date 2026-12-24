@@ -30,7 +30,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 tilePhase=mod(terrainXZ/4.,2.);vec2 repeatUV=1.-abs(tilePhase-1.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
-    float terrainCurve(float t,vec2 origin){float envelope=pow(sin(3.14159265*t),2.);return .28+envelope*(.18+.075*sin(3.14159265*t+origin.x*1.37+origin.y*.91));}
+    float terrainCurve(float t,vec2 origin){float envelope=pow(sin(3.14159265*t),2.);return .28+envelope*(.18+.075*sin(3.14159265*t+origin.x*1.37+origin.y*.91)+.04*sin(6.28318530*t+origin.x*.73-origin.y*1.11));}
     float curvedTerrainId(vec2 pos){vec2 cell=floor(pos);vec2 uv=fract(pos);float own=terrainId(cell);
       vec2 left=cell-vec2(1.,0.),top=cell-vec2(0.,1.);
       float leftId=terrainId(left),topId=terrainId(top);
