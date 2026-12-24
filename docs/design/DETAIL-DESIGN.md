@@ -1,3 +1,8 @@
+### 2026-12-24 黄色いパッチと2D配置の照合
+- PBRアトラス順序固定SHA 9d5877e4968648dd9ab18498437cbf542bd6353の7 Actionsすべてsuccess、テストSHA 83c6f3cb92e30b4cbb496bf0f8c3c57439e8c975の4 Actionsすべてsuccess。地形回帰Run 51528855711、成果物17744748922を実取得しafter-2d.png/after-3d.png/after-overview.pngを目視。
+- 2D画像の凡例に「花畑 118」件が存在。registry.jsonの登録花畑はMAP_TILE_SEAMLESS_FLOWER_MEADOW（texture: dev2-modules/objects/map-tiles/generated/flower_meadow.webp）。3D近景の黄色いパッチはこの別素材の配置に由来する可能性が高い。草地grass.webpの8x8診断では黄色優勢領域0件。したがって黄色い矩形を草地テクスチャ不良と断定する従来仮説は撤回。
+- 3D画像では黄色い領域の直線的な切替と俯瞰の階段状境界が依然として残る。次工程は2D花畑セル位置と3D material IDを定量照合し、花畑→草地の曲線オーバーレイを検証する。実機FPS未検証。SwiftShader after loadMs=1330、rafFps=9.37、errors=[]。
+
 ### 2026-12-24 草地パッチの診断とPBRアトラス順序の安定化
 - Run 51525476613 success。登録grass.webpの8x8平均RGBは概ね(66〜71,90〜94,38〜42)、yellow_dominant_blocks=[]。元画像内に大きな黄色優勢の矩形は検出されない（局所模様は未判定）。
 - terrain-blend.mjsのアトラスID順がmaterials Mapの挿入順に依存し、scene.mjsではGLB読み込みをPromise.allで並列実行していた。ロード完了順によりID→アトラスセル対応が変わり得るため、idsをsortして決定的にした。SHA 9d5877e4968648dd9ab18498437cbf542bd6353c。これは再現性向上であり、黄色パッチの原因確定ではない。
