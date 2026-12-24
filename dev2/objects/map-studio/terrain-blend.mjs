@@ -28,14 +28,14 @@ export function terrainBlendMaterial(compiled, materials){
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));return (t+(fract(terrainXZ/4.)*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
-    vec4 terrainSample(sampler2D tex){vec2 coord=terrainXZ/terrainCell-.5,p=floor(coord);vec2 f=smoothstep(vec2(.38),vec2(.62),fract(coord));float own=max(1.,terrainId(floor(terrainXZ/terrainCell)));
+    vec4 terrainSample(sampler2D tex){vec2 coord=terrainXZ/terrainCell-.5,p=floor(coord);vec2 local=fract(coord);float wavex=sin(terrainXZ.y*1.7+sin(terrainXZ.x*.63))*0.11+sin(terrainXZ.y*4.1)*0.035;float wavez=sin(terrainXZ.x*1.9+sin(terrainXZ.y*.71))*0.11+sin(terrainXZ.x*3.7)*0.035;vec2 f=smoothstep(vec2(.18),vec2(.82),local-vec2(wavex,wavez));float own=max(1.,terrainId(floor(terrainXZ/terrainCell)));
     return mix(mix(terrainTex(tex,terrainId(p),own),terrainTex(tex,terrainId(p+vec2(1.,0.)),own),f.x),mix(terrainTex(tex,terrainId(p+vec2(0.,1.)),own),terrainTex(tex,terrainId(p+vec2(1.)),own),f.x),f.y);}
   `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','diffuseColor *= terrainSample(map);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-blend-v4-narrow-boundary';
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-blend-v5-feathered-edge';
  mat.userData.terrainIndex=index;
  mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
