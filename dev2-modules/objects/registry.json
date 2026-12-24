@@ -1235,6 +1235,80 @@
         "walkable": false
       },
       "placementRole": "map_passage"
+    },
+    {
+      "id": "NATURE_TREE_BROADLEAF_001",
+      "name": "広葉樹（採用造形）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": false,
+      "visualBaselineAccepted": true,
+      "sourceGenerator": "unified/engine/build_branching_trees_blender.py",
+      "sourceArtifact": {
+        "workflow": "dev2-branching-trees.yml",
+        "runId": 51595269760,
+        "artifactId": 17772307619,
+        "modelName": "broadleaf_tree"
+      },
+      "lod": {
+        "near": {
+          "triangles": 8388
+        },
+        "mid": {
+          "triangles": 1748
+        },
+        "far": {
+          "triangles": 692
+        }
+      },
+      "collision": {
+        "type": "static_obstacle",
+        "walkable": false
+      },
+      "placementRole": "natural_object",
+      "pending": "GLB promotion to versioned repository asset and runtime LOD binding"
+    },
+    {
+      "id": "NATURE_TREE_CONIFER_001",
+      "name": "針葉樹（採用造形）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": false,
+      "visualBaselineAccepted": true,
+      "sourceGenerator": "unified/engine/build_branching_trees_blender.py",
+      "sourceArtifact": {
+        "workflow": "dev2-branching-trees.yml",
+        "runId": 51595269760,
+        "artifactId": 17772307619,
+        "modelName": "conifer_tree"
+      },
+      "lod": {
+        "near": {
+          "triangles": 8388
+        },
+        "mid": {
+          "triangles": 1748
+        },
+        "far": {
+          "triangles": 692
+        }
+      },
+      "collision": {
+        "type": "static_obstacle",
+        "walkable": false
+      },
+      "placementRole": "natural_object",
+      "pending": "GLB promotion to versioned repository asset and runtime LOD binding"
     }
   ]
 }
