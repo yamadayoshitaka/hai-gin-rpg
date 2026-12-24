@@ -38,7 +38,14 @@ jobs:
           assert report['approved'] is False
           assert len(report['images'])==15
           assert len(list(root.glob('*.png')))==15
-          assert all((root/x['file']).stat().st_size>1000 for x in report['images'])
+          import struct
+          for item in report['images']:
+              data=(root/item['file']).read_bytes()
+              assert len(data)>1000 and data[:8]==bytes.fromhex('89504e470d0a1a0a'), item['file']
+              width,height=struct.unpack_from('>II',data,16)
+              assert (width,height)==(640,640), (item['file'],width,height)
+          assert {x['name'] for x in report['images']}=={'broadleaf_tree','conifer_tree','shrub','boulder','fallen_log'}
+          assert all({x['lod'] for x in report['images'] if x['name']==name}=={'near','mid','far'} for name in {x['name'] for x in report['images']})
           print('PASS: 15 Blender-rendered PNGs, unapproved')
           PY
       - uses: actions/upload-artifact@v4
