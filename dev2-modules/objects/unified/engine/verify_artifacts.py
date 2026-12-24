@@ -17,6 +17,19 @@ for item in rows:
         assert hashlib.sha256(data).hexdigest()==item['candidateRevision'], ident
         info=json.loads(metadata.read_text())
         assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
+    elif item.get('categoryId')=='map_tile' and item.get('assetType')=='vegetation':
+        assert item.get('approved') is True and item.get('active') is True, ident
+        assert item.get('surface',{}).get('repoPath')==item.get('lodModels',{}).get('near',{}).get('repoPath'), ident
+        for level in ('near','mid','far'):
+            entry=item['lodModels'][level]
+            path=entry['repoPath']
+            assert path.startswith('dev2-modules/objects/'), (ident,level,path)
+            asset=(root/path.removeprefix('dev2-modules/objects/')).resolve()
+            assert asset.is_relative_to(root) and asset.is_file(), asset
+            data=asset.read_bytes()
+            assert len(data)>=12 and data[:4]==b'glTF', asset
+            assert struct.unpack('<II',data[4:12])==(2,len(data)), asset
+            assert hashlib.sha256(data).hexdigest()==entry['sha256'], (ident,level)
     elif item.get('categoryId')=='map_tile':
         assert item.get('approved') is True, ident
         for field,magic in (('surface',b'glTF'),('texture',b'RIFF')):
