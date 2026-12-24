@@ -1,0 +1,47 @@
+name: DEV2 branching trees unapproved GLB candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/build_branching_trees_blender.py'
+      - '.github/workflows/dev2-branching-trees.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy libegl1 libgl1 libopengl0 libgl1-mesa-dri
+      - name: Generate six unapproved tree GLBs
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_branching_trees_blender.py -- --output "$RUNNER_TEMP/trees"
+      - name: Validate GLB and review-only manifest
+        run: |
+          python3 - <<'PY'
+          import json,os,struct,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"trees"
+          m=json.loads((root/"tree-manifest.json").read_text())
+          assert m["approved"] is False and m["registryMutation"] is False
+          assert len(m["models"])==6
+          assert {(x["name"],x["lod"]) for x in m["models"]}=={(n,l) for n in ("broadleaf_tree","conifer_tree") for l in ("near","mid","far")}
+          for item in m["models"]:
+              b=(root/item["file"]).read_bytes()
+              magic,version,size=struct.unpack_from("<4sII",b)
+              assert magic==b"glTF" and version==2 and size==len(b)
+              assert len(b)>2000
+          print("PASS: six review-only branching tree GLBs")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-unapproved-branching-trees
+          path: ${{ runner.temp }}/trees/
+          retention-days: 7
