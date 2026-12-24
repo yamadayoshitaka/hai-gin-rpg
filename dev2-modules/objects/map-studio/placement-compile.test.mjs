@@ -27,10 +27,12 @@ test('water stays independent, transform preserved, uncertain collision blocked'
  assert.equal(c.terrain.length,1);assert.equal(c.instances[1].compiledSurface,false);assert.equal(c.instances[1].rotationY,-Math.PI/2);
  assert.equal(c.instances[2].rotationX,10*Math.PI/180);assert.deepEqual(c.instances[2].scale,[2,1,1]);assert.equal(c.walkCells[2].walkable,false);
 });
-test('actual Erindor layout uses 16 registered types and preserves 1200 positions',()=>{
+test('actual Erindor layout preserves 1200 tiles and adds 8 registry guardrails',()=>{
  const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url))),layout=JSON.parse(readFileSync(new URL('./erindor-layout.json',import.meta.url)));
  const c=compilePlacements(layout.placements,mapPreviewObjects(registry));
- assert.equal(c.instances.length,1200);assert.equal(Object.keys(c.models).length,16);assert.equal(c.sourcePlacements.length,1200);
+ assert.equal(c.instances.length,1208);assert.equal(Object.keys(c.models).length,17);assert.equal(c.sourcePlacements.length,1208);
+ assert.equal(c.instances.filter(p=>p.assetId==='FIELD_GUARDRAIL_001').length,8);
+ assert(c.instances.filter(p=>p.assetId==='FIELD_GUARDRAIL_001').every(p=>Math.abs(p.rotationY+Math.PI/2)<1e-8));
  assert.equal(c.diagnostics.length,0);
  assert.equal(c.walkCells.filter(x=>x.tile).length,1200);
  assert.equal(c.walkCells.filter(x=>x.tile&&x.walkable===false).length,128);
