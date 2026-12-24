@@ -70,8 +70,23 @@ def inspect_glb(path):
             'roughnessFactor': pbr.get('roughnessFactor', 1),
             'metallicFactor': pbr.get('metallicFactor', 1)
         })
+    warnings = []
+    for material_index, material in enumerate(materials):
+        for channel in ('baseColorImage', 'normalImage', 'metallicRoughnessImage'):
+            image_index = material[channel]
+            if image_index is None:
+                warnings.append(f'material[{material_index}] missing {channel}')
+            elif image_index < 0 or image_index >= len(images):
+                raise ValueError(f'material[{material_index}] invalid {channel} index')
+            elif images[image_index].get('detectedFormat') == 'unknown':
+                warnings.append(f'material[{material_index}] unsupported embedded {channel} format')
+        if not 0 <= material['roughnessFactor'] <= 1:
+            warnings.append(f'material[{material_index}] roughnessFactor outside 0..1')
+    if not materials:
+        warnings.append('no GLB materials')
     return {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data),
-            'images': images, 'materials': materials, 'meshCount': len(doc.get('meshes', []))}
+            'images': images, 'materials': materials, 'meshCount': len(doc.get('meshes', [])),
+            'warnings': warnings}
 
 def main():
     parser = argparse.ArgumentParser()
