@@ -120,3 +120,16 @@ test('nature candidates track five visual improvement cycles without automatic a
  assert(source.includes("'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False"));
  assert(source.includes("'approved':False,'active':False,'registrationReady':False"));
 });
+
+test('grassland flower meadow and independent grass clumps are all rebuilt',()=>{
+ const recipes=JSON.parse(read('unified/engine/nature/recipes.json'));
+ assert.deepEqual(recipes.revisionKeys,['grassland','flowermeadow','grass']);
+ const byKey=new Map(recipes.items.map(x=>[x.key,x]));
+ assert.equal(byKey.get('grassland').scatter,'grass');
+ assert.equal(byKey.get('flowermeadow').scatter,'flowers');
+ assert.equal(byKey.get('grass').shape,'grass');
+ const source=read('unified/engine/nature/build_nature_blender.py');
+ assert(source.includes('flower_edge=min(1.8-abs(x),1.8-abs(y))'));
+ assert(source.includes('if rng.random()>max(0.,min(1.,flower_edge/.35)):continue'));
+ assert(source.includes('TerrainRootedFlowerStems'));
+});
