@@ -32,8 +32,37 @@ jobs:
           node-version: '22'
       - name: Run registry viewer and 2D-to-3D regression checks independently of Blender
         run: node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
-  generate:
+  eligibility:
     if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.check.outputs.allowed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - id: check
+        name: Check whether any selected nature revision remains below five attempts
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          rows=json.loads((root/'registry.json').read_text())['items']
+          recipes=json.loads((root/'unified/engine/nature/recipes.json').read_text())
+          by_id={r['id']:r for r in rows}
+          keys=[r['key'] for r in recipes['items']] if '${{ inputs.full_rebuild }}'=='true' else recipes['revisionKeys']
+          exhausted=[]
+          for key in keys:
+              canonical='NATURE_REBUILD_'+key.upper()
+              oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
+              if by_id.get(oid,{}).get('photorealRevisionCycle',0)>=5:exhausted.append(oid)
+          print('allowed='+('false' if exhausted else 'true'))
+          if exhausted:print('Generation skipped: five-review limit reached for '+', '.join(exhausted))
+          PY
+  generate:
+    needs: eligibility
+    if: github.ref == 'refs/heads/dev2-objects' && needs.eligibility.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
