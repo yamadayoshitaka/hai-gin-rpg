@@ -73,3 +73,11 @@
 - [CHECKPOINT.md](CHECKPOINT.md) に最新の実測進捗、未解決、次工程、検証/公開状態を記録。
 - [CHANGELOG.md](CHANGELOG.md) は変更履歴の索引。完全な変更理由・対象ファイル・SHA・Run・実画像判定は[全文保存版](DETAIL-DESIGN-ARCHIVE-20261225.md)に保全。
 - 新規変更では原因、修正、対象、コミットSHA、検証、公開、未解決を記録。過去の未検証記録を成功扱いしない。
+
+## 5H. 2026-12-25 改善候補の非アクティブ検証とCI修復
+- 自然物19件の既存有効GLBは維持し、追加3件（草原・花畑・草の `_REVISION`）は共通マスタ登録済みでも `approved=false`、`active=false` の個別3D品質確認専用候補とする。登録件数22件を「利用可能19件」と混同しない。
+- 個別ビューアは `viewerEnabled=true` の候補を `resolve(id,{allowCandidate:true})` で確認可能とするが、通常の3Dランタイム解決と2D配置対象には含めない。品質証拠のない候補を自動承認・自動配置しない。
+- CI原因① `field-construction.test.mjs` が自然物総数19件固定で、登録候補3件追加後に22件を拒否。修正コミット `82cb9989`：既存有効19件と非アクティブ改善候補3件を別々に回帰検査。旧統合Run `51660487806` は失敗。
+- CI原因② `unified/engine/verify_artifacts.py` が全候補に `active!=false` を要求し、品質未合格の正当な非アクティブ候補を拒否。修正コミット `7f466a9b`：`_REVISION` は `active=false` かつ品質証拠なしを必須化し、通常候補・GLB構文・SHA256・Khronos検証は維持。直前統合Run `51660697778` 失敗。REG04 `51660697630`、REG05 `51660697802`、REG07 `51660697573` 成功。
+- `7f466a9b` の統合Run `51660828628` は確認時点実行中。生成Run `51660053864` は生成・回帰成功、実JPG9枚を含む `dev2-nature-review` artifact存在。ただしJPGの実目視、実機3D描画、品質合格、2D配置、公開の最終結果は未確認。未合格候補の2D配置を禁止する。
+- 対象ファイル：`dev2-modules/objects/map-studio/field-construction.test.mjs`、`dev2-modules/objects/unified/engine/verify_artifacts.py`。今回の設計更新時点で旧環境の変更は行わない。
