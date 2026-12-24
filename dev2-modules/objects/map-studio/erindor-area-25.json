@@ -28511,6 +28511,534 @@
       "roll": 0,
       "layer": 0,
       "placementType": "map_tile"
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 47,
+      "z": 36,
+      "height": 0,
+      "rotation": 143,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 67,
+      "z": 36,
+      "height": 0,
+      "rotation": 43,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 77,
+      "z": 36,
+      "height": 0,
+      "rotation": 173,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 97,
+      "z": 36,
+      "height": 0,
+      "rotation": 73,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 107,
+      "z": 36,
+      "height": 0,
+      "rotation": 203,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 47,
+      "z": 44,
+      "height": 0,
+      "rotation": 199,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 57,
+      "z": 44,
+      "height": 0,
+      "rotation": 329,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 77,
+      "z": 44,
+      "height": 0,
+      "rotation": 229,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 87,
+      "z": 44,
+      "height": 0,
+      "rotation": 359,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 107,
+      "z": 44,
+      "height": 0,
+      "rotation": 259,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 57,
+      "z": 52,
+      "height": 0,
+      "rotation": 25,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 67,
+      "z": 52,
+      "height": 0,
+      "rotation": 155,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 87,
+      "z": 52,
+      "height": 0,
+      "rotation": 55,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 97,
+      "z": 52,
+      "height": 0,
+      "rotation": 185,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 47,
+      "z": 60,
+      "height": 0,
+      "rotation": 311,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 67,
+      "z": 60,
+      "height": 0,
+      "rotation": 211,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 77,
+      "z": 60,
+      "height": 0,
+      "rotation": 341,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 97,
+      "z": 60,
+      "height": 0,
+      "rotation": 241,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 107,
+      "z": 60,
+      "height": 0,
+      "rotation": 11,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 47,
+      "z": 68,
+      "height": 0,
+      "rotation": 7,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 57,
+      "z": 68,
+      "height": 0,
+      "rotation": 137,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 77,
+      "z": 68,
+      "height": 0,
+      "rotation": 37,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 87,
+      "z": 68,
+      "height": 0,
+      "rotation": 167,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 107,
+      "z": 68,
+      "height": 0,
+      "rotation": 67,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 57,
+      "z": 76,
+      "height": 0,
+      "rotation": 193,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 67,
+      "z": 76,
+      "height": 0,
+      "rotation": 323,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 87,
+      "z": 76,
+      "height": 0,
+      "rotation": 223,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 97,
+      "z": 76,
+      "height": 0,
+      "rotation": 353,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 47,
+      "z": 84,
+      "height": 0,
+      "rotation": 119,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 67,
+      "z": 84,
+      "height": 0,
+      "rotation": 19,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 77,
+      "z": 84,
+      "height": 0,
+      "rotation": 149,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 97,
+      "z": 84,
+      "height": 0,
+      "rotation": 49,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 107,
+      "z": 84,
+      "height": 0,
+      "rotation": 179,
+      "pitch": 0,
+      "roll": 0,
+      "layer": 1,
+      "placementType": "free",
+      "scale": [
+        1,
+        1,
+        1
+      ]
     }
   ],
   "description": " 編集範囲を120×90セル（240×180m）に拡大。既存配置座標は変更せず、空き領域を樹木・山・地形追加に使用。 拡張区画に共通マスタ承認済み地形を疎配置し、森林床・草原・花畑・岩場・雪域の編集起点を設置。"
