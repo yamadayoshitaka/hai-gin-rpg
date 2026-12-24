@@ -140,6 +140,6 @@ def main():
    lods[name][lod]=row
  for name in SPECS:
   lods[name]={level:{"glb":row["glb"],"triangleCount":row["triangleCount"]} for level,row in lods[name].items()}
- (a.out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"source":"isolated-review-only","registryMutation":False,"entries":rows,"lods":lods},ensure_ascii=False,indent=2))
+ (a.out/"manifest.json").write_text(json.dumps({"schemaVersion":1,"source":"isolated-review-only","registryMutation":False,"entries":rows,"lods":lods,"textureProvenance":({"license":manifest["license"],"sourceUrl":manifest["sourceUrl"],"materials":manifest.get("materials",{})} if manifest else None),"qualityGates":{"photographicPbrVerified":False,"geometryVisualApproved":False,"collisionVerified":False,"runtimeLodVerified":False,"mobilePerformanceVerified":False,"publishEligible":False}},ensure_ascii=False,indent=2))
  print(json.dumps({"candidates":len(rows),"triangles":sum(x["triangleCount"] for x in rows),"approved":0}))
 if __name__=="__main__":main()
