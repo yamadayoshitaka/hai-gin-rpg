@@ -69,7 +69,8 @@ for species in ("broadleaf_tree","conifer_tree"):
   bpy.ops.object.select_all(action="DESELECT")
   for ob in meshes:ob.select_set(True)
   bpy.context.view_layer.objects.active=meshes[0];bpy.ops.object.convert(target="MESH")
-  bpy.ops.object.join()\n  triangle_count=sum(len(poly.vertices)-2 for poly in bpy.context.object.data.polygons)
+  bpy.ops.object.join()
+  triangle_count=sum(len(poly.vertices)-2 for poly in bpy.context.object.data.polygons)
   candidate=out/f"{species}-{lod}.glb"
   bpy.ops.export_scene.gltf(filepath=str(candidate),export_format="GLB",use_selection=True)
   assert candidate.stat().st_size>2000
