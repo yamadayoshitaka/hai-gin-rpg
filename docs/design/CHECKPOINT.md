@@ -460,3 +460,9 @@
 ## 2026-12-25 実写植物カードの群落配置改修
 - `bc35f7dd`、`af91813a`：新規実写植物カードGLB生成器の均一円盤散布を、決定的な7群落中心＋群落内ランダム分布へ変更。near/mid/farの同一seedで群落中心を共有。既存の5回不合格候補は一切変更しない。
 - この改修は配置アルゴリズムのみ。実写画像・manifest・Blender実行・Cycles撮影・個別品質審査・マスタ承認・2D配置・3D実描画は未実施。写実性向上の実証は未完了。
+
+## 2026-12-25 撮影由来の植物素材候補調査
+- ambientCG公式素材ページで Foliage005 / Foliage007 / Foliage008 のTechniqueがPhotometric Stereo、CC0であることを確認（https://ambientcg.com/view?id=Foliage005 等）。Grass002はProcedural表記のため撮影由来植物アトラス候補から除外。
+- `97793c98`：入力検証器が `photometric_stereo` を許可。手続き型素材の拒否は維持。
+- `bf6354b3`：photometric_stereoの正常入力回帰を追加。
+- `73adb713`：`nature/photo_source_candidates.json` に候補3件と除外理由を記録。**画像の実ダウンロード・透過マスク有無・植物切り抜き・GLB生成・Cycles審査は未実施**。素材候補を承認済みアトラスと混同しない。
