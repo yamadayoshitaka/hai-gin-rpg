@@ -110,3 +110,9 @@
 - 修正: 有効・非削除・非無効・非退役の生成モデルが共通マスタから選択可能であることを検査する新条件へ変更。`rebuild.test.mjs` SHA `29253e3e7163e2f6a97d27e1a6e047e72c26c524`。
 - CI: 同テスト変更で統合が再起動するようpush.pathsを補完。`.github/workflows/dev2-integrate.yml` SHA `1245d97b617d384691af36e2b4244fef298774ee`。
 - 修正後のActions Run ID・統合・Pages公開・実ブラウザ個別GLB表示・2D→3D描画は未確認。2D配置は依然0件で、新規マップ制作は実施していない。
+
+## 2026-12-25 続行: オブジェクト一覧の削除反映
+- 統合Run `51654724119` は失敗。27 GLB検査・release gate・rebuild testを通過後、`screen-action-router.test.mjs` の `object registry UI uses screen root and never resurrects a fixed prototype` で停止。`registry.html` に `active!==false` の除外がなかった。
+- `dev2-modules/objects/registry.html` の `valid` フィルタを共通マスタに基づく有効資産限定へ変更。`deleted`/`disabled`/`retired`/`active===false` をオブジェクト一覧に再表示しない。コミット `1fa8a0bb260c3340e51f61738432b41ba553aeb9`。
+- 依存順序を固定: GLBなし登録・孤立参照整理 → オブジェクト一覧 → 個別GLB実描画検証 → 2D配置・保存 → その保存データだけから3D描画 → 統合・公開・実ブラウザ確認。新規マップや品質基準緩和は先行しない。
+- 最新変更のCI結果・公開反映・個別3D・2D→3Dは未検証。完了扱いにしない。
