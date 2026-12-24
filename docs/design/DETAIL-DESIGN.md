@@ -4040,3 +4040,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `cb5e222756c3b28a25193f4c2206dfd9c2c258c3`：頂点UV (`TEXCOORD_0`) を追加。これは暫定平面投影で、実写級の樹皮/葉のUV展開とは異なる。
 - `e2a31abe6a913d149f4be4749d899800e448fe65`：CIにUV属性検証追加。run `51581097796` 起動確認、結果待ち。
 - 実素材の取得・取込、法線/粗さ画像、樹木の高精細造形、目視品質、LOD、承認登録は未実施。ライセンス宣言のみで真正性が保証されるわけではないため素材出典を別途照合する。旧環境と共通マスタ変更なし。
+
+### 2026-12-24 工程3：写真テクスチャ取込の契約テスト追加
+- run `51581097796` conclusion=success：5候補のGLB UV属性付き生成・構造検証が成功。
+- `qa/dev2-field-texture-import.test.py` (`03b9d7ac`, 修正 `af31d98d`)：テスト用1px PNGをローカル生成し、5候補へのbaseColor埋込、GLB画像参照、UV、SHA256不一致拒否、パス逸脱拒否を検査。テスト画像は写真素材ではなく、実写級品質を意味しない。
+- `.github/workflows/dev2-field-prop-candidates.yml` (`b5e36bf65992db9bda43fbae109fb96b45f2d4e6`)：上記テストを候補GLB CIへ追加。run `51581269102` 起動、結果待ち。
+- 未解決：実際の商用利用可能な樹皮・葉・岩の写真素材取込、法線/粗さマップ、樹木造形精密化、LOD、3D描画の視覚検証、共通マスタへの承認登録。旧環境・登録済資産変更なし。
