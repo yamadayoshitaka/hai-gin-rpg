@@ -3895,3 +3895,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `31a2ae7d3c99e4ae4f4ab4fb92559f25f09b1d85`：共通登録PBRシェーダのUVを `fract(terrainXZ/4.)` に変更。4m周期の通常の繰り返しとし、鏡像反復を廃止。登録済みマップチップの材質アトラスと8cm道路外縁処理は維持。2D配置・当たり判定・地形形状・ガードレール不変。
 - `29ba4a3b5b836c62fff540d16cd7d503046fcc7c`：鏡像UVが再導入されないことを検証するテストを追加。シェーダキーv18。
 - 未解決：GitHub Actions回帰結果、実描画比較、テクスチャ画像自体の写真品質と周期継ぎ目。UVの通常繰り返しは素材側がシームレスでない場合に境界が出る可能性がある。旧環境変更なし。
+
+### 2026-12-24 PBR UV v18回帰テスト失敗の原因確定と修正
+- Run `51572929360` は失敗。terrainジョブの `Live registry placement compiler regression` で25件中24件成功・1件失敗。失敗は `placement-compile.test.mjs` の既存 `registered terrain PBR UV repeat mirrors tile edges...` が旧 `tilePhase=mod(...,2.)` / `1.-abs(...)` を要求していたこと。実描画工程はスキップされ撮影Artifactなし。
+- `e60feb2254ffd539e3b5e14c1c3887fa31184005`：旧仕様に依存したテストを、`fract(terrainXZ/4.)` を要求し鏡写しUVを拒否する新仕様の回帰テストへ更新。新規追加テストと矛盾しないよう整理。描画コードや2D配置は変更なし。
+- 未解決：修正後Actions完走・実画像比較、草地素材のシームレス性と写真品質、公開反映。旧環境変更なし。
