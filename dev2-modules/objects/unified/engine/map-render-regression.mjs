@@ -21,6 +21,12 @@ try{
    report.status=await page.locator('#status').textContent();
    if(await page.locator('#loading-overlay').isVisible())await page.locator('#loading-overlay').waitFor({state:'hidden',timeout:10000}).catch(()=>{});
    await page.screenshot({path:out+'/'+label+'-3d.png'});
+   if(label==='after'){
+    const scene=page.locator('#scene');
+    await scene.screenshot({path:out+'/after-3d-scene-detail.png',scale:'css'});
+    const sceneBox=await scene.boundingBox();
+    if(sceneBox){const crop={x:Math.max(0,sceneBox.x+sceneBox.width*0.05),y:Math.max(0,sceneBox.y+sceneBox.height*0.18),width:sceneBox.width*0.9,height:sceneBox.height*0.55};await page.screenshot({path:out+'/after-3d-guardrail-crop.png',clip:crop});}
+   }
    report.canvas=await page.locator('#scene canvas').count();
    report.renderer=await page.locator(label==='after'?'#scene canvas[data-dev2-renderer=webgl]':'#scene > canvas:first-child').count();
    report.weatherLayers=report.canvas-report.renderer;
@@ -29,6 +35,7 @@ try{
    }
    if(label==='after'){assert.equal(report.renderer,1);assert(await page.locator('#loading-overlay').isHidden());assert(!/代替なし|表示できません|地形 .*代替なし/.test(report.status));assert.deepEqual(errors,[]);const b=await page.locator('#scene').boundingBox();assert(b&&b.y+b.height<=915,'scene extends beyond mobile viewport');}
    await page.getByRole('button',{name:'俯瞰に戻る'}).click();await page.waitForTimeout(400);await page.screenshot({path:out+'/'+label+'-overview.png'});
+   if(label==='after')await page.locator('#scene').screenshot({path:out+'/after-overview-scene-detail.png'});
   }catch(e){report.failure=String(e);await page.screenshot({path:out+'/'+label+'-failure.png'}).catch(()=>{});}
   reports.push(report);await writeFile(out+'/metrics.json',JSON.stringify(reports,null,2));await page.close();
  }
