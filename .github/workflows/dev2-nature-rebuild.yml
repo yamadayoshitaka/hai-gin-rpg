@@ -58,7 +58,7 @@ jobs:
               oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
               if by_id.get(oid,{}).get('photorealRevisionCycle',0)>=5:exhausted.append(oid)
           print('allowed='+('false' if exhausted else 'true'))
-          if exhausted:print('Generation skipped: five-review limit reached for '+', '.join(exhausted))
+          if exhausted:print('# Generation skipped: five-review limit reached for '+', '.join(exhausted))
           PY
   generate:
     needs: eligibility
