@@ -15,11 +15,21 @@ SPECS={
 COLORS={"bark":[.25,.14,.08,1],"leaves":[.16,.32,.12,1],"rock":[.38,.37,.34,1]}
 
 def build(name,path):
- verts=[];indices=[];parts=[]
+ verts=[];normals=[];indices=[];parts=[]
  def mesh(pts,faces,material):
   start=len(verts)//3
   verts.extend(v for p in pts for v in p)
   first=len(indices)
+  local_normals=[[0.,0.,0.] for _ in pts]
+  for face in faces:
+   a,b,c=(pts[k] for k in face)
+   u=[b[k]-a[k] for k in range(3)];v=[c[k]-a[k] for k in range(3)]
+   cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+   for k in face:
+    for axis in range(3):local_normals[k][axis]+=cross[axis]
+  for vec in local_normals:
+   length=math.sqrt(sum(x*x for x in vec)) or 1.
+   normals.extend(x/length for x in vec)
   indices.extend(start+i for face in faces for i in face)
   parts.append((first,len(indices)-first,material))
  def cylinder(radius,height,y=0,axis="y",sides=10,material="bark"):
@@ -63,21 +73,22 @@ def build(name,path):
   cylinder(.34,3.6,.4,"x",12)
  else:raise ValueError(name)
  vb=struct.pack("<"+"f"*len(verts),*verts)
+ nb=struct.pack("<"+"f"*len(normals),*normals)
  ib=struct.pack("<"+"I"*len(indices),*indices)
- blob=vb+ib
- views=[{"buffer":0,"byteOffset":0,"byteLength":len(vb),"target":34962},{"buffer":0,"byteOffset":len(vb),"byteLength":len(ib),"target":34963}]
+ blob=vb+nb+ib
+ views=[{"buffer":0,"byteOffset":0,"byteLength":len(vb),"target":34962},{"buffer":0,"byteOffset":len(vb),"byteLength":len(nb),"target":34962},{"buffer":0,"byteOffset":len(vb)+len(nb),"byteLength":len(ib),"target":34963}]
  n=len(verts)//3
- acc=[{"bufferView":0,"componentType":5126,"count":n,"type":"VEC3","min":[min(verts[i::3]) for i in range(3)],"max":[max(verts[i::3]) for i in range(3)]}]
+ acc=[{"bufferView":0,"componentType":5126,"count":n,"type":"VEC3","min":[min(verts[i::3]) for i in range(3)],"max":[max(verts[i::3]) for i in range(3)]},{"bufferView":1,"componentType":5126,"count":n,"type":"VEC3"}]
  primitives=[]
  for first,count,mat in parts:
-  acc.append({"bufferView":1,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
-  primitives.append({"attributes":{"POSITION":0},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
+  acc.append({"bufferView":2,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
+  primitives.append({"attributes":{"POSITION":0,"NORMAL":1},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
  doc={"asset":{"version":"2.0","generator":"DEV2 unapproved geometry prototype"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":primitives}],"materials":[{"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":0,"roughnessFactor":1},"doubleSided":True} for c in COLORS.values()],"buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
  js=json.dumps(doc,separators=(",",":")).encode()
  js+=b" "*((-len(js))%4);blob+=bytes([0])*((-len(blob))%4)
  size=12+8+len(js)+8+len(blob)
  path.write_bytes(struct.pack("<4sII",b"glTF",2,size)+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),bytes([66,73,78,0]))+blob)
- return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"geometry-only; photographic PBR, LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
+ return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"smooth vertex normals added; photographic PBR, LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
 
 def main():
  p=argparse.ArgumentParser();p.add_argument("out",type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
