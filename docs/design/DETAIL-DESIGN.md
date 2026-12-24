@@ -4256,3 +4256,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - この判断は画像上の造形方針の了承であり、写真PBR達成・実機FPS・GLB最適化・登録・公開までの技術検証合格を意味しない。
 - 次工程：共通オブジェクトマスタへの登録契約確認、3LOD切替・GLB容量/描画負荷の検証、2D配置から3D読込、実機確認。正式登録時も共通オブジェクトマスタ一元管理を厳守し、固定ID直書きや旧DEV参照は禁止。
 - 現時点では候補GLBのapprovedフラグ・registry・2D・DEV2公開を変更していない。旧DEV/STAGE/PROD/OW不変更。
+
+### 2026-12-24 採用樹木の形状維持・葉メッシュ生成最適化
+- 原因：ユーザー採用済み樹木の葉は1枚ごとにBlender Mesh/Objectを生成しており、nearは約1296枚/樹種の葉オブジェクトが生成される。生成時間・メモリ負荷の無駄がある。見た目の再設計は行わない。
+- `b7c3bd0e0ca66bce4314e3fb02113ea34500785a`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` で葉の4頂点・両面4三角形を配列に蓄積し、種別・LODごとに単一FoliageBatchメッシュへ集約。従来と同一の頂点計算・面構成・葉材質・乱数消費順を維持し、見た目を変えずにBlender内部のオブジェクト数を削減する。
+- 検証：GitHubコミット反映確認。Actions実行・GLB三角形数一致・Cycles画像比較・実機負荷は未確認。GLB出力前に従来どおり幹枝葉を結合。変更は未承認候補生成器のみで、共通registry/2D/公開/旧環境不変更。
