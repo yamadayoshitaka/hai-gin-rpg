@@ -2,7 +2,7 @@
 // No generated albedo, per-object IDs, or fallback geometry.
 import * as THREE from 'three';
 export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sharedAtlas=null){
- const ids=[...materials.keys()],n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
+ const ids=[...materials.keys()].sort(),n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
  if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
@@ -42,7 +42,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v10-mirrored-uv-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v11-stable-atlas-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
