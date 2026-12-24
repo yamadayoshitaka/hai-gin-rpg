@@ -12,7 +12,7 @@ try{
   const report={label,execution:'GitHub CPU SwiftShader mobile viewport; not device FPS',errors};
   try{
    await page.goto('http://127.0.0.1:8841/'+label+'/objects/map-studio/index.html?layout=erindor-layout.json');
-   await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('1200 件'),{},{timeout:30000});
+   await page.waitForFunction(expected=>document.querySelector('#status')?.textContent.includes(expected+' 件'),label==='after'?1208:1200,{timeout:30000});
    if(label==='after')await page.waitForFunction(()=>document.querySelectorAll('#legend span').length>=16&&!document.querySelector('#legend').textContent.includes('画像未取得'),{},{timeout:30000});
    await page.screenshot({path:out+'/'+label+'-2d.png',fullPage:true});
    const start=Date.now();await page.locator('#preview').click();
