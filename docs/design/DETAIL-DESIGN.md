@@ -1,3 +1,8 @@
+### 2026-12-24 四角い境界の描画パス切り分け
+- 実画像で四角い境界が残るためterrain-blend.mjsを精査。terrainSampleはfixedIndex!=nullのときcurvedTerrainId(cell)を迂回して固定アトラス材質をサンプリングする。compile.mjsは同一タイルを固定assetIdごとに地表batch化し、別にseam overlay batchを生成する。ビューア側が地表batchに固定assetIdを渡している場合、基礎地形の曲線判定が無効になる可能性がある（現時点では未確定）。
+- placement-compile.test.mjsに固定材質迂回経路と地表・seam両batchの存在を検査する診断回帰を追加。SHA f540ac64c2e6a6e8929fb05b4ef4942411d7a636。
+- 今回は実際のviewer呼出経路が未確認のため、見た目修正完了とは扱わない。次工程：viewerのterrainBlendMaterial呼出しのfixedAssetId引数を追跡し、固定材質batchと曲線マテリアルの優先関係を修正する。CI・統合・公開・Android実機は未確認。旧環境変更なし。
+
 ### 2026-12-24 四隅材質優先度修正後のCIと実画像確認
 - SHA 270b2713 terrain regression Run 51546474623 success、REG04/05/07 success。SHA 15ab5676（2×2異材質回帰追加）terrain regression Run 51546655308 success、REG04/05/07 success。
 - Run 51546655308 artifact 17752236474を展開してafter-overview.pngとafter-3d.pngを実際に目視。地形境界の大局的な輪郭は依然階段状、近景にも四角い花畑パッチの境界が見え、写実的な境界品質は未達。shaderの4方向優先判定が正常でも見た目の境界が解決したとは扱わない。
