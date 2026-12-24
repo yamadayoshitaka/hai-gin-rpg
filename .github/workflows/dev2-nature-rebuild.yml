@@ -71,7 +71,10 @@ jobs:
           print("NATURE_RECIPE_KEYS="+" ".join(keys))
           PY
       - name: Download only selected CC0 photo sources
-        run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys $NATURE_RECIPE_KEYS
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=20s 460s python -u dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys $NATURE_RECIPE_KEYS
       - name: Generate and re-import changed Blender GLBs and Cycles renders
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
