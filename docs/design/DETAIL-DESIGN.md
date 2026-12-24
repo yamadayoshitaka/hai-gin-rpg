@@ -1,3 +1,9 @@
+### 2026-12-24 四隅のPBR材質優先順位の修正
+- 原因：curvedTerrainIdは優先登録されたオーバーレイ材質について右・下からの侵入を先に処理していたが、左・上は一般fallbackへ落ちるため、4-way junctionで別材質に負ける可能性があった。
+- terrain-blend.mjsはoverlayTerrainIdを上下左右の全4方向で一般fallbackより先に判定する。既存のown優先、曲線形状、uniform、登録マスタ参照を維持。shader cache key v16。SHA 07f65cc237ce83398290c5574c4a8ae32d52a2c0。
+- placement-compile.test.mjsに4方向優先判定とfallback順序の静的回帰テストを追加。SHA 270b2713b379c08903790092dce3db71b128a46d。
+- 今回のCI、実描画、統合、公開、Android実機は未確認。複数の優先度タイルの組み合わせや交差するseamメッシュのジオメトリ改善は別課題。旧DEV/STAGE/PROD/OW変更なし。
+
 ### 2026-12-24 オーバーレイ優先度の回帰成功とshader命名整理
 - seamOverlayPriorityマスタ連動変更に対するterrain regression Run 51545967344のjob 159306087734 success、REG04/05/07 success。既存テストは通過したが4-way junctionの見た目合格を示すものではない。
 - terrain-blend.mjsのflowerIndex/flowerTerrainIdをoverlayIndex/overlayTerrainIdへ一般化、PBR customProgramCacheKeyをv15-registry-overlayへ更新（SHA 8ad7caac）。placement-compile.test.mjsのGLSL uniform検査も同名へ更新（SHA ca19d3c7）。固定IDを再導入しない。
