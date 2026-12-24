@@ -89,7 +89,7 @@ jobs:
               echo "Symlink rejected"; exit 1
             fi
             mkdir -p "dev2/$module"
-            cp -a "$temp/$source/." "dev2/$module/"
+            rsync -a --delete "$temp/$source/" "dev2/$module/"
             rm -rf "$temp"
             MODULE="$module" REVISION="$revision" python3 - <<'PY'
           import json, os
