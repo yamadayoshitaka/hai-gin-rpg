@@ -206,6 +206,22 @@
       }
     },
     {
+      "id": "map-editor-offset-x",
+      "kind": "input",
+      "label": "X位置補正（m）",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
+      "id": "map-editor-offset-z",
+      "kind": "input",
+      "label": "Z位置補正（m）",
+      "events": {
+        "change": "map_editor_transform"
+      }
+    },
+    {
       "id": "map-editor-yaw",
       "kind": "input",
       "label": "向き",
