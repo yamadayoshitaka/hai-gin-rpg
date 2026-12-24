@@ -4208,3 +4208,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 樹木Cycles描画CI成功確定
 - run `51591283926` conclusion=success。Blender導入、広葉樹・針葉樹各near/mid/farの計6GLB生成、GLBヘッダーと未承認検証、Cycles CPUで6PNG描画、PNG解像度とnear>mid>far三角形数検査、artifactアップロードの全ステップsuccess。
 - artifact `dev2-unapproved-branching-trees` id `17769273558`、1,335,040 bytes。PNG実画像の目視・実写品質・写真PBR・実機FPSは未確認。GLBは未承認、registry/2D/公開環境不変更。
+
+### 2026-12-24 樹木GLB品質ゲートと葉形状改良（継続）
+- 原因：従来の樹木候補はGLBヘッダーとLOD三角形数のみの検証で、実際にエクスポートされたmesh/PBR材質/法線の欠落を検出できない。また葉の小さなico sphere集合は果実状の不自然な樹冠に見える。
+- `f119213bb46ac13871a35aa6de8040d4c2a31493`：`qa/check_branching_tree_glb.py` 新設。6候補のGLB JSON chunkを解析し、mesh、POSITION、NORMAL、index、PBR material、near>mid>farの構造契約を検査する。
+- `6e3f9e4dea8ac32e53145f4835c9f5a4e0753ef8`：`.github/workflows/dev2-branching-trees.yml` に検査を追加。Cycles描画の前段で失敗を検知する。
+- `93ad18d43f71ac4ed8d07c82faa41518f304944a`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` の葉を小型ico sphereから薄い折れ葉の両面三角メッシュに変更。広葉樹は広め、針葉樹は細長い葉で、種別差と樹冠輪郭を試作改善。各LODの葉密度は既存規則を維持。
+- 検証：GitHubへの3コミット反映を確認。新Actionsの実行成功、GLB検査の実行結果、Cycles画像の目視評価は未確認。写真PBR・樹皮のUV展開・スマホFPS・16マップチップ境界品質も未達。GLBのPBRフィールド存在は実写真PBR品質を意味しない。
+- 公開：未承認候補のみ。共通registry、2D配置、DEV2公開、旧DEV/STAGE/PROD/OWは変更しない。次はActions合否と6画像の実比較、実写真PBRと自然な枝葉の造形を進める。
