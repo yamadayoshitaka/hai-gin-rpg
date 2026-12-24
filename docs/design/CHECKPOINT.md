@@ -471,3 +471,8 @@
 - `9aa62499`：`nature/inspect_photo_sources.py` を追加。Foliage005/007/008の公式1K JPG ZIPを取得し、収録画像名・寸法・SHA256・Opacity/Alphaマップ有無をJSONに記録する。容量上限・画像デコード検証あり。
 - `42e1c953`：`dev2-photo-source-inspection.yml` 新設。実アーカイブ取得と検査結果Artifact保存をActions上で実施する。既存マスタ、2Dマップ、承認状態は変更しない。
 - **取得・実行結果未確認**。ZIPにOpacityが含まれても単体植物シルエットが利用可能とは限らず、写真切り抜き、アトラス化、GLB生成、Cycles評価は別途必要。品質不合格の3候補は配置禁止のまま。
+
+## 2026-12-25 引き継ぎ前の仕様書最適化
+- `56f28fa6`：`DETAIL-DESIGN.md` の章順序を整え、§5Lに実写アトラスの実装済みコード、未実装・未検証項目、素材の真正性、5回不合格候補の保護、唯一経路、最短残工程を統合。原本アーカイブと過去証拠は削除していない。
+- 実写植物素材検査Actions Run `51668243013` は **success**、job `159713916771` success。ただしArtifact内容・Opacity/Alphaの有無・植物シルエットの品質・実GLBはまだ未確認。
+- 次チャットの最初の実作業はRun `51668243013` のArtifact `dev2-photo-source-evidence` のJSON確認と必要な素材取得・切り抜き。技術CI成功を写実合格と混同しない。
