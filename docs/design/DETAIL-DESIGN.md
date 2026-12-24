@@ -4552,3 +4552,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - field-construction.test.mjs と全回帰146/146成功。合格時の11,059配置のコンパイルはメモリ内の合成テストのみ。実マスタでの適用拒否と原本変更なしを確認。dev2-nature-approval.yml / dev2-integrate.yml に検査を接続。旧環境・既存良品は不変更、公開ゲートは19種全件の品質承認を要求するまま。実2D配置・3D描画・人物操作・スマホ負荷・統合/公開は未完。CI結果は追記する。
 
 - 区画再構成実装SHA 52762b6069ea6edae51103abc74c3849d63766d6。GitHub Actions 51646951651: 新規地理構成テスト4/4成功、未承認草原 NATURE_REBUILD_GRASSLAND visual approval missing で統合停止、Pages公開ステップskip。REG04 51646951655、REG05 51646951758、REG07 51646951606 は成功。正式配置0件のまま。未合格の承認は行わない。
+
+#### オーナー明示承認・一区画の正式配置（2026-12-25）
+- 原本HEAD 94288e424528d2d770af9e0338288574b20e7dfd。ユーザーの明示指示「承認していいよ」により、直前の一区画に必要な新規9種に限定して現行リビジョンを採用。全27 GLBのGitHub実体SHA照合、Khronos検証0エラー0警告、写真PBR・Cycles近中遠27枚目視、個別3Dビューア27/27表示成功。412×915のローカルChromium個別読込476～3446ms。LODポリゴン削減、地表relief境界ゼロと衝突属性検査成功。前回のFF15級写実目標未達という所見は維持し、個別採用の判断はオーナー承認として記録。実機性能や実フィールド品質まで合格とはしていない。
+- 既存approve_nature.pyの正規処理で承認し、27本の既存GLB実体を同一Git blobで正式パスへ接続、registry.jsonと唯一の2D原本erindor-field.jsonを更新。承認要求と現行画像ハッシュ・観察根拠はdocs/design/reviews/DEV2-NATURE-FIELD-APPROVAL-20261225.jsonに保管。正式配置11,059件、承認済みのみ・一意解決・既存コンパイラ検査成功。既存採用樹木・人物・家具などおよび残10候補は変更なし。field-constructionテスト4/4成功。公開ゲートの残10種承認条件は変更しない。3D実フィールド描画、人物操作、実機負荷、統合/公開は別途結果記録。

@@ -379,11 +379,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Grass005",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -421,7 +421,49 @@
         0,
         0,
         0
-      ]
+      ],
+      "activeRevision": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+      "activeModel": "generated/NATURE_REBUILD_GRASSLAND/approved-near.glb",
+      "activeModelSha256": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-near.glb",
+          "sha256": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+          "triangles": 21392
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-mid.glb",
+          "sha256": "1fe13f2528d3af16507e19ee9e7f98fb3f02551e9b32d5b77b8232f32854881f",
+          "triangles": 7988
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-far.glb",
+          "sha256": "32e74a1312a77fb55462b6d980b5c1fe27bb4b9ff33419385f0c5dac53c418a1",
+          "triangles": 1536
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。草の凹凸・色の変化、遠LODの密度低下を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大3406ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "47727b6e464d929d51606617de8ec7bff42d5bef844c14d629034fb03fd7a21b",
+          "mid": "64a6148d41876e902eb60db12c32392aa8472111e1fd933045f3997d35b65534",
+          "far": "852c4686c5dc4020ee7184d6510c10b0baafbdb535009aa412a0401aa3712d14"
+        }
+      }
     },
     {
       "id": "NATURE_REBUILD_ROAD",
@@ -457,11 +499,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_ROAD/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Ground039",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -499,7 +541,49 @@
         0,
         0,
         0
-      ]
+      ],
+      "activeRevision": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "activeModel": "generated/NATURE_REBUILD_ROAD/approved-near.glb",
+      "activeModelSha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-near.glb",
+          "sha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-mid.glb",
+          "sha256": "1f367e0b80ed92a9fa6c2783b4b2472cb9ca0d757dd6700e15465ea6fb0e0177",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-far.glb",
+          "sha256": "c84d01714c0e0c16362053a99d650dbd411c0440c0e4c83724f830402c1f798b",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。土の写真質感・輪郭・3LODの形状維持を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1949ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "3df14df88fc72574505f4483540381495544b3963df17465b23498ba3320dad3",
+          "mid": "810a22fb91cbda2e20cbf19810279f739b4fd3649bf1100bcd91ed3f933de9ff",
+          "far": "d4b26d78b3e1adcb362468c6de376abbedb016319a6037509fb44b6102e6d363"
+        }
+      }
     },
     {
       "id": "NATURE_REBUILD_COBBLESTONE",
@@ -613,11 +697,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_ROCK/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -628,6 +712,48 @@
         "width": 4,
         "depth": 4,
         "height": 1
+      },
+      "activeRevision": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "activeModel": "generated/NATURE_REBUILD_ROCK/approved-near.glb",
+      "activeModelSha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-near.glb",
+          "sha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+          "triangles": 3968
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-mid.glb",
+          "sha256": "55c9e76aa9bd9f4aeeb5b2f6f8b76859450e9e00ab6ad4d162c7ca2e25bf17a6",
+          "triangles": 960
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-far.glb",
+          "sha256": "0a5c27ead6196cb5c8eee679a94cb9de02f4c3c3eaf144fc10504036d4cedca8",
+          "triangles": 196
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。岩の層状形状・粗さ・遠LODの簡略化を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1620ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "a3e17d9eb8d607300a4c522e2aeff999fc796ffc44361f2a411b1030e0adf3a0",
+          "mid": "6a9bea3c31013ae8047539bf6ec032c0ba4e24d38d295d173c1cf9d69cd68a1a",
+          "far": "052731f4073f13f6557a4c283b587b1abe8aa7c7b44309360a39030e35d02aa1"
+        }
       }
     },
     {
@@ -664,11 +790,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_SAND/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Ground060",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -706,7 +832,49 @@
         0,
         0,
         0
-      ]
+      ],
+      "activeRevision": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+      "activeModel": "generated/NATURE_REBUILD_SAND/approved-near.glb",
+      "activeModelSha256": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-near.glb",
+          "sha256": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-mid.glb",
+          "sha256": "f0006b8b1ae2405f352bfe3280043c05fab123f008532639e0b0c4944db90c08",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-far.glb",
+          "sha256": "a14dee7a32baf70e21650d1b28b82ffdb1f5c3a2907618be211f2387744c1d0c",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。砂の細かな色変化・輪郭を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2356ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "b3b89105a58b41d103b5ef7245ab13620dc0bd8610eb1b42ec86c741713cdc89",
+          "mid": "daa33a02bdda8117d8c2b53f82efa49766bf79a0a6cb082e80494b037f044df8",
+          "far": "ee1db4625227fcb29b5cb5ca974f0fb0fbc2b3d765af511329d8cdb1e9ceac5a"
+        }
+      }
     },
     {
       "id": "NATURE_REBUILD_SNOW",
@@ -1054,11 +1222,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_RIVER/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Ground021",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1078,6 +1246,48 @@
         "flowDirection": "placement",
         "flowSpeedMps": 1.4,
         "runtimeEnabled": true
+      },
+      "activeRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "activeModel": "generated/NATURE_REBUILD_RIVER/approved-near.glb",
+      "activeModelSha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-near.glb",
+          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-mid.glb",
+          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-far.glb",
+          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
+          "triangles": 784
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。水面と岸の分離・3LODの形状維持を確認。流水の動的表現はフィールドで別途検証。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大3446ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "70cbc792ca0b599c7b38ed40154d680329d57bfdb77e318481edf0f755817657",
+          "mid": "bfcb202fc4e6c9b74c8c11eb5a7a6b4aeb6b0b8a09584dd93fea0afcaead986a",
+          "far": "c8c41edec0d06ab9ca9bdb041b0206ac2d5e915697c88f76e8b81329333867b0"
+        }
       }
     },
     {
@@ -1234,11 +1444,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Ground053",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1276,7 +1486,49 @@
         0,
         0,
         0
-      ]
+      ],
+      "activeRevision": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "activeModel": "generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb",
+      "activeModelSha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb",
+          "sha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-mid.glb",
+          "sha256": "1a30c936d3a5b56be9ad919831ed24409a8667427255170faa8ac1b714684656",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-far.glb",
+          "sha256": "ac97e710bf16a18306dbd63e29c06baf4414eb6e326d2c3c03189d2d281e6865",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。落葉写真の色・凹凸・輪郭を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2965ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "ec06583737448f60b0ddc9eda9f0ab937f2dd3464e87c85dd0b60e95bc6c8c84",
+          "mid": "7f46a3eb60047dec54b3e500df5b9524f50a7baba21b377e8425e1e128297dc1",
+          "far": "56d354f84304e86528d8d1c6688dd12b2d4634e0d5fb47daac39e3a9d74d492e"
+        }
+      }
     },
     {
       "id": "NATURE_REBUILD_FLOWERMEADOW",
@@ -1312,11 +1564,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Grass003",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1354,7 +1606,49 @@
         0,
         0,
         0
-      ]
+      ],
+      "activeRevision": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+      "activeModel": "generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb",
+      "activeModelSha256": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb",
+          "sha256": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+          "triangles": 22442
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-mid.glb",
+          "sha256": "5de47b751b1617e03635cbbf0af787805d94175a076bc8f16e372813a4405ccb",
+          "triangles": 8458
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-far.glb",
+          "sha256": "976f0588554a0510711d3e952a5782f57e02c63a9160db8ad76f9420253c6230",
+          "triangles": 1666
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。花の分布とLODで花密度が減ることを確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1026ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "830fe2b10454846f8567228ecf5ab39a27989c3ada416b108db90df4f9af883f",
+          "mid": "87a7667f1a70438936ef51c21c728d6f173590a17f85b81012dabcbf3e821a19",
+          "far": "8f64e90592f032c1b607e37285aa208e82797ca248e7a2030dcd11848b23c950"
+        }
+      }
     },
     {
       "id": "NATURE_REBUILD_WASTELAND",
@@ -1624,11 +1918,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_GRASS/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "Grass002",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1639,6 +1933,48 @@
         "width": 1,
         "depth": 1,
         "height": 1
+      },
+      "activeRevision": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "activeModel": "generated/NATURE_REBUILD_GRASS/approved-near.glb",
+      "activeModelSha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-near.glb",
+          "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+          "triangles": 2100
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-mid.glb",
+          "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
+          "triangles": 942
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-far.glb",
+          "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
+          "triangles": 180
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。葉の束・遠LODの密度減少を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大907ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "b18dee2cc1f57f7b0472fe14c6690e7fa273c5c1d7baefa23d780e90a041f6f8",
+          "mid": "af9b1cd65c63d350449e744807f42a8ae9a8544a959ebd19d5723a6a42cc51ad",
+          "far": "f82a69c5ad7cbc504b7e14d6cb6b54cb8c1406bc292d6fdcc8ba5ac1323508c5"
+        }
       }
     },
     {
@@ -1675,11 +2011,11 @@
         "far": "unified/engine/candidates/NATURE_REBUILD_SHRUB/far.png"
       },
       "viewerEnabled": true,
-      "status": "candidate",
-      "approved": false,
-      "active": false,
-      "registrationReady": false,
-      "visualReview": "pending",
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
       "materialSource": "LeafSet001",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1690,6 +2026,48 @@
         "width": 1,
         "depth": 1,
         "height": 1
+      },
+      "activeRevision": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+      "activeModel": "generated/NATURE_REBUILD_SHRUB/approved-near.glb",
+      "activeModelSha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-near.glb",
+          "sha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+          "triangles": 10944
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-mid.glb",
+          "sha256": "fd6f292d14f231ffa94c3af658fa572ff6ba1d2ea044ea476e8dc56c11cf4083",
+          "triangles": 3584
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-far.glb",
+          "sha256": "8900bd7e657f816c320498f30ecca3584a89d2044b01e51e818dc55637192f9d",
+          "triangles": 720
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。枝につながる葉・遠LODで葉が疎になることを確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2683ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "2529c2aa98ed2f5bc4446bd7de6fdddf315bfcb3e0a1c20f20a8d044eb00e44a",
+          "mid": "be5c6b2e9d99f64dc5727116e9122ec779d42cac0dfba33acdc48f8b47e15200",
+          "far": "1aafc2a78550fdc6e6cd5b2e813e53937485990116eb12da8542833c60eecd8b"
+        }
       }
     }
   ]
