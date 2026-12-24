@@ -3980,3 +3980,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 変更：`0a0275cf5dd585435f3dbe0ffcba697a2a60b4b8` (`terrain-blend.mjs`)でonBeforeCompile時のv19 warp/atlas/indexのGLSL有無を材質userDataへ記録。`7ffc6c31451d24821aabdf0c7aa335641acff49b` (`scene.mjs`)で登録地表メッシュ数・共通atlas材質適用数・コンパイル記録を読み取り専用関数で公開。`27d5ba9098687b19ddf588c850ee86cacc8c252e` (`map-render-regression.mjs`)で実描画後に検査・metrics.jsonへ保存し、欠落をCI failureにする。
 - 目的：v19の見た目がほぼ変わらない原因を、シェーダー未適用とPBR素材の視覚特性に切り分ける。2D配置・共通マスタ・登録GLBは不変。
 - 検証・公開：本記録時点では新しいActions結果未確認。GPU描画の成否、画質改善、公開反映は未確認。未解決：画像の黄斑点・岩裾帯・街道の白さ。
+
+### 2026-12-24 実行時診断でPBR Atlas未適用を確定
+- Run `51578497575` のArtifact `17764778854` を取得し `metrics.json` を解析。`after.terrainShader`: `groundMeshes=49`, `blendedGroundMeshes=0`, `compiled=null`, `cacheKey=null`。CIのassert `registered ground did not receive PBR atlas` で失敗。従ってv19 UV warpは地表に適用されておらず、前回までの微小画像差の主因が共通材質未生成であると確認。
+- `terrainBlendMaterial` は材質ID数、atlas格子4x4制限、walkCellsの未登録ID/グリッド寸法でnullを返す。現時点でどの条件に該当するか未確定。
+- `856c987b80932e19851b98475bdf42d60244238e`：`scene.mjs` 実行時診断に `materialCount`, `registeredMaterialIds`, `walkCellCount`, `gridCellCount`, `missingWalkCellIds`, `atlasGridSide` を追加。次の実描画Artifactで原因条件を特定する。描画/2D配置/オブジェクト登録は未変更。
+- 未解決：Atlas生成阻害条件の修正、CI全成功、画質の再撮影比較、公開反映。
