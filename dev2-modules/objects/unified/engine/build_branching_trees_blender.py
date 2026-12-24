@@ -15,8 +15,10 @@ for species in ("broadleaf_tree","conifer_tree"):
   scene=bpy.context.scene
   bark=bpy.data.materials.new("Bark_rough");bark.diffuse_color=(.19,.105,.052,1);bark.use_nodes=True
   bark.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=.94
+  bark.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.19,.105,.052,1)
   leaf=bpy.data.materials.new("Leaf_canopy");leaf.diffuse_color=(.095,.27,.075,1);leaf.use_nodes=True
   leaf.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=.72
+  leaf.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.095,.27,.075,1)
   # Branches use tapered connected cylinders, not a single trunk plus spherical crowns.
   def segment(start,end,r0,r1,mat,sides=7):
    d=Vector(end)-Vector(start)
@@ -25,7 +27,6 @@ for species in ("broadleaf_tree","conifer_tree"):
    obj=bpy.context.object;obj.rotation_euler=d.to_track_quat("Z","Y").to_euler()
    obj.data.materials.append(mat)
   height=5.6 if species=="broadleaf_tree" else 7.
-  trunk=(0,0,0)
   for j in range(9):
    lo=height*.70*j/9;hi=height*.70*(j+1)/9
    segment((.07*math.sin(j*.3),.05*math.cos(j*.4),lo),(.07*math.sin((j+1)*.3),.05*math.cos((j+1)*.4),hi),.28*(1-j/11),.28*(1-(j+1)/11),bark,10 if lod=="near" else 6)
