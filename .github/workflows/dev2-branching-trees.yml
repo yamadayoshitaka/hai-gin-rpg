@@ -6,6 +6,7 @@ on:
       - 'dev2-modules/objects/unified/engine/build_branching_trees_blender.py'
       - '.github/workflows/dev2-branching-trees.yml'
       - 'qa/render_branching_trees_cycles.py'
+      - 'qa/check_branching_tree_glb.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +42,8 @@ jobs:
               assert len(b)>2000
           print("PASS: six review-only branching tree GLBs")
           PY
+      - name: Audit exported GLB PBR and LOD contracts
+        run: python3 qa/check_branching_tree_glb.py "$RUNNER_TEMP/trees"
       - name: Render six Cycles CPU reference images
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_branching_trees_cycles.py -- "$RUNNER_TEMP/trees"
