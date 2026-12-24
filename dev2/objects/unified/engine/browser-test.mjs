@@ -5,9 +5,15 @@ try {
  const page=await browser.newPage({viewport:{width:750,height:920}}),errors=[];
  page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR',e.message)});
  const base=process.argv[2]||'http://127.0.0.1:8841/objects/unified/engine/';
- const ready=async()=>{try{await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('準備完了'),{},{timeout:35000})}catch(e){throw Error('Viewer failed: '+await page.locator('#status').textContent()+' / '+errors.join('; '),{cause:e})}};
+ const ready=async()=>{try{await page.waitForFunction(()=>{const asset=document.querySelector('#asset'),status=document.querySelector('p#status')?.textContent||'';return asset?.options.length>1 && !!asset.value && !/読込中|エンジン読込中|3Dモデルを選択してください|エラー/.test(status) && !document.querySelector('#animate')?.disabled},{},{timeout:35000})}catch(e){throw Error('Engine failed: '+await page.locator('p#status').textContent()+' / '+errors.join('; '),{cause:e})}};
  await page.goto(new URL('../../registry.html?domain=building',base).href);
- await page.locator('#list a', {hasText:'2階建て民家'}).first().click();await ready();
+ await page.locator('#list a', {hasText:'2階建て民家'}).first().click();
+ await page.waitForURL(/viewer\.html\?objectId=BUILDING_DETAILED_001/);
+ await page.waitForFunction(()=>document.querySelector('p#status')?.textContent.includes('3D表示成功'),{},{timeout:35000});
+ // The registry now intentionally opens the standalone quality viewer. The
+ // interactive physics/combat test lives at the separate unified engine URL.
+ await page.goto(new URL('index.html',base).href);await page.locator('#asset option').nth(1).waitFor();
+ await page.locator('#asset').selectOption('BUILDING_DETAILED_001');await ready();
  assert.equal(await page.locator('#asset').inputValue(),'BUILDING_DETAILED_001');
  assert.equal(await page.locator('#instanceList a').count(),10);await page.locator('#cutaway').check();await page.locator('#floorView').selectOption('F1');await page.locator('#animate').click();
  await page.screenshot({path:(process.env.SR_SCREENSHOT||'browser-person.png').replace('person','building')});
