@@ -30,7 +30,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
     varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    uniform float overlayTerrainId;uniform vec4 straightTerrainIds;
     bool straightTerrain(float id){return id>.5&&(id==straightTerrainIds.x||id==straightTerrainIds.y||id==straightTerrainIds.z||id==straightTerrainIds.w);}
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
-    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 tilePhase=mod(terrainXZ/4.,2.);vec2 repeatUV=1.-abs(tilePhase-1.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
+    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 repeatUV=fract(terrainXZ/4.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
     float terrainCurve(float t,vec2 origin){float envelope=pow(sin(3.14159265*t),2.);return .015+.24*envelope;}
     float curvedTerrainId(vec2 pos){vec2 cell=floor(pos);vec2 uv=fract(pos);float own=terrainId(cell);
@@ -74,7 +74,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v17-road-edge-feather-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v18-periodic-uv-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
