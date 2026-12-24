@@ -4543,3 +4543,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ローカル12 GLB/12 Cycles実描画、Khronosエラー0警告0、142回帰成功。視覚確認: 低木の葉/枝・滝の水の可視性改善。ただし自然な流体・水しぶき、植生と地面全体の写実目標は未到達。承認0件、2D配置0件、統合/公開未完、旧環境不変更。CI実行結果は後続追記。
 
 - 実装SHA 98e8a4014e84c174d72b8b6a24b27a0874158186。生成Run 51644971907。統合Run 51644971966は未承認草原で安全停止（2D混入なし）。map preview Run 51644972000成功、scene bundle Run 51644971959失敗: 同一scene.bundle.jsを別のesbuild設定で二重生成したpush/rebase競合。dev2-map-scene-bundle.ymlを廃止し、依存ソース変更を網羅するdev2-map-preview-build.ymlに一本化、統合と同じThree 0.180.0/esbuild 0.25.12/minify/ES2022に統一し、構文検査と安全再試行を追加。旧環境不変更。
+
+- 一本化コミット f987b6b5c970ceac1fc623468e8f2a74922d7119、map preview Run 51645219340成功。対象限定再生成Run 51644971907成功、artifact 17791399034、候補コミット 14499cf2a353ea8f949de3cf82fe8520e28e9a9b。GitHubマスタ前後差分はriver/waterfall/shallows/shrubの4件のみ、残り33件不変、追加削除なし、19候補は全件未承認。ローカル実ブラウザ近LOD4/4表示、一覧19件・2Dは承認樹木2件のみ。登録検査Run 51644971951は材質ハッシュエラー解消、投影/領域/採寸3件の未確定により停止。統合Run 51645219283も未承認資産保護を継続。新規候補の写実性・全フィールド品質は未合格、公開していない。

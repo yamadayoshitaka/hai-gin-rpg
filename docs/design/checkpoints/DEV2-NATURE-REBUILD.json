@@ -25,10 +25,27 @@
   "githubGlbBrowserViewsPassed": 19,
   "finalGraphAuditRun": 51643407757,
   "finalGraphAuditResult": "success",
-  "finalIntegrationRun": 51643407668,
-  "finalIntegrationResult": "blocked: visual approval missing",
+  "finalIntegrationRun": 51645219283,
+  "finalIntegrationResult": "failure; visual release blocked",
   "referenceIntakeRun": 51643407694,
   "referenceIntakeResult": "success",
-  "registrationValidationRun": 51643407785,
-  "registrationValidationResult": "failure: materials digest and unresolved reference measurement"
+  "registrationValidationRun": 51644971951,
+  "registrationValidationResult": "materials digest fixed; 3 unresolved measurement blockers remain",
+  "secondImplementationCommit": "98e8a4014e84c174d72b8b6a24b27a0874158186",
+  "bundleOwnerCommit": "f987b6b5c970ceac1fc623468e8f2a74922d7119",
+  "secondGenerationRun": 51644971907,
+  "secondGenerationResult": "success",
+  "secondCandidateCommit": "14499cf2a353ea8f949de3cf82fe8520e28e9a9b",
+  "secondReviewArtifact": 17791399034,
+  "changedCandidateKeys": [
+    "river",
+    "waterfall",
+    "shallows",
+    "shrub"
+  ],
+  "unchangedMasterRows": 33,
+  "localRevisedIndividualViewsPassed": 4,
+  "localRevisedGlbValidated": 12,
+  "bundleRun": 51645219340,
+  "bundleResult": "success"
 }
