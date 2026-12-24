@@ -1,3 +1,8 @@
+### 2026-12-24 花畑GLSL修正の追補（uniform方式）
+- GLSL埋め込み定数の誤展開を根絶するため、terrain-blend.mjsはflowerTerrainIdをshader.uniformsへ渡す方式へ変更。SHA 02618ac33b2b9da70c95a2824b67bfc863911e0f。
+- 同SHAのterrain regression Run 51539996030は失敗。原因は旧回帰テストが廃止したJSテンプレート展開方式を要求したため（not ok 16）。uniform契約検査を追加SHA cb96d61af5ddc0ac22ee23c6e3c1976a390edaf5、旧検査を置換SHA f51090a5db0ee3996d2239329eea5d9ce19745ac。
+- CI再実行結果・実WebGL描画・DEV2公開反映は未確認。実機確認も未実施。
+
 ### 2026-12-24 花畑シェーダーコンパイル失敗の修正
 - Run 51536034980のcontinent batchでRender actual registered area viewers失敗。ログにFRAGMENT ERROR: 0:294: '$' invalid character / '{' syntax error。GLSLソースに \${flowerIndex.toFixed(1)} が文字列のまま渡されていた。terrain regression 51536035235とintegration 51536035041はsuccessだったが、continent実描画で発覚したため3D品質の成功とは扱わない。
 - 対応：terrain-blend.mjsの花畑材質indexをGLSL uniform float flowerTerrainIdとして供給。shader cache key v13。SHA 02618ac33b2b9da70c95a2824b67bfc863911e0f。
