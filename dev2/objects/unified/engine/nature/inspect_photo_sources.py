@@ -10,7 +10,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 
@@ -46,6 +46,8 @@ def inspect(asset, output):
                 maps.append({"name": name, "size": list(image.size),
                              "mode": image.mode, "sha256": hashlib.sha256(data).hexdigest()})
     opacity = [m for m in maps if "opacity" in m["name"].lower() or "alpha" in m["name"].lower()]
+    if "color" not in visual_maps or not ("opacity" in visual_maps or "alpha" in visual_maps):
+        raise ValueError(f"{asset}: source ZIP lacks Color or Opacity map; visual review cannot proceed")
     output.mkdir(parents=True, exist_ok=True)
     metrics = None
     if "color" in visual_maps and ("opacity" in visual_maps or "alpha" in visual_maps):
@@ -76,7 +78,6 @@ def inspect(asset, output):
         "atlasManifestValidated": False,
         "approved": False,
     }
-    output.mkdir(parents=True, exist_ok=True)
     (output / f"{asset}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
     return report

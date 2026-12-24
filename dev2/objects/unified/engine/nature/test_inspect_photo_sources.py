@@ -45,6 +45,27 @@ class SourceInspectionTest(unittest.TestCase):
             self.assertIsNotNone(report["opacityMetrics"])
             self.assertEqual(json.loads((out / "Foliage005.json").read_text())["approved"], False)
 
+    def test_missing_opacity_fails_closed(self):
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as z:
+            img = Image.new("RGB", (16, 8), (30, 90, 30))
+            data = io.BytesIO()
+            img.save(data, format="JPEG")
+            z.writestr("Foliage005_1K-JPG_Color.jpg", data.getvalue())
+
+        class Response:
+            def __enter__(self):
+                return io.BytesIO(stream.getvalue())
+            def __exit__(self, *args):
+                return False
+
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "inspect_photo_sources.urllib.request.urlopen", return_value=Response()
+        ):
+            with self.assertRaisesRegex(ValueError, "lacks Color or Opacity"):
+                inspect("Foliage005", Path(tmp))
+            self.assertFalse((Path(tmp) / "Foliage005.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
