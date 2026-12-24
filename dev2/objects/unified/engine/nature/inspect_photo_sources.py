@@ -28,6 +28,7 @@ def inspect(asset, output):
         raise ValueError("download is not a ZIP")
     maps = []
     visual_maps = {}
+    seen_roles = set()
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for entry in archive.infolist():
             if entry.is_dir():
@@ -42,7 +43,11 @@ def inspect(asset, output):
                 image.load()
                 role = next((r for r in ("Color", "Opacity", "Alpha") if r.lower() in name.lower()), None)
                 if role:
-                    visual_maps[role.lower()] = image.copy()
+                    key = role.lower()
+                    if key in seen_roles:
+                        raise ValueError(f"{asset}: ambiguous duplicate {key} maps")
+                    seen_roles.add(key)
+                    visual_maps[key] = image.copy()
                 maps.append({"name": name, "size": list(image.size),
                              "mode": image.mode, "sha256": hashlib.sha256(data).hexdigest()})
     opacity = [m for m in maps if "opacity" in m["name"].lower() or "alpha" in m["name"].lower()]
@@ -57,6 +62,8 @@ def inspect(asset, output):
             raise ValueError("color/opacity dimensions mismatch")
         histogram = mask.histogram()
         pixels = mask.width * mask.height
+        if mask.getextrema()[0] == mask.getextrema()[1]:
+            raise ValueError(f"{asset}: opacity map has no silhouette contrast")
         metrics = {"min": mask.getextrema()[0], "max": mask.getextrema()[1],
                    "fractionTransparentBelow32": sum(histogram[:32]) / pixels,
                    "fractionOpaqueAbove223": sum(histogram[224:]) / pixels,
