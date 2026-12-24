@@ -4329,3 +4329,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `faf0888e4e50dd92a4b64580c5c981d430fcea28`、`8365c54ecaa0c16c4aa4a0140ef1839b2d1607be`：`map-studio/index.html`に「拡張地形を差分取込」ボタン。公開layoutのx>=40またはz>=30のみ抽出し、登録済みID・座標範囲を検証、オブジェクトID/座標/高さ/回転/勾配/レイヤー/寸法で重複排除。未取込件数を確認ダイアログで提示し、ユーザー明示承諾後だけ既存端末配置へ追記。Undo履歴・IndexedDB保存を維持。編集ロック時は禁止。既存配置を勝手に上書きしない。
 - `4ce9a9d14b2896fbf973c0ee59a1777d106fae23`、`309847f6a043cf7a8d677abd84dc0a0b53903d1c`、`6c2b78d94f71282aba9e860fa0ea3aa717b9fe2a`：共通action-masterとscreen-object-masterへ登録し画面ルータ経由で呼出し。独立ボタン処理は作らない。
 - `9a82869c1ac48cc954167fceec023aed5cc29efe`、`3601a24e61ea0f33773eb8efa680539dc206223c`：マスタ経由登録/重複防止の静的回帰とActions監視対象更新。ブラウザ実操作・DEV2統合/公開・樹木LODは未検証。
+
+### 2026-12-24 2D→3D LODメタデータの承認ゲート実装
+- 取込回帰Actions run `51598576274` completed/success。
+- `93dcb0d35ba418f858dbb322b7d746f27b7a3319`：`map-studio/compile.mjs`で承認済み(active=true,approved=true)かつ共通オブジェクトマスタのnear/mid/far全GLBパスが妥当な資産のみ`compiled.lodModels`へ転送。候補樹木の無断表示/承認を回避。独立LODマスタを作らない。
+- `7acdd54c3d4b5edd4c5d2b602dcd9a33ee4cd7aa`：Actionsでcompile.mjsと検査スクリプトのNode構文検査を追加。
+- 残件：3D scene.mjsで実際の距離別GLB切替、樹木候補承認と2D配置、公開・実機検証。メタデータ転送だけではLOD実行完了ではない。
