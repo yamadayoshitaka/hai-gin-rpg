@@ -124,3 +124,8 @@ test('registered terrain PBR UV repeat mirrors tile edges instead of hard-resett
  assert.match(shader,/vec2 repeatUV=1\.-abs\(tilePhase-1\.\)/);
  assert.doesNotMatch(shader,/repeatUV=fract\(terrainXZ\/4\.\)/);
 });
+
+test('terrain atlas indices are deterministic regardless of registered GLB async load order',()=>{
+ const source=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ assert.match(source,/const ids=\[\.\.\.materials\.keys\(\)\]\.sort\(\)/);
+});
