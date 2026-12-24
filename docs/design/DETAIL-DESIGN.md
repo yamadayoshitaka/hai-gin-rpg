@@ -3829,3 +3829,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `6bc4e1e4`：PBR描画側にも登録済み直線境界情報を連携。
 - `1cc67124`：旧高調波前提のテストを単峰曲線に追従。
 - 現時点ではWebGL実描画の再検証・Actions結果・統合・公開は未確認。曲線の反復感が消えるか、道端の描画に副作用がないかを優先確認する。
+
+
+### 2026-12-24 境界曲線・道路直線化の回帰検証と公開確認
+- 原因：単峰緩曲線への変更後、`placement-compile.test.mjs` が旧張り出し幅 `.3` を要求していたため花草地のseamテストが失敗（Run `51555758058`）。
+- `2eab44995eb41af29dca2d823c4bffb5c97a29b6`：花草地seamの隣接セル張り出し判定を新曲線の仕様に合わせ `.2` へ更新。
+- `1dac1efd9129ccbd730d6c72e5ce722fbb168de9`：`terrain-blend.mjs` の直線境界判定を道路自身に限定し、隣接する道路によって非道路地形の曲線境界まで無効化されることを防止。
+- GitHub Actions確認：最新SHA `1dac1efd` でREG04/05/07、map preview bundle、isolated module integration、terrain regression（Run `51558422676`）、continent batch（Run `51558421264`、3ジョブ）がsuccess。terrain regressionはsoftware WebGL描画ステップを通過。
+- 統合Run `51558421115` の`Import isolated module payloads` と`Request immediate DEV2 Pages publication` がsuccess。公開先 `yamadayoshitaka/hai-gin-rpg-dev2` のPublish DEV2 Run `51558888040` がsuccess。
+- 未解決：Pixel実機で曲線の反復感・道の直線性・黒線・角の連続性・FPSを目視確認する。Actions成功は視覚品質の合格を意味しない。旧DEV/STAGE/PROD/OWは変更していない。
