@@ -1,0 +1,71 @@
+name: DEV2 stage accepted tree GLBs in canonical registry
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-promote-tree-artifact.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: dev2-tree-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+          persist-credentials: true
+      - name: Download verified accepted six-tree artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/accepted-trees"
+          gh run download 51595269760 -R "${{ github.repository }}" -n dev2-unapproved-branching-trees -D "$RUNNER_TEMP/accepted-trees"
+      - name: Verify and stage immutable GLBs through canonical object master
+        run: |
+          python3 qa/check_branching_tree_glb.py "$RUNNER_TEMP/accepted-trees"
+          python3 - <<'PY'
+          import json,os,pathlib,shutil,hashlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'accepted-trees'
+          manifest=json.loads((root/'tree-manifest.json').read_text())
+          assert len(manifest['models'])==6 and manifest['approved'] is False
+          regpath=pathlib.Path('dev2-modules/objects/registry.json')
+          registry=json.loads(regpath.read_text())
+          items={x['id']:x for x in registry['items']}
+          for kind,ident in [('broadleaf_tree','NATURE_TREE_BROADLEAF_001'),('conifer_tree','NATURE_TREE_CONIFER_001')]:
+              item=items[ident]
+              assert item['status']=='candidate' and not item['active']
+              lodpaths={}
+              for lod in ('near','mid','far'):
+                  entry=next(m for m in manifest['models'] if m['name']==kind and m['lod']==lod)
+                  source=root/entry['file']
+                  assert source.stat().st_size==entry['bytes']
+                  destination=pathlib.Path('dev2-modules/objects/unified/engine/candidates')/ident/('tree-'+lod+'.glb')
+                  destination.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(source,destination)
+                  lodpaths[lod]={'repoPath':str(destination),'triangles':entry['triangles'],'sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
+              item['candidateModel']='unified/engine/candidates/'+ident+'/tree-near.glb'
+              item['lodModels']=lodpaths
+              item['registrationReady']=True
+              item['viewerEnabled']=True
+              item['active']=False
+              item['approved']=False
+              item['status']='candidate'
+          regpath.write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
+          print('PASS: six actual GLB bytes staged, canonical registry linked, no auto approval')
+          PY
+      - name: Commit only DEV2 staged tree assets and canonical registry
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001 dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001
+          git diff --cached --check
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'assets(dev2): stage approved-visual tree LOD GLBs as registry candidates'
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
