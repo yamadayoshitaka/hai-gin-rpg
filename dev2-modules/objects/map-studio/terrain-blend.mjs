@@ -6,7 +6,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
  if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
- const flowerIndex=lookup.get('MAP_TILE_SEAMLESS_FLOWER_MEADOW')??0;
+ const flowerIndex=lookup.get(compiled.seamOverlayAssetId)??0;
  const fixedIndex=fixedAssetId==null?null:lookup.get(fixedAssetId);if(fixedAssetId!=null&&!fixedIndex)return null;
  const size=512,inner=480,gutter=16,side=size*n,canvases={};const make=(key,fill,space)=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=side;const ctx=canvas.getContext('2d');
