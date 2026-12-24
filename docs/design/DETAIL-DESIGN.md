@@ -3970,3 +3970,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - v19画像でも草地の黄色い斑点、岩山の裾の明るい帯、街道の白さが残存。画質判定は不合格。前回取得した画像と同寸法(1280x713)でピクセル差を比較すると平均絶対RGB差約0.0063/255、20階調超の差がある画素比率約0.0095%。草地中央領域は差0。連続UV改修が見た目に反映されていない可能性が高く、レンダリング経路・シェーダー適用/キャッシュ・撮影版の検証が必要。見た目の改善は主張しない。
 - v19 metrics.json のafterはCPU SwiftShader `rafFps` 約5.15、`loadMs` 1131、errorsなし。実機性能ではない。
 - 次工程：撮影画面が対象シェーダーを使うか実行時に検証し、原PBRの黄斑点と岩裾のマスタ配置/材質境界を切り分ける。旧スクリーンショットは新旧比較の根拠として保持。
+
+### 2026-12-24 v19の実描画経路調査
+- `scene.mjs` の登録GLB `original.clone()` を `terrainMaterialCache` に収集し、`terrainBlendMaterial(compiled,landMaterials)` を生成して `surfaceRole==='ground'` のmeshに差し替える処理をコード確認。`surfaceRole==='seam'` も固定ID atlasに差し替える。したがって実装上はv19が地形に適用される経路が存在する。
+- `terrain-blend.mjs` のvertex shaderは `terrainXZ=position.xz`、fragmentの`terrainUV`が `fract((terrainXZ+warp)/4.)`。頂点座標が世界空間であるか、GPUで実際にv19シェーダーがコンパイルされたか、画像撮影が同じ視点かは未検証。前回の画像差が微小な理由をこの時点で断定しない。
+- `map-render-regression.mjs` はSwiftShaderで2D/3Dを撮影する。次工程はレンダリング時に地形シェーダーの適用を計測・記録し、比較画像と整合させる。承認済み資産/2D配置は変更していない。
