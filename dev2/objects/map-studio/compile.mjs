@@ -154,9 +154,10 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    // A zero-displacement envelope locks both endpoints to the same reach.
    // Adjacent seam chips therefore meet without phase-dependent corner spikes.
    const envelope=Math.sin(Math.PI*t)**2;
-   const wave=envelope*(Math.sin(t*Math.PI*2+ax*1.37+az*.91)*.035+Math.sin(t*Math.PI*4+az*.67)*.012);
-   // Wider irregular cover conceals the straight source/target grid edge.
-   const reach=.28+wave;
+   // One broad organic bulge per tile edge; avoid high-frequency zigzags.
+   // Endpoint reach remains fixed so adjacent edges join without cracks.
+   const broadCurve=envelope*(.18+.075*Math.sin(Math.PI*t+ax*1.37+az*.91));
+   const reach=.28+broadCurve;
    for(const offset of [-.08,reach]){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
