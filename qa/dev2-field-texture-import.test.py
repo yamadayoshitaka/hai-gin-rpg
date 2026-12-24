@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
     manifest={"license":"CC0-1.0","sourceUrl":"https://example.org/test-fixture","materials":{"bark":{"baseColor":"bark.png","sha256":hashlib.sha256(data).hexdigest(),"normal":"bark.png","normalSha256":hashlib.sha256(data).hexdigest(),"metallicRoughness":"bark.png","metallicRoughnessSha256":hashlib.sha256(data).hexdigest()}}}
     cfg=root/"textures.json";cfg.write_text(json.dumps(manifest))
     cmd=[sys.executable,str(GEN),str(root/"out"),"--texture-root",str(tex),"--texture-manifest",str(cfg)]
-    subprocess.run(cmd,check=True,capture_output=True)
+    subprocess.run(cmd,check=True,capture_output=True,text=True)
     generated=json.loads((root/"out"/"manifest.json").read_text())
     assert generated["registryMutation"] is False
     assert generated["textureProvenance"]==manifest
