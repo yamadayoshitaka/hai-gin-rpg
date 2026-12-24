@@ -4466,3 +4466,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `0cfbb6a16142077a78db5d26ac4b845b25771bdf`：未制作区画の繰返し取得防止・dispose後の遅延結果破棄のNode回帰テスト追加。
 - 設計上の要確認：既存`erindor-area-25.json`の`originCells={x:160,z:60}`と大陸マスタの`loadedSector={column:0,row:0}`は原点が一致しない。旧エリアの相対原点と大陸区画の原点を混同しないよう、3D区画接続前に座標定義を統一すること。
 - 未完了：Nodeテスト実行、CI/公開、3D区画メッシュ・当たり判定の動的追加/削除、99区画の制作。旧環境不変更。
+
+### 2026-12-25 第1区画優先
+- ユーザー指示により100区画の制作を後回しにし、第1区画の2D→3D表示・歩行確認を優先。
+- `d440d76292b1f0f2804c99296586a383a057ca3c`：erindor-area-25.jsonのoriginCellsを(0,0)に統一。既存1967配置を維持。大陸マスタ100区画定義は維持。
+- 未確認：統合、公開、実機歩行。旧環境不変更。
