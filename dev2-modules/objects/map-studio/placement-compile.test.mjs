@@ -235,3 +235,23 @@ test('four-way seam overlays have stable priority draw order and do not write de
  assert.match(viewer,/mesh\.renderOrder=100\+Math\.max\(0,Number\(g\.seamOverlayPriority\)\|\|0\)/);
  assert.match(viewer,/atlas\.depthWrite=false/);
 });
+
+test('standard roadside guardrails clear the registered road footprint',()=>{
+ const layout=JSON.parse(readFileSync(new URL('./erindor-layout.json',import.meta.url),'utf8'));
+ const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
+ const guard=registry.items.find(a=>a.id==='FIELD_GUARDRAIL_001');
+ assert.ok(guard&&guard.dimensions?.depthM>0,'guardrail dimensions must originate in object master');
+ const rails=layout.placements.filter(p=>p.assetId===guard.id);
+ assert.equal(rails.length,8);
+ const roadId='MAP_TILE_SEAMLESS_COBBLESTONE';
+ for(const rail of rails){
+  assert.equal(rail.rotation,90,'guardrail long axis must run along the road');
+  const adjacentRoad=layout.placements.filter(p=>p.assetId===roadId&&p.z===rail.z);
+  assert.ok(adjacentRoad.length,'road row missing at guardrail');
+  const roadEdge=(Math.max(...adjacentRoad.map(p=>p.x))+1)*2;
+  const center=(rail.x+.5)*2+rail.offsetXM;
+  const innerEdge=center-guard.dimensions.depthM/2;
+  assert.ok(innerEdge>=roadEdge+.04&&innerEdge<=roadEdge+.15,
+   'guardrail base must sit 4-15cm outside the road, row '+rail.z+': '+(innerEdge-roadEdge));
+ }
+});
