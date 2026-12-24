@@ -3482,3 +3482,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 BINチャンク修正後の全件回帰成功
 - `6d38008d10133fcce907cef770e7c4d1306b055d` のpushに対するActions 6件が全件completed/success。candidate validation `51479310450`、terrain regression `51479310572`、isolated integration `51479310463`、REG04 `51479310532`、REG05 `51479310758`、REG07 `51479310536`。
 - GLB候補の検証器と上向き面方向の自動テストは通過。候補の承認、写実品質、実機FPS、公開済み画像の目視評価は未完了。
+
+### 2026-12-24 地形GLB全三角形検査強化
+- コミット `3b7fe8ce3a9e01f7d2166832629b8878afc6438c`：従来の最初の1三角形のみの検証から、全インデックス三角形の面向き・退化面・インデックス範囲、頂点/インデックスのバイナリ切断を検出する検証に拡張。候補生成GLBのみ対象で承認済み資産は再生成しない。
+- 直前 `6d38008d` のActions 6件は全件success（candidate `51479310450`、terrain `51479310572`、integration `51479310463`、REG04 `51479310532`、REG05 `51479310758`、REG07 `51479310536`）。新コミットの回帰結果は未確認。
