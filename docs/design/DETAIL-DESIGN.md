@@ -4351,3 +4351,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `302e76a4281d9d737e5f8d5088a9bdf8f1cf802c`：回帰検査に33本・承認・3段LODの検証を追加。
 - 重要：viewer.htmlは`scene.bundle.js`をロードしscene.mjsを直接ロードしない。そこで`5333a4bf9543ebab1066ebf60b9fbf29b057af22`でdev2-objects限定のesbuildバンドル生成Actionsを追加。Run `51600091570` 実行中、生成結果/公開は要確認。
 - 残件：バンドル生成/統合公開の成功確認、ブラウザでの33本表示/LOD切替・スマホFPS、樹木位置の地表高との整合性。現時点で3D実描画成功を断言しない。
+
+### 2026-12-24 3Dバンドル生成成功とLOD接続回帰
+- `51600091570` failure：scene.mjsのesbuildで`three`解決不可。原因はworkflowに依存パッケージインストールがなかったこと。
+- `20cea1dd634f679424d9d9dd3f02db7544762ac2`：workflowでThree.jsとesbuildをインストールしてからバンドル化。`51600288032` completed/success。
+- `008891b52a0ef36d27eaf7a7da6601a66b6c66fe`：viewer.htmlの登録マップ/2D転送の両経路で、現在の共通オブジェクトマスタから承認済みnear/mid/far GLBパスを再構成して`data.lodModels`に設定。古い転送データに含まれるパスを信用しない。
+- `26b5d884a0acfa4c1704fe29ca705d1b5352be7c`、`79c9ba8510a013d4a80d42ef237e4f44f5dff608`：両経路LOD結線の回帰検査とActions監視対象追加。Run `51600599601`開始待ち。
+- 未確認：DEV2統合公開、ブラウザ3D表示・LOD切替の実測、地表高/樹木根元、FPS。旧DEV/STAGE/PROD/OW変更なし。
