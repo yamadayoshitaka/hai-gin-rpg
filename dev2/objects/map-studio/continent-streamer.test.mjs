@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sectorAtCell,neighborSectors,createSectorStreamer} from './continent-streamer.mjs';
+import {sectorAtCell,neighborSectors,createSectorStreamer,continentCellFromLocalMeters} from './continent-streamer.mjs';
 test('100 sectors cover the 1200x900 continent without overlap',()=>{
  assert.deepEqual(sectorAtCell(0,0),{column:0,row:0});
  assert.deepEqual(sectorAtCell(119,89),{column:0,row:0});
@@ -33,4 +33,14 @@ test('concurrent transitions never resurrect stale sector data',async()=>{
  await Promise.all([old,next]);
  assert.deepEqual([...streamer.loaded.keys()].sort(),['1,2','2,2','3,2','1,3','2,3','3,3','1,4','2,4','3,4'].sort());
  streamer.dispose();
+});
+
+test('local preview coordinates map to the correct continent sector',()=>{
+ assert.deepEqual(continentCellFromLocalMeters(0,0,3,4),{x:360,z:360});
+ assert.deepEqual(continentCellFromLocalMeters(239.9,179.9,3,4),{x:479,z:449});
+ assert.deepEqual(sectorAtCell(479,449),{column:3,row:4});
+ assert.deepEqual(continentCellFromLocalMeters(240,0,3,4),{x:480,z:360});
+ assert.equal(continentCellFromLocalMeters(-1,0,0,0),null);
+ assert.equal(continentCellFromLocalMeters(0,0,10,0),null);
+ assert.equal(continentCellFromLocalMeters(NaN,0,0,0),null);
 });
