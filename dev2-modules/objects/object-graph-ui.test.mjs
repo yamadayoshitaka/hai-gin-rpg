@@ -14,3 +14,14 @@ test('individual viewer reads central registry and restricts GLB to local origin
  assert(page.includes('candidateURL.origin!==location.origin'));
  assert(page.includes('model.src=candidateURL.href'));
 });
+
+test('individual viewer exposes fail-closed photoreal review and does not equate GLB load with approval',()=>{
+ const page=read('viewer.html');
+ assert(page.includes('isPhotorealisticApproved(item)'));
+ assert(page.includes('未合格・2D配置禁止'));
+ assert(page.includes('造形'));
+ assert(page.includes('PBR材質'));
+ assert(page.includes('継ぎ目'));
+ assert(page.includes('スマホ性能'));
+ assert(page.includes('写実品質合格を意味しません'));
+});
