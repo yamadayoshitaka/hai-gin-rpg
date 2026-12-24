@@ -111,7 +111,10 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
     doc.setdefault("images",[]).append({"bufferView":len(doc["bufferViews"])-1,"mimeType":mime})
     doc.setdefault("textures",[]).append({"source":len(doc["images"])-1})
     texture_index=len(doc["textures"])-1
-    if role=="baseColor":mat["pbrMetallicRoughness"]["baseColorTexture"]={"index":texture_index}
+    if role=="baseColor":
+     mat["pbrMetallicRoughness"]["baseColorTexture"]={"index":texture_index}
+     # glTF multiplies sampled color by baseColorFactor; do not darken photos.
+     mat["pbrMetallicRoughness"]["baseColorFactor"]=[1,1,1,1]
     elif role=="normal":mat["normalTexture"]={"index":texture_index}
     else:
      # glTF 2.0 requires roughness in G and metallic in B; input must be packed.
