@@ -96,3 +96,15 @@ test('seam geometry stays finite over mixed-material sloped four-way junction',(
   assert.ok(g.indices.every(i=>Number.isInteger(i)&&i>=0&&i<g.vertices.length/3));
  }
 });
+
+test('broad seam curves displace the contour significantly without serration',()=>{
+ const c=compilePlacements([p('a',0,0,0),p('b',1,0,0)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:2});
+ const seam=c.terrain.find(g=>g.surfaceRole==='seam');
+ assert.ok(seam);
+ const xs=Array.from({length:49},(_,j)=>seam.vertices[(j*2+1)*3]/2);
+ const endpoint=1+.28;
+ assert.ok(Math.abs(xs[0]-endpoint)<1e-10&&Math.abs(xs[48]-endpoint)<1e-10);
+ assert.ok(Math.max(...xs)-endpoint>.12,'contour needs a large organic curve, not fine noise');
+ const steps=xs.slice(1).map((x,i)=>Math.abs(x-xs[i]));
+ assert.ok(Math.max(...steps)<.04,'adjacent contour segments must remain smooth');
+});
