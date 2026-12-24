@@ -4295,3 +4295,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dev2-modules/objects/registry.json` の樹木2件に `candidateModel`、`lodModels.near/mid/far.repoPath`、SHA256、三角形数が実際に登録され、registrationReady=true、viewerEnabled=true。active=false、approved=false、status=candidateは維持。
 - `8acb15552bc411fcaf2e83c8a8613458236709f3`：古いpending説明を修正し、GLB実体登録済みを記録。未完了は明示承認、2D配置と3D距離別LOD切替、公開/実機確認。
 - 2Dエディタ`map-studio/index.html`は`mapPreviewObjects`から登録済み候補を選択するが、現状のactive=false候補は表示対象外。3D`map-studio/scene.mjs`は`compiled.models[id]`の単一GLBを読み込む。LODの自動距離切替は未実装。承認状態を迂回して公開済みと誤認させない。
+
+### 2026-12-24 2D配置エディタ表示領域拡大
+- 要望：樹木等を配置する2D編集領域を大幅に広くする。
+- `d548c6c64501902a0c72f36218a20395a2a53ae4`、調整 `75cc2692a4aa549c0de6676497100865caf07c6f`：`dev2-modules/objects/map-studio/index.html` のmain最大幅850px→1800px、デスクトップでは96vwを使用し、編集コントロールを4列へ変更。canvasは親幅100%、縦横比維持。クリック・タッチ座標のずれを防ぐためmax-height/object-fitによる余白を付けない。
+- 注意：今回の変更は2D編集画面の表示幅拡大であり、マップ原本のセル数・世界座標・3D範囲を勝手に変更しない。スマホは従来2列。テスト専用マップは追加しない。
+- 検証：GitHubコミット反映。Actions・実機UI・DEV2統合公開は未確認。
