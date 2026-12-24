@@ -38,7 +38,12 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
       float rightId=terrainId(right),bottomId=terrainId(bottom);
       // Geometry uses the registered priority overlay asset on either side of a
       // transition. Match that exact contour in the PBR material lookup.
+      // Four-way junction: priority overlay wins from every direction before
+      // ordinary left/top transitions; otherwise corners can expose a lower
+      // priority material through a registered overlay.
       if(overlayTerrainId>.5&&own==overlayTerrainId)return own;
+      if(overlayTerrainId>.5&&cell.x>0.&&leftId==overlayTerrainId&&own!=leftId&&uv.x<terrainCurve(uv.y,left))return leftId;
+      if(overlayTerrainId>.5&&cell.y>0.&&topId==overlayTerrainId&&own!=topId&&uv.y<terrainCurve(uv.x,top))return topId;
       if(overlayTerrainId>.5&&cell.x+1.<terrainGrid.x&&rightId==overlayTerrainId&&own!=rightId&&uv.x>1.-terrainCurve(uv.y,cell))return rightId;
       if(overlayTerrainId>.5&&cell.y+1.<terrainGrid.y&&bottomId==overlayTerrainId&&own!=bottomId&&uv.y>1.-terrainCurve(uv.x,cell))return bottomId;
       if(cell.x>0.&&leftId>.5&&leftId!=own&&uv.x<terrainCurve(uv.y,left))return leftId;
@@ -50,7 +55,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v15-registry-overlay-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v16-fourway-priority-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
