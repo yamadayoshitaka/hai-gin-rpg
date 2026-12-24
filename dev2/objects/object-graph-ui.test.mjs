@@ -28,3 +28,12 @@ test('individual viewer exposes fail-closed photoreal review and does not equate
  assert(page.includes('スマホ性能'));
  assert(page.includes('写実品質合格を意味しません'));
 });
+
+test('2D editor never silently filters saved placements and stops saving when source is invalid',()=>{
+ const page=read('map-studio/index.html');
+ assert(page.includes('const invalid=saved.filter('));
+ assert(page.includes('placements=saved'));
+ assert(page.includes('保護停止・保存禁止'));
+ assert(page.includes("['save','export-map','preview','edit-lock']"));
+ assert(!page.includes('placements=saved.filter('));
+});
