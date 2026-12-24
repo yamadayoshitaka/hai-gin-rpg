@@ -5,6 +5,7 @@ on:
     paths:
       - 'dev2-modules/objects/unified/engine/build_branching_trees_blender.py'
       - '.github/workflows/dev2-branching-trees.yml'
+      - 'qa/render_branching_trees_cycles.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +40,26 @@ jobs:
               assert magic==b"glTF" and version==2 and size==len(b)
               assert len(b)>2000
           print("PASS: six review-only branching tree GLBs")
+          PY
+      - name: Render six Cycles CPU reference images
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_branching_trees_cycles.py -- "$RUNNER_TEMP/trees"
+      - name: Check render images and LOD triangle counts
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,struct
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"trees"
+          models=json.loads((root/"tree-manifest.json").read_text())["models"]
+          assert len(list((root/"renders").glob("*.png")))==6
+          for m in models:
+              assert m["triangles"]>0
+              b=(root/"renders"/(m["name"]+"-"+m["lod"]+".png")).read_bytes()
+              assert b[:8]==bytes.fromhex("89504e470d0a1a0a") and len(b)>1000
+              assert struct.unpack_from(">II",b,16)==(480,480)
+          for name in ("broadleaf_tree","conifer_tree"):
+              by={x["lod"]:x["triangles"] for x in models if x["name"]==name}
+              assert by["near"]>by["mid"]>by["far"],by
+          print("PASS: 6 Cycles images and descending LOD complexity")
           PY
       - uses: actions/upload-artifact@v4
         with:
