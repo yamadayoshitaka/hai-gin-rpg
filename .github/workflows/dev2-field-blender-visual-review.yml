@@ -24,11 +24,11 @@ jobs:
       - name: Install headless Blender
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
       - name: Render all five candidates at three LOD levels
         run: |
           mkdir -p /tmp/dev2-field-renders
-          blender -b -t 2 --python qa/render_field_candidates_blender.py -- --root /tmp/dev2-field-review --output /tmp/dev2-field-renders
+          blender -b -t 2 --python-exit-code 1 --python qa/render_field_candidates_blender.py -- --root /tmp/dev2-field-review --output /tmp/dev2-field-renders
       - name: Check image count and review-only status
         run: |
           python - <<'PY'
