@@ -135,7 +135,9 @@ test('map viewer never offers deleted or disabled character models',async()=>{
 test('compiled map removes instances not present in the live object master before rendering',async()=>{
  const {readFile}=await import('node:fs/promises');
  const html=await readFile(new URL('./map-studio/viewer.html',import.meta.url),'utf8');
- assert.equal(html.split('data.instances=data.instances.filter(p=>assets.has(p.assetId));').length-1,2);
+ assert.match(html,/compilePlacements\(source\.placements,assets/);
+ assert.match(html,/if\(data\.diagnostics\.length\)throw Error/);
+ assert.doesNotMatch(html,/showMap\(scene|fetch\(registered/);
 });
 
 test('map walking test starts via common screen and action masters',async()=>{
@@ -212,4 +214,16 @@ test('world hierarchy map links navigate to the 3D viewer through a registered a
  assert.match(html,/a\.href='viewer\.html\?compiled='/);
  assert.match(html,/componentId:'hierarchy-open-map',eventId:'press'/);
  assert.doesNotMatch(html,/a\.href='index\.html\?compiled='/);
+});
+
+test('inactive nature candidate may be opened only by an explicitly master-registered review action',async()=>{
+ const screenMaster={screens:[{id:'s',components:[{ref:'review'},{ref:'place'}]}],components:[{id:'review',events:{click:'review'}},{id:'place',events:{click:'place'}}]};
+ const actionMaster={actions:[{id:'review',access:'candidate-review'},{id:'place'}]};
+ const candidate={id:'new',status:'candidate',active:false,approved:false,viewerEnabled:true,generationRecipeKey:'test',candidateRevision:'hash'};
+ const objectMaster={items:[candidate,{...candidate,id:'deleted',status:'deleted'}]};
+ const router=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async()=>({ok:true})});
+ assert.equal(router.resolveObject('new'),null);
+ assert.equal((await router.invoke({screenId:'s',componentId:'review',eventId:'click',objectId:'new'})).ok,true);
+ assert.equal((await router.invoke({screenId:'s',componentId:'place',eventId:'click',objectId:'new'})).ok,false);
+ assert.equal((await router.invoke({screenId:'s',componentId:'review',eventId:'click',objectId:'deleted'})).ok,false);
 });

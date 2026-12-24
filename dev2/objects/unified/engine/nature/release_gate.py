@@ -1,0 +1,43 @@
+"""DEV2 asset integrity check. No human approval or nonempty-map release gate."""
+import argparse, json, hashlib, re
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def verify(root,release=False):
+    rows=read(root/'registry.json')['items']; ids={x['id']:x for x in rows}
+    assert len(ids)==len(rows),'duplicate object IDs'
+    assert not any(re.match(r'MAP_TILE_(SEAMLESS|PHOTO)_',x) or x=='MAP_ASSY_ROCK_PASSAGE_001' for x in ids),'retired terrain still registered'
+    recipes=read(root/'unified/engine/nature/recipes.json')['items']
+    new=[x for x in rows if x.get('generationRecipeKey')]
+    assert len(new)==len(recipes) and {x['generationRecipeKey'] for x in new}=={x['key'] for x in recipes},'incomplete generation coverage'
+    trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]
+    assert len(trees)==2,'protected tree assets missing'
+    for x in new+trees:
+        levels=x.get('lodModels') if x.get('status')=='approved' else x.get('candidateLodModels')
+        assert levels and set(levels)=={'near','mid','far'},x['id']
+        triangles=[]
+        for level in ('near','mid','far'):
+            row=levels[level]; rel=row['repoPath'].removeprefix('dev2-modules/objects/')
+            path=(root/rel).resolve()
+            assert path.is_relative_to(root.resolve()) and path.is_file() and sha(path)==row['sha256'],x['id']+' '+level
+            triangles.append(row['triangles'])
+        assert triangles[0]>triangles[1]>triangles[2]>0,x['id']
+        if x in new:
+            meta=read(root/x['candidateMetadata'])
+            assert meta['validation']['errors']==meta['validation']['warnings']==0 and meta['cyclesRendered'] is True,x['id']
+            for path in x['reviewImages'].values():
+                p=(root/path).resolve()
+                assert p.is_relative_to(root.resolve()) and p.is_file(),x['id']
+    hierarchy=read(root/'map-studio/world-hierarchy.json')
+    layout=[n['layoutPath'] for n in hierarchy['nodes'] if n.get('layoutPath')]
+    assert len(layout)==1 and re.fullmatch(r'[A-Za-z0-9_-]+[.]json',layout[0]),'invalid single 2D map source'
+    field=read(root/'map-studio'/layout[0])
+    assert not list((root/'map-studio').glob('erindor-area-*.json')) and not list((root/'map-studio').glob('erindor-sector-*.json')) and not (root/'map-studio/erindor-layout.json').exists(),'old layouts remain'
+    for p in field['placements']:
+        assert p['assetId'] in ids and ids[p['assetId']].get('status') not in ('deleted','retired','disabled') and ids[p['assetId']].get('active') is not False,'invalid 2D placement'
+    print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; no approval gate')
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--release',action='store_true',help='compatibility: checks integrity, not approval');p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
+    verify(a.root,a.release)

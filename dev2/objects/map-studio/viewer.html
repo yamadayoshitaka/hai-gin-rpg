@@ -121,12 +121,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseRout
 const joystickStyle=document.createElement('style');joystickStyle.textContent='[aria-label="360度移動スティック"]{position:fixed!important;left:16px!important;top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}';document.head.append(joystickStyle);
 try{
  const {readTransfer,mapTransferKey}=await import('./map-transfer.mjs');
- const layout=new URLSearchParams(location.search).get('layout')||'erindor-layout.json';if(!/^[A-Za-z0-9_-]+\.json$/.test(layout))throw Error('不正な配置パス');const transferred=new URLSearchParams(location.search).get('editor')==='1'?await readTransfer(mapTransferKey(layout)):null;
- const params=new URLSearchParams(location.search),registered=params.get('compiled');
+ const params=new URLSearchParams(location.search);
+ if(params.has('compiled'))throw Error('旧コンパイル済み参照は利用できません');
+ const hierarchy=await fetch('./world-hierarchy.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('世界階層マスタ取得失敗');return r.json()});
+ const maps=hierarchy.nodes.filter(n=>typeof n.layoutPath==='string');
+ if(maps.length!==1)throw Error('唯一の2D配置原本が必要です');
+ const layout=maps[0].layoutPath;
+ if(!/^[A-Za-z0-9_-]+[.]json$/.test(layout)||(params.has('layout')&&params.get('layout')!==layout))throw Error('未登録マップパス');
+ const transferred=params.get('editor')==='1'?await readTransfer(mapTransferKey(layout)):null;
  loadingStep(18,'マップ素材と人物を読み込み中…');
- const [tileData,registry]=await Promise.all(['./tiles.json','../registry.json'].map(async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error('読み込み失敗: '+p+' HTTP '+r.status);return r.json()}));
- const tiles=new Map(tileData.tiles.map(t=>[t.id,t]));
- const assets=mapPreviewObjects(registry);const persons=[...assets.values()].filter(a=>a.domain==='person');const selectedPerson=sessionStorage.getItem('dev2-map-test-person')??persons.find(a=>a.mapPreviewDefault===true)?.id??'';
+ const registry=await fetch('../registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('共通マスタ HTTP '+r.status);return r.json()});
+ const assets=mapPreviewObjects(registry);const persons=registry.items.filter(a=>a.domain==='person'&&a.viewerEnabled===true&&a.active!==false&&!['retired','deleted','disabled'].includes(a.status)).flatMap(a=>{
+ const path=a.status==='approved'?assets.get(a.id)?.model:a.status==='candidate'?a.candidateModel:null;
+ return typeof path==='string'&&/^(?:generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+[.]glb$/.test(path)&&!path.includes('..')?[{...a,model:path}]:[];
+});const selectedPerson=sessionStorage.getItem('dev2-map-test-person')??persons.find(a=>a.mapPreviewDefault===true)?.id??'';
  const personSelect=document.createElement('select');personSelect.setAttribute('aria-label','テスト人物モデル');personSelect.innerHTML='<option value="">人物なし（視点移動のみ）</option>';for(const person of persons){const option=document.createElement('option');option.value=person.id;option.textContent=person.name+' ['+person.status+']';personSelect.append(option)}personSelect.value=persons.some(p=>p.id===selectedPerson)?selectedPerson:'';personSelect.onchange=async()=>{const id=personSelect.value;const result=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'test-avatar-select',eventId:'change',objectId:id||undefined,payload:{id}});if(!result.ok)status.textContent='人物変更できません: '+result.reason};const personLabel=document.createElement('label');personLabel.textContent='テスト人物（未承認含む） ';personLabel.append(personSelect);document.querySelector('.walk-speed').append(personLabel);
 
  const attachPerson=data=>{data.actionMaster=actionMaster;delete data.avatarMotionBindings;data.surfaceRequirements=Object.fromEntries(registry.items.filter(a=>a.active!==false&&a.approved===true&&a.materialCandidateRequirements?.surfaceType==='water').map(a=>[a.id,a.materialCandidateRequirements]));const person=persons.find(p=>p.id===personSelect.value);delete data.testAvatarModel;delete data.testAvatarId;if(person){data.testAvatarModel=person.model;data.testAvatarId=person.id;data.avatarMotionBindings=person.motionBindings||{};}};
@@ -145,81 +153,20 @@ try{
   return [[id,paths]];
  }));
 
- const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
+ // Test avatar is a separate, registry-resolved preview and never enters placement assets.
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=first-sector-20261225-r61');
- if(MAP_VIEWER_BUILD_ID!=='first-sector-20261225-r61'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
+ const {showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=nature-rebuild-20261225-r63');
+ if(MAP_VIEWER_BUILD_ID!=='nature-rebuild-20261225-r63'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
- let result;
- if(!registered&&!transferred){
-  throw Error('マップ未選択です。2Dマップ編集からエリンドル大陸の配置を読み込み、3D表示を実行してください。');
- }else if(registered){
-  if(!/^maps\/[A-Za-z0-9_-]+\.json$/.test(registered))throw Error('不正な登録マップパス');
-  const response=await fetch(registered,{cache:'no-store'});if(!response.ok)throw Error('登録マップがありません');
-  const data=await response.json();if(data.format!=='silver-reign-map'||data.version!==1)throw Error('不正な登録マップ');
-  data.instances=data.instances.filter(p=>assets.has(p.assetId));
-  data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,modelPath(assets.get(p.assetId))]).filter(([,v])=>v));
-  data.lodModels=registeredLods(data.instances);
-  attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
- }else{
-  const raw=transferred;if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
-  let data=typeof raw==='string'?JSON.parse(raw):raw;
-  // Recompile against the current registry, never trust stored asset URLs or stale collision flags.
-  if(Array.isArray(data.sourcePlacements))data=compilePlacements(data.sourcePlacements,assets,{width:data.width,height:data.height,cellSizeM:data.cellSizeM,world:data.world});
-  else if(data.format==='silver-reign-map')throw Error('旧形式の2D転送です。2D編集から再度3D表示してください');
-  if(data.format==='silver-reign-map'){
-   data.instances=data.instances.filter(p=>assets.has(p.assetId));
-  data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,modelPath(assets.get(p.assetId))]).filter(([,v])=>v));
-  data.lodModels=registeredLods(data.instances);
-   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
-  }else{
-   if(data.version!==1||data.width!==96||data.height!==72||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==6912||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>6912||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<96&&Number.isInteger(p.z)&&p.z>=0&&p.z<72&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
-   attachPerson(data);result=await showMap(scene,data,tiles,assets);await showWeather(data.world);
-  }
- }
- // Sector prefetch bridge: reads the active walk position, only fetches authored 2D layouts.
- // This does not yet attach sector geometry to Three.js; do not claim seamless rendering.
- const {createSectorStreamer,ERINDOR_GRID,continentCellFromLocalMeters}=await import('./continent-streamer.mjs');
- const hierarchyResponse=await fetch('./world-hierarchy.json',{cache:'no-store'});
- if(!hierarchyResponse.ok)throw Error('大陸マスタ取得失敗');
- const hierarchy=await hierarchyResponse.json();
- const continent=hierarchy.nodes?.find(n=>n.id==='erindor'&&n.kind==='continent');
- const grid=continent?.continentGrid;
- if(!grid||grid.sectorColumns!==10||grid.sectorRows!==10||grid.sectorWidth!==120||grid.sectorHeight!==90)throw Error('大陸区画定義が不正');
- const sectorLayouts=new Map();
- const first=grid.loadedSector;
- if(first&&/^[a-z0-9-]+\.json$/i.test(first.layoutPath)&&Number.isInteger(first.column)&&Number.isInteger(first.row))sectorLayouts.set(first.column+','+first.row,'./'+first.layoutPath);
- for(const sector of grid.authoredSectors||[]){
-  if(!Number.isInteger(sector.column)||!Number.isInteger(sector.row)||sector.column<0||sector.column>=grid.sectorColumns||sector.row<0||sector.row>=grid.sectorRows||typeof sector.layoutPath!=='string'||!/^[a-z0-9-]+\.json$/i.test(sector.layoutPath))throw Error('未登録または不正な区画定義');
-  sectorLayouts.set(sector.column+','+sector.row,'./'+sector.layoutPath);
- }
- const sectorStreamer=createSectorStreamer({loadSector:async(column,row)=>{
-  const path=sectorLayouts.get(column+','+row);if(!path)return null;
-  const response=await fetch(path,{cache:'force-cache'});if(!response.ok)throw Error('区画2D取得失敗: '+path);
-  const layout=await response.json();
-  if(layout.continentId!=='erindor'||layout.width!==ERINDOR_GRID.sectorWidth||layout.height!==ERINDOR_GRID.sectorHeight||!Array.isArray(layout.placements))throw Error('区画2D形式不正');
-  return layout;
- }});
- // The Three.js preview is local to one authored sector. Convert its walker
- // coordinates into continent cells before requesting adjacent authored sectors.
- const previewLayout=new URLSearchParams(location.search).get('layout');
- const selectedSector=[...sectorLayouts.entries()].find(([,path])=>path==='./'+previewLayout)?.[0]
-  || (previewLayout?.match(/^erindor-sector-([0-9]+)-([0-9]+)[.]json$/)?.slice(1).join(','));
- const [baseColumn,baseRow]=(selectedSector||'0,0').split(',').map(Number);
- if(!Number.isInteger(baseColumn)||!Number.isInteger(baseRow)||baseColumn<0||baseColumn>=grid.sectorColumns||baseRow<0||baseRow>=grid.sectorRows)throw Error('表示区画座標が不正');
- let lastSectorCell='',sectorBusy=false;
- const sectorTimer=setInterval(()=>{
-  const position=window.DEV2_MAP_WALK_POSITION;
-  if(!position||sectorBusy)return;
-  const continentCell=continentCellFromLocalMeters(position.x,position.z,baseColumn,baseRow);
-  if(!continentCell)return;
-  const {x,z}=continentCell;
-  const cell=Math.floor(x/ERINDOR_GRID.sectorWidth)+','+Math.floor(z/ERINDOR_GRID.sectorHeight);
-  if(cell===lastSectorCell)return;
-  sectorBusy=true;
-  void sectorStreamer.update(x,z).then(()=>{lastSectorCell=cell}).catch(error=>console.warn('区画先読み:',error)).finally(()=>{sectorBusy=false});
- },350);
- window.addEventListener('pagehide',()=>{clearInterval(sectorTimer);sectorStreamer.dispose()},{once:true});
+ let source;
+ if(params.get('editor')==='1'){
+  if(!transferred||!Array.isArray(transferred.sourcePlacements))throw Error('2D画面から再度3D表示してください');
+  source={...transferred,placements:transferred.sourcePlacements};
+ }else source=await fetch('./'+layout,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('2D正本取得失敗');return r.json()});
+ const data=compilePlacements(source.placements,assets,{width:source.width,height:source.height,cellSizeM:source.cellSizeM,world:source.world});
+ if(data.diagnostics.length)throw Error('2D・共通マスタ不整合: '+JSON.stringify(data.diagnostics.slice(0,3)));
+ attachPerson(data);
+ const result=await showCompiled(scene,data);await showWeather(data.world);
  loadingStep(95,'操作とカメラを準備中…');
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
  if(walkButton){const walkResult=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-test-button',eventId:'press'});const started=walkResult.ok&&walkResult.started;status.textContent=(started?'移動試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}

@@ -1,6 +1,7 @@
-<!doctype html><html lang="ja"><head><script>/* Canonical object registry gate: reject unregistered object references across DEV2 screens. */(async()=>{const q=new URLSearchParams(location.search);const id=q.get('objectId')||q.get('assetId')||q.get('materialId');if(!id)return;try{const res=await fetch('registry.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('マスタ取得失敗');const data=await res.json();const item=(data.items||[]).find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);if(!item)throw Error('オブジェクト一覧に存在しないID: '+id);if(item.categoryId==='map_tile'&&!(item.approved===true&&item.surface?.repoPath&&item.texture?.repoPath))throw Error('GLB・WebP未登録または未承認のマップチップ: '+id);}catch(e){document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="background:#18232b;color:white;font:16px system-ui;padding:24px"><h2>処理を停止しました</h2><p>'+String(e.message).replaceAll('<','&lt;')+'</p><a style="color:#9cf" href="registry.html">オブジェクト一覧へ</a></body>';window.stop();}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・承認・履歴</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #555;padding:12px;margin:8px 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>検証・承認・履歴</h1><p id="status" role="status"></p><div id="compare" class="compare"></div><label>検証成果物JSON<input id="file" type="file" accept=".json"></label><main id="main"></main><section id="approval"><h2>ASSY承認要求</h2><div id="choices"></div><label>承認根拠<input id="evidence"></label><button id="exportApproval" disabled>選択ASSYの承認要求JSON保存</button><p>保存したJSONをリポジトリへ登録し、DEV2 ASSY approval Actionsのrequest_pathに指定してください。保存だけでは正式承認されません。</p></section><script type="module">
-import {requireRegisteredScreen} from 'map-studio/screen-root-guard.mjs';
-await requireRegisteredScreen('objects/review','map-studio/screen-object-master.json');
+<!doctype html><html lang="ja"><head><script>/* Canonical object registry gate: reject unregistered object references across DEV2 screens. */(async()=>{const q=new URLSearchParams(location.search);const id=q.get('objectId')||q.get('assetId')||q.get('materialId');if(!id)return;try{const res=await fetch('registry.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('マスタ取得失敗');const data=await res.json();const item=(data.items||[]).find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&(x.active!==false||x.status==='candidate'&&x.generationRecipeKey&&x.approved===false&&x.viewerEnabled===true));if(!item)throw Error('オブジェクト一覧に存在しないID: '+id);if(item.categoryId==='map_tile'&&!item.generationRecipeKey&&!(item.approved===true&&item.surface?.repoPath))throw Error('GLB未登録のマップチップ: '+id);}catch(e){document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="background:#18232b;color:white;font:16px system-ui;padding:24px"><h2>処理を停止しました</h2><p>'+String(e.message).replaceAll('<','&lt;')+'</p><a style="color:#9cf" href="registry.html">オブジェクト一覧へ</a></body>';window.stop();}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・承認・履歴</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #555;padding:12px;margin:8px 0}.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}</style></head><body><a id="back" href="./registry.html">詳細へ戻る</a><h1>検証・承認・履歴</h1><p id="status" role="status"></p><div id="compare" class="compare"></div><label>検証成果物JSON<input id="file" type="file" accept=".json"></label><main id="main"></main><section id="approval"><h2>ASSY承認要求</h2><div id="choices"></div><label>承認根拠<input id="evidence"></label><button id="exportApproval" disabled>選択ASSYの承認要求JSON保存</button><p>保存したJSONをリポジトリへ登録し、DEV2 ASSY approval Actionsのrequest_pathに指定してください。保存だけでは正式承認されません。</p></section><script type="module">
+import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
+const screenRoot=(await requireRegisteredScreen('objects/review','map-studio/screen-object-master.json')).root;
+import {createScreenActionRouter} from './screen-action-router.mjs';
 
 import {objectId,href,element,loadJSON} from './studio-ui.mjs';
 const status=document.querySelector('#status'),main=document.querySelector('#main'),compare=document.querySelector('#compare');
@@ -8,9 +9,32 @@ function panel(parent,label,value){const s=element('section','');s.append(elemen
 try{
  const id=objectId(new URLSearchParams(location.search).get('objectId'));
  document.querySelector('#back').href=href('detail',id);
- const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&x.active!==false);
+ const registry=await loadJSON('./registry.json'),item=registry.items.find(x=>x.id===id&&!['retired','deleted','disabled'].includes(x.status)&&(x.active!==false||x.status==='candidate'&&x.generationRecipeKey&&x.approved===false&&x.viewerEnabled===true));
  if(!item)throw Error('未登録ID');
  status.textContent=id+' — 確認専用';
+ if(item.generationRecipeKey&&item.status==='candidate'){
+  document.querySelector('#back').href='./registry.html?domain=map_tile';
+  const approval=document.querySelector('#approval');approval.replaceChildren(element('h2','個別自然物の品質確認（未承認）'));
+  for(const level of ['near','mid','far']){
+    const img=element('img','',{src:item.reviewImages[level],alt:level+' Cycles実描画'});img.style.maxWidth='260px';
+    const section=element('section','');section.append(element('h3',level),img,element('a','個別3Dで確認',{href:'./viewer.html?objectId='+encodeURIComponent(id)+'&lod='+level}));approval.append(section);
+  }
+  const criteria={geometry:'造形',material:'材質',lighting:'照明',seams:'継ぎ目',lod:'LOD',collision:'当たり判定',performance:'描画負荷'};
+  const checks={};for(const [key,label] of Object.entries(criteria)){const l=element('label','');const c=element('input','',{type:'checkbox'});checks[key]=c;l.append(c,document.createTextNode(label+'を実測・目視確認し合格'));approval.append(l,element('div',''));}
+  const evidence=element('textarea','');evidence.placeholder='具体的な品質確認結果、実測値、確認環境';approval.append(evidence);
+  const b=element('button',screenRoot.components.find(c=>c.id==='nature-review-export').label);b.disabled=true;approval.append(b,element('p','JSON保存だけでは承認されません。DEV2 explicit nature visual approval Actionsのreview_jsonに指定します。未合格の項目があれば出力しないでください。'));
+  function refresh(){b.disabled=!evidence.value.trim()||Object.values(checks).some(c=>!c.checked);}
+  for(const c of Object.values(checks))c.onchange=refresh;evidence.oninput=refresh;
+  const actionMaster=await loadJSON('./action-master.json');
+  const router=createScreenActionRouter({screenMaster:screenRoot,actionMaster,objectMaster:registry,dispatch:async ({actionId})=>{
+   if(actionId!=='export_nature_review'||b.disabled)return {ok:false};
+   const hashes={};for(const level of ['near','mid','far']){const response=await fetch(item.reviewImages[level]);if(!response.ok)throw Error('描画画像取得失敗');hashes[level]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()))).map(x=>x.toString(16).padStart(2,'0')).join('');}
+   const request=[{objectId:id,revisionId:item.candidateRevision,decision:'approve',evidence:evidence.value.trim(),checks:Object.fromEntries(Object.keys(checks).map(k=>[k,checks[k].checked])),reviewImageSha256:hashes}];
+   const url=URL.createObjectURL(new Blob([JSON.stringify(request,null,2)],{type:'application/json'}));element('a','',{href:url,download:'nature-approval-request.json'}).click();setTimeout(()=>URL.revokeObjectURL(url),1000);return {ok:true};
+  }});
+  b.onclick=async()=>{try{const r=await router.invoke({screenId:'objects/review',componentId:'nature-review-export',eventId:'click',objectId:id});if(!r.ok)status.textContent='操作拒否: '+r.reason;}catch(e){status.textContent=e.message;}};
+ }
+ else {
  const choices=document.querySelector('#choices'),button=document.querySelector('#exportApproval'),evidence=document.querySelector('#evidence'),selected=new Map();
  const ready=registry.items.filter(x=>{if(['retired','deleted','disabled'].includes(x.status)||x.active===false)return false;const r=x.revisionHistory?.[x.candidateRevision];return (r?.kind||x.kind)==='ASSY'&&x.kind!=='PART'&&r?.kind!=='PART'&&r?.verification==='passed'&&r.integrityReady===true&&r.rightsMetadataReady===true&&Array.isArray(r.missing)&&r.missing.length===0;});
  const refresh=()=>button.disabled=!selected.size||!evidence.value.trim();
@@ -28,5 +52,6 @@ try{
  panel(main,'検証状態',{verification:d.verification,integrityReady:d.integrityReady,rightsMetadataReady:d.rightsMetadataReady,reportedReady:ready,note:'ローカル申告値・真正性未検証'});
  panel(main,'不足情報',d.missing);panel(main,'重複判定',d.reuse);panel(main,'成果物',d.artifacts);
  }catch(err){main.append(element('p',err.message));}};
+}
 }catch(e){status.textContent=e.message;}
 </script></body></html>

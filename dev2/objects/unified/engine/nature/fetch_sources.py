@@ -1,0 +1,53 @@
+"""Fetch new ambientCG CC0 photogrammetry input. No old terrain reuse."""
+import argparse, concurrent.futures, hashlib, io, json, pathlib, urllib.request, zipfile
+from PIL import Image
+HERE=pathlib.Path(__file__).resolve().parent
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def fetch(asset,root):
+    url=f'https://ambientcg.com/get?file={asset}_1K-JPG.zip'
+    folder=root/asset; folder.mkdir(parents=True,exist_ok=True)
+    report=folder/'source.json'
+    if report.exists():
+        data=json.loads(report.read_text())
+        if all((folder/v['file']).exists() and digest(folder/v['file'])==v['sha256'] for v in data['images'].values()):return prepare_lods(folder,data)
+    req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-Nature/1.0'})
+    with urllib.request.urlopen(req,timeout=90) as res: content=res.read()
+    maps={}
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        for key,suffix,mode in [('color','_Color.jpg','RGB'),('normal','_NormalGL.jpg','RGB'),('roughness','_Roughness.jpg','L'),('height','_Displacement.jpg','L'),('opacity','_Opacity.jpg','L')]:
+            match=[x for x in z.namelist() if x.endswith(suffix)]
+            if len(match)!=1:
+                if key=='opacity':continue
+                raise ValueError(f'{asset} missing {key}')
+            # Preserve the actual photogrammetric bytes and provenance.
+            raw=z.read(match[0]); path=folder/(key+'.jpg')
+            with Image.open(io.BytesIO(raw)) as im:
+                im.load()
+                if min(im.size)<512:raise ValueError(f'{asset}: {key} under-resolution')
+                dims=list(im.size)
+            path.write_bytes(raw);maps[key]={'file':path.name,'sha256':digest(path),'dimensions':dims}
+    data={'asset':asset,'source':url,'assetPage':f'https://ambientcg.com/a/{asset}','license':'CC0-1.0','licenseUrl':'https://docs.ambientcg.com/license/','archiveSha256':hashlib.sha256(content).hexdigest(),'images':maps}
+    report.write_text(json.dumps(data,indent=2)+'\n')
+    print(asset,'OK',flush=True)
+    return prepare_lods(folder,data)
+def prepare_lods(folder,data):
+    # Resample actual CC0 maps, preserving originals and recording derived digests.
+    data['lodImages']={}
+    for lod,res in [('near',1024),('mid',512),('far',256)]:
+        dest=folder/'lod'/lod;dest.mkdir(parents=True,exist_ok=True)
+        images={}
+        for key,row in data['images'].items():
+            if key=='height':continue
+            with Image.open(folder/row['file']) as im:
+                im.thumbnail((res,res),Image.Resampling.LANCZOS)
+                p=dest/row['file'];im.save(p,quality=90 if key=='normal' else 88,subsampling=0)
+                images[key]={'file':str(p.relative_to(folder)),'sha256':digest(p),'dimensions':list(im.size)}
+        data['lodImages'][lod]=images
+    (folder/'source.json').write_text(json.dumps(data,indent=2)+'\n')
+    return data
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--recipes',type=pathlib.Path,default=HERE/'recipes.json');a=p.parse_args()
+    sources=sorted({r['source'] for r in json.loads(a.recipes.read_text())['items']})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e: results=list(e.map(lambda asset:fetch(asset,a.output),sources))
+    (a.output/'manifest.json').write_text(json.dumps(results,indent=2)+'\n')
+if __name__=='__main__':main()

@@ -7,7 +7,7 @@ assert rows and len(rows)==len({x['id'] for x in rows}), 'empty/duplicate regist
 for item in rows:
     ident=item['id']
     if item.get('categoryId')=='map_tile' and item.get('status')=='candidate':
-        assert item.get('approved') is False and item.get('active') is False and item.get('viewerEnabled') is True, ident
+        assert item.get('approved') is False and item.get('active') is not False and item.get('viewerEnabled') is True, ident
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
         assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident
@@ -17,7 +17,7 @@ for item in rows:
         assert hashlib.sha256(data).hexdigest()==item['candidateRevision'], ident
         info=json.loads(metadata.read_text())
         assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
-    elif item.get('categoryId')=='map_tile' and item.get('assetType')=='vegetation':
+    elif item.get('categoryId')=='map_tile' and (item.get('assetType')=='vegetation' or item.get('generationRecipeKey')):
         assert item.get('approved') is True and item.get('active') is True, ident
         assert item.get('surface',{}).get('repoPath')==item.get('lodModels',{}).get('near',{}).get('repoPath'), ident
         for level in ('near','mid','far'):

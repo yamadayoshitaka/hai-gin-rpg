@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "source": "DEV2 reset: user requested remove all map placements; object assets remain in central registry for standalone 3D preview",
+  "title": "エリンドル — 峡谷の街道",
+  "width": 120,
+  "height": 90,
+  "cellSizeM": 4,
+  "placements": [],
+  "constructionStatus": "cleared-awaiting-individual-3d-review"
+}

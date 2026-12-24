@@ -318,19 +318,28 @@
       }
     },
     {
-      "id": "map-editor-merge-expansion",
-      "kind": "button",
-      "label": "拡張地形を差分取込",
-      "events": {
-        "click": "map_editor_merge_expansion"
-      }
-    },
-    {
-      "id": "map-editor-export-sector",
+      "id": "map-editor-export-map",
       "kind": "button",
       "label": "区画2DをJSON出力",
       "events": {
-        "click": "map_editor_export_sector"
+        "click": "map_editor_export_map"
+      },
+      "name": "2D配置原本出力"
+    },
+    {
+      "id": "nature-review-open",
+      "kind": "button",
+      "label": "品質確認・承認",
+      "events": {
+        "click": "open_nature_review"
+      }
+    },
+    {
+      "id": "nature-review-export",
+      "kind": "button",
+      "label": "品質確認要求JSON出力",
+      "events": {
+        "click": "export_nature_review"
       }
     }
   ],
@@ -534,7 +543,7 @@
           "ref": "map-editor-depth-cells"
         },
         {
-          "ref": "map-editor-export-sector"
+          "ref": "map-editor-export-map"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"
@@ -595,14 +604,22 @@
       "id": "objects/registry",
       "path": "../registry.html",
       "label": "registry.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "nature-review-open"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {
       "id": "objects/review",
       "path": "../review.html",
       "label": "review.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "nature-review-export"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {

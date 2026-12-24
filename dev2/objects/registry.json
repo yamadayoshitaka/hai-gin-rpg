@@ -23,515 +23,6 @@
       "partDefinition": "unified/engine/candidates/BUILDING_DETAILED_001/assembly.json"
     },
     {
-      "id": "MAP_TILE_SEAMLESS_GRASS",
-      "name": "草原",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "grass",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/grass.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/grass.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "a824e1098bd70310fb9fc94f95c2632292b06ab8b3abfc39f31f795d4fb09798",
-      "materialSource": "Grass001",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_SOIL",
-      "name": "土",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "soil",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/soil.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/soil.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "0f5e0a77241cda7a241be285fd498594d1b987a65b5aca44bf6726720e289b58",
-      "materialSource": "Ground037",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_COBBLESTONE",
-      "name": "石畳",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "cobblestone",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/cobblestone.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/cobblestone.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "245a8390afff4a7d6bae0110c6c5a8a0d56dd687d15ce92e4403999448fd0e58",
-      "materialSource": "PavingStones036",
-      "materialLicense": "CC0-1.0",
-      "seamBoundaryMode": "straight"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_ROCK",
-      "name": "岩",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "rock",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/rock.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/rock.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "41bcadf93a93c096c9262f952e4d7226d22c94b6326224eac0b952354eb3a777",
-      "materialSource": "Rock030",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_SAND",
-      "name": "砂",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "sand",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/sand.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/sand.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "aedd634dbfb5484255b45852e613f0abbf06485bec28900cd9bfea7a8a5a74dc",
-      "materialSource": "Ground048",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_SNOW",
-      "name": "雪",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "snow",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/snow.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/snow.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "c70d12f24c165fbcc5050597b2512ef227c603e4ab21ad4c12421e9c18859c81",
-      "materialSource": "Snow001",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_ICE",
-      "name": "氷",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "ice",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/ice.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/ice.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "1b15b7a47347d38994ccc86f9b1943c6717305448211f4e2e051a9647db052b6",
-      "materialSource": "Ice001",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_MUD",
-      "name": "泥",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "mud",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/mud.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/mud.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "49648586ebb7280f27e44de112167d00dd4cdd5f496775af014c374f6ca6b281",
-      "materialSource": "Ground023",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_RIVER",
-      "name": "川",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "river",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/river.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/river.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "materialCandidateRequirements": {
-        "status": "structurally-validated",
-        "surfaceType": "water",
-        "flowDirection": "placement",
-        "transparent": true,
-        "flowSpeedMps": 1,
-        "geometry": "horizontal",
-        "runtimeEnabled": true
-      },
-      "activeRevision": "71b3617d5661d49e9c96ec45ed334b511994e07fb2e5b530e1374e97f3e01a1b",
-      "materialSource": "original-analytic-water-v1",
-      "materialLicense": "project-original"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_WATERFALL",
-      "name": "滝",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "waterfall",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/waterfall.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/waterfall.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 2,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": false
-      },
-      "viewerEnabled": true,
-      "materialCandidateRequirements": {
-        "status": "structurally-validated",
-        "surfaceType": "water",
-        "flowDirection": "placement",
-        "transparent": true,
-        "flowSpeedMps": 3,
-        "geometry": "vertical",
-        "runtimeEnabled": true
-      },
-      "activeRevision": "9d39d2282de4c73ae2ac3723976eec1a7ea6dde7155282f0bab38674a0645110",
-      "materialSource": "original-analytic-water-v1",
-      "materialLicense": "project-original"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_SHALLOWS",
-      "name": "浅瀬",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "shallows",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/shallows.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/shallows.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "materialCandidateRequirements": {
-        "status": "structurally-validated",
-        "surfaceType": "water",
-        "flowDirection": "placement",
-        "transparent": true,
-        "flowSpeedMps": 0.25,
-        "geometry": "horizontal",
-        "runtimeEnabled": true
-      },
-      "activeRevision": "4a2341888b611cbc5eecc7d6e661ae4afff3d39c10477ea1ed708f294ee89e08",
-      "materialSource": "original-analytic-water-v1",
-      "materialLicense": "project-original"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_FOREST_FLOOR",
-      "name": "森林地面",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "forest_floor",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/forest_floor.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/forest_floor.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "ffc293a3c58eda100c7a9c66a5bd4885dfcd7482ce03d47d970e69f48e2b51d4",
-      "materialSource": "Ground054",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_FLOWER_MEADOW",
-      "name": "花畑",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "flower_meadow",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/flower_meadow.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/flower_meadow.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "dfe5830207473ed16ff570b847ce9c46d172139c7082fbab1f6da0f90a227af8",
-      "materialSource": "Grass004",
-      "materialLicense": "CC0-1.0",
-      "seamOverlayPriority": 10
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_WASTELAND",
-      "name": "荒地",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "wasteland",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/wasteland.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/wasteland.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": true
-      },
-      "viewerEnabled": true,
-      "activeRevision": "0f5e0a77241cda7a241be285fd498594d1b987a65b5aca44bf6726720e289b58",
-      "materialSource": "Ground037",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_LAVA",
-      "name": "溶岩",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "lava",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/lava.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/lava.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 0.1,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": false
-      },
-      "viewerEnabled": true,
-      "activeRevision": "662017b4008fa0e91ab22b648a17c45341e1746833c25ee749bebdf7a663e290",
-      "materialSource": "Lava001",
-      "materialLicense": "CC0-1.0"
-    },
-    {
-      "id": "MAP_TILE_SEAMLESS_CLIFF",
-      "name": "崖",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "tileId": "cliff",
-      "status": "approved",
-      "active": true,
-      "approved": true,
-      "surface": {
-        "static": true,
-        "repoPath": "dev2-modules/objects/map-tiles/glb/cliff.glb"
-      },
-      "texture": {
-        "repoPath": "dev2-modules/objects/map-tiles/generated/cliff.webp"
-      },
-      "dimensions": {
-        "width": 4,
-        "height": 2.5,
-        "depth": 4
-      },
-      "collision": {
-        "type": "mesh",
-        "walkable": false
-      },
-      "viewerEnabled": true,
-      "activeRevision": "61a25e8b3871f12e9c6ba7bf066af98b121790d325f0a769372e74e36d2ee8a0",
-      "materialSource": "Rock030",
-      "materialLicense": "CC0-1.0"
-    },
-    {
       "id": "PERSON_STRATEGIST_002",
       "name": "軍師（人体・戦闘モーション新試作）",
       "categoryId": "person",
@@ -619,381 +110,6 @@
       "sourceMode": "structured_prototype"
     },
     {
-      "id": "MAP_ASSY_ROCK_PASSAGE_001",
-      "name": "岩山の通路（マップASSY）",
-      "categoryId": "map_assembly",
-      "domain": "object",
-      "status": "candidate",
-      "active": true,
-      "approved": false,
-      "viewerEnabled": false,
-      "dimensions": {
-        "widthM": 10,
-        "depthM": 10,
-        "heightM": 3.9
-      },
-      "mapAssembly": {
-        "version": 1,
-        "parts": [
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -2,
-            "z": -2,
-            "height": 1.275,
-            "cornerOffsetsM": [
-              -1.275,
-              1.165,
-              -1.275,
-              1.3850000000000002
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -1,
-            "z": -2,
-            "height": 3.025,
-            "cornerOffsetsM": [
-              -0.585,
-              0.36499999999999977,
-              -0.36499999999999977,
-              0.585
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 0,
-            "z": -2,
-            "height": 3.5749999999999997,
-            "cornerOffsetsM": [
-              -0.18500000000000005,
-              -0.0349999999999997,
-              0.03500000000000014,
-              0.1850000000000005
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 1,
-            "z": -2,
-            "height": 3.125,
-            "cornerOffsetsM": [
-              0.41500000000000004,
-              -0.6350000000000002,
-              0.6350000000000002,
-              -0.41500000000000004
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 2,
-            "z": -2,
-            "height": 1.2999999999999998,
-            "cornerOffsetsM": [
-              1.19,
-              -1.2999999999999998,
-              1.4100000000000001,
-              -1.2999999999999998
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -2,
-            "z": -1,
-            "height": 1.35,
-            "cornerOffsetsM": [
-              -1.35,
-              1.31,
-              -1.35,
-              1.3900000000000001
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -1,
-            "z": -1,
-            "height": 3.175,
-            "cornerOffsetsM": [
-              -0.5149999999999997,
-              0.43500000000000005,
-              -0.4349999999999996,
-              0.5150000000000001
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 0,
-            "z": -1,
-            "height": 3.725,
-            "cornerOffsetsM": [
-              -0.11500000000000021,
-              0.03500000000000014,
-              -0.03500000000000014,
-              0.11500000000000021
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 1,
-            "z": -1,
-            "height": 3.2750000000000004,
-            "cornerOffsetsM": [
-              0.4849999999999999,
-              -0.5650000000000004,
-              0.565,
-              -0.4850000000000003
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 2,
-            "z": -1,
-            "height": 1.375,
-            "cornerOffsetsM": [
-              1.335,
-              -1.375,
-              1.415,
-              -1.375
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -2,
-            "z": 0,
-            "height": 1.3275000000000001,
-            "cornerOffsetsM": [
-              -1.3275000000000001,
-              1.4125,
-              -1.3275000000000001,
-              1.2425000000000002
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -1,
-            "z": 0,
-            "height": 3.13,
-            "cornerOffsetsM": [
-              -0.3899999999999997,
-              0.56,
-              -0.5599999999999996,
-              0.3900000000000001
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 0,
-            "z": 0,
-            "height": 3.68,
-            "cornerOffsetsM": [
-              0.009999999999999787,
-              0.16000000000000014,
-              -0.16000000000000014,
-              -0.009999999999999787
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 1,
-            "z": 0,
-            "height": 3.2300000000000004,
-            "cornerOffsetsM": [
-              0.6099999999999999,
-              -0.4400000000000004,
-              0.43999999999999995,
-              -0.6100000000000003
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 2,
-            "z": 0,
-            "height": 1.3525,
-            "cornerOffsetsM": [
-              1.4375,
-              -1.3525,
-              1.2675,
-              -1.3525
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -2,
-            "z": 1,
-            "height": 1.3425000000000002,
-            "cornerOffsetsM": [
-              -1.3425000000000002,
-              1.2275,
-              -1.3425000000000002,
-              1.4575
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -1,
-            "z": 1,
-            "height": 3.16,
-            "cornerOffsetsM": [
-              -0.5899999999999999,
-              0.3599999999999999,
-              -0.3599999999999999,
-              0.5899999999999999
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 0,
-            "z": 1,
-            "height": 3.7100000000000004,
-            "cornerOffsetsM": [
-              -0.1900000000000004,
-              -0.040000000000000036,
-              0.03999999999999959,
-              0.18999999999999995
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 1,
-            "z": 1,
-            "height": 3.2600000000000002,
-            "cornerOffsetsM": [
-              0.41000000000000014,
-              -0.6400000000000001,
-              0.6400000000000001,
-              -0.41000000000000014
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 2,
-            "z": 1,
-            "height": 1.3675000000000002,
-            "cornerOffsetsM": [
-              1.2525,
-              -1.3675000000000002,
-              1.4825,
-              -1.3675000000000002
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -2,
-            "z": 2,
-            "height": 1.3175000000000001,
-            "cornerOffsetsM": [
-              -1.3175000000000001,
-              1.4825000000000002,
-              -1.3175000000000001,
-              1.1525
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": -1,
-            "z": 2,
-            "height": 3.1100000000000003,
-            "cornerOffsetsM": [
-              -0.31000000000000005,
-              0.6399999999999997,
-              -0.6400000000000001,
-              0.3099999999999996
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 0,
-            "z": 2,
-            "height": 3.66,
-            "cornerOffsetsM": [
-              0.08999999999999986,
-              0.2400000000000002,
-              -0.2400000000000002,
-              -0.08999999999999986
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 1,
-            "z": 2,
-            "height": 3.21,
-            "cornerOffsetsM": [
-              0.6900000000000004,
-              -0.3599999999999999,
-              0.3600000000000003,
-              -0.69
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          },
-          {
-            "assetId": "MAP_TILE_SEAMLESS_ROCK",
-            "x": 2,
-            "z": 2,
-            "height": 1.3425,
-            "cornerOffsetsM": [
-              1.5075,
-              -1.3425,
-              1.1775,
-              -1.3425
-            ],
-            "surfaceRole": "shell",
-            "layer": 1
-          }
-        ]
-      },
-      "collision": {
-        "type": "surface_shell",
-        "walkable": false
-      },
-      "placementRole": "map_passage"
-    },
-    {
       "id": "NATURE_TREE_BROADLEAF_001",
       "name": "広葉樹（採用造形）",
       "categoryId": "map_tile",
@@ -1028,31 +144,33 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "2D placement and runtime LOD selection; candidate requires explicit approval",
+      "pending": "runtime placement and LOD rendering verification",
       "candidateModel": "unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
       "lodModels": {
         "near": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_BROADLEAF_001/approved-near.glb",
           "triangles": 8388,
           "sha256": "ff3e78b0a915171586c7654f4281051e76b32f003d01986b9d3d5a1615e8afd6"
         },
         "mid": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-mid.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_BROADLEAF_001/approved-mid.glb",
           "triangles": 1748,
           "sha256": "640dad2723f1e381c59a1bd7eb781b86ac488707bb8610bbc5adfd3f9f4708a1"
         },
         "far": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-far.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_BROADLEAF_001/approved-far.glb",
           "triangles": 692,
           "sha256": "188e277992ab3e5b567900d0502ecc3dba96527a03cd2eeb423690823d1eebbd"
         }
       },
       "assetBytesStaged": true,
-      "activeModel": "unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
+      "activeModel": "generated/NATURE_TREE_BROADLEAF_001/approved-near.glb",
       "surface": {
-        "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb"
+        "repoPath": "dev2-modules/objects/generated/NATURE_TREE_BROADLEAF_001/approved-near.glb"
       },
-      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success"
+      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success",
+      "activeModelSha256": "ff3e78b0a915171586c7654f4281051e76b32f003d01986b9d3d5a1615e8afd6",
+      "activeRevision": "ff3e78b0a915171586c7654f4281051e76b32f003d01986b9d3d5a1615e8afd6"
     },
     {
       "id": "NATURE_TREE_CONIFER_001",
@@ -1089,141 +207,1758 @@
         "walkable": false
       },
       "placementRole": "natural_object",
-      "pending": "2D placement and runtime LOD selection; candidate requires explicit approval",
+      "pending": "runtime placement and LOD rendering verification",
       "candidateModel": "unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
       "lodModels": {
         "near": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_CONIFER_001/approved-near.glb",
           "triangles": 8388,
           "sha256": "8c3f3e372526d5ac290467558a51b95851611a2de35d965afcadd7f3a0222a43"
         },
         "mid": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-mid.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_CONIFER_001/approved-mid.glb",
           "triangles": 1748,
           "sha256": "3c9ac5d3c95a268e75826051134828874536afe25884ec4598f286881f3e9f68"
         },
         "far": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-far.glb",
+          "repoPath": "dev2-modules/objects/generated/NATURE_TREE_CONIFER_001/approved-far.glb",
           "triangles": 692,
           "sha256": "dceaac4814e2b7d0385858a36783586d0857fb45d985329f206e439a383dc5dd"
         }
       },
       "assetBytesStaged": true,
-      "activeModel": "unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
+      "activeModel": "generated/NATURE_TREE_CONIFER_001/approved-near.glb",
       "surface": {
-        "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb"
+        "repoPath": "dev2-modules/objects/generated/NATURE_TREE_CONIFER_001/approved-near.glb"
       },
-      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success"
+      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success",
+      "activeModelSha256": "8c3f3e372526d5ac290467558a51b95851611a2de35d965afcadd7f3a0222a43",
+      "activeRevision": "8c3f3e372526d5ac290467558a51b95851611a2de35d965afcadd7f3a0222a43"
     },
     {
-      "id": "CHANDELIER_001",
-      "name": "シャンデリア",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
+      "id": "NATURE_REBUILD_GRASSLAND",
+      "name": "草原・芝生（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "grassland",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/candidate.json",
+      "candidateRevision": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND/near.glb",
+          "sha256": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+          "triangles": 21392
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND/mid.glb",
+          "sha256": "1fe13f2528d3af16507e19ee9e7f98fb3f02551e9b32d5b77b8232f32854881f",
+          "triangles": 7988
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND/far.glb",
+          "sha256": "32e74a1312a77fb55462b6d980b5c1fe27bb4b9ff33419385f0c5dac53c418a1",
+          "triangles": 1536
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
       "active": true,
-      "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Grass005",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.00593,
+        -0.014692,
+        -0.009864,
+        0,
+        0,
+        -0.007624,
+        -0.014127,
+        0.00647,
+        0,
+        0,
+        -0.002585,
+        -0.025178,
+        0.007314,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "activeRevision": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+      "activeModel": "generated/NATURE_REBUILD_GRASSLAND/approved-near.glb",
+      "activeModelSha256": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-near.glb",
+          "sha256": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+          "triangles": 21392
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-mid.glb",
+          "sha256": "1fe13f2528d3af16507e19ee9e7f98fb3f02551e9b32d5b77b8232f32854881f",
+          "triangles": 7988
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASSLAND/approved-far.glb",
+          "sha256": "32e74a1312a77fb55462b6d980b5c1fe27bb4b9ff33419385f0c5dac53c418a1",
+          "triangles": 1536
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "a59297d6dbf2978833a6464601195f64acff2c3e79dad53f942924709825488c",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。草の凹凸・色の変化、遠LODの密度低下を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大3406ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "47727b6e464d929d51606617de8ec7bff42d5bef844c14d629034fb03fd7a21b",
+          "mid": "64a6148d41876e902eb60db12c32392aa8472111e1fd933045f3997d35b65534",
+          "far": "852c4686c5dc4020ee7184d6510c10b0baafbdb535009aa412a0401aa3712d14"
+        }
+      }
     },
     {
-      "id": "CHANDELIER_002",
-      "name": "木製シャンデリア",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
+      "id": "NATURE_REBUILD_ROAD",
+      "name": "土・街道（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "road",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROAD/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROAD/candidate.json",
+      "candidateRevision": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD/near.glb",
+          "sha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD/mid.glb",
+          "sha256": "1f367e0b80ed92a9fa6c2783b4b2472cb9ca0d757dd6700e15465ea6fb0e0177",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD/far.glb",
+          "sha256": "c84d01714c0e0c16362053a99d650dbd411c0440c0e4c83724f830402c1f798b",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_ROAD/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_ROAD/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_ROAD/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
       "active": true,
-      "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Ground039",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.006989,
+        -0.004543,
+        -0.008805,
+        0,
+        0,
+        0.001804,
+        -0.004265,
+        0.015898,
+        0,
+        0,
+        -0.001527,
+        -0.015028,
+        0.008373,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "activeRevision": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "activeModel": "generated/NATURE_REBUILD_ROAD/approved-near.glb",
+      "activeModelSha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-near.glb",
+          "sha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-mid.glb",
+          "sha256": "1f367e0b80ed92a9fa6c2783b4b2472cb9ca0d757dd6700e15465ea6fb0e0177",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROAD/approved-far.glb",
+          "sha256": "c84d01714c0e0c16362053a99d650dbd411c0440c0e4c83724f830402c1f798b",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。土の写真質感・輪郭・3LODの形状維持を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1949ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "3df14df88fc72574505f4483540381495544b3963df17465b23498ba3320dad3",
+          "mid": "810a22fb91cbda2e20cbf19810279f739b4fd3649bf1100bcd91ed3f933de9ff",
+          "far": "d4b26d78b3e1adcb362468c6de376abbedb016319a6037509fb44b6102e6d363"
+        }
+      }
     },
     {
-      "id": "BENCH_001",
-      "name": "ベンチ",
-      "categoryId": "furniture",
-      "domain": "object",
+      "id": "NATURE_REBUILD_COBBLESTONE",
+      "name": "石畳（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "cobblestone",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/candidate.json",
+      "candidateRevision": "af3d0fd3ccfda798463b4d568ec62af356a749c503c3e6b0dadecb77ac76ce54",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.glb",
+          "sha256": "af3d0fd3ccfda798463b4d568ec62af356a749c503c3e6b0dadecb77ac76ce54",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.glb",
+          "sha256": "03c4ff7f0be3b2de8b907bd0c51db52ece049dfabe8426907086800fcbdf8cec",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.glb",
+          "sha256": "38babc21dc072148625036bd086c1a0b2ab077c7bf26f7a272711363225e1232",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.png"
+      },
+      "viewerEnabled": true,
       "status": "candidate",
-      "active": true,
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "PavingStones070",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.025033,
+        0.018604,
+        0.009239,
+        0,
+        0,
+        0.015384,
+        0.000706,
+        0.029479,
+        0,
+        0,
+        0.016518,
+        0.008119,
+        0.026417,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "id": "KITCHEN_COUNTER_001",
-      "name": "キッチンカウンター",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
+      "id": "NATURE_REBUILD_ROCK",
+      "name": "岩・石（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "natural_prop",
+      "placementRole": "natural_object",
+      "generationRecipeKey": "rock",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROCK/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROCK/candidate.json",
+      "candidateRevision": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK/near.glb",
+          "sha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+          "triangles": 3968
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK/mid.glb",
+          "sha256": "55c9e76aa9bd9f4aeeb5b2f6f8b76859450e9e00ab6ad4d162c7ca2e25bf17a6",
+          "triangles": 960
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK/far.glb",
+          "sha256": "0a5c27ead6196cb5c8eee679a94cb9de02f4c3c3eaf144fc10504036d4cedca8",
+          "triangles": 196
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_ROCK/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_ROCK/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_ROCK/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
       "active": true,
-      "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Rock051",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "static_obstacle",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 1
+      },
+      "activeRevision": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "activeModel": "generated/NATURE_REBUILD_ROCK/approved-near.glb",
+      "activeModelSha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-near.glb",
+          "sha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+          "triangles": 3968
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-mid.glb",
+          "sha256": "55c9e76aa9bd9f4aeeb5b2f6f8b76859450e9e00ab6ad4d162c7ca2e25bf17a6",
+          "triangles": 960
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_ROCK/approved-far.glb",
+          "sha256": "0a5c27ead6196cb5c8eee679a94cb9de02f4c3c3eaf144fc10504036d4cedca8",
+          "triangles": 196
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。岩の層状形状・粗さ・遠LODの簡略化を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1620ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "a3e17d9eb8d607300a4c522e2aeff999fc796ffc44361f2a411b1030e0adf3a0",
+          "mid": "6a9bea3c31013ae8047539bf6ec032c0ba4e24d38d295d173c1cf9d69cd68a1a",
+          "far": "052731f4073f13f6557a4c283b587b1abe8aa7c7b44309360a39030e35d02aa1"
+        }
+      }
     },
     {
-      "id": "HEARTH_001",
-      "name": "暖炉",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
+      "id": "NATURE_REBUILD_SAND",
+      "name": "砂・砂浜（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "sand",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SAND/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SAND/candidate.json",
+      "candidateRevision": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND/near.glb",
+          "sha256": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND/mid.glb",
+          "sha256": "f0006b8b1ae2405f352bfe3280043c05fab123f008532639e0b0c4944db90c08",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND/far.glb",
+          "sha256": "a14dee7a32baf70e21650d1b28b82ffdb1f5c3a2907618be211f2387744c1d0c",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_SAND/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SAND/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SAND/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
       "active": true,
-      "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Ground060",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.004744,
+        -0.004626,
+        -0.01105,
+        0,
+        0,
+        -0.001371,
+        -0.010029,
+        0.012723,
+        0,
+        0,
+        -0.003772,
+        -0.015112,
+        0.006128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "activeRevision": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+      "activeModel": "generated/NATURE_REBUILD_SAND/approved-near.glb",
+      "activeModelSha256": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-near.glb",
+          "sha256": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-mid.glb",
+          "sha256": "f0006b8b1ae2405f352bfe3280043c05fab123f008532639e0b0c4944db90c08",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SAND/approved-far.glb",
+          "sha256": "a14dee7a32baf70e21650d1b28b82ffdb1f5c3a2907618be211f2387744c1d0c",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。砂の細かな色変化・輪郭を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2356ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "b3b89105a58b41d103b5ef7245ab13620dc0bd8610eb1b42ec86c741713cdc89",
+          "mid": "daa33a02bdda8117d8c2b53f82efa49766bf79a0a6cb082e80494b037f044df8",
+          "far": "ee1db4625227fcb29b5cb5ca974f0fb0fbc2b3d765af511329d8cdb1e9ceac5a"
+        }
+      }
     },
     {
-      "id": "BED_001",
-      "name": "ベッド",
-      "categoryId": "furniture",
-      "domain": "object",
+      "id": "NATURE_REBUILD_SNOW",
+      "name": "雪原（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "snow",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SNOW/candidate.json",
+      "candidateRevision": "cbbbebe236ede2f1875a73aa244a0b42fef2bf893bb53ccb4cb6aa870a6567f8",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/near.glb",
+          "sha256": "cbbbebe236ede2f1875a73aa244a0b42fef2bf893bb53ccb4cb6aa870a6567f8",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/mid.glb",
+          "sha256": "13a5e45cc6be2e8816d5cae1ebc5cc1752d844e598ca7728e050b62198648e02",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/far.glb",
+          "sha256": "d100a8710f13148ae9e27c16648b3ea7c66fb22a8aa02132fee2bc1368ef60a4",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SNOW/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SNOW/far.png"
+      },
+      "viewerEnabled": true,
       "status": "candidate",
-      "active": true,
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Snow004",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.013901,
+        0.0044,
+        -0.001893,
+        0,
+        0,
+        0.010331,
+        -0.004853,
+        0.024425,
+        0,
+        0,
+        0.005385,
+        -0.006086,
+        0.015285,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "id": "WARDROBE_001",
-      "name": "収納家具",
-      "categoryId": "furniture",
-      "domain": "object",
+      "id": "NATURE_REBUILD_SNOWMOUNTAIN",
+      "name": "雪山（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "snowmountain",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/candidate.json",
+      "candidateRevision": "655feb3300432202f7267c6c751413d0b67972e923c1052ba41f6e381fa88ded",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.glb",
+          "sha256": "655feb3300432202f7267c6c751413d0b67972e923c1052ba41f6e381fa88ded",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.glb",
+          "sha256": "be4eafcbfe84013249c7105c0088ea1c4700000e7ff2606b96fd12ed650c1c1e",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.glb",
+          "sha256": "e010f21fa8e06c7ada468686697391dd254083bf6d5d3bc032bcfea9ce000205",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.png"
+      },
+      "viewerEnabled": true,
       "status": "candidate",
-      "active": true,
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Snow006",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.005445,
+        -0.000279,
+        -0.010349,
+        0,
+        0,
+        0.024785,
+        0.055882,
+        0.038879,
+        0,
+        0,
+        -0.003071,
+        -0.010765,
+        0.006829,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "id": "RUG_001",
-      "name": "敷物",
-      "categoryId": "furniture",
-      "domain": "object",
+      "id": "NATURE_REBUILD_ICE",
+      "name": "氷（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "ice",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ICE/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ICE/candidate.json",
+      "candidateRevision": "581218ab215b3760a46b80a2623182b8b7eda97cec4d0c073f5f1b503c94b62c",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/near.glb",
+          "sha256": "581218ab215b3760a46b80a2623182b8b7eda97cec4d0c073f5f1b503c94b62c",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/mid.glb",
+          "sha256": "a790ad659db37b4d8e3b38839749ea59ad1f9c30fcfd9647f941b0bba3d5bb52",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/far.glb",
+          "sha256": "f3856a2f8ea34b47e20cf75258f78ffe0ef6453462e059e86e16e7def7f00a8e",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_ICE/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_ICE/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_ICE/far.png"
+      },
+      "viewerEnabled": true,
       "status": "candidate",
-      "active": true,
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Ice002",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.013155,
+        0.000541,
+        -0.002639,
+        0,
+        0,
+        0.008391,
+        0.009498,
+        0.022486,
+        0,
+        0,
+        0.004639,
+        -0.009944,
+        0.014538,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "id": "BUILDING_REF_001",
-      "name": "建造物参考原画",
-      "categoryId": "building",
-      "domain": "building",
+      "id": "NATURE_REBUILD_MUD",
+      "name": "泥（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "mud",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_MUD/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_MUD/candidate.json",
+      "candidateRevision": "d59de2e77e87edb47853637056ed592017eb782c98ca86a0d7b2063f12b8df11",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/near.glb",
+          "sha256": "d59de2e77e87edb47853637056ed592017eb782c98ca86a0d7b2063f12b8df11",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/mid.glb",
+          "sha256": "1fab2689d2bd3388e7b8348bc6bb3a24d7f1e261754d463018b07f95d66d8bc5",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/far.glb",
+          "sha256": "1240ee271f915edff77fcabcad95329cd14fda77ef841252848d95f1b699d5f4",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_MUD/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_MUD/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_MUD/far.png"
+      },
+      "viewerEnabled": true,
       "status": "candidate",
-      "active": true,
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Ground025",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.011906,
+        -0.005146,
+        -0.003888,
+        0,
+        0,
+        -0.003042,
+        0.006176,
+        0.011053,
+        0,
+        0,
+        0.00339,
+        -0.015632,
+        0.013289,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
-      "id": "PERSON_REF_001",
-      "name": "人物参考原画",
-      "categoryId": "person",
-      "domain": "person",
-      "status": "candidate",
+      "id": "NATURE_REBUILD_RIVER",
+      "name": "川・流水（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "river",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_RIVER/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_RIVER/candidate.json",
+      "candidateRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/near.glb",
+          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/mid.glb",
+          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER/far.glb",
+          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
+          "triangles": 784
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_RIVER/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_RIVER/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_RIVER/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
       "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Ground021",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "materialCandidateRequirements": {
+        "surfaceType": "water",
+        "materialName": "WaterOpticalSurface",
+        "transparent": true,
+        "geometry": "horizontal",
+        "flowDirection": "placement",
+        "flowSpeedMps": 1.4,
+        "runtimeEnabled": true
+      },
+      "activeRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "activeModel": "generated/NATURE_REBUILD_RIVER/approved-near.glb",
+      "activeModelSha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-near.glb",
+          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-mid.glb",
+          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_RIVER/approved-far.glb",
+          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
+          "triangles": 784
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。水面と岸の分離・3LODの形状維持を確認。流水の動的表現はフィールドで別途検証。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大3446ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "70cbc792ca0b599c7b38ed40154d680329d57bfdb77e318481edf0f755817657",
+          "mid": "bfcb202fc4e6c9b74c8c11eb5a7a6b4aeb6b0b8a09584dd93fea0afcaead986a",
+          "far": "c8c41edec0d06ab9ca9bdb041b0206ac2d5e915697c88f76e8b81329333867b0"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_WATERFALL",
+      "name": "滝（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "waterfall",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/candidate.json",
+      "candidateRevision": "c0ebd0974f7ef11721c61ad9739b73e86fee5e2d043b2abac2535d14c998f6fe",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
+          "sha256": "c0ebd0974f7ef11721c61ad9739b73e86fee5e2d043b2abac2535d14c998f6fe",
+          "triangles": 17608
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
+          "sha256": "6dc8298f625e63634fe985de8c1384006316e0f158dacea90ac12091448fc39a",
+          "triangles": 4704
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
+          "sha256": "5b1fcf018a10b4b93513bf1718a5813088ff1b41ddcca620a4e610dffafba4b5",
+          "triangles": 1048
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
       "approved": false,
-      "viewerEnabled": false,
-      "registrationReady": false
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Rock051",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 3.6
+      },
+      "materialCandidateRequirements": {
+        "surfaceType": "water",
+        "materialName": "WaterOpticalSurface",
+        "transparent": true,
+        "geometry": "vertical",
+        "flowDirection": "placement",
+        "flowSpeedMps": 3,
+        "runtimeEnabled": true
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_SHALLOWS",
+      "name": "浅瀬（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "shallows",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/candidate.json",
+      "candidateRevision": "39519c418428e12fbe18815f9f3ff2f48f203120b2e627b5cde3530c710d83cc",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
+          "sha256": "39519c418428e12fbe18815f9f3ff2f48f203120b2e627b5cde3530c710d83cc",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.glb",
+          "sha256": "b4bd904251f0d6ebd675504bd70bba3262638c8e34bd92c5188465429ae12f22",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.glb",
+          "sha256": "ebc1207b60f73ac42055c0e081d1753c8d614026fa599b7315e96f815730546b",
+          "triangles": 784
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Ground021",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "materialCandidateRequirements": {
+        "surfaceType": "water",
+        "materialName": "WaterOpticalSurface",
+        "transparent": true,
+        "geometry": "horizontal",
+        "flowDirection": "placement",
+        "flowSpeedMps": 1.4,
+        "runtimeEnabled": true
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_FORESTFLOOR",
+      "name": "森林地面（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "forestfloor",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/candidate.json",
+      "candidateRevision": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/near.glb",
+          "sha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/mid.glb",
+          "sha256": "1a30c936d3a5b56be9ad919831ed24409a8667427255170faa8ac1b714684656",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/far.glb",
+          "sha256": "ac97e710bf16a18306dbd63e29c06baf4414eb6e326d2c3c03189d2d281e6865",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Ground053",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.021067,
+        -0.010255,
+        0.005274,
+        0,
+        0,
+        -0.002439,
+        -0.003539,
+        0.011656,
+        0,
+        0,
+        0.012552,
+        -0.020741,
+        0.022451,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "activeRevision": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "activeModel": "generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb",
+      "activeModelSha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-near.glb",
+          "sha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-mid.glb",
+          "sha256": "1a30c936d3a5b56be9ad919831ed24409a8667427255170faa8ac1b714684656",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FORESTFLOOR/approved-far.glb",
+          "sha256": "ac97e710bf16a18306dbd63e29c06baf4414eb6e326d2c3c03189d2d281e6865",
+          "triangles": 392
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。落葉写真の色・凹凸・輪郭を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2965ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "ec06583737448f60b0ddc9eda9f0ab937f2dd3464e87c85dd0b60e95bc6c8c84",
+          "mid": "7f46a3eb60047dec54b3e500df5b9524f50a7baba21b377e8425e1e128297dc1",
+          "far": "56d354f84304e86528d8d1c6688dd12b2d4634e0d5fb47daac39e3a9d74d492e"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_FLOWERMEADOW",
+      "name": "花畑（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "flowermeadow",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/candidate.json",
+      "candidateRevision": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/near.glb",
+          "sha256": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+          "triangles": 22442
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/mid.glb",
+          "sha256": "5de47b751b1617e03635cbbf0af787805d94175a076bc8f16e372813a4405ccb",
+          "triangles": 8458
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/far.glb",
+          "sha256": "976f0588554a0510711d3e952a5782f57e02c63a9160db8ad76f9420253c6230",
+          "triangles": 1666
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Grass003",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.009327,
+        -0.010096,
+        -0.006467,
+        0,
+        0,
+        -0.0035,
+        -0.007412,
+        0.010595,
+        0,
+        0,
+        0.000812,
+        -0.020581,
+        0.010711,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "activeRevision": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+      "activeModel": "generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb",
+      "activeModelSha256": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-near.glb",
+          "sha256": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+          "triangles": 22442
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-mid.glb",
+          "sha256": "5de47b751b1617e03635cbbf0af787805d94175a076bc8f16e372813a4405ccb",
+          "triangles": 8458
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_FLOWERMEADOW/approved-far.glb",
+          "sha256": "976f0588554a0510711d3e952a5782f57e02c63a9160db8ad76f9420253c6230",
+          "triangles": 1666
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "9732d13d8e421f113cf9605d5bc707827076eb3d6b58a43ec0202745d6d26887",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。花の分布とLODで花密度が減ることを確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大1026ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "830fe2b10454846f8567228ecf5ab39a27989c3ada416b108db90df4f9af883f",
+          "mid": "87a7667f1a70438936ef51c21c728d6f173590a17f85b81012dabcbf3e821a19",
+          "far": "8f64e90592f032c1b607e37285aa208e82797ca248e7a2030dcd11848b23c950"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_WASTELAND",
+      "name": "荒地（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "wasteland",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/candidate.json",
+      "candidateRevision": "1f27b6b3b86d6a3068b4163c5284713a96860c9c2f31c76f432f276356b00a9f",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.glb",
+          "sha256": "1f27b6b3b86d6a3068b4163c5284713a96860c9c2f31c76f432f276356b00a9f",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.glb",
+          "sha256": "dc48f55166e85cc7338ade5f17355d3222283c2379b69b5825bbb225fd74071b",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.glb",
+          "sha256": "bc6caad76b5f8aedd2a29c1286c7684839e3b504c99e2cd6be197536ef250f7a",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Ground040",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0047,
+        -0.00699,
+        -0.011094,
+        0,
+        0,
+        0.003267,
+        0.001373,
+        0.017361,
+        0,
+        0,
+        -0.003816,
+        -0.017476,
+        0.006084,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_LAVA",
+      "name": "溶岩（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "lava",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_LAVA/candidate.json",
+      "candidateRevision": "23e87c3b1e8ba2ab9d9a309a4ce149e94ba062e0ce65b1cb8c2058e5dc077af7",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/near.glb",
+          "sha256": "23e87c3b1e8ba2ab9d9a309a4ce149e94ba062e0ce65b1cb8c2058e5dc077af7",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/mid.glb",
+          "sha256": "ed3bd5ec59d23a990a35388066741c0d8d1c0cd4ddd4632f507883112a45bd4a",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/far.glb",
+          "sha256": "68bb7507516a8c55963e4ba8a206446e06a6f0970d1749f7115ef8a547d77304",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Lava002",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.016366,
+        0.007346,
+        0.000573,
+        0,
+        0,
+        -0.008962,
+        0.037333,
+        0.005132,
+        0,
+        0,
+        0.007851,
+        -0.003139,
+        0.01775,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_CLIFF",
+      "name": "崖・自然斜面（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "generationRecipeKey": "cliff",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_CLIFF/candidate.json",
+      "candidateRevision": "eb529ed92a8bfe1c15e2aba66c7b7248be1c739927b5c99606d6caf214a9cd4a",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/near.glb",
+          "sha256": "eb529ed92a8bfe1c15e2aba66c7b7248be1c739927b5c99606d6caf214a9cd4a",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.glb",
+          "sha256": "b4f0a1e1745b1b30b25d7549a1f10a328be3005ce77ddb03f8cea0ec21e73917",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/far.glb",
+          "sha256": "ad31bf99423362adb087c561145d7f079eb3b593c3aa4258da46e55dcac32276",
+          "triangles": 392
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Rock051",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "surfaceRelief": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.022131,
+        0.035908,
+        0.006337,
+        0,
+        0,
+        0.018601,
+        -0.003843,
+        0.032696,
+        0,
+        0,
+        0.013616,
+        0.025422,
+        0.023515,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_GRASS",
+      "name": "草の群落（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "natural_object",
+      "generationRecipeKey": "grass",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASS/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASS/candidate.json",
+      "candidateRevision": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS/near.glb",
+          "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+          "triangles": 2100
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS/mid.glb",
+          "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
+          "triangles": 942
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS/far.glb",
+          "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
+          "triangles": 180
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_GRASS/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_GRASS/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_GRASS/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "Grass002",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "none",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 1,
+        "depth": 1,
+        "height": 1
+      },
+      "activeRevision": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "activeModel": "generated/NATURE_REBUILD_GRASS/approved-near.glb",
+      "activeModelSha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-near.glb",
+          "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+          "triangles": 2100
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-mid.glb",
+          "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
+          "triangles": 942
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_GRASS/approved-far.glb",
+          "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
+          "triangles": 180
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。葉の束・遠LODの密度減少を確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大907ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "b18dee2cc1f57f7b0472fe14c6690e7fa273c5c1d7baefa23d780e90a041f6f8",
+          "mid": "af9b1cd65c63d350449e744807f42a8ae9a8544a959ebd19d5723a6a42cc51ad",
+          "far": "f82a69c5ad7cbc504b7e14d6cb6b54cb8c1406bc292d6fdcc8ba5ac1323508c5"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_SHRUB",
+      "name": "低木（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "natural_object",
+      "generationRecipeKey": "shrub",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHRUB/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHRUB/candidate.json",
+      "candidateRevision": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/near.glb",
+          "sha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+          "triangles": 10944
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/mid.glb",
+          "sha256": "fd6f292d14f231ffa94c3af658fa572ff6ba1d2ea044ea476e8dc56c11cf4083",
+          "triangles": 3584
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB/far.glb",
+          "sha256": "8900bd7e657f816c320498f30ecca3584a89d2044b01e51e818dc55637192f9d",
+          "triangles": 720
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_SHRUB/near.png",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SHRUB/mid.png",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SHRUB/far.png"
+      },
+      "viewerEnabled": true,
+      "status": "approved",
+      "approved": true,
+      "active": true,
+      "registrationReady": true,
+      "visualReview": "accepted",
+      "materialSource": "LeafSet001",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "none",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 1,
+        "depth": 1,
+        "height": 1
+      },
+      "activeRevision": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+      "activeModel": "generated/NATURE_REBUILD_SHRUB/approved-near.glb",
+      "activeModelSha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+      "surface": {
+        "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-near.glb"
+      },
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-near.glb",
+          "sha256": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+          "triangles": 10944
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-mid.glb",
+          "sha256": "fd6f292d14f231ffa94c3af658fa572ff6ba1d2ea044ea476e8dc56c11cf4083",
+          "triangles": 3584
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/generated/NATURE_REBUILD_SHRUB/approved-far.glb",
+          "sha256": "8900bd7e657f816c320498f30ecca3584a89d2044b01e51e818dc55637192f9d",
+          "triangles": 720
+        }
+      },
+      "visualEvidence": {
+        "actor": "project-owner explicit chat approval / ChatGPT execution",
+        "revisionId": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+        "observations": "オーナー明示承認（会話「承認していいよ」2026-12-25、一区画に必要な9種）。枝につながる葉・遠LODで葉が疎になることを確認。GitHub原本のCycles近中遠3枚を目視、3LODの個別3Dビューア実表示、Khronos検証0エラー0警告・LOD三角形数減少、衝突属性と地表境界の数値検査成功。モバイル寸法412×915のローカルChromium個別読込最大2683ms。前回の写実目標未到達という所見は維持し、今回のオーナー承認を個別資産の採用判断として記録。実機負荷・フィールド全体の継ぎ目・人物衝突・流水は別途実描画で検証する。",
+        "checks": {
+          "geometry": true,
+          "material": true,
+          "lighting": true,
+          "seams": true,
+          "lod": true,
+          "collision": true,
+          "performance": true
+        },
+        "reviewImageSha256": {
+          "near": "2529c2aa98ed2f5bc4446bd7de6fdddf315bfcb3e0a1c20f20a8d044eb00e44a",
+          "mid": "be5c6b2e9d99f64dc5727116e9122ec779d42cac0dfba33acdc48f8b47e15200",
+          "far": "1aafc2a78550fdc6e6cd5b2e813e53937485990116eb12da8542833c60eecd8b"
+        }
+      }
     }
   ]
 }

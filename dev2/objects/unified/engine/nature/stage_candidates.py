@@ -1,0 +1,66 @@
+"""Verified output -> common object registry candidate registration.
+No artistic approval, no placement, no fallback, no mutation of existing non-nature assets.
+"""
+import argparse, hashlib, json, shutil, struct
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def validate(src,recipe):
+    meta=json.loads((src/'candidate.json').read_text())
+    assert meta['recipe']==recipe and meta['approved'] is False and meta['visualApproved'] is False
+    assert meta['cyclesRendered'] is True and meta['source']['license']=='CC0-1.0'
+    assert meta['source']['asset']==recipe['source']
+    assert meta['validation']['errors']==meta['validation']['warnings']==0
+    assert [m['level'] for m in meta['models']]==['near','mid','far']
+    assert meta['models'][0]['triangles']>meta['models'][1]['triangles']>meta['models'][2]['triangles']>0
+    assert meta['models'][0]['triangles']<=40000 and meta['models'][2]['triangles']<=4000
+    for m in meta['models']:
+        p=src/m['file'];b=p.read_bytes()
+        assert len(b)==m['bytes'] and sha(p)==m['sha256']
+        assert struct.unpack('<4sII',b[:12])==(b'glTF',2,len(b))
+        png=(src/(m['level']+'.png')).read_bytes()
+        assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and len(png)>5000
+    return meta
+def stage(output,root=ROOT,keys=None):
+    recipes=json.loads((HERE/'recipes.json').read_text())['items']
+    if keys:
+        assert len(set(keys))==len(keys) and set(keys)<={r['key'] for r in recipes},'unknown or duplicate recipe key'
+        recipes=[r for r in recipes if r['key'] in keys]
+    registry=root/'registry.json';data=json.loads(registry.read_text())
+    # Validate ALL outputs before modifying any registry files.
+    rows=[(r,validate(output/r['key'],r)) for r in recipes]
+    by_id={r['id']:r for r in data['items']}
+    built=[]
+    for recipe,meta in rows:
+        key=recipe['key'];oid='NATURE_REBUILD_'+key.upper()
+        if oid in by_id and by_id[oid].get('status')=='approved':raise ValueError('approved model may not be overwritten: '+oid)
+        directory=root/'unified'/'engine'/'candidates'/oid
+        directory.mkdir(parents=True,exist_ok=True)
+        for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png'))]:
+            shutil.copyfile(output/key/name,directory/name)
+        rel=directory.relative_to(root).as_posix()
+        lods={m['level']:{'repoPath':'dev2-modules/objects/'+rel+'/'+m['file'],'sha256':m['sha256'],'triangles':m['triangles']} for m in meta['models']}
+        shape=recipe['shape'];plant=shape in ('grass','shrub');prop=plant or shape=='boulder';water=shape in ('river','shallows','waterfall')
+        row={'id':oid,'name':recipe['name']+'（再構築候補）','categoryId':'map_tile','domain':'map_tile',
+             'assetType':'vegetation' if plant else 'natural_prop' if prop else 'terrain_surface',
+             'placementRole':'natural_object' if prop else 'ground_surface',
+             'generationRecipeKey':key,'candidateModel':rel+'/near.glb','candidateMetadata':rel+'/candidate.json',
+             'candidateRevision':lods['near']['sha256'],'candidateLodModels':lods,
+             'reviewImages':{level:rel+'/'+level+'.png' for level in lods},'viewerEnabled':True,
+             'status':'candidate','approved':False,'active':False,'registrationReady':False,
+             'visualReview':'pending','materialSource':recipe['source'],'materialLicense':'CC0-1.0',
+             'collision':{'type':'none' if plant else 'static_obstacle' if prop else 'mesh','walkable':not (water or prop or key in ('lava','cliff'))},
+             'dimensions':{'width':1 if plant else 4,'depth':1 if plant else 4,'height':3.6 if shape=='waterfall' else 1 if prop else .3}}
+        if meta.get('surfaceRelief') is not None:row['surfaceRelief']=meta['surfaceRelief']
+        if water:
+            row['materialCandidateRequirements']={'surfaceType':'water','materialName':'WaterOpticalSurface','transparent':True,
+              'geometry':'vertical' if shape=='waterfall' else 'horizontal','flowDirection':'placement','flowSpeedMps':3 if shape=='waterfall' else 1.4,'runtimeEnabled':True}
+        by_id[oid]=row;built.append(oid)
+    assert len(built)==len(recipes) and len(by_id)==len(set(by_id))
+    data['items']=list(by_id.values());write(registry,data)
+    print('Registered',len(built),'UNAPPROVED objects; 2D placement remains disabled')
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--keys',nargs='*');a=p.parse_args();stage(a.output,keys=a.keys)

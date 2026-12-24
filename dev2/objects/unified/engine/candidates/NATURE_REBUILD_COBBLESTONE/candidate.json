@@ -1,0 +1,209 @@
+{
+  "recipe": {
+    "key": "cobblestone",
+    "name": "石畳",
+    "shape": "ground",
+    "source": "PavingStones070",
+    "relief": 0.12
+  },
+  "source": {
+    "asset": "PavingStones070",
+    "source": "https://ambientcg.com/get?file=PavingStones070_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/PavingStones070",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "archiveSha256": "84be05ad935c2a8ea0dd3b82dd18c9e1faf7eeae222b85d96beb14ed16276132",
+    "images": {
+      "color": {
+        "file": "color.jpg",
+        "sha256": "4dd55b7eaf648810c88f3c3ea96028bb9c99b3c448b3800416f9f2af1a84a57d",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "sha256": "7ee144389951d74b5f8bf0a31d712382b662bf161c29644392465d069ff57912",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "sha256": "1a974eeeb2419985da74ae53b0ae1706d7ad0220ab52cee2e2ae00f1f32affc7",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "file": "height.jpg",
+        "sha256": "c2692de2264a81169b4b2f38e2f632ccbef2d14f9e6f9f4163f655e49ba8ad99",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "lodImages": {
+      "near": {
+        "color": {
+          "file": "lod/near/color.jpg",
+          "sha256": "1d7fa2008a4499792ec67532e2e2058c8b64a6d2035328c21803f276cc73b087",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "normal": {
+          "file": "lod/near/normal.jpg",
+          "sha256": "ae1e9d515c2e718e571252cc2e36704fb1668b77a1a9d0282c59b713719de211",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "roughness": {
+          "file": "lod/near/roughness.jpg",
+          "sha256": "53754a2e7dab240fc6b51b44f474d30f8bb25640f4fe312f5d22a724b70dde1d",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "mid": {
+        "color": {
+          "file": "lod/mid/color.jpg",
+          "sha256": "99320e25c3bcdb9ed377e84f9cee0c022d3d04f32110e94f2d00e5c76c92fb45",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "lod/mid/normal.jpg",
+          "sha256": "0beb4072d55b1c0caaa87f198e3ff16799f33825070cc9515dc11ba8efb465d9",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "lod/mid/roughness.jpg",
+          "sha256": "30ee70ddec43ea4c03aa2544ae185fa21e2a2d487df4c4eb2072fe4e0f33c860",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      },
+      "far": {
+        "color": {
+          "file": "lod/far/color.jpg",
+          "sha256": "6c3439e7fcd19e4803b3e10a58350404641b1156e408a9899f97e0dfac49f7d7",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "normal": {
+          "file": "lod/far/normal.jpg",
+          "sha256": "943e8d899a5dbe98501a57a2ddf9236c4f912533a2b1b04cd4d3da4e28085928",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "roughness": {
+          "file": "lod/far/roughness.jpg",
+          "sha256": "a899aab90d57c280cc283591d0e611a455a07ef57e7ade01759c6dae4cc7212d",
+          "dimensions": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "level": "near",
+      "file": "near.glb",
+      "bytes": 2414384,
+      "sha256": "af3d0fd3ccfda798463b4d568ec62af356a749c503c3e6b0dadecb77ac76ce54",
+      "triangles": 8192
+    },
+    {
+      "level": "mid",
+      "file": "mid.glb",
+      "bytes": 604588,
+      "sha256": "03c4ff7f0be3b2de8b907bd0c51db52ece049dfabe8426907086800fcbdf8cec",
+      "triangles": 2048
+    },
+    {
+      "level": "far",
+      "file": "far.glb",
+      "bytes": 150012,
+      "sha256": "38babc21dc072148625036bd086c1a0b2ab077c7bf26f7a272711363225e1232",
+      "triangles": 392
+    }
+  ],
+  "visualApproved": false,
+  "approved": false,
+  "registryMutation": false,
+  "cyclesRendered": true,
+  "surfaceRelief": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.025033,
+    0.018604,
+    0.009239,
+    0,
+    0,
+    0.015384,
+    0.000706,
+    0.029479,
+    0,
+    0,
+    0.016518,
+    0.008119,
+    0.026417,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "validation": {
+    "errors": 0,
+    "warnings": 0,
+    "levels": [
+      {
+        "level": "near",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "mid",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "far",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+}

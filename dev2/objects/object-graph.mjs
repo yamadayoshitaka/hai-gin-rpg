@@ -59,9 +59,9 @@ export function buildObjectGraph(registry, transfers, structures = {}) {
   return {nodes,diagnostics,resolve(id,{allowCandidate=false}={}){
     const node=nodes.get(id);
     if(!node)return {ok:false,diagnostics:[{code:'OBJECT_NOT_FOUND',id}]};
-    const approved=node.data.status==='approved' && Boolean(node.data.activeRevision);
+    const approved=!['deleted','retired','disabled'].includes(node.data.status)&&node.data.active!==false;
     const errors=diagnostics.filter(d=>d.objectId===id||d.assetId===id||d.id===id);
-    if(!approved&&!allowCandidate)errors.push({code:'NOT_APPROVED',id});
+    if(!approved)errors.push({code:'INACTIVE_OR_REMOVED',id});
     return {ok:errors.length===0,object:node,diagnostics:errors,previewOnly:!approved};
   }};
 }
@@ -78,14 +78,14 @@ export function mapPreviewObjects(registry) {
   return /^[A-Za-z0-9_./-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&extensions.some(ext=>path.endsWith(ext))?path:null;
  };
  return new Map((registry.items||[]).flatMap(row=>{
-  if(!row?.id||blocked.has(row.status)||row.active===false||row.status!=='approved'||row.approved!==true||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
-  const model=clean(row.categoryId==='map_tile'?row.surface?.repoPath:(row.surface?.repoPath||row.activeModel),['.glb']);
+  if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
+  const model=clean(row.categoryId==='map_tile'?(row.surface?.repoPath||row.candidateModel):(row.surface?.repoPath||row.activeModel||row.candidateModel),['.glb']);
   if(!model){
    if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
-   const valid=row.mapAssembly.parts.every(p=>registry.items.some(child=>child.id===p.assetId&&child.categoryId==='map_tile'&&child.active!==false&&child.status==='approved'&&!blocked.has(child.status)&&child.approved===true&&clean(child.surface?.repoPath,['.glb'])));
+   const valid=row.mapAssembly.parts.every(p=>registry.items.some(child=>child.id===p.assetId&&child.categoryId==='map_tile'&&child.active!==false&&!blocked.has(child.status)&&clean(child.surface?.repoPath||child.candidateModel,['.glb'])));
    return valid?[[row.id,{...row,model:null,previewTexture:null}]]:[];
   }
-  if(row.categoryId==='map_tile'&&(!row.approved||!row.surface?.repoPath))return [];
+  if(row.categoryId==='map_tile'&&!model)return [];
   return [[row.id,{...row,model,previewTexture:clean(row.texture?.repoPath,['.webp','.png','.jpg','.jpeg'])}]];
  }));
 }

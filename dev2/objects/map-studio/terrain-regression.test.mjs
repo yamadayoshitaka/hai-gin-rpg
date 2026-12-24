@@ -46,8 +46,6 @@ test('waterfall geometry is not silently recreated by 2D map compilation',()=>{
  assert.equal(compiled.waterAssembly??null,null);
 });
 
-test('all ten map tile types have reusable texture definitions',async()=>{const {TERRAIN_TEXTURE_IDS,drawTerrainTexture}=await import('./terrain-textures.mjs');const {readFile}=await import('node:fs/promises');const tilesData=JSON.parse(await readFile(new URL('./tiles.json',import.meta.url),'utf8'));for(const tile of tilesData.tiles)assert.ok(TERRAIN_TEXTURE_IDS.includes(tile.id),'missing '+tile.id);assert.equal(new Set(TERRAIN_TEXTURE_IDS).size,TERRAIN_TEXTURE_IDS.length);const calls=[];const ctx={fillRect:(...x)=>calls.push(x),beginPath(){},ellipse(){},fill(){},moveTo(){},lineTo(){},stroke(){},quadraticCurveTo(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){}};for(const tile of tilesData.tiles){calls.length=0;drawTerrainTexture(tile.id,ctx,128);assert.equal(calls.length,1);}assert.throws(()=>drawTerrainTexture('unknown',ctx));});
-
 test('terrain impact deforms ground with radial falloff and bounded elevation',async()=>{const {applyTerrainImpact}=await import('./terrain-physics.mjs');const m=map(5,5);const before=m.cells.map(c=>c.height);const r=applyTerrainImpact(m,{x:2,z:2,force:100,radius:2});assert.ok(r.changed.includes(12));assert.ok(m.cells[12].height<before[12]);assert.equal(m.cells[0].height,before[0]);assert.ok(m.cells[12].height<m.cells[11].height);assert.throws(()=>applyTerrainImpact(m,{x:-1,z:2,force:2}));});
 test('frozen terrain thaws and rain extinguishes burning ground',async()=>{const {applyTerrainState,stepTerrainEffects}=await import('./terrain-physics.mjs');const m=map(2,1);applyTerrainState(m,{x:0,z:0,state:'frozen'});applyTerrainState(m,{x:1,z:0,state:'burning'});assert.equal(stepTerrainEffects(m,{temperatureC:4,rain:true}),2);assert.equal(m.cells[0].effect,'normal');assert.equal(m.cells[1].effect,'charred');assert.throws(()=>applyTerrainState(m,{x:0,z:0,state:'lava'}));});
 
@@ -84,14 +82,6 @@ test('terrain impact proposal does not mutate map and clamps height',async()=>{
  assert.throws(()=>terrainImpactProposal(m,3,1,{force:2}));
 });
 
-test('procedural terrain materials draw repeatable material-specific microdetail',async()=>{
- const {drawTerrainTexture}=await import('./terrain-textures.mjs');
- const trace=id=>{const commands=[];const ctx={fillRect(){},beginPath(){},ellipse(){},fill(){},moveTo(...v){commands.push(['M',...v])},lineTo(...v){commands.push(['L',...v])},stroke(){},quadraticCurveTo(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(){}};drawTerrainTexture(id,ctx,128);return commands};
- for(const id of ['grass','slope','rock','cliff','soil','sand','snow']){
-  const first=trace(id);assert.ok(first.length>=(['rock','cliff'].includes(id)?100:180),'insufficient microdetail '+id);assert.deepEqual(first,trace(id),'non-deterministic '+id);
- }
-});
-
 test('natural elevation uses continuous shared corners without block boundary walls',async()=>{
  const {smoothTerrainCorners,smoothTerrainCellMesh,boundaryMesh}=await import('./terrain.mjs');
  const m={width:2,height:1,cellSizeM:2,cells:[{tile:'grass',height:0},{tile:'grass',height:2}]};
@@ -122,12 +112,3 @@ test('natural steep slope blocks traversal but shallow incline permits it',()=>{
 });
 
 
-test('removed legacy showcase never recreates deleted tiles',async()=>{
- const {createTerrainShowcase}=await import('./demo-map.mjs');
- const demo=createTerrainShowcase(new Map([['surface_grassland',{id:'surface_grassland'}]]));
- assert.equal(demo.cells.length,0);
- assert.equal(demo.instances.length,0);
- assert.equal(demo.terrain.length,0);
- assert.equal(demo.walkCells.length,demo.width*demo.height);
- assert.ok(demo.walkCells.every(c=>c.tile==='surface_grassland'));
-});

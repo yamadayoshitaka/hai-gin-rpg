@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"registration"))
 from register_reference import register
 
-ASSETS=[("BUILDING_REF_001","building"),("MAP_TILE_REF_001","map_tile"),("PERSON_REF_001","person")]
+ASSETS=[("BUILDING_REF_001","building"),("PERSON_REF_001","person")]
 
 def main():
     p=argparse.ArgumentParser()
@@ -28,7 +28,7 @@ def main():
         with Image.open(a.sheet) as im:
             w,h=im.size
             x1,x2=a.cuts
-            for e,left,right in zip(report["references"],[0,x1,x2],[x1,x2,w]):
+            for e,left,right in zip(report["references"],[0,x2],[x1,w]):
                 if e["cropPx"]!=[left,0,right,h]: raise ValueError("crop mismatch")
                 f=root/e["path"]
                 if hashlib.sha256(f.read_bytes()).hexdigest()!=e["sha256"]: raise ValueError("crop digest mismatch")
@@ -49,7 +49,7 @@ def main():
             t=Path(tmp)
             shutil.copyfile(root/"asset-transfer.json",t/"asset-transfer.json")
             entries=[]
-            for (oid,domain),left,right in zip(ASSETS,[0,x1,x2],[x1,x2,w]):
+            for (oid,domain),left,right in zip(ASSETS,[0,x2],[x1,w]):
                 rel=Path("references")/oid/"reference.png"
                 dest=root/rel
                 if dest.exists(): raise FileExistsError(dest)

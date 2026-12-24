@@ -6,6 +6,10 @@ export function resolveRuntimeModel(registry,transfers,objectId){
   const result=graph.resolve(objectId);
   if(!result.ok)return {ok:false,objectId,diagnostics:result.diagnostics};
   const row=result.object.data;
+  // The strict verified game loader accepts only approved, active revisions.
+  // Candidate models remain accessible through the separate object-list GLB preview.
+  if(row.status!=='approved'||row.active===false)
+    return {ok:false,objectId,diagnostics:[{code:'RUNTIME_OBJECT_NOT_APPROVED',objectId}]};
   const path=row.activeModel;
   if(typeof path!=='string'||!/^generated\/[A-Za-z0-9_/-]+\.glb$/.test(path)||path.includes('..'))
     return {ok:false,objectId,diagnostics:[{code:'APPROVED_MODEL_PATH_MISSING_OR_INVALID',objectId}]};

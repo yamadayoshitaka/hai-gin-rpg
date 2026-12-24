@@ -364,18 +364,26 @@
       "screenId": "objects/map-studio/index"
     },
     {
-      "id": "map_editor_merge_expansion",
-      "label": "2D拡張地形の差分取込",
-      "category": "map_editor",
-      "requestedState": null,
-      "screenId": "objects/map-studio/index"
-    },
-    {
-      "id": "map_editor_export_sector",
+      "id": "map_editor_export_map",
       "label": "区画2DをJSON出力",
       "category": "map_editor",
       "requestedState": null,
-      "screenId": "objects/map-studio/index"
+      "screenId": "objects/map-studio/index",
+      "name": "2D配置原本出力"
+    },
+    {
+      "id": "open_nature_review",
+      "label": "自然物品質承認へ",
+      "category": "navigation",
+      "access": "candidate-review",
+      "screenId": "objects/registry"
+    },
+    {
+      "id": "export_nature_review",
+      "label": "自然物品質確認要求のJSON出力",
+      "category": "object_review",
+      "access": "candidate-review",
+      "screenId": "objects/review"
     }
   ],
   "policy": {

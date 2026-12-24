@@ -7,7 +7,7 @@ export function compileMap(map,tiles,assets){
  const s=map.cellSizeM;
  const models={},instances=map.instances.map(p=>{
   const row=assets.get(p.assetId);
-  const model=row?.surface?.repoPath?.replace(/^dev2-modules\/objects\//,'')||row?.candidateModel||row?.activeModel;
+  const model=row?.surface?.repoPath?.replace(/^dev2-modules\/objects\//,'')||row?.activeModel;
   if(!model)throw Error('missing asset '+p.assetId);
   models[p.assetId]=model;
   return {assetId:p.assetId,widthCells:p.widthCells??null,depthCells:p.depthCells??null,placementType:p.placementType||'free',...placementTransform(p,map,tiles),assemblyParts:(p.placementType==='assembly'&&Array.isArray(row.assemblyParts))?row.assemblyParts.filter(part=>part&&typeof part.model==='string'&&Array.isArray(part.position)&&part.position.length===3).map(part=>({assetId:part.assetId,model:part.model,position:part.position,rotation:part.rotation||[0,0,0],scale:part.scale||[1,1,1]})):[]};
@@ -27,7 +27,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
  const expanded=[];
  for(const [index,p] of placements.entries()){
   const a=assets.get(p?.assetId);
-  if(a?.categoryId==='map_tile'&&a.assetType!=='vegetation'&&(p.widthCells!=null||p.depthCells!=null)){
+  if(a?.categoryId==='map_tile'&&!['vegetation','natural_prop'].includes(a.assetType)&&(p.widthCells!=null||p.depthCells!=null)){
    const w=p.widthCells??1,d=p.depthCells??1,pitch=p.pitch||0,roll=p.roll||0;
    if(![w,d].every(n=>Number.isInteger(n)&&n>=1&&n<=32)||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x+w>width||p.z+d>height||!Number.isFinite(p.height)||!Number.isFinite(pitch)||!Number.isFinite(roll)||Math.abs(pitch)>45||Math.abs(roll)>45||(p.rotation||0)!==0||(p.layer||0)!==0||a.materialCandidateRequirements?.surfaceType==='water'||(p.scale??[1,1,1]).some(n=>n!==1)){diagnostics.push({index,assetId:p.assetId,reason:'unsupported_tile_dimensions'});continue;}
    const gx=Math.tan(roll*Math.PI/180)*cellSizeM,gz=-Math.tan(pitch*Math.PI/180)*cellSizeM;
@@ -52,10 +52,10 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
   }
   const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
-  const tile=a.categoryId==='map_tile'&&a.assetType!=='vegetation',water=a.materialCandidateRequirements?.surfaceType==='water';
+  const tile=a.categoryId==='map_tile'&&!['vegetation','natural_prop'].includes(a.assetType),water=a.materialCandidateRequirements?.surfaceType==='water';
   const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
   const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM+(tile?0:(p.offsetXM||0)),p.height+layer*.02,(p.z+.5)*cellSizeM+(tile?0:(p.offsetZM||0))];
-  const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
+  const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false,collision:a.collision??null};
   models[p.assetId]=a.model;
   if(a.approved===true&&a.active!==false&&a.lodModels){
    const valid={};
@@ -127,10 +127,12 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   };
   // Four subdivisions per axis preserve authored corner heights while allowing
   // continuous bilinear slopes and shared, interpolated normals across tiles.
-  const steps=4,cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
+  const steps=4,relief=assets.get(instance.assetId)?.surfaceRelief;
+  if(Array.isArray(relief)&&relief.length===25&&relief.every(Number.isFinite))cells[i].surfaceRelief=[...relief];
+  const cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
   for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
    const u=ix/steps,v=iz/steps,mix=(a,b,t)=>a*(1-t)+b*t;
-   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v);
+   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v)+(cells[i].surfaceRelief?.[iz*5+ix]||0);
    batch.vertices.push((x+u)*s,y,(z+v)*s);
    const nx=mix(mix(cornerNormals[0][0],cornerNormals[1][0],u),mix(cornerNormals[2][0],cornerNormals[3][0],u),v);
    const ny=mix(mix(cornerNormals[0][1],cornerNormals[1][1],u),mix(cornerNormals[2][1],cornerNormals[3][1],u),v);

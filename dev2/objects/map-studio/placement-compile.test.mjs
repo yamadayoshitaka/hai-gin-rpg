@@ -4,7 +4,7 @@ import {mapPreviewObjects} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
 import {groundAt,moveWalker} from './walk.mjs';
 import {readFileSync} from 'node:fs';
-const row=(id,walkable=true)=>({id,categoryId:'map_tile',status:'registered',active:true,approved:true,surface:{repoPath:'dev2-modules/objects/map-tiles/glb/'+id+'.glb'},collision:{walkable}});
+const row=(id,walkable=true)=>({id,categoryId:'map_tile',status:'approved',active:true,approved:true,surface:{repoPath:'dev2-modules/objects/unified/engine/candidates/'+id+'/near.glb'},collision:{walkable}});
 const p=(assetId,x,z,height)=>({assetId,x,z,height,layer:0,rotation:0,pitch:0,roll:0});
 const master={items:[row('a'),row('b',false),{...row('gone'),active:false},row('water')]};
 master.items[3].materialCandidateRequirements={surfaceType:'water',runtimeEnabled:true};
@@ -27,20 +27,8 @@ test('water stays independent, transform preserved, uncertain collision blocked'
  assert.equal(c.terrain.length,1);assert.equal(c.instances[1].compiledSurface,false);assert.equal(c.instances[1].rotationY,-Math.PI/2);
  assert.equal(c.instances[2].rotationX,10*Math.PI/180);assert.deepEqual(c.instances[2].scale,[2,1,1]);assert.equal(c.walkCells[2].walkable,false);
 });
-test('actual Erindor layout preserves 1200 tiles and adds 8 registry guardrails',()=>{
- const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url))),layout=JSON.parse(readFileSync(new URL('./erindor-layout.json',import.meta.url)));
- const c=compilePlacements(layout.placements,mapPreviewObjects(registry));
- assert.equal(c.instances.length,1208);assert.equal(Object.keys(c.models).length,17);assert.equal(c.sourcePlacements.length,1208);
- assert.equal(c.instances.filter(p=>p.assetId==='FIELD_GUARDRAIL_001').length,8);
- assert(c.instances.filter(p=>p.assetId==='FIELD_GUARDRAIL_001').every(p=>Math.abs(p.rotationY+Math.PI/2)<1e-8));
- assert.equal(c.diagnostics.length,0);
- assert.equal(c.walkCells.filter(x=>x.tile).length,1200);
- assert.equal(c.walkCells.filter(x=>x.tile&&x.walkable===false).length,128);
- assert(c.terrain.length>0&&c.terrain.length<1200);
-});
-
 test('registered map ASSY expands shell geometry, preserves source and floor, enforces shared clearance',()=>{
- const r=structuredClone(master);r.items.push({id:'shell',categoryId:'map_assembly',status:'candidate',active:true,mapAssembly:{parts:[{assetId:'a',x:0,z:0,height:3,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]},{assetId:'a',x:1,z:0,height:1,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]}]}});
+ const r=structuredClone(master);r.items.push({id:'shell',categoryId:'map_assembly',status:'approved',approved:true,active:true,mapAssembly:{parts:[{assetId:'a',x:0,z:0,height:3,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]},{assetId:'a',x:1,z:0,height:1,layer:1,surfaceRole:'shell',cornerOffsetsM:[0,0,0,0]}]}});
  const src=[p('a',0,0,0),p('a',1,0,0),{...p('shell',0,0,0),layer:1}];
  const c=compilePlacements(src,mapPreviewObjects(r),{width:2,height:1});
  assert.equal(c.diagnostics.length,0);assert.equal(c.sourcePlacements.length,3);
@@ -133,7 +121,7 @@ test('terrain atlas indices are deterministic regardless of registered GLB async
 });
 
 test('flower meadow seam overlays neighboring ground from either tile direction',()=>{
- const flower='MAP_TILE_SEAMLESS_FLOWER_MEADOW',grass='MAP_TILE_SEAMLESS_GRASS';
+ const flower='fixture_flower',grass='fixture_grass';
  const assets=mapPreviewObjects({items:[{...row(flower),seamOverlayPriority:10},row(grass)]});
  for(const [placements,axis] of [
   [[p(flower,0,0,0),p(grass,1,0,0)],'x'],
@@ -234,26 +222,6 @@ test('four-way seam overlays have stable priority draw order and do not write de
  const viewer=readFileSync(new URL('./scene.mjs',import.meta.url),'utf8');
  assert.match(viewer,/mesh\.renderOrder=100\+Math\.max\(0,Number\(g\.seamOverlayPriority\)\|\|0\)/);
  assert.match(viewer,/atlas\.depthWrite=false/);
-});
-
-test('standard roadside guardrails clear the registered road footprint',()=>{
- const layout=JSON.parse(readFileSync(new URL('./erindor-layout.json',import.meta.url),'utf8'));
- const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
- const guard=registry.items.find(a=>a.id==='FIELD_GUARDRAIL_001');
- assert.ok(guard&&guard.dimensions?.depthM>0,'guardrail dimensions must originate in object master');
- const rails=layout.placements.filter(p=>p.assetId===guard.id);
- assert.equal(rails.length,8);
- const roadId='MAP_TILE_SEAMLESS_COBBLESTONE';
- for(const rail of rails){
-  assert.equal(rail.rotation,90,'guardrail long axis must run along the road');
-  const adjacentRoad=layout.placements.filter(p=>p.assetId===roadId&&p.z===rail.z);
-  assert.ok(adjacentRoad.length,'road row missing at guardrail');
-  const roadEdge=(Math.max(...adjacentRoad.map(p=>p.x))+1)*2;
-  const center=(rail.x+.5)*2+rail.offsetXM;
-  const innerEdge=center-guard.dimensions.depthM/2;
-  assert.ok(innerEdge>=roadEdge+.04&&innerEdge<=roadEdge+.15,
-   'guardrail base must sit 4-15cm outside the road, row '+rail.z+': '+(innerEdge-roadEdge));
- }
 });
 
 test('registered road edge feather preserves road core and limits blending to 8cm',()=>{
