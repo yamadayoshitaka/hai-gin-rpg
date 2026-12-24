@@ -4250,3 +4250,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実画像目視：葉は緑色に修正された。広葉樹nearは前回より密な樹冠。ただし広葉樹mid/farと針葉樹mid/farは枝葉が極端に疎で、針葉樹nearも自然な針葉樹樹冠ではない。実写級不合格。
 - GLB三角形数は両樹種near=8388、mid=1748、far=692。RGB標準偏差の低コントラスト候補はbroadleaf_tree/mid、broadleaf_tree/far、conifer_tree/mid、conifer_tree/farの4件。比較画像の空白判定ではなく、目視確認が必要な低コントラストとして記録。
 - 今回は確認・記録のみ。候補はapproved=false、visualReviewPassed=false。写真PBR、樹冠品質、実機FPS、共通registry登録、2D配置、DEV2公開は未達。旧環境不変更。
+
+### 2026-12-24 樹木6モデルの造形方針採用（ユーザー確認）
+- ユーザーが最新Cycles比較画像に対し「大分いい。全部これでいんじゃない」と評価。広葉樹・針葉樹のnear/mid/far計6モデルの現在の造形・色を採用基準とし、さらなる大規模な見た目の作り直しは優先しない。
+- この判断は画像上の造形方針の了承であり、写真PBR達成・実機FPS・GLB最適化・登録・公開までの技術検証合格を意味しない。
+- 次工程：共通オブジェクトマスタへの登録契約確認、3LOD切替・GLB容量/描画負荷の検証、2D配置から3D読込、実機確認。正式登録時も共通オブジェクトマスタ一元管理を厳守し、固定ID直書きや旧DEV参照は禁止。
+- 現時点では候補GLBのapprovedフラグ・registry・2D・DEV2公開を変更していない。旧DEV/STAGE/PROD/OW不変更。
