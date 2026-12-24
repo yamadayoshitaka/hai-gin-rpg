@@ -42,8 +42,22 @@ jobs:
           def distance(a,b): return sum(abs(x-y) for x,y in zip(a,b))/3
           lr=sum(distance(im.getpixel((0,y)),im.getpixel((w-1,y))) for y in range(h))/h
           tb=sum(distance(im.getpixel((x,0)),im.getpixel((x,h-1))) for x in range(w))/w
+          from PIL import ImageStat
+          # Quantify broad yellowish regions in the registered source instead of inferring
+          # their presence from a rendered screenshot.
+          blocks=[]
+          for by in range(8):
+           row=[]
+           for bx in range(8):
+            crop=im.crop((bx*w//8,by*h//8,(bx+1)*w//8,(by+1)*h//8))
+            row.append([round(v,1) for v in ImageStat.Stat(crop).mean])
+           blocks.append(row)
+          yellow=[(bx,by) for by,row in enumerate(blocks) for bx,(red,green,blue) in enumerate(row)
+                  if red>green*1.12 and green>blue*1.12]
           print(json.dumps({'asset':grass['id'],'source':str(path),'dimensions':[w,h],
-            'mean_left_right_rgb_edge_delta':round(lr,2),'mean_top_bottom_rgb_edge_delta':round(tb,2)}))
+            'mean_left_right_rgb_edge_delta':round(lr,2),'mean_top_bottom_rgb_edge_delta':round(tb,2),
+            'mean_rgb_8x8_blocks':blocks,'yellow_dominant_blocks':yellow}))
+
           PY
       - name: Registered GLB geometry and UV audit
         run: node dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs
