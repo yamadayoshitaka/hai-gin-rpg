@@ -32,7 +32,9 @@ for species in ("broadleaf_tree","conifer_tree"):
   leaf_ramp.color_ramp.elements[0].color=(.035,.11,.015,1)
   leaf_ramp.color_ramp.elements[1].color=(.16,.38,.055,1)
   leaf.node_tree.links.new(leaf_noise.outputs["Fac"],leaf_ramp.inputs["Fac"])
-  leaf.node_tree.links.new(leaf_ramp.outputs["Color"],leaf_nodes.get("Principled BSDF").inputs["Base Color"])
+  # Keep exported GLB leaves green: procedural color links are not reliably exported.
+  # Noise/ramp remain review-only; the glTF PBR baseColorFactor is the mobile fallback.
+  leaf.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.10,.28,.055,1)
   # Branches use tapered connected cylinders, not a single trunk plus spherical crowns.
   def segment(start,end,r0,r1,mat,sides=7):
    d=Vector(end)-Vector(start)
@@ -44,34 +46,41 @@ for species in ("broadleaf_tree","conifer_tree"):
   for j in range(9):
    lo=height*.70*j/9;hi=height*.70*(j+1)/9
    segment((.07*math.sin(j*.3),.05*math.cos(j*.4),lo),(.07*math.sin((j+1)*.3),.05*math.cos((j+1)*.4),hi),.28*(1-j/11),.28*(1-(j+1)/11),bark,10 if lod=="near" else 6)
-  levels={"near":9,"mid":6,"far":4}[lod]
+  # Species-specific layered canopy: conifers keep a tapered silhouette,
+  # broadleaf trees spread a wider, irregular crown. LODs retain coverage.
+  levels={"near":24,"mid":14,"far":8}[lod]
   for j in range(levels):
-   az=j*2.39996;z=height*(.23+.51*j/max(levels,1))
-   radius=(1.65 if species=="broadleaf_tree" else 1.25)*(1-.45*j/levels)
-   start=Vector((0,0,z));tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+(random.random()-.35)*.7))
-   segment(start,tip,.11,.025,bark,7 if lod=="near" else 5)
-   twigs={"near":5,"mid":3,"far":2}[lod]
+   az=j*2.399963+random.uniform(-.18,.18)
+   if species=="broadleaf_tree":
+    z=height*(.36+.48*(j+.5)/levels)+random.uniform(-.24,.24)
+    crown_t=(z/height-.36)/.48
+    radius=2.0*(.72+.28*math.sin(math.pi*max(0,min(1,crown_t))))
+   else:
+    z=height*(.20+.69*(j+.5)/levels)+random.uniform(-.12,.12)
+    radius=1.9*(1.0-(z/height-.20)/.83)
+   radius*=random.uniform(.80,1.17)
+   start=Vector((.05*math.sin(z),.04*math.cos(z),z))
+   tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+random.uniform(-.18,.32)))
+   segment(start,tip,.10 if lod=="near" else .075,.012,bark,7 if lod=="near" else 5)
+   twigs={"near":6,"mid":4,"far":3}[lod]
    for k in range(twigs):
-    t=(k+.55)/(twigs+.5);origin=start.lerp(tip,t)
-    tangent=Vector((math.cos(az+(k%2-.5)*.85),math.sin(az+(k%2-.5)*.85),.35))
-    endpoint=origin+tangent*(.35+.3*random.random())
-    if lod=="near":segment(origin,endpoint,.025,.006,bark,5)
-    # Leaf clusters are small pointed leaf-like ellipsoids rather than one crown sphere.
-    leaf_count={"near":7,"mid":4,"far":2}[lod]
+    t=(k+.65)/(twigs+.7);origin=start.lerp(tip,t)
+    tangent=Vector((math.cos(az+(k%2-.5)*1.2),math.sin(az+(k%2-.5)*1.2),random.uniform(-.1,.5)))
+    endpoint=origin+tangent*(.40+.38*random.random())
+    if lod=="near":segment(origin,endpoint,.022,.004,bark,5)
+    leaf_count={"near":9,"mid":6,"far":4}[lod]
     for n in range(leaf_count):
-     pos=endpoint+Vector((random.uniform(-.32,.32),random.uniform(-.32,.32),random.uniform(-.26,.3)))
-     # Thin, tapered foliage blades instead of chunky icosphere fruit-like clusters.
-     # Two sided folded leaves preserve a readable silhouette in the exported GLB.
+     pos=endpoint+Vector((random.uniform(-.24,.24),random.uniform(-.24,.24),random.uniform(-.22,.25)))
      direction=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-.25,.9))).normalized()
      side=direction.cross(Vector((0,0,1)))
      if side.length<.05:side=direction.cross(Vector((0,1,0)))
      side.normalize()
-     length=(.29 if species=="conifer_tree" else .23)*random.uniform(.75,1.25)
-     width=(.045 if species=="conifer_tree" else .085)*random.uniform(.8,1.2)
+     length=(.32 if species=="conifer_tree" else .27)*random.uniform(.75,1.25)
+     width=(.035 if species=="conifer_tree" else .095)*random.uniform(.8,1.2)
      base=pos-direction*length*.42
-     tip=pos+direction*length*.58
+     tip_leaf=pos+direction*length*.58
      middle=pos+Vector((0,0,.018))
-     vertices=[base, middle-side*width, middle+side*width, tip]
+     vertices=[base,middle-side*width,middle+side*width,tip_leaf]
      faces=[(0,1,3),(0,3,2),(3,1,0),(2,3,0)]
      mesh=bpy.data.meshes.new("FoliageBladeMesh")
      mesh.from_pydata([tuple(v) for v in vertices],[],faces)
