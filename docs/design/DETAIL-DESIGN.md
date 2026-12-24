@@ -1,3 +1,9 @@
+### 2026-12-24 地表内部の四角いUV反復境界を改善
+- 原因候補：terrain-blend.mjsのPBRアトラスは地表座標terrainXZ/4のfractで反復し、画像端の色が一致しない場合に4m間隔の矩形境界が発生する。異材質境界とは別系統。
+- 対応：fractをmod(terrainXZ/4,2)に基づく鏡面反転反復（1-abs(phase-1)）に変更。隣接テクスチャの端値が連続し、登録済みalbedo/normal/roughnessを同じUVで採取する。SHA b17223c6583dbd5db050b8eae39412a61c3f754c。
+- 回帰：placement-compile.test.mjsにミラーUV反復の静的テスト追加。SHA 4d642a741c7292ea2e2855c349457d772d154209。
+- 制限：UVの値連続性は改善するが導関数は反転点で不連続。元画像自体の矩形模様、異材質の四角い境界、実機GPU負荷を必ず実描画で別途評価する。CI・公開・目視は未検証。
+
 ### 2026-12-24 曲線PBR地形のCI・実描画検証結果
 - 地形回帰Run 51512591396 success、追加回帰Run 51512605264 success、統合Run 51512710756 success。統合ジョブの「Request immediate DEV2 Pages publication」もsuccess（ただし公開サイトでの目視反映は未確認）。
 - 回帰成果物17738182431をダウンロードし、after-overview.pngとafter-3d.pngを実際に確認。俯瞰で川・草地・岩の境界に階段状の切替が残り、近景の草地にも黄色がかった四角いパッチが残存。見た目の受入基準は未達。
