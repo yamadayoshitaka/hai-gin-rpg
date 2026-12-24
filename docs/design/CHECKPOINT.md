@@ -25,3 +25,8 @@
 - Actions Run 51649652441（job 159652153414）失敗原因は `NATURE_REBUILD_COBBLESTONE visual approval missing`。release_gate.py --release が未承認候補を検出して安全停止。field-constructionテスト4/4成功、object graph audit Run 51649652485成功、REG04/05/07成功。
 - `.github/workflows/dev2-integrate.yml` のオブジェクトグラフ/UIテストをrelease gate前に移動し、未承認候補で公開停止しても候補レビュー/2D禁止回帰を検査する。SHA `766f7fe72c257224943baabf71963948d7bdebe8`。
 - 公開ゲートの条件は不変更。今回変更後のActions実行結果、実ブラウザ、統合、Pages公開は未確認。残10候補を自動承認しない。
+
+## 2026-12-25 オブジェクト一覧→未承認3Dビューア導線の静的検証
+- 実装確認: registry.html は candidate+viewerEnabled+candidateModel+共通グラフ整合で「個別3D品質確認（未承認）」を表示し、map_tileは viewer.html?objectId に接続。2D配置リンクは canPlace=true のときだけ生成。viewer.html は共通グラフと候補LODを使い、削除・無効・退役および外部GLBパスを拒否。
+- `object-graph-ui.test.mjs` に導線・2D禁止・候補LOD・パス安全性の契約テスト追加。コミット `bd0093c14e3c47a8624812a375d5a5f5418c469e`。
+- Run 51649778640 は確認時点で実行中（Import isolated module payloadsでfailure表示あり、ジョブ最終結論未確定）。修正後のUIテスト成功・実ブラウザ描画・公開は未確認。承認ゲート変更なし。
