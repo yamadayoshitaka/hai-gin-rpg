@@ -295,3 +295,10 @@
 - `7f466a9b` の Actions：統合 `51660828628` 実行中、REG04 `51660828461`・REG05 `51660828449`・REG07 `51660828475` 実行中、4-domain `51660828516` queued、full-engine `51660828427` pending（確認時点）。成功とみなさず次回追跡。
 - 設計記録コミット `b495e12d`。本CHECKPOINTの追記は別コミット。変更範囲は `dev2-objects` のみ。
 - 残工程：(1)修正後のCIと統合確認、(2)実JPGを取得して写実・造形・PBR・継ぎ目・LODを目視評価し不合格なら改善、(3)個別GLBの実ブラウザ描画、(4)合格品のみ2D配置保存、(5)2D→3D実描画と公開確認。未実施の目視や公開を成功と記載しない。
+
+## 2026-12-25 実Cycles JPG 9枚の目視評価（不合格）
+- GitHub Actions Run `51660053864` の `dev2-nature-review` artifact ID `17797762942` をZIP実取得し、草原・花畑・草の near/mid/far 各400×400 JPEG（合計9枚）を直接目視した。GLB9件もZIP内に存在。
+- **草原 `NATURE_REBUILD_GRASSLAND_REVISION`：不合格**。緑の均一な表面で自然な草の立体感、色調・材質変化が不足。LOD遠景は単調な平面状。
+- **花畑 `NATURE_REBUILD_FLOWERMEADOW_REVISION`：不合格**。花が小さな点として散在し、花弁・葉・茎の写実性と植生分布が不足。近中遠の密度変化が目立つ。
+- **草 `NATURE_REBUILD_GRASS_REVISION`：不合格**。硬い板状の葉・人工的な束形状。遠景LODで草のまとまりとシルエットが大きく崩れる。
+- 3件とも `approved=false`、`active=false` を維持し、品質合格・2D配置・3D公開合格を宣言しない。次は生成器のPBR/形状/LODを修正して再生成・再撮影・回帰。画像目視と実ブラウザGLB描画を別検証として維持する。
