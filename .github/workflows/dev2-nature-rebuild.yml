@@ -45,7 +45,7 @@ jobs:
         name: Check whether any selected nature revision remains below five attempts
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
+          import json,sys
           from pathlib import Path
           root=Path('dev2-modules/objects')
           rows=json.loads((root/'registry.json').read_text())['items']
@@ -58,7 +58,7 @@ jobs:
               oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
               if by_id.get(oid,{}).get('photorealRevisionCycle',0)>=5:exhausted.append(oid)
           print('allowed='+('false' if exhausted else 'true'))
-          if exhausted:print('# Generation skipped: five-review limit reached for '+', '.join(exhausted))
+          if exhausted:print('Generation skipped: five-review limit reached for '+', '.join(exhausted),file=sys.stderr)
           PY
   generate:
     needs: eligibility
