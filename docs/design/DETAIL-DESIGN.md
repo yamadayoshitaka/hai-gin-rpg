@@ -4172,3 +4172,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51586791654` conclusion=success：15モデルBlender描画、3列×5行比較シート作成、16PNG検査、artifactアップロードの全ステップsuccess。
 - run `51587051420` conclusion=success：上記に加えRGB分散による簡易空白画像検査を含む最新版が全ステップsuccess。artifact `dev2-unapproved-blender-visual-review` id `17768257665`、約4.17MB。
 - 成功はCIの自動検査に限定。候補画像の人間による目視、写真PBR、スマホ性能・正式登録・公開は未実施。registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：Blender Cycles CPU品質基準レンダリング導入
+- `90ed8b0f5ab6dfbd2bc865e2f5a66adcdea9b657`：`qa/render_field_candidates_blender.py` の候補15枚描画をEeveeからCycles CPUへ変更。32 samples、denoising有効、CPU、2 threads、640×640。manifestにrenderer/device/samplesを明記。Android実行時レンダラーの変更ではない。
+- Actions run `51588967119` は確認時queued。15枚のCycles描画時間・完走・比較シート・空白検査・実画像品質は未確認。CPU描画がCI時間制限を超える場合はサンプル数・解像度の品質/時間トレードオフを検証する。
+- 写真PBR材質・造形改修・実機性能・承認・公開は別工程。registry/2D/旧環境不変更。
