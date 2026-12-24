@@ -122,7 +122,7 @@ test('registered PBR ground material uses curved contour instead of square-only 
 
 test('registered terrain PBR UV repeats without mirrored bands',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(shader,/vec2 repeatUV=fract\(terrainXZ\/4\.\)/);
+ assert.match(shader,/vec2 repeatUV=fract\(\(terrainXZ\+warp\)\/4\.\)/);
  assert.doesNotMatch(shader,/vec2 tilePhase=mod\(terrainXZ\/4\.,2\.\)/);
  assert.doesNotMatch(shader,/vec2 repeatUV=1\.-abs\(tilePhase-1\.\)/);
 });
@@ -192,7 +192,7 @@ test('four-way PBR junction prioritizes registered overlay from all four directi
  const fallback=block.indexOf('if(cell.x>0.&&leftId>.5');
  assert.equal(priorityChecks.length,4);
  assert.ok(priorityChecks.every(index=>index<fallback),'all overlay checks must precede ordinary fallback');
- assert.match(shader,/dev2-registered-pbr-v18-periodic-uv-/);
+ assert.match(shader,/dev2-registered-pbr-v19-continuous-warp-/);
 });
 
 test('registered seam priority selects the same overlay at a four-way material junction',()=>{
@@ -264,9 +264,10 @@ test('registered road edge feather preserves road core and limits blending to 8c
  assert.match(shader,/mixAmount=\.25\*/);
 });
 
-test('registered terrain UV repeats periodically without mirrored triangle bands',()=>{
+test('registered terrain PBR UV uses continuous world-space warp without mirrored bands',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(shader,/vec2 repeatUV=fract\(terrainXZ\/4\.\)/);
+ assert.match(shader,/vec2 warp=vec2\(sin\(terrainXZ\.y\*\.19\)/);
+ assert.match(shader,/vec2 repeatUV=fract\(\(terrainXZ\+warp\)\/4\.\)/);
  assert.doesNotMatch(shader,/1\.-abs\(tilePhase-1\.\)/);
  assert.match(shader,/vec2 safeUV=clamp\(repeatUV/);
 });

@@ -73,6 +73,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','diffuseColor *= terrainSample(map);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
+  mat.userData.terrainShaderCompiled={version:'v19-continuous-warp',hasWarp:shader.fragmentShader.includes('fract((terrainXZ+warp)/4.)'),hasAtlas:shader.fragmentShader.includes('terrainSample(map)'),hasTerrainIndex:shader.fragmentShader.includes('uniform sampler2D terrainIndex')};
  };
  mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v19-continuous-warp-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;

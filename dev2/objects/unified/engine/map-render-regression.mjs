@@ -42,6 +42,14 @@ try{
     await page.setViewportSize({width:412,height:915});
     await page.waitForTimeout(400);
    }
+   if(label==='after'){
+    report.terrainShader=await page.evaluate(()=>window.DEV2_TERRAIN_SHADER_DIAGNOSTICS?.()??null);
+    assert(report.terrainShader?.groundMeshes>0,'registered ground meshes missing');
+    assert.equal(report.terrainShader.blendedGroundMeshes,report.terrainShader.groundMeshes,'registered ground did not receive PBR atlas');
+    assert.equal(report.terrainShader.compiled?.hasWarp,true,'v19 warp absent from compiled terrain shader');
+    assert.equal(report.terrainShader.compiled?.hasAtlas,true,'terrain atlas sampling absent from compiled shader');
+    assert.equal(report.terrainShader.compiled?.hasTerrainIndex,true,'terrain index absent from compiled shader');
+   }
    report.canvas=await page.locator('#scene canvas').count();
    report.renderer=await page.locator(label==='after'?'#scene canvas[data-dev2-renderer=webgl]':'#scene > canvas:first-child').count();
    report.weatherLayers=report.canvas-report.renderer;
