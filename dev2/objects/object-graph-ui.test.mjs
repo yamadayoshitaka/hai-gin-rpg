@@ -117,7 +117,8 @@ test('nature GLB workflow bounds dependency setup and retains quality validation
 test('nature candidates track five visual improvement cycles without automatic approval',()=>{
  const source=read('unified/engine/nature/stage_candidates.py');
  assert(source.includes("previous.get('photorealRevisionCycle',0)"));
- assert(source.includes('cycle=min(5,previous_cycle+1)'));
+ assert(source.includes('assert previous_cycle<5'));
+ assert(source.includes('cycle=previous_cycle+1'));
  assert(source.includes("'photorealRevisionLimit':5"));
  assert(source.includes("'photorealRevisionState':'review_required'"));
  assert(source.includes("'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False"));
