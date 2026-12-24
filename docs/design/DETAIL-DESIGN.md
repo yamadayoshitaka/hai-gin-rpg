@@ -3433,3 +3433,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 r59 検証・公開チェックポイント
 - 開発コミット 10327e12d609035959eb4c5980ca012a740b5108。ローカル66 tests成功。大陸共通バッチ51466690489 generate159045289332/render159045942271/integrate159045942920全成功、実描画artifact17719093231、構造とmetrics17719183941。既存area25でマップASSY選択、2D一時配置、undoすべてtrue、JS/GLSL error 0、移動試験開始。その他9起動run成功（terrain51466690584、bundle51466690527、object graph51466690523、full engine51466690497、統合51466690533）。DEV2統合viewer r59確認、専用Pages51467063033 job159046585361 success（配信ファイル照合含む）。旧環境変更なし。
 - before r56 artifact17716447713、after r59 artifact17719093231 は同一既存区画の実描画。専用洞窟GLB廃止、25枚の岩チップで上層通路を構成、材質境界の補正と縮小ノイズ改善を目視確認。屋根の開口はまだ人工的、樹木・草・岩オブジェクト追加、より自然な地形形状、全16種の生成GLB再刷新、水面、区画間連続移動、任意角度/上層サイズ編集、マップASSY新規編集UI、人物精密造形、実機FPS/ロード時間は未完了。写実性10倍/FF級は未達、未承認のまま。次工程は共通生成バッチの形状と自然物の登録・配置の品質改善、全16種個別品質検証と実機比較。
+
+### 2026-12-24 地形候補の材質別起伏改修
+- `dev2-modules/objects/map-tiles/build_tile_glb.py` commit `87f4157cb1c99ce74cb6dbcf1ac88ea8dd079075`：16材質別の振幅・周波数による候補形状と端部1.5mの減衰を追加。既存基底形状、ID、分割数、未承認状態を維持。既存CLI output/--segments と dev2-map-tile-glb.yml を利用する。
+- 手続き型候補であり写真PBR・法線・本編連続地形への接続は未完。Actions結果、実GLB、実描画、統合公開は未確認。旧環境変更なし。
