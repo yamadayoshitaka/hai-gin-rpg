@@ -1,3 +1,9 @@
+### 2026-12-24 四隅のseam重複深度競合の修正
+- 直前のviewer描画パス診断の回帰はSHA 368d5c4a、terrain regression Run 51548449472 success、REG04/05/07 success。groundは曲線PBR、seamは固定登録材質であることを確認。
+- 原因候補：複数のseamメッシュが4-way junctionで交差し、depthWrite=trueのため先に描画された境界が後続の優先登録境界を隠しうる。描画順が登録優先度に基づかない。
+- compile.mjsのseam geometryへseamOverlayPriorityを出力（SHA 95b85f66）。scene.mjsでseam meshのrenderOrder=100+priorityとし、元のground深度判定は保持しつつseam材質のdepthWrite=falseへ変更（SHA 6fbdcfe9）。placement-compile.test.mjsに4-way junctionの優先度引継ぎ・描画順・depthWrite回帰を追加（SHA c7f43d70）。
+- terrain regression Run 51549117862起動（確認時queued）、REG04 Run 51549117868・REG07 Run 51549117878 queued。今回の実描画・統合・公開・Android実機は未確認。地形境界の自然な輪郭は未達の可能性があり、実画像で再評価が必要。旧DEV/STAGE/PROD/OW変更なし。
+
 ### 2026-12-24 viewer描画パス確認：固定材質原因仮説の訂正
 - scene.mjsのterrainBlendMaterial呼出を確認。ground meshはterrainBlendMaterial(compiled,landMaterials)によるcurvedTerrainId使用の共通PBR材質を受け、seam meshのみterrainBlendMaterial(compiled,landMaterials,id,blendedMaterial)の固定登録材質を使用。前項の「ground batchが固定材質を使用する可能性」はこのviewerの通常経路では否定された。固定材質seamは透明な外側を持つ実ジオメトリの意図に沿うため、安易に削除しない。
 - placement-compile.test.mjsへground/seam材質のviewerルーティングを守る回帰を追加。SHA 368d5c4af11c61c46f1afa516d8f09ea33660f37。
