@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 test('object list uses central graph and links to the individual GLB viewer',()=>{
  const page=read('registry.html');
@@ -53,4 +54,12 @@ test('individual GLB viewer exposes all registered LODs and their independent ge
  assert(page.includes('availableLods[lodName]'));
  assert(page.includes('item.reviewImages[lodName]'));
  assert(page.includes('生成時参考画像'));
+});
+
+test('individual GLB viewer inline module parses as valid JavaScript',()=>{
+ const html=read('viewer.html');
+ const match=html.match(/<script type="module">([\s\S]*?)<\/script>/);
+ assert(match,'inline viewer module missing');
+ const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:match[1],encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
 });
