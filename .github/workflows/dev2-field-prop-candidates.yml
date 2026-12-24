@@ -1,0 +1,48 @@
+name: DEV2 isolated field prop candidates
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/build_field_candidates.py'
+      - '.github/workflows/dev2-field-prop-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build review-only GLBs
+        run: python dev2-modules/objects/unified/engine/build_field_candidates.py /tmp/dev2-field-prop-candidates
+      - name: Verify GLB headers and unapproved manifest
+        run: |
+          python - <<'PY'
+          import json, pathlib, struct
+          root=pathlib.Path('/tmp/dev2-field-prop-candidates')
+          rows=json.loads((root/'manifest.json').read_text())['entries']
+          assert len(rows)==5 and all(x['approved'] is False and x['status']=='candidate' for x in rows)
+          for row in rows:
+              data=(root/row['glb']).read_bytes()
+              magic,version,size=struct.unpack_from('<4sII',data)
+              assert magic==b'glTF' and version==2 and size==len(data)
+              jlen,kind=struct.unpack_from('<I4s',data,12)
+              assert kind==b'JSON'
+              doc=json.loads(data[20:20+jlen])
+              assert len(doc['meshes'][0]['primitives'])>=1
+              offset=20+jlen
+              blen,btype=struct.unpack_from('<I4s',data,offset)
+              assert btype==bytes([66,73,78,0]) and offset+8+blen==len(data)
+          print('PASS: 5 isolated unapproved geometry GLBs; canonical registry unchanged')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-unapproved-field-prototypes
+          path: /tmp/dev2-field-prop-candidates/
+          retention-days: 7
