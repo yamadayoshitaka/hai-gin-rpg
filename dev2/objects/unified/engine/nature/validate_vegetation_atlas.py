@@ -56,7 +56,7 @@ def validate(manifest_path):
             raise ValueError("atlas color/alpha dimensions mismatch or under 512")
         if alpha.mode not in ("L", "LA", "RGBA"):
             raise ValueError("alpha map must contain an explicit opacity channel")
-        samples = alpha.convert("L").getextrema()
+        samples = (alpha.getchannel("A") if alpha.mode in ("LA", "RGBA") else alpha).getextrema()
         if samples[0] >= 32 or samples[1] <= 223:
             raise ValueError("alpha map lacks both transparent and opaque regions")
     return data["assetId"]
