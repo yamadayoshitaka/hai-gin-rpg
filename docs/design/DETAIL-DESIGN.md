@@ -3456,3 +3456,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 隔離地形候補CIの実行結果
 - Run `51470864481`（workflow `DEV2 canonical terrain candidate validation`、job `159059381652`）completed/success。checkout、Python、現行マスタに基づく候補生成と12地表/4専用型の検証、artifactアップロードの全ステップsuccess。承認済みGLBへの書き込みなし。
 - 合格範囲は候補GLB構造とマスタID整合性。写真PBR・実描画・FPS・公開・4専用型の完成は未検証/未完了。次は現行3D地形描画への材質接続と実画像回帰。
+
+### 2026-12-24 写真PBR地形アトラスのマスタ整合性ガード
+- `a9fd7704dadd3d9abab3889584c9545d990b1c1c`：map-studio/terrain-blend.mjsの2D walkCells数、cellSize、全tileIdの材質マスタ存在を検証。未登録IDを先頭材質に誤表示せずnull返却。既存CC0 PBR atlas（basecolor/normal/roughness）と一元管理は維持。マテリアル破棄時にGPU atlas texture3種とindex textureを解放。
+- 本コミットのJS実描画・既存画面への回帰は未検証。Actions実行・dev2統合・公開未確認。旧環境変更なし。
