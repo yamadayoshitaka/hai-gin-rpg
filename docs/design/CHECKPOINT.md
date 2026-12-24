@@ -407,3 +407,8 @@
 - 旧 `object-graph-ui.test.mjs` が `cycle=min(5,previous_cycle+1)` の旧実装を固定文字列で要求し、上限を厳格化した `dbe70991` の統合Run `51665973084` とfull-engine Run `51665973257` を失敗させていた。テストを `assert previous_cycle<5` と `cycle=previous_cycle+1` に修正（`72fbb220`）。再CIは確認時点で実行中。
 - 上限到達で自然物Run `51666674581` が失敗するのは設計上の拒否だが、CIに赤いノイズを残す。 `eba4d333`・`dcbd6f30` にて `eligibility` で5回到達を判定し、`generate` のみ正常スキップ、独立 `regression` は継続するよう変更。新CI結果は未確認。
 - 3件の不合格候補は `active=false`、`status=candidate`、審査回数5のまま。GLBと2D原本は変更せず、写実品質を緩和していない。
+
+## 2026-12-25 CI回帰再確認・自然物新方式の移行条件
+- `72fbb220` のRun：統合 `51666829915`、object graph audit `51666829862`、REG04 `51666829843`、REG05 `51666829970`、REG07 `51666829842` は全て成功。
+- 上限停止CI初版 `51666869867` はeligibilityが `GITHUB_OUTPUT` に説明文を直接出力したため `Invalid format 'Generation skipped...'` で失敗。 `dcbd6f30` で説明文をコメント行にし、再Run `51666886011` は確認時点でqueued。生成スキップ成功は未確認。
+- 既存3候補の `photorealRevisionCycle=5` は上書きしない。次方式の着手条件は、素材出典と商用利用権・植物アトラスの実画像・透過と両面PBR・風/LOD・地表継ぎ目・個別GLB実描画の設計と独立の新候補ID。新IDを付けるだけで既存の5回上限を迂回することは禁止。既存不合格候補は証跡として保持する。
