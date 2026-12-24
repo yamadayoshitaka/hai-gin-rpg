@@ -136,3 +136,9 @@
 - 統合Run `51655114215` failure。画面/3D runtime SHA検査は通過し、`unified/engine/verify_artifacts.py` が候補 `NATURE_REBUILD_COBBLESTONE` に `active is False` を強制して停止。これは現行の承認不要・有効候補をオブジェクト一覧から2D配置可能とする仕様と矛盾。
 - Python検証を `approved is False`, `active is not False`, `viewerEnabled is True` に更新し、GLB v2ヘッダ・SHA256・候補メタデータ検証は維持。コミット `17a68f16ed1b4107bc5077a5c75f03d06e2bdd9c`。
 - 後続の統合Run `51655209471`, `51655271299` は確認時点でジョブ未取得。実描画・公開未検証。
+
+## 2026-12-25 写実品質ゲート (fail closed)
+- `object-graph.mjs` の `mapPreviewObjects` は `categoryId=map_tile` の場合 `qualityReview.photorealistic===true` の個別判定を必須とする。map_assemblyも全構成チップの品質合格を要求。未審査・不合格チップは2D配置と3Dコンパイル候補から除外し、オブジェクト一覧と個別GLB検証は保持。コミット `fd94de00614bb7386330c49fccd2215eb4cc6dd3`。
+- `field-construction.test.mjs` は未審査の除外と、品質合格を模したテストデータによる2D→3Dコンパイルを検証。コミット `d7a321ca1537d332850b96b98c776a5ed35b8cd9`。テスト用の仮合格は本番マスタを変更しない。
+- 21件のマップチップは実写品質の個別判定未記録で、現時点では配置不可。写真PBR・造形・継ぎ目・性能の実描画検査後に合格記録を付けること。GLB有無を品質合格と見なさない。
+- 旧Run `51655271299` は統合・公開要求ステップsuccess。ただし今回の品質ゲートの統合成功・実際のPages公開反映・ブラウザ描画は未検証。
