@@ -251,3 +251,7 @@
 ## 2026-12-25 自然GLB生成ワークフロー環境構築のハング防止
 - Run `51657890610` の確認時点で `sudo apt-get update -qq` が進行中のままBlender生成に未到達。原因は未確定（APTミラー/ネットワーク/パッケージ管理待機の可能性）。
 - `.github/workflows/dev2-nature-rebuild.yml` でAPT更新を180秒×最大3試行、installを480秒、pip/npmを各180秒に制限し、失敗箇所を顕在化。`8508bff4`。旧Runに遡及適用されない。新Runの成功・GLB実描画は未確認。
+
+## 2026-12-25 環境構築ハング対策の回帰テスト
+- `object-graph-ui.test.mjs` にワークフローのAPT/pip/npmタイムアウト、CC0 PBR取得、Khronos検証、release_gate.py 維持の静的回帰検査を追加 `26329fb2`。
+- 対策コミット `8508bff4` に対応するRun `51658984036` は取得時点でpending。実際のCI成功、GLB新規生成、JPG比較、3D表示は未検証。旧Run `51657890610` は環境準備で進行中。
