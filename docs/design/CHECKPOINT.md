@@ -30,3 +30,8 @@
 - 実装確認: registry.html は candidate+viewerEnabled+candidateModel+共通グラフ整合で「個別3D品質確認（未承認）」を表示し、map_tileは viewer.html?objectId に接続。2D配置リンクは canPlace=true のときだけ生成。viewer.html は共通グラフと候補LODを使い、削除・無効・退役および外部GLBパスを拒否。
 - `object-graph-ui.test.mjs` に導線・2D禁止・候補LOD・パス安全性の契約テスト追加。コミット `bd0093c14e3c47a8624812a375d5a5f5418c469e`。
 - Run 51649778640 は確認時点で実行中（Import isolated module payloadsでfailure表示あり、ジョブ最終結論未確定）。修正後のUIテスト成功・実ブラウザ描画・公開は未確認。承認ゲート変更なし。
+
+## 2026-12-25 Run 51649778640確定・承認待ち一覧の可視化
+- Run 51649778640 / job 159652585715 は failure。object-graph/UIの回帰12/12成功。release_gate.py --release は `NATURE_REBUILD_COBBLESTONE visual approval missing` により安全停止。DEV2統合・Pages公開未実施。
+- `dev2-modules/objects/unified/engine/nature/release_gate.py` に release 時の未承認候補ID一覧 `PENDING_VISUAL_APPROVAL` の出力を追加（SHA `3f73291ff2ed7d94be512b8cc05050ab8876e27a`）。既存の各資産承認・品質・LOD検証と失敗条件は一切変更しない。
+- 追加後のCI実行・一覧出力の確認、実ブラウザ描画は未確認。
