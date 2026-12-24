@@ -38,19 +38,19 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
       float leftId=terrainId(left),topId=terrainId(top);
       vec2 right=cell+vec2(1.,0.),bottom=cell+vec2(0.,1.);
       float rightId=terrainId(right),bottomId=terrainId(bottom);
-      if(straightTerrain(own)||straightTerrain(leftId)||straightTerrain(topId)||straightTerrain(rightId)||straightTerrain(bottomId))return own;
+      if(straightTerrain(own))return own;
       // Geometry uses the registered priority overlay asset on either side of a
       // transition. Match that exact contour in the PBR material lookup.
       // Four-way junction: priority overlay wins from every direction before
       // ordinary left/top transitions; otherwise corners can expose a lower
       // priority material through a registered overlay.
       if(overlayTerrainId>.5&&own==overlayTerrainId)return own;
-      if(overlayTerrainId>.5&&cell.x>0.&&leftId==overlayTerrainId&&own!=leftId&&uv.x<terrainCurve(uv.y,left))return leftId;
-      if(overlayTerrainId>.5&&cell.y>0.&&topId==overlayTerrainId&&own!=topId&&uv.y<terrainCurve(uv.x,top))return topId;
-      if(overlayTerrainId>.5&&cell.x+1.<terrainGrid.x&&rightId==overlayTerrainId&&own!=rightId&&uv.x>1.-terrainCurve(uv.y,cell))return rightId;
-      if(overlayTerrainId>.5&&cell.y+1.<terrainGrid.y&&bottomId==overlayTerrainId&&own!=bottomId&&uv.y>1.-terrainCurve(uv.x,cell))return bottomId;
-      if(cell.x>0.&&leftId>.5&&leftId!=own&&uv.x<terrainCurve(uv.y,left))return leftId;
-      if(cell.y>0.&&topId>.5&&topId!=own&&uv.y<terrainCurve(uv.x,top))return topId;
+      if(overlayTerrainId>.5&&cell.x>0.&&leftId==overlayTerrainId&&!straightTerrain(leftId)&&own!=leftId&&uv.x<terrainCurve(uv.y,left))return leftId;
+      if(overlayTerrainId>.5&&cell.y>0.&&topId==overlayTerrainId&&!straightTerrain(topId)&&own!=topId&&uv.y<terrainCurve(uv.x,top))return topId;
+      if(overlayTerrainId>.5&&cell.x+1.<terrainGrid.x&&rightId==overlayTerrainId&&!straightTerrain(rightId)&&own!=rightId&&uv.x>1.-terrainCurve(uv.y,cell))return rightId;
+      if(overlayTerrainId>.5&&cell.y+1.<terrainGrid.y&&bottomId==overlayTerrainId&&!straightTerrain(bottomId)&&own!=bottomId&&uv.y>1.-terrainCurve(uv.x,cell))return bottomId;
+      if(cell.x>0.&&leftId>.5&&!straightTerrain(leftId)&&leftId!=own&&uv.x<terrainCurve(uv.y,left))return leftId;
+      if(cell.y>0.&&topId>.5&&!straightTerrain(topId)&&topId!=own&&uv.y<terrainCurve(uv.x,top))return topId;
       return own;}
     vec4 terrainSample(sampler2D tex){vec2 cell=terrainXZ/terrainCell;float own=${fixedIndex==null?"curvedTerrainId(cell)":fixedIndex.toFixed(1)};return terrainTex(tex,own,max(1.,own));}
   `);

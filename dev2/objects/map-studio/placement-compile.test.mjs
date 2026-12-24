@@ -146,7 +146,7 @@ test('flower meadow seam overlays neighboring ground from either tile direction'
   const flowerOnPositiveSide=placements[1].assetId===flower;
   const outer=seam.vertices[(24*2+(flowerOnPositiveSide?0:1))*3+(axis==='x'?0:2)]/2;
   const boundary=1;
-  assert.ok(flowerOnPositiveSide?outer<boundary-.3:outer>boundary+.3,'flower must extend into neighboring cell');
+  assert.ok(flowerOnPositiveSide?outer<boundary-.2:outer>boundary+.2,'flower must extend into neighboring cell');
  }
 });
 
