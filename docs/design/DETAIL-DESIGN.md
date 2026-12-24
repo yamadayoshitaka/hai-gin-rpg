@@ -4089,3 +4089,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51582571681` conclusion=success：GLB幾何構造ゲート合格。
 - `33fd9976ade9e8391289773181c93ada3c262038`：`build_field_candidates.py` のcrownにXZオフセットを追加。広葉樹はnearで4房、midで2房、farで1房、低木はnearで3房、midで2房、farで1房とし、単一球状のシルエットを軽減。LOD削減を維持する意図の未承認候補改修。
 - 未検証：変更後Actions結果、実描画の自然さ、実写写真PBR、樹冠の枝葉造形、モバイル性能。共通registry・2D配置・旧環境は変更なし。
+
+### 2026-12-24 工程3：巨岩の球形試作を非対称岩石形状に置換
+- run `51582755506` conclusion=success：前回の樹冠形状変更後、隔離候補生成・構造テスト合格。REG04/05/07も同コミットで成功。他のパイプラインは確認時実行中。
+- `4c54122df424d0d27e4d24050bfbd1768a3facf6`：`build_field_candidates.py` の巨岩モデルを球状crownから、三角関数による決定論的なXZ半径変動・高さ微差を持つ閉じたリングメッシュに置換。near/mid/farでリング5/4/3、周方向20/12/6とし、遠距離で三角形数削減。
+- 実写真PBR素材・法線マップ・自然な割れ目・実描画・モバイル実測は未実施。変更後Actions結果待ち。未承認候補のみ、registry・2D・旧環境不変更。
