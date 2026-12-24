@@ -110,3 +110,13 @@ test('nature GLB workflow bounds dependency setup and retains quality validation
  assert(workflow.includes('Register candidate assets before 2D placement'));
  assert(workflow.includes('python dev2-modules/objects/unified/engine/nature/release_gate.py'));
 });
+
+test('nature candidates track five visual improvement cycles without automatic approval',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("previous.get('photorealRevisionCycle',0)"));
+ assert(source.includes('cycle=min(5,previous_cycle+1)'));
+ assert(source.includes("'photorealRevisionLimit':5"));
+ assert(source.includes("'photorealRevisionState':'review_required'"));
+ assert(source.includes("'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False"));
+ assert(source.includes("'approved':False,'active':False,'registrationReady':False"));
+});
