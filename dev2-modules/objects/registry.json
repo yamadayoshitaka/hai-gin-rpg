@@ -110,7 +110,8 @@
       "viewerEnabled": true,
       "activeRevision": "245a8390afff4a7d6bae0110c6c5a8a0d56dd687d15ce92e4403999448fd0e58",
       "materialSource": "PavingStones036",
-      "materialLicense": "CC0-1.0"
+      "materialLicense": "CC0-1.0",
+      "seamBoundaryMode": "straight"
     },
     {
       "id": "MAP_TILE_SEAMLESS_ROCK",
@@ -653,7 +654,8 @@
         "height": 0.1,
         "depth": 4
       },
-      "replacesObjectId": "MAP_TILE_SEAMLESS_COBBLESTONE"
+      "replacesObjectId": "MAP_TILE_SEAMLESS_COBBLESTONE",
+      "seamBoundaryMode": "straight"
     },
     {
       "id": "MAP_TILE_PHOTO_ROCK",
