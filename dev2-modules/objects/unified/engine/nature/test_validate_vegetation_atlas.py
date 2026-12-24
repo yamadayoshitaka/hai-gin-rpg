@@ -39,6 +39,10 @@ class AtlasPreflightTests(unittest.TestCase):
     def test_valid_photo_atlas(self):
         self.assertEqual(self.check(), "PHOTO_GRASS_TEST")
 
+    def test_accepts_photometric_stereo(self):
+        self.data["captureMethod"] = "photometric_stereo"
+        self.assertEqual(self.check(), "PHOTO_GRASS_TEST")
+
     def test_rejects_unverified_commercial_rights(self):
         self.data["commercialUse"] = False
         with self.assertRaisesRegex(ValueError, "commercialUse"):
