@@ -141,8 +141,13 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const [ax,az]=edge.from,[bx,bz]=edge.to;
   const source=ground.get(az*width+ax),target=ground.get(bz*width+bx);
   if(!source||!target||cells[az*width+ax].tile!==source.instance.assetId||cells[bz*width+bx].tile!==target.instance.assetId)continue;
-  const key='seam:'+source.instance.assetId;
-  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:source.instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
+  // Flower meadow must extend organically into adjacent land on either side,
+  // not become a square inset when it happens to be the right/bottom tile.
+  const flower='MAP_TILE_SEAMLESS_FLOWER_MEADOW';
+  const reverse=target.instance.assetId===flower&&source.instance.assetId!==flower;
+  const overlayAssetId=reverse?target.instance.assetId:source.instance.assetId;
+  const key='seam:'+overlayAssetId;
+  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:overlayAssetId,vertices:[],normals:[],uvs:[],indices:[]});
   const b=groups.get(key),base=b.vertices.length/3,steps=48;
   const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
@@ -158,7 +163,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    // Endpoint reach remains fixed so adjacent edges join without cracks.
    const broadCurve=envelope*(.18+.075*Math.sin(Math.PI*t+ax*1.37+az*.91));
    const reach=.28+broadCurve;
-   for(const offset of [-.08,reach]){
+   for(const offset of (reverse?[-reach,.08]:[-.08,reach])){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
     // Height follows the same shared-corner ground; keep a tiny depth offset.
