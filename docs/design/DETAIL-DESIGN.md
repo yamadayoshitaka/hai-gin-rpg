@@ -4394,3 +4394,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 DEV2統合先の樹木LOD反映確認
 - `dev2`ブランチの`dev2/objects/map-studio/viewer.html`をGitHub APIで直接取得し、`tree-lod-20261224-r60`識別子を確認。`dev2`へのビューア反映は確認済み。
 - 公開先`yamadayoshitaka/hai-gin-rpg-dev2`の`objects/map-studio/viewer.html`取得は404、Pages実URLも外部取得不可のため、公開実体の反映は未確認。スマホ描画・LOD/FPSも未確認。旧環境不変更。
+
+### 2026-12-24 全資産の選定起点をオブジェクト一覧へ統一
+- 方針：共通`registry.json`の全登録資産を`registry.html`の一覧に表示し、選定・状態確認・品質確認・配置画面への移動は一覧起点とする。2Dエディタは選定された有効なマップチップ/ASSYの配置操作、3Dビューアは品質確認を担当する。独立マスタを新設しない。
+- `5e6b70f64e0e0ae461f72d49a714ec297b46a653`：一覧の`buildObjectGraph.resolve`成功のみを表示条件にする制限を解除し、無効・削除済み含む全登録資産を状態表示。選定可能なマップチップ/ASSYへ`?assetId=`付き2D配置リンクを追加。既存2Dエディタは当該queryを読み込み、対象の分類と資産を初期選択する実装を確認。
+- `36120653500abcd661fcb005e7ae57526f7bf1ea`：マップチップ/樹木の3D品質確認リンクを共通3D品質ビューアへ接続。
+- 未検証：修正後CI/DEV2統合・Pages公開・実画面での樹木2種の表示・品質ビューアの実モデル表示。旧環境不変更。
