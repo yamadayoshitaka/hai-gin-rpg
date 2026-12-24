@@ -104,7 +104,33 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
   for i in range(sides):faces.append((last+i,end,last+(i+1)%sides))
   mesh(pts,faces,"rock")
  elif name=="fallen_log":
-  cylinder(.34,3.6,.4,"x",{"near":16,"mid":10,"far":6}[lod])
+  # Tapered fallen trunk with slight deterministic bends and closed end caps.
+  sides={"near":16,"mid":10,"far":6}[lod]
+  sections={"near":6,"mid":4,"far":2}[lod]
+  pts=[]
+  for j in range(sections+1):
+   t=j/sections
+   radius=.38*(1-.34*t)*(1+.035*math.sin(j*2.4))
+   x=-1.8+3.6*t
+   cy=.42+.055*math.sin(t*math.pi*1.6)
+   cz=.075*math.sin(t*math.pi)
+   for i in range(sides):
+    angle=2*math.pi*i/sides
+    pts.append((x,cy+radius*math.cos(angle),cz+radius*math.sin(angle)))
+  faces=[]
+  for j in range(sections):
+   a=j*sides;b=(j+1)*sides
+   for i in range(sides):
+    k=(i+1)%sides
+    faces.extend(((a+i,a+k,b+i),(a+k,b+k,b+i)))
+  pts.extend(((-1.8,.42,0),(1.8,.42+.055*math.sin(math.pi*1.6),0)))
+  left=len(pts)-2;right=len(pts)-1
+  for i in range(sides):
+   k=(i+1)%sides
+   faces.append((left,k,i))
+   end=sections*sides
+   faces.append((right,end+i,end+k))
+  mesh(pts,faces,"bark")
  else:raise ValueError(name)
  vb=struct.pack("<"+"f"*len(verts),*verts)
  nb=struct.pack("<"+"f"*len(normals),*normals)
