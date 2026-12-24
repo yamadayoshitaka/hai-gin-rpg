@@ -12,7 +12,7 @@ try {
  await page.waitForFunction(()=>document.querySelector('p#status')?.textContent.includes('3D表示成功'),{},{timeout:35000});
  // The registry now intentionally opens the standalone quality viewer. The
  // interactive physics/combat test lives at the separate unified engine URL.
- await page.goto(new URL('index.html',base).href);await page.locator('#asset option').nth(1).waitFor();
+ await page.goto(new URL('index.html',base).href);await page.waitForFunction(()=>document.querySelector('#asset')?.options.length>1,{},{timeout:35000});
  await page.locator('#asset').selectOption('BUILDING_DETAILED_001');await ready();
  assert.equal(await page.locator('#asset').inputValue(),'BUILDING_DETAILED_001');
  assert.equal(await page.locator('#instanceList a').count(),10);await page.locator('#cutaway').check();await page.locator('#floorView').selectOption('F1');await page.locator('#animate').click();
