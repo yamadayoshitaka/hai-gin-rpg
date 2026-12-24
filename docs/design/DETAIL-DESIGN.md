@@ -3545,3 +3545,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `c82ebe2fbacd7070b05f7a1756fe64ba67b39185`：共通 `terrain-blend.mjs` の隣接セル材質混合を `smoothstep(.18,.82)` から `smoothstep(.38,.62)` に変更。過剰な幅のクロスフェードによる格子状の材質帯を減らす狙い。キャッシュキーを `dev2-registered-pbr-blend-v4-narrow-boundary` に更新。
 - 既存オブジェクトマスタ・GLB・承認状態・2D配置データは変更なし。旧環境変更なし。
 - Actions: continent `51496109328`、terrain regression `51496109303`、REG04 `51496109285`、REG07 `51496109296` 起動確認。確認時未完了。画質改善は実描画再比較まで未判定。
+
+### 2026-12-24 PBR v4実描画検証
+- `c82ebe2fbacd7070b05f7a1756fe64ba67b39185` の6 Actionsすべてsuccess（terrain `51496109303`、continent `51496109328`、REG05 `51496109362`、map preview bundle `51496109295`、REG07 `51496109296`、REG04 `51496109285`）。生成 `scene.bundle.js` に `dev2-registered-pbr-blend-v4-narrow-boundary` を確認。
+- 実描画artifact `17732057114` の `map_passage-3d.png` と `road_guardrail-overview.png` を前回画像と同解像度412x915で比較。差分画素11234/376980、33035/376980。metrics.jsonのerrors=[]、選択/配置/Undo成功。
+- 実画像目視：草地・街道・山の格子継ぎ目が依然明瞭、通常視点の上部に黒い地形面、単色の空と不自然な境界。v4は写実品質不合格。変更画素数は改善証明ではない。
+- 次工程：登録GLBの面配置とシェーダの座標系を計測し、黒面・格子の原因を切り分ける。画像素材と2D配置はマスタ一元管理のまま維持。
