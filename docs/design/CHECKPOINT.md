@@ -127,3 +127,7 @@
 - `map-studio/field-construction.test.mjs`: 既存共通マスタの `NATURE_REBUILD_GRASSLAND` と `NATURE_TREE_BROADLEAF_001` を、独立したテスト用2D配置配列から `compilePlacements` へ渡し、モデルパス・3Dインスタンス・歩行地表・配置原本の一致を検証するテストを追加。コミット `ff1cca39f5fc10a16fd22441cd1856cf49390725`。本番の空配置原本は変更なし。
 - `.github/workflows/dev2-integrate.yml` のpathsに上記テストを追加、重複したrebuildテストパスを削除。コミット `eb01e49afdf2a697c1c95fc6a48fa063a4211028`。
 - CI実行・ブラウザ描画・公開確認は未完了。テスト追加を成功と取り違えない。
+
+## 2026-12-25 個別ビューアのモデル選択修正
+- `viewer.html`: 旧実装はmap_tile以外で `candidateModel||activeModel` を選び、承認済みでも候補を表示する不一致があった。`surface.repoPath||activeModel||candidateModel` の優先順に変更。コミット `c4a8adda681b91cad5df44e0cb181274b5675214`。候補しかない登録資産は候補を閲覧可能。
+- 統合Run `51655209471` は確認時点でpending（jobs未取得）。最新ビューア修正のCI/公開反映とブラウザ実描画は未検証。
