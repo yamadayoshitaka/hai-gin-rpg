@@ -29,3 +29,18 @@ test('physics and action viewer loads catalog via shared graph',()=>{
  assert.match(source,/loadVerifiedApprovedObject\(/);
  assert.match(source,/GLTFLoader\(\)\.parse\(/);
 });
+
+test('object list offers candidate-only 3D review and reserves 2D placement for approved assets',()=>{
+ const page=read('registry.html');
+ assert.match(page,/candidateReview=x\.status==='candidate'&&x\.viewerEnabled===true/);
+ assert.match(page,/candidateReview&&x\.categoryId==='map_tile'\?'\.\/viewer\.html\?objectId='/);
+ assert.match(page,/if\(canPlace&&\(x\.categoryId==='map_tile'\|\|x\.categoryId==='map_assembly'\)\)/);
+ assert.match(page,/品質確認のみ・2D配置不可/);
+});
+test('3D viewer accepts candidate LOD only through the central registry and rejects invalid paths',()=>{
+ const page=read('viewer.html');
+ assert.match(page,/graph\.resolve\(id,\{allowCandidate:true\}\)/);
+ assert.match(page,/item\.status==='candidate'\?item\.candidateLodModels:item\.lodModels/);
+ assert.match(page,/\['retired','deleted','disabled'\]/);
+ assert.match(page,/candidateURL\.origin!==location\.origin/);
+});
