@@ -1,3 +1,7 @@
+### 2026-12-24 第二調波曲線の回帰実行結果
+- SHA eda93380のterrain regression Run 51544695754 success、REG04 Run 51544695749 success、REG05 Run 51544695850 success、REG07 Run 51544695757 success。成果物 dev2-real-map-comparison artifact 17750858916 を取得。
+- 今回のコミットに対応するDEV2統合workflowと大陸実描画workflowの成功は未確認。Actionsの地形回帰成功は形状品質の最終合格を意味しない。四隅の接続点・ジャギー・花畑の自然な輪郭は実画像で追加評価が必要。公開反映とAndroid実機も未確認。
+
 ### 2026-12-24 境界の有機的曲線改修（第二調波）
 - 実描画after-overview.pngの地形境界には直線・階段状の輪郭が残る。単一の広い曲線のみでは自然な起伏が不足。
 - compile.mjsのseam輪郭に低周波第二調波 +.04*sin(2*pi*t+ax*.73-az*1.11)を追加し、sin(pi*t)^2の包絡線で端点変位をゼロに維持。48分割の既存メッシュ・2D配置・共通オブジェクトマスタは維持。SHA 38d728d8ff61b8ff4769b26cb581b6ce4f06b19a。
