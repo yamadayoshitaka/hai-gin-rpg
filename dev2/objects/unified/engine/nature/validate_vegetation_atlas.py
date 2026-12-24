@@ -1,0 +1,69 @@
+"""Fail-closed provenance and alpha-map checks for new photographed vegetation atlases.
+
+This is a preflight gate, NOT evidence of photoreal approval or an asset generator.
+Usage: python validate_vegetation_atlas.py /path/to/atlas-manifest.json
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+REQUIRED = ("assetId", "sourceUrl", "author", "license", "licenseUrl",
+            "commercialUse", "redistribution", "modification",
+            "captureMethod", "retrievedAt", "images")
+MAPS = ("color", "alpha")
+
+
+def validate(manifest_path):
+    path = Path(manifest_path).resolve()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    missing = [k for k in REQUIRED if k not in data or data[k] in (None, "", [], {})]
+    if missing:
+        raise ValueError("missing required provenance: " + ", ".join(missing))
+    for key in ("commercialUse", "redistribution", "modification"):
+        if data[key] is not True:
+            raise ValueError(key + " must be explicitly permitted")
+    if data["captureMethod"] not in ("photography", "photogrammetry"):
+        raise ValueError("vegetation atlas must be documented as photograph-derived")
+    for key in ("sourceUrl", "licenseUrl"):
+        if not isinstance(data[key], str) or not data[key].startswith("https://"):
+            raise ValueError(key + " must be an HTTPS source")
+    if not isinstance(data["images"], dict):
+        raise ValueError("images must be a mapping")
+    for key in MAPS:
+        row = data["images"].get(key)
+        if not isinstance(row, dict):
+            raise ValueError("missing " + key + " image")
+        name = row.get("file", "")
+        if not isinstance(name, str) or not name:
+            raise ValueError("missing " + key + " filename")
+        image_path = (path.parent / name).resolve()
+        if not image_path.is_relative_to(path.parent):
+            raise ValueError("image escapes manifest directory")
+        if not image_path.is_file():
+            raise ValueError("missing image: " + name)
+        expected = row.get("sha256", "")
+        if not isinstance(expected, str) or len(expected) != 64:
+            raise ValueError("invalid sha256 for " + key)
+        actual = hashlib.sha256(image_path.read_bytes()).hexdigest()
+        if actual != expected:
+            raise ValueError("digest mismatch: " + key)
+    from PIL import Image
+    with Image.open(path.parent / data["images"]["color"]["file"]) as color, Image.open(path.parent / data["images"]["alpha"]["file"]) as alpha:
+        color.load()
+        alpha.load()
+        if color.size != alpha.size or min(color.size) < 512:
+            raise ValueError("atlas color/alpha dimensions mismatch or under 512")
+        if alpha.mode not in ("L", "LA", "RGBA"):
+            raise ValueError("alpha map must contain an explicit opacity channel")
+        samples = alpha.convert("L").getextrema()
+        if samples[0] >= 32 or samples[1] <= 223:
+            raise ValueError("alpha map lacks both transparent and opaque regions")
+    return data["assetId"]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("manifest", type=Path)
+    args = parser.parse_args()
+    print("PHOTO_ATLAS_PROVENANCE_OK", validate(args.manifest))
