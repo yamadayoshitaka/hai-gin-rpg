@@ -3464,3 +3464,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 PBRマスタ整合性改修の自動回帰結果
 - `a9fd7704` pushに対するActions 5件が全件success：REG04 `51471056363`、REG05 `51471056388`、terrain regression `51471056390`、continent layout/modular batch `51471056472`、REG07 `51471056382`。
 - 回帰成功はコード・バッチの通過を意味し、写実画質・実機FPS・DEV2公開での描画合格を保証しない。承認済み資産更新なし、旧環境変更なし。
+
+### 2026-12-24 大陸バッチ実描画・統合・公開の追跡
+- DEV2大陸run `51471056472`：generate job `159060038494`、render job `159060825863`、integrate job `159060826449` がすべてsuccess。実描画artifact `17721861024`、構造artifact `17720834267`。
+- DEV2公開先リポジトリの最新確認run `51471447137`（Publish DEV2）がcompleted/success。ただし当該公開runと上記大陸runの厳密なコミット対応、および描画画像の目視合格は未確認。写実10倍・スマホFPS合格は主張しない。
