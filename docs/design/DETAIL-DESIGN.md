@@ -3498,3 +3498,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 地形候補継ぎ目修正のActions結果
 - `622bd35cf8881bf8f9aa14d58474c76c78baed89` pushのActions 6件はすべてcompleted/success：terrain regression `51483937980`、candidate validation `51483938200`、isolated integration `51483938043`、REG04 `51483938039`、REG05 `51483938124`、REG07 `51483937984`。
 - 未承認候補GLBの幾何検証と既存地形回帰が成功。実際の3D画面の境界の目視検証、写実画質、スマホ実機FPSは未検証。
+
+### 2026-12-24 PBRアトラスのWebGL互換性修正
+- `6871eb877e58635005055e7de5935ffbb410ce6e`：`dev2-modules/objects/map-studio/terrain-blend.mjs` のGLSL `textureGrad` 呼出をWebGL1/GLSL ES 1.00で使用可能な `texture2D` に置換。従来の `textureGrad` は拡張・GLSL版次第で未定義となり、写真PBR地形シェーダのコンパイル失敗を引き起こす可能性があった。shader cache keyをv2に更新。
+- 本変更はWebGL互換性のコード修正。画質向上・実機描画成功は未検証。dev2-objects限定、旧環境変更なし。
