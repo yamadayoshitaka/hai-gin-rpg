@@ -1,5 +1,5 @@
 import materialMaster from '../../map-studio/materials.json';
-import {buildObjectGraph} from '../../object-graph.mjs';
+import {buildObjectGraph,mapPreviewObjects} from '../../object-graph.mjs';
 import {loadVerifiedApprovedObject} from '../../object-runtime-verified-loader.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -20,7 +20,8 @@ async function loadRegistry(){
  const graph=buildObjectGraph(registry,transfer);
  if(graph.diagnostics.some(d=>d.code==='DUPLICATE_ID'))throw Error('オブジェクトID重複');personActionMaster=await am.json();combatEngine=createActionEngine({master:personActionMaster,rules:await ar.json(),guards:actionGuards,resolveTarget:resolveActionTarget,execute:createActionMotionAdapter(playMotion)});
  actionSounds=await fetch('../../action-sound-bindings.json').then(r=>r.ok?r.json():null).catch(()=>null);
- for(const row of registry.items){registryRows.set(row.id,row);if(row.viewerEnabled&&(row.candidateModel||row.status==='approved')&&row.status!=='retired'){
+ const mapModels=mapPreviewObjects(registry);
+ for(const row of registry.items){registryRows.set(row.id,row);if(row.categoryId==='map_tile'){const model=mapModels.get(row.id)?.model;if(row.viewerEnabled&&model)catalog[row.id]=[row.domain,row.name,objectPath(model),row.viewerMaterialId||'STONE'];continue;}if(row.viewerEnabled&&(row.candidateModel||row.status==='approved')&&row.status!=='retired'){
    const resolved=graph.resolve(row.id,{allowCandidate:row.status!=='approved'});
    if(!resolved.ok)continue;
    const path=row.status==='approved'?row.activeModel:resolved.object.bindings.model.candidate;
