@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="review-mode">個別GLBは承認なしで閲覧できます。登録済みモデルは2Dで選択できます。</p><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
-import {buildObjectGraph} from './object-graph.mjs';
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
+import {buildObjectGraph,isPhotorealisticApproved} from './object-graph.mjs';
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 await requireRegisteredScreen('objects/viewer','./map-studio/screen-object-master.json');
 setTimeout(()=>{const s=document.getElementById('status');if(s&&/起動中|登録情報を取得しています/.test(s.textContent))s.textContent='3Dビューアの起動に失敗しました。ページを再読み込みしてください。';},10000);
@@ -17,7 +17,12 @@ const graph=buildObjectGraph(registry,{files:[]});
 const resolved=graph.resolve(id,{allowCandidate:true});
 const item=resolved.ok&&(resolved.object.data.active!==false||resolved.object.data.status==='candidate'&&resolved.object.data.viewerEnabled===true)&&!['retired','deleted','disabled'].includes(resolved.object.data.status)?resolved.object.data:null;
 if(!item)throw Error('オブジェクト未登録: '+id);
-document.getElementById('name').textContent=(item.name||id)+' / '+('登録済み3D・承認操作不要');
+document.getElementById('name').textContent=(item.name||id)+' / 個別3D確認';
+if(item.categoryId==='map_tile'){
+ const approved=isPhotorealisticApproved(item),q=item.qualityReview||{};
+ const fields=[['造形',q.geometry],['PBR材質',q.pbrMaterials],['継ぎ目',q.seams],['スマホ性能',q.mobilePerformance]];
+ document.getElementById('review-mode').textContent='写実品質: '+(approved?'合格・2D配置可能':'未合格・2D配置禁止')+' / '+fields.map(([name,ok])=>name+':'+(ok===true?'合格':ok===false?'不合格':'未審査')).join(' / ')+' / 証拠: '+(q.evidence||'未登録');
+}
 let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
 const level=new URLSearchParams(location.search).get('lod');
 if(level){
@@ -31,7 +36,7 @@ if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates)|generated|unified\/engine\/
 const candidateURL=new URL('./'+path,location.href);
 if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
-model.addEventListener('load',()=>status.textContent='3D表示成功: '+(item.name||id)+'（承認操作不要）',{once:true});
+model.addEventListener('load',()=>status.textContent='3D表示成功: '+(item.name||id)+'（GLBロード完了・写実品質合格を意味しません）',{once:true});
 model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id,{once:true});
 model.src=candidateURL.href;
 setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描画ライブラリの読み込みに失敗しました（通信制限・CDN接続を確認）';},8000);
