@@ -4199,3 +4199,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 樹木Cycles CI失敗原因と修正
 - run `51590412132` failure：Blenderインストールsuccess、GLB生成ステップで `build_branching_trees_blender.py` 72行目の文字列リテラル `\\n` 混入による `SyntaxError: unexpected character after line continuation character`。GLB生成以降の検査とCycles描画は未実行。
 - `2c12f50694f2c8a73bc0c01839f556931d23997f`：該当 `\\n` を実改行へ修正。再実行結果は未確認。樹木候補未承認、正式登録・公開なし。
+
+### 2026-12-24 樹木Cycles描画失敗修正2
+- run `51591013890` failure：6 GLB生成と構造検証はsuccess、Cycles描画で `qa/render_branching_trees_cycles.py:27` の `scene.world.color` に対して `AttributeError: 'NoneType' object has no attribute 'color'`。`read_factory_settings(use_empty=True)` 後のworld未作成が原因。
+- `ae5d6d0a78718938cb7f0f065780e9be2895d125`：Cycles描画で `scene.world is None` の場合 `bpy.data.worlds.new('ReviewWorld')` を割当ててから背景色を設定。再検証待ち。
+- 既存run `51591013868` は確認時integrate進行中で樹木描画とは別ワークフロー。候補未承認、正式登録・公開なし。
