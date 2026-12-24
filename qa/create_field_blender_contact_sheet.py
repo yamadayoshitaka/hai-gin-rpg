@@ -2,7 +2,7 @@
 """Make a review contact sheet from Blender-rendered PNGs; no approval or publishing."""
 import argparse,json
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageStat
 p=argparse.ArgumentParser()
 p.add_argument("root")
 a=p.parse_args()
@@ -22,6 +22,8 @@ for row,name in enumerate(names):
   with Image.open(root/entry["file"]) as source:
    assert source.size==(640,640)
    thumb=source.convert("RGB")
+   stats=ImageStat.Stat(thumb.resize((64,64)))
+   assert max(stats.stddev)>5, "blank or near-uniform render: "+entry["file"]
    thumb.thumbnail((280,264))
    sheet.paste(thumb,(col*cell+10,row*cell+27))
   draw.text((col*cell+12,row*cell+7),f"{name} / {lod} / {entry['triangles']} triangles",fill=(15,30,23))
