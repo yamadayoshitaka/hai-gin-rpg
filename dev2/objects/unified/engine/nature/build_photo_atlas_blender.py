@@ -53,7 +53,10 @@ for level, count in levels.items():
     alpha.image.colorspace_settings.name = "Non-Color"
     links.new(color.outputs["Color"], bsdf.inputs["Base Color"])
     links.new(alpha.outputs["Color"], bsdf.inputs["Alpha"])
-    material.surface_render_method = "DITHERED"
+    if hasattr(material, "surface_render_method"):
+        material.surface_render_method = "DITHERED"
+    else:
+        material.blend_method = "HASHED"
     verts, faces, uvs = [], [], []
     for i in range(count):
         # Deterministic irregular patches and multi-species atlas subregions are

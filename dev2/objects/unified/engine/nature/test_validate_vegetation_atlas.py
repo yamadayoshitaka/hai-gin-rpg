@@ -24,6 +24,7 @@ class AtlasPreflightTests(unittest.TestCase):
             "licenseUrl": "https://example.org/license",
             "commercialUse": True, "redistribution": True, "modification": True,
             "captureMethod": "photography", "retrievedAt": "2026-12-25",
+            "regions": [{"uv": [0.0, 0.0, 1.0, 1.0]}],
             "images": {
                 key: {"file": key + ".png", "sha256": hashlib.sha256((self.root / (key + ".png")).read_bytes()).hexdigest()}
                 for key in ("color", "alpha")
@@ -56,6 +57,16 @@ class AtlasPreflightTests(unittest.TestCase):
     def test_rejects_path_escape(self):
         self.data["images"]["alpha"]["file"] = "../alpha.png"
         with self.assertRaisesRegex(ValueError, "escapes"):
+            self.check()
+
+    def test_rejects_missing_atlas_regions(self):
+        self.data.pop("regions")
+        with self.assertRaisesRegex(ValueError, "regions"):
+            self.check()
+
+    def test_rejects_out_of_bounds_atlas_regions(self):
+        self.data["regions"] = [{"uv": [-0.1, 0.0, 1.0, 1.0]}]
+        with self.assertRaisesRegex(ValueError, "region UV bounds"):
             self.check()
 
     def test_rejects_opaque_alpha(self):

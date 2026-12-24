@@ -48,6 +48,16 @@ def validate(manifest_path):
         actual = hashlib.sha256(image_path.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError("digest mismatch: " + key)
+    regions = data.get("regions")
+    if not isinstance(regions, list) or not regions:
+        raise ValueError("regions must contain photographed leaf UV rectangles")
+    for i, region in enumerate(regions):
+        uv = region.get("uv") if isinstance(region, dict) else None
+        if not isinstance(uv, list) or len(uv) != 4 or any(type(v) not in (float, int) for v in uv):
+            raise ValueError(f"invalid atlas region UV: {i}")
+        u0, v0, u1, v1 = uv
+        if not (0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1):
+            raise ValueError(f"invalid atlas region UV bounds: {i}")
     from PIL import Image
     with Image.open(path.parent / data["images"]["color"]["file"]) as color, Image.open(path.parent / data["images"]["alpha"]["file"]) as alpha:
         color.load()
