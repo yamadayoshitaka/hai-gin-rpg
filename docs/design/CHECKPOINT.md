@@ -402,3 +402,8 @@
 - `f6540429` で現行DETAIL-DESIGN §2の「GLB実体検証だけで2D配置可能」を修正し、§5Aの写実品質全項目＋実証拠を必須とする条件に統一。承認ボタン廃止は品質ゲート廃止ではない。
 - `d6e1bd2f` で自然物生成ワークフローにBlender/素材取得より前の上限チェックを追加。5回到達した同一候補の無断再生成を `PHOTOREAL_REVIEW_LIMIT_REACHED` で早期停止し、GLB上書きと無駄な重い生成を防止。**当該新CIの実行結果は未確認**。
 - 現在の3件はマスタ上すべて5回到達、未承認・inactive。別方式への移行は新規設計審査を要する。旧良品・2D原本は変更していない。
+
+## 2026-12-25 5回上限後のCI回帰修復
+- 旧 `object-graph-ui.test.mjs` が `cycle=min(5,previous_cycle+1)` の旧実装を固定文字列で要求し、上限を厳格化した `dbe70991` の統合Run `51665973084` とfull-engine Run `51665973257` を失敗させていた。テストを `assert previous_cycle<5` と `cycle=previous_cycle+1` に修正（`72fbb220`）。再CIは確認時点で実行中。
+- 上限到達で自然物Run `51666674581` が失敗するのは設計上の拒否だが、CIに赤いノイズを残す。 `eba4d333`・`dcbd6f30` にて `eligibility` で5回到達を判定し、`generate` のみ正常スキップ、独立 `regression` は継続するよう変更。新CI結果は未確認。
+- 3件の不合格候補は `active=false`、`status=candidate`、審査回数5のまま。GLBと2D原本は変更せず、写実品質を緩和していない。
