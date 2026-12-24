@@ -34,9 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           workdir=$(mktemp -d)
-          npm install --prefix "$workdir" --no-save --no-audit --no-fund esbuild@0.25.12 three@0.170.0
+          npm install --prefix "$workdir" --no-save --no-audit --no-fund esbuild@0.25.12 three@0.180.0
           NODE_PATH="$workdir/node_modules" "$workdir/node_modules/.bin/esbuild" dev2-modules/objects/map-studio/scene.mjs --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=dev2-modules/objects/map-studio/scene.bundle.js
           test -s dev2-modules/objects/map-studio/scene.bundle.js
+          node --check dev2-modules/objects/map-studio/scene.bundle.js
       - name: Commit only changed preview bundle
         run: |
           set -euo pipefail
@@ -46,5 +47,9 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           git add "$target"
           git commit -m "Build DEV2 map preview bundle"
-          git pull --rebase origin dev2-objects
-          git push origin HEAD:dev2-objects
+          for attempt in 1 2 3; do
+            git pull --rebase origin dev2-objects
+            if git push origin HEAD:dev2-objects; then exit 0; fi
+            sleep 3
+          done
+          exit 1

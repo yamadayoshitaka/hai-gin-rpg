@@ -4541,3 +4541,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - nature/build_nature_blender.py: 滝の水が岩壁の背後に隠れる原因を修正。岩形状と同じ変動を用いる前面の流水面、細い白泡筋、屈折・粗さを修正。低木はLeafSet001の写真色と透過マスクを合成し、枝に接続した曲面葉の束と枝を生成。従来の葉の矩形写真切り出しを廃止。流水normalのUV軸を上下・高低差方向に揃え、scene/viewer版r63。実フィールド流水は未検証。
 - 今回の変更レシピはriver/waterfall/shallows/shrubだけ。recipes.jsonのrevisionKeysを生成入力とし、validator/stageも対象限定に対応。15候補、既存18資産の原本を再生成・変更しない。全件再構築は明示dispatchのみ。release_gate.pyに昇格済みGLBと承認リビジョン・7項目・根拠・3枚画像ハッシュの一致を必須化。自動承認・不正承認を拒否。
 - ローカル12 GLB/12 Cycles実描画、Khronosエラー0警告0、142回帰成功。視覚確認: 低木の葉/枝・滝の水の可視性改善。ただし自然な流体・水しぶき、植生と地面全体の写実目標は未到達。承認0件、2D配置0件、統合/公開未完、旧環境不変更。CI実行結果は後続追記。
+
+- 実装SHA 98e8a4014e84c174d72b8b6a24b27a0874158186。生成Run 51644971907。統合Run 51644971966は未承認草原で安全停止（2D混入なし）。map preview Run 51644972000成功、scene bundle Run 51644971959失敗: 同一scene.bundle.jsを別のesbuild設定で二重生成したpush/rebase競合。dev2-map-scene-bundle.ymlを廃止し、依存ソース変更を網羅するdev2-map-preview-build.ymlに一本化、統合と同じThree 0.180.0/esbuild 0.25.12/minify/ES2022に統一し、構文検査と安全再試行を追加。旧環境不変更。
