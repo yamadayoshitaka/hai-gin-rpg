@@ -3494,3 +3494,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 地形候補の継ぎ目連続性改善
 - コミット `622bd35cf8881bf8f9aa14d58474c76c78baed89`：`build_tile_glb.py` のflat地形の周期波による境界高さずれを廃止し、cliffを含む候補地形の基底起伏と材質微細起伏を端部で0に収束。4mタイル候補の境界段差を抑制。中央の崖起伏は保持し、実際の大陸勾配は2Dコンパイラ側で管理する。
 - 未承認候補生成器のみの改修。承認済み資産再生成なし。写真PBR画質改善や実描画検証完了は未主張。Actionsは追跡待ち。
+
+### 2026-12-24 地形候補継ぎ目修正のActions結果
+- `622bd35cf8881bf8f9aa14d58474c76c78baed89` pushのActions 6件はすべてcompleted/success：terrain regression `51483937980`、candidate validation `51483938200`、isolated integration `51483938043`、REG04 `51483938039`、REG05 `51483938124`、REG07 `51483937984`。
+- 未承認候補GLBの幾何検証と既存地形回帰が成功。実際の3D画面の境界の目視検証、写実画質、スマホ実機FPSは未検証。
