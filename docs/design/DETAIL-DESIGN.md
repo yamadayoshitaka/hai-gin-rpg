@@ -3948,3 +3948,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - DEV2 terrain regression Run `51576259962` は failure。job `159406902442` のログで `Live registry placement compiler regression` が旧UV文字列 `vec2 repeatUV=fract(terrainXZ/4.)` を要求して失敗（25件中22成功・3失敗）。後続の実描画撮影未実行のため比較Artifactなし。既存UV仕様変更と静的テストの不整合が原因。
 - `1ceed98caa0ab596b3f4a6444c5fe12df4dbc31f`：`dev2-modules/objects/map-studio/placement-compile.test.mjs` の旧UV断言を連続world-space warpと4m周期サンプリングの併用に更新。ミラー帯の再発禁止とatlas safeUVの検査は維持。
 - 未解決：修正後のActions成否、残り2件のテスト失敗原因（ログ未分類）、3D撮影と目視画質判定、公開反映。テストを通すための描画品質後退は行わない。
+
+### 2026-12-24 UVテストの重複旧仕様を追加修正
+- Run `51576486868` failure、job `159407656761`。ログの `registered terrain PBR UV repeats without mirrored bands` が旧 `fract(terrainXZ/4.)` を要求して失敗。前回更新した末尾のテストとは別に、同一ファイル前半にも重複した旧断言が残っていた。
+- `ac177a2011b72644c7e3b6fa3000bb6adbaa267d`：`dev2-modules/objects/map-studio/placement-compile.test.mjs` 前半の旧断言を `fract((terrainXZ+warp)/4.)` に更新。描画実装・承認済み登録・2D配置は不変。
+- 未解決：再回帰の完了、実描画比較と目視品質判定。旧テスト断言の残存を検出すること。
