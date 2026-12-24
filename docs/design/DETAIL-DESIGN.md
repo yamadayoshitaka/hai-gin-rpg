@@ -4437,3 +4437,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `32a93cde85144f2f5d024a1a2e64b98a9abef9b1`：`viewer.html`の区画ファイル解決を`world-hierarchy.json`の`continentGrid.loadedSector`および`authoredSectors`から読み込む方式に変更。大陸寸法・ファイル名・区画座標を検証し、未登録ファイルは読み込まない。
 - `d6e467c2fc40caf057bfb92611f266d154a84f41`：急速な区画移動時の非同期先読み競合に対する回帰テスト追加。
 - 残件：Three.jsシーンへの区画メッシュ追加/削除と衝突接続、未制作99区画の2D配置、2Dの`originCells`と3D局所座標の原点整合、CI/統合/公開/実機確認。旧環境不変更。
+
+### 2026-12-25 大陸100区画2D編集UI
+- 原因：大陸100倍の定義は存在したが2D編集UIが1区画固定で、未制作99区画を選択・編集できなかった。
+- `dd675457891812895f562283609e3c83de44c198`：`dev2-modules/objects/map-studio/index.html`に10×10区画ナビゲータを追加。大陸マスタ`continentGrid`を基準とし、既存区画は登録済み`layoutPath`、未制作区画は`erindor-sector-X-Z.json`の端末内ドラフトとして120×90セルの空白から編集。既存の共通オブジェクトマスタ選定・IndexedDB保存・2D→3Dプレビューを流用。未制作区画のGitHub登録や自動地形生成は行わない。
+- `1eeb8d501f30d9f35d0134a5cc921003865de187`：区画ドラフトファイル名の正規表現を修正。
+- 未検証：ブラウザ表示、端末保存/復元、3D転送、CI/公開。未実装：端末ドラフトのGitHub大陸マスタへの昇格、隣接区画の高さ/当たり判定連結、3D区画メッシュの動的追加・削除、残り99区画の完成データ。旧環境不変更。
