@@ -48,6 +48,7 @@ for species in ("broadleaf_tree","conifer_tree"):
    segment((.07*math.sin(j*.3),.05*math.cos(j*.4),lo),(.07*math.sin((j+1)*.3),.05*math.cos((j+1)*.4),hi),.28*(1-j/11),.28*(1-(j+1)/11),bark,10 if lod=="near" else 6)
   # Species-specific layered canopy: conifers keep a tapered silhouette,
   # broadleaf trees spread a wider, irregular crown. LODs retain coverage.
+  foliage_vertices=[];foliage_faces=[]
   levels={"near":24,"mid":14,"far":8}[lod]
   for j in range(levels):
    az=j*2.399963+random.uniform(-.18,.18)
@@ -82,11 +83,16 @@ for species in ("broadleaf_tree","conifer_tree"):
      middle=pos+Vector((0,0,.018))
      vertices=[base,middle-side*width,middle+side*width,tip_leaf]
      faces=[(0,1,3),(0,3,2),(3,1,0),(2,3,0)]
-     mesh=bpy.data.meshes.new("FoliageBladeMesh")
-     mesh.from_pydata([tuple(v) for v in vertices],[],faces)
-     mesh.materials.append(leaf);mesh.update()
-     ob=bpy.data.objects.new("FoliageBlade",mesh)
-     scene.collection.objects.link(ob)
+     offset=len(foliage_vertices)
+     foliage_vertices.extend(tuple(v) for v in vertices)
+     foliage_faces.extend(tuple(offset+i for i in face) for face in faces)
+  # Batch foliage into one mesh instead of thousands of Blender objects.
+  # This keeps identical vertices/material and visual silhouette while reducing build overhead.
+  foliage_mesh=bpy.data.meshes.new("FoliageBatchMesh")
+  foliage_mesh.from_pydata(foliage_vertices,[],foliage_faces)
+  foliage_mesh.materials.append(leaf);foliage_mesh.update()
+  foliage_object=bpy.data.objects.new("FoliageBatch",foliage_mesh)
+  scene.collection.objects.link(foliage_object)
   # Join meshes before GLB export to avoid thousands of draw calls.
   meshes=[o for o in scene.objects if o.type=="MESH"]
   bpy.ops.object.select_all(action="DESELECT")
