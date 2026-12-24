@@ -362,6 +362,12 @@
       "category": "map_editor",
       "requestedState": null,
       "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_merge_expansion",
+      "label": "2D拡張地形の差分取込",
+      "category": "map_editor",
+      "requestedState": null
     }
   ],
   "policy": {
