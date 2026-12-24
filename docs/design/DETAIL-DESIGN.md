@@ -4431,3 +4431,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `89d6827a82b2ee17eeb1626c842e3887fa78c498`：`scene.mjs`から歩行者座標を`DEV2_MAP_WALK_POSITION`で公開し、破棄時に削除。
 - `ebb4f608f563a30e4267712d584bfad8b633e9dc`：`viewer.html`で区画先読みストリーマを接続。350ms間隔で区画遷移を検出し、登録済み2D原本`erindor-area-25.json`のみ取得。未制作区画の自動生成なし。ページ離脱時解放。
 - 検証未完：CI/統合/Pages公開/実機。先読みした区画をThree.jsシーンへ増減するレンダリング接続、2D残り99区画制作、境界の地形高さ・衝突・テクスチャ整合は未実装。現状をシームレス描画完成と扱わない。
+
+### 2026-12-25 大陸マスタ駆動の区画先読み
+- 原因：3Dビューアの先読み対象が`0,0 -> erindor-area-25.json`にハードコードされ、新規2D区画を追加しても認識できない。
+- `32a93cde85144f2f5d024a1a2e64b98a9abef9b1`：`viewer.html`の区画ファイル解決を`world-hierarchy.json`の`continentGrid.loadedSector`および`authoredSectors`から読み込む方式に変更。大陸寸法・ファイル名・区画座標を検証し、未登録ファイルは読み込まない。
+- `d6e467c2fc40caf057bfb92611f266d154a84f41`：急速な区画移動時の非同期先読み競合に対する回帰テスト追加。
+- 残件：Three.jsシーンへの区画メッシュ追加/削除と衝突接続、未制作99区画の2D配置、2Dの`originCells`と3D局所座標の原点整合、CI/統合/公開/実機確認。旧環境不変更。
