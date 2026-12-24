@@ -243,3 +243,7 @@
 - 生成待ちに依存しない個別ビューア `dev2-modules/objects/viewer.html` に、マスタから解決したGLB URLの同一オリジン検証後、HEADでHTTP実体存在/空ファイルを検査してから `<model-viewer>` に読み込む前段を追加。404と空ファイルを明示表示。コミット `691012e0`。
 - `object-graph-ui.test.mjs` にHEAD先行とエラー文言の回帰テストを追加。コミット `c484ea73`。HEAD検証はGLB構文・材質・写実性・描画成功の代替ではない。
 - 並列系統: 新GLB生成Run `51657890610` は確認時点で環境準備中。旧Run `51657424189` はambientCG取得タイムアウトで失敗。2D→3D実描画は未検証。
+
+## 2026-12-25 個別GLB HEADヘッダ欠損時の誤拒否修正
+- `viewer.html` の `Number(head.headers.get('content-length'))` はヘッダ未提供時に `Number(null)===0` となり、正常GLBを空ファイルとして拒否する欠陥。ヘッダがない場合はサイズ不明として描画処理を継続し、明示的に0の場合のみ拒否。`78eaa49e`。
+- `object-graph-ui.test.mjs` に回帰条件を追加 `faf95356`。実ブラウザでのGLB描画・CI成功・公開反映は未確認。
