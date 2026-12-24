@@ -3502,3 +3502,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 PBRアトラスのWebGL互換性修正
 - `6871eb877e58635005055e7de5935ffbb410ce6e`：`dev2-modules/objects/map-studio/terrain-blend.mjs` のGLSL `textureGrad` 呼出をWebGL1/GLSL ES 1.00で使用可能な `texture2D` に置換。従来の `textureGrad` は拡張・GLSL版次第で未定義となり、写真PBR地形シェーダのコンパイル失敗を引き起こす可能性があった。shader cache keyをv2に更新。
 - 本変更はWebGL互換性のコード修正。画質向上・実機描画成功は未検証。dev2-objects限定、旧環境変更なし。
+
+### 2026-12-24 PBRシェーダ互換性修正のActions結果
+- コミット `6871eb877e58635005055e7de5935ffbb410ce6e` の5件すべてcompleted/success：terrain regression `51485351376`、REG04 `51485351424`、REG05 `51485351371`、REG07 `51485351394`、continent batch `51485351467`。
+- 大陸バッチ内generate `159107711782`、render `159108242650`、integrate `159108243292` も成功。実描画成果物artifact `17726663010`（1,755,135 bytes）、大陸構成artifact `17727660974`（3,730 bytes）を生成。
+- 描画ジョブ成功は画像内容の目視品質保証ではない。実際のWebGL画面でのPBRテクスチャ・継ぎ目とスマホ実機FPSは未検証。
