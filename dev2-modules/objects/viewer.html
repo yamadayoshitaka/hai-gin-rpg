@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><nav id="lod-links" aria-label="LOD別3D品質確認" style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap"></nav><div id="review-images" style="padding:4px 12px;display:flex;gap:8px;overflow-x:auto"></div><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
 import {buildObjectGraph,isPhotorealisticApproved} from './object-graph.mjs';
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 await requireRegisteredScreen('objects/viewer','./map-studio/screen-object-master.json');
@@ -22,6 +22,28 @@ if(item.categoryId==='map_tile'){
  const approved=isPhotorealisticApproved(item),q=item.qualityReview||{};
  const fields=[['造形',q.geometry],['PBR材質',q.pbrMaterials],['継ぎ目',q.seams],['スマホ性能',q.mobilePerformance]];
  document.getElementById('review-mode').textContent='写実品質: '+(approved?'合格・2D配置可能':'未合格・2D配置禁止')+' / '+fields.map(([name,ok])=>name+':'+(ok===true?'合格':ok===false?'不合格':'未審査')).join(' / ')+' / 証拠: '+(q.evidence||'未登録');
+}
+const params=new URLSearchParams(location.search);
+const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels;
+if(availableLods){
+ const nav=document.getElementById('lod-links');
+ for(const lodName of ['near','mid','far']){
+  const record=availableLods[lodName];if(!record?.repoPath)continue;
+  const link=document.createElement('a');const next=new URL(location.href);next.searchParams.set('lod',lodName);
+  link.href=next.href;link.textContent=({near:'近距離',mid:'中距離',far:'遠距離'})[lodName]+' GLB'+(Number.isFinite(record.triangles)?' ('+record.triangles.toLocaleString()+' tris)':'');
+  if((params.get('lod')||'near')===lodName)link.setAttribute('aria-current','page');
+  nav.append(link);
+ }
+}
+if(item.reviewImages){
+ const gallery=document.getElementById('review-images');
+ for(const lodName of ['near','mid','far']){
+  const preview=item.reviewImages[lodName];
+  if(typeof preview!=='string'||!/^unified\\/engine\\/candidates\\/[A-Za-z0-9_-]+\\/(near|mid|far)\\.png$/.test(preview))continue;
+  const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:112px;max-width:160px';
+  const img=document.createElement('img');img.src='./'+preview;img.alt=lodName+' LODの生成時参考画像';img.loading='lazy';img.style.cssText='width:100%;height:92px;object-fit:contain;border:1px solid #555';
+  const caption=document.createElement('figcaption');caption.textContent=lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
+ }
 }
 let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
 const level=new URLSearchParams(location.search).get('lod');
