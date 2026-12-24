@@ -66,7 +66,9 @@ test('individual GLB viewer inline module parses as valid JavaScript',()=>{
 
 test('GLB load timing is reported as device-specific evidence, never as quality or FPS approval',()=>{
  const page=read('viewer.html');
- assert(page.includes('const loadStarted=performance.now()'));
+ assert(page.includes('let loadStarted=0;'));
+ assert(page.includes('loadStarted=performance.now();'));
+ assert(page.indexOf('loadStarted=performance.now();')>page.indexOf("method:'HEAD'"));
  assert(page.includes("(level||'near')+' LOD / 読込 '"));
  assert(page.includes('FPS・写実品質合格を意味しません'));
 });
