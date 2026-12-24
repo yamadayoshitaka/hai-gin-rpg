@@ -4324,3 +4324,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 追加728件を含む検査Run `51597710905` はcompleted/success。GitHub Actionsによる120×90、元1,206件＋新728件、登録マスタID、エディタ寸法対応を検証済み。
 - 重要：`map-studio/index.html`は既存IndexedDB編集保存がある場合、公開layoutの1,934件より保存済み配置を優先する。既存ユーザー編集を破壊しないため自動上書き・自動マージを行わない。公開layoutの新728件が既存端末ですぐ見えない可能性は残る。安全な明示的インポート/差分マージUIが必要。
 - 3DはGLBロードと全配置描画の実機性能未検証。樹木GLBは候補のまま。公開完了とは記録しない。
+
+### 2026-12-24 既存2D編集を保全した拡張地形差分取込
+- `faf0888e4e50dd92a4b64580c5c981d430fcea28`、`8365c54ecaa0c16c4aa4a0140ef1839b2d1607be`：`map-studio/index.html`に「拡張地形を差分取込」ボタン。公開layoutのx>=40またはz>=30のみ抽出し、登録済みID・座標範囲を検証、オブジェクトID/座標/高さ/回転/勾配/レイヤー/寸法で重複排除。未取込件数を確認ダイアログで提示し、ユーザー明示承諾後だけ既存端末配置へ追記。Undo履歴・IndexedDB保存を維持。編集ロック時は禁止。既存配置を勝手に上書きしない。
+- `4ce9a9d14b2896fbf973c0ee59a1777d106fae23`、`309847f6a043cf7a8d677abd84dc0a0b53903d1c`、`6c2b78d94f71282aba9e860fa0ea3aa717b9fe2a`：共通action-masterとscreen-object-masterへ登録し画面ルータ経由で呼出し。独立ボタン処理は作らない。
+- `9a82869c1ac48cc954167fceec023aed5cc29efe`、`3601a24e61ea0f33773eb8efa680539dc206223c`：マスタ経由登録/重複防止の静的回帰とActions監視対象更新。ブラウザ実操作・DEV2統合/公開・樹木LODは未検証。
