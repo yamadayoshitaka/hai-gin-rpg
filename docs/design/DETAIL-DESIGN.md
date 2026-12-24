@@ -4301,3 +4301,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `d548c6c64501902a0c72f36218a20395a2a53ae4`、調整 `75cc2692a4aa549c0de6676497100865caf07c6f`：`dev2-modules/objects/map-studio/index.html` のmain最大幅850px→1800px、デスクトップでは96vwを使用し、編集コントロールを4列へ変更。canvasは親幅100%、縦横比維持。クリック・タッチ座標のずれを防ぐためmax-height/object-fitによる余白を付けない。
 - 注意：今回の変更は2D編集画面の表示幅拡大であり、マップ原本のセル数・世界座標・3D範囲を勝手に変更しない。スマホは従来2列。テスト専用マップは追加しない。
 - 検証：GitHubコミット反映。Actions・実機UI・DEV2統合公開は未確認。
+
+### 2026-12-24 エリンドル2D配置領域の実寸9倍拡張
+- 要望：画面幅だけでなく、樹木・山などを配置できる2Dマップ自体を大幅拡張。
+- `207b952fc0a6aaa8e5944756ec364a15ae3d8997`：既存`dev2-modules/objects/map-studio/erindor-area-25.json`を40×30セル→120×90セル（2m/セル、80×60m→240×180m、面積9倍）に変更。既存1,206配置の座標・ID・重ね順は不変更。空き領域を追加。テストマップは作らない。
+- `8ea20f82160cda08d3ab7cb4c6fb3014b74f228b`：`map-studio/index.html`の読み込み制限96×72→256×192へ拡大し、登録済みlayoutの寸法を実際にcanvasに反映可能とした。既存2D保存キー、3DへのcompilePlacements転送、オブジェクトマスタは維持。
+- 注意：既存端末のIndexedDBにある保存済み配置が優先される仕様は変更しない。新たな空き領域は未配置であり、自動的な樹木/山の増殖や3D描画確認を意味しない。世界階層/旧DEV/STAGE/PROD/OW不変更。
+- 検証：GitHubコミット反映。Actions・ブラウザの配置操作・3D実描画・DEV2統合公開は未確認。
