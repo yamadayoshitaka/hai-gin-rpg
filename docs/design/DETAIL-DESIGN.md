@@ -3460,3 +3460,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 写真PBR地形アトラスのマスタ整合性ガード
 - `a9fd7704dadd3d9abab3889584c9545d990b1c1c`：map-studio/terrain-blend.mjsの2D walkCells数、cellSize、全tileIdの材質マスタ存在を検証。未登録IDを先頭材質に誤表示せずnull返却。既存CC0 PBR atlas（basecolor/normal/roughness）と一元管理は維持。マテリアル破棄時にGPU atlas texture3種とindex textureを解放。
 - 本コミットのJS実描画・既存画面への回帰は未検証。Actions実行・dev2統合・公開未確認。旧環境変更なし。
+
+### 2026-12-24 PBRマスタ整合性改修の自動回帰結果
+- `a9fd7704` pushに対するActions 5件が全件success：REG04 `51471056363`、REG05 `51471056388`、terrain regression `51471056390`、continent layout/modular batch `51471056472`、REG07 `51471056382`。
+- 回帰成功はコード・バッチの通過を意味し、写実画質・実機FPS・DEV2公開での描画合格を保証しない。承認済み資産更新なし、旧環境変更なし。
