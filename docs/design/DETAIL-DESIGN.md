@@ -3603,3 +3603,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `f58787da87fe300cbb377f94c265985742d2005f`：`terrainBlendMaterial` に固定登録アセットID指定を追加。共通アトラスから元の地形材質をサンプリング。
 - `7b81873f0bfcb9f12917be6757be7b085ae167b0`：`scene.mjs` で継ぎ目チップも共通アトラスを使用。シーム用深度オフセット・両面表示を維持。
 - 未解決：実描画で黒い破線と四角い境界の改善を確認する。テスト成功だけでは画質合格としない。
+
+### 2026-12-24 地形PBRアトラス共有（スマホメモリ）
+- `95f60562ce1b7e2f05651d80c49e9a10cb89f53d`：継ぎ目材質の生成時に地形本体の map/normalMap/roughnessMap/index を再利用。所有権を本体側に残し、継ぎ目材質のdisposeで共有GPUリソースを解放しない。
+- `7f5b0b16aa089d931ff70af65b3bd5f9e194f60d`：scene.mjs から共通アトラスを渡す。独立材質ごとのアトラス複製を回避。
+- 未検証：GPU実メモリ、実描画黒線、画質比較。GitHub Actionsの結果を確認する。
