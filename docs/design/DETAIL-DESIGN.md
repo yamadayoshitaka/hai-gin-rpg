@@ -3490,3 +3490,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 全三角形検証のActions結果
 - `3b7fe8ce3a9e01f7d2166832629b8878afc6438c` pushのActions 6件はすべてcompleted/success：candidate validation `51481557455`、terrain regression `51481557504`、isolated integration `51481557450`、REG04 `51481557399`、REG05 `51481557524`、REG07 `51481557429`。
 - これは未承認候補GLBの構造検証成功であり、写真PBR素材・実画面の写実品質・公開反映・実機FPSの検証完了ではない。
+
+### 2026-12-24 地形候補の継ぎ目連続性改善
+- コミット `622bd35cf8881bf8f9aa14d58474c76c78baed89`：`build_tile_glb.py` のflat地形の周期波による境界高さずれを廃止し、cliffを含む候補地形の基底起伏と材質微細起伏を端部で0に収束。4mタイル候補の境界段差を抑制。中央の崖起伏は保持し、実際の大陸勾配は2Dコンパイラ側で管理する。
+- 未承認候補生成器のみの改修。承認済み資産再生成なし。写真PBR画質改善や実描画検証完了は未主張。Actionsは追跡待ち。
