@@ -19,5 +19,16 @@
   "quality": "not accepted",
   "fieldPlacementCount": 0,
   "integration": "blocked",
-  "publication": "not performed"
+  "publication": "not performed",
+  "reviewWorkflowCommit": "2d20b6df4c8497bb483d786b5ecc9823f239838f",
+  "githubNearGlbHashMatches": 19,
+  "githubGlbBrowserViewsPassed": 19,
+  "finalGraphAuditRun": 51643407757,
+  "finalGraphAuditResult": "success",
+  "finalIntegrationRun": 51643407668,
+  "finalIntegrationResult": "blocked: visual approval missing",
+  "referenceIntakeRun": 51643407694,
+  "referenceIntakeResult": "success",
+  "registrationValidationRun": 51643407785,
+  "registrationValidationResult": "failure: materials digest and unresolved reference measurement"
 }
