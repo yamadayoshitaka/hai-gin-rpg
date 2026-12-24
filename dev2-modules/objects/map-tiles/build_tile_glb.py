@@ -60,9 +60,33 @@ def generate(path,material,shape='slope',segments=24):
     out=b'glTF'+struct.pack('<II',2,12+8+len(j)+8+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(out)
     return {'material':material,'shape':shape,'glb':path.name,'bytes':len(out),'approved':False,'geometryStatus':'procedural-candidate','vertices':len(verts)//3,'triangles':len(indices)//3}
+def registered_tiles(registry_path):
+    """Read only live canonical map-tile records; never revive retired candidates."""
+    registry=json.loads(Path(registry_path).read_text(encoding='utf-8'))
+    seen=set()
+    for item in registry['items']:
+        if item.get('categoryId')!='map_tile' or item.get('active') is False or item.get('status') not in ('registered','candidate'):
+            continue
+        tile=item.get('tileId')
+        if not tile or not item.get('id') or tile in seen:
+            continue
+        seen.add(tile)
+        yield item
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--segments',type=int,default=24);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--segments',type=int,default=24);p.add_argument('--registry',help='Canonical registry.json (candidate-only output)');args=p.parse_args()
     folder=Path(args.output);entries=[]
-    for m in MATERIALS:entries.append(generate(folder/(m+'.glb'),m,segments=args.segments))
+    if args.registry:
+        for item in registered_tiles(args.registry):
+            tile=item['tileId']
+            # Unsupported types must not be substituted with a misleading legacy material.
+            if tile not in RELIEF:
+                entries.append({'objectId':item['id'],'tileId':tile,'status':'unsupported','approved':False})
+                continue
+            result=generate(folder/(tile+'.glb'),tile,segments=args.segments)
+            result.update({'objectId':item['id'],'tileId':tile,'status':'candidate','sourceRegistry':str(args.registry)})
+            entries.append(result)
+    else:
+        for m in MATERIALS:entries.append(generate(folder/(m+'.glb'),m,segments=args.segments))
     (folder/'manifest.json').write_text(json.dumps({'schemaVersion':1,'status':'unapproved','entries':entries},indent=2)+'\n')
 if __name__=='__main__':main()
