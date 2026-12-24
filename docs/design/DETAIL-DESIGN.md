@@ -4374,3 +4374,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 樹木LOD整合性検証と統合再実行
 - `c77732d2f58ebf7d7dc13f638ddd6dde0a83b4cb`：`verify_artifacts.py`に承認済みvegetation専用のnear/mid/far全GLB検証を追加。各GLBの存在、glTFヘッダ、バイト長、registryのSHA256を確認し、surfaceパスがnearと一致することを検証。通常の地形WEBP検証は既存ルートを維持。
 - 自動起動を確認：DEV2 isolated module integration Run `51602982066` pending、DEV2 full engine pipeline Run `51602982108` queued。統合/公開完了はまだ未確認。
+
+### 2026-12-24 DEV2フルエンジンのアクションルール回帰修正
+- Run `51602881909` DEV2 isolated module integration はsuccess。Run `51602881923` DEV2 full engine pipeline はverifyでfailure。`action-engine.test.mjs`の`master references and guards exist`が`map_editor_merge_expansion`を物理アクションルールとして要求して失敗（9テスト中8成功）。
+- 原因：当該コマンドは共通画面ルータで実行するmap_editorカテゴリであり、物理アクションエンジンの`action-rules.json`にルールを追加するのは責務違反。
+- `db3c0411d23fc1113f0d6077aa97cc043561caca`：テストでmap_editorカテゴリの既知UIコマンドを物理ルール検査から除外。他のアクションのルール存在とguard関数検証は維持。新しい独立マスタや無条件実行ルールは追加しない。
+- 修正後のActions合否、公開・実機描画は未確認。旧環境不変更。
