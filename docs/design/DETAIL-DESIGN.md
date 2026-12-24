@@ -1,3 +1,8 @@
+### 2026-12-24 草地パッチの診断とPBRアトラス順序の安定化
+- Run 51525476613 success。登録grass.webpの8x8平均RGBは概ね(66〜71,90〜94,38〜42)、yellow_dominant_blocks=[]。元画像内に大きな黄色優勢の矩形は検出されない（局所模様は未判定）。
+- terrain-blend.mjsのアトラスID順がmaterials Mapの挿入順に依存し、scene.mjsではGLB読み込みをPromise.allで並列実行していた。ロード完了順によりID→アトラスセル対応が変わり得るため、idsをsortして決定的にした。SHA 9d5877e4968648dd9ab18498437cbf542bd6353c。これは再現性向上であり、黄色パッチの原因確定ではない。
+- 静的回帰テスト追加SHA 83c6f3cb92e30b4cbb496bf0f8c3c57439e8c975。CI・実描画・公開は未確認。今後はwalkCellsの地表ID分布と見た目の矩形の位置対応を検証する。
+
 ### 2026-12-24 登録草地元画像の数値診断
 - Run 51515989312 success。草地grass.webpは1024x1024、左右端RGB平均差9.46/255、上下端9.33/255。端の非一致はあるが、これだけで画面内の黄色い矩形パッチを説明できるとは限らない。
 - scene.mjsは登録GLBの最初のmap付きPBR材質をcloneし、terrain-blend.mjsがground用のmap/normal/roughnessアトラスを生成。古い手続き型texture generatorの出力ではない。
