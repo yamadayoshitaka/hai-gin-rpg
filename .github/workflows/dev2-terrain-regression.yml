@@ -60,6 +60,21 @@ jobs:
             'mean_rgb_8x8_blocks':blocks,'yellow_dominant_blocks':yellow}))
 
           PY
+      - name: Registered GLB embedded PBR material audit
+        run: |
+          python3 dev2-modules/objects/map-tiles/inspect_registered_glb.py --output /tmp/dev2-registered-pbr-audit.json
+          python3 - <<'PY'
+          import json
+          report=json.load(open('/tmp/dev2-registered-pbr-audit.json'))
+          print(json.dumps({'registered':report['registeredCount'],'inspected':report['inspectedCount'],'errors':[{'id':r['id'],'error':r['error']} for r in report['results'] if r['status']=='error']}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-registered-pbr-audit
+          path: /tmp/dev2-registered-pbr-audit.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Registered GLB geometry and UV audit
         run: node dev2-modules/objects/map-tiles/inspect-glb-geometry.mjs
       - name: Live registry placement compiler regression
