@@ -4504,3 +4504,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-25 一元管理参照制約強化
 - e524f493: object-graph.mjsのmapPreviewObjectsからcandidateModel代替参照を削除。map_tileはsurface.repoPathのみ、ASSY子部品はstatus=approvedかつapproved=trueを要求。
 - 統合・公開・実描画未確認。旧資産削除、単一2D再構築、全参照監査、検査保護は未完了。旧環境不変更。
+
+### 2026-12-25 一元管理回帰ゲート
+- 監査51635412123は63件中1件失敗。registry.htmlの旧graph.resolve検査と一覧表示仕様が不一致。
+- 0700794c: 全登録資産の一覧表示を維持し、2D選定許可をmapPreviewObjectsと共通化。c58d6841: 統合前にobject-graph-ui.test.mjsとobject-graph.test.mjsを必須実行。失敗時は統合pushと公開dispatchを停止。
+- CI合否、公開、実描画、検査自体の保護、旧資産削除と単一2D再構築は未確認・未完了。旧環境不変更。
