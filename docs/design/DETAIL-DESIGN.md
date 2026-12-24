@@ -3443,3 +3443,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 現行マスタ読込の候補生成モード
 - `build_tile_glb.py` SHA `f692c521af85b64843822943448b54e0752f321e`：`--registry dev2-modules/objects/registry.json` オプションを追加。現行registryのmap_tileからactive=false・廃止状態を除外し、既知材質のみ候補GLB生成、未対応tileIdはmanifestへunsupportedとして記録し代替生成しない。元の引数互換は維持。
 - この処理は候補出力のみで共通登録・正式GLB更新・写真PBR・全16種対応ではない。旧CLIの固定材質モードは残存。Actions実行・GLB検証・統合・公開未実施。旧環境変更なし。
+
+### 2026-12-24 現行16地形IDの候補形状対応
+- コミット `4ef8bb02638d5c2837818e705d6b54433f66e658`：registryの現行16 tileIdを照合し、乾燥地表12種類の起伏定義を候補生成器へ追加。river/waterfall/shallows/lavaは専用水・溶岩描画を必要とするため静的地表GLBへ代用せずmanifestにrequires-dedicated-generatorを記録。旧生成ワークフローのif:falseは維持し、削除済みGLBの復活・承認済み資産上書きを防止。
+- 現時点で候補コード更新のみ。専用水/溶岩生成、共通バッチ正式統合、CI・実描画・公開・実機評価は未完了。
