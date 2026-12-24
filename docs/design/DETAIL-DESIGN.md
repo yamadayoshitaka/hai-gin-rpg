@@ -4162,3 +4162,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `0702179af8af40653322060af120cac3738dcaf3`：`qa/create_field_blender_contact_sheet.py`を追加。Blenderで実際に描画した640×640 PNG15枚を、5種類×near/mid/farの3列5行に縮小配置し、名前・LOD・三角形数を併記した`field-blender-contact-sheet.png`を作成。候補は未承認。
 - `95978d19b5e98c649de6b5e49e3e5f824f5685c9`：Blender ActionsにPillow導入・比較シート作成・16枚（元画像15+比較シート1）の検証を追加。比較シートも既存artifactに同梱。新Actions結果待ち。
 - 先行run `51585370194` は全ステップsuccessで元画像15枚を生成。GitHub connector経由のartifactダウンロードは404となり、このチャットでの画像目視は未実施。実写真PBR、スマホ性能、承認・公開は未実施。registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：実描画の空白画像検査追加
+- run `51586791654` は確認時in_progress。15 GLB生成とBlenderインストールはsuccess、描画中。比較シートの結果は未確定。
+- `0fb2eac32e9ba002086878cc48af2a7b6d9bc480`：`qa/create_field_blender_contact_sheet.py` で元画像を64×64へ縮小しRGB標準偏差が全チャネル5以下の画像を拒否。単にPNGが存在するだけでは真っ黒/単色の描画事故を見逃すため。背景の変化があれば通る簡易検査であり、モデルの可視性・写実品質を保証しない。
+- 新変更のCI検証待ち。候補未承認、写真PBR・実機FPS・統合公開未実施。registry/2D/旧環境不変更。
