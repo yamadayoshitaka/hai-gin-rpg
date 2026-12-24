@@ -6,7 +6,10 @@ test('object list uses central graph and links to the individual GLB viewer',()=
  const page=read('registry.html');
  assert(page.includes('buildObjectGraph'));
  assert(page.includes('./viewer.html?objectId='));
- assert(page.includes('承認操作不要'));
+ assert(page.includes('登録済み（品質合格とは別）'));
+ assert(page.includes('isPhotorealisticApproved(x)'));
+ assert(page.includes('未審査または不合格・2D配置不可'));
+ assert(page.includes('reviewImages?.near'));
 });
 test('individual viewer reads central registry and restricts GLB to local origin',()=>{
  const page=read('viewer.html');
