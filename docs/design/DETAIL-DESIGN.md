@@ -1,3 +1,8 @@
+### 2026-12-24 オーバーレイ優先度の回帰成功とshader命名整理
+- seamOverlayPriorityマスタ連動変更に対するterrain regression Run 51545967344のjob 159306087734 success、REG04/05/07 success。既存テストは通過したが4-way junctionの見た目合格を示すものではない。
+- terrain-blend.mjsのflowerIndex/flowerTerrainIdをoverlayIndex/overlayTerrainIdへ一般化、PBR customProgramCacheKeyをv15-registry-overlayへ更新（SHA 8ad7caac）。placement-compile.test.mjsのGLSL uniform検査も同名へ更新（SHA ca19d3c7）。固定IDを再導入しない。
+- 新命名変更後のCI・実描画・DEV2公開は未確認。次工程は四隅の複数seam交差とshader材質判定の実描画修正。旧DEV/STAGE/PROD/OW変更なし。
+
 ### 2026-12-24 境界オーバーレイ優先度のオブジェクトマスタ一元化
 - 原因：compile.mjsのseamソース判定にMAP_TILE_SEAMLESS_FLOWER_MEADOWという固定IDが埋め込まれ、共通オブジェクトマスタを唯一の管理起点とするDEV2規則に違反。PBR shader側にも同固定ID lookupが残っていた。
 - 変更：registry.jsonの花畑にseamOverlayPriority=10を登録（SHA 1bf9dd1e）。compile.mjsは隣接する両登録オブジェクトのseamOverlayPriorityを比較し、優先度が高い側をオーバーレイ材質とする（SHA dacfb212）。compilePlacements出力にseamOverlayAssetIdを追加（SHA bf3d00d8）。terrain-blend.mjsはこの登録IDをアトラスlookupに使用（SHA eda05fab）。回帰テストのshader lookupと4方向花畑fixtureを登録優先度方式へ変更（SHA 75c8404b、9f3175ce）。
