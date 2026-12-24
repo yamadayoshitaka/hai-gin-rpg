@@ -4224,3 +4224,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `07ab1b1dc7ea9467265d3779ba6d0dd412064668`：`qa/check_branching_tree_glb.py` の材質indexを0以上かつmaterial配列範囲内に限定。material欠落も拒否。
 - 検証：3コミットのGitHub反映確認。変更後のActions成功・比較シート画像の実目視は未確認。RGB分散は樹木の可視性や写真品質の証明ではない。写真PBR・スマホ実測・承認・正式登録・公開は未実施。
 - 公開：候補隔離を維持。共通registry、2D配置、旧DEV/STAGE/PROD/OWは変更なし。
+
+### 2026-12-24 樹木Cycles実画像の取得・目視と白葉修正
+- run `51592928455`、`51592941332` conclusion=success。後者のartifact `dev2-unapproved-branching-trees` id `17769978340` を実際にダウンロードし、6枚のCycles PNGと2行×3列の比較シートを目視。
+- 実画像の判定：幹と枝が裸木に近いほど疎で、葉が白い紙片状。広葉樹と針葉樹の樹形差が乏しく、遠距離LODはほぼ枯木。実写級ではなく正式承認不可。near/mid/far三角形数は両種とも2520/564/308で、形状密度の改善が必要。
+- 原因候補：葉のProcedural Noise→ColorRamp→Principled Base ColorリンクがglTFへ色として保持されず、GLB再import後に白い材質として描画される。単純な構造ゲートでは検出できなかった。
+- `e63c2053953a134410528ab116e3e7095a30df55`：`build_branching_trees_blender.py` でGLB互換の緑色PBR baseColor fallbackを使うよう変更。写真PBRではない。
+- `55904ce91ea5d5fdc5735bca43db597bf050dec5`：上記のPythonソースに混入した文字列の改行エスケープを修正。
+- 検証：修正前の実画像は確認済み。修正後のActions・実画像は未確認。未承認のまま、registry/2D/DEV2公開/旧環境不変更。次は修正後Cycles画像を比較し、枝密度・葉群と樹種固有の樹冠、商用利用可能な写真PBRを改善する。
