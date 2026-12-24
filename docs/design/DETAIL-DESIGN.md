@@ -4482,3 +4482,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 統合run 51617488507成功、統合先registry36件に樹木2種存在。公開要求送信成功。公開workflowは全map_tileに独立textureを要求し、vegetationのGLB材質方式と不整合。
 - ユーザー許可により公開専用repo mainのpublish-dev2.ymlを修正（60ae93ec4351bb25867c3c299206bff7ff56dc0b）。樹木near/mid/farの実体・SHA256検査、登録区画原本の存在検査、公開後の区画JSON照合を追加。旧環境不変更。
 - 未確認：公開run結果、実機表示。別途terrain regression 51617488517のgrass source texture検査失敗が残る。
+
+### 2026-12-25 ビューア版不一致修正
+- 公開run 51629414849は樹木検査を通過したが公開後照合でviewer/bundle mismatch: tree-lod-20261224-r60。scene.mjsはshared-walk-20261224-r59だった。
+- `fa56b3e0` scene.mjs、`a53bab9c` viewer.htmlのimport版と期待版をfirst-sector-20261225-r61へ統一。統合workflowでbundle再生成。公開・実機は再確認待ち。
