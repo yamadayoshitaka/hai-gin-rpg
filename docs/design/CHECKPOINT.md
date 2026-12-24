@@ -60,3 +60,10 @@
 - 統合先 `dev2/objects/registry.json` に残存した `MAP_TILE_PHOTO_*` 11件を削除（`dev2` commit `6b5bebb3f645243104c46ae2d8f5b4ffc8a4bf0c`）。再取得で旧写真候補0件を確認。旧GLBファイル自体の削除は未実施。
 - 公開側 `yamadayoshitaka/hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml` で承認済み共通生成自然物の内包PBR GLBを全LOD SHAで検証する条件に修正（公開repo main commit `83d1cbc983be17f11ebd106a91761a58a0c6de80`）。候補は引き続き未承認として別途検証、2D配置禁止。
 - 最新 full engine Run 51650137217: 最初のジョブ成功、後段の統合ジョブは未承認品質ゲートで失敗。4分類 Run 51650137231 成功。Pages実公開・URLの404解消は未検証。旧 `MAP_TILE_SEAMLESS_*` はdev2に残存しており、新自然物の統合未完了につき無条件削除は未実施。
+
+## 2026-12-25 旧地形16種の一括移行実装
+- 公開 Run 51651304126 は確認時点で実行中。
+- 既存dev2第一地区画の配置10926件を確認。旧地形は草5154、岩597、土242、石畳380、花畑401、林床3067、浅瀬380、川579。既存樹木126件は維持。
+- `dev2-modules/objects/map-studio/approved-tile-migration.mjs` で旧16種→新自然物のID変換を定義。中央オブジェクトマスタにapproved/active/GLB/LODが揃わない場合、全件変更を拒否するfail-closed移行。コミット `73e4b49a8165c7c1b6ecec3c0b338a4a786ac2e3`。
+- `approved-tile-migration.test.mjs` に未承認時の全件停止、承認時の変換・木/座標維持を追加。コミット `9b01741935e4c58fe5a0204b38702882d8981c1d`。CI実行結果は未確認。
+- 旧地形の2D実データ変更は未実施。候補10件未承認、品質ゲート不変更。
