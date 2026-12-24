@@ -10,7 +10,7 @@ const master={items:[row('a'),row('b',false),{...row('gone'),active:false},row('
 master.items[3].materialCandidateRequirements={surfaceType:'water',runtimeEnabled:true};
 test('compiler shares material boundaries and never creates unplaced geometry',()=>{
  const c=compilePlacements([p('a',0,0,0),p('b',1,0,4),p('gone',2,0,0)],mapPreviewObjects(master),{width:3,height:2,cellSizeM:2});
- assert.equal(c.instances.length,2);assert.equal(c.diagnostics.length,1);assert.equal(c.terrain.length,3);assert.equal(c.terrain.filter(g=>g.surfaceRole==='seam').length,1);assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,1);
+ assert.equal(c.instances.length,2);assert.equal(c.diagnostics.length,1);assert.equal(c.terrain.length,3);assert.equal(c.terrain.filter(g=>g.surfaceRole==='seam').length,1);assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,1);assert.ok(c.terrain.every(g=>g.vertices.every(Number.isFinite)&&g.normals.every(Number.isFinite)), 'terrain and seam vertices/normals must be finite');
  assert.deepEqual(c.walkCells[0].heightCorners,[0,2,0,2]);assert.deepEqual(c.walkCells[1].heightCorners,[2,4,2,4]);
  assert.equal(c.walkCells[1].walkable,false);assert.equal(c.walkCells[2].tile,null);assert.equal(c.walkCells[2].walkable,false);
  const map={width:3,height:2,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}],['b',{walkable:false}]]);
