@@ -25,4 +25,7 @@ assert(actions.actions.some(x=>x.id==='map_editor_merge_expansion'&&x.screenId==
 assert(html.includes('id="merge-expansion"'));
 assert(html.includes('component":"map-editor-merge-expansion'));
 assert(html.includes('const additions=incoming.filter('));
+const viewer=fs.readFileSync(base+'viewer.html','utf8');
+assert(viewer.includes('const registeredLods=instances=>'));
+assert.equal(viewer.split('data.lodModels=registeredLods(data.instances);').length-1,2,'both 3D entry paths must bind approved LODs');
 console.log('PASS: expanded 120x90 Erindor map, 1206 preserved placements, 728 terrain tiles and 33 trees, 2D loader and registry');
