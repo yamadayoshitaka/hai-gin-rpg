@@ -4204,3 +4204,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51591013890` failure：6 GLB生成と構造検証はsuccess、Cycles描画で `qa/render_branching_trees_cycles.py:27` の `scene.world.color` に対して `AttributeError: 'NoneType' object has no attribute 'color'`。`read_factory_settings(use_empty=True)` 後のworld未作成が原因。
 - `ae5d6d0a78718938cb7f0f065780e9be2895d125`：Cycles描画で `scene.world is None` の場合 `bpy.data.worlds.new('ReviewWorld')` を割当ててから背景色を設定。再検証待ち。
 - 既存run `51591013868` は確認時integrate進行中で樹木描画とは別ワークフロー。候補未承認、正式登録・公開なし。
+
+### 2026-12-24 樹木Cycles描画CI成功確定
+- run `51591283926` conclusion=success。Blender導入、広葉樹・針葉樹各near/mid/farの計6GLB生成、GLBヘッダーと未承認検証、Cycles CPUで6PNG描画、PNG解像度とnear>mid>far三角形数検査、artifactアップロードの全ステップsuccess。
+- artifact `dev2-unapproved-branching-trees` id `17769273558`、1,335,040 bytes。PNG実画像の目視・実写品質・写真PBR・実機FPSは未確認。GLBは未承認、registry/2D/公開環境不変更。
