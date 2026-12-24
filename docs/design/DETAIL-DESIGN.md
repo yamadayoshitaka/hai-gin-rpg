@@ -4064,3 +4064,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `qa/render_field_lod_contact_sheet.py` (`52062d3b`)：生成済GLBからPOSITIONとindicesを直接読み、15パネルの正投影SVGワイヤーフレーム一覧を生成する診断処理を追加。Python標準ライブラリのみ。GLBの形状比較用であり、PBR描画・写真品質の評価画像ではない。
 - `.github/workflows/dev2-field-prop-candidates.yml` (`d7a28361`)：一覧を`dev2-unapproved-field-prototypes` artifactに同梱。run `51581759584` 起動、結果待ち。
 - 残：ワイヤーフレーム生成合格確認、実素材PBR取り込み、実描画スクリーンショット、造形精密化、スマホ性能、共通マスタ承認・公開。旧環境・登録済資産不変更。
+
+### 2026-12-24 工程3：ワイヤーフレーム確認と写真色補正
+- run `51581759584` conclusion=success：15モデルGLBのワイヤーフレームSVGをActions artifactへ生成・アップロードする処理が成功。写真PBR実描画ではなく、形状の診断用。
+- `99f416895c8f5b9714cd3a388b8361de3499d160`：写真baseColorを埋め込む際、既定の暗い単色baseColorFactorとの乗算を回避するため `[1,1,1,1]` に変更。写真色の暗化を防止。
+- `ced436564fc1f7eb28cc2c6000f806730cbc368b`：baseColorFactorの回帰アサーションを追加。新runの検証結果待ち。
+- 未解決：実際の写真PBR素材の取得・適用、モデル精細化、テクスチャUVの適正展開、実写レンダリング画像とスマホ実測。マスタ未登録、DEV2公開未実施、旧環境不変更。
