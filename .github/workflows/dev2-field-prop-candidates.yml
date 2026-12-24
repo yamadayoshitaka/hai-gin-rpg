@@ -5,6 +5,7 @@ on:
     paths:
       - 'dev2-modules/objects/unified/engine/build_field_candidates.py'
       - '.github/workflows/dev2-field-prop-candidates.yml'
+      - 'qa/dev2-field-texture-import.test.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +22,8 @@ jobs:
           python-version: '3.11'
       - name: Build review-only GLBs
         run: python dev2-modules/objects/unified/engine/build_field_candidates.py /tmp/dev2-field-prop-candidates
+      - name: Verify licensed texture embedding and rejection gates
+        run: python qa/dev2-field-texture-import.test.py
       - name: Verify GLB headers and unapproved manifest
         run: |
           python - <<'PY'
