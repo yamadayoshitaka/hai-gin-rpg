@@ -58,7 +58,8 @@ if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates)|generated|unified\/engine\/
 const candidateURL=new URL('./'+path,location.href);
 if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
-model.addEventListener('load',()=>status.textContent='3D表示成功: '+(item.name||id)+'（GLBロード完了・写実品質合格を意味しません）',{once:true});
+const loadStarted=performance.now();
+model.addEventListener('load',()=>{const elapsed=Math.round(performance.now()-loadStarted);status.textContent='3D表示成功: '+(item.name||id)+' / '+(level||'near')+' LOD / 読込 '+elapsed+'ms（この端末・今回の計測。FPS・写実品質合格を意味しません）';},{once:true});
 model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id,{once:true});
 model.src=candidateURL.href;
 setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描画ライブラリの読み込みに失敗しました（通信制限・CDN接続を確認）';},8000);
