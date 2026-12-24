@@ -4131,3 +4131,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51584356204` conclusion=success：異常寸法PNG・偽装JPEGの追加拒否テスト合格。
 - `dee822c2ce04071e1f4833bc295216cb9b773abf`：`qa/render_field_lod_contact_sheet.py` の真横からの線画プレビューを、XZを反映した斜投影・面法線から計算した簡易陰影・深度順描画へ変更。5種類×near/mid/farの15面をSVG一覧としてActions artifactに格納する意図。これにより輪郭・面の向きの確認を改善。
 - 新Actions結果待ち。これはソフトウェアによる簡易SVG描画であり、Blender等の物理ベースレンダリングでも実写真PBR評価でもない。奥行き順の近似には誤差がある。未承認候補、registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：Blender実レンダリングの自動検証経路追加
+- run `51584356204` success：PNG/JPEG異常ペイロードの拒否テスト成功。`dee822c2` の斜投影SVGプレビュー run `51584571292` は確認時in_progress。
+- `83d5e3617de62412f18d5218c609e7e5c1f88201`：`qa/render_field_candidates_blender.py` 新設。Blenderで5自然物×3LODの候補GLBを個別インポートし、正投影カメラ・エリアライトでPNG15枚を生成。承認不可フラグを確認し、出力manifestにapproved=falseを保存。
+- `06421cccc5734330db3fe6a35491c0d9861a74de`、`d15ca77520678df8956e3b350058c2c5c7fd45dd`：`.github/workflows/dev2-field-blender-visual-review.yml` 新設。Ubuntu runnerへBlenderを導入し15枚レンダリング、枚数・ファイルサイズを検査、7日保持のActions artifactにアップロード。初回はworkflowファイルpushで起動し、以後workflow_dispatchでも再実行可能。
+- 新Blender Actionsは結果未確認。レンダリングは現在の仮色GLBであり写真PBRではない。実写真PBR素材調達、画質比較・実機FPS、承認登録・統合公開は未実施。registry、2D、旧環境不変更。
