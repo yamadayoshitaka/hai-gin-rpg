@@ -41,6 +41,8 @@ const canPlace=selectable&&placeable.has(x.id);
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
  review.textContent='写実品質: '+(passed?'合格・2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
+ if(!passed&&x.visualEvidence?.observations){const history=document.createElement('small');history.textContent='過去の造形採用履歴あり（現行写実品質ゲートの合格ではありません）。個別3D品質確認で再審査が必要です。';a.append(history);}
+ if(!passed&&x.status==='approved'){const legacy=document.createElement('small');legacy.textContent='旧ステータス approved は造形採用履歴であり、写実品質の合格・2D配置許可を意味しません。';a.append(legacy);}
  const preview=x.reviewImages?.near;
  if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.png$/.test(preview)){
   const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+' 近距離LOD参考画像（GLB実描画の最終証明ではありません）';img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
