@@ -4104,3 +4104,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `ffc9ed7155e6175fbff6466210290c09d4fab0ed`：`build_field_candidates.py` の針葉樹について、従来の4段同心球状樹冠を6段の半径漸減する枝輪に変更。near6段、mid3段、far2段、near/midには決定論的な微小XZオフセットを付け、左右完全対称を軽減。near/mid/farの三角形数削減を維持する意図。
 - 倒木改修run `51583207108` は確認時in_progress、REG05/07はsuccess。他ワークフロー結果待ち。針葉樹改修後のActionsは未確認。
 - 5種類の候補形状は一通り変更したが、自然な枝葉・写真PBR・実描画品質・モバイル実測は未達。共通registry、2D配置、旧環境不変更。未承認を維持。
+
+### 2026-12-24 工程3：15 GLBの実インデックス検査を追加
+- `ffc9ed7155e6175fbff6466210290c09d4fab0ed` の自然物候補専用run `51583335232` conclusion=success。artifact `dev2-unapproved-field-prototypes`（id `17767117975`）生成を確認。REG04/05/07、four-domain成功、full-engineは確認時in_progress。
+- `104c321a1d12fe5555d12418369b7cc992a48d0d`：`.github/workflows/dev2-field-prop-candidates.yml` に15 GLBのBINチャンク実データを読む検査を追加。全indexがPOSITION範囲内であり、三角形の3頂点が異なることを確認する。従来の件数・境界ボックスだけの検査を補強。
+- 新検査のActions結果待ち。これは面積ゼロ・裏面向き・自然な造形・写真PBRを証明しない。未承認候補、共通registry/2D/旧環境不変更。実描画比較とスマホ実測は未実施。
