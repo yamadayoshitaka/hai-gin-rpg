@@ -3924,3 +3924,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通 `objects/registry.json` の承認済み登録マップチップ16種を照合。草地 `MAP_TILE_SEAMLESS_GRASS` は `materialSource:Grass001`、石畳 `MAP_TILE_SEAMLESS_COBBLESTONE` は `PavingStones036`、岩 `MAP_TILE_SEAMLESS_ROCK` と崖 `MAP_TILE_SEAMLESS_CLIFF` は `Rock030`。各登録行は `surface.repoPath` にGLB、`texture.repoPath` に生成済みwebpを持つ。
 - `map-tiles/build_photo_glb.py` は登録マスタの寸法を読み、写真PBRのbasecolor/normal/roughnessをGLBへ格納するが、出力は `/tmp/dev2-photo-pbr/<tile>/candidate.glb` の候補であり既存承認GLBの自動更新ではない。`import_photo_pbr.py` も候補生成のみで承認マスタ変更なし。
 - 現時点では登録済みGLBのバイナリ内部に埋め込まれた色画像・法線・粗さの実データを未検査。画像品質劣化の原因を素材自体と断定しない。次工程は登録済みGLBを展開してPBRマップを検査し、実描画と対照する。未承認候補の採用・旧環境変更なし。
+
+### 2026-12-24 登録済みGLB内包PBRの読取専用監査ツール
+- `811c9d2f22ee01b1a0e5db4f21c05386f80e5e12`：`dev2-modules/objects/map-tiles/inspect_registered_glb.py` を追加。共通 `objects/registry.json` のactiveかつapprovedなマップチップのみを対象に、登録済みGLBのJSON/BINチャンク、埋込画像の形式・SHA256・サイズ、材質のbaseColor/normal/metallicRoughness参照を読取専用で検査する。失敗時は非ゼロ終了し、JSONレポート出力可能。
+- 実行例：`python dev2-modules/objects/map-tiles/inspect_registered_glb.py --output /tmp/dev2-pbr-audit.json`。既存登録GLB、2D配置、承認状態、旧環境は変更しない。
+- 未解決：監査スクリプトの実行・結果確認、画像画素の色調・反復・シームレス性の評価、実描画比較、Actions統合・DEV2公開。追加コミットは公開完了を意味しない。
