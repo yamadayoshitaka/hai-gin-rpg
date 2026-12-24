@@ -4277,3 +4277,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 共通オブジェクトマスタの実ファイル・登録APIと2D配置→3D参照経路はこの工程で未特定。現段階で別の固定オブジェクト一覧を作ると一元管理違反となるため、未検証の独立registryファイルや画面への固定IDを追加しない。
 - 次工程は共通マスタの実装位置を確定し、広葉樹・針葉樹をマスタ経由で登録、2Dエディタ配置・3D表示・距離LODを結線して検証する。登録前のGLBはActions artifact内の候補であり、DEV2公開済みアセットではない。
 - スマホ実機FPSと最終画面描画は未検証。旧DEV/STAGE/PROD/OW不変更。
+
+### 2026-12-24 樹木の共通オブジェクトマスタ候補登録
+- 正本の実装位置を特定：`dev2-modules/objects/registry.json`（変更前34件）。2D→3Dコンパイラは`dev2-modules/objects/map-studio/compile.mjs`、`assets.get(p.assetId)`からsurface.repoPath/candidateModel/activeModelを参照。
+- `5f32fda88296cfda94355e43dd5cad267a5c14c6`：正本registryに`NATURE_TREE_BROADLEAF_001`と`NATURE_TREE_CONIFER_001`を追加（計36件）。採用造形、元生成器、Actions run `51595269760`、artifact `17772307619`、3LOD三角形数、衝突・配置種別を記録。既存カテゴリ`map_tile`を使用し、独立一覧を作らない。
+- 重要：現時点では候補のみ（status=candidate,active=false,approved=false,registrationReady=false,viewerEnabled=false）。artifact内GLBは公開repositoryの実パスに存在しないため、架空のcandidateModel/activeModel/surface.repoPathを設定しない。2D/3D配置やLOD表示は未実装・未検証。実バイトのバージョン管理とruntime LOD切替を実装した後、登録状態を切り替える。
+- 旧環境不変更。DEV2統合・公開は未確認。
