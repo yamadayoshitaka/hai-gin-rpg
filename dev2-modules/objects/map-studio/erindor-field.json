@@ -1,9 +1,109 @@
 {
   "version": 1,
   "source": "DEV2 approved object master / 2D editor",
-  "title": "エリンドル",
+  "title": "エリンドル — 峡谷の街道",
   "width": 120,
   "height": 90,
   "cellSizeM": 4,
-  "placements": []
+  "placements": [],
+  "constructionStatus": "waiting-for-visual-approval",
+  "constructionPlan": {
+    "version": 1,
+    "description": "地理構成のみ。実資産IDではなく共通マスタの意味属性から承認済み配置を確定する。",
+    "seed": 20261225,
+    "baseElevationM": 3,
+    "river": {
+      "xCell": 88,
+      "bankWidthCells": 1,
+      "valleyRadiusCells": 8,
+      "valleyDepthM": 2.8,
+      "sourceGradientM": 4
+    },
+    "road": {
+      "zCell": 48,
+      "amplitudeCells": 5,
+      "periodCells": 16,
+      "halfWidthCells": 1.15,
+      "endXCell": 85
+    },
+    "hills": [
+      {
+        "x": 28,
+        "z": 16,
+        "rx": 25,
+        "rz": 18,
+        "heightM": 25
+      },
+      {
+        "x": 62,
+        "z": 15,
+        "rx": 23,
+        "rz": 18,
+        "heightM": 38
+      },
+      {
+        "x": 105,
+        "z": 25,
+        "rx": 18,
+        "rz": 21,
+        "heightM": 19
+      },
+      {
+        "x": 29,
+        "z": 75,
+        "rx": 22,
+        "rz": 14,
+        "heightM": 9
+      }
+    ],
+    "forests": [
+      {
+        "x": 22,
+        "z": 24,
+        "rx": 16,
+        "rz": 12,
+        "treeRole": "conifer_tree"
+      },
+      {
+        "x": 45,
+        "z": 68,
+        "rx": 18,
+        "rz": 13,
+        "treeRole": "broadleaf_tree"
+      },
+      {
+        "x": 106,
+        "z": 25,
+        "rx": 11,
+        "rz": 17,
+        "treeRole": "conifer_tree"
+      },
+      {
+        "x": 106,
+        "z": 66,
+        "rx": 11,
+        "rz": 15,
+        "treeRole": "broadleaf_tree"
+      }
+    ],
+    "meadows": [
+      {
+        "x": 55,
+        "z": 36,
+        "rx": 17,
+        "rz": 7
+      },
+      {
+        "x": 68,
+        "z": 66,
+        "rx": 10,
+        "rz": 9
+      }
+    ],
+    "props": {
+      "spacingCells": 3,
+      "forestTreeProbability": 0.57,
+      "rockProbability": 0.055
+    }
+  }
 }

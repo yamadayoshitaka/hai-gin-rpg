@@ -124,6 +124,7 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
+          node --test dev2/objects/map-studio/field-construction.test.mjs
           # Block integration/public dispatch until every new asset passes visual review and the sole 2D map is populated.
           python3 dev2/objects/unified/engine/nature/release_gate.py --release
           node --test dev2/objects/map-studio/rebuild.test.mjs

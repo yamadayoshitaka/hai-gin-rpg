@@ -47,5 +47,24 @@
   "localRevisedIndividualViewsPassed": 4,
   "localRevisedGlbValidated": 12,
   "bundleRun": 51645219340,
-  "bundleResult": "success"
+  "bundleResult": "success",
+  "fieldPlanBaseCommit": "e0e4c38ed62f296b3100ed0f6e15bf4c07d7105e",
+  "fieldPlanTitle": "エリンドル — 峡谷の街道",
+  "fieldPlanGroundCount": 10800,
+  "fieldPlanPropCount": 259,
+  "fieldPlanTotal": 11059,
+  "fieldPlanMissingRoles": [
+    "grassland",
+    "sand",
+    "river",
+    "forestfloor",
+    "flowermeadow",
+    "road",
+    "shrub",
+    "rock",
+    "grass"
+  ],
+  "fieldPlanRegressionPassed": 146,
+  "fieldPlanActualApply": "blocked; unapproved required roles",
+  "fieldPlanRender": "not performed"
 }
