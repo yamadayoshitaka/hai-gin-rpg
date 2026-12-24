@@ -4070,3 +4070,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `99f416895c8f5b9714cd3a388b8361de3499d160`：写真baseColorを埋め込む際、既定の暗い単色baseColorFactorとの乗算を回避するため `[1,1,1,1]` に変更。写真色の暗化を防止。
 - `ced436564fc1f7eb28cc2c6000f806730cbc368b`：baseColorFactorの回帰アサーションを追加。新runの検証結果待ち。
 - 未解決：実際の写真PBR素材の取得・適用、モデル精細化、テクスチャUVの適正展開、実写レンダリング画像とスマホ実測。マスタ未登録、DEV2公開未実施、旧環境不変更。
+
+### 2026-12-24 工程3：候補品質ゲートと素材出典のmanifest明示
+- `d099686aa08f9730f2c8d8abfc5d865390e4fd16`：自然物15 LOD候補のmanifestにtextureProvenance（素材を入力した場合の申告license/sourceUrl/materials）とqualityGatesを追加。未入力時はnull。写真PBR検証、形状目視、衝突、実行時LOD、実機性能、公開許可はいずれもfalseで、試作を完成品と誤認させない。
+- `dd6cfe6668a2727eb17630963e440ca2340af6d9`：候補CIでregistryMutation=false、publishEligible=false、品質ゲート全false、実素材なしの出典nullを検査。
+- 共通registryと2D配置は変更しない。出典は自己申告の保存であり真正性を実証するものではない。Actions実行結果、実素材導入、目視検証、承認、DEV2公開は未確認。次はCI成否を確認し、商用利用可能な実素材と造形品質を進める。
