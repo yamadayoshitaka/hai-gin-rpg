@@ -4195,3 +4195,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `665c7752c949ec92efd3b3408fe966d4328ec9c8`：`qa/render_branching_trees_cycles.py` で6候補をCycles CPU 24samples、480x480、デノイズ有効で描画。
 - `ce73f8219cfaaca3d2d4fb989e31c8adfffd8262`：`dev2-branching-trees.yml` に6PNG検査とnear>mid>farの三角形数ゲートを追加。最新版CIの結果は未確認。
 - GLBのCyclesレンダリング時に手続き型ノードがGLBへ完全に保持されるとは限らないため、描画での実効材質は別途確認が必要。実写級品質・実機FPS・写真PBR・目視承認・registry登録・2D配置・公開は未実施。人物バッチと旧環境は変更なし。
+
+### 2026-12-24 樹木Cycles CI失敗原因と修正
+- run `51590412132` failure：Blenderインストールsuccess、GLB生成ステップで `build_branching_trees_blender.py` 72行目の文字列リテラル `\\n` 混入による `SyntaxError: unexpected character after line continuation character`。GLB生成以降の検査とCycles描画は未実行。
+- `2c12f50694f2c8a73bc0c01839f556931d23997f`：該当 `\\n` を実改行へ修正。再実行結果は未確認。樹木候補未承認、正式登録・公開なし。
