@@ -8,14 +8,14 @@ const parse=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const registry=parse('../registry.json'),hierarchy=parse('./world-hierarchy.json');
 const item=(id,status='approved',extra={})=>({id,categoryId:'map_tile',assetType:'terrain_surface',status,active:status==='approved',approved:status==='approved',surface:{repoPath:'dev2-modules/objects/unified/engine/candidates/'+id+'/near.glb'},collision:{type:'mesh',walkable:true},...extra});
 const placement=(assetId,x,z,height=0,extra={})=>({assetId,x,z,height,...extra});
-test('one master-driven 2D layout only; no retired reference or unapproved placements',()=>{
+test('one master-driven 2D layout only; no retired references or unregistered placements',()=>{
  const layouts=hierarchy.nodes.filter(x=>x.layoutPath).map(x=>x.layoutPath);
  assert.equal(layouts.length,1);
  assert.equal(readdirSync(new URL('./',import.meta.url)).filter(x=>/^erindor-(area-|sector-|layout[.]json)/.test(x)).length,0);
  assert(!registry.items.some(x=>/^MAP_TILE_(SEAMLESS|PHOTO)_/.test(x.id)));
  const field=parse('./'+layouts[0]);const approved=mapPreviewObjects(registry);
  assert(field.placements.every(p=>approved.has(p.assetId)));
- assert(registry.items.filter(x=>x.generationRecipeKey&&x.status==='candidate').every(x=>!approved.has(x.id)));
+ assert(registry.items.filter(x=>x.generationRecipeKey&&x.active!==false&&!['deleted','disabled','retired'].includes(x.status)).every(x=>approved.has(x.id)));
 });
 test('candidate/deleted objects cannot enter placement or compile even with a candidate GLB',()=>{
  const graph=mapPreviewObjects({items:[item('ok'),item('candidate','candidate',{candidateModel:'generated/bad.glb'}),item('gone','deleted')]});
