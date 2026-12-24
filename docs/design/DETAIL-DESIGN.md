@@ -1,3 +1,8 @@
+### 2026-12-24 PBR曲線修正の統合トリガー欠落を修復
+- 原因：.github/workflows/dev2-integrate.yml のpush.pathsにterrain-blend.mjsがなく、PBRシェーダー単独変更60129ccfで統合Actionsが起動しない。プレビュー・回帰の成功だけではDEV2公開へ反映できない。
+- 対象：.github/workflows/dev2-integrate.yml。dev2-modules/objects/map-studio/terrain-blend.mjsを監視対象に追加。コミット703aa7ab42216e30a5dac4da3fa72c542d39d28d。統合・公開は新Actions結果の確認が必要。
+- PBR曲線変更60129ccfのプレビュー/REG05/REG07成功を確認、地形回帰のソフトウェア描画実行中。実描画評価・実機確認は未了。
+
 ### 2026-12-24 PBR地表の材質境界を大曲線へ同期
 - 原因：terrain-blend.mjsの地表材質選択はfloor(terrainXZ/terrainCell)でセル単位の矩形境界に固定され、幾何シームだけ湾曲しても四角い色パッチが残る。
 - 対応：terrain-blend.mjsにcurvedTerrainIdを追加。左・上に接する異材質の登録IDを調べ、シームと同じsin²包絡の0.28セル＋大曲線の輪郭内で元の材質IDを選ぶ。地表PBRのalbedo/normal/roughnessすべてが共通の選択関数を通る。存在しないIDを創作せず、共通登録材質のみ参照。shader cache keyをv9へ更新。コードSHA60129ccf30c98c53ddadba157354e0f455471378。
