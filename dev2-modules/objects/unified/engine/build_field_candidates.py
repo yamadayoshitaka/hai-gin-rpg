@@ -90,21 +90,29 @@ def build(name,path,texture_root=None,texture_manifest=None):
   assert texture_manifest is not None
   for mat_name,entry in texture_manifest.get("materials",{}).items():
    if mat_name not in COLORS:raise ValueError("unknown material: "+mat_name)
-   relative=entry.get("baseColor")
-   if not relative:continue
-   source=(texture_root/relative).resolve()
-   if not source.is_relative_to(texture_root.resolve()) or not source.is_file():raise ValueError("invalid texture path")
-   data=source.read_bytes()
-   digest=hashlib.sha256(data).hexdigest()
-   if digest!=entry.get("sha256"):raise ValueError("texture checksum mismatch")
-   mime=mimetypes.guess_type(str(source))[0]
-   if mime not in ("image/jpeg","image/png","image/webp"):raise ValueError("unsupported texture format")
-   blob+=bytes([0])*((-len(blob))%4)
-   offset=len(blob);blob+=data
-   doc["bufferViews"].append({"buffer":0,"byteOffset":offset,"byteLength":len(data)})
-   doc.setdefault("images",[]).append({"bufferView":len(doc["bufferViews"])-1,"mimeType":mime})
-   doc.setdefault("textures",[]).append({"source":len(doc["images"])-1})
-   doc["materials"][list(COLORS).index(mat_name)]["pbrMetallicRoughness"]["baseColorTexture"]={"index":len(doc["textures"])-1}
+   mat=doc["materials"][list(COLORS).index(mat_name)]
+   for role in ("baseColor","normal","roughness"):
+    relative=entry.get(role)
+    if not relative:continue
+    source=(texture_root/relative).resolve()
+    if not source.is_relative_to(texture_root.resolve()) or not source.is_file():raise ValueError("invalid texture path")
+    data=source.read_bytes()
+    digest=hashlib.sha256(data).hexdigest()
+    expected=entry.get("sha256") if role=="baseColor" else entry.get(role+"Sha256")
+    if digest!=expected:raise ValueError("texture checksum mismatch")
+    mime=mimetypes.guess_type(str(source))[0]
+    if mime not in ("image/jpeg","image/png"):raise ValueError("unsupported texture format")
+    blob+=bytes([0])*((-len(blob))%4)
+    offset=len(blob);blob+=data
+    doc["bufferViews"].append({"buffer":0,"byteOffset":offset,"byteLength":len(data)})
+    doc.setdefault("images",[]).append({"bufferView":len(doc["bufferViews"])-1,"mimeType":mime})
+    doc.setdefault("textures",[]).append({"source":len(doc["images"])-1})
+    texture_index=len(doc["textures"])-1
+    if role=="baseColor":mat["pbrMetallicRoughness"]["baseColorTexture"]={"index":texture_index}
+    elif role=="normal":mat["normalTexture"]={"index":texture_index}
+    else:
+     mat["pbrMetallicRoughness"]["metallicRoughnessTexture"]={"index":texture_index}
+     mat["pbrMetallicRoughness"]["metallicFactor"]=0
   doc["buffers"][0]["byteLength"]=len(blob)
  js=json.dumps(doc,separators=(",",":")).encode()
  js+=b" "*((-len(js))%4);blob+=bytes([0])*((-len(blob))%4)
