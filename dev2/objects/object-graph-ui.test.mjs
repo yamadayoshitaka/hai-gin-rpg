@@ -125,6 +125,17 @@ test('nature candidates track five visual improvement cycles without automatic a
  assert(source.includes("'approved':False,'active':False,'registrationReady':False"));
 });
 
+test('exhausted nature revision is rejected before any candidate files are written',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ const preflight=source.indexOf('for recipe,_ in rows:');
+ const cap=source.indexOf('assert previous_cycle<5',preflight);
+ const staging=source.indexOf('for recipe,meta in rows:',preflight);
+ const mkdir=source.indexOf('directory.mkdir(',staging);
+ const copy=source.indexOf('shutil.copyfile(',staging);
+ assert(preflight>=0 && cap>preflight && staging>cap && mkdir>staging && copy>mkdir,
+  'All revision caps must be checked before any directory creation or GLB/image copy');
+});
+
 test('grassland flower meadow and independent grass clumps are all rebuilt',()=>{
  const recipes=JSON.parse(read('unified/engine/nature/recipes.json'));
  assert.deepEqual(recipes.revisionKeys,['grassland','flowermeadow','grass']);
