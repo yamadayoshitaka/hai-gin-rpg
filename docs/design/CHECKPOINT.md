@@ -157,3 +157,8 @@
 - 統合Run `51655554758` は失敗。GLB27件の整合性は成功、2D品質ゲートテスト6件中5件成功・1件失敗。失敗は `field-construction.test.mjs` の旧テストが `qualityReview:{photorealistic:true}` のみで合格すると誤期待したため。現仕様は4項目とevidence必須。
 - テストの合格モックを `reviewedQuality`（全品質項目とevidence）へ修正。コミット `f09ad00918911ddf2878601d683d3d1a0c676cc4`。本番の品質未審査GLBは一切承認していない。
 - 再統合と公開3D描画は未確認。残工程はCI、個別GLB品質審査、合格登録、2D配置、3D実描画の5つ。
+
+## 2026-12-25 個別3Dビューアの写実品質表示
+- `viewer.html` に共通マスタ `isPhotorealisticApproved` を適用し、マップチップ個別表示で造形/PBR材質/継ぎ目/スマホ性能の合否・未審査、証拠有無、2D配置可否を表示。GLBのload成功と写実品質の合格を明確に区別。コミット `74e7199a96be29c7b88dbc2647e85b34c13740c7`。
+- `object-graph-ui.test.mjs` にビューアの品質表示回帰テスト追加。コミット `dba8ba2886a684d4d04bddac2e0b40ea104c0f49`。
+- 統合Run `51655692189` は確認時点queued。個別GLB実描画による品質審査、合格記録、2D配置、公開3D確認は未完了。
