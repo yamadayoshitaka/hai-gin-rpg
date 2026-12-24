@@ -101,6 +101,15 @@ jobs:
           p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           PY
           done
+          # Never ship retired map tiles or old GLBs after isolated module sync.
+          if find dev2/objects/map-tiles/glb dev2/objects/map-tiles/photo-candidates -type f 2>/dev/null | grep -q .; then
+            echo 'ERROR: legacy map tile GLBs or photo candidates survived rsync' >&2
+            exit 1
+          fi
+          if grep -Eq 'MAP_TILE_(SEAMLESS|PHOTO)_' dev2/objects/registry.json; then
+            echo 'ERROR: legacy map tile IDs remain in registry' >&2
+            exit 1
+          fi
           # Route DEV2-only domain previews to shared candidate viewer; no domain master changes.
           python3 - <<'PY'
           import json
