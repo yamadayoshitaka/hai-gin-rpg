@@ -144,7 +144,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const key='seam:'+source.instance.assetId;
   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:source.instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
   const b=groups.get(key),base=b.vertices.length/3,steps=12;
-  const h=(x,z)=>{const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
+  const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
    if([a,bb,cc,dd].some(n=>n==null))return null;
    return (a*(1-u)+bb*u)*(1-v)+(cc*(1-u)+dd*u)*v;};
@@ -155,8 +155,9 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
     // Height follows the same shared-corner ground; keep a tiny depth offset.
-    const y=h(x,z);b.vertices.push(x*s,(y??source.y)+.006,z*s);
-    b.normals.push(0,1,0);b.uvs.push(x*s/4,z*s/4);
+    const y=h(x,z);if(y===null)throw Error('seam height not defined '+edge.id);b.vertices.push(x*s,y+.012,z*s);
+    const epsilon=.015,dx=(h(Math.min(width-.0001,x+epsilon),z)??y)-(h(Math.max(0,x-epsilon),z)??y),dz=(h(x,Math.min(height-.0001,z+epsilon))??y)-(h(x,Math.max(0,z-epsilon))??y),len=Math.hypot(dx/(2*epsilon*s),1,dz/(2*epsilon*s));
+    b.normals.push(-dx/(2*epsilon*s*len),1/len,-dz/(2*epsilon*s*len));b.uvs.push(x*s/4,z*s/4);
    }
   }
   for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
