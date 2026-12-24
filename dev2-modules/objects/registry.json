@@ -28,7 +28,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "grass",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -58,7 +58,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "soil",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -88,7 +88,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "cobblestone",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -119,7 +119,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "rock",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -149,7 +149,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "sand",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -179,7 +179,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "snow",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -209,7 +209,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "ice",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -239,7 +239,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "mud",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -269,7 +269,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "river",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -308,7 +308,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "waterfall",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -347,7 +347,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "shallows",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -386,7 +386,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "forest_floor",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -416,7 +416,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "flower_meadow",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -447,7 +447,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "wasteland",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -477,7 +477,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "lava",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
@@ -507,7 +507,7 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "tileId": "cliff",
-      "status": "registered",
+      "status": "approved",
       "active": true,
       "approved": true,
       "surface": {
