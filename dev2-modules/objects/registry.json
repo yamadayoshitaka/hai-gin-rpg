@@ -1357,6 +1357,116 @@
         "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb"
       },
       "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success"
+    },
+    {
+      "id": "CHANDELIER_001",
+      "name": "シャンデリア",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "CHANDELIER_002",
+      "name": "木製シャンデリア",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "BENCH_001",
+      "name": "ベンチ",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "KITCHEN_COUNTER_001",
+      "name": "キッチンカウンター",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "HEARTH_001",
+      "name": "暖炉",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "BED_001",
+      "name": "ベッド",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "WARDROBE_001",
+      "name": "収納家具",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "RUG_001",
+      "name": "敷物",
+      "categoryId": "furniture",
+      "domain": "object",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "BUILDING_REF_001",
+      "name": "建造物参考原画",
+      "categoryId": "building",
+      "domain": "building",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
+    },
+    {
+      "id": "PERSON_REF_001",
+      "name": "人物参考原画",
+      "categoryId": "person",
+      "domain": "person",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": false,
+      "registrationReady": false
     }
   ]
 }
