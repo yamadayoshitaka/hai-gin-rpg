@@ -179,7 +179,7 @@ try{
  }
  // Sector prefetch bridge: reads the active walk position, only fetches authored 2D layouts.
  // This does not yet attach sector geometry to Three.js; do not claim seamless rendering.
- const {createSectorStreamer,ERINDOR_GRID}=await import('./continent-streamer.mjs');
+ const {createSectorStreamer,ERINDOR_GRID,continentCellFromLocalMeters}=await import('./continent-streamer.mjs');
  const hierarchyResponse=await fetch('./world-hierarchy.json',{cache:'no-store'});
  if(!hierarchyResponse.ok)throw Error('大陸マスタ取得失敗');
  const hierarchy=await hierarchyResponse.json();
@@ -211,8 +211,9 @@ try{
  const sectorTimer=setInterval(()=>{
   const position=window.DEV2_MAP_WALK_POSITION;
   if(!position||sectorBusy)return;
-  const x=baseColumn*grid.sectorWidth+Math.floor(position.x/ERINDOR_GRID.cellSizeM);
-  const z=baseRow*grid.sectorHeight+Math.floor(position.z/ERINDOR_GRID.cellSizeM);
+  const continentCell=continentCellFromLocalMeters(position.x,position.z,baseColumn,baseRow);
+  if(!continentCell)return;
+  const {x,z}=continentCell;
   const cell=Math.floor(x/ERINDOR_GRID.sectorWidth)+','+Math.floor(z/ERINDOR_GRID.sectorHeight);
   if(cell===lastSectorCell)return;
   sectorBusy=true;
