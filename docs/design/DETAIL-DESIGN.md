@@ -4271,3 +4271,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `b7c3bd0e0ca66bce4314e3fb02113ea34500785a` に対応する樹木生成Actions run `51595060645` はcompleted/success。artifact `dev2-unapproved-branching-trees` id `17770454227`、1,562,459 bytes。生成・GLB/PBR構造・Cycles6枚・比較シートのワークフロー完了を確認。
 - `30849d5fdd5ad8df6a3059d5c1c42a0e038ecfa5` に対応する三角形数固定ゲート付きrun `51595269760` は確認時in_progress。厳密ゲートの結果、画像のピクセル一致、実機FPSは未確認。
 - ユーザー採用の造形基準を維持。registry登録・2D配置・公開は未実施。旧環境不変更。
+
+### 2026-12-24 樹木採用LOD回帰検査完了・登録工程の境界
+- `30849d5fdd5ad8df6a3059d5c1c42a0e038ecfa5` に対するActions run `51595269760` はcompleted/success。artifact `dev2-unapproved-branching-trees` id `17772307619`（1,562,458 bytes）。6GLB生成、PBR/normal、near=8388・mid=1748・far=692の両樹種固定LODゲート、Cycles画像生成を通過。
+- 共通オブジェクトマスタの実ファイル・登録APIと2D配置→3D参照経路はこの工程で未特定。現段階で別の固定オブジェクト一覧を作ると一元管理違反となるため、未検証の独立registryファイルや画面への固定IDを追加しない。
+- 次工程は共通マスタの実装位置を確定し、広葉樹・針葉樹をマスタ経由で登録、2Dエディタ配置・3D表示・距離LODを結線して検証する。登録前のGLBはActions artifact内の候補であり、DEV2公開済みアセットではない。
+- スマホ実機FPSと最終画面描画は未検証。旧DEV/STAGE/PROD/OW不変更。
