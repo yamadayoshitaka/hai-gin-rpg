@@ -1,3 +1,10 @@
+### 2026-12-24 境界の有機的曲線改修（第二調波）
+- 実描画after-overview.pngの地形境界には直線・階段状の輪郭が残る。単一の広い曲線のみでは自然な起伏が不足。
+- compile.mjsのseam輪郭に低周波第二調波 +.04*sin(2*pi*t+ax*.73-az*1.11)を追加し、sin(pi*t)^2の包絡線で端点変位をゼロに維持。48分割の既存メッシュ・2D配置・共通オブジェクトマスタは維持。SHA 38d728d8ff61b8ff4769b26cb581b6ce4f06b19a。
+- terrain-blend.mjsのterrainCurveにも同一の第二調波を追加し、GLSL PBR材質境界とseam幾何を一致。shader cache key v14。SHA 02c6328c3d7b772daf67b4773204f8549865fc31。
+- placement-compile.test.mjsに位相一致、端点接続、隣接サンプルの滑らかさ検査を追加。SHA eda93380c5af51be93d1551e48c13d7cc4feb3af。
+- CI terrain regression Run 51544695754起動済み、結果未確認。DEV2統合・実描画・公開・Android実機の検証も未確認。輪郭の見た目が改善したとは未判定。
+
 ### 2026-12-24 花畑uniform修正の最終Actionsと実描画評価
 - uniform方式SHA 02618ac3のcontinent Run 51539995947 success（以前のGLSL fragment '$' compile error解消）、integration 51539996077 success、map preview 51539996001 success、REG04/05/07 success。terrain regression 51539996030は廃止方式の旧テストによるfailure。テスト置換SHA f51090a5のterrain regression Run 51540156526 success、REG04/05/07 success。
 - Run 51540156526の成果物17749077107を取得しafter-3d.png/after-overview.pngを実際に目視。花畑の黄色い領域は不規則な輪郭を示すが、近景の縁と俯瞰の地形境界には階段状の輪郭が残る。写実品質は未達。metrics: errors=[]、after loadMs=1573、SwiftShader rafFps=9.4176（Android実機FPSではない）。
