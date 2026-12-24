@@ -4152,3 +4152,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51585031814` conclusion=failure。GLB生成・Blender/NumPy導入・glTFインポートは成功。最初のレンダリング開始時に`Couldn't open libEGL.so.1`、Blenderプロセスabort(exit 134)。画像は未生成。
 - `23b3dc39c09d17e03e082c057128b393c16187c5`：`.github/workflows/dev2-field-blender-visual-review.yml` に`libegl1 libgl1 libopengl0 libgl1-mesa-dri`を追加し、`LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless`でheadless描画。修正後結果待ち。
 - 候補は未承認、写真PBR未適用。registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：Blender実レンダリングCI成功
+- run `51585370194` conclusion=success。GLB生成、Blender/Mesa/NumPy導入、15候補のBlender描画、PNGシグネチャ・640×640・5種類×3LOD網羅・アップロードの全ステップsuccess。
+- 成果物 `dev2-unapproved-blender-visual-review`、artifact id `17767239196`、約3.89MB、保存期間7日。現時点ではPNG個々の画像を目視比較していないため写実性・形状品質の承認はしていない。
+- 実写真PBR素材適用、見た目の目視評価、実機FPS、共通registry承認登録・DEV2統合公開は未実施。registry/2D/旧環境不変更。
