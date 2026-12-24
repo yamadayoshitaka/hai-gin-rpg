@@ -3473,3 +3473,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - コミット `0758fd8225af142cf74e213a64d39bcfc9c041ed`：`dev2-modules/objects/map-tiles/build_tile_glb.py` の三角形インデックス順序を `a,c,b,b,c,d` に修正。従来の `a,b,c,b,d,c` はX/Zグリッドの面法線が下向きとなり、裏面カリングで地表が消える危険があった。
 - `validate_glb` でBIN chunk、インデックス境界、最初の三角形の上向き面方向を検証し再発を検出。未承認候補生成バッチのみ変更。承認済みGLBの再生成や公開への強制反映なし。
 - Actions実行結果・実描画の品質・統合公開は未確認。
+
+### 2026-12-24 GLB検証失敗の原因と修正
+- コミット `0758fd82` の6ワークフロー中、REG04 `51475411869`、REG05 `51475411895`、REG07 `51475411855`、terrain regression `51475411863`、isolated integration `51475411816` はsuccess。candidate validation `51475411813` はfailure。
+- 失敗job `159074714889` のログ：`ValueError: invalid BIN chunk`。原因は検証器のBIN識別子がPythonのエスケープされた文字列 `b'BIN\\x00'` として誤記されていたこと。生成器の出力は `b'BIN\\0'` を使用。
+- 修正コミット `6d38008d10133fcce907cef770e7c4d1306b055d` で検証側を `b'BIN\\0'` に統一。再検証結果は未確認。承認済み資産・旧環境は変更なし。
