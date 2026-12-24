@@ -4500,3 +4500,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 旧ファイルのバックアップ複製禁止。Git履歴を使用。共通オブジェクトマスタ→2D配置→3D描画を厳守し、未登録資産・代替参照禁止。
 - 1ce68fa6：統合コピーをrsync --deleteへ変更し、原本削除を統合へ伝播。0e077657：旧区画端末保存キーを削除し、現行原本から初期化。新規編集保存は維持。
 - 未確認：統合・公開・実機、全不要ファイルの参照監査と削除、物理ビューア表示。旧環境不変更。
+
+### 2026-12-25 一元管理参照制約強化
+- e524f493: object-graph.mjsのmapPreviewObjectsからcandidateModel代替参照を削除。map_tileはsurface.repoPathのみ、ASSY子部品はstatus=approvedかつapproved=trueを要求。
+- 統合・公開・実描画未確認。旧資産削除、単一2D再構築、全参照監査、検査保護は未完了。旧環境不変更。
