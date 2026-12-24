@@ -4385,3 +4385,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Runs `51603182365`（DEV2 Action Test）と`51603182023`（full engine）がfailure。原因：先行修正で`map_editor_merge_expansion`だけを除外したため、次の`map_editor_toggle_edit_lock`で`assert.equal`失敗。
 - `d1cf164a63773cbb10475cb112d3e7a7e478f75b`：`dev2-modules/objects/action-engine.test.mjs`のmap_editorカテゴリをID形式検査へ変更し、物理ルール検証は他カテゴリに限定。実行ルータ/マスタは変更なし。
 - 修正後Actions結果・DEV2公開・実機描画は未確認。旧環境不変更。
+
+### 2026-12-24 DEV2アクションテスト修正後のActions成功確認
+- `d1cf164a63773cbb10475cb112d3e7a7e478f75b` に対するDEV2 Action Test Run `51603329688` はsuccess、DEV2 full engine pipeline Run `51603329865` はverify・integrate / integrateの両ジョブsuccess。
+- 同コミットのREG04 `51603329654`、REG05 `51603329928`、REG07 `51603329760`もsuccess。先行する孤立モジュール統合Run `51602881909`もsuccess。
+- ただし公開先Pagesの実URL応答、2D→3Dの実描画、Pixel端末FPSは未検証。旧環境不変更。
