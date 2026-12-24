@@ -3958,3 +3958,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - DEV2 terrain regression Run `51577589648` は failure。Live registry placement compiler regression 25件中24成功・1失敗。`four-way PBR junction prioritizes registered overlay from all four directions` が旧 `dev2-registered-pbr-v18-periodic-uv-` cache keyを要求。実装v19との不整合であり境界優先処理そのものの失敗ではない。
 - `d8b9b8ff0b770947dc999093f0835527394f6fed`：`placement-compile.test.mjs` のcache key断言を `dev2-registered-pbr-v19-continuous-warp-` に更新。四方向の登録優先順位検査は維持。描画/マスタ/2D配置は不変。
 - 未解決：修正後の全回帰、実描画撮影・画像比較・品質判定、統合公開状況。
+
+### 2026-12-24 実描画画像の初回目視評価
+- 成功済みRun `51575936261` のArtifact `17762724754`（`dev2-real-map-comparison`）を実際に取得・展開。`after-3d-desktop-scene.png` (1280x713)、`after-3d-desktop-zoom.png`、`after-3d-scene-detail.png` を目視確認。画像はv19連続UV変形以前の状態。
+- 判定：画質不合格。草地に大きな黄色い円形斑点が多数、岩山と草地の境界に明るい帯、石畳街道の白飛び気味の色、遠景の平坦さが残る。画像上の異常を確認したが根本原因（GLB原画像、シェーダー境界、2D配置）は未確定。
+- Artifact metrics.json：SwiftShader CPUモバイルビューポートのafter rafFps約6.04、loadMs 1207、errorsなし。実機PixelのFPSではなく品質合格根拠にしない。
+- v19改修後Run `51577743759` は記録時点で実行中、監査Artifact `17764826402` は取得可能。次にv19画像を同一視点で比較し、黄色い斑点と境界の改善を定量・目視評価する。撮影済み旧画像の削除は新画像確認後に限る。
