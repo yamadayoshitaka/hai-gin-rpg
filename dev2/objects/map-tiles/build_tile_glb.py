@@ -21,6 +21,16 @@ RELIEF = {
     'moss':(.045,2.0),'boulders':(.48,.8),'sand':(.075,1.1),
     'gravel':(.09,3.0),'pebbles':(.07,3.5),'snow':(.11,.7),'dirty_snow':(.09,1.5)
 }
+# Canonical dry-ground tiles. Water, waterfall and lava need their dedicated
+# registered runtime/assembly, not an invented static ground substitute.
+RELIEF.update({
+    'soil':(.085,1.9),'cobblestone':(.025,3.0),
+    'ice':(.018,1.0),'mud':(.09,1.5),
+    'flower_meadow':(.055,2.4),'wasteland':(.19,1.3),
+    'cliff':(.38,.9)
+})
+NON_GROUND={'river','waterfall','shallows','lava'}
+
 def surface_height(x,z,shape,material):
     amplitude,freq=RELIEF[material]
     edge=max(0.,min(1.,(6-max(abs(x),abs(z)))/1.5))
@@ -60,9 +70,33 @@ def generate(path,material,shape='slope',segments=24):
     out=b'glTF'+struct.pack('<II',2,12+8+len(j)+8+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(out)
     return {'material':material,'shape':shape,'glb':path.name,'bytes':len(out),'approved':False,'geometryStatus':'procedural-candidate','vertices':len(verts)//3,'triangles':len(indices)//3}
+def registered_tiles(registry_path):
+    """Read only live canonical map-tile records; never revive retired candidates."""
+    registry=json.loads(Path(registry_path).read_text(encoding='utf-8'))
+    seen=set()
+    for item in registry['items']:
+        if item.get('categoryId')!='map_tile' or item.get('active') is False or item.get('status') not in ('registered','candidate'):
+            continue
+        tile=item.get('tileId')
+        if not tile or not item.get('id') or tile in seen:
+            continue
+        seen.add(tile)
+        yield item
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--segments',type=int,default=24);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--segments',type=int,default=24);p.add_argument('--registry',help='Canonical registry.json (candidate-only output)');args=p.parse_args()
     folder=Path(args.output);entries=[]
-    for m in MATERIALS:entries.append(generate(folder/(m+'.glb'),m,segments=args.segments))
+    if args.registry:
+        for item in registered_tiles(args.registry):
+            tile=item['tileId']
+            # Unsupported types must not be substituted with a misleading legacy material.
+            if tile in NON_GROUND or tile not in RELIEF:
+                entries.append({'objectId':item['id'],'tileId':tile,'status':'requires-dedicated-generator' if tile in NON_GROUND else 'unsupported','approved':False})
+                continue
+            result=generate(folder/(tile+'.glb'),tile,segments=args.segments)
+            result.update({'objectId':item['id'],'tileId':tile,'status':'candidate','sourceRegistry':str(args.registry)})
+            entries.append(result)
+    else:
+        for m in MATERIALS:entries.append(generate(folder/(m+'.glb'),m,segments=args.segments))
     (folder/'manifest.json').write_text(json.dumps({'schemaVersion':1,'status':'unapproved','entries':entries},indent=2)+'\n')
 if __name__=='__main__':main()
