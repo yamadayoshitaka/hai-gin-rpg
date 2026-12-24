@@ -4058,3 +4058,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `14e14071c132657b929259854e5016cdb9761bb7`：広葉樹・針葉樹・低木・巨岩・倒木の5種にnear/mid/farの3段階GLBを隔離生成し、manifestに各段階のファイル名と三角形数を出力。未承認のまま、共通マスタ・2Dマップには自動登録しない。
 - `b01b555b73517cf536ba62d527d6964c41094b73`：15個のGLB構造、法線/UV、LOD三角形数単調減少をCI検証。run `51581594334` 起動、結果待ち。
 - LODは形状削減のみで、実行時距離切替・インスタンシング・スマホ実測・自然な樹形・写真PBR実素材の適用は未完了。既存公開画面や旧環境は不変更。
+
+### 2026-12-24 工程3：15候補のワイヤーフレーム一覧をActions成果物に追加
+- run `51581594334` conclusion=success：5種×near/mid/farの15 GLB構造とLOD三角形数の検証合格。
+- `qa/render_field_lod_contact_sheet.py` (`52062d3b`)：生成済GLBからPOSITIONとindicesを直接読み、15パネルの正投影SVGワイヤーフレーム一覧を生成する診断処理を追加。Python標準ライブラリのみ。GLBの形状比較用であり、PBR描画・写真品質の評価画像ではない。
+- `.github/workflows/dev2-field-prop-candidates.yml` (`d7a28361`)：一覧を`dev2-unapproved-field-prototypes` artifactに同梱。run `51581759584` 起動、結果待ち。
+- 残：ワイヤーフレーム生成合格確認、実素材PBR取り込み、実描画スクリーンショット、造形精密化、スマホ性能、共通マスタ承認・公開。旧環境・登録済資産不変更。
