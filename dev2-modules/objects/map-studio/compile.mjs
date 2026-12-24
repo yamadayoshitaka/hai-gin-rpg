@@ -155,8 +155,9 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
     // Height follows the same shared-corner ground; keep a tiny depth offset.
-    const y=h(x,z);b.vertices.push(x*s,(y??source.y)+.006,z*s);
-    b.normals.push(0,1,0);b.uvs.push(x*s/4,z*s/4);
+    const y=h(x,z);if(y===null)throw Error('seam height not defined '+edge.id);b.vertices.push(x*s,y+.012,z*s);
+    const epsilon=.015,dx=(h(Math.min(width-.0001,x+epsilon),z)??y)-(h(Math.max(0,x-epsilon),z)??y),dz=(h(x,Math.min(height-.0001,z+epsilon))??y)-(h(x,Math.max(0,z-epsilon))??y),len=Math.hypot(dx/(2*epsilon*s),1,dz/(2*epsilon*s));
+    b.normals.push(-dx/(2*epsilon*s*len),1/len,-dz/(2*epsilon*s*len));b.uvs.push(x*s/4,z*s/4);
    }
   }
   for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
