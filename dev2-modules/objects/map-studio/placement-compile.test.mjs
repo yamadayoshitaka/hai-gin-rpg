@@ -153,21 +153,21 @@ test('flower meadow seam overlays neighboring ground from either tile direction'
 test('PBR shader samples flower meadow from right and bottom neighbors with the same seam contour',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
  assert.match(shader,/lookup\.get\(compiled\.seamOverlayAssetId\)/);
- assert.match(shader,/flowerTerrainId:\{value:flowerIndex\}/);
- assert.match(shader,/uniform float flowerTerrainId;/);
- assert.doesNotMatch(shader,/const float flowerTerrainId=\$\{/);
- assert.match(shader,/rightId==flowerTerrainId/);
- assert.match(shader,/bottomId==flowerTerrainId/);
+ assert.match(shader,/overlayTerrainId:\{value:overlayIndex\}/);
+ assert.match(shader,/uniform float overlayTerrainId;/);
+ assert.doesNotMatch(shader,/const float overlayTerrainId=\$\{/);
+ assert.match(shader,/rightId==overlayTerrainId/);
+ assert.match(shader,/bottomId==overlayTerrainId/);
  assert.match(shader,/uv\.x>1\.-terrainCurve\(uv\.y,cell\)/);
  assert.match(shader,/uv\.y>1\.-terrainCurve\(uv\.x,cell\)/);
- assert.match(shader,/own==flowerTerrainId\)return own/);
+ assert.match(shader,/own==overlayTerrainId\)return own/);
 });
 
 test('flower GLSL material ID is a runtime uniform, not a literal template marker',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(shader,/flowerTerrainId:\{value:flowerIndex\}/);
- assert.match(shader,/uniform float flowerTerrainId;/);
- assert.doesNotMatch(shader,/const float flowerTerrainId=/);
+ assert.match(shader,/overlayTerrainId:\{value:overlayIndex\}/);
+ assert.match(shader,/uniform float overlayTerrainId;/);
+ assert.doesNotMatch(shader,/const float overlayTerrainId=/);
 });
 
 test('organic seam contour and PBR shader share identical harmonic frequencies and phase',()=>{
