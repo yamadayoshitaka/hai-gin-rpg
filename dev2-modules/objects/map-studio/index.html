@@ -41,7 +41,7 @@ function draw(){
  const chip=document.createElement('span');chip.style.cssText='display:inline-block;width:18px;height:18px;border:1px solid #73838c;background:#536674';
  if(img?.complete&&img.naturalWidth){chip.style.backgroundImage='url('+img.src+')';chip.style.backgroundSize='cover'}
  item.append(chip,document.createTextNode(a.name+' '+count+(a.previewTexture&&(!img?.complete||!img.naturalWidth)?'（画像未取得）':'')));legend.append(item);}
- $('status').textContent='配置 '+placements.length+' 件 / '+items.length+' 種類の配置可能オブジェクト'+(editLocked?' / 🔒 編集ロック中':'')+(selected!==null&&placements[selected]?' / 選択: '+assets.get(placements[selected].assetId)?.name+' 高さ '+placements[selected].height+'m':'');
+ $('status').textContent='配置 '+placements.length+' 件 / '+items.length+' 種類の配置可能オブジェクト'+(editLocked?' / 🔒 編集ロック中':'')+(selected!==null&&placements[selected]?' / 選択: '+assets.get(placements[selected].assetId)?.name+' 高さ '+placements[selected].height+'m / X補正 '+(placements[selected].offsetXM||0)+'m / Z補正 '+(placements[selected].offsetZM||0)+'m':'');
 }
 function loadTextures(){
  for(const a of items){if(!a.previewTexture)continue;const img=new Image();textures.set(a.id,img);img.onload=img.onerror=()=>draw();img.src=new URL('../'+a.previewTexture,location.href).href;}
