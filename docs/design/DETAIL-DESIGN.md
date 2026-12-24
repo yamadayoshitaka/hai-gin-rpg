@@ -3540,3 +3540,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 描画では地形の格子状継ぎ目と反復、単調な草地・街道、地形と単色空の境界が顕著。写実品質は不合格。CPU SwiftShader描画につきスマホ実機FPSは未検証。
 - 注意：今回の描画スクリプトは `scene.mjs` を一時的にesbuildでバンドルするため、公開済み `scene.bundle.js` の配信状態を直接検証するものではない。公開Actions `51492936238` はsuccess、served-files照合success。
 - 次工程：共通登録GLBの材質実データ・描画時PBR有効化を計測、格子の発生箇所を切り分け、地形境界と写真PBRを改善して同一視点で再評価。
+
+### 2026-12-24 PBR境界の混合幅調整
+- `c82ebe2fbacd7070b05f7a1756fe64ba67b39185`：共通 `terrain-blend.mjs` の隣接セル材質混合を `smoothstep(.18,.82)` から `smoothstep(.38,.62)` に変更。過剰な幅のクロスフェードによる格子状の材質帯を減らす狙い。キャッシュキーを `dev2-registered-pbr-blend-v4-narrow-boundary` に更新。
+- 既存オブジェクトマスタ・GLB・承認状態・2D配置データは変更なし。旧環境変更なし。
+- Actions: continent `51496109328`、terrain regression `51496109303`、REG04 `51496109285`、REG07 `51496109296` 起動確認。確認時未完了。画質改善は実描画再比較まで未判定。
