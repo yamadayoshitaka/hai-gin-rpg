@@ -95,10 +95,20 @@ export async function showCompiled(container,compiled){
   }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
  }));
  const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
+ const atlasMissingIds=[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))];
+ const atlasGridValid=Array.isArray(compiled.walkCells)&&compiled.walkCells.length===compiled.width*compiled.height;
+ const atlasRejectionReasons=[
+  ...(landMaterials.size<2?['insufficient_registered_materials']:[]),
+  ...(Math.ceil(Math.sqrt(landMaterials.size))>4?['atlas_capacity_exceeded']:[]),
+  ...(!atlasGridValid?['walk_grid_size_mismatch']:[]),
+  ...(atlasMissingIds.length?['walk_cell_material_not_loaded']:[]),
+  ...(!(compiled.cellSizeM>0)?['invalid_cell_size']:[])
+ ];
  const blendedMaterial=terrainBlendMaterial(compiled,landMaterials);
+ if(!blendedMaterial)errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
  if(blendedMaterial){const seamAtlases=new Map();for(const mesh of terrainMeshes){if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}else if(mesh.userData.surfaceRole==='seam'){const id=mesh.userData.registeredAssetId;if(!seamAtlases.has(id)){const atlas=terrainBlendMaterial(compiled,landMaterials,id,blendedMaterial);if(atlas){atlas.side=THREE.DoubleSide;atlas.polygonOffset=true;atlas.polygonOffsetFactor=-1;atlas.polygonOffsetUnits=-2;atlas.depthWrite=false;}seamAtlases.set(id,atlas);}const atlas=seamAtlases.get(id);if(atlas){mesh.material=atlas;mesh.userData.baseColor=atlas.color.clone();}}}}
  // Read-only diagnostics for CI: proves the actual registered terrain shader compiled on GPU.
- window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size))});
+ window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});
  await Promise.all(compiled.instances.filter(p=>!p.compiledSurface).map(async p=>{try{const gltf=await loadRegistered(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.set(0,0,0);
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
