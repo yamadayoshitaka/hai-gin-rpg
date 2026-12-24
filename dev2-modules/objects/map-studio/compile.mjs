@@ -141,10 +141,11 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const [ax,az]=edge.from,[bx,bz]=edge.to;
   const source=ground.get(az*width+ax),target=ground.get(bz*width+bx);
   if(!source||!target||cells[az*width+ax].tile!==source.instance.assetId||cells[bz*width+bx].tile!==target.instance.assetId)continue;
-  // Flower meadow must extend organically into adjacent land on either side,
-  // not become a square inset when it happens to be the right/bottom tile.
-  const flower='MAP_TILE_SEAMLESS_FLOWER_MEADOW';
-  const reverse=target.instance.assetId===flower&&source.instance.assetId!==flower;
+  // Registered object metadata controls which material crosses the border.
+  // No asset ID is privileged by the terrain compiler.
+  const sourcePriority=Number(assets.get(source.instance.assetId)?.seamOverlayPriority)||0;
+  const targetPriority=Number(assets.get(target.instance.assetId)?.seamOverlayPriority)||0;
+  const reverse=targetPriority>sourcePriority;
   const overlayAssetId=reverse?target.instance.assetId:source.instance.assetId;
   const key='seam:'+overlayAssetId;
   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:overlayAssetId,vertices:[],normals:[],uvs:[],indices:[]});
