@@ -1,3 +1,8 @@
+### 2026-12-24 seam描画順・depthWrite修正の実画像検証
+- SHA c7f43d70後のterrain regression Run 51549117862 completed success、実描画artifact 17753595406を取得しafter-overview.pngとafter-3d.pngを目視。エラー0、loadMs=1345、SwiftShader rafFps=9.4995（Android実機値ではない）。
+- 俯瞰で遠景境界の階段状輪郭が依然残り、近景では剣士足元に四角い花畑パッチの明瞭な境界が残る。描画順/depthWrite変更だけでは写実境界未達。根本原因を描画順と断定しない。
+- 次工程：地表曲線shaderのterrainCurveとseam実ジオメトリの一致、地形メッシュ頂点密度（4分割）と地形マスク解像度の一致、優先材質の複数方向境界処理を切り分ける。統合・公開・Android実機は未確認。旧環境変更なし。
+
 ### 2026-12-24 四隅のseam重複深度競合の修正
 - 直前のviewer描画パス診断の回帰はSHA 368d5c4a、terrain regression Run 51548449472 success、REG04/05/07 success。groundは曲線PBR、seamは固定登録材質であることを確認。
 - 原因候補：複数のseamメッシュが4-way junctionで交差し、depthWrite=trueのため先に描画された境界が後続の優先登録境界を隠しうる。描画順が登録優先度に基づかない。
