@@ -4216,3 +4216,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `93ad18d43f71ac4ed8d07c82faa41518f304944a`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` の葉を小型ico sphereから薄い折れ葉の両面三角メッシュに変更。広葉樹は広め、針葉樹は細長い葉で、種別差と樹冠輪郭を試作改善。各LODの葉密度は既存規則を維持。
 - 検証：GitHubへの3コミット反映を確認。新Actionsの実行成功、GLB検査の実行結果、Cycles画像の目視評価は未確認。写真PBR・樹皮のUV展開・スマホFPS・16マップチップ境界品質も未達。GLBのPBRフィールド存在は実写真PBR品質を意味しない。
 - 公開：未承認候補のみ。共通registry、2D配置、DEV2公開、旧DEV/STAGE/PROD/OWは変更しない。次はActions合否と6画像の実比較、実写真PBRと自然な枝葉の造形を進める。
+
+### 2026-12-24 樹木6LOD Cycles比較シート・空白検査
+- 原因：Cyclesが6PNGを生成した事実だけでは、広葉樹・針葉樹の近中遠LODの輪郭や画面空白を比較しづらい。既存GLB材質参照ゲートは負数のmaterial indexを許してしまう。
+- `bd7d5c6c088275efff92df607527b2393b563a43`：`qa/create_branching_tree_contact_sheet.py` 新設。Cycles出力6PNGを2行×3列で一覧化し、モデル名・LOD・三角形数を表示。RGB標準偏差による単色画像拒否、未承認・未目視フラグを保持したmetrics JSONを生成。
+- `501e04a3597448cc2994dbfc5b4b93737c2aade9`：`.github/workflows/dev2-branching-trees.yml` にPillow導入、比較シート作成と空白画像ゲート、artifact同梱を追加。
+- `07ab1b1dc7ea9467265d3779ba6d0dd412064668`：`qa/check_branching_tree_glb.py` の材質indexを0以上かつmaterial配列範囲内に限定。material欠落も拒否。
+- 検証：3コミットのGitHub反映確認。変更後のActions成功・比較シート画像の実目視は未確認。RGB分散は樹木の可視性や写真品質の証明ではない。写真PBR・スマホ実測・承認・正式登録・公開は未実施。
+- 公開：候補隔離を維持。共通registry、2D配置、旧DEV/STAGE/PROD/OWは変更なし。
