@@ -124,13 +124,16 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
         from mathutils.bvhtree import BVHTree
         terrain_bvh=BVHTree.FromObject(terrain,bpy.context.evaluated_depsgraph_get())
     v=[];f=[];uv=[]
-    base_count=2200 if recipe['shape']=='ground' else 350
+    base_count=3600 if recipe['shape']=='ground' else 1250
     if shrub:base_count=850
     count=max(24,int(base_count*(fraction**.65)))
     for i in range(count):
         az=rng.random()*math.tau
         if recipe['shape']=='ground':
-            x,y=rng.uniform(-1.9,1.9),rng.uniform(-1.9,1.9);z=.01
+            cluster=rng.randrange(190);crng=random.Random(90001+cluster)
+            cx,cy=crng.uniform(-1.85,1.85),crng.uniform(-1.85,1.85)
+            x=max(-1.94,min(1.94,cx+rng.gauss(0,.105)))
+            y=max(-1.94,min(1.94,cy+rng.gauss(0,.105)));z=.01
             if terrain_bvh is not None:
                 hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
                 if hit is None:continue  # no blades beyond the irregular terrain envelope
@@ -141,21 +144,21 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
             edge_dist=min(1.9-abs(x),1.9-abs(y))
             fringe=max(0.,min(1.,edge_dist/.35))
             if rng.random()>fringe:continue
-            h=rng.uniform(.09,.28)*(.45+.55*fringe);width=rng.uniform(.004,.012)
+            h=rng.uniform(.055,.34)*(.45+.55*fringe);width=rng.uniform(.007,.023)
         elif shrub:
             ang=rng.random()*math.tau;r=.65*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang)
             z=rng.uniform(.25,.85)*(1-.33*r);h=rng.uniform(.10,.24);width=rng.uniform(.025,.055)
         else:
             ang=rng.random()*math.tau;r=.45*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang);z=0
-            h=rng.uniform(.18,.48);width=rng.uniform(.004,.012)
+            h=rng.uniform(.13,.55);width=rng.uniform(.009,.025)
         d=Vector((math.cos(az),math.sin(az),0));side=Vector((-d.y,d.x,0))
-        lean=rng.uniform(.18,.85);offset=len(v)
+        lean=rng.uniform(.24,1.1);offset=len(v)
         points=5 if fraction>.4 else 4
         # Tangential UV samples vary over the licensed photo.
         s,t=rng.random(),rng.random()
         for j in range(points):
             q=j/(points-1);center=Vector((x,y,z+h*(q-.18*q*q)))+d*h*lean*q*q
-            w=width*(1-q**1.35)+.00015
+            w=width*(1-q**1.35)*(.75+.25*math.sin(math.pi*q))+.00015
             v.extend((tuple(center-side*w),tuple(center+side*w)))
             uv.extend(((s,t+q*.10),(s+.025,t+q*.10)))
             if j:
@@ -163,10 +166,13 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
     ob=mesh('LeafBladeBatch',v,f,uv,photo_mat)
     photo_mat.use_backface_culling=False
     if flowers:
-        petal,b=principled('WildflowerPetal',(.83,.69,.39),.65)
+        petal,b=principled('WildflowerPetal',(.78,.54,.27),.65)
         pv=[];pf=[];pu=[];stem_v=[];stem_f=[];stem_uv=[]
-        for i in range(max(12,int(165*(fraction**.65)))):
-            x,y=rng.uniform(-1.8,1.8),rng.uniform(-1.8,1.8);z=rng.uniform(.12,.25)
+        for i in range(max(12,int(245*(fraction**.65)))):
+            patch=rng.randrange(24);patch_rng=random.Random(44000+patch)
+            x=max(-1.8,min(1.8,patch_rng.uniform(-1.65,1.65)+rng.gauss(0,.20)))
+            y=max(-1.8,min(1.8,patch_rng.uniform(-1.65,1.65)+rng.gauss(0,.20)))
+            z=rng.uniform(.11,.31)
             # Feather flower density at the perimeter, matching the grass fringe.
             # This avoids a rectangular blossom border on adjacent map tiles.
             flower_edge=min(1.8-abs(x),1.8-abs(y))

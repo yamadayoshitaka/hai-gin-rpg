@@ -1961,7 +1961,7 @@
       }
     },
     {
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2049,7 +2049,7 @@
       "revisesObjectId": "NATURE_REBUILD_GRASSLAND"
     },
     {
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2137,7 +2137,7 @@
       "revisesObjectId": "NATURE_REBUILD_FLOWERMEADOW"
     },
     {
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
