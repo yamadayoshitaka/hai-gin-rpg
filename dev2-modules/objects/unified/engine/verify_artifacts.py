@@ -21,6 +21,9 @@ for item in rows:
         assert item.get('approved') is True, ident
         for field,magic in (('surface',b'glTF'),('texture',b'RIFF')):
             path=item.get(field,{}).get('repoPath','')
+            # Vegetation GLBs carry their PBR materials internally; a separate WEBP is optional.
+            if field=='texture' and item.get('assetType')=='vegetation' and not path:
+                continue
             assert path.startswith('dev2-modules/objects/'), (ident,field,path)
             asset=root/path.removeprefix('dev2-modules/objects/')
             assert asset.is_file() and asset.stat().st_size>=12, asset
