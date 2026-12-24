@@ -1,5 +1,10 @@
 name: DEV2 field candidates Blender visual review
 on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'qa/render_field_candidates_blender.py'
+      - '.github/workflows/dev2-field-blender-visual-review.yml'
   workflow_dispatch:
 permissions:
   contents: read
