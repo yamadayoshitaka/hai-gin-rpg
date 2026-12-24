@@ -82,3 +82,10 @@
 - 現行詳細設計書に承認システム廃止を明記（`12d26853`）。履歴の旧承認情報は監査用として残るが利用条件にしない。
 - `dev2-integrate.yml` に旧 `map-tiles/glb` / `photo-candidates` のファイル残存と旧ID残存を拒否する検査を追加（`e1727543`）。`rsync --delete` による旧GLB実体削除は統合成功時に実施される。**この時点では統合・公開の成功は未確認**。
 - 2Dマップは配置0件。既存の木・家具・人物・シャンデリアはマスタ保持。旧DEV/STAGE/PROD/MAIN/OWは不変更。
+
+## 2026-12-25 共通オブジェクトマスタのGLB実体必須化
+- ユーザー指定「唯一の管理ルールはオブジェクトマスタ、GLBのないオブジェクトはすべて削除」に従い、`dev2-modules/objects/registry.json` 37件を棚卸し。GLB参照を持たない10件（CHANDELIER_001/002、BENCH_001、KITCHEN_COUNTER_001、HEARTH_001、BED_001、WARDROBE_001、RUG_001、BUILDING_REF_001、PERSON_REF_001）を削除。残27件。commit `b2d62701`。
+- `asset-transfer.json` から削除対象に紐づく17参照を除去し、孤立参照を防止。commit `650fd041`。
+- `verify-object-glbs.mjs` を追加し、マスタ登録全件に対してGLBの実ファイル存在を検査。commit `13e5d846`。DEV2統合ワークフローで必須実行。commit `2c314f85`。
+- シャンデリアの旧参照画像等のGit履歴は変更していない。今回の削除対象はGLBを持たない**登録エントリと転送参照**。既存GLBを持つ木・新マップチップ・人物・家具は維持。
+- 公開統合とPages反映、ワークフロー成功は未確認。
