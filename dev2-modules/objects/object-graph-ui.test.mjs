@@ -98,3 +98,15 @@ test('standalone 3D viewer checks registered GLB existence before rendering',()=
  assert(page.includes('lengthHeader===null?null:Number(lengthHeader)'));
  assert(page.indexOf("method:'HEAD'")<page.indexOf('model.src=candidateURL.href'));
 });
+
+test('nature GLB workflow bounds dependency setup and retains quality validation',()=>{
+ const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
+ assert(workflow.includes('timeout 180s sudo apt-get'));
+ assert(workflow.includes('timeout 480s sudo apt-get'));
+ assert(workflow.includes('timeout 180s pip install Pillow'));
+ assert(workflow.includes('timeout 180s npm install'));
+ assert(workflow.includes('Download only selected CC0 photo sources'));
+ assert(workflow.includes('Khronos actual GLB validation'));
+ assert(workflow.includes('Register candidate assets before 2D placement'));
+ assert(workflow.includes('python dev2-modules/objects/unified/engine/nature/release_gate.py'));
+});
