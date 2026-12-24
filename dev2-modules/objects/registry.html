@@ -20,6 +20,9 @@ const graph=buildObjectGraph(data,{files:[]});
 const actionMaster=await fetchTimeout('./action-master.json');
 const router=createScreenActionRouter({screenMaster:screenRoot,actionMaster,objectMaster:data,dispatch:async ({actionId,objectId})=>{if(actionId!=='open_nature_review')return {ok:false};location.href='./review.html?objectId='+encodeURIComponent(objectId);return {ok:true};}});
 const items=data.items.filter(valid);
+// Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
+const legacyCandidate=x=>x.categoryId==='map_tile'&&x.status==='candidate'&&!x.generationRecipeKey;
+
 const placeable=mapPreviewObjects(data);
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
 for(const g of counts.keys()){const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
@@ -49,7 +52,10 @@ if(candidateReview||selectable&&x.viewerEnabled){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
  }
 }
-const state=document.createElement('div');state.textContent='状態: '+(x.status||'未承認')+' / '+(selectable?'有効':candidateReview?'品質確認のみ・2D配置不可':'無効・選定不可')+' / '+(x.approved?'承認済み':'未承認');a.append(state);d.append(a);}
+const state=document.createElement('div');state.textContent='状態: '+(x.status||'未承認')+' / '+(selectable?'有効':candidateReview?'品質確認のみ・2D配置不可':'無効・選定不可')+' / '+(x.approved?'承認済み':'未承認');a.append(state);
+if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
+if(candidateReview&&x.generationRecipeKey){const note=document.createElement('small');note.textContent='未承認：個別3D品質確認→検証・承認・履歴で証跡を作成。承認完了までは2D配置不可。';a.append(note);}
+d.append(a);}
 list.append(d);
 }}
 q.addEventListener('input',render);category.addEventListener('change',render);render();
