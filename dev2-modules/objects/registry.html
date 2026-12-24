@@ -34,16 +34,16 @@ for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
-for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_assembly'?'./map-studio/index.html?assetId='+encodeURIComponent(x.id):(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
+for(const x of subset){const a=document.createElement('article');const target='./viewer.html?objectId='+encodeURIComponent(x.id);
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
 const selectable=!inactive&&graph.resolve(x.id,{allowCandidate:true}).ok;
 const canPlace=selectable&&placeable.has(x.id);
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&graph.resolve(x.id,{allowCandidate:true}).ok;
-if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',candidateReview&&x.categoryId==='map_tile'?'./viewer.html?objectId='+encodeURIComponent(x.id):target));
+if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
 if(canPlace&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
 if(candidateReview||selectable&&x.viewerEnabled){
  const reviewTarget='./viewer.html?objectId='+encodeURIComponent(x.id);
- a.append(link(candidateReview?'個別3D品質確認（未承認）':'3D品質確認',x.categoryId==='map_tile'?reviewTarget:target));
+ a.append(link(candidateReview?'個別3D品質確認（未承認）':'3D品質確認',reviewTarget));
  
  if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
