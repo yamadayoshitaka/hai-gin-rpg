@@ -79,7 +79,7 @@ for level, count in levels.items():
         radius = 0.57 * math.sqrt(rng.random())
         x = px + radius * math.cos(angle)
         y = py + radius * math.sin(angle)
-        # Reuse the same patch-independent silhouette distribution for all LODs.
+        # Reuse deterministic patch positions across all LODs.
 
         z = rng.uniform(0.035, 0.10)
         height = rng.uniform(0.11, 0.29)
