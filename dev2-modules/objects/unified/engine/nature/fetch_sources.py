@@ -1,5 +1,5 @@
 """Fetch new ambientCG CC0 photogrammetry input. No old terrain reuse."""
-import argparse, concurrent.futures, hashlib, io, json, pathlib, urllib.request, zipfile
+import argparse, concurrent.futures, hashlib, io, json, pathlib, time, urllib.error, urllib.request, zipfile
 from PIL import Image
 HERE=pathlib.Path(__file__).resolve().parent
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -11,7 +11,16 @@ def fetch(asset,root):
         data=json.loads(report.read_text())
         if all((folder/v['file']).exists() and digest(folder/v['file'])==v['sha256'] for v in data['images'].values()):return prepare_lods(folder,data)
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-Nature/1.0'})
-    with urllib.request.urlopen(req,timeout=90) as res: content=res.read()
+    content=None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=90) as res: content=res.read()
+            break
+        except (TimeoutError,urllib.error.URLError) as exc:
+            print(f'{asset} download attempt {attempt+1}/3 failed: {exc}',flush=True)
+            if attempt==2:raise
+            time.sleep(3*(attempt+1))
+    if content is None:raise RuntimeError(f'{asset}: download returned no bytes')
     maps={}
     with zipfile.ZipFile(io.BytesIO(content)) as z:
         for key,suffix,mode in [('color','_Color.jpg','RGB'),('normal','_NormalGL.jpg','RGB'),('roughness','_Roughness.jpg','L'),('height','_Displacement.jpg','L'),('opacity','_Opacity.jpg','L')]:
