@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
         doc=json.loads(b[20:20+jlen])
         assert len(doc["images"])==3
         assert doc["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"]==0
+        assert doc["materials"][0]["pbrMetallicRoughness"]["baseColorFactor"]==[1,1,1,1]
         assert doc["materials"][0]["normalTexture"]["index"]==1
         assert doc["materials"][0]["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]==2
         assert all("TEXCOORD_0" in x["attributes"] for x in doc["meshes"][0]["primitives"])
