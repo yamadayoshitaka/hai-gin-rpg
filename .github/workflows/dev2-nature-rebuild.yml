@@ -14,7 +14,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: dev2-nature-rebuild
+  # Separate the corrected bounded-install pipeline from legacy queued runs.
+  # The former group is blocked by an old apt-get update job.
+  group: dev2-nature-rebuild-bounded-v2
   cancel-in-progress: false
 jobs:
   regression:
