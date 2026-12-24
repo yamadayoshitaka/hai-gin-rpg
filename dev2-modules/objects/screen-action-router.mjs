@@ -21,7 +21,11 @@ export function createScreenActionRouter({screenMaster,actionMaster,objectMaster
    if(!placed||!component)return {ok:false,reason:'unregisteredComponent'};
    const actionId=component.events?.[eventId];
    if(!actionId||!actions.has(actionId))return {ok:false,reason:'unregisteredAction'};
-   if(objectId!=null&&!liveObjects().has(objectId))return {ok:false,reason:'deletedOrUnknownObject'};
+   if(objectId!=null&&!liveObjects().has(objectId)){
+    const action=actions.get(actionId);
+    const candidate=(objectMaster?.items||[]).find(x=>x.id===objectId&&x.status==='candidate'&&x.active===false&&x.approved===false&&x.viewerEnabled===true&&x.generationRecipeKey&&x.candidateRevision);
+    if(action.access!=='candidate-review'||!candidate)return {ok:false,reason:'deletedOrUnknownObject'};
+   }
    if(component.kind==='analog'&&eventId==='move'){
     const axes=Number(component.axes)||2;
     const values=axes===2?[payload?.x,payload?.z]:null;

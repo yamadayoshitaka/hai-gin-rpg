@@ -1,0 +1,36 @@
+name: DEV2 explicit nature visual approval
+on:
+  workflow_dispatch:
+    inputs:
+      review_json:
+        description: Exact current review request JSON from the registered object review screen
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: dev2-nature-approval
+  cancel-in-progress: false
+jobs:
+  approve:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Verify explicit review and promote exact reviewed GLB bytes
+        env:
+          REVIEW_JSON: ${{ inputs.review_json }}
+          REVIEW_ACTOR: ${{ github.actor }}
+        run: |
+          printf '%s' "$REVIEW_JSON" > "$RUNNER_TEMP/nature-review.json"
+          python3 dev2-modules/objects/registration/approve_nature.py "$RUNNER_TEMP/nature-review.json" --actor "$REVIEW_ACTOR"
+          python3 dev2-modules/objects/unified/engine/nature/release_gate.py
+          node dev2-modules/objects/object-runtime-inventory.mjs
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- dev2-modules/objects/registry.json dev2-modules/objects/generated/
+          git commit -m "Apply explicit reviewed nature asset approvals"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects

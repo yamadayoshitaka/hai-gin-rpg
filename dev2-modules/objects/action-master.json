@@ -370,6 +370,20 @@
       "requestedState": null,
       "screenId": "objects/map-studio/index",
       "name": "2D配置原本出力"
+    },
+    {
+      "id": "open_nature_review",
+      "label": "自然物品質承認へ",
+      "category": "navigation",
+      "access": "candidate-review",
+      "screenId": "objects/registry"
+    },
+    {
+      "id": "export_nature_review",
+      "label": "自然物品質確認要求のJSON出力",
+      "category": "object_review",
+      "access": "candidate-review",
+      "screenId": "objects/review"
     }
   ],
   "policy": {

@@ -424,6 +424,16 @@
       "guards": [],
       "transition": {},
       "uiAction": true
+    },
+    "open_nature_review": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
+    },
+    "export_nature_review": {
+      "guards": [],
+      "transition": {},
+      "uiAction": true
     }
   }
 }

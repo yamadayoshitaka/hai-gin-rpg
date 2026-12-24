@@ -325,6 +325,22 @@
         "click": "map_editor_export_map"
       },
       "name": "2D配置原本出力"
+    },
+    {
+      "id": "nature-review-open",
+      "kind": "button",
+      "label": "品質確認・承認",
+      "events": {
+        "click": "open_nature_review"
+      }
+    },
+    {
+      "id": "nature-review-export",
+      "kind": "button",
+      "label": "品質確認要求JSON出力",
+      "events": {
+        "click": "export_nature_review"
+      }
     }
   ],
   "rules": {
@@ -588,14 +604,22 @@
       "id": "objects/registry",
       "path": "../registry.html",
       "label": "registry.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "nature-review-open"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {
       "id": "objects/review",
       "path": "../review.html",
       "label": "review.html",
-      "components": [],
+      "components": [
+        {
+          "ref": "nature-review-export"
+        }
+      ],
       "registrationStatus": "registered-pending-runtime-binding"
     },
     {

@@ -1,0 +1,23 @@
+{
+  "developmentBranch": "dev2-objects",
+  "implementationCommit": "635461f5b84e7795ce1c682ed38afe09618bb302",
+  "ciFixCommit": "7afa9785200f6543aefc2cde0caee5b3777fdd1f",
+  "candidateCommit": "f1e4c9d3c05999ad07e24be38f9abedbcf41486e",
+  "generationRun": 51642477653,
+  "generationResult": "success",
+  "reviewArtifact": 17791831485,
+  "graphAuditRun": 51642477644,
+  "graphAuditResult": "success",
+  "candidateMasterRows": 19,
+  "candidateGlb": 57,
+  "cyclesRenders": 57,
+  "approvedNewNatureRows": 0,
+  "preservedExistingRows": 18,
+  "localBrowserIndividualViewsPassed": 19,
+  "localRegressionPassed": 142,
+  "localReviewUI": "7 checks with initial disabled export; pass",
+  "quality": "not accepted",
+  "fieldPlacementCount": 0,
+  "integration": "blocked",
+  "publication": "not performed"
+}

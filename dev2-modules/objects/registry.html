@@ -2,7 +2,8 @@
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects} from './object-graph.mjs';
-try { await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json'); } catch(e) { document.getElementById('status').textContent='画面構成マスタ検証失敗: '+e.message; throw e; }
+import {createScreenActionRouter} from './screen-action-router.mjs';
+let screenRoot;try { screenRoot=(await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json')).root; } catch(e) { document.getElementById('status').textContent='画面構成マスタ検証失敗: '+e.message; throw e; }
 
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
@@ -16,6 +17,8 @@ try{
 const data=await fetchTimeout('./registry.json?v='+Date.now());
 if(!Array.isArray(data.items))throw Error('registry.items不正');
 const graph=buildObjectGraph(data,{files:[]});
+const actionMaster=await fetchTimeout('./action-master.json');
+const router=createScreenActionRouter({screenMaster:screenRoot,actionMaster,objectMaster:data,dispatch:async ({actionId,objectId})=>{if(actionId!=='open_nature_review')return {ok:false};location.href='./review.html?objectId='+encodeURIComponent(objectId);return {ok:true};}});
 const items=data.items.filter(valid);
 const placeable=mapPreviewObjects(data);
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
@@ -38,6 +41,10 @@ if(canPlace&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append
 if(candidateReview||selectable&&x.viewerEnabled){
  const reviewTarget='./viewer.html?objectId='+encodeURIComponent(x.id);
  a.append(link(candidateReview?'個別3D品質確認（未承認）':'3D品質確認',x.categoryId==='map_tile'?reviewTarget:target));
+ if(candidateReview&&x.generationRecipeKey){
+  const control=document.createElement('button');control.textContent=screenRoot.components.find(c=>c.id==='nature-review-open').label;
+  control.onclick=async()=>{const r=await router.invoke({screenId:'objects/registry',componentId:'nature-review-open',eventId:'click',objectId:x.id});if(!r.ok)status.textContent='操作拒否: '+r.reason;};a.append(control);
+ }
  if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
  }

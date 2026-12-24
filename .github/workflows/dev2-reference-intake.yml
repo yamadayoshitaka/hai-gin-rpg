@@ -26,7 +26,7 @@ jobs:
           printf '%s\n' '{"module":"objects","version":1,"files":[]}' > "$RUNNER_TEMP/intake/asset-transfer.json"
           python3 -c 'from PIL import Image; import sys; Image.new("RGB",(900,400),"white").save(sys.argv[1])' "$RUNNER_TEMP/test.png"
           python3 dev2-modules/objects/unified/intake_sheet.py "$RUNNER_TEMP/test.png" --cuts 300 600 --root "$RUNNER_TEMP/intake"
-          python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert len(q["references"])==3 and q["reviewRequired"]' "$RUNNER_TEMP/intake/unified/reference-inputs/intake-report.json"
+          python3 -c 'import json,sys; q=json.load(open(sys.argv[1])); assert {x["domain"] for x in q["references"]}=={"building","person"} and q["reviewRequired"]' "$RUNNER_TEMP/intake/unified/reference-inputs/intake-report.json"
       - name: Register actual supplied sheet
         run: |
           set -euo pipefail
@@ -40,7 +40,7 @@ jobs:
           git config user.email github-actions@github.com
           git add -f "$root/references/BUILDING_REF_001" "$root/references/PERSON_REF_001" "$root/unified/reference-inputs" "$root/asset-transfer.json" "$root/unified/RESUME.json" docs/design/DETAIL-DESIGN.md
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Register generated three-domain reference panels"
+          git commit -m "Register building and person reference panels"
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:dev2-objects; then exit 0; fi
             git fetch origin dev2-objects
