@@ -69,11 +69,6 @@
 - 写実不足時は原則最大5サイクルの改善を目標とし、品質未合格なら2D配置不可。5回経過は合格条件ではない。生成回数管理と画像評価・自動改善は別機能であり、後者は未実装。
 - 旧DEV/STAGE/PROD/MAIN/OWを変更しない。公開と実描画の結果はCHECKPOINTに分けて記録する。
 
-## 6. 記録と引き継ぎ
-- [CHECKPOINT.md](CHECKPOINT.md) に最新の実測進捗、未解決、次工程、検証/公開状態を記録。
-- [CHANGELOG.md](CHANGELOG.md) は変更履歴の索引。完全な変更理由・対象ファイル・SHA・Run・実画像判定は[全文保存版](DETAIL-DESIGN-ARCHIVE-20261225.md)に保全。
-- 新規変更では原因、修正、対象、コミットSHA、検証、公開、未解決を記録。過去の未検証記録を成功扱いしない。
-
 ## 5H. 2026-12-25 改善候補の非アクティブ検証とCI修復
 - 自然物19件の既存有効GLBは維持し、追加3件（草原・花畑・草の `_REVISION`）は共通マスタ登録済みでも `approved=false`、`active=false` の個別3D品質確認専用候補とする。登録件数22件を「利用可能19件」と混同しない。
 - 個別ビューアは `viewerEnabled=true` の候補を `resolve(id,{allowCandidate:true})` で確認可能とするが、通常の3Dランタイム解決と2D配置対象には含めない。品質証拠のない候補を自動承認・自動配置しない。
@@ -102,3 +97,19 @@
 - **品質審査**：Cycles近中遠JPGの同条件比較、地形継ぎ目4方向・四隅、植生の接地、PBR光源差、GLB再読込、Khronos検証、個別3Dビューア、2D保存→3D描画を回帰。技術的成功と写実合格を別記録。個別モデルで写実不合格なら配置しない。
 - **移行境界**：既存3件の `photorealRevisionCycle=5` と証拠を保存し、旧生成器・旧候補を自動上書きしない。**新方式の素材・実装・品質基準が実質的に異なると検証されるまで新規候補IDによる回数上限の迂回は禁止**。既存良品と2D原本を保護し、dev2-objects以外に直接コミットしない。
 - **実装順**：素材出典の検証→アトラスのアルファ/PBR検証→1件の独立GLB・Cycles実画像→マスタ候補登録と個別ビューア→写実審査→残り2件の生成。品質未合格のまま2D配置・公開3D反映を行わない。
+
+## 5L. 2026-12-25 実写植生アトラス移行の実装状態と引き継ぎ判定
+- **状態を厳密に区別**：§5Kの「未実装」は設計策定時の記録。現在は入力検証器 `nature/validate_vegetation_atlas.py`（`32612849`）、独立Blender生成器 `nature/build_photo_atlas_blender.py`（`98abf460`、互換 `5642e418`、群落配置 `bc35f7dd`）、回帰テスト `nature/test_validate_vegetation_atlas.py`（`b5f15a3a`、`7ee3625f`、`bf6354b3`）が**コード実装済み**。実写素材・実GLB・Cycles画像・実機表示は**未検証**であり、写実合格はゼロ。
+- **素材取得検査**：`nature/photo_source_candidates.json`（`73adb713`）にambientCG Foliage005/007/008のPhotometric Stereo・CC0候補を記録。Grass002はProceduralなので実写植物アトラスとして不採用。`nature/inspect_photo_sources.py`（`9aa62499`）と`.github/workflows/dev2-photo-source-inspection.yml`（`42e1c953`）で公式ZIPの画像寸法・SHA256・Opacity有無を検査しArtifactに記録する。Run `51668243013` は起動確認済みだが結果未確認。**ZIPにOpacityがあっても葉の独立シルエットとは限らない**ため、出力画像の目視と領域抽出が必要。
+- **入力契約**：manifestはassetId、sourceUrl、author、license/licenseUrl、commercialUse/redistribution/modificationの明示true、captureMethod（photography/photogrammetry/photometric_stereo）、retrievedAt、color/alphaの実ファイルとSHA256、UV regionsを要求。透過と不透過の両方を検査。形式検査だけでライセンス真偽や写真由来の真正性は証明できない。証拠と素材を必ず照合する。
+- **生成器の限界**：現行生成器は両面アルファPBRカードの近中遠GLBを未承認で書き出す**プロトタイプ**。BVH地形接地、茎接続、境界の非矩形化、適切なインポスター、実機オーバードロー、GLB再読込、Cyclesレンダリング、個別ビューア接続は未実装または未検証。GLBの出力自体を品質合格と誤認しない。
+- **品質・履歴保護**：`NATURE_REBUILD_GRASSLAND_REVISION`、`NATURE_REBUILD_FLOWERMEADOW_REVISION`、`NATURE_REBUILD_GRASS_REVISION` は5回不合格のまま `active=false`。自動第6回・同一候補上書き・2D配置は禁止。独立候補を新設する場合も方式・素材・造形が実質的に変わった実証を先に残し、単なるID付替えを禁止。既存良品とエリンドル2D原本を保護する。
+- **CI区別**：旧自然物Run `51667729570` はregression/eligibility成功、generateは上限到達により正常skip。新アトラス生成器のBlender実動作や実写品質の成功ではない。最新変更のRunは都度確認し、成功/失敗/未確認をCHECKPOINTへ追記する。
+- **次の最短実行順**：①Run `51668243013` の結果・ログ・Artifact確認、②素材実ファイルの色/Opacityと権利の検証、③有効な写真植物シルエットを抽出してmanifest/UV生成、④Blender独立GLB生成・再読込・Cycles近中遠画像取得、⑤共通マスタの非アクティブ候補として登録して専用ビューアで実画像審査、⑥品質合格した場合だけ2D原本配置・保存→3D実描画→統合・公開。並列で既存回帰を走らせる。
+- **設計最適化ルール**：約10往復ごとに現行設計・原本アーカイブ・実装・Actions・CHECKPOINTの矛盾/重複/未解決を監査する。追記で済む箇所は重複節を増やさず統合し、過去の履歴・不合格証拠を削除しない。
+
+## 6. 記録と引き継ぎ
+- [CHECKPOINT.md](CHECKPOINT.md) に最新の実測進捗、未解決、次工程、検証/公開状態を記録。
+- [CHANGELOG.md](CHANGELOG.md) は変更履歴の索引。完全な変更理由・対象ファイル・SHA・Run・実画像判定は[全文保存版](DETAIL-DESIGN-ARCHIVE-20261225.md)に保全。
+- 新規変更では原因、修正、対象、コミットSHA、検証、公開、未解決を記録。過去の未検証記録を成功扱いしない。
+
