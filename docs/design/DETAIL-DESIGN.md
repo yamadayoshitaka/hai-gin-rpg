@@ -3534,3 +3534,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` のPublish Actions `51492936238` success、deploy-pagesおよびserved-files照合ステップsuccess。
 - `1f5bd962936ade75d5c0d51fee3fb8b37d76298f` で `.github/workflows/dev2-continent-layout.yml` のpush pathsに `scene.bundle.js` を追加し、バンドル更新時の実描画回帰を起動可能にした。Actions `51494751939` は確認時queued。
 - 未完了：新PBR適用後の実描画比較、スマホでの実FPS、地形境界・反復模様・空の写実改善。
+
+### 2026-12-24 公開PBR再バンドル後の実描画評価
+- `1f5bd962` による大陸回帰Actions `51494751939` のgenerate/render/integrateは全件success。描画artifact `17730697814` を取得し、`map_passage-3d.png` と `road_guardrail-overview.png` を目視確認。metrics.jsonはWebGL/page errors=[]、ASSY選択・配置・Undo成功。
+- 描画では地形の格子状継ぎ目と反復、単調な草地・街道、地形と単色空の境界が顕著。写実品質は不合格。CPU SwiftShader描画につきスマホ実機FPSは未検証。
+- 注意：今回の描画スクリプトは `scene.mjs` を一時的にesbuildでバンドルするため、公開済み `scene.bundle.js` の配信状態を直接検証するものではない。公開Actions `51492936238` はsuccess、served-files照合success。
+- 次工程：共通登録GLBの材質実データ・描画時PBR有効化を計測、格子の発生箇所を切り分け、地形境界と写真PBRを改善して同一視点で再評価。
