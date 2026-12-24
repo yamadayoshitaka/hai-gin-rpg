@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const base='dev2-modules/objects/map-studio/';
+const layout=JSON.parse(fs.readFileSync(base+'erindor-area-25.json','utf8'));
+const registry=JSON.parse(fs.readFileSync('dev2-modules/objects/registry.json','utf8'));
+const html=fs.readFileSync(base+'index.html','utf8');
+assert.equal(layout.width,120);
+assert.equal(layout.height,90);
+assert.equal(layout.cellSizeM,2);
+assert.equal(layout.width*layout.height,10800);
+assert.equal(layout.placements.length,1206);
+assert(layout.placements.every(p=>p.x>=0&&p.x<layout.width&&p.z>=0&&p.z<layout.height));
+assert(layout.placements.some(p=>p.x<40&&p.z<30));
+assert(!layout.placements.some(p=>p.x>=40||p.z>=30),'existing placements must not silently move');
+assert(html.includes('layout.width<=256&&layout.height<=192'),'editor must accept enlarged layout');
+const ids=new Set(registry.items.map(x=>x.id));
+assert(layout.placements.every(p=>ids.has(p.assetId)),'all placed objects must exist in canonical registry');
+console.log('PASS: expanded 120x90 Erindor map, 1206 preserved placements, 2D loader and registry');
