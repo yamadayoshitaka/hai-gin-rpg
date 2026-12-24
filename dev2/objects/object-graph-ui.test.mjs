@@ -37,3 +37,10 @@ test('2D editor never silently filters saved placements and stops saving when so
  assert(page.includes("['save','export-map','preview','edit-lock']"));
  assert(!page.includes('placements=saved.filter('));
 });
+
+test('historical owner approval cannot masquerade as current photoreal certification',()=>{
+ const page=read('registry.html');
+ assert(page.includes('x.visualEvidence?.observations'));
+ assert(page.includes('旧ステータス approved'));
+ assert(page.includes('写実品質の合格・2D配置許可を意味しません'));
+});
