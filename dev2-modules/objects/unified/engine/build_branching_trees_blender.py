@@ -16,9 +16,23 @@ for species in ("broadleaf_tree","conifer_tree"):
   bark=bpy.data.materials.new("Bark_rough");bark.diffuse_color=(.19,.105,.052,1);bark.use_nodes=True
   bark.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=.94
   bark.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.19,.105,.052,1)
+  # Procedural bark bump and color variation; no unlicensed external textures.
+  bark_nodes=bark.node_tree.nodes
+  noise=bark_nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=24
+  noise.inputs["Detail"].default_value=4
+  bump=bark_nodes.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.28;bump.inputs["Distance"].default_value=.035
+  bark.node_tree.links.new(noise.outputs["Fac"],bump.inputs["Height"])
+  bark.node_tree.links.new(bump.outputs["Normal"],bark_nodes.get("Principled BSDF").inputs["Normal"])
   leaf=bpy.data.materials.new("Leaf_canopy");leaf.diffuse_color=(.095,.27,.075,1);leaf.use_nodes=True
   leaf.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=.72
   leaf.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.095,.27,.075,1)
+  leaf_nodes=leaf.node_tree.nodes
+  leaf_noise=leaf_nodes.new("ShaderNodeTexNoise");leaf_noise.inputs["Scale"].default_value=8
+  leaf_ramp=leaf_nodes.new("ShaderNodeValToRGB")
+  leaf_ramp.color_ramp.elements[0].color=(.035,.11,.015,1)
+  leaf_ramp.color_ramp.elements[1].color=(.16,.38,.055,1)
+  leaf.node_tree.links.new(leaf_noise.outputs["Fac"],leaf_ramp.inputs["Fac"])
+  leaf.node_tree.links.new(leaf_ramp.outputs["Color"],leaf_nodes.get("Principled BSDF").inputs["Base Color"])
   # Branches use tapered connected cylinders, not a single trunk plus spherical crowns.
   def segment(start,end,r0,r1,mat,sides=7):
    d=Vector(end)-Vector(start)
@@ -55,11 +69,11 @@ for species in ("broadleaf_tree","conifer_tree"):
   bpy.ops.object.select_all(action="DESELECT")
   for ob in meshes:ob.select_set(True)
   bpy.context.view_layer.objects.active=meshes[0];bpy.ops.object.convert(target="MESH")
-  bpy.ops.object.join()
+  bpy.ops.object.join()\n  triangle_count=sum(len(poly.vertices)-2 for poly in bpy.context.object.data.polygons)
   candidate=out/f"{species}-{lod}.glb"
   bpy.ops.export_scene.gltf(filepath=str(candidate),export_format="GLB",use_selection=True)
   assert candidate.stat().st_size>2000
-  results.append({"name":species,"lod":lod,"file":candidate.name,"bytes":candidate.stat().st_size})
+  results.append({"name":species,"lod":lod,"file":candidate.name,"bytes":candidate.stat().st_size,"triangles":triangle_count})
 (out/"tree-manifest.json").write_text(json.dumps({"approved":False,"registryMutation":False,"source":"procedural-branching-tree","models":results},indent=2))
 assert len(results)==6
 print("PASS: six unapproved branching-tree GLBs")
