@@ -4486,3 +4486,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-25 ビューア版不一致修正
 - 公開run 51629414849は樹木検査を通過したが公開後照合でviewer/bundle mismatch: tree-lod-20261224-r60。scene.mjsはshared-walk-20261224-r59だった。
 - `fa56b3e0` scene.mjs、`a53bab9c` viewer.htmlのimport版と期待版をfirst-sector-20261225-r61へ統一。統合workflowでbundle再生成。公開・実機は再確認待ち。
+
+- 公開追跡：統合51629688787、拡張マップ回帰51629688856、公開51629918083成功。大陸マスタ新原本参照確認済み。terrain regression 51629688729失敗、実機表示未確認。
