@@ -4099,3 +4099,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51582960087` conclusion=success：巨岩非対称化後の自然物候補15 GLB生成・構造検証成功。REG04/05/07、four-domain検証も成功。full engineは確認時pending。
 - `e27efa6666b3c1999d8817206949c47fd3a936ca`：`build_field_candidates.py` の倒木を単純円筒から長手方向に細くなる節分割幹へ置換。高さ・左右の微小な曲がりと両端キャップを追加。near/mid/farで6/4/2節、16/10/6側面分割。単純な円筒より自然なシルエットを狙う試作。
 - 未解決：新変更のActions合否、実描画・写真PBR・年輪や樹皮ディテール・スマホ実測。未承認候補のみ変更。registry、2D、旧環境は不変更。
+
+### 2026-12-24 工程3：針葉樹の枝輪郭とLOD試作改修
+- `ffc9ed7155e6175fbff6466210290c09d4fab0ed`：`build_field_candidates.py` の針葉樹について、従来の4段同心球状樹冠を6段の半径漸減する枝輪に変更。near6段、mid3段、far2段、near/midには決定論的な微小XZオフセットを付け、左右完全対称を軽減。near/mid/farの三角形数削減を維持する意図。
+- 倒木改修run `51583207108` は確認時in_progress、REG05/07はsuccess。他ワークフロー結果待ち。針葉樹改修後のActionsは未確認。
+- 5種類の候補形状は一通り変更したが、自然な枝葉・写真PBR・実描画品質・モバイル実測は未達。共通registry、2D配置、旧環境不変更。未承認を維持。
