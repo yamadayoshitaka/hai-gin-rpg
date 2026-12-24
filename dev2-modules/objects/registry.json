@@ -1242,9 +1242,9 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "assetType": "vegetation",
-      "status": "candidate",
-      "active": false,
-      "approved": false,
+      "status": "approved",
+      "active": true,
+      "approved": true,
       "registrationReady": true,
       "viewerEnabled": true,
       "visualBaselineAccepted": true,
@@ -1290,7 +1290,12 @@
           "sha256": "188e277992ab3e5b567900d0502ecc3dba96527a03cd2eeb423690823d1eebbd"
         }
       },
-      "assetBytesStaged": true
+      "assetBytesStaged": true,
+      "activeModel": "unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb",
+      "surface": {
+        "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_BROADLEAF_001/tree-near.glb"
+      },
+      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success"
     },
     {
       "id": "NATURE_TREE_CONIFER_001",
@@ -1298,9 +1303,9 @@
       "categoryId": "map_tile",
       "domain": "map_tile",
       "assetType": "vegetation",
-      "status": "candidate",
-      "active": false,
-      "approved": false,
+      "status": "approved",
+      "active": true,
+      "approved": true,
       "registrationReady": true,
       "viewerEnabled": true,
       "visualBaselineAccepted": true,
@@ -1346,7 +1351,12 @@
           "sha256": "dceaac4814e2b7d0385858a36783586d0857fb45d985329f206e439a383dc5dd"
         }
       },
-      "assetBytesStaged": true
+      "assetBytesStaged": true,
+      "activeModel": "unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb",
+      "surface": {
+        "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_TREE_CONIFER_001/tree-near.glb"
+      },
+      "approvalNote": "2026-12-24 visual baseline accepted by user; branching GLB QA 51595269760 and artifact promotion 51596235744 success"
     }
   ]
 }
