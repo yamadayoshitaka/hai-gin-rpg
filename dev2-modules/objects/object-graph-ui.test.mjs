@@ -133,3 +133,14 @@ test('grassland flower meadow and independent grass clumps are all rebuilt',()=>
  assert(source.includes('if rng.random()>max(0.,min(1.,flower_edge/.35)):continue'));
  assert(source.includes('TerrainRootedFlowerStems'));
 });
+
+test('all generated nature assets export actual near mid far JPG review evidence',()=>{
+ const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
+ assert(workflow.includes('Export actual Cycles preview JPGs for visual quality comparison'));
+ assert(workflow.includes("for key in keys:"));
+ assert(workflow.includes("for lod in ('near','mid','far'):"));
+ assert(workflow.includes("source=root/key/(lod+'.png')"));
+ assert(workflow.includes("img.convert('RGB').save(dest,'JPEG',quality=93"));
+ assert(workflow.indexOf('Generate and re-import changed Blender GLBs and Cycles renders')<workflow.indexOf('Export actual Cycles preview JPGs'));
+ assert(workflow.indexOf('Export actual Cycles preview JPGs')<workflow.indexOf('Khronos actual GLB validation'));
+});
