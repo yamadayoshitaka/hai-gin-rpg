@@ -144,3 +144,12 @@ test('all generated nature assets export actual near mid far JPG review evidence
  assert(workflow.indexOf('Generate and re-import changed Blender GLBs and Cycles renders')<workflow.indexOf('Export actual Cycles preview JPGs'));
  assert(workflow.indexOf('Export actual Cycles preview JPGs')<workflow.indexOf('Khronos actual GLB validation'));
 });
+
+test('regenerated approved nature assets remain protected and use isolated review candidates',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("protected=canonical in by_id and by_id[canonical].get('status')=='approved'"));
+ assert(source.includes("oid=canonical+'_REVISION' if protected else canonical"));
+ assert(source.includes("row['revisesObjectId']=canonical"));
+ assert(source.includes("row.pop('generationRecipeKey',None)"));
+ assert(source.includes("'status':'candidate','approved':False,'active':False"));
+});
