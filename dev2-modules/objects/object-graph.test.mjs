@@ -14,8 +14,10 @@ test('deleted, disabled and inactive assets cannot resolve or be placed',()=>{
   assert.equal(mapPreviewObjects({items:[x]}).has('TILE'),false);
  }
 });
-test('candidate model is placeable from central registry without approval',()=>{
- assert.equal(mapPreviewObjects({items:[row('TILE')]}).get('TILE').model,'unified/engine/candidates/TILE/near.glb');
+test('candidate remains inspectable but cannot be placed without evidenced photoreal quality review',()=>{
+ assert.equal(mapPreviewObjects({items:[row('TILE')]}).has('TILE'),false);
+ const reviewed={...row('TILE'),qualityReview:{photorealistic:true,geometry:true,pbrMaterials:true,seams:true,mobilePerformance:true,evidence:'test-fixture-only'}};
+ assert.equal(mapPreviewObjects({items:[reviewed]}).get('TILE').model,'unified/engine/candidates/TILE/near.glb');
 });
 test('missing object, orphan transfer, duplicate IDs and cycles are diagnosed',()=>{
  const g=buildObjectGraph({items:[row('TILE'),row('TILE')]},{files:[{id:'F',assetId:'MISSING'}]});
