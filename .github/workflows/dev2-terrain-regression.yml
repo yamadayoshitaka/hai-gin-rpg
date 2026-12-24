@@ -4,6 +4,7 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/map-studio/**'
+      - 'dev2-modules/objects/unified/engine/map-render-regression.mjs'
       - 'dev2-modules/objects/map-tiles/**'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/screen-action-router*'
