@@ -126,10 +126,11 @@ jobs:
           PY
           node --test dev2/objects/map-studio/field-construction.test.mjs
           # Block integration/public dispatch until every new asset passes visual review and the sole 2D map is populated.
+          # Run candidate-review and 2D approval isolation tests even when the release gate correctly blocks publication.
+          node --test dev2/objects/object-graph-ui.test.mjs dev2/objects/object-graph.test.mjs
           python3 dev2/objects/unified/engine/nature/release_gate.py --release
           node --test dev2/objects/map-studio/rebuild.test.mjs
           node --test dev2/objects/map-studio/placement-compile.test.mjs dev2/objects/map-studio/terrain-regression.test.mjs dev2/objects/screen-action-router.test.mjs dev2/objects/action-engine.test.mjs
-          node --test dev2/objects/object-graph-ui.test.mjs dev2/objects/object-graph.test.mjs
           node --test dev2/objects/object-runtime-verified-fetch.test.mjs dev2/objects/object-runtime-verified-loader.test.mjs dev2/objects/tests/screen-action-analog.test.mjs
           node dev2/objects/map-studio/terrain.test.mjs
           python3 -m pip install --quiet Pillow
