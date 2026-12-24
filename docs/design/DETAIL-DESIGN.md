@@ -4167,3 +4167,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51586791654` は確認時in_progress。15 GLB生成とBlenderインストールはsuccess、描画中。比較シートの結果は未確定。
 - `0fb2eac32e9ba002086878cc48af2a7b6d9bc480`：`qa/create_field_blender_contact_sheet.py` で元画像を64×64へ縮小しRGB標準偏差が全チャネル5以下の画像を拒否。単にPNGが存在するだけでは真っ黒/単色の描画事故を見逃すため。背景の変化があれば通る簡易検査であり、モデルの可視性・写実品質を保証しない。
 - 新変更のCI検証待ち。候補未承認、写真PBR・実機FPS・統合公開未実施。registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：比較シートと空白画像検査の成功確定
+- run `51586791654` conclusion=success：15モデルBlender描画、3列×5行比較シート作成、16PNG検査、artifactアップロードの全ステップsuccess。
+- run `51587051420` conclusion=success：上記に加えRGB分散による簡易空白画像検査を含む最新版が全ステップsuccess。artifact `dev2-unapproved-blender-visual-review` id `17768257665`、約4.17MB。
+- 成功はCIの自動検査に限定。候補画像の人間による目視、写真PBR、スマホ性能・正式登録・公開は未実施。registry/2D/旧環境不変更。
