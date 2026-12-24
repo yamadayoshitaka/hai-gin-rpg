@@ -4443,3 +4443,11 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `dd675457891812895f562283609e3c83de44c198`：`dev2-modules/objects/map-studio/index.html`に10×10区画ナビゲータを追加。大陸マスタ`continentGrid`を基準とし、既存区画は登録済み`layoutPath`、未制作区画は`erindor-sector-X-Z.json`の端末内ドラフトとして120×90セルの空白から編集。既存の共通オブジェクトマスタ選定・IndexedDB保存・2D→3Dプレビューを流用。未制作区画のGitHub登録や自動地形生成は行わない。
 - `1eeb8d501f30d9f35d0134a5cc921003865de187`：区画ドラフトファイル名の正規表現を修正。
 - 未検証：ブラウザ表示、端末保存/復元、3D転送、CI/公開。未実装：端末ドラフトのGitHub大陸マスタへの昇格、隣接区画の高さ/当たり判定連結、3D区画メッシュの動的追加・削除、残り99区画の完成データ。旧環境不変更。
+
+### 2026-12-25 2D大陸区画JSON書き出し・共通マスタ連携
+- 原因：未制作区画を端末内で編集できても、2D原本をファイルとして取り出せず、GitHub登録・大陸マスタの`authoredSectors`への昇格につなげられない。
+- `f008006f17a939fc65805854dfe501c323dabf1d`：2D編集画面に「区画2DをJSON出力」を追加。登録・承認済み配置のみを対象に、区画の`continentId`、`originCells`、120×90セル寸法、配置をJSON保存。未登録資産混入時は拒否。端末へのダウンロードのみでGitHub自動登録は行わない。
+- `53136696852d2f9c858355714aea40e28ae3b0ce`：画面構成マスタに出力ボタンを登録。
+- `4334c4a2cdaf297a1911c8dc9e866f2dbbacc1d9`：共通アクションマスタに`map_editor_export_sector`を登録。
+- `e7ca3f65cdd686031ada88c0338d5cc94824e889`：画面アクションルータを通してJSON出力を実行。
+- 未完了：3D区画メッシュの増減、境界連結、未制作99区画の制作・GitHub登録、CI・公開・スマホ実機確認。旧環境不変更。
