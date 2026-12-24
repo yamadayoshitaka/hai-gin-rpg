@@ -3913,3 +3913,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `map-tiles/photo-candidates/grass/candidate.json` はambientCG Grass001のbasecolor/normal/roughness/heightを列挙、`approved:false`。`cobblestone/candidate.json` はPavingStones036で同じく`approved:false`。候補を無断で本登録しない。
 - `map-tiles/tile-registry.json` はretired・空配列、`map-tiles/generated-glb/manifest.json` もcleared・空配列。これらを登録元として復活させない。
 - 次工程：現在の`objects/registry.json`から実際に3Dへ渡る素材参照を追跡し、承認済み資産のみを対象に写真品質と色調を改善する。旧環境変更なし。
+
+### 2026-12-24 現行3D地形のPBR素材参照経路確定
+- `objects/registry.json` に `MAP_TILE_SEAMLESS_GRASS` は `status:registered`, `approved:true` として存在し、`surface.repoPath=dev2-modules/objects/map-tiles/glb/grass.glb`、`texture.repoPath=dev2-modules/objects/map-tiles/generated/grass.webp` を参照する。候補 `photo-candidates/grass/candidate.json`（approved:false）とは別資産。
+- `map-studio/scene.mjs` はGLTFLoaderで登録GLBをロードし、各メッシュの最初のテクスチャ付き材質を複製して `landMaterials` に渡し、`terrainBlendMaterial(compiled,landMaterials)` により地表の共通アトラスに統合して描画する。すなわち現行3D草地の色・模様は登録GLB内材質/テクスチャが実源流であり、単に `terrain-textures.mjs` を直しても改善が保証されない。
+- `terrain-candidate-loader.mjs` は別の任意候補ローダーで `manifest.tiles` の `approved===true` だけを扱う。現行登録GLBを無視して未承認のambientCG候補を自動採用しない。
+- 次工程：承認済みGLBの内包PBR材質の色・normal・roughnessを検査し、必要なら共通生成バッチを通して承認済み資産を更新。素材そのものの品質改善は未実施。旧環境変更なし。
