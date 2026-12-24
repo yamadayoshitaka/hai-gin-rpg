@@ -52,13 +52,29 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
       if(cell.x>0.&&leftId>.5&&!straightTerrain(leftId)&&leftId!=own&&uv.x<terrainCurve(uv.y,left))return leftId;
       if(cell.y>0.&&topId>.5&&!straightTerrain(topId)&&topId!=own&&uv.y<terrainCurve(uv.x,top))return topId;
       return own;}
-    vec4 terrainSample(sampler2D tex){vec2 cell=terrainXZ/terrainCell;float own=${fixedIndex==null?"curvedTerrainId(cell)":fixedIndex.toFixed(1)};return terrainTex(tex,own,max(1.,own));}
+    vec4 terrainSample(sampler2D tex){vec2 cell=terrainXZ/terrainCell;float own=${fixedIndex==null?"curvedTerrainId(cell)":fixedIndex.toFixed(1)};
+      vec4 base=terrainTex(tex,own,max(1.,own));
+      // Only soften the outermost 8cm of registered straight roads. Keep the
+      // cobblestone interior and all collision/placement geometry unchanged.
+      if(${fixedIndex==null?"true":"false"}&&straightTerrain(own)){
+        vec2 tile=floor(cell),uv=fract(cell);float neighbor=0.,distanceToEdge=1.;
+        if(uv.x<distanceToEdge){float id=terrainId(tile-vec2(1.,0.));if(tile.x>0.&&id>.5&&id!=own&&!straightTerrain(id)){neighbor=id;distanceToEdge=uv.x;}}
+        if(1.-uv.x<distanceToEdge){float id=terrainId(tile+vec2(1.,0.));if(tile.x+1.<terrainGrid.x&&id>.5&&id!=own&&!straightTerrain(id)){neighbor=id;distanceToEdge=1.-uv.x;}}
+        if(uv.y<distanceToEdge){float id=terrainId(tile-vec2(0.,1.));if(tile.y>0.&&id>.5&&id!=own&&!straightTerrain(id)){neighbor=id;distanceToEdge=uv.y;}}
+        if(1.-uv.y<distanceToEdge){float id=terrainId(tile+vec2(0.,1.));if(tile.y+1.<terrainGrid.y&&id>.5&&id!=own&&!straightTerrain(id)){neighbor=id;distanceToEdge=1.-uv.y;}}
+        float feather=.08/terrainCell;
+        if(neighbor>.5&&distanceToEdge<feather){
+          float mixAmount=.25*(1.-smoothstep(0.,feather,distanceToEdge));
+          base=mix(base,terrainTex(tex,neighbor,neighbor),mixAmount);
+        }
+      }
+      return base;}
   `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','diffuseColor *= terrainSample(map);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v16-fourway-priority-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v17-road-edge-feather-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
