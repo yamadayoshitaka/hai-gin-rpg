@@ -3608,3 +3608,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `95f60562ce1b7e2f05651d80c49e9a10cb89f53d`：継ぎ目材質の生成時に地形本体の map/normalMap/roughnessMap/index を再利用。所有権を本体側に残し、継ぎ目材質のdisposeで共有GPUリソースを解放しない。
 - `7f5b0b16aa089d931ff70af65b3bd5f9e194f60d`：scene.mjs から共通アトラスを渡す。独立材質ごとのアトラス複製を回避。
 - 未検証：GPU実メモリ、実描画黒線、画質比較。GitHub Actionsの結果を確認する。
+
+### 2026-12-24 固定材質シェーダーGLSL型修正
+- `7dd68e8ed7559ef4e1585d170e44970d7a5ead30`：固定材質インデックスを `1` 等の整数リテラルで埋め込むと `float own=1;` がGLSL ESで型不整合になるため、`1.0` 等のfloatリテラルへ変更。
+- 原因：JavaScriptテストはシェーダーコンパイルを保証しない。実WebGL描画で確認が必要。
