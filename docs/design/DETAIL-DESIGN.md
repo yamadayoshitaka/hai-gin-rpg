@@ -1,3 +1,8 @@
+### 2026-12-24 境界オーバーレイ優先度のオブジェクトマスタ一元化
+- 原因：compile.mjsのseamソース判定にMAP_TILE_SEAMLESS_FLOWER_MEADOWという固定IDが埋め込まれ、共通オブジェクトマスタを唯一の管理起点とするDEV2規則に違反。PBR shader側にも同固定ID lookupが残っていた。
+- 変更：registry.jsonの花畑にseamOverlayPriority=10を登録（SHA 1bf9dd1e）。compile.mjsは隣接する両登録オブジェクトのseamOverlayPriorityを比較し、優先度が高い側をオーバーレイ材質とする（SHA dacfb212）。compilePlacements出力にseamOverlayAssetIdを追加（SHA bf3d00d8）。terrain-blend.mjsはこの登録IDをアトラスlookupに使用（SHA eda05fab）。回帰テストのshader lookupと4方向花畑fixtureを登録優先度方式へ変更（SHA 75c8404b、9f3175ce）。
+- 既存の2D配置・旧環境は変更しない。今回の優先度は1種類の登録タイルを対象とする段階であり、複数優先度タイル同士のshader選択・4-way junctionの重なり問題は未解決。CI terrain regression Run 51545967344起動済み、結果・実描画・統合・公開は未確認。
+
 ### 2026-12-24 第二調波導入後の実画像評価
 - Run 51544695754のartifact 17750858916を展開し、after-overview.pngを目視。草地・岩場・雪面・花畑等の境界はまだ階段状で、第二調波の追加のみでは写実的な境界品質の受入基準未達。追加の曲線振幅増加だけでは解決しないため、四隅のseam帯同士の交差・重なりとground shaderの材質判定を優先調査する。
 - after metrics: errors=[]、loadMs=2276、SwiftShader rafFps=7.429（Android実機FPSではない）。before metrics: loadMs=3643、rafFps=6.861。画像はDEV2の実際の3DビューアをCIでレンダリングしたもの。
