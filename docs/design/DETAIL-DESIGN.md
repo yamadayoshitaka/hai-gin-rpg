@@ -3943,3 +3943,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 診断強化後のDEV2 terrain regression Run `51575936261` は success。Artifact `17762868387` (登録PBR監査JSON)、`17762724754` (実描画比較) を確認。ただし画像の目視判定は未実施。
 - `51e776ee2d395e81c2e068394c5c261e68bdd5bd`：`dev2-modules/objects/map-studio/terrain-blend.mjs` の4m周期PBR atlas UVに、ワールド座標で連続する低振幅正弦ゆがみを追加。固定4mグリッドの直線的反復を緩和する試験改修。カラー・法線・粗さに共通座標を使用し、登録マスタ/2D配置/当たり判定は不変。shader program cache keyをv19に変更。
 - 未解決：新コミットに対するActions回帰、3D撮影前後比較、草地斑点・石畳色・岩の見た目評価、スマホ性能確認。現時点では画質合格・公開反映を宣言しない。
+
+### 2026-12-24 連続UV改修後の回帰テスト修正
+- DEV2 terrain regression Run `51576259962` は failure。job `159406902442` のログで `Live registry placement compiler regression` が旧UV文字列 `vec2 repeatUV=fract(terrainXZ/4.)` を要求して失敗（25件中22成功・3失敗）。後続の実描画撮影未実行のため比較Artifactなし。既存UV仕様変更と静的テストの不整合が原因。
+- `1ceed98caa0ab596b3f4a6444c5fe12df4dbc31f`：`dev2-modules/objects/map-studio/placement-compile.test.mjs` の旧UV断言を連続world-space warpと4m周期サンプリングの併用に更新。ミラー帯の再発禁止とatlas safeUVの検査は維持。
+- 未解決：修正後のActions成否、残り2件のテスト失敗原因（ログ未分類）、3D撮影と目視画質判定、公開反映。テストを通すための描画品質後退は行わない。
