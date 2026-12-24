@@ -55,3 +55,8 @@
 - `registry.html` に旧写真PBR候補が承認対象外である旨、現行再構築候補の個別3D検証→承認証跡作成の案内を追加。SHA `7f5cacae1a2364852355a4c5a2e9574f55d58652`。
 - DEV2 Pagesは別公開リポジトリのPublish DEV2 workflowが `dev2` をチェックアウトして公開。現行統合は未承認10件のrelease_gateで停止し、公開側にも独立した検証条件がある。したがって本変更はまだ公開されていない。品質ゲートを飛ばした公開成功は主張しない。
 - 未解決: 品質検証用の候補限定公開経路、既存公開サイトのリンク404の実URL特定、個別3Dの実機目視、10件の承認。
+
+## 2026-12-25 旧写真候補削除・公開検証条件修正
+- 統合先 `dev2/objects/registry.json` に残存した `MAP_TILE_PHOTO_*` 11件を削除（`dev2` commit `6b5bebb3f645243104c46ae2d8f5b4ffc8a4bf0c`）。再取得で旧写真候補0件を確認。旧GLBファイル自体の削除は未実施。
+- 公開側 `yamadayoshitaka/hai-gin-rpg-dev2` の `.github/workflows/publish-dev2.yml` で承認済み共通生成自然物の内包PBR GLBを全LOD SHAで検証する条件に修正（公開repo main commit `83d1cbc983be17f11ebd106a91761a58a0c6de80`）。候補は引き続き未承認として別途検証、2D配置禁止。
+- 最新 full engine Run 51650137217: 最初のジョブ成功、後段の統合ジョブは未承認品質ゲートで失敗。4分類 Run 51650137231 成功。Pages実公開・URLの404解消は未検証。旧 `MAP_TILE_SEAMLESS_*` はdev2に残存しており、新自然物の統合未完了につき無条件削除は未実施。
