@@ -23,8 +23,8 @@ def validate(manifest_path):
     for key in ("commercialUse", "redistribution", "modification"):
         if data[key] is not True:
             raise ValueError(key + " must be explicitly permitted")
-    if data["captureMethod"] not in ("photography", "photogrammetry"):
-        raise ValueError("vegetation atlas must be documented as photograph-derived")
+    if data["captureMethod"] not in ("photography", "photogrammetry", "photometric_stereo"):
+        raise ValueError("vegetation atlas must be documented as photograph-derived or photometric stereo")
     for key in ("sourceUrl", "licenseUrl"):
         if not isinstance(data[key], str) or not data[key].startswith("https://"):
             raise ValueError(key + " must be an HTTPS source")
