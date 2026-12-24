@@ -33,6 +33,9 @@ jobs:
           rows=json.loads((root/'manifest.json').read_text())['entries']
           assert len(rows)==5 and all(x['approved'] is False and x['status']=='candidate' for x in rows)
           manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['registryMutation'] is False and manifest['qualityGates']['publishEligible'] is False
+          assert all(v is False for v in manifest['qualityGates'].values())
+          assert manifest['textureProvenance'] is None
           assert len(manifest['lods'])==5
           assert all(set(v)=={'near','mid','far'} for v in manifest['lods'].values())
           for variants in manifest['lods'].values():
