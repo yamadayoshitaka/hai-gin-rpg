@@ -4342,3 +4342,12 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `69b142042f580968f25bc1c2dbb2b6b08a93bd59`：`map-studio/scene.mjs`に共通コンパイラの承認済み`lodModels`を使った距離切替を実装。カメラ距離35m/85mでnear/mid/farを表示切替、同一GLBをcacheし、ロード失敗時はnearを保持しエラーを収集。マップタイルは従来処理を維持。現状モデル3段を事前ロードするため、実機メモリ/性能最適化は今後必要。
 - `d329db007bb9f76807c67be200cad6f8fa991c91`：CIでscene.mjs構文検査を追加。
 - 未完：未承認樹木の本配置、3D実機描画/負荷、統合公開確認。旧環境不変更。
+
+### 2026-12-24 樹木正式登録・2D実配置・3Dバンドル生成
+- `51599695015` completed/success：2Dコンパイラ・3D sceneのNode構文検査および拡張マップ回帰成功。
+- `86730382114168946b3d9581e6eb6033ed3e8c4b`：ユーザー採用済み造形の広葉樹・針葉樹2件を共通registryでapproved/activeに切替、実体GLB nearをsurface/activeModelに設定。near/mid/farのSHA付きモデルは既存QA/昇格成功成果を使用。旧環境変更なし。
+- `387dc4a1bfdf041e8393fda0723c1bf5806cbfae`：`compile.mjs`でassetType=vegetationを地表タイルではなく独立3Dオブジェクトとしてコンパイル。歩行地形を樹木で置換しない。
+- `e12318245f065e5542cd7943fac9d3203de06768`：エリンドル拡張領域へ広葉樹/針葉樹33件を2D原本に追加。元1,206件、追加地形728件、樹木33件＝合計1,967件。
+- `302e76a4281d9d737e5f8d5088a9bdf8f1cf802c`：回帰検査に33本・承認・3段LODの検証を追加。
+- 重要：viewer.htmlは`scene.bundle.js`をロードしscene.mjsを直接ロードしない。そこで`5333a4bf9543ebab1066ebf60b9fbf29b057af22`でdev2-objects限定のesbuildバンドル生成Actionsを追加。Run `51600091570` 実行中、生成結果/公開は要確認。
+- 残件：バンドル生成/統合公開の成功確認、ブラウザでの33本表示/LOD切替・スマホFPS、樹木位置の地表高との整合性。現時点で3D実描画成功を断言しない。
