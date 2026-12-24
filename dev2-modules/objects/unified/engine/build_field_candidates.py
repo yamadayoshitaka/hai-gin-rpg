@@ -166,10 +166,10 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
     mime=mimetypes.guess_type(str(source))[0]
     if mime not in ("image/jpeg","image/png"):raise ValueError("unsupported texture format")
     if mime=="image/png":
-     if len(data)<24 or data[:8]!=b"\\x89PNG\\r\\n\\x1a\\n" or data[12:16]!=b"IHDR":raise ValueError("invalid PNG texture header")
+     if len(data)<24 or data[:8]!=b"\x89PNG\r\n\x1a\n" or data[12:16]!=b"IHDR":raise ValueError("invalid PNG texture header")
      width,height=struct.unpack_from(">II",data,16)
     else:
-     if len(data)<4 or data[:3]!=b"\\xff\\xd8\\xff" or data[-2:]!=b"\\xff\\xd9":raise ValueError("invalid JPEG texture header")
+     if len(data)<4 or data[:3]!=b"\xff\xd8\xff" or data[-2:]!=b"\xff\xd9":raise ValueError("invalid JPEG texture header")
      width=height=1  # JPEG dimensions require marker parsing; not inferred here.
     if not width or not height or width>8192 or height>8192:raise ValueError("texture dimensions out of range")
     blob+=bytes([0])*((-len(blob))%4)
