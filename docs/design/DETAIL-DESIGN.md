@@ -4017,3 +4017,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 登録済16件（地表・水系のみ）、候補18件（写真PBR地表11、建造物2、人物2、家具2、マップASSY1）。独立樹木・低木・草花・独立岩は共通マスタ登録0件。写真PBR候補と登録済16地表は別物。
 - 分類UI定義 `dev2-modules/objects/map-studio/placement-catalog.json` は分類のみ保持し、資産一覧の独立複製ではない。退役 `map-tiles/tile-registry.json` は復活させない。
 - 工程2の棚卸し・分類監査完了。マスタ実データの勝手な承認/削除/追加なし。次は工程3で樹木・岩石・草原・街道の実写級候補制作と品質検証。旧環境変更なし。
+
+### 2026-12-24 工程3：自然物3D候補の隔離生成バッチ開始
+- `dev2-modules/objects/unified/engine/build_field_candidates.py`：広葉樹・針葉樹・低木・巨岩・倒木の5種をPython標準ライブラリで隔離GLB候補として生成。`2c1fb1d5` 初版、`dd3e91d9` GLB BINチャンク・パディング修正。
+- `.github/workflows/dev2-field-prop-candidates.yml`：GLBヘッダ・JSON/BIN構造・5件未承認manifestを検証し、7日保持のActions artifactへ保存。commit `88936a97935938b9a2ffc6ce738b60c75dfc5a47`、run `51580671434` キュー投入確認。
+- 品質：形状のみのプロトタイプ。写真PBR、自然な高精度形状、LOD、衝突、実描画品質、スマホ性能は未合格。実写級完成と誤認しない。共通オブジェクトマスタには未登録、2D/3D公開への自動追加なし。既存地表・旧環境は不変更。
+- 次はCI生成の合否・GLBプレビュー確認、写真PBR材質と個別品質検証を経て候補を承認可能にする。
