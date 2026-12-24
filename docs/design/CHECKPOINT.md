@@ -247,3 +247,7 @@
 ## 2026-12-25 個別GLB HEADヘッダ欠損時の誤拒否修正
 - `viewer.html` の `Number(head.headers.get('content-length'))` はヘッダ未提供時に `Number(null)===0` となり、正常GLBを空ファイルとして拒否する欠陥。ヘッダがない場合はサイズ不明として描画処理を継続し、明示的に0の場合のみ拒否。`78eaa49e`。
 - `object-graph-ui.test.mjs` に回帰条件を追加 `faf95356`。実ブラウザでのGLB描画・CI成功・公開反映は未確認。
+
+## 2026-12-25 自然GLB生成ワークフロー環境構築のハング防止
+- Run `51657890610` の確認時点で `sudo apt-get update -qq` が進行中のままBlender生成に未到達。原因は未確定（APTミラー/ネットワーク/パッケージ管理待機の可能性）。
+- `.github/workflows/dev2-nature-rebuild.yml` でAPT更新を180秒×最大3試行、installを480秒、pip/npmを各180秒に制限し、失敗箇所を顕在化。`8508bff4`。旧Runに遡及適用されない。新Runの成功・GLB実描画は未確認。
