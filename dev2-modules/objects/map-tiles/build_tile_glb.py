@@ -98,17 +98,20 @@ def validate_glb(path):
     pv=views[pos['bufferView']];iv=views[idx['bufferView']]
     pbase=pv.get('byteOffset',0)+pos.get('byteOffset',0)
     ibase=iv.get('byteOffset',0)+idx.get('byteOffset',0)
-    if idx['count']<3 or pos['count']<3 or ibase+12>len(binary):
+    if idx['count']<3 or idx['count']%3 or pos['count']<3:
         raise ValueError('incomplete triangle geometry')
-    a,b,c=struct.unpack_from('<3I',binary,ibase)
-    if max(a,b,c)>=pos['count']:
-        raise ValueError('triangle index out of bounds')
-    v=[struct.unpack_from('<3f',binary,pbase+12*i) for i in (a,b,c)]
-    u=[v[1][i]-v[0][i] for i in range(3)]
-    w=[v[2][i]-v[0][i] for i in range(3)]
-    face_y=u[2]*w[0]-u[0]*w[2]
-    if face_y<=0:
-        raise ValueError('inverted ground triangle winding')
+    if pbase+12*pos['count']>len(binary) or ibase+4*idx['count']>len(binary):
+        raise ValueError('truncated triangle geometry')
+    positions=[struct.unpack_from('<3f',binary,pbase+12*i) for i in range(pos['count'])]
+    for offset in range(0,idx['count'],3):
+        a,b,c=struct.unpack_from('<3I',binary,ibase+4*offset)
+        if max(a,b,c)>=pos['count']:
+            raise ValueError('triangle index out of bounds')
+        p,q,s=positions[a],positions[b],positions[c]
+        ux,uz=q[0]-p[0],q[2]-p[2]
+        vx,vz=s[0]-p[0],s[2]-p[2]
+        if uz*vx-ux*vz<=1e-10:
+            raise ValueError('inverted or degenerate ground triangle winding')
     return True
 
 def registered_tiles(registry_path):
