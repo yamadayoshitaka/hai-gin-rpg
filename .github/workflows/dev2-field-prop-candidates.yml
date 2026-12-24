@@ -36,7 +36,7 @@ jobs:
               assert kind==b'JSON'
               doc=json.loads(data[20:20+jlen])
               assert len(doc['meshes'][0]['primitives'])>=1
-              assert all('NORMAL' in p['attributes'] for p in doc['meshes'][0]['primitives'])
+              assert all('NORMAL' in p['attributes'] and 'TEXCOORD_0' in p['attributes'] for p in doc['meshes'][0]['primitives'])
               assert all(doc['accessors'][p['attributes']['NORMAL']]['count']==doc['accessors'][p['attributes']['POSITION']]['count'] for p in doc['meshes'][0]['primitives'])
               offset=20+jlen
               blen,btype=struct.unpack_from('<I4s',data,offset)
