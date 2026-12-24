@@ -3938,3 +3938,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Run `51575600820` の監査・GLB形状UV・2D配置・地形単体テストの各ステップ成功を確認。実描画比較は確認時点で進行中。監査JSON Artifact `17763113304` 保存済み。監査結果の詳細数値・スクリーンショット画質判定は未確認。
 - `36f78d240242e2eeb621ee5ccedd2e603e7aa3e5`：`inspect_registered_glb.py` に、GLB内材質のbaseColor/normal/metallicRoughness欠損、参照範囲、埋込画像形式、roughnessFactorの警告を追加。欠損は診断warningsとして記録し、既存承認・登録資産を自動変更しない。範囲外参照は不正GLBとしてエラー。
 - 未解決：新コミットに対するActions再実行結果、監査JSONのwarningsの精査、草地斑点・石畳・岩の実描画改善と比較承認。
+
+### 2026-12-24 PBR地形テクスチャの周期反復緩和
+- 診断強化後のDEV2 terrain regression Run `51575936261` は success。Artifact `17762868387` (登録PBR監査JSON)、`17762724754` (実描画比較) を確認。ただし画像の目視判定は未実施。
+- `51e776ee2d395e81c2e068394c5c261e68bdd5bd`：`dev2-modules/objects/map-studio/terrain-blend.mjs` の4m周期PBR atlas UVに、ワールド座標で連続する低振幅正弦ゆがみを追加。固定4mグリッドの直線的反復を緩和する試験改修。カラー・法線・粗さに共通座標を使用し、登録マスタ/2D配置/当たり判定は不変。shader program cache keyをv19に変更。
+- 未解決：新コミットに対するActions回帰、3D撮影前後比較、草地斑点・石畳色・岩の見た目評価、スマホ性能確認。現時点では画質合格・公開反映を宣言しない。
