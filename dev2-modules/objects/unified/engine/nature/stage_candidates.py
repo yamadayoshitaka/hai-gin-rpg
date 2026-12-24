@@ -35,8 +35,11 @@ def stage(output,root=ROOT,keys=None):
     by_id={r['id']:r for r in data['items']}
     built=[]
     for recipe,meta in rows:
-        key=recipe['key'];oid='NATURE_REBUILD_'+key.upper()
-        if oid in by_id and by_id[oid].get('status')=='approved':raise ValueError('approved model may not be overwritten: '+oid)
+        key=recipe['key'];canonical='NATURE_REBUILD_'+key.upper()
+        # Never overwrite a protected approved asset. Stage a separate, unapproved
+        # revision candidate so its new GLB can be reviewed independently.
+        protected=canonical in by_id and by_id[canonical].get('status')=='approved'
+        oid=canonical+'_REVISION' if protected else canonical
         directory=root/'unified'/'engine'/'candidates'/oid
         directory.mkdir(parents=True,exist_ok=True)
         for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png'))]:
@@ -68,6 +71,10 @@ def stage(output,root=ROOT,keys=None):
         if water:
             row['materialCandidateRequirements']={'surfaceType':'water','materialName':'WaterOpticalSurface','transparent':True,
               'geometry':'vertical' if shape=='waterfall' else 'horizontal','flowDirection':'placement','flowSpeedMps':3 if shape=='waterfall' else 1.4,'runtimeEnabled':True}
+        if protected:
+            row['revisesObjectId']=canonical
+            # Do not duplicate the canonical recipe coverage counted by release_gate.
+            row.pop('generationRecipeKey',None)
         by_id[oid]=row;built.append(oid)
     assert len(built)==len(recipes) and len(by_id)==len(set(by_id))
     data['items']=list(by_id.values());write(registry,data)
