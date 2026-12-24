@@ -161,7 +161,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    const envelope=Math.sin(Math.PI*t)**2;
    // One broad organic bulge per tile edge; avoid high-frequency zigzags.
    // Endpoint reach remains fixed so adjacent edges join without cracks.
-   const broadCurve=envelope*(.18+.075*Math.sin(Math.PI*t+ax*1.37+az*.91));
+   const broadCurve=envelope*(.18+.075*Math.sin(Math.PI*t+ax*1.37+az*.91)+.04*Math.sin(2*Math.PI*t+ax*.73-az*1.11));
    const reach=.28+broadCurve;
    for(const offset of (reverse?[-reach,.08]:[-.08,reach])){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
