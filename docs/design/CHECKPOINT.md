@@ -103,3 +103,10 @@
 - 監査: 現行2D原本 `erindor-field.json` は配置0件。オブジェクトグラフ `mapPreviewObjects` はマスタから参照するが、GLB実体のブラウザ読込成否は別途確認が必要。
 - 検証: GitHubへの2コミット保存確認。新しい全件検査のActions成功・個別GLB実描画・2D保存→3D実描画・統合・Pages公開は現時点で未確認。未検証を成功と扱わない。
 - 次: CIログを取得し、欠損GLBやSHA不一致を実測で解消。その後個別ビューア実描画、2D保存と3D読込元の統一、公開後の画面検証。新マップ制作は禁止。
+
+## 2026-12-25 GLB監査成功と旧承認回帰の修正
+- 統合Run `51654589596`、job `159668716126` は failure。GLB監査は `PASS: 27 objects; all referenced GLBs exist, have valid GLB v2 headers and matching declared SHA-256`。field-construction 3/3、object-graph/UI 6/6成功。release gateは `PASS: 19 verified generated models; 2 protected trees; 0 2D placements; no approval gate`。
+- 停止原因: `map-studio/rebuild.test.mjs` の旧承認前提 `status==='candidate'` を一律配置禁止とするアサーションが、新しい手動承認不要のactiveモデル仕様と矛盾。テスト5件中1件失敗。実モデル不良と混同しない。
+- 修正: 有効・非削除・非無効・非退役の生成モデルが共通マスタから選択可能であることを検査する新条件へ変更。`rebuild.test.mjs` SHA `29253e3e7163e2f6a97d27e1a6e047e72c26c524`。
+- CI: 同テスト変更で統合が再起動するようpush.pathsを補完。`.github/workflows/dev2-integrate.yml` SHA `1245d97b617d384691af36e2b4244fef298774ee`。
+- 修正後のActions Run ID・統合・Pages公開・実ブラウザ個別GLB表示・2D→3D描画は未確認。2D配置は依然0件で、新規マップ制作は実施していない。
