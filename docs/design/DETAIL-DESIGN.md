@@ -4488,3 +4488,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `fa56b3e0` scene.mjs、`a53bab9c` viewer.htmlのimport版と期待版をfirst-sector-20261225-r61へ統一。統合workflowでbundle再生成。公開・実機は再確認待ち。
 
 - 公開追跡：統合51629688787、拡張マップ回帰51629688856、公開51629918083成功。大陸マスタ新原本参照確認済み。terrain regression 51629688729失敗、実機表示未確認。
+
+### 2026-12-25 物理ビューアの地形モデル解決
+- 実機で草原3Dモデル未登録。viewer.mjsがactiveModelのみ参照し、surface.repoPathと樹木のrevision形式に未対応。
+- 5f071ce4：共通mapPreviewObjectsによる地形・樹木モデル解決。0d763205：入口の樹木テクスチャ条件修正とbundleキャッシュ更新。12fcf13e：統合時に物理viewer.bundle.jsも再生成、区画ファイル等をpush対象へ追加。
+- 未確認：依存パッケージ解決、統合・公開・実機物理動作。旧環境不変更。
