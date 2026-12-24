@@ -45,3 +45,7 @@
 - Run 51650137244: integration failed。field-construction 4/4、object-graph/UI 14/14成功。PENDING_VISUAL_APPROVALは10件（COBBLESTONE, SNOW, SNOWMOUNTAIN, ICE, MUD, WATERFALL, SHALLOWS, WASTELAND, LAVA, CLIFF）。release_gate.py --releaseが石畳の承認不足で停止。ゲートは正常。
 - Run 51650137217（フルエンジン）と51650137231（4分類候補）は確認時点で実行中。最終結果未確認。
 - 次: フルエンジンの完了結果確認、候補10件の実画像品質判定。未承認の配置・公開禁止。
+
+## 2026-12-25 未承認候補10件の品質確認台帳
+- `docs/design/PENDING-3D-REVIEWS.md` を候補マスタから作成。10件の個別ビューア導線・LOD証跡・承認状態を一覧化。コミット `9a268ed90e80905860beb234c9716cabdf29b5f7`。
+- 画像の実目視・実機検証・承認は未実施。候補の2D配置禁止を維持。
