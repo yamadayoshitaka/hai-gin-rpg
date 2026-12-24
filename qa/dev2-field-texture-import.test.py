@@ -17,6 +17,10 @@ with tempfile.TemporaryDirectory() as tmp:
     cfg=root/"textures.json";cfg.write_text(json.dumps(manifest))
     cmd=[sys.executable,str(GEN),str(root/"out"),"--texture-root",str(tex),"--texture-manifest",str(cfg)]
     subprocess.run(cmd,check=True,capture_output=True)
+    generated=json.loads((root/"out"/"manifest.json").read_text())
+    assert generated["registryMutation"] is False
+    assert generated["textureProvenance"]==manifest
+    assert all(value is False for value in generated["qualityGates"].values())
     for name in ("broadleaf_tree","conifer_tree","shrub","boulder","fallen_log"):
         b=(root/"out"/(name+".glb")).read_bytes()
         jlen,kind=struct.unpack_from("<I4s",b,12)
