@@ -3437,3 +3437,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 地形候補の材質別起伏改修
 - `dev2-modules/objects/map-tiles/build_tile_glb.py` commit `87f4157cb1c99ce74cb6dbcf1ac88ea8dd079075`：16材質別の振幅・周波数による候補形状と端部1.5mの減衰を追加。既存基底形状、ID、分割数、未承認状態を維持。既存CLI output/--segments と dev2-map-tile-glb.yml を利用する。
 - 手続き型候補であり写真PBR・法線・本編連続地形への接続は未完。Actions結果、実GLB、実描画、統合公開は未確認。旧環境変更なし。
+
+- 法線出力改修 `213b9e636504c75a761fe69fe4d9cb6d6979f741`：build_tile_glb.pyで材質別高さの中心差分から単位法線を算出しGLB NORMAL accessorへ出力。既存CLI・未承認状態維持。写真PBR接続、GLB validator、Actions、統合公開、実描画は未確認。旧環境変更なし。
