@@ -3814,3 +3814,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 seam端部の段差輪郭を緩和
 - `d0d0c885a7babc187bb232a77199c0ea3c6284a1`：`dev2-modules/objects/map-studio/compile.mjs` のseam到達幅を固定 `.28+broadCurve` から `.015+sin(pi*t)^2*(.38+broadCurve)` に変更。辺の両端で張り出しをほぼゼロに収束させ、中央に大きな曲線を残す。四方向交差部の段差状キャップを減らす狙い。
 - 2D配置、登録マスタ、既存GLB、旧環境は変更なし。実描画比較・Actions・公開の確認は未完了。角の完全連続性は未保証。
+
+### 2026-12-24 seam端点縮小後の回帰失敗とテスト追従
+- `d0d0c885` のActions 7件中、REG04/05/07、isolated integration、preview bundleはsuccess。terrain regression `51554531445` と continent batch `51554531422` はfailure。
+- terrain regressionは `Live registry placement compiler regression` ステップで失敗。既存テストは旧端点張り出し `.28` を期待しており、縮小後 `.015` と不整合。
+- `7886a78ea3b85279f35a990f8ce4dc1532cc54a0` で `placement-compile.test.mjs` の端点期待値を新仕様に更新し、曲線サンプル間の許容差を `.08` に調整。大陸バッチの失敗原因は未確定。再実行結果、WebGL実描画、公開、Pixel級FPSは未確認。
