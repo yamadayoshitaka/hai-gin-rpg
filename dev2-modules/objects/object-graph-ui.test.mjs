@@ -101,7 +101,7 @@ test('standalone 3D viewer checks registered GLB existence before rendering',()=
 
 test('nature GLB workflow bounds dependency setup and retains quality validation',()=>{
  const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
- assert(workflow.includes('timeout 180s sudo apt-get'));
+ assert(workflow.includes('timeout 120s sudo apt-get'));
  assert(workflow.includes('timeout 480s sudo apt-get'));
  assert(workflow.includes('timeout 180s pip install Pillow'));
  assert(workflow.includes('timeout 180s npm install'));
