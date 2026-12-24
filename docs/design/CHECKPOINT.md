@@ -147,3 +147,8 @@
 - `object-graph.mjs` に `isPhotorealisticApproved(row)` を新設。`qualityReview` の photorealistic, geometry, pbrMaterials, seams, mobilePerformance のすべてtrue、かつ空でないevidence文字列を要求。マップチップとマップASSYに共通適用。コミット `277e9f53d9900c86d14fb18dbf199cdfe56de96b`。
 - `field-construction.test.mjs` はテスト専用の合格証拠で2D→3Dコンパイルを検査し、本番レジストリは未承認のまま。証拠なし・継ぎ目不合格を除外するテスト追加。コミット `b9d8fe11baa182ead90298e7ab192a6246753780`。
 - 未審査21件の品質審査、CI、公開ページでのGLB実描画は未完了。evidence文字列の存在は真正性の証明ではないため、個別ビューアの実検証結果・画像・計測値との照合を次工程で実施する。
+
+## 2026-12-25 残工程・2D品質エラーの可視化
+- 残工程5: (1)最新CI統合 (2)21マップチップの個別3D品質審査 (3)合格品だけ配置許可 (4)2D原本配置保存 (5)公開3D実描画。工程2-3は一体で実施可能。
+- `map-studio/index.html` の3Dボタンは配置済みの未合格GLBを無言で落とさず、対象IDと件数を表示して停止する。コミット `32147f5f1f9356c6a5bff11b35919b93575c642f`。
+- Run `51655554758` は確認時点でintegrate in_progress。今回の変更後の統合・実描画は未検証。
