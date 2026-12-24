@@ -1,3 +1,8 @@
+### 2026-12-24 曲線PBR地形のCI・実描画検証結果
+- 地形回帰Run 51512591396 success、追加回帰Run 51512605264 success、統合Run 51512710756 success。統合ジョブの「Request immediate DEV2 Pages publication」もsuccess（ただし公開サイトでの目視反映は未確認）。
+- 回帰成果物17738182431をダウンロードし、after-overview.pngとafter-3d.pngを実際に確認。俯瞰で川・草地・岩の境界に階段状の切替が残り、近景の草地にも黄色がかった四角いパッチが残存。見た目の受入基準は未達。
+- 曲線材質シェーダーと重ねメッシュの処理は動作しているが、根本的な矩形パッチは登録元の地表テクスチャ／地表メッシュ材質にも存在する可能性がある。次工程は原因を分離して検証し、同材質のセル内パッチと異材質境界を別々に修正する。Android実機未検証。
+
 ### 2026-12-24 PBR曲線修正の統合トリガー欠落を修復
 - 原因：.github/workflows/dev2-integrate.yml のpush.pathsにterrain-blend.mjsがなく、PBRシェーダー単独変更60129ccfで統合Actionsが起動しない。プレビュー・回帰の成功だけではDEV2公開へ反映できない。
 - 対象：.github/workflows/dev2-integrate.yml。dev2-modules/objects/map-studio/terrain-blend.mjsを監視対象に追加。コミット703aa7ab42216e30a5dac4da3fa72c542d39d28d。統合・公開は新Actions結果の確認が必要。
