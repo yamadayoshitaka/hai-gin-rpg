@@ -11,6 +11,9 @@ def fetch(asset,root):
         data=json.loads(report.read_text())
         if all((folder/v['file']).exists() and digest(folder/v['file'])==v['sha256'] for v in data['images'].values()):return prepare_lods(folder,data)
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-Nature/1.0'})
+    # Do not silently reuse or synthesize photographs. Report the exact upstream
+    # host and source identifier so CI failures can be diagnosed and retried.
+    print(f'CC0_SOURCE_START asset={asset} url={url}',flush=True)
     content=None
     for attempt in range(2):
         try:
