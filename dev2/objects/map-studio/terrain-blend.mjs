@@ -1,7 +1,7 @@
 // Shared registered PBR texture atlas. The index grid is derived from the compiled 2D source.
 // No generated albedo, per-object IDs, or fallback geometry.
 import * as THREE from 'three';
-export function terrainBlendMaterial(compiled, materials, fixedAssetId=null){
+export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sharedAtlas=null){
  const ids=[...materials.keys()],n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
@@ -16,10 +16,10 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null){
   }
   const t=new THREE.CanvasTexture(canvas);t.flipY=false;t.colorSpace=space;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;canvases[key]=t;return t;
  };
- const map=make('map',m=>'#'+m.color.getHexString(),THREE.SRGBColorSpace),normal=make('normalMap',()=> '#8080ff',THREE.NoColorSpace),rough=make('roughnessMap',m=>'rgb(255,'+Math.round((m.roughness??1)*255)+',0)',THREE.NoColorSpace);
- const data=new Uint8Array(compiled.width*compiled.height*4);
- for(const [i,cell] of compiled.walkCells.entries()){data[i*4]=lookup.get(cell?.tile)||0;data[i*4+3]=255;}
- const index=new THREE.DataTexture(data,compiled.width,compiled.height);index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;
+ const map=sharedAtlas?.map??make('map',m=>'#'+m.color.getHexString(),THREE.SRGBColorSpace),normal=sharedAtlas?.normalMap??make('normalMap',()=> '#8080ff',THREE.NoColorSpace),rough=sharedAtlas?.roughnessMap??make('roughnessMap',m=>'rgb(255,'+Math.round((m.roughness??1)*255)+',0)',THREE.NoColorSpace);
+ const data=sharedAtlas?null:new Uint8Array(compiled.width*compiled.height*4);
+ if(data)for(const [i,cell] of compiled.walkCells.entries()){data[i*4]=lookup.get(cell?.tile)||0;data[i*4+3]=255;}
+ const index=sharedAtlas?.userData.terrainIndex??new THREE.DataTexture(data,compiled.width,compiled.height);if(!sharedAtlas){index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;}
  const mat=new THREE.MeshStandardMaterial({map,normalMap:normal,roughnessMap:rough,roughness:1,metalness:0,normalScale:new THREE.Vector2(.8,.8)});
  mat.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n}});
@@ -37,6 +37,6 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null){
  };
  mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v8-atlas-seam-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
- mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
+ if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
 }
