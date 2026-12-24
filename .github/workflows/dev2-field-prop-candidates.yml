@@ -6,6 +6,7 @@ on:
       - 'dev2-modules/objects/unified/engine/build_field_candidates.py'
       - '.github/workflows/dev2-field-prop-candidates.yml'
       - 'qa/dev2-field-texture-import.test.py'
+      - 'qa/render_field_lod_contact_sheet.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,6 +52,8 @@ jobs:
               assert btype==bytes([66,73,78,0]) and offset+8+blen==len(data)
           print('PASS: 5 isolated unapproved geometry GLBs; canonical registry unchanged')
           PY
+      - name: Render candidate wireframe contact sheet
+        run: python qa/render_field_lod_contact_sheet.py /tmp/dev2-field-prop-candidates
       - uses: actions/upload-artifact@v4
         with:
           name: dev2-unapproved-field-prototypes
