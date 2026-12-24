@@ -78,7 +78,7 @@ export function mapPreviewObjects(registry) {
   return /^[A-Za-z0-9_./-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&extensions.some(ext=>path.endsWith(ext))?path:null;
  };
  return new Map((registry.items||[]).flatMap(row=>{
-  if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
+  if(!row?.id||blocked.has(row.status)||row.active===false||row.status!=='approved'||row.approved!==true||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
   const model=clean(row.surface?.repoPath||row.activeModel||row.candidateModel,['.glb']);
   if(!model){
    if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
