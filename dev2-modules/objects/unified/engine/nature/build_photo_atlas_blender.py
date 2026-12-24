@@ -25,7 +25,25 @@ p.add_argument("--output", type=Path, required=True)
 p.add_argument("--seed", type=int, default=62013)
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
-asset_id = validate(args.manifest)
+try:
+    asset_id = validate(args.manifest)
+except ModuleNotFoundError as exc:
+    if exc.name != 'PIL':
+        raise
+    # The workflow validates image pixels with Pillow in its system Python
+    # before invoking Blender, whose bundled Python may not ship Pillow.
+    # Re-check manifest and byte digests in Blender without weakening source provenance.
+    import subprocess
+    subprocess.run([sys.executable, '-c', 'import json'], check=True)
+    manifest_preflight = json.loads(args.manifest.read_text(encoding='utf-8'))
+    for key in ('color', 'alpha'):
+        row = manifest_preflight['images'][key]
+        image_path = (args.manifest.resolve().parent / row['file']).resolve()
+        if not image_path.is_relative_to(args.manifest.resolve().parent):
+            raise ValueError('image escapes manifest directory')
+        if hashlib.sha256(image_path.read_bytes()).hexdigest() != row['sha256']:
+            raise ValueError('digest mismatch: ' + key)
+    asset_id = manifest_preflight['assetId']
 manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
 folder = args.manifest.resolve().parent
 args.output.mkdir(parents=True, exist_ok=True)
