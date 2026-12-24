@@ -1,3 +1,8 @@
+### 2026-12-24 花畑GLSL実描画コンパイルエラー修正
+- 前回SHA 8aca0f6fのterrain regression Run 51536035235 success、DEV2 integration 51536035041 success、REG04/05/07とpreviewもsuccess。ただしcontinent Run 51536034980の「Render actual registered area viewers」はfailure。WebGL fragment shaderのline 294でERROR invalid character '$' / '{'。
+- 原因：terrain-blend.mjsのGLSLテンプレートにconst float flowerTerrainId=\${flowerIndex.toFixed(1)};という文字列が文字通り埋め込まれていたため、数値へJS展開されなかった。
+- 修正：GLSLテンプレート式を正しく評価する構文へ変更、cache key v13。SHA 065abcc2c9063cc09016e2829ae26ca99d55b7e3。静的回帰テストSHA c332033351bae8594eb0b3cdb6742f8cfa7ef95f。CI・実描画・公開結果は確認待ち。
+
 ### 2026-12-24 花畑逆方向の地表PBRシェーダー整合
 - 原因：compile.mjsの花畑seamは右/下側から左/上の隣接地形にも曲線メッシュを延ばすが、terrain-blend.mjsのcurvedTerrainIdは左/上のIDだけを調べており、ground面のPBRマテリアル選択がseam輪郭と不一致だった。
 - 修正：terrain-blend.mjsでオブジェクトマスタ由来のmaterial ID lookupから花畑アトラスindexを解決。right/bottom隣接が花畑なら1.-terrainCurveを使って同じ輪郭で花畑PBRを選択。花畑自身は他材質に置換しない。shader cache key v12。SHA 8aca0f6f11fcbf90d4ce89e4258fdfd6465c71f3。
