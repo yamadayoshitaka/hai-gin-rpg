@@ -81,7 +81,28 @@ def build(name,path,texture_root=None,texture_manifest=None,lod="near"):
   if lod=="near":
    crown(.48,.7,.46,sides=10,x=.39,z=-.27)
  elif name=="boulder":
-  crown(1.1,1.1,1.05,"rock",{"near":16,"mid":10,"far":6}[lod])
+  # Uneven rock silhouette: deterministic, bounded displacement, fewer faces at distance.
+  sides={"near":20,"mid":12,"far":6}[lod]
+  rings={"near":5,"mid":4,"far":3}[lod]
+  pts=[(0,2.15,0)]
+  for j in range(1,rings+1):
+   phi=math.pi*j/(rings+1)
+   for i in range(sides):
+    t=2*math.pi*i/sides
+    noise=.13*math.sin(i*2.41+j*1.71)+.08*math.cos(i*4.13-j*2.03)
+    r=1.1*(1+noise)
+    pts.append((r*math.sin(phi)*math.cos(t),1.05+1.05*math.cos(phi)+.06*math.sin(i*3+j),.85*r*math.sin(phi)*math.sin(t)))
+  pts.append((0,0,0))
+  faces=[]
+  for i in range(sides):faces.append((0,1+i,1+(i+1)%sides))
+  for j in range(rings-1):
+   a=1+j*sides;b=a+sides
+   for i in range(sides):
+    k=(i+1)%sides
+    faces.extend(((a+i,b+i,a+k),(a+k,b+i,b+k)))
+  end=len(pts)-1;last=1+(rings-1)*sides
+  for i in range(sides):faces.append((last+i,end,last+(i+1)%sides))
+  mesh(pts,faces,"rock")
  elif name=="fallen_log":
   cylinder(.34,3.6,.4,"x",{"near":16,"mid":10,"far":6}[lod])
  else:raise ValueError(name)
