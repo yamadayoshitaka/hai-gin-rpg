@@ -14,19 +14,27 @@ export function neighborSectors(column,row,grid=ERINDOR_GRID,radius=1){
 // An absent sector returns null; it is never replaced by synthetic unregistered terrain.
 export function createSectorStreamer({loadSector,unloadSector=()=>{},grid=ERINDOR_GRID,radius=1}){
  if(typeof loadSector!=='function')throw Error('loadSector required');
- const loaded=new Map(),pending=new Map();let generation=0;let disposed=false;
+ const loaded=new Map(),pending=new Map();let generation=0,disposed=false;
  async function update(cellX,cellZ){
   if(disposed)return {current:null,loaded:[]};
-  const current=sectorAtCell(cellX,cellZ,grid);if(!current)return {current:null,loaded:[...loaded.keys()]};
+  const current=sectorAtCell(cellX,cellZ,grid);
+  if(!current)return {current:null,loaded:[...loaded.keys()]};
   const targets=neighborSectors(current.column,current.row,grid,radius);
-  const wanted=new Set(targets.map(s=>s.key));const gen=++generation;
+  const wanted=new Set(targets.map(s=>s.key));
+  const gen=++generation;
   for(const [key,value] of loaded)if(!wanted.has(key)){loaded.delete(key);unloadSector(value,key)}
   await Promise.all(targets.map(async sector=>{
    if(loaded.has(sector.key))return;
    let task=pending.get(sector.key);
-   if(!task){task=Promise.resolve().then(()=>loadSector(sector.column,sector.row)).finally(()=>pending.delete(sector.key));pending.set(sector.key,task)}
-   const data=await task;
-   if(data!=null&&!disposed&&gen===generation&&wanted.has(sector.key))loaded.set(sector.key,data);
+   if(!task){
+    task=Promise.resolve().then(()=>loadSector(sector.column,sector.row));
+    pending.set(sector.key,task);
+    void task.finally(()=>{if(pending.get(sector.key)===task)pending.delete(sector.key)}).catch(()=>{});
+   }
+   try{
+    const data=await task;
+    if(data!=null&&!disposed&&gen===generation&&wanted.has(sector.key))loaded.set(sector.key,data);
+   }catch(e){if(!disposed&&gen===generation)throw e}
   }));
   return {current,loaded:[...loaded.keys()]};
  }
