@@ -445,3 +445,7 @@
 - `b5f15a3a`：`nature/test_validate_vegetation_atlas.py` を追加。正常入力、商用利用不可、非写真素材、SHA256不一致、親ディレクトリ逸脱、不透明アルファの6ケース。
 - `5250a16f`：自然物Actionsの独立regression jobへPillow導入とPython unittest実行を追加。5回上限でgenerateがskipされても検査する。Actions実行結果は未確認。
 - 入力ゲートの自動検証は写実合格の代替ではない。新素材・新GLB・個別ビューア・2D配置・3D実描画は未実施。
+
+## 2026-12-25 実写植物アトラス独立GLB生成器の初版
+- `98abf460`：`nature/build_photo_atlas_blender.py` 新設。検証済みmanifestの写真カラー・透過マスクとregions UVから両面PBRカードを組み、near/mid/far各GLBを独立ディレクトリに出力する。候補JSONは `UNAPPROVED_ATLAS_PROTOTYPE`、`approved=false`、`visualApproved=false`、`registryMutation=false`。既存3候補やマスタ、2D配置には触れない。
+- **未達・要改善**：実写素材manifest未入手。Blender実行・GLB再読込・Cycles実画像・実機描画・写実審査は未検証。初版は単純なカード配置で、接地・花茎・非矩形境界・本格的なLOD/overdraw最適化が未実装。品質合格や2D配置は宣言しない。
