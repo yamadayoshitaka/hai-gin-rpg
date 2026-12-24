@@ -1,3 +1,8 @@
+### 2026-12-24 第二調波導入後の実画像評価
+- Run 51544695754のartifact 17750858916を展開し、after-overview.pngを目視。草地・岩場・雪面・花畑等の境界はまだ階段状で、第二調波の追加のみでは写実的な境界品質の受入基準未達。追加の曲線振幅増加だけでは解決しないため、四隅のseam帯同士の交差・重なりとground shaderの材質判定を優先調査する。
+- after metrics: errors=[]、loadMs=2276、SwiftShader rafFps=7.429（Android実機FPSではない）。before metrics: loadMs=3643、rafFps=6.861。画像はDEV2の実際の3DビューアをCIでレンダリングしたもの。
+- 旧DEV/STAGE/PROD/OW変更なし。次工程：2×2異材質交差の描画検証、共通オブジェクトマスタに基づく境界優先順位の一般化、四隅の重なり解消、再描画比較。DEV2公開・実機は未確認。
+
 ### 2026-12-24 第二調波曲線の回帰実行結果
 - SHA eda93380のterrain regression Run 51544695754 success、REG04 Run 51544695749 success、REG05 Run 51544695850 success、REG07 Run 51544695757 success。成果物 dev2-real-map-comparison artifact 17750858916 を取得。
 - 今回のコミットに対応するDEV2統合workflowと大陸実描画workflowの成功は未確認。Actionsの地形回帰成功は形状品質の最終合格を意味しない。四隅の接続点・ジャギー・花畑の自然な輪郭は実画像で追加評価が必要。公開反映とAndroid実機も未確認。
