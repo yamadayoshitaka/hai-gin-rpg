@@ -134,5 +134,32 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    batch.indices.push(a,d,e,a,e,b);
   }
  }
+ // Seam overlay chips: extend the registered source surface over its unlike
+ // neighbor. Their irregular outer contour is real geometry; absent portions
+ // have no triangles (fully transparent), without alpha sorting or overdraw.
+ for(const edge of connectionEdges.filter(e=>e.materialTransition)){
+  const [ax,az]=edge.from,[bx,bz]=edge.to;
+  const source=ground.get(az*width+ax),target=ground.get(bz*width+bx);
+  if(!source||!target||cells[az*width+ax].tile!==source.instance.assetId||cells[bz*width+bx].tile!==target.instance.assetId)continue;
+  const key='seam:'+source.instance.assetId;
+  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:source.instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
+  const b=groups.get(key),base=b.vertices.length/3,steps=12;
+  const h=(x,z)=>{const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
+   const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
+   if([a,bb,cc,dd].some(n=>n==null))return null;
+   return (a*(1-u)+bb*u)*(1-v)+(cc*(1-u)+dd*u)*v;};
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,wave=Math.sin(t*19+ax*1.37+az*.91)*.065+Math.sin(t*37+az*.67)*.025;
+   const reach=.17+wave;
+   for(const offset of [-.08,reach]){
+    const x=edge.axis==='x'?ax+1+offset:ax+t;
+    const z=edge.axis==='x'?az+t:az+1+offset;
+    // Height follows the same shared-corner ground; keep a tiny depth offset.
+    const y=h(x,z);b.vertices.push(x*s,(y??source.y)+.006,z*s);
+    b.normals.push(0,1,0);b.uvs.push(x*s/4,z*s/4);
+   }
+  }
+  for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;b.indices.push(a,d,a+1,d,d+1,a+1);}
+ }
  return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics};
 }
