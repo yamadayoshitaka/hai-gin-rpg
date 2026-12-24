@@ -92,7 +92,7 @@ def validate_glb(path):
         raise ValueError('unexpected position/index encoding')
     bin_start=20+json_len
     bin_length,bin_kind=struct.unpack_from('<I4s',raw,bin_start)
-    if bin_kind!=b'BIN\\x00' or bin_start+8+bin_length!=len(raw):
+    if bin_kind!=b'BIN\0' or bin_start+8+bin_length!=len(raw):
         raise ValueError('invalid BIN chunk')
     binary=raw[bin_start+8:]
     pv=views[pos['bufferView']];iv=views[idx['bufferView']]
