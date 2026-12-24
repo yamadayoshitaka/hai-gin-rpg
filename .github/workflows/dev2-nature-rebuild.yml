@@ -38,8 +38,6 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
       - name: Verify Blender embedded Python dependencies
         run: blender -b --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"
-      - name: Download new licensed photogrammetry materials
-        run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr"
       - name: Select changed recipe keys
         env:
           FULL_REBUILD: ${{ inputs.full_rebuild }}
@@ -51,6 +49,8 @@ jobs:
           assert keys and len(keys)==len(set(keys)) and set(keys)<={x["key"] for x in d["items"]}
           print("NATURE_RECIPE_KEYS="+" ".join(keys))
           PY
+      - name: Download only selected CC0 photo sources
+        run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys $NATURE_RECIPE_KEYS
       - name: Generate and re-import changed Blender GLBs and Cycles renders
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
