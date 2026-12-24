@@ -180,3 +180,7 @@
 ## 2026-12-25 個別GLB品質審査の実画像導線
 - 共通オブジェクト一覧 `registry.html` に各マップチップの `reviewImages.near`（既存の生成器による実際の近距離LOD参考PNG）を個別表示し、共通 `isPhotorealisticApproved` による配置可否を明示。参考PNGは実ブラウザ描画・写実品質合格の証明ではないと区別。コミット `54854d2030a711a8eea3385ffe6cb56b9a8f5057`。
 - マップチップ21件（うち生成器の参考画像19件、保護樹木2件）。いずれも実描画品質の合格確認なし。個別GLB実描画判定・evidence記録・2D配置・公開3D実描画は未完了。
+
+## 2026-12-25 近距離LOD生成画像の実物一次確認
+- GitHub `dev2-objects` の `unified/engine/candidates/{NATURE_REBUILD_GRASSLAND,NATURE_REBUILD_ROAD,NATURE_REBUILD_ROCK}/near.png` をバイナリ取得し画像として直接確認（3/21件）。草原は地表・外縁の自然さ不足、街道は平坦な面と地形接続不足、岩は単体形状は見えるが地形への馴染みと実ゲーム描画が未検証。3件とも写実品質の合格証拠なし。GLB本体のブラウザ描画を確認したものではない。
+- 現時点で `qualityReview` を合格に変更しない。次は残り18件の実画像審査、必要な再生成、GLB実描画/性能/継ぎ目検証を経て2D配置する。
