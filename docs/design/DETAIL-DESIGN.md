@@ -3439,3 +3439,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 手続き型候補であり写真PBR・法線・本編連続地形への接続は未完。Actions結果、実GLB、実描画、統合公開は未確認。旧環境変更なし。
 
 - 法線出力改修 `213b9e636504c75a761fe69fe4d9cb6d6979f741`：build_tile_glb.pyで材質別高さの中心差分から単位法線を算出しGLB NORMAL accessorへ出力。既存CLI・未承認状態維持。写真PBR接続、GLB validator、Actions、統合公開、実描画は未確認。旧環境変更なし。
+
+### 2026-12-24 現行マスタ読込の候補生成モード
+- `build_tile_glb.py` SHA `f692c521af85b64843822943448b54e0752f321e`：`--registry dev2-modules/objects/registry.json` オプションを追加。現行registryのmap_tileからactive=false・廃止状態を除外し、既知材質のみ候補GLB生成、未対応tileIdはmanifestへunsupportedとして記録し代替生成しない。元の引数互換は維持。
+- この処理は候補出力のみで共通登録・正式GLB更新・写真PBR・全16種対応ではない。旧CLIの固定材質モードは残存。Actions実行・GLB検証・統合・公開未実施。旧環境変更なし。
