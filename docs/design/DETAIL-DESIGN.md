@@ -4358,3 +4358,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `008891b52a0ef36d27eaf7a7da6601a66b6c66fe`：viewer.htmlの登録マップ/2D転送の両経路で、現在の共通オブジェクトマスタから承認済みnear/mid/far GLBパスを再構成して`data.lodModels`に設定。古い転送データに含まれるパスを信用しない。
 - `26b5d884a0acfa4c1704fe29ca705d1b5352be7c`、`79c9ba8510a013d4a80d42ef237e4f44f5dff608`：両経路LOD結線の回帰検査とActions監視対象追加。Run `51600599601`開始待ち。
 - 未確認：DEV2統合公開、ブラウザ3D表示・LOD切替の実測、地表高/樹木根元、FPS。旧DEV/STAGE/PROD/OW変更なし。
+
+### 2026-12-24 3D LOD公開導線と統合起動
+- `51600599601` completed/success：登録マップ/2D転送両経路LOD結線回帰成功。
+- `51600288032` completed/success：scene.bundle.jsの生成成功。dev2-objectsで生成済みバンドルの存在とdistanceLod処理文字列を確認。
+- `2eb332af953ab81f4ebb05861eded20edf1ecd93`：dev2-integrate.ymlの監視対象へ実際の2D原本`erindor-area-25.json`と階層を追加。
+- `f941905b0f5a830f259e41ce8a222ea38774f75e`：viewer.htmlで新バンドルのキャッシュ回避クエリ`tree-lod-20261224-r60`へ更新。DEV2 isolated module integration Run `51601553332` pending、拡張マップ回帰 Run `51601553457` queuedを確認。
+- 残件：統合・公開Actionsの結果、実機描画/FPS、樹木33本の根元高さ確認。成功未確認の段階では公開完了扱いしない。
