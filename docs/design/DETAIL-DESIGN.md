@@ -4147,3 +4147,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51584751384` conclusion=failure。15 GLB生成・Blenderインストールは成功したが、Blender glTF importerが`ModuleNotFoundError: No module named 'numpy'`で停止。Blenderがスクリプト例外時に終了コード0を返し、次のPNG数検査で`render-manifest.json`不在として失敗した。
 - `82874e7d4c0607b4755268bcb2d8966bb4f81d80`：Blender導入時に`python3-numpy`を併せて導入し、`--python-exit-code 1`でスクリプト例外を直ちにCI失敗にする。
 - `29a2718789fb80fc9d9aed5d17b2ad96ccfcd1ad`：PNGシグネチャ・寸法・15LOD網羅の検査を追加済み。修正後Actions結果待ち。実画像・写真PBR・実機性能は未検証。registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：Blender headless EGL不足修正
+- run `51585031814` conclusion=failure。GLB生成・Blender/NumPy導入・glTFインポートは成功。最初のレンダリング開始時に`Couldn't open libEGL.so.1`、Blenderプロセスabort(exit 134)。画像は未生成。
+- `23b3dc39c09d17e03e082c057128b393c16187c5`：`.github/workflows/dev2-field-blender-visual-review.yml` に`libegl1 libgl1 libopengl0 libgl1-mesa-dri`を追加し、`LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless`でheadless描画。修正後結果待ち。
+- 候補は未承認、写真PBR未適用。registry/2D/旧環境不変更。
