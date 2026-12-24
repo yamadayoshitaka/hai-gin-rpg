@@ -1,0 +1,36 @@
+name: DEV2 photographed foliage source inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-photo-source-inspection.yml'
+      - 'dev2-modules/objects/unified/engine/nature/inspect_photo_sources.py'
+permissions:
+  contents: read
+concurrency:
+  group: dev2-photo-source-inspection
+  cancel-in-progress: true
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image inspection dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Download and inspect original CC0 foliage maps without registering assets
+        run: |
+          python dev2-modules/objects/unified/engine/nature/inspect_photo_sources.py --output "$RUNNER_TEMP/photo-source-evidence" --assets Foliage005 Foliage007 Foliage008
+      - name: Upload original-source metadata and alpha-map evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-photo-source-evidence
+          path: ${{ runner.temp }}/photo-source-evidence/
+          retention-days: 14
