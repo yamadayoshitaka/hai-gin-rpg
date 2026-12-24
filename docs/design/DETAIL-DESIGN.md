@@ -4137,3 +4137,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `83d5e3617de62412f18d5218c609e7e5c1f88201`：`qa/render_field_candidates_blender.py` 新設。Blenderで5自然物×3LODの候補GLBを個別インポートし、正投影カメラ・エリアライトでPNG15枚を生成。承認不可フラグを確認し、出力manifestにapproved=falseを保存。
 - `06421cccc5734330db3fe6a35491c0d9861a74de`、`d15ca77520678df8956e3b350058c2c5c7fd45dd`：`.github/workflows/dev2-field-blender-visual-review.yml` 新設。Ubuntu runnerへBlenderを導入し15枚レンダリング、枚数・ファイルサイズを検査、7日保持のActions artifactにアップロード。初回はworkflowファイルpushで起動し、以後workflow_dispatchでも再実行可能。
 - 新Blender Actionsは結果未確認。レンダリングは現在の仮色GLBであり写真PBRではない。実写真PBR素材調達、画質比較・実機FPS、承認登録・統合公開は未実施。registry、2D、旧環境不変更。
+
+### 2026-12-24 工程3：Blender実描画出力の品質ゲート補強
+- run `51584751384` は確認時in_progress。GLB生成はsuccess、Blenderインストール中で実描画結果は未確認。
+- `29a2718789fb80fc9d9aed5d17b2ad96ccfcd1ad`：`.github/workflows/dev2-field-blender-visual-review.yml` の出力検査を強化。PNGシグネチャ、640×640寸法、5自然物の各near/mid/farを重複欠落なく網羅することを確認。単なるPNGファイル数とサイズだけでは不十分なため。
+- 新変更のActions結果待ち。PNGの実視覚品質・写真PBR・実機性能は別途検証が必要。候補未承認、registry/2D/旧環境不変更。
