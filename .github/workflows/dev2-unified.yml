@@ -48,6 +48,23 @@ jobs:
               echo "Skipped obsolete unregistered fixture $ident; do not regenerate deleted assets"
               continue
             fi
+            # Archived candidate fixtures with no registered reference must not block current assets.
+            if ! python3 - "$request" <<'PYREF'
+import json,sys
+from pathlib import Path
+q=json.loads(Path(sys.argv[1]).read_text())
+manifest=json.loads(Path('asset-transfer.json').read_text())
+matches=[e for e in manifest['files'] if e['assetId']==q['reference']['assetId'] and e['role']=='reference-primary']
+registry=json.loads(Path('registry.json').read_text())
+live=any(x['id']==q['assetId'] and x.get('active') is not False and x.get('status') not in ('retired','deleted','disabled') for x in registry['items'])
+if len(matches)!=1:
+    assert not live, 'live candidate missing registered primary reference: '+q['assetId']
+    sys.exit(1)
+PYREF
+            then
+              echo "Skipped archived reference fixture $ident (not live, no registered primary reference)"
+              continue
+            fi
             python3 unified/run.py "$request" --work "${RUNNER_TEMP}/unified"
           done
           python3 - <<'PY'
@@ -62,6 +79,12 @@ jobs:
                   registry=json.loads(Path("registry.json").read_text())
                   assert not any(r["id"]==ident and r.get("active") is not False and r.get("status") not in ("retired","deleted","disabled") for r in registry["items"]), "live registry candidate missing: "+ident
                   print("OBSOLETE fixture excluded:",ident)
+                  continue
+              refs=[e for e in manifest["files"] if e["assetId"]==q["reference"]["assetId"] and e["role"]=="reference-primary"]
+              if len(refs)!=1:
+                  registry=json.loads(Path("registry.json").read_text())
+                  assert not any(x["id"]==ident and x.get("active") is not False and x.get("status") not in ("retired","deleted","disabled") for x in registry["items"]), "live candidate missing reference: "+ident
+                  print("ARCHIVED reference fixture excluded:",ident)
                   continue
               saved=json.loads((root/ident/"candidate.json").read_text())
               current=json.loads((Path(os.environ["RUNNER_TEMP"])/"unified"/ident/"candidate.json").read_text())
