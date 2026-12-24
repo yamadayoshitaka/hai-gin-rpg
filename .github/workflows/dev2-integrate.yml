@@ -133,6 +133,7 @@ jobs:
                   s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
                   p.write_text(s)
           PY
+          node dev2/objects/verify-object-glbs.mjs
           node --test dev2/objects/map-studio/field-construction.test.mjs
           # Block integration/public dispatch until every new asset passes visual review and the sole 2D map is populated.
           # Run candidate-review and 2D approval isolation tests even when the release gate correctly blocks publication.
