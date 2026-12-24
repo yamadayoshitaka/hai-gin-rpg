@@ -72,3 +72,27 @@ test('adjacent seam overlays share exact endpoints without jagged corner phase s
  assert.equal(point(1,48,1)[0],2*(1+.28));
  assert.ok(seam.vertices.every(Number.isFinite));
 });
+
+test('same-material neighbors do not generate overlay seams',()=>{
+ const src=[p('a',0,0,0),p('a',1,0,1),p('a',0,1,2),p('a',1,1,3)];
+ const c=compilePlacements(src,mapPreviewObjects(master),{width:2,height:2,cellSizeM:2});
+ assert.equal(c.connectionEdges.length,4);
+ assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,0);
+ assert.equal(c.terrain.filter(g=>g.surfaceRole==='seam').length,0);
+ for(const edge of c.connectionEdges)assert.equal(edge.vertices.length,2);
+});
+
+test('seam geometry stays finite over mixed-material sloped four-way junction',()=>{
+ const src=[p('a',0,0,0),p('b',1,0,1),p('b',0,1,2),p('a',1,1,3)];
+ const c=compilePlacements(src,mapPreviewObjects(master),{width:2,height:2,cellSizeM:2});
+ const seams=c.terrain.filter(g=>g.surfaceRole==='seam');
+ assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,4);
+ assert.ok(seams.length>=1);
+ for(const g of seams){
+  assert.equal(g.vertices.length,g.normals.length);
+  assert.equal(g.vertices.length/3*2,g.uvs.length);
+  assert.ok(g.vertices.every(Number.isFinite));
+  assert.ok(g.normals.every(Number.isFinite));
+  assert.ok(g.indices.every(i=>Number.isInteger(i)&&i>=0&&i<g.vertices.length/3));
+ }
+});
