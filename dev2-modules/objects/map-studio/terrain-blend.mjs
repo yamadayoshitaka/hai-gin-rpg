@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sharedAtlas=null){
  const ids=[...materials.keys()].sort(),n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
- // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
+ // Reject stale ground IDs. Registered water cells have independent water geometry and intentionally map to index 0, never a substituted ground material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
- if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
+ if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)&&cell?.shape!=='water'))return null;
  const overlayIndex=lookup.get(compiled.seamOverlayAssetId)??0;
  const straightIndices=(compiled.straightBoundaryAssetIds||[]).map(id=>lookup.get(id)||0).slice(0,4);while(straightIndices.length<4)straightIndices.push(0);
  const fixedIndex=fixedAssetId==null?null:lookup.get(fixedAssetId);if(fixedAssetId!=null&&!fixedIndex)return null;
