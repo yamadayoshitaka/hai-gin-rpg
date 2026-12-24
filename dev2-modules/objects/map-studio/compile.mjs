@@ -48,13 +48,13 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const a=assets.get(p?.assetId);
   const scale=p?.scale??[1,1,1];
   const offsets=p?.cornerOffsetsM;
-  if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||(offsets!=null&&(!Array.isArray(offsets)||offsets.length!==4||offsets.some(n=>!Number.isFinite(n)||Math.abs(n)>20)))||['rotation','pitch','roll','layer'].some(k=>p[k]!=null&&!Number.isFinite(p[k]))){
+  if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||(offsets!=null&&(!Array.isArray(offsets)||offsets.length!==4||offsets.some(n=>!Number.isFinite(n)||Math.abs(n)>20)))||['rotation','pitch','roll','layer','offsetXM','offsetZM'].some(k=>p[k]!=null&&(!Number.isFinite(p[k])||(['offsetXM','offsetZM'].includes(k)&&Math.abs(p[k])>20)))){
    diagnostics.push({index,assetId:p?.assetId,reason:'invalid_or_unavailable_placement'});continue;
   }
   const yaw=p.rotation||0,pitch=p.pitch||0,roll=p.roll||0,layer=p.layer||0;
   const tile=a.categoryId==='map_tile',water=a.materialCandidateRequirements?.surfaceType==='water';
   const surface=tile&&!water&&layer===0&&yaw===0&&pitch===0&&roll===0&&scale.every(v=>v===1);
-  const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM,p.height+layer*.02,(p.z+.5)*cellSizeM];
+  const i=p.z*width+p.x,position=[(p.x+.5)*cellSizeM+(tile?0:(p.offsetXM||0)),p.height+layer*.02,(p.z+.5)*cellSizeM+(tile?0:(p.offsetZM||0))];
   const instance={assetId:p.assetId,position,rotationY:-yaw*Math.PI/180,rotationX:pitch*Math.PI/180,rotationZ:roll*Math.PI/180,scale:[...scale],placementType:tile?'map_tile':'free',compiledSurface:false};
   models[p.assetId]=a.model;instances.push(instance);if(!assembly)sourcePlacements.push({...p,scale:[...scale]});
   if(tile&&p.surfaceRole==='shell'&&!water){
