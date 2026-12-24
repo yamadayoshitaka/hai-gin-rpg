@@ -1961,9 +1961,9 @@
       }
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1979,22 +1979,22 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/candidate.json",
-      "candidateRevision": "71b127a7274a3b6aed150fba9ea6101c323cc786e7adfdc0ba3551fe10d9c2b0",
+      "candidateRevision": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
-          "sha256": "71b127a7274a3b6aed150fba9ea6101c323cc786e7adfdc0ba3551fe10d9c2b0",
-          "triangles": 22608
+          "sha256": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
+          "triangles": 33096
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.glb",
-          "sha256": "b4a2868cc57b4e9f0452c9df3c77bffb906c92aa2e0b7647fd7989ee1d73ffcb",
-          "triangles": 10608
+          "sha256": "499c27d2ebbf1b94b386d27989855b19782de08c3fed53b5ba9dbf8ddc53c318",
+          "triangles": 16816
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.glb",
-          "sha256": "74e8c714925d32e97955c74fea006dfdcbc3e29fed994001d448923f7a02bda5",
-          "triangles": 3212
+          "sha256": "dbe94f82be699811916e8874ea85e1d5024e66435c1d497031366eb7ebf7629e",
+          "triangles": 2606
         }
       },
       "reviewImages": {
@@ -2049,9 +2049,9 @@
       "revisesObjectId": "NATURE_REBUILD_GRASSLAND"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -2067,22 +2067,22 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/candidate.json",
-      "candidateRevision": "245f74d44fdb257cf959ea8ca8755e5a415acb848fc1fc06983c081edcd2474f",
+      "candidateRevision": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
-          "sha256": "245f74d44fdb257cf959ea8ca8755e5a415acb848fc1fc06983c081edcd2474f",
-          "triangles": 24554
+          "sha256": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
+          "triangles": 36190
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.glb",
-          "sha256": "ef05ec67a1872384f79633aca5ce0c89683acbd615111115e6e7660ec592466a",
-          "triangles": 11700
+          "sha256": "d490c36fa7d66864263a46703db22cfbd7e803ad5ed84569a36fe99cac1cfac4",
+          "triangles": 18664
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.glb",
-          "sha256": "86a985f449deb8164338e06f8d0a77887f39ec3256c529cf9f2c421f4bcee09c",
-          "triangles": 3744
+          "sha256": "6db4fdb7c6ae08633be99ed7e184c26cb17f4cb51dde101bd9dbe0f44c510f48",
+          "triangles": 3376
         }
       },
       "reviewImages": {
@@ -2137,9 +2137,9 @@
       "revisesObjectId": "NATURE_REBUILD_FLOWERMEADOW"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -2155,22 +2155,22 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/candidate.json",
-      "candidateRevision": "51426811a96030012bdd4ee42a10fecc84640b1f6b3fb67566873f0b96d7e52d",
+      "candidateRevision": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
-          "sha256": "51426811a96030012bdd4ee42a10fecc84640b1f6b3fb67566873f0b96d7e52d",
-          "triangles": 2800
+          "sha256": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
+          "triangles": 10000
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.glb",
-          "sha256": "205fa2340d8008b85360620c3c932f53d88bd402836fb1c8c0f6ab62fa8807fe",
-          "triangles": 1664
+          "sha256": "6228d2c40b61446f81fa385b82affa88d059dd88f630588e466270a98f575438",
+          "triangles": 5944
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.glb",
-          "sha256": "bc58b7164b74db2647bd553b175be056008ee627a25ef2cacbf19593c6289cdd",
-          "triangles": 552
+          "sha256": "6472f5d5a0f7816a491e1ab83b262878a7220a79982551e4316126bd5463a3d3",
+          "triangles": 1986
         }
       },
       "reviewImages": {
