@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
-import {mapPreviewObjects} from './object-graph.mjs';
+import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
 import {createScreenActionRouter} from './screen-action-router.mjs';
 let screenRoot;try { screenRoot=(await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json')).root; } catch(e) { document.getElementById('status').textContent='画面構成マスタ検証失敗: '+e.message; throw e; }
 
@@ -38,6 +38,14 @@ for(const x of subset){const a=document.createElement('article');const target='.
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
 const selectable=!inactive&&graph.resolve(x.id,{allowCandidate:true}).ok;
 const canPlace=selectable&&placeable.has(x.id);
+if(x.categoryId==='map_tile'){
+ const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
+ review.textContent='写実品質: '+(passed?'合格・2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
+ const preview=x.reviewImages?.near;
+ if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.png$/.test(preview)){
+  const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+' 近距離LOD参考画像（GLB実描画の最終証明ではありません）';img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
+ }
+}
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&graph.resolve(x.id,{allowCandidate:true}).ok;
 if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
 if(canPlace&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
@@ -49,7 +57,7 @@ if(candidateReview||selectable&&x.viewerEnabled){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
  }
 }
-const state=document.createElement('div');state.textContent='状態: '+(inactive?'無効・削除対象':'登録済み・承認操作不要')+' / '+(x.status||'登録済み');a.append(state);
+const state=document.createElement('div');state.textContent='状態: '+(inactive?'無効・削除対象':'登録済み（品質合格とは別）')+' / '+(x.status||'登録済み');a.append(state);
 if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
 
 d.append(a);}
