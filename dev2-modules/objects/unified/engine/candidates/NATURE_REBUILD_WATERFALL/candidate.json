@@ -1,0 +1,183 @@
+{
+  "recipe": {
+    "key": "waterfall",
+    "name": "滝",
+    "shape": "waterfall",
+    "source": "Rock051",
+    "relief": 0.13
+  },
+  "source": {
+    "asset": "Rock051",
+    "source": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Rock051",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "archiveSha256": "036c5c18beb3c63cca9411c898d3a42a6a0dd923b5672ee35b021cd81b888aa9",
+    "images": {
+      "color": {
+        "file": "color.jpg",
+        "sha256": "92bdd9212a6d5c6dcc7a143130e51f8b2eceeb1410825714e1565b1bc1102445",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "sha256": "b1b205a519b6fd139a8bcc8e78bbe55ea5c7cf4e5151924b270372b827a653fb",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "sha256": "6b1c6ea866c845836b1eaccf9c6a36111043ecc085c9de648a17854fb7b57d32",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "file": "height.jpg",
+        "sha256": "16d86a2165a5cc8d181da07222fabf90c8054b41c1fd1c740ea2a7e06a273dd7",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "lodImages": {
+      "near": {
+        "color": {
+          "file": "lod/near/color.jpg",
+          "sha256": "057939586bb808964f19698472403e6d3cc0b5514bc6189d982668a32e808831",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "normal": {
+          "file": "lod/near/normal.jpg",
+          "sha256": "6b55de4dc52dd49710f28d61f42509030b3a25c8c04f0492f44a600dc01e2c8a",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "roughness": {
+          "file": "lod/near/roughness.jpg",
+          "sha256": "f836b19b884295e72f1c39c6211d1f252112af7f6cb68305ae32f51e7f6c08ab",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "mid": {
+        "color": {
+          "file": "lod/mid/color.jpg",
+          "sha256": "8f4282d7a79792152c6a7de27d88a279900362780dcdcb5e21de53744acf51df",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "lod/mid/normal.jpg",
+          "sha256": "7a433513a4a6b1fd78acdcc074048d38d70046e4716fc2b17cb17145b993f291",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "lod/mid/roughness.jpg",
+          "sha256": "b0ad8ff99ac941e1fd4b4138025a89921c08cc9416a616c15505ddebc4b8afc2",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      },
+      "far": {
+        "color": {
+          "file": "lod/far/color.jpg",
+          "sha256": "276125caf4cbf343660f3d26a2c85fd894fec8d05c7e1a102fd855a3911f0d83",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "normal": {
+          "file": "lod/far/normal.jpg",
+          "sha256": "d0dd2adfaa7202989a8841ea64ab4fd5a41b251463242b2f791f9cdf5c32656e",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "roughness": {
+          "file": "lod/far/roughness.jpg",
+          "sha256": "926936abb4fa6cac1cb6461254be6ddc1291c26eecaebd2eb3435998a35d8d2e",
+          "dimensions": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "level": "near",
+      "file": "near.glb",
+      "bytes": 2929208,
+      "sha256": "79586b43c9ac0f1b28a6a6f348916de0ee2700b4eab22aeb1cf0d65817a2fb40",
+      "triangles": 16384
+    },
+    {
+      "level": "mid",
+      "file": "mid.glb",
+      "bytes": 997668,
+      "sha256": "2a8febb3b1e9cb1edfe0b988e957a58960e02f36bc6f0a75c75dd92dfd950e05",
+      "triangles": 4096
+    },
+    {
+      "level": "far",
+      "file": "far.glb",
+      "bytes": 256648,
+      "sha256": "88bf7cea837057eadfbc0f62d8af5cbb4ec76d5c7d671a70604fb77fadb27cf2",
+      "triangles": 784
+    }
+  ],
+  "visualApproved": false,
+  "approved": false,
+  "registryMutation": false,
+  "cyclesRendered": true,
+  "surfaceRelief": null,
+  "validation": {
+    "errors": 0,
+    "warnings": 0,
+    "levels": [
+      {
+        "level": "near",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "mid",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "far",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+}

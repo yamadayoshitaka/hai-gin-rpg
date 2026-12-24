@@ -1,0 +1,209 @@
+{
+  "recipe": {
+    "key": "forestfloor",
+    "name": "森林地面",
+    "shape": "ground",
+    "source": "Ground053",
+    "relief": 0.095
+  },
+  "source": {
+    "asset": "Ground053",
+    "source": "https://ambientcg.com/get?file=Ground053_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Ground053",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "archiveSha256": "320c48c705b0ea6c9702b48b1d3b6d15b9e7eba0f4f7ee477f330b57c84f2c7c",
+    "images": {
+      "color": {
+        "file": "color.jpg",
+        "sha256": "c3853d543a903f165ca75eacfe8b1611a27086e667a89ea87185065b9675eb8b",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "sha256": "925025b1d27ca91b9bb8988f71acc48517955acd769cd2e51d991a895a9336b2",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "sha256": "59eb8dad0f05b5ad6a264d0b7dc6983b5148a54e868ede8e8e6e85f885bea298",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "file": "height.jpg",
+        "sha256": "922d2032aac9b445d8c530de6804410695490facd626375abe6a980cd53a5a00",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "lodImages": {
+      "near": {
+        "color": {
+          "file": "lod/near/color.jpg",
+          "sha256": "e1c5e2172c1d9c334b33007a02d3ee6f9960ff38306c6f813798c6952aa69766",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "normal": {
+          "file": "lod/near/normal.jpg",
+          "sha256": "b76b70eba69f10a1de7cbf51c8965954c218ddcc3c020e17b11468b10023f343",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "roughness": {
+          "file": "lod/near/roughness.jpg",
+          "sha256": "4ab3911c28d40f8c1cc2a168abea1faa863d96c124185ddcdb234ef2e51f1145",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "mid": {
+        "color": {
+          "file": "lod/mid/color.jpg",
+          "sha256": "9c4745e3f3398f9de85dc1143e58cfd41a636f945c61c02c7a49ba3179f0538a",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "lod/mid/normal.jpg",
+          "sha256": "e3389374735f6804dd8388a8a9451eaafa7ddf3c3697e084f2339fae616fb91a",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "lod/mid/roughness.jpg",
+          "sha256": "f12825d7954c5762678241b1e8cee4dcf9893f1fa39c679754ad76b84a5f2aa4",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      },
+      "far": {
+        "color": {
+          "file": "lod/far/color.jpg",
+          "sha256": "7e90b66b1b34c5c4c4152cc3d7d4b76e260b6bcf9450be3d7485f85a1e0ac3c6",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "normal": {
+          "file": "lod/far/normal.jpg",
+          "sha256": "b3fc89e370876d5287124a31f55cf4389b681b3433db6d0cd55b62e9542d1c1f",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "roughness": {
+          "file": "lod/far/roughness.jpg",
+          "sha256": "d3f23c66c8136b1564cab7db0a9527de4df8c87ce0ffe7c5c11102e150536cee",
+          "dimensions": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "level": "near",
+      "file": "near.glb",
+      "bytes": 3052544,
+      "sha256": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+      "triangles": 8192
+    },
+    {
+      "level": "mid",
+      "file": "mid.glb",
+      "bytes": 757700,
+      "sha256": "1a30c936d3a5b56be9ad919831ed24409a8667427255170faa8ac1b714684656",
+      "triangles": 2048
+    },
+    {
+      "level": "far",
+      "file": "far.glb",
+      "bytes": 176236,
+      "sha256": "ac97e710bf16a18306dbd63e29c06baf4414eb6e326d2c3c03189d2d281e6865",
+      "triangles": 392
+    }
+  ],
+  "visualApproved": false,
+  "approved": false,
+  "registryMutation": false,
+  "cyclesRendered": true,
+  "surfaceRelief": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.021067,
+    -0.010255,
+    0.005274,
+    0,
+    0,
+    -0.002439,
+    -0.003539,
+    0.011656,
+    0,
+    0,
+    0.012552,
+    -0.020741,
+    0.022451,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "validation": {
+    "errors": 0,
+    "warnings": 0,
+    "levels": [
+      {
+        "level": "near",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "mid",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "far",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+}

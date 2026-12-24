@@ -1,0 +1,183 @@
+{
+  "recipe": {
+    "key": "grass",
+    "name": "草の群落",
+    "shape": "grass",
+    "source": "Grass002",
+    "relief": 0.04
+  },
+  "source": {
+    "asset": "Grass002",
+    "source": "https://ambientcg.com/get?file=Grass002_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Grass002",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "archiveSha256": "d9ec8ebccf8f9e352582da488eadcfc2dfdb885fdbc6054084d1322f25997d42",
+    "images": {
+      "color": {
+        "file": "color.jpg",
+        "sha256": "9d6d920f27a38376747e0ac9458ee6449a94d382d2626b3d215d769231a023fd",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "sha256": "23ab371ce30f33f54fca8d4c9a0a35d7e70f54ad910e6e7eb5f747b989ab9889",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "sha256": "3fd5990ed6677e8dde54d4e56e99697a770ccafcedaea74bd538eeb6cef4cf6b",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "height": {
+        "file": "height.jpg",
+        "sha256": "aa9ffef7cb45fb19d1186520d207b7a039712fc3b1b8f29618fcdacdb2c440ef",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "lodImages": {
+      "near": {
+        "color": {
+          "file": "lod/near/color.jpg",
+          "sha256": "02e507deb1c3dd52d1e9405cdeafd3cc6def32c561a0b2f549937531d4dd37b5",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "normal": {
+          "file": "lod/near/normal.jpg",
+          "sha256": "aae15a31a5f80d29ee746306d7d8cb28b17428c49e8206948282e520ab11ec8e",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "roughness": {
+          "file": "lod/near/roughness.jpg",
+          "sha256": "1c33075d031f4e9d89ba5e40d35641468e6879dd9761041b3f1db0d4020f60d7",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "mid": {
+        "color": {
+          "file": "lod/mid/color.jpg",
+          "sha256": "a48c6bf6c65ecb1dff4efbd370541848a5f5b4769459420863f8a895db3b65c5",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "normal": {
+          "file": "lod/mid/normal.jpg",
+          "sha256": "7a7bbab2b4cdaac72d42ff58fd80db45e7c1f8155430932842c5ab2751ebb142",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "roughness": {
+          "file": "lod/mid/roughness.jpg",
+          "sha256": "777ea5de70216531e70a5ad5e8b094fffcb30510f76dc90fdd61122389dc49dc",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      },
+      "far": {
+        "color": {
+          "file": "lod/far/color.jpg",
+          "sha256": "ff4f41d7b5b499042b266a7f2724bf99f03cf49daefc2cfeab39e70949953c5f",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "normal": {
+          "file": "lod/far/normal.jpg",
+          "sha256": "15fbf36a29d17bae690aa2cf741ecf45a408f80c1ae3387b17f2792d7237efba",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        "roughness": {
+          "file": "lod/far/roughness.jpg",
+          "sha256": "8d89f2d9923c85340aec5ce3ad14b0c5259ce371ef6be5470b1fdea99e290dc5",
+          "dimensions": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "level": "near",
+      "file": "near.glb",
+      "bytes": 2901104,
+      "sha256": "1c706b362d0f1b2bc6bae15128f2f1323e0a586a87d8ae49569e3f07026c1f9b",
+      "triangles": 2100
+    },
+    {
+      "level": "mid",
+      "file": "mid.glb",
+      "bytes": 734380,
+      "sha256": "d4608fde3737e8b3eb278a138ad5cadbd8b512c57b00258c0ae86782c0f87464",
+      "triangles": 942
+    },
+    {
+      "level": "far",
+      "file": "far.glb",
+      "bytes": 160872,
+      "sha256": "1c8ac3472c64c8d6ac15290257828f365f386272616c74483e2f0ed55ec88347",
+      "triangles": 180
+    }
+  ],
+  "visualApproved": false,
+  "approved": false,
+  "registryMutation": false,
+  "cyclesRendered": true,
+  "surfaceRelief": null,
+  "validation": {
+    "errors": 0,
+    "warnings": 0,
+    "levels": [
+      {
+        "level": "near",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "mid",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      },
+      {
+        "level": "far",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+}
