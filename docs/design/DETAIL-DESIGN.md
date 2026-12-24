@@ -3521,3 +3521,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `b0f5d245ded11fce98625f4999ef451717aebba1` の5 Actionsは全件success：terrain regression `51491430629`、REG04 `51491430729`、REG05 `51491430708`、REG07 `51491430669`、continent `51491430635`。大陸generate/render/integrateすべてsuccess。
 - 新実描画artifact `17729696906` をダウンロードし、前回 `17726663010` と同じ412x915ピクセルの `map_passage-3d.png` / `road_guardrail-3d.png` を比較。変更画素はそれぞれ7017/6800だが大部分の画面構図は同じで、格子境界・地表反復・単色空は残存。写実品質不合格。
 - 画像の表示ビルドはr59のまま。新しいシェーダが公開ビューアに実適用された証明は未取得。次工程は `scene.bundle.js` とモジュール読み込み導線の整合確認、共通マスタからのPBR有効化診断、品質改善後の同条件再描画。
+
+### 2026-12-24 PBR変更が公開ビューアに反映されない根本原因
+- `viewer.html` は `scene.bundle.js?v=shared-walk-20261224-r59` をimportする。`terrain-blend.mjs` のソース変更だけではバンドルは変わらない。
+- `.github/workflows/dev2-map-preview-build.yml` のpush pathsに `terrain-blend.mjs` が欠落していたため、前回のWebGL互換性修正と疎マップ修正はブラウザ実行ファイルへ未反映だった可能性が高い。
+- `1379cdf75644c9c5a54b4c334c5432520f020bb6` でpathsに同ファイルを追加。Actions `51492427952` 起動（確認時queued）。これによりworkflow自身の変更で再バンドルされ、以後のPBR変更も自動同期する。
+- 未完了：バンドル更新コミットと統合公開の確認、ブラウザキャッシュ更新、再描画比較。
