@@ -23,6 +23,8 @@ def validate(src,recipe):
         assert struct.unpack('<4sII',b[:12])==(b'glTF',2,len(b))
         png=(src/(m['level']+'.png')).read_bytes()
         assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and len(png)>5000
+        jpg=(src/(m['level']+'.jpg')).read_bytes()
+        assert jpg[:2]==bytes.fromhex('ffd8') and jpg[-2:]==bytes.fromhex('ffd9') and len(jpg)>5000
     return meta
 def stage(output,root=ROOT,keys=None):
     recipes=json.loads((HERE/'recipes.json').read_text())['items']
@@ -42,7 +44,7 @@ def stage(output,root=ROOT,keys=None):
         oid=canonical+'_REVISION' if protected else canonical
         directory=root/'unified'/'engine'/'candidates'/oid
         directory.mkdir(parents=True,exist_ok=True)
-        for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png'))]:
+        for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png','.jpg'))]:
             shutil.copyfile(output/key/name,directory/name)
         rel=directory.relative_to(root).as_posix()
         lods={m['level']:{'repoPath':'dev2-modules/objects/'+rel+'/'+m['file'],'sha256':m['sha256'],'triangles':m['triangles']} for m in meta['models']}
@@ -62,7 +64,7 @@ def stage(output,root=ROOT,keys=None):
              'placementRole':'natural_object' if prop else 'ground_surface',
              'generationRecipeKey':key,'candidateModel':rel+'/near.glb','candidateMetadata':rel+'/candidate.json',
              'candidateRevision':lods['near']['sha256'],'candidateLodModels':lods,
-             'reviewImages':{level:rel+'/'+level+'.png' for level in lods},'viewerEnabled':True,
+             'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods},'viewerEnabled':True,
              'status':'candidate','approved':False,'active':False,'registrationReady':False,
              'visualReview':'pending','materialSource':recipe['source'],'materialLicense':'CC0-1.0',
              'collision':{'type':'none' if plant else 'static_obstacle' if prop else 'mesh','walkable':not (water or prop or key in ('lava','cliff'))},
