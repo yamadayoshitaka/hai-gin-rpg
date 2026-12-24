@@ -27,6 +27,21 @@ try{
     const sceneBox=await scene.boundingBox();
     if(sceneBox){const crop={x:Math.max(0,sceneBox.x+sceneBox.width*0.05),y:Math.max(0,sceneBox.y+sceneBox.height*0.18),width:sceneBox.width*0.9,height:sceneBox.height*0.55};await page.screenshot({path:out+'/after-3d-guardrail-crop.png',clip:crop});}
    }
+   if(label==='after'){
+    // Photograph a second, larger viewport without changing the 2D layout or 3D engine.
+    await page.setViewportSize({width:1280,height:900});
+    await page.waitForTimeout(500);
+    await page.locator('#scene').screenshot({path:out+'/after-3d-desktop-scene.png'});
+    // OrbitControls supports wheel dolly; keep the original camera intact for the overview.
+    const target=page.locator('#scene');
+    await target.hover({position:{x:500,y:350}});
+    await page.mouse.wheel(0,-560);
+    await page.waitForTimeout(500);
+    await target.screenshot({path:out+'/after-3d-desktop-zoom.png'});
+    await page.mouse.wheel(0,560);
+    await page.setViewportSize({width:412,height:915});
+    await page.waitForTimeout(400);
+   }
    report.canvas=await page.locator('#scene canvas').count();
    report.renderer=await page.locator(label==='after'?'#scene canvas[data-dev2-renderer=webgl]':'#scene > canvas:first-child').count();
    report.weatherLayers=report.canvas-report.renderer;
