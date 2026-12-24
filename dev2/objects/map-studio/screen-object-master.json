@@ -324,6 +324,14 @@
       "events": {
         "click": "map_editor_merge_expansion"
       }
+    },
+    {
+      "id": "map-editor-export-sector",
+      "kind": "button",
+      "label": "区画2DをJSON出力",
+      "events": {
+        "click": "map_editor_export_sector"
+      }
     }
   ],
   "rules": {
@@ -524,6 +532,9 @@
         },
         {
           "ref": "map-editor-depth-cells"
+        },
+        {
+          "ref": "map-editor-export-sector"
         }
       ],
       "registrationStatus": "registered-runtime-action-bound"
