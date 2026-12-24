@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sectorAtCell,neighborSectors,createSectorStreamer} from './continent-streamer.mjs';
+test('100 sectors cover the 1200x900 continent without overlap',()=>{
+ assert.deepEqual(sectorAtCell(0,0),{column:0,row:0});
+ assert.deepEqual(sectorAtCell(119,89),{column:0,row:0});
+ assert.deepEqual(sectorAtCell(120,90),{column:1,row:1});
+ assert.deepEqual(sectorAtCell(1199,899),{column:9,row:9});
+ assert.equal(sectorAtCell(1200,0),null);
+ assert.equal(sectorAtCell(-1,0),null);
+ assert.equal(neighborSectors(0,0).length,4);
+ assert.equal(neighborSectors(5,5).length,9);
+});
+test('only authored 2D sectors load and distant sectors unload',async()=>{
+ const fetched=[],removed=[];
+ const streamer=createSectorStreamer({loadSector:async(x,z)=>{fetched.push([x,z]);return x===0&&z===0?{id:'authored-2d'}:null},unloadSector:(v,k)=>removed.push(k)});
+ const first=await streamer.update(10,10);
+ assert.deepEqual(first.loaded,['0,0']);
+ assert.equal(fetched.length,4);
+ const second=await streamer.update(300,300);
+ assert.deepEqual(second.loaded,[]);
+ assert.deepEqual(removed,['0,0']);
+ streamer.dispose();
+});
