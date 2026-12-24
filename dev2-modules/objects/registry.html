@@ -30,7 +30,7 @@ const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
 for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_assembly'?'./map-studio/index.html?assetId='+encodeURIComponent(x.id):(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
-const selectable=!inactive&&x.status==='approved'&&x.approved===true&&graph.resolve(x.id,{allowCandidate:true}).ok;
+const selectable=!inactive&&x.active!==false&&x.status==='approved'&&x.approved===true&&graph.resolve(x.id,{allowCandidate:true}).ok;
 const canPlace=selectable&&placeable.has(x.id);
 if(inactive||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
 if(canPlace&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
