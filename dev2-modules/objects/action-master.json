@@ -369,6 +369,13 @@
       "category": "map_editor",
       "requestedState": null,
       "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_export_sector",
+      "label": "区画2DをJSON出力",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
     }
   ],
   "policy": {
