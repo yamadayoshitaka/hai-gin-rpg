@@ -132,7 +132,7 @@ test('terrain atlas indices are deterministic regardless of registered GLB async
 
 test('flower meadow seam overlays neighboring ground from either tile direction',()=>{
  const flower='MAP_TILE_SEAMLESS_FLOWER_MEADOW',grass='MAP_TILE_SEAMLESS_GRASS';
- const assets=mapPreviewObjects({items:[row(flower),row(grass)]});
+ const assets=mapPreviewObjects({items:[{...row(flower),seamOverlayPriority:10},row(grass)]});
  for(const [placements,axis] of [
   [[p(flower,0,0,0),p(grass,1,0,0)],'x'],
   [[p(grass,0,0,0),p(flower,1,0,0)],'x'],
