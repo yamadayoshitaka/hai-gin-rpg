@@ -4,7 +4,7 @@ import {loadVerifiedApprovedObject} from '../../object-runtime-verified-loader.m
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import R from '@dimforge/rapier3d-compat/rapier.es.js';
+import R from '@dimforge/rapier3d-compat';
 import {createPhysics,materialClass} from './physics-core.mjs';
 import {createAudio} from './audio-router.mjs';
 import {createActionEngine} from '../../action-engine.mjs';
