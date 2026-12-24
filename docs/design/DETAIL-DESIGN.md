@@ -1,3 +1,8 @@
+### 2026-12-24 4-way junction登録マスタ連動の回帰テスト追加
+- SHA 270b2713のREG04/05/07 Actions success。terrain regression Run 51546474623は実WebGL before/after描画ステップ進行中（最終結果未確認）。
+- placement-compile.test.mjsに2×2の草地/登録優先花畑/岩場を組み合わせた4-way junction回帰を追加（SHA 15ab5676）。compiled.seamOverlayAssetId、4境界中2件の花畑隣接、花畑seam生成、有限頂点/整数indexを検査。旧環境変更なし。
+- 実画像の交点形状品質、今回テストCI結果、統合・公開・Android実機は未確認。今後は交差点の材質とメッシュ重複を実描画で評価する。
+
 ### 2026-12-24 四隅のPBR材質優先順位の修正
 - 原因：curvedTerrainIdは優先登録されたオーバーレイ材質について右・下からの侵入を先に処理していたが、左・上は一般fallbackへ落ちるため、4-way junctionで別材質に負ける可能性があった。
 - terrain-blend.mjsはoverlayTerrainIdを上下左右の全4方向で一般fallbackより先に判定する。既存のown優先、曲線形状、uniform、登録マスタ参照を維持。shader cache key v16。SHA 07f65cc237ce83398290c5574c4a8ae32d52a2c0。
