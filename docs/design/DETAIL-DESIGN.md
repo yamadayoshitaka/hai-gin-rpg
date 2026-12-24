@@ -1,3 +1,8 @@
+### 2026-12-24 登録草地元画像の数値診断
+- Run 51515989312 success。草地grass.webpは1024x1024、左右端RGB平均差9.46/255、上下端9.33/255。端の非一致はあるが、これだけで画面内の黄色い矩形パッチを説明できるとは限らない。
+- scene.mjsは登録GLBの最初のmap付きPBR材質をcloneし、terrain-blend.mjsがground用のmap/normal/roughnessアトラスを生成。古い手続き型texture generatorの出力ではない。
+- 追加診断：元画像を8x8ブロックに分割して平均RGBをログ出力し、黄系優勢ブロックを検出する。workflow SHA fdf9b9ddf1a898b801e7fa326f1a458eb445cfe0。元画像そのものに黄色い広域パッチがあるかを切り分ける。CI未確認、材質未変更、公開未変更。
+
 ### 2026-12-24 登録済み草地テクスチャの原因分離
 - registry.jsonでMAP_TILE_SEAMLESS_GRASSの登録済み画像dev2-modules/objects/map-tiles/generated/grass.webp、GLB dev2-modules/objects/map-tiles/glb/grass.glb、materialSource=Grass001、license=CC0-1.0を確認。現在のscene.mjsは登録GLBのPBR mapを抽出してアトラスに格納。terrain-textures.mjsの旧手続き型生成器は今回の登録GLBの元画像とは別。
 - .github/workflows/dev2-terrain-regression.ymlにPillowで実際の登録grass.webpを開き、画像サイズと左右・上下端のRGB差平均を測定する診断工程を追加。コミット728f7f271195fb313a77f93a0178f44bf86e1fd3。原因未確定のため画像の自動書換えは行わない。
