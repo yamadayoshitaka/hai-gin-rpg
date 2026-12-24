@@ -12,14 +12,16 @@ def fetch(asset,root):
         if all((folder/v['file']).exists() and digest(folder/v['file'])==v['sha256'] for v in data['images'].values()):return prepare_lods(folder,data)
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-Nature/1.0'})
     content=None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(req,timeout=90) as res: content=res.read()
+            # Fail fast on inaccessible source hosts instead of waiting for three
+            # 90-second TCP connect timeouts for every required photograph.
+            with urllib.request.urlopen(req,timeout=24) as res: content=res.read()
             break
         except (TimeoutError,urllib.error.URLError) as exc:
-            print(f'{asset} download attempt {attempt+1}/3 failed: {exc}',flush=True)
-            if attempt==2:raise
-            time.sleep(3*(attempt+1))
+            print(f'{asset} download attempt {attempt+1}/2 failed: {exc}',flush=True)
+            if attempt==1:raise RuntimeError(f'{asset}: authentic CC0 PBR source unreachable; no procedural fallback allowed') from exc
+            time.sleep(2)
     if content is None:raise RuntimeError(f'{asset}: download returned no bytes')
     maps={}
     with zipfile.ZipFile(io.BytesIO(content)) as z:
