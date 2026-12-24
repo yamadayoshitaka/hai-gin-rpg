@@ -20,3 +20,8 @@
 - 変更: `dev2-modules/objects/object-graph.test.mjs` に未承認候補の allowCandidate 閲覧、2D拒否、承認済み資産の配置許可、無効/削除/退役資産の拒否テストを追加。SHA `2d9e408a2e9f3f217eab1ce0cb7ebb5db703bdb9`。
 - 検証: コード上のテスト追加とGitHub保存を確認。Actionsでの実行結果、実ブラウザの個別ビューア、統合、Pages公開は未確認。品質ゲートは緩和していない。
 - 未解決: 未承認候補の実画面導線と公開経路、残10候補の個別品質判定、統合停止の扱い。
+
+## 2026-12-25 統合ログ原因確認・テスト順序修正
+- Actions Run 51649652441（job 159652153414）失敗原因は `NATURE_REBUILD_COBBLESTONE visual approval missing`。release_gate.py --release が未承認候補を検出して安全停止。field-constructionテスト4/4成功、object graph audit Run 51649652485成功、REG04/05/07成功。
+- `.github/workflows/dev2-integrate.yml` のオブジェクトグラフ/UIテストをrelease gate前に移動し、未承認候補で公開停止しても候補レビュー/2D禁止回帰を検査する。SHA `766f7fe72c257224943baabf71963948d7bdebe8`。
+- 公開ゲートの条件は不変更。今回変更後のActions実行結果、実ブラウザ、統合、Pages公開は未確認。残10候補を自動承認しない。
