@@ -55,7 +55,7 @@ def generate(path,material,shape='slope',segments=24):
     for j in range(n):
         for i in range(n):
             a=j*(n+1)+i;b=a+1;c=a+n+1;d=c+1
-            indices.extend((a,b,c,b,d,c))
+            indices.extend((a,c,b,b,c,d))
     vertex_bytes=struct.pack('<%sf'%len(verts),*verts)
     uv_bytes=struct.pack('<%sf'%len(uvs),*uvs)
     index_bytes=struct.pack('<%sI'%len(indices),*indices)
@@ -84,6 +84,31 @@ def validate_glb(path):
     for view in views:
         if view['byteOffset']+view['byteLength']>doc['buffers'][0]['byteLength']:
             raise ValueError('buffer view outside binary')
+    # Verify that the first triangle faces the declared upward vertex normals.
+    # A reversed winding makes ground invisible under back-face culling.
+    accessors=doc['accessors'];attrs=primitive['attributes']
+    pos=accessors[attrs['POSITION']];idx=accessors[primitive['indices']]
+    if pos['componentType']!=5126 or pos['type']!='VEC3' or idx['componentType']!=5125:
+        raise ValueError('unexpected position/index encoding')
+    bin_start=20+json_len
+    bin_length,bin_kind=struct.unpack_from('<I4s',raw,bin_start)
+    if bin_kind!=b'BIN\\x00' or bin_start+8+bin_length!=len(raw):
+        raise ValueError('invalid BIN chunk')
+    binary=raw[bin_start+8:]
+    pv=views[pos['bufferView']];iv=views[idx['bufferView']]
+    pbase=pv.get('byteOffset',0)+pos.get('byteOffset',0)
+    ibase=iv.get('byteOffset',0)+idx.get('byteOffset',0)
+    if idx['count']<3 or pos['count']<3 or ibase+12>len(binary):
+        raise ValueError('incomplete triangle geometry')
+    a,b,c=struct.unpack_from('<3I',binary,ibase)
+    if max(a,b,c)>=pos['count']:
+        raise ValueError('triangle index out of bounds')
+    v=[struct.unpack_from('<3f',binary,pbase+12*i) for i in (a,b,c)]
+    u=[v[1][i]-v[0][i] for i in range(3)]
+    w=[v[2][i]-v[0][i] for i in range(3)]
+    face_y=u[2]*w[0]-u[0]*w[2]
+    if face_y<=0:
+        raise ValueError('inverted ground triangle winding')
     return True
 
 def registered_tiles(registry_path):
