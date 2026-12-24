@@ -4052,3 +4052,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `6606f411` → `63917a2e`：`build_field_candidates.py` のテクスチャ取込をbaseColor、normal、metallicRoughnessの3種類へ拡張。全画像でSHA256検証とGLB埋込。glTF 2.0仕様に合わせ、roughnessはGチャンネル、metallicはBチャンネルを含む**パック済みmetallicRoughness画像**を要求。単なるグレースケールroughness画像を誤って使わない。
 - `be8c12784af21b554adfd569160701509a748a35`：オフライン回帰テストを3テクスチャ参照の検証へ拡張。run `51581458792` 起動、結果待ち。
 - 注意：テストは人工的な1px画像による契約テストであり、写真素材の入手、素材ライセンス実証、実写級造形、LOD、実描画の合格ではない。実際の素材の法線方向・チャンネル内容検証は今後の課題。マスタ未登録、旧環境不変更。
+
+### 2026-12-24 工程3：自然物候補の距離別LOD 3段階
+- run `51581458792` conclusion=success：baseColor/normal/packed metallicRoughness画像の埋込テスト成功（人工テスト画像）。
+- `14e14071c132657b929259854e5016cdb9761bb7`：広葉樹・針葉樹・低木・巨岩・倒木の5種にnear/mid/farの3段階GLBを隔離生成し、manifestに各段階のファイル名と三角形数を出力。未承認のまま、共通マスタ・2Dマップには自動登録しない。
+- `b01b555b73517cf536ba62d527d6964c41094b73`：15個のGLB構造、法線/UV、LOD三角形数単調減少をCI検証。run `51581594334` 起動、結果待ち。
+- LODは形状削減のみで、実行時距離切替・インスタンシング・スマホ実測・自然な樹形・写真PBR実素材の適用は未完了。既存公開画面や旧環境は不変更。
