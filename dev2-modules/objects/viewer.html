@@ -18,7 +18,7 @@ const resolved=graph.resolve(id,{allowCandidate:true});
 const item=resolved.ok&&(resolved.object.data.active!==false||resolved.object.data.status==='candidate'&&resolved.object.data.viewerEnabled===true)&&!['retired','deleted','disabled'].includes(resolved.object.data.status)?resolved.object.data:null;
 if(!item)throw Error('オブジェクト未登録: '+id);
 document.getElementById('name').textContent=(item.name||id)+' / '+('登録済み3D・承認操作不要');
-let path=item.categoryId==='map_tile'?(item.status==='candidate'?item.candidateModel:item.surface?.repoPath):item.candidateModel||item.activeModel;
+let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
 const level=new URLSearchParams(location.search).get('lod');
 if(level){
  if(!['near','mid','far'].includes(level))throw Error('不正なLOD');
