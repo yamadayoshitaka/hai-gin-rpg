@@ -13,7 +13,7 @@ def png():
 with tempfile.TemporaryDirectory() as tmp:
     root=pathlib.Path(tmp);tex=root/"textures";tex.mkdir()
     data=png();(tex/"bark.png").write_bytes(data)
-    manifest={"license":"CC0-1.0","sourceUrl":"https://example.org/test-fixture","materials":{"bark":{"baseColor":"bark.png","sha256":hashlib.sha256(data).hexdigest()}}}
+    manifest={"license":"CC0-1.0","sourceUrl":"https://example.org/test-fixture","materials":{"bark":{"baseColor":"bark.png","sha256":hashlib.sha256(data).hexdigest(),"normal":"bark.png","normalSha256":hashlib.sha256(data).hexdigest(),"metallicRoughness":"bark.png","metallicRoughnessSha256":hashlib.sha256(data).hexdigest()}}}
     cfg=root/"textures.json";cfg.write_text(json.dumps(manifest))
     cmd=[sys.executable,str(GEN),str(root/"out"),"--texture-root",str(tex),"--texture-manifest",str(cfg)]
     subprocess.run(cmd,check=True,capture_output=True)
@@ -22,8 +22,10 @@ with tempfile.TemporaryDirectory() as tmp:
         jlen,kind=struct.unpack_from("<I4s",b,12)
         assert kind==b"JSON"
         doc=json.loads(b[20:20+jlen])
-        assert len(doc["images"])==1
+        assert len(doc["images"])==3
         assert doc["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"]==0
+        assert doc["materials"][0]["normalTexture"]["index"]==1
+        assert doc["materials"][0]["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]==2
         assert all("TEXCOORD_0" in x["attributes"] for x in doc["meshes"][0]["primitives"])
         assert doc["images"][0]["mimeType"]=="image/png"
     manifest["materials"]["bark"]["sha256"]="0"*64
