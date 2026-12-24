@@ -6,6 +6,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
  if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
+ const flowerIndex=lookup.get('MAP_TILE_SEAMLESS_FLOWER_MEADOW')??0;
  const fixedIndex=fixedAssetId==null?null:lookup.get(fixedAssetId);if(fixedAssetId!=null&&!fixedIndex)return null;
  const size=512,inner=480,gutter=16,side=size*n,canvases={};const make=(key,fill,space)=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=side;const ctx=canvas.getContext('2d');
@@ -25,7 +26,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n}});
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 terrainXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nterrainXZ=position.xz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;
+    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    const float flowerTerrainId=${'${flowerIndex.toFixed(1)}'};
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 tilePhase=mod(terrainXZ/4.,2.);vec2 repeatUV=1.-abs(tilePhase-1.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
@@ -33,6 +34,13 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
     float curvedTerrainId(vec2 pos){vec2 cell=floor(pos);vec2 uv=fract(pos);float own=terrainId(cell);
       vec2 left=cell-vec2(1.,0.),top=cell-vec2(0.,1.);
       float leftId=terrainId(left),topId=terrainId(top);
+      vec2 right=cell+vec2(1.,0.),bottom=cell+vec2(0.,1.);
+      float rightId=terrainId(right),bottomId=terrainId(bottom);
+      // Geometry uses the flower asset as the source on either side of a
+      // transition. Match that exact contour in the PBR material lookup.
+      if(flowerTerrainId>.5&&own==flowerTerrainId)return own;
+      if(flowerTerrainId>.5&&cell.x+1.<terrainGrid.x&&rightId==flowerTerrainId&&own!=rightId&&uv.x>1.-terrainCurve(uv.y,cell))return rightId;
+      if(flowerTerrainId>.5&&cell.y+1.<terrainGrid.y&&bottomId==flowerTerrainId&&own!=bottomId&&uv.y>1.-terrainCurve(uv.x,cell))return bottomId;
       if(cell.x>0.&&leftId>.5&&leftId!=own&&uv.x<terrainCurve(uv.y,left))return leftId;
       if(cell.y>0.&&topId>.5&&topId!=own&&uv.y<terrainCurve(uv.x,top))return topId;
       return own;}
@@ -42,7 +50,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v11-stable-atlas-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v12-flower-bidirectional-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
