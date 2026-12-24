@@ -1,3 +1,10 @@
+### 2026-12-24 花畑の双方向曲線オーバーレイ
+- 最新erindor-layout.jsonの登録配置を直接集計：全1200配置のうちMAP_TILE_SEAMLESS_FLOWER_MEADOWは18件（以前の118件報告は誤り）。花畑の異材質接続は左17、右18、上17、下17辺（配置座標の直接集計）。
+- 原因：compile.mjsのseamは常に左/上のassetIdをソースとして右/下へ伸ばしていた。花畑が右/下にある場合は他材質が花畑へ侵入し、花畑の輪郭を意図どおり自然に外側へ延ばせなかった。
+- 対応：花畑が接続辺の右/下にある場合はsourceを花畑へ反転し、offset[-reach,.08]で隣接側へ曲線メッシュを伸ばす。左/上の場合は従来どおり。SHA d767b2e0a9dbcf7e3e37a9fc7ede3917ab2a2d95。
+- 4方向の接続について花畑がソースになることと外側の曲線到達距離を確認する回帰テスト追加SHA 35b2756aeafba047d9c3dd655893231396e17020、検査頂点の修正SHA cca98c2d9e387e65767ce821464638314a5e902b。
+- CI・実描画・公開は未確認。花畑以外の材質境界や4-way junctionの見た目は別途評価する。既存マスタIDと2D配置は変更していない。
+
 ### 2026-12-24 黄色いパッチと2D配置の照合
 - PBRアトラス順序固定SHA 9d5877e4968648dd9ab18498437cbf542bd6353の7 Actionsすべてsuccess、テストSHA 83c6f3cb92e30b4cbb496bf0f8c3c57439e8c975の4 Actionsすべてsuccess。地形回帰Run 51528855711、成果物17744748922を実取得しafter-2d.png/after-3d.png/after-overview.pngを目視。
 - 2D画像の凡例に「花畑 118」件が存在。registry.jsonの登録花畑はMAP_TILE_SEAMLESS_FLOWER_MEADOW（texture: dev2-modules/objects/map-tiles/generated/flower_meadow.webp）。3D近景の黄色いパッチはこの別素材の配置に由来する可能性が高い。草地grass.webpの8x8診断では黄色優勢領域0件。したがって黄色い矩形を草地テクスチャ不良と断定する従来仮説は撤回。
