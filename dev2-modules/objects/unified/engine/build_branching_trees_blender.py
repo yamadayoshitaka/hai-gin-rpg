@@ -32,7 +32,7 @@ for species in ("broadleaf_tree","conifer_tree"):
   leaf_ramp.color_ramp.elements[0].color=(.035,.11,.015,1)
   leaf_ramp.color_ramp.elements[1].color=(.16,.38,.055,1)
   leaf.node_tree.links.new(leaf_noise.outputs["Fac"],leaf_ramp.inputs["Fac"])
-  leaf.node_tree.links.new(leaf_ramp.outputs["Color"],leaf_nodes.get("Principled BSDF").inputs["Base Color"])
+  # Keep exported GLB leaves green: procedural color links are not reliably exported.\n  # Noise/ramp remain review-only; the glTF PBR baseColorFactor is the mobile fallback.\n  leaf.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.10,.28,.055,1)
   # Branches use tapered connected cylinders, not a single trunk plus spherical crowns.
   def segment(start,end,r0,r1,mat,sides=7):
    d=Vector(end)-Vector(start)
