@@ -1,3 +1,9 @@
+### 2026-12-24 四隅材質優先度修正後のCIと実画像確認
+- SHA 270b2713 terrain regression Run 51546474623 success、REG04/05/07 success。SHA 15ab5676（2×2異材質回帰追加）terrain regression Run 51546655308 success、REG04/05/07 success。
+- Run 51546655308 artifact 17752236474を展開してafter-overview.pngとafter-3d.pngを実際に目視。地形境界の大局的な輪郭は依然階段状、近景にも四角い花畑パッチの境界が見え、写実的な境界品質は未達。shaderの4方向優先判定が正常でも見た目の境界が解決したとは扱わない。
+- metrics after: errors=[]、loadMs=847、rafFps=12.0795（GitHub CPU SwiftShader、Android実機FPSではない）。before: errors=[]、loadMs=1957、rafFps=9.9615。画面キャプチャは専用3Dビューアの実描画。
+- 次工程：四角い近景パッチと階段状の遠景の原因を描画パスごとに特定。seamメッシュの重なり、ground shaderの材質ID切替、登録マップチップの基礎ジオメトリのどれが描画に寄与するかを切り分ける。DEV2統合・公開・Android実機は未確認。
+
 ### 2026-12-24 4-way junction登録マスタ連動の回帰テスト追加
 - SHA 270b2713のREG04/05/07 Actions success。terrain regression Run 51546474623は実WebGL before/after描画ステップ進行中（最終結果未確認）。
 - placement-compile.test.mjsに2×2の草地/登録優先花畑/岩場を組み合わせた4-way junction回帰を追加（SHA 15ab5676）。compiled.seamOverlayAssetId、4境界中2件の花畑隣接、花畑seam生成、有限頂点/整数indexを検査。旧環境変更なし。
