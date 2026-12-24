@@ -416,3 +416,8 @@
 ## 2026-12-25 自然物eligibility出力修復
 - Run `51666886011` のeligibilityは `GITHUB_OUTPUT` にコメント行を出しても `Invalid format '# Generation skipped...'` で失敗した。原因は `python ... >> "$GITHUB_OUTPUT"` がstdout全行を機械出力として扱うこと。
 - `8aa7674c` で出力ファイルには `allowed=true|false` のみ書き、上限到達の説明をstderrログへ変更。独立regressionは生成スキップでも実行する。修正後Runの結果は未確認。
+
+## 2026-12-25 自然物CI正常スキップ成功・新方式設計確定
+- `8aa7674c` に対する自然物Run `51667069924` は eligibility 成功、独立regression成功、generateは意図どおりskipped。5回上限で新GLBを生成・登録していない。
+- `a3437cf9` でDETAIL-DESIGN §5Kに実写植生アトラス方式の素材権利・SHA・アルファ両面PBR・自然分布・LOD・Cycles・個別ビューア・品質ゲート・旧候補保護を記載。**新方式の実装・新GLB生成・実描画は未実施**。
+- 旧環境、既存良品、2D原本は変更していない。現行3候補は不合格・inactive・配置禁止のまま。
