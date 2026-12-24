@@ -80,3 +80,10 @@ test('nature Blender generator remains syntactically valid and meadow stems foll
  assert(source.includes('TerrainRootedFlowerStems'));
  assert(source.includes('stem_height=max(.025,z-root_z)'));
 });
+
+test('ground scatter has tapered fringe instead of hard square blade cutoff',()=>{
+ const source=read('unified/engine/nature/build_nature_blender.py');
+ assert(source.includes('edge_dist=min(1.9-abs(x),1.9-abs(y))'));
+ assert(source.includes('if rng.random()>fringe:continue'));
+ assert(source.includes('h=rng.uniform(.07,.22)*(.35+.65*fringe)'));
+});
