@@ -260,3 +260,9 @@
 - `stage_candidates.py` に既存候補から引き継ぐ `photorealRevisionCycle`（0～5）、上限5、審査待ち状態、品質4軸fail-closedを追加。`0221ff81`。再生成候補は未承認・2D配置禁止のまま。
 - 静的回帰テスト `21483a6e`。写真を見て造形・質感・継ぎ目・性能を自動採点し、最大5回自動改修するループは未実装。5回到達後も自動合格しない。
 - CI成功・Blender再生成・実GLB表示・JPG比較は未確認。
+
+## 2026-12-25 草原・花畑・草群落の3系統生成
+- `nature/recipes.json` の revisionKeys を `grassland`,`flowermeadow`,`grass` に拡張。草群落は草原とは独立した登録対象。`d2e2b5cd`。
+- `build_nature_blender.py` の花配置に外周35cm相当の確率的密度減衰を追加し、四角い花境界を緩和。`0c7f264b`。
+- `object-graph-ui.test.mjs` に3系統と花境界処理の回帰条件を追加。`49fb35e4`。
+- GLB生成・Cycles画像・実機描画・品質5サイクルの自動評価は未確認。写実品質未合格の候補は2D配置禁止。
