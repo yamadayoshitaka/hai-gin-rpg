@@ -15,6 +15,11 @@ def verify(root,release):
     # Both accepted tree assets remain the original verified 3 LODs. Check all registered approved vegetation LOD bytes.
     trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]
     assert len(trees)==2 and all(x['status']=='approved' and x['approved'] for x in trees),'adopted trees removed or deapproved'
+    if release:
+        pending=[x['id'] for x in new if not (x.get('status')=='approved' and x.get('approved') is True and x.get('active') is True and x.get('visualReview')=='accepted' and x.get('visualEvidence'))]
+        if pending:
+            print('PENDING_VISUAL_APPROVAL: '+', '.join(pending),file=sys.stderr)
+            print('ACTION: review each candidate in the object list and individual 3D viewer; never bypass the approval gate.',file=sys.stderr)
     for x in new+trees:
         levels=x.get('lodModels') if x['status']=='approved' else x.get('candidateLodModels')
         assert levels and set(levels)=={'near','mid','far'},x['id']
