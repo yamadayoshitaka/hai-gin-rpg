@@ -3876,3 +3876,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `36acbc183942bb076e13b4594c19bfb766772441`：`dev2-modules/objects/map-studio/placement-compile.test.mjs` に標準2D配置8本と共通オブジェクトマスタの奥行寸法から道路外縁のクリアランスを算出するテストを追加。回転90°と、土台内側が道路端より4〜15cm外側であることを行ごとに確認。固定描画コード追加なし。
 - 原因：以前の補正+3.15mは道路幅の誤算、+1.12mは土台半幅を見落としたため、座標だけの検証では位置ずれが再発し得た。
 - 検証：コミット後のGitHub Actions実行結果は確認待ち。画像の視覚品質、GLB実寸と路面接触、写実的な道路・草地の境界処理は未解決。旧環境変更なし。
+
+### 2026-12-24 石畳と草地の道路外縁PBR境界緩和
+- 回帰Run `51571781600` success。共通マスタ寸法に基づくガードレール外縁クリアランス検証が通過。
+- 原因：登録済み直線道路のPBR材質選択は境界で完全切替となり、石畳と草地の接合が不自然に硬く見える。道路形状は壊さず、材質だけ局所的に緩和する。
+- `d2b7e2b75aab539cdcac2dd44e602d750de699c9`：`dev2-modules/objects/map-studio/terrain-blend.mjs` の共有登録PBRシェーダで、straightTerrain(own) の道路端に隣接する非道路登録材質のみ、幅0.08m・最大25%のalbedo/normal/roughness混合を追加。道路中央、道路同士の接続、地形形状・衝突・2D配置は不変。
+- `415268a5a35b96a0be7296450a3eb8e788b0dc63`：`placement-compile.test.mjs` に混合範囲・対象の回帰アサーションを追加。PBRプログラムキーv17に更新。
+- 未解決：GitHub Actionsの再実行結果、実描画の前後比較、草地の四角模様そのものの改善。GLB実寸、実機、公開反映も未確認。旧環境変更なし。
