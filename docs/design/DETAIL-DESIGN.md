@@ -3512,3 +3512,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actions `51485351467` のartifact `17726663010` を取得・展開。`map_passage-3d.png`、`map_passage-overview.png`、`road_guardrail-3d.png`、`road_guardrail-overview.png` を目視確認。`metrics.json` はCPU software WebGL、errors空、assembly selection/placement/undo成功、実機FPSではない。
 - **不合格（写実品質）**：地面のテクスチャ反復と格子状の境界が目立つ。遠景は単色の空で、岩・草・土の自然な移行や植生の立体感は不足。道路と地形の色・形状も人工的。3Dビューアの表示バージョンはr59。
 - この成果物はWebGL互換性修正の実機表示証明ではない。次工程：既存マスタを参照したPBR画像の実使用確認、境界ブレンド改善、自然形状・植生の追加、同一カメラでbefore/after比較、Pixel級実機性能測定。旧環境変更禁止。
+
+### 2026-12-24 疎な2DマップのPBRブレンド修正
+- `b0f5d245ded11fce98625f4999ef451717aebba1`：`terrain-blend.mjs` は従来 `compiled.walkCells.some(cell=>!lookup.has(cell.tile))` により未配置セルの `tile:null` も未登録扱いしてnullを返し、共有PBRブレンドを全面無効化していた。未配置セルはアトラスインデックス0とし、未登録の非nullタイルIDは引き続き拒否するよう修正。キャッシュキーv3。
+- 2Dマップに空きがある実際の編集中マップを対象とした原因修正。Actionsおよび実描画before/afterは未確認。未承認資産の自動承認なし、旧環境変更なし。
