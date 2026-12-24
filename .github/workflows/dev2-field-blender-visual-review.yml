@@ -1,0 +1,43 @@
+name: DEV2 field candidates Blender visual review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate isolated unapproved GLBs
+        run: python dev2-modules/objects/unified/engine/build_field_candidates.py /tmp/dev2-field-review
+      - name: Install headless Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+      - name: Render all five candidates at three LOD levels
+        run: |
+          mkdir -p /tmp/dev2-field-renders
+          blender -b -t 2 --python qa/render_field_candidates_blender.py -- --root /tmp/dev2-field-review --output /tmp/dev2-field-renders
+      - name: Check image count and review-only status
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/dev2-field-renders')
+          report=json.loads((root/'render-manifest.json').read_text())
+          assert report['approved'] is False
+          assert len(report['images'])==15
+          assert len(list(root.glob('*.png')))==15
+          assert all((root/x['file']).stat().st_size>1000 for x in report['images'])
+          print('PASS: 15 Blender-rendered PNGs, unapproved')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-unapproved-blender-visual-review
+          path: /tmp/dev2-field-renders/
+          retention-days: 7
