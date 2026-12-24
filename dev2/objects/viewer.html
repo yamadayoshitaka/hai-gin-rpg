@@ -65,8 +65,9 @@ model.addEventListener('error',()=>status.textContent='GLB描画失敗: '+id+' /
 // HEAD does not download the entire GLB and can run independently of Blender generation.
 const head=await timeout(fetch(candidateURL.href,{method:'HEAD',cache:'no-store'}),12000);
 if(!head.ok)throw Error('登録GLB実体 HTTP '+head.status+': '+candidateURL.pathname);
-const bytes=Number(head.headers.get('content-length'));
-if(Number.isFinite(bytes)&&bytes===0)throw Error('登録GLBが空ファイル: '+candidateURL.pathname);
+const lengthHeader=head.headers.get('content-length');
+const bytes=lengthHeader===null?null:Number(lengthHeader);
+if(bytes===0)throw Error('登録GLBが空ファイル: '+candidateURL.pathname);
 status.textContent='GLB実体確認済み・3D読込中: '+(item.name||id);
 loadStarted=performance.now();
 model.src=candidateURL.href;

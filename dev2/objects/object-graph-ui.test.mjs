@@ -95,5 +95,6 @@ test('standalone 3D viewer checks registered GLB existence before rendering',()=
  assert(page.includes("method:'HEAD'"));
  assert(page.includes('登録GLB実体 HTTP '));
  assert(page.includes('登録GLBが空ファイル'));
+ assert(page.includes('lengthHeader===null?null:Number(lengthHeader)'));
  assert(page.indexOf("method:'HEAD'")<page.indexOf('model.src=candidateURL.href'));
 });
