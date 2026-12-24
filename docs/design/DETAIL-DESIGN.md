@@ -4028,3 +4028,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Actions run `51580671434` / job `159421640436` conclusion=success。5件の隔離GLB候補生成、合計570三角形、approved=0。GLBヘッダ・JSON/BINチャンク検証PASS、artifact `dev2-unapproved-field-prototypes` アップロード成功。
 - 5種類：広葉樹、針葉樹、低木、巨岩、倒木。現在は低ポリ形状試作であり、写真PBR/樹皮葉材質/自然な輪郭/LOD/衝突/実描画品質の検証は未完了。工程3は部分完了、実写級化は未達。
 - 次：商用利用可能な写真PBR素材の入手・ライセンス/ハッシュ記録、3D造形改修、候補プレビュー比較、品質検査。マスタ承認・2D配置・DEV2公開は未実施。
+
+### 2026-12-24 工程3：自然物GLB頂点法線・照明対応
+- `52e98ea484a808cc70bf62b85e02fb84240610ec`：隔離GLB生成器で三角形の面法線を面積加重累積し、頂点法線を正規化して `NORMAL` accessor を追加。各primitiveへ接続。既存候補5種、未承認・非公開を維持。
+- `17af04d149cf9dd7d511307a81fbdb87cb06a481`：Actionsで全primitiveのNORMAL属性とPOSITION/NORMAL頂点数一致を検証する回帰条件を追加。新run `51580944103` 起動待ち、旧run `51580671434` は法線追加前の成功であるため新変更の合格証拠にはしない。
+- 法線追加は光学品質の基盤に限り、実写級PBR・造形・LOD・実描画目視は未完了。次にActions結果を確認し、写真PBRと高精細形状へ進む。旧環境・共通マスタ不変更。
