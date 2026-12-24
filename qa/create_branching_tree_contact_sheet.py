@@ -14,6 +14,7 @@ lods = ("near", "mid", "far")
 sheet = Image.new("RGB", (3 * 360, 2 * 405), (29, 32, 37))
 draw = ImageDraw.Draw(sheet)
 metrics = []
+low_contrast = []
 for row, name in enumerate(species):
     for col, lod in enumerate(lods):
         item = items[name, lod]
@@ -24,7 +25,10 @@ for row, name in enumerate(species):
             rgb = source.convert("RGB")
             # Reject uniformly blank renders; variation is not proof of photorealism.
             deviation = ImageStat.Stat(rgb.resize((64, 64))).stddev
-            assert max(deviation) > 5, (path, deviation)
+            # Low contrast is a visual-QA failure, not an artifact-upload failure.
+            # Preserve the evidence for inspection rather than discarding all renders.
+            if max(deviation) <= 5:
+                low_contrast.append(f"{name}/{lod}")
             image = rgb.resize((340, 340), Image.Resampling.LANCZOS)
             sheet.paste(image, (col * 360 + 10, row * 405 + 36))
         draw.text((col * 360 + 12, row * 405 + 10),
@@ -33,6 +37,7 @@ for row, name in enumerate(species):
 sheet.save(root / "tree-cycles-contact-sheet.png")
 (root / "tree-render-metrics.json").write_text(json.dumps({
     "approved": False, "visualReviewPassed": False,
-    "photorealismVerified": False, "images": metrics
+    "photorealismVerified": False, "lowContrastCandidates": low_contrast,
+    "images": metrics
 }, indent=2))
-print("PASS: 6 nonblank Cycles images assembled for human review; not approved")
+print(f"REVIEW REQUIRED: contact sheet archived; low contrast={low_contrast}; not approved")
