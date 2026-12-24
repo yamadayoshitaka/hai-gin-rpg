@@ -1,3 +1,9 @@
+### 2026-12-24 花畑シェーダーコンパイル失敗の修正
+- Run 51536034980のcontinent batchでRender actual registered area viewers失敗。ログにFRAGMENT ERROR: 0:294: '$' invalid character / '{' syntax error。GLSLソースに \${flowerIndex.toFixed(1)} が文字列のまま渡されていた。terrain regression 51536035235とintegration 51536035041はsuccessだったが、continent実描画で発覚したため3D品質の成功とは扱わない。
+- 対応：terrain-blend.mjsの花畑材質indexをGLSL uniform float flowerTerrainIdとして供給。shader cache key v13。SHA 02618ac33b2b9da70c95a2824b67bfc863911e0f。
+- 再発防止：placement-compile.test.mjsでuniform宣言・設定および不正な定数埋め込みを静的検証。SHA cb96d61af5ddc0ac22ee23c6e3c1976a390edaf5。
+- 新Actions：terrain regression 51539996030、continent 51539995947、integration 51539996077など起動確認。成功・実描画・公開は未確認。
+
 ### 2026-12-24 花畑GLSL実描画コンパイルエラー修正
 - 前回SHA 8aca0f6fのterrain regression Run 51536035235 success、DEV2 integration 51536035041 success、REG04/05/07とpreviewもsuccess。ただしcontinent Run 51536034980の「Render actual registered area viewers」はfailure。WebGL fragment shaderのline 294でERROR invalid character '$' / '{'。
 - 原因：terrain-blend.mjsのGLSLテンプレートにconst float flowerTerrainId=\${flowerIndex.toFixed(1)};という文字列が文字通り埋め込まれていたため、数値へJS展開されなかった。
