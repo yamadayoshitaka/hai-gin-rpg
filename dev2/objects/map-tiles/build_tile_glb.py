@@ -11,7 +11,7 @@ def height(x,z,shape):
         channel=math.exp(-((x-.6*math.sin(z*.45))/1.6)**4)
         return -z*.13+wave*.45-1.5*channel
     if shape=='cliff':return wave+1.6*math.tanh(x*2)
-    if shape=='flat':return wave*.16
+    if shape=='flat':return 0.0
     return -z*.13+wave
 # Material relief fades at tile edges to preserve the shared base surface.
 RELIEF = {
@@ -37,7 +37,8 @@ def surface_height(x,z,shape,material):
     edge=edge*edge*(3-2*edge)
     detail=(math.sin(x*freq+math.sin(z*.73))*math.cos(z*freq*.83)
             +.35*math.sin(x*freq*2.1+z*freq*1.7))
-    return height(x,z,shape)+amplitude*edge*detail
+    # All prototype edges meet at zero height; the 2D terrain compiler owns actual slopes.
+    return edge*(height(x,z,shape)+amplitude*detail)
 
 def generate(path,material,shape='slope',segments=24):
     if material not in RELIEF or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
