@@ -85,6 +85,22 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    corners.set(key,n?sum/n:null);
   }return corners.get(key);
  };
+ // Deterministic connection IDs are derived from grid coordinates, never stored
+ // as independent asset IDs. Both adjacent tiles resolve to the same edge ID.
+ const connectionEdges=[];
+ for(const [i,g] of ground){
+  const x=i%width,z=Math.floor(i/width);
+  for(const [dx,dz,axis] of [[1,0,'x'],[0,1,'z']]){
+   const neighbor=ground.get((z+dz)*width+x+dx);
+   if(!neighbor||x+dx>=width||z+dz>=height)continue;
+   const edgeId=axis==='x'?'edge:x:'+String(x+1)+':'+z:'edge:z:'+x+':'+String(z+1);
+   const endpoints=axis==='x'?[[x+1,z],[x+1,z+1]]:[[x,z+1],[x+1,z+1]];
+   connectionEdges.push({id:edgeId,axis,from:[x,z],to:[x+dx,z+dz],
+    assetIds:[g.instance.assetId,neighbor.instance.assetId],
+    vertices:endpoints.map(([vx,vz])=>({id:'vertex:'+vx+':'+vz,height:corner(vx,vz)})),
+    materialTransition:g.instance.assetId!==neighbor.instance.assetId});
+  }
+ }
  const groups=new Map(),s=cellSizeM;
  for(const q of shellSurfaces){const key='shell:'+q.assetId; if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'shell',assetId:q.assetId,vertices:[],normals:[],uvs:[],indices:[]});const b=groups.get(key),o=b.vertices.length/3;const gx=(q.h[1]-q.h[0])/s,gz=(q.h[2]-q.h[0])/s,l=Math.hypot(gx,1,gz);for(const [k,dx,dz] of [[0,0,0],[1,1,0],[2,0,1],[3,1,1]]){b.vertices.push((q.x+dx)*s,q.h[k],(q.z+dz)*s);b.normals.push(-gx/l,1/l,-gz/l);b.uvs.push((q.x+dx)*s/4,(q.z+dz)*s/4);}b.indices.push(o,o+2,o+3,o,o+3,o+1);}
 
@@ -118,5 +134,5 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    batch.indices.push(a,d,e,a,e,b);
   }
  }
- return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],walkCells:cells,models,instances,sourcePlacements,diagnostics};
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics};
 }
