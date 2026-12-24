@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildObjectGraph} from './object-graph.mjs';
+import {buildObjectGraph,mapPreviewObjects} from './object-graph.mjs';
 const item={id:'CHAIR_001',status:'candidate',activeRevision:null};
 const graph=(s,files=[])=>buildObjectGraph({items:[item]},{files},s?{CHAIR_001:s}:{});
 test('object ID resolves preview but cannot silently approve',()=>{
@@ -41,4 +41,21 @@ test('active revision alone does not bypass candidate approval',()=>{
  const g=buildObjectGraph({items:[{...item,activeRevision:'old-revision'}]},{files:[]});
  assert.equal(g.resolve('CHAIR_001').ok,false);
  assert.equal(g.resolve('CHAIR_001',{allowCandidate:true}).previewOnly,true);
+});
+
+test('candidate map tile is reviewable but cannot enter 2D placement or runtime',()=>{
+ const candidate={id:'NATURE_REBUILD_COBBLESTONE',categoryId:'map_tile',status:'candidate',approved:false,active:false,viewerEnabled:true,candidateModel:'unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.glb',activeRevision:null,surface:{repoPath:'unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.glb'}};
+ const registry={items:[candidate]};
+ const g=buildObjectGraph(registry,{files:[]});
+ assert.equal(g.resolve(candidate.id,{allowCandidate:true}).ok,true);
+ assert.equal(g.resolve(candidate.id,{allowCandidate:true}).previewOnly,true);
+ assert.equal(g.resolve(candidate.id).ok,false);
+ assert.equal(mapPreviewObjects(registry).has(candidate.id),false);
+});
+test('approved active map tile can be placed; disabled and retired ones cannot',()=>{
+ const approved={id:'NATURE_REBUILD_GRASSLAND',categoryId:'map_tile',status:'approved',approved:true,active:true,activeRevision:'verified-revision',surface:{repoPath:'unified/engine/nature/approved/grassland.glb'}};
+ assert.equal(mapPreviewObjects({items:[approved]}).has(approved.id),true);
+ for(const change of [{approved:false},{active:false},{status:'candidate'},{status:'retired'},{status:'deleted'}]){
+  assert.equal(mapPreviewObjects({items:[{...approved,...change}]}).has(approved.id),false,JSON.stringify(change));
+ }
 });
