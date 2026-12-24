@@ -177,6 +177,27 @@ try{
    attachPerson(data);result=await showMap(scene,data,tiles,assets);await showWeather(data.world);
   }
  }
+ // Sector prefetch bridge: reads the active walk position, only fetches authored 2D layouts.
+ // This does not yet attach sector geometry to Three.js; do not claim seamless rendering.
+ const {createSectorStreamer,ERINDOR_GRID}=await import('./continent-streamer.mjs');
+ const sectorLayouts=new Map([['0,0','./erindor-area-25.json']]);
+ const sectorStreamer=createSectorStreamer({loadSector:async(column,row)=>{
+  const path=sectorLayouts.get(column+','+row);if(!path)return null;
+  const response=await fetch(path,{cache:'force-cache'});if(!response.ok)throw Error('区画2D取得失敗: '+path);
+  const layout=await response.json();
+  if(layout.continentId!=='erindor'||layout.width!==ERINDOR_GRID.sectorWidth||layout.height!==ERINDOR_GRID.sectorHeight||!Array.isArray(layout.placements))throw Error('区画2D形式不正');
+  return layout;
+ }});
+ let lastSectorCell='';
+ const sectorTimer=setInterval(()=>{
+  const position=window.DEV2_MAP_WALK_POSITION;
+  if(!position)return;
+  const x=Math.floor(position.x/ERINDOR_GRID.cellSizeM),z=Math.floor(position.z/ERINDOR_GRID.cellSizeM);
+  const cell=Math.floor(x/ERINDOR_GRID.sectorWidth)+','+Math.floor(z/ERINDOR_GRID.sectorHeight);
+  if(cell===lastSectorCell)return;lastSectorCell=cell;
+  void sectorStreamer.update(x,z).catch(error=>console.warn('区画先読み:',error));
+ },350);
+ window.addEventListener('pagehide',()=>{clearInterval(sectorTimer);sectorStreamer.dispose()},{once:true});
  loadingStep(95,'操作とカメラを準備中…');
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
  if(walkButton){const walkResult=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-test-button',eventId:'press'});const started=walkResult.ok&&walkResult.started;status.textContent=(started?'移動試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
