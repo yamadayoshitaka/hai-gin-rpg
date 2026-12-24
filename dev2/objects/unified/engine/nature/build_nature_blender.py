@@ -114,9 +114,15 @@ def boulder(sample,mat,n):
     bpy.context.view_layer.objects.active=ob;ob.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
     return ob
-def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False):
+def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=None):
     """Build curved blades / leafy clusters in a single mesh per material."""
     rng=random.Random(62013)
+    # Raycast each grass root onto the *actual* displaced terrain surface. A fixed
+    # z=0.01 produces visibly floating/buried grass when the tile is uneven.
+    terrain_bvh=None
+    if terrain is not None:
+        from mathutils.bvhtree import BVHTree
+        terrain_bvh=BVHTree.FromObject(terrain,bpy.context.evaluated_depsgraph_get())
     v=[];f=[];uv=[]
     base_count=2200 if recipe['shape']=='ground' else 350
     if shrub:base_count=850
@@ -125,6 +131,10 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False):
         az=rng.random()*math.tau
         if recipe['shape']=='ground':
             x,y=rng.uniform(-1.9,1.9),rng.uniform(-1.9,1.9);z=.01
+            if terrain_bvh is not None:
+                hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
+                if hit is None:continue  # no blades beyond the irregular terrain envelope
+                z=hit.z+.004
             h=rng.uniform(.07,.22);width=rng.uniform(.007,.018)
         elif shrub:
             ang=rng.random()*math.tau;r=.65*(rng.random()**.5);x,y=r*math.cos(ang),r*math.sin(ang)
@@ -313,9 +323,9 @@ def run(recipe):
         elif s=='shrub':leafy_shrub(mat,folder/'lod'/level,fraction)
         elif s=='grass':green_blades(recipe,mat,fraction)
         else:
-            surface(recipe,h,mat,n)
+            terrain=surface(recipe,h,mat,n)
             if s in ('river','shallows','waterfall'):liquid(recipe,n,folder)
-            elif recipe.get('scatter'):green_blades(recipe,mat,fraction,flowers=recipe['scatter']=='flowers')
+            elif recipe.get('scatter'):green_blades(recipe,mat,fraction,flowers=recipe['scatter']=='flowers',terrain=terrain)
         objects=[o for o in bpy.context.scene.objects if o.type=='MESH']
         tris=sum(len(p.vertices)-2 for o in objects for p in o.data.polygons)
         path=root/(level+'.glb')
