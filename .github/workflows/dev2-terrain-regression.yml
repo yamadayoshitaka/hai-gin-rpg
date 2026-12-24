@@ -112,5 +112,5 @@ jobs:
         with:
           name: dev2-real-map-comparison
           path: /tmp/dev2-map-visual/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 90
