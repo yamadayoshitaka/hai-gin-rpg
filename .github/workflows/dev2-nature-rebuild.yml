@@ -48,13 +48,13 @@ jobs:
           node-version: '22'
       - run: |
           set -euo pipefail
-          # Never spend the entire 35-minute job budget in Ubuntu mirror refresh.
-          for attempt in 1 2 3; do
-            if timeout 180s sudo apt-get -o Acquire::Retries=2 update -qq; then break; fi
-            if [ "$attempt" = 3 ]; then echo 'APT metadata refresh failed after bounded retries' >&2; exit 1; fi
-            sleep 5
-          done
-          timeout 480s sudo apt-get -o Acquire::Retries=2 install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          # Hosted Ubuntu runners already have apt metadata. Avoid the mirror-refresh
+          # hang seen in older runs; attempt bounded install directly, then refresh
+          # only if the package lists genuinely need it.
+          if ! timeout 480s sudo apt-get -o Acquire::Retries=1 install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri; then
+            timeout 120s sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          fi
           timeout 180s pip install Pillow
           timeout 180s npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
       - name: Verify Blender embedded Python dependencies
