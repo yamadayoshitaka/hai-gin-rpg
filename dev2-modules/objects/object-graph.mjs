@@ -79,6 +79,10 @@ export function mapPreviewObjects(registry) {
  };
  return new Map((registry.items||[]).flatMap(row=>{
   if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
+  // Fail closed: only individually reviewed photorealistic map tiles may enter 2D or 3D placement.
+  // Registry entries remain visible in the object list and standalone GLB viewer for review.
+  if(row.categoryId==='map_tile'&&row.qualityReview?.photorealistic!==true)return [];
+  if(row.categoryId==='map_assembly'&&!(row.mapAssembly?.parts||[]).every(p=>registry.items.some(child=>child.id===p.assetId&&child.qualityReview?.photorealistic===true)))return [];
   const model=clean(row.categoryId==='map_tile'?(row.surface?.repoPath||row.candidateModel):(row.surface?.repoPath||row.activeModel||row.candidateModel),['.glb']);
   if(!model){
    if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
