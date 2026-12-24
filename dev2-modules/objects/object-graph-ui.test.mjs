@@ -87,3 +87,11 @@ test('ground scatter has tapered fringe instead of hard square blade cutoff',()=
  assert(source.includes('if rng.random()>fringe:continue'));
  assert(source.includes('h=rng.uniform(.07,.22)*(.35+.65*fringe)'));
 });
+
+test('standalone 3D viewer checks registered GLB existence before rendering',()=>{
+ const page=read('viewer.html');
+ assert(page.includes("method:'HEAD'"));
+ assert(page.includes('登録GLB実体 HTTP '));
+ assert(page.includes('登録GLBが空ファイル'));
+ assert(page.indexOf("method:'HEAD'")<page.indexOf('model.src=candidateURL.href'));
+});
