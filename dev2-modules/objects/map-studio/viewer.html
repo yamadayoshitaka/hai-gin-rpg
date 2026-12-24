@@ -147,8 +147,8 @@ try{
 
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=tree-lod-20261224-r60');
- if(MAP_VIEWER_BUILD_ID!=='shared-walk-20261224-r59'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
+ const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=first-sector-20261225-r61');
+ if(MAP_VIEWER_BUILD_ID!=='first-sector-20261225-r61'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let result;
  if(!registered&&!transferred){
