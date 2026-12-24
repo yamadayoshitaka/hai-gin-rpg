@@ -35,6 +35,15 @@ def stage(output,root=ROOT,keys=None):
     # Validate ALL outputs before modifying any registry files.
     rows=[(r,validate(output/r['key'],r)) for r in recipes]
     by_id={r['id']:r for r in data['items']}
+    # Preflight every revision cap BEFORE creating directories or copying GLBs.
+    # A mixed batch with one exhausted key must leave all candidates untouched.
+    for recipe,_ in rows:
+        canonical='NATURE_REBUILD_'+recipe['key'].upper()
+        protected=by_id.get(canonical,{}).get('status')=='approved'
+        oid=canonical+'_REVISION' if protected else canonical
+        previous_cycle=by_id.get(oid,{}).get('photorealRevisionCycle',0)
+        assert isinstance(previous_cycle,int) and 0<=previous_cycle<=5, 'invalid prior quality revision count: '+oid
+        assert previous_cycle<5, f'{oid}: five photoreal review attempts exhausted; retain rejected candidate and report causes'
     built=[]
     for recipe,meta in rows:
         key=recipe['key'];canonical='NATURE_REBUILD_'+key.upper()
