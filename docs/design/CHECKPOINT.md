@@ -212,3 +212,8 @@
 - 修正: `surface()` の実メッシュからBVHTreeを構築し、草の各根元を上方からレイキャストして実地表高に追従させる。地表外は生成しない。`green_blades` の地表散布時だけ適用し、独立草・低木は変更しない。コミット `607baf5d`。
 - 再生成対象: `nature/recipes.json` の `revisionKeys` を草原・花畑に変更。コミット `4cf3fd19`。ワークフロー `.github/workflows/dev2-nature-rebuild.yml` の候補生成→GLB再インポート→Cycles参考画像→Khronos検証→候補登録を利用する。承認は自動付与しない。
 - 未検証: 新規候補の生成Run、画像/GLBの実表示、地形継ぎ目、スマホ実機性能、品質合格、2D配置。Run未確認のため成功扱い禁止。
+
+## 2026-12-25 花畑の地表高さ追従と自然物再生成Run
+- 草の根元に加えて、花畑の花弁位置にもBVH地表高さを反映し、地形外の花弁を生成しない。変更 `dev2-modules/objects/unified/engine/nature/build_nature_blender.py`、コミット `3667bd14`。
+- 自然物再生成Run `51657227020` が `4cf3fd19` のpushで作成され、確認時点でpending。今回の追加修正がそのRunに含まれるとは限らないため、Runのhead SHAを照合するまで花弁修正の再生成完了と扱わない。
+- REG04/05/07のRun `51657227067` / `51657226974` / `51657226962` はsuccess。GLB新候補・Cycles参考画像・実ブラウザ描画・品質合格・2D配置は未検証。
