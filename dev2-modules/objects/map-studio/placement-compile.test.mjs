@@ -122,7 +122,7 @@ test('registered PBR ground material uses curved contour instead of square-only 
 
 test('registered terrain PBR UV repeats without mirrored bands',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(shader,/vec2 repeatUV=fract\(terrainXZ\/4\.\)/);
+ assert.match(shader,/vec2 repeatUV=fract\(\(terrainXZ\+warp\)\/4\.\)/);
  assert.doesNotMatch(shader,/vec2 tilePhase=mod\(terrainXZ\/4\.,2\.\)/);
  assert.doesNotMatch(shader,/vec2 repeatUV=1\.-abs\(tilePhase-1\.\)/);
 });
