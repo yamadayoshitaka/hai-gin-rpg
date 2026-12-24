@@ -412,3 +412,7 @@
 - `72fbb220` のRun：統合 `51666829915`、object graph audit `51666829862`、REG04 `51666829843`、REG05 `51666829970`、REG07 `51666829842` は全て成功。
 - 上限停止CI初版 `51666869867` はeligibilityが `GITHUB_OUTPUT` に説明文を直接出力したため `Invalid format 'Generation skipped...'` で失敗。 `dcbd6f30` で説明文をコメント行にし、再Run `51666886011` は確認時点でqueued。生成スキップ成功は未確認。
 - 既存3候補の `photorealRevisionCycle=5` は上書きしない。次方式の着手条件は、素材出典と商用利用権・植物アトラスの実画像・透過と両面PBR・風/LOD・地表継ぎ目・個別GLB実描画の設計と独立の新候補ID。新IDを付けるだけで既存の5回上限を迂回することは禁止。既存不合格候補は証跡として保持する。
+
+## 2026-12-25 自然物eligibility出力修復
+- Run `51666886011` のeligibilityは `GITHUB_OUTPUT` にコメント行を出しても `Invalid format '# Generation skipped...'` で失敗した。原因は `python ... >> "$GITHUB_OUTPUT"` がstdout全行を機械出力として扱うこと。
+- `8aa7674c` で出力ファイルには `allowed=true|false` のみ書き、上限到達の説明をstderrログへ変更。独立regressionは生成スキップでも実行する。修正後Runの結果は未確認。
