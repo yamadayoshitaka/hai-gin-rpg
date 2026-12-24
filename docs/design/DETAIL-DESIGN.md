@@ -1,3 +1,8 @@
+### 2026-12-24 花畑uniform修正の最終Actionsと実描画評価
+- uniform方式SHA 02618ac3のcontinent Run 51539995947 success（以前のGLSL fragment '$' compile error解消）、integration 51539996077 success、map preview 51539996001 success、REG04/05/07 success。terrain regression 51539996030は廃止方式の旧テストによるfailure。テスト置換SHA f51090a5のterrain regression Run 51540156526 success、REG04/05/07 success。
+- Run 51540156526の成果物17749077107を取得しafter-3d.png/after-overview.pngを実際に目視。花畑の黄色い領域は不規則な輪郭を示すが、近景の縁と俯瞰の地形境界には階段状の輪郭が残る。写実品質は未達。metrics: errors=[]、after loadMs=1573、SwiftShader rafFps=9.4176（Android実機FPSではない）。
+- 次工程：曲線輪郭のジャギー/4-way junction処理を改善し、実描画比較で受入判定。DEV2 Pagesの最新反映とAndroid実機は未確認。
+
 ### 2026-12-24 花畑GLSL修正の追補（uniform方式）
 - GLSL埋め込み定数の誤展開を根絶するため、terrain-blend.mjsはflowerTerrainIdをshader.uniformsへ渡す方式へ変更。SHA 02618ac33b2b9da70c95a2824b67bfc863911e0f。
 - 同SHAのterrain regression Run 51539996030は失敗。原因は旧回帰テストが廃止したJSテンプレート展開方式を要求したため（not ok 16）。uniform契約検査を追加SHA cb96d61af5ddc0ac22ee23c6e3c1976a390edaf5、旧検査を置換SHA f51090a5db0ee3996d2239329eea5d9ce19745ac。
