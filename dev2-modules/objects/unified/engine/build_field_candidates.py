@@ -15,10 +15,11 @@ SPECS={
 COLORS={"bark":[.25,.14,.08,1],"leaves":[.16,.32,.12,1],"rock":[.38,.37,.34,1]}
 
 def build(name,path,texture_root=None,texture_manifest=None):
- verts=[];normals=[];indices=[];parts=[]
+ verts=[];normals=[];uvs=[];indices=[];parts=[]
  def mesh(pts,faces,material):
   start=len(verts)//3
   verts.extend(v for p in pts for v in p)
+  uvs.extend(coord for x,y,z in pts for coord in (x*.25+.5,z*.25+.5))
   first=len(indices)
   local_normals=[[0.,0.,0.] for _ in pts]
   for face in faces:
@@ -74,15 +75,16 @@ def build(name,path,texture_root=None,texture_manifest=None):
  else:raise ValueError(name)
  vb=struct.pack("<"+"f"*len(verts),*verts)
  nb=struct.pack("<"+"f"*len(normals),*normals)
+ ub=struct.pack("<"+"f"*len(uvs),*uvs)
  ib=struct.pack("<"+"I"*len(indices),*indices)
- blob=vb+nb+ib
- views=[{"buffer":0,"byteOffset":0,"byteLength":len(vb),"target":34962},{"buffer":0,"byteOffset":len(vb),"byteLength":len(nb),"target":34962},{"buffer":0,"byteOffset":len(vb)+len(nb),"byteLength":len(ib),"target":34963}]
+ blob=vb+nb+ub+ib
+ views=[{"buffer":0,"byteOffset":0,"byteLength":len(vb),"target":34962},{"buffer":0,"byteOffset":len(vb),"byteLength":len(nb),"target":34962},{"buffer":0,"byteOffset":len(vb)+len(nb),"byteLength":len(ub),"target":34962},{"buffer":0,"byteOffset":len(vb)+len(nb)+len(ub),"byteLength":len(ib),"target":34963}]
  n=len(verts)//3
- acc=[{"bufferView":0,"componentType":5126,"count":n,"type":"VEC3","min":[min(verts[i::3]) for i in range(3)],"max":[max(verts[i::3]) for i in range(3)]},{"bufferView":1,"componentType":5126,"count":n,"type":"VEC3"}]
+ acc=[{"bufferView":0,"componentType":5126,"count":n,"type":"VEC3","min":[min(verts[i::3]) for i in range(3)],"max":[max(verts[i::3]) for i in range(3)]},{"bufferView":1,"componentType":5126,"count":n,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":n,"type":"VEC2"}]
  primitives=[]
  for first,count,mat in parts:
-  acc.append({"bufferView":2,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
-  primitives.append({"attributes":{"POSITION":0,"NORMAL":1},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
+  acc.append({"bufferView":3,"byteOffset":first*4,"componentType":5125,"count":count,"type":"SCALAR"})
+  primitives.append({"attributes":{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
  doc={"asset":{"version":"2.0","generator":"DEV2 unapproved geometry prototype"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":primitives}],"materials":[{"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":0,"roughnessFactor":1},"doubleSided":True} for c in COLORS.values()],"buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
  if texture_root is not None:
   assert texture_manifest is not None
