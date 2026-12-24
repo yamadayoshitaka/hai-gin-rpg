@@ -133,6 +133,18 @@ try{
  const showWeather=async world=>{const {mountWeatherOverlay}=await import('./weather-overlay.mjs');mountWeatherOverlay(scene,world?.weather||'clear')};
 
  const modelPath=a=>a?.model;
+ const registeredLods=instances=>Object.fromEntries([...new Set(instances.map(p=>p.assetId))].flatMap(id=>{
+  const asset=assets.get(id),levels=asset?.lodModels;
+  if(asset?.approved!==true||asset?.active===false||!levels)return [];
+  const paths={};
+  for(const level of ['near','mid','far']){
+   const path=levels[level]?.repoPath?.replace('dev2-modules/objects/','');
+   if(typeof path!=='string'||!path.endsWith('.glb')||path.includes('..')||path.startsWith('/'))return [];
+   paths[level]=path;
+  }
+  return [[id,paths]];
+ }));
+
  const selectedPersonAsset=persons.find(p=>p.id===personSelect.value);if(selectedPersonAsset)assets.set(selectedPersonAsset.id,selectedPersonAsset);
  loadingStep(48,'3D描画エンジンを準備中…');
  const {showMap,showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=shared-walk-20261224-r59');
@@ -147,6 +159,7 @@ try{
   const data=await response.json();if(data.format!=='silver-reign-map'||data.version!==1)throw Error('不正な登録マップ');
   data.instances=data.instances.filter(p=>assets.has(p.assetId));
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,modelPath(assets.get(p.assetId))]).filter(([,v])=>v));
+  data.lodModels=registeredLods(data.instances);
   attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
  }else{
   const raw=transferred;if(!raw)throw Error('プレビューデータがありません。2D編集画面で「3Dプレビュー」を押してください');
@@ -157,6 +170,7 @@ try{
   if(data.format==='silver-reign-map'){
    data.instances=data.instances.filter(p=>assets.has(p.assetId));
   data.models=Object.fromEntries(data.instances.map(p=>[p.assetId,modelPath(assets.get(p.assetId))]).filter(([,v])=>v));
+  data.lodModels=registeredLods(data.instances);
    attachPerson(data);result=await showCompiled(scene,data);await showWeather(data.world);
   }else{
    if(data.version!==1||data.width!==96||data.height!==72||data.cellSizeM!==2||!Array.isArray(data.cells)||data.cells.length!==6912||!data.cells.every(c=>tiles.has(c.tile)&&Number.isFinite(c.height)&&c.height>=-20&&c.height<=100)||!Array.isArray(data.instances)||data.instances.length>6912||!data.instances.every(p=>assets.has(p.assetId)&&Number.isInteger(p.x)&&p.x>=0&&p.x<96&&Number.isInteger(p.z)&&p.z>=0&&p.z<72&&[0,90,180,270].includes(p.rotation)))throw Error('不正な2Dマップ');
