@@ -122,3 +122,8 @@
 - `map-studio/index.html`: 配置・出力の旧「未承認」文言を、activeな共通マスタ候補を許可する仕様に合わせて修正。コミット `2e1c03ad7867d9ad3c9a73bb73ca32a674e7b281`。
 - 統合Run `51654976851` はfailure。81件の画面/アクションテストは80件成功、残る失敗は旧runtime候補除外テスト2件 (`object-runtime-verified-loader.test.mjs`)。厳格なSHA検証付きゲームruntimeと、一覧からの候補GLB個別プレビューは用途が異なるため、`object-runtime-gate.mjs` でapproved/activeのみ許可し、候補・legacyをfail-closedに戻した。コミット `b2039c65680e000d5f8b75cd254af3a3ba7ee883`。
 - GLB全27件の実体・SHA検査は前回成功。新コミット後の統合・公開・実ブラウザ描画は未確認。2D正本は配置0件。実描画成功の証拠なしに完了と記録しない。
+
+## 2026-12-25 2D→3D回帰追加
+- `map-studio/field-construction.test.mjs`: 既存共通マスタの `NATURE_REBUILD_GRASSLAND` と `NATURE_TREE_BROADLEAF_001` を、独立したテスト用2D配置配列から `compilePlacements` へ渡し、モデルパス・3Dインスタンス・歩行地表・配置原本の一致を検証するテストを追加。コミット `ff1cca39f5fc10a16fd22441cd1856cf49390725`。本番の空配置原本は変更なし。
+- `.github/workflows/dev2-integrate.yml` のpathsに上記テストを追加、重複したrebuildテストパスを削除。コミット `eb01e49afdf2a697c1c95fc6a48fa063a4211028`。
+- CI実行・ブラウザ描画・公開確認は未完了。テスト追加を成功と取り違えない。
