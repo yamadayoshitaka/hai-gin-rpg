@@ -4046,3 +4046,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `qa/dev2-field-texture-import.test.py` (`03b9d7ac`, 修正 `af31d98d`)：テスト用1px PNGをローカル生成し、5候補へのbaseColor埋込、GLB画像参照、UV、SHA256不一致拒否、パス逸脱拒否を検査。テスト画像は写真素材ではなく、実写級品質を意味しない。
 - `.github/workflows/dev2-field-prop-candidates.yml` (`b5e36bf65992db9bda43fbae109fb96b45f2d4e6`)：上記テストを候補GLB CIへ追加。run `51581269102` 起動、結果待ち。
 - 未解決：実際の商用利用可能な樹皮・葉・岩の写真素材取込、法線/粗さマップ、樹木造形精密化、LOD、3D描画の視覚検証、共通マスタへの承認登録。旧環境・登録済資産変更なし。
+
+### 2026-12-24 工程3：法線・金属粗さPBR画像の任意埋込
+- run `51581269102` conclusion=success：PNG baseColor埋込、SHA256不一致拒否、パス逸脱拒否、GLB構造検証合格。
+- `6606f411` → `63917a2e`：`build_field_candidates.py` のテクスチャ取込をbaseColor、normal、metallicRoughnessの3種類へ拡張。全画像でSHA256検証とGLB埋込。glTF 2.0仕様に合わせ、roughnessはGチャンネル、metallicはBチャンネルを含む**パック済みmetallicRoughness画像**を要求。単なるグレースケールroughness画像を誤って使わない。
+- `be8c12784af21b554adfd569160701509a748a35`：オフライン回帰テストを3テクスチャ参照の検証へ拡張。run `51581458792` 起動、結果待ち。
+- 注意：テストは人工的な1px画像による契約テストであり、写真素材の入手、素材ライセンス実証、実写級造形、LOD、実描画の合格ではない。実際の素材の法線方向・チャンネル内容検証は今後の課題。マスタ未登録、旧環境不変更。
