@@ -95,3 +95,11 @@
 - `DETAIL-DESIGN.md` 第5A章に工程1〜7、CI強制、旧GLB・固定参照・独自一覧・3D直接配置の禁止、公開実描画の完了条件を明記。commit `16e4b03ee501e8b937af050da834a78e46f23867`。
 - 第1章のGLBなし登録削除条件と第5章の旧「承認済み」記述を最新の承認システム廃止仕様に整合。
 - **工程追加と設計書更新は完了。実装の全経路検証・統合・公開は未完了。新規マップ制作は完了条件を満たすまで保留。**
+
+## 2026-12-25 唯一経路・GLB検証強化（今回）
+- 原因: verify-object-glbs.mjs が参照GLBのうち1件でも存在すれば合格し、mid/far LODやSHAを全件検査していなかった。GLB欠損が統合を通過する危険があった。
+- 修正: 全登録オブジェクトのsurface/active/candidate/全LOD参照をfail-closedで検査。ファイル存在、パス逸脱、GLB v2ヘッダ/サイズ、宣言SHA-256を照合。`dev2-modules/objects/verify-object-glbs.mjs` SHA `fd9b064d41e0088772e08a66ceefe717405a4a5e`。
+- CI: `.github/workflows/dev2-integrate.yml` に検証スクリプト変更時のpush起動対象を追加、誤った旧コメントを修正。SHA `26dec17daa1ec464866927ac59a67d1aaabda664`。
+- 監査: 現行2D原本 `erindor-field.json` は配置0件。オブジェクトグラフ `mapPreviewObjects` はマスタから参照するが、GLB実体のブラウザ読込成否は別途確認が必要。
+- 検証: GitHubへの2コミット保存確認。新しい全件検査のActions成功・個別GLB実描画・2D保存→3D実描画・統合・Pages公開は現時点で未確認。未検証を成功と扱わない。
+- 次: CIログを取得し、欠損GLBやSHA不一致を実測で解消。その後個別ビューア実描画、2D保存と3D読込元の統一、公開後の画面検証。新マップ制作は禁止。
