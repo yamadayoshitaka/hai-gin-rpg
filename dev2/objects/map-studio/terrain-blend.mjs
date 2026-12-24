@@ -26,7 +26,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n}});
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 terrainXZ;').replace('#include <begin_vertex>','#include <begin_vertex>\nterrainXZ=position.xz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    const float flowerTerrainId=${'${flowerIndex.toFixed(1)}'};
+    varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    const float flowerTerrainId=${flowerIndex.toFixed(1)};
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 tilePhase=mod(terrainXZ/4.,2.);vec2 repeatUV=1.-abs(tilePhase-1.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
@@ -50,7 +50,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v12-flower-bidirectional-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v13-flower-glsl-fix-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;

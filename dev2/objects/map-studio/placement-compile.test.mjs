@@ -159,3 +159,9 @@ test('PBR shader samples flower meadow from right and bottom neighbors with the 
  assert.match(shader,/uv\.y>1\.-terrainCurve\(uv\.x,cell\)/);
  assert.match(shader,/own==flowerTerrainId\)return own/);
 });
+
+test('flower GLSL constant is interpolated by JS rather than emitted as a literal template marker',()=>{
+ const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ assert.match(shader,/const float flowerTerrainId=\$\{flowerIndex\.toFixed\(1\)\};/);
+ assert.doesNotMatch(shader,/const float flowerTerrainId=\$\{'\$\{flowerIndex/);
+});
