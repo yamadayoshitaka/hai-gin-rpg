@@ -22,3 +22,15 @@ test('only authored 2D sectors load and distant sectors unload',async()=>{
  assert.deepEqual(removed,['0,0']);
  streamer.dispose();
 });
+
+test('concurrent transitions never resurrect stale sector data',async()=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve});
+ const streamer=createSectorStreamer({loadSector:async(x,z)=>{if(x===0&&z===0)await gate;return {x,z}}});
+ const old=streamer.update(0,0);
+ const next=streamer.update(300,300);
+ release();
+ await Promise.all([old,next]);
+ assert.deepEqual([...streamer.loaded.keys()].sort(),['1,2','2,2','3,2','1,3','2,3','3,3','1,4','2,4','3,4'].sort());
+ streamer.dispose();
+});
