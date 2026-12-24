@@ -205,3 +205,13 @@ test('registered seam priority selects the same overlay at a four-way material j
  assert.ok(c.terrain.some(g=>g.surfaceRole==='seam'&&g.assetId==='priority-meadow'));
  assert.ok(c.terrain.every(g=>g.vertices.every(Number.isFinite)&&g.indices.every(Number.isInteger)));
 });
+
+test('PBR boundary diagnosis: fixed surface batches bypass curved material selection',()=>{
+ const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ assert.match(shader,/fixedIndex==null\?"curvedTerrainId\(cell\)":fixedIndex\.toFixed\(1\)/,
+  'changing this path requires updating per-asset surface batch material semantics');
+ const c=compilePlacements([p('a',0,0,0),p('b',1,0,0)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:2});
+ assert.ok(c.terrain.some(g=>g.surfaceRole==='seam'));
+ assert.ok(c.terrain.some(g=>g.assetId==='a'&&!g.surfaceRole));
+ assert.ok(c.terrain.some(g=>g.assetId==='b'&&!g.surfaceRole));
+});
