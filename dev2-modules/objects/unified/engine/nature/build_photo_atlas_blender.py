@@ -69,8 +69,18 @@ for level, count in levels.items():
         if not (0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1):
             raise ValueError("invalid atlas region UV")
         angle = rng.random() * math.tau
-        radius = 1.72 * math.sqrt(rng.random())
-        x, y = radius * math.cos(angle), radius * math.sin(angle)
+        # Clustered vegetation: sparse outer edge, denser inner patches,
+        # without a regular grid or repeated ring-shaped distribution.
+        patch = rng.randrange(7)
+        patch_angle = (patch + 0.37) * math.tau / 7
+        patch_radius = 0.95 * math.sqrt((patch * 0.61803398875) % 1)
+        px = patch_radius * math.cos(patch_angle)
+        py = patch_radius * math.sin(patch_angle)
+        radius = 0.57 * math.sqrt(rng.random())
+        x = px + radius * math.cos(angle)
+        y = py + radius * math.sin(angle)
+        # Reuse the same patch-independent silhouette distribution for all LODs.
+
         z = rng.uniform(0.035, 0.10)
         height = rng.uniform(0.11, 0.29)
         width = height * rng.uniform(0.28, 0.52)
