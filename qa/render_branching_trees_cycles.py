@@ -24,6 +24,7 @@ for item in manifest["models"]:
  camera.data.type="ORTHO";camera.data.ortho_scale=span*1.25;scene.camera=camera
  bpy.ops.object.light_add(type="AREA",location=center+Vector((span*.6,-span*.5,span)))
  bpy.context.object.data.energy=900;bpy.context.object.data.size=span
+ if scene.world is None: scene.world=bpy.data.worlds.new("ReviewWorld")
  scene.world.color=(.23,.23,.23)
  scene.render.filepath=str(out/(item["name"]+"-"+item["lod"]+".png"))
  bpy.ops.render.render(write_still=True)
