@@ -143,14 +143,16 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   if(!source||!target||cells[az*width+ax].tile!==source.instance.assetId||cells[bz*width+bx].tile!==target.instance.assetId)continue;
   const key='seam:'+source.instance.assetId;
   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:source.instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
-  const b=groups.get(key),base=b.vertices.length/3,steps=12;
+  const b=groups.get(key),base=b.vertices.length/3,steps=32;
   const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
    if([a,bb,cc,dd].some(n=>n==null))return null;
    return (a*(1-u)+bb*u)*(1-v)+(cc*(1-u)+dd*u)*v;};
   for(let j=0;j<=steps;j++){
-   const t=j/steps,wave=Math.sin(t*19+ax*1.37+az*.91)*.065+Math.sin(t*37+az*.67)*.025;
-   const reach=.17+wave;
+   const t=j/steps;
+   // Low-frequency continuous contour: avoid sawtooth spikes and sharp corners.
+   const wave=Math.sin(t*Math.PI*2+ax*1.37+az*.91)*.035+Math.sin(t*Math.PI*4+az*.67)*.012;
+   const reach=.19+wave;
    for(const offset of [-.08,reach]){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
