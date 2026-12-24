@@ -1,11 +1,12 @@
 // Shared registered PBR texture atlas. The index grid is derived from the compiled 2D source.
 // No generated albedo, per-object IDs, or fallback geometry.
 import * as THREE from 'three';
-export function terrainBlendMaterial(compiled, materials){
+export function terrainBlendMaterial(compiled, materials, fixedAssetId=null){
  const ids=[...materials.keys()],n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
  // Reject stale 2D tile IDs instead of silently rendering them as the first PBR material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
  if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)))return null;
+ const fixedIndex=fixedAssetId==null?null:lookup.get(fixedAssetId);if(fixedAssetId!=null&&!fixedIndex)return null;
  const size=512,inner=480,gutter=16,side=size*n,canvases={};const make=(key,fill,space)=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=side;const ctx=canvas.getContext('2d');
   for(const [i,id] of ids.entries()){
@@ -28,13 +29,13 @@ export function terrainBlendMaterial(compiled, materials){
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
     vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 repeatUV=fract(terrainXZ/4.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
-    vec4 terrainSample(sampler2D tex){vec2 cell=floor(terrainXZ/terrainCell);float own=terrainId(cell);return terrainTex(tex,own,max(1.,own));}
+    vec4 terrainSample(sampler2D tex){vec2 cell=floor(terrainXZ/terrainCell);float own=${fixedIndex??"terrainId(cell)"};return terrainTex(tex,own,max(1.,own));}
   `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','diffuseColor *= terrainSample(map);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/texture2D\(\s*normalMap\s*,\s*vNormalMapUv\s*\)/g,'terrainSample(normalMap)'));
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v7-guarded-atlas-uv';
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v8-atlas-seam-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
  mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
