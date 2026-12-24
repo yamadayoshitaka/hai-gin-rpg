@@ -4283,3 +4283,9 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `5f32fda88296cfda94355e43dd5cad267a5c14c6`：正本registryに`NATURE_TREE_BROADLEAF_001`と`NATURE_TREE_CONIFER_001`を追加（計36件）。採用造形、元生成器、Actions run `51595269760`、artifact `17772307619`、3LOD三角形数、衝突・配置種別を記録。既存カテゴリ`map_tile`を使用し、独立一覧を作らない。
 - 重要：現時点では候補のみ（status=candidate,active=false,approved=false,registrationReady=false,viewerEnabled=false）。artifact内GLBは公開repositoryの実パスに存在しないため、架空のcandidateModel/activeModel/surface.repoPathを設定しない。2D/3D配置やLOD表示は未実装・未検証。実バイトのバージョン管理とruntime LOD切替を実装した後、登録状態を切り替える。
 - 旧環境不変更。DEV2統合・公開は未確認。
+
+### 2026-12-24 樹木GLB実バイト配置ワークフロー
+- 原因：6GLBはActions artifactにのみ存在し、registryの樹木候補2件に実ファイル参照がないため2D/3Dで利用不可。
+- `212a31070d4249bfa2a44a4e545f200be619cfae`：`.github/workflows/dev2-promote-tree-artifact.yml` を追加。dev2-objectsのworkflow変更pushまたは手動起動で、成功run `51595269760` のartifactをGitHub Actionsから取得、`qa/check_branching_tree_glb.py` でPBR/法線/三角形数を再検証し、既存正本`dev2-modules/objects/registry.json`の樹木候補2件へnear/mid/farの実GLBパス・SHA256・三角形数を接続する。GLB6個を`unified/engine/candidates/NATURE_TREE_*/tree-{near,mid,far}.glb`へ格納し、Actions botがdev2-objectsだけへコミットする。
+- 安全：既存registryだけを更新し独立マスタなし。status=candidate、active=false、approved=falseを維持。GLBの実体登録後も2D配置/公開への自動採用は行わない。旧環境不変更。
+- 検証：ワークフロー作成コミット確認。Actions実行・GLBコミット・2D/3D読込・実機FPS・DEV2統合公開は未確認。
