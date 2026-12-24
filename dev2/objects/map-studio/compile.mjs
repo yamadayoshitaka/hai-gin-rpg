@@ -141,6 +141,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const [ax,az]=edge.from,[bx,bz]=edge.to;
   const source=ground.get(az*width+ax),target=ground.get(bz*width+bx);
   if(!source||!target||cells[az*width+ax].tile!==source.instance.assetId||cells[bz*width+bx].tile!==target.instance.assetId)continue;
+   if([source.instance.assetId,target.instance.assetId].some(id=>assets.get(id)?.seamBoundaryMode==='straight'))continue;
   // Registered object metadata controls which material crosses the border.
   // No asset ID is privileged by the terrain compiler.
   const sourcePriority=Number(assets.get(source.instance.assetId)?.seamOverlayPriority)||0;
@@ -162,8 +163,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    const envelope=Math.sin(Math.PI*t)**2;
    // One broad organic bulge per tile edge; avoid high-frequency zigzags.
    // Endpoint reach remains fixed so adjacent edges join without cracks.
-   const broadCurve=envelope*(.18+.075*Math.sin(Math.PI*t+ax*1.37+az*.91)+.04*Math.sin(2*Math.PI*t+ax*.73-az*1.11));
-   const reach=.015+envelope*(.38+broadCurve);
+   const broadCurve=.24*envelope;
+   const reach=.015+broadCurve;
    for(const offset of (reverse?[-reach,.08]:[-.08,reach])){
     const x=edge.axis==='x'?ax+1+offset:ax+t;
     const z=edge.axis==='x'?az+t:az+1+offset;
@@ -176,5 +177,5 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
  }
  const prioritized=[...assets.values()].filter(a=>a.categoryId==='map_tile'&&(Number(a.seamOverlayPriority)||0)>0).sort((a,b)=>(Number(b.seamOverlayPriority)||0)-(Number(a.seamOverlayPriority)||0));
- return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null};
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null,straightBoundaryAssetIds:[...assets.values()].filter(a=>a.seamBoundaryMode==='straight').map(a=>a.id)};
 }
