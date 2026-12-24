@@ -4477,3 +4477,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `c820d664`：erindor-sector-0-0.jsonに新規2D配置10926件（地表10800、樹木126）。北部高台、東西森林、中央草原、街道、南部河川。旧配置不使用。河川横断設備未整備。
 - `a48c927e`：大陸マスタを新規原本へ切替。旧端末ドラフトとは別キー。旧原本は参照切替のみで物理削除未実施。100区画定義維持。
 - 未検証：新規配置のコンパイル、CI、公開、実描画、性能、流水、歩行。旧環境不変更。
+
+### 2026-12-25 DEV2公開検査修正
+- 統合run 51617488507成功、統合先registry36件に樹木2種存在。公開要求送信成功。公開workflowは全map_tileに独立textureを要求し、vegetationのGLB材質方式と不整合。
+- ユーザー許可により公開専用repo mainのpublish-dev2.ymlを修正（60ae93ec4351bb25867c3c299206bff7ff56dc0b）。樹木near/mid/farの実体・SHA256検査、登録区画原本の存在検査、公開後の区画JSON照合を追加。旧環境不変更。
+- 未確認：公開run結果、実機表示。別途terrain regression 51617488517のgrass source texture検査失敗が残る。
