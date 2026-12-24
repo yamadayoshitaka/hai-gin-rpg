@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 test('object list uses central graph and links to the individual GLB viewer',()=>{
@@ -97,4 +97,73 @@ test('standalone 3D viewer checks registered GLB existence before rendering',()=
  assert(page.includes('登録GLBが空ファイル'));
  assert(page.includes('lengthHeader===null?null:Number(lengthHeader)'));
  assert(page.indexOf("method:'HEAD'")<page.indexOf('model.src=candidateURL.href'));
+});
+
+test('nature GLB workflow bounds dependency setup and retains quality validation',()=>{
+ // The isolated dev2 integration payload does not include root .github workflows.
+ // Check workflow wiring only in the source checkout; other checks run in both.
+ if (!existsSync(new URL('../../.github/workflows/dev2-nature-rebuild.yml',import.meta.url))) return;
+ const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
+ assert(workflow.includes('timeout 120s sudo apt-get'));
+ assert(workflow.includes('timeout 480s sudo apt-get'));
+ assert(workflow.includes('timeout 180s pip install Pillow'));
+ assert(workflow.includes('timeout 180s npm install'));
+ assert(workflow.includes('Download only selected CC0 photo sources'));
+ assert(workflow.includes('Khronos actual GLB validation'));
+ assert(workflow.includes('Register candidate assets before 2D placement'));
+ assert(workflow.includes('python dev2-modules/objects/unified/engine/nature/release_gate.py'));
+});
+
+test('nature candidates track five visual improvement cycles without automatic approval',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("previous.get('photorealRevisionCycle',0)"));
+ assert(source.includes('cycle=min(5,previous_cycle+1)'));
+ assert(source.includes("'photorealRevisionLimit':5"));
+ assert(source.includes("'photorealRevisionState':'review_required'"));
+ assert(source.includes("'geometry':False,'pbrMaterials':False,'seams':False,'mobilePerformance':False"));
+ assert(source.includes("'approved':False,'active':False,'registrationReady':False"));
+});
+
+test('grassland flower meadow and independent grass clumps are all rebuilt',()=>{
+ const recipes=JSON.parse(read('unified/engine/nature/recipes.json'));
+ assert.deepEqual(recipes.revisionKeys,['grassland','flowermeadow','grass']);
+ const byKey=new Map(recipes.items.map(x=>[x.key,x]));
+ assert.equal(byKey.get('grassland').scatter,'grass');
+ assert.equal(byKey.get('flowermeadow').scatter,'flowers');
+ assert.equal(byKey.get('grass').shape,'grass');
+ const source=read('unified/engine/nature/build_nature_blender.py');
+ assert(source.includes('flower_edge=min(1.8-abs(x),1.8-abs(y))'));
+ assert(source.includes('if rng.random()>max(0.,min(1.,flower_edge/.35)):continue'));
+ assert(source.includes('TerrainRootedFlowerStems'));
+});
+
+test('all generated nature assets export actual near mid far JPG review evidence',()=>{
+ // The isolated dev2 integration payload does not include root .github workflows.
+ // Check workflow wiring only in the source checkout; other checks run in both.
+ if (!existsSync(new URL('../../.github/workflows/dev2-nature-rebuild.yml',import.meta.url))) return;
+ const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
+ assert(workflow.includes('Export actual Cycles preview JPGs for visual quality comparison'));
+ assert(workflow.includes("for key in keys:"));
+ assert(workflow.includes("for lod in ('near','mid','far'):"));
+ assert(workflow.includes("source=root/key/(lod+'.png')"));
+ assert(workflow.includes("img.convert('RGB').save(dest,'JPEG',quality=93"));
+ assert(workflow.indexOf('Generate and re-import changed Blender GLBs and Cycles renders')<workflow.indexOf('Export actual Cycles preview JPGs'));
+ assert(workflow.indexOf('Export actual Cycles preview JPGs')<workflow.indexOf('Khronos actual GLB validation'));
+});
+
+test('regenerated approved nature assets remain protected and use isolated review candidates',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("protected=canonical in by_id and by_id[canonical].get('status')=='approved'"));
+ assert(source.includes("oid=canonical+'_REVISION' if protected else canonical"));
+ assert(source.includes("row['revisesObjectId']=canonical"));
+ assert(source.includes("row.pop('generationRecipeKey',None)"));
+ assert(source.includes("'status':'candidate','approved':False,'active':False"));
+});
+
+test('nature candidate registration persists verified Cycles JPG for individual visual review',()=>{
+ const source=read('unified/engine/nature/stage_candidates.py');
+ assert(source.includes("jpg=(src/(m['level']+'.jpg')).read_bytes()"));
+ assert(source.includes("jpg[:2]==bytes.fromhex('ffd8')"));
+ assert(source.includes("for ext in ('.glb','.png','.jpg')"));
+ assert(source.includes("'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods}"));
 });

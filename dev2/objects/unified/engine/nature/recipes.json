@@ -2,7 +2,8 @@
   "version": 2,
   "revisionKeys": [
     "grassland",
-    "flowermeadow"
+    "flowermeadow",
+    "grass"
   ],
   "description": "Generation inputs only; existence/approval/placement is controlled exclusively by registry.json.",
   "items": [

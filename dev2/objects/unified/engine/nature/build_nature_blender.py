@@ -167,6 +167,10 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
         pv=[];pf=[];pu=[];stem_v=[];stem_f=[];stem_uv=[]
         for i in range(max(8,int(105*fraction))):
             x,y=rng.uniform(-1.8,1.8),rng.uniform(-1.8,1.8);z=rng.uniform(.12,.25)
+            # Feather flower density at the perimeter, matching the grass fringe.
+            # This avoids a rectangular blossom border on adjacent map tiles.
+            flower_edge=min(1.8-abs(x),1.8-abs(y))
+            if rng.random()>max(0.,min(1.,flower_edge/.35)):continue
             if terrain_bvh is not None:
                 hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
                 if hit is None:continue
