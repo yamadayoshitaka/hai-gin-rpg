@@ -76,6 +76,24 @@ jobs:
           EGL_PLATFORM: surfaceless
         run: |
           blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 48 --keys $NATURE_RECIPE_KEYS
+      - name: Export actual Cycles preview JPGs for visual quality comparison
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image
+          root=Path(os.environ['RUNNER_TEMP'])/'nature-review'
+          keys=os.environ['NATURE_RECIPE_KEYS'].split()
+          for key in keys:
+              for lod in ('near','mid','far'):
+                  source=root/key/(lod+'.png')
+                  if not source.is_file():raise FileNotFoundError(source)
+                  dest=source.with_suffix('.jpg')
+                  with Image.open(source) as img:
+                      img.convert('RGB').save(dest,'JPEG',quality=93,subsampling=0,optimize=True)
+                  if dest.stat().st_size<5000:raise ValueError('invalid quality review JPG: '+str(dest))
+                  print('QUALITY_REVIEW_JPG',dest,flush=True)
+          PY
       - name: Khronos actual GLB validation
         run: NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review" $NATURE_RECIPE_KEYS
       - name: Register candidate assets before 2D placement
