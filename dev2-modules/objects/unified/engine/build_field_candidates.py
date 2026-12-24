@@ -74,9 +74,9 @@ def build(name,path):
   primitives.append({"attributes":{"POSITION":0},"indices":len(acc)-1,"material":list(COLORS).index(mat),"mode":4})
  doc={"asset":{"version":"2.0","generator":"DEV2 unapproved geometry prototype"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":primitives}],"materials":[{"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":0,"roughnessFactor":1},"doubleSided":True} for c in COLORS.values()],"buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
  js=json.dumps(doc,separators=(",",":")).encode()
- js+=b" "*((-len(js))%4);blob+=b"\\0"*((-len(blob))%4)
+ js+=b" "*((-len(js))%4);blob+=bytes([0])*((-len(blob))%4)
  size=12+8+len(js)+8+len(blob)
- path.write_bytes(struct.pack("<4sII",b"glTF",2,size)+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),b"BIN\\0")+blob)
+ path.write_bytes(struct.pack("<4sII",b"glTF",2,size)+struct.pack("<I4s",len(js),b"JSON")+js+struct.pack("<I4s",len(blob),bytes([66,73,78,0]))+blob)
  return {"candidateKey":name,"label":SPECS[name][0],"category":SPECS[name][1],"glb":path.name,"status":"candidate","approved":False,"quality":"geometry-only; photographic PBR, LOD, collision and visual review pending","vertexCount":n,"triangleCount":len(indices)//3}
 
 def main():
