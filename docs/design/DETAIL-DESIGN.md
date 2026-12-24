@@ -4075,3 +4075,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `d099686aa08f9730f2c8d8abfc5d865390e4fd16`：自然物15 LOD候補のmanifestにtextureProvenance（素材を入力した場合の申告license/sourceUrl/materials）とqualityGatesを追加。未入力時はnull。写真PBR検証、形状目視、衝突、実行時LOD、実機性能、公開許可はいずれもfalseで、試作を完成品と誤認させない。
 - `dd6cfe6668a2727eb17630963e440ca2340af6d9`：候補CIでregistryMutation=false、publishEligible=false、品質ゲート全false、実素材なしの出典nullを検査。
 - 共通registryと2D配置は変更しない。出典は自己申告の保存であり真正性を実証するものではない。Actions実行結果、実素材導入、目視検証、承認、DEV2公開は未確認。次はCI成否を確認し、商用利用可能な実素材と造形品質を進める。
+
+### 2026-12-24 工程3：素材出典保持の契約回帰
+- `dd6cfe66` の候補品質ゲートCIは Actions run `51582305127` success を確認。
+- `e7229c56e4630d442de988d198d3d29a67c0b9f2`：`qa/dev2-field-texture-import.test.py` に、写真PBR取込時のmanifest出典情報保持、registryMutation=false、品質ゲート全falseの契約検査を追加。テスト素材は人工PNGで実写品質を証明しない。
+- 新規テスト変更のActions結果は未確認。実素材取得・造形改良・実描画比較・スマホ実測・承認登録は未実施。旧環境と共通マスタ変更なし。
