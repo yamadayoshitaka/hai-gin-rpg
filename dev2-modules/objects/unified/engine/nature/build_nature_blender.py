@@ -158,19 +158,31 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False,terrain=Non
     photo_mat.use_backface_culling=False
     if flowers:
         petal,b=principled('WildflowerPetal',(.83,.69,.39),.65)
-        pv=[];pf=[];pu=[]
+        pv=[];pf=[];pu=[];stem_v=[];stem_f=[];stem_uv=[]
         for i in range(max(8,int(105*fraction))):
             x,y=rng.uniform(-1.8,1.8),rng.uniform(-1.8,1.8);z=rng.uniform(.12,.25)
             if terrain_bvh is not None:
                 hit,normal,face,distance=terrain_bvh.ray_cast(Vector((x,y,10)),Vector((0,0,-1)),30)
                 if hit is None:continue
                 z+=hit.z
+            # A blossom must connect to its own terrain-rooted stem, not float
+            # above the surface as an isolated yellow petal cluster.
+            root_z=hit.z+.004 if terrain_bvh is not None else .004
+            stem_height=max(.025,z-root_z)
+            stem_off=len(stem_v)
+            for t in (0,.5,1):
+                bend=.016*t*t;center=Vector((x+bend,y,z-stem_height*(1-t)))
+                radius=.006*(1-.55*t)
+                stem_v.extend((tuple(center+Vector((-radius,0,0))),tuple(center+Vector((radius,0,0)))))
+                stem_uv.extend(((.1,.1+t*.1),(.12,.1+t*.1)))
+            stem_f.extend(((stem_off,stem_off+1,stem_off+3,stem_off+2),(stem_off+2,stem_off+3,stem_off+5,stem_off+4)))
             for k in range(5):
                 q=k*math.tau/5+rng.uniform(-.1,.1);d=Vector((math.cos(q),math.sin(q),0));s=Vector((-d.y,d.x,0))
                 c=Vector((x,y,z));idx=len(pv)
                 pv.extend([tuple(c),tuple(c+d*.035+s*.014+Vector((0,0,.007))),tuple(c+d*.058+Vector((0,0,.015))),tuple(c+d*.035-s*.014+Vector((0,0,.007)))])
                 pu.extend([(0,.5),(.5,1),(1,.5),(.5,0)]);pf.append((idx,idx+1,idx+2,idx+3))
         mesh('WildflowerPetalBatch',pv,pf,pu,petal)
+        if stem_f:mesh('TerrainRootedFlowerStems',stem_v,stem_f,stem_uv,photo_mat)
     if shrub:
         # Tapered clustered branches sharing a compact mesh; no floating crown.
         bark,b=principled('ShrubTwig',(.095,.054,.027),.92)
