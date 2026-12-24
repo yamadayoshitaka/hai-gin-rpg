@@ -142,3 +142,8 @@
 - `field-construction.test.mjs` は未審査の除外と、品質合格を模したテストデータによる2D→3Dコンパイルを検証。コミット `d7a321ca1537d332850b96b98c776a5ed35b8cd9`。テスト用の仮合格は本番マスタを変更しない。
 - 21件のマップチップは実写品質の個別判定未記録で、現時点では配置不可。写真PBR・造形・継ぎ目・性能の実描画検査後に合格記録を付けること。GLB有無を品質合格と見なさない。
 - 旧Run `51655271299` は統合・公開要求ステップsuccess。ただし今回の品質ゲートの統合成功・実際のPages公開反映・ブラウザ描画は未検証。
+
+## 2026-12-25 写実品質判定の証拠必須化
+- `object-graph.mjs` に `isPhotorealisticApproved(row)` を新設。`qualityReview` の photorealistic, geometry, pbrMaterials, seams, mobilePerformance のすべてtrue、かつ空でないevidence文字列を要求。マップチップとマップASSYに共通適用。コミット `277e9f53d9900c86d14fb18dbf199cdfe56de96b`。
+- `field-construction.test.mjs` はテスト専用の合格証拠で2D→3Dコンパイルを検査し、本番レジストリは未承認のまま。証拠なし・継ぎ目不合格を除外するテスト追加。コミット `b9d8fe11baa182ead90298e7ab192a6246753780`。
+- 未審査21件の品質審査、CI、公開ページでのGLB実描画は未完了。evidence文字列の存在は真正性の証明ではないため、個別ビューアの実検証結果・画像・計測値との照合を次工程で実施する。
