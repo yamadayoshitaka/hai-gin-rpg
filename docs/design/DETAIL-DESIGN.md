@@ -3819,3 +3819,13 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `d0d0c885` のActions 7件中、REG04/05/07、isolated integration、preview bundleはsuccess。terrain regression `51554531445` と continent batch `51554531422` はfailure。
 - terrain regressionは `Live registry placement compiler regression` ステップで失敗。既存テストは旧端点張り出し `.28` を期待しており、縮小後 `.015` と不整合。
 - `7886a78ea3b85279f35a990f8ce4dc1532cc54a0` で `placement-compile.test.mjs` の端点期待値を新仕様に更新し、曲線サンプル間の許容差を `.08` に調整。大陸バッチの失敗原因は未確定。再実行結果、WebGL実描画、公開、Pixel級FPSは未確認。
+
+### 2026-12-24 実機スクリーンショットを受けた境界曲線簡素化・道路直線化
+- ユーザー提示のDEV2 r59画面で、草地・黄土色地面の境界が短周期の波として連続していること、石畳道路には自然曲線加工が不要なことを確認。
+- `db09a97d`：`compile.mjs` の曲線を複数の高調波から `reach=.015+.24*sin(pi*t)^2` の単峰緩曲線に変更。
+- `c714172c`：`terrain-blend.mjs` のGLSL境界式を同じ曲線に統一。
+- `36f7f034`：`registry.json` の石畳マップチップに `seamBoundaryMode=straight` を登録。
+- `417cc08b`：登録済み直線境界をseam生成対象から除外し、`straightBoundaryAssetIds` をコンパイル結果へ連携。
+- `6bc4e1e4`：PBR描画側にも登録済み直線境界情報を連携。
+- `1cc67124`：旧高調波前提のテストを単峰曲線に追従。
+- 現時点ではWebGL実描画の再検証・Actions結果・統合・公開は未確認。曲線の反復感が消えるか、道端の描画に副作用がないかを優先確認する。
