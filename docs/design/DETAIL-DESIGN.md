@@ -3527,3 +3527,10 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `.github/workflows/dev2-map-preview-build.yml` のpush pathsに `terrain-blend.mjs` が欠落していたため、前回のWebGL互換性修正と疎マップ修正はブラウザ実行ファイルへ未反映だった可能性が高い。
 - `1379cdf75644c9c5a54b4c334c5432520f020bb6` でpathsに同ファイルを追加。Actions `51492427952` 起動（確認時queued）。これによりworkflow自身の変更で再バンドルされ、以後のPBR変更も自動同期する。
 - 未完了：バンドル更新コミットと統合公開の確認、ブラウザキャッシュ更新、再描画比較。
+
+### 2026-12-24 公開PBR v3-sparse とバンドル実描画回帰
+- `1379cdf7` によるバンドル再生成Actions `51492427952` 成功、生成コミット `a06d28f0`。`scene.bundle.js` に `dev2-registered-pbr-blend-v3-sparse` が含まれることを確認。
+- `e48cdf70` による統合Actions `51492835387` 成功。dev2の `dev2/objects/map-studio/scene.bundle.js` にv3-sparseを確認。
+- 公開先 `yamadayoshitaka/hai-gin-rpg-dev2` のPublish Actions `51492936238` success、deploy-pagesおよびserved-files照合ステップsuccess。
+- `1f5bd962936ade75d5c0d51fee3fb8b37d76298f` で `.github/workflows/dev2-continent-layout.yml` のpush pathsに `scene.bundle.js` を追加し、バンドル更新時の実描画回帰を起動可能にした。Actions `51494751939` は確認時queued。
+- 未完了：新PBR適用後の実描画比較、スマホでの実FPS、地形境界・反復模様・空の写実改善。
