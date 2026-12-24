@@ -55,6 +55,17 @@ jobs:
               assert all(float(lo)<float(hi) for lo,hi in zip(bounds['min'],bounds['max'])), row['glb']
               assert all(abs(float(v))<1000 for v in bounds['min']+bounds['max']), row['glb']
               assert all(doc['accessors'][p['indices']]['count']%3==0 and doc['accessors'][p['indices']]['count']>0 for p in doc['meshes'][0]['primitives'])
+              # Read actual index buffers: structural accessor counts alone miss corrupt geometry.
+              bin_start=20+jlen+8
+              positions=doc['accessors'][0]['count']
+              for primitive in doc['meshes'][0]['primitives']:
+                  accessor=doc['accessors'][primitive['indices']]
+                  view=doc['bufferViews'][accessor['bufferView']]
+                  begin=bin_start+view.get('byteOffset',0)+accessor.get('byteOffset',0)
+                  count=accessor['count']
+                  indices=struct.unpack_from('<'+'I'*count,data,begin)
+                  assert all(index<positions for index in indices), row['glb']
+                  assert all(len({indices[i],indices[i+1],indices[i+2]})==3 for i in range(0,count,3)), row['glb']
               offset=20+jlen
               blen,btype=struct.unpack_from('<I4s',data,offset)
               assert btype==bytes([66,73,78,0]) and offset+8+blen==len(data)
