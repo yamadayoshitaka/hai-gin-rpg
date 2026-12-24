@@ -3486,3 +3486,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 地形GLB全三角形検査強化
 - コミット `3b7fe8ce3a9e01f7d2166832629b8878afc6438c`：従来の最初の1三角形のみの検証から、全インデックス三角形の面向き・退化面・インデックス範囲、頂点/インデックスのバイナリ切断を検出する検証に拡張。候補生成GLBのみ対象で承認済み資産は再生成しない。
 - 直前 `6d38008d` のActions 6件は全件success（candidate `51479310450`、terrain `51479310572`、integration `51479310463`、REG04 `51479310532`、REG05 `51479310758`、REG07 `51479310536`）。新コミットの回帰結果は未確認。
+
+### 2026-12-24 全三角形検証のActions結果
+- `3b7fe8ce3a9e01f7d2166832629b8878afc6438c` pushのActions 6件はすべてcompleted/success：candidate validation `51481557455`、terrain regression `51481557504`、isolated integration `51481557450`、REG04 `51481557399`、REG05 `51481557524`、REG07 `51481557429`。
+- これは未承認候補GLBの構造検証成功であり、写真PBR素材・実画面の写実品質・公開反映・実機FPSの検証完了ではない。
