@@ -181,3 +181,14 @@ test('organic seam contour and PBR shader share identical harmonic frequencies a
  assert.ok(Math.abs(xs[0]-xs[48])<1e-8,'both ends must join without cracks');
  assert.ok(Math.max(...xs.slice(1).map((v,i)=>Math.abs(v-xs[i])))<.04,'contour must not introduce sawtooth spikes');
 });
+
+test('four-way PBR junction prioritizes registered overlay from all four directions',()=>{
+ const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
+ const block=shader.slice(shader.indexOf('float curvedTerrainId('),shader.indexOf('vec4 terrainSample('));
+ for(const direction of ['left','top','right','bottom'])assert.match(block,new RegExp(direction+'Id==overlayTerrainId'),'missing overlay priority from '+direction);
+ const priorityChecks=[...block.matchAll(/(?:left|top|right|bottom)Id==overlayTerrainId/g)].map(m=>m.index);
+ const fallback=block.indexOf('if(cell.x>0.&&leftId>.5');
+ assert.equal(priorityChecks.length,4);
+ assert.ok(priorityChecks.every(index=>index<fallback),'all overlay checks must precede ordinary fallback');
+ assert.match(shader,/dev2-registered-pbr-v16-fourway-priority-/);
+});
