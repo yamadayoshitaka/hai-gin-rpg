@@ -4266,3 +4266,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 既存葉バッチ化commit `b7c3bd0e0ca66bce4314e3fb02113ea34500785a` に対するActions run `51595060645` は確認時in_progress。最終結果は未確認。
 - `30849d5fdd5ad8df6a3059d5c1c42a0e038ecfa5`：`qa/check_branching_tree_glb.py` に採用比較画像時点の三角形数near=8388、mid=1748、far=692（両樹種）を回帰基準として追加。葉バッチ化による意図しない造形変更をCIで検出する。三角形数一致だけでは頂点座標・色・見た目の完全一致は証明できず、Cycles比較が別途必要。
 - 検証：GitHub反映確認。新Actions・実描画比較は未確認。候補GLBの登録・2D・DEV2公開、旧環境は変更なし。
+
+### 2026-12-24 葉一括メッシュ化のActions成功確認
+- `b7c3bd0e0ca66bce4314e3fb02113ea34500785a` に対応する樹木生成Actions run `51595060645` はcompleted/success。artifact `dev2-unapproved-branching-trees` id `17770454227`、1,562,459 bytes。生成・GLB/PBR構造・Cycles6枚・比較シートのワークフロー完了を確認。
+- `30849d5fdd5ad8df6a3059d5c1c42a0e038ecfa5` に対応する三角形数固定ゲート付きrun `51595269760` は確認時in_progress。厳密ゲートの結果、画像のピクセル一致、実機FPSは未確認。
+- ユーザー採用の造形基準を維持。registry登録・2D配置・公開は未実施。旧環境不変更。
