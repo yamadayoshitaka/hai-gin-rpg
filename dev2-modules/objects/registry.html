@@ -7,7 +7,7 @@ let screenRoot;try { screenRoot=(await requireRegisteredScreen('objects/registry
 
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
-const valid=x=>x&&typeof x.id==='string'&&x.id.length>0; // 全登録資産を表示。削除・無効化も状態を明示し、選定時だけ操作を制限。
+const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&x.active!==false&&!['deleted','disabled','retired'].includes(x.status); // 削除・無効化・退役資産は一覧にも再表示しない。
 const group=x=>x.categoryId==='map_tile'?'map_tile':x.categoryId||'other';
 const labels={map_tile:'マップチップ（樹木・地形）',map_assembly:'マップASSY',person:'人物',building:'建物',furniture:'家具'};
 const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
