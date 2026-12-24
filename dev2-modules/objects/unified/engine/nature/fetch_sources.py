@@ -46,8 +46,13 @@ def prepare_lods(folder,data):
     (folder/'source.json').write_text(json.dumps(data,indent=2)+'\n')
     return data
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--recipes',type=pathlib.Path,default=HERE/'recipes.json');a=p.parse_args()
-    sources=sorted({r['source'] for r in json.loads(a.recipes.read_text())['items']})
+    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--recipes',type=pathlib.Path,default=HERE/'recipes.json');p.add_argument('--keys',nargs='*');a=p.parse_args()
+    recipes=json.loads(a.recipes.read_text())
+    keys=set(a.keys if a.keys is not None else recipes['revisionKeys'])
+    known={r['key'] for r in recipes['items']}
+    if not keys or not keys<=known:raise ValueError(f'Invalid/empty recipe keys: {sorted(keys-known)}')
+    sources=sorted({r['source'] for r in recipes['items'] if r['key'] in keys})
+    print(f'Downloading {len(sources)} sources for {len(keys)} recipes: {sorted(keys)}',flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e: results=list(e.map(lambda asset:fetch(asset,a.output),sources))
     (a.output/'manifest.json').write_text(json.dumps(results,indent=2)+'\n')
 if __name__=='__main__':main()
