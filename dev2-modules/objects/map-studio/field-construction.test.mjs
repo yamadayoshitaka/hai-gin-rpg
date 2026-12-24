@@ -40,7 +40,7 @@ test('quality gate never accepts an unreviewed tile by default',()=>{
  const original=mapPreviewObjects(registry);
  const candidate=registry.items.find(x=>x.id==='NATURE_REBUILD_GRASSLAND');
  assert.equal(original.has(candidate.id),false);
- const reviewed={...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:{photorealistic:true}}:x)};
+ const reviewed={...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)};
  assert.equal(mapPreviewObjects(reviewed).has(candidate.id),true);
 });
 
