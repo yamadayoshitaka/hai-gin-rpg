@@ -21,6 +21,16 @@ RELIEF = {
     'moss':(.045,2.0),'boulders':(.48,.8),'sand':(.075,1.1),
     'gravel':(.09,3.0),'pebbles':(.07,3.5),'snow':(.11,.7),'dirty_snow':(.09,1.5)
 }
+# Canonical dry-ground tiles. Water, waterfall and lava need their dedicated
+# registered runtime/assembly, not an invented static ground substitute.
+RELIEF.update({
+    'soil':(.085,1.9),'cobblestone':(.025,3.0),
+    'ice':(.018,1.0),'mud':(.09,1.5),
+    'flower_meadow':(.055,2.4),'wasteland':(.19,1.3),
+    'cliff':(.38,.9)
+})
+NON_GROUND={'river','waterfall','shallows','lava'}
+
 def surface_height(x,z,shape,material):
     amplitude,freq=RELIEF[material]
     edge=max(0.,min(1.,(6-max(abs(x),abs(z)))/1.5))
@@ -80,8 +90,8 @@ def main():
         for item in registered_tiles(args.registry):
             tile=item['tileId']
             # Unsupported types must not be substituted with a misleading legacy material.
-            if tile not in RELIEF:
-                entries.append({'objectId':item['id'],'tileId':tile,'status':'unsupported','approved':False})
+            if tile in NON_GROUND or tile not in RELIEF:
+                entries.append({'objectId':item['id'],'tileId':tile,'status':'requires-dedicated-generator' if tile in NON_GROUND else 'unsupported','approved':False})
                 continue
             result=generate(folder/(tile+'.glb'),tile,segments=args.segments)
             result.update({'objectId':item['id'],'tileId':tile,'status':'candidate','sourceRegistry':str(args.registry)})
