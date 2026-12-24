@@ -368,3 +368,9 @@
 - `2cadd528` の自然物Run `51664526932` は `Download only selected CC0 photo sources` ステップ成功、独立回帰ジョブ成功。確認時点では `Generate and re-import changed Blender GLBs and Cycles renders` が実行中。素材取得が通過したことは写実品質合格を意味しない。候補の承認・配置禁止を維持。
 - フルエンジン `51664018809` の失敗原因はPlaywright `#asset option:nth(1).waitFor()` がHTML上で非表示のoption要素の可視性を待ちタイムアウトしたこと。
 - `3cca0fc4` でDOM上の選択肢登録を `waitForFunction` で確認するよう修正。実モデル読込・操作有効化の後続ゲートは維持。修正後CI成功は未確認。
+
+## 2026-12-25 自然物第二回Cycles実画像審査（不合格）
+- Run `51664526932` 全ジョブ成功、artifact `dev2-nature-review` ID `17799612656`（15,068,416 bytes）をダウンロードし、grassland/flowermeadow/grass の near/mid/far 合計9枚を実画像で確認。
+- 草原：一面が均質な緑で起伏・草種・写真質感の変化に乏しく、タイル外周が明瞭。花畑：花が白い点の反復に見え、花茎・葉・色の多様性と自然群生が不足。草群落：細い針金状の草がまばらに立ち、実在する草叢の密度・葉面・色調に届かない。遠景LODも疎で、写実品質未達。
+- **判定：3件とも不合格、active=false/status=candidate維持、2D配置禁止。** 次の改善では地表の非反復写真PBR、草の葉幅・群生密度・形状バリエーション、花弁・茎・群生の改善、境界の自然なオーバーラップと近中遠LOD連続性を優先。品質基準は緩和しない。
+- フルエンジンRun `51664700714` は家具にもアニメーションボタン有効化を要求する過剰なready条件で失敗。 `acd57ecd` にて物理/戦闘の操作準備に変更。再検証未確認。
