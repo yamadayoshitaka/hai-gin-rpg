@@ -9,6 +9,7 @@ on:
     branches: [dev2-objects]
     paths:
       - '.github/workflows/dev2-integrate.yml'
+      - '.github/workflows/dev2-map-preview-build.yml'
       - 'dev2-modules/objects/object-runtime-verified-fetch.test.mjs'
       - 'dev2-modules/objects/object-runtime-verified-loader.test.mjs'
       - 'dev2-modules/objects/object-runtime-verified-loader.mjs'
