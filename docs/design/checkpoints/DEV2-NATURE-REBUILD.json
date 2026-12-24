@@ -18,7 +18,7 @@
   "localReviewUI": "7 checks with initial disabled export; pass",
   "quality": "not accepted",
   "fieldPlacementCount": 11059,
-  "integration": "pending; remaining 10 approvals still blocked",
+  "integration": "blocked; 10 remaining candidates",
   "publication": "not performed",
   "reviewWorkflowCommit": "2d20b6df4c8497bb483d786b5ecc9823f239838f",
   "githubNearGlbHashMatches": 19,
@@ -56,7 +56,7 @@
   "fieldPlanMissingRoles": [],
   "fieldPlanRegressionPassed": 146,
   "fieldPlanActualApply": "success",
-  "fieldPlanRender": "pending",
+  "fieldPlanRender": "local actual Chromium WebGL screenshot; avatar/ground/stick visible; grid-line defect remains",
   "fieldPlanCommit": "52762b6069ea6edae51103abc74c3849d63766d6",
   "fieldPlanIntegrationRun": 51646951651,
   "fieldPlanIntegrationResult": "4/4 construction tests passed; blocked by missing grassland visual approval; publication skipped",
@@ -75,5 +75,30 @@
     "min": 476,
     "max": 3446,
     "environment": "local Chromium mobile viewport; not physical phone"
-  }
+  },
+  "fieldOwnerApprovalCommit": "d7e15b6973998a2ee6854951908bc04c52ad4cd5",
+  "fieldOwnerIntegrationRun": 51647958246,
+  "fieldOwnerIntegrationResult": "4/4 field tests pass; blocked on unapproved cobblestone; Pages skipped",
+  "fieldGraphAuditRun": 51647958256,
+  "fieldGraphAuditResult": "success",
+  "fieldRegistrationRuns": {
+    "REG04": 51647958288,
+    "REG05": 51647958241,
+    "REG07": 51647958244,
+    "result": "success"
+  },
+  "fieldLocalWalk": {
+    "before": [
+      242,
+      182
+    ],
+    "after": [
+      242,
+      180.95
+    ]
+  },
+  "fieldLocalInitialMs": 8456,
+  "fieldLocalGpuBlendMeshes": 99,
+  "fieldRenderImage": "SILVER_REIGN_DEV2_Erindor_approved_field.png",
+  "fieldOwnerRemainingCandidates": 10
 }
