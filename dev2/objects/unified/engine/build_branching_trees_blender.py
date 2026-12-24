@@ -60,10 +60,24 @@ for species in ("broadleaf_tree","conifer_tree"):
     leaf_count={"near":7,"mid":4,"far":2}[lod]
     for n in range(leaf_count):
      pos=endpoint+Vector((random.uniform(-.32,.32),random.uniform(-.32,.32),random.uniform(-.26,.3)))
-     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1 if lod=="near" else 0,radius=1,location=pos)
-     ob=bpy.context.object;ob.scale=(.14,.095,.28 if species=="conifer_tree" else .18)
-     ob.rotation_euler[2]=random.random()*math.tau
-     ob.data.materials.append(leaf)
+     # Thin, tapered foliage blades instead of chunky icosphere fruit-like clusters.
+     # Two sided folded leaves preserve a readable silhouette in the exported GLB.
+     direction=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-.25,.9))).normalized()
+     side=direction.cross(Vector((0,0,1)))
+     if side.length<.05:side=direction.cross(Vector((0,1,0)))
+     side.normalize()
+     length=(.29 if species=="conifer_tree" else .23)*random.uniform(.75,1.25)
+     width=(.045 if species=="conifer_tree" else .085)*random.uniform(.8,1.2)
+     base=pos-direction*length*.42
+     tip=pos+direction*length*.58
+     middle=pos+Vector((0,0,.018))
+     vertices=[base, middle-side*width, middle+side*width, tip]
+     faces=[(0,1,3),(0,3,2),(3,1,0),(2,3,0)]
+     mesh=bpy.data.meshes.new("FoliageBladeMesh")
+     mesh.from_pydata([tuple(v) for v in vertices],[],faces)
+     mesh.materials.append(leaf);mesh.update()
+     ob=bpy.data.objects.new("FoliageBlade",mesh)
+     scene.collection.objects.link(ob)
   # Join meshes before GLB export to avoid thousands of draw calls.
   meshes=[o for o in scene.objects if o.type=="MESH"]
   bpy.ops.object.select_all(action="DESELECT")
