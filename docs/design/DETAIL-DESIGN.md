@@ -4261,3 +4261,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 原因：ユーザー採用済み樹木の葉は1枚ごとにBlender Mesh/Objectを生成しており、nearは約1296枚/樹種の葉オブジェクトが生成される。生成時間・メモリ負荷の無駄がある。見た目の再設計は行わない。
 - `b7c3bd0e0ca66bce4314e3fb02113ea34500785a`：`dev2-modules/objects/unified/engine/build_branching_trees_blender.py` で葉の4頂点・両面4三角形を配列に蓄積し、種別・LODごとに単一FoliageBatchメッシュへ集約。従来と同一の頂点計算・面構成・葉材質・乱数消費順を維持し、見た目を変えずにBlender内部のオブジェクト数を削減する。
 - 検証：GitHubコミット反映確認。Actions実行・GLB三角形数一致・Cycles画像比較・実機負荷は未確認。GLB出力前に従来どおり幹枝葉を結合。変更は未承認候補生成器のみで、共通registry/2D/公開/旧環境不変更。
+
+### 2026-12-24 採用樹木LODの回帰防止ゲート
+- 既存葉バッチ化commit `b7c3bd0e0ca66bce4314e3fb02113ea34500785a` に対するActions run `51595060645` は確認時in_progress。最終結果は未確認。
+- `30849d5fdd5ad8df6a3059d5c1c42a0e038ecfa5`：`qa/check_branching_tree_glb.py` に採用比較画像時点の三角形数near=8388、mid=1748、far=692（両樹種）を回帰基準として追加。葉バッチ化による意図しない造形変更をCIで検出する。三角形数一致だけでは頂点座標・色・見た目の完全一致は証明できず、Cycles比較が別途必要。
+- 検証：GitHub反映確認。新Actions・実描画比較は未確認。候補GLBの登録・2D・DEV2公開、旧環境は変更なし。
