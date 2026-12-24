@@ -264,9 +264,10 @@ test('registered road edge feather preserves road core and limits blending to 8c
  assert.match(shader,/mixAmount=\.25\*/);
 });
 
-test('registered terrain UV repeats periodically without mirrored triangle bands',()=>{
+test('registered terrain PBR UV uses continuous world-space warp without mirrored bands',()=>{
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(shader,/vec2 repeatUV=fract\(terrainXZ\/4\.\)/);
+ assert.match(shader,/vec2 warp=vec2\(sin\(terrainXZ\.y\*\.19\)/);
+ assert.match(shader,/vec2 repeatUV=fract\(\(terrainXZ\+warp\)\/4\.\)/);
  assert.doesNotMatch(shader,/1\.-abs\(tilePhase-1\.\)/);
  assert.match(shader,/vec2 safeUV=clamp\(repeatUV/);
 });
