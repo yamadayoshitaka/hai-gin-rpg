@@ -3447,3 +3447,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 ### 2026-12-24 現行16地形IDの候補形状対応
 - コミット `4ef8bb02638d5c2837818e705d6b54433f66e658`：registryの現行16 tileIdを照合し、乾燥地表12種類の起伏定義を候補生成器へ追加。river/waterfall/shallows/lavaは専用水・溶岩描画を必要とするため静的地表GLBへ代用せずmanifestにrequires-dedicated-generatorを記録。旧生成ワークフローのif:falseは維持し、削除済みGLBの復活・承認済み資産上書きを防止。
 - 現時点で候補コード更新のみ。専用水/溶岩生成、共通バッチ正式統合、CI・実描画・公開・実機評価は未完了。
+
+### 2026-12-24 乾燥地表候補の構造修正と隔離CI
+- `82091850878b34ed65de3a01bc5f4b06a86502ff`：現行マスタの4m地表寸法に候補メッシュを一致、三角形の表裏を法線に合わせ修正、cliff専用形状、GLBヘッダ・accessor・bufferView範囲の構造検証を追加。候補のみで正式資産更新なし。
+- `6cac8f30b6312acd1fc9660a18d48dde7fa901b2`：旧削除GLBの自動再生成・コミットを禁止したまま、ワークフローを一時ディレクトリへの現行マスタ候補生成・12地表/4専用型の構造検証・短期artifactに変更。GitHub contents書込権限なし。正式登録・統合・公開はしない。
+- Actions成功/実描画/写真PBR品質/実機FPSは未確認。水・滝・浅瀬・溶岩は専用生成未実装。旧環境変更なし。
