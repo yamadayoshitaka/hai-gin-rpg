@@ -1,50 +1,46 @@
-name: DEV2 map tile GLB candidate generation
+name: DEV2 canonical terrain candidate validation
 on:
   push:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/objects/map-tiles/build_tile_glb.py'
+      - 'dev2-modules/objects/registry.json'
       - '.github/workflows/dev2-map-tile-glb.yml'
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: dev2-map-tile-glb
-  cancel-in-progress: false
+  contents: read
 jobs:
-  candidates:
-    if: false # disabled: all non-water map tile GLBs were explicitly deleted
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: dev2-objects
-          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Generate 16 unapproved compact GLB prototypes
+      - name: Generate isolated unapproved candidates and validate canonical IDs
         run: |
-          python dev2-modules/objects/map-tiles/build_tile_glb.py dev2-modules/objects/map-tiles/generated-glb
+          python dev2-modules/objects/map-tiles/build_tile_glb.py /tmp/dev2-map-tile-candidates --registry dev2-modules/objects/registry.json
           python - <<'PY'
-          import json, pathlib,struct
-          root=pathlib.Path('dev2-modules/objects/map-tiles/generated-glb')
+          import json,pathlib,sys
+          sys.path.insert(0,'dev2-modules/objects/map-tiles')
+          from build_tile_glb import validate_glb
+          root=pathlib.Path('/tmp/dev2-map-tile-candidates')
           entries=json.loads((root/'manifest.json').read_text())['entries']
-          assert len(entries)==16 and len({e['material'] for e in entries})==16
-          for e in entries:
-              assert not e['approved']
-              p=root/e['glb']; raw=p.read_bytes()
-              assert raw[:4]==b'glTF' and struct.unpack_from('<I',raw,8)[0]==len(raw)
-              assert e['bytes']==len(raw)
-          print('16 GLB binary candidates validated')
+          assert len(entries)==16, f'expected 16 registered tiles, got {len(entries)}'
+          assert len({e['objectId'] for e in entries})==16
+          candidates=[e for e in entries if e['status']=='candidate']
+          dedicated=[e for e in entries if e['status']=='requires-dedicated-generator']
+          assert len(candidates)==12 and len(dedicated)==4,(len(candidates),len(dedicated))
+          assert all(e['approved'] is False for e in entries)
+          for e in candidates:
+              assert validate_glb(root/e['glb'])
+          print('PASS: 12 dry GLB candidates + 4 dedicated runtime types; no approved assets changed')
           PY
-      - name: Commit candidates to isolated DEV2 source only
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add dev2-modules/objects/map-tiles/generated-glb/
-          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
-          git commit -m 'DEV2: generate 16 unapproved map tile GLB candidates'
-          git pull --rebase origin dev2-objects
-          git push origin HEAD:dev2-objects
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-unapproved-terrain-validation
+          path: /tmp/dev2-map-tile-candidates/
+          retention-days: 3
