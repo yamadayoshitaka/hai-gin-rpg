@@ -44,3 +44,13 @@ test('historical owner approval cannot masquerade as current photoreal certifica
  assert(page.includes('旧ステータス approved'));
  assert(page.includes('写実品質の合格・2D配置許可を意味しません'));
 });
+
+test('individual GLB viewer exposes all registered LODs and their independent generation previews',()=>{
+ const page=read('viewer.html');
+ assert(page.includes('id="lod-links"'));
+ assert(page.includes('id="review-images"'));
+ assert(page.includes("next.searchParams.set('lod',lodName)"));
+ assert(page.includes('availableLods[lodName]'));
+ assert(page.includes('item.reviewImages[lodName]'));
+ assert(page.includes('生成時参考画像'));
+});
