@@ -266,3 +266,8 @@
 - `build_nature_blender.py` の花配置に外周35cm相当の確率的密度減衰を追加し、四角い花境界を緩和。`0c7f264b`。
 - `object-graph-ui.test.mjs` に3系統と花境界処理の回帰条件を追加。`49fb35e4`。
 - GLB生成・Cycles画像・実機描画・品質5サイクルの自動評価は未確認。写実品質未合格の候補は2D配置禁止。
+
+## 2026-12-25 並列生成・回帰検査とCycles JPG証拠
+- 生成ワークフローに `Export actual Cycles preview JPGs for visual quality comparison` を追加。対象revisionKeysの各near/mid/far PNGからJPEG品質93のJPGを作り、5KB未満を拒否し、既存のActions artifactに同梱。`1638ed00`。
+- 全対象×全LODでJPG生成されること、実GLB→Cycles画像生成後であることを `object-graph-ui.test.mjs` で静的回帰検査 `b17f0c51`。
+- JPGは比較・人間による写実品質審査の証拠であり、自動品質合格ではない。生成Run `51659548039` は確認時点でジョブ未開始。実際の9枚生成と公開・実描画は未検証。
