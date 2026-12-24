@@ -3810,3 +3810,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - ユーザー指摘：地形境界がノコギリ状。原因候補：12分割のシームに高周波 sin(t*19), sin(t*37) を使用し頂点間で尖りが出る。
 - `5ae4538444f8e646f3c1ccdc1e457cb20f89f811`：低周波の連続曲線へ変更し32分割。オーバーレイの不透明部分のみジオメトリ化する方針を維持。
 - 未確認：実描画で尖り・黒線・四角い境界が解消したか。GPU負荷は実機検証が必要。
+
+### 2026-12-24 seam端部の段差輪郭を緩和
+- `d0d0c885a7babc187bb232a77199c0ea3c6284a1`：`dev2-modules/objects/map-studio/compile.mjs` のseam到達幅を固定 `.28+broadCurve` から `.015+sin(pi*t)^2*(.38+broadCurve)` に変更。辺の両端で張り出しをほぼゼロに収束させ、中央に大きな曲線を残す。四方向交差部の段差状キャップを減らす狙い。
+- 2D配置、登録マスタ、既存GLB、旧環境は変更なし。実描画比較・Actions・公開の確認は未完了。角の完全連続性は未保証。
