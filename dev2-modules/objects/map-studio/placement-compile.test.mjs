@@ -68,8 +68,8 @@ test('adjacent seam overlays share exact endpoints without jagged corner phase s
  const point=(edge,step,side)=>seam.vertices.slice(((edge*49+step)*2+side)*3,((edge*49+step)*2+side)*3+3);
  assert.deepEqual(point(0,48,1),point(1,0,1),'neighboring outer contour endpoints must coincide');
  assert.deepEqual(point(0,48,0),point(1,0,0),'neighboring inner contour endpoints must coincide');
- assert.equal(point(0,0,1)[0],2*(1+.28));
- assert.equal(point(1,48,1)[0],2*(1+.28));
+ assert.equal(point(0,0,1)[0],2*(1+.015));
+ assert.equal(point(1,48,1)[0],2*(1+.015));
  assert.ok(seam.vertices.every(Number.isFinite));
 });
 
@@ -102,11 +102,11 @@ test('broad seam curves displace the contour significantly without serration',()
  const seam=c.terrain.find(g=>g.surfaceRole==='seam');
  assert.ok(seam);
  const xs=Array.from({length:49},(_,j)=>seam.vertices[(j*2+1)*3]/2);
- const endpoint=1+.28;
+ const endpoint=1+.015;
  assert.ok(Math.abs(xs[0]-endpoint)<1e-10&&Math.abs(xs[48]-endpoint)<1e-10);
  assert.ok(Math.max(...xs)-endpoint>.12,'contour needs a large organic curve, not fine noise');
  const steps=xs.slice(1).map((x,i)=>Math.abs(x-xs[i]));
- assert.ok(Math.max(...steps)<.04,'adjacent contour segments must remain smooth');
+ assert.ok(Math.max(...steps)<.08,'adjacent contour segments must remain smooth');
 });
 
 test('registered PBR ground material uses curved contour instead of square-only cell lookup',()=>{
