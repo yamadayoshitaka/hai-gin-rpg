@@ -144,7 +144,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const key='seam:'+source.instance.assetId;
   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'seam',assetId:source.instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
   const b=groups.get(key),base=b.vertices.length/3,steps=12;
-  const h=(x,z)=>{const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
+  const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
    if([a,bb,cc,dd].some(n=>n==null))return null;
    return (a*(1-u)+bb*u)*(1-v)+(cc*(1-u)+dd*u)*v;};
