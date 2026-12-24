@@ -4142,3 +4142,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - run `51584751384` は確認時in_progress。GLB生成はsuccess、Blenderインストール中で実描画結果は未確認。
 - `29a2718789fb80fc9d9aed5d17b2ad96ccfcd1ad`：`.github/workflows/dev2-field-blender-visual-review.yml` の出力検査を強化。PNGシグネチャ、640×640寸法、5自然物の各near/mid/farを重複欠落なく網羅することを確認。単なるPNGファイル数とサイズだけでは不十分なため。
 - 新変更のActions結果待ち。PNGの実視覚品質・写真PBR・実機性能は別途検証が必要。候補未承認、registry/2D/旧環境不変更。
+
+### 2026-12-24 工程3：Blender初回失敗原因と修正
+- run `51584751384` conclusion=failure。15 GLB生成・Blenderインストールは成功したが、Blender glTF importerが`ModuleNotFoundError: No module named 'numpy'`で停止。Blenderがスクリプト例外時に終了コード0を返し、次のPNG数検査で`render-manifest.json`不在として失敗した。
+- `82874e7d4c0607b4755268bcb2d8966bb4f81d80`：Blender導入時に`python3-numpy`を併せて導入し、`--python-exit-code 1`でスクリプト例外を直ちにCI失敗にする。
+- `29a2718789fb80fc9d9aed5d17b2ad96ccfcd1ad`：PNGシグネチャ・寸法・15LOD網羅の検査を追加済み。修正後Actions結果待ち。実画像・写真PBR・実機性能は未検証。registry/2D/旧環境不変更。
