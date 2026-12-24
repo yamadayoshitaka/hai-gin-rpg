@@ -1,3 +1,9 @@
+### 2026-12-24 花畑逆方向の地表PBRシェーダー整合
+- 原因：compile.mjsの花畑seamは右/下側から左/上の隣接地形にも曲線メッシュを延ばすが、terrain-blend.mjsのcurvedTerrainIdは左/上のIDだけを調べており、ground面のPBRマテリアル選択がseam輪郭と不一致だった。
+- 修正：terrain-blend.mjsでオブジェクトマスタ由来のmaterial ID lookupから花畑アトラスindexを解決。right/bottom隣接が花畑なら1.-terrainCurveを使って同じ輪郭で花畑PBRを選択。花畑自身は他材質に置換しない。shader cache key v12。SHA 8aca0f6f11fcbf90d4ce89e4258fdfd6465c71f3。
+- 回帰：placement-compile.test.mjsに右/下参照・曲線式・花畑優先の静的検査追加。SHA 238c88a32bc437503316ebe5ffd7b00d0fc69f4b。
+- 起動確認：修正SHAのDEV2 integration Run 51536035041、terrain regression 51536035235等7 workflowsがqueued/in_progress。成功・公開・実描画・Android実機は未確認。花畑以外の多材質4方向境界は今後の課題。
+
 ### 2026-12-24 花畑4方向オーバーレイのCI・実描画評価
 - 初回実装SHA d767b2e0のterrain regression 51533744888 success、integration 51533744635 success、ただしcontinent 51533744738 failure（途中コミットの新規テスト「flower meadow seam overlays neighboring ground from either tile direction」検査頂点選択の誤り）。修正SHA cca98c2dのterrain regression 51533793080 success、REG04/05/07 success。大陸構造バッチの修正版再実行は未確認。
 - 実描画成果物17746553991を取得・展開してafter-3d.png、after-overview.pngを実際に目視。花畑の輪郭は曲線状だがジャギーと境界の階段状切替が残る。描画errors=[]、after loadMs=1752、SwiftShader rafFps=8.00（Android実機性能ではない）。写実的な継ぎ目の受入基準は未達。
