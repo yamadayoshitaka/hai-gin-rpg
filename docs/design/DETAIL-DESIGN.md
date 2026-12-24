@@ -3556,3 +3556,8 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `cb6acbf14e4569aa482e7dbba72b86071449a450`：`dev2-modules/objects/map-studio/compile.mjs` のregistered-placement-surface groundを、1チップ4頂点2三角形から25頂点32三角形へ変更。既存四隅の高さを双線形補間、隣接セルと共有する角法線を補間して正規化。高さ・配置・オブジェクトマスタ・当たり判定の意味は変更なし。
 - 目的：地形陰影の角張き低減。双線形補間のため地形起伏の追加や曲面化の完成を意味しない。メッシュ量増加のため実機性能評価が必要。
 - 起動Actions：integration `51497649855`、continent render `51497649863`、REG04 `51497649921`、terrain `51497649823`、REG05 `51497649857`、bundle `51497649887`、REG07 `51497649815`。記録時は未完了。
+
+### 2026-12-24 地形接続ID自動生成（第1段階）
+- `ed84b378bb914332d2771df00bc8895cd63d2e60`：`dev2-modules/objects/map-studio/compile.mjs` の2D配置コンパイルに `connectionEdges` を追加。左右/前後に隣接する基底地形の共有辺を座標から `edge:x:<x>:<z>` / `edge:z:<x>:<z>`、共有頂点を `vertex:<x>:<z>` として決定的に生成。接続先の登録オブジェクトID、頂点高さ、材質切替フラグを記録。
+- 2D配置と共通オブジェクトマスタを唯一のソースとし、独立した固定接続IDマスタは作らない。描画メッシュや衝突形状は現段階では未変更。
+- 次工程：接続ルール（同種地形、異種材質、街道の路肩、崖の段差）と実際の境界メッシュ生成、回帰テスト、実描画比較。Actions結果未確認。
