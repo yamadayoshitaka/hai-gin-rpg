@@ -156,7 +156,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     const z=edge.axis==='x'?az+t:az+1+offset;
     // Height follows the same shared-corner ground; keep a tiny depth offset.
     const y=h(x,z);const edgeHeights=edge.vertices.map(v=>v.height);const fallback=edgeHeights[0]*(1-t)+edgeHeights[1]*t;const seamY=y??fallback;b.vertices.push(x*s,seamY+.012,z*s);
-    const epsilon=.015,dx=(h(Math.min(width-.0001,x+epsilon),z)??y)-(h(Math.max(0,x-epsilon),z)??y),dz=(h(x,Math.min(height-.0001,z+epsilon))??y)-(h(x,Math.max(0,z-epsilon))??y),len=Math.hypot(dx/(2*epsilon*s),1,dz/(2*epsilon*s));
+    const epsilon=.015,dx=(h(Math.min(width-.0001,x+epsilon),z)??seamY)-(h(Math.max(0,x-epsilon),z)??seamY),dz=(h(x,Math.min(height-.0001,z+epsilon))??seamY)-(h(x,Math.max(0,z-epsilon))??seamY),len=Math.hypot(dx/(2*epsilon*s),1,dz/(2*epsilon*s));
     b.normals.push(-dx/(2*epsilon*s*len),1/len,-dz/(2*epsilon*s*len));b.uvs.push(x*s/4,z*s/4);
    }
   }
