@@ -40,3 +40,8 @@
 - Run 51650000631: 未承認10件を `PENDING_VISUAL_APPROVAL` で列挙成功。承認ゲートが石畳で安全停止。未承認候補: COBBLESTONE, SNOW, SNOWMOUNTAIN, ICE, MUD, WATERFALL, SHALLOWS, WASTELAND, LAVA, CLIFF。
 - Run 51650000676: `verify_artifacts.py` が承認済み `NATURE_REBUILD_GRASSLAND` に外部 `texture.repoPath` を要求し失敗。承認済み共通生成自然物のGLBはPBRを内部保持し、全LODモデルのファイル・GLBヘッダ・SHAを検査する既存分岐へ適用対象を拡張。対象 `dev2-modules/objects/unified/engine/verify_artifacts.py`、SHA `fcdbb5fd27901dd3cec5b9273de0638b043c7228`。
 - 修正後のCI結果・公開・実描画は未確認。未承認候補の承認状態と品質基準は不変更。
+
+## 2026-12-25 最新CI確認
+- Run 51650137244: integration failed。field-construction 4/4、object-graph/UI 14/14成功。PENDING_VISUAL_APPROVALは10件（COBBLESTONE, SNOW, SNOWMOUNTAIN, ICE, MUD, WATERFALL, SHALLOWS, WASTELAND, LAVA, CLIFF）。release_gate.py --releaseが石畳の承認不足で停止。ゲートは正常。
+- Run 51650137217（フルエンジン）と51650137231（4分類候補）は確認時点で実行中。最終結果未確認。
+- 次: フルエンジンの完了結果確認、候補10件の実画像品質判定。未承認の配置・公開禁止。
