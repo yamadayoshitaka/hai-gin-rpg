@@ -95,7 +95,7 @@ export async function showCompiled(container,compiled){
   }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
  }));
  const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
- const atlasMissingIds=[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))];
+ const atlasMissingIds=[...new Set((compiled.walkCells||[]).filter(c=>c?.shape!=='water').map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))];
  const atlasGridValid=Array.isArray(compiled.walkCells)&&compiled.walkCells.length===compiled.width*compiled.height;
  const atlasRejectionReasons=[
   ...(landMaterials.size<2?['insufficient_registered_materials']:[]),
