@@ -1,3 +1,8 @@
+### 2026-12-24 登録済み草地テクスチャの原因分離
+- registry.jsonでMAP_TILE_SEAMLESS_GRASSの登録済み画像dev2-modules/objects/map-tiles/generated/grass.webp、GLB dev2-modules/objects/map-tiles/glb/grass.glb、materialSource=Grass001、license=CC0-1.0を確認。現在のscene.mjsは登録GLBのPBR mapを抽出してアトラスに格納。terrain-textures.mjsの旧手続き型生成器は今回の登録GLBの元画像とは別。
+- .github/workflows/dev2-terrain-regression.ymlにPillowで実際の登録grass.webpを開き、画像サイズと左右・上下端のRGB差平均を測定する診断工程を追加。コミット728f7f271195fb313a77f93a0178f44bf86e1fd3。原因未確定のため画像の自動書換えは行わない。
+- CIの診断値・実描画・公開結果は未確認。端差が大きければ元画像の非タイル性、端差が小さければGLB材質・アトラス・セル配置を優先して調べる。
+
 ### 2026-12-24 ミラーUV実描画の検証
 - b17223c6583dbd5db050b8eae39412a61c3f754cの7系統Actions（地形回帰51514922354、プレビュー51514922430、統合51514922346、REG04/05/07、大陸）すべてsuccess。追加テスト4d642a741c7292ea2e2855c349457d772d154209の4系統もsuccess。
 - 回帰成果物17738788218を取得しafter-overview.png、after-3d.pngを目視。草地内の黄色い矩形パッチと川沿いの階段状境界は残存し、写実化の受入基準は未達。ミラーUVのみでは修正不十分。
