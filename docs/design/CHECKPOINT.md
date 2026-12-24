@@ -35,3 +35,8 @@
 - Run 51649778640 / job 159652585715 は failure。object-graph/UIの回帰12/12成功。release_gate.py --release は `NATURE_REBUILD_COBBLESTONE visual approval missing` により安全停止。DEV2統合・Pages公開未実施。
 - `dev2-modules/objects/unified/engine/nature/release_gate.py` に release 時の未承認候補ID一覧 `PENDING_VISUAL_APPROVAL` の出力を追加（SHA `3f73291ff2ed7d94be512b8cc05050ab8876e27a`）。既存の各資産承認・品質・LOD検証と失敗条件は一切変更しない。
 - 追加後のCI実行・一覧出力の確認、実ブラウザ描画は未確認。
+
+## 2026-12-25 Actions並列検査とフルエンジン修正
+- Run 51650000631: 未承認10件を `PENDING_VISUAL_APPROVAL` で列挙成功。承認ゲートが石畳で安全停止。未承認候補: COBBLESTONE, SNOW, SNOWMOUNTAIN, ICE, MUD, WATERFALL, SHALLOWS, WASTELAND, LAVA, CLIFF。
+- Run 51650000676: `verify_artifacts.py` が承認済み `NATURE_REBUILD_GRASSLAND` に外部 `texture.repoPath` を要求し失敗。承認済み共通生成自然物のGLBはPBRを内部保持し、全LODモデルのファイル・GLBヘッダ・SHAを検査する既存分岐へ適用対象を拡張。対象 `dev2-modules/objects/unified/engine/verify_artifacts.py`、SHA `fcdbb5fd27901dd3cec5b9273de0638b043c7228`。
+- 修正後のCI結果・公開・実描画は未確認。未承認候補の承認状態と品質基準は不変更。
