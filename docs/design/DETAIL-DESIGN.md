@@ -3929,3 +3929,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - `811c9d2f22ee01b1a0e5db4f21c05386f80e5e12`：`dev2-modules/objects/map-tiles/inspect_registered_glb.py` を追加。共通 `objects/registry.json` のactiveかつapprovedなマップチップのみを対象に、登録済みGLBのJSON/BINチャンク、埋込画像の形式・SHA256・サイズ、材質のbaseColor/normal/metallicRoughness参照を読取専用で検査する。失敗時は非ゼロ終了し、JSONレポート出力可能。
 - 実行例：`python dev2-modules/objects/map-tiles/inspect_registered_glb.py --output /tmp/dev2-pbr-audit.json`。既存登録GLB、2D配置、承認状態、旧環境は変更しない。
 - 未解決：監査スクリプトの実行・結果確認、画像画素の色調・反復・シームレス性の評価、実描画比較、Actions統合・DEV2公開。追加コミットは公開完了を意味しない。
+
+### 2026-12-24 登録GLB内包PBR監査の地形CI接続
+- `d17b064b2e1c21564b5afe0aef50bf88ce01817b`：`.github/workflows/dev2-terrain-regression.yml` に読取専用 `inspect_registered_glb.py` 実行ステップを追加。監査JSONを7日保持の `dev2-registered-pbr-audit` Artifactに出力する。既存のWebGL実描画比較と回帰テストは維持。
+- 確認時、コミットSHA指定のpush Actions一覧にはまだRunが返っておらず、監査の成功・登録GLBの中身・画質改善は未確認。監査ツール追加のみで素材を更新していない。次はRunの成否とJSONを確認して登録GLBの材質欠損・参照異常を判定する。
