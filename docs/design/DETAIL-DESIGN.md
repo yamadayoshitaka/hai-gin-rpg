@@ -4370,3 +4370,7 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - Run `51601553332` は失敗。`verify_artifacts.py` が承認済み樹木 `NATURE_TREE_BROADLEAF_001` の外部 `texture.repoPath` 空欄を拒否。樹木GLBはPBR材質を内部に保持し、外部WEBPを必須としない登録仕様と検証器の契約が不一致だった。
 - `27a33aa16513459579da53fa05489f0956a05301`：`dev2-modules/objects/unified/engine/verify_artifacts.py`で `assetType=vegetation` かつ外部textureパスが空欄の場合のみ外部WEBP検査を省略。surface GLBと従来の非vegetationテクスチャ検証は維持。
 - 回帰Run `51601553457` は成功（2D拡張マップ）。修正後の統合・公開・スマホ描画/FPSは未確認。旧環境不変更。
+
+### 2026-12-24 樹木LOD整合性検証と統合再実行
+- `c77732d2f58ebf7d7dc13f638ddd6dde0a83b4cb`：`verify_artifacts.py`に承認済みvegetation専用のnear/mid/far全GLB検証を追加。各GLBの存在、glTFヘッダ、バイト長、registryのSHA256を確認し、surfaceパスがnearと一致することを検証。通常の地形WEBP検証は既存ルートを維持。
+- 自動起動を確認：DEV2 isolated module integration Run `51602982066` pending、DEV2 full engine pipeline Run `51602982108` queued。統合/公開完了はまだ未確認。
