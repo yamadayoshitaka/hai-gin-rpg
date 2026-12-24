@@ -70,3 +70,13 @@ test('GLB load timing is reported as device-specific evidence, never as quality 
  assert(page.includes("(level||'near')+' LOD / 読込 '"));
  assert(page.includes('FPS・写実品質合格を意味しません'));
 });
+
+test('nature Blender generator remains syntactically valid and meadow stems follow actual terrain',()=>{
+ const source=read('unified/engine/nature/build_nature_blender.py');
+ const result=spawnSync('python3',['-c','import ast,sys;ast.parse(sys.stdin.read())'],{input:source,encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
+ assert(source.includes('BVHTree.FromObject(terrain'));
+ assert(source.includes('terrain_bvh.ray_cast('));
+ assert(source.includes('TerrainRootedFlowerStems'));
+ assert(source.includes('stem_height=max(.025,z-root_z)'));
+});
