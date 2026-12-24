@@ -440,3 +440,8 @@
 - `eefbeb2c`、`32612849`：`unified/engine/nature/validate_vegetation_atlas.py` 新設。素材出典・作者・ライセンスURL・商用利用/再配布/改変許諾・撮影由来・取得日・カラー/透過画像SHA256・512px以上・同寸法・透過と不透過の両方の存在を事前検査。RGBA/LAはAlphaチャンネルを検査。パストラバーサルを拒否。
 - これは素材入力の検査器であり、**実写素材の入手、出典の外部真偽確認、アトラスGLB生成、Cycles実画像、個別品質合格は未達**。素材が未投入の状態で合格を宣言しない。
 - `06f5218e` DEV2 isolated integration Run `51667325608` 成功、object graph audit・REG04/05/07成功。
+
+## 2026-12-25 実写植物アトラス入力ゲートの回帰検証
+- `b5f15a3a`：`nature/test_validate_vegetation_atlas.py` を追加。正常入力、商用利用不可、非写真素材、SHA256不一致、親ディレクトリ逸脱、不透明アルファの6ケース。
+- `5250a16f`：自然物Actionsの独立regression jobへPillow導入とPython unittest実行を追加。5回上限でgenerateがskipされても検査する。Actions実行結果は未確認。
+- 入力ゲートの自動検証は写実合格の代替ではない。新素材・新GLB・個別ビューア・2D配置・3D実描画は未実施。
