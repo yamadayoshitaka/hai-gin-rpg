@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 2,
+  "revisionKeys": ["river","waterfall","shallows","shrub"],
   "description": "Generation inputs only; existence/approval/placement is controlled exclusively by registry.json.",
   "items": [
     {"key":"grassland","name":"草原・芝生","shape":"ground","source":"Grass005","relief":0.055,"scatter":"grass"},

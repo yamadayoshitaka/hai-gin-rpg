@@ -155,8 +155,8 @@ try{
 
  // Test avatar is a separate, registry-resolved preview and never enters placement assets.
  loadingStep(48,'3D描画エンジンを準備中…');
- const {showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=nature-rebuild-20261225-r62');
- if(MAP_VIEWER_BUILD_ID!=='nature-rebuild-20261225-r62'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
+ const {showCompiled,MAP_VIEWER_BUILD_ID}=await import('./scene.bundle.js?v=nature-rebuild-20261225-r63');
+ if(MAP_VIEWER_BUILD_ID!=='nature-rebuild-20261225-r63'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let source;
  if(params.get('editor')==='1'){

@@ -24,8 +24,11 @@ def validate(src,recipe):
         png=(src/(m['level']+'.png')).read_bytes()
         assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and len(png)>5000
     return meta
-def stage(output,root=ROOT):
+def stage(output,root=ROOT,keys=None):
     recipes=json.loads((HERE/'recipes.json').read_text())['items']
+    if keys:
+        assert len(set(keys))==len(keys) and set(keys)<={r['key'] for r in recipes},'unknown or duplicate recipe key'
+        recipes=[r for r in recipes if r['key'] in keys]
     registry=root/'registry.json';data=json.loads(registry.read_text())
     # Validate ALL outputs before modifying any registry files.
     rows=[(r,validate(output/r['key'],r)) for r in recipes]
@@ -60,4 +63,4 @@ def stage(output,root=ROOT):
     data['items']=list(by_id.values());write(registry,data)
     print('Registered',len(built),'UNAPPROVED objects; 2D placement remains disabled')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();stage(a.output)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--keys',nargs='*');a=p.parse_args();stage(a.output,keys=a.keys)

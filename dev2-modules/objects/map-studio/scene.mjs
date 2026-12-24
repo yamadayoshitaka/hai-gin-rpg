@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261225-r62';
+export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261225-r63';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
@@ -262,7 +262,7 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
  }
  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
- if(waterFrameAccumulator>=1/24){for(const [texture,water] of placedWaterTextures){const axis=water.vertical?'x':'y';texture.offset[axis]=(texture.offset[axis]-waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size)dirty=true;waterFrameAccumulator=0;}
+ if(waterFrameAccumulator>=1/24){for(const [texture,water] of placedWaterTextures){texture.offset.y=(texture.offset.y+waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size)dirty=true;waterFrameAccumulator=0;}
 
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;

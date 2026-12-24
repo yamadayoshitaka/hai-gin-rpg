@@ -171,11 +171,65 @@ def green_blades(recipe,photo_mat,fraction,flowers=False,shrub=False):
                 for k in range(5):vs.append(tuple(center+r*(math.cos(k*math.tau/5)*u+math.sin(k*math.tau/5)*w)));us.append((k/5,0 if center==start else 1))
             for k in range(5):fs.append((off+k,off+(k+1)%5,off+5+(k+1)%5,off+5+k))
         mesh('TaperedTwigBatch',vs,fs,us,bark)
+def leafy_shrub(photo_mat,folder,fraction):
+    """Curved twig endpoints carry individual photographed, masked leaves."""
+    import numpy as np
+    rng=random.Random(62014)
+    nodes=photo_mat.node_tree.nodes;links=photo_mat.node_tree.links
+    b=nodes.get('Principled BSDF')
+    c=b.inputs['Base Color'].links[0].from_node
+    alpha=texture(photo_mat,folder,'opacity').image
+    w,h=c.image.size
+    col=np.empty(w*h*4,dtype=np.float32);mask=np.empty(w*h*4,dtype=np.float32)
+    c.image.pixels.foreach_get(col);alpha.pixels.foreach_get(mask)
+    col[3::4]=mask[0::4]
+    rgba=bpy.data.images.new('PhotographedLeafRGBA',width=w,height=h,alpha=True)
+    rgba.pixels.foreach_set(col);rgba.pack();c.image=rgba
+    links.new(c.outputs['Alpha'],b.inputs['Alpha'])
+    photo_mat.surface_render_method='DITHERED';photo_mat.use_backface_culling=False
+    bark,_=principled('ShrubBranch',(.095,.052,.025),.87)
+    V=[];F=[];U=[];lv=[];lf=[];lu=[]
+    # Pixel-normalized bounds of six measured leaves in LeafSet001 atlas, from its opacity image.
+    boxes=[(.055,.535,.247,.973),(.378,.625,.53,.87),(.678,.535,.865,.916),
+           (.066,.065,.238,.45),(.39,.037,.585,.457),(.72,.055,.893,.44)]
+    def twig(start,end,r):
+        axis=(end-start).normalized();side=axis.cross(Vector((0,0,1)))
+        if side.length<.001:side=Vector((1,0,0))
+        side.normalize();up=axis.cross(side);off=len(V)
+        for q in range(2):
+            center=start if q==0 else end
+            for j in range(6):
+                t=j*math.tau/6;V.append(tuple(center+(side*math.cos(t)+up*math.sin(t))*r*(1 if q==0 else .25)));U.append((j/6,q))
+        for j in range(6):F.append((off+j,off+(j+1)%6,off+6+(j+1)%6,off+6+j))
+    branches=max(5,int(36*fraction))
+    for j in range(branches):
+        az=j*2.399963;reach=rng.uniform(.27,.68)
+        base=Vector((0,0,.035));end=Vector((reach*math.cos(az),reach*math.sin(az),rng.uniform(.38,.92)))
+        mid=base.lerp(end,.56)+Vector((0,0,.13));twig(base,mid,.012);twig(mid,end,.007)
+        for k in range(max(3,int(14*fraction**.35))):
+            at=.35+.65*(k+1)/max(3,int(14*fraction**.35));stem=mid.lerp(end,at)
+            angle=az+((-1)**k)*rng.uniform(.65,1.65)
+            direction=Vector((math.cos(angle),math.sin(angle),rng.uniform(-.45,.55))).normalized()
+            side=direction.cross(Vector((0,0,1))).normalized()
+            stem2=stem+direction*.045;twig(stem,stem2,.002)
+            length=rng.uniform(.095,.20);width=length*rng.uniform(.39,.53)
+            u0,v0,u1,v1=boxes[(j+k)%6];off=len(lv)
+            for q in range(3):
+                t=q/2;center=stem2+direction*length*t+Vector((0,0,.035*math.sin(t*math.pi)))
+                for x in (-1,0,1):
+                    lv.append(tuple(center+side*(width*.5*x)+Vector((0,0,-.011*abs(x)*math.sin(math.pi*t)))))
+                    lu.append((u0+(x+1)/2*(u1-u0),v0+t*(v1-v0)))
+            for y in range(2):
+                for x in range(2):
+                    k0=off+y*3+x;lf.append((k0,k0+1,k0+4,k0+3))
+    mesh('BranchConnectedPhotographicLeaves',lv,lf,lu,photo_mat)
+    mesh('TaperedShrubBranches',V,F,U,bark)
+
 def liquid(recipe,n,folder):
     # Original physically based water, with a photographic bed (separate mesh).
-    mat,b=principled('WaterOpticalSurface',(.56,.78,.75),.09)
+    mat,b=principled('WaterOpticalSurface',(.72,.88,.86),.22 if recipe['shape']=='waterfall' else .075)
     b.inputs['IOR'].default_value=1.333
-    b.inputs['Transmission Weight'].default_value=.94
+    b.inputs['Transmission Weight'].default_value=.24 if recipe['shape']=='waterfall' else .96
     b.inputs['Alpha'].default_value=1.0
     mat.diffuse_color=(.56,.78,.75,1)
     mat.use_backface_culling=False
@@ -184,7 +238,7 @@ def liquid(recipe,n,folder):
         width=2.5+.15*math.sin(v*math.tau)
         x=(u-.5)*width+.18*math.sin(v*math.tau);y=(v-.5)*4
         wave=.012*math.sin(u*28+v*17)+.008*math.sin(v*43-u*8)
-        if shape=='waterfall':return (x,1.27-1.7*v+wave,3.6*v)
+        if shape=='waterfall':return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave,3.6*v)
         return x,y,.09*y+wave+(.025 if shape=='river' else -.025)
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
@@ -203,6 +257,22 @@ def liquid(recipe,n,folder):
     image.pack()
     links.remove(b.inputs['Normal'].links[0])
     normal=nodes.new('ShaderNodeNormalMap');links.new(target.outputs['Color'],normal.inputs['Color']);links.new(normal.outputs['Normal'],b.inputs['Normal'])
+    if shape=='waterfall':
+        rng=random.Random(792)
+        foam,fb=principled('AeratedWhitewater',(.85,.91,.90),.36)
+        fb.inputs['Alpha'].default_value=.40;foam.surface_render_method='DITHERED'
+        fv=[];ff=[];fu=[]
+        for i in range(max(12,int(n*2.4))):
+            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.09,.40);width=rng.uniform(.0015,.0055)
+            off=len(fv)
+            for j in range(5):
+                t=j/4;v=min(.995,v0+t*length)
+                for side in (-1,1):
+                    x,y,z=point(u+side*width*(.35+.65*math.sin(math.pi*t)),v)
+                    fv.append((x,y-.008,z));fu.append((side*.5+.5,t))
+            for j in range(4):
+                k=off+j*2;ff.append((k,k+1,k+3,k+2))
+        mesh('AeratedFlowStreaks',fv,ff,fu,foam)
     return ob
 
 def render(path,mesh_objects):
@@ -240,7 +310,8 @@ def run(recipe):
         if level=='near' and s in ('ground','cliff','mountain'):
             surface_relief=[round((h(i/2,j/2)*recipe['relief']+.09*field(((i/4-.5)*3.6,(j/4-.5)*3.6,2)))*math.sin(math.pi*i/4)*math.sin(math.pi*j/4),6) for j in range(5) for i in range(5)]
         if s=='boulder':boulder(h,mat,n)
-        elif s in ('grass','shrub'):green_blades(recipe,mat,fraction,shrub=s=='shrub')
+        elif s=='shrub':leafy_shrub(mat,folder/'lod'/level,fraction)
+        elif s=='grass':green_blades(recipe,mat,fraction)
         else:
             surface(recipe,h,mat,n)
             if s in ('river','shallows','waterfall'):liquid(recipe,n,folder)

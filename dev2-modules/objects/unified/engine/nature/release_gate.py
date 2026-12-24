@@ -34,6 +34,14 @@ def verify(root,release):
                 assert p.is_relative_to(root.resolve()) and p.is_file()
             if release:
                 assert x['status']=='approved' and x['approved'] is True and x['active'] is True and x.get('visualReview')=='accepted' and x.get('visualEvidence'),x['id']+' visual approval missing'
+                evidence=x['visualEvidence']
+                criteria={'geometry','material','lighting','seams','lod','collision','performance'}
+                assert isinstance(evidence,dict) and evidence.get('actor') and evidence.get('observations','').strip()
+                assert evidence.get('revisionId')==x.get('candidateRevision')==x.get('activeRevision')==levels['near']['sha256']
+                assert set(evidence.get('checks',{}))==criteria and all(evidence['checks'][k] is True for k in criteria)
+                assert set(x['reviewImages'])=={'near','mid','far'}
+                assert evidence.get('reviewImageSha256')=={level:sha(root/path) for level,path in x['reviewImages'].items()}
+                assert all(levels[k]['sha256']==x['candidateLodModels'][k]['sha256'] for k in levels),'reviewed runtime digest mismatch' 
     hierarchy=read(root/'map-studio/world-hierarchy.json')
     layout=[n['layoutPath'] for n in hierarchy['nodes'] if n.get('layoutPath')]
     assert len(layout)==1,'multiple 2D map sources'

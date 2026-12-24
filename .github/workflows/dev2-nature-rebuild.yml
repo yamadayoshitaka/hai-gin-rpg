@@ -6,6 +6,11 @@ on:
       - '.github/workflows/dev2-nature-rebuild.yml'
       - 'dev2-modules/objects/unified/engine/nature/**'
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: Regenerate all unapproved recipes (otherwise only changed recipe keys)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -35,17 +40,28 @@ jobs:
         run: blender -b --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)"
       - name: Download new licensed photogrammetry materials
         run: python dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr"
-      - name: Generate and re-import 19 x 3 Blender GLBs and Cycles renders
+      - name: Select changed recipe keys
+        env:
+          FULL_REBUILD: ${{ inputs.full_rebuild }}
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json,os
+          d=json.load(open("dev2-modules/objects/unified/engine/nature/recipes.json"))
+          keys=[x["key"] for x in d["items"]] if os.getenv("FULL_REBUILD")=="true" else d["revisionKeys"]
+          assert keys and len(keys)==len(set(keys)) and set(keys)<={x["key"] for x in d["items"]}
+          print("NATURE_RECIPE_KEYS="+" ".join(keys))
+          PY
+      - name: Generate and re-import changed Blender GLBs and Cycles renders
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           EGL_PLATFORM: surfaceless
         run: |
-          blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 32
+          blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 48 --keys $NATURE_RECIPE_KEYS
       - name: Khronos actual GLB validation
-        run: NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review"
+        run: NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review" $NATURE_RECIPE_KEYS
       - name: Register candidate assets before 2D placement
         run: |
-          python dev2-modules/objects/unified/engine/nature/stage_candidates.py --output "$RUNNER_TEMP/nature-review"
+          python dev2-modules/objects/unified/engine/nature/stage_candidates.py --output "$RUNNER_TEMP/nature-review" --keys $NATURE_RECIPE_KEYS
           python dev2-modules/objects/unified/engine/nature/release_gate.py
           node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
       - uses: actions/upload-artifact@v4
@@ -61,7 +77,7 @@ jobs:
           git config user.email github-actions@github.com
           git add -- dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Register 19 rebuilt nature candidates for individual 3D review"
+          git commit -m "Register revised nature candidates for individual 3D review"
           git pull --rebase origin dev2-objects
           git push origin HEAD:dev2-objects
           git rev-parse HEAD
