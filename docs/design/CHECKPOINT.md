@@ -449,3 +449,10 @@
 ## 2026-12-25 実写植物アトラス独立GLB生成器の初版
 - `98abf460`：`nature/build_photo_atlas_blender.py` 新設。検証済みmanifestの写真カラー・透過マスクとregions UVから両面PBRカードを組み、near/mid/far各GLBを独立ディレクトリに出力する。候補JSONは `UNAPPROVED_ATLAS_PROTOTYPE`、`approved=false`、`visualApproved=false`、`registryMutation=false`。既存3候補やマスタ、2D配置には触れない。
 - **未達・要改善**：実写素材manifest未入手。Blender実行・GLB再読込・Cycles実画像・実機描画・写実審査は未検証。初版は単純なカード配置で、接地・花茎・非矩形境界・本格的なLOD/overdraw最適化が未実装。品質合格や2D配置は宣言しない。
+
+## 2026-12-25 実写植物アトラス生成器の入力整合性・Blender互換修正
+- `d6368fe2`：入力検証器でregions必須化・各UVの数値型と0..1境界を確認。無効な領域指定の生成を事前拒否。
+- `7ee3625f`：regions欠落と範囲外の2件を含む計8件のPython入力回帰テスト。
+- `5642e418`：Blender 4系のsurface_render_methodと旧Blender 3系のblend_methodを分岐し、透過カード生成器のAPI互換性を修正。
+- `a085da16`：自然物Actionsの独立regressionで入力回帰と生成器py_compileを実行するよう変更。**この最新コミットのCI結果は未確認**。
+- 先行Run `51667729570` はeligibility成功、regression成功、generateは意図どおりskip。実素材入手・Blender実行・Cycles写実判定・マスタ登録・2D/3D導線は未実施。
