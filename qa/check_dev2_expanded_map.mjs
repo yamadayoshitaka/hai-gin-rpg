@@ -16,4 +16,11 @@ assert.equal(layout.placements.filter(p=>p.x>=40||p.z>=30).length,728,'expanded 
 assert(html.includes('layout.width<=256&&layout.height<=192'),'editor must accept enlarged layout');
 const ids=new Set(registry.items.map(x=>x.id));
 assert(layout.placements.every(p=>ids.has(p.assetId)),'all placed objects must exist in canonical registry');
+const screen=JSON.parse(fs.readFileSync(base+'screen-object-master.json','utf8'));
+const actions=JSON.parse(fs.readFileSync('dev2-modules/objects/action-master.json','utf8'));
+assert(screen.components.some(x=>x.id==='map-editor-merge-expansion'&&x.events?.click==='map_editor_merge_expansion'));
+assert(actions.actions.some(x=>x.id==='map_editor_merge_expansion'&&x.screenId==='objects/map-studio/index'));
+assert(html.includes('id="merge-expansion"'));
+assert(html.includes('component":"map-editor-merge-expansion'));
+assert(html.includes('const additions=incoming.filter('));
 console.log('PASS: expanded 120x90 Erindor map, 1206 preserved placements and 728 expanded-area placements, 2D loader and registry');
