@@ -33,19 +33,19 @@ NON_GROUND={'river','waterfall','shallows','lava'}
 
 def surface_height(x,z,shape,material):
     amplitude,freq=RELIEF[material]
-    edge=max(0.,min(1.,(6-max(abs(x),abs(z)))/1.5))
+    edge=max(0.,min(1.,(2-max(abs(x),abs(z)))/.5))
     edge=edge*edge*(3-2*edge)
     detail=(math.sin(x*freq+math.sin(z*.73))*math.cos(z*freq*.83)
             +.35*math.sin(x*freq*2.1+z*freq*1.7))
     return height(x,z,shape)+amplitude*edge*detail
 
 def generate(path,material,shape='slope',segments=24):
-    if material not in MATERIALS or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
+    if material not in RELIEF or shape not in ('flat','slope','cliff','river') or not 4<=segments<=128:raise ValueError('invalid candidate settings')
     verts=[];uvs=[];indices=[];normals=[];n=segments
     for j in range(n+1):
-        z=(j/n-.5)*12
+        z=(j/n-.5)*4
         for i in range(n+1):
-            x=(i/n-.5)*12
+            x=(i/n-.5)*4
             verts.extend((x,surface_height(x,z,shape,material),z));uvs.extend((i/n,j/n))
             e=.01
             dx=(surface_height(x+e,z,shape,material)-surface_height(x-e,z,shape,material))/(2*e)
@@ -55,7 +55,7 @@ def generate(path,material,shape='slope',segments=24):
     for j in range(n):
         for i in range(n):
             a=j*(n+1)+i;b=a+1;c=a+n+1;d=c+1
-            indices.extend((a,c,b,b,c,d))
+            indices.extend((a,b,c,b,d,c))
     vertex_bytes=struct.pack('<%sf'%len(verts),*verts)
     uv_bytes=struct.pack('<%sf'%len(uvs),*uvs)
     index_bytes=struct.pack('<%sI'%len(indices),*indices)
@@ -70,6 +70,22 @@ def generate(path,material,shape='slope',segments=24):
     out=b'glTF'+struct.pack('<II',2,12+8+len(j)+8+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(out)
     return {'material':material,'shape':shape,'glb':path.name,'bytes':len(out),'approved':False,'geometryStatus':'procedural-candidate','vertices':len(verts)//3,'triangles':len(indices)//3}
+def validate_glb(path):
+    raw=Path(path).read_bytes()
+    if raw[:4]!=b'glTF' or struct.unpack_from('<I',raw,8)[0]!=len(raw):
+        raise ValueError('invalid GLB header/length')
+    json_len,kind=struct.unpack_from('<I4s',raw,12)
+    if kind!=b'JSON':raise ValueError('missing JSON chunk')
+    doc=json.loads(raw[20:20+json_len])
+    primitive=doc['meshes'][0]['primitives'][0]
+    if not {'POSITION','NORMAL','TEXCOORD_0'}<=set(primitive['attributes']):
+        raise ValueError('missing geometry attributes')
+    views=doc['bufferViews']
+    for view in views:
+        if view['byteOffset']+view['byteLength']>doc['buffers'][0]['byteLength']:
+            raise ValueError('buffer view outside binary')
+    return True
+
 def registered_tiles(registry_path):
     """Read only live canonical map-tile records; never revive retired candidates."""
     registry=json.loads(Path(registry_path).read_text(encoding='utf-8'))
@@ -93,7 +109,8 @@ def main():
             if tile in NON_GROUND or tile not in RELIEF:
                 entries.append({'objectId':item['id'],'tileId':tile,'status':'requires-dedicated-generator' if tile in NON_GROUND else 'unsupported','approved':False})
                 continue
-            result=generate(folder/(tile+'.glb'),tile,segments=args.segments)
+            result=generate(folder/(tile+'.glb'),tile,shape='cliff' if tile=='cliff' else 'flat',segments=args.segments)
+            validate_glb(folder/(tile+'.glb'))
             result.update({'objectId':item['id'],'tileId':tile,'status':'candidate','sourceRegistry':str(args.registry)})
             entries.append(result)
     else:
