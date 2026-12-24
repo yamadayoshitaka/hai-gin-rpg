@@ -88,7 +88,7 @@ export async function showCompiled(container,compiled){
     let original=null;gltf.scene.traverse(o=>{if(o.isMesh&&!original){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m?.map)original=m}});
     if(!original)throw Error('登録GLBのPBR材質がありません');
     material=original.clone();if(material.map)material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-    if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;terrainMaterialCache.set(materialKey,material);
+    if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;if(g.surfaceRole==='seam'){material.side=THREE.DoubleSide;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-2;material.depthWrite=true;}terrainMaterialCache.set(materialKey,material);
    }
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
    const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';terrainMeshes.push(mesh);scene.add(mesh);
