@@ -4493,3 +4493,5 @@ Order A -> B -> C -> D. Resume by checking actual latest branch and Actions, not
 - 実機で草原3Dモデル未登録。viewer.mjsがactiveModelのみ参照し、surface.repoPathと樹木のrevision形式に未対応。
 - 5f071ce4：共通mapPreviewObjectsによる地形・樹木モデル解決。0d763205：入口の樹木テクスチャ条件修正とbundleキャッシュ更新。12fcf13e：統合時に物理viewer.bundle.jsも再生成、区画ファイル等をpush対象へ追加。
 - 未確認：依存パッケージ解決、統合・公開・実機物理動作。旧環境不変更。
+
+- 統合51631428388：38テスト成功、物理bundleビルドでRapier非公開サブパス参照エラー。c723ed12で公開package entryへ変更。再統合・公開未確認。
