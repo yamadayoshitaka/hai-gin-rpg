@@ -1,0 +1,33 @@
+// DEV2: continent sector coordinates and cancellable neighbor prefetch.
+// Pure helper; no asset creation. Only registered 2D sector layouts may be loaded.
+export const ERINDOR_GRID=Object.freeze({columns:10,rows:10,sectorWidth:120,sectorHeight:90,cellSizeM:2});
+export function sectorAtCell(x,z,grid=ERINDOR_GRID){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||x<0||z<0||x>=grid.columns*grid.sectorWidth||z>=grid.rows*grid.sectorHeight)return null;
+ return {column:Math.floor(x/grid.sectorWidth),row:Math.floor(z/grid.sectorHeight)};
+}
+export function sectorKey(column,row){return column+','+row}
+export function neighborSectors(column,row,grid=ERINDOR_GRID,radius=1){
+ const out=[];for(let z=Math.max(0,row-radius);z<=Math.min(grid.rows-1,row+radius);z++)for(let x=Math.max(0,column-radius);x<=Math.min(grid.columns-1,column+radius);x++)out.push({column:x,row:z,key:sectorKey(x,z),distance:Math.max(Math.abs(x-column),Math.abs(z-row))});
+ return out.sort((a,b)=>a.distance-b.distance);
+}
+// loadSector is supplied by the caller and must resolve only authored 2D layouts.
+// An absent sector returns null; it is never replaced by synthetic unregistered terrain.
+export function createSectorStreamer({loadSector,unloadSector=()=>{},grid=ERINDOR_GRID,radius=1}){
+ if(typeof loadSector!=='function')throw Error('loadSector required');
+ const loaded=new Map(),pending=new Map();let generation=0;
+ async function update(cellX,cellZ){
+  const current=sectorAtCell(cellX,cellZ,grid);if(!current)return {current:null,loaded:[...loaded.keys()]};
+  const targets=neighborSectors(current.column,current.row,grid,radius);
+  const wanted=new Set(targets.map(s=>s.key));const gen=++generation;
+  for(const [key,value] of loaded)if(!wanted.has(key)){loaded.delete(key);unloadSector(value,key)}
+  await Promise.all(targets.map(async sector=>{
+   if(loaded.has(sector.key))return;
+   let task=pending.get(sector.key);
+   if(!task){task=Promise.resolve().then(()=>loadSector(sector.column,sector.row)).finally(()=>pending.delete(sector.key));pending.set(sector.key,task)}
+   const data=await task;
+   if(data!=null&&wanted.has(sector.key)&&gen===generation)loaded.set(sector.key,data);
+  }));
+  return {current,loaded:[...loaded.keys()]};
+ }
+ return {update,loaded,dispose(){generation++;for(const [key,value] of loaded)unloadSector(value,key);loaded.clear();pending.clear()}};
+}
