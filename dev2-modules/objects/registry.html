@@ -26,7 +26,7 @@ for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
-for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_assembly'?'./map-studio/index.html?assetId='+encodeURIComponent(x.id):(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./viewer.html?v=20261224-photo1&objectId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
+for(const x of subset){const a=document.createElement('article');const target=x.categoryId==='map_assembly'?'./map-studio/index.html?assetId='+encodeURIComponent(x.id):(x.categoryId==='map_tile'||x.categoryId==='furniture')?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):x.viewerEnabled?'./unified/engine/index.html?assetId='+encodeURIComponent(x.id):'./structure.html?objectId='+encodeURIComponent(x.id);
 a.append(link((x.name||x.id)+' ('+x.id+')',target));
 const selectable=x.active!==false&&!['deleted','disabled','retired'].includes(x.status);
 if(selectable&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
