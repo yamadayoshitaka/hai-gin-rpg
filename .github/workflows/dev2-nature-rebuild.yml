@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check Pillow
           python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_validate_vegetation_atlas.py' -v
+          python -m py_compile dev2-modules/objects/unified/engine/nature/build_photo_atlas_blender.py dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py
   eligibility:
     if: github.ref == 'refs/heads/dev2-objects'
     runs-on: ubuntu-latest
