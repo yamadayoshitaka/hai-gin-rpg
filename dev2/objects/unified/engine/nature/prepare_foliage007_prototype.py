@@ -2,8 +2,10 @@
 import argparse
 import hashlib
 import io
+import time
 import json
 import urllib.request
+import urllib.error
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,8 +19,16 @@ def prepare(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(SOURCE, headers={"User-Agent": "SILVER-REIGN-DEV2/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as response:
-        raw = response.read(24 * 1024 * 1024 + 1)
+    raw = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=45) as response:
+                raw = response.read(24 * 1024 * 1024 + 1)
+            break
+        except (TimeoutError, urllib.error.URLError, ConnectionError):
+            if attempt == 3:
+                raise
+            time.sleep(3 * (attempt + 1))
     if len(raw) > 24 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != EXPECTED_ARCHIVE_SHA256:
         raise ValueError("source archive exceeds limit or differs from reviewed source SHA256")
     maps = {}
