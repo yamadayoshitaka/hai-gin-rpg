@@ -1602,3 +1602,8 @@
 - Generator commit `3a730dfb`: road crown, subtle wheel depressions, terrain relief; river eroded center channel and shared meandering centerline for riverbed and refractive water surface. Must validate new near/mid/far Cycles output before any photoreal acceptance.
 - Registry commit `167f70ab`: road and river visualReview=rejected, photorealRevisionState=rejected_needs_regeneration; preserved rejection reasons, approval=false. Parallel generation run `51784178590` queued. Rock fourth-cycle run `51784006752` started; do not equate green CI with visual approval.
 - Public repo workflow fix `b14e8a25`; publish run `51783889154` was still verifying served files, later `51784141513` pending at checkpoint. No verified new public 3D display yet.
+
+## 2026-12-25 fifth rock review: terminal fail-closed decision
+- Run `51784515202`: all five parallel generator jobs and registry registration succeeded; NATURE_REBUILD_ROCK_REVISION cycle 5 GLB and near/mid/far JPGs are present.
+- Direct Cycles JPG review: near/mid still have pronounced artificial stacked horizontal ledges; far LOD shows smeared latitude/polar texture and coarse silhouette. Photoreal **FAIL** after five iterations. Registry commit `d3e8a678` sets visualReview=rejected, photorealRevisionState=rejected_max_revisions_exhausted, approved=false. Do not reset revision count or regenerate under this approach; redesign the boulder topology/texture mapping as a separate explicit design decision.
+- Road and river second cycles rejected, third-cycle run `51784564320` in progress at checkpoint. Review fresh JPGs after registration before any approval. Public publish run `51784764927` still in progress; deployed 2D→3D scene remains unverified.
