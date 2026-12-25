@@ -34,6 +34,19 @@ for species in ("broadleaf", "conifer"):
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "candidate.glb").write_bytes(glb)
     shutil.copyfile(source / (species + "-near-prototype.json"), destination / "candidate.json")
+    # Publish the actual Cycles renders alongside the candidate GLB for visual review.
+    # These are evidence of rendering, NOT evidence of photoreal quality approval.
+    review_images = {}
+    for angle, label in ((0, "near"), (120, "mid"), (240, "far")):
+        image = source / (species + "-near-" + str(angle) + ".png")
+        if not image.is_file():
+            raise FileNotFoundError(f"MISSING_CYCLES_REVIEW_IMAGE: {image}")
+        data = image.read_bytes()
+        assert data[:8] == bytes.fromhex("89504e470d0a1a0a") and len(data) > 2000
+        assert struct.unpack_from(">II", data, 16) == (640, 640)
+        shutil.copyfile(image, destination / (label + ".png"))
+        review_images[label] = f"unified/engine/candidates/{object_id}/{label}.png"
+
     record = {
         "id": object_id,
         "name": "広葉樹（新形状・未合格）" if species == "broadleaf" else "針葉樹（新形状・未合格）",
@@ -52,6 +65,7 @@ for species in ("broadleaf", "conifer"):
                           "evidence": "CI prototype only; visual and mobile reviews pending"},
         "dimensions": metadata["dimensions"],
         "visualReview": "pending",
+        "reviewImages": review_images,
         "source": "dev2-volumetric-trees.yml",
     }
     registry["items"] = [item for item in registry["items"] if item.get("id") != object_id]
