@@ -3,10 +3,13 @@
 import bpy,json,sys,math
 from pathlib import Path
 from mathutils import Vector
-root=Path(sys.argv[sys.argv.index("--")+1]);manifest=json.loads((root/"tree-manifest.json").read_text())
+args=sys.argv[sys.argv.index("--")+1:]
+root=Path(args[0]);lod_filter=args[1] if len(args)>1 else None
+manifest=json.loads((root/"tree-manifest.json").read_text())
 assert manifest["approved"] is False and manifest["registryMutation"] is False
 out=root/"renders";out.mkdir(exist_ok=True)
 for item in manifest["models"]:
+ if lod_filter and item["lod"]!=lod_filter:continue
  bpy.ops.wm.read_factory_settings(use_empty=True)
  scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=24;scene.cycles.use_denoising=True
  scene.render.threads_mode="FIXED";scene.render.threads=2
@@ -28,5 +31,5 @@ for item in manifest["models"]:
  scene.world.color=(.23,.23,.23)
  scene.render.filepath=str(out/(item["name"]+"-"+item["lod"]+".png"))
  bpy.ops.render.render(write_still=True)
-assert len(list(out.glob("*.png")))==6
+assert len(list(out.glob("*.png")))==(2 if lod_filter else 6)
 print("PASS: 6 Cycles tree images")
