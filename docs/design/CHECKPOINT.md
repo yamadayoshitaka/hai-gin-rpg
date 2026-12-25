@@ -1,3 +1,8 @@
+## 2026-12-25 統合エラー修正と滝・浅瀬Revision 2レンダリング進行
+- 統合Run `51801929628` failure。原因は `verify_artifacts.py` が `NATURE_REBUILD_RIVER_REVISION` の正当な不合格画像審査証拠 `qualityReview.evidence` を禁止していたこと。既存テスト81+38件は成功、アーティファクト検証のみ失敗。
+- 修正コミット `942cdd08`：候補は引き続き `active=false`・`approved=false`・`registrationReady=false` を必須とし、`visualReview=rejected` の場合に限り `evidence.result=rejected` の記録を許可。`pending` は証拠なしを維持。品質基準の緩和ではない。
+- 並列自然生成 Run `51801929601` 水系ジョブはGLB生成・再読み込みCycles画像工程を実行中。滝・浅瀬は共通マスタ上1/5不合格のまま。画像が登録されるまでRevision 2の品質判定は行わない。
+
 ## 2026-12-25 滝・浅瀬 Revision 2 着手
 - ChatGPTが滝・浅瀬それぞれ近中遠3枚を実際に確認。滝は薄い布状・飛沫不足、浅瀬は不透明な暗い粒状水面・直線境界でRevision 1/5不合格。共通マスタに不合格と根拠を記録 `c0876af3`、詳細設計書 `5d733f60`。
 - 生成コード `387af6b8` で滝の波面・泡の筋、浅瀬の粗さ・透過を改修。これは品質未検証のRevision 2候補。並列自然生成 Run `51801929601` queued確認。
