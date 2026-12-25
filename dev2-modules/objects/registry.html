@@ -2,8 +2,7 @@
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
-import {createScreenActionRouter} from './screen-action-router.mjs';
-let screenRoot;try { screenRoot=(await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json')).root; } catch(e) { document.getElementById('status').textContent='画面構成マスタ検証失敗: '+e.message; throw e; }
+let screenRoot=null;try { screenRoot=(await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json')).root; } catch(e) { document.getElementById('status').textContent='画面構成マスタ警告: '+e.message+'（オブジェクト一覧は継続読込）'; console.warn('DEV2 screen master:',e); }
 
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
@@ -17,8 +16,8 @@ try{
 const data=await fetchTimeout('./registry.json?v='+Date.now());
 if(!Array.isArray(data.items))throw Error('registry.items不正');
 const graph=buildObjectGraph(data,{files:[]});
-const actionMaster=await fetchTimeout('./action-master.json');
-const router=createScreenActionRouter({screenMaster:screenRoot,actionMaster,objectMaster:data,dispatch:async ({actionId,objectId})=>{if(actionId!=='open_nature_review')return {ok:false};location.href='./review.html?objectId='+encodeURIComponent(objectId);return {ok:true};}});
+// The inventory is read-only. Its display must not depend on an unrelated action master or router.
+// Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 const items=data.items.filter(valid);
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
