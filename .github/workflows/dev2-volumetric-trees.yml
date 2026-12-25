@@ -159,4 +159,15 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "dev2: register unapproved tree GLBs in common object master for individual viewer"
           git pull --rebase origin dev2-objects
+          # The branch may advance while GLBs are staged; check again AFTER rebase.
+          python3 - <<'PY'
+          import os,subprocess
+          path="dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py"
+          trigger=os.environ["GITHUB_SHA"]
+          def blob(ref):
+              return subprocess.check_output(["git","rev-parse",f"{ref}:{path}"],text=True).strip()
+          if blob(trigger)!=blob("HEAD"):
+              raise SystemExit("STALE_TREE_GENERATOR_AFTER_REBASE: refuse candidate push")
+          print("TREE_CANDIDATE_FINAL_PROVENANCE_PASS")
+          PY
           git push origin HEAD:dev2-objects
