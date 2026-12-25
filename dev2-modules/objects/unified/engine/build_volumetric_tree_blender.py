@@ -119,7 +119,10 @@ for tier in range(tiers):
   direction=Vector((math.cos(angle),math.sin(angle),0))
   origin=Vector((0,0,z+rng.uniform(-.72,.72) if args.species=="conifer" else z+rng.uniform(-.32,.32)))
   # Conifer limbs droop slightly, broadleaf limbs climb toward the canopy.
-  tip=origin+direction*branch_len+Vector((0,0,branch_len*(-.12 if args.species=="conifer" else .24)))
+  # Per-limb vertical variation breaks the repetitive horizontal conifer shelf silhouette.
+  # Preserve crown dimensions and triangle budget; never imply this is a photoreal pass.
+  lift=branch_len*(rng.uniform(-.29,.09) if args.species=="conifer" else rng.uniform(.12,.37))
+  tip=origin+direction*branch_len+Vector((0,0,lift))
   tapered(origin,tip,diameter*.13*(1-.65*t),.006,bark,6)
   side=Vector((-direction.y,direction.x,0))
   for q in range(3):
@@ -207,7 +210,7 @@ metadata={"species":args.species,"dimensions":{"species":args.species,"height_m"
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
  "pbrEvidence":pbr_evidence,"cyclesEvidence":None,
  "qualityBlockers":([] if pbr_evidence and pbr_evidence.get("pbrVerified") is True else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
- "geometryMethod":"staggered tapered branching and batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
+ "geometryMethod":"staggered tapered branching, randomized vertical limb angles, batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
 print(json.dumps(metadata))
