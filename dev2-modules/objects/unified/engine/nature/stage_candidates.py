@@ -104,9 +104,13 @@ def stage(output,root=ROOT,keys=None):
         if water:
             row['materialCandidateRequirements']={'surfaceType':'water','materialName':'WaterOpticalSurface','transparent':True,
               'geometry':'vertical' if shape=='waterfall' else 'horizontal','flowDirection':'placement','flowSpeedMps':3 if shape=='waterfall' else 1.4,'runtimeEnabled':True}
-        if protected:
+        if previous.get('revisionOfRetiredId'):
+            # Preserve the retired-original relationship and recipe deduplication
+            # when replacing a previously rejected revision candidate.
+            row['revisionOfRetiredId']=previous['revisionOfRetiredId']
+            row.pop('generationRecipeKey',None)
+        elif protected:
             row['revisesObjectId']=canonical
-            # Do not duplicate the canonical recipe coverage counted by release_gate.
             row.pop('generationRecipeKey',None)
         by_id[oid]=row;built.append(oid)
     assert len(built)==len(rows) and len(by_id)==len(set(by_id))
