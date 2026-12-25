@@ -1629,3 +1629,8 @@
 - After road cycle 3 Cycles near/mid/far visual rejection, original road material generator now adds deterministic angular gravel, higher contrast granular color/height and retains truthful project-generated provenance v2 (`434f3720`).
 - Registration validation accepts only the explicitly versioned road source v2 while preserving fail-closed source checks for other materials (`7e6fe438`). Blender road surface now has deeper wheel ruts, raised irregular verges and multiscale erosion (`d5139954`).
 - Parallel nature generation Run `51786994484` queued at commit `d5139954`; no claim of generation success, quality approval or map placement until GLB/Cycles evidence is registered and reviewed. Road stays cycle 3 rejected until a distinct fourth candidate is staged. River stays cycle 2 rejected; rock stays terminal cycle 5 rejected.
+
+## 2026-12-25 road fourth-cycle Cycles review
+- Run `51786994484` road generation completed successfully and fourth road GLB/near-mid-far JPGs registered, near SHA prefix `05af543206d7`.
+- Direct near/mid/far JPG inspection: improved granular color and ruts over cycle 3, but still an isolated thin brown ground sheet with insufficient natural edge blending, road relief and readable stone scale. Photoreal FAIL; commit `2f4625f` records cycle 4 rejected, approved=false, one remaining quality iteration.
+- River build job was still in progress during this review; river master remains cycle 2 rejected. Rock remains cycle 5 rejected/exhausted. No 2D placement/3D verification.
