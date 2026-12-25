@@ -476,13 +476,23 @@
     {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "revision_1_rejected_revision_2_allowed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 1,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT visual inspection 2026-12-25",
+          "reason": "Waterfall appears as a thin cloth-like sheet with inadequate falling-water volume, spray and foam; distant LOD becomes visibly flat."
+        }
       },
       "id": "NATURE_REBUILD_WATERFALL",
       "name": "滝（再構築候補）",
@@ -521,7 +531,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -546,13 +556,23 @@
     {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "revision_1_rejected_revision_2_allowed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 1,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT visual inspection 2026-12-25",
+          "reason": "Shallows are a dark granular opaque surface with straight tile perimeter, lacking visible bed, transparency and natural bank transitions."
+        }
       },
       "id": "NATURE_REBUILD_SHALLOWS",
       "name": "浅瀬（再構築候補）",
@@ -591,7 +611,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground021",
       "materialLicense": "CC0-1.0",
       "collision": {
