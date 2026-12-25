@@ -7,6 +7,7 @@ from mathutils import Vector
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--output",required=True)
+parser.add_argument("--pbr-dir",type=Path)
 parser.add_argument("--species",choices=("broadleaf","conifer"),required=True)
 parser.add_argument("--height",type=float)
 parser.add_argument("--crown-width",type=float)
@@ -28,6 +29,35 @@ def mat(name,color,roughness):
  return m
 bark=mat("Bark_PROTOTYPE_NO_PHOTO_PBR",(.22,.12,.07),.88)
 foliage=[mat("Foliage_VOL_%d"%i,c,.75) for i,c in enumerate(((.065,.20,.035),(.11,.27,.055),(.15,.32,.07)))]
+pbr_evidence=None
+if args.pbr_dir is not None:
+ sys.path.insert(0,str(Path.cwd()/"qa"))
+ from tree_pbr_sources import validate_bundle
+ pbr_evidence=validate_bundle(args.pbr_dir)
+ for source in pbr_evidence["sources"]:
+  surface=source["surface"]
+  materials=[bark] if surface=="bark" else foliage
+  for material in materials:
+   nodes=material.node_tree.nodes
+   links=material.node_tree.links
+   bs=nodes.get("Principled BSDF")
+   coords=nodes.new("ShaderNodeTexCoord")
+   for channel in ("baseColor","normal","roughness"):
+    entry=source["textures"][channel]
+    texture=nodes.new("ShaderNodeTexImage")
+    texture.image=bpy.data.images.load(str((args.pbr_dir/entry["file"]).resolve()),check_existing=True)
+    texture.image.pack()
+    links.new(coords.outputs["Generated"],texture.inputs["Vector"])
+    if channel=="baseColor":
+     links.new(texture.outputs["Color"],bs.inputs["Base Color"])
+    elif channel=="roughness":
+     texture.image.colorspace_settings.name="Non-Color"
+     links.new(texture.outputs["Color"],bs.inputs["Roughness"])
+    else:
+     texture.image.colorspace_settings.name="Non-Color"
+     normal=nodes.new("ShaderNodeNormalMap")
+     links.new(texture.outputs["Color"],normal.inputs["Color"])
+     links.new(normal.outputs["Normal"],bs.inputs["Normal"])
 def tapered(a,b,r1,r2,material,sides=7):
  delta=Vector(b)-Vector(a)
  if delta.length<.001:return
@@ -104,7 +134,7 @@ bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=Tr
 metadata={"species":args.species,"dimensions":{"species":args.species,"height_m":height,"crown_width_m":width,"trunk_diameter_m":diameter,"clear_stem_m":clear},
  "measuredBoundsM":{"height":maxs[2]-mins[2],"width":max(maxs[0]-mins[0],maxs[1]-mins[1])},
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
- "pbrEvidence":None,"cyclesEvidence":None,"qualityBlockers":["NO_LICENSED_PHOTO_PBR","NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
+ "pbrEvidence":pbr_evidence,"cyclesEvidence":None,"qualityBlockers":([] if pbr_evidence else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
  "geometryMethod":"hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
