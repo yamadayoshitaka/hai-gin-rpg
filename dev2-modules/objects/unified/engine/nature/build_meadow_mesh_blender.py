@@ -89,8 +89,8 @@ obj=bpy.data.objects.new("UNAPPROVED meadow 4m grass flowers",mesh);bpy.context.
 for m in materials:mesh.materials.append(m)
 # Explicit terrain UVs: 32x32 independent ground quads, 2 triangles each.
 uv_layer=mesh.uv_layers.new(name="GroundUV")
-for poly in mesh.polygons:
- if poly.material_index!=0: continue
+for face_index,poly in enumerate(mesh.polygons):
+ if indices[face_index]!=0: continue
  for loop_index in poly.loop_indices:
   v=mesh.vertices[mesh.loops[loop_index].vertex_index].co
   uv_layer.data[loop_index].uv=((v.x+2)/4,(v.y+2)/4)
