@@ -7,6 +7,7 @@ on:
       - '.github/workflows/dev2-meadow-geometry-review.yml'
       - 'dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/render_meadow_cycles.py'
+      - 'dev2-modules/objects/unified/engine/nature/meadow-review-viewer.html'
 permissions:
   contents: read
 jobs:
@@ -48,6 +49,8 @@ jobs:
           for view in ("oblique","low","top"):
               assert (p/("cycles-"+view+".png")).stat().st_size>10000
           PY
+      - name: Bundle interactive GLB viewer with evidence
+        run: cp dev2-modules/objects/unified/engine/nature/meadow-review-viewer.html "$RUNNER_TEMP/meadow-review/viewer.html"
       - name: Upload review-only GLB
         if: always()
         uses: actions/upload-artifact@v4
