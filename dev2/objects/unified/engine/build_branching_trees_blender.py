@@ -82,7 +82,7 @@ for species in ("broadleaf_tree","conifer_tree"):
   # Species-specific layered canopy: conifers keep a tapered silhouette,
   # broadleaf trees spread a wider, irregular crown. LODs retain coverage.
   foliage_vertices=[];foliage_faces=[]
-  levels={"near":28,"mid":24,"far":17}[lod]
+  levels={"near":38,"mid":30,"far":20}[lod]
   for j in range(levels):
    az=j*2.399963+random.uniform(-.18,.18)
    if species=="broadleaf_tree":
@@ -91,7 +91,7 @@ for species in ("broadleaf_tree","conifer_tree"):
     radius=2.0*(.72+.28*math.sin(math.pi*max(0,min(1,crown_t))))
    else:
     z=height*(.20+.69*(j+.5)/levels)+random.uniform(-.12,.12)
-    radius=1.9*(1.0-(z/height-.20)/.83)
+    radius=2.1*(1.0-(z/height-.20)/.83)
    # Preserve a broadleaf dome and a conifer's dense lower skirt.
    # Review-only shape adjustment; no registry/approved-model mutation.
    if species=="broadleaf_tree":
@@ -102,7 +102,7 @@ for species in ("broadleaf_tree","conifer_tree"):
    start=Vector((.05*math.sin(z),.04*math.cos(z),z))
    tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+random.uniform(-.18,.32)))
    segment(start,tip,.10 if lod=="near" else .075,.012,bark,7 if lod=="near" else 5)
-   twigs={"near":6,"mid":5,"far":4}[lod]
+   twigs={"near":7,"mid":6,"far":4}[lod]
    for k in range(twigs):
     t=(k+.65)/(twigs+.7);origin=start.lerp(tip,t)
     tangent=Vector((math.cos(az+(k%2-.5)*1.2),math.sin(az+(k%2-.5)*1.2),random.uniform(-.1,.5)))
@@ -115,8 +115,8 @@ for species in ("broadleaf_tree","conifer_tree"):
      side=direction.cross(Vector((0,0,1)))
      if side.length<.05:side=direction.cross(Vector((0,1,0)))
      side.normalize()
-     length=(.48 if species=="conifer_tree" else .36)*random.uniform(.75,1.25)
-     width=(.09 if species=="conifer_tree" else .17)*random.uniform(.8,1.2)
+     length=(.35 if species=="conifer_tree" else .36)*random.uniform(.75,1.25)
+     width=(.026 if species=="conifer_tree" else .17)*random.uniform(.8,1.2)
      base=pos-direction*length*.42
      tip_leaf=pos+direction*length*.58
      middle=pos+Vector((0,0,.018))
