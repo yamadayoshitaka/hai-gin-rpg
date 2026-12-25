@@ -7,3 +7,10 @@
 - 2026-12-25 / 原因: 独立候補生成を公開待ちで停止させない / 変更: 並列生成起動条件拡張 / 対象: `.github/workflows/dev2-parallel-nature-generation.yml` / SHA: `e4296c614e10bd70c0cb8e100b5603448dbacc71` / 検証: 5生成ジョブと後続候補登録 Run `51777071584` **success** / 未解決: 各候補の写実品質の目視合格。
 
 - 2026-12-25 / 原因: 写実化対象外の試作と重複した旧自然・樹木モデルが一覧を汚染 / 変更: マスタ38→22件、旧11件の102ファイルと試作5件の関連ファイルを現行dev2-objectsから削除、release_gateを候補主体に更新 / SHA: 718fd656、4a76ed98、bea0ba71、e5f1352b / 検証: 現行Git treeに旧11件の専用ディレクトリ配下blob 0件 / 未解決: CI、統合公開、GLB写実品質合格、2D→3D実描画、Git履歴内の過去データ。
+
+## 2026-12-25 CI regression follow-up
+- `d828179d`: remove retired CHAIR_001 file dependency from shared action test; DEV2 Action Test run 51779675505 succeeded.
+- `1be8951c`: update object graph release-integrity assertions to current `revisionOfRetiredId` replacement contract; no quality gate relaxation.
+- `2cf817a9`: include action-engine.test.mjs in Full Engine workflow trigger paths.
+- `20952f7a`: record verified failure root causes and preservation of 22-object registry/empty 2D source in CHECKPOINT.
+- REG04 run 51779679924 and REG07 run 51779675455 succeeded. Full Engine and integration still require terminal successful runs before claiming release.
