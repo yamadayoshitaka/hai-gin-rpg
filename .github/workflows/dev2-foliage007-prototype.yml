@@ -11,6 +11,7 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: dev2-foliage007-prototype
   cancel-in-progress: true
@@ -31,9 +32,23 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y blender python3-numpy
           blender -b --python-expr 'import numpy; print("BLENDER_NUMPY_OK", numpy.__version__)'
+      - name: Reuse previously verified photographed atlas if available
+        id: cached_atlas
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: dev2-foliage007-unapproved-glb-prototype
+          run-id: 51702424172
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/foliage007-cached
       - name: Prepare SHA256-verified photographed atlas
         run: |
-          python dev2-modules/objects/unified/engine/nature/prepare_foliage007_prototype.py --output "$RUNNER_TEMP/foliage007-atlas"
+          if [ -f "$RUNNER_TEMP/foliage007-cached/foliage007-atlas/manifest.json" ]; then
+            mkdir -p "$RUNNER_TEMP/foliage007-atlas"
+            cp -a "$RUNNER_TEMP/foliage007-cached/foliage007-atlas/." "$RUNNER_TEMP/foliage007-atlas/"
+          else
+            python dev2-modules/objects/unified/engine/nature/prepare_foliage007_prototype.py --output "$RUNNER_TEMP/foliage007-atlas"
+          fi
           python dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py "$RUNNER_TEMP/foliage007-atlas/manifest.json"
       - name: Build unapproved near mid far GLBs
         run: |
