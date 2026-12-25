@@ -9,6 +9,7 @@ on:
       - 'qa/test_tree_dimensions.py'
       - '.github/workflows/dev2-volumetric-trees.yml'
       - 'qa/render_volumetric_tree_cycles.py'
+      - 'qa/build_tree_foliage_atlas_blender.py'
       - 'qa/tree_pbr_sources.py'
       - 'qa/test_tree_pbr_sources.py'
       - 'qa/make_tree_pbr_smoke_fixture.py'
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate dimensional contract
         run: |
-          python3 -m py_compile qa/tree_dimensions.py qa/test_tree_dimensions.py qa/tree_pbr_sources.py qa/test_tree_pbr_sources.py dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py
+          python3 -m py_compile qa/tree_dimensions.py qa/test_tree_dimensions.py qa/tree_pbr_sources.py qa/test_tree_pbr_sources.py qa/build_tree_foliage_atlas_blender.py dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py
           PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_dimensions.py -v
           PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_pbr_sources.py -v
           PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_master_viewer_route.py -v
@@ -82,6 +83,25 @@ jobs:
       - name: Render three Cycles viewpoints for individual visual review
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_volumetric_tree_cycles.py -- --species ${{ matrix.species }} --input "$RUNNER_TEMP/volumetric/${{ matrix.species }}-near-prototype.glb" --output "$RUNNER_TEMP/volumetric/renders"
+      - name: Generate 3D leaf-cluster atlas for unapproved mid/far LOD research
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/build_tree_foliage_atlas_blender.py -- --species ${{ matrix.species }} --output "$RUNNER_TEMP/volumetric/atlas"
+          python3 - <<'PY'
+          import json,os,pathlib,struct
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"volumetric"/"atlas"
+          species="${{ matrix.species }}"
+          m=json.loads((root/(species+"-foliage-atlas-unapproved.json")).read_text())
+          assert m["approved"] is False and m["lodPromoted"] is False
+          assert m["near3DLeavesPreserved"] is True and m["photoPBRVerified"] is False
+          img=(root/(species+"-foliage-atlas-unapproved.png")).read_bytes()
+          assert img[:8]==bytes.fromhex("89504e470d0a1a0a")
+          assert struct.unpack_from(">II",img,16)==(512,512)
+          for i in range(4):
+              tile=(root/("cluster_%d.png"%i)).read_bytes()
+              assert tile[:8]==bytes.fromhex("89504e470d0a1a0a")
+              assert struct.unpack_from(">II",tile,16)==(256,256)
+          print("ATLAS_RENDER_VALID_UNAPPROVED")
+          PY
       - name: Check three render evidence files
         run: |
           python3 - <<'PY'
