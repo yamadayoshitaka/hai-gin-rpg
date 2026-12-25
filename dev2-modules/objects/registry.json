@@ -1203,17 +1203,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_ROAD"
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "review_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null,
-        "rejectionReason": "Near/mid/far Cycles images show unnatural horizontal layering and angular silhouette; far LOD loses significant shape detail.",
-        "rejectionReference": "docs/design/CHECKPOINT.md#2026-12-25-direct-visual-assessment-of-actual-registered-cycles-jpgs"
+        "evidence": null
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
       "name": "岩・石（再構築候補）",
@@ -1223,21 +1221,21 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/candidate.json",
-      "candidateRevision": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+      "candidateRevision": "502175977f8bc74e83059514e52bbd74868a6c3fd8b0b2ff0d743ef4780bb64c",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
-          "sha256": "1f2819c69a3fb03e8e236ebc59d003e3137d64e7cfcd5ff87a8a7a2b76174d8b",
+          "sha256": "502175977f8bc74e83059514e52bbd74868a6c3fd8b0b2ff0d743ef4780bb64c",
           "triangles": 3968
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
-          "sha256": "55c9e76aa9bd9f4aeeb5b2f6f8b76859450e9e00ab6ad4d162c7ca2e25bf17a6",
+          "sha256": "b7248c9c7de30c8a464abfebacd5981d54db354cf86fcaa770d3f0e81151b83d",
           "triangles": 960
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
-          "sha256": "0a5c27ead6196cb5c8eee679a94cb9de02f4c3c3eaf144fc10504036d4cedca8",
+          "sha256": "e9d50134ffabd18528e033561158b3c7b76799daf2e0a87e7f15df3230724df7",
           "triangles": 196
         }
       },
@@ -1251,7 +1249,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
