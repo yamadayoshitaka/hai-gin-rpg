@@ -54,7 +54,7 @@ def generate_road_maps(folder):
           'assetPage':None,'license':'original-generated-by-project',
           'licenseUrl':None,'archiveSha256':None,'images':maps,
           'provenance':'Locally generated PBR textures; NOT ambientCG photography or a downloaded CC0 asset.'}
-    (folder/'source.json').write_text(json.dumps(data,indent=2)+'\\n')
+    (folder/'source.json').write_text(json.dumps(data,indent=2)+'\n')
     print('Ground039: ORIGINAL_GENERATED_ROAD_PBR',flush=True)
     return prepare_lods(folder,data)
 
