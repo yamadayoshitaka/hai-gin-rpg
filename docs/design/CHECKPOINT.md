@@ -1453,3 +1453,11 @@
 - commit a7f8c2f5a9a9c2180a1dda375799e4ef6799c025: dev2-volumetric-trees.ymlで各樹種3枚の実Cycles画像をartifactsから候補登録ジョブへ転送し、マスタ内画像実体を検証。
 - commit 4d953154816de17442daff38086c051b81fc4848: PNG登録・品質ゲート維持の回帰テスト。
 - 実GLB/PNGの再生成・候補登録・公開画面での閲覧はActions完了確認前。候補status=candidate、active=false、approved=falseを厳守。画像だけで写実合格にしない。独立6カテゴリ監査も継続。
+
+
+### 2026-12-25 並列6カテゴリ・樹木2種の実行結果確認
+- Run 51773713698: vegetation/trees/rock_mountain/roads/water/other_terrain の6独立ジョブが全てsuccess。これは監査・JSONレポート検査の成功であり、全カテゴリGLBの写実合格ではない。
+- Run 51773202416: object graph audit success（旧テスト不整合を修正後）。Run 51773834430: tree master-list-viewer fail-closed QA success。
+- Run 51773834391: dimensions success、prototypes broadleaf/conifer 両方success。register-candidatesジョブは確認時点in_progress（checkout）。GLB・Cycles画像の共通マスタ登録成功および公開表示は未確認。
+- commit 01be6f66bc1a14aefff762593d9b063c807a15e1: オブジェクト一覧の樹木サムネイルを「Cycles 0度の造形確認画像」と正確に説明。写実合格・near LOD証拠と混同しない。
+- 未完了: 登録ジョブ完了とコミット検証、統合/公開、実画像の造形・PBR審査、Pixel 8a実機確認。未合格候補の2D配置は禁止継続。
