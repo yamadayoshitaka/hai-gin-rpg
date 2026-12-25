@@ -47,12 +47,15 @@ jobs:
           PY
       - name: Render individual ocean GLB review images
         run: |
-          blender -b -t 2 --python-exit-code 1 --python-expr '
+          set -euo pipefail
+          pids=()
+          for lod in near mid far; do
+            OCEAN_LOD="$lod" blender -b -t 2 --python-exit-code 1 --python-expr '
           import bpy,os
           from mathutils import Vector
           from pathlib import Path
           root=Path(os.environ["RUNNER_TEMP"])/"ocean-review"
-          for lod in ("near","mid","far"):
+          for lod in (os.environ["OCEAN_LOD"],):
               bpy.ops.wm.read_factory_settings(use_empty=True)
               bpy.ops.import_scene.gltf(filepath=str(root/("ocean-"+lod+".glb")))
               bpy.ops.object.light_add(type="AREA",location=(0,-7,12))
@@ -67,7 +70,13 @@ jobs:
               scene.render.resolution_percentage=100
               scene.render.filepath=str(root/("ocean-"+lod+".png"))
               bpy.ops.render.render(write_still=True)
-          '
+          ' >"$RUNNER_TEMP/ocean-render-$lod.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          for lod in near mid far; do tail -n 15 "$RUNNER_TEMP/ocean-render-$lod.log"; done
+          test "$failed" -eq 0
       - name: Preserve evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
