@@ -1559,3 +1559,8 @@
 - Retired furniture transfer entries removed in `aca8c877` (5 entries); object graph audit rerun 51779790119 requires final result.
 - Switched nature `recipes.json` revisionKeys from exhausted grassland/flowermeadow/grass (each cycle 5) to eligible road/rock/river (cycles below 5), commit `0d3bb5e4`. Nature Blender/Cycles regeneration run 51779843442 queued; parallel nature run 51779843451 queued. This does not approve any asset.
 - Gate to 3D remains individual GLB review and actual near/mid/far visual evidence + PBR/seam/mobile-performance pass, explicit registry approval, 2D placement/save/commit, integration, publication and actual Pixel 8a visual verification. Never bypass by force-setting approval or placing candidates.
+
+## 2026-12-25 Parallel recovery follow-up
+- Integration run `51780060490` **success** after fixing obsolete fixed-recipe regression assertion (`f3aad7b1`); object graph audit `51780060449` **success**; REG04/05/07 all success at same SHA. This does not prove public Pages deployment or in-game 3D rendering.
+- Full Engine run `51779693830` failed at Playwright browser smoke because it clicked retired `2階建て民家` (BUILDING_DETAILED_001), then expected retired CHAIR_001 and PERSON_STRATEGIST_002. Updated browser smoke `a98b2037` to test actual current object registry→dedicated candidate GLB quality viewer→fail-closed 2D eligibility, with screenshot. Browser CI rerun pending.
+- Parallel nature candidate run `51779843451` has completed road and rock-mountain domains successfully; water and vegetation jobs were still running at last inspection. Photographic Blender run `51779843442` generation still in progress. Candidate generation does not authorize placement.
