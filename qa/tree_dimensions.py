@@ -57,8 +57,12 @@ def validate_candidate_metadata(metadata):
         actual = float(measured[key])
         if not isfinite(actual) or abs(actual - expected) > max(0.05, expected * 0.03):
             raise ValueError("measured bounds do not match requested meters: " + key)
-    if not metadata.get("pbrEvidence") or not metadata.get("cyclesEvidence"):
-        raise ValueError("PBR provenance and Cycles evidence required")
+    pbr = metadata.get("pbrEvidence")
+    cycles = metadata.get("cyclesEvidence")
+    if not isinstance(pbr, dict) or pbr.get("pbrVerified") is not True or pbr.get("syntheticFixture") is not False or pbr.get("requiresManualPhotoAndLicenseReview") is not False:
+        raise ValueError("independently verified non-synthetic photo-PBR evidence required")
+    if not isinstance(cycles, dict) or cycles.get("renderFilesValidated") is not True or not cycles.get("reviewedBy"):
+        raise ValueError("reviewed multi-angle Cycles evidence required")
     if metadata.get("photorealismVerified") is not False:
         raise ValueError("automatic geometry QA cannot assert visual acceptance")
     return d
