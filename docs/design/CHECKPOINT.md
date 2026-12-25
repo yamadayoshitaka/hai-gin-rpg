@@ -1174,3 +1174,10 @@
 - 広葉樹は従来6枚の葉を1本の小枝に沿ってほぼ直線配置していたため、樹冠が薄い段状になった。枝先の周囲に黄金角を用いた3次元ロゼット（球状の方向分散）を生成する構造へ変更。葉枚数/ポリゴン数を増やさず、近景の立体葉を維持する。commit `a89dcf5b88494d538da0b32970ebf8603165d01f`。
 - 回帰テストに立体クラスタ生成式の存在検査を追加。commit `7ad2320912a9181198ff5c61d68ecd71073804f8`。
 - Blender Pythonのみで無料・商用利用可能な制作経路を維持。実際のCycles三方向画像・写真PBR・実機性能の品質合格は未確認。共通マスタ候補は未承認、2D配置・3D公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 樹木CIの同時実行競合・不要レンダリングを削減
+- Run `51754104620` のregister-candidates FAILUREはログで`STALE_TREE_GENERATOR_ARTIFACTS`を確認。品質不良による失敗ではなく、後続生成器更新により古い成果物が拒否された正常な安全停止。
+- Run `51754697481` は照会時点dimensions success、conifer in_progress、broadleaf queued。Run `51754697540` verify in_progress。
+- workflow全体に`concurrency.group=dev2-tree-prototypes-${{ github.ref }}`、`cancel-in-progress: true`を設定。新しい生成器修正がpushされた場合、旧樹木QAをキャンセルしてActions/Blenderの実行時間浪費を抑制。既存の登録時Git blob一致検証は二重安全策として維持。commit `60658bcf167b518d55ce0ffb05e05dacf2f5261a`。変更後のQAは未確認。
+- 無料Blender Pythonのみ。樹木写実品質未合格、共通マスタ候補未承認、2D配置・3D公開禁止、旧環境変更禁止。
