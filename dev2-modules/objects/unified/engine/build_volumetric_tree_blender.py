@@ -115,10 +115,11 @@ for tier in range(tiers):
   tapered(origin,tip,diameter*.13*(1-.65*t),.006,bark,6)
   side=Vector((-direction.y,direction.x,0))
   for q in range(3):
-   at=(q+rng.uniform(.4,.95))/4
+   # Place twig clusters from inner crown to outer crown, with overlap between tiers.
+   at=(q+rng.uniform(.25,.85))/3.8
    p=origin.lerp(tip,at)
    for sign in (-1,1):
-    end=p+direction*branch_len*rng.uniform(.10,.24)+side*sign*branch_len*rng.uniform(.16,.31)+Vector((0,0,branch_len*rng.uniform(-.07,.16)))
+    end=p+direction*branch_len*rng.uniform(.10,.28)+side*sign*branch_len*rng.uniform(.20,.39)+Vector((0,0,branch_len*rng.uniform(-.16,.20)))
     tapered(p,end,.015,.002,bark,5)
     twig=(end-p).normalized()
     if args.species=="conifer":
