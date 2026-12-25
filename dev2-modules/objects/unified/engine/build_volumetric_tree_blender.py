@@ -126,11 +126,14 @@ for tier in range(tiers):
      for n in range(4):
       # Spread needle sprays from trunk-side to twig tip, not only the distal twig segment.
       # Same number of leaf blades/triangles; higher canopy occupancy around exposed trunk.
-      center=origin.lerp(end,(n+.75)/4.7)
+      # Distribute the same eight blades as a 3D needle tuft around the limb.
+      # The former two opposing planar sprays left the trunk visibly exposed.
+      azimuth_base=n*2.399963229728653
       for j in range(2):
-       azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
-       lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
-       leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
+       azimuth=azimuth_base+j*math.pi+rng.uniform(-.22,.22)
+       lateral=(side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))).normalized()
+       center=origin.lerp(end,(n+.75)/4.7)+lateral*branch_len*.085
+       leaf_blade(center,(twig*.35+lateral*.90).normalized(),lateral.cross(twig)+direction*.20,
                   max(.16,branch_len*.24),max(.045,branch_len*.060),(tier+k+n+j)%3)
     if args.species!="conifer":
      # Crown-volume clusters: each twig carries a three-dimensional leaf rosette,
