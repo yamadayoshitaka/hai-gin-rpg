@@ -82,7 +82,7 @@ for species in ("broadleaf_tree","conifer_tree"):
   # Species-specific layered canopy: conifers keep a tapered silhouette,
   # broadleaf trees spread a wider, irregular crown. LODs retain coverage.
   foliage_vertices=[];foliage_faces=[]
-  levels={"near":38,"mid":30,"far":20}[lod]
+  levels={"near":28,"mid":24,"far":17}[lod]
   for j in range(levels):
    az=j*2.399963+random.uniform(-.18,.18)
    if species=="broadleaf_tree":
@@ -102,7 +102,7 @@ for species in ("broadleaf_tree","conifer_tree"):
    start=Vector((.05*math.sin(z),.04*math.cos(z),z))
    tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+random.uniform(-.18,.32)))
    segment(start,tip,.10 if lod=="near" else .075,.012,bark,7 if lod=="near" else 5)
-   twigs={"near":7,"mid":6,"far":4}[lod]
+   twigs={"near":6,"mid":5,"far":4}[lod]
    for k in range(twigs):
     t=(k+.65)/(twigs+.7);origin=start.lerp(tip,t)
     tangent=Vector((math.cos(az+(k%2-.5)*1.2),math.sin(az+(k%2-.5)*1.2),random.uniform(-.1,.5)))
