@@ -1079,3 +1079,9 @@
 - 生成器を再読して、針葉樹の主枝用補強葉が枝単位でなく小枝q×左右sign（計6回）にネストされ、同じ主枝上に重複していた実装原因を発見。これは樹冠の不自然な重なりと三角形の無駄を招く。
 - `build_volumetric_tree_blender.py` で主枝補強葉の追加をq/signループ外、枝kループ内へ移動し、広葉樹の個別葉処理は従来の小枝単位に維持。commit `bb0871f46dad61c38e579b54fa50b10f41b72757`。新しい実測/実画像は未検証。
 - 20k上限、寸法、PBR実写真必須、候補未承認・2D配置禁止・旧環境変更禁止は不変。
+
+
+## 2026-12-25 針葉樹主枝補強の回帰テスト追加・CI確認
+- `qa/test_tree_master_viewer_route.py` に生成器の構文解析、主枝補強ループのインデント検査、flushより前の配置を確認する回帰テスト追加。commit `f0fc7e31e31df533353fefc06cb93d1b8e39c73b`。
+- Run `51749630097` は照会時dimensions completed/success、両樹種prototypes in_progress（Blenderセットアップ中）。Run `51749630073` はverify completed/success、integrate in_progress。両Runの完了判定は未確認。
+- 新しい生成器 `bb0871f4` の主枝補強をq/sign小枝ループ外に移したソースを再確認。次に実測三角形数・3方向Cycles PNG・マスタGLBのSHAを照合する。結果が出るまで写実FAIL、未承認、2D配置・3D公開禁止。
