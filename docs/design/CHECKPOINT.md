@@ -1141,3 +1141,9 @@
 - Run `51752906725` 照会時点dimensions success、両prototypes in_progress、全体Run `51752906695` verify in_progress。実画像は未取得、合格判定禁止。
 - 複数pushで同時実行する樹木CIの旧artifactが新しい候補GLBを上書きする競合を防止。register-candidatesの直前に起動コミット`GITHUB_SHA`と最新`origin/dev2-objects`の生成器Git blobを比較し、不一致ならfail-closedで登録拒否。commit `e73ea3f1f58e236277e2f044020ee664578be77a`。このガード自体のCI成功は未確認。
 - 共通マスタ起点・候補未承認・2D正本経由・旧環境変更禁止を継続。
+
+
+## 2026-12-25 stale-artifact guardのCI障害修正
+- Run `51753045141`: dimensions / broadleaf / conifer SUCCESS、register-candidates FAILURE。Job `159991114836`ログに`fatal: path ... exists on disk, but not in 'e73ea3f...'`。原因はregister-candidatesでcheckout@v4が浅い履歴しか取得せず、起動コミット`GITHUB_SHA`を`git rev-parse SHA:path`で解決できないこと。
+- register-candidates checkoutに`fetch-depth: 0`を追加し、過去の起動コミットと最新生成器Git blobを比較できるよう修正。commit `f6441640f52f49b9ca48c131d867f491fb8161bf`。修正後のActions結果は未確認。
+- 生成物の実画像品質・PBRライセンス・Pixel 8a性能は未合格。候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
