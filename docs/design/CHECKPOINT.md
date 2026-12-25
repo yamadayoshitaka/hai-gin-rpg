@@ -1649,3 +1649,7 @@
 ## 2026-12-25 exhausted candidate isolation
 - `stage_candidates.py` change `2c7abdf9`: after validating source/GLB evidence and checking unchanged hashes, explicitly skip changed assets whose prior revision is cycle 5 AND visualReview rejected. Emit `EXHAUSTED_CANDIDATE_SKIPPED` and preserve existing candidate GLBs, registry entry and quality counter; continue staging unrelated valid candidates (e.g. river).
 - This prevents road/rock terminal rejection from causing all-or-nothing mixed-batch preflight failures. Other cycle-5 states remain fail-closed. Never automatically approve, map-place or reset revision counters. Verification by subsequent GitHub Actions pending.
+
+## 2026-12-25 river third-cycle material revision
+- `82d06f40` changes river Blender water surface to clearer high-transmission optics, reduced high-frequency bump noise, broader low-frequency flow ripples, and a varying bank-following width. River remains rejected cycle 2 until a distinct third GLB is staged and near/mid/far reimport Cycles JPGs are reviewed.
+- Terminal road/rock revision candidates remain rejected cycle 5, not approved. `2c7abdf9` isolates these from mixed-batch candidate staging; subsequent Actions must validate behavior. No 2D placement or 3D field display before quality approval.
