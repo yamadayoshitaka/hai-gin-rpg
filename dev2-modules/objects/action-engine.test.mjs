@@ -8,7 +8,10 @@ import {resolveActionTarget} from './action-targets.mjs';
 import {createActionStateStore} from './action-state.mjs';
 import {createActionPhysicsAdapter} from './action-physics-adapter.mjs';
 const load=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
-const master=load('./action-master.json'),rules=load('./action-rules.json'),bindings=load('./designs/CHAIR_001.actions.json'),design=load('./designs/CHAIR_001.json');
+const master=load('./action-master.json'),rules=load('./action-rules.json');
+// Isolated fixtures exercise the action engine without reviving retired furniture assets.
+const bindings={bindings:[{actionId:'inspect',target:{kind:'assembly',assemblyId:'FIXTURE_ASSEMBLY'}},{actionId:'inspect',target:{kind:'part',partId:'front-leg'}}]};
+const design={parts:[{id:'front-leg'}]};
 test('master references and guards exist',()=>{
  assert.equal(new Set(master.actions.map(a=>a.id)).size,master.actions.length);
  for(const a of master.actions){
@@ -19,7 +22,7 @@ test('master references and guards exist',()=>{
  }
  for(const b of bindings.bindings){assert.ok(master.actions.some(a=>a.id===b.actionId));if(b.target.kind==='part')assert.ok(design.parts.some(p=>p.id===b.target.partId));}
 });
-const root={instanceId:'i',assemblyId:'CHAIR_001',parts:[{partId:'front-leg',instanceId:'l'},{partId:'front-leg',instanceId:'r'}]};
+const root={instanceId:'i',assemblyId:'FIXTURE_ASSEMBLY',parts:[{partId:'front-leg',instanceId:'l'},{partId:'front-leg',instanceId:'r'}]};
 test('ambiguous part rejected',()=>assert.equal(resolveActionTarget({kind:'part',partId:'front-leg'},{instanceId:'i',objectInstance:root}),null));
 test('specific part resolved',()=>assert.equal(resolveActionTarget({kind:'part',partId:'front-leg'},{instanceId:'i',objectInstance:root,partInstanceId:'r'}).instanceId,'r'));
 test('unknown weight denied',()=>assert.equal(actionGuards.actorCanLiftMass({actor:{liftCapacityKg:20},target:{}}),false));
