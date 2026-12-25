@@ -303,3 +303,10 @@ test('inventory never advertises an absent near/mid/far GLB LOD',()=>{
  assert(page.includes("if(lod?.repoPath)a.append(link("));
  assert(!page.includes("for(const level of ['near','mid','far'])a.append(link("));
 });
+
+test('inventory links only when GLB review is resolvable and reports 2D gate honestly',()=>{
+ const html=read('registry.html');
+ assert(html.includes('if(!reviewAllowed){'));
+ assert(html.includes("else a.append(link((x.name||x.id)+' ('+x.id+')',target.href))"));
+ assert(html.includes("canPlace?'2D配置可能':reviewAllowed?'個別3D確認のみ・2D配置不可':'3D確認不可・2D配置不可'"));
+});
