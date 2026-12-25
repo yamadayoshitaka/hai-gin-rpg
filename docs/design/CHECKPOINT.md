@@ -1653,3 +1653,8 @@
 ## 2026-12-25 river third-cycle material revision
 - `82d06f40` changes river Blender water surface to clearer high-transmission optics, reduced high-frequency bump noise, broader low-frequency flow ripples, and a varying bank-following width. River remains rejected cycle 2 until a distinct third GLB is staged and near/mid/far reimport Cycles JPGs are reviewed.
 - Terminal road/rock revision candidates remain rejected cycle 5, not approved. `2c7abdf9` isolates these from mixed-batch candidate staging; subsequent Actions must validate behavior. No 2D placement or 3D field display before quality approval.
+
+## 2026-12-25 river third-cycle visual rejection
+- Run `51789148547` all five nature build groups and registration completed successfully; terminal road and rock candidates remained rejected at cycle 5.
+- River third candidate registered; inspected actual reimport Cycles near/mid/far JPGs. Dark speckled water remains visually noisy; banks are gray rectangular slabs without natural terrain feathering. REJECTED cycle 3 (`2aced688`), approved=false. Two remaining review attempts; change geometry and water rendering, not only tint.
+- No candidate was approved or placed into the 2D map, and no 3D field rendering verified.
