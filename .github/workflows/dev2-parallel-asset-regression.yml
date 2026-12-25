@@ -1,0 +1,32 @@
+name: DEV2 parallel asset regression audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
+      - 'dev2-modules/objects/unified/engine/nature/recipes.json'
+      - '.github/workflows/dev2-parallel-asset-regression.yml'
+permissions:
+  contents: read
+jobs:
+  category-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [vegetation, trees, rock_mountain, roads, water, other_terrain]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Inspect category recipes and outstanding quality gates
+        run: |
+          python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-asset-regression-${{ matrix.group }}
+          path: regression-report/
+          retention-days: 14
