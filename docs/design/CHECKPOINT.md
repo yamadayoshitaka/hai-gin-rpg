@@ -804,3 +804,9 @@
 ## 2026-12-25 針葉の枝全長配置・実画像判定
 - Run `51728876687` success、artifact `17826915610` のCycles画像6枚を目視。針葉の枝先集中は改善したが枝の露出が残り、近中遠とも針葉樹の連続した樹冠を構成できずFAIL。near9732/mid4404/far2356 trianglesで予算内。`tree-render-metrics.json` は `pbrInputSupplied:false`、`photorealismVerified:false`、conifer/farの低コントラストを報告。
 - 針葉メッシュの方向を枝の放射方向へ偏らせ、枝の外縁を覆う候補改修 `ce173b52`。三角形数は増やさず、品質基準は維持。新Run・実画像を確認するまで未合格。既存良品・マスタ・2D・3D・旧環境を変更しない。
+
+
+## 2026-12-25 針葉放射配置Run・QAスクリプト監査
+- `ce173b52` のRun `51729128985` は確認時点in_progress、artifactなし。完了・写実合格は未確認。
+- `qa/check_branching_tree_glb.py` はGLB構造・glTF材質・法線・LODのnear<=10000/mid<=7000/far<=4000を検査。`qa/create_branching_tree_contact_sheet.py` は画像・コントラスト・PBR入力有無を記録し、`photorealismVerified:false` を維持。CI successは写真PBR写実性を保証しない。
+- 写真PBR入力なし、個別実画像の合格証拠なし。マスタ昇格、2D配置、3D公開は禁止。既存良品と2D正本を保護。
