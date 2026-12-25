@@ -17,7 +17,8 @@ jobs:
         with:
           ref: dev2-objects
       - name: Install Blender
-        run: sudo apt-get update && sudo apt-get install -y blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+          blender -b --python-expr 'import numpy; print("NUMPY_OK",numpy.__version__)'
       - name: Generate 3D grass and flower GLB
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py -- "$RUNNER_TEMP/meadow-review"
       - name: Validate GLB and quality-gate metadata
