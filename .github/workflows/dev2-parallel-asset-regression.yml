@@ -30,7 +30,7 @@ jobs:
             args+=(--glb "$path")
           done < <(git ls-files 'dev2-modules/objects/unified/engine/nature/*.glb' 'dev2-modules/objects/unified/engine/nature/**/*.glb')
           echo "GLB paths: ${#args[@]} arguments"
-          python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json" "${args[@]}"
+          python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json" --registry dev2-modules/objects/registry.json "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
