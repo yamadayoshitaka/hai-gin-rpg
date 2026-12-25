@@ -53,6 +53,11 @@ def prepare(out):
         raise ValueError("invalid source dimensions")
     color.save(out / "color.png")
     alpha.save(out / "alpha.png")
+    # Bake the photographed color and opacity into one RGBA texture for glTF.
+    # Separate opacity Math nodes are not reliably exported as baseColor alpha.
+    rgba = color.copy().convert("RGBA")
+    rgba.putalpha(alpha.point(lambda v: 255 if v > 97 else 0))
+    rgba.save(out / "color-alpha.png")
 
     # Foliage007 consists of three photographed clusters per row and three rows.
     # The old four vertical strips clipped stems and combined unrelated plants.
