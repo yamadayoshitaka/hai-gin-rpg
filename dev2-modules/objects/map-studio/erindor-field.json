@@ -1,10 +1,787 @@
 {
   "version": 1,
-  "source": "DEV2 reset: user requested remove all map placements; object assets remain in central registry for standalone 3D preview",
+  "source": "DEV2 approved GLB only: compact first visual grove placed through sole 2D source",
   "title": "エリンドル — 峡谷の街道",
   "width": 120,
   "height": 90,
   "cellSizeM": 4,
-  "placements": [],
-  "constructionStatus": "cleared-awaiting-individual-3d-review"
+  "placements": [
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 39,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 40,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 41,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 42,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 43,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 44,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 45,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 46,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 47,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 55,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 56,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 57,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 58,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 59,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 60,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_ROAD",
+      "x": 61,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 62,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 63,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 64,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 65,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_REBUILD_GRASSLAND",
+      "x": 66,
+      "z": 48,
+      "height": 0
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 57,
+      "z": 41,
+      "height": 0,
+      "rotation": 12,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 58,
+      "z": 45,
+      "height": 0,
+      "rotation": 86,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 64,
+      "z": 43,
+      "height": 0,
+      "rotation": 154,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_BROADLEAF_001",
+      "x": 65,
+      "z": 47,
+      "height": 0,
+      "rotation": 271,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 56,
+      "z": 47,
+      "height": 0,
+      "rotation": 31,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 63,
+      "z": 40,
+      "height": 0,
+      "rotation": 125,
+      "layer": 1
+    },
+    {
+      "assetId": "NATURE_TREE_CONIFER_001",
+      "x": 64,
+      "z": 46,
+      "height": 0,
+      "rotation": 235,
+      "layer": 1
+    }
+  ],
+  "constructionStatus": "approved-trees-and-terrain-first-visual-grove-pending-3d-runtime-review"
 }
