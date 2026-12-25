@@ -31,5 +31,5 @@ for item in manifest["models"]:
  scene.world.color=(.23,.23,.23)
  scene.render.filepath=str(out/(item["name"]+"-"+item["lod"]+".png"))
  bpy.ops.render.render(write_still=True)
-assert len(list(out.glob("*.png")))==(2 if lod_filter else 6)
+assert all((out/(name+"-"+lod+".png")).is_file() for name in ("broadleaf_tree","conifer_tree") for lod in ((lod_filter,) if lod_filter else ("near","mid","far")))
 print("PASS: 6 Cycles tree images")
