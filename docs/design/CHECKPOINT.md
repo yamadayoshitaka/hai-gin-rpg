@@ -1379,3 +1379,11 @@
 - 修正 commit 3e2846380713850eba5ee421b290817c14852052: registry.htmlの全カテゴリの個別GLB確認リンクをURL APIで同一階層 viewer.html に統一し、view=quality とキャッシュ識別子を付与。画面文言を物理検証と明確に区別。2D配置リンクは現行 isPhotorealisticApproved 合格を必須化（承認ゲート強化）。
 - 回帰 commit 9f067ba74e6d2a61e3efc27d0dce76704fa2db01: 全カテゴリ共通リンク・2D品質ゲート・誤物理画面リンクの再発をテスト。旧環境未変更。
 - 公開済み画面が旧HTMLを表示する場合、dev2統合→Pages公開とブラウザキャッシュの両方を検証すること。公開先実機の表示確認は未完。
+
+
+### 2026-12-25 公開失敗の設計照合と立体樹木候補の状態是正
+- 設計書 DETAIL-DESIGN.md 最優先MUST/§2/§5Aを再読: 未合格候補は共通マスタ・個別3Dで閲覧可、2D配置/実行不可、公開失敗は安全停止。
+- Publish DEV2 run 51771202493 failure: 旧2Dエディタ識別子 dev2-map-placement-v4 を要求。公開先workflow修正 b8c8b7f6 (個別GLB検査追加)、352c81df (旧識別子を現行実UI検査へ)。
+- Publish DEV2 run 51771311091 failure: verify source の Python AssertionError NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE。未合格candidateがactive=trueであり、公開ゲートがactive=falseを要求。針葉樹候補も同じ不整合。
+- dev2-objects commit f8d7a455feea5811687af6231ccddf28b098204f: 立体広葉樹/針葉樹の未合格候補2件をactive=falseへ修正。status=candidate, approved=false, viewerEnabled=true, GLB実体・SHAは保持。品質ゲートを緩和せず、既存合格品・2D正本は変更しない。
+- 新統合Run 51771454746、graph audit 51771454705等は起動時点queued。統合/公開成功・実機表示は未確認。旧DEV/STAGE/PROD/MAIN/OW未変更。
