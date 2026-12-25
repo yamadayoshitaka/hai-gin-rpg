@@ -64,12 +64,18 @@ jobs:
       - name: Reuse runner Blender when available, install missing dependencies only
         run: |
           set -euo pipefail
+          install_missing() {
+            if timeout 420s sudo apt-get -o Acquire::Retries=1 install -y "$@"; then return 0; fi
+            echo "Stale runner apt indices detected; bounded refresh and retry"
+            timeout 120s sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 420s sudo apt-get -o Acquire::Retries=1 install -y "$@"
+          }
           if ! command -v blender >/dev/null 2>&1; then
-            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
+            install_missing blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
           fi
           blender --version | head -n 2
           if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
-            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
+            install_missing python3-numpy
           fi
           python3 -c 'import PIL' || python3 -m pip install --disable-pip-version-check Pillow
           mkdir -p "$RUNNER_TEMP/validator"
