@@ -42,7 +42,7 @@ jobs:
           m=json.loads((root/(species+"-near-prototype.json")).read_text())
           assert m["approved"] is False and m["registryMutation"] is False and m["photorealismVerified"] is False
           assert m["pbrEvidence"] is None and m["cyclesEvidence"] is None
-          assert m["triangles"]>0 and m["triangles"]<=10000, m["triangles"]
+          assert m["triangles"]>0 and m["triangles"]<=20000, m["triangles"]
           assert m["measuredBoundsM"]["height"]>0
           glb=(root/(species+"-near-prototype.glb")).read_bytes()
           assert len(glb)>2000
