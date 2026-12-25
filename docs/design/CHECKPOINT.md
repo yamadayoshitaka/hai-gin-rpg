@@ -853,3 +853,9 @@
 - `975fb600`: 初回候補QAの暫定上限を20000へ修正（初回実測値を基にした暫定検査値であり実機予算の承認ではない）。Run `51735265127` は照会時in_progress。
 - `3f8da31d`: 立体葉群を枝先あたり2個から1個へ削減。板葉方式には戻さずメッシュ数を削減。Run `51735318814` 等push関連Actionsは照会時queued。最終三角形数・実画像・実機性能は未確認。
 - 写真PBRとCycles複数視点未実装、個別3D写実合格なし。共通マスタ昇格・2D配置・3D公開は禁止。旧DEV/STAGE/PROD/MAIN/OW、既存良品、エリンドル2D正本は不変更。
+
+
+## 2026-12-25 立体樹木Run合格とCycles実画像取得工程
+- Run `51735318764` completed success: dimensions / broadleaf prototype / conifer prototype 全成功。実測候補 triangles は広葉樹15312、針葉樹10692。前回conifer15732から削減、広葉樹は15312のまま。いずれも暫定20000以内だがPixel 8aの性能合格とはみなさない。
+- 同一commitの full engine pipeline / four-domain candidate / REG04 / REG05 / REG07 全success。これは写実品質の合格ではない。
+- `qa/render_volumetric_tree_cycles.py`（`7cefb059`）で近景各樹種の0/120/240度、640x640、Cycles CPUの実画像生成を新設。`.github/workflows/dev2-volumetric-trees.yml`（`ec16eee9`）で2樹種並列のレンダリングとPNGヘッダ/解像度検査、artifact保存を追加。画像目視評価・写真PBR・スマホ負荷は引き続き未合格。品質ゲートを閉じたまま維持。
