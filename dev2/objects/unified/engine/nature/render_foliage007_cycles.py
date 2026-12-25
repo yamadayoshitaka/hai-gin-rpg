@@ -50,7 +50,38 @@ for level in ("near","mid","far"):
     light_data.energy=500
     light_data.shape="DISK"
     light_data.size=4.0
-    for shadow_mode in ("original","no-card-shadows"):
+    for shadow_mode in ("original","no-card-shadows","unlit-alpha"):
+      # Diagnostic only: replace PBR with unlit color+alpha using imported
+      # image nodes. If black blobs vanish, isolate PBR/backface lighting.
+      if shadow_mode == "unlit-alpha":
+        for o in objects:
+          for slot in o.material_slots:
+            original = slot.material
+            if not original or not original.use_nodes: continue
+            textures = [n for n in original.node_tree.nodes if n.type == "TEX_IMAGE"]
+            if not textures: continue
+            base = next((n for n in textures if n.image and n.image.channels == 4),textures[0])
+            mat=bpy.data.materials.new("DIAGNOSTIC_UNLIT_ALPHA")
+            mat.use_nodes=True
+            nodes=mat.node_tree.nodes
+            nodes.clear()
+            tex=nodes.new("ShaderNodeTexImage")
+            tex.image=base.image
+            emission=nodes.new("ShaderNodeEmission")
+            transparent=nodes.new("ShaderNodeBsdfTransparent")
+            mix=nodes.new("ShaderNodeMixShader")
+            output=nodes.new("ShaderNodeOutputMaterial")
+            greater=nodes.new("ShaderNodeMath")
+            greater.operation="GREATER_THAN"
+            greater.inputs[1].default_value=0.38
+            links=mat.node_tree.links
+            links.new(tex.outputs["Color"],emission.inputs["Color"])
+            links.new(tex.outputs["Alpha"],greater.inputs[0])
+            links.new(greater.outputs[0],mix.inputs[0])
+            links.new(transparent.outputs[0],mix.inputs[1])
+            links.new(emission.outputs[0],mix.inputs[2])
+            links.new(mix.outputs[0],output.inputs["Surface"])
+            slot.material=mat
       for o in objects:
         o.visible_shadow = shadow_mode == "original"
       for distance in ("close","medium","far"):
