@@ -53,6 +53,19 @@ jobs:
           assert len(gltf.get("images",[]))>=1,"GLB must embed soil image"
           assert any(m.get("pbrMetallicRoughness",{}).get("baseColorTexture") for m in gltf.get("materials",[])),"Ground texture not exported"
           (p/"glb-structure-validation.json").write_text(json.dumps({"nodes":sorted(n for n in nodes if n),"embeddedImages":len(gltf["images"]),"materials":len(gltf.get("materials",[])),"separateVegetation":True},indent=2))
+          # Vegetation-only GLB must not contain the review-only ground.
+          vegetation_glb=p/"meadow-vegetation-only.glb"
+          assert vegetation_glb.stat().st_size>10000
+          with vegetation_glb.open("rb") as vf:
+              assert vf.read(4)==b"glTF"
+              vf.read(8)
+              vlen,vtype=struct.unpack("<II",vf.read(8))
+              assert vtype==0x4E4F534A
+              vegetation_json=json.loads(vf.read(vlen))
+          vnodes={n.get("name") for n in vegetation_json.get("nodes",[])}
+          assert "meadow_grass_flowers_separate_mesh" in vnodes,vnodes
+          assert "REVIEW_ONLY_terrain_placeholder" not in vnodes,vnodes
+          (p/"vegetation-only-validation.json").write_text(json.dumps({"nodes":sorted(n for n in vnodes if n),"glbBytes":vegetation_glb.stat().st_size,"placeholderTerrainExcluded":True},indent=2))
           d=json.loads((p/"candidate.json").read_text())
           assert d["approved"] is False and d["registryMutation"] is False
           PY
