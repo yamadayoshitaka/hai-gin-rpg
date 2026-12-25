@@ -192,7 +192,8 @@ jobs:
           for species in ("BROADLEAF","CONIFER"):
               x=next(x for x in items if x["id"]=="NATURE_TREE_VOLUMETRIC_"+species+"_CANDIDATE")
               assert x["viewerEnabled"] is True and x["status"]=="candidate"
-              assert x["approved"] is False and x["qualityReview"]["photorealistic"] is False
+              assert x["approved"] is False and x["active"] is False and x["registrationReady"] is False
+              assert x["qualityReview"]["photorealistic"] is False
               assert pathlib.Path("dev2-modules/objects",x["candidateModel"]).stat().st_size>2000
           print("MASTER_FIRST_VIEWER_CANDIDATES_STAGED_NOT_APPROVED")
           PY
