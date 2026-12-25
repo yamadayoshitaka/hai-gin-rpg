@@ -70,13 +70,16 @@ def leaf_blade(center,forward,side,length,breadth,material_index):
  f=Vector(forward).normalized();s=Vector(side).normalized()
  center=Vector(center)
  tip=center+f*length
- left=center+f*(length*.43)+s*breadth
- right=center+f*(length*.43)-s*breadth
- mid=center+f*(length*.52)+Vector((0,0,length*.14))
+ # Taper both ends: the previous rectangular kite looked like a paper square.
+ # The bent center ridge gives each blade visible 3D curvature.
+ left=center+f*(length*.42)+s*breadth
+ right=center+f*(length*.42)-s*breadth
+ mid=center+f*(length*.52)+Vector((0,0,length*.12))
  batch=leaf_batches[material_index%len(foliage)]
  offset=len(batch["vertices"])
  batch["vertices"].extend([tuple(center),tuple(left),tuple(mid),tuple(right),tuple(tip)])
- batch["faces"].extend([(offset,offset+1,offset+4),(offset,offset+4,offset+3)])
+ batch["faces"].extend([(offset,offset+1,offset+2),(offset,offset+2,offset+3),
+                        (offset+1,offset+4,offset+2),(offset+2,offset+4,offset+3)])
 def flush_leaves():
  for index,batch in enumerate(leaf_batches):
   if not batch["faces"]:continue
@@ -126,7 +129,7 @@ for tier in range(tiers):
                   max(.09,branch_len*.13),max(.008,branch_len*.012),(tier+k+n+j)%3)
     else:
      # Individual curved leaf blades with randomized orientation and length.
-     for n in range(5):
+     for n in range(6):
       center=p.lerp(end,rng.uniform(.35,.98))
       spread=side*rng.uniform(-.9,.9)+Vector((0,0,rng.uniform(-.55,.75)))
       direction_leaf=twig*.55+spread
