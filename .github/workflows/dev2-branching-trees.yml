@@ -81,6 +81,17 @@ jobs:
               assert by["near"]>by["mid"]>by["far"],by
           print("PASS: 6 Cycles images and descending LOD complexity")
           PY
+      - name: Ensure Pillow for contact sheet only if missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -c 'from PIL import Image, ImageDraw, ImageStat' >/dev/null 2>&1; then
+            python3 -m pip install --user --break-system-packages Pillow || {
+              sudo apt-get update -qq
+              sudo apt-get install -y python3-pil
+            }
+          fi
+          python3 -c 'from PIL import Image, ImageDraw, ImageStat'
       - name: Create six-tree Cycles contact sheet and reject blank renders
         run: python3 qa/create_branching_tree_contact_sheet.py "$RUNNER_TEMP/trees"
       - uses: actions/upload-artifact@v4
