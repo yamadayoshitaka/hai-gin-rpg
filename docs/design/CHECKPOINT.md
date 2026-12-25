@@ -1085,3 +1085,11 @@
 - `qa/test_tree_master_viewer_route.py` に生成器の構文解析、主枝補強ループのインデント検査、flushより前の配置を確認する回帰テスト追加。commit `f0fc7e31e31df533353fefc06cb93d1b8e39c73b`。
 - Run `51749630097` は照会時dimensions completed/success、両樹種prototypes in_progress（Blenderセットアップ中）。Run `51749630073` はverify completed/success、integrate in_progress。両Runの完了判定は未確認。
 - 新しい生成器 `bb0871f4` の主枝補強をq/sign小枝ループ外に移したソースを再確認。次に実測三角形数・3方向Cycles PNG・マスタGLBのSHAを照合する。結果が出るまで写実FAIL、未承認、2D配置・3D公開禁止。
+
+
+## 2026-12-25 主枝ループ修正後の実画像審査・樹冠輪郭修正
+- Run `51749630097` は寸法、広葉樹、針葉樹の各prototypesがcompleted/success。artifacts広葉樹`17834576406`、針葉樹`17834376539`を実取得し、各0/120/240°のCycles PNG計6枚を目視。
+- 広葉樹12m×8m/16740tri、針葉樹16m×5.5m/16440triで双方20k上限PASS。針葉樹は前回18840triから2400tri削減したが、幹露出と疎な枝葉が残る。広葉樹は枝が段状で葉の角形が強い。**両方写実FAIL**。
+- Run `51749630073` はverify/integrate completed/success。ただし樹木の写実承認、2D配置、公開は未完了。
+- 針葉樹上部が極端に細くなる輪郭を緩和するため、枝長の高さ係数を`(1-t)**.92`から`max(.22,(1-t)**.72)`へ変更。生成器commit `3b590d865d105d3846cfb766349e74621e0a165b`。三角形数を増やさず樹冠の幅を改善する試みで、結果の画像/実寸/品質は次回Runで検証。
+- 写真PBR・個別ビューア・Pixel 8a実測の不足により両樹木は未承認候補のまま。旧環境/2D正本/公開は不変更。
