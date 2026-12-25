@@ -91,6 +91,14 @@ for i,(a,b) in enumerate(zip(pts,pts[1:])):
   beam("post %02d %d"%(i,t),p+Vector((0,0,0.16)),p+Vector((0,0,1.17)),0.088,wood,10)
   beam("iron cap %02d %d"%(i,t),p+Vector((0,0,1.15)),p+Vector((0,0,1.21)),0.105,iron,12)
   beam("stone foundation %02d %d"%(i,t),p+Vector((0,0,-0.03)),p+Vector((0,0,0.20)),0.17,stone,10)
+  # Visible steel fasteners at each rail/post intersection, with separate mesh.
+  for rail_height in (0.54,1.02):
+   bpy.ops.mesh.primitive_cylinder_add(vertices=6,radius=0.024,depth=0.014,
+       location=p+Vector((0,-0.101,rail_height)))
+   fastener=bpy.context.object
+   fastener.name="hex bolt %02d %d %.2f"%(i,t,rail_height)
+   fastener.rotation_euler=(math.pi/2,0,0)
+   fastener.data.materials.append(iron)
 # Candidate only; never set approved or publicationAllowed.
 bpy.ops.export_scene.gltf(filepath=str(out/"guardrail-curved-candidate.glb"),export_format="GLB")
 (out/"guardrail-curved-candidate.json").write_text(json.dumps({
