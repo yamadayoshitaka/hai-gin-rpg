@@ -59,8 +59,17 @@ class TreeMasterHttpTests(unittest.TestCase):
             object_id = f"NATURE_TREE_VOLUMETRIC_{species}_CANDIDATE"
             item = next(x for x in items if x["id"] == object_id)
             self.assertTrue(item["viewerEnabled"])
-            self.assertFalse(item["qualityReview"]["photorealistic"])
+            self.assertEqual(item["status"], "candidate")
+            self.assertFalse(item["approved"])
+            for gate in ("photorealistic", "geometry", "pbrMaterials", "seams", "mobilePerformance"):
+                self.assertFalse(item["qualityReview"][gate], f"{object_id}: {gate} must fail closed")
             model_path = item["candidateModel"]
+            with urllib.request.urlopen(urllib.request.Request(self.base + "/" + model_path, method="HEAD"), timeout=8) as head:
+                self.assertEqual(head.status, 200)
+                self.assertIn(head.headers.get_content_type(), ("model/gltf-binary", "application/octet-stream"))
+                length = head.headers.get("Content-Length")
+                if length is not None:
+                    self.assertGreater(int(length), 2000)
             body, mime = self.get(model_path)
             self.assertIn(mime, ("model/gltf-binary", "application/octet-stream"))
             self.assertEqual(struct.unpack_from("<4sII", body), (b"glTF", 2, len(body)))
