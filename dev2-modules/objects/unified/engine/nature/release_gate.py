@@ -1,4 +1,4 @@
-"""DEV2 asset integrity check. No human approval or nonempty-map release gate."""
+"""DEV2 asset integrity check; enforce registered active approval for every 2D placement."""
 import argparse, json, hashlib, re
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -43,8 +43,9 @@ def verify(root,release=False):
     field=read(root/'map-studio'/layout[0])
     assert not list((root/'map-studio').glob('erindor-area-*.json')) and not list((root/'map-studio').glob('erindor-sector-*.json')) and not (root/'map-studio/erindor-layout.json').exists(),'old layouts remain'
     for p in field['placements']:
-        assert p['assetId'] in ids and ids[p['assetId']].get('status') not in ('deleted','retired','disabled') and ids[p['assetId']].get('active') is not False,'invalid 2D placement'
-    print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; no approval gate')
+        asset=ids.get(p['assetId'])
+        assert asset is not None and asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+p['assetId']
+    print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; active approved only')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--release',action='store_true',help='compatibility: checks integrity, not approval');p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
     verify(a.root,a.release)
