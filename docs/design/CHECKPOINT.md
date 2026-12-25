@@ -539,3 +539,10 @@
 - `audit_asset_categories.py` にBINチャンク存在、buffers数、accessorsのbufferView参照範囲とsparse例外の確認を追加。コミット `7aff71cea85c1d4767417a7da42cbb6da86f956d`。
 - 現段階は evidence gap として記録。bufferView本体のバイト範囲/stride/画像の完全検証、実レンダリング、修復は未実装。
 - 前コミットのActions Run `51718178636` は確認時点で進行中。最新変更の成功を未確認。
+
+
+## 2026-12-25 GLB監査テスト導入
+- `inspect_glb` のBINチャンク識別を正規の4バイト `BIN\\0` に修正（`145735c6`）。
+- `test_audit_asset_categories.py` を追加。テスト用GLBを一時生成して非インデックス三角形・PBR省略時既定・不正アクセサ参照・破損ヘッダを検証（`e69a4e20`）。
+- `.github/workflows/dev2-parallel-asset-regression.yml` に unittest discover を追加し6並列カテゴリで検証（`92690fe6`）。
+- 変更後のActions成功、Cycles画像検証、品質承認、2D配置、3D公開は未確認。既存GLB・登録マスタ・2D原本は未変更。
