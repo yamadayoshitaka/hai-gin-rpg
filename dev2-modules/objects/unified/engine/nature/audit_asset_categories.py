@@ -87,6 +87,20 @@ def inspect_glb(path):
     return result
 
 
+HARD_GLB_ISSUES = {
+    "GLB_MISSING", "GLB_HEADER_TRUNCATED", "GLB_HEADER_INVALID",
+    "GLB_CHUNK_HEADER_TRUNCATED", "GLB_CHUNK_BOUNDS_INVALID",
+    "GLB_JSON_CHUNK_MISSING", "GLB_JSON_INVALID",
+}
+
+def classify_glb_issues(inspection):
+    """Separate malformed files from unproven visual/authoring quality."""
+    issues = inspection.get("issues", [])
+    hard = [issue for issue in issues if issue in HARD_GLB_ISSUES]
+    evidence = [issue for issue in issues if issue not in HARD_GLB_ISSUES]
+    return {"hardFailures": hard, "evidenceGaps": evidence}
+
+
 def inventory_registry(registry_path, group=None):
     """Read-only inventory of master GLB refs, scoped to the matrix category."""
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
@@ -138,7 +152,7 @@ def inventory_registry(registry_path, group=None):
                      "approved": item.get("approved"), "models": models,
                      "qualityStatus": "NOT_VERIFIED"})
     summary = {"inspected": 0, "missingInCheckout": 0,
-               "hashMismatch": 0, "structuralIssues": 0, "noModelReferences": 0}
+               "hashMismatch": 0, "structuralIssues": 0, "evidenceGaps": 0, "noModelReferences": 0}
     for row in rows:
         if not row["models"]:
             summary["noModelReferences"] += 1
@@ -149,8 +163,11 @@ def inventory_registry(registry_path, group=None):
                 summary["hashMismatch"] += 1
             if "inspection" in model:
                 summary["inspected"] += 1
-                if model["inspection"]["issues"]:
+                classification = classify_glb_issues(model["inspection"])
+                if classification["hardFailures"]:
                     summary["structuralIssues"] += 1
+                if classification["evidenceGaps"]:
+                    summary["evidenceGaps"] += 1
     diagnostics = []
     for row in rows:
         for model in row["models"]:
@@ -167,6 +184,7 @@ def inventory_registry(registry_path, group=None):
             elif model.get("inspection", {}).get("issues"):
                 diagnostics.append({"id": row["id"], "path": model["path"],
                                     "cause": "GLB_STRUCTURAL_OR_EVIDENCE_ISSUE",
+                                    "classification": classify_glb_issues(model["inspection"]),
                                     "issues": model["inspection"]["issues"],
                                     "action": "inspect_model_and_evidence"})
     summary["diagnosticCount"] = len(diagnostics)
@@ -215,7 +233,8 @@ def main():
     summary = master.get("summary", {})
     if (not all(report["checks"].values()) or
             any(x["issues"] for x in report["glbInspections"]) or
-            summary.get("hashMismatch", 0) > 0):
+            summary.get("hashMismatch", 0) > 0 or
+            summary.get("structuralIssues", 0) > 0):
         raise SystemExit("RECIPE_REGRESSION_FAILED")
 
 if __name__ == "__main__":
