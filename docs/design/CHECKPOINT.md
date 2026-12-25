@@ -1024,3 +1024,10 @@
 - full engine Run `51745968858` は最新verifier修正を含み、照会時verify in_progress。修正前Run `51745941332` はKeyError `candidateRevision` により失敗。最新Runの成否は未確定。
 - 樹木候補を共通マスタへ登録する際にGLB実体のSHA256を `candidateRevision` に記録する実装commit `2127bba9f2915416ef62d96ce85ca7ba892a4229`。マスタ品質検査にSHA256照合（フィールドがある場合）を追加commit `4b6e309090d11513a9ea4389116873ff33acca22`。既存未登録SHAの旧候補は従来の構造検査で保護し、次回再登録時からSHA必須化へ進める。
 - 旧環境・既存良品・2D正本・DEV2公開は不変更。写真PBR権利確認、Cycles目視、実機性能未合格の樹木は引き続き配置不可。
+
+
+## 2026-12-25 修正後全体verify成功と樹木回帰テスト拡張
+- Run `51745968858` の `verify` jobはcompleted/success。旧 `candidateRevision` KeyErrorはこの検証ジョブでは解消。後続 `integrate / integrate` は照会時in_progressであり、統合・公開成功は未確認。
+- 樹木Run `51745941254` の寸法jobはsuccess、広葉樹/針葉樹prototypesは照会時in_progress。針葉樹20k上限修正後の実測は未確認。
+- `qa/test_tree_master_viewer_route.py` に生成器が立体葉メッシュを使用し旧icosphereを使わないこと、未承認固定、登録SHA256、既存良品保護がGLB書込みより先であることを検査する回帰テストを追加。commit `f684bc0c01b86d6fe26eb6c70d799ee2cc3d03f5`。追加テストのCI結果は未確認。
+- 品質不合格候補の2D配置・3D公開は引き続き禁止。統合ジョブ成功を樹木写実品質合格と混同しない。
