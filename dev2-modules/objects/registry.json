@@ -777,7 +777,7 @@
       }
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -865,7 +865,7 @@
       ]
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1041,7 +1041,7 @@
       ]
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1231,6 +1231,16 @@
       }
     },
     {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
       "id": "NATURE_REBUILD_WATERFALL",
       "name": "滝（再構築候補）",
       "categoryId": "map_tile",
@@ -1259,14 +1269,14 @@
         }
       },
       "reviewImages": {
-        "near": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.png",
-        "mid": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.png",
-        "far": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.png"
+        "near": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.jpg"
       },
       "viewerEnabled": true,
       "status": "candidate",
       "approved": false,
-      "active": true,
+      "active": false,
       "registrationReady": false,
       "visualReview": "pending",
       "materialSource": "Rock051",
@@ -1291,6 +1301,16 @@
       }
     },
     {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
       "id": "NATURE_REBUILD_SHALLOWS",
       "name": "浅瀬（再構築候補）",
       "categoryId": "map_tile",
@@ -1319,14 +1339,14 @@
         }
       },
       "reviewImages": {
-        "near": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.png",
-        "mid": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.png",
-        "far": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.png"
+        "near": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.jpg"
       },
       "viewerEnabled": true,
       "status": "candidate",
       "approved": false,
-      "active": true,
+      "active": false,
       "registrationReady": false,
       "visualReview": "pending",
       "materialSource": "Ground021",
@@ -1591,7 +1611,7 @@
       }
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1679,7 +1699,7 @@
       ]
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1767,7 +1787,7 @@
       ]
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2428,7 +2448,7 @@
       "revisesObjectId": "NATURE_REBUILD_ROAD"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2489,7 +2509,7 @@
       "revisesObjectId": "NATURE_REBUILD_ROCK"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2577,7 +2597,7 @@
       "revisesObjectId": "NATURE_REBUILD_SAND"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2665,7 +2685,7 @@
       "revisesObjectId": "NATURE_REBUILD_FORESTFLOOR"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2724,6 +2744,76 @@
         "height": 1
       },
       "revisesObjectId": "NATURE_REBUILD_SHRUB"
+    },
+    {
+      "photorealRevisionCycle": 1,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "id": "NATURE_REBUILD_RIVER_REVISION",
+      "name": "川・流水（再構築候補）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "candidateModel": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/candidate.json",
+      "candidateRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
+          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
+          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
+          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
+          "triangles": 784
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.jpg"
+      },
+      "viewerEnabled": true,
+      "status": "candidate",
+      "approved": false,
+      "active": false,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "materialSource": "Ground021",
+      "materialLicense": "CC0-1.0",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 0.3
+      },
+      "materialCandidateRequirements": {
+        "surfaceType": "water",
+        "materialName": "WaterOpticalSurface",
+        "transparent": true,
+        "geometry": "horizontal",
+        "flowDirection": "placement",
+        "flowSpeedMps": 1.4,
+        "runtimeEnabled": true
+      },
+      "revisesObjectId": "NATURE_REBUILD_RIVER"
     }
   ]
 }
