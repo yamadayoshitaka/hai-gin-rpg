@@ -1065,3 +1065,10 @@
 - Run `51747429954`：dimensions success、broadleaf prototype success、conifer prototype failure（実測20380三角形、上限20000超過）、register-candidates skipped。主枝補強で予測520tri増に対し実測+3120triとなったため、推定だけでは承認不可。
 - 原因を受け、針葉樹の生成tier数を13→12へ削減し、主枝の立体葉補強を維持する修正commit `e46ca4d69f765b2839e8cf76269147a89ce65d7a`。新しい実測とCycles実画像は未確認。
 - 同時期の全体Run `51747430006` はverify/integrate success。これは未合格樹木の2D配置/3D公開許可を意味しない。写真PBR/写実・Pixel 8a性能・個別ビューア審査未完了のため候補状態を維持。
+
+
+## 2026-12-25 針葉樹18840三角形で復帰・6方向Cycles実画像審査
+- Run `51748213624` はdimensions、broadleaf、conifer、register-candidatesすべてcompleted/success。Run `51748213618` はverify/integrate completed/success。
+- 実取得したartifacts `17833987797`（conifer）、`17833523318`（broadleaf）の各0/120/240度Cycles PNGを目視。比較画像は実成果物から作成。広葉樹12m×8m、16740三角形、針葉樹16m×5.5m、18840三角形。両方20k以内。
+- 針葉樹は前回17260三角形に比べ枝先・主枝に葉が増えたが、上部が極端に細く主幹の露出が大きい。広葉樹は枝葉の段状配列と大きな角形の葉が目立つ。両方とも写真級の写実品質はFAIL。改善には単純な葉の大きさ調整より樹冠密度の空間分布・自然な分枝と写真PBR材質の根本改善が必要。
+- 合成PBRは写真PBRとして認証しない。商用利用可能な実写真PBR、実機Pixel 8a負荷、個別ビューアでの写実合格は未達。共通マスタ候補のみ登録し、approved=false、registrationReady=false、2D配置・3D公開は禁止。旧環境変更禁止。
