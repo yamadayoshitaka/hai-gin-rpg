@@ -113,9 +113,10 @@ for tier in range(tiers):
  for k in range(count):
   # Phyllotactic spiral avoids stacked five-spoke branch rings while keeping mesh budget fixed.
   angle=(tier*count+k)*2.399963229728653+phase*.12+rng.uniform(-.14,.14) if args.species=="conifer" else phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
-  # Inner/outer branch reach varies by tier to break uniform conifer silhouette.
-  # Maintain the same branch and foliage polygon budgets.
-  branch_len=reach*rng.uniform(.72,1.08) if args.species=="conifer" else reach*rng.uniform(.58,1.05)
+  # Per-branch crown reach, rather than one tier-wide ring radius, avoids
+  # the artificial conifer shelf outline and broadleaf spherical bands.
+  # No extra meshes or triangles are introduced by this variation.
+  branch_len=reach*rng.uniform(.49,1.13) if args.species=="conifer" else reach*rng.uniform(.45,1.16)
   direction=Vector((math.cos(angle),math.sin(angle),0))
   origin=Vector((0,0,z+rng.uniform(-.72,.72) if args.species=="conifer" else z+rng.uniform(-.32,.32)))
   # Conifer limbs droop slightly, broadleaf limbs climb toward the canopy.
@@ -126,8 +127,9 @@ for tier in range(tiers):
   tapered(origin,tip,diameter*.13*(1-.65*t),.006,bark,6)
   side=Vector((-direction.y,direction.x,0))
   for q in range(3):
-   # Place twig clusters from inner crown to outer crown, with overlap between tiers.
-   at=(q+rng.uniform(.25,.85))/3.8
+   # Jitter each twig attachment independently to avoid regularly spaced tufts.
+   # Keep exactly three twig origins per branch to preserve the triangle budget.
+   at=min(.94,max(.12,(q+rng.uniform(.05,1.10))/3.8))
    p=origin.lerp(tip,at)
    for sign in (-1,1):
     end=p+direction*branch_len*rng.uniform(.10,.28)+side*sign*branch_len*rng.uniform(.20,.39)+Vector((0,0,branch_len*rng.uniform(-.16,.20)))
@@ -210,7 +212,7 @@ metadata={"species":args.species,"dimensions":{"species":args.species,"height_m"
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
  "pbrEvidence":pbr_evidence,"cyclesEvidence":None,
  "qualityBlockers":([] if pbr_evidence and pbr_evidence.get("pbrVerified") is True else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
- "geometryMethod":"staggered tapered branching, randomized vertical limb angles, batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
+ "geometryMethod":"staggered tapered branching, randomized vertical limb angles, varied branch reach and twig attachments, batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
 print(json.dumps(metadata))
