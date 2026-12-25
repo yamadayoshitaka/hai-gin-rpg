@@ -1,3 +1,9 @@
+## 2026-12-25 川Revision 5 生成実行中・実画像審査待ち
+- 4回目の近・中・遠画像をChatGPTが実際に確認し、暗い粒状水面・不自然な岸で不合格。共通マスタ `NATURE_REBUILD_RIVER_REVISION` の `visualReview=rejected`、cycle=4、証拠をコミット `7d5ff7d6` で記録。
+- Revision 5の生成コード修正 `2b14682d`。並列生成 Run `51799071425` の水系ジョブは `Build near/mid/far GLB and reimport Cycles evidence` 実行中（確認時点）。別Run `51799092568` も旧pushから重複起動。品質審査前に承認しない。
+- `registry.json` のレビュー更新で自然物生成が再起動しないようワークフロー修正 `2f7d1751`。変更前に起動したRunの競合は引き続き監視。
+- 川の5回目画像が得られ次第、ChatGPTによる近・中・遠の実画像審査が必要。5回目不合格なら上限到達で停止。承認0・2D配置0の状態を偽って更新しない。
+
 ## 2026-12-25 川4回目・構造改善実装（検証待ち）
 - 原因: 3回目Cycles画像で暗い粒状水面、矩形の灰色河岸、周辺地形との不自然な接続。
 - 対象: `dev2-modules/objects/unified/engine/nature/build_nature_blender.py`。河岸断面を平滑遷移へ変更、水面幅・透過・粗さを再設計、Cyclesデノイズを有効化。
