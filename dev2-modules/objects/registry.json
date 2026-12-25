@@ -1205,17 +1205,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_ROAD"
     },
     {
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "review_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null,
-        "rejectionReason": "Third Cycles near/mid/far JPGs show marble-like swirling photographic UVs and severe far-LOD texture stretching; not photoreal.",
-        "rejectionReference": "docs/design/CHECKPOINT.md"
+        "evidence": null
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
       "name": "岩・石（再構築候補）",
@@ -1225,21 +1223,21 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/candidate.json",
-      "candidateRevision": "502175977f8bc74e83059514e52bbd74868a6c3fd8b0b2ff0d743ef4780bb64c",
+      "candidateRevision": "72827e3b3479b27c22a82994019dec5ba65fc9c663dbfa1469ed94c03fd21809",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
-          "sha256": "502175977f8bc74e83059514e52bbd74868a6c3fd8b0b2ff0d743ef4780bb64c",
+          "sha256": "72827e3b3479b27c22a82994019dec5ba65fc9c663dbfa1469ed94c03fd21809",
           "triangles": 3968
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
-          "sha256": "b7248c9c7de30c8a464abfebacd5981d54db354cf86fcaa770d3f0e81151b83d",
+          "sha256": "e882226e94bba16c07bda0ebc1c9d0b1252d54f7630bf0898a10f8f9a16e5df8",
           "triangles": 960
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
-          "sha256": "e9d50134ffabd18528e033561158b3c7b76799daf2e0a87e7f15df3230724df7",
+          "sha256": "4f335e9e0146bca61ae8ce1ef166a3ffff04e1284338755b950f17ddf8475b96",
           "triangles": 196
         }
       },
@@ -1253,7 +1251,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
