@@ -70,7 +70,10 @@ def validate_bundle(directory):
         or "fixture" in source["sourceTitle"].lower()
         for source in evidence
     )
-    return {"pbrVerified": not synthetic, "syntheticFixture": synthetic, "sources": evidence}
+    # Provenance/format checks cannot establish that pixels are photographic or rights are genuine.
+    # A reviewer must independently verify source, commercial-use terms and texture content.
+    return {"pbrVerified": False, "syntheticFixture": synthetic,
+            "requiresManualPhotoAndLicenseReview": True, "sources": evidence}
 
 
 if __name__ == "__main__":
