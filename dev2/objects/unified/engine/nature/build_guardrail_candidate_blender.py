@@ -11,8 +11,8 @@ if not args: raise SystemExit("OUTPUT_DIR required")
 out=Path(args[0]).resolve();out.mkdir(parents=True,exist_ok=True)
 points=json.loads(Path(args[1]).read_text(encoding="utf-8"))["points"] if len(args)>1 else [[-4,0,0],[-2,0.25,0.05],[0,0.8,0.25],[2,1.55,0.6],[4,2.65,0.9]]
 if not isinstance(points,list) or len(points)<2 or len(points)>256: raise ValueError("2..256 road points required")
+if any(not isinstance(p,(list,tuple)) or len(p)!=3 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in p) for p in points): raise ValueError("finite numeric XYZ required")
 pts=[Vector(p) for p in points]
-if any(len(p)!=3 or not all(math.isfinite(float(v)) for v in p) for p in points): raise ValueError("finite XYZ required")
 if any((b-a).length<0.01 for a,b in zip(pts,pts[1:])): raise ValueError("duplicate road point")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def material(name,color,metal,rough):
