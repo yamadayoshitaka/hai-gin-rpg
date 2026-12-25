@@ -24,7 +24,7 @@ for lod,subdiv in (("near",64),("mid",32),("far",12)):
   for x in range(subdiv):
    i=y*(subdiv+1)+x
    faces.extend(((i,i+1,i+subdiv+2),(i,i+subdiv+2,i+subdiv+1)))
- mesh=bpy.data.meshes.new("OceanGrid_"+lod);mesh.from_pydata(verts,[],faces);mesh.update()
+ assert all(abs(verts[y*(subdiv+1)+x][2])<1e-9 for y in range(subdiv+1) for x in range(subdiv+1) if x in (0,subdiv) or y in (0,subdiv)), "OCEAN_PERIMETER_MUST_BE_FLAT"\n assert all(math.isfinite(z) for _,_,z in verts), "OCEAN_VERTEX_NONFINITE"\n mesh=bpy.data.meshes.new("OceanGrid_"+lod);mesh.from_pydata(verts,[],faces);mesh.update()
  uv=mesh.uv_layers.new(name="OceanUV")
  for poly in mesh.polygons:
   for li in poly.loop_indices:
@@ -41,7 +41,7 @@ for lod,subdiv in (("near",64),("mid",32),("far",12)):
  bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
  target=out/("ocean-"+lod+".glb")
  bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True)
- results.append({"lod":lod,"file":target.name,"triangles":len(faces),"bytes":target.stat().st_size,"grid":subdiv})
+ results.append({"lod":lod,"file":target.name,"triangles":len(faces),"bytes":target.stat().st_size,"grid":subdiv,"perimeterHeightMeters":0,"tileSizeMeters":32,"perimeterVerified":True})
 (out/"ocean-candidate.json").write_text(json.dumps({
  "objectId":"NATURE_OCEAN_SURFACE_CANDIDATE_001","categoryId":"map_tile",
  "approved":False,"registrationReady":False,"publicationAllowed":False,
