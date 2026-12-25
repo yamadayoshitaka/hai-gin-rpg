@@ -1357,3 +1357,10 @@
 - graph audit Run 51767110553 の失敗原因は新テストのbuildObjectGraph未import。commit 4e3ca5bc724ee56764fe267e3d64fd52b888c64aで修正、Run 51767271434 はsuccess。
 - 統合 Run 51767211500: 2D原本/件数テストは修正後PASS（ログにfail 0複数）。ただし verify_artifacts.py が NATURE_REBUILD_COBBLESTONE のactive=false未承認候補を拒否し失敗。これは品質合格を要求する場面でなく候補GLB実体検証であり、commit e8b605e97d897157f33822bb000fb9ee9e6b0fd1で inactive候補を検証対象として許容、registrationReady=trueは拒否。2D配置ゲートは変更しない。
 - 新統合Run 51767349306、full engine 51767349356、four-domain 51767349483 が起動。完了・公開は未確認。
+
+
+### 2026-12-25 統合成功と公開要求
+- Run 51767271290 isolated integration success。38 objects GLB実体/SHA検査PASS、map/graph等テスト成功、dev2ブランチへ c712f0e をpush。DEV2_PUBLISH_TOKENが存在し、公開先 repository_dispatch POSTは成功（ログ 'Immediate DEV2 publication requested'）。公開先Pagesのワークフロー成功・実画面表示は別途未確認。
+- Run 51767271434 object graph audit success（候補一覧・画像表示テスト含む）。
+- Run 51767211500 の古い統合失敗原因: verify_artifacts.pyが非active候補 NATURE_REBUILD_COBBLESTONE を拒否。commit e8b605e97d897157f33822bb000fb9ee9e6b0fd1 で候補の非activeを許容、registrationReady=trueは拒否。新run 51767349306 は実行中。
+- 注意: 127件の旧approved樹木/地形配置は現行写実品質証拠がないためcommit 99305ec01a58c1668082d9f761bc9b9fe6aa6639で撤回済み。0配置のまま。資産GLBは削除していない。
