@@ -137,8 +137,23 @@ def inventory_registry(registry_path, group=None):
                      "status": item.get("status"), "active": item.get("active"),
                      "approved": item.get("approved"), "models": models,
                      "qualityStatus": "NOT_VERIFIED"})
+    summary = {"inspected": 0, "missingInCheckout": 0,
+               "hashMismatch": 0, "structuralIssues": 0, "noModelReferences": 0}
+    for row in rows:
+        if not row["models"]:
+            summary["noModelReferences"] += 1
+        for model in row["models"]:
+            if model.get("issue") == "NOT_PRESENT_IN_CHECKOUT":
+                summary["missingInCheckout"] += 1
+            if model.get("sha256MatchesMaster") is False:
+                summary["hashMismatch"] += 1
+            if "inspection" in model:
+                summary["inspected"] += 1
+                if model["inspection"]["issues"]:
+                    summary["structuralIssues"] += 1
     return {"masterPath": str(registry_path), "group": group,
-            "mapTileCount": len(rows), "items": rows, "masterMutation": False}
+            "mapTileCount": len(rows), "summary": summary, "items": rows,
+            "masterMutation": False}
 
 
 def audit(group, recipes, glbs=None, registry=None):
@@ -174,8 +189,14 @@ def main():
     dest = Path(args.output)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False))
-    if not all(report["checks"].values()) or any(x["issues"] for x in report["glbInspections"]):
+    print(json.dumps({"group": report["group"], "checks": report["checks"],
+                      "masterSummary": (report["masterInventory"] or {}).get("summary"),
+                      "qualityStatus": report["qualityStatus"]}, ensure_ascii=False))
+    master = report["masterInventory"] or {}
+    summary = master.get("summary", {})
+    if (not all(report["checks"].values()) or
+            any(x["issues"] for x in report["glbInspections"]) or
+            summary.get("hashMismatch", 0) > 0):
         raise SystemExit("RECIPE_REGRESSION_FAILED")
 
 if __name__ == "__main__":
