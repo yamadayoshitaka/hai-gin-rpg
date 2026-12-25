@@ -132,22 +132,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 3611720,
-      "sha256": "0ec840cebbdcbada09482adaedf1522495d60442b3a8b50c0a546415a9db7e54",
+      "bytes": 3611724,
+      "sha256": "50486e08aeb9c7597df44534ed24aa1f51fc82e6a937a412c073105b2f6a03e4",
       "triangles": 16384
     },
     {
       "level": "mid",
       "file": "mid.glb",
       "bytes": 865944,
-      "sha256": "a49c25244c0b787fd6bf7db8e1672970b9c698845de7404626b715c6e7519714",
+      "sha256": "6afd4988347f930ceac3efcb35f323b347155afd1c68eac315ef07cfea353a86",
       "triangles": 4096
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 191292,
-      "sha256": "50bb3dde47266cf82a330544410d2e5b986babd208dca64645e88b2872c12e12",
+      "bytes": 191296,
+      "sha256": "5b7da63c2c92326f86f52135ab88e3558a7e71ea3528a7aa39dee5ccb31f3e49",
       "triangles": 784
     }
   ],
