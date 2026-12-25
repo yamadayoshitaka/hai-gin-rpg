@@ -1411,3 +1411,12 @@
 - commit c585df8f02a0ca4436955a250ca2e90b42ebbc4b: .github/workflows/dev2-volumetric-trees.ymlの登録時assertにactive=false,registrationReady=falseを追加し、並列広葉樹/針葉樹Blender・Cycles生成を起動。Run 51772770808 は確認時点pending。
 - commit 1e3e937ad9ff10ade082977a50dc3d68a69e9b94: バッチが未承認候補を再活性化しない回帰テスト追加。
 - 造形改良はcommit 670647b5、樹木の写実合格・実画像審査・商用許諾済み写真PBR・Pixel 8a実機計測は未達。生成成功だけで品質合格にしない。旧環境・既存良品は変更しない。
+
+
+### 2026-12-25 オブジェクト一覧全カテゴリ品質ゲートの是正
+- DETAIL-DESIGN.md MUST 1/2/5を再照合。全GLB候補は一覧・個別ビューア閲覧可、未承認はカテゴリにかかわらず2D配置不可。
+- commit ebb3bc97494cff3da06e48f3a1c28ecc3a20f4c4: object-graph.mjs mapPreviewObjects の2D配置判定から status=candidate / approved=false を除外。家具・ガードレール・人物等で未承認が配置可能と判定される経路を閉じた。
+- commit 3301cc223335c01b12c474d1371d1bb1f9d74cad: 全候補の2D禁止・候補個別レビューの回帰テスト。
+- commit a7e446489cf89deef092d58201340d3e392532d9: オブジェクト一覧の個別GLB品質確認リンクを全カテゴリ共通の登録GLB・graph解決条件へ統一。
+- commit 4f3fda5f37359ab6be16a065e4a29136ea9b1baa: 全カテゴリ品質確認リンクの回帰テスト。
+- 本変更はdev2-objectsのソース実装・テスト追加まで。Actions結果、dev2統合、公開版HTML/GLB実表示、Pixel 8a確認は未検証。品質ゲート緩和・旧環境変更なし。
