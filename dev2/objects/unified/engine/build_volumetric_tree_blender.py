@@ -66,7 +66,7 @@ def tapered(a,b,r1,r2,material,sides=7):
 # Leaf blades and conifer needle sprays are actual meshes, not billboard cards or ico-sphere blobs.
 # Batch all leaf/needle geometry per material to avoid hundreds of Blender object operators.
 leaf_batches=[{"vertices":[],"faces":[]} for _ in foliage]
-def leaf_blade(center,forward,side,length,breadth,material_index):
+def leaf_blade(center,forward,side,length,breadth,material_index,needle=False):
  f=Vector(forward).normalized();s=Vector(side).normalized()
  center=Vector(center)
  tip=center+f*length
@@ -76,6 +76,14 @@ def leaf_blade(center,forward,side,length,breadth,material_index):
  right=center+f*(length*.42)-s*breadth
  mid=center+f*(length*.52)+Vector((0,0,length*.12))
  batch=leaf_batches[material_index%len(foliage)]
+ if needle:
+  # Two triangular faces per thin, bent needle, instead of four broadleaf faces.
+  # Reinvest the saved triangles in more independent needle directions.
+  offset=len(batch["vertices"])
+  ridge=center+f*(length*.52)+Vector((0,0,length*.08))
+  batch["vertices"].extend([tuple(center),tuple(center+f*(length*.45)+s*breadth),tuple(ridge),tuple(tip)])
+  batch["faces"].extend([(offset,offset+1,offset+2),(offset+1,offset+3,offset+2)])
+  return
  offset=len(batch["vertices"])
  batch["vertices"].extend([tuple(center),tuple(left),tuple(mid),tuple(right),tuple(tip)])
  batch["faces"].extend([(offset,offset+1,offset+2),(offset,offset+2,offset+3),
@@ -134,8 +142,10 @@ for tier in range(tiers):
        azimuth=azimuth_base+j*math.pi+rng.uniform(-.22,.22)
        lateral=(side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))).normalized()
        center=origin.lerp(end,(n+.75)/4.7)+lateral*branch_len*.085
-       leaf_blade(center,(twig*.35+lateral*.90).normalized(),lateral.cross(twig)+direction*.20,
-                  max(.12,branch_len*.19),max(.022,branch_len*.026),(tier+k+n+j)%3)
+       for split in (-1,1):
+        spoke=(lateral+twig*split*.48+Vector((0,0,split*.20))).normalized()
+        leaf_blade(center+spoke*branch_len*.025,(twig*.35+spoke*.90).normalized(),spoke.cross(twig)+direction*.20,
+                   max(.12,branch_len*.19),max(.022,branch_len*.026),(tier+k+n+j+split)%3,needle=True)
     if args.species!="conifer":
      # Crown-volume clusters: each twig carries a three-dimensional leaf rosette,
      # not six nearly collinear blades on a single twig. No additional triangles.
@@ -155,9 +165,11 @@ for tier in range(tiers):
    for needle in range(2):
     center=origin.lerp(tip,(needle+.65)/2.8)
     lateral=side*(1 if needle==0 else -1)
-    leaf_blade(center,direction*.45+lateral*.75+Vector((0,0,.25)),
-               lateral.cross(direction+Vector((0,0,.2))),
-               max(.14,branch_len*.20),max(.021,branch_len*.025),(tier+k+needle)%3)
+    for split in (-1,1):
+     spoke=(lateral+Vector((0,0,split*.32))).normalized()
+     leaf_blade(center+spoke*branch_len*.025,direction*.45+spoke*.75+Vector((0,0,.25)),
+                spoke.cross(direction+Vector((0,0,.2))),
+                max(.14,branch_len*.20),max(.021,branch_len*.025),(tier+k+needle+split)%3,needle=True)
 flush_leaves()
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
