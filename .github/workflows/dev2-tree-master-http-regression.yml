@@ -1,0 +1,40 @@
+name: DEV2 tree master HTTP fail-closed regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'qa/test_tree_master_http.py'
+      - 'qa/register_volumetric_tree_candidates.py'
+      - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/viewer.html'
+      - 'dev2-modules/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_*/candidate.glb'
+      - '.github/workflows/dev2-tree-master-http-regression.yml'
+permissions:
+  contents: read
+jobs:
+  master-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate master-first viewer candidate HTTP routes and quality lock
+        run: |
+          python3 -m unittest discover -s qa -p test_tree_master_http.py -v
+      - name: Preserve fail-closed candidate contract
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('dev2-modules/objects')
+          items=json.loads((root/'registry.json').read_text(encoding='utf-8'))['items']
+          for species in ('BROADLEAF','CONIFER'):
+              oid='NATURE_TREE_VOLUMETRIC_'+species+'_CANDIDATE'
+              x=next(y for y in items if y['id']==oid)
+              assert x['status']=='candidate' and x['viewerEnabled'] is True
+              assert x['approved'] is False and x['registrationReady'] is False
+              assert x['visualReview']=='pending'
+              assert all(x['qualityReview'][k] is False for k in ('photorealistic','geometry','pbrMaterials','seams','mobilePerformance'))
+              assert (root/x['candidateModel']).is_file()
+              print('VIEWER_ONLY_NOT_APPROVED',oid)
+          PY
