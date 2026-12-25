@@ -11,8 +11,9 @@ for item in rows:
         # Inactive revision candidates are review-only; never activate them for 2D placement.
         if ident.endswith('_REVISION'):
             assert item.get('active') is False and item.get('qualityReview', {}).get('evidence') is None, ident
-        else:
-            assert item.get('active') is not False, ident
+        # Newly registered CC0 candidates are also inactive until full photoreal review.
+        # Old prototypes may still carry active=True; neither is 2D-placeable.
+        assert item.get('registrationReady') is not True, ident
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
         assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident

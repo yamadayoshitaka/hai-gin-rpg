@@ -81,9 +81,22 @@ def surface(recipe,sample,mat,n):
         # Photogrammetry microrelief plus multiscale landform, shared zero microrelief edges.
         z=(sample(u*2,v*2)*amp+.09*field((x*.9,y*.9,2)))*edge
         if shape=='mountain':
-            ridge=max(0,1-math.hypot(x*.45,y*.42))**1.1
-            z+=ridge*(3.4+1.25*field((x*.6,y*.6,5))+.36*field((x*3,y*3,7)))
-        if shape=='cliff':z+=1.6*(v*v)+.22*field((x,y,3))*edge
+            # Asymmetric multi-ridge massif instead of a solitary symmetric cone.
+            # The broad parent ridge has three offset peaks and eroded saddles;
+            # taper to zero at the mesh boundary for future terrain blending.
+            ridge=max(0,1-math.hypot((x+.20)*.34,(y-.12)*.43))**1.4
+            peak_a=max(0,1-math.hypot((x+.72)*.83,(y-.22)*.82))**1.9
+            peak_b=max(0,1-math.hypot((x-.65)*.95,(y+.48)*.88))**2.0
+            peak_c=max(0,1-math.hypot((x-.05)*1.25,(y-.78)*1.1))**2.3
+            erosion=.28*field((x*2.1,y*2.1,5))+.12*field((x*5,y*5,7))
+            z+=edge*(1.55*ridge+2.45*peak_a+2.05*peak_b+1.15*peak_c+erosion*ridge)
+        if shape=='cliff':
+            # A continuous irregular escarpment: the vertical face and its
+            # recessed ledges are part of the mesh, not just a textured plane.
+            face_center=.42+.10*math.sin(x*1.3)+.06*field((x*1.5,0,9))
+            rise=max(0,min(1,(v-face_center)/.22))
+            terrace=.16*math.sin(x*2.3+v*4.1)*rise
+            z+=edge*(1.95*rise+terrace+.20*field((x*2,y*2,3)))
         if shape in ('river','shallows'):
             z-= (.34 if shape=='river' else .14)*(.6+.4*math.cos(x*1.2))
             z+=.09*y
@@ -283,15 +296,17 @@ def liquid(recipe,n,folder):
     def point(u,v):
         width=2.5+.15*math.sin(v*math.tau)
         x=(u-.5)*width+.18*math.sin(v*math.tau);y=(v-.5)*4
-        wave=.012*math.sin(u*28+v*17)+.008*math.sin(v*43-u*8)
+        # Low-amplitude coherent surface ripples: prevent granular high-frequency
+        # water appearance in Cycles and the baked mobile GLB normal map.
+        wave=.0035*math.sin(v*13+u*3)+.0018*math.sin(v*23-u*5)
         if shape=='waterfall':return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave,3.6*v)
         return x,y,.09*y+wave+(.025 if shape=='river' else -.025)
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
-    tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=34;tex.inputs['Detail'].default_value=3
+    tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=7;tex.inputs['Detail'].default_value=2
     coords=nodes.new('ShaderNodeTexCoord');links.new(coords.outputs['UV'],tex.inputs['Vector'])
-    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.35;bump.inputs['Distance'].default_value=.014
+    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.12;bump.inputs['Distance'].default_value=.004
     links.new(tex.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],b.inputs['Normal'])
     image=bpy.data.images.new('BakedWaterNormal',width=256 if n<30 else 512,height=256 if n<30 else 512,alpha=False)
     image.colorspace_settings.name='Non-Color'

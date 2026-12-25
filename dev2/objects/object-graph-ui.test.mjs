@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {buildObjectGraph,mapPreviewObjects} from './object-graph.mjs';
 import {spawnSync} from 'node:child_process';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 test('object list uses central graph and links to the individual GLB viewer',()=>{
@@ -187,4 +188,34 @@ test('nature release integrity gate verifies protected revision candidate GLBs a
  assert(source.includes("revision['active'] is False"));
  assert(source.includes('for x in new+revisions+trees:'));
  assert(source.includes('if x in new or x in revisions:'));
+});
+
+test('inactive unapproved GLB candidates remain visible for 3D review but cannot be placed',()=>{
+ const page=read('registry.html');
+ assert(page.includes("x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')"));
+ assert(page.includes("graph.resolve(x.id,{allowCandidate:true})"));
+ assert(page.includes('const canPlace=selectable&&placeable.has(x.id)'));
+ assert(page.includes('未承認・個別3D確認のみ'));
+ const data=JSON.parse(read('registry.json'));
+ const candidate=data.items.find(x=>x.status==='candidate'&&x.active===false&&x.viewerEnabled===true&&x.candidateModel);
+ assert(candidate,'expected inactive candidate in master');
+ const graph=buildObjectGraph(data,{files:[]});
+ assert.equal(graph.resolve(candidate.id,{allowCandidate:true}).ok,true);
+ assert.equal(mapPreviewObjects(data).has(candidate.id),false);
+});
+test('individual nature JPG previews appear on the central object list',()=>{
+ const page=read('registry.html');
+ assert(page.includes('reviewImages?.near'));
+ assert(page.includes('near\\.(?:jpg|png)'));
+ assert(page.includes("img.src='./'+preview"));
+ const data=JSON.parse(read('registry.json'));
+ assert(data.items.some(x=>x.reviewImages?.near?.endsWith('/near.jpg')));
+});
+test('object-list inline module parses as JavaScript',()=>{
+ const html=read('registry.html');
+ const begin='<script type="module">',end='</script>';
+ const from=html.indexOf(begin),to=html.indexOf(end,from+begin.length);
+ assert(from>=0&&to>from,'inline object-list module missing');
+ const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:html.slice(from+begin.length,to),encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
 });
