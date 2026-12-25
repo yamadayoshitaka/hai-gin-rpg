@@ -1645,3 +1645,7 @@
 - Road fifth GLB was registered as pending, and actual near/mid/far Cycles JPGs were inspected. Despite relief and texture updates, the output remains a thin isolated brown slab with insufficient visible road cross-section, granular scale and terrain blending. Fifth photoreal review REJECTED and max-cycle stop recorded in registry commit `8e40cb20` (`approved=false`, `photorealRevisionState=rejected_max_cycles`).
 - Road must NOT be regenerated with a reset counter or approved/placed in 2D; a distinct terrain architecture redesign and new explicit decision is required. Rock cycle 5 remains rejected. River still cycle 2 rejected at review time despite successful water generation, pending distinct staged candidate.
 - Object master -> individual GLB real quality -> approval -> authoritative 2D save -> 3D is unchanged; no field rendering claim.
+
+## 2026-12-25 exhausted candidate isolation
+- `stage_candidates.py` change `2c7abdf9`: after validating source/GLB evidence and checking unchanged hashes, explicitly skip changed assets whose prior revision is cycle 5 AND visualReview rejected. Emit `EXHAUSTED_CANDIDATE_SKIPPED` and preserve existing candidate GLBs, registry entry and quality counter; continue staging unrelated valid candidates (e.g. river).
+- This prevents road/rock terminal rejection from causing all-or-nothing mixed-batch preflight failures. Other cycle-5 states remain fail-closed. Never automatically approve, map-place or reset revision counters. Verification by subsequent GitHub Actions pending.
