@@ -24,7 +24,10 @@ const items=data.items.filter(valid);
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
-const placeable=mapPreviewObjects(data);
+let placeable=new Map();
+try { placeable=mapPreviewObjects(data); }
+catch(e) { console.error('DEV2 2D placement eligibility:',e); }
+// Placement fails closed when validation is unavailable; inventory and GLB review stay visible.
 const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
 const approvedPlaceable=items.filter(x=>placeable.has(x.id)).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
