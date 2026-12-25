@@ -11,7 +11,14 @@ def write(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
 def validate(src,recipe):
     meta=json.loads((src/'candidate.json').read_text())
     assert meta['recipe']==recipe and meta['approved'] is False and meta['visualApproved'] is False
-    assert meta['cyclesRendered'] is True and meta['source']['license']=='CC0-1.0'
+    assert meta['cyclesRendered'] is True
+    source=meta['source']
+    authentic=(source['license']=='CC0-1.0' and source.get('source','').startswith('https://ambientcg.com/'))
+    original=(recipe['key']=='road' and source['asset']=='Ground039' and
+              source['license']=='original-generated-by-project' and
+              source.get('source')=='generated:SilverReign/compacted-earth-road-v1' and
+              'NOT ambientCG photography' in source.get('provenance',''))
+    assert authentic or original, 'unverified source provenance/license'
     assert meta['source']['asset']==recipe['source']
     assert meta['validation']['errors']==meta['validation']['warnings']==0
     assert [m['level'] for m in meta['models']]==['near','mid','far']
@@ -97,7 +104,7 @@ def stage(output,root=ROOT,keys=None):
              'candidateRevision':lods['near']['sha256'],'candidateLodModels':lods,
              'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods},'viewerEnabled':True,
              'status':'candidate','approved':False,'active':False,'registrationReady':False,
-             'visualReview':'pending','materialSource':recipe['source'],'materialLicense':'CC0-1.0',
+             'visualReview':'pending','materialSource':meta['source']['source'],'materialLicense':meta['source']['license'],
              'collision':{'type':'none' if plant else 'static_obstacle' if prop else 'mesh','walkable':not (water or prop or key in ('lava','cliff'))},
              'dimensions':{'width':1 if plant else 4,'depth':1 if plant else 4,'height':3.6 if shape=='waterfall' else 1 if prop else .3}}
         if meta.get('surfaceRelief') is not None:row['surfaceRelief']=meta['surfaceRelief']
