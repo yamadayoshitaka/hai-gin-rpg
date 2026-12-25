@@ -740,3 +740,8 @@
 ## 2026-12-25 海面波形・水材質改修と生成器構文回帰
 - Run `51725126739` は `Generate three ocean LOD review candidates` で失敗。生成器に改行が文字列 `\\n` として混入した不正Pythonソースが原因と判断し、実改行へ修正。波形を3周波数合成、非金属水材質（IOR 1.333、roughness .11）とスムーズ法線に変更（commit `87be5628`）。
 - `.github/workflows/dev2-ocean-candidate-review.yml` にBlender準備より前の `python3 -m py_compile` を追加（commit `362a43fd`）。Run `51725302323` 起動、結果未確認。海GLB・マスタ登録・2D配置・3D公開は未完了で、品質ゲートを維持。
+
+
+## 2026-12-25 設計整合性最適化・海CI構文エラー再修正
+- `DETAIL-DESIGN.md` 冒頭に現行判断基準・工程優先順・海/樹木/200区画の実状を統合し、重複節5Iを5Nへ改番（commit `117e5baa`）。履歴・品質ゲート・既存100区画を保持。
+- Ocean Run `51725302323` はPython構文検査で失敗。`build_ocean_candidate_blender.py` に残っていたリテラル `\\n` を実改行へ置換（commit `f65cb220`）。修正後のCI完了・海の写実合格は未確認。既存マスタ・2D・公開は変更していない。
