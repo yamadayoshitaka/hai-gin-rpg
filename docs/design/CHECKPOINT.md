@@ -900,3 +900,9 @@
 - `30463401`: 広葉樹の非周期枝階層を9→7に削減。上限緩和なし。次のActionsで三角形数とCycles画像を再確認するまで合格扱い禁止。
 - `52da4dba` / `31cba630`: 樹皮/葉の各Base Color・Normal・Roughnessを合成PNGで作り、両樹種のBlender `--pbr-dir` ノード接続を別工程で実行するsmokeを追加。これは**写真PBR素材の権利・品質証拠ではない**。smokeで生成するGLBも未承認・未公開。
 - 最新の合成PBR smoke込みRunは未確認。素材ライセンス実証、写実品質、Android性能、マスタ昇格、2D/3D反映は未完了。既存良品と旧環境を維持。
+
+
+## 2026-12-25 樹木オブジェクトマスタ起点の再監査
+- 現行`dev2-modules/objects/registry.json`には既存`NATURE_TREE_BROADLEAF_001`と`NATURE_TREE_CONIFER_001`が登録されており、`viewerEnabled:true`、`candidateModel:unified/engine/candidates/.../tree-near.glb`。これは**既存採用造形**のレコードであり、今回の新volumetric生成GLBを登録済み・実表示済みとみなしてはならない。既存良品は上書き禁止。
+- 新しいvolumetric GLBは現状Actions artifactのみ。**絶対経路の「新GLBを共通マスタ候補登録→オブジェクト一覧→個別3D実描画」は未完了**。生成・レンダリング・マスタ反映を同一と誤認しない。正式な新候補IDとGLB実体のリポジトリ配置が揃うまで一覧の完了宣言禁止。候補は`approved:false`・2D配置不可。
+- Run `51737635224`では両樹種の合成PBR smokeが`missing/empty texture`で失敗（合成PNGの圧縮サイズが128B未満）。`fd2a7208`で非一様RGB生成、`7e9a041d`でPNG行フィルタを正規化。新Runの実結果待ち。写実審査・正式マスタ登録・2D/3D公開は未完了。
