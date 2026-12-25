@@ -616,3 +616,9 @@
 - 共通Blender環境ゲート導入後の草原Run `51719398985` は completed/success。GLB生成・構造検査・再読み込み・Cycles三方向画像・成果物アップロードまで完了。成果物 `dev2-meadow-3d-geometry-unapproved`（artifact `17822429322`、4,912,283 bytes）。写実品質の承認ではない。
 - ガードレールRun `51719394463` はGLB生成と構造検査成功、画像化で失敗。原因はBlender 5.0.1で削除された `BLENDER_EEVEE_NEXT` 識別子。エンジン列挙から使用可能な `BLENDER_EEVEE` を選ぶよう修正（`b5a39e5a`）。
 - 修正後ガードレールRun `51719591888` は実行中。個別PNGの生成・実画像品質・2D配置・3D表示は未確認。未承認を維持。
+
+
+## 2026-12-25 ガードレール画像化のEGL依存解消
+- Run `51719591888` はGLB生成・構造検査成功、PNGレンダリング失敗（exit 134）。ログに `Couldn't open libEGL.so.1`。Blender 5のEeveeはヘッドレス環境のEGL依存で停止。
+- `.github/workflows/dev2-guardrail-candidate-review.yml` の個別画像化をCycles CPU（12サンプル）に変更（`3786b980`）。草原レビューで成功した方式へ統一。画像化の再実行結果は未確認。
+- ガードレールは未承認のまま。写実品質確認・2D配置・3D公開は未実施。
