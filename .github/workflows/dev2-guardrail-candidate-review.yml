@@ -1,0 +1,84 @@
+name: DEV2 Blender guardrail candidate review
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py'
+      - '.github/workflows/dev2-guardrail-candidate-review.yml'
+permissions:
+  contents: read
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Check Blender availability before installing
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import bpy; print("BLENDER_OK", bpy.app.version_string)'
+      - name: Generate unapproved curved guardrail GLB
+        run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py -- "$RUNNER_TEMP/guardrail-review"
+      - name: Validate exported geometry and fail-closed metadata
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          import importlib.util
+          root=Path('dev2-modules/objects/unified/engine/nature')
+          spec=importlib.util.spec_from_file_location('audit',root/'audit_asset_categories.py')
+          mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+          p=Path(os.environ['RUNNER_TEMP'])/'guardrail-review'
+          glb=p/'guardrail-curved-candidate.glb'
+          report=mod.inspect_glb(glb)
+          failures=mod.classify_glb_issues(report)['hardFailures']
+          assert glb.stat().st_size>1000 and report.get('triangleCount',0)>100,report
+          assert not failures,failures
+          metadata=json.loads((p/'guardrail-curved-candidate.json').read_text())
+          assert metadata['objectId']=='FIELD_GUARDRAIL_001'
+          assert metadata['approvalRequired'] is True
+          assert metadata['registrationReady'] is False
+          assert metadata['publicationAllowed'] is False
+          registry=json.loads(Path('dev2-modules/objects/registry.json').read_text())
+          obj=next(x for x in registry['items'] if x['id']=='FIELD_GUARDRAIL_001')
+          assert obj['approved'] is False and obj['registrationReady'] is False
+          (p/'glb-audit.json').write_text(json.dumps(report,indent=2))
+          print('UNAPPROVED_GUARDRAIL_AUDIT_OK',glb.stat().st_size,report['triangleCount'])
+          PY
+      - name: Render individual GLB review image in Blender
+        run: |
+          blender -b --python-exit-code 1 --python-expr '
+          import bpy,os,math
+          from mathutils import Vector
+          p=os.path.join(os.environ["RUNNER_TEMP"],"guardrail-review")
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.import_scene.gltf(filepath=os.path.join(p,"guardrail-curved-candidate.glb"))
+          world=bpy.context.scene.world
+          if world: world.color=(0.45,0.45,0.45)
+          bpy.ops.object.light_add(type="AREA",location=(2,-5,8))
+          bpy.context.object.data.energy=1300
+          bpy.context.object.data.shape="DISK";bpy.context.object.data.size=7
+          bpy.ops.object.camera_add(location=(10,-13,9))
+          camera=bpy.context.object
+          target=Vector((0,0,0.65))
+          camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
+          bpy.context.scene.camera=camera
+          scene=bpy.context.scene
+          scene.render.engine="BLENDER_EEVEE" if bpy.app.version<(4,2,0) else "BLENDER_EEVEE_NEXT"
+          scene.render.resolution_x=1200;scene.render.resolution_y=750;scene.render.resolution_percentage=100
+          scene.render.image_settings.file_format="PNG"
+          scene.render.filepath=os.path.join(p,"guardrail-individual-review.png")
+          bpy.ops.render.render(write_still=True)
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-guardrail-unapproved-review
+          path: ${{ runner.temp }}/guardrail-review/
+          retention-days: 14
