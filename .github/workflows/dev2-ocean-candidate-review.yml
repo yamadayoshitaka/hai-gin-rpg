@@ -30,7 +30,7 @@ jobs:
           assert not any(m[k] for k in ('approved','registrationReady','publicationAllowed','registryMutation','mapMutation','visualReviewPassed','photorealismVerified'))
           assert len(m['models'])==3
           for item in m['models']:
-              b=(root/item['file']).read_bytes()
+              assert item['perimeterVerified'] is True and item['perimeterHeightMeters']==0 and item['tileSizeMeters']==32\n              b=(root/item['file']).read_bytes()
               assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
               n,typ=struct.unpack_from('<I4s',b,12)
               assert typ==b'JSON'
