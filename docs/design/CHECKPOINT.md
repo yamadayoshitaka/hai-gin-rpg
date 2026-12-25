@@ -1446,3 +1446,10 @@
 - commit f60edabfd353aae3eb497eb16f468265e4177f72: 一覧のリンク・品質状態表示の回帰テスト追加。
 - commit ab8c5f596a2be9d4b147850b924feaf3f4c461fa: dev2-parallel-asset-regression.ymlの6カテゴリ（vegetation,trees,rock_mountain,roads,water,other_terrain）を一覧/グラフ更新でも実行し、各JSONレポートの存在と構文を検査。カテゴリ別検査の失敗は他カテゴリの生成を停止させない。
 - 上記はソースコミット完了。Actionsの成功、GLB実生成・Cycles目視、統合・公開・Pixel 8aの表示は未確認。未合格候補の2D配置禁止と既存良品保護を継続。
+
+
+### 2026-12-25 樹木3方向Cycles実画像を共通マスタへ連結
+- commit aff9ab74a6c852f7d187bc1ebe028a9e81547099: register_volumetric_tree_candidates.pyが広葉樹・針葉樹の0/120/240度PNGを必須検証（PNG署名・640×640・サイズ）して各候補ディレクトリにnear/mid/far.pngとして保存し、reviewImagesを共通マスタへ登録。near/mid/farは撮影方向の表示用キーであり、別LOD品質の証拠ではない。
+- commit a7f8c2f5a9a9c2180a1dda375799e4ef6799c025: dev2-volumetric-trees.ymlで各樹種3枚の実Cycles画像をartifactsから候補登録ジョブへ転送し、マスタ内画像実体を検証。
+- commit 4d953154816de17442daff38086c051b81fc4848: PNG登録・品質ゲート維持の回帰テスト。
+- 実GLB/PNGの再生成・候補登録・公開画面での閲覧はActions完了確認前。候補status=candidate、active=false、approved=falseを厳守。画像だけで写実合格にしない。独立6カテゴリ監査も継続。
