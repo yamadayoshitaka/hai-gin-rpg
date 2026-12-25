@@ -24,10 +24,10 @@ for iy in range(N):
   quad((x,y,z(x,y)),(x+d,y,z(x+d,y)),(x+d,y+d,z(x+d,y+d)),(x,y+d,z(x,y+d)),0)
 # Curved, tapered blades with a raised midrib; no alpha cards.
 # The base terrain remains a review-only placeholder, not the registered tile.
-for k in range(3600):
- x=rng.uniform(-1.98,1.98);y=rng.uniform(-1.98,1.98);h=rng.uniform(.075,.31)
+for k in range(5200):
+ x=rng.uniform(-1.98,1.98);y=rng.uniform(-1.98,1.98);h=rng.uniform(.085,.34)
  a=rng.random()*math.tau;dx=math.cos(a);dy=math.sin(a)
- width=rng.uniform(.004,.011);lean=rng.uniform(.02,.10)
+ width=rng.uniform(.009,.020);lean=rng.uniform(.035,.12)
  base=z(x,y);mi=1+rng.randrange(len(greens))
  # Three height stations produce a curved, narrowing leaf rather than a needle.
  stations=[]
@@ -40,7 +40,7 @@ for k in range(3600):
   for j in range(2):
    quad(lower[j],lower[j+1],upper[j+1],upper[j],mi)
 # Real 3D flowers: tapered stalk and radial petal triangles.
-for k in range(135):
+for k in range(180):
  x=rng.uniform(-1.9,1.9);y=rng.uniform(-1.9,1.9);base=z(x,y);h=rng.uniform(.16,.40)
  a=rng.random()*math.tau;off=.035
  quad((x-.005,y,base),(x+.005,y,base),(x+off+.004,y,base+h),(x+off-.004,y,base+h),6)
@@ -62,5 +62,5 @@ for poly,mi in zip(mesh.polygons,indices):poly.material_index=mi
 for m in materials:m.use_backface_culling=False
 bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
-(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":3600,"flowers":135,"tileMeters":4,"grassHeightMeters":[0.075,0.31],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"curved-three-station-midrib","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
+(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.085,0.34],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"dense-wide-curved-midrib","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
