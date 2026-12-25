@@ -331,10 +331,11 @@ def liquid(recipe,n,folder):
     # Revision 4's low transmission and high roughness made the entire channel
     # resemble a grey granular slab. Preserve the physical water IOR.
     is_river=recipe['shape'] in ('river','shallows')
-    mat,b=principled('WaterOpticalSurface',(.72,.88,.91) if is_river else (.78,.91,.94),
-                    .075 if is_river else .16)
+    is_shallows=recipe['shape']=='shallows'
+    mat,b=principled('WaterOpticalSurface',(.83,.92,.94) if is_shallows else ((.72,.88,.91) if is_river else (.78,.91,.94)),
+                    .045 if is_shallows else (.075 if is_river else .11))
     b.inputs['IOR'].default_value=1.333
-    b.inputs['Transmission Weight'].default_value=.72 if is_river else .48
+    b.inputs['Transmission Weight'].default_value=.90 if is_shallows else (.72 if is_river else .48)
     b.inputs['Alpha'].default_value=1.0
     mat.diffuse_color=(.72,.88,.91,1)
     mat.use_backface_culling=False
@@ -346,8 +347,12 @@ def liquid(recipe,n,folder):
         # Low-amplitude coherent surface ripples: prevent granular high-frequency
         # water appearance in Cycles and the baked mobile GLB normal map.
         wave=.0055*math.sin(v*9+u*2)+.0028*math.sin(v*17-u*3)
-        if shape=='waterfall':return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave,3.6*v)
-        return x,y,.09*y+wave+(-.10 if shape=='river' else -.045)
+        if shape=='waterfall':
+            # Revision 2: broad, smoothly billowing water with independent
+            # thickness, instead of a single planar cloth surface.
+            billow=.055*math.sin(14*v+4*u)+.028*math.sin(29*v-8*u)
+            return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave+billow,3.6*v)
+        return x,y,.09*y+wave+(-.10 if shape=='river' else -.075)
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
@@ -368,10 +373,10 @@ def liquid(recipe,n,folder):
     if shape=='waterfall':
         rng=random.Random(792)
         foam,fb=principled('AeratedWhitewater',(.85,.91,.90),.36)
-        fb.inputs['Alpha'].default_value=.40;foam.surface_render_method='DITHERED'
+        fb.inputs['Alpha'].default_value=.67;foam.surface_render_method='DITHERED'
         fv=[];ff=[];fu=[]
-        for i in range(max(12,int(n*2.4))):
-            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.09,.40);width=rng.uniform(.0015,.0055)
+        for i in range(max(30,int(n*4.5))):
+            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.13,.54);width=rng.uniform(.003,.009)
             off=len(fv)
             for j in range(5):
                 t=j/4;v=min(.995,v0+t*length)
