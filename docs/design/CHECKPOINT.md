@@ -1372,3 +1372,10 @@
 - 物理検証は承認済み実行ゲートを維持。commit 3cb9457fe71e6a0118c7ca67d393ff13fdc69131 で NOT_APPROVED時に個別GLBビューアへ誘導。commit c9a8550e7df62fd4a67bba3e45ceef7c4dcdd7dd のActions統合・監査成功。
 - 個別GLB viewer.html は画面構成マスタ障害で読込全停止しないよう変更、LOD証拠JPG表示対応 commit 396e3b2e58aaf38bc370e7f87cbe2394a50928ab。2D配置/ゲーム実行の承認ゲートは緩和しない。
 - 未完: 公開先が最新HTMLを配信するか、実機個別GLBが表示できるか、公開先Actions結果の検証。
+
+
+### 2026-12-25 全オブジェクトの3D品質確認導線を一括修正
+- 実機報告: 針葉樹だけでなく全オブジェクトの3D品質確認が物理・アクション検証へ遷移し、NOT_APPROVEDで停止。個別の木の問題でなく一覧共通導線として扱う。
+- 修正 commit 3e2846380713850eba5ee421b290817c14852052: registry.htmlの全カテゴリの個別GLB確認リンクをURL APIで同一階層 viewer.html に統一し、view=quality とキャッシュ識別子を付与。画面文言を物理検証と明確に区別。2D配置リンクは現行 isPhotorealisticApproved 合格を必須化（承認ゲート強化）。
+- 回帰 commit 9f067ba74e6d2a61e3efc27d0dce76704fa2db01: 全カテゴリ共通リンク・2D品質ゲート・誤物理画面リンクの再発をテスト。旧環境未変更。
+- 公開済み画面が旧HTMLを表示する場合、dev2統合→Pages公開とブラウザキャッシュの両方を検証すること。公開先実機の表示確認は未完。
