@@ -1,3 +1,8 @@
+## 2026-12-25 滝・浅瀬 Revision 2 着手
+- ChatGPTが滝・浅瀬それぞれ近中遠3枚を実際に確認。滝は薄い布状・飛沫不足、浅瀬は不透明な暗い粒状水面・直線境界でRevision 1/5不合格。共通マスタに不合格と根拠を記録 `c0876af3`、詳細設計書 `5d733f60`。
+- 生成コード `387af6b8` で滝の波面・泡の筋、浅瀬の粗さ・透過を改修。これは品質未検証のRevision 2候補。並列自然生成 Run `51801929601` queued確認。
+- 川は5/5不合格・`exhausted_redesign_required` のまま。川を追加試行しない。滝・浅瀬もGLB・Cycles近中遠実画像のChatGPT目視審査まで未承認、2D配置禁止。
+
 ## 2026-12-25 川Revision 5 生成実行中・実画像審査待ち
 - 4回目の近・中・遠画像をChatGPTが実際に確認し、暗い粒状水面・不自然な岸で不合格。共通マスタ `NATURE_REBUILD_RIVER_REVISION` の `visualReview=rejected`、cycle=4、証拠をコミット `7d5ff7d6` で記録。
 - Revision 5の生成コード修正 `2b14682d`。並列生成 Run `51799071425` の水系ジョブは `Build near/mid/far GLB and reimport Cycles evidence` 実行中（確認時点）。別Run `51799092568` も旧pushから重複起動。品質審査前に承認しない。
