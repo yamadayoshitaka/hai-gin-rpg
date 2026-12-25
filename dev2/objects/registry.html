@@ -15,14 +15,19 @@ async function start(){
 try{
 const data=await fetchTimeout('./registry.json?v='+Date.now());
 if(!Array.isArray(data.items))throw Error('registry.items不正');
-const graph=buildObjectGraph(data,{files:[]});
+let graph=null;
+try { graph=buildObjectGraph(data,{files:[]}); }
+catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 const items=data.items.filter(valid);
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
-const placeable=mapPreviewObjects(data);
+let placeable=new Map();
+try { placeable=mapPreviewObjects(data); }
+catch(e) { console.error('DEV2 2D placement eligibility:',e); }
+// Placement fails closed when validation is unavailable; inventory and GLB review stay visible.
 const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
 const approvedPlaceable=items.filter(x=>placeable.has(x.id)).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
@@ -37,9 +42,11 @@ const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
 for(const x of subset){const a=document.createElement('article');const target=new URL('./viewer.html',location.href);target.searchParams.set('objectId',x.id);target.searchParams.set('view','quality');target.searchParams.set('v','20261225-review-route-2');
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
-const selectable=!inactive&&graph.resolve(x.id,{allowCandidate:true}).ok;
-const reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;
-const canPlace=selectable&&placeable.has(x.id);
+// Registry inventory must remain usable even if a graph diagnostic fails.
+let reviewResolvable=true;
+if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
+const selectable=!inactive&&reviewResolvable;
+const canPlace=selectable&&placeable.has(x.id)&&isPhotorealisticApproved(x);
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
  review.textContent='写実品質: '+(passed?'合格・2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
