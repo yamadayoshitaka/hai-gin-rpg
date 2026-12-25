@@ -1115,17 +1115,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_GRASS"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "review_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null,
-        "rejectionReason": "Near Cycles image remains a thin uniformly colored flat sheet without convincing wheel tracks, crown or terrain integration.",
-        "rejectionReference": "docs/design/CHECKPOINT.md"
+        "evidence": null
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
       "name": "土・街道（再構築候補）",
@@ -1135,21 +1133,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/candidate.json",
-      "candidateRevision": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+      "candidateRevision": "994ad57ac820f5692a4127fd592fc17caaf9aa864eae279dbd42737b3fcecd70",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
-          "sha256": "4abcb8767a294b986753d473c2bda0c58328d0f4d9f76fa23025e972b47e6aea",
+          "sha256": "994ad57ac820f5692a4127fd592fc17caaf9aa864eae279dbd42737b3fcecd70",
           "triangles": 8192
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/mid.glb",
-          "sha256": "1f367e0b80ed92a9fa6c2783b4b2472cb9ca0d757dd6700e15465ea6fb0e0177",
+          "sha256": "bfd80002fba4c7dad3ce6064e18a640dd135ac35fe76095facea1e5a9f029d41",
           "triangles": 2048
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/far.glb",
-          "sha256": "c84d01714c0e0c16362053a99d650dbd411c0440c0e4c83724f830402c1f798b",
+          "sha256": "1510908d487b5cd12b4d7a652a0dd98cfb44fb75d5eed8d3c5503829a8239c2d",
           "triangles": 392
         }
       },
@@ -1163,7 +1161,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "Ground039",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1505,17 +1503,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_SHRUB"
     },
     {
-      "photorealRevisionCycle": 1,
+      "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "review_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null,
-        "rejectionReason": "Near Cycles image shows dark granular rectangular water strip with straight geometric banks; insufficient natural meander and water optics.",
-        "rejectionReference": "docs/design/CHECKPOINT.md"
+        "evidence": null
       },
       "id": "NATURE_REBUILD_RIVER_REVISION",
       "name": "川・流水（再構築候補）",
@@ -1525,21 +1521,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/candidate.json",
-      "candidateRevision": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+      "candidateRevision": "50486e08aeb9c7597df44534ed24aa1f51fc82e6a937a412c073105b2f6a03e4",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
-          "sha256": "a5db54de3a0b904320515eb2407f1a32db1a6ae8f346b726f441bd8dd467d6a4",
+          "sha256": "50486e08aeb9c7597df44534ed24aa1f51fc82e6a937a412c073105b2f6a03e4",
           "triangles": 16384
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
-          "sha256": "daccba69f85761badce1c42f3d198f9bf149ce91414d96b4398d0e6baf16b8bd",
+          "sha256": "6afd4988347f930ceac3efcb35f323b347155afd1c68eac315ef07cfea353a86",
           "triangles": 4096
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
-          "sha256": "11419e58143c18995186eba6e9f9958f03b38bba9eea20d2301cfb351acc44cb",
+          "sha256": "5b7da63c2c92326f86f52135ab88e3558a7e71ea3528a7aa39dee5ccb31f3e49",
           "triangles": 784
         }
       },
@@ -1553,7 +1549,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "Ground021",
       "materialLicense": "CC0-1.0",
       "collision": {
