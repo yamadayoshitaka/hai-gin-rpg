@@ -71,6 +71,22 @@ def inspect_glb(path):
         "TEXCOORD_0" in primitive.get("attributes", {})
         for mesh in meshes for primitive in mesh.get("primitives", []))
     result["checks"]["texturePresent"] = bool(gltf.get("textures")) and bool(gltf.get("images"))
+    result["checks"]["binChunkPresent"] = any(kind == b"BIN\\x00" for kind, _ in chunks)
+    # Texture presence is evidence only; geometry must reference valid buffer accessors.
+    buffer_views = gltf.get("bufferViews", [])
+    buffers = gltf.get("buffers", [])
+    invalid_accessors = []
+    for i, accessor in enumerate(accessors):
+        view = accessor.get("bufferView")
+        if view is None:
+            if "sparse" not in accessor:
+                invalid_accessors.append(i)
+        elif not isinstance(view, int) or not 0 <= view < len(buffer_views):
+            invalid_accessors.append(i)
+    result["invalidAccessorIndices"] = invalid_accessors
+    result["checks"]["accessorReferencesValid"] = not invalid_accessors
+    result["bufferCount"] = len(buffers)
+
     triangles = 0
     for mesh in meshes:
         for primitive in mesh.get("primitives", []):
