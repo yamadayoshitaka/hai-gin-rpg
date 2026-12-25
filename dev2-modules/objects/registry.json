@@ -2782,6 +2782,11 @@
         "clear_stem_m": 3.0
       },
       "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png"
+      },
       "source": "dev2-volumetric-trees.yml"
     },
     {
@@ -2813,6 +2818,11 @@
         "clear_stem_m": 2.0
       },
       "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png"
+      },
       "source": "dev2-volumetric-trees.yml"
     }
   ]
