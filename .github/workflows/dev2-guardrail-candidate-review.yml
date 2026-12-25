@@ -59,18 +59,32 @@ jobs:
           bpy.ops.object.light_add(type="AREA",location=(2,-5,8))
           bpy.context.object.data.energy=1300
           bpy.context.object.data.shape="DISK";bpy.context.object.data.size=7
-          bpy.ops.object.camera_add(location=(10,-13,9))
-          camera=bpy.context.object
-          target=Vector((0,0,0.65))
-          camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
-          bpy.context.scene.camera=camera
+          # Neutral ground is a review-only fixture; it is NOT exported into the GLB.
+          bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-0.19))
+          ground=bpy.context.object;ground.name="REVIEW_ONLY_ground"
+          ground_mat=bpy.data.materials.new("REVIEW_ONLY_neutral_ground")
+          ground_mat.diffuse_color=(0.32,0.36,0.30,1)
+          ground.data.materials.append(ground_mat)
           scene=bpy.context.scene
           scene.render.engine="CYCLES"
           scene.cycles.device="CPU";scene.cycles.samples=12
           scene.render.resolution_x=1200;scene.render.resolution_y=750;scene.render.resolution_percentage=100
           scene.render.image_settings.file_format="PNG"
-          scene.render.filepath=os.path.join(p,"guardrail-individual-review.png")
-          bpy.ops.render.render(write_still=True)
+          for name,location,target in [
+              ("front",(10,-13,9),(0,0,0.65)),
+              ("side",(0,-16,5),(0,1,0.65)),
+              ("top",(2,-3,16),(0,1,0.0)),
+          ]:
+              bpy.ops.object.camera_add(location=location)
+              camera=bpy.context.object
+              camera.rotation_euler=(Vector(target)-camera.location).to_track_quat("-Z","Y").to_euler()
+              scene.camera=camera
+              scene.render.filepath=os.path.join(p,"guardrail-review-"+name+".png")
+              bpy.ops.render.render(write_still=True)
+              bpy.data.objects.remove(camera,do_unlink=True)
+          assert all(os.path.getsize(os.path.join(p,"guardrail-review-"+name+".png"))>10000 for name in ("front","side","top"))
+          print("GUARDRAIL_THREE_VIEW_REVIEW_OK")
+
           '
       - uses: actions/upload-artifact@v4
         if: always()
