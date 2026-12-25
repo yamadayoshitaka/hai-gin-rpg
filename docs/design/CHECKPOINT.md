@@ -1613,3 +1613,8 @@
 - User explicitly authorized creating the road material if source unavailable. Commit `93802cb5` implements deterministic locally generated Ground039 PBR color, normal, roughness and height maps with wheel ruts; `71985bff` corrects source JSON formatting. Provenance is `generated:SilverReign/compacted-earth-road-v1`, expressly NOT ambientCG photography/CC0 download.
 - Existing quality gate remains unchanged: generated GLB must be registered, visually reviewed near/mid/far, and approved before 2D placement and 3D display. Never mark this synthetic material as photo-sourced or pre-approved.
 - Runs `51786019855` and `51785997434` started for regression/generation; outcomes and public deploy remain to verify. Rock cycle 5 is terminal rejected; never reset it.
+
+## 2026-12-25 candidate registration regression and fix
+- Run `51786019855`: all five parallel build jobs succeeded, but `register-unapproved-candidates` failed at `stage_candidates.py:validate` because the old assertion accepted only `CC0-1.0` photographs. This is a provenance-schema mismatch, not a GLB geometry failure.
+- Commit `39ed2dba` permits only the explicitly identified original road material (`Ground039`, `generated:SilverReign/compacted-earth-road-v1`, `original-generated-by-project`, clear non-photographic provenance), while continuing to require authentic ambientCG CC0 URLs for all other sources. Registration records the actual source/license, not a false CC0 label.
+- New parallel generation run `51786421343` queued. Road/river revision 3 remains unregistered/unapproved until staging passes and near/mid/far images are inspected. Rock cycle 5 remains terminal rejected. Do not place in 2D or claim 3D display yet.
