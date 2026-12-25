@@ -1,5 +1,7 @@
 import hashlib
 import json
+import struct
+import zlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,7 +12,15 @@ class PBRSourceTests(unittest.TestCase):
     def make_bundle(self, root):
         textures = {}
         for channel in ("baseColor", "normal", "roughness"):
-            raw = b"image-provenance-fixture" * 12
+            width, height = 8, 8
+            def chunk(kind, data):
+                return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+            pixels = b"".join(b"\\x00" + bytes([40, 110, 35]) * width for _ in range(height))
+            raw = (bytes.fromhex("89504e470d0a1a0a")
+                   + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+                   + chunk(b"IDAT", zlib.compress(pixels))
+                   + chunk(b"IEND", b""))
+            raw += b" " * max(0, 128 - len(raw))
             name = channel + ".png"
             (root / name).write_bytes(raw)
             textures[channel] = {"file": name, "sha256": hashlib.sha256(raw).hexdigest()}
