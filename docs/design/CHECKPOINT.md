@@ -1100,3 +1100,10 @@
 - 広葉樹12m×8m、16740tri、針葉樹16m×5.5m、16440tri。針葉樹の上部樹冠幅の調整後も幹露出・階段状枝葉が強く、写真級の写実性FAIL。広葉樹も角張った葉と水平段状配置でFAIL。
 - 針葉樹の小枝当たり葉クラスタを3→4に増やし、各クラスタ位置を小枝長に沿って再配分する修正commit `7b3ca65ee3491e6c77f9ab7a3a6134abcc989d43`。前回16440triから推定2880tri増、19320tri程度を想定するが実測未確認。上限20000を超えた場合は必ずFAIL。
 - 実写真PBR・実機性能・個別ビューア審査未完了。写実FAILのまま、共通マスタ候補のみで2D配置/3D公開禁止。
+
+
+## 2026-12-25 樹木QAの回帰テスト実行漏れ修正
+- Run `51750399186` の照会時点はdimensions success、broadleaf/conifer prototypes in_progress。Run `51750399178` はverify in_progress。未完了を成功扱いしない。
+- `.github/workflows/dev2-volumetric-trees.yml` のdimensionsジョブが寸法/PBRテストのみを実行し、先に追加した`qa/test_tree_master_viewer_route.py`を実行していないことを確認。
+- workflowのpathsトリガーに当該テストを追加し、dimensionsジョブで`unittest discover -p test_tree_master_viewer_route.py`を実行するよう修正。commit `4aef4f73a51940cb1592dc0e58967d757113f349`。追加テストのCI成否は新しいRunで確認する。
+- GLB実寸/三角形数・Cycles実画像・マスタ登録・写真PBR・実機性能を個別に確認するまで承認せず、2D→3D正規経路のみを使用する。
