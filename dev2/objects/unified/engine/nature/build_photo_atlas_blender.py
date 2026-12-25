@@ -56,6 +56,8 @@ for level, count in levels.items():
     material = bpy.data.materials.new("PhotographedFoliageAlphaPBR")
     material.use_nodes = True
     material.use_backface_culling = False
+    # Two-sided photographed cards must not cast dense opaque self-shadows.
+    # This is an experimental shadow-isolation pass, NOT quality approval.
     nodes = material.node_tree.nodes
     links = material.node_tree.links
     bsdf = nodes.get("Principled BSDF")
@@ -77,6 +79,8 @@ for level, count in levels.items():
     cutoff.inputs[1].default_value = 0.38
     links.new(alpha.outputs["Color"], cutoff.inputs[0])
     links.new(cutoff.outputs[0], bsdf.inputs["Alpha"])
+    # Prevent stacking dozens of near-black backfaces in the Cycles review.
+    # glTF alpha remains MASK; verify exported GLB independently.
     if hasattr(material, "surface_render_method"):
         material.surface_render_method = "DITHERED"
     else:
@@ -129,6 +133,7 @@ for level, count in levels.items():
     obj = bpy.data.objects.new("PhotographedFoliageCards", mesh)
     bpy.context.collection.objects.link(obj)
     mesh.materials.append(material)
+    obj.visible_shadow = False
     uv_layer = mesh.uv_layers.new(name="AtlasUV")
     for poly in mesh.polygons:
         for li in poly.loop_indices:
