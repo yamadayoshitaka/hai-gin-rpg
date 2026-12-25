@@ -515,3 +515,9 @@
 - Run `51717874544` の6カテゴリ全ジョブ成功を確認。ただしこのRunは後続のLOD/SHA検査変更前。
 - `audit_asset_categories.py` に inspected / missingInCheckout / hashMismatch / structuralIssues / noModelReferences の集計を追加。実ファイルが存在するマスタLODのSHA不一致は非ゼロ終了。コミット `dbd9ce6fd2b7dca38fd2914c014283d244b04527`。
 - `NOT_PRESENT_IN_CHECKOUT` は生成成果物がcheckout外にある可能性を考慮して警告のみ。品質承認、モデル自動上書き、2D保存、公開は未実施。
+
+
+## 2026-12-25 不具合原因分類
+- `audit_asset_categories.py` の masterInventory に diagnostics を追加。`PATH_OUTSIDE_CHECKOUT`、`NOT_PRESENT_IN_CHECKOUT`、`SHA256_MISMATCH`、`GLB_STRUCTURAL_OR_EVIDENCE_ISSUE` を原因別に記録。コミット `02e95c932a4da9b2a10a992820197cdecfe8eb0e`。
+- 自動修復・承認・マスタ更新は未実施。原因診断のみで既存良品を変更しない。
+- SHAゲート追加コミットのActions Run `51718002780` は確認時点で6ジョブ実行中。完了判定をしていない。
