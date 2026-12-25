@@ -44,27 +44,38 @@ def prepare(out):
     color.save(out / "color.png")
     alpha.save(out / "alpha.png")
 
-    # Prototype only: divide atlas into non-overlapping vertical bands, retaining
-    # only bands with actual opaque silhouettes. No photoreal quality claim.
+    # Foliage007 consists of three photographed clusters per row and three rows.
+    # The old four vertical strips clipped stems and combined unrelated plants.
+    # Keep each complete photographed cluster within its own atlas rectangle.
     regions = []
     w, h = alpha.size
-    for ix in range(4):
-        x0, x1 = ix * w // 4, (ix + 1) * w // 4
-        bbox = alpha.crop((x0, 0, x1, h)).point(lambda v: 255 if v > 160 else 0).getbbox()
-        if not bbox:
-            continue
-        bx0, by0, bx1, by1 = bbox
-        if (bx1 - bx0) < 10 or (by1 - by0) < 10:
-            continue
-        # Blender UV origin is bottom-left; PIL origin is top-left.
-        pad = 2
-        left = max(x0, x0 + bx0 - pad)
-        right = min(x1, x0 + bx1 + pad)
-        top = max(0, by0 - pad)
-        bottom = min(h, by1 + pad)
-        regions.append({"uv": [left / w, 1 - bottom / h, right / w, 1 - top / h]})
-    if len(regions) < 2:
-        raise ValueError("insufficient separated photographed silhouettes")
+    x_edges = (0, round(w * 350 / 1024), round(w * 650 / 1024), w)
+    y_edges = (0, round(h * 345 / 1024), round(h * 685 / 1024), h)
+    for row in range(3):
+        for col in range(3):
+            x0, x1 = x_edges[col], x_edges[col + 1]
+            y0, y1 = y_edges[row], y_edges[row + 1]
+            crop = alpha.crop((x0, y0, x1, y1))
+            mask = crop.point(lambda v: 255 if v > 160 else 0)
+            if sum(mask.histogram()[255:]) < 100:
+                continue
+            bbox = mask.getbbox()
+            if not bbox:
+                continue
+            bx0, by0, bx1, by1 = bbox
+            pad = 5
+            left, right = max(x0, x0 + bx0 - pad), min(x1, x0 + bx1 + pad)
+            top, bottom = max(y0, y0 + by0 - pad), min(y1, y0 + by1 + pad)
+            width_px, height_px = right - left, bottom - top
+            if width_px < 20 or height_px < 35:
+                continue
+            regions.append({"uv": [left / w, 1 - bottom / h, right / w, 1 - top / h],
+                            "aspectRatio": width_px / height_px,
+                            "pixelBounds": [left, top, right, bottom],
+                            "sourceGrid": [row, col]})
+    if len(regions) < 6:
+        raise ValueError("photographed atlas has too few complete plant clusters")
+
     manifest = {
         "assetId": "NATURE_PHOTO_FOLIAGE007_PROTOTYPE",
         "sourceUrl": SOURCE, "author": "ambientCG",

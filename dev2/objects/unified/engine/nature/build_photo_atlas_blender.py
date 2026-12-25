@@ -47,7 +47,7 @@ except ModuleNotFoundError as exc:
 manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
 folder = args.manifest.resolve().parent
 args.output.mkdir(parents=True, exist_ok=True)
-levels = {"near": 160, "mid": 70, "far": 20}
+levels = {"near": 300, "mid": 150, "far": 65}
 rows = []
 
 for level, count in levels.items():
@@ -99,9 +99,14 @@ for level, count in levels.items():
         y = py + radius * math.sin(angle)
         # Reuse deterministic patch positions across all LODs.
 
-        z = rng.uniform(0.035, 0.10)
-        height = rng.uniform(0.11, 0.29)
-        width = height * rng.uniform(0.28, 0.52)
+        z = rng.uniform(0.0, 0.025)
+        height = rng.uniform(0.34, 0.62)
+        # Match each full photographed plant silhouette rather than squashing
+        # the source into a thin card (the previous 0.28-0.52 ratio failed).
+        source_aspect = float(region.get("aspectRatio", 0))
+        if not 0.12 <= source_aspect <= 2.5:
+            raise ValueError("invalid photographed cluster aspect ratio")
+        width = height * source_aspect * rng.uniform(0.85, 1.15)
         yaw = rng.random() * math.tau
         right = Vector((math.cos(yaw), math.sin(yaw), 0))
         lean = Vector((rng.uniform(-.11, .11), rng.uniform(-.11, .11), height))
