@@ -63,50 +63,78 @@ def tapered(a,b,r1,r2,material,sides=7):
  if delta.length<.001:return
  bpy.ops.mesh.primitive_cone_add(vertices=sides,radius1=r1,radius2=r2,depth=delta.length,location=(Vector(a)+Vector(b))*.5)
  o=bpy.context.object;o.rotation_euler=delta.to_track_quat("Z","Y").to_euler();o.data.materials.append(material)
-def blob(center,radii,material,subdiv=1):
- bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdiv,radius=1,location=center)
- o=bpy.context.object;o.scale=radii;o.data.materials.append(material)
-# Segment trunk with taper; branch levels depend on species and available crown height.
+# Leaf blades and conifer needle sprays are actual meshes, not billboard cards or ico-sphere blobs.
+# Batch all leaf/needle geometry per material to avoid hundreds of Blender object operators.
+leaf_batches=[{"vertices":[],"faces":[]} for _ in foliage]
+def leaf_blade(center,forward,side,length,breadth,material_index):
+ f=Vector(forward).normalized();s=Vector(side).normalized()
+ center=Vector(center)
+ tip=center+f*length
+ left=center+f*(length*.43)+s*breadth
+ right=center+f*(length*.43)-s*breadth
+ mid=center+f*(length*.52)+Vector((0,0,length*.14))
+ batch=leaf_batches[material_index%len(foliage)]
+ offset=len(batch["vertices"])
+ batch["vertices"].extend([tuple(center),tuple(left),tuple(mid),tuple(right),tuple(tip)])
+ batch["faces"].extend([(offset,offset+1,offset+2),(offset,offset+2,offset+3),
+                       (offset+1,offset+4,offset+2),(offset+2,offset+4,offset+3)])
+def flush_leaves():
+ for index,batch in enumerate(leaf_batches):
+  if not batch["faces"]:continue
+  mesh=bpy.data.meshes.new("VolumetricLeafMesh_%d"%index)
+  mesh.from_pydata(batch["vertices"],[],batch["faces"])
+  mesh.update()
+  obj=bpy.data.objects.new("VolumetricLeafBatch_%d"%index,mesh)
+  bpy.context.collection.objects.link(obj)
+  mesh.materials.append(foliage[index])
+# Trunk height is preserved by the final measured-dimension normalization.
 for j in range(10):
  z0=height*j/10;z1=height*(j+1)/10
  tapered((0,0,z0),(0,0,z1),diameter*.5*(1-.82*j/10),diameter*.5*(1-.82*(j+1)/10),bark,10)
-# Non-periodic crown: stratified jitter avoids the artificial ring shelves.
-tiers=10 if args.species=="conifer" else 7
+# Stagger branch origins, elevations and azimuths to avoid horizontal ring shelves.
+tiers=13 if args.species=="conifer" else 9
 for tier in range(tiers):
- t=(tier+rng.uniform(.20,.78))/tiers
+ t=(tier+rng.uniform(.10,.90))/tiers
  z=clear+(height-clear)*t
- envelope=(1-t)**.82 if args.species=="conifer" else max(.12,math.sin(math.pi*(.10+.84*t)))**.8
+ envelope=(1-t)**.92 if args.species=="conifer" else max(.16,math.sin(math.pi*(.08+.85*t)))**.82
  reach=width*.5*envelope
- count=8 if args.species=="conifer" else 7
+ count=9 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
  for k in range(count):
-  angle=phase+2*math.pi*(k+rng.uniform(-.29,.29))/count
-  branch_len=reach*rng.uniform(.65,1.02)
+  angle=phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
+  branch_len=reach*rng.uniform(.58,1.05)
   direction=Vector((math.cos(angle),math.sin(angle),0))
-  origin=Vector((0,0,z+rng.uniform(-.16,.16)))
-  tip=origin+direction*branch_len+Vector((0,0,branch_len*(.08 if args.species=="conifer" else .22)))
-  tapered(origin,tip,diameter*.15*(1-.55*t),.008,bark,6)
+  origin=Vector((0,0,z+rng.uniform(-.32,.32)))
+  # Conifer limbs droop slightly, broadleaf limbs climb toward the canopy.
+  tip=origin+direction*branch_len+Vector((0,0,branch_len*(-.12 if args.species=="conifer" else .24)))
+  tapered(origin,tip,diameter*.13*(1-.65*t),.006,bark,6)
   side=Vector((-direction.y,direction.x,0))
-  for q in range(3 if args.species=="conifer" else 3):
-   at=(q+rng.uniform(.55,.95))/(4 if args.species=="conifer" else 5)
+  for q in range(3):
+   at=(q+rng.uniform(.4,.95))/4
    p=origin.lerp(tip,at)
    for sign in (-1,1):
-    end=p+direction*branch_len*rng.uniform(.10,.21)+side*sign*branch_len*rng.uniform(.15,.28)+Vector((0,0,branch_len*rng.uniform(.02,.16)))
-    tapered(p,end,.018,.003,bark,5)
+    end=p+direction*branch_len*rng.uniform(.10,.24)+side*sign*branch_len*rng.uniform(.16,.31)+Vector((0,0,branch_len*rng.uniform(-.07,.16)))
+    tapered(p,end,.015,.002,bark,5)
+    twig=(end-p).normalized()
     if args.species=="conifer":
-     # Directional needle sprays, not chunky icosphere shelves or alpha cards.
-     # A narrow 3D tapered shoot follows each twig and keeps the near LOD inexpensive.
-     for n in range(1):
-      pos=p.lerp(end,.40+.20*n)
-      direction=(end-p).normalized()
-      shoot_len=max(.10,branch_len*.26)
-      shoot_tip=pos+direction*shoot_len+Vector((0,0,shoot_len*.16))
-      tapered(pos,shoot_tip,max(.018,branch_len*.035),.001,foliage[(tier+k+n)%3],5)
+     # Multiple needle clusters along every twig, with radial 3D orientations.
+     for n in range(5):
+      center=p.lerp(end,(n+.55)/5)
+      for j in range(3):
+       azimuth=2*math.pi*j/3+rng.uniform(-.25,.25)
+       lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
+       leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
+                  max(.09,branch_len*.13),max(.008,branch_len*.012),(tier+k+n+j)%3)
     else:
-     # Small irregular terminal leaf clusters rather than giant crown polyhedra.
-     for n in range(2):
-      pos=p.lerp(end,.62+.18*n)+Vector((rng.uniform(-.04,.04),rng.uniform(-.04,.04),rng.uniform(-.03,.03)))
-      blob(pos,(branch_len*.105,branch_len*.08,branch_len*.065),foliage[(tier+k+n)%3],1)
+     # Individual curved leaf blades with randomized orientation and length.
+     for n in range(5):
+      center=p.lerp(end,rng.uniform(.35,.98))
+      spread=side*rng.uniform(-.9,.9)+Vector((0,0,rng.uniform(-.55,.75)))
+      direction_leaf=twig*.55+spread
+      leaf_blade(center,direction_leaf,side.cross(direction_leaf),
+                 max(.12,branch_len*rng.uniform(.12,.19)),
+                 max(.035,branch_len*rng.uniform(.035,.065)),(tier+k+n)%3)
+flush_leaves()
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -142,7 +170,7 @@ metadata={"species":args.species,"dimensions":{"species":args.species,"height_m"
  "measuredBoundsM":{"height":maxs[2]-mins[2],"width":max(maxs[0]-mins[0],maxs[1]-mins[1])},
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
  "pbrEvidence":pbr_evidence,"cyclesEvidence":None,"qualityBlockers":([] if pbr_evidence else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
- "geometryMethod":"hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
+ "geometryMethod":"staggered tapered branching and batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
 print(json.dumps(metadata))
