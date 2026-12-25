@@ -20,10 +20,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: dev2-objects
-      - name: Install Blender
+      - name: Shared Blender GLB prerequisite gate
+        uses: ./.github/actions/setup-blender-glb
+      - name: Ensure software-rendering libraries only when missing
+        shell: bash
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          set -euo pipefail
+          missing=()
+          for lib in libEGL.so.1 libGL.so.1 libOpenGL.so.0; do
+            if ! ldconfig -p | grep -Fq "$lib"; then
+              case "$lib" in
+                libEGL.so.1) missing+=(libegl1) ;;
+                libGL.so.1) missing+=(libgl1) ;;
+                libOpenGL.so.0) missing+=(libopengl0) ;;
+              esac
+            fi
+          done
+          if (("${#missing[@]}")); then
+            sudo apt-get update -qq
+            sudo apt-get install -y "${missing[@]}"
+          fi
       - name: Generate six unapproved tree GLBs
         run: |
           LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_branching_trees_blender.py -- --output "$RUNNER_TEMP/trees"
