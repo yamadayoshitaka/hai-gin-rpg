@@ -120,8 +120,8 @@ for tier in range(tiers):
     twig=(end-p).normalized()
     if args.species=="conifer":
      # Multiple needle clusters along every twig, with radial 3D orientations.
-     for n in range(3):
-      center=p.lerp(end,(n+.55)/3)
+     for n in range(4):
+      center=p.lerp(end,(n+.55)/4)
       for j in range(2):
        azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
