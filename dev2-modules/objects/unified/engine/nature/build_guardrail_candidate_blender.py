@@ -24,17 +24,29 @@ def texture_image(name,kind,size=256):
   v=y/size
   for x in range(size):
    u=x/size
-   grain=math.sin((u*31+0.75*math.sin(v*11))*2*math.pi)
-   fine=math.sin((u*113+v*17)*2*math.pi)
-   stone_noise=math.sin((u*17+v*29)*2*math.pi)*math.sin((u*37-v*13)*2*math.pi)
+   # Multi-octave deterministic value noise avoids periodic diagonal stripes.
+   def hash2(ix,iy):
+    z=math.sin(ix*127.1+iy*311.7)*43758.5453123
+    return (z-math.floor(z))*2-1
+   def noise(px,py):
+    ix=math.floor(px);iy=math.floor(py);fx=px-ix;fy=py-iy
+    fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy)
+    a=hash2(ix,iy)*(1-fx)+hash2(ix+1,iy)*fx
+    b=hash2(ix,iy+1)*(1-fx)+hash2(ix+1,iy+1)*fx
+    return a*(1-fy)+b*fy
    if kind=="wood":
-    n=0.15*grain+0.035*fine+0.07*math.sin(v*5*math.pi)
-    rgb=(0.29+n,0.17+n*0.65,0.085+n*0.36)
+    warp=0.045*noise(u*3,v*5)+0.015*noise(u*13,v*8)
+    # Longitudinal, non-repeating grain with knots and localized variation.
+    g=noise((u+warp)*38,v*2.5)
+    fine=noise((u+warp)*135,v*3)
+    knot=noise(u*7,v*11)
+    n=0.10*g+0.035*fine+0.075*knot+0.03*noise(u*2,v*2)
+    rgb=(0.29+n,0.17+n*0.67,0.085+n*0.40)
    elif kind=="stone":
-    n=0.13*stone_noise+0.055*math.sin((u*53+v*43)*math.pi)
+    n=0.13*noise(u*18,v*23)+0.055*noise(u*53,v*43)
     rgb=(0.40+n,0.39+n,0.36+n)
    else:
-    n=0.045*stone_noise
+    n=0.045*noise(u*28,v*31)
     rgb=(0.27+n,0.29+n,0.31+n)
    pixels.extend((*(max(0.015,min(0.95,z)) for z in rgb),1.0))
  image.pixels[:]=pixels
