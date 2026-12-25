@@ -11,6 +11,7 @@ on:
       - 'qa/render_volumetric_tree_cycles.py'
       - 'qa/tree_pbr_sources.py'
       - 'qa/test_tree_pbr_sources.py'
+      - 'qa/make_tree_pbr_smoke_fixture.py'
 permissions:
   contents: read
 jobs:
@@ -34,6 +35,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-blender-glb
+      - name: Verify optional photo-PBR Blender integration (synthetic fixture only)
+        run: |
+          python3 qa/make_tree_pbr_smoke_fixture.py "$RUNNER_TEMP/pbr-smoke"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py -- --species ${{ matrix.species }} --output "$RUNNER_TEMP/pbr-smoke-output" --pbr-dir "$RUNNER_TEMP/pbr-smoke"
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"pbr-smoke-output"
+          species="${{ matrix.species }}"
+          m=json.loads((root/(species+"-near-prototype.json")).read_text())
+          assert m["pbrEvidence"]["pbrVerified"] is True
+          assert "NO_LICENSED_PHOTO_PBR" not in m["qualityBlockers"]
+          assert m["approved"] is False and m["photorealismVerified"] is False
+          print("SYNTHETIC_PBR_NODE_WIRING_SMOKE_PASS; not photographic evidence")
+          PY
       - name: Generate independent near-only volumetric candidate
         run: |
           blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py -- --species ${{ matrix.species }} --output "$RUNNER_TEMP/volumetric"
