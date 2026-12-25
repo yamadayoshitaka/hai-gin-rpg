@@ -59,7 +59,7 @@ if(reviewAllowed){
  a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));
  
  if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
-  for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
+  for(const level of ['near','mid','far']){const lod=(x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level];if(lod?.repoPath)a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));}
  }
 }
 const state=document.createElement('div');state.textContent='状態: '+(candidateReview?'未承認・個別3D確認のみ':inactive?'無効・削除対象':'登録済み（品質合格とは別）')+' / '+(x.status||'登録済み');a.append(state);
