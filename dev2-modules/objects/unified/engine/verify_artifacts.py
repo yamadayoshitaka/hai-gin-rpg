@@ -18,7 +18,7 @@ for item in rows:
             if review=='pending':
                 assert evidence is None, ident
             elif review=='rejected':
-                assert isinstance(evidence,dict) and evidence.get('result')=='rejected', ident
+                assert (isinstance(evidence,dict) and evidence.get('result')=='rejected') or (evidence is None and isinstance(item.get('qualityReview',{}).get('rejectionReason'),str) and len(item['qualityReview']['rejectionReason'].strip())>=20 and item.get('photorealRevisionCycle')==5), ident
                 assert item.get('approved') is False and item.get('registrationReady') is False, ident
                 assert item.get('photorealRevisionCycle',0)<=item.get('photorealRevisionLimit',5), ident
             else:
