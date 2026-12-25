@@ -252,3 +252,10 @@
 ### 完了条件と記録
 - 各工程で変更ファイル・原因・commit SHA・Run ID・artifact・3方向画像・目視判定・残課題をCHECKPOINTに記録。約10往復ごとに設計の重複/矛盾を監査し、追記だけで肥大化させず現行正本を更新する。
 - 8工程は依存関係の区分であり、写実品質の合格や所要時間を保証する数字ではない。品質未達なら工程7〜8を強行しない。
+
+
+## 2026-12-25 オブジェクト一覧・未承認GLB表示の修正
+- 原因: registry.htmlの一覧フィルタがactive=falseを一律除外し、未承認候補の共通マスタ登録済みGLBを一覧・個別品質確認から隠していた。near.jpgのプレビューもnear.png限定正規表現で表示されなかった。
+- 変更: active=falseでもstatus=candidate、viewerEnabled=true、candidateModelありの候補は一覧表示し、allowCandidateで個別GLBへ誘導。未承認候補は2D配置禁止のまま。JPG/PNGプレビュー対応、未承認レビュー対象件数・2D配置可能件数を表示。コミット44b1b4c0b906674bd4b7f1e865239a63d402aad4。
+- 回帰: object-graph-ui.test.mjsに候補表示・配置禁止・JPG・JS構文の検査を追加、コミット72fe8b1d1c8629679afe099f9dcb2f39a511711a。Actions実行結果は別途CHECKPOINTに記録。
+- 対象: dev2-objects/dev2-modules/objects/registry.html と object-graph-ui.test.mjs。既存の承認済みGLBと2D配置正本は変更しない。旧環境変更禁止。
