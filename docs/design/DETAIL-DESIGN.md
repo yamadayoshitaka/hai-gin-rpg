@@ -146,3 +146,10 @@
 
 ### ガードレール写真PBR入力契約（2026-12-25）
 `dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py` は `blender -b --python ... -- OUTPUT_DIR [road_points.json] [PBR_DIR]` で候補GLBを生成する。PBR_DIRを指定する場合、`manifest.json` に `license`（CC0-1.0 または CC-BY-4.0）、`sourceUrl`、`attribution`、`materials.wood/stone/iron` の各 `baseColor`・`normal`・`roughness` ファイル名を記述する。ファイル名は同ディレクトリ直下のbasenameのみ許容し、不足・不正ライセンス・出典不足は生成前にエラー。各画像はBlenderへ読み込み、GLB向けにpackし、Principled BSDFのBase Color/Roughness/Normalへ接続する。Normal/RoughnessはNon-Color。現時点で写真素材の実登録は未実施で、既定生成は手続き型候補のまま。外部素材が入力されても視覚合格・権利確認・LOD/性能確認までは `approved=false`、`registrationReady=false`、`publicationAllowed=false` を厳守し、2D配置・3D公開は禁止。
+
+
+## 海・海岸の未実装仕様（2026-12-25）
+- 共通マスタ監査: NATURE_REBUILD_RIVER（川）と NATURE_REBUILD_SAND（砂浜）は登録済み承認モデル、NATURE_REBUILD_SHALLOWS（浅瀬）と NATURE_REBUILD_WATERFALL（滝）は未承認候補。海専用ID・波打ち際・沖合・水平線の一元管理登録は未確認。**海完成の表示・承認は禁止**。
+- 実装時の唯一経路: 海面/海岸境界/波/泡を共通オブジェクトマスタの別資産またはASSYとして登録→個別GLB実描画→写実・PBR・動作・性能・継ぎ目検査→品質合格→2D編集で砂浜/浅瀬と重ね合わせ配置→保存された2Dから3Dフィールド読込。画面側の海面ハードコード・マスタ外生成・テストマップ増設は禁止。
+- 海の見た目: 近景の波形・泡と岸への寄せ引き、中景の反射/うねり、遠景の水平線までLODと繰返しの見えない連続性を検証。海面は潮位/時刻/天候/風・海岸勾配に整合し、スマホ負荷・透明材質のソート・Z-fighting・境界継ぎ目を回帰検査する。川の流水を海の代用品として流用しない。
+- 現時点は設計追加のみで、海GLB生成・登録・承認・2D配置・3D実表示は未完了。優先して海候補生成バッチと個別品質検証を実装する。
