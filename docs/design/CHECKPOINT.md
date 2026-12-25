@@ -963,3 +963,9 @@
 ## 2026-12-25 共通マスタ樹木HTTP回帰のActions自動化
 - `.github/workflows/dev2-tree-master-http-regression.yml` を新規追加、commit `9e84bbfb0dfc566fbfd536ab493a2a7fb9e1580f`。dev2-objectsへの対象ファイルpushおよびworkflow_dispatchで実行。共通マスタ・ビューア・GLB実体のHTTP GET/HEAD、GLB形式、品質5軸fail-closed、`registrationReady:false`、`visualReview:pending`を検査。候補GLBの2D配置・承認・公開は禁止のまま。
 - push直後のworkflow runs照会では新Run未検出。既存Run `51738830481` はcheckout実行中表示のまま。新ワークフロー成功は未確認。Cycles画像の直接目視、写真PBR、Pixel 8a性能、2D正本からの3D反映、統合・公開は未完了。
+
+
+## 2026-12-25 再開：樹木HTTP候補ゲート強化
+- 最新DETAIL-DESIGNのMUST仕様7項目と本CHECKPOINTを再確認。旧Run `51738830481` のcentral-master-routeはcheckout段階のin_progress表示が継続し、成功とは扱わない。Run `51740065409` の4ジョブはsuccessだが写実品質・WebGL描画・Android性能は未合格/未確認。
+- `qa/test_tree_master_http.py` に未承認候補の `registrationReady=false`・`visualReview=pending`、GLBパスの絶対/親ディレクトリ参照拒否、HEAD/GET実体長一致を追加。commit `450b12b53ccb7662290d43d4007306ce7bce5582`。HTTP/GLBの契約検証でありWebGL実描画を証明しない。
+- 変更は `dev2-objects` のテストのみ。新CI成功、最新Cycles画像目視、写真PBR素材実投入、実機、2D配置、統合、公開は未確認。樹木候補は品質不合格のまま配置禁止。既存良品、2D正本、旧環境を変更しない。
