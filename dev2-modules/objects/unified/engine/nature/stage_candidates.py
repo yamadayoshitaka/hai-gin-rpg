@@ -26,6 +26,12 @@ def validate(src,recipe):
         jpg=(src/(m['level']+'.jpg')).read_bytes()
         assert jpg[:2]==bytes.fromhex('ffd8') and jpg[-2:]==bytes.fromhex('ffd9') and len(jpg)>5000
     return meta
+def target_id(by_id,canonical):
+    # Reuse an existing revision even after its retired canonical was removed.
+    # Never recreate a duplicate canonical or reset the five-attempt counter.
+    revision=canonical+'_REVISION'
+    return revision if revision in by_id or by_id.get(canonical,{}).get('status')=='approved' else canonical
+
 def stage(output,root=ROOT,keys=None):
     recipes=json.loads((HERE/'recipes.json').read_text())['items']
     if keys:
@@ -40,7 +46,7 @@ def stage(output,root=ROOT,keys=None):
     changed=[]
     for recipe,meta in rows:
         canonical='NATURE_REBUILD_'+recipe['key'].upper()
-        oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
+        oid=target_id(by_id,canonical)
         prior=by_id.get(oid,{})
         if prior.get('candidateRevision')==meta['models'][0]['sha256']:
             print('UNCHANGED_CANDIDATE',oid,flush=True)
@@ -52,7 +58,7 @@ def stage(output,root=ROOT,keys=None):
     for recipe,_ in rows:
         canonical='NATURE_REBUILD_'+recipe['key'].upper()
         protected=by_id.get(canonical,{}).get('status')=='approved'
-        oid=canonical+'_REVISION' if protected else canonical
+        oid=target_id(by_id,canonical)
         previous_cycle=by_id.get(oid,{}).get('photorealRevisionCycle',0)
         assert isinstance(previous_cycle,int) and 0<=previous_cycle<=5, 'invalid prior quality revision count: '+oid
         assert previous_cycle<5, f'{oid}: five photoreal review attempts exhausted; retain rejected candidate and report causes'
@@ -62,7 +68,7 @@ def stage(output,root=ROOT,keys=None):
         # Never overwrite a protected approved asset. Stage a separate, unapproved
         # revision candidate so its new GLB can be reviewed independently.
         protected=canonical in by_id and by_id[canonical].get('status')=='approved'
-        oid=canonical+'_REVISION' if protected else canonical
+        oid=target_id(by_id,canonical)
         directory=root/'unified'/'engine'/'candidates'/oid
         directory.mkdir(parents=True,exist_ok=True)
         for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png','.jpg'))]:
