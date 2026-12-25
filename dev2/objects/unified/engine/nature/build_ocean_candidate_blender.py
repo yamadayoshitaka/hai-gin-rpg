@@ -19,7 +19,7 @@ for lod,subdiv in (("near",64),("mid",32),("far",12)):
    edge=min(x,y,subdiv-x,subdiv-y)
    fade=min(1.0,edge/4.0)
    # Superposed swell and short chop; edge fade keeps all adjacent tiles watertight.
-   wave=(.23*math.sin(u*13.4+v*8.2)+.11*math.sin(u*29.7-v*17.1)+.045*math.sin(u*63.2+v*37.9))*fade
+   wave=(.18*math.sin(u*13.4+v*8.2)+.085*math.sin(u*29.7-v*17.1)+.038*math.sin(u*63.2+v*37.9)+.025*math.sin(u*91.7-v*72.3))*fade
    verts.append(((u-.5)*32,(v-.5)*32,wave))
  for y in range(subdiv):
   for x in range(subdiv):
@@ -37,12 +37,12 @@ for lod,subdiv in (("near",64),("mid",32),("far",12)):
  bpy.context.collection.objects.link(obj)
  mat=bpy.data.materials.new("OCEAN_WATER_REVIEW_ONLY")
  mat.use_nodes=True;bs=mat.node_tree.nodes.get("Principled BSDF")
- bs.inputs["Base Color"].default_value=(.025,.18,.24,1)
- bs.inputs["Roughness"].default_value=.11
+ bs.inputs["Base Color"].default_value=(.038,.205,.255,1)
+ bs.inputs["Roughness"].default_value=.23
  bs.inputs["Metallic"].default_value=0
  # Physically reflective dielectric; no metallic ocean or fake photographic claim.
  if "IOR" in bs.inputs: bs.inputs["IOR"].default_value=1.333
- if "Coat Weight" in bs.inputs: bs.inputs["Coat Weight"].default_value=.18
+ if "Coat Weight" in bs.inputs: bs.inputs["Coat Weight"].default_value=.08
  mesh.materials.append(mat)
  for poly in mesh.polygons: poly.use_smooth=True
  bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
