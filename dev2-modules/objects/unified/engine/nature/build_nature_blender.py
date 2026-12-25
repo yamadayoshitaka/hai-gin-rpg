@@ -100,9 +100,12 @@ def surface(recipe,sample,mat,n):
         if shape=='ground' and recipe['key']=='road':
             # A slightly crowned road with broad worn wheel tracks, rather
             # than a uniformly flat sheet. Preserve zero-height outer edges.
-            crown=.085*math.exp(-((x/.95)**2))
-            ruts=-.045*(math.exp(-(((x-.68)/.20)**2))+math.exp(-(((x+.68)/.20)**2)))
-            z+=edge*(crown+ruts+.025*field((x*2.2,y*.9,13)))
+            crown=.11*math.exp(-((x/1.05)**2))
+            ruts=-.072*(math.exp(-(((x-.68)/.23)**2))+math.exp(-(((x+.68)/.23)**2)))
+            # Raised irregular verges and compacted longitudinal wheel paths.
+            verge=.13*(math.exp(-(((abs(x)-1.57)/.28)**2)))
+            erosion=.034*field((x*3.1,y*2.7,13))+.018*field((x*9.2,y*7.8,19))
+            z+=edge*(crown+ruts+verge+erosion)
         if shape in ('river','shallows'):
             # Eroded, meandering banks and a deeper central channel.
             center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
