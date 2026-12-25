@@ -8,6 +8,10 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def assert_placeable_asset(ids, asset_id):
     asset=ids.get(asset_id)
     assert asset is not None and asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+asset_id
+    if asset.get('categoryId')=='map_tile':
+        review=asset.get('qualityReview') or {}
+        required=('photorealistic','geometry','pbrMaterials','seams','mobilePerformance')
+        assert all(review.get(k) is True for k in required) and isinstance(review.get('evidence'),str) and bool(review['evidence'].strip()), '2D map tile requires evidenced photoreal quality approval: '+asset_id
 def verify(root,release=False):
     rows=read(root/'registry.json')['items']; ids={x['id']:x for x in rows}
     assert len(ids)==len(rows),'duplicate object IDs'
