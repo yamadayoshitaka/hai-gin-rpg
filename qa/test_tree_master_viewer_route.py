@@ -1,4 +1,5 @@
 """Fail-closed check: tree candidate GLBs must be registered before viewer, never placeable."""
+import hashlib
 import json
 import struct
 import pathlib
@@ -34,6 +35,8 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
             data = (OBJECTS / model).read_bytes()
             self.assertGreater(len(data), 2000)
             self.assertEqual(struct.unpack_from("<4sII", data), (b"glTF", 2, len(data)))
+            if item.get("candidateRevision"):
+                self.assertEqual(hashlib.sha256(data).hexdigest(), item["candidateRevision"])
             self.assertIn(key, model)
             # Inspect the embedded glTF JSON chunk; a valid GLB header alone is insufficient.
             chunk_len, chunk_type = struct.unpack_from("<I4s", data, 12)
