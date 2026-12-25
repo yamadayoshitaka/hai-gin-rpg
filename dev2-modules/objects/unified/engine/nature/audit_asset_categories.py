@@ -71,7 +71,7 @@ def inspect_glb(path):
         "TEXCOORD_0" in primitive.get("attributes", {})
         for mesh in meshes for primitive in mesh.get("primitives", []))
     result["checks"]["texturePresent"] = bool(gltf.get("textures")) and bool(gltf.get("images"))
-    result["checks"]["binChunkPresent"] = any(kind == b"BIN\\x00" for kind, _ in chunks)
+    result["checks"]["binChunkPresent"] = any(kind == bytes((66, 73, 78, 0)) for kind, _ in chunks)
     # Texture presence is evidence only; geometry must reference valid buffer accessors.
     buffer_views = gltf.get("bufferViews", [])
     buffers = gltf.get("buffers", [])
