@@ -697,3 +697,10 @@
 - Run `51722308276`: Blender環境準備、樹木6GLB生成、GLB/LOD検査、Cycles 6枚レンダリングは成功。最終contact sheetで `ModuleNotFoundError: No module named 'PIL'` により失敗。成果物アップロード未実施。
 - 修正 commit `ffe50ac4`: Pillowのimportを先に検査し、不足時のみpip（失敗時apt）で導入。不要なBlender/NumPy再導入は行わない。再検証 Run `51722666679` 起動、結果待ち。
 - 既存承認樹木を上書きしない。写真PBR未投入、実写合格は未確定。
+
+
+## 2026-12-25 樹木実画像比較と中遠景LOD密度修正
+- Run `51722666679` 成功。artifact `17823753995` から樹木6GLB・Cycles画像6枚・contact sheet・render metricsを取得して実画像を確認。
+- 実画像では近景も疎で、中景/遠景は特に枝葉が消えて写実不合格。metrics `visualReviewPassed=false`, `photorealismVerified=false`; `lowContrastCandidates` は広葉樹mid/farと針葉樹mid/farの4件。旧承認モデルを置換しない。
+- 改善候補: 中景levels 14→19、twigs 4→5、leaf_count 6→8。遠景levels 8→14、twigs 3→4、leaf_count 4→7。近景は据置。generator commit `13435bad`、QAは固定三角形数を撤廃し近>中>遠かつ上限10000/7000/4000を検査（commit `fc773349`）。
+- 再生成 Run `51723117712` 起動。写真PBR未投入、実画像品質合格未確定、既存承認資産の登録/2D/3Dは変更しない。
