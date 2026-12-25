@@ -8,7 +8,7 @@
   },
   "source": {
     "asset": "Ground039",
-    "source": "generated:SilverReign/compacted-earth-road-v1",
+    "source": "generated:SilverReign/compacted-earth-road-v2",
     "assetPage": null,
     "license": "original-generated-by-project",
     "licenseUrl": null,
@@ -16,7 +16,7 @@
     "images": {
       "color": {
         "file": "color.jpg",
-        "sha256": "cf4e79de709d16108b441a1eadb305a28b7645f7e3f0109dac366e45cd159a65",
+        "sha256": "58c079a5fb43eb76963f28ba807090ad7641560c8655a5c595d1aa912be1395a",
         "dimensions": [
           1024,
           1024
@@ -24,7 +24,7 @@
       },
       "height": {
         "file": "height.jpg",
-        "sha256": "e91f3e293c23a17e61e09158a234580663c91316d073cf460c572c1c188a7de3",
+        "sha256": "712051f1729ace0932f75b2a06f0c75d8eac5f827550f25a56c65fd40a57bfe5",
         "dimensions": [
           1024,
           1024
@@ -32,7 +32,7 @@
       },
       "normal": {
         "file": "normal.jpg",
-        "sha256": "1416ca454f20f6fed5d5b5a3a3de91267e4235536ba70a9bd490850428f66fbc",
+        "sha256": "f2b8e28698cbd4ae85f3fa17399a61930b8c3a0547bbc8fada1781c230a1bf68",
         "dimensions": [
           1024,
           1024
@@ -40,7 +40,7 @@
       },
       "roughness": {
         "file": "roughness.jpg",
-        "sha256": "d056712025af15b854bb47003ebb234a82c0c53cf1ef4dae695a9e161a831220",
+        "sha256": "d1ab97b406a45094d031c8012c54a0e881a95baca305cd0ac4de58e9c7772143",
         "dimensions": [
           1024,
           1024
@@ -52,7 +52,7 @@
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "da41e67c2c83544b5c5530c10a3f84581261296343cc6202c66ddd7dc87f9d7b",
+          "sha256": "7a3f850785eeceb88efa1aa8ae75fd6a9aabfc2205850fb6c5065fef81c12eaa",
           "dimensions": [
             1024,
             1024
@@ -60,7 +60,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "2a72d32ae8c7dfdc6a14458900649f7bb1067bd6a65af809b7ee120328e1478e",
+          "sha256": "ca9674b921c3f116a42e581cb7cad82de94362f8f705a015cd4762ba59ec4b21",
           "dimensions": [
             1024,
             1024
@@ -68,7 +68,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "71899b672ed284bc2055784e37b63f4995645f8d5980afe68ae045321787dd59",
+          "sha256": "edc0593de348b47eaea194ff0cca7a1e578eea0d9e8f165a6a9548e7fb8a273c",
           "dimensions": [
             1024,
             1024
@@ -78,7 +78,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "db862a2b0531e8a5c04a360c2b4e7bac6133324d3169a294264b45fe56ce7648",
+          "sha256": "8db5cf12f39cd285109c107f038338d2476511f5907730476916901abb3ea03e",
           "dimensions": [
             512,
             512
@@ -86,7 +86,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "0777e451dc313b899a1acbf6b8cad1d0718ecae014bfc38a96e1e9894efebb84",
+          "sha256": "54f2755db0a801a7c2d21e7e49a660b809b4d892f53e0e257004f9e29bcba59f",
           "dimensions": [
             512,
             512
@@ -94,7 +94,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "a8a06713abee7f68eab254b3861a381b2ab6ffe2f34ad1f909ca681373b30877",
+          "sha256": "9ccdc0b4e63bc47de135ceedaa48e6af1e9d2f8493fafeea122f1e59c936b931",
           "dimensions": [
             512,
             512
@@ -104,7 +104,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "af4989a9d3898f8ddb0db7cfe5f92ecf08f934a5f16411199537045dc851e610",
+          "sha256": "03aa22cea1baa5e10a6f972da76a0f71b264c9da7b1fd3b66182ae4b0aa35736",
           "dimensions": [
             256,
             256
@@ -112,7 +112,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "34d32f709e382a8db114eece8dff061f21b12888035197a0cb8aad0dd9c30a9a",
+          "sha256": "8c759beb2b7bac18e2eb26937edc62ac55a40c2638bd86c2ac31784023f18613",
           "dimensions": [
             256,
             256
@@ -120,7 +120,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "698269413f3d7d66a0595d4059dee1dfec8c70920ec57c07a2eb7aa556550f74",
+          "sha256": "7d44de4b2efe709467571f23383af8d47410b516c70a7f45b80ca27a74fab260",
           "dimensions": [
             256,
             256
@@ -133,22 +133,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 2284952,
-      "sha256": "ebc7d5ac0cab0662a3ec1c2790adc1229fdc0f62db4f04d3ad7bc29d264de152",
+      "bytes": 2851900,
+      "sha256": "05af543206d740b489907c7d631cc4e08224585bf762b2a22f605110cd7f38c4",
       "triangles": 8192
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 295868,
-      "sha256": "a248867c0a5039663b4b6d2f2de2414f5269620d97a070952b87524be97c11d3",
+      "bytes": 441108,
+      "sha256": "e80241ba79a1a0360c95c4cb0c58d192bfffef4d8471db987ff092a6c8cdf901",
       "triangles": 2048
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 48664,
-      "sha256": "0a9b652cbec8dd8a9c1d9c5d5a0219ca7fd8aefe67b4d693cfca4060c74c6f6e",
+      "bytes": 74248,
+      "sha256": "71b207a77cb352a267be927ce0155037fa5f4d81e78cfc9a2c0b8f3311601eb8",
       "triangles": 392
     }
   ],
@@ -163,19 +163,19 @@
     0,
     0,
     0,
-    0.009342,
-    -0.006415,
-    -0.006452,
+    0.009783,
+    -0.007039,
+    -0.006011,
     0,
     0,
-    -0.001108,
-    0.000735,
-    0.012987,
+    -0.002772,
+    0.001324,
+    0.011323,
     0,
     0,
-    0.000826,
-    -0.0169,
-    0.010726,
+    0.001268,
+    -0.017524,
+    0.011167,
     0,
     0,
     0,
