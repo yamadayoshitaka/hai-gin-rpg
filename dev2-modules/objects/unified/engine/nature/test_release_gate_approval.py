@@ -21,6 +21,18 @@ class PlacementGateTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError,"2D placement requires active approved asset"):
                     assert_placeable_asset({"BAD":asset}, "BAD")
 
+    def test_map_tile_requires_real_quality_evidence(self):
+        base={'status':'approved','approved':True,'active':True,'categoryId':'map_tile'}
+        with self.assertRaisesRegex(AssertionError,'evidenced photoreal quality'):
+            assert_placeable_asset({'TILE':base},'TILE')
+        review={'photorealistic':True,'geometry':True,'pbrMaterials':True,'seams':True,'mobilePerformance':True,'evidence':'reviewed GLB and image evidence'}
+        assert_placeable_asset({'TILE':{**base,'qualityReview':review}},'TILE')
+        for missing in review:
+            bad={**review};bad.pop(missing)
+            with self.subTest(missing=missing):
+                with self.assertRaisesRegex(AssertionError,'evidenced photoreal quality'):
+                    assert_placeable_asset({'TILE':{**base,'qualityReview':bad}},'TILE')
+
     def test_missing_id_rejected(self):
         with self.assertRaises(AssertionError):
             assert_placeable_asset({}, "MISSING")
