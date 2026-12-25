@@ -553,3 +553,9 @@
 - `audit_asset_categories.py` で `placementRole=road_guardrail` の既存候補を道路グループにのみ含める。コミット `cde48cedba695821c2fb052511e7e14cb60f456f`。
 - `test_audit_asset_categories.py` に未承認維持、道路カテゴリだけに抽出、未生成ファイル検出の回帰テスト追加。コミット `f39e0a99c87c63523c1e2a5ca66ba7b78c106e28`。
 - ガードレールの写実造形、道路勾配/曲率への追従、個別GLB画像評価、承認、2D配置・3D描画は未完了。マスタ/既存GLB/2D原本未変更。
+
+
+## 2026-12-25 ガードレールの正規導線回帰ゲート
+- `test_audit_asset_categories.py` に実 `registry.json` の `FIELD_GUARDRAIL_001` が一意登録、`placementRole=road_guardrail`、個別viewer有効、候補GLB存在、未承認なら `registrationReady=false`、候補状態を検査するテストを追加。コミット `8d5a2fa7a08823ec21c67f8893cdac5c2414c9e1`。
+- テストは読み取り専用で2D/3D導線を迂回せず、既存モデルやマスタを変更しない。実ブラウザでの2D保存→3D読み込みのE2E検証とは別。
+- Run `51718414462` は確認時点でroadsとrock_mountain成功、他実行中。今回追加テストを含むRunの完了は未確認。
