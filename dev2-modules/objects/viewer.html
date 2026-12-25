@@ -46,7 +46,7 @@ if(item.reviewImages){
   if(typeof preview!=='string'||!/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/(near|mid|far)\.(?:jpg|png)$/.test(preview))continue;
   const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:112px;max-width:160px';
   const img=document.createElement('img');img.src='./'+preview;img.alt=lodName+' LODの生成時参考画像';img.loading='lazy';img.style.cssText='width:100%;height:92px;object-fit:contain;border:1px solid #555';
-  const caption=document.createElement('figcaption');caption.textContent=lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
+  const caption=document.createElement('figcaption');const isTreeAngles=id.startsWith('NATURE_TREE_VOLUMETRIC_');caption.textContent=isTreeAngles?({near:'正面 0°',mid:'側面 120°',far:'背面側 240°'})[lodName]+'（同一GLB・Cycles）':lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
  }
 }
 let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
