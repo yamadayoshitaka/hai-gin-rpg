@@ -745,3 +745,9 @@
 ## 2026-12-25 設計整合性最適化・海CI構文エラー再修正
 - `DETAIL-DESIGN.md` 冒頭に現行判断基準・工程優先順・海/樹木/200区画の実状を統合し、重複節5Iを5Nへ改番（commit `117e5baa`）。履歴・品質ゲート・既存100区画を保持。
 - Ocean Run `51725302323` はPython構文検査で失敗。`build_ocean_candidate_blender.py` に残っていたリテラル `\\n` を実改行へ置換（commit `f65cb220`）。修正後のCI完了・海の写実合格は未確認。既存マスタ・2D・公開は変更していない。
+
+
+## 2026-12-25 海面ActionsのGLB検証構文修正（引き継ぎ継続）
+- `dev2-ocean-candidate-review.yml` の `Verify GLB, perimeter, LOD, and fail-closed flags` 内で `tileSizeMeters']==32` と次行 `b=...` の間にリテラル `\\n` が残存していた。Python heredocに渡されると構文エラーになるため、実改行へ修正。commit `8d35d3cc706718789abdea0c8f2329e833d6ba92`。
+- 既知Run `51725302323` は修正前の生成器構文検査で失敗、artifactなし。`f65cb220` による生成器修正後の最新Runは本記録時点で未取得。今回のworkflow修正のActions結果も未確認。
+- 海候補は写真PBR・岸辺泡・波動アニメーション・海岸ASSY・実機LOD・画像写実審査が未合格。マスタ正式登録、2D配置、3D公開は禁止継続。樹木Run `51724079646` の6GLB構造成功は写実合格ではなく、葉密度と写真PBRが未解決。既存良品・正式2D正本を変更しない。
