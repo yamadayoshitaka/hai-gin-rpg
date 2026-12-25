@@ -126,7 +126,7 @@ for tier in range(tiers):
      for n in range(4):
       # Spread needle sprays from trunk-side to twig tip, not only the distal twig segment.
       # Same number of leaf blades/triangles; higher canopy occupancy around exposed trunk.
-      # Distribute the same eight blades as a 3D needle tuft around the limb.
+      # Distribute the same eight slender, needle-like meshes as a 3D tuft around the limb.
       # The former two opposing planar sprays left the trunk visibly exposed.
       azimuth_base=n*2.399963229728653
       for j in range(2):
@@ -134,7 +134,7 @@ for tier in range(tiers):
        lateral=(side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))).normalized()
        center=origin.lerp(end,(n+.75)/4.7)+lateral*branch_len*.085
        leaf_blade(center,(twig*.35+lateral*.90).normalized(),lateral.cross(twig)+direction*.20,
-                  max(.16,branch_len*.24),max(.045,branch_len*.060),(tier+k+n+j)%3)
+                  max(.12,branch_len*.19),max(.012,branch_len*.015),(tier+k+n+j)%3)
     if args.species!="conifer":
      # Crown-volume clusters: each twig carries a three-dimensional leaf rosette,
      # not six nearly collinear blades on a single twig. No additional triangles.
@@ -156,7 +156,7 @@ for tier in range(tiers):
     lateral=side*(1 if needle==0 else -1)
     leaf_blade(center,direction*.45+lateral*.75+Vector((0,0,.25)),
                lateral.cross(direction+Vector((0,0,.2))),
-               max(.18,branch_len*.26),max(.03,branch_len*.045),(tier+k+needle)%3)
+               max(.14,branch_len*.20),max(.012,branch_len*.016),(tier+k+needle)%3)
 flush_leaves()
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
