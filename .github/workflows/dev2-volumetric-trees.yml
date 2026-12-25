@@ -113,6 +113,20 @@ jobs:
           assert primitives and all("TEXCOORD_0" in p.get("attributes",{}) for p in primitives),"UV_MISSING"
           print("ATLAS_RENDER_AND_UV_LOD_GLB_VALID_UNAPPROVED")
           PY
+      - name: Reimport atlas midfar GLB and render three Cycles viewpoints
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_volumetric_tree_cycles.py -- --species ${{ matrix.species }} --input "$RUNNER_TEMP/volumetric/atlas/${{ matrix.species }}-midfar-unapproved.glb" --output "$RUNNER_TEMP/volumetric/atlas/midfar-renders"
+          python3 - <<'PY'
+          import os,pathlib,struct
+          species="${{ matrix.species }}"
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"volumetric"/"atlas"/"midfar-renders"
+          for angle in (0,120,240):
+              p=root/(species+"-near-"+str(angle)+".png")
+              data=p.read_bytes()
+              assert data[:8]==bytes.fromhex("89504e470d0a1a0a") and len(data)>2000,p
+              assert struct.unpack_from(">II",data,16)==(640,640),p
+          print("MIDFAR_REIMPORT_CYCLES_EVIDENCE_VALID_UNAPPROVED")
+          PY
       - name: Check three render evidence files
         run: |
           python3 - <<'PY'
