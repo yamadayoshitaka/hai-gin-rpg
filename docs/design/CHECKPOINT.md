@@ -751,3 +751,9 @@
 - `dev2-ocean-candidate-review.yml` の `Verify GLB, perimeter, LOD, and fail-closed flags` 内で `tileSizeMeters']==32` と次行 `b=...` の間にリテラル `\\n` が残存していた。Python heredocに渡されると構文エラーになるため、実改行へ修正。commit `8d35d3cc706718789abdea0c8f2329e833d6ba92`。
 - 既知Run `51725302323` は修正前の生成器構文検査で失敗、artifactなし。`f65cb220` による生成器修正後の最新Runは本記録時点で未取得。今回のworkflow修正のActions結果も未確認。
 - 海候補は写真PBR・岸辺泡・波動アニメーション・海岸ASSY・実機LOD・画像写実審査が未合格。マスタ正式登録、2D配置、3D公開は禁止継続。樹木Run `51724079646` の6GLB構造成功は写実合格ではなく、葉密度と写真PBRが未解決。既存良品・正式2D正本を変更しない。
+
+
+## 2026-12-25 海・樹木候補の並列再検証
+- 海面workflowのリテラル改行修正 `8d35d3cc` に対するRun `51725567855` を確認。最終照会時はin_progress（checkout実行中）、成果物未取得。成功・写実合格を宣言しない。
+- 樹木候補生成器 `build_branching_trees_blender.py` の広葉樹樹冠倍率1.28→1.34、針葉樹1.10→1.16、葉幅広葉樹0.14→0.17m、針葉樹0.072→0.09mに変更。三角形数を増やさない樹冠被覆改善候補。commit `dc7944dbf4a1f1ed0aca850ae467dcce5d9dd189`。専用Run `51725648881` はqueued。写真PBR未投入・Cycles目視未完了・写実未合格。
+- 両候補とも正式マスタ切替・2D配置・3D公開なし。既存承認済み樹木・既存100区画・旧環境を保持。次にRun完了・artifactのGLB/画像・LOD/材質・実描画を検査し、未合格は昇格させない。
