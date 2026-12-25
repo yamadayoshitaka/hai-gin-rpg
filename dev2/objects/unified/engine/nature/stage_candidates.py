@@ -58,6 +58,12 @@ def stage(output,root=ROOT,keys=None):
         if prior.get('candidateRevision')==meta['models'][0]['sha256']:
             print('UNCHANGED_CANDIDATE',oid,flush=True)
             continue
+        # Exhausted candidates are immutable. A fresh build of a terminal
+        # rejected key must not block unrelated river/vegetation registration.
+        # Do not reset the counter, overwrite GLBs, or silently approve.
+        if prior.get('photorealRevisionCycle')==5 and prior.get('visualReview')=='rejected':
+            print('EXHAUSTED_CANDIDATE_SKIPPED',oid,'cycle=5; redesign required',flush=True)
+            continue
         changed.append((recipe,meta))
     rows=changed
     # Preflight every revision cap BEFORE creating directories or copying GLBs.
