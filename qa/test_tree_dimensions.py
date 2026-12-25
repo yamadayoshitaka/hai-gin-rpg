@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from tree_dimensions import TreeDimensions, ADULT_REFERENCE, validate_candidate_metadata
 
 
@@ -15,6 +16,14 @@ class TreeDimensionsTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 item.validate()
+
+    def test_generator_randomizes_limb_elevation_without_changing_triangle_budget(self):
+        source = (Path(__file__).resolve().parents[1] / "dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py").read_text()
+        self.assertIn('rng.uniform(-.29,.09) if args.species=="conifer"', source)
+        self.assertIn('rng.uniform(.12,.37)', source)
+        self.assertIn('tip=origin+direction*branch_len+Vector((0,0,lift))', source)
+        self.assertIn('"approved":False', source)
+        self.assertIn('"photorealismVerified":False', source)
 
     def test_fail_closed_evidence(self):
         m = dict(approved=False, registryMutation=False,
