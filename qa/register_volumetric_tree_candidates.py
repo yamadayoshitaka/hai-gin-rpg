@@ -22,6 +22,13 @@ for species in ("broadleaf", "conifer"):
     assert metadata["triangles"] <= 20000
     assert struct.unpack_from("<4sII", glb) == (b"glTF", 2, len(glb))
     object_id = "NATURE_TREE_VOLUMETRIC_" + species.upper() + "_CANDIDATE"
+    existing = [item for item in registry["items"] if item.get("id") == object_id]
+    assert len(existing) <= 1, f"DUPLICATE_MASTER_ID: {object_id}"
+    if existing:
+        old = existing[0]
+        assert old.get("status") == "candidate" and old.get("approved") is False, (
+            f"REFUSE_OVERWRITE_GOOD_ASSET: {object_id}")
+        assert old.get("registrationReady") is False, f"REFUSE_OVERWRITE_PLACEABLE_ASSET: {object_id}"
     destination = base / "unified/engine/candidates" / object_id
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "candidate.glb").write_bytes(glb)
@@ -45,13 +52,6 @@ for species in ("broadleaf", "conifer"):
         "visualReview": "pending",
         "source": "dev2-volumetric-trees.yml",
     }
-    existing = [item for item in registry["items"] if item.get("id") == object_id]
-    assert len(existing) <= 1, f"DUPLICATE_MASTER_ID: {object_id}"
-    if existing:
-        old = existing[0]
-        assert old.get("status") == "candidate" and old.get("approved") is False, (
-            f"REFUSE_OVERWRITE_GOOD_ASSET: {object_id}")
-        assert old.get("registrationReady") is False, f"REFUSE_OVERWRITE_PLACEABLE_ASSET: {object_id}"
     registry["items"] = [item for item in registry["items"] if item.get("id") != object_id]
     registry["items"].append(record)
     print("CANDIDATE_REGISTERED_VIEWER_ONLY", object_id, len(glb))
