@@ -572,3 +572,9 @@
 - 統合Run `51718497593` の81テスト中79成功・2失敗。`unified/engine/nature/meadow-review-viewer.html` が共通画面マスタ未登録、`requireRegisteredScreen` 未使用だった。
 - `map-studio/screen-object-master.json` に `objects/unified/engine/nature/meadow-review-viewer` をレビュー専用画面として登録（`c664a524`）。HTMLに共通画面マスタ検証を追加（`e42acb75`）。
 - オブジェクト一覧→個別品質検証→合格→2D配置・保存→3D読み込みを維持。変更後Actions再検証・公開・実ブラウザE2Eは未確認。
+
+
+## 2026-12-25 DEV2共通画面マスタ修正後の統合成功
+- 修正コミット `c664a524` / `e42acb75` を含む統合Actions Run `51718666602` の `integrate` ジョブが `completed/success` と確認できた。
+- 原因だった草原GLB検証画面の未登録/起動ガード欠落を修正後、統合ゲートが成功。正規の共通画面マスタ経路を維持。
+- 本Runのartifact一覧は空。DEV2 Pagesへの公開、実機2D→3D表示、ガードレールの写実品質合格は未確認。未承認候補の配置は禁止継続。
