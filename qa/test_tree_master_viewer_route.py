@@ -1,7 +1,7 @@
 """Fail-closed check: tree candidate GLBs must be registered before viewer, never placeable."""
 import json
-import pathlib
 import struct
+import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -35,6 +35,20 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
             self.assertGreater(len(data), 2000)
             self.assertEqual(struct.unpack_from("<4sII", data), (b"glTF", 2, len(data)))
             self.assertIn(key, model)
+            # Inspect the embedded glTF JSON chunk; a valid GLB header alone is insufficient.
+            chunk_len, chunk_type = struct.unpack_from("<I4s", data, 12)
+            self.assertEqual(chunk_type, b"JSON")
+            self.assertGreater(chunk_len, 100)
+            self.assertLessEqual(chunk_len + 20, len(data))
+            gltf = json.loads(data[20:20 + chunk_len].decode("utf-8"))
+            self.assertEqual(gltf["asset"]["version"], "2.0")
+            self.assertTrue(gltf.get("scenes"))
+            self.assertTrue(gltf.get("nodes"))
+            self.assertTrue(gltf.get("meshes"))
+            self.assertTrue(gltf.get("materials"))
+            self.assertTrue(any(mesh.get("primitives") for mesh in gltf["meshes"]))
+            self.assertTrue(all("POSITION" in primitive.get("attributes", {})
+                                for mesh in gltf["meshes"] for primitive in mesh.get("primitives", [])))
 
     def test_candidate_metadata_matches_master_and_blocks_quality_promotion(self):
         for species in ("BROADLEAF", "CONIFER"):
