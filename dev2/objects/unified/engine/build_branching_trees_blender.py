@@ -5,9 +5,40 @@ from pathlib import Path
 from mathutils import Vector
 p=argparse.ArgumentParser()
 p.add_argument("--output",required=True)
+p.add_argument("--pbr-dir",help="Optional licensed bark/leaf PBR bundle; no master promotion")
 a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
 out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
 results=[]
+pbr_dir=Path(a.pbr_dir).resolve() if a.pbr_dir else None
+pbr_manifest=None
+if pbr_dir:
+ pbr_manifest=json.loads((pbr_dir/"manifest.json").read_text(encoding="utf-8"))
+ if pbr_manifest.get("license") not in ("CC0-1.0","CC-BY-4.0"):
+  raise ValueError("TREE_PBR_LICENSE_NOT_ACCEPTED")
+ if not pbr_manifest.get("sourceUrl") or not pbr_manifest.get("attribution"):
+  raise ValueError("TREE_PBR_PROVENANCE_MISSING")
+ for kind in ("bark","leaf"):
+  maps=pbr_manifest.get("materials",{}).get(kind,{})
+  for channel in ("baseColor","normal","roughness"):
+   filename=maps.get(channel)
+   if not isinstance(filename,str) or Path(filename).name!=filename or not (pbr_dir/filename).is_file():
+    raise ValueError("TREE_PBR_MAP_MISSING_OR_UNSAFE: "+kind+"/"+channel)
+def attach_pbr(material,kind):
+ if not pbr_manifest:return
+ nodes=material.node_tree.nodes;links=material.node_tree.links
+ bs=nodes.get("Principled BSDF")
+ def load(channel):
+  image=bpy.data.images.load(str(pbr_dir/pbr_manifest["materials"][kind][channel]),check_existing=True)
+  image.pack()
+  if channel!="baseColor":image.colorspace_settings.name="Non-Color"
+  tex=nodes.new("ShaderNodeTexImage");tex.image=image;tex.name=kind+" licensed "+channel
+  return tex
+ links.new(load("baseColor").outputs["Color"],bs.inputs["Base Color"])
+ links.new(load("roughness").outputs["Color"],bs.inputs["Roughness"])
+ normal=nodes.new("ShaderNodeNormalMap");normal.inputs["Strength"].default_value=.65
+ links.new(load("normal").outputs["Color"],normal.inputs["Color"])
+ links.new(normal.outputs["Normal"],bs.inputs["Normal"])
+
 for species in ("broadleaf_tree","conifer_tree"):
  for lod in ("near","mid","far"):
   bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,6 +66,8 @@ for species in ("broadleaf_tree","conifer_tree"):
   # Keep exported GLB leaves green: procedural color links are not reliably exported.
   # Noise/ramp remain review-only; the glTF PBR baseColorFactor is the mobile fallback.
   leaf.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.10,.28,.055,1)
+  attach_pbr(bark,"bark")
+  attach_pbr(leaf,"leaf")
   # Branches use tapered connected cylinders, not a single trunk plus spherical crowns.
   def segment(start,end,r0,r1,mat,sides=7):
    d=Vector(end)-Vector(start)
@@ -104,6 +137,6 @@ for species in ("broadleaf_tree","conifer_tree"):
   bpy.ops.export_scene.gltf(filepath=str(candidate),export_format="GLB",use_selection=True)
   assert candidate.stat().st_size>2000
   results.append({"name":species,"lod":lod,"file":candidate.name,"bytes":candidate.stat().st_size,"triangles":triangle_count})
-(out/"tree-manifest.json").write_text(json.dumps({"approved":False,"registryMutation":False,"source":"procedural-branching-tree","models":results},indent=2))
+(out/"tree-manifest.json").write_text(json.dumps({"approved":False,"registryMutation":False,"source":"licensed-pbr-branching-tree-candidate" if pbr_manifest else "procedural-branching-tree","pbrSourceUrl":pbr_manifest.get("sourceUrl") if pbr_manifest else None,"pbrLicense":pbr_manifest.get("license") if pbr_manifest else None,"models":results},indent=2))
 assert len(results)==6
 print("PASS: six unapproved branching-tree GLBs")
