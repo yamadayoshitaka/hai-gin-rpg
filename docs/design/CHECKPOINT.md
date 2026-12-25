@@ -1121,3 +1121,10 @@
 - PBR manifestにもっともらしいHTTPS URL、作者名、CC0表記、画像SHAがあるだけで`pbrVerified:true`になる偽陽性を修正。審査が別途必要なことを明示するfail-closed実装`ac637e79`、偽陽性防止テスト`bca7c311`。
 - 詳細設計書に制作・素材・最適化の**完全無料＋商用利用可能**絶対条件、Blender/Sapling任意採用、近景立体葉/中遠景LOD/Impostor、ライセンス証跡を明文化。設計コミット`a32683ef`。
 - CIでの新テスト成功と現行GLBの実画像品質合格は未確認。未承認、2D配置/公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 完全無料Blender生成器：針葉樹の黄金角分枝へ変更
+- Run `51751583302` の照会時点でdimensions success、conifer success、broadleaf in_progress。全体完了判定は未確認。
+- 既存生成器の針葉樹はtierごとに5本の放射状枝を配置していたため、枝が規則的な輪に見える。無料Blender Pythonのみを使用し、針葉樹の枝方位を黄金角`2.399963229728653`ラジアンで逐次回転する螺旋状（phyllotaxis）へ変更。枝本数と葉クラスタ数は不変、20k三角形上限維持。commit `81990e68a1ec54277c3003417e692f87a0a9c01f`。
+- `qa/test_tree_master_viewer_route.py` に黄金角分枝の回帰アサーションを追加。commit `aa7664197127abd198fea6103bc88d42252a40b0`。
+- 新しいCycles実画像・GLB実寸・三角形数・写実判定は未確認。写真PBR審査・Pixel 8a実機負荷も未達。候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
