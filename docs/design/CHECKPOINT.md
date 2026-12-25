@@ -982,3 +982,13 @@
 - `qa/test_tree_master_viewer_route.py` のGLB監査をヘッダ検査から拡張し、埋込みglTF JSONチャンク、glTF 2.0、scene/node/mesh/material/primitive/POSITION属性を確認する。commit `c7aebfadc8b0976618adbb13eda41ce4e67cf9ef`。Run `51744947343` は照会時queued、結果未確定。
 - 最新樹木candidate.jsonでは広葉樹12m/17804三角形、針葉樹16m/17320三角形、両方とも`NO_LICENSED_PHOTO_PBR`・`NO_CYCLES_VISUAL_REVIEW`・`NO_MOBILE_PERFORMANCE_TEST`・`NO_INDIVIDUAL_VIEWER_REVIEW`を保持。これらの実測/品質証拠が不足するため候補のまま。最新Run `51740065409` の画像artifactは存在するが内容の目視評価は未実施。
 - 旧良品、2D配置正本、旧環境、統合先、公開先は変更していない。品質不合格候補の2D配置は禁止継続。
+
+
+## 2026-12-25 Cycles実画像を取得した品質判定（樹木2種）
+- GitHub Actions Run `51740065409` の実artifact ZIP `17831075797`（広葉樹）および `17831455432`（針葉樹）を取得し、`renders/{broadleaf,conifer}-near-{0,120,240}.png` の画像を実際に開いて確認。単なるPNG存在確認ではない。
+- **広葉樹: 写実FAIL**。12m候補の葉は角張った緑色の多面体塊で、水平枝と樹冠の階層が規則的。葉身/葉脈/細枝の連続形状と実写真PBRの表面情報が不足。120度画像でも同じ問題を確認。
+- **針葉樹: 写実FAIL**。16m候補は幹の露出が極端に大きく、水平輪生枝に疎らな尖った針葉シュートが立つ。実際の針葉束・密な樹冠・枝先の垂れ/不規則な分枝が再現されていない。120度画像でも同じ問題を確認。
+- 現行生成器 `dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py` は広葉樹で `blob(...,subdiv=1)` の多面体葉塊、針葉樹で枝先に単一 `tapered` シュートを使うため、上記の実画像不良と実装が整合する。改善は葉身/針葉束の実体メッシュと非規則的な枝葉分布への生成方式改修、合法な写真PBR実素材導入が必要。現状のGLBを合格に変更しない。
+- 候補メタデータは広葉樹12m/17804三角形、針葉樹16m/17320三角形。LOD近景のみであり、Pixel 8a実測・中遠LOD・写真PBR権利確認・WebGL実描画は未完了。
+- GLB内部構造検査Run `51744947343` はcompleted/success。追加のglTF buffer/accessor/material参照検査commit `58718d26b184d302631177561ddb0968a1be1a06` に対するRun `51745020254` もcompleted/success。これらは構文/参照整合性の成功であり写実FAILを覆さない。
+- 次工程は生成器の葉形状/枝分布を改修して独立並列再生成→3方向Cycles画像で最大5回回帰→GLB個別品質/ライセンス/端末検査。合格までは共通マスタの候補登録と個別ビューアのみ、2D配置・統合・3D公開は禁止。既存良品/旧環境/2D正本は不変更。
