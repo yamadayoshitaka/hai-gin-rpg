@@ -47,7 +47,7 @@ if(x.categoryId==='map_tile'){
  if(!passed&&x.status==='approved'){const legacy=document.createElement('small');legacy.textContent='旧ステータス approved は造形採用履歴であり、写実品質の合格・2D配置許可を意味しません。';a.append(legacy);}
  const preview=x.reviewImages?.near;
  if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.(?:jpg|png)$/.test(preview)){
-  const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+' 近距離LOD参考画像（GLB実描画の最終証明ではありません）';img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
+  const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+(x.id.startsWith('NATURE_TREE_VOLUMETRIC_')?' Cycles 0度の造形確認画像（写実品質未合格）':' 近距離LOD参考画像（GLB実描画の最終証明ではありません）');img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
  }
 }
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
