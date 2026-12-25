@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Cycles-generated 2x2 foliage atlas, using original 3D leaf meshes.
+
+Evidence-only mid/far LOD input. Never modifies near GLB, registry or approvals.
+All geometry/textures are procedurally created in Blender; no paid dependencies.
+"""
+import argparse, math, random, sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+parser=argparse.ArgumentParser()
+parser.add_argument("--output",required=True)
+parser.add_argument("--species",choices=("broadleaf","conifer"),required=True)
+args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+rng=random.Random(9204 if args.species=="broadleaf" else 9205)
+materials=[]
+for i,c in enumerate(((.065,.20,.035),(.11,.27,.055),(.15,.32,.07))):
+ m=bpy.data.materials.new("PROCEDURAL_NOT_PHOTO_PBR_%d"%i)
+ m.diffuse_color=(*c,1);m.use_nodes=True
+ m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(*c,1)
+ m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value=.8
+ materials.append(m)
+def blade(center,axis,side,length,width,idx):
+ f=axis.normalized();s=side.normalized()
+ verts=[center,center+f*length*.42+s*width,
+        center+f*length*.52+Vector((0,0,length*.10)),
+        center+f*length*.42-s*width,center+f*length]
+ mesh=bpy.data.meshes.new("leaf")
+ mesh.from_pydata([tuple(v) for v in verts],[],[(0,1,2),(0,2,3),(1,4,2),(2,4,3)])
+ mesh.materials.append(materials[idx%3])
+ obj=bpy.data.objects.new("3D_leaf",mesh);bpy.context.collection.objects.link(obj)
+def cluster(seed):
+ rng.seed(9204+seed if args.species=="broadleaf" else 9205+seed)
+ count=24 if args.species=="broadleaf" else 48
+ for i in range(count):
+  theta=i*2.399963229728653+rng.uniform(-.25,.25)
+  radius=rng.uniform(.12,.85)
+  z=rng.uniform(-.38,.38)
+  center=Vector((math.cos(theta)*radius,math.sin(theta)*radius*.65,z))
+  axis=Vector((math.cos(theta+rng.uniform(-1,1)),math.sin(theta+rng.uniform(-1,1)),rng.uniform(-.35,.75))).normalized()
+  side=Vector((-axis.y,axis.x,.16))
+  if args.species=="conifer":length,width=rng.uniform(.24,.42),rng.uniform(.018,.035)
+  else:length,width=rng.uniform(.30,.55),rng.uniform(.09,.17)
+  blade(center,axis,side,length,width,i)
+world=bpy.context.scene.world
+if world is None:world=bpy.data.worlds.new("AtlasWorld");bpy.context.scene.world=world
+world.use_nodes=True
+world.node_tree.nodes["Background"].inputs["Color"].default_value=(.45,.48,.50,1)
+world.node_tree.nodes["Background"].inputs["Strength"].default_value=.8
+bpy.ops.object.light_add(type="AREA",location=(2,-3,5))
+light=bpy.context.object;light.data.energy=650;light.data.size=4
+bpy.ops.object.camera_add(location=(0,-4.5,1.4))
+cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat("-Z","Y").to_euler()
+cam.data.type="ORTHO";cam.data.ortho_scale=3.0
+scene=bpy.context.scene;scene.camera=cam
+scene.render.engine="CYCLES";scene.cycles.samples=16
+scene.render.film_transparent=True
+scene.render.resolution_x=256;scene.render.resolution_y=256
+scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG"
+scene.render.image_settings.color_mode="RGBA"
+tiles=[]
+for i in range(4):
+ for obj in list(bpy.data.objects):
+  if obj.type=="MESH":bpy.data.objects.remove(obj,do_unlink=True)
+ cluster(i)
+ tile=out/("cluster_%d.png"%i)
+ scene.render.filepath=str(tile)
+ bpy.ops.render.render(write_still=True)
+ tiles.append(bpy.data.images.load(str(tile),check_existing=False))
+# Blender images expose bottom-up RGBA float pixels; assemble without Pillow.
+atlas=bpy.data.images.new("foliage_atlas_unapproved",width=512,height=512,alpha=True)
+pixels=[0.0]*(512*512*4)
+for index,img in enumerate(tiles):
+ src=list(img.pixels)
+ ox=(index%2)*256;oy=(1-index//2)*256
+ for y in range(256):
+  start=((oy+y)*512+ox)*4
+  pixels[start:start+1024]=src[y*1024:(y+1)*1024]
+atlas.pixels[:]=pixels
+atlas.filepath_raw=str(out/(args.species+"-foliage-atlas-unapproved.png"))
+atlas.file_format="PNG";atlas.save()
+import json
+(out/(args.species+"-foliage-atlas-unapproved.json")).write_text(json.dumps({
+ "species":args.species,"atlasSize":[512,512],"tileSize":[256,256],
+ "tiles":4,"source":"procedural 3D mesh leaf clusters rendered with Blender Cycles",
+ "usage":"mid/far LOD candidate only","near3DLeavesPreserved":True,
+ "photoPBRVerified":False,"approved":False,"lodPromoted":False,
+ "requiresVisualReview":True,"requiresMobileReview":True
+},indent=2))
+print("TREE_FOLIAGE_ATLAS_UNAPPROVED",args.species,4)
