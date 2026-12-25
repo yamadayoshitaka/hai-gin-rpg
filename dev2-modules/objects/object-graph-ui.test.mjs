@@ -287,3 +287,12 @@ test('all candidate objects are viewer-only, including furniture and guardrails'
  const source=read('object-graph.mjs');
  assert(source.includes("row.status==='candidate'||row.approved===false"));
 });
+
+test('inventory review links use registered GLB path and graph for every category',()=>{
+ const page=read('registry.html');
+ assert(page.includes('const reviewAllowed=x.viewerEnabled===true&&reviewResolvable'));
+ assert(page.includes("typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string'"));
+ assert(page.includes('if(reviewAllowed){'));
+ assert(page.includes("const reviewTarget=target.href"));
+ assert(!page.includes("if(candidateReview||selectable&&x.viewerEnabled){"));
+});
