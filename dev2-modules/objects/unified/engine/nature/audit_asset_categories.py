@@ -151,8 +151,27 @@ def inventory_registry(registry_path, group=None):
                 summary["inspected"] += 1
                 if model["inspection"]["issues"]:
                     summary["structuralIssues"] += 1
+    diagnostics = []
+    for row in rows:
+        for model in row["models"]:
+            issue = model.get("issue")
+            if issue == "PATH_OUTSIDE_CHECKOUT":
+                diagnostics.append({"id": row["id"], "path": model["path"],
+                                    "cause": "UNSAFE_MASTER_REFERENCE", "action": "fix_reference_manually"})
+            elif issue == "NOT_PRESENT_IN_CHECKOUT":
+                diagnostics.append({"id": row["id"], "path": model["path"],
+                                    "cause": "MISSING_CHECKOUT_ARTIFACT", "action": "verify_artifact_or_generation_run"})
+            elif model.get("sha256MatchesMaster") is False:
+                diagnostics.append({"id": row["id"], "path": model["path"],
+                                    "cause": "SHA256_MISMATCH", "action": "quarantine_and_verify_source"})
+            elif model.get("inspection", {}).get("issues"):
+                diagnostics.append({"id": row["id"], "path": model["path"],
+                                    "cause": "GLB_STRUCTURAL_OR_EVIDENCE_ISSUE",
+                                    "issues": model["inspection"]["issues"],
+                                    "action": "inspect_model_and_evidence"})
+    summary["diagnosticCount"] = len(diagnostics)
     return {"masterPath": str(registry_path), "group": group,
-            "mapTileCount": len(rows), "summary": summary, "items": rows,
+            "mapTileCount": len(rows), "summary": summary, "diagnostics": diagnostics, "items": rows,
             "masterMutation": False}
 
 
