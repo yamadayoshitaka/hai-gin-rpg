@@ -1324,3 +1324,9 @@
 - Run 51765468855: 5 matrix jobs + register job の計6件 success。登録ログ REGISTER_UNAPPROVED [] / No eligible new candidates、release_gate PASS 19 verified generated models, 2 protected trees, 0 2D placements。既存候補の品質回数増加なし。
 - commit 892f96af0255e9571e6f5efc0dd4dd242a5663f6: 対象0件のとき空のartifactをアップロードしない。新run検証未確認。
 - 次の実作業：水面ノイズ/流向/透過、雪山・崖の立体形状、道路の連結を別系統で改修。既存承認済み資産は保護し、改訂候補を承認・2D配置しない。
+
+
+### 2026-12-25 水面・山脈・崖の生成器改修
+- commit 43bbc0710997d23dce358ccc723841226b1e3891: build_nature_blender.pyのmountainを複数ピーク/鞍部/侵食リッジへ変更、cliffを不規則な段差と岩棚へ変更、waterを低振幅の波と弱い法線バンプに変更。原因は19件近景画像の目視審査で見えた単峰/薄い崖/粒状水面。
+- コードコミットのみ。新GLB/新Cycles画像の生成・実画像判定は未完了。品質レビュー待ち保護により自動生成ジョブは候補をスキップするため、再生成QAは登録とは独立した経路で実施すること。未承認候補の自動上書き・2D配置禁止。
+- commitに紐づくActions: parallel nature 51766026649 等がキュー投入された。完了判定は未確認。
