@@ -34,15 +34,15 @@ def blade(center,axis,side,length,width,idx):
  obj=bpy.data.objects.new("3D_leaf",mesh);bpy.context.collection.objects.link(obj)
 def cluster(seed):
  rng.seed(9204+seed if args.species=="broadleaf" else 9205+seed)
- count=24 if args.species=="broadleaf" else 48
+ count=96 if args.species=="broadleaf" else 192
  for i in range(count):
   theta=i*2.399963229728653+rng.uniform(-.25,.25)
-  radius=rng.uniform(.12,.85)
-  z=rng.uniform(-.38,.38)
+  radius=rng.uniform(.06,.70)
+  z=rng.uniform(-.30,.30)
   center=Vector((math.cos(theta)*radius,math.sin(theta)*radius*.65,z))
   axis=Vector((math.cos(theta+rng.uniform(-1,1)),math.sin(theta+rng.uniform(-1,1)),rng.uniform(-.35,.75))).normalized()
   side=Vector((-axis.y,axis.x,.16))
-  if args.species=="conifer":length,width=rng.uniform(.24,.42),rng.uniform(.018,.035)
+  if args.species=="conifer":length,width=rng.uniform(.22,.38),rng.uniform(.016,.030)
   else:length,width=rng.uniform(.30,.55),rng.uniform(.09,.17)
   blade(center,axis,side,length,width,i)
 world=bpy.context.scene.world
@@ -54,7 +54,7 @@ bpy.ops.object.light_add(type="AREA",location=(2,-3,5))
 light=bpy.context.object;light.data.energy=650;light.data.size=4
 bpy.ops.object.camera_add(location=(0,-4.5,1.4))
 cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat("-Z","Y").to_euler()
-cam.data.type="ORTHO";cam.data.ortho_scale=3.0
+cam.data.type="ORTHO";cam.data.ortho_scale=2.35
 scene=bpy.context.scene;scene.camera=cam
 scene.render.engine="CYCLES";scene.cycles.samples=16
 scene.render.film_transparent=True
