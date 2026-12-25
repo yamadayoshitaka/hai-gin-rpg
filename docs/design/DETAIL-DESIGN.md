@@ -266,3 +266,12 @@
 - 変更: active=falseでもstatus=candidate、viewerEnabled=true、candidateModelありの候補は一覧表示し、allowCandidateで個別GLBへ誘導。未承認候補は2D配置禁止のまま。JPG/PNGプレビュー対応、未承認レビュー対象件数・2D配置可能件数を表示。コミット44b1b4c0b906674bd4b7f1e865239a63d402aad4。
 - 回帰: object-graph-ui.test.mjsに候補表示・配置禁止・JPG・JS構文の検査を追加、コミット72fe8b1d1c8629679afe099f9dcb2f39a511711a。Actions実行結果は別途CHECKPOINTに記録。
 - 対象: dev2-objects/dev2-modules/objects/registry.html と object-graph-ui.test.mjs。既存の承認済みGLBと2D配置正本は変更しない。旧環境変更禁止。
+
+## 2026-12-25 DEV2現行正本：旧モデル廃止と写実化候補専用化
+- **現行の共通オブジェクトマスタは22件**。自然・地形の写実化候補と街道ガードレールのみ維持。旧建造物・試作人物・椅子・テーブル5件は登録および実ファイルを削除。
+- 同用途の旧地形9件（GRASSLAND/FLOWERMEADOW/GRASS/ROAD/ROCK/SAND/FORESTFLOOR/SHRUB/RIVER）と旧樹木2件（BROADLEAF/CONIFER）を登録から削除し、旧モデル専用ディレクトリ102ファイルを現行ブランチから削除。写実化REVISION9件とVOLUMETRIC樹木候補2件を保護。旧版の復元・自動再登録は禁止。
+- **未承認候補を承認済みと偽装しない**。GLB個別実画像、造形、PBR、継ぎ目、近中遠LOD、Pixel 8a性能、ライセンスを検査し、証拠付きqualityReview全項目合格後のみ2D配置可能。最大5回改善して不合格なら未合格で停止。
+- **唯一の配置経路**：共通オブジェクト一覧→候補GLB個別3Dレビュー→写実合格→2D正本保存/コミット→全体最適化→2Dから3D描画。現在2D正本は配置0件であり、3D表示完成とは言わない。
+- **旧モデル依存テスト・生成レシピを監査**。削除後の統合Run 51779143968 は旧IDを使うfield-construction.test.mjsで失敗したため、候補基準のテストに修正。後続Run成功・統合・Pages・実描画は未確認。
+- **削除の意味**：現在のdev2-objectsツリーから除外。Git履歴の破壊的な書換えや他ブランチ削除はしない。旧DEV/STAGE/PROD/MAIN/旧OWは変更禁止。対象外の良品（例：シャンデリア）は今回のDEV2マスタ整理と混同しない。
+- **並列化**：樹木、草花、岩山、道路・ガードレール、水系を独立並列実行し、各生成で回帰検査。実際の承認はカテゴリごとに独立判定。
