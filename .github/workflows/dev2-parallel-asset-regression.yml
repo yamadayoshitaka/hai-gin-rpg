@@ -7,6 +7,9 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
       - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/object-graph.mjs'
+      - 'dev2-modules/objects/object-graph-ui.test.mjs'
       - 'dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py'
       - '.github/workflows/dev2-parallel-asset-regression.yml'
@@ -38,6 +41,8 @@ jobs:
           done < <(git ls-files 'dev2-modules/objects/unified/engine/nature/*.glb' 'dev2-modules/objects/unified/engine/nature/**/*.glb')
           echo "GLB paths: ${#args[@]} arguments"
           python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json" --registry dev2-modules/objects/registry.json "${args[@]}"
+          test -s "regression-report/${{ matrix.group }}.json"
+          python -m json.tool "regression-report/${{ matrix.group }}.json" >/dev/null
       - uses: actions/upload-artifact@v4
         if: always()
         with:
