@@ -98,7 +98,7 @@ tiers=12 if args.species=="conifer" else 9
 for tier in range(tiers):
  t=(tier+rng.uniform(.10,.90))/tiers
  z=clear+(height-clear)*t
- envelope=(1-t)**.92 if args.species=="conifer" else max(.16,math.sin(math.pi*(.08+.85*t)))**.82
+ envelope=max(.22,(1-t)**.72) if args.species=="conifer" else max(.16,math.sin(math.pi*(.08+.85*t)))**.82
  reach=width*.5*envelope
  count=5 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
