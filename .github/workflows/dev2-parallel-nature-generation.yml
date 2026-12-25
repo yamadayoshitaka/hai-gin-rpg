@@ -120,3 +120,56 @@ jobs:
           name: dev2-nature-candidates-${{ matrix.group }}
           path: ${{ runner.temp }}/nature-review/
           retention-days: 14
+
+  register-unapproved-candidates:
+    needs: build-candidates
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev2-nature-candidates-*
+          path: ${{ runner.temp }}/parallel-review
+          merge-multiple: true
+      - name: Register only verified, available GLBs in common object master
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'parallel-review'
+          recipes=json.loads(Path('dev2-modules/objects/unified/engine/nature/recipes.json').read_text())['items']
+          registry=json.loads(Path('dev2-modules/objects/registry.json').read_text())
+          byid={r['id']:r for r in registry['items']}
+          selected=[]
+          for r in recipes:
+              key=r['key']
+              folder=root/key
+              if not (folder/'candidate.json').is_file():continue
+              oid='NATURE_REBUILD_'+key.upper()
+              if byid.get(oid,{}).get('status')=='approved':oid+='_REVISION'
+              if byid.get(oid,{}).get('photorealRevisionCycle',0)>=5:
+                  print('SKIP_EXHAUSTED',oid,flush=True);continue
+              selected.append(key)
+          print('REGISTER_UNAPPROVED',selected,flush=True)
+          if selected:
+              subprocess.run(['python','dev2-modules/objects/unified/engine/nature/stage_candidates.py','--output',str(root),'--keys',*selected],check=True)
+          PY
+          python dev2-modules/objects/unified/engine/nature/release_gate.py
+          node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
+      - name: Commit unapproved candidates without overwriting accepted assets
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/
+          if git diff --cached --quiet; then echo "No eligible new candidates"; exit 0; fi
+          git commit -m "Register parallel nature candidates for individual GLB visual review"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
