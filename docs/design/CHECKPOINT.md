@@ -490,3 +490,9 @@
 - `audit_asset_categories.py` に `--glb` 指定時のGLB v2ヘッダー・チャンク境界・JSON・SHA256・メッシュ・PBR定義・UV・画像テクスチャ・インデックス三角形数の読取専用検査を追加。SHA `b5999ab9791338ae951cad6513dbd8ae09113cb2`。
 - 自動修正・Cycles画像判定・既存マスタとの自動突合・実ブラウザ・Android実機は未実装/未検証。品質合格フラグは付与しない。既存良品・2D原本・旧ブランチは変更しない。
 - 次工程: マスタからGLBパスを抽出して検査へ接続し、GLB実体の検査をCI必須化する。樹木カテゴリはrecipes.jsonに対応レシピがないため要調査。未確認の素材IDを推測して登録しない。
+
+
+## 2026-12-25 並列GLB監査のCI接続
+- `.github/workflows/dev2-parallel-asset-regression.yml` に追跡済み自然物GLBの列挙と `--glb` 監査引数の受け渡しを追加。コミット `2a07ae21753722eac782065e1acce36faae9fa35`。
+- 対象は `dev2-modules/objects/unified/engine/nature/` 配下のgit追跡済みGLBのみ。マスタ全件の照合、未追跡生成物、別ディレクトリのGLBは対象外。検出0件でもレシピ監査は動くため、GLB検査成功と混同しない。
+- 前回Run `51717694966` は変更前のRunであり、新規CIの成功証拠にはならない。今回の新規Run結果、公開、写実合格、Android実機は未確認。マスタ・2D原本変更なし。
