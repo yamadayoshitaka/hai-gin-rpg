@@ -219,3 +219,13 @@ test('object-list inline module parses as JavaScript',()=>{
  const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:html.slice(from+begin.length,to),encoding:'utf8'});
  assert.equal(result.status,0,result.stderr);
 });
+
+test('object inventory remains available if optional screen or action master fails',()=>{
+ const page=read('registry.html');
+ assert(page.includes('let screenRoot=null'));
+ assert(page.includes('画面構成マスタ警告:'));
+ assert(page.includes('オブジェクト一覧は継続読込'));
+ assert(!page.includes("await fetchTimeout('./action-master.json')"));
+ assert(!page.includes('createScreenActionRouter({'));
+ assert(page.includes("await fetchTimeout('./registry.json?v='+Date.now())"));
+});
