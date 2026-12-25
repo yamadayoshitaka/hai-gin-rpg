@@ -119,12 +119,17 @@ def surface(recipe,sample,mat,n):
             # return continuously to the surrounding terrain at tile edges.
             z*=.38+.62*feather
         if shape in ('river','shallows'):
-            # Eroded, meandering banks and a deeper central channel.
+            # Revision 4: a continuous excavated cross-section. Bank slopes
+            # rise smoothly from the wetted channel into the terrain envelope.
+            # No independent rectangular grey bank slab is exported.
             center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
             distance=abs(x-center)
-            channel=max(0,1-(distance/1.30)**2)
-            z-=(.38 if shape=='river' else .15)*channel
-            z+=edge*.055*field((x*2.1,y*1.4,17))
+            half_width=1.04+.10*math.sin(y*1.3)
+            t=max(0.,min(1.,(distance-half_width)/.72))
+            blend=t*t*(3.-2.*t)
+            channel_depth=.31 if shape=='river' else .13
+            z-=channel_depth*(1.-blend)
+            z+=edge*.035*field((x*1.4,y*1.1,17))*blend
             z+=.09*y
         if shape=='waterfall':
             # Undulating steep rock face with a ledge and irregular rock wall.
@@ -323,17 +328,17 @@ def leafy_shrub(photo_mat,folder,fraction):
 
 def liquid(recipe,n,folder):
     # Original physically based water, with a photographic bed (separate mesh).
-    # River revision 3: clear shallow water rather than a nearly black
-    # reflective slab. Keep physically valid water IOR and high transmission.
-    mat,b=principled('WaterOpticalSurface',(.80,.94,.91),.22 if recipe['shape']=='waterfall' else .12)
+    # River revision 4: opaque-looking shallow water with restrained Fresnel,
+    # to avoid noisy near-total transmission over a dark channel bed.
+    mat,b=principled('WaterOpticalSurface',(.48,.72,.68),.22 if recipe['shape']=='waterfall' else .27)
     b.inputs['IOR'].default_value=1.333
-    b.inputs['Transmission Weight'].default_value=.24 if recipe['shape']=='waterfall' else .985
+    b.inputs['Transmission Weight'].default_value=.24 if recipe['shape']=='waterfall' else .16
     b.inputs['Alpha'].default_value=1.0
     mat.diffuse_color=(.67,.86,.81,1)
     mat.use_backface_culling=False
     shape=recipe['shape']
     def point(u,v):
-        width=2.10+.22*math.sin(v*math.tau)+.12*math.sin(v*math.tau*2.7)
+        width=1.86+.13*math.sin(v*math.tau)+.07*math.sin(v*math.tau*2.7)
         y=(v-.5)*4
         x=(u-.5)*width+.18*math.sin(y*.82)+.07*math.sin(y*1.9)
         # Low-amplitude coherent surface ripples: prevent granular high-frequency
@@ -379,7 +384,7 @@ def liquid(recipe,n,folder):
 def render(path,mesh_objects):
     # Re-import the exact GLB before calling this function; review exported bytes, not only authoring scene.
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=a.samples
-    scene.cycles.use_denoising=False;scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size
+    scene.cycles.use_denoising=True;scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size
     scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=str(path)
     scene.world=bpy.data.worlds.new('Daylight');scene.world.use_nodes=True
     bg=scene.world.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.65,.78,1,1);bg.inputs['Strength'].default_value=.32
