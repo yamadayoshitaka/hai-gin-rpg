@@ -1117,13 +1117,15 @@
     {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_needs_regeneration",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Near Cycles image remains a thin uniformly colored flat sheet without convincing wheel tracks, crown or terrain integration.",
+        "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
       "name": "土・街道（再構築候補）",
@@ -1161,7 +1163,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground039",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1505,13 +1507,15 @@
     {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_needs_regeneration",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Near Cycles image shows dark granular rectangular water strip with straight geometric banks; insufficient natural meander and water optics.",
+        "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_RIVER_REVISION",
       "name": "川・流水（再構築候補）",
@@ -1549,7 +1553,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground021",
       "materialLicense": "CC0-1.0",
       "collision": {
