@@ -36,6 +36,26 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
             self.assertEqual(struct.unpack_from("<4sII", data), (b"glTF", 2, len(data)))
             self.assertIn(key, model)
 
+    def test_candidate_metadata_matches_master_and_blocks_quality_promotion(self):
+        for species in ("BROADLEAF", "CONIFER"):
+            key = f"NATURE_TREE_VOLUMETRIC_{species}_CANDIDATE"
+            item = next(x for x in self.registry["items"] if x["id"] == key)
+            meta_path = item["candidateMetadata"]
+            self.assertTrue(meta_path.startswith(f"unified/engine/candidates/{key}/"))
+            metadata = json.loads((OBJECTS / meta_path).read_text(encoding="utf-8"))
+            self.assertEqual(metadata["species"], species.lower())
+            self.assertEqual(metadata["dimensions"], item["dimensions"])
+            self.assertFalse(metadata["approved"])
+            self.assertFalse(metadata["photorealismVerified"])
+            self.assertIsNone(metadata["pbrEvidence"])
+            self.assertIsNone(metadata["cyclesEvidence"])
+            self.assertTrue({"NO_LICENSED_PHOTO_PBR", "NO_MOBILE_PERFORMANCE_TEST"}.issubset(set(metadata["qualityBlockers"])))
+            self.assertEqual(item["visualReview"], "pending")
+            self.assertFalse(item["registrationReady"])
+            self.assertGreater(metadata["triangles"], 0)
+            self.assertLessEqual(metadata["triangles"], 20000)
+            self.assertAlmostEqual(metadata["measuredBoundsM"]["height"], item["dimensions"]["height_m"], delta=0.02)
+
     def test_viewer_and_listing_resolve_only_from_master(self):
         self.assertIn("fetch('./registry.json", self.viewer)
         self.assertIn("buildObjectGraph(registry", self.viewer)
