@@ -32,32 +32,21 @@ test('unreviewed map tiles remain registered but cannot be placed',()=>{
   assert.equal(placeable.has(row.id),false,row.id);
 });
 
-test('central registry GLBs compile from authored 2D terrain and tree placements into 3D instances',()=>{
- const reviewed={...registry,items:registry.items.map(row=>['NATURE_REBUILD_GRASSLAND','NATURE_TREE_BROADLEAF_001'].includes(row.id)?{...row,qualityReview:reviewedQuality}:row)};
- const assets=mapPreviewObjects(reviewed);
- const source=[{assetId:'NATURE_REBUILD_GRASSLAND',x:0,z:0,height:0,rotation:0,layer:0},{assetId:'NATURE_TREE_BROADLEAF_001',x:0,z:0,height:0,rotation:0,layer:1}];
- const compiled=compilePlacements(source,assets,{width:2,height:2,cellSizeM:4});
- assert.deepEqual(compiled.diagnostics,[]);
- assert.equal(compiled.sourcePlacements.length,2);
- assert.deepEqual(compiled.sourcePlacements.map(x=>x.assetId),source.map(x=>x.assetId));
- for(const row of source){assert.equal(typeof compiled.models[row.assetId],'string');assert.match(compiled.models[row.assetId],/\.glb$/);}
- assert(compiled.instances.some(x=>x.assetId==='NATURE_REBUILD_GRASSLAND'));
- assert(compiled.instances.some(x=>x.assetId==='NATURE_TREE_BROADLEAF_001'));
- assert.equal(compiled.walkCells[0].tile,'NATURE_REBUILD_GRASSLAND');
+test('retired originals are absent; photoreal replacements stay blocked pending review',()=>{
+ const retired=['NATURE_REBUILD_GRASSLAND','NATURE_REBUILD_ROAD','NATURE_REBUILD_ROCK','NATURE_REBUILD_SAND','NATURE_REBUILD_RIVER','NATURE_REBUILD_FLOWERMEADOW','NATURE_REBUILD_GRASS','NATURE_REBUILD_FORESTFLOOR','NATURE_REBUILD_SHRUB','NATURE_TREE_BROADLEAF_001','NATURE_TREE_CONIFER_001'];
+ for(const id of retired)assert.equal(registry.items.some(x=>x.id===id),false,id);
+ const replacements=registry.items.filter(x=>x.revisionOfRetiredId||x.id.startsWith('NATURE_TREE_VOLUMETRIC_'));
+ assert.equal(replacements.length,11);
+ for(const x of replacements){
+  assert.equal(x.status,'candidate',x.id);
+  assert.equal(mapPreviewObjects(registry).has(x.id),false,x.id);
+ }
 });
-
-test('quality gate never accepts an unreviewed tile by default',()=>{
- const original=mapPreviewObjects(registry);
- const candidate=registry.items.find(x=>x.id==='NATURE_REBUILD_GRASSLAND');
- assert.equal(original.has(candidate.id),false);
- const reviewed={...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)};
- assert.equal(mapPreviewObjects(reviewed).has(candidate.id),true);
-});
-
-test('photorealism cannot pass with a lone boolean or missing review evidence',()=>{
- const item=registry.items.find(x=>x.id==='NATURE_REBUILD_GRASSLAND');
- assert.equal(isPhotorealisticApproved({...item,qualityReview:{photorealistic:true}}),false);
- assert.equal(isPhotorealisticApproved({...item,qualityReview:{...reviewedQuality,evidence:''}}),false);
- assert.equal(isPhotorealisticApproved({...item,qualityReview:{...reviewedQuality,seams:false}}),false);
- assert.equal(isPhotorealisticApproved({...item,qualityReview:reviewedQuality}),true);
+test('photoreal quality evidence is necessary but not sufficient for unapproved candidates',()=>{
+ const candidate=registry.items.find(x=>x.id==='NATURE_REBUILD_GRASSLAND_REVISION');
+ assert(candidate);
+ assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{photorealistic:true}}),false);
+ assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,evidence:''}}),false);
+ assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,seams:false}}),false);
+ assert.equal(mapPreviewObjects({...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)}).has(candidate.id),false);
 });
