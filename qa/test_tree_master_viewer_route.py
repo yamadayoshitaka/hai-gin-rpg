@@ -114,6 +114,8 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
         self.assertIn("Add main-limb needle coverage once per branch", source)
         self.assertIn("2.399963229728653", source)
         self.assertIn("Phyllotactic spiral avoids stacked", source)
+        self.assertIn("Crown-volume clusters: each twig carries a three-dimensional leaf rosette", source)
+        self.assertIn("cluster=p.lerp(end,rng.uniform(.70,.95))", source)
         marker = source.index("  # Add main-limb needle coverage once per branch")
         self.assertIn("  if args.species==\"conifer\":", source[marker:marker + 250])
         self.assertIn("   for needle in range(2):", source[marker:marker + 250])
