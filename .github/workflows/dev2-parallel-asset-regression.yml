@@ -7,6 +7,8 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
       - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/unified/engine/nature/release_gate.py'
+      - 'dev2-modules/objects/unified/engine/nature/test_release_gate_approval.py'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/object-graph.mjs'
       - 'dev2-modules/objects/object-graph-ui.test.mjs'
@@ -31,6 +33,8 @@ jobs:
         run: python -m py_compile dev2-modules/objects/unified/engine/nature/audit_asset_categories.py
       - name: Run synthetic GLB regression tests
         run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_audit_asset_categories.py' -v
+      - name: Verify 2D release approval gate
+        run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_release_gate_approval.py' -v
       - name: Inspect category recipes and tracked nature GLBs
         shell: bash
         run: |
