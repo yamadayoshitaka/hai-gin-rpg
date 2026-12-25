@@ -969,3 +969,9 @@
 - 最新DETAIL-DESIGNのMUST仕様7項目と本CHECKPOINTを再確認。旧Run `51738830481` のcentral-master-routeはcheckout段階のin_progress表示が継続し、成功とは扱わない。Run `51740065409` の4ジョブはsuccessだが写実品質・WebGL描画・Android性能は未合格/未確認。
 - `qa/test_tree_master_http.py` に未承認候補の `registrationReady=false`・`visualReview=pending`、GLBパスの絶対/親ディレクトリ参照拒否、HEAD/GET実体長一致を追加。commit `450b12b53ccb7662290d43d4007306ce7bce5582`。HTTP/GLBの契約検証でありWebGL実描画を証明しない。
 - 変更は `dev2-objects` のテストのみ。新CI成功、最新Cycles画像目視、写真PBR素材実投入、実機、2D配置、統合、公開は未確認。樹木候補は品質不合格のまま配置禁止。既存良品、2D正本、旧環境を変更しない。
+
+
+## 2026-12-25 樹木マスタ整合性回帰とActions確認
+- HTTP強化commit `450b12b53ccb7662290d43d4007306ce7bce5582` に対するRun `51742898624`（master-http）およびRun `51742898650`（central-master-route）は全ジョブ `completed/success`。GET/HEAD・GLB配信・候補の品質fail-closedとマスタ/ビューアの構造テストの成功であり、WebGL実描画や写実合格の証明ではない。
+- `qa/test_tree_master_viewer_route.py` に樹木2候補の candidate.json と registry.json の樹種・実寸・三角形数・PBR/Cycles証拠未取得・品質ブロッカー・未承認状態の整合性検査を追加。commit `7e0afc9b6bb89bb41b6585177f157403a3d47229`。新Run `51743565768` は照会時queued、最終成功未確認。
+- 旧Run `51738830481` はcheckout中のままの古い表示であり、代替の新Run成功と混同しない。新候補の実画像品質/実機性能は未検証、2D配置・統合・公開は禁止継続。旧環境・既存良品・2D正本の変更なし。
