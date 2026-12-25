@@ -1011,3 +1011,9 @@
 - Run `51745262073` の広葉樹prototypes jobはcompleted/success。artifact `17833230219` を実ダウンロードし、0/120/240度のCycles PNG（640×640）3枚をすべて目視。新GLB `broadleaf-near-prototype.glb` は777872 bytes、metadata実測12m×8m、11448三角形。旧icosphere葉塊は解消したが、葉身が角張った紙片に見え、樹冠の密度が薄く幹が露出しているため**写実FAIL**。写真PBR/Pixel 8a/個別ビューアの証拠も不足。
 - 目視不具合の次回帰として葉身を屈曲中心稜線を持つ4三角形に変更し、広葉樹の末端葉を5→6枚へ増量。生成器commit `1f674f5700b9fa359ca905be6fac77c717299ad7`。この再生成のGLB・Cycles・ポリゴン予算は未確認であり、品質昇格は禁止。
 - 同Runの針葉樹prototypesは照会時in_progress（Blenderセットアップ）。既存良品/旧環境/2D正本/統合/公開は不変更。再生成完了後に各樹種3方向を再度目視し、最大5回の回帰上限を守る。
+
+
+## 2026-12-25 CI不合格原因2件の修正
+- Run `51745436724` の針葉樹prototypeは `Validate GLB and fail-closed status` でFAIL。Blender実測22356三角形が厳格な20000上限を超過。広葉樹prototypeは同RunでSUCCESS。針葉樹の段ごとの枝数を9→7に減らして再生成する修正commit `45d04a3fcc603de7df7c7de53196c357dad2908b`。ポリゴン上限を緩めず、修正後の再生成実測は未確認。
+- Run `51745837726` のfull engine pipelineはverify段階でFAIL。原因は `verify_artifacts.py` が樹木候補にも旧候補専用の `candidateRevision` と `validation` スキーマを無条件要求し、`KeyError: candidateRevision`。樹木の別スキーマに対しては候補/配置禁止、実寸、GLB実体、20k以下、PBR・Cycles未証明、blockerを検証し、SHAが存在する場合は照合。旧候補は従来のSHA・validation必須を維持。修正commit `32750958a7e0b2067760421462e7a7664b1d324d`。
+- 両方とも修正コードをpush済み。Run `51745941254`（樹木）と `51745941332`（full engine）は修正途中のコミットで起動しており、最新verifier修正を含む結果の確認が必要。GLBの写実性は引き続きFAIL/未検証。未合格の2D配置・3D公開は禁止。
