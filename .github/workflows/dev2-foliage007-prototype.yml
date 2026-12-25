@@ -50,6 +50,16 @@ jobs:
             python dev2-modules/objects/unified/engine/nature/prepare_foliage007_prototype.py --output "$RUNNER_TEMP/foliage007-atlas"
           fi
           python dev2-modules/objects/unified/engine/nature/validate_vegetation_atlas.py "$RUNNER_TEMP/foliage007-atlas/manifest.json"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image
+          p=Path(os.environ["RUNNER_TEMP"])/"foliage007-atlas"
+          color=Image.open(p/"color.png").convert("RGBA")
+          alpha=Image.open(p/"alpha.png").convert("L")
+          color.putalpha(alpha.point(lambda v:255 if v>97 else 0))
+          color.save(p/"color-alpha.png")
+          PY
       - name: Build unapproved near mid far GLBs
         run: |
           blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_photo_atlas_blender.py -- --manifest "$RUNNER_TEMP/foliage007-atlas/manifest.json" --output "$RUNNER_TEMP/foliage007-review"
