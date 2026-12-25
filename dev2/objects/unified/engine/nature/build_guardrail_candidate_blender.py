@@ -15,6 +15,22 @@ if any(not isinstance(p,(list,tuple)) or len(p)!=3 or not all(isinstance(v,(int,
 pts=[Vector(p) for p in points]
 if any((b-a).length<0.01 for a,b in zip(pts,pts[1:])): raise ValueError("duplicate road point")
 bpy.ops.wm.read_factory_settings(use_empty=True)
+# Optional licensed PBR bundle: argv[2] directory containing manifest.json and maps.
+pbr_dir=Path(args[2]).resolve() if len(args)>2 else None
+pbr_manifest=None
+if pbr_dir:
+ pbr_manifest=json.loads((pbr_dir/"manifest.json").read_text(encoding="utf-8"))
+ if pbr_manifest.get("license") not in ("CC0-1.0","CC-BY-4.0"):
+  raise ValueError("PBR_LICENSE_NOT_ACCEPTED")
+ if not pbr_manifest.get("sourceUrl") or not pbr_manifest.get("attribution"):
+  raise ValueError("PBR_PROVENANCE_MISSING")
+ for kind in ("wood","stone","iron"):
+  maps=pbr_manifest.get("materials",{}).get(kind,{})
+  for channel in ("baseColor","normal","roughness"):
+   name=maps.get(channel)
+   if not isinstance(name,str) or Path(name).name!=name or not (pbr_dir/name).is_file():
+    raise ValueError("PBR_MAP_MISSING_OR_UNSAFE: "+kind+"/"+channel)
+
 # Deterministic UV texture evidence; generated patterns are NOT photographic PBR.
 # Keep sourceMode candidate and approval gates closed until licensed photos pass review.
 def texture_image(name,kind,size=256):
@@ -60,6 +76,22 @@ def material(name,color,metal,rough,kind):
  bs.inputs["Metallic"].default_value=metal;bs.inputs["Roughness"].default_value=rough
  tex=nodes.new("ShaderNodeTexImage");tex.name="UV pattern candidate - NOT photographic";tex.image=texture_image(kind+"_candidate_uv",kind)
  links.new(tex.outputs["Color"],bs.inputs["Base Color"])
+ if pbr_manifest:
+  maps=pbr_manifest["materials"][kind]
+  def load_map(channel):
+   img=bpy.data.images.load(str(pbr_dir/maps[channel]),check_existing=True)
+   img.pack()
+   if channel!="baseColor": img.colorspace_settings.name="Non-Color"
+   node=nodes.new("ShaderNodeTexImage");node.name=kind+" "+channel+" licensed";node.image=img
+   return node
+  licensed_color=load_map("baseColor")
+  links.new(licensed_color.outputs["Color"],bs.inputs["Base Color"])
+  rough_map=load_map("roughness")
+  links.new(rough_map.outputs["Color"],bs.inputs["Roughness"])
+  normal_map=load_map("normal")
+  normal_node=nodes.new("ShaderNodeNormalMap");normal_node.inputs["Strength"].default_value=0.65
+  links.new(normal_map.outputs["Color"],normal_node.inputs["Color"])
+  links.new(normal_node.outputs["Normal"],bs.inputs["Normal"])
  return m
 wood=material("weathered oak - UV pattern candidate",(0.24,0.14,0.075),0,0.83,"wood")
 iron=material("dark galvanized iron - UV pattern candidate",(0.22,0.24,0.25),0.75,0.44,"iron")
@@ -104,7 +136,9 @@ bpy.ops.export_scene.gltf(filepath=str(out/"guardrail-curved-candidate.glb"),exp
 (out/"guardrail-curved-candidate.json").write_text(json.dumps({
  "objectId":"FIELD_GUARDRAIL_001","sourceMode":"procedural_geometry_candidate",
  "approvalRequired":True,"registrationReady":False,"publicationAllowed":False,
- "roadPointsM":[list(p) for p in points],"textureEvidence":"deterministic UV patterns, NOT photographic PBR", "reviewRequired":[
+ "roadPointsM":[list(p) for p in points],"textureEvidence":"licensed external PBR maps" if pbr_manifest else "deterministic UV patterns, NOT photographic PBR",
+ "pbrSourceUrl":pbr_manifest.get("sourceUrl") if pbr_manifest else None,
+ "pbrLicense":pbr_manifest.get("license") if pbr_manifest else None, "reviewRequired":[
  "individual GLB geometry and visual review","photographic PBR textures and licenses",
  "road slope and curvature joins","collision and LOD mobile performance",
  "no 2D placement until approved"]},ensure_ascii=False,indent=2),encoding="utf-8")
