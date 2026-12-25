@@ -100,7 +100,7 @@ for tier in range(tiers):
  z=clear+(height-clear)*t
  envelope=(1-t)**.92 if args.species=="conifer" else max(.16,math.sin(math.pi*(.08+.85*t)))**.82
  reach=width*.5*envelope
- count=7 if args.species=="conifer" else 7
+ count=5 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
  for k in range(count):
   angle=phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
@@ -171,7 +171,8 @@ bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=Tr
 metadata={"species":args.species,"dimensions":{"species":args.species,"height_m":height,"crown_width_m":width,"trunk_diameter_m":diameter,"clear_stem_m":clear},
  "measuredBoundsM":{"height":maxs[2]-mins[2],"width":max(maxs[0]-mins[0],maxs[1]-mins[1])},
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
- "pbrEvidence":pbr_evidence,"cyclesEvidence":None,"qualityBlockers":([] if pbr_evidence else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
+ "pbrEvidence":pbr_evidence,"cyclesEvidence":None,
+ "qualityBlockers":([] if pbr_evidence and pbr_evidence.get("pbrVerified") is True else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
  "geometryMethod":"staggered tapered branching and batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
