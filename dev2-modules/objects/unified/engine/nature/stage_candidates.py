@@ -35,6 +35,18 @@ def stage(output,root=ROOT,keys=None):
     # Validate ALL outputs before modifying any registry files.
     rows=[(r,validate(output/r['key'],r)) for r in recipes]
     by_id={r['id']:r for r in data['items']}
+    # Identical GLB output is not a new artistic revision. Keep its review cycle intact.
+    # Compare against the near-LOD digest already recorded in the common master.
+    changed=[]
+    for recipe,meta in rows:
+        canonical='NATURE_REBUILD_'+recipe['key'].upper()
+        oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
+        prior=by_id.get(oid,{})
+        if prior.get('candidateRevision')==meta['models'][0]['sha256']:
+            print('UNCHANGED_CANDIDATE',oid,flush=True)
+            continue
+        changed.append((recipe,meta))
+    rows=changed
     # Preflight every revision cap BEFORE creating directories or copying GLBs.
     # A mixed batch with one exhausted key must leave all candidates untouched.
     for recipe,_ in rows:
@@ -91,7 +103,7 @@ def stage(output,root=ROOT,keys=None):
             # Do not duplicate the canonical recipe coverage counted by release_gate.
             row.pop('generationRecipeKey',None)
         by_id[oid]=row;built.append(oid)
-    assert len(built)==len(recipes) and len(by_id)==len(set(by_id))
+    assert len(built)==len(rows) and len(by_id)==len(set(by_id))
     data['items']=list(by_id.values());write(registry,data)
     print('Registered',len(built),'UNAPPROVED objects; 2D placement remains disabled')
 if __name__=='__main__':
