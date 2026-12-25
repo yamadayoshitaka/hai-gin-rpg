@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {buildObjectGraph,mapPreviewObjects} from './object-graph.mjs';
 import {spawnSync} from 'node:child_process';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 test('object list uses central graph and links to the individual GLB viewer',()=>{
