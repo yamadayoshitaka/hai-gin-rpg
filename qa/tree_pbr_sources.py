@@ -63,7 +63,14 @@ def validate_bundle(directory):
                          "sourceTitle": record["sourceTitle"],
                          "attribution": record.get("attribution", ""),
                          "textures": textures})
-    return {"pbrVerified": True, "sources": evidence}
+    # Synthetic CI textures validate packing and file hashes, never photo realism.
+    synthetic = any(
+        urlparse(source["sourceUrl"]).hostname in {"example.org", "example.com", "example.net"}
+        or "synthetic" in source["sourceTitle"].lower()
+        or "fixture" in source["sourceTitle"].lower()
+        for source in evidence
+    )
+    return {"pbrVerified": not synthetic, "syntheticFixture": synthetic, "sources": evidence}
 
 
 if __name__ == "__main__":
