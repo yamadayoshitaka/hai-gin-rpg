@@ -39,7 +39,7 @@ for species in ("broadleaf", "conifer"):
         "name": "広葉樹（新形状・未合格）" if species == "broadleaf" else "針葉樹（新形状・未合格）",
         "categoryId": "map_tile",
         "domain": "map_tile",
-        "active": True,
+        "active": False,
         "status": "candidate",
         "approved": False,
         "registrationReady": False,
