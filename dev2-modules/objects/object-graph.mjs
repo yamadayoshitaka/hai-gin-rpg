@@ -86,7 +86,7 @@ export function mapPreviewObjects(registry) {
   return /^[A-Za-z0-9_./-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&extensions.some(ext=>path.endsWith(ext))?path:null;
  };
  return new Map((registry.items||[]).flatMap(row=>{
-  if(!row?.id||blocked.has(row.status)||row.active===false||!graph.resolve(row.id,{allowCandidate:true}).ok)return [];
+  if(!row?.id||blocked.has(row.status)||row.active===false||row.status==='candidate'||row.approved===false||!graph.resolve(row.id,{allowCandidate:false}).ok)return [];
   // Fail closed: only individually reviewed photorealistic map tiles may enter 2D or 3D placement.
   // Registry entries remain visible in the object list and standalone GLB viewer for review.
   if(row.categoryId==='map_tile'&&!isPhotorealisticApproved(row))return [];
