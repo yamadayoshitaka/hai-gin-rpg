@@ -1,0 +1,40 @@
+name: DEV2 Blender meadow geometry review
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-meadow-geometry-review.yml'
+      - 'dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Generate 3D grass and flower GLB
+        run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py -- "$RUNNER_TEMP/meadow-review"
+      - name: Validate GLB and quality-gate metadata
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,struct
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"meadow-review"
+          g=p/"meadow-geometry-test.glb"
+          assert g.stat().st_size>10000
+          with g.open("rb") as f: assert f.read(4)==b"glTF"
+          d=json.loads((p/"candidate.json").read_text())
+          assert d["approved"] is False and d["registryMutation"] is False
+          PY
+      - name: Upload review-only GLB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-meadow-3d-geometry-unapproved
+          path: ${{ runner.temp }}/meadow-review/
+          retention-days: 14
