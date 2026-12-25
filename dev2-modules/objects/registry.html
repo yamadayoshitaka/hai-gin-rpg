@@ -7,7 +7,7 @@ let screenRoot;try { screenRoot=(await requireRegisteredScreen('objects/registry
 
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
-const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&x.active!==false&&!['deleted','disabled','retired'].includes(x.status); // 削除・無効化・退役資産は一覧にも再表示しない。
+const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
 const group=x=>x.categoryId==='map_tile'?'map_tile':x.categoryId||'other';
 const labels={map_tile:'マップチップ（樹木・地形）',map_assembly:'マップASSY',person:'人物',building:'建物',furniture:'家具'};
 const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
@@ -24,12 +24,14 @@ const items=data.items.filter(valid);
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
 const placeable=mapPreviewObjects(data);
+const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
+const approvedPlaceable=items.filter(x=>placeable.has(x.id)).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
 for(const g of counts.keys()){const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent=rows.length+' / '+items.length+' 件';list.replaceChildren();
+status.textContent=rows.length+' / '+items.length+' 件（未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
 for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
@@ -44,7 +46,7 @@ if(x.categoryId==='map_tile'){
  if(!passed&&x.visualEvidence?.observations){const history=document.createElement('small');history.textContent='過去の造形採用履歴あり（現行写実品質ゲートの合格ではありません）。個別3D品質確認で再審査が必要です。';a.append(history);}
  if(!passed&&x.status==='approved'){const legacy=document.createElement('small');legacy.textContent='旧ステータス approved は造形採用履歴であり、写実品質の合格・2D配置許可を意味しません。';a.append(legacy);}
  const preview=x.reviewImages?.near;
- if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.png$/.test(preview)){
+ if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.(?:jpg|png)$/.test(preview)){
   const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+' 近距離LOD参考画像（GLB実描画の最終証明ではありません）';img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
  }
 }
@@ -59,7 +61,7 @@ if(candidateReview||selectable&&x.viewerEnabled){
   for(const level of ['near','mid','far'])a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));
  }
 }
-const state=document.createElement('div');state.textContent='状態: '+(inactive?'無効・削除対象':'登録済み（品質合格とは別）')+' / '+(x.status||'登録済み');a.append(state);
+const state=document.createElement('div');state.textContent='状態: '+(candidateReview?'未承認・個別3D確認のみ':inactive?'無効・削除対象':'登録済み（品質合格とは別）')+' / '+(x.status||'登録済み');a.append(state);
 if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
 
 d.append(a);}
