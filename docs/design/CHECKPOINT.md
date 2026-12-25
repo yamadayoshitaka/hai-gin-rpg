@@ -1038,3 +1038,9 @@
 - 同Runの針葉樹ログには合成CIフィクスチャ `https://example.org/synthetic-ci-fixture` が `pbrVerified:true` と誤判定された痕跡があった。人工フィクスチャは `pbrVerified:false, syntheticFixture:true` と明示し、NO_LICENSED_PHOTO_PBRを維持する修正 `17155e9301df1048fcf70af227e33c83ba107834`、生成器 `aa9f1f0`、verifier `c2dc69366a91e55e39dbd371114b15bf572c5d78`、workflow `6565baf582abdaa62ea9bb9b16cea28562290310`、unit test `df2bb613ba1b8efbc3b9f73580e06d0a9f0543ea`。人工PBRは写真PBR合格の根拠にしない。
 - Run `51745968858` はverify successおよびintegrate success。これは樹木の写実品質合格ではなく、未合格樹木を2D配置・公開する根拠ではない。
 - 修正後の樹木QA Run `51746531045` は照会時queued。両樹種GLBとCycles画像・20k実測・合成PBR fail-closedを次に確認する。
+
+
+## 2026-12-25 最新CI・詳細設計整合
+- Run `51746531045` は旧テスト `test_valid_manifest` が合成fixtureの `pbrVerified=true` を期待したためdimensions FAIL。テスト修正commit `df2bb613` を含むRun `51746547275` はdimensions SUCCESS、広葉樹/針葉樹prototypesは照会時in_progress。成功後に三角形数と3方向Cycles PNGを実確認する。
+- `docs/design/DETAIL-DESIGN.md` に樹木の実寸/20k上限、合成PBRは証拠にしない、SHA256整合、マスタ→個別ビューア→品質合格→2D正本→3Dの厳格な順序と未完了事項を追記。commit `351c30da28efd82a791f0c6e0da3004ca51bbc9b`。
+- 現段階の実行可能な開発は未承認候補の独立生成・検証まで。2D保存/3D公開は樹木の写真PBR・Cycles写実性・実機性能が未合格のため禁止。
