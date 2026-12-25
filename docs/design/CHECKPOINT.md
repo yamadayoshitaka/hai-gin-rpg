@@ -1,3 +1,8 @@
+## 2026-12-26 滝・浅瀬Revision 3生成開始
+- Revision 2のChatGPT実画像審査不合格記録は `8c7a1964`。生成器 `10232389` で滝の泡筋の太さ・長さ・立体オフセットと浅瀬の水面下小石メッシュを改善。川5/5停止維持。
+- GitHub Actions `51805545696`（並列自然生成）、`51805545695`（統合）がqueuedで起動確認。両方とも未完了。Revision 3のGLBと近中遠実画像をChatGPTが確認するまで承認・2D配置・3D公開は不可。
+- 統合の旧不合格理由の検証互換修正 `a331bb18` は実装済みだが成功Run未確認。旧統合Run `51802354475` と `51802336543` はcancelledで成功とは扱わない。
+
 ## 2026-12-25 滝・浅瀬Revision 2実画像審査／統合回帰修正
 - 自然生成Run `51801929601` completed/success。滝・浅瀬のRevision 2が共通マスタに登録され、ChatGPTが近・中・遠JPEG各3枚を実際に確認。滝は薄いカーテン状・縦筋過多・飛沫不足、浅瀬は暗い粒状板・透明度/川底/岸境界不足で**両方不合格**。マスタ `visualReview=rejected`、2/5履歴と画像根拠をコミット `8c7a1964` に保存。承認・2D配置なし。
 - 統合Run `51802118546` failureは `verify_artifacts.py` が旧道路・岩の5/5不合格記録 `qualityReview.rejectionReason`（`evidence=null`）を拒否したため。検証コード `a331bb18` で、**5/5到達かつ20文字以上の既存不合格理由がある場合に限り**旧形式を許容。`approved=false`、`active=false`、`registrationReady=false` は必須のまま。
