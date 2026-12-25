@@ -8,6 +8,7 @@ on:
       - 'qa/tree_dimensions.py'
       - 'qa/test_tree_dimensions.py'
       - '.github/workflows/dev2-volumetric-trees.yml'
+      - 'qa/render_volumetric_tree_cycles.py'
 permissions:
   contents: read
 jobs:
@@ -48,6 +49,21 @@ jobs:
           assert len(glb)>2000
           assert struct.unpack_from("<4sII",glb)==(b"glTF",2,len(glb))
           print("PASS: prototype only; quality gate remains closed")
+          PY
+      - name: Render three Cycles viewpoints for individual visual review
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_volumetric_tree_cycles.py -- --species ${{ matrix.species }} --input "$RUNNER_TEMP/volumetric/${{ matrix.species }}-near-prototype.glb" --output "$RUNNER_TEMP/volumetric/renders"
+      - name: Check three render evidence files
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,struct
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"volumetric"/"renders"
+          species="${{ matrix.species }}"
+          for angle in (0,120,240):
+              b=(root/(species+"-near-"+str(angle)+".png")).read_bytes()
+              assert b[:8]==bytes.fromhex("89504e470d0a1a0a") and len(b)>2000
+              assert struct.unpack_from(">II",b,16)==(640,640)
+          print("CYCLES_RENDER_FILES_VALID; photorealism NOT verified")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
