@@ -100,7 +100,7 @@ for tier in range(tiers):
  z=clear+(height-clear)*t
  envelope=(1-t)**.92 if args.species=="conifer" else max(.16,math.sin(math.pi*(.08+.85*t)))**.82
  reach=width*.5*envelope
- count=9 if args.species=="conifer" else 7
+ count=7 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
  for k in range(count):
   angle=phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
