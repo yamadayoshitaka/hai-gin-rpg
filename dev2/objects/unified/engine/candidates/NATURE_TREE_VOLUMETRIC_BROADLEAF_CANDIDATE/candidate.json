@@ -1,0 +1,28 @@
+{
+  "species": "broadleaf",
+  "dimensions": {
+    "species": "broadleaf",
+    "height_m": 12.0,
+    "crown_width_m": 8.0,
+    "trunk_diameter_m": 0.55,
+    "clear_stem_m": 3.0
+  },
+  "measuredBoundsM": {
+    "height": 12.0,
+    "width": 8.000000238418579
+  },
+  "triangles": 17804,
+  "approved": false,
+  "registryMutation": false,
+  "photorealismVerified": false,
+  "pbrEvidence": null,
+  "cyclesEvidence": null,
+  "qualityBlockers": [
+    "NO_LICENSED_PHOTO_PBR",
+    "NO_CYCLES_VISUAL_REVIEW",
+    "NO_MOBILE_PERFORMANCE_TEST",
+    "NO_INDIVIDUAL_VIEWER_REVIEW"
+  ],
+  "geometryMethod": "hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
+  "model": "broadleaf-near-prototype.glb"
+}

@@ -19,9 +19,23 @@ for item in rows:
         data=asset.read_bytes()
         assert len(data)>=12 and data[:4]==b'glTF', ident
         assert struct.unpack('<II',data[4:12])==(2,len(data)), ident
-        assert hashlib.sha256(data).hexdigest()==item['candidateRevision'], ident
+        digest=hashlib.sha256(data).hexdigest()
         info=json.loads(metadata.read_text())
-        assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
+        if ident.startswith('NATURE_TREE_VOLUMETRIC_') and ident.endswith('_CANDIDATE'):
+            # Tree prototypes use their own evidence schema, never a legacy revision record.
+            assert item.get('registrationReady') is False and item.get('visualReview')=='pending', ident
+            assert item.get('qualityReview',{}).get('photorealistic') is False, ident
+            assert info.get('species') in ('broadleaf','conifer'), ident
+            assert info.get('dimensions')==item.get('dimensions'), ident
+            assert info.get('approved') is False and info.get('photorealismVerified') is False, ident
+            assert info.get('pbrEvidence') is None and info.get('cyclesEvidence') is None, ident
+            assert 0 < info.get('triangles',0) <= 20000, ident
+            assert {'NO_LICENSED_PHOTO_PBR','NO_MOBILE_PERFORMANCE_TEST'}.issubset(info.get('qualityBlockers',[])), ident
+            if item.get('candidateRevision'):
+                assert digest==item['candidateRevision'], ident
+        else:
+            assert digest==item['candidateRevision'], ident
+            assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident
     elif item.get('categoryId')=='map_tile' and (item.get('assetType')=='vegetation' or item.get('generationRecipeKey')):
         assert item.get('approved') is True and item.get('active') is True, ident
         assert item.get('surface',{}).get('repoPath')==item.get('lodModels',{}).get('near',{}).get('repoPath'), ident

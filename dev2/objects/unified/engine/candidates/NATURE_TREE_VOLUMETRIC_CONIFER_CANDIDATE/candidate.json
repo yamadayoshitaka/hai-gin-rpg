@@ -1,0 +1,28 @@
+{
+  "species": "conifer",
+  "dimensions": {
+    "species": "conifer",
+    "height_m": 16.0,
+    "crown_width_m": 5.5,
+    "trunk_diameter_m": 0.45,
+    "clear_stem_m": 2.0
+  },
+  "measuredBoundsM": {
+    "height": 16.0,
+    "width": 5.499999761581421
+  },
+  "triangles": 17320,
+  "approved": false,
+  "registryMutation": false,
+  "photorealismVerified": false,
+  "pbrEvidence": null,
+  "cyclesEvidence": null,
+  "qualityBlockers": [
+    "NO_LICENSED_PHOTO_PBR",
+    "NO_CYCLES_VISUAL_REVIEW",
+    "NO_MOBILE_PERFORMANCE_TEST",
+    "NO_INDIVIDUAL_VIEWER_REVIEW"
+  ],
+  "geometryMethod": "hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
+  "model": "conifer-near-prototype.glb"
+}
