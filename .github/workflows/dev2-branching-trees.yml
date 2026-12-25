@@ -63,7 +63,20 @@ jobs:
         run: python3 qa/check_branching_tree_glb.py "$RUNNER_TEMP/trees"
       - name: Render six Cycles CPU reference images
         run: |
-          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_branching_trees_cycles.py -- "$RUNNER_TEMP/trees"
+          set -euo pipefail
+          pids=()
+          for lod in near mid far; do
+            LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless blender -b -t 2 --python-exit-code 1 --python qa/render_branching_trees_cycles.py -- "$RUNNER_TEMP/trees" "$lod" >"$RUNNER_TEMP/tree-render-$lod.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || failed=1
+          done
+          for lod in near mid far; do
+            tail -n 15 "$RUNNER_TEMP/tree-render-$lod.log"
+          done
+          test "$failed" -eq 0
       - name: Check render images and LOD triangle counts
         run: |
           python3 - <<'PY'
