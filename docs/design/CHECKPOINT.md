@@ -704,3 +704,9 @@
 - 実画像では近景も疎で、中景/遠景は特に枝葉が消えて写実不合格。metrics `visualReviewPassed=false`, `photorealismVerified=false`; `lowContrastCandidates` は広葉樹mid/farと針葉樹mid/farの4件。旧承認モデルを置換しない。
 - 改善候補: 中景levels 14→19、twigs 4→5、leaf_count 6→8。遠景levels 8→14、twigs 3→4、leaf_count 4→7。近景は据置。generator commit `13435bad`、QAは固定三角形数を撤廃し近>中>遠かつ上限10000/7000/4000を検査（commit `fc773349`）。
 - 再生成 Run `51723117712` 起動。写真PBR未投入、実画像品質合格未確定、既存承認資産の登録/2D/3Dは変更しない。
+
+
+## 2026-12-25 樹木6LOD画像再評価・葉面積修正
+- Run `51723117712` 成功、artifact `17824410608` に6GLB・6Cycles画像・contact sheet・metricsあり。三角形数は両樹種near8388/mid3524/far1972で降順。低コントラスト候補は広葉樹far・針葉樹mid/farの3件。実画像では葉が疎く写実不合格。
+- 新規候補生成器の葉メッシュ面積を拡張（針葉樹width .035→.072、length .32→.48、広葉樹width .095→.14、length .27→.36）、三角形数を増やさず樹冠密度を改善する狙い。commit `363b2e61`、Run `51723446084` 起動、結果未確認。
+- 写真PBR素材実投入・実写合格は未完了。既存承認済み樹木・マスタ・2D/3D配置を変更しない。
