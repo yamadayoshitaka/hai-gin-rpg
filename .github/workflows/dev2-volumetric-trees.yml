@@ -100,7 +100,10 @@ jobs:
               tile=(root/("cluster_%d.png"%i)).read_bytes()
               assert tile[:8]==bytes.fromhex("89504e470d0a1a0a")
               assert struct.unpack_from(">II",tile,16)==(256,256)
-          print("ATLAS_RENDER_VALID_UNAPPROVED")
+          glb=(root/(species+"-midfar-unapproved.glb")).read_bytes()
+          assert len(glb)>2000
+          assert struct.unpack_from("<4sII",glb)==(b"glTF",2,len(glb))
+          print("ATLAS_RENDER_AND_UV_LOD_GLB_VALID_UNAPPROVED")
           PY
       - name: Check three render evidence files
         run: |
