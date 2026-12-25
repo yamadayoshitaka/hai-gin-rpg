@@ -1317,3 +1317,10 @@
 - Run 51764424201で13件未承認候補の実登録成功、コミット9b88b52。水系はambientCG Ground021/Rock051タイムアウト（別runで生成成功実績）。
 - コミット fcb7cf14efa22f4cca816b7a9e47ca1fb0425ee1: 既存candidateでvisualReview=pendingの場合、並列生成後の自動登録から除外。人間による実画像・造形・PBR・継ぎ目・性能の品質レビュー前に候補を上書きしたり改修回数を消費したりしない。実行検証は未確認。
 - 次は18候補のnear/mid/far実画像評価、品質不合格理由記録、合格品のみ承認→2D配置→3D実描画。現状0 2D配置、公開未確認。
+
+
+### 2026-12-25 自然系19候補の画像審査と無駄な成果物抑止
+- near.jpgをGitHubからbase64取得して19件を実際に目視評価。結果は docs/design/NATURE-GLB-VISUAL-REVIEW.md commit e91dcccbda2b90f663d6bb1f2fdc771a71397a72。19件すべて最終写実承認は保留。雪山単峰、崖の薄い板形状、水面の粒状ノイズ、道・地形の継ぎ目未確認などを個別記録。中遠景・実機は未判定。
+- Run 51765468855: 5 matrix jobs + register job の計6件 success。登録ログ REGISTER_UNAPPROVED [] / No eligible new candidates、release_gate PASS 19 verified generated models, 2 protected trees, 0 2D placements。既存候補の品質回数増加なし。
+- commit 892f96af0255e9571e6f5efc0dd4dd242a5663f6: 対象0件のとき空のartifactをアップロードしない。新run検証未確認。
+- 次の実作業：水面ノイズ/流向/透過、雪山・崖の立体形状、道路の連結を別系統で改修。既存承認済み資産は保護し、改訂候補を承認・2D配置しない。
