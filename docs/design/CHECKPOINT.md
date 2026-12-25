@@ -1351,3 +1351,9 @@
 - Run 51767041681 integration失敗: 2D原本の127配置は現行qualityReview証拠が無い旧approved資産を参照しており品質ゲート違反。過去のcommit 6d504f83の配置は不適切であり、commit 99305ec01a58c1668082d9f761bc9b9fe6aa6639で127配置を撤回（GLBは保持）。新しい品質合格前の配置はしない。
 - 同integrationのfield-construction.test.mjsが旧19 active件数を固定で期待し失敗。commit 27155ce009039d0b66403be8ce3e474d30539aa5で可変件数の不変条件へ修正。品質ゲートは緩和していない。
 - REG04 51767042307、REG05 51767041714、REG07 51767041899は成功。新integration Run 51767211500、最新audit 51767271434は結果未確認。dev2統合と公開成功を主張しない。
+
+
+### 2026-12-25 継続CI是正（一覧表示・資産検証）
+- graph audit Run 51767110553 の失敗原因は新テストのbuildObjectGraph未import。commit 4e3ca5bc724ee56764fe267e3d64fd52b888c64aで修正、Run 51767271434 はsuccess。
+- 統合 Run 51767211500: 2D原本/件数テストは修正後PASS（ログにfail 0複数）。ただし verify_artifacts.py が NATURE_REBUILD_COBBLESTONE のactive=false未承認候補を拒否し失敗。これは品質合格を要求する場面でなく候補GLB実体検証であり、commit e8b605e97d897157f33822bb000fb9ee9e6b0fd1で inactive候補を検証対象として許容、registrationReady=trueは拒否。2D配置ゲートは変更しない。
+- 新統合Run 51767349306、full engine 51767349356、four-domain 51767349483 が起動。完了・公開は未確認。
