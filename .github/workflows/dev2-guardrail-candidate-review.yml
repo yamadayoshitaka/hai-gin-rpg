@@ -22,7 +22,14 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y blender
           fi
-          blender -b --python-exit-code 1 --python-expr 'import bpy; print("BLENDER_OK", bpy.app.version_string)'
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y python3-numpy
+          fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            blender -b --python-exit-code 1 --python-expr 'import sys,subprocess; subprocess.check_call([sys.executable,"-m","ensurepip","--upgrade"]); subprocess.check_call([sys.executable,"-m","pip","install","--break-system-packages","numpy"])'
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import bpy,numpy; print("BLENDER_OK", bpy.app.version_string, "NUMPY_OK",numpy.__version__)'
       - name: Generate unapproved curved guardrail GLB
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py -- "$RUNNER_TEMP/guardrail-review"
       - name: Validate exported geometry and fail-closed metadata
