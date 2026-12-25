@@ -918,3 +918,9 @@
 - Run `51738110714`：dimensions、prototypes(broadleaf)、prototypes(conifer)、register-candidatesの**全4ジョブ成功**。両樹種の実GLBがCIから`dev2-objects`へコミットされ、`dev2-modules/objects/registry.json`に新候補`NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE`/`NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE`が追加されたことをGitHub再取得で確認。
 - GLBの実体SHA: broadleaf `cce529f8d0dbef57059640bb9bb1322ac5db8c3a`、conifer `a7f9942d15f74d6e86defb2dd52fa133ce9da3cb`。いずれも`status:candidate`、`approved:false`、`viewerEnabled:true`、`qualityReview.photorealistic:false`。既存良品IDは保持。
 - **マスタ登録・実体存在は実証済み**。公開URLのオブジェクト一覧に実表示されること、端末の個別GLB描画、写真PBRと写実品質の合格、LOD/性能、2D配置、3D公開は**未実証**。成功扱いを拡大しない。
+
+
+## 2026-12-25 共通マスタ→一覧→個別GLB回帰テスト
+- `c8288ba6`: `qa/test_tree_master_viewer_route.py`追加。両樹種の共通マスタ候補登録、ID重複防止、GLBヘッダ/サイズ、viewerEnabled、未承認品質ゲート、一覧・ビューアの`registry.json`参照を検査。これは**静的・構造検査**でありブラウザ実描画成功を証明しない。
+- `a65eeb95`: `.github/workflows/dev2-tree-master-viewer-qa.yml`追加。マスタ/GLB/一覧/ビューア変更時に軽量な独立検証を実行。Run `51738705700` は照会時queued。完了後に結果を確認すること。
+- 既存良品・2D正本・3D公開は変更しない。新候補の写真PBR写実審査、実機描画、LOD/性能検証は未完了。候補の2D配置は禁止のまま。
