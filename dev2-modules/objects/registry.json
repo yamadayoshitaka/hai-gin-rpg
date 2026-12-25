@@ -1211,8 +1211,9 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "docs/design/CHECKPOINT.md#2026-12-25-direct-visual-assessment-of-actual-registered-cycles-jpgs",
-        "rejectionReason": "Near/mid/far Cycles images show unnatural horizontal layering and angular silhouette; far LOD loses significant shape detail."
+        "evidence": null,
+        "rejectionReason": "Near/mid/far Cycles images show unnatural horizontal layering and angular silhouette; far LOD loses significant shape detail.",
+        "rejectionReference": "docs/design/CHECKPOINT.md#2026-12-25-direct-visual-assessment-of-actual-registered-cycles-jpgs"
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
       "name": "岩・石（再構築候補）",
