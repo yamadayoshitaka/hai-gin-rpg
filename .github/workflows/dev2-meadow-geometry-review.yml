@@ -24,13 +24,14 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y blender
           fi
-          if ! blender -b --python-expr 'import numpy; print("NUMPY_OK", numpy.__version__)' >/dev/null 2>&1; then
-            if ! dpkg-query -W -f='${Status}' python3-numpy 2>/dev/null | grep -q 'install ok installed'; then
-              sudo apt-get update
-              sudo apt-get install -y python3-numpy
-            fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y python3-numpy
           fi
-          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_OK", numpy.__version__)'
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            blender -b --python-exit-code 1 --python-expr 'import sys,subprocess; subprocess.check_call([sys.executable,"-m","ensurepip","--upgrade"]); subprocess.check_call([sys.executable,"-m","pip","install","--break-system-packages","numpy"])'
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_OK",numpy.__version__)'
       - name: Generate 3D grass and flower GLB
         run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py -- "$RUNNER_TEMP/meadow-review"
       - name: Validate GLB and quality-gate metadata
