@@ -5,6 +5,8 @@ rebuilds a five-cycle rejected candidate; no registry/map writes.
 """
 import argparse
 import json
+import hashlib
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -17,7 +19,75 @@ GROUPS = {
     "other_terrain": {"sand", "snow", "ice", "mud", "forestfloor", "wasteland", "lava"},
 }
 
-def audit(group, recipes):
+def inspect_glb(path):
+    """Read-only GLB v2 structural, buffer, mesh, UV and PBR evidence audit."""
+    result = {"path": str(path), "checks": {}, "issues": []}
+    if not path.is_file():
+        result["issues"].append("GLB_MISSING")
+        return result
+    data = path.read_bytes()
+    result["sha256"] = hashlib.sha256(data).hexdigest()
+    result["bytes"] = len(data)
+    if len(data) < 20:
+        result["issues"].append("GLB_HEADER_TRUNCATED")
+        return result
+    magic, version, length = struct.unpack_from("<4sII", data)
+    result["checks"]["glbHeader"] = magic == b"glTF" and version == 2 and length == len(data)
+    if not result["checks"]["glbHeader"]:
+        result["issues"].append("GLB_HEADER_INVALID")
+        return result
+    offset = 12
+    chunks = []
+    while offset < len(data):
+        if offset + 8 > len(data):
+            result["issues"].append("GLB_CHUNK_HEADER_TRUNCATED")
+            return result
+        size, kind = struct.unpack_from("<I4s", data, offset)
+        offset += 8
+        if size % 4 or offset + size > len(data):
+            result["issues"].append("GLB_CHUNK_BOUNDS_INVALID")
+            return result
+        chunks.append((kind, data[offset:offset + size]))
+        offset += size
+    if not chunks or chunks[0][0] != b"JSON":
+        result["issues"].append("GLB_JSON_CHUNK_MISSING")
+        return result
+    try:
+        gltf = json.loads(chunks[0][1])
+    except (ValueError, UnicodeDecodeError):
+        result["issues"].append("GLB_JSON_INVALID")
+        return result
+    meshes = gltf.get("meshes", [])
+    materials = gltf.get("materials", [])
+    accessors = gltf.get("accessors", [])
+    result["meshCount"] = len(meshes)
+    result["materialCount"] = len(materials)
+    result["checks"]["meshPresent"] = bool(meshes)
+    result["checks"]["pbrDefined"] = bool(materials) and all(
+        "pbrMetallicRoughness" in m for m in materials)
+    result["checks"]["uvPresent"] = any(
+        "TEXCOORD_0" in primitive.get("attributes", {})
+        for mesh in meshes for primitive in mesh.get("primitives", []))
+    result["checks"]["texturePresent"] = bool(gltf.get("textures")) and bool(gltf.get("images"))
+    triangles = 0
+    for mesh in meshes:
+        for primitive in mesh.get("primitives", []):
+            idx = primitive.get("indices")
+            mode = primitive.get("mode", 4)
+            if mode == 4 and isinstance(idx, int) and 0 <= idx < len(accessors):
+                triangles += accessors[idx].get("count", 0) // 3
+    result["indexedTriangleCount"] = triangles
+    result["checks"]["indexedTriangles"] = triangles > 0
+    for key, ok in result["checks"].items():
+        if not ok:
+            result["issues"].append(key.upper() + "_NOT_VERIFIED")
+    result["qualityStatus"] = "NOT_VERIFIED"
+    result["autoFixApplied"] = False
+    result["pendingVisualReview"] = True
+    return result
+
+
+def audit(group, recipes, glbs=None):
     items = recipes["items"]
     keys = [x.get("key") for x in items]
     duplicate = sorted({k for k in keys if keys.count(k) > 1})
@@ -29,6 +99,7 @@ def audit(group, recipes):
         "errors": {"duplicateKeys": duplicate, "malformedRows": malformed},
         "qualityStatus": "NOT_VERIFIED",
         "missingRecipe": not bool(selected),
+        "glbInspections": [inspect_glb(Path(p)) for p in (glbs or [])],
         "pendingEvidence": ["individual GLB + SHA", "real PBR maps and source/license",
                             "near/mid/far geometry and mobile cost", "seams and terrain fit",
                             "individual viewer render", "2D save to 3D load regression"],
@@ -40,14 +111,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", choices=sorted(GROUPS), required=True)
     ap.add_argument("--output", required=True)
+    ap.add_argument("--glb", action="append", default=[], help="Explicit existing GLB path to inspect (read-only)")
     args = ap.parse_args()
     recipes = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8"))
-    report = audit(args.group, recipes)
+    report = audit(args.group, recipes, args.glb)
     dest = Path(args.output)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
-    if not all(report["checks"].values()):
+    if not all(report["checks"].values()) or any(x["issues"] for x in report["glbInspections"]):
         raise SystemExit("RECIPE_REGRESSION_FAILED")
 
 if __name__ == "__main__":
