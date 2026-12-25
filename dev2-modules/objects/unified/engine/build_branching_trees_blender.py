@@ -110,7 +110,7 @@ for species in ("broadleaf_tree","conifer_tree"):
     if lod=="near":segment(origin,endpoint,.022,.004,bark,5)
     leaf_count={"near":9,"mid":8,"far":7}[lod]
     for n in range(leaf_count):
-     pos=endpoint+Vector((random.uniform(-.24,.24),random.uniform(-.24,.24),random.uniform(-.22,.25)))
+     pos=(origin.lerp(endpoint,random.uniform(.12,.95)) if species=="conifer_tree" else endpoint)+Vector((random.uniform(-.16,.16),random.uniform(-.16,.16),random.uniform(-.12,.16))) if species=="conifer_tree" else endpoint+Vector((random.uniform(-.24,.24),random.uniform(-.24,.24),random.uniform(-.22,.25)))
      direction=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-.25,.9))).normalized()
      side=direction.cross(Vector((0,0,1)))
      if side.length<.05:side=direction.cross(Vector((0,1,0)))
