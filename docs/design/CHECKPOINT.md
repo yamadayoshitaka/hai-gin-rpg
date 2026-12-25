@@ -622,3 +622,10 @@
 - Run `51719591888` はGLB生成・構造検査成功、PNGレンダリング失敗（exit 134）。ログに `Couldn't open libEGL.so.1`。Blender 5のEeveeはヘッドレス環境のEGL依存で停止。
 - `.github/workflows/dev2-guardrail-candidate-review.yml` の個別画像化をCycles CPU（12サンプル）に変更（`3786b980`）。草原レビューで成功した方式へ統一。画像化の再実行結果は未確認。
 - ガードレールは未承認のまま。写実品質確認・2D配置・3D公開は未実施。
+
+
+## 2026-12-25 ガードレールCycles実画像レビュー（不合格）
+- Run `51719808015` は全工程success。artifact `17822522129` に `guardrail-curved-candidate.glb` (66,080 bytes)、`guardrail-individual-review.png`、`glb-audit.json` を保存。
+- 監査: meshCount=23、triangleCount=868、PBRパラメータあり、texturePresent=false、qualityStatus=NOT_VERIFIED。
+- PNG実画像を確認。曲線形状は成立するが木・石・金属が単色で木目/表面凹凸なし、黒背景で接地・影・継ぎ目の評価が不十分。写実品質は不合格。承認・マスタ切替・2D配置・3D公開は禁止継続。
+- 次の改善: 商用利用可能な実写系PBRテクスチャ（baseColor/normal/roughness）とUV、地面/環境光を含む3方向比較画像、地形勾配との接続、LOD・当たり判定を追加し再監査する。合格まで品質基準を緩和しない。
