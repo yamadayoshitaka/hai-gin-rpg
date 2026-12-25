@@ -1482,3 +1482,11 @@
 - commit 37ef929d9110b2e42a801012fbe5d374dab113b1: 6カテゴリ独立並列監査に配置承認ゲート単体テストを追加し、ゲート変更時にも自動起動。Run 51775433930 は確認時queued。
 - Run 51775024727 object graph audit success、Run 51775024274 6カテゴリ監査全success。Run 51775227346 DEV2 integration pending。これらは変更前の検証であり新規ゲートの成功とは区別。
 - 写実品質合格、Pixel 8a実機、統合・公開の成功は未確認。未合格樹木2種は候補登録済みだが2D配置不可。
+
+## 2026-12-25 DEV2公開障害の追跡（GitHub実測）
+- 統合Run `51775646049` はcheckout、module import、公開起動要求までsuccess。これはPages公開成功とは別。
+- 公開Run `51775769218` は `KeyError: continentGrid` で失敗。現行エリンドル世界階層は `layoutPath` を直接持つ。公開リポジトリのworkflow修正SHA `75e3028397bd57613bd637fad4f95061b498f542`。
+- 次Run `51775922352` は旧必須参照ID検証でAssertionError。現行asset-transfer.jsonのreference-primaryはCHAIR_001/TABLE_001。公開workflow修正SHA `ad1e3aebed6cbe3b3c46ee939c92a07c87a3db8d`。
+- 次Run `51776037496` は旧サンプルの `PERSON_REF_001` が現行転送マニフェストにないためKeyError。公開workflow修正SHA `7d08ae2841630dc18181b6ff890a547ed20b4431`。旧サンプルの非公開化を維持し、現行参照のSHA検証を維持。
+- 最新公開Run `51776112671` は起動確認時点でqueued。成功、公開配信、個別GLB実描画は未確認。未承認候補の2D配置禁止・写実品質ゲートは不変更。
+- 次工程: 公開Run最終結果確認、失敗時ログ修正、Pages配信SHA照合、オブジェクト一覧→GLB実描画、樹木/他カテゴリ品質、2D正本→3D実機回帰。
