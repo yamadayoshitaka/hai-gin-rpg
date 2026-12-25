@@ -52,7 +52,7 @@ if(x.categoryId==='map_tile'){
 }
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
 const reviewAllowed=x.viewerEnabled===true&&reviewResolvable&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
-if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
+if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
 if(canPlace&&isPhotorealisticApproved(x)&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
 if(reviewAllowed){
  const reviewTarget=target.href;
@@ -62,7 +62,7 @@ if(reviewAllowed){
   for(const level of ['near','mid','far']){const lod=(x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level];if(lod?.repoPath)a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));}
  }
 }
-const state=document.createElement('div');state.textContent='状態: '+(candidateReview?'未承認・個別3D確認のみ':inactive?'無効・削除対象':'登録済み（品質合格とは別）')+' / '+(x.status||'登録済み');a.append(state);
+const state=document.createElement('div');state.textContent='状態: '+(canPlace?'2D配置可能':reviewAllowed?'個別3D確認のみ・2D配置不可':'3D確認不可・2D配置不可')+' / '+(x.status||'登録済み');a.append(state);
 if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
 
 d.append(a);}
