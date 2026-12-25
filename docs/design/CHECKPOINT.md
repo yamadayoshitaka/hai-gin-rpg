@@ -496,3 +496,10 @@
 - `.github/workflows/dev2-parallel-asset-regression.yml` に追跡済み自然物GLBの列挙と `--glb` 監査引数の受け渡しを追加。コミット `2a07ae21753722eac782065e1acce36faae9fa35`。
 - 対象は `dev2-modules/objects/unified/engine/nature/` 配下のgit追跡済みGLBのみ。マスタ全件の照合、未追跡生成物、別ディレクトリのGLBは対象外。検出0件でもレシピ監査は動くため、GLB検査成功と混同しない。
 - 前回Run `51717694966` は変更前のRunであり、新規CIの成功証拠にはならない。今回の新規Run結果、公開、写実合格、Android実機は未確認。マスタ・2D原本変更なし。
+
+
+## 2026-12-25 共通マスタと並列GLB監査接続
+- 共通マスタ実体は `dev2-modules/objects/registry.json`（`unified/registry.json` ではない）。
+- `audit_asset_categories.py` に `--registry` を追加し、map_tile全件のID・状態・GLB参照を読取専用で棚卸し。存在するGLBのみ構文/SHA等を検査し、checkout内欠損は `NOT_PRESENT_IN_CHECKOUT` として記録。候補未生成を自動削除・承認しない。コミット `7580577ba540fc21e00a0e50e8c8452ae16eb722`。
+- 並列Actionsから共通マスタを指定するよう変更。コミット `524a37d27b81becc906deb575e0ac723c5be1bfb`。分類別フィルタ、参照GLBの網羅、LODの全スキーマ対応、画像評価・自動修正は未完了。品質ゲートを変更していない。
+- 新規Run最終結果・実描画・公開は未確認。
