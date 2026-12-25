@@ -1461,3 +1461,9 @@
 - Run 51773834391: dimensions success、prototypes broadleaf/conifer 両方success。register-candidatesジョブは確認時点in_progress（checkout）。GLB・Cycles画像の共通マスタ登録成功および公開表示は未確認。
 - commit 01be6f66bc1a14aefff762593d9b063c807a15e1: オブジェクト一覧の樹木サムネイルを「Cycles 0度の造形確認画像」と正確に説明。写実合格・near LOD証拠と混同しない。
 - 未完了: 登録ジョブ完了とコミット検証、統合/公開、実画像の造形・PBR審査、Pixel 8a実機確認。未合格候補の2D配置は禁止継続。
+
+
+### 2026-12-25 樹木2種のマスタ登録成功・一覧回帰修正
+- Run 51773834391: dimensions、broadleaf/conifer prototypes、register-candidates全4ジョブsuccess。dev2-objectsのregistry.jsonに両候補のcandidateRevision SHA256、candidateModel、3方向Cycles reviewImages（near/mid/far PNG）登録を確認。両候補はstatus=candidate,active=false,approved=falseで2D配置不可。公開・写実合格を意味しない。
+- Run 51774156057 object graph auditは89テスト中87 pass/2 fail。原因は一覧UI改善後の旧文言「登録済み（品質合格とは別）」「未承認・個別3D確認のみ」を旧テストが要求していたため。commit 8981a78be3e7495a7fa1e95c07f70789e1d0d181 でテストを現行の「個別3D確認のみ・2D配置不可」に修正。修正後のCI結果は未確認。
+- 6カテゴリ並列監査Run 51773713698全6ジョブsuccess。実画像の写実審査、写真PBRライセンス、Pixel 8a、統合・公開は引き続き未完了。旧環境・既存良品・2D正本は変更しない。
