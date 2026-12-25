@@ -95,9 +95,9 @@ for species in ("broadleaf_tree","conifer_tree"):
    # Preserve a broadleaf dome and a conifer's dense lower skirt.
    # Review-only shape adjustment; no registry/approved-model mutation.
    if species=="broadleaf_tree":
-    radius*=1.28
+    radius*=1.34
    else:
-    radius*=1.10
+    radius*=1.16
    radius*=random.uniform(.80,1.17)
    start=Vector((.05*math.sin(z),.04*math.cos(z),z))
    tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+random.uniform(-.18,.32)))
@@ -116,7 +116,7 @@ for species in ("broadleaf_tree","conifer_tree"):
      if side.length<.05:side=direction.cross(Vector((0,1,0)))
      side.normalize()
      length=(.48 if species=="conifer_tree" else .36)*random.uniform(.75,1.25)
-     width=(.072 if species=="conifer_tree" else .14)*random.uniform(.8,1.2)
+     width=(.09 if species=="conifer_tree" else .17)*random.uniform(.8,1.2)
      base=pos-direction*length*.42
      tip_leaf=pos+direction*length*.58
      middle=pos+Vector((0,0,.018))
