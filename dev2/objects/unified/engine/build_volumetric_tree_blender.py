@@ -71,13 +71,13 @@ for j in range(10):
  z0=height*j/10;z1=height*(j+1)/10
  tapered((0,0,z0),(0,0,z1),diameter*.5*(1-.82*j/10),diameter*.5*(1-.82*(j+1)/10),bark,10)
 # Non-periodic crown: stratified jitter avoids the artificial ring shelves.
-tiers=13 if args.species=="conifer" else 10
+tiers=10 if args.species=="conifer" else 9
 for tier in range(tiers):
  t=(tier+rng.uniform(.20,.78))/tiers
  z=clear+(height-clear)*t
  envelope=(1-t)**.82 if args.species=="conifer" else max(.12,math.sin(math.pi*(.10+.84*t)))**.8
  reach=width*.5*envelope
- count=9 if args.species=="conifer" else 7
+ count=8 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
  for k in range(count):
   angle=phase+2*math.pi*(k+rng.uniform(-.29,.29))/count
@@ -87,7 +87,7 @@ for tier in range(tiers):
   tip=origin+direction*branch_len+Vector((0,0,branch_len*(.08 if args.species=="conifer" else .22)))
   tapered(origin,tip,diameter*.15*(1-.55*t),.008,bark,6)
   side=Vector((-direction.y,direction.x,0))
-  for q in range(3 if args.species=="conifer" else 4):
+  for q in range(3 if args.species=="conifer" else 3):
    at=(q+rng.uniform(.55,.95))/(4 if args.species=="conifer" else 5)
    p=origin.lerp(tip,at)
    for sign in (-1,1):
@@ -95,7 +95,7 @@ for tier in range(tiers):
     tapered(p,end,.018,.003,bark,5)
     if args.species=="conifer":
      # Distinct tapered shoot volumes on branching twigs; not alpha cards.
-     for n in range(2):
+     for n in range(1):
       pos=p.lerp(end,.43+.27*n)
       blob(pos,(branch_len*.12,branch_len*.055,branch_len*.045),foliage[(tier+k+n)%3],1)
     else:
