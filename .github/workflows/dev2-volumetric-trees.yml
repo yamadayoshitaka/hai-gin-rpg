@@ -45,8 +45,9 @@ jobs:
           root=pathlib.Path(os.environ["RUNNER_TEMP"])/"pbr-smoke-output"
           species="${{ matrix.species }}"
           m=json.loads((root/(species+"-near-prototype.json")).read_text())
-          assert m["pbrEvidence"]["pbrVerified"] is True
-          assert "NO_LICENSED_PHOTO_PBR" not in m["qualityBlockers"]
+          assert m["pbrEvidence"]["pbrVerified"] is False
+          assert m["pbrEvidence"]["syntheticFixture"] is True
+          assert "NO_LICENSED_PHOTO_PBR" in m["qualityBlockers"]
           assert m["approved"] is False and m["photorealismVerified"] is False
           print("SYNTHETIC_PBR_NODE_WIRING_SMOKE_PASS; not photographic evidence")
           PY
