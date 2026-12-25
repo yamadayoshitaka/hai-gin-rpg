@@ -46,6 +46,18 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
             self.assertTrue(gltf.get("nodes"))
             self.assertTrue(gltf.get("meshes"))
             self.assertTrue(gltf.get("materials"))
+            self.assertEqual(gltf.get("scene", 0), 0)
+            self.assertTrue(gltf.get("buffers"))
+            self.assertTrue(gltf.get("bufferViews"))
+            self.assertTrue(gltf.get("accessors"))
+            for mesh in gltf["meshes"]:
+                for primitive in mesh.get("primitives", []):
+                    self.assertLess(primitive.get("material", 0), len(gltf["materials"]))
+                    for accessor_index in primitive.get("attributes", {}).values():
+                        self.assertGreaterEqual(accessor_index, 0)
+                        self.assertLess(accessor_index, len(gltf["accessors"]))
+            # GLB may contain geometry without photographic PBR; never infer visual approval.
+            self.assertFalse(item["qualityReview"]["pbrMaterials"])
             self.assertTrue(any(mesh.get("primitives") for mesh in gltf["meshes"]))
             self.assertTrue(all("POSITION" in primitive.get("attributes", {})
                                 for mesh in gltf["meshes"] for primitive in mesh.get("primitives", [])))
