@@ -7,6 +7,7 @@ from mathutils import Vector
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--output",required=True)
+parser.add_argument("--pbr-dir",type=Path)
 parser.add_argument("--species",choices=("broadleaf","conifer"),required=True)
 parser.add_argument("--height",type=float)
 parser.add_argument("--crown-width",type=float)
@@ -28,6 +29,35 @@ def mat(name,color,roughness):
  return m
 bark=mat("Bark_PROTOTYPE_NO_PHOTO_PBR",(.22,.12,.07),.88)
 foliage=[mat("Foliage_VOL_%d"%i,c,.75) for i,c in enumerate(((.065,.20,.035),(.11,.27,.055),(.15,.32,.07)))]
+pbr_evidence=None
+if args.pbr_dir is not None:
+ sys.path.insert(0,str(Path.cwd()/"qa"))
+ from tree_pbr_sources import validate_bundle
+ pbr_evidence=validate_bundle(args.pbr_dir)
+ for source in pbr_evidence["sources"]:
+  surface=source["surface"]
+  materials=[bark] if surface=="bark" else foliage
+  for material in materials:
+   nodes=material.node_tree.nodes
+   links=material.node_tree.links
+   bs=nodes.get("Principled BSDF")
+   coords=nodes.new("ShaderNodeTexCoord")
+   for channel in ("baseColor","normal","roughness"):
+    entry=source["textures"][channel]
+    texture=nodes.new("ShaderNodeTexImage")
+    texture.image=bpy.data.images.load(str((args.pbr_dir/entry["file"]).resolve()),check_existing=True)
+    texture.image.pack()
+    links.new(coords.outputs["Generated"],texture.inputs["Vector"])
+    if channel=="baseColor":
+     links.new(texture.outputs["Color"],bs.inputs["Base Color"])
+    elif channel=="roughness":
+     texture.image.colorspace_settings.name="Non-Color"
+     links.new(texture.outputs["Color"],bs.inputs["Roughness"])
+    else:
+     texture.image.colorspace_settings.name="Non-Color"
+     normal=nodes.new("ShaderNodeNormalMap")
+     links.new(texture.outputs["Color"],normal.inputs["Color"])
+     links.new(normal.outputs["Normal"],bs.inputs["Normal"])
 def tapered(a,b,r1,r2,material,sides=7):
  delta=Vector(b)-Vector(a)
  if delta.length<.001:return
@@ -40,36 +70,39 @@ def blob(center,radii,material,subdiv=1):
 for j in range(10):
  z0=height*j/10;z1=height*(j+1)/10
  tapered((0,0,z0),(0,0,z1),diameter*.5*(1-.82*j/10),diameter*.5*(1-.82*(j+1)/10),bark,10)
-tiers=9 if args.species=="conifer" else 7
+# Non-periodic crown: stratified jitter avoids the artificial ring shelves.
+tiers=13 if args.species=="conifer" else 10
 for tier in range(tiers):
- t=(tier+.5)/tiers
+ t=(tier+rng.uniform(.20,.78))/tiers
  z=clear+(height-clear)*t
- envelope=(1-t)**.75 if args.species=="conifer" else math.sin(math.pi*(.12+.80*t))**.65
+ envelope=(1-t)**.82 if args.species=="conifer" else max(.12,math.sin(math.pi*(.10+.84*t)))**.8
  reach=width*.5*envelope
- count=7 if args.species=="conifer" else 6
+ count=9 if args.species=="conifer" else 7
+ phase=rng.uniform(0,2*math.pi)
  for k in range(count):
-  angle=2*math.pi*(k/count+tier*.381966)
-  branch_len=reach*rng.uniform(.77,1.)
+  angle=phase+2*math.pi*(k+rng.uniform(-.29,.29))/count
+  branch_len=reach*rng.uniform(.65,1.02)
   direction=Vector((math.cos(angle),math.sin(angle),0))
-  origin=Vector((0,0,z))
-  tip=origin+direction*branch_len+Vector((0,0,branch_len*(.10 if args.species=="conifer" else .18)))
-  tapered(origin,tip,diameter*.16*(1-.6*t),.008,bark,6)
-  for q in range(2 if args.species=="conifer" else 3):
-   at=(q+.8)/(3 if args.species=="conifer" else 4)
+  origin=Vector((0,0,z+rng.uniform(-.16,.16)))
+  tip=origin+direction*branch_len+Vector((0,0,branch_len*(.08 if args.species=="conifer" else .22)))
+  tapered(origin,tip,diameter*.15*(1-.55*t),.008,bark,6)
+  side=Vector((-direction.y,direction.x,0))
+  for q in range(3 if args.species=="conifer" else 4):
+   at=(q+rng.uniform(.55,.95))/(4 if args.species=="conifer" else 5)
    p=origin.lerp(tip,at)
-   side=Vector((-direction.y,direction.x,0))
    for sign in (-1,1):
-    end=p+direction*branch_len*.16+side*sign*branch_len*.24+Vector((0,0,branch_len*.08))
-    tapered(p,end,.025,.004,bark,5)
+    end=p+direction*branch_len*rng.uniform(.10,.21)+side*sign*branch_len*rng.uniform(.15,.28)+Vector((0,0,branch_len*rng.uniform(.02,.16)))
+    tapered(p,end,.018,.003,bark,5)
     if args.species=="conifer":
-     # Volumetric needle clusters, not crossed alpha cards.
-     for n in range(1):
-      pos=p.lerp(end,.72)
-      blob(pos,(branch_len*.17,branch_len*.095,branch_len*.085),foliage[(tier+k+n)%3],1)
-    else:
+     # Distinct tapered shoot volumes on branching twigs; not alpha cards.
      for n in range(2):
-      pos=p.lerp(end,.72)
-      blob(pos,(branch_len*.19,branch_len*.18,branch_len*.16),foliage[(tier+k+n)%3],1)
+      pos=p.lerp(end,.43+.27*n)
+      blob(pos,(branch_len*.12,branch_len*.055,branch_len*.045),foliage[(tier+k+n)%3],1)
+    else:
+     # Small irregular terminal leaf clusters rather than giant crown polyhedra.
+     for n in range(2):
+      pos=p.lerp(end,.62+.18*n)+Vector((rng.uniform(-.04,.04),rng.uniform(-.04,.04),rng.uniform(-.03,.03)))
+      blob(pos,(branch_len*.105,branch_len*.08,branch_len*.065),foliage[(tier+k+n)%3],1)
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -104,7 +137,7 @@ bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=Tr
 metadata={"species":args.species,"dimensions":{"species":args.species,"height_m":height,"crown_width_m":width,"trunk_diameter_m":diameter,"clear_stem_m":clear},
  "measuredBoundsM":{"height":maxs[2]-mins[2],"width":max(maxs[0]-mins[0],maxs[1]-mins[1])},
  "triangles":triangles,"approved":False,"registryMutation":False,"photorealismVerified":False,
- "pbrEvidence":None,"cyclesEvidence":None,"qualityBlockers":["NO_LICENSED_PHOTO_PBR","NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
+ "pbrEvidence":pbr_evidence,"cyclesEvidence":None,"qualityBlockers":([] if pbr_evidence else ["NO_LICENSED_PHOTO_PBR"])+["NO_CYCLES_VISUAL_REVIEW","NO_MOBILE_PERFORMANCE_TEST","NO_INDIVIDUAL_VIEWER_REVIEW"],
  "geometryMethod":"hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
  "model":glb.name}
 (out/(args.species+"-near-prototype.json")).write_text(json.dumps(metadata,indent=2))
