@@ -1404,3 +1404,10 @@
 - commit 6a38ad109e5864f0002be3b620284a8159ae6e25: qa/test_tree_dimensions.pyに枝角度・未承認の回帰検査を追加。
 - 造形改修のコミットのみ完了。Blender実生成、Cycles実画像3方向×2種、ポリゴン数/寸法検査、PBR出典、Android実描画の新結果は未確認。品質合格/マスタ昇格/2D配置を行わない。
 - 同時にオブジェクト一覧・個別GLBビューアの未承認候補閲覧とLOD表示の改善はcommit 5209e0b6、de18aff1で実装済み。統合/公開の実画面確認は別工程。
+
+
+### 2026-12-25 樹木並列再生成の再発防止と実行
+- 既存バッチ qa/register_volumetric_tree_candidates.py が新規未合格樹木をactive=trueに再登録し、公開のactive=falseゲートと矛盾していた。commit 9f542d71b5854adfcca28c6da532d46d273b272b でactive=false固定へ修正。未承認candidateはviewerEnabled=trueのまま、2D配置/実行禁止。
+- commit c585df8f02a0ca4436955a250ca2e90b42ebbc4b: .github/workflows/dev2-volumetric-trees.ymlの登録時assertにactive=false,registrationReady=falseを追加し、並列広葉樹/針葉樹Blender・Cycles生成を起動。Run 51772770808 は確認時点pending。
+- commit 1e3e937ad9ff10ade082977a50dc3d68a69e9b94: バッチが未承認候補を再活性化しない回帰テスト追加。
+- 造形改良はcommit 670647b5、樹木の写実合格・実画像審査・商用許諾済み写真PBR・Pixel 8a実機計測は未達。生成成功だけで品質合格にしない。旧環境・既存良品は変更しない。
