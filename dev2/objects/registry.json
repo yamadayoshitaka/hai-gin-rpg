@@ -1205,13 +1205,15 @@
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_needs_regeneration",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Near/mid/far Cycles images show unnatural horizontal layering and angular silhouette; far LOD loses significant shape detail.",
+        "rejectionReference": "docs/design/CHECKPOINT.md#2026-12-25-direct-visual-assessment-of-actual-registered-cycles-jpgs"
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
       "name": "岩・石（再構築候補）",
@@ -1249,7 +1251,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
