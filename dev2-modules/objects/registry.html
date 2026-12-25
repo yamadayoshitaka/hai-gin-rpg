@@ -51,9 +51,10 @@ if(x.categoryId==='map_tile'){
  }
 }
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
+const reviewAllowed=x.viewerEnabled===true&&reviewResolvable&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
 if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
 if(canPlace&&isPhotorealisticApproved(x)&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
-if(candidateReview||selectable&&x.viewerEnabled){
+if(reviewAllowed){
  const reviewTarget=target.href;
  a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));
  
