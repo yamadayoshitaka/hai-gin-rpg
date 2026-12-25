@@ -799,3 +799,8 @@
 - Run `51728227623` 全工程success、artifact `17826516206` を取得し6枚Cyclesコンタクトシートを目視。near9,732/mid4,404/far2,356 triangles、上限内。
 - 品質FAIL。針葉樹は枝の露出が大きく、近中遠とも針葉樹特有の連続した葉層がない。幅0.052/長さ0.43への調整のみでは不十分。広葉樹も樹冠密度と樹皮写真PBRが不足。
 - `tree-render-metrics.json` は `pbrInputSupplied:false`、`photorealismVerified:false`、conifer/far低コントラスト、写真PBRライセンス・スマホLOD/継ぎ目回帰不足を報告。次は針葉束の配置アルゴリズムを枝先集中から枝全長の段状密生に変更し、三角形予算を守って再生成・実画像検証。既存良品、マスタ、2D、3D変更なし。
+
+
+## 2026-12-25 針葉の枝全長配置・実画像判定
+- Run `51728876687` success、artifact `17826915610` のCycles画像6枚を目視。針葉の枝先集中は改善したが枝の露出が残り、近中遠とも針葉樹の連続した樹冠を構成できずFAIL。near9732/mid4404/far2356 trianglesで予算内。`tree-render-metrics.json` は `pbrInputSupplied:false`、`photorealismVerified:false`、conifer/farの低コントラストを報告。
+- 針葉メッシュの方向を枝の放射方向へ偏らせ、枝の外縁を覆う候補改修 `ce173b52`。三角形数は増やさず、品質基準は維持。新Run・実画像を確認するまで未合格。既存良品・マスタ・2D・3D・旧環境を変更しない。
