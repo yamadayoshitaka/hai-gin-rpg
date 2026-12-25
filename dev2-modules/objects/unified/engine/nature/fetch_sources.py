@@ -15,16 +15,16 @@ def fetch(asset,root):
     # host and source identifier so CI failures can be diagnosed and retried.
     print(f'CC0_SOURCE_START asset={asset} url={url}',flush=True)
     content=None
-    for attempt in range(2):
+    for attempt in range(4):
         try:
             # Fail fast on inaccessible source hosts instead of waiting for three
             # 90-second TCP connect timeouts for every required photograph.
-            with urllib.request.urlopen(req,timeout=24) as res: content=res.read()
+            with urllib.request.urlopen(req,timeout=35) as res: content=res.read()
             break
         except (TimeoutError,urllib.error.URLError) as exc:
-            print(f'{asset} download attempt {attempt+1}/2 failed: {exc}',flush=True)
-            if attempt==1:raise RuntimeError(f'{asset}: authentic CC0 PBR source unreachable; no procedural fallback allowed') from exc
-            time.sleep(2)
+            print(f'{asset} download attempt {attempt+1}/4 failed: {exc}',flush=True)
+            if attempt==3:raise RuntimeError(f'{asset}: authentic CC0 PBR source unreachable; no procedural fallback allowed') from exc
+            time.sleep(min(3*(attempt+1),9))
     if content is None:raise RuntimeError(f'{asset}: download returned no bytes')
     maps={}
     with zipfile.ZipFile(io.BytesIO(content)) as z:
@@ -67,6 +67,6 @@ def main():
     if not keys or not keys<=known:raise ValueError(f'Invalid/empty recipe keys: {sorted(keys-known)}')
     sources=sorted({r['source'] for r in recipes['items'] if r['key'] in keys})
     print(f'Downloading {len(sources)} sources for {len(keys)} recipes: {sorted(keys)}',flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e: results=list(e.map(lambda asset:fetch(asset,a.output),sources))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e: results=list(e.map(lambda asset:fetch(asset,a.output),sources))
     (a.output/'manifest.json').write_text(json.dumps(results,indent=2)+'\n')
 if __name__=='__main__':main()
