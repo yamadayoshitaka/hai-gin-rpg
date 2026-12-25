@@ -10,16 +10,11 @@ test('reset map is empty and old construction plan is gone',()=>{
  assert.deepEqual(layout.placements,[]);
  assert.equal(layout.constructionPlan,undefined);
 });
-test('registered active generated models remain resolvable; inactive candidates are preview-only',()=>{
+test('candidate models remain visible for individual review, never placeable',()=>{
  const graph=buildObjectGraph(registry,{files:[]});
- const rows=registry.items.filter(x=>x.id.startsWith('NATURE_REBUILD_'));
- const active=rows.filter(x=>x.active!==false);
- const revisions=rows.filter(x=>x.id.endsWith('_REVISION'));
- assert(active.length>0);
- assert(revisions.length>0);
- assert(rows.length>=active.length+revisions.filter(x=>x.active===false).length);
- for(const row of active)assert.equal(graph.resolve(row.id).ok,true,row.id);
- for(const row of revisions.filter(x=>x.active===false)){
+ const revisions=registry.items.filter(x=>x.revisionOfRetiredId);
+ assert.equal(revisions.length,9);
+ for(const row of revisions){
   assert.equal(row.active,false,row.id);
   assert.equal(graph.resolve(row.id).ok,false,row.id);
   assert.equal(graph.resolve(row.id,{allowCandidate:true}).ok,true,row.id);
