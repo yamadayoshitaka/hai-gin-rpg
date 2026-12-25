@@ -1,0 +1,54 @@
+"""Unapproved guardrail geometry candidate. Never edits registry or 2D map.
+Usage: blender -b -t 2 --python build_guardrail_candidate_blender.py -- OUTPUT_DIR [road_points.json]
+Input: {"points":[[x,y,z],...]}, with 2+ points in metres.
+"""
+import bpy, json, math, sys
+from pathlib import Path
+from mathutils import Vector
+
+args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+if not args: raise SystemExit("OUTPUT_DIR required")
+out=Path(args[0]).resolve();out.mkdir(parents=True,exist_ok=True)
+points=json.loads(Path(args[1]).read_text(encoding="utf-8"))["points"] if len(args)>1 else [[-4,0,0],[-2,0.25,0.05],[0,0.8,0.25],[2,1.55,0.6],[4,2.65,0.9]]
+if not isinstance(points,list) or len(points)<2 or len(points)>256: raise ValueError("2..256 road points required")
+pts=[Vector(p) for p in points]
+if any(len(p)!=3 or not all(math.isfinite(float(v)) for v in p) for p in points): raise ValueError("finite XYZ required")
+if any((b-a).length<0.01 for a,b in zip(pts,pts[1:])): raise ValueError("duplicate road point")
+bpy.ops.wm.read_factory_settings(use_empty=True)
+def material(name,color,metal,rough):
+ m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
+ bs=m.node_tree.nodes.get("Principled BSDF")
+ bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Metallic"].default_value=metal;bs.inputs["Roughness"].default_value=rough
+ return m
+wood=material("weathered oak - unverified",(0.24,0.14,0.075),0,0.83)
+iron=material("dark galvanized iron - unverified",(0.22,0.24,0.25),0.75,0.44)
+stone=material("stone footings - unverified",(0.34,0.33,0.30),0,0.9)
+def beam(name,a,b,radius,mat,vertices=8):
+ d=b-a
+ if d.length<0.01:return
+ mid=(a+b)/2
+ bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=d.length,location=mid)
+ ob=bpy.context.object;ob.name=name;ob.rotation_euler=d.to_track_quat("Z","Y").to_euler()
+ ob.data.materials.append(mat)
+ bevel=ob.modifiers.new("subtle edge wear","BEVEL");bevel.width=min(radius*0.2,0.014);bevel.segments=2
+ ob.modifiers.new("weighted normals","WEIGHTED_NORMAL")
+ return ob
+# Each segment uses the true 3D tangent: curvature and elevation are preserved.
+for i,(a,b) in enumerate(zip(pts,pts[1:])):
+ for height in (0.54,1.02):
+  beam("continuous rail %02d height %.2f"%(i,height),a+Vector((0,0,height)),b+Vector((0,0,height)),0.067,wood,10)
+ for t in (0,1) if i==0 else (1,):
+  p=a.lerp(b,t)
+  beam("post %02d %d"%(i,t),p+Vector((0,0,0.16)),p+Vector((0,0,1.17)),0.088,wood,10)
+  beam("iron cap %02d %d"%(i,t),p+Vector((0,0,1.15)),p+Vector((0,0,1.21)),0.105,iron,12)
+  beam("stone foundation %02d %d"%(i,t),p+Vector((0,0,-0.03)),p+Vector((0,0,0.20)),0.17,stone,10)
+# Candidate only; never set approved or publicationAllowed.
+bpy.ops.export_scene.gltf(filepath=str(out/"guardrail-curved-candidate.glb"),export_format="GLB")
+(out/"guardrail-curved-candidate.json").write_text(json.dumps({
+ "objectId":"FIELD_GUARDRAIL_001","sourceMode":"procedural_geometry_candidate",
+ "approvalRequired":True,"registrationReady":False,"publicationAllowed":False,
+ "roadPointsM":[list(p) for p in points],"reviewRequired":[
+ "individual GLB geometry and visual review","photographic PBR textures and licenses",
+ "road slope and curvature joins","collision and LOD mobile performance",
+ "no 2D placement until approved"]},ensure_ascii=False,indent=2),encoding="utf-8")
+print("UNAPPROVED_GUARDRAIL_CANDIDATE",out)
