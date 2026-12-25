@@ -50,6 +50,20 @@ class AuditGlbTest(unittest.TestCase):
         self.assertEqual(result["invalidAccessorIndices"], [0])
         self.assertFalse(result["checks"]["accessorReferencesValid"])
 
+    def test_real_master_guardrail_cannot_bypass_quality_gate(self):
+        master = SCRIPT.parent.parents[2] / "registry.json"
+        data = json.loads(master.read_text(encoding="utf-8"))
+        matches = [row for row in data["items"] if row.get("id") == "FIELD_GUARDRAIL_001"]
+        self.assertEqual(len(matches), 1, "guardrail must exist exactly once in object master")
+        guardrail = matches[0]
+        self.assertEqual(guardrail.get("placementRole"), "road_guardrail")
+        self.assertTrue(guardrail.get("viewerEnabled"))
+        self.assertTrue(guardrail.get("candidateModel", "").endswith(".glb"))
+        if not guardrail.get("approved"):
+            self.assertFalse(guardrail.get("registrationReady"),
+                             "unapproved guardrail must not become placement-ready")
+        self.assertEqual(guardrail.get("status"), "candidate")
+
     def test_existing_guardrail_is_roads_only_and_unapproved(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "dev2-modules" / "objects"
