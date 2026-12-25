@@ -5,6 +5,9 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 def read(p): return json.loads(p.read_text())
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def assert_placeable_asset(ids, asset_id):
+    asset=ids.get(asset_id)
+    assert asset is not None and asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+asset_id
 def verify(root,release=False):
     rows=read(root/'registry.json')['items']; ids={x['id']:x for x in rows}
     assert len(ids)==len(rows),'duplicate object IDs'
@@ -43,9 +46,8 @@ def verify(root,release=False):
     field=read(root/'map-studio'/layout[0])
     assert not list((root/'map-studio').glob('erindor-area-*.json')) and not list((root/'map-studio').glob('erindor-sector-*.json')) and not (root/'map-studio/erindor-layout.json').exists(),'old layouts remain'
     for p in field['placements']:
-        asset=ids.get(p['assetId'])
-        assert asset is not None and asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+p['assetId']
+        assert_placeable_asset(ids,p['assetId'])
     print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; active approved only')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--release',action='store_true',help='compatibility: checks integrity, not approval');p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--release',action='store_true',help='verify integrity and enforce active approved 2D placements');p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
     verify(a.root,a.release)
