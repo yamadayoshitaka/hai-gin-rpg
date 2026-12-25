@@ -10,7 +10,7 @@ from pathlib import Path
 def png_rgb(width, height, rgb):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
-    pixels = b"".join(b"\\x00" + bytes(rgb) * width for _ in range(height))
+    pixels = b"".join(b"\\x00" + b"".join(bytes(((rgb[0]+x*13+y*7)%256, (rgb[1]+x*3+y*17)%256, (rgb[2]+x*11+y*5)%256)) for x in range(width)) for y in range(height))
     return (bytes.fromhex("89504e470d0a1a0a")
             + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(pixels))
