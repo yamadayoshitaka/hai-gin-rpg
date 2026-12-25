@@ -21,9 +21,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: dev2-objects
-      - name: Inspect category recipes and outstanding quality gates
+      - name: Inspect category recipes and tracked nature GLBs
+        shell: bash
         run: |
-          python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json"
+          set -euo pipefail
+          args=()
+          while IFS= read -r path; do
+            args+=(--glb "$path")
+          done < <(git ls-files 'dev2-modules/objects/unified/engine/nature/*.glb' 'dev2-modules/objects/unified/engine/nature/**/*.glb')
+          echo "GLB paths: ${#args[@]} arguments"
+          python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json" "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
