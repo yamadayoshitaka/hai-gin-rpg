@@ -25,6 +25,15 @@ class TreeDimensionsTests(unittest.TestCase):
         self.assertIn('"approved":False', source)
         self.assertIn('"photorealismVerified":False', source)
 
+    def test_registration_batch_never_reactivates_unapproved_trees(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "qa/register_volumetric_tree_candidates.py").read_text()
+        workflow = (root / ".github/workflows/dev2-volumetric-trees.yml").read_text()
+        self.assertIn('"active": False', source)
+        self.assertNotIn('"active": True', source)
+        self.assertIn('x["active"] is False', workflow)
+        self.assertIn('x["registrationReady"] is False', workflow)
+
     def test_fail_closed_evidence(self):
         m = dict(approved=False, registryMutation=False,
                  dimensions=dict(species="broadleaf", height_m=12,
