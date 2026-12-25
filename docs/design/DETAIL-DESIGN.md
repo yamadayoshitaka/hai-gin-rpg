@@ -135,3 +135,10 @@
 - 共通アクションは Blender 本体、Blender内蔵Pythonからの NumPy import、glTF/GLBエクスポーターの存在を検査する。既に使えるものは再インストールせず、不足時だけ導入する。依存が解決しなければ生成前に失敗させる。
 - 適用済み: `.github/workflows/dev2-guardrail-candidate-review.yml`、`.github/workflows/dev2-meadow-geometry-review.yml`。今後の人物・建造物・マップチップ生成にも同一ゲートを適用する。
 - Run `51719046959` の Blender 5.0.1 GLB出力失敗（NumPy不足）を契機に共通化。新しい共通ゲートのActions成功・実GLB・個別PNG品質は未検証。未承認GLBをオブジェクト一覧の承認なしに2D配置・3D公開してはならない。
+
+
+### 2026-12-25 Blender/GLB生成の依存環境共通化（DEV2）
+- `dev2-objects` の `.github/actions/setup-blender-glb/action.yml` を唯一の共通準備処理として、草原レビューとガードレール候補生成ワークフローから `uses: ./.github/actions/setup-blender-glb` で呼び出す。
+- 実行前にBlenderとBlender内NumPyを確認し、不足時のみ導入する。導入後にBlender、NumPy、glTFエクスポーターの存在を検査し、失敗した場合はGLB生成前に停止する。既存環境の無条件再インストールを禁止する。
+- 原因: ガードレール初回Run `51719046959` はBlender 5.0.1のGLBエクスポーターでNumPy不足により失敗。共通化コミット `aa5203bd`、適用 `5bddd778`（ガードレール）、`1f5bb816`（草原）。
+- 検証: 共通化後Run `51719394463` / `51719398985` は起動確認済み、最終成否未確定。未承認候補の品質基準・マスタ一元管理・2D配置禁止は変更しない。
