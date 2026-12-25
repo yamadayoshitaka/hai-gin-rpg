@@ -94,7 +94,7 @@ for j in range(10):
  z0=height*j/10;z1=height*(j+1)/10
  tapered((0,0,z0),(0,0,z1),diameter*.5*(1-.82*j/10),diameter*.5*(1-.82*(j+1)/10),bark,10)
 # Stagger branch origins, elevations and azimuths to avoid horizontal ring shelves.
-tiers=13 if args.species=="conifer" else 9
+tiers=12 if args.species=="conifer" else 9
 for tier in range(tiers):
  t=(tier+rng.uniform(.10,.90))/tiers
  z=clear+(height-clear)*t
