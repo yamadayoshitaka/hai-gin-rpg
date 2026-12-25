@@ -118,6 +118,8 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
         self.assertIn("Distribute the same eight slender, needle-like meshes as a 3D tuft", source)
         self.assertIn("max(.022,branch_len*.026)", source)
         self.assertIn("max(.021,branch_len*.025)", source)
+        self.assertIn("at=(q+rng.uniform(.25,.85))/3.8", source)
+        self.assertIn("side*sign*branch_len*rng.uniform(.20,.39)", source)
         self.assertIn("azimuth_base=n*2.399963229728653", source)
         self.assertIn("cluster=p.lerp(end,rng.uniform(.70,.95))", source)
         marker = source.index("  # Add main-limb needle coverage once per branch")
