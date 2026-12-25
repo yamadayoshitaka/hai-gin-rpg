@@ -14,3 +14,10 @@
 - `2cf817a9`: include action-engine.test.mjs in Full Engine workflow trigger paths.
 - `20952f7a`: record verified failure root causes and preservation of 22-object registry/empty 2D source in CHECKPOINT.
 - REG04 run 51779679924 and REG07 run 51779675455 succeeded. Full Engine and integration still require terminal successful runs before claiming release.
+
+## 2026-12-25 現行設計の再監査・引き継ぎ
+- 原因: 詳細設計とCHECKPOINT冒頭に過去の38件/承認11件/配置11,059件/旧CIを現行のように読める記載が残っていた。
+- 変更: DETAIL-DESIGN冒頭に現行スナップショットを新設。共通マスタ22件、承認0件、2D配置0件、道路/岩5回不合格・停止、川3回不合格・残2回、生成Run 51789148547 success、統合Run 51789455637 successを明示。履歴は削除せず旧数値を歴史的記録と明示。
+- 対象: `docs/design/DETAIL-DESIGN.md` / SHA: `a91b1bed`。
+- 品質関連: 道路最終拒否 `8e40cb20`、川3回目拒否 `2aced688`、上限資産を他候補から隔離 `2c7abdf9`、川水面改良 `82d06f40`。実画像審査は道路/川とも不合格。
+- 未解決: 川の4回目構造改良、未審査候補の個別GLB品質、2D→3D実描画、最新変更の公開反映・Pixel 8a実測。承認・配置・公開を推測で完了扱いしない。
