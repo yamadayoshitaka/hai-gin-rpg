@@ -132,11 +132,15 @@ def inventory_registry(registry_path, group=None):
     checkout = base.parent.parent.resolve()
     rows = []
     for item in registry.get("items", []):
-        if item.get("categoryId") != "map_tile" and item.get("domain") != "map_tile":
+        guardrail = item.get("placementRole") == "road_guardrail"
+        if not guardrail and item.get("categoryId") != "map_tile" and item.get("domain") != "map_tile":
             continue
         key = item.get("generationRecipeKey")
         if group:
-            if group == "trees":
+            if guardrail:
+                if group != "roads":
+                    continue
+            elif group == "trees":
                 if not (str(item.get("id", "")).startswith("NATURE_TREE_") or key in GROUPS[group]):
                     continue
             elif key not in GROUPS[group]:
@@ -172,6 +176,8 @@ def inventory_registry(registry_path, group=None):
                 entry["issue"] = "NOT_PRESENT_IN_CHECKOUT"
             models.append(entry)
         rows.append({"id": item.get("id"), "recipeKey": key,
+                     "placementRole": item.get("placementRole"),
+                     "categoryId": item.get("categoryId"),
                      "status": item.get("status"), "active": item.get("active"),
                      "approved": item.get("approved"), "models": models,
                      "qualityStatus": "NOT_VERIFIED"})
