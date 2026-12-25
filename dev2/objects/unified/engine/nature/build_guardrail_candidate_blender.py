@@ -15,14 +15,43 @@ if any(not isinstance(p,(list,tuple)) or len(p)!=3 or not all(isinstance(v,(int,
 pts=[Vector(p) for p in points]
 if any((b-a).length<0.01 for a,b in zip(pts,pts[1:])): raise ValueError("duplicate road point")
 bpy.ops.wm.read_factory_settings(use_empty=True)
-def material(name,color,metal,rough):
+# Deterministic UV texture evidence; generated patterns are NOT photographic PBR.
+# Keep sourceMode candidate and approval gates closed until licensed photos pass review.
+def texture_image(name,kind,size=256):
+ image=bpy.data.images.new(name,width=size,height=size,alpha=True)
+ pixels=[]
+ for y in range(size):
+  v=y/size
+  for x in range(size):
+   u=x/size
+   grain=math.sin((u*31+0.75*math.sin(v*11))*2*math.pi)
+   fine=math.sin((u*113+v*17)*2*math.pi)
+   stone_noise=math.sin((u*17+v*29)*2*math.pi)*math.sin((u*37-v*13)*2*math.pi)
+   if kind=="wood":
+    n=0.15*grain+0.035*fine+0.07*math.sin(v*5*math.pi)
+    rgb=(0.29+n,0.17+n*0.65,0.085+n*0.36)
+   elif kind=="stone":
+    n=0.13*stone_noise+0.055*math.sin((u*53+v*43)*math.pi)
+    rgb=(0.40+n,0.39+n,0.36+n)
+   else:
+    n=0.045*stone_noise
+    rgb=(0.27+n,0.29+n,0.31+n)
+   pixels.extend((*(max(0.015,min(0.95,z)) for z in rgb),1.0))
+ image.pixels[:]=pixels
+ image.pack()
+ return image
+def material(name,color,metal,rough,kind):
  m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
- bs=m.node_tree.nodes.get("Principled BSDF")
- bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Metallic"].default_value=metal;bs.inputs["Roughness"].default_value=rough
+ nodes=m.node_tree.nodes;links=m.node_tree.links
+ bs=nodes.get("Principled BSDF")
+ bs.inputs["Base Color"].default_value=(*color,1)
+ bs.inputs["Metallic"].default_value=metal;bs.inputs["Roughness"].default_value=rough
+ tex=nodes.new("ShaderNodeTexImage");tex.name="UV pattern candidate - NOT photographic";tex.image=texture_image(kind+"_candidate_uv",kind)
+ links.new(tex.outputs["Color"],bs.inputs["Base Color"])
  return m
-wood=material("weathered oak - unverified",(0.24,0.14,0.075),0,0.83)
-iron=material("dark galvanized iron - unverified",(0.22,0.24,0.25),0.75,0.44)
-stone=material("stone footings - unverified",(0.34,0.33,0.30),0,0.9)
+wood=material("weathered oak - UV pattern candidate",(0.24,0.14,0.075),0,0.83,"wood")
+iron=material("dark galvanized iron - UV pattern candidate",(0.22,0.24,0.25),0.75,0.44,"iron")
+stone=material("stone footings - UV pattern candidate",(0.34,0.33,0.30),0,0.9,"stone")
 def beam(name,a,b,radius,mat,vertices=8):
  d=b-a
  if d.length<0.01:return
@@ -47,7 +76,7 @@ bpy.ops.export_scene.gltf(filepath=str(out/"guardrail-curved-candidate.glb"),exp
 (out/"guardrail-curved-candidate.json").write_text(json.dumps({
  "objectId":"FIELD_GUARDRAIL_001","sourceMode":"procedural_geometry_candidate",
  "approvalRequired":True,"registrationReady":False,"publicationAllowed":False,
- "roadPointsM":[list(p) for p in points],"reviewRequired":[
+ "roadPointsM":[list(p) for p in points],"textureEvidence":"deterministic UV patterns, NOT photographic PBR", "reviewRequired":[
  "individual GLB geometry and visual review","photographic PBR textures and licenses",
  "road slope and curvature joins","collision and LOD mobile performance",
  "no 2D placement until approved"]},ensure_ascii=False,indent=2),encoding="utf-8")
