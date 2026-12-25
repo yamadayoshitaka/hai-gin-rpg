@@ -1553,3 +1553,9 @@
 - DEV2 integration Run 51779327495: 22 registered GLBs passed header/SHA checks; `object-graph-ui.test.mjs` still asserted retired `revisesObjectId` contract while current release gate uses `revisionOfRetiredId`. Regression assertions updated in `1be8951c`; obsolete revision reference prohibition remains enforced.
 - Full Engine workflow test-change trigger updated in `2cf817a9`. These commits are fixes, not evidence of passing CI. New runs and publication/3D rendering require separate verification.
 - Preserve 22-item registry and empty `erindor-field.json`; no asset approved or placed by these changes.
+
+## 2026-12-25 Object-to-2D-to-3D continuation
+- Confirmed current master has 22 candidate GLB objects; none has evidence-backed photoreal approval. The single `map-studio/erindor-field.json` remains 120x90 cells with zero placements. This is a deliberate fail-closed block, not evidence of a functioning populated 3D map.
+- Retired furniture transfer entries removed in `aca8c877` (5 entries); object graph audit rerun 51779790119 requires final result.
+- Switched nature `recipes.json` revisionKeys from exhausted grassland/flowermeadow/grass (each cycle 5) to eligible road/rock/river (cycles below 5), commit `0d3bb5e4`. Nature Blender/Cycles regeneration run 51779843442 queued; parallel nature run 51779843451 queued. This does not approve any asset.
+- Gate to 3D remains individual GLB review and actual near/mid/far visual evidence + PBR/seam/mobile-performance pass, explicit registry approval, 2D placement/save/commit, integration, publication and actual Pixel 8a visual verification. Never bypass by force-setting approval or placing candidates.
