@@ -1387,3 +1387,13 @@
 - Publish DEV2 run 51771311091 failure: verify source の Python AssertionError NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE。未合格candidateがactive=trueであり、公開ゲートがactive=falseを要求。針葉樹候補も同じ不整合。
 - dev2-objects commit f8d7a455feea5811687af6231ccddf28b098204f: 立体広葉樹/針葉樹の未合格候補2件をactive=falseへ修正。status=candidate, approved=false, viewerEnabled=true, GLB実体・SHAは保持。品質ゲートを緩和せず、既存合格品・2D正本は変更しない。
 - 新統合Run 51771454746、graph audit 51771454705等は起動時点queued。統合/公開成功・実機表示は未確認。旧DEV/STAGE/PROD/MAIN/OW未変更。
+
+
+### 2026-12-25 統合待ち中のオブジェクト個別品質ビューア整備
+- DETAIL-DESIGN.md 最優先MUSTを再照合。未承認候補は一覧・個別GLBビューアで閲覧可、2D配置/ゲーム実行禁止、実機未測定を合格としない。
+- commit 4bc83ddbc265831cfb771df23ad1108e7e109fa6: 個別GLBビューアの生成参考画像をJPG/PNG両対応。
+- commit 1878b52f726d024f9afcf24d5a12ff58b2645761: 一覧の非active候補の個別GLB解決を独立させた（2D配置条件は不変）。
+- commit 85191aa84ba3883579c66b29eea4f021f3b60c41: 非active立体樹木2候補の一覧・個別レビュー・2D禁止とJPG証拠の回帰テスト。
+- commit 5209e0b68e64ae93afeab155cd7ec0b36d256f93: 個別ビューアに未承認/閲覧専用の明示とnear/mid/far三段LODの登録ポリゴン数表示。これは生成記録であり実機測定値ではない。
+- commit de18aff16e081d4321a32474606186469d066408: 上記品質ビューアの表示回帰テスト追加。
+- 樹木の写実品質合格・Cycles実画像・Android実描画・公開反映は未確認。新候補は引き続き不合格、2D配置禁止。独立カテゴリ制作は統合完了待ちで停止しない。
