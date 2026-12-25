@@ -45,6 +45,13 @@ for species in ("broadleaf", "conifer"):
         "visualReview": "pending",
         "source": "dev2-volumetric-trees.yml",
     }
+    existing = [item for item in registry["items"] if item.get("id") == object_id]
+    assert len(existing) <= 1, f"DUPLICATE_MASTER_ID: {object_id}"
+    if existing:
+        old = existing[0]
+        assert old.get("status") == "candidate" and old.get("approved") is False, (
+            f"REFUSE_OVERWRITE_GOOD_ASSET: {object_id}")
+        assert old.get("registrationReady") is False, f"REFUSE_OVERWRITE_PLACEABLE_ASSET: {object_id}"
     registry["items"] = [item for item in registry["items"] if item.get("id") != object_id]
     registry["items"].append(record)
     print("CANDIDATE_REGISTERED_VIEWER_ONLY", object_id, len(glb))
