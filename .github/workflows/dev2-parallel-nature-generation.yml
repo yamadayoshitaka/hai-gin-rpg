@@ -89,6 +89,14 @@ jobs:
           python3 -c 'import PIL' || python3 -m pip install --disable-pip-version-check Pillow
           mkdir -p "$RUNNER_TEMP/validator"
           npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+      - name: Restore previously verified CC0 PBR source cache
+        if: env.ALLOWED_NATURE_KEYS != ''
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/nature-pbr
+          key: dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.group }}-${{ hashFiles('dev2-modules/objects/unified/engine/nature/recipes.json', 'dev2-modules/objects/unified/engine/nature/fetch_sources.py') }}
+          restore-keys: |
+            dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.group }}-
       - name: Download verified CC0 photo inputs independently
         if: env.ALLOWED_NATURE_KEYS != ''
         env:
