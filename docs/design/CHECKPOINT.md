@@ -1474,3 +1474,11 @@
 - Run 51775024221: DEV2 isolated module integrationは確認時pending、jobs=[]。統合・公開完了の証拠なし。
 - commit 97b2bec276b8c321cdba848e38d4c47e06ebbf5f: release_gate.pyで2D配置が参照する全資産をstatus=approved,approved=true,active=trueの共通マスタ登録済み品に限定。従来はactiveのみでcandidateや未承認の混入可能性があった。既存の合格GLB・2D配置は非破壊。
 - Run 51775227346: 強化後のDEV2統合がpending。統合成功・公開・実機FPS・写真PBR/写実品質は未確認。樹木2種の候補は引き続き未承認で2D配置不可。
+
+
+### 2026-12-25 2D配置承認ゲート回帰テストの恒久化
+- commit a4f364506db3677648f81b5568e9d41ff5147bc2: release_gate.pyの配置承認判定をassert_placeable_assetへ抽出し、status=approved/approved=true/active=trueを全条件必須化。--releaseの説明も実際の承認検査に合わせ修正。
+- commit 8faa53c9d8ef830bdbe1e7a1aebe5c03e85e9bc4: candidate、disabled、承認フラグ欠損、非active、ID不明を拒否する単体テスト追加。
+- commit 37ef929d9110b2e42a801012fbe5d374dab113b1: 6カテゴリ独立並列監査に配置承認ゲート単体テストを追加し、ゲート変更時にも自動起動。Run 51775433930 は確認時queued。
+- Run 51775024727 object graph audit success、Run 51775024274 6カテゴリ監査全success。Run 51775227346 DEV2 integration pending。これらは変更前の検証であり新規ゲートの成功とは区別。
+- 写実品質合格、Pixel 8a実機、統合・公開の成功は未確認。未合格樹木2種は候補登録済みだが2D配置不可。
