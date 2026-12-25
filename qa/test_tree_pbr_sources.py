@@ -35,7 +35,9 @@ class PBRSourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.make_bundle(root)
-            self.assertTrue(validate_bundle(root)["pbrVerified"])
+            result = validate_bundle(root)
+            self.assertFalse(result["pbrVerified"])
+            self.assertTrue(result["syntheticFixture"])
 
     def test_missing_provenance_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
