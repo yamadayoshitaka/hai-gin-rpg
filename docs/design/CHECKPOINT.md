@@ -1107,3 +1107,10 @@
 - `.github/workflows/dev2-volumetric-trees.yml` のdimensionsジョブが寸法/PBRテストのみを実行し、先に追加した`qa/test_tree_master_viewer_route.py`を実行していないことを確認。
 - workflowのpathsトリガーに当該テストを追加し、dimensionsジョブで`unittest discover -p test_tree_master_viewer_route.py`を実行するよう修正。commit `4aef4f73a51940cb1592dc0e58967d757113f349`。追加テストのCI成否は新しいRunで確認する。
 - GLB実寸/三角形数・Cycles実画像・マスタ登録・写真PBR・実機性能を個別に確認するまで承認せず、2D→3D正規経路のみを使用する。
+
+
+## 2026-12-25 樹木QA完了・針葉樹樹冠構造修正
+- Run `51750565921` のdimensions / broadleaf / conifer / register-candidates全ジョブcompleted/success。全体Run `51750399178` verify/integrate completed/success。
+- 実artifacts `17835445340`（conifer）、`17834408242`（broadleaf）を取得し、Cycles 0/120/240度計6画像を実見。針葉樹19320tri/16m×5.5m、広葉樹16740tri/12m×8m。両方20k上限合格、しかし写実FAIL。針葉樹は枝の階層が疎で幹が大幅露出、広葉樹は段状樹冠と角張った葉。
+- 枝分布と葉面積の不足に対応するため、針葉樹の枝の高さ分散を±0.32m→±0.72mに拡張、針葉クラスタの幅を`max(.024,branch_len*.035)`→`max(.045,branch_len*.060)`へ増加。追加ポリゴン無しで空間被覆を改善する修正commit `69ee58ec12fd64180c62ae131a4614bf562bb826`。新しい画像は未検証。
+- 写真PBR・個別ビューア・Pixel 8a実機性能未達のため、両樹種とも未承認候補を維持。2D配置・3D公開禁止、旧環境変更禁止。
