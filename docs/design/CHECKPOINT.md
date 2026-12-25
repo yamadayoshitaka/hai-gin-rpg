@@ -1618,3 +1618,9 @@
 - Run `51786019855`: all five parallel build jobs succeeded, but `register-unapproved-candidates` failed at `stage_candidates.py:validate` because the old assertion accepted only `CC0-1.0` photographs. This is a provenance-schema mismatch, not a GLB geometry failure.
 - Commit `39ed2dba` permits only the explicitly identified original road material (`Ground039`, `generated:SilverReign/compacted-earth-road-v1`, `original-generated-by-project`, clear non-photographic provenance), while continuing to require authentic ambientCG CC0 URLs for all other sources. Registration records the actual source/license, not a false CC0 label.
 - New parallel generation run `51786421343` queued. Road/river revision 3 remains unregistered/unapproved until staging passes and near/mid/far images are inspected. Rock cycle 5 remains terminal rejected. Do not place in 2D or claim 3D display yet.
+
+## 2026-12-25 road third-cycle actual image review
+- Run `51786421343`: all five build groups and `register-unapproved-candidates` succeeded. `NATURE_REBUILD_ROAD_REVISION` registered at cycle 3, near/mid/far GLBs and JPGs, original generated road PBR provenance preserved.
+- Directly inspected all three road JPGs: wheel ruts present, but uniformly brown thin sheet, insufficient granular soil/stones and no convincing edge integration. Photoreal FAIL; registry commit `b7c46934` sets `visualReview=rejected`, `photorealRevisionState=rejected_needs_regeneration`, `approved=false`; no 2D placement.
+- River remains cycle 2 rejected in registry (third-cycle generated artifact not newly registered). Earlier river images still show a dark granular channel and rectangular banks; do not count the old images as new-cycle evidence.
+- Next: improve road geometry and surface variation for cycle 4 (maximum 5), ensure river new candidate changes and is independently staged, then review each near/mid/far image. Do not reset the exhausted rock cycle 5.
