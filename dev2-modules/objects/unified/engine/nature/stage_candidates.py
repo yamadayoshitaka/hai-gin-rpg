@@ -16,7 +16,7 @@ def validate(src,recipe):
     authentic=(source['license']=='CC0-1.0' and source.get('source','').startswith('https://ambientcg.com/'))
     original=(recipe['key']=='road' and source['asset']=='Ground039' and
               source['license']=='original-generated-by-project' and
-              source.get('source')=='generated:SilverReign/compacted-earth-road-v1' and
+              source.get('source')=='generated:SilverReign/compacted-earth-road-v2' and
               'NOT ambientCG photography' in source.get('provenance',''))
     assert authentic or original, 'unverified source provenance/license'
     assert meta['source']['asset']==recipe['source']
