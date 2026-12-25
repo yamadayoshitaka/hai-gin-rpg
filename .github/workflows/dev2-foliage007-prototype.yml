@@ -59,4 +59,5 @@ jobs:
           path: |
             ${{ runner.temp }}/foliage007-atlas/
             ${{ runner.temp }}/foliage007-review/
+            ${{ runner.temp }}/foliage007-cycles/
           retention-days: 14
