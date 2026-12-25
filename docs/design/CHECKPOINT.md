@@ -1017,3 +1017,10 @@
 - Run `51745436724` の針葉樹prototypeは `Validate GLB and fail-closed status` でFAIL。Blender実測22356三角形が厳格な20000上限を超過。広葉樹prototypeは同RunでSUCCESS。針葉樹の段ごとの枝数を9→7に減らして再生成する修正commit `45d04a3fcc603de7df7c7de53196c357dad2908b`。ポリゴン上限を緩めず、修正後の再生成実測は未確認。
 - Run `51745837726` のfull engine pipelineはverify段階でFAIL。原因は `verify_artifacts.py` が樹木候補にも旧候補専用の `candidateRevision` と `validation` スキーマを無条件要求し、`KeyError: candidateRevision`。樹木の別スキーマに対しては候補/配置禁止、実寸、GLB実体、20k以下、PBR・Cycles未証明、blockerを検証し、SHAが存在する場合は照合。旧候補は従来のSHA・validation必須を維持。修正commit `32750958a7e0b2067760421462e7a7664b1d324d`。
 - 両方とも修正コードをpush済み。Run `51745941254`（樹木）と `51745941332`（full engine）は修正途中のコミットで起動しており、最新verifier修正を含む結果の確認が必要。GLBの写実性は引き続きFAIL/未検証。未合格の2D配置・3D公開は禁止。
+
+
+## 2026-12-25 修正後CI追跡と候補GLBのSHA256一元管理
+- 樹木Run `51745941254` は寸法検査completed/success、広葉樹/針葉樹の並列生成は照会時in_progress。修正前Run `51745436724` の針葉樹22356三角形FAILと混同しない。20k上限の緩和なし。
+- full engine Run `51745968858` は最新verifier修正を含み、照会時verify in_progress。修正前Run `51745941332` はKeyError `candidateRevision` により失敗。最新Runの成否は未確定。
+- 樹木候補を共通マスタへ登録する際にGLB実体のSHA256を `candidateRevision` に記録する実装commit `2127bba9f2915416ef62d96ce85ca7ba892a4229`。マスタ品質検査にSHA256照合（フィールドがある場合）を追加commit `4b6e309090d11513a9ea4389116873ff33acca22`。既存未登録SHAの旧候補は従来の構造検査で保護し、次回再登録時からSHA必須化へ進める。
+- 旧環境・既存良品・2D正本・DEV2公開は不変更。写真PBR権利確認、Cycles目視、実機性能未合格の樹木は引き続き配置不可。
