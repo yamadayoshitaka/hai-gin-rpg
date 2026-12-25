@@ -2,3 +2,6 @@
 - [2026-12-25以前の全履歴（原本完全保存）](DETAIL-DESIGN-ARCHIVE-20261225.md) — 旧DEV記録を含む全文433,239文字、Git blob `d5fee7bbcf42291a0f2b948ed3c4f4f08fc5cb83`。各日付・コミットSHA・Run・失敗/未確認の記述を省略せず保持。
 - 2026-12-25: 詳細設計書を現行仕様、履歴索引、CHECKPOINTに分離。原本の内容は削除せずアーカイブへ完全複製。原本保存コミット `8b669210cd68dc7e50de379cc02f582e1aa54bb1`。
 - 今後の追記形式: 日付 / 原因 / 変更 / 対象ファイル / SHA / CI・実描画 / 統合・公開 / 未解決。
+
+- 2026-12-25 / 原因: Pages Run `51776681181` で廃止済み区画JSONの固定必須検査が残存 / 変更: 公開workflowから `objects/map-studio/erindor-sector-0-0.json` の固定参照を除去、既存SHA照合は維持 / 対象: 公開repo `.github/workflows/publish-dev2.yml` / SHA: `b11046b396081a6492eb65f1c0c7336541c7f59a` / 検証: Pages Run `51777284770` **success** / 未解決: 実ブラウザ・Android描画確認。
+- 2026-12-25 / 原因: 独立候補生成を公開待ちで停止させない / 変更: 並列生成起動条件拡張 / 対象: `.github/workflows/dev2-parallel-nature-generation.yml` / SHA: `e4296c614e10bd70c0cb8e100b5603448dbacc71` / 検証: 5生成ジョブと後続候補登録 Run `51777071584` **success** / 未解決: 各候補の写実品質の目視合格。
