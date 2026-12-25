@@ -1506,13 +1506,23 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "exhausted_redesign_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 5,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT visual inspection 2026-12-25",
+          "reason": "Water is still a flat pale-grey opaque polygon with visibly hard shore edges and granular shading; no convincing reflections, transparency, or flowing-water appearance. No 2D placement permitted."
+        }
       },
       "id": "NATURE_REBUILD_RIVER_REVISION",
       "name": "川・流水（再構築候補）",
@@ -1550,7 +1560,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground021_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
