@@ -43,7 +43,18 @@ jobs:
           registry=json.loads(Path('dev2-modules/objects/registry.json').read_text())
           obj=next(x for x in registry['items'] if x['id']=='FIELD_GUARDRAIL_001')
           assert obj['approved'] is False and obj['registrationReady'] is False
+          evidence={
+              'objectId':'FIELD_GUARDRAIL_001',
+              'geometryAudit':report,
+              'photorealQuality':'NOT_VERIFIED',
+              'approvalAllowed':False,
+              'publicationAllowed':False,
+              'requiredImprovements':['licensed photographic baseColor/normal/roughness maps',
+                                      'UV and texture evidence','seam and road-grade review',
+                                      'LOD and mobile performance verification'],
+          }
           (p/'glb-audit.json').write_text(json.dumps(report,indent=2))
+          (p/'quality-gate.json').write_text(json.dumps(evidence,indent=2))
           print('UNAPPROVED_GUARDRAIL_AUDIT_OK',glb.stat().st_size,report['triangleCount'])
           PY
       - name: Render individual GLB review image in Blender
