@@ -1581,3 +1581,7 @@
 - ROAD: looks like isolated thin irregular flat slab; seam integration with surrounding terrain and convincing road surface not demonstrated. **Not approved**.
 - RIVER: coarse speckled dark water strip with straight rectangular outer boundary, no convincing flow/shore integration shown. **Not approved**.
 - Continue separate geometry/material/LOD/shore/seam improvements and repeat actual near/mid/far review. Do not set quality flags, do not place in 2D or publish as accepted. Existing approved assets (if any) remain protected.
+
+## 2026-12-25 Boulder generation refinement (await visual evidence)
+- Updated `unified/engine/nature/build_nature_blender.py` commit `ac153bc3`: warp height texture coordinates with 3D coherent noise, split macro/micro displacement and clamp radial scale to reduce latitude-aligned rock shelves observed in near/mid/far Cycles images. **Hypothesis only** until regenerated exported GLB and JPG are inspected; do not mark geometry/PBR/seams/performance passed.
+- Added `stage_candidates.py` to parallel workflow change paths in `7647987c`. New run `51783166123` queued on `ac153bc3`; independent Full Engine `51783166164` and isolated integration `51783166155` also started. Existing candidate quality holds may prevent re-registration, so a successful workflow does not imply the improved boulder was incorporated into the registry.
