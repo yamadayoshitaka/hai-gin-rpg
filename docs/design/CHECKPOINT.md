@@ -1596,3 +1596,9 @@
 - Parallel nature run `51783650026`: all five generators and registration succeeded. Full Engine `51783650062`: verify/integrate success. Latest cycle-4 run `51784006752`: pending at checkpoint.
 - Publish run `51783755574` failed because publication gate required retired CHAIR_001/TABLE_001 reference IDs. Publication workflow fixed at public repo commit `b14e8a25` to validate actual declared reference assets, uniqueness, and existing SHA256 checks. New publish run `51783889154` in progress at checkpoint; live 3D not yet verified.
 - Road near JPG still resembles a thin flat pinkish sheet; river near JPG remains a dark speckled rectangular water strip. Neither has passed visual photoreal review. Preserve existing protected assets and do not place rejected candidates.
+
+## 2026-12-25 parallel road/river visual regression repair
+- Reviewed registered ROAD_REVISION and RIVER_REVISION near Cycles JPGs directly: road flat thin slab, river granular rectangular strip; both rejected, never approved or placed.
+- Generator commit `3a730dfb`: road crown, subtle wheel depressions, terrain relief; river eroded center channel and shared meandering centerline for riverbed and refractive water surface. Must validate new near/mid/far Cycles output before any photoreal acceptance.
+- Registry commit `167f70ab`: road and river visualReview=rejected, photorealRevisionState=rejected_needs_regeneration; preserved rejection reasons, approval=false. Parallel generation run `51784178590` queued. Rock fourth-cycle run `51784006752` started; do not equate green CI with visual approval.
+- Public repo workflow fix `b14e8a25`; publish run `51783889154` was still verifying served files, later `51784141513` pending at checkpoint. No verified new public 3D display yet.
