@@ -52,8 +52,14 @@ jobs:
               canonical='NATURE_REBUILD_'+key.upper()
               oid=canonical+'_REVISION' if rows.get(canonical,{}).get('status')=='approved' else canonical
               if rows.get(oid,{}).get('photorealRevisionCycle',0)>=5: exhausted.append(oid)
-          if exhausted:raise SystemExit('PHOTOREAL_REVIEW_LIMIT_REACHED: '+', '.join(exhausted))
-          print('CANDIDATE_ONLY_KEYS',keys)
+          if exhausted:print('QUALITY_HOLD_EXHAUSTED',exhausted)
+          allowed=[]
+          for key in keys:
+              canonical='NATURE_REBUILD_'+key.upper()
+              oid=canonical+'_REVISION' if rows.get(canonical,{}).get('status')=='approved' else canonical
+              if oid not in exhausted:allowed.append(key)
+          print('CANDIDATE_ONLY_KEYS',allowed)
+          with open(os.environ['GITHUB_ENV'],'a') as out:out.write('ALLOWED_NATURE_KEYS='+' '.join(allowed)+'\n')
           PY
       - name: Reuse runner Blender when available, install missing dependencies only
         run: |
@@ -69,20 +75,23 @@ jobs:
           mkdir -p "$RUNNER_TEMP/validator"
           npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
       - name: Download verified CC0 photo inputs independently
+        if: env.ALLOWED_NATURE_KEYS != ''
         env:
-          NATURE_KEYS: ${{ matrix.keys }}
+          NATURE_KEYS: ${{ env.ALLOWED_NATURE_KEYS }}
         run: |
           timeout --signal=TERM --kill-after=20s 460s python -u dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys $NATURE_KEYS
       - name: Build near/mid/far GLB and reimport Cycles evidence
+        if: env.ALLOWED_NATURE_KEYS != ''
         env:
-          NATURE_KEYS: ${{ matrix.keys }}
+          NATURE_KEYS: ${{ env.ALLOWED_NATURE_KEYS }}
           LIBGL_ALWAYS_SOFTWARE: '1'
           EGL_PLATFORM: surfaceless
         run: |
           blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 48 --keys $NATURE_KEYS
       - name: Validate GLB and preview images without approving or placing
+        if: env.ALLOWED_NATURE_KEYS != ''
         env:
-          NATURE_KEYS: ${{ matrix.keys }}
+          NATURE_KEYS: ${{ env.ALLOWED_NATURE_KEYS }}
         run: |
           NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review" $NATURE_KEYS
           python - <<'PY'
