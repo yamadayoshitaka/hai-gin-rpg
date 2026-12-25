@@ -9,9 +9,9 @@
   },
   "measuredBoundsM": {
     "height": 12.0,
-    "width": 8.000000238418579
+    "width": 7.999999761581421
   },
-  "triangles": 17804,
+  "triangles": 16740,
   "approved": false,
   "registryMutation": false,
   "photorealismVerified": false,
@@ -23,6 +23,6 @@
     "NO_MOBILE_PERFORMANCE_TEST",
     "NO_INDIVIDUAL_VIEWER_REVIEW"
   ],
-  "geometryMethod": "hierarchical tapered branches and volumetric icosphere foliage; no alpha leaf cards",
+  "geometryMethod": "staggered tapered branching and batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
   "model": "broadleaf-near-prototype.glb"
 }

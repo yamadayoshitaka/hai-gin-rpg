@@ -126,7 +126,7 @@ for tier in range(tiers):
        azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
-                  max(.09,branch_len*.13),max(.008,branch_len*.012),(tier+k+n+j)%3)
+                  max(.16,branch_len*.24),max(.024,branch_len*.035),(tier+k+n+j)%3)
     else:
      # Individual curved leaf blades with randomized orientation and length.
      for n in range(6):
