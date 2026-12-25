@@ -229,3 +229,12 @@ test('object inventory remains available if optional screen or action master fai
  assert(!page.includes('createScreenActionRouter({'));
  assert(page.includes("await fetchTimeout('./registry.json?v='+Date.now())"));
 });
+
+test('physics viewer refuses NOT_APPROVED without masking the individual GLB review path',()=>{
+ const source=read('unified/engine/viewer.mjs');
+ assert(source.includes("codes.includes('NOT_APPROVED')"));
+ assert(source.includes("detail.href='../../viewer.html?objectId='+encodeURIComponent(id)"));
+ assert(source.includes('err.previewOnly=true'));
+ assert(source.includes("if(!e.previewOnly)status('初期化失敗: '+e.message)"));
+ assert(source.includes('loadVerifiedApprovedObject({'));
+});
