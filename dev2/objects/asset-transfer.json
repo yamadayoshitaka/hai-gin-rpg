@@ -3,56 +3,6 @@
   "module": "objects",
   "files": [
     {
-      "id": "CHAIR_001_DETAIL",
-      "assetId": "CHAIR_001",
-      "role": "reference-primary",
-      "path": "references/CHAIR_001/reference.jpg",
-      "sourceName": "木製椅子の詳細寸法図.png",
-      "mediaType": "image/jpeg",
-      "sizeBytes": 516982,
-      "sha256": "ca64d516ebf21013cd18a1ea90da3aaeb89b031652dc2737360689eb04bd8537"
-    },
-    {
-      "id": "CHAIR_001_BASIC",
-      "assetId": "CHAIR_001",
-      "role": "reference-superseded",
-      "path": "references/CHAIR_001/basic.jpg",
-      "sourceName": "木製椅子（基本タイプ）設計図.png",
-      "mediaType": "image/jpeg",
-      "sizeBytes": 518596,
-      "sha256": "beacccd5ec33f3d1f6a43d00796da94dc44d994a05e67e747123e0639977685a"
-    },
-    {
-      "id": "TABLE_001_STRUCTURE",
-      "assetId": "TABLE_001",
-      "role": "registration-structure",
-      "path": "generated/TABLE_001/structure/structure.json",
-      "sourceName": "テーブル構成JSON",
-      "mediaType": "application/json",
-      "sizeBytes": 6379,
-      "sha256": "03350a596c76850f07d47aae49fb73ae6ef7da5116c9de26a3dca079cd1832ac"
-    },
-    {
-      "id": "CHAIR_001_STRUCTURE",
-      "assetId": "CHAIR_001",
-      "role": "registration-structure",
-      "path": "generated/CHAIR_001/structure/structure.json",
-      "sourceName": "椅子構成JSON",
-      "mediaType": "application/json",
-      "sizeBytes": 20512,
-      "sha256": "bdf9baa6df5414a8f0fef2721d25228454cd529d6582e6ca6543d4ba45d6a277"
-    },
-    {
-      "id": "TABLE_001_DETAIL",
-      "assetId": "TABLE_001",
-      "role": "reference-primary",
-      "path": "references/TABLE_001/file_00000000457482119102f1fd0a52229c.png",
-      "sourceName": "木製テーブル原画.png",
-      "mediaType": "image/png",
-      "sizeBytes": 1618094,
-      "sha256": "ae727b17d3b566261f06048d3bd154f313927c436b419cbaca68f107c5605dcc"
-    },
-    {
       "id": "FIELD_GUARDRAIL_001_REQUEST_JSON",
       "assetId": "FIELD_GUARDRAIL_001",
       "role": "generation-request",

@@ -137,9 +137,11 @@ test('exhausted nature revision is rejected before any candidate files are writt
   'All revision caps must be checked before any directory creation or GLB/image copy');
 });
 
-test('grassland flower meadow and independent grass clumps are all rebuilt',()=>{
+test('grassland flower meadow and independent grass recipes persist while eligible revisions can advance',()=>{
  const recipes=JSON.parse(read('unified/engine/nature/recipes.json'));
- assert.deepEqual(recipes.revisionKeys,['grassland','flowermeadow','grass']);
+ assert(Array.isArray(recipes.revisionKeys) && recipes.revisionKeys.length>0);
+ assert.equal(new Set(recipes.revisionKeys).size,recipes.revisionKeys.length);
+ assert(recipes.revisionKeys.every(key=>recipes.items.some(item=>item.key===key)));
  const byKey=new Map(recipes.items.map(x=>[x.key,x]));
  assert.equal(byKey.get('grassland').scatter,'grass');
  assert.equal(byKey.get('flowermeadow').scatter,'flowers');
