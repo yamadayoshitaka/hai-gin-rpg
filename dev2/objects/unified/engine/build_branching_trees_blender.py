@@ -82,7 +82,7 @@ for species in ("broadleaf_tree","conifer_tree"):
   # Species-specific layered canopy: conifers keep a tapered silhouette,
   # broadleaf trees spread a wider, irregular crown. LODs retain coverage.
   foliage_vertices=[];foliage_faces=[]
-  levels={"near":24,"mid":19,"far":14}[lod]
+  levels={"near":28,"mid":24,"far":17}[lod]
   for j in range(levels):
    az=j*2.399963+random.uniform(-.18,.18)
    if species=="broadleaf_tree":
@@ -92,6 +92,12 @@ for species in ("broadleaf_tree","conifer_tree"):
    else:
     z=height*(.20+.69*(j+.5)/levels)+random.uniform(-.12,.12)
     radius=1.9*(1.0-(z/height-.20)/.83)
+   # Preserve a broadleaf dome and a conifer's dense lower skirt.
+   # Review-only shape adjustment; no registry/approved-model mutation.
+   if species=="broadleaf_tree":
+    radius*=1.28
+   else:
+    radius*=1.10
    radius*=random.uniform(.80,1.17)
    start=Vector((.05*math.sin(z),.04*math.cos(z),z))
    tip=Vector((math.cos(az)*radius,math.sin(az)*radius,z+random.uniform(-.18,.32)))
