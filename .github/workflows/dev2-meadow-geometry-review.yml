@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/dev2-meadow-geometry-review.yml'
       - 'dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/render_meadow_cycles.py'
 permissions:
   contents: read
 jobs:
@@ -37,6 +38,16 @@ jobs:
       - name: Reimport exported GLB in Blender and inspect geometry
         run: |
           blender -b --python-exit-code 1 --python-expr 'import bpy,json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"meadow-review"; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=str(p/"meadow-geometry-test.glb")); meshes=[o for o in bpy.data.objects if o.type=="MESH"]; faces=sum(len(o.data.polygons) for o in meshes); mats=sum(len(o.data.materials) for o in meshes); assert faces>10000,(faces,mats); assert mats>=8,(faces,mats); (p/"reimport-validation.json").write_text(json.dumps({"meshObjects":len(meshes),"triangles":faces,"materialSlots":mats,"glbBytes":(p/"meadow-geometry-test.glb").stat().st_size,"visualApproved":False},indent=2)); print("GLB_REIMPORT_OK",faces,mats)'
+      - name: Render GLB in Cycles from three angles
+        run: blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_meadow_cycles.py -- "$RUNNER_TEMP/meadow-review"
+      - name: Check visual evidence images exist
+        run: |
+          python - <<'PY'
+          import os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"meadow-review"
+          for view in ("oblique","low","top"):
+              assert (p/("cycles-"+view+".png")).stat().st_size>10000
+          PY
       - name: Upload review-only GLB
         if: always()
         uses: actions/upload-artifact@v4
