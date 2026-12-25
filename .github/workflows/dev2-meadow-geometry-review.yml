@@ -58,6 +58,29 @@ jobs:
           for view in ("oblique","low","top"):
               assert (p/("cycles-"+view+".png")).stat().st_size>10000
           PY
+      - name: Regression diagnosis and quality rejection report
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"meadow-review"
+          c=json.loads((p/"candidate.json").read_text())
+          v=json.loads((p/"reimport-validation.json").read_text())
+          issues=[]
+          # Explicitly reject the current placeholder and untextured materials.
+          if "placeholder" in c.get("note","").lower() or "integration pending" in c.get("note","").lower():
+              issues.append({"code":"BASE_NOT_REGISTERED","fix":"Replace prototype soil with the existing approved terrain tile; vegetation must be a separate object."})
+          if not c.get("pbrTextureEvidence"):
+              issues.append({"code":"PBR_TEXTURE_NOT_VERIFIED","fix":"Supply and verify actual albedo, normal and roughness texture maps."})
+          if not c.get("photorealVisualReviewPassed",False):
+              issues.append({"code":"VISUAL_REVIEW_NOT_PASSED","fix":"Review all Cycles angles against photographic reference before approving."})
+          report={"technicalRegressionPassed":True,"visualApproved":False,"registryMutationAllowed":False,
+                  "issues":issues,"triangles":v["triangles"],"glbBytes":v["glbBytes"],
+                  "grassBlades":c["grassBlades"],"flowers":c["flowers"],
+                  "nextIterationMustResolve":[i["code"] for i in issues]}
+          (p/"regression-quality-report.json").write_text(json.dumps(report,indent=2))
+          assert issues, "This prototype must not silently pass the visual quality gate"
+          print("QUALITY_REJECTED",json.dumps(report))
+          PY
       - name: Bundle interactive GLB viewer with evidence
         run: cp dev2-modules/objects/unified/engine/nature/meadow-review-viewer.html "$RUNNER_TEMP/meadow-review/viewer.html"
       - name: Upload review-only GLB
