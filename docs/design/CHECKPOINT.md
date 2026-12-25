@@ -1154,3 +1154,9 @@
 - `qa/tree_dimensions.py`の`validate_candidate_metadata`は以前、`pbrEvidence="licensed-source-manifest"`、`cyclesEvidence="near-multi-angle"`のような単なる文字列で品質証拠ゲートを通過できた。非合成・審査済みPBRを示す構造化フラグと、レンダリング検証・審査者を示す構造化Cycles証拠を必須化。commit `23f24fa6222b7e76740c0ee1180a6f5a01c03d29`。
 - 偽証拠文字列、合成PBRを拒否する回帰テスト追加commit `834ed8b228c744687386b30b81c3362e9df965c7`。ただし外部の証拠真偽はフラグのみでは証明されないため、独立したライセンス・画像実査が必要。実CI結果未確認。
 - 全モデル未承認、2D配置/公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 樹冠の枝到達距離の改善
+- Run `51753923109` は照会時点dimensions success、両prototypes in_progress。Run `51754022635` はdimensions in_progress。現時点で新たな品質合格は確認していない。
+- 針葉樹の枝長乱数を`reach * uniform(.58,1.05)`から`reach * uniform(.72,1.08)`へ調整。幹近くの空隙を補うために樹冠内の葉配置の到達範囲を調整する試行。枝本数/葉枚数は不変、Blender Pythonのみ、追加費用無し。commit `363ac4348f419165161777688848e1a51fdf97b8`。品質効果は新しいCycles画像で判定する。
+- 写真PBRの実素材、個別GLB写実合格、Pixel 8a性能は未達。候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
