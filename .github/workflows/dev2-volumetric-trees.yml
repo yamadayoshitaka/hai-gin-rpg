@@ -184,6 +184,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tree-input/broadleaf" "$RUNNER_TEMP/tree-input/conifer"
           cp "$RUNNER_TEMP/tree-candidates/volumetric-near-broadleaf-unapproved/broadleaf-near-prototype."{glb,json} "$RUNNER_TEMP/tree-input/broadleaf/"
           cp "$RUNNER_TEMP/tree-candidates/volumetric-near-conifer-unapproved/conifer-near-prototype."{glb,json} "$RUNNER_TEMP/tree-input/conifer/"
+          for species in broadleaf conifer; do
+            for angle in 0 120 240; do
+              cp "$RUNNER_TEMP/tree-candidates/volumetric-near-${species}-unapproved/renders/${species}-near-${angle}.png" "$RUNNER_TEMP/tree-input/${species}/"
+            done
+          done
           python3 qa/register_volumetric_tree_candidates.py "$RUNNER_TEMP/tree-input"
           python3 - <<'PY'
           import json,pathlib
@@ -195,6 +200,9 @@ jobs:
               assert x["approved"] is False and x["active"] is False and x["registrationReady"] is False
               assert x["qualityReview"]["photorealistic"] is False
               assert pathlib.Path("dev2-modules/objects",x["candidateModel"]).stat().st_size>2000
+              for view in ("near","mid","far"):
+                  img=pathlib.Path("dev2-modules/objects",x["reviewImages"][view])
+                  assert img.is_file() and img.stat().st_size>2000, img
           print("MASTER_FIRST_VIEWER_CANDIDATES_STAGED_NOT_APPROVED")
           PY
       - name: Commit candidates only to DEV2 development branch
