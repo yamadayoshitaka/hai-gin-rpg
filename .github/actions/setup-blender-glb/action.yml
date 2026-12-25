@@ -1,0 +1,24 @@
+name: Prepare Blender GLB environment
+description: Reuse installed Blender and NumPy; install only missing dependencies; fail early before generation.
+runs:
+  using: composite
+  steps:
+    - name: Resolve Blender and GLB exporter dependencies once
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v blender >/dev/null 2>&1; then
+          sudo apt-get update
+          sudo apt-get install -y blender
+        fi
+        if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+          # APT NumPy may not be visible to Blender's embedded Python; verify again.
+          if ! dpkg-query -W -f='${Status}' python3-numpy 2>/dev/null | grep -q 'install ok installed'; then
+            sudo apt-get update
+            sudo apt-get install -y python3-numpy
+          fi
+        fi
+        if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+          blender -b --python-exit-code 1 --python-expr 'import sys,subprocess; subprocess.check_call([sys.executable,"-m","ensurepip","--upgrade"]); subprocess.check_call([sys.executable,"-m","pip","install","--break-system-packages","numpy"])'
+        fi
+        blender -b --python-exit-code 1 --python-expr 'import bpy,numpy; from bpy.ops import export_scene; print("BLENDER_READY",bpy.app.version_string,"NUMPY_READY",numpy.__version__); assert hasattr(export_scene,"gltf"),"GLTF_EXPORTER_MISSING"'
