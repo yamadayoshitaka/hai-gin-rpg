@@ -352,7 +352,7 @@ def liquid(recipe,n,folder):
             # thickness, instead of a single planar cloth surface.
             billow=.055*math.sin(14*v+4*u)+.028*math.sin(29*v-8*u)
             return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave+billow,3.6*v)
-        return x,y,.09*y+wave+(-.10 if shape=='river' else -.075)
+        return x,y,.09*y+wave+(-.10 if shape=='river' else -.11)
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
@@ -370,19 +370,36 @@ def liquid(recipe,n,folder):
     image.pack()
     links.remove(b.inputs['Normal'].links[0])
     normal=nodes.new('ShaderNodeNormalMap');links.new(target.outputs['Color'],normal.inputs['Color']);links.new(normal.outputs['Normal'],b.inputs['Normal'])
+    if shape=='shallows':
+        # Revision 3: visible shallow-bed pebbles and a broken, natural wet margin.
+        # Keep separate geometry for water/bed; never replace the canonical river.
+        gravel,gb=principled('ShallowBedPebbles',(.28,.27,.23),.92)
+        rng=random.Random(306)
+        pv=[];pf=[];pu=[]
+        for i in range(max(48,int(n*4))):
+            u=rng.uniform(.12,.88);v=rng.uniform(.04,.96)
+            cx,cy,cz=point(u,v)
+            radius=rng.uniform(.018,.065)
+            off=len(pv)
+            for j in range(6):
+                angle=2*math.pi*j/6
+                pv.append((cx+radius*math.cos(angle),cy+radius*.65*math.sin(angle),cz-.026+.004*math.sin(j+i)))
+                pu.append((j/5,0))
+            pf.append(tuple(range(off,off+6)))
+        mesh('SubmergedPebbleBed',pv,pf,pu,gravel)
     if shape=='waterfall':
         rng=random.Random(792)
         foam,fb=principled('AeratedWhitewater',(.85,.91,.90),.36)
-        fb.inputs['Alpha'].default_value=.67;foam.surface_render_method='DITHERED'
+        fb.inputs['Alpha'].default_value=.86;foam.surface_render_method='DITHERED'
         fv=[];ff=[];fu=[]
-        for i in range(max(30,int(n*4.5))):
-            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.13,.54);width=rng.uniform(.003,.009)
+        for i in range(max(45,int(n*5))):
+            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.09,.32);width=rng.uniform(.008,.022)
             off=len(fv)
             for j in range(5):
                 t=j/4;v=min(.995,v0+t*length)
                 for side in (-1,1):
                     x,y,z=point(u+side*width*(.35+.65*math.sin(math.pi*t)),v)
-                    fv.append((x,y-.008,z));fu.append((side*.5+.5,t))
+                    fv.append((x,y-.012-.015*math.sin(math.pi*t),z));fu.append((side*.5+.5,t))
             for j in range(4):
                 k=off+j*2;ff.append((k,k+1,k+3,k+2))
         mesh('AeratedFlowStreaks',fv,ff,fu,foam)
