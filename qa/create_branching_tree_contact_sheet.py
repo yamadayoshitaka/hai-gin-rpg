@@ -38,6 +38,9 @@ sheet.save(root / "tree-cycles-contact-sheet.png")
 (root / "tree-render-metrics.json").write_text(json.dumps({
     "approved": False, "visualReviewPassed": False,
     "photorealismVerified": False, "lowContrastCandidates": low_contrast,
+    "pbrInputSupplied": bool(manifest.get("pbrSourceUrl")),
+    "pbrLicense": manifest.get("pbrLicense"),
+    "qualityBlockers": (["LICENSED_PHOTOGRAPHIC_PBR_NOT_SUPPLIED"] if not manifest.get("pbrSourceUrl") else []) + (["LOW_CONTRAST_RENDER"] if low_contrast else []) + ["INDIVIDUAL_HUMAN_VISUAL_REVIEW_REQUIRED", "MOBILE_LOD_AND_SEAM_REGRESSION_REQUIRED"],
     "images": metrics
 }, indent=2))
 print(f"REVIEW REQUIRED: contact sheet archived; low contrast={low_contrast}; not approved")
