@@ -1,0 +1,107 @@
+name: DEV2 parallel nature candidate generation
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-parallel-nature-generation.yml'
+      - 'dev2-modules/objects/unified/engine/nature/recipes.json'
+      - 'dev2-modules/objects/unified/engine/nature/build_nature_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/fetch_sources.py'
+      - 'dev2-modules/objects/unified/engine/nature/validate_glb.cjs'
+permissions:
+  contents: read
+jobs:
+  build-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - group: vegetation
+            keys: grassland flowermeadow grass shrub forestfloor
+          - group: rock-mountain
+            keys: rock snowmountain cliff
+          - group: roads
+            keys: road cobblestone
+          - group: water
+            keys: river waterfall shallows
+          - group: other-terrain
+            keys: sand snow ice mud wasteland lava
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Check selected recipes and revision limit
+        env:
+          NATURE_KEYS: ${{ matrix.keys }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          recipes=json.loads((root/'unified/engine/nature/recipes.json').read_text())
+          rows={r['id']:r for r in json.loads((root/'registry.json').read_text())['items']}
+          known={r['key'] for r in recipes['items']}
+          keys=os.environ['NATURE_KEYS'].split()
+          assert len(keys)==len(set(keys)) and set(keys)<=known,keys
+          exhausted=[]
+          for key in keys:
+              canonical='NATURE_REBUILD_'+key.upper()
+              oid=canonical+'_REVISION' if rows.get(canonical,{}).get('status')=='approved' else canonical
+              if rows.get(oid,{}).get('photorealRevisionCycle',0)>=5: exhausted.append(oid)
+          if exhausted:raise SystemExit('PHOTOREAL_REVIEW_LIMIT_REACHED: '+', '.join(exhausted))
+          print('CANDIDATE_ONLY_KEYS',keys)
+          PY
+      - name: Reuse runner Blender when available, install missing dependencies only
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null 2>&1; then
+            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y blender python3-numpy python3-pil libegl1 libgl1 libopengl0 libgl1-mesa-dri
+          fi
+          blender --version | head -n 2
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
+          fi
+          python3 -c 'import PIL' || python3 -m pip install --disable-pip-version-check Pillow
+          mkdir -p "$RUNNER_TEMP/validator"
+          npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+      - name: Download verified CC0 photo inputs independently
+        env:
+          NATURE_KEYS: ${{ matrix.keys }}
+        run: |
+          timeout --signal=TERM --kill-after=20s 460s python -u dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys $NATURE_KEYS
+      - name: Build near/mid/far GLB and reimport Cycles evidence
+        env:
+          NATURE_KEYS: ${{ matrix.keys }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          EGL_PLATFORM: surfaceless
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_nature_blender.py -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/nature-review" --render-size 400 --samples 48 --keys $NATURE_KEYS
+      - name: Validate GLB and preview images without approving or placing
+        env:
+          NATURE_KEYS: ${{ matrix.keys }}
+        run: |
+          NODE_PATH="$RUNNER_TEMP/validator/node_modules" node dev2-modules/objects/unified/engine/nature/validate_glb.cjs "$RUNNER_TEMP/nature-review" $NATURE_KEYS
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image
+          root=Path(os.environ['RUNNER_TEMP'])/'nature-review'
+          for key in os.environ['NATURE_KEYS'].split():
+              for lod in ('near','mid','far'):
+                  source=root/key/(lod+'.png')
+                  with Image.open(source) as im:
+                      assert im.size==(400,400),source
+                      im.convert('RGB').save(source.with_suffix('.jpg'),'JPEG',quality=93)
+                  assert source.with_suffix('.jpg').stat().st_size>5000,source
+          print('UNAPPROVED_INDEPENDENT_VISUAL_EVIDENCE_READY')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-nature-candidates-${{ matrix.group }}
+          path: ${{ runner.temp }}/nature-review/
+          retention-days: 14
