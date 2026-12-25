@@ -23,6 +23,8 @@ jobs:
           ref: dev2-objects
       - name: Check audit script syntax
         run: python -m py_compile dev2-modules/objects/unified/engine/nature/audit_asset_categories.py
+      - name: Run synthetic GLB regression tests
+        run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_audit_asset_categories.py' -v
       - name: Inspect category recipes and tracked nature GLBs
         shell: bash
         run: |
