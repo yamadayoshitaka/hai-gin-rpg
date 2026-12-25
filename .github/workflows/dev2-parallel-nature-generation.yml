@@ -124,6 +124,9 @@ jobs:
   register-unapproved-candidates:
     needs: build-candidates
     if: ${{ always() }}
+    concurrency:
+      group: dev2-nature-candidate-registry
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -133,6 +136,7 @@ jobs:
         with:
           ref: dev2-objects
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: dev2-nature-candidates-*
           path: ${{ runner.temp }}/parallel-review
@@ -172,4 +176,10 @@ jobs:
           if git diff --cached --quiet; then echo "No eligible new candidates"; exit 0; fi
           git commit -m "Register parallel nature candidates for individual GLB visual review"
           git pull --rebase origin dev2-objects
-          git push origin HEAD:dev2-objects
+          for attempt in 1 2 3; do
+            if git push origin HEAD:dev2-objects; then exit 0; fi
+            sleep $((attempt * 3))
+            git pull --rebase origin dev2-objects
+          done
+          echo 'Candidate commit push failed after bounded retries' >&2
+          exit 1
