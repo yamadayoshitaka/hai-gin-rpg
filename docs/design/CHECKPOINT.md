@@ -678,3 +678,10 @@
 - Runs `51721210866`, `51721280273` とも success。後者artifact `17823631490` を取得し front/side/top を生成確認、front画像を実見。
 - GLB監査: 33 meshes, 756 triangles, 283072 bytes, UV/texture/PBR/accessor checks true, structural issues 0。構造上は正常。
 - 木目の周期縞は緩和、金属ボルトの追加も確認。ただし写実級の写真PBR、精密な木材端面、実地形接地、LOD/衝突の証跡が不足。視覚品質不合格、承認/2D配置/3D公開禁止を継続。
+
+
+## 2026-12-25 六分類並列監査の実結果
+- Run `51721836301`: vegetation/trees/rock_mountain/roads/water/other_terrain 全6ジョブ成功。計123 GLB参照検査、構造エラー0、missing0、hashMismatch0。
+- 監査証跡不足11件: 樹木10件（NATURE_TREE_BROADLEAF_001 と NATURE_TREE_CONIFER_001 の candidate/active/near/mid/far がすべて `TEXTUREPRESENT_NOT_VERIFIED`）、道路1件（FIELD_GUARDRAIL_001 candidateModel も同問題）。樹木はマスタ上approved=trueだが、写真PBRの画像テクスチャをGLBで確認できず、写実品質再審査が必要。既存良品の削除や自動承認解除はしない。
+- ほか112件の構造・UV/PBR形式監査に証跡不足がないことは、写真PBRの出典・実画像・近中遠LOD・継ぎ目・実機FPSの合格を意味しない。各資産を個別レビューするまで品質NOT_VERIFIEDを維持。
+- `.github/workflows/dev2-parallel-asset-regression.yml` をマスタと生成バッチ変更でも起動するよう拡張、commit `63bd6006`。
