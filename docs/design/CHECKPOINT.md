@@ -629,3 +629,10 @@
 - 監査: meshCount=23、triangleCount=868、PBRパラメータあり、texturePresent=false、qualityStatus=NOT_VERIFIED。
 - PNG実画像を確認。曲線形状は成立するが木・石・金属が単色で木目/表面凹凸なし、黒背景で接地・影・継ぎ目の評価が不十分。写実品質は不合格。承認・マスタ切替・2D配置・3D公開は禁止継続。
 - 次の改善: 商用利用可能な実写系PBRテクスチャ（baseColor/normal/roughness）とUV、地面/環境光を含む3方向比較画像、地形勾配との接続、LOD・当たり判定を追加し再監査する。合格まで品質基準を緩和しない。
+
+
+## 2026-12-25 ガードレール3方向品質証跡への改修
+- ガードレールRun `51719808015` はGLB生成、構造検査、Cycles PNG画像化、artifact upload全成功。ただし画像実見で木目・石目・金属の写実PBR不足が判明し不合格。
+- レビュー専用中立地面と正面・側面・上方の3方向Cycles PNG、画像サイズの出力検査を追加（`6c8ab029`）。地面はGLBにエクスポートしない。
+- `quality-gate.json` に `photorealQuality: NOT_VERIFIED`、`approvalAllowed: false`、`publicationAllowed: false`、必要改善を記録（`cc97e695`）。
+- 変更後のRun `51720171371` 起動確認、結果未確定。写真PBR、UV、継ぎ目、LOD、接地、2D配置は未合格・未実施。
