@@ -56,8 +56,16 @@ def beam(name,a,b,radius,mat,vertices=8):
  d=b-a
  if d.length<0.01:return
  mid=(a+b)/2
- bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=d.length,location=mid)
- ob=bpy.context.object;ob.name=name;ob.rotation_euler=d.to_track_quat("Z","Y").to_euler()
+ if mat==wood:
+  # Square timber rather than round pipe; bevels retain a readable timber silhouette.
+  bpy.ops.mesh.primitive_cube_add(size=1,location=mid)
+  ob=bpy.context.object
+  ob.dimensions=(radius*2,radius*2,d.length)
+  bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+ else:
+  bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=d.length,location=mid)
+  ob=bpy.context.object
+ ob.name=name;ob.rotation_euler=d.to_track_quat("Z","Y").to_euler()
  ob.data.materials.append(mat)
  bevel=ob.modifiers.new("subtle edge wear","BEVEL");bevel.width=min(radius*0.2,0.014);bevel.segments=2
  ob.modifiers.new("weighted normals","WEIGHTED_NORMAL")
