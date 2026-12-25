@@ -1,3 +1,7 @@
+## 2026-12-25 川Revision 4 実装
+- `72b6a67a6ff7fbc83a918934ef1d4e0bf17b41cd`: 河岸の平滑な掘削断面、水面の光学設定と幅、Cyclesデノイズを変更。対象 `build_nature_blender.py`。
+- 自動Actions: parallel nature `51789758029`、nature rebuild `51789758010`。いずれも実画像・品質結果未確定。未承認維持。道路/岩の5回上限は変更なし。
+
 # DEV2 変更履歴索引
 - [2026-12-25以前の全履歴（原本完全保存）](DETAIL-DESIGN-ARCHIVE-20261225.md) — 旧DEV記録を含む全文433,239文字、Git blob `d5fee7bbcf42291a0f2b948ed3c4f4f08fc5cb83`。各日付・コミットSHA・Run・失敗/未確認の記述を省略せず保持。
 - 2026-12-25: 詳細設計書を現行仕様、履歴索引、CHECKPOINTに分離。原本の内容は削除せずアーカイブへ完全複製。原本保存コミット `8b669210cd68dc7e50de379cc02f582e1aa54bb1`。
