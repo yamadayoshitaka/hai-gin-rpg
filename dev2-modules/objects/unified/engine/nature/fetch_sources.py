@@ -9,7 +9,7 @@ def generate_road_maps(folder):
     from PIL import Image, ImageFilter
     size=1024
     rng=random.Random(39039)
-    # Multiscale soil variation, compacted wheel tracks, scattered gravel.
+    # Revision 4: distinct compacted tracks, granular aggregates and sparse pebbles.
     low=Image.new('L',(64,64))
     low.putdata([rng.randrange(75,190) for _ in range(64*64)])
     low=low.resize((size,size),Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(15))
@@ -26,11 +26,24 @@ def generate_road_maps(folder):
             idx=y*size+x
             # Two worn wheel paths run longitudinally along the tile.
             rut=sum(math.exp(-((u-c)/.055)**2) for c in (.30,.70))
-            grit=rng.gauss(0,11)
-            h=max(0,min(255,round(126+(lpx[idx]-128)*.32+(mpx[idx]-128)*.21+grit-23*rut)))
+            grit=rng.gauss(0,17)
+            # Sparse deterministic angular gravel: individual grains must be visible
+            # in the near-LOD, while keeping road ruts visibly compacted.
+            cx=x//11;cy=y//11
+            seed=((cx*73856093)^(cy*19349663)^39039)&0xffffffff
+            has_stone=(seed%17)<3
+            ox=(seed>>8)%9+1;oy=(seed>>16)%9+1
+            radius=1.5+(seed%4)*.65
+            stone=has_stone and (x%11-ox)**2+(y%11-oy)**2<radius*radius
+            height_boost=24 if stone else 0
+            h=max(0,min(255,round(124+(lpx[idx]-128)*.52+(mpx[idx]-128)*.32+grit-29*rut+height_boost)))
             heights.append(h)
-            base=max(0,min(255,round(109+(lpx[idx]-128)*.22+(mpx[idx]-128)*.12+grit*.55-9*rut)))
-            colors.append((min(255,round(base*1.12)),round(base*.94),round(base*.76)))
+            base=max(0,min(255,round(108+(lpx[idx]-128)*.46+(mpx[idx]-128)*.34+grit*.78-13*rut)))
+            if stone:
+                shade=27+(seed%37)
+                colors.append((min(255,base+shade),min(255,round(base*.98+shade*.82)),min(255,round(base*.84+shade*.7))))
+            else:
+                colors.append((min(255,round(base*1.14)),round(base*.92),round(base*.72)))
     height.putdata(heights);color.putdata(colors)
     # Tangent-space normal map computed from the actual heightfield.
     normal=Image.new('RGB',(size,size));normals=[]
@@ -50,7 +63,7 @@ def generate_road_maps(folder):
         path=folder/(key+'.jpg')
         img.save(path,'JPEG',quality=93,subsampling=0)
         maps[key]={'file':path.name,'sha256':digest(path),'dimensions':[size,size]}
-    data={'asset':'Ground039','source':'generated:SilverReign/compacted-earth-road-v1',
+    data={'asset':'Ground039','source':'generated:SilverReign/compacted-earth-road-v2',
           'assetPage':None,'license':'original-generated-by-project',
           'licenseUrl':None,'archiveSha256':None,'images':maps,
           'provenance':'Locally generated PBR textures; NOT ambientCG photography or a downloaded CC0 asset.'}
