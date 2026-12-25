@@ -103,6 +103,14 @@ jobs:
           glb=(root/(species+"-midfar-unapproved.glb")).read_bytes()
           assert len(glb)>2000
           assert struct.unpack_from("<4sII",glb)==(b"glTF",2,len(glb))
+          json_chunk_len,json_chunk_type=struct.unpack_from("<I4s",glb,12)
+          assert json_chunk_type==b"JSON"
+          document=json.loads(glb[20:20+json_chunk_len])
+          assert document.get("images") and document.get("textures"),"MISSING_EMBEDDED_ATLAS"
+          assert document.get("materials"),"MISSING_ALPHA_MATERIAL"
+          assert any(x.get("alphaMode") in ("BLEND","MASK") for x in document["materials"]),"ALPHA_NOT_EXPORTED"
+          primitives=[p for m in document.get("meshes",[]) for p in m.get("primitives",[])]
+          assert primitives and all("TEXCOORD_0" in p.get("attributes",{}) for p in primitives),"UV_MISSING"
           print("ATLAS_RENDER_AND_UV_LOD_GLB_VALID_UNAPPROVED")
           PY
       - name: Check three render evidence files
