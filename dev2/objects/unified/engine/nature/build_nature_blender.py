@@ -115,14 +115,14 @@ def boulder(sample,mat,n):
         for i in range(segments+1):
             u=i/segments;theta=2*math.pi*u
             x=math.sin(lat)*math.cos(theta);y=math.sin(lat)*math.sin(theta);z=-math.cos(lat)
-             # Warp the texture lookup in 3D before sampling: latitude-aligned
-            # height stripes previously created artificial stacked rock shelves.
-            warp=field((x*3.1+7.3,y*2.7-4.1,z*3.5+1.8))
-            tex_u=u*2+.17*warp+.09*field((x*5,y*4,z*2))
-            tex_v=j/bands+.21*field((x*2.4,y*3.6,z*4.2))
-            macro=.23*field((x*2.1+2.4,y*2.5,z*2.8))
-            detail=.095*field((x*7.2,y*6.1,z*6.8))
-            q=max(.62,1+macro+detail+.13*sample(tex_u,tex_v))
+            # Keep texture UV continuous along each ring. Warping UV by 3D
+            # noise caused obvious marble-like swirls and LOD texture tearing.
+            # Irregularity belongs in geometry, not the photographic UV lookup.
+            tex_u=u*2
+            tex_v=j/bands
+            macro=.25*field((x*2.1+2.4,y*2.5,z*2.8))
+            detail=.10*field((x*7.2,y*6.1,z*6.8))
+            q=max(.62,1+macro+detail+.07*sample(tex_u,tex_v))
             v.append((x*q*1.4+.17*z,y*q*1.0,.95+z*q*.85));uv.append((tex_u,tex_v))
     top=len(v);v.append((0,0,1.82));uv.append((.5,1))
     for i in range(segments):f.append((0,1+i+1,1+i))
