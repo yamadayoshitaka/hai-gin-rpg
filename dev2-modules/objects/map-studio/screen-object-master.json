@@ -649,6 +649,13 @@
       "label": "viewer.html",
       "components": [],
       "registrationStatus": "registered-pending-runtime-binding"
+    },
+    {
+      "id": "objects/unified/engine/nature/meadow-review-viewer",
+      "path": "../unified/engine/nature/meadow-review-viewer.html",
+      "label": "草原GLB未承認品質検証",
+      "components": [],
+      "registrationStatus": "registered-review-only"
     }
   ]
 }
