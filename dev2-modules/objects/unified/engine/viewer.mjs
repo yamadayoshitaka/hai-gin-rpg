@@ -92,7 +92,16 @@ async function load(id){
    baseUrl:new URL('../../',import.meta.url).href,
    parseGlb:bytes=>new Promise((resolve,reject)=>new GLTFLoader().parse(bytes,'',resolve,reject))
   });
-  if(!verified.ok)throw Error('承認済みモデルの実行ゲート拒否: '+JSON.stringify(verified.diagnostics));
+  if(!verified.ok){
+   const codes=verified.diagnostics?.map(d=>d.code)||[];
+   if(codes.includes('NOT_APPROVED')||codes.includes('RUNTIME_OBJECT_NOT_APPROVED')){
+    const detail=document.createElement('a');detail.href='../../viewer.html?objectId='+encodeURIComponent(id);
+    detail.textContent='このGLBを個別3D品質確認ビューアで開く（実行ゲートは解除しません）';
+    $('status').replaceChildren(document.createTextNode('未承認モデルは物理・アクション実行不可。個別3D品質確認を利用してください。 '),detail);
+    const err=new Error('NOT_APPROVED: '+id+' — 個別3D品質確認が必要');err.previewOnly=true;throw err;
+   }
+   throw Error('承認済みモデルの実行ゲート拒否: '+JSON.stringify(verified.diagnostics));
+  }
   gltf=verified.model;
  }else{
   // Candidate-only preview; never use this path for approved runtime.
@@ -177,5 +186,5 @@ async function init(){
  if(catalog[$('asset').value])await load($('asset').value);else status(selected?'3Dモデル未登録: '+selected:'3Dモデルを選択してください');render();
 }
 window.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(frame);cleanup();audio?.dispose();renderer?.dispose();});
-init().catch(e=>{status('初期化失敗: '+e.message);$('buttons').disabled=true;});
+init().catch(e=>{if(!e.previewOnly)status('初期化失敗: '+e.message);$('buttons').disabled=true;});
 
