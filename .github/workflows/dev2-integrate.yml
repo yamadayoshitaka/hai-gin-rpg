@@ -58,11 +58,14 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: dev2-module-integration
-  cancel-in-progress: false
+  # v2 breaks the deadlocked legacy concurrency queue (run 51771454746).
+  # Keep only the newest objects revision; do not block new publications behind stale runs.
+  group: dev2-module-integration-v2
+  cancel-in-progress: true
 jobs:
   integrate:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
