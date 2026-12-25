@@ -8,7 +8,7 @@ test('object list uses central graph and links to the individual GLB viewer',()=
  const page=read('registry.html');
  assert(page.includes('buildObjectGraph'));
  assert(page.includes("new URL('./viewer.html',location.href)"));
- assert(page.includes('登録済み（品質合格とは別）'));
+ assert(page.includes('個別3D確認のみ・2D配置不可'));
  assert(page.includes('isPhotorealisticApproved(x)'));
  assert(page.includes('未審査または不合格・2D配置不可'));
  assert(page.includes('reviewImages?.near'));
@@ -195,7 +195,7 @@ test('inactive unapproved GLB candidates remain visible for 3D review but cannot
  assert(page.includes("x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')"));
  assert(page.includes("graph.resolve(x.id,{allowCandidate:true})"));
  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)'));
- assert(page.includes('未承認・個別3D確認のみ'));
+ assert(page.includes('個別3D確認のみ・2D配置不可'));
  const data=JSON.parse(read('registry.json'));
  const candidate=data.items.find(x=>x.status==='candidate'&&x.active===false&&x.viewerEnabled===true&&x.candidateModel);
  assert(candidate,'expected inactive candidate in master');
