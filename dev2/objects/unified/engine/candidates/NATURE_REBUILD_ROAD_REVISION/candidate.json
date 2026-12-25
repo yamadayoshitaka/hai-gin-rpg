@@ -8,31 +8,15 @@
   },
   "source": {
     "asset": "Ground039",
-    "source": "https://ambientcg.com/get?file=Ground039_1K-JPG.zip",
-    "assetPage": "https://ambientcg.com/a/Ground039",
-    "license": "CC0-1.0",
-    "licenseUrl": "https://docs.ambientcg.com/license/",
-    "archiveSha256": "f5b24fdc3d99ba8e10c56371d2b1e14f910577a1f0ffc2609a925108f43a7d01",
+    "source": "generated:SilverReign/compacted-earth-road-v1",
+    "assetPage": null,
+    "license": "original-generated-by-project",
+    "licenseUrl": null,
+    "archiveSha256": null,
     "images": {
       "color": {
         "file": "color.jpg",
-        "sha256": "d1e94dfb3fe5da727ce7bb85878c9771e53bd8d3d489c1a806bd72ea9196e0a7",
-        "dimensions": [
-          1024,
-          1024
-        ]
-      },
-      "normal": {
-        "file": "normal.jpg",
-        "sha256": "d440e5ca7d66bc6ba3f45cbf27353f154c33a3cdacca9dd749dc7528d5e9cef9",
-        "dimensions": [
-          1024,
-          1024
-        ]
-      },
-      "roughness": {
-        "file": "roughness.jpg",
-        "sha256": "b31242628a0491a4362469b02d75eff5d36f46df9a8dad238f955531c5a18e88",
+        "sha256": "cf4e79de709d16108b441a1eadb305a28b7645f7e3f0109dac366e45cd159a65",
         "dimensions": [
           1024,
           1024
@@ -40,18 +24,35 @@
       },
       "height": {
         "file": "height.jpg",
-        "sha256": "3a9c2b9e7a46abd5e0c3a68ae672279ff225058feacbea56cf9502616e423941",
+        "sha256": "e91f3e293c23a17e61e09158a234580663c91316d073cf460c572c1c188a7de3",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "sha256": "1416ca454f20f6fed5d5b5a3a3de91267e4235536ba70a9bd490850428f66fbc",
+        "dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "sha256": "d056712025af15b854bb47003ebb234a82c0c53cf1ef4dae695a9e161a831220",
         "dimensions": [
           1024,
           1024
         ]
       }
     },
+    "provenance": "Locally generated PBR textures; NOT ambientCG photography or a downloaded CC0 asset.",
     "lodImages": {
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "26d511f03ca1720f28f290932580d4711742be1fae4635fd6bae60d4271f8e08",
+          "sha256": "da41e67c2c83544b5c5530c10a3f84581261296343cc6202c66ddd7dc87f9d7b",
           "dimensions": [
             1024,
             1024
@@ -59,7 +60,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "35057fb590b86c9f8287d2a4387b993210b9bc76d7b467eaf08a8df1c9e9e8c2",
+          "sha256": "2a72d32ae8c7dfdc6a14458900649f7bb1067bd6a65af809b7ee120328e1478e",
           "dimensions": [
             1024,
             1024
@@ -67,7 +68,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "d038d9ab115f8dffa5f5e238df173418ae0a7e9d54d41319d33fc9d7c6aae1c7",
+          "sha256": "71899b672ed284bc2055784e37b63f4995645f8d5980afe68ae045321787dd59",
           "dimensions": [
             1024,
             1024
@@ -77,7 +78,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "f01730d1e945721b9d78b7420a23232c7df302ce6b441139520e437bed37d0c5",
+          "sha256": "db862a2b0531e8a5c04a360c2b4e7bac6133324d3169a294264b45fe56ce7648",
           "dimensions": [
             512,
             512
@@ -85,7 +86,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "b451edfd9530c96ff47609f3c984e65907c427b51517eccd13b94810d5b1fab0",
+          "sha256": "0777e451dc313b899a1acbf6b8cad1d0718ecae014bfc38a96e1e9894efebb84",
           "dimensions": [
             512,
             512
@@ -93,7 +94,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "cfa8866ab4baed4209c8ce34ac648029ddbbe1045ee79f8ac241735d1ce416dc",
+          "sha256": "a8a06713abee7f68eab254b3861a381b2ab6ffe2f34ad1f909ca681373b30877",
           "dimensions": [
             512,
             512
@@ -103,7 +104,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "e46aae1628696e36dd5d890318ae7e7fdf14697c7b604f1f11d1a1afa2937b52",
+          "sha256": "af4989a9d3898f8ddb0db7cfe5f92ecf08f934a5f16411199537045dc851e610",
           "dimensions": [
             256,
             256
@@ -111,7 +112,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "1ae672bcbc525f5e8a8354c7a7c3b543d4abdf98e2ecec3012e1aab1e7062377",
+          "sha256": "34d32f709e382a8db114eece8dff061f21b12888035197a0cb8aad0dd9c30a9a",
           "dimensions": [
             256,
             256
@@ -119,7 +120,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "0b48d169687727f76c9a2897c75d787fa877bd8ee95ed6cade4d517c6d180530",
+          "sha256": "698269413f3d7d66a0595d4059dee1dfec8c70920ec57c07a2eb7aa556550f74",
           "dimensions": [
             256,
             256
@@ -132,22 +133,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 2756680,
-      "sha256": "994ad57ac820f5692a4127fd592fc17caaf9aa864eae279dbd42737b3fcecd70",
+      "bytes": 2284952,
+      "sha256": "ebc7d5ac0cab0662a3ec1c2790adc1229fdc0f62db4f04d3ad7bc29d264de152",
       "triangles": 8192
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 662228,
-      "sha256": "bfd80002fba4c7dad3ce6064e18a640dd135ac35fe76095facea1e5a9f029d41",
+      "bytes": 295868,
+      "sha256": "a248867c0a5039663b4b6d2f2de2414f5269620d97a070952b87524be97c11d3",
       "triangles": 2048
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 139584,
-      "sha256": "1510908d487b5cd12b4d7a652a0dd98cfb44fb75d5eed8d3c5503829a8239c2d",
+      "bytes": 48664,
+      "sha256": "0a9b652cbec8dd8a9c1d9c5d5a0219ca7fd8aefe67b4d693cfca4060c74c6f6e",
       "triangles": 392
     }
   ],
@@ -162,19 +163,19 @@
     0,
     0,
     0,
-    0.006989,
-    -0.004543,
-    -0.008805,
+    0.009342,
+    -0.006415,
+    -0.006452,
     0,
     0,
-    0.001804,
-    -0.004265,
-    0.015898,
+    -0.001108,
+    0.000735,
+    0.012987,
     0,
     0,
-    -0.001527,
-    -0.015028,
-    0.008373,
+    0.000826,
+    -0.0169,
+    0.010726,
     0,
     0,
     0,

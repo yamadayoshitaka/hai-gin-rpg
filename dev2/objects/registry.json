@@ -1115,7 +1115,7 @@
       "revisionOfRetiredId": "NATURE_REBUILD_GRASS"
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "rejected_needs_regeneration",
       "qualityReview": {
@@ -1124,7 +1124,7 @@
         "seams": false,
         "mobilePerformance": false,
         "evidence": null,
-        "rejectionReason": "Second near/far Cycles images remain an almost flat uniformly pinkish square sheet; crown and ruts are not visibly convincing and edges remain tile-like.",
+        "rejectionReason": "Third near/mid/far Cycles renders still resemble a flat uniformly brown sheet; wheel ruts visible but no credible granular soil, stones or terrain-edge integration. Photoreal FAIL.",
         "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
@@ -1135,21 +1135,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/candidate.json",
-      "candidateRevision": "994ad57ac820f5692a4127fd592fc17caaf9aa864eae279dbd42737b3fcecd70",
+      "candidateRevision": "ebc7d5ac0cab0662a3ec1c2790adc1229fdc0f62db4f04d3ad7bc29d264de152",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
-          "sha256": "994ad57ac820f5692a4127fd592fc17caaf9aa864eae279dbd42737b3fcecd70",
+          "sha256": "ebc7d5ac0cab0662a3ec1c2790adc1229fdc0f62db4f04d3ad7bc29d264de152",
           "triangles": 8192
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/mid.glb",
-          "sha256": "bfd80002fba4c7dad3ce6064e18a640dd135ac35fe76095facea1e5a9f029d41",
+          "sha256": "a248867c0a5039663b4b6d2f2de2414f5269620d97a070952b87524be97c11d3",
           "triangles": 2048
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/far.glb",
-          "sha256": "1510908d487b5cd12b4d7a652a0dd98cfb44fb75d5eed8d3c5503829a8239c2d",
+          "sha256": "0a9b652cbec8dd8a9c1d9c5d5a0219ca7fd8aefe67b4d693cfca4060c74c6f6e",
           "triangles": 392
         }
       },
@@ -1164,8 +1164,8 @@
       "active": false,
       "registrationReady": false,
       "visualReview": "rejected",
-      "materialSource": "Ground039",
-      "materialLicense": "CC0-1.0",
+      "materialSource": "generated:SilverReign/compacted-earth-road-v1",
+      "materialLicense": "original-generated-by-project",
       "collision": {
         "type": "mesh",
         "walkable": true
@@ -1182,19 +1182,19 @@
         0,
         0,
         0,
-        0.006989,
-        -0.004543,
-        -0.008805,
+        0.009342,
+        -0.006415,
+        -0.006452,
         0,
         0,
-        0.001804,
-        -0.004265,
-        0.015898,
+        -0.001108,
+        0.000735,
+        0.012987,
         0,
         0,
-        -0.001527,
-        -0.015028,
-        0.008373,
+        0.000826,
+        -0.0169,
+        0.010726,
         0,
         0,
         0,
