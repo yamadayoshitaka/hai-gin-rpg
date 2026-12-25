@@ -816,3 +816,9 @@
 - Run `51729128985` 全工程success、artifact `17826288520` 取得。Cyclesコンタクトシート6枚を実見。針葉樹の枝露出が大きく、広葉樹も樹冠密度不足。写実FAIL。`tree-render-metrics.json` は `pbrInputSupplied:false`、`photorealismVerified:false`、`lowContrastCandidates:["conifer_tree/far"]`。
 - 近景9732/中景4404/遠景2356 triangles。予算維持のまま針葉の幅0.052→0.075、長さ0.43→0.53に調整した候補commit `d5eba4c4`。新Runの実画像を再評価するまでは不合格のまま。
 - この5回超の候補反復は写実品質を達成していない。次は写真PBR/針葉束ジオメトリ/ライティングの根本改修が必要。品質基準緩和、既存良品上書き、マスタ昇格、2D配置、3D公開は禁止。
+
+
+## 2026-12-25 樹木候補5回超回帰の最終監査（Run 51729658995）
+- Run `51729658995` success、artifact `17826157757` のGLB6体・Cycles画像6枚・manifest・metricsを確認。near9732/mid4404/far2356 triangles、低コントラスト警告なし。
+- 画像目視では広葉樹の樹冠が薄く、針葉樹の枝露出・針葉密度不足が顕著で、写実品質FAIL。`pbrSourceUrl:null`、`pbrLicense:null`、`photorealismVerified:false`。品質基準を下げない。
+- 葉幅/長さ/枝途中分散/放射方向の反復では改善不十分。単純な同系統の微調整を打ち切り、次段は針葉束ジオメトリの根本変更と適法な写真PBR入力、近中遠・実機比較が必須。承認・共通マスタ登録・2D配置・3D公開は行わない。既存良品保護。
