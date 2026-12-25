@@ -122,7 +122,9 @@ for tier in range(tiers):
     if args.species=="conifer":
      # Multiple needle clusters along every twig, with radial 3D orientations.
      for n in range(4):
-      center=p.lerp(end,(n+.55)/4)
+      # Spread needle sprays from trunk-side to twig tip, not only the distal twig segment.
+      # Same number of leaf blades/triangles; higher canopy occupancy around exposed trunk.
+      center=origin.lerp(end,(n+.75)/4.7)
       for j in range(2):
        azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
