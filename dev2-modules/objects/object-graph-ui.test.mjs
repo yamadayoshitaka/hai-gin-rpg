@@ -252,7 +252,9 @@ test('every inventory GLB quality link targets dedicated viewer, never physics e
 
 test('inactive tree candidates remain in GLB review and JPG evidence gallery, not 2D',()=>{
  const page=read('registry.html');const viewer=read('viewer.html');
- assert(page.includes('const reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok'));
+ assert(page.includes('graph.resolve(x.id,{allowCandidate:true}).ok'));
+  assert(page.includes('let reviewResolvable=true;'));
+  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)&&isPhotorealisticApproved(x)'));
  assert(page.includes('const candidateReview=x.status===\'candidate\'&&x.viewerEnabled===true'));
  assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
  assert(viewer.includes('(?:jpg|png)'));
