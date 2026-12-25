@@ -60,7 +60,7 @@ jobs:
           exhausted=[]
           for key in keys:
               canonical='NATURE_REBUILD_'+key.upper()
-              oid=canonical+'_REVISION' if by_id.get(canonical,{}).get('status')=='approved' else canonical
+              oid=canonical+'_REVISION' if canonical+'_REVISION' in by_id or by_id.get(canonical,{}).get('status')=='approved' else canonical
               if by_id.get(oid,{}).get('photorealRevisionCycle',0)>=5:exhausted.append(oid)
           print('allowed='+('false' if exhausted else 'true'))
           if exhausted:print('Generation skipped: five-review limit reached for '+', '.join(exhausted),file=sys.stderr)
