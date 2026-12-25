@@ -87,39 +87,58 @@ def inspect_glb(path):
     return result
 
 
-def inventory_registry(registry_path):
-    """Read-only master inventory. Candidate artifacts may live outside Git."""
+def inventory_registry(registry_path, group=None):
+    """Read-only inventory of master GLB refs, scoped to the matrix category."""
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
-    base = registry_path.parent
+    base = registry_path.parent.resolve()
+    checkout = base.parent.parent.resolve()
     rows = []
     for item in registry.get("items", []):
         if item.get("categoryId") != "map_tile" and item.get("domain") != "map_tile":
             continue
-        paths = []
-        for field in ("candidateModel", "model", "glb", "modelPath"):
+        key = item.get("generationRecipeKey")
+        if group:
+            if group == "trees":
+                if not (str(item.get("id", "")).startswith("NATURE_TREE_") or key in GROUPS[group]):
+                    continue
+            elif key not in GROUPS[group]:
+                continue
+        refs = []
+        for field in ("candidateModel", "activeModel", "model", "glb", "modelPath"):
             value = item.get(field)
             if isinstance(value, str) and value.lower().endswith(".glb"):
-                paths.append((field, value))
-        for field in ("lod", "lods", "lodModels"):
+                refs.append((field, value, None))
+        for field in ("candidateLodModels", "lodModels"):
             value = item.get(field)
             if isinstance(value, dict):
-                for level, path in value.items():
+                for level, spec in value.items():
+                    if isinstance(spec, dict):
+                        path, expected = spec.get("repoPath"), spec.get("sha256")
+                    else:
+                        path, expected = spec, None
                     if isinstance(path, str) and path.lower().endswith(".glb"):
-                        paths.append((str(level), path))
+                        refs.append((field + "." + str(level), path, expected))
         models = []
-        for field, relative in paths:
-            candidate = (base / relative).resolve()
-            if not candidate.is_relative_to(base.resolve()):
-                models.append({"field": field, "path": relative, "issue": "PATH_OUTSIDE_MASTER_ROOT"})
-            elif candidate.is_file():
-                models.append({"field": field, "path": relative, "inspection": inspect_glb(candidate)})
+        for field, relative, expected in refs:
+            # repoPath is checkout-relative; other fields are objects-root-relative.
+            path = (checkout / relative if relative.startswith("dev2-modules/") else base / relative).resolve()
+            entry = {"field": field, "path": relative}
+            if not path.is_relative_to(checkout):
+                entry["issue"] = "PATH_OUTSIDE_CHECKOUT"
+            elif path.is_file():
+                inspected = inspect_glb(path)
+                entry["inspection"] = inspected
+                if expected:
+                    entry["sha256MatchesMaster"] = inspected.get("sha256") == expected
             else:
-                models.append({"field": field, "path": relative, "issue": "NOT_PRESENT_IN_CHECKOUT"})
-        rows.append({"id": item.get("id"), "status": item.get("status"),
-                     "active": item.get("active"), "approved": item.get("approved"),
-                     "models": models, "qualityStatus": "NOT_VERIFIED"})
-    return {"masterPath": str(registry_path), "mapTileCount": len(rows),
-            "items": rows, "masterMutation": False}
+                entry["issue"] = "NOT_PRESENT_IN_CHECKOUT"
+            models.append(entry)
+        rows.append({"id": item.get("id"), "recipeKey": key,
+                     "status": item.get("status"), "active": item.get("active"),
+                     "approved": item.get("approved"), "models": models,
+                     "qualityStatus": "NOT_VERIFIED"})
+    return {"masterPath": str(registry_path), "group": group,
+            "mapTileCount": len(rows), "items": rows, "masterMutation": False}
 
 
 def audit(group, recipes, glbs=None, registry=None):
@@ -135,7 +154,7 @@ def audit(group, recipes, glbs=None, registry=None):
         "qualityStatus": "NOT_VERIFIED",
         "missingRecipe": not bool(selected),
         "glbInspections": [inspect_glb(Path(p)) for p in (glbs or [])],
-        "masterInventory": inventory_registry(Path(registry)) if registry else None,
+        "masterInventory": inventory_registry(Path(registry), group) if registry else None,
         "pendingEvidence": ["individual GLB + SHA", "real PBR maps and source/license",
                             "near/mid/far geometry and mobile cost", "seams and terrain fit",
                             "individual viewer render", "2D save to 3D load regression"],
