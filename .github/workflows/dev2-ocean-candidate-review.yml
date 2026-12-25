@@ -1,0 +1,74 @@
+name: DEV2 ocean three-LOD unapproved candidate review
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/nature/build_ocean_candidate_blender.py'
+      - '.github/workflows/dev2-ocean-candidate-review.yml'
+permissions:
+  contents: read
+jobs:
+  ocean-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Reuse shared Blender environment
+        uses: ./.github/actions/setup-blender-glb
+      - name: Generate three ocean LOD review candidates
+        run: blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_ocean_candidate_blender.py -- "$RUNNER_TEMP/ocean-review"
+      - name: Verify GLB, perimeter, LOD, and fail-closed flags
+        run: |
+          python3 - <<'PY'
+          import json,os,struct
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'ocean-review'
+          m=json.loads((root/'ocean-candidate.json').read_text())
+          assert not any(m[k] for k in ('approved','registrationReady','publicationAllowed','registryMutation','mapMutation','visualReviewPassed','photorealismVerified'))
+          assert len(m['models'])==3
+          for item in m['models']:
+              b=(root/item['file']).read_bytes()
+              assert struct.unpack_from('<4sII',b)==(b'glTF',2,len(b))
+              n,typ=struct.unpack_from('<I4s',b,12)
+              assert typ==b'JSON'
+              gltf=json.loads(b[20:20+n])
+              assert gltf.get('meshes') and gltf.get('materials')
+              assert all('POSITION' in p['attributes'] and 'TEXCOORD_0' in p['attributes'] for mesh in gltf['meshes'] for p in mesh['primitives'])
+          tris=[x['triangles'] for x in m['models']]
+          assert tris[0]>tris[1]>tris[2],tris
+          assert all(x<=8192 for x in tris),tris
+          print('OCEAN_REVIEW_ONLY_GLBS_VALID',tris)
+          PY
+      - name: Render individual ocean GLB review images
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python-expr '
+          import bpy,os
+          from mathutils import Vector
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"ocean-review"
+          for lod in ("near","mid","far"):
+              bpy.ops.wm.read_factory_settings(use_empty=True)
+              bpy.ops.import_scene.gltf(filepath=str(root/("ocean-"+lod+".glb")))
+              bpy.ops.object.light_add(type="AREA",location=(0,-7,12))
+              bpy.context.object.data.energy=1500
+              bpy.context.object.data.size=15
+              bpy.ops.object.camera_add(location=(28,-35,29))
+              cam=bpy.context.object
+              cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat("-Z","Y").to_euler()
+              scene=bpy.context.scene;scene.camera=cam
+              scene.render.engine="CYCLES";scene.cycles.samples=12
+              scene.render.resolution_x=720;scene.render.resolution_y=480
+              scene.render.resolution_percentage=100
+              scene.render.filepath=str(root/("ocean-"+lod+".png"))
+              bpy.ops.render.render(write_still=True)
+          '
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-ocean-unapproved-review
+          path: ${{ runner.temp }}/ocean-review/
+          retention-days: 14
