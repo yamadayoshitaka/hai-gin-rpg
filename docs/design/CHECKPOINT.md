@@ -1,3 +1,8 @@
+## 2026-12-25 滝・浅瀬Revision 2実画像審査／統合回帰修正
+- 自然生成Run `51801929601` completed/success。滝・浅瀬のRevision 2が共通マスタに登録され、ChatGPTが近・中・遠JPEG各3枚を実際に確認。滝は薄いカーテン状・縦筋過多・飛沫不足、浅瀬は暗い粒状板・透明度/川底/岸境界不足で**両方不合格**。マスタ `visualReview=rejected`、2/5履歴と画像根拠をコミット `8c7a1964` に保存。承認・2D配置なし。
+- 統合Run `51802118546` failureは `verify_artifacts.py` が旧道路・岩の5/5不合格記録 `qualityReview.rejectionReason`（`evidence=null`）を拒否したため。検証コード `a331bb18` で、**5/5到達かつ20文字以上の既存不合格理由がある場合に限り**旧形式を許容。`approved=false`、`active=false`、`registrationReady=false` は必須のまま。
+- 川5/5は構造再設計待ち。滝・浅瀬はRevision 3の改善候補だが、品質合格まで登録・配置禁止。修正後の統合Actions成功は別途確認する。
+
 ## 2026-12-25 統合エラー修正と滝・浅瀬Revision 2レンダリング進行
 - 統合Run `51801929628` failure。原因は `verify_artifacts.py` が `NATURE_REBUILD_RIVER_REVISION` の正当な不合格画像審査証拠 `qualityReview.evidence` を禁止していたこと。既存テスト81+38件は成功、アーティファクト検証のみ失敗。
 - 修正コミット `942cdd08`：候補は引き続き `active=false`・`approved=false`・`registrationReady=false` を必須とし、`visualReview=rejected` の場合に限り `evidence.result=rejected` の記録を許可。`pending` は証拠なしを維持。品質基準の緩和ではない。
