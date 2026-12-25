@@ -1031,3 +1031,10 @@
 - 樹木Run `51745941254` の寸法jobはsuccess、広葉樹/針葉樹prototypesは照会時in_progress。針葉樹20k上限修正後の実測は未確認。
 - `qa/test_tree_master_viewer_route.py` に生成器が立体葉メッシュを使用し旧icosphereを使わないこと、未承認固定、登録SHA256、既存良品保護がGLB書込みより先であることを検査する回帰テストを追加。commit `f684bc0c01b86d6fe26eb6c70d799ee2cc3d03f5`。追加テストのCI結果は未確認。
 - 品質不合格候補の2D配置・3D公開は引き続き禁止。統合ジョブ成功を樹木写実品質合格と混同しない。
+
+
+## 2026-12-25 針葉樹24,020三角形FAILと人工PBR誤認修正
+- Run `51745941254` はdimensions success、broadleaf prototype success、conifer prototype failure、register-candidates skipped。針葉樹の実測は24020三角形で20k上限超過。葉の4三角形化に伴い前回の枝7本では不足。枝を段あたり7→5本へ変更commit `aa9f1f0a9d01378104af551463806cecd2546680`。次Runで実測確認必須。
+- 同Runの針葉樹ログには合成CIフィクスチャ `https://example.org/synthetic-ci-fixture` が `pbrVerified:true` と誤判定された痕跡があった。人工フィクスチャは `pbrVerified:false, syntheticFixture:true` と明示し、NO_LICENSED_PHOTO_PBRを維持する修正 `17155e9301df1048fcf70af227e33c83ba107834`、生成器 `aa9f1f0`、verifier `c2dc69366a91e55e39dbd371114b15bf572c5d78`、workflow `6565baf582abdaa62ea9bb9b16cea28562290310`、unit test `df2bb613ba1b8efbc3b9f73580e06d0a9f0543ea`。人工PBRは写真PBR合格の根拠にしない。
+- Run `51745968858` はverify successおよびintegrate success。これは樹木の写実品質合格ではなく、未合格樹木を2D配置・公開する根拠ではない。
+- 修正後の樹木QA Run `51746531045` は照会時queued。両樹種GLBとCycles画像・20k実測・合成PBR fail-closedを次に確認する。
