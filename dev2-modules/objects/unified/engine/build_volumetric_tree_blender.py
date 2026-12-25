@@ -94,10 +94,14 @@ for tier in range(tiers):
     end=p+direction*branch_len*rng.uniform(.10,.21)+side*sign*branch_len*rng.uniform(.15,.28)+Vector((0,0,branch_len*rng.uniform(.02,.16)))
     tapered(p,end,.018,.003,bark,5)
     if args.species=="conifer":
-     # Distinct tapered shoot volumes on branching twigs; not alpha cards.
+     # Directional needle sprays, not chunky icosphere shelves or alpha cards.
+     # A narrow 3D tapered shoot follows each twig and keeps the near LOD inexpensive.
      for n in range(1):
-      pos=p.lerp(end,.43+.27*n)
-      blob(pos,(branch_len*.12,branch_len*.055,branch_len*.045),foliage[(tier+k+n)%3],1)
+      pos=p.lerp(end,.40+.20*n)
+      direction=(end-p).normalized()
+      shoot_len=max(.10,branch_len*.26)
+      shoot_tip=pos+direction*shoot_len+Vector((0,0,shoot_len*.16))
+      tapered(pos,shoot_tip,max(.018,branch_len*.035),.001,foliage[(tier+k+n)%3],5)
     else:
      # Small irregular terminal leaf clusters rather than giant crown polyhedra.
      for n in range(2):
