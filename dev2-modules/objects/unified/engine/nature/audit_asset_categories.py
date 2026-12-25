@@ -13,8 +13,8 @@ GROUPS = {
     "trees": {"tree", "forest"},
     "rock_mountain": {"rock", "snowmountain", "cliff"},
     "roads": {"road", "cobblestone"},
-    "water": {"river", "waterfall", "lake"},
-    "other_terrain": {"sand", "snow", "mud", "dirt"},
+    "water": {"river", "waterfall", "shallows"},
+    "other_terrain": {"sand", "snow", "ice", "mud", "forestfloor", "wasteland", "lava"},
 }
 
 def audit(group, recipes):
@@ -28,6 +28,7 @@ def audit(group, recipes):
         "checks": {"uniqueKeys": not duplicate, "requiredFields": not malformed},
         "errors": {"duplicateKeys": duplicate, "malformedRows": malformed},
         "qualityStatus": "NOT_VERIFIED",
+        "missingRecipe": not bool(selected),
         "pendingEvidence": ["individual GLB + SHA", "real PBR maps and source/license",
                             "near/mid/far geometry and mobile cost", "seams and terrain fit",
                             "individual viewer render", "2D save to 3D load regression"],
