@@ -2240,7 +2240,7 @@
       "viewerEnabled": true,
       "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
-      "candidateRevision": "77e144d72e6c60ea4e24765bd2eba6109c70e47c43ab6c8719a3aa314e4aebee",
+      "candidateRevision": "dc43ab8d38bd5286b798e67a961fcbff5d16915a49584988559c31472f1baaa8",
       "qualityReview": {
         "photorealistic": false,
         "geometry": false,
