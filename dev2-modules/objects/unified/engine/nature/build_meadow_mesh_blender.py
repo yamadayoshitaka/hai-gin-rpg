@@ -84,21 +84,35 @@ for k in range(180):
 assert N*4/N == 4
 assert len(indices)==len(faces)
 assert all(len(face)==3 for face in faces)
-mesh=bpy.data.meshes.new("meadow actual geometry");mesh.from_pydata(verts,[],faces);mesh.update()
-obj=bpy.data.objects.new("UNAPPROVED meadow 4m grass flowers",mesh);bpy.context.collection.objects.link(obj)
-for m in materials:mesh.materials.append(m)
-# Explicit terrain UVs: 32x32 independent ground quads, 2 triangles each.
-uv_layer=mesh.uv_layers.new(name="GroundUV")
-for face_index,poly in enumerate(mesh.polygons):
- if indices[face_index]!=0: continue
- for loop_index in poly.loop_indices:
-  v=mesh.vertices[mesh.loops[loop_index].vertex_index].co
-  uv_layer.data[loop_index].uv=((v.x+2)/4,(v.y+2)/4)
-
-for poly,mi in zip(mesh.polygons,indices):poly.material_index=mi
-# Materials double-sided for mobile GLB viewing.
+# Separate terrain and vegetation into distinct GLB scene nodes.
+# Ground is still a diagnostic placeholder; never use it as a registered terrain asset.
+def make_part(name,face_ids):
+ mapping={};part_verts=[];part_faces=[];part_indices=[]
+ for fi in face_ids:
+  tri=[]
+  for original in faces[fi]:
+   if original not in mapping:
+    mapping[original]=len(part_verts);part_verts.append(verts[original])
+   tri.append(mapping[original])
+  part_faces.append(tuple(tri));part_indices.append(indices[fi])
+ mesh=bpy.data.meshes.new(name);mesh.from_pydata(part_verts,[],part_faces);mesh.update()
+ obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj)
+ for material in materials:mesh.materials.append(material)
+ for poly,mi in zip(mesh.polygons,part_indices):poly.material_index=mi
+ if name=="REVIEW_ONLY_terrain_placeholder":
+  uv_layer=mesh.uv_layers.new(name="GroundUV")
+  for poly in mesh.polygons:
+   for li in poly.loop_indices:
+    v=mesh.vertices[mesh.loops[li].vertex_index].co
+    uv_layer.data[li].uv=((v.x+2)/4,(v.y+2)/4)
+ return obj
+ground=make_part("REVIEW_ONLY_terrain_placeholder",[i for i,m in enumerate(indices) if m==0])
+vegetation=make_part("meadow_grass_flowers_separate_mesh",[i for i,m in enumerate(indices) if m!=0])
+assert len(ground.data.polygons)+len(vegetation.data.polygons)==len(faces)
 for m in materials:m.use_backface_culling=False
-bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
+bpy.ops.object.select_all(action="DESELECT")
+ground.select_set(True);vegetation.select_set(True)
+bpy.context.view_layer.objects.active=vegetation
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
-(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"glb-uv-image-soil-clustered-sward","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
+(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"separate-ground-and-vegetation-nodes","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
