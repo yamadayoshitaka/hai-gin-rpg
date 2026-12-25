@@ -127,16 +127,7 @@ for tier in range(tiers):
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
                   max(.16,branch_len*.24),max(.024,branch_len*.035),(tier+k+n+j)%3)
-    # Fill the main limb silhouette with 3D needles, without adding twig operators.
-    # 65 branches x 2 extra blades x 4 triangles = 520 extra triangles.
-    if args.species=="conifer":
-     for needle in range(2):
-      center=origin.lerp(tip,(needle+.65)/2.8)
-      lateral=side*(1 if needle==0 else -1)
-      leaf_blade(center,direction*.45+lateral*.75+Vector((0,0,.25)),
-                 lateral.cross(direction+Vector((0,0,.2))),
-                 max(.18,branch_len*.26),max(.03,branch_len*.045),(tier+k+needle)%3)
-    else:
+    if args.species!="conifer":
      # Individual curved leaf blades with randomized orientation and length.
      for n in range(6):
       center=p.lerp(end,rng.uniform(.35,.98))
@@ -145,6 +136,15 @@ for tier in range(tiers):
       leaf_blade(center,direction_leaf,side.cross(direction_leaf),
                  max(.12,branch_len*rng.uniform(.12,.19)),
                  max(.035,branch_len*rng.uniform(.035,.065)),(tier+k+n)%3)
+  # Add main-limb needle coverage once per branch (not once per twig).
+  # 12 tiers * 5 branches * 2 blades * 4 triangles = 480 triangles.
+  if args.species=="conifer":
+   for needle in range(2):
+    center=origin.lerp(tip,(needle+.65)/2.8)
+    lateral=side*(1 if needle==0 else -1)
+    leaf_blade(center,direction*.45+lateral*.75+Vector((0,0,.25)),
+               lateral.cross(direction+Vector((0,0,.2))),
+               max(.18,branch_len*.26),max(.03,branch_len*.045),(tier+k+needle)%3)
 flush_leaves()
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
