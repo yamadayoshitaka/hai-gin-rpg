@@ -735,3 +735,8 @@
 - Ocean Run `51724989456` success、artifact `17824267878` にocean-near/mid/far.glb、Cycles PNG各1、未承認JSON。near PNGを実画像確認: 暗い青緑の単純な平面波で、空・水平線・岸辺・泡・自然な反射がなく写実不合格。これはレビュー用暫定海面でありゲーム表示成功ではない。
 - 生成器に全LOD外周のZ=0と頂点finite検査、32mタイル/境界検証メタデータを追加（commit `da84e562`）。専用Actionsも3LODすべての境界契約を検査（commit `88b5928a`）。再検証Run `51725126739` 起動、結果未確認。
 - 海モデルは未承認・マスタ未登録・2D未配置・3D未公開。写真PBR・波アニメーション・泡・海岸接続・スマホ検証が残る。既存川・砂浜は保持。
+
+
+## 2026-12-25 海面波形・水材質改修と生成器構文回帰
+- Run `51725126739` は `Generate three ocean LOD review candidates` で失敗。生成器に改行が文字列 `\\n` として混入した不正Pythonソースが原因と判断し、実改行へ修正。波形を3周波数合成、非金属水材質（IOR 1.333、roughness .11）とスムーズ法線に変更（commit `87be5628`）。
+- `.github/workflows/dev2-ocean-candidate-review.yml` にBlender準備より前の `python3 -m py_compile` を追加（commit `362a43fd`）。Run `51725302323` 起動、結果未確認。海GLB・マスタ登録・2D配置・3D公開は未完了で、品質ゲートを維持。
