@@ -906,3 +906,9 @@
 - 現行`dev2-modules/objects/registry.json`には既存`NATURE_TREE_BROADLEAF_001`と`NATURE_TREE_CONIFER_001`が登録されており、`viewerEnabled:true`、`candidateModel:unified/engine/candidates/.../tree-near.glb`。これは**既存採用造形**のレコードであり、今回の新volumetric生成GLBを登録済み・実表示済みとみなしてはならない。既存良品は上書き禁止。
 - 新しいvolumetric GLBは現状Actions artifactのみ。**絶対経路の「新GLBを共通マスタ候補登録→オブジェクト一覧→個別3D実描画」は未完了**。生成・レンダリング・マスタ反映を同一と誤認しない。正式な新候補IDとGLB実体のリポジトリ配置が揃うまで一覧の完了宣言禁止。候補は`approved:false`・2D配置不可。
 - Run `51737635224`では両樹種の合成PBR smokeが`missing/empty texture`で失敗（合成PNGの圧縮サイズが128B未満）。`fd2a7208`で非一様RGB生成、`7e9a041d`でPNG行フィルタを正規化。新Runの実結果待ち。写実審査・正式マスタ登録・2D/3D公開は未完了。
+
+
+## 2026-12-25 絶対工程：新樹木GLBを共通マスタへ登録するCI実装
+- `a55d7091`: `qa/register_volumetric_tree_candidates.py`追加。CIで生成・寸法・三角形数・GLBヘッダ・未承認状態を確認した2樹種の実体GLBを`dev2-modules/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_{BROADLEAF,CONIFER}_CANDIDATE/candidate.glb`へ保存し、**唯一の`dev2-modules/objects/registry.json`**へ候補レコードを追加。既存採用済み樹木IDは上書きしない。候補`viewerEnabled:true`、`approved:false`、`qualityReview.photorealistic:false`、2D配置不可。
+- `fd2e7d77`: 並列matrix両方成功を前提に`register-candidates`ジョブ追加。Actions artifactをダウンロードし、候補GLBとマスタを`dev2-objects`へコミット。個別ビューアは登録マスタからのみGLBを解決する既存実装を使用。旧環境・2D正本・公開リポジトリ変更なし。
+- 実行開始確認：Run `51738110714` queued（照会時）。**登録ジョブ成功、マスタ実体存在、一覧表示、個別3D描画は未検証**。技術QA合格でも写実品質・ライセンス・モバイル性能は未合格扱い。これらを満たすまで2D配置/3D公開禁止。
