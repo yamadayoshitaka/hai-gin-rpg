@@ -1364,3 +1364,11 @@
 - Run 51767271434 object graph audit success（候補一覧・画像表示テスト含む）。
 - Run 51767211500 の古い統合失敗原因: verify_artifacts.pyが非active候補 NATURE_REBUILD_COBBLESTONE を拒否。commit e8b605e97d897157f33822bb000fb9ee9e6b0fd1 で候補の非activeを許容、registrationReady=trueは拒否。新run 51767349306 は実行中。
 - 注意: 127件の旧approved樹木/地形配置は現行写実品質証拠がないためcommit 99305ec01a58c1668082d9f761bc9b9fe6aa6639で撤回済み。0配置のまま。資産GLBは削除していない。
+
+
+### 2026-12-25 実機スクリーンショットによる針葉樹3D確認の障害
+- 実機: オブジェクト一覧で針葉樹 NATURE_TREE_CONIFER_001 の「3D品質確認」を押した結果、個別viewer.htmlでなく unified/engine/index.html の「物理・アクション検証」に到達し、NOT_APPROVEDで初期化失敗。ユーザー操作の問題ではない。
+- ソース調査: dev2-objects の registry.html の品質確認リンクは ./viewer.html?objectId=... で正しい。実機表示との不一致は公開版の古いHTML/別導線/キャッシュの可能性があり、公開HTMLの実取得検証が必要。未確認原因を確定扱いしない。
+- 物理検証は承認済み実行ゲートを維持。commit 3cb9457fe71e6a0118c7ca67d393ff13fdc69131 で NOT_APPROVED時に個別GLBビューアへ誘導。commit c9a8550e7df62fd4a67bba3e45ceef7c4dcdd7dd のActions統合・監査成功。
+- 個別GLB viewer.html は画面構成マスタ障害で読込全停止しないよう変更、LOD証拠JPG表示対応 commit 396e3b2e58aaf38bc370e7f87cbe2394a50928ab。2D配置/ゲーム実行の承認ゲートは緩和しない。
+- 未完: 公開先が最新HTMLを配信するか、実機個別GLBが表示できるか、公開先Actions結果の検証。
