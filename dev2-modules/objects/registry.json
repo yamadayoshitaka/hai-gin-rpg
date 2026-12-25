@@ -1207,13 +1207,15 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_max_revisions_exhausted",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Final fifth near/mid/far Cycles images remain visibly artificial: stacked horizontal rock ledges and smeared polar/latitude texture in far LOD. Improved but not photoreal. Five-cycle cap exhausted; do not auto-approve or regenerate.",
+        "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
       "name": "岩・石（再構築候補）",
@@ -1251,7 +1253,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
