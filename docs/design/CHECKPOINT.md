@@ -958,3 +958,8 @@
 - Run `51740065409` のartifactを照会: broadleaf `17831075797`、conifer `17831455432`、head SHA `c558a15e`、両方未期限切れ。artifact内容の直接目視は未実施。
 - `qa/test_tree_master_http.py` を修正（commit `c3e264557f808741684beba1f474f7e6d96f3d4a`）。既存GET/GLBヘッダ検査に、候補状態・approved=false・品質5軸falseのfail-closed検査、HEAD応答/MIME/Content-Lengthの検査を追加。品質ゲートの緩和なし。
 - コミット直後のpush workflow照会ではRun未検出。CI成功・実ブラウザ・Pixel 8a性能・2D配置・統合・公開は未確認。旧環境、既存良品、2D正本は不変更。
+
+
+## 2026-12-25 共通マスタ樹木HTTP回帰のActions自動化
+- `.github/workflows/dev2-tree-master-http-regression.yml` を新規追加、commit `9e84bbfb0dfc566fbfd536ab493a2a7fb9e1580f`。dev2-objectsへの対象ファイルpushおよびworkflow_dispatchで実行。共通マスタ・ビューア・GLB実体のHTTP GET/HEAD、GLB形式、品質5軸fail-closed、`registrationReady:false`、`visualReview:pending`を検査。候補GLBの2D配置・承認・公開は禁止のまま。
+- push直後のworkflow runs照会では新Run未検出。既存Run `51738830481` はcheckout実行中表示のまま。新ワークフロー成功は未確認。Cycles画像の直接目視、写真PBR、Pixel 8a性能、2D正本からの3D反映、統合・公開は未完了。
