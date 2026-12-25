@@ -41,7 +41,18 @@ jobs:
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"meadow-review"
           g=p/"meadow-geometry-test.glb"
           assert g.stat().st_size>10000
-          with g.open("rb") as f: assert f.read(4)==b"glTF"
+          with g.open("rb") as f:
+              assert f.read(4)==b"glTF"
+              f.read(8)
+              json_length,chunk_type=struct.unpack("<II",f.read(8))
+              assert chunk_type==0x4E4F534A
+              gltf=json.loads(f.read(json_length))
+          nodes={n.get("name") for n in gltf.get("nodes",[])}
+          assert "REVIEW_ONLY_terrain_placeholder" in nodes,nodes
+          assert "meadow_grass_flowers_separate_mesh" in nodes,nodes
+          assert len(gltf.get("images",[]))>=1,"GLB must embed soil image"
+          assert any(m.get("pbrMetallicRoughness",{}).get("baseColorTexture") for m in gltf.get("materials",[])),"Ground texture not exported"
+          (p/"glb-structure-validation.json").write_text(json.dumps({"nodes":sorted(n for n in nodes if n),"embeddedImages":len(gltf["images"]),"materials":len(gltf.get("materials",[])),"separateVegetation":True},indent=2))
           d=json.loads((p/"candidate.json").read_text())
           assert d["approved"] is False and d["registryMutation"] is False
           PY
