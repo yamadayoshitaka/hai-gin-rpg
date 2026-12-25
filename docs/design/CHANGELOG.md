@@ -5,3 +5,5 @@
 
 - 2026-12-25 / 原因: Pages Run `51776681181` で廃止済み区画JSONの固定必須検査が残存 / 変更: 公開workflowから `objects/map-studio/erindor-sector-0-0.json` の固定参照を除去、既存SHA照合は維持 / 対象: 公開repo `.github/workflows/publish-dev2.yml` / SHA: `b11046b396081a6492eb65f1c0c7336541c7f59a` / 検証: Pages Run `51777284770` **success** / 未解決: 実ブラウザ・Android描画確認。
 - 2026-12-25 / 原因: 独立候補生成を公開待ちで停止させない / 変更: 並列生成起動条件拡張 / 対象: `.github/workflows/dev2-parallel-nature-generation.yml` / SHA: `e4296c614e10bd70c0cb8e100b5603448dbacc71` / 検証: 5生成ジョブと後続候補登録 Run `51777071584` **success** / 未解決: 各候補の写実品質の目視合格。
+
+- 2026-12-25 / 原因: 写実化対象外の試作と重複した旧自然・樹木モデルが一覧を汚染 / 変更: マスタ38→22件、旧11件の102ファイルと試作5件の関連ファイルを現行dev2-objectsから削除、release_gateを候補主体に更新 / SHA: 718fd656、4a76ed98、bea0ba71、e5f1352b / 検証: 現行Git treeに旧11件の専用ディレクトリ配下blob 0件 / 未解決: CI、統合公開、GLB写実品質合格、2D→3D実描画、Git履歴内の過去データ。
