@@ -603,3 +603,10 @@
 - Run `51719046959` は failure。Blender 5.0.1 のGLBエクスポーターで `ModuleNotFoundError: No module named 'numpy'`。Blender本体確認は成功、GLB生成で停止、監査・レンダリングは未実行。
 - `.github/workflows/dev2-guardrail-candidate-review.yml` に Blender Python環境のNumPy存在確認と不足時のみ導入、再確認を追加（コミット `ceae2475`）。既存草原レビューと同じ依存解決方針。
 - 修正後Runの成功は未確認。候補GLBの写実品質未承認、2D配置・3D公開禁止は継続。
+
+
+## 2026-12-25 Blender依存対策の共通化
+- 初回ガードレールRun `51719046959` の NumPy不足を受け、共通Composite Action `.github/actions/setup-blender-glb/action.yml` を作成（`aa5203bd`）。Blender、Blender PythonのNumPy、GLBエクスポーターを実行前検証、不足分のみ導入。
+- ガードレールレビューworkflowを共通アクションへ変更（`5bddd778`）、草原レビューworkflowも変更（`1f5bb816`）。重複した環境導入処理を排除。
+- 詳細設計書 `docs/design/DETAIL-DESIGN.md` に恒久ルールを反映（`a9872aaa`）。
+- 新しい共通ゲートを含むActions: ガードレール Run `51719394463`、草原 Run `51719398985`。確認時点いずれも実行中。結果と個別画像品質は未確認。未承認候補の自動承認・2D配置・3D公開はしない。
