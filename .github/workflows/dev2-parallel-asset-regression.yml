@@ -6,6 +6,9 @@ on:
     paths:
       - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
+      - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/build_meadow_mesh_blender.py'
       - '.github/workflows/dev2-parallel-asset-regression.yml'
 permissions:
   contents: read
