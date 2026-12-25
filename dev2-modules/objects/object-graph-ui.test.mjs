@@ -212,8 +212,9 @@ test('individual nature JPG previews appear on the central object list',()=>{
 });
 test('object-list inline module parses as JavaScript',()=>{
  const html=read('registry.html');
- const match=html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
- assert(match,'inline object-list module missing');
- const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:match[1],encoding:'utf8'});
+ const begin='<script type="module">',end='</script>';
+ const from=html.indexOf(begin),to=html.indexOf(end,from+begin.length);
+ assert(from>=0&&to>from,'inline object-list module missing');
+ const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:html.slice(from+begin.length,to),encoding:'utf8'});
  assert.equal(result.status,0,result.stderr);
 });
