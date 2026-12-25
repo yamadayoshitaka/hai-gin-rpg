@@ -1117,13 +1117,15 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_needs_regeneration",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Third near/mid/far Cycles renders still resemble a flat uniformly brown sheet; wheel ruts visible but no credible granular soil, stones or terrain-edge integration. Photoreal FAIL.",
+        "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
       "name": "土・街道（再構築候補）",
@@ -1161,7 +1163,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "generated:SilverReign/compacted-earth-road-v1",
       "materialLicense": "original-generated-by-project",
       "collision": {
