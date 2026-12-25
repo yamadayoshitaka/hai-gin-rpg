@@ -91,4 +91,47 @@ import json
  "photoPBRVerified":False,"approved":False,"lodPromoted":False,
  "requiresVisualReview":True,"requiresMobileReview":True
 },indent=2))
-print("TREE_FOLIAGE_ATLAS_UNAPPROVED",args.species,4)
+# Export a separate, UNAPPROVED mid/far GLB with 3 crossed planes per cluster.
+# UVs point into the 2x2 atlas. This never replaces the near 3D leaf GLB.
+for obj in list(bpy.data.objects):
+ if obj.type=="MESH":bpy.data.objects.remove(obj,do_unlink=True)
+tex=bpy.data.images.load(str(out/(args.species+"-foliage-atlas-unapproved.png")),check_existing=False)
+mat=bpy.data.materials.new("UNAPPROVED_ATLAS_ALPHA")
+mat.use_nodes=True
+bsdf=mat.node_tree.nodes.get("Principled BSDF")
+image_node=mat.node_tree.nodes.new("ShaderNodeTexImage");image_node.image=tex
+mat.node_tree.links.new(image_node.outputs["Color"],bsdf.inputs["Base Color"])
+mat.node_tree.links.new(image_node.outputs["Alpha"],bsdf.inputs["Alpha"])
+mat.surface_render_method="DITHERED"
+mat.use_backface_culling=False
+verts=[];faces=[];uvs=[]
+for tile in range(4):
+ # Four independently rotatable clusters arranged as a sample foliage crown.
+ cx=(-.75 if tile%2==0 else .75);cy=(-.55 if tile//2==0 else .55)
+ for direction in range(3):
+  angle=direction*math.pi/3+tile*.21
+  dx=math.cos(angle)*.68;dy=math.sin(angle)*.68
+  base=len(verts)
+  verts.extend([(cx-dx,cy-dy,-.65),(cx+dx,cy+dy,-.65),
+                (cx+dx,cy+dy,.65),(cx-dx,cy-dy,.65)])
+  faces.append((base,base+1,base+2,base+3))
+  u0=(tile%2)*.5;u1=u0+.5
+  v0=(1-tile//2)*.5;v1=v0+.5
+  uvs.append(((u0,v0),(u1,v0),(u1,v1),(u0,v1)))
+mesh=bpy.data.meshes.new("MID_FAR_ONLY_CROSSED_PLANES")
+mesh.from_pydata(verts,[],faces);mesh.materials.append(mat)
+uv_layer=mesh.uv_layers.new(name="FoliageAtlasUV")
+for polygon,coords in zip(mesh.polygons,uvs):
+ for loop_index,uv in zip(polygon.loop_indices,coords):
+  uv_layer.data[loop_index].uv=uv
+obj=bpy.data.objects.new("UNAPPROVED_MID_FAR_FOLIAGE",mesh)
+bpy.context.collection.objects.link(obj)
+bpy.ops.object.select_all(action="DESELECT")
+obj.select_set(True);bpy.context.view_layer.objects.active=obj
+bpy.ops.export_scene.gltf(filepath=str(out/(args.species+"-midfar-unapproved.glb")),
+ export_format="GLB",use_selection=True,export_materials="EXPORT")
+import struct
+glb=(out/(args.species+"-midfar-unapproved.glb")).read_bytes()
+assert struct.unpack_from("<4sII",glb)==(b"glTF",2,len(glb))
+assert len(glb)>2000
+print("TREE_FOLIAGE_ATLAS_UNAPPROVED",args.species,4,"MIDFAR_GLB",len(glb))
