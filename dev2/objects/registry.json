@@ -2298,68 +2298,6 @@
       "revisesObjectId": "NATURE_REBUILD_GRASS"
     },
     {
-      "id": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
-      "name": "広葉樹（新形状・未合格）",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "active": true,
-      "status": "candidate",
-      "approved": false,
-      "registrationReady": false,
-      "viewerEnabled": true,
-      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
-      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.json",
-      "candidateRevision": "c0813b17a8ea1d9401a6f1f786d3293a64c151d5b636d76db429d42409b01c0e",
-      "qualityReview": {
-        "photorealistic": false,
-        "geometry": false,
-        "pbrMaterials": false,
-        "seams": false,
-        "mobilePerformance": false,
-        "evidence": "CI prototype only; visual and mobile reviews pending"
-      },
-      "dimensions": {
-        "species": "broadleaf",
-        "height_m": 12.0,
-        "crown_width_m": 8.0,
-        "trunk_diameter_m": 0.55,
-        "clear_stem_m": 3.0
-      },
-      "visualReview": "pending",
-      "source": "dev2-volumetric-trees.yml"
-    },
-    {
-      "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
-      "name": "針葉樹（新形状・未合格）",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "active": true,
-      "status": "candidate",
-      "approved": false,
-      "registrationReady": false,
-      "viewerEnabled": true,
-      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
-      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
-      "candidateRevision": "dc43ab8d38bd5286b798e67a961fcbff5d16915a49584988559c31472f1baaa8",
-      "qualityReview": {
-        "photorealistic": false,
-        "geometry": false,
-        "pbrMaterials": false,
-        "seams": false,
-        "mobilePerformance": false,
-        "evidence": "CI prototype only; visual and mobile reviews pending"
-      },
-      "dimensions": {
-        "species": "conifer",
-        "height_m": 16.0,
-        "crown_width_m": 5.5,
-        "trunk_diameter_m": 0.45,
-        "clear_stem_m": 2.0
-      },
-      "visualReview": "pending",
-      "source": "dev2-volumetric-trees.yml"
-    },
-    {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
@@ -2814,6 +2752,78 @@
         "runtimeEnabled": true
       },
       "revisesObjectId": "NATURE_REBUILD_RIVER"
+    },
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "name": "広葉樹（新形状・未合格）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.json",
+      "candidateRevision": "b8c751ff8ccbf61924c4df5515d97b1d87d2a1f66238791a5ee7c4f8bd09812f",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "CI prototype only; visual and mobile reviews pending"
+      },
+      "dimensions": {
+        "species": "broadleaf",
+        "height_m": 12.0,
+        "crown_width_m": 8.0,
+        "trunk_diameter_m": 0.55,
+        "clear_stem_m": 3.0
+      },
+      "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png"
+      },
+      "source": "dev2-volumetric-trees.yml"
+    },
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "name": "針葉樹（新形状・未合格）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
+      "candidateRevision": "64dbe5bf464751be7a59f6907a012827ca600854e8321551aabc9358404ef080",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "CI prototype only; visual and mobile reviews pending"
+      },
+      "dimensions": {
+        "species": "conifer",
+        "height_m": 16.0,
+        "crown_width_m": 5.5,
+        "trunk_diameter_m": 0.45,
+        "clear_stem_m": 2.0
+      },
+      "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png"
+      },
+      "source": "dev2-volumetric-trees.yml"
     }
   ]
 }

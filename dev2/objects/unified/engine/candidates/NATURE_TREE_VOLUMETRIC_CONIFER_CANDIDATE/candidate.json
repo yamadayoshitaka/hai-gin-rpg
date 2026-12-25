@@ -8,7 +8,7 @@
     "clear_stem_m": 2.0
   },
   "measuredBoundsM": {
-    "height": 15.999999463558197,
+    "height": 15.999998807907104,
     "width": 5.500000238418579
   },
   "triangles": 19320,
@@ -23,6 +23,6 @@
     "NO_MOBILE_PERFORMANCE_TEST",
     "NO_INDIVIDUAL_VIEWER_REVIEW"
   ],
-  "geometryMethod": "staggered tapered branching and batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
+  "geometryMethod": "staggered tapered branching, randomized vertical limb angles, varied branch reach and twig attachments, batched individual 3D leaf blades / radial conifer needle sprays; no alpha cards",
   "model": "conifer-near-prototype.glb"
 }

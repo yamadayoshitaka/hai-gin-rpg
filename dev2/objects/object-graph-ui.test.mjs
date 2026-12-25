@@ -8,7 +8,7 @@ test('object list uses central graph and links to the individual GLB viewer',()=
  const page=read('registry.html');
  assert(page.includes('buildObjectGraph'));
  assert(page.includes("new URL('./viewer.html',location.href)"));
- assert(page.includes('登録済み（品質合格とは別）'));
+ assert(page.includes('個別3D確認のみ・2D配置不可'));
  assert(page.includes('isPhotorealisticApproved(x)'));
  assert(page.includes('未審査または不合格・2D配置不可'));
  assert(page.includes('reviewImages?.near'));
@@ -195,7 +195,7 @@ test('inactive unapproved GLB candidates remain visible for 3D review but cannot
  assert(page.includes("x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')"));
  assert(page.includes("graph.resolve(x.id,{allowCandidate:true})"));
  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)'));
- assert(page.includes('未承認・個別3D確認のみ'));
+ assert(page.includes('個別3D確認のみ・2D配置不可'));
  const data=JSON.parse(read('registry.json'));
  const candidate=data.items.find(x=>x.status==='candidate'&&x.active===false&&x.viewerEnabled===true&&x.candidateModel);
  assert(candidate,'expected inactive candidate in master');
@@ -248,4 +248,65 @@ test('every inventory GLB quality link targets dedicated viewer, never physics e
  assert(page.includes('個別GLB品質確認（物理検証とは別）'));
  assert(!page.includes("reviewTarget='./unified/engine/index.html"));
  assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
+});
+
+test('inactive tree candidates remain in GLB review and JPG evidence gallery, not 2D',()=>{
+ const page=read('registry.html');const viewer=read('viewer.html');
+ assert(page.includes('const reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok'));
+ assert(page.includes('const candidateReview=x.status===\'candidate\'&&x.viewerEnabled===true'));
+ assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
+ assert(viewer.includes('(?:jpg|png)'));
+ const registry=JSON.parse(read('registry.json'));
+ for(const id of ['NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']){
+  const x=registry.items.find(v=>v.id===id);
+  assert(x&&x.active===false&&x.status==='candidate'&&x.viewerEnabled===true,id);
+  assert(buildObjectGraph(registry,{files:[]}).resolve(id,{allowCandidate:true}).ok,id);
+  assert(!mapPreviewObjects(registry).has(id),id);
+ }
+});
+
+test('candidate GLB viewer explicitly distinguishes LOD registration from actual mobile QA',()=>{
+ const page=read('viewer.html');
+ assert(page.includes('未承認候補：GLB形状・LOD・参考画像の閲覧のみ可能'));
+ assert(page.includes('LOD登録値（生成記録・実機性能ではありません）'));
+ assert(page.includes("Number.isFinite(r?.triangles)"));
+ assert(page.includes("const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels"));
+ assert(page.includes('GLB実体確認済み・3D読込中'));
+});
+
+test('all candidate objects are viewer-only, including furniture and guardrails',()=>{
+ const registry=JSON.parse(read('registry.json'));
+ const graph=buildObjectGraph(registry,{files:[]});
+ const placeable=mapPreviewObjects(registry);
+ for(const item of registry.items.filter(x=>x.status==='candidate')){
+  assert(!placeable.has(item.id),'candidate leaked into 2D: '+item.id);
+  if(item.viewerEnabled===true&&item.candidateModel){
+   assert(graph.resolve(item.id,{allowCandidate:true}).ok,'candidate review blocked: '+item.id);
+  }
+ }
+ const source=read('object-graph.mjs');
+ assert(source.includes("row.status==='candidate'||row.approved===false"));
+});
+
+test('inventory review links use registered GLB path and graph for every category',()=>{
+ const page=read('registry.html');
+ assert(page.includes('const reviewAllowed=x.viewerEnabled===true&&reviewResolvable'));
+ assert(page.includes("typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string'"));
+ assert(page.includes('if(reviewAllowed){'));
+ assert(page.includes("const reviewTarget=target.href"));
+ assert(!page.includes("if(candidateReview||selectable&&x.viewerEnabled){"));
+});
+
+test('inventory never advertises an absent near/mid/far GLB LOD',()=>{
+ const page=read('registry.html');
+ assert(page.includes("const lod=(x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level]"));
+ assert(page.includes("if(lod?.repoPath)a.append(link("));
+ assert(!page.includes("for(const level of ['near','mid','far'])a.append(link("));
+});
+
+test('inventory links only when GLB review is resolvable and reports 2D gate honestly',()=>{
+ const html=read('registry.html');
+ assert(html.includes('if(!reviewAllowed){'));
+ assert(html.includes("else a.append(link((x.name||x.id)+' ('+x.id+')',target.href))"));
+ assert(html.includes("canPlace?'2D配置可能':reviewAllowed?'個別3D確認のみ・2D配置不可':'3D確認不可・2D配置不可'"));
 });

@@ -25,6 +25,10 @@ if(item.categoryId==='map_tile'){
 }
 const params=new URLSearchParams(location.search);
 const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels;
+if(item.status==='candidate'){
+ const banner=document.createElement('p');banner.setAttribute('role','status');banner.textContent='未承認候補：GLB形状・LOD・参考画像の閲覧のみ可能。2D配置・物理実行・品質合格扱いは禁止。';banner.style.cssText='padding:8px 12px;border:1px solid #8b7845;border-radius:6px;margin:8px 12px';document.getElementById('review-mode').after(banner);
+}
+if(availableLods){const metrics=document.createElement('p');metrics.style.cssText='font-size:13px;white-space:normal';metrics.textContent='LOD登録値（生成記録・実機性能ではありません）: '+['near','mid','far'].map(k=>{const r=availableLods[k];return k+': '+(Number.isFinite(r?.triangles)?r.triangles.toLocaleString()+' triangles':'未登録');}).join(' / ');document.getElementById('lod-links').after(metrics);}
 if(availableLods){
  const nav=document.getElementById('lod-links');
  for(const lodName of ['near','mid','far']){
@@ -39,10 +43,10 @@ if(item.reviewImages){
  const gallery=document.getElementById('review-images');
  for(const lodName of ['near','mid','far']){
   const preview=item.reviewImages[lodName];
-  if(typeof preview!=='string'||!/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/(near|mid|far)\.png$/.test(preview))continue;
+  if(typeof preview!=='string'||!/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/(near|mid|far)\.(?:jpg|png)$/.test(preview))continue;
   const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:112px;max-width:160px';
   const img=document.createElement('img');img.src='./'+preview;img.alt=lodName+' LODの生成時参考画像';img.loading='lazy';img.style.cssText='width:100%;height:92px;object-fit:contain;border:1px solid #555';
-  const caption=document.createElement('figcaption');caption.textContent=lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
+  const caption=document.createElement('figcaption');const isTreeAngles=id.startsWith('NATURE_TREE_VOLUMETRIC_');caption.textContent=isTreeAngles?({near:'正面 0°',mid:'側面 120°',far:'背面側 240°'})[lodName]+'（同一GLB・Cycles）':lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
  }
 }
 let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
