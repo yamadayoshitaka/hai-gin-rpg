@@ -503,3 +503,9 @@
 - `audit_asset_categories.py` に `--registry` を追加し、map_tile全件のID・状態・GLB参照を読取専用で棚卸し。存在するGLBのみ構文/SHA等を検査し、checkout内欠損は `NOT_PRESENT_IN_CHECKOUT` として記録。候補未生成を自動削除・承認しない。コミット `7580577ba540fc21e00a0e50e8c8452ae16eb722`。
 - 並列Actionsから共通マスタを指定するよう変更。コミット `524a37d27b81becc906deb575e0ac723c5be1bfb`。分類別フィルタ、参照GLBの網羅、LODの全スキーマ対応、画像評価・自動修正は未完了。品質ゲートを変更していない。
 - 新規Run最終結果・実描画・公開は未確認。
+
+
+## 2026-12-25 共通マスタLOD監査の実スキーマ対応
+- `registry.json` の map_tile に `activeModel` / `candidateModel` / `lodModels.{near,mid,far}.repoPath` / `candidateLodModels.{near,mid,far}.repoPath` が存在することを確認。`audit_asset_categories.py` に参照列挙・checkoutルート解決・SHA-256期待値照合・カテゴリ別抽出を追加（`9c81c2152bcb0dfd9f45108b1b68627c011d7bd4`）。
+- 樹木は `generationRecipeKey` が無くても `NATURE_TREE_` IDで対象化。登録済み良品は保護。マスタに登録されたGLBの実描画品質や欠損を自動修正する段階ではない。
+- Run `51717874544` は確認時点で5カテゴリ成功、other_terrain実行中。最新コミットのRunとは異なる。新規監査の完了結果・公開は未確認。
