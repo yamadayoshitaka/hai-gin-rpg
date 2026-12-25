@@ -39,6 +39,19 @@ class PBRSourceTests(unittest.TestCase):
             self.assertFalse(result["pbrVerified"])
             self.assertTrue(result["syntheticFixture"])
 
+    def test_real_looking_url_never_auto_approves_photo_or_license(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = self.make_bundle(root)
+            for item in manifest.values():
+                item["sourceUrl"] = "https://textures.example-assets.invalid/forest"
+                item["sourceTitle"] = "Photographic bark and foliage"
+            (root / "manifest.json").write_text(json.dumps(manifest))
+            result = validate_bundle(root)
+            self.assertFalse(result["pbrVerified"])
+            self.assertFalse(result["syntheticFixture"])
+            self.assertTrue(result["requiresManualPhotoAndLicenseReview"])
+
     def test_missing_provenance_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
