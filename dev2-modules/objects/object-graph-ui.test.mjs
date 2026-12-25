@@ -249,3 +249,18 @@ test('every inventory GLB quality link targets dedicated viewer, never physics e
  assert(!page.includes("reviewTarget='./unified/engine/index.html"));
  assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
 });
+
+test('inactive tree candidates remain in GLB review and JPG evidence gallery, not 2D',()=>{
+ const page=read('registry.html');const viewer=read('viewer.html');
+ assert(page.includes('const reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok'));
+ assert(page.includes('const candidateReview=x.status===\'candidate\'&&x.viewerEnabled===true'));
+ assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
+ assert(viewer.includes('(?:jpg|png)'));
+ const registry=JSON.parse(read('registry.json'));
+ for(const id of ['NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']){
+  const x=registry.items.find(v=>v.id===id);
+  assert(x&&x.active===false&&x.status==='candidate'&&x.viewerEnabled===true,id);
+  assert(buildObjectGraph(registry,{files:[]}).resolve(id,{allowCandidate:true}).ok,id);
+  assert(!mapPreviewObjects(registry).has(id),id);
+ }
+});
