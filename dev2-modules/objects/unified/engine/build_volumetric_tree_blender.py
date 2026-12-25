@@ -63,12 +63,12 @@ for tier in range(tiers):
     tapered(p,end,.025,.004,bark,5)
     if args.species=="conifer":
      # Volumetric needle clusters, not crossed alpha cards.
-     for n in range(2):
-      pos=p.lerp(end,(n+.55)/2)
+     for n in range(1):
+      pos=p.lerp(end,.72)
       blob(pos,(branch_len*.17,branch_len*.095,branch_len*.085),foliage[(tier+k+n)%3],1)
     else:
      for n in range(2):
-      pos=p.lerp(end,(n+.6)/2)
+      pos=p.lerp(end,.72)
       blob(pos,(branch_len*.19,branch_len*.18,branch_len*.16),foliage[(tier+k+n)%3],1)
 # Join for reduced draw calls. Prototype retains explicit fail-closed quality metadata.
 bpy.ops.object.select_all(action="DESELECT")
