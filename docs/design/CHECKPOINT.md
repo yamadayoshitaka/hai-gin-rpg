@@ -1607,3 +1607,9 @@
 - Run `51784515202`: all five parallel generator jobs and registry registration succeeded; NATURE_REBUILD_ROCK_REVISION cycle 5 GLB and near/mid/far JPGs are present.
 - Direct Cycles JPG review: near/mid still have pronounced artificial stacked horizontal ledges; far LOD shows smeared latitude/polar texture and coarse silhouette. Photoreal **FAIL** after five iterations. Registry commit `d3e8a678` sets visualReview=rejected, photorealRevisionState=rejected_max_revisions_exhausted, approved=false. Do not reset revision count or regenerate under this approach; redesign the boulder topology/texture mapping as a separate explicit design decision.
 - Road and river second cycles rejected, third-cycle run `51784564320` in progress at checkpoint. Review fresh JPGs after registration before any approval. Public publish run `51784764927` still in progress; deployed 2D→3D scene remains unverified.
+
+## 2026-12-25 road source independence (user-authorized original generation)
+- Road third revision failed before Blender: ambientCG Ground039 download timed out on all four attempts in run `51784564320`; this was a source-network failure, not a geometry acceptance.
+- User explicitly authorized creating the road material if source unavailable. Commit `93802cb5` implements deterministic locally generated Ground039 PBR color, normal, roughness and height maps with wheel ruts; `71985bff` corrects source JSON formatting. Provenance is `generated:SilverReign/compacted-earth-road-v1`, expressly NOT ambientCG photography/CC0 download.
+- Existing quality gate remains unchanged: generated GLB must be registered, visually reviewed near/mid/far, and approved before 2D placement and 3D display. Never mark this synthetic material as photo-sourced or pre-approved.
+- Runs `51786019855` and `51785997434` started for regression/generation; outcomes and public deploy remain to verify. Rock cycle 5 is terminal rejected; never reset it.
