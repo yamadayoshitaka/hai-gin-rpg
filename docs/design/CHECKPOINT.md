@@ -1432,3 +1432,9 @@
 - Run 51773078633 のObject graph unit testsは87件中86件成功・1件失敗。失敗は object-graph.test.mjs の `candidate remains inspectable but cannot be placed without evidenced photoreal quality review` で、品質フラグのみを設定したstatus=candidateの2D配置を期待する旧テストが新規fail-closed仕様と矛盾したため。実装の品質ゲートは緩和しない。
 - commit 84b80b18b3d17fcfbdf8049eb6dadc1942df49b9: candidateは品質フラグだけでは配置不可、status=approvedかつapproved=trueの審査済みデータでのみ2D配置できるよう回帰テスト期待値を是正。
 - 再監査Run 51773202416 は確認時点queued。合格結果、dev2統合、公開画面でのGLB表示は未確認。
+
+
+### 2026-12-25 オブジェクト本体・樹冠の写実改善第2段
+- commit 53d74481c60a65711bc909adf6c462e64d6b7fbe: build_volumetric_tree_blender.pyで針葉樹/広葉樹の枝長を枝単位でばらつかせ、小枝の取り付け位置を分散。棚状針葉樹・球状の規則的葉塊を低減する狙い。枝/小枝/葉の生成個数を変更せず、GLBポリゴン予算と実寸検証は維持。
+- commit 76e27fe08e986381fbf485cf89171320ba434a60: qa/test_tree_master_viewer_route.pyの生成式検証を新アルゴリズムに追従。Run 51773377966は確認時点queued。直前のRun 51773360816は新しい変更によりcancelled。
+- 実際のCycles 3方向画像とGLB三角形数、樹冠の写実判定はRun完了後の証拠確認が必要。写真PBR実素材、Pixel 8a実機描画は未検証。品質未合格候補としてマスタ一覧・個別3Dレビューのみ、2D配置/3D本番への昇格禁止。
