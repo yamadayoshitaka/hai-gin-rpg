@@ -103,7 +103,8 @@ for tier in range(tiers):
  count=5 if args.species=="conifer" else 7
  phase=rng.uniform(0,2*math.pi)
  for k in range(count):
-  angle=phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
+  # Phyllotactic spiral avoids stacked five-spoke branch rings while keeping mesh budget fixed.
+  angle=(tier*count+k)*2.399963229728653+phase*.12+rng.uniform(-.14,.14) if args.species=="conifer" else phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
   branch_len=reach*rng.uniform(.58,1.05)
   direction=Vector((math.cos(angle),math.sin(angle),0))
   origin=Vector((0,0,z+rng.uniform(-.72,.72) if args.species=="conifer" else z+rng.uniform(-.32,.32)))
