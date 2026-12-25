@@ -1117,13 +1117,14 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_max_cycles",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": null,
+        "rejectionReason": "Fifth and final near/mid/far Cycles images still resemble a thin isolated brown slab. Road geometry, aggregate size and seamless terrain connection are not photoreal. Five revision attempts exhausted; require architecture redesign, not automatic retry."
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
       "name": "土・街道（再構築候補）",
@@ -1161,7 +1162,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "generated:SilverReign/compacted-earth-road-v2",
       "materialLicense": "original-generated-by-project",
       "collision": {
