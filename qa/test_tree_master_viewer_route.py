@@ -1,0 +1,58 @@
+"""Fail-closed check: tree candidate GLBs must be registered before viewer, never placeable."""
+import json
+import pathlib
+import struct
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OBJECTS = ROOT / "dev2-modules/objects"
+
+
+class TreeMasterViewerRouteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registry = json.loads((OBJECTS / "registry.json").read_text(encoding="utf-8"))
+        cls.viewer = (OBJECTS / "viewer.html").read_text(encoding="utf-8")
+        cls.listing = (OBJECTS / "registry.html").read_text(encoding="utf-8")
+        cls.graph = (OBJECTS / "object-graph.mjs").read_text(encoding="utf-8")
+
+    def test_both_tree_candidates_registered_with_actual_glb(self):
+        ids = [x["id"] for x in self.registry["items"]]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate central master IDs")
+        for species in ("BROADLEAF", "CONIFER"):
+            key = f"NATURE_TREE_VOLUMETRIC_{species}_CANDIDATE"
+            item = next(x for x in self.registry["items"] if x["id"] == key)
+            self.assertEqual(item["status"], "candidate")
+            self.assertTrue(item["viewerEnabled"])
+            self.assertFalse(item["approved"])
+            self.assertFalse(item["registrationReady"])
+            self.assertFalse(item["qualityReview"]["photorealistic"])
+            self.assertFalse(item["qualityReview"]["mobilePerformance"])
+            self.assertEqual(item["categoryId"], "map_tile")
+            model = item["candidateModel"]
+            self.assertTrue(model.startswith("unified/engine/candidates/" + key + "/"))
+            data = (OBJECTS / model).read_bytes()
+            self.assertGreater(len(data), 2000)
+            self.assertEqual(struct.unpack_from("<4sII", data), (b"glTF", 2, len(data)))
+            self.assertIn(key, model)
+
+    def test_viewer_and_listing_resolve_only_from_master(self):
+        self.assertIn("fetch('./registry.json", self.viewer)
+        self.assertIn("buildObjectGraph(registry", self.viewer)
+        self.assertIn("graph.resolve(id,{allowCandidate:true})", self.viewer)
+        self.assertIn("model.src=candidateURL.href", self.viewer)
+        self.assertIn("fetchTimeout('./registry.json", self.listing)
+        self.assertIn("graph.resolve(x.id,{allowCandidate:true})", self.listing)
+
+    def test_quality_gate_cannot_place_unapproved_candidates(self):
+        self.assertIn("q?.photorealistic===true", self.graph)
+        self.assertIn("q?.mobilePerformance===true", self.graph)
+        self.assertIn("isPhotorealisticApproved(row)", self.graph)
+        for species in ("BROADLEAF", "CONIFER"):
+            item = next(x for x in self.registry["items"] if x["id"] == f"NATURE_TREE_VOLUMETRIC_{species}_CANDIDATE")
+            self.assertFalse(all(item["qualityReview"].get(k) is True for k in
+                                 ("photorealistic", "geometry", "pbrMaterials", "seams", "mobilePerformance")))
+
+
+if __name__ == "__main__":
+    unittest.main()
