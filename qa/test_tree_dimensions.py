@@ -22,11 +22,14 @@ class TreeDimensionsTests(unittest.TestCase):
                                  crown_width_m=8, trunk_diameter_m=.55,
                                  clear_stem_m=3),
                  measuredBoundsM=dict(height=12, width=8),
-                 pbrEvidence="licensed-source-manifest",
-                 cyclesEvidence="near-multi-angle",
+                 pbrEvidence=dict(pbrVerified=True, syntheticFixture=False, requiresManualPhotoAndLicenseReview=False),
+                 cyclesEvidence=dict(renderFilesValidated=True, reviewedBy="human-review"),
                  photorealismVerified=False)
         self.assertEqual(validate_candidate_metadata(m).height_m, 12)
         for change in (dict(approved=True), dict(pbrEvidence=""),
+                       dict(pbrEvidence="licensed-source-manifest"),
+                       dict(cyclesEvidence="near-multi-angle"),
+                       dict(pbrEvidence=dict(pbrVerified=True, syntheticFixture=True, requiresManualPhotoAndLicenseReview=False)),
                        dict(measuredBoundsM=dict(height=5.6, width=8)),
                        dict(photorealismVerified=True)):
             bad = dict(m, **change)
