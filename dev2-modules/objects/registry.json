@@ -1504,26 +1504,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_SHRUB"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "revision_4_rejected_revision_5_allowed",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": {
-          "result": "rejected",
-          "revision": 4,
-          "images": [
-            "near.jpg",
-            "mid.jpg",
-            "far.jpg"
-          ],
-          "reason": "Water appears dark grey and granular, lacking realistic reflections, transparency, flow, and natural riverbanks.",
-          "reviewer": "ChatGPT visual inspection 2026-12-25",
-          "designCommit": "3fce77e9ca7890e18c05f14b79e9f6999a0482ba"
-        }
+        "evidence": null
       },
       "id": "NATURE_REBUILD_RIVER_REVISION",
       "name": "川・流水（再構築候補）",
@@ -1533,21 +1522,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/candidate.json",
-      "candidateRevision": "50486e08aeb9c7597df44534ed24aa1f51fc82e6a937a412c073105b2f6a03e4",
+      "candidateRevision": "56a2a8da4a26071bdbedef1cc42ac92a8f0e97a90a9b538ddfbd356023e9eeac",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
-          "sha256": "50486e08aeb9c7597df44534ed24aa1f51fc82e6a937a412c073105b2f6a03e4",
+          "sha256": "56a2a8da4a26071bdbedef1cc42ac92a8f0e97a90a9b538ddfbd356023e9eeac",
           "triangles": 16384
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
-          "sha256": "6afd4988347f930ceac3efcb35f323b347155afd1c68eac315ef07cfea353a86",
+          "sha256": "867edd885d1a0015400cbb6b4df8ecc103e1f76d54c031413fa06a8365c045d7",
           "triangles": 4096
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
-          "sha256": "5b7da63c2c92326f86f52135ab88e3558a7e71ea3528a7aa39dee5ccb31f3e49",
+          "sha256": "069377ec6f8dffc7100177716f7bd9efef415d31ecb45e1b8d7ffc1cd85f7361",
           "triangles": 784
         }
       },
@@ -1561,7 +1550,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "https://ambientcg.com/get?file=Ground021_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
