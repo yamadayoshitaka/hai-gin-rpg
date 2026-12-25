@@ -591,3 +591,9 @@
 - 実行例 `blender -b -t 2 --python dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py -- /tmp/guardrail-review [road_points.json]`。入力点数2～256、重複点・非有限座標拒否。
 - `approvalRequired=true`、`registrationReady=false`、`publicationAllowed=false` 固定。既存 `FIELD_GUARDRAIL_001` マスタ・GLB・2D原本を上書きしない。写実PBR実画像・LOD・衝突判定・曲率継ぎ目・実機検証は未完了。
 - Blender実行・生成GLBレビュー・Actions成功・DEV2 Pages公開は未確認。品質合格後にのみオブジェクト一覧→2D配置→3D読込へ進む。
+
+
+## 2026-12-25 ガードレールBlender Actions生成・監査・画像化
+- `.github/workflows/dev2-guardrail-candidate-review.yml` 新設（コミット `5ab3e0f0`）。`dev2-objects` の生成器/ワークフロー変更時と手動起動で実行。
+- Blenderの存在確認、不足時のみ導入、曲線・勾配ガードレール候補GLB生成、GLB構造・三角形・候補未承認/配置不可・マスタ未承認の確認、個別レビューPNGレンダリング、成果物アップロードを一連で行う。
+- 起動Run `51719046959` は確認時点 `queued`。成功・GLB・画像の実物検査は未確認。現段階で自動承認、2D配置、3D公開はしない。
