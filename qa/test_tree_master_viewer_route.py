@@ -107,6 +107,17 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
         self.assertLess(registration.index("REFUSE_OVERWRITE_GOOD_ASSET"),
                         registration.index('(destination / "candidate.glb").write_bytes(glb)'))
 
+    def test_conifer_main_limb_foliage_is_outside_twig_loops(self):
+        import ast
+        source = (OBJECTS / "unified/engine/build_volumetric_tree_blender.py").read_text(encoding="utf-8")
+        ast.parse(source)
+        self.assertIn("Add main-limb needle coverage once per branch", source)
+        marker = source.index("  # Add main-limb needle coverage once per branch")
+        self.assertIn("  if args.species==\"conifer\":", source[marker:marker + 250])
+        self.assertIn("   for needle in range(2):", source[marker:marker + 250])
+        self.assertNotIn("    for needle in range(2):", source[marker:marker + 250])
+        self.assertLess(marker, source.index("flush_leaves()\n# Join"))
+
     def test_quality_gate_cannot_place_unapproved_candidates(self):
         self.assertIn("q?.photorealistic===true", self.graph)
         self.assertIn("q?.mobilePerformance===true", self.graph)
