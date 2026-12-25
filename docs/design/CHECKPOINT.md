@@ -1336,3 +1336,11 @@
 - 既存共通マスタには承認済み広葉樹 NATURE_TREE_BROADLEAF_001 と針葉樹 NATURE_TREE_CONIFER_001 の近/中/遠LOD GLBが保存済み。新型 volumetric 2件はcandidate/未合格のため未配置。
 - commit 6d504f83e5009cd8d06f01cdf636619ddff23d96: 唯一の2D正本 dev2-modules/objects/map-studio/erindor-field.json に草原/道路120セル（x55..66,z39..48）と承認済み樹木7本（広葉樹4、針葉樹3）を配置。既存配置0件を確認してから追加。新テストマップ無し。全127配置。
 - 未完了：2DコンパイルのActions実行確認、3D実描画のスクリーンショット検査、統合dev2と公開先への反映。現段階で公開済みと断定しない。
+
+
+### 2026-12-25 オブジェクト一覧最優先の実装・検証
+- 原因: registry.html の valid() が inactive candidate を一律除外し、共通マスタの未承認GLBを一覧/個別3D確認へ出せなかった。reviewImages.near の near.jpg も near.png のみ許可していたため画像非表示。
+- 変更: commit 44b1b4c0b906674bd4b7f1e865239a63d402aad4 により候補一覧・JPGプレビュー・未承認/配置可能件数を追加。未承認候補は mapPreviewObjects の2D配置ゲートを引き続き通さない。
+- 回帰: commit 72fe8b1d1c8629679afe099f9dcb2f39a511711a で候補表示・2D禁止・JPG・JS構文テストを追加。commit fc6c854df896efdc41ba8f4fc515caed5d0c2131 でテストのスクリプト抽出を堅牢化。
+- 設計書: commit 1a27b4382e67e5697ca9aba37cc0afa7f664a447。旧DEV/STAGE/PROD/MAIN/OW未変更。
+- Actions実行: 72fe8b1dのpushでREG04 51767042307 success、REG07 51767041899 success。REG05 51767041714、graph audit 51767041721、統合 51767041681 は確認時点で実行中。全テスト・dev2統合・Pages公開・実画面検証は未確認であり完了扱いにしない。
