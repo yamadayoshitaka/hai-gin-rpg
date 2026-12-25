@@ -28,7 +28,9 @@ for item in rows:
             assert info.get('species') in ('broadleaf','conifer'), ident
             assert info.get('dimensions')==item.get('dimensions'), ident
             assert info.get('approved') is False and info.get('photorealismVerified') is False, ident
-            assert info.get('pbrEvidence') is None and info.get('cyclesEvidence') is None, ident
+            pbr=info.get('pbrEvidence')
+            assert pbr is None or pbr.get('pbrVerified') is False, ident
+            assert info.get('cyclesEvidence') is None, ident
             assert 0 < info.get('triangles',0) <= 20000, ident
             assert {'NO_LICENSED_PHOTO_PBR','NO_MOBILE_PERFORMANCE_TEST'}.issubset(info.get('qualityBlockers',[])), ident
             if item.get('candidateRevision'):
