@@ -71,7 +71,7 @@ for j in range(10):
  z0=height*j/10;z1=height*(j+1)/10
  tapered((0,0,z0),(0,0,z1),diameter*.5*(1-.82*j/10),diameter*.5*(1-.82*(j+1)/10),bark,10)
 # Non-periodic crown: stratified jitter avoids the artificial ring shelves.
-tiers=10 if args.species=="conifer" else 9
+tiers=10 if args.species=="conifer" else 7
 for tier in range(tiers):
  t=(tier+rng.uniform(.20,.78))/tiers
  z=clear+(height-clear)*t
