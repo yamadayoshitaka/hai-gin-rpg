@@ -1420,3 +1420,9 @@
 - commit a7e446489cf89deef092d58201340d3e392532d9: オブジェクト一覧の個別GLB品質確認リンクを全カテゴリ共通の登録GLB・graph解決条件へ統一。
 - commit 4f3fda5f37359ab6be16a065e4a29136ea9b1baa: 全カテゴリ品質確認リンクの回帰テスト。
 - 本変更はdev2-objectsのソース実装・テスト追加まで。Actions結果、dev2統合、公開版HTML/GLB実表示、Pixel 8a確認は未検証。品質ゲート緩和・旧環境変更なし。
+
+
+### 2026-12-25 オブジェクト一覧LODリンクの欠損防止
+- commit 01478abb91b891c4b4cb0be8ca87c2622c3b42c6: 一覧で近/中/遠LODリンクを生成する前に、対応するcandidateLodModels/lodModelsのrepoPath登録を確認。存在しないLODへのリンクを非表示とし、個別GLBビューアの指定LOD未登録エラーを防ぐ。
+- commit 3d00b74ba99df9530c97baea0aac05d6fd3755b8: 欠損LODリンクを表示しない静的回帰テストを追加。
+- 統合Run 51771454746 は最終確認時点でcheckoutステップがin_progressのまま。公開HTML・GLBのHTTP実検証は未達。ソースコミットと公開成功を混同しない。
