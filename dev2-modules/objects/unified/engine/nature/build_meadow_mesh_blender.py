@@ -9,7 +9,23 @@ def mat(name,color,rough=0.88):
  m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
  bs=m.node_tree.nodes.get("Principled BSDF");bs.inputs["Base Color"].default_value=(*color,1);bs.inputs["Roughness"].default_value=rough
  return m
-soil=mat("earth organic brown",(0.18,0.14,0.075));greens=[mat("grass %02d"%i,c) for i,c in enumerate([(0.18,0.31,0.055),(0.24,0.39,0.075),(0.29,0.43,0.09),(0.13,0.26,0.045),(0.38,0.43,0.12)])]
+soil=mat("earth organic brown",(0.18,0.14,0.075))
+# Organic ground variation: reproducible noise and micro-bump, no alpha planes.
+nodes=soil.node_tree.nodes
+noise=nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=55.0
+noise.inputs["Detail"].default_value=4.0;noise.inputs["Roughness"].default_value=.72
+ramp=nodes.new("ShaderNodeValToRGB")
+ramp.color_ramp.elements[0].position=.18
+ramp.color_ramp.elements[0].color=(.045,.052,.019,1)
+ramp.color_ramp.elements[1].position=.78
+ramp.color_ramp.elements[1].color=(.25,.22,.105,1)
+soil.node_tree.links.new(noise.outputs["Fac"],ramp.inputs["Fac"])
+soil.node_tree.links.new(ramp.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
+bump=nodes.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18
+bump.inputs["Distance"].default_value=.015
+soil.node_tree.links.new(noise.outputs["Fac"],bump.inputs["Height"])
+soil.node_tree.links.new(bump.outputs["Normal"],nodes.get("Principled BSDF").inputs["Normal"])
+greens=[mat("grass %02d"%i,c) for i,c in enumerate([(0.18,0.31,0.055),(0.24,0.39,0.075),(0.29,0.43,0.09),(0.13,0.26,0.045),(0.38,0.43,0.12)])]
 stem=mat("flower stems",(0.20,0.34,0.07));white=mat("white petals",(0.91,0.89,0.73));yellow=mat("yellow petals",(0.92,0.72,0.12));violet=mat("violet petals",(0.44,0.25,0.65))
 verts=[];faces=[];indices=[]
 materials=[soil,*greens,stem,white,yellow,violet]
@@ -75,5 +91,5 @@ for poly,mi in zip(mesh.polygons,indices):poly.material_index=mi
 for m in materials:m.use_backface_culling=False
 bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
-(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"mixed-height-clustered-sward-flower-colonies","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
+(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"organic-soil-noise-bump-clustered-sward","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
