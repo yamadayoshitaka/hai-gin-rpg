@@ -521,3 +521,9 @@
 - `audit_asset_categories.py` の masterInventory に diagnostics を追加。`PATH_OUTSIDE_CHECKOUT`、`NOT_PRESENT_IN_CHECKOUT`、`SHA256_MISMATCH`、`GLB_STRUCTURAL_OR_EVIDENCE_ISSUE` を原因別に記録。コミット `02e95c932a4da9b2a10a992820197cdecfe8eb0e`。
 - 自動修復・承認・マスタ更新は未実施。原因診断のみで既存良品を変更しない。
 - SHAゲート追加コミットのActions Run `51718002780` は確認時点で6ジョブ実行中。完了判定をしていない。
+
+
+## 2026-12-25 GLB構造破損と写実品質証拠の分離
+- Run `51718002780` 全6ジョブ成功。treesログではGLB 10件検査、checkout欠損0、SHA不一致0、従来の structuralIssues 10。これはUV/テクスチャ等の証拠不足を混ぜた数で、破損10件の証拠ではない。
+- `audit_asset_categories.py` に `classify_glb_issues` を追加。GLBヘッダ・チャンク・JSON破損を hardFailures、その他を evidenceGaps に分類。hardFailures と SHA不一致でActions失敗、証拠不足は不合格/未検証のまま記録。コミット `7816d875a3c2d1e916786c86e3b46a7c08862cda`。
+- 既存資産・マスタ・2Dマップ未変更。最新Run検証、画像品質確認、公開は未完了。
