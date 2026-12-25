@@ -1506,13 +1506,24 @@
     {
       "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "revision_4_rejected_revision_5_allowed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 4,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reason": "Water appears dark grey and granular, lacking realistic reflections, transparency, flow, and natural riverbanks.",
+          "reviewer": "ChatGPT visual inspection 2026-12-25",
+          "designCommit": "3fce77e9ca7890e18c05f14b79e9f6999a0482ba"
+        }
       },
       "id": "NATURE_REBUILD_RIVER_REVISION",
       "name": "川・流水（再構築候補）",
@@ -1550,7 +1561,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground021_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
