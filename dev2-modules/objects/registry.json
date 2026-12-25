@@ -6,82 +6,6 @@
   },
   "items": [
     {
-      "id": "BUILDING_DETAILED_001",
-      "name": "2階建て民家（登録家具・内装）",
-      "categoryId": "building",
-      "domain": "building",
-      "candidateModel": "unified/engine/candidates/BUILDING_DETAILED_001/candidate.glb",
-      "candidateRevision": "ca790db7085e980b631892fdc3a95055ceb1fdc5482b7d813340477335b4356d",
-      "activeRevision": null,
-      "status": "candidate",
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "viewerEnabled": true,
-      "referenceAssetId": "BUILDING_REF_001",
-      "viewerMaterialId": "STONE_GREY_DRAFT",
-      "candidateMetadata": "unified/engine/candidates/BUILDING_DETAILED_001/candidate.json",
-      "partDefinition": "unified/engine/candidates/BUILDING_DETAILED_001/assembly.json"
-    },
-    {
-      "id": "PERSON_STRATEGIST_002",
-      "name": "軍師（人体・戦闘モーション新試作）",
-      "categoryId": "person",
-      "domain": "person",
-      "candidateModel": "generated/PERSON_STRATEGIST_002/candidate.glb",
-      "candidateRevision": "3030abb52a93a039ad459a3b54ae913bcbc2b38811e0e2ca0d0a1b2c835a3ffc",
-      "activeRevision": null,
-      "status": "candidate",
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "viewerEnabled": true,
-      "referenceAssetId": "PERSON_REF_001",
-      "viewerMaterialId": "FABRIC_NAVY_COAT",
-      "candidateMetadata": "generated/PERSON_STRATEGIST_002/candidate.json",
-      "partDefinition": "generated/PERSON_STRATEGIST_002/parts.json"
-    },
-    {
-      "id": "PERSON_ENVELOPE_EXPERIMENT_001",
-      "name": "剣士（体型補正・未承認試作）",
-      "categoryId": "person",
-      "domain": "person",
-      "candidateModel": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.glb",
-      "candidateRevision": "1cd98e69397170b3fe438611c9adbb0f697a843884689b758d0190e13f822c48",
-      "activeRevision": null,
-      "status": "candidate",
-      "registrationReady": false,
-      "behaviorVerification": "review_required",
-      "viewerEnabled": true,
-      "referenceAssetId": "PERSON_REF_SWORDSMAN_001",
-      "viewerMaterialId": "FABRIC_NAVY_COAT",
-      "candidateMetadata": "generated/PERSON_ENVELOPE_EXPERIMENT_001/candidate.json",
-      "partDefinition": "generated/PERSON_ENVELOPE_EXPERIMENT_001/parts.json",
-      "mapPreviewDefault": true
-    },
-    {
-      "id": "CHAIR_001",
-      "name": "椅子",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
-      "active": true,
-      "approved": false,
-      "viewerEnabled": true,
-      "candidateModel": "generated/CHAIR_001/candidate.glb",
-      "registrationReady": false
-    },
-    {
-      "id": "TABLE_001",
-      "name": "テーブル",
-      "categoryId": "furniture",
-      "domain": "object",
-      "status": "candidate",
-      "active": true,
-      "approved": false,
-      "viewerEnabled": true,
-      "candidateModel": "generated/TABLE_001/candidate.glb",
-      "registrationReady": false
-    },
-    {
       "id": "FIELD_GUARDRAIL_001",
       "name": "街道ガードレール（木・鉄・石）",
       "categoryId": "building",
@@ -2776,10 +2700,10 @@
       },
       "dimensions": {
         "species": "broadleaf",
-        "height_m": 12.0,
-        "crown_width_m": 8.0,
+        "height_m": 12,
+        "crown_width_m": 8,
         "trunk_diameter_m": 0.55,
-        "clear_stem_m": 3.0
+        "clear_stem_m": 3
       },
       "visualReview": "pending",
       "reviewImages": {
@@ -2812,10 +2736,10 @@
       },
       "dimensions": {
         "species": "conifer",
-        "height_m": 16.0,
+        "height_m": 16,
         "crown_width_m": 5.5,
         "trunk_diameter_m": 0.45,
-        "clear_stem_m": 2.0
+        "clear_stem_m": 2
       },
       "visualReview": "pending",
       "reviewImages": {
