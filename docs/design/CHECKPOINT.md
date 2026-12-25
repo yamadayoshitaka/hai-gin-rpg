@@ -527,3 +527,9 @@
 - Run `51718002780` 全6ジョブ成功。treesログではGLB 10件検査、checkout欠損0、SHA不一致0、従来の structuralIssues 10。これはUV/テクスチャ等の証拠不足を混ぜた数で、破損10件の証拠ではない。
 - `audit_asset_categories.py` に `classify_glb_issues` を追加。GLBヘッダ・チャンク・JSON破損を hardFailures、その他を evidenceGaps に分類。hardFailures と SHA不一致でActions失敗、証拠不足は不合格/未検証のまま記録。コミット `7816d875a3c2d1e916786c86e3b46a7c08862cda`。
 - 既存資産・マスタ・2Dマップ未変更。最新Run検証、画像品質確認、公開は未完了。
+
+
+## 2026-12-25 GLB監査の仕様準拠修正
+- `audit_asset_categories.py`: glTF2.0のmetallic-roughness省略時デフォルトを考慮し `explicitPbrParameters` を別証拠に分離。インデックスなしTRIANGLESをPOSITION accessorから集計。コミット `ff1903cf34868db4d842f3572a4399160c5034e3`。
+- `.github/workflows/dev2-parallel-asset-regression.yml`: Python構文チェックを各並列ジョブの前段に追加。コミット `8870cc86b1bb94e70de7de2f59c9725c804fee5e`。
+- 既存良品/マスタ/2D配置に変更なし。Run `51718121850` は確認時点で実行中（新修正前のRun）。新修正の検証、実画像品質判定、公開は未完了。
