@@ -1438,3 +1438,11 @@
 - commit 53d74481c60a65711bc909adf6c462e64d6b7fbe: build_volumetric_tree_blender.pyで針葉樹/広葉樹の枝長を枝単位でばらつかせ、小枝の取り付け位置を分散。棚状針葉樹・球状の規則的葉塊を低減する狙い。枝/小枝/葉の生成個数を変更せず、GLBポリゴン予算と実寸検証は維持。
 - commit 76e27fe08e986381fbf485cf89171320ba434a60: qa/test_tree_master_viewer_route.pyの生成式検証を新アルゴリズムに追従。Run 51773377966は確認時点queued。直前のRun 51773360816は新しい変更によりcancelled。
 - 実際のCycles 3方向画像とGLB三角形数、樹冠の写実判定はRun完了後の証拠確認が必要。写真PBR実素材、Pixel 8a実機描画は未検証。品質未合格候補としてマスタ一覧・個別3Dレビューのみ、2D配置/3D本番への昇格禁止。
+
+
+### 2026-12-25 オブジェクト一覧優先・他カテゴリ独立並列検査
+- 最新DETAIL-DESIGN MUST 1〜7と実装を照合。優先順を「一覧の正しい個別GLBリンク/品質状態表示→各オブジェクト本体の生成・個別検査→2D配置→3D表示」とし、他カテゴリの独立監査は停止しない。
+- commit dc3d0df248298347a19e7541bf64715b2c039ab0: registry.htmlのタイトルリンクをreviewAllowed時のみ有効化。候補や未合格を「登録済み」とだけ表示せず、2D配置可能/個別3Dのみ/3D不可を分離。
+- commit f60edabfd353aae3eb497eb16f468265e4177f72: 一覧のリンク・品質状態表示の回帰テスト追加。
+- commit ab8c5f596a2be9d4b147850b924feaf3f4c461fa: dev2-parallel-asset-regression.ymlの6カテゴリ（vegetation,trees,rock_mountain,roads,water,other_terrain）を一覧/グラフ更新でも実行し、各JSONレポートの存在と構文を検査。カテゴリ別検査の失敗は他カテゴリの生成を停止させない。
+- 上記はソースコミット完了。Actionsの成功、GLB実生成・Cycles目視、統合・公開・Pixel 8aの表示は未確認。未合格候補の2D配置禁止と既存良品保護を継続。
