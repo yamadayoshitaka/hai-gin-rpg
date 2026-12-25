@@ -1426,3 +1426,9 @@
 - commit 01478abb91b891c4b4cb0be8ca87c2622c3b42c6: 一覧で近/中/遠LODリンクを生成する前に、対応するcandidateLodModels/lodModelsのrepoPath登録を確認。存在しないLODへのリンクを非表示とし、個別GLBビューアの指定LOD未登録エラーを防ぐ。
 - commit 3d00b74ba99df9530c97baea0aac05d6fd3755b8: 欠損LODリンクを表示しない静的回帰テストを追加。
 - 統合Run 51771454746 は最終確認時点でcheckoutステップがin_progressのまま。公開HTML・GLBのHTTP実検証は未達。ソースコミットと公開成功を混同しない。
+
+
+### 2026-12-25 オブジェクトグラフ監査失敗の原因修正
+- Run 51773078633 のObject graph unit testsは87件中86件成功・1件失敗。失敗は object-graph.test.mjs の `candidate remains inspectable but cannot be placed without evidenced photoreal quality review` で、品質フラグのみを設定したstatus=candidateの2D配置を期待する旧テストが新規fail-closed仕様と矛盾したため。実装の品質ゲートは緩和しない。
+- commit 84b80b18b3d17fcfbdf8049eb6dadc1942df49b9: candidateは品質フラグだけでは配置不可、status=approvedかつapproved=trueの審査済みデータでのみ2D配置できるよう回帰テスト期待値を是正。
+- 再監査Run 51773202416 は確認時点queued。合格結果、dev2統合、公開画面でのGLB表示は未確認。
