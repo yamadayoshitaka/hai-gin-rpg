@@ -50,6 +50,23 @@ class AuditGlbTest(unittest.TestCase):
         self.assertEqual(result["invalidAccessorIndices"], [0])
         self.assertFalse(result["checks"]["accessorReferencesValid"])
 
+    def test_existing_guardrail_is_roads_only_and_unapproved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "dev2-modules" / "objects"
+            root.mkdir(parents=True)
+            registry = root / "registry.json"
+            registry.write_text(json.dumps({"items": [
+                {"id": "FIELD_GUARDRAIL_001", "categoryId": "building",
+                 "placementRole": "road_guardrail", "approved": False,
+                 "candidateModel": "generated/FIELD_GUARDRAIL_001/candidate.glb"}
+            ]}), encoding="utf-8")
+            roads = audit.inventory_registry(registry, "roads")
+            trees = audit.inventory_registry(registry, "trees")
+            self.assertEqual(roads["mapTileCount"], 1)
+            self.assertEqual(trees["mapTileCount"], 0)
+            self.assertFalse(roads["items"][0]["approved"])
+            self.assertEqual(roads["summary"]["missingInCheckout"], 1)
+
     def test_truncated_header_is_hard_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "bad.glb"
