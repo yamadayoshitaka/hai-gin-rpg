@@ -1160,3 +1160,11 @@
 - Run `51753923109` は照会時点dimensions success、両prototypes in_progress。Run `51754022635` はdimensions in_progress。現時点で新たな品質合格は確認していない。
 - 針葉樹の枝長乱数を`reach * uniform(.58,1.05)`から`reach * uniform(.72,1.08)`へ調整。幹近くの空隙を補うために樹冠内の葉配置の到達範囲を調整する試行。枝本数/葉枚数は不変、Blender Pythonのみ、追加費用無し。commit `363ac4348f419165161777688848e1a51fdf97b8`。品質効果は新しいCycles画像で判定する。
 - 写真PBRの実素材、個別GLB写実合格、Pixel 8a性能は未達。候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 実画像監査：樹冠生成方式の刷新が必要
+- Run `51754104620` dimensions/broadleaf/conifer SUCCESS、register-candidates照会時点pending。Run `51754104616` verify/integrate SUCCESS。
+- Artifacts `17836530627`（針葉樹）、`17835498955`（広葉樹）を実際に取得し、GLBメタデータとCycles 0/120/240度の計6枚を目視。針葉樹19320tri/16m×5.5m、広葉樹16740tri/12m×8m。寸法・三角形数PASS。**両方写実FAIL**：針葉樹は幹の大半が露出、広葉樹は枝葉が不自然な階層に分離。既存の微小パラメータ変更では品質不足を解消できていない。
+- 次の主要実装は無料Blender Pythonでの自然分枝/樹冠クラスタの構造刷新、近景立体葉維持、個別GLB/3方向Cycles/写真PBRライセンス/Pixel 8a実機評価。画像の自動存在チェックだけで合格にしない。
+- 過去Run `51753923109` の登録FAILは`STALE_TREE_GENERATOR_ARTIFACTS`であり、旧生成器の成果物を拒否する設計どおりの動作（修正前CIのshallow checkout障害とは別）。このFAILを写実品質不合格と混同しない。
+- 既存GLBは候補・未承認のまま。2D配置・3D公開禁止。旧環境変更禁止。
