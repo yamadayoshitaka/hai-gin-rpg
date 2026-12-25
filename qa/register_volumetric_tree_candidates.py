@@ -2,6 +2,7 @@
 
 Never approves quality, never edits 2D, never publishes to runtime.
 """
+import hashlib
 import json
 import pathlib
 import shutil
@@ -45,6 +46,7 @@ for species in ("broadleaf", "conifer"):
         "viewerEnabled": True,
         "candidateModel": f"unified/engine/candidates/{object_id}/candidate.glb",
         "candidateMetadata": f"unified/engine/candidates/{object_id}/candidate.json",
+        "candidateRevision": hashlib.sha256(glb).hexdigest(),
         "qualityReview": {"photorealistic": False, "geometry": False, "pbrMaterials": False,
                           "seams": False, "mobilePerformance": False,
                           "evidence": "CI prototype only; visual and mobile reviews pending"},
