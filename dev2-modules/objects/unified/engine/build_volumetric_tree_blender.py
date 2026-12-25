@@ -76,8 +76,7 @@ def leaf_blade(center,forward,side,length,breadth,material_index):
  batch=leaf_batches[material_index%len(foliage)]
  offset=len(batch["vertices"])
  batch["vertices"].extend([tuple(center),tuple(left),tuple(mid),tuple(right),tuple(tip)])
- batch["faces"].extend([(offset,offset+1,offset+2),(offset,offset+2,offset+3),
-                       (offset+1,offset+4,offset+2),(offset+2,offset+4,offset+3)])
+ batch["faces"].extend([(offset,offset+1,offset+4),(offset,offset+4,offset+3)])
 def flush_leaves():
  for index,batch in enumerate(leaf_batches):
   if not batch["faces"]:continue
@@ -118,10 +117,10 @@ for tier in range(tiers):
     twig=(end-p).normalized()
     if args.species=="conifer":
      # Multiple needle clusters along every twig, with radial 3D orientations.
-     for n in range(5):
-      center=p.lerp(end,(n+.55)/5)
-      for j in range(3):
-       azimuth=2*math.pi*j/3+rng.uniform(-.25,.25)
+     for n in range(3):
+      center=p.lerp(end,(n+.55)/3)
+      for j in range(2):
+       azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
                   max(.09,branch_len*.13),max(.008,branch_len*.012),(tier+k+n+j)%3)
