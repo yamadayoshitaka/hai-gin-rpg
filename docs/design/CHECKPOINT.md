@@ -924,3 +924,9 @@
 - `c8288ba6`: `qa/test_tree_master_viewer_route.py`追加。両樹種の共通マスタ候補登録、ID重複防止、GLBヘッダ/サイズ、viewerEnabled、未承認品質ゲート、一覧・ビューアの`registry.json`参照を検査。これは**静的・構造検査**でありブラウザ実描画成功を証明しない。
 - `a65eeb95`: `.github/workflows/dev2-tree-master-viewer-qa.yml`追加。マスタ/GLB/一覧/ビューア変更時に軽量な独立検証を実行。Run `51738705700` は照会時queued。完了後に結果を確認すること。
 - 既存良品・2D正本・3D公開は変更しない。新候補の写真PBR写実審査、実機描画、LOD/性能検証は未完了。候補の2D配置は禁止のまま。
+
+
+## 2026-12-25 樹木マスタ導線のHTTP回帰追加
+- Run `51738705700`：共通マスタ→個別ビューアの構造検査は**成功**。これはブラウザ実描画の証拠ではない。
+- `e8bfe53c`: `qa/test_tree_master_http.py`追加。実HTTPサーバを起動し`registry.json`、`registry.html`、`viewer.html`、両樹種のマスタ指定GLBをHTTP GETし、200応答・MIME・GLBヘッダ・実体長を検査。
+- `b9e7c7be`: 専用CIへHTTP回帰を追加。Run `51738830481` queued（照会時）。**WebGL実描画、Cycles目視合格、実機Pixel性能、2D/3D公開は引き続き未確認**。
