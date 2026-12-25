@@ -2209,7 +2209,7 @@
       "viewerEnabled": true,
       "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.json",
-      "candidateRevision": "513de26c8e582c202e251ae79320902c3384aa942c62125c348c2101a32d16da",
+      "candidateRevision": "c0813b17a8ea1d9401a6f1f786d3293a64c151d5b636d76db429d42409b01c0e",
       "qualityReview": {
         "photorealistic": false,
         "geometry": false,
@@ -2240,7 +2240,7 @@
       "viewerEnabled": true,
       "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
-      "candidateRevision": "89c4af475c5e72c8fb21e735523ab26609454e1e6309354907ab04854aa6b59e",
+      "candidateRevision": "77e144d72e6c60ea4e24765bd2eba6109c70e47c43ab6c8719a3aa314e4aebee",
       "qualityReview": {
         "photorealistic": false,
         "geometry": false,
