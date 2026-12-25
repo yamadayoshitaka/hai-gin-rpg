@@ -218,9 +218,26 @@ def inventory_registry(registry_path, group=None):
                                     "classification": classify_glb_issues(model["inspection"]),
                                     "issues": model["inspection"]["issues"],
                                     "action": "inspect_model_and_evidence"})
+    # Approval in the master is historical; it is not evidence of photographic PBR.
+    # Report exact assets that require new visual review without changing their state.
+    revalidation = []
+    for row in rows:
+        if not row.get("approved"):
+            continue
+        gaps = []
+        for model in row["models"]:
+            inspection = model.get("inspection", {})
+            if inspection and not inspection.get("checks", {}).get("texturePresent", False):
+                gaps.append({"field": model["field"], "path": model["path"],
+                             "reason": "IMAGE_TEXTURE_NOT_EMBEDDED"})
+        if gaps:
+            revalidation.append({"id": row["id"], "historicallyApproved": True,
+                                 "photorealRevalidation": "REQUIRED", "models": gaps})
+    summary["approvedAssetsNeedingTextureReview"] = len(revalidation)
+    summary["photorealQualityVerified"] = False
     summary["diagnosticCount"] = len(diagnostics)
     return {"masterPath": str(registry_path), "group": group,
-            "mapTileCount": len(rows), "summary": summary, "diagnostics": diagnostics, "items": rows,
+            "mapTileCount": len(rows), "summary": summary, "diagnostics": diagnostics, "approvedAssetRevalidation": revalidation, "items": rows,
             "masterMutation": False}
 
 
