@@ -169,7 +169,8 @@ test('all generated nature assets export actual near mid far JPG review evidence
 test('regenerated approved nature assets remain protected and use isolated review candidates',()=>{
  const source=read('unified/engine/nature/stage_candidates.py');
  assert(source.includes("protected=canonical in by_id and by_id[canonical].get('status')=='approved'"));
- assert(source.includes("oid=canonical+'_REVISION' if protected else canonical"));
+ assert(source.includes('oid=target_id(by_id,canonical)'));
+ assert(source.includes("return revision if revision in by_id or by_id.get(canonical,{}).get('status')=='approved' else canonical"));
  assert(source.includes("row['revisesObjectId']=canonical"));
  assert(source.includes("row.pop('generationRecipeKey',None)"));
  assert(source.includes("'status':'candidate','approved':False,'active':False"));
