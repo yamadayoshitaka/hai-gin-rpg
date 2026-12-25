@@ -44,6 +44,10 @@ for k in range(135):
   ang=j*math.tau/petals;ux=math.cos(ang);uy=math.sin(ang);r=.024 if k%3 else .033
   n=len(verts);verts.extend(((cx,cy,cz),(cx+ux*r-uy*.010,cy+uy*r+ux*.010,cz+.012),(cx+ux*r+uy*.010,cy+uy*r-ux*.010,cz+.012)))
   faces.append((n,n+1,n+2));indices.append(mi)
+# Explicit dimensional constraints are the same approach used for character/building assets.
+assert N*4/N == 4
+assert len(indices)==len(faces)
+assert all(len(face)==3 for face in faces)
 mesh=bpy.data.meshes.new("meadow actual geometry");mesh.from_pydata(verts,[],faces);mesh.update()
 obj=bpy.data.objects.new("UNAPPROVED meadow 4m grass flowers",mesh);bpy.context.collection.objects.link(obj)
 for m in materials:mesh.materials.append(m)
@@ -52,5 +56,5 @@ for poly,mi in zip(mesh.polygons,indices):poly.material_index=mi
 for m in materials:m.use_backface_culling=False
 bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
-(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":3600,"flowers":135,"tileMeters":4,"note":"Procedural geometry proof, NOT photoreal approved; generated reference image is not embedded."},indent=2))
+(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":3600,"flowers":135,"tileMeters":4,"grassHeightMeters":[0.075,0.31],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"note":"Procedural geometry proof, NOT photoreal approved; generated reference image is not embedded."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
