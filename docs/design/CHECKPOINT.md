@@ -1344,3 +1344,10 @@
 - 回帰: commit 72fe8b1d1c8629679afe099f9dcb2f39a511711a で候補表示・2D禁止・JPG・JS構文テストを追加。commit fc6c854df896efdc41ba8f4fc515caed5d0c2131 でテストのスクリプト抽出を堅牢化。
 - 設計書: commit 1a27b4382e67e5697ca9aba37cc0afa7f664a447。旧DEV/STAGE/PROD/MAIN/OW未変更。
 - Actions実行: 72fe8b1dのpushでREG04 51767042307 success、REG07 51767041899 success。REG05 51767041714、graph audit 51767041721、統合 51767041681 は確認時点で実行中。全テスト・dev2統合・Pages公開・実画面検証は未確認であり完了扱いにしない。
+
+
+### 2026-12-25 オブジェクト一覧CI失敗の是正と配置ゲートの復旧
+- Run 51767041721 graph audit失敗: object-graph-ui.test.mjsの新テストでJS抽出正規表現が不正。commit fc6c854df896efdc41ba8f4fc515caed5d0c2131で抽出を文字列indexへ変更。次Run 51767110553ではbuildObjectGraph未importで失敗、commit 4e3ca5bc724ee56764fe267e3d64fd52b888c64aでimport修正。最新audit 51767271434 は確認時点queued。
+- Run 51767041681 integration失敗: 2D原本の127配置は現行qualityReview証拠が無い旧approved資産を参照しており品質ゲート違反。過去のcommit 6d504f83の配置は不適切であり、commit 99305ec01a58c1668082d9f761bc9b9fe6aa6639で127配置を撤回（GLBは保持）。新しい品質合格前の配置はしない。
+- 同integrationのfield-construction.test.mjsが旧19 active件数を固定で期待し失敗。commit 27155ce009039d0b66403be8ce3e474d30539aa5で可変件数の不変条件へ修正。品質ゲートは緩和していない。
+- REG04 51767042307、REG05 51767041714、REG07 51767041899は成功。新integration Run 51767211500、最新audit 51767271434は結果未確認。dev2統合と公開成功を主張しない。
