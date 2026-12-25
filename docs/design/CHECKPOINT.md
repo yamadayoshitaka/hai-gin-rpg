@@ -648,3 +648,9 @@
 - `build_guardrail_candidate_blender.py` に木材/石材/金属の決定的UV画像生成・Blender image.pack・Principled BSDF Base Color接続を実装（`93d19de7`）。GLBエクスポート時の画像埋込を意図。単色材質の改善候補。
 - 画像は手続き型パターンであり写真PBRではない。実写品質の承認は不可。正規の写真ベースcolor/normal/roughness画像、ライセンス証跡、実描画比較が引き続き必要。
 - 修正後ガードレールRun `51720501463` 起動確認、結果未確定。既存の承認/登録/2D配置/3D公開ゲートは不変。
+
+
+## 2026-12-25 UVテクスチャ実物評価と回帰修正
+- Run `51720501463` success、artifact `17822981975`。GLB監査: `checks.uvPresent=true`, `checks.texturePresent=true`, `checks.pbrDefined=true`, meshCount=23, triangleCount=868, bytes=317992、qualityStatus=NOT_VERIFIED。
+- front/side/top PNG実画像を確認。単色より木の色むらは改善。ただし手続き型模様で写真PBRでなく、柱・横桟・石基礎は単純形状。写実品質は不合格。マスタ承認・2D配置禁止を継続。
+- 新規回帰検査Run `51720574701` が失敗。原因は監査JSONの `checks` ネストを見ずトップレベルを参照したこと。`95f55add` で `report['checks']` 参照へ修正、Run `51720790215` 起動。結果未確定。
