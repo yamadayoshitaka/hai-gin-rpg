@@ -133,12 +133,16 @@ for tier in range(tiers):
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
                   max(.16,branch_len*.24),max(.045,branch_len*.060),(tier+k+n+j)%3)
     if args.species!="conifer":
-     # Individual curved leaf blades with randomized orientation and length.
+     # Crown-volume clusters: each twig carries a three-dimensional leaf rosette,
+     # not six nearly collinear blades on a single twig. No additional triangles.
+     cluster=p.lerp(end,rng.uniform(.70,.95))
      for n in range(6):
-      center=p.lerp(end,rng.uniform(.35,.98))
-      spread=side*rng.uniform(-.9,.9)+Vector((0,0,rng.uniform(-.55,.75)))
-      direction_leaf=twig*.55+spread
-      leaf_blade(center,direction_leaf,side.cross(direction_leaf),
+      golden=n*2.399963229728653+rng.uniform(-.20,.20)
+      elevation=rng.uniform(-.65,.80)
+      radial=(side*math.cos(golden)+direction*math.sin(golden)+Vector((0,0,elevation))).normalized()
+      center=cluster+radial*branch_len*rng.uniform(.07,.16)
+      direction_leaf=(radial*.85+twig*.22).normalized()
+      leaf_blade(center,direction_leaf,side.cross(direction_leaf)+Vector((0,0,.18)),
                  max(.12,branch_len*rng.uniform(.12,.19)),
                  max(.035,branch_len*rng.uniform(.035,.065)),(tier+k+n)%3)
   # Add main-limb needle coverage once per branch (not once per twig).
