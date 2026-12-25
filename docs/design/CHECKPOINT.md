@@ -597,3 +597,9 @@
 - `.github/workflows/dev2-guardrail-candidate-review.yml` 新設（コミット `5ab3e0f0`）。`dev2-objects` の生成器/ワークフロー変更時と手動起動で実行。
 - Blenderの存在確認、不足時のみ導入、曲線・勾配ガードレール候補GLB生成、GLB構造・三角形・候補未承認/配置不可・マスタ未承認の確認、個別レビューPNGレンダリング、成果物アップロードを一連で行う。
 - 起動Run `51719046959` は確認時点 `queued`。成功・GLB・画像の実物検査は未確認。現段階で自動承認、2D配置、3D公開はしない。
+
+
+## 2026-12-25 ガードレールActions初回失敗の原因修正
+- Run `51719046959` は failure。Blender 5.0.1 のGLBエクスポーターで `ModuleNotFoundError: No module named 'numpy'`。Blender本体確認は成功、GLB生成で停止、監査・レンダリングは未実行。
+- `.github/workflows/dev2-guardrail-candidate-review.yml` に Blender Python環境のNumPy存在確認と不足時のみ導入、再確認を追加（コミット `ceae2475`）。既存草原レビューと同じ依存解決方針。
+- 修正後Runの成功は未確認。候補GLBの写実品質未承認、2D配置・3D公開禁止は継続。
