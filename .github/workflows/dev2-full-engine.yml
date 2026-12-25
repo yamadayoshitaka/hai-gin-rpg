@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/unified/person-engine/**'
       - 'dev2-modules/objects/action-*.json'
       - 'dev2-modules/objects/action-*.mjs'
+      - 'dev2-modules/objects/action-engine.test.mjs'
       - '.github/workflows/dev2-full-engine.yml'
   workflow_dispatch:
 permissions:
