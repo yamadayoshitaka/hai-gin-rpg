@@ -12,8 +12,9 @@ on:
       - 'qa/tree_pbr_sources.py'
       - 'qa/test_tree_pbr_sources.py'
       - 'qa/make_tree_pbr_smoke_fixture.py'
+      - 'qa/register_volumetric_tree_candidates.py'
 permissions:
-  contents: read
+  contents: write
 jobs:
   dimensions:
     runs-on: ubuntu-latest
@@ -91,3 +92,47 @@ jobs:
           name: volumetric-near-${{ matrix.species }}-unapproved
           path: ${{ runner.temp }}/volumetric/
           retention-days: 7
+
+  register-candidates:
+    needs: prototypes
+    if: ${{ github.ref == 'refs/heads/dev2-objects' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: dev2-volumetric-candidate-registration
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: volumetric-near-*-unapproved
+          path: ${{ runner.temp }}/tree-candidates
+          merge-multiple: false
+      - name: Stage both verified candidates in common registry for individual GLB viewer
+        run: |
+          mkdir -p "$RUNNER_TEMP/tree-input/broadleaf" "$RUNNER_TEMP/tree-input/conifer"
+          cp "$RUNNER_TEMP/tree-candidates/volumetric-near-broadleaf-unapproved/broadleaf-near-prototype."{glb,json} "$RUNNER_TEMP/tree-input/broadleaf/"
+          cp "$RUNNER_TEMP/tree-candidates/volumetric-near-conifer-unapproved/conifer-near-prototype."{glb,json} "$RUNNER_TEMP/tree-input/conifer/"
+          python3 qa/register_volumetric_tree_candidates.py "$RUNNER_TEMP/tree-input"
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("dev2-modules/objects/registry.json")
+          items=json.loads(p.read_text())["items"]
+          for species in ("BROADLEAF","CONIFER"):
+              x=next(x for x in items if x["id"]=="NATURE_TREE_VOLUMETRIC_"+species+"_CANDIDATE")
+              assert x["viewerEnabled"] is True and x["status"]=="candidate"
+              assert x["approved"] is False and x["qualityReview"]["photorealistic"] is False
+              assert pathlib.Path("dev2-modules/objects",x["candidateModel"]).stat().st_size>2000
+          print("MASTER_FIRST_VIEWER_CANDIDATES_STAGED_NOT_APPROVED")
+          PY
+      - name: Commit candidates only to DEV2 development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_*
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "dev2: register unapproved tree GLBs in common object master for individual viewer"
+          git pull --rebase origin dev2-objects
+          git push origin HEAD:dev2-objects
