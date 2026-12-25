@@ -115,8 +115,8 @@ for species in ("broadleaf_tree","conifer_tree"):
      side=direction.cross(Vector((0,0,1)))
      if side.length<.05:side=direction.cross(Vector((0,1,0)))
      side.normalize()
-     length=(.35 if species=="conifer_tree" else .36)*random.uniform(.75,1.25)
-     width=(.026 if species=="conifer_tree" else .17)*random.uniform(.8,1.2)
+     length=(.43 if species=="conifer_tree" else .36)*random.uniform(.75,1.25)
+     width=(.052 if species=="conifer_tree" else .17)*random.uniform(.8,1.2)
      base=pos-direction*length*.42
      tip_leaf=pos+direction*length*.58
      middle=pos+Vector((0,0,.018))
