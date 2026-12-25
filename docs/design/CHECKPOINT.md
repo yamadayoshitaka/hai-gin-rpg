@@ -975,3 +975,10 @@
 - HTTP強化commit `450b12b53ccb7662290d43d4007306ce7bce5582` に対するRun `51742898624`（master-http）およびRun `51742898650`（central-master-route）は全ジョブ `completed/success`。GET/HEAD・GLB配信・候補の品質fail-closedとマスタ/ビューアの構造テストの成功であり、WebGL実描画や写実合格の証明ではない。
 - `qa/test_tree_master_viewer_route.py` に樹木2候補の candidate.json と registry.json の樹種・実寸・三角形数・PBR/Cycles証拠未取得・品質ブロッカー・未承認状態の整合性検査を追加。commit `7e0afc9b6bb89bb41b6585177f157403a3d47229`。新Run `51743565768` は照会時queued、最終成功未確認。
 - 旧Run `51738830481` はcheckout中のままの古い表示であり、代替の新Run成功と混同しない。新候補の実画像品質/実機性能は未検証、2D配置・統合・公開は禁止継続。旧環境・既存良品・2D正本の変更なし。
+
+
+## 2026-12-25 樹木候補のGLB内部構造回帰
+- 追加メタデータ整合性テストRun `51743565768` は `completed/success`。構造・品質fail-closedの成功であり、写真PBR/実画像/WebGL/Android合格ではない。
+- `qa/test_tree_master_viewer_route.py` のGLB監査をヘッダ検査から拡張し、埋込みglTF JSONチャンク、glTF 2.0、scene/node/mesh/material/primitive/POSITION属性を確認する。commit `c7aebfadc8b0976618adbb13eda41ce4e67cf9ef`。Run `51744947343` は照会時queued、結果未確定。
+- 最新樹木candidate.jsonでは広葉樹12m/17804三角形、針葉樹16m/17320三角形、両方とも`NO_LICENSED_PHOTO_PBR`・`NO_CYCLES_VISUAL_REVIEW`・`NO_MOBILE_PERFORMANCE_TEST`・`NO_INDIVIDUAL_VIEWER_REVIEW`を保持。これらの実測/品質証拠が不足するため候補のまま。最新Run `51740065409` の画像artifactは存在するが内容の目視評価は未実施。
+- 旧良品、2D配置正本、旧環境、統合先、公開先は変更していない。品質不合格候補の2D配置は禁止継続。
