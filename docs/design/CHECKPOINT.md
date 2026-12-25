@@ -546,3 +546,10 @@
 - `test_audit_asset_categories.py` を追加。テスト用GLBを一時生成して非インデックス三角形・PBR省略時既定・不正アクセサ参照・破損ヘッダを検証（`e69a4e20`）。
 - `.github/workflows/dev2-parallel-asset-regression.yml` に unittest discover を追加し6並列カテゴリで検証（`92690fe6`）。
 - 変更後のActions成功、Cycles画像検証、品質承認、2D配置、3D公開は未確認。既存GLB・登録マスタ・2D原本は未変更。
+
+
+## 2026-12-25 街道ガードレールの監査統合
+- 共通マスタ `dev2-modules/objects/registry.json` の `FIELD_GUARDRAIL_001` は `categoryId=building`, `placementRole=road_guardrail`, `approved=false`, `viewerEnabled=true`, `candidateModel=generated/FIELD_GUARDRAIL_001/candidate.glb`。既存候補を維持し重複登録しない。
+- `audit_asset_categories.py` で `placementRole=road_guardrail` の既存候補を道路グループにのみ含める。コミット `cde48cedba695821c2fb052511e7e14cb60f456f`。
+- `test_audit_asset_categories.py` に未承認維持、道路カテゴリだけに抽出、未生成ファイル検出の回帰テスト追加。コミット `f39e0a99c87c63523c1e2a5ca66ba7b78c106e28`。
+- ガードレールの写実造形、道路勾配/曲率への追従、個別GLB画像評価、承認、2D配置・3D描画は未完了。マスタ/既存GLB/2D原本未変更。
