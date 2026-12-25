@@ -127,6 +127,15 @@ for tier in range(tiers):
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
                   max(.16,branch_len*.24),max(.024,branch_len*.035),(tier+k+n+j)%3)
+    # Fill the main limb silhouette with 3D needles, without adding twig operators.
+    # 65 branches x 2 extra blades x 4 triangles = 520 extra triangles.
+    if args.species=="conifer":
+     for needle in range(2):
+      center=origin.lerp(tip,(needle+.65)/2.8)
+      lateral=side*(1 if needle==0 else -1)
+      leaf_blade(center,direction*.45+lateral*.75+Vector((0,0,.25)),
+                 lateral.cross(direction+Vector((0,0,.2))),
+                 max(.18,branch_len*.26),max(.03,branch_len*.045),(tier+k+needle)%3)
     else:
      # Individual curved leaf blades with randomized orientation and length.
      for n in range(6):
