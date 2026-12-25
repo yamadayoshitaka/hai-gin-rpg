@@ -1634,3 +1634,8 @@
 - Run `51786994484` road generation completed successfully and fourth road GLB/near-mid-far JPGs registered, near SHA prefix `05af543206d7`.
 - Direct near/mid/far JPG inspection: improved granular color and ruts over cycle 3, but still an isolated thin brown ground sheet with insufficient natural edge blending, road relief and readable stone scale. Photoreal FAIL; commit `2f4625f` records cycle 4 rejected, approved=false, one remaining quality iteration.
 - River build job was still in progress during this review; river master remains cycle 2 rejected. Rock remains cycle 5 rejected/exhausted. No 2D placement/3D verification.
+
+## 2026-12-25 road final (fifth) topology revision
+- Cycle 4 real Cycles images rejected and recorded (`2f4625f6`). Fifth and final road geometry revision `4817dee6` changes the actual roadbed mesh: stronger crown, deeper dual ruts, raised gravel shoulders, drainage depressions and feathered edges, rather than relying only on the PBR normal/color maps.
+- New parallel nature Run `51787417247` queued; it must generate a distinct fifth GLB, register as pending, and undergo near/mid/far visual inspection. Never auto-approve or place in 2D. If it fails, mark terminal rejected at cycle 5 and require a separate explicit design decision, never reset the counter.
+- Previous river build Run `51786994484` still waiting in CC0 source download at checkpoint; river master remains cycle 2 rejected. Rock cycle 5 terminal rejected remains protected. No 2D→3D field display verified.
