@@ -1205,16 +1205,16 @@
       "revisionOfRetiredId": "NATURE_REBUILD_ROAD"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "rejected_max_revisions_exhausted",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
         "evidence": null,
-        "rejectionReason": "Fourth near/mid/far Cycles review: near/mid improved versus marble UVs, but layered horizontal ledges remain; far has pronounced stretched swirling upper texture and coarse faceting. Not photoreal.",
+        "rejectionReason": "Final fifth near/mid/far Cycles images remain visibly artificial: stacked horizontal rock ledges and smeared polar/latitude texture in far LOD. Improved but not photoreal. Five-cycle cap exhausted; do not auto-approve or regenerate.",
         "rejectionReference": "docs/design/CHECKPOINT.md"
       },
       "id": "NATURE_REBUILD_ROCK_REVISION",
@@ -1225,21 +1225,21 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/candidate.json",
-      "candidateRevision": "72827e3b3479b27c22a82994019dec5ba65fc9c663dbfa1469ed94c03fd21809",
+      "candidateRevision": "1825fd3c6d2d914744d432a4a04c4f643a0aad87884f143383bbba6bc3e2ffa2",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
-          "sha256": "72827e3b3479b27c22a82994019dec5ba65fc9c663dbfa1469ed94c03fd21809",
+          "sha256": "1825fd3c6d2d914744d432a4a04c4f643a0aad87884f143383bbba6bc3e2ffa2",
           "triangles": 3968
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
-          "sha256": "e882226e94bba16c07bda0ebc1c9d0b1252d54f7630bf0898a10f8f9a16e5df8",
+          "sha256": "d67602b1196d78ec7c23e3946b23943af5a6e03b0ce6255131ad16e82c79232b",
           "triangles": 960
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
-          "sha256": "4f335e9e0146bca61ae8ce1ef166a3ffff04e1284338755b950f17ddf8475b96",
+          "sha256": "dd9c682300d1b84222d9ba27d86a62439ab75b00c5db0bfe01182cb5c26c38c4",
           "triangles": 196
         }
       },
