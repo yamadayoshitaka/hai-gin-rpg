@@ -685,3 +685,9 @@
 - 監査証跡不足11件: 樹木10件（NATURE_TREE_BROADLEAF_001 と NATURE_TREE_CONIFER_001 の candidate/active/near/mid/far がすべて `TEXTUREPRESENT_NOT_VERIFIED`）、道路1件（FIELD_GUARDRAIL_001 candidateModel も同問題）。樹木はマスタ上approved=trueだが、写真PBRの画像テクスチャをGLBで確認できず、写実品質再審査が必要。既存良品の削除や自動承認解除はしない。
 - ほか112件の構造・UV/PBR形式監査に証跡不足がないことは、写真PBRの出典・実画像・近中遠LOD・継ぎ目・実機FPSの合格を意味しない。各資産を個別レビューするまで品質NOT_VERIFIEDを維持。
 - `.github/workflows/dev2-parallel-asset-regression.yml` をマスタと生成バッチ変更でも起動するよう拡張、commit `63bd6006`。
+
+
+## 2026-12-25 樹木PBR並列改修
+- 樹木候補生成 `dev2-modules/objects/unified/engine/build_branching_trees_blender.py` に任意 `--pbr-dir` を追加（commit `bded8adc`）。樹皮/葉それぞれbaseColor・normal・roughness、CC0-1.0/CC-BY-4.0、sourceUrl・attributionを要求。不正な素材を拒否。素材未指定時は従来候補生成を維持。承認・マスタ・2Dは変更しない。
+- `.github/workflows/dev2-branching-trees.yml` のBlender/NumPy無条件再インストールを共通依存ゲート＋不足libのみ導入に変更（commit `e6c80dee`）。Run `51722308276` 起動、6 GLB/6 Cyclesレンダリングの最終結果は未確認。
+- 既存承認済み樹木は削除/置換禁止。写真PBR素材の実登録、個別GLB写実品質合格、実機LOD/衝突回帰が未完了。
