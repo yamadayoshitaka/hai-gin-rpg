@@ -2302,7 +2302,7 @@
       "name": "広葉樹（新形状・未合格）",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "active": true,
+      "active": false,
       "status": "candidate",
       "approved": false,
       "registrationReady": false,
@@ -2320,10 +2320,10 @@
       },
       "dimensions": {
         "species": "broadleaf",
-        "height_m": 12.0,
-        "crown_width_m": 8.0,
+        "height_m": 12,
+        "crown_width_m": 8,
         "trunk_diameter_m": 0.55,
-        "clear_stem_m": 3.0
+        "clear_stem_m": 3
       },
       "visualReview": "pending",
       "source": "dev2-volumetric-trees.yml"
@@ -2333,7 +2333,7 @@
       "name": "針葉樹（新形状・未合格）",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "active": true,
+      "active": false,
       "status": "candidate",
       "approved": false,
       "registrationReady": false,
@@ -2351,10 +2351,10 @@
       },
       "dimensions": {
         "species": "conifer",
-        "height_m": 16.0,
+        "height_m": 16,
         "crown_width_m": 5.5,
         "trunk_diameter_m": 0.45,
-        "clear_stem_m": 2.0
+        "clear_stem_m": 2
       },
       "visualReview": "pending",
       "source": "dev2-volumetric-trees.yml"
