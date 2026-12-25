@@ -16,6 +16,11 @@ on:
       - 'qa/test_tree_master_viewer_route.py'
 permissions:
   contents: write
+# Only the newest tree-generator revision should consume rendering minutes.
+# Older runs are cancelled before they can register stale GLBs.
+concurrency:
+  group: dev2-tree-prototypes-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   dimensions:
     runs-on: ubuntu-latest
