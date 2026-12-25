@@ -52,13 +52,13 @@ jobs:
           exhausted=[]
           for key in keys:
               canonical='NATURE_REBUILD_'+key.upper()
-              oid=canonical+'_REVISION' if rows.get(canonical,{}).get('status')=='approved' else canonical
+              oid=canonical+'_REVISION' if canonical+'_REVISION' in rows or rows.get(canonical,{}).get('status')=='approved' else canonical
               if rows.get(oid,{}).get('photorealRevisionCycle',0)>=5: exhausted.append(oid)
           if exhausted:print('QUALITY_HOLD_EXHAUSTED',exhausted)
           allowed=[]
           for key in keys:
               canonical='NATURE_REBUILD_'+key.upper()
-              oid=canonical+'_REVISION' if rows.get(canonical,{}).get('status')=='approved' else canonical
+              oid=canonical+'_REVISION' if canonical+'_REVISION' in rows or rows.get(canonical,{}).get('status')=='approved' else canonical
               if oid in exhausted:continue
               prior=rows.get(oid,{})
               if prior.get('status')=='candidate' and prior.get('visualReview')=='pending':
@@ -165,7 +165,7 @@ jobs:
               folder=root/key
               if not (folder/'candidate.json').is_file():continue
               oid='NATURE_REBUILD_'+key.upper()
-              if byid.get(oid,{}).get('status')=='approved':oid+='_REVISION'
+              if oid+'_REVISION' in byid or byid.get(oid,{}).get('status')=='approved':oid+='_REVISION'
               existing=byid.get(oid,{})
               if existing.get('photorealRevisionCycle',0)>=5:
                   print('SKIP_EXHAUSTED',oid,flush=True);continue
