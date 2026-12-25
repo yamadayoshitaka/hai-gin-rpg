@@ -1624,3 +1624,8 @@
 - Directly inspected all three road JPGs: wheel ruts present, but uniformly brown thin sheet, insufficient granular soil/stones and no convincing edge integration. Photoreal FAIL; registry commit `b7c46934` sets `visualReview=rejected`, `photorealRevisionState=rejected_needs_regeneration`, `approved=false`; no 2D placement.
 - River remains cycle 2 rejected in registry (third-cycle generated artifact not newly registered). Earlier river images still show a dark granular channel and rectangular banks; do not count the old images as new-cycle evidence.
 - Next: improve road geometry and surface variation for cycle 4 (maximum 5), ensure river new candidate changes and is independently staged, then review each near/mid/far image. Do not reset the exhausted rock cycle 5.
+
+## 2026-12-25 road fourth-cycle implementation
+- After road cycle 3 Cycles near/mid/far visual rejection, original road material generator now adds deterministic angular gravel, higher contrast granular color/height and retains truthful project-generated provenance v2 (`434f3720`).
+- Registration validation accepts only the explicitly versioned road source v2 while preserving fail-closed source checks for other materials (`7e6fe438`). Blender road surface now has deeper wheel ruts, raised irregular verges and multiscale erosion (`d5139954`).
+- Parallel nature generation Run `51786994484` queued at commit `d5139954`; no claim of generation success, quality approval or map placement until GLB/Cycles evidence is registered and reviewed. Road stays cycle 3 rejected until a distinct fourth candidate is staged. River stays cycle 2 rejected; rock stays terminal cycle 5 rejected.
