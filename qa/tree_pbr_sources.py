@@ -3,6 +3,7 @@
 This module does not download images, infer rights, or mark assets approved.
 """
 import hashlib
+import struct
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -41,6 +42,18 @@ def validate_bundle(directory):
             raw = file_path.read_bytes()
             if len(raw) < 128:
                 raise ValueError(f"{surface}/{channel}: missing/empty texture")
+            if file_path.suffix.lower() == ".png":
+                if raw[:8] != bytes.fromhex("89504e470d0a1a0a") or len(raw) < 24:
+                    raise ValueError(f"{surface}/{channel}: invalid PNG signature")
+                w, h = struct.unpack_from(">II", raw, 16)
+                if not 1 <= w <= 8192 or not 1 <= h <= 8192:
+                    raise ValueError(f"{surface}/{channel}: invalid PNG dimensions")
+            elif file_path.suffix.lower() in {".jpg", ".jpeg"}:
+                if not raw.startswith(bytes.fromhex("ffd8ff")) or not raw.endswith(bytes.fromhex("ffd9")):
+                    raise ValueError(f"{surface}/{channel}: invalid JPEG markers")
+            else:
+                if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+                    raise ValueError(f"{surface}/{channel}: invalid WebP signature")
             actual = hashlib.sha256(raw).hexdigest()
             if actual != entry["sha256"]:
                 raise ValueError(f"{surface}/{channel}: hash mismatch")
