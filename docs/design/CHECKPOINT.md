@@ -710,3 +710,9 @@
 - Run `51723117712` 成功、artifact `17824410608` に6GLB・6Cycles画像・contact sheet・metricsあり。三角形数は両樹種near8388/mid3524/far1972で降順。低コントラスト候補は広葉樹far・針葉樹mid/farの3件。実画像では葉が疎く写実不合格。
 - 新規候補生成器の葉メッシュ面積を拡張（針葉樹width .035→.072、length .32→.48、広葉樹width .095→.14、length .27→.36）、三角形数を増やさず樹冠密度を改善する狙い。commit `363b2e61`、Run `51723446084` 起動、結果未確認。
 - 写真PBR素材実投入・実写合格は未完了。既存承認済み樹木・マスタ・2D/3D配置を変更しない。
+
+
+## 2026-12-25 樹木の樹冠形状改善候補
+- Run `51723446084` は成功。artifact `17824286953` のCycles 6画像を実視認。lowContrastCandidates=[]だが、広葉樹の樹冠が狭く、針葉樹の枝露出が強い。写実品質は不合格。
+- `qa/create_branching_tree_contact_sheet.py` に写真PBR未投入・目視未承認・スマホLOD未検証を明示するqualityBlockersを追加（commit `85df71e0`、Run `51723663733` 起動）。
+- 候補生成器で広葉樹半径×1.28、針葉樹半径×1.10、枝葉配置levels near/mid/far 30/24/17に変更（commit `bf6ff3fb`）。Run `51723821590` 起動。両Runの最終結果未確認。写真PBR実素材未投入、合格/承認/マスタ更新/2D配置は禁止。
