@@ -323,28 +323,30 @@ def leafy_shrub(photo_mat,folder,fraction):
 
 def liquid(recipe,n,folder):
     # Original physically based water, with a photographic bed (separate mesh).
-    mat,b=principled('WaterOpticalSurface',(.72,.88,.86),.22 if recipe['shape']=='waterfall' else .075)
+    # River revision 3: clear shallow water rather than a nearly black
+    # reflective slab. Keep physically valid water IOR and high transmission.
+    mat,b=principled('WaterOpticalSurface',(.80,.94,.91),.22 if recipe['shape']=='waterfall' else .12)
     b.inputs['IOR'].default_value=1.333
-    b.inputs['Transmission Weight'].default_value=.24 if recipe['shape']=='waterfall' else .96
+    b.inputs['Transmission Weight'].default_value=.24 if recipe['shape']=='waterfall' else .985
     b.inputs['Alpha'].default_value=1.0
-    mat.diffuse_color=(.56,.78,.75,1)
+    mat.diffuse_color=(.67,.86,.81,1)
     mat.use_backface_culling=False
     shape=recipe['shape']
     def point(u,v):
-        width=2.35+.16*math.sin(v*math.tau)
+        width=2.10+.22*math.sin(v*math.tau)+.12*math.sin(v*math.tau*2.7)
         y=(v-.5)*4
         x=(u-.5)*width+.18*math.sin(y*.82)+.07*math.sin(y*1.9)
         # Low-amplitude coherent surface ripples: prevent granular high-frequency
         # water appearance in Cycles and the baked mobile GLB normal map.
-        wave=.0035*math.sin(v*13+u*3)+.0018*math.sin(v*23-u*5)
+        wave=.0055*math.sin(v*9+u*2)+.0028*math.sin(v*17-u*3)
         if shape=='waterfall':return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave,3.6*v)
         return x,y,.09*y+wave+(.025 if shape=='river' else -.025)
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
-    tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=7;tex.inputs['Detail'].default_value=2
+    tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=3.2;tex.inputs['Detail'].default_value=1.5
     coords=nodes.new('ShaderNodeTexCoord');links.new(coords.outputs['UV'],tex.inputs['Vector'])
-    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.12;bump.inputs['Distance'].default_value=.004
+    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.055;bump.inputs['Distance'].default_value=.002
     links.new(tex.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],b.inputs['Normal'])
     image=bpy.data.images.new('BakedWaterNormal',width=256 if n<30 else 512,height=256 if n<30 else 512,alpha=False)
     image.colorspace_settings.name='Non-Color'
