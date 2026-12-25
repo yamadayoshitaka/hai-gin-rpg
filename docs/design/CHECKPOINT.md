@@ -1147,3 +1147,10 @@
 - Run `51753045141`: dimensions / broadleaf / conifer SUCCESS、register-candidates FAILURE。Job `159991114836`ログに`fatal: path ... exists on disk, but not in 'e73ea3f...'`。原因はregister-candidatesでcheckout@v4が浅い履歴しか取得せず、起動コミット`GITHUB_SHA`を`git rev-parse SHA:path`で解決できないこと。
 - register-candidates checkoutに`fetch-depth: 0`を追加し、過去の起動コミットと最新生成器Git blobを比較できるよう修正。commit `f6441640f52f49b9ca48c131d867f491fb8161bf`。修正後のActions結果は未確認。
 - 生成物の実画像品質・PBRライセンス・Pixel 8a性能は未合格。候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 樹木品質証拠の文字列バイパスを遮断
+- Run `51753923109` 照会時点dimensions in_progress（修正後登録結果未確認）。
+- `qa/tree_dimensions.py`の`validate_candidate_metadata`は以前、`pbrEvidence="licensed-source-manifest"`、`cyclesEvidence="near-multi-angle"`のような単なる文字列で品質証拠ゲートを通過できた。非合成・審査済みPBRを示す構造化フラグと、レンダリング検証・審査者を示す構造化Cycles証拠を必須化。commit `23f24fa6222b7e76740c0ee1180a6f5a01c03d29`。
+- 偽証拠文字列、合成PBRを拒否する回帰テスト追加commit `834ed8b228c744687386b30b81c3362e9df965c7`。ただし外部の証拠真偽はフラグのみでは証明されないため、独立したライセンス・画像実査が必要。実CI結果未確認。
+- 全モデル未承認、2D配置/公開禁止、旧環境変更禁止。
