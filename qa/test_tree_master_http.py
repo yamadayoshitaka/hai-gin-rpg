@@ -61,9 +61,15 @@ class TreeMasterHttpTests(unittest.TestCase):
             self.assertTrue(item["viewerEnabled"])
             self.assertEqual(item["status"], "candidate")
             self.assertFalse(item["approved"])
+            self.assertFalse(item["registrationReady"])
+            self.assertEqual(item["visualReview"], "pending")
+            self.assertNotEqual(item.get("status"), "approved")
             for gate in ("photorealistic", "geometry", "pbrMaterials", "seams", "mobilePerformance"):
                 self.assertFalse(item["qualityReview"][gate], f"{object_id}: {gate} must fail closed")
             model_path = item["candidateModel"]
+            self.assertFalse(model_path.startswith("/"))
+            self.assertNotIn("..", pathlib.PurePosixPath(model_path).parts)
+            self.assertEqual(pathlib.PurePosixPath(model_path).suffix, ".glb")
             with urllib.request.urlopen(urllib.request.Request(self.base + "/" + model_path, method="HEAD"), timeout=8) as head:
                 self.assertEqual(head.status, 200)
                 self.assertIn(head.headers.get_content_type(), ("model/gltf-binary", "application/octet-stream"))
@@ -74,6 +80,8 @@ class TreeMasterHttpTests(unittest.TestCase):
             self.assertIn(mime, ("model/gltf-binary", "application/octet-stream"))
             self.assertEqual(struct.unpack_from("<4sII", body), (b"glTF", 2, len(body)))
             self.assertGreater(len(body), 2000)
+            if length is not None:
+                self.assertEqual(int(length), len(body), f"{object_id}: HEAD/GET length mismatch")
 
 
 if __name__ == "__main__":
