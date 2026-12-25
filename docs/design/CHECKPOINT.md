@@ -1527,3 +1527,9 @@
 - エディタの3D表示時エラーに「2D配置件数／登録上承認済み地形数／写実品質証拠を含む配置可能地形数」を追加。修正SHA `51b66deeab944f313cc8e1d77cd7627cf911a583`。
 - 検証：直前のエディタ修正SHA `e616b1fd` に対するREG04/05/07 Run `51777820374`/`51777820347`/`51777820335` success。最新SHAの統合Run `51777886352` pending（確認時）。
 - 次工程：11件を個別GLB実画像・PBR/継ぎ目/性能・ライセンス証拠で再評価し、真に合格したものだけ品質Reviewに記録して2D配置正本を作成する。自動承認・品質偽装は禁止。
+
+## 2026-12-25 Python/JSの地形品質ゲート整合
+- 原因：JS `mapPreviewObjects` は地形の `qualityReview` 全5フラグと空でない証拠を必須とするが、Python `release_gate.py` は `status/approved/active` だけを確認していた。2D公開検査の判定差異を解消。
+- 変更：`release_gate.py` の map_tile に同じ品質証拠条件を追加、`test_release_gate_approval.py` に欠落項目ごとの拒否・完全証拠の許可を追加。SHA `4851658d3c1799babfcae211ad1dbd8541d9243f`、`13bdcb4d3a6ea6feda511250e71e119aafb55f8d`。
+- CI：最新SHAの並列回帰Run `51778165816`、統合Run `51778165854`、full engine Run `51778165969` 起動。確認時点では結果未確定。
+- 2D正本は配置0件、既存11承認済み地形に `qualityReview.photorealistic=true` 記録は0件。証拠のない合格扱い・自動配置は行わない。
