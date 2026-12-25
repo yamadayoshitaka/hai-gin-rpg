@@ -1467,3 +1467,10 @@
 - Run 51773834391: dimensions、broadleaf/conifer prototypes、register-candidates全4ジョブsuccess。dev2-objectsのregistry.jsonに両候補のcandidateRevision SHA256、candidateModel、3方向Cycles reviewImages（near/mid/far PNG）登録を確認。両候補はstatus=candidate,active=false,approved=falseで2D配置不可。公開・写実合格を意味しない。
 - Run 51774156057 object graph auditは89テスト中87 pass/2 fail。原因は一覧UI改善後の旧文言「登録済み（品質合格とは別）」「未承認・個別3D確認のみ」を旧テストが要求していたため。commit 8981a78be3e7495a7fa1e95c07f70789e1d0d181 でテストを現行の「個別3D確認のみ・2D配置不可」に修正。修正後のCI結果は未確認。
 - 6カテゴリ並列監査Run 51773713698全6ジョブsuccess。実画像の写実審査、写真PBRライセンス、Pixel 8a、統合・公開は引き続き未完了。旧環境・既存良品・2D正本は変更しない。
+
+
+### 2026-12-25 オブジェクト一覧回帰成功・2D品質ゲート強化
+- Run 51775024727: DEV2 object graph audit success（旧表示文言のテスト2件修正後）。Run 51775024274: 6カテゴリの独立並列監査全success。REG04/REG05/REG07もsuccess。
+- Run 51775024221: DEV2 isolated module integrationは確認時pending、jobs=[]。統合・公開完了の証拠なし。
+- commit 97b2bec276b8c321cdba848e38d4c47e06ebbf5f: release_gate.pyで2D配置が参照する全資産をstatus=approved,approved=true,active=trueの共通マスタ登録済み品に限定。従来はactiveのみでcandidateや未承認の混入可能性があった。既存の合格GLB・2D配置は非破壊。
+- Run 51775227346: 強化後のDEV2統合がpending。統合成功・公開・実機FPS・写真PBR/写実品質は未確認。樹木2種の候補は引き続き未承認で2D配置不可。
