@@ -142,3 +142,7 @@
 - 実行前にBlenderとBlender内NumPyを確認し、不足時のみ導入する。導入後にBlender、NumPy、glTFエクスポーターの存在を検査し、失敗した場合はGLB生成前に停止する。既存環境の無条件再インストールを禁止する。
 - 原因: ガードレール初回Run `51719046959` はBlender 5.0.1のGLBエクスポーターでNumPy不足により失敗。共通化コミット `aa5203bd`、適用 `5bddd778`（ガードレール）、`1f5bb816`（草原）。
 - 検証: 共通化後Run `51719394463` / `51719398985` は起動確認済み、最終成否未確定。未承認候補の品質基準・マスタ一元管理・2D配置禁止は変更しない。
+
+
+### ガードレール写真PBR入力契約（2026-12-25）
+`dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py` は `blender -b --python ... -- OUTPUT_DIR [road_points.json] [PBR_DIR]` で候補GLBを生成する。PBR_DIRを指定する場合、`manifest.json` に `license`（CC0-1.0 または CC-BY-4.0）、`sourceUrl`、`attribution`、`materials.wood/stone/iron` の各 `baseColor`・`normal`・`roughness` ファイル名を記述する。ファイル名は同ディレクトリ直下のbasenameのみ許容し、不足・不正ライセンス・出典不足は生成前にエラー。各画像はBlenderへ読み込み、GLB向けにpackし、Principled BSDFのBase Color/Roughness/Normalへ接続する。Normal/RoughnessはNon-Color。現時点で写真素材の実登録は未実施で、既定生成は手続き型候補のまま。外部素材が入力されても視覚合格・権利確認・LOD/性能確認までは `approved=false`、`registrationReady=false`、`publicationAllowed=false` を厳守し、2D配置・3D公開は禁止。
