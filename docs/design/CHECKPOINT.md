@@ -584,3 +584,10 @@
 - `audit_asset_categories.py` で `ACCESSORREFERENCESVALID_NOT_VERIFIED` を構造エラーに分類し、GLBアクセサの不正bufferView参照を単なる品質証拠不足として通さない。コミット `0e461fb5`。
 - `test_audit_asset_categories.py` に不正アクセサがhardFailuresへ分類される回帰検査を追加。コミット `1b7f562e`。
 - 読み取り専用のGLB監査変更のみ。共通マスタ、GLB、2D保存原本、3D描画コードは変更なし。Actions実行結果は別途確認必要。
+
+
+## 2026-12-25 ガードレール曲線・勾配追従Blender候補生成器
+- `dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py` を追加（`5b6f1fd5`）。道路のXYZ点列に沿う上下レール・支柱・金属キャップ・石基礎を立体メッシュで生成し、GLBと未承認メタデータを指定出力ディレクトリへ書く。
+- 実行例 `blender -b -t 2 --python dev2-modules/objects/unified/engine/nature/build_guardrail_candidate_blender.py -- /tmp/guardrail-review [road_points.json]`。入力点数2～256、重複点・非有限座標拒否。
+- `approvalRequired=true`、`registrationReady=false`、`publicationAllowed=false` 固定。既存 `FIELD_GUARDRAIL_001` マスタ・GLB・2D原本を上書きしない。写実PBR実画像・LOD・衝突判定・曲率継ぎ目・実機検証は未完了。
+- Blender実行・生成GLBレビュー・Actions成功・DEV2 Pages公開は未確認。品質合格後にのみオブジェクト一覧→2D配置→3D読込へ進む。
