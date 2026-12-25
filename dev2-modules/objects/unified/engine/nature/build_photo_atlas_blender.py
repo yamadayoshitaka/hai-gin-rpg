@@ -64,21 +64,14 @@ for level, count in levels.items():
     bsdf.inputs["Roughness"].default_value = 0.78
     bsdf.inputs["Metallic"].default_value = 0.0
     color = nodes.new("ShaderNodeTexImage")
-    color.image = bpy.data.images.load(str(folder / manifest["images"]["color"]["file"]))
+    color.image = bpy.data.images.load(str(folder / "color-alpha.png"))
     color.image.pack()
     color.image.colorspace_settings.name = "sRGB"
-    alpha = nodes.new("ShaderNodeTexImage")
-    alpha.image = bpy.data.images.load(str(folder / manifest["images"]["alpha"]["file"]))
-    alpha.image.pack()
-    alpha.image.colorspace_settings.name = "Non-Color"
     links.new(color.outputs["Color"], bsdf.inputs["Base Color"])
-    # Photo alpha occupies only ~2% of atlas pixels; discard faint fringe
-    # instead of stacking translucent card shadows into black masses.
-    cutoff = nodes.new("ShaderNodeMath")
-    cutoff.operation = "GREATER_THAN"
-    cutoff.inputs[1].default_value = 0.38
-    links.new(alpha.outputs["Color"], cutoff.inputs[0])
-    links.new(cutoff.outputs[0], bsdf.inputs["Alpha"])
+    # Direct texture Alpha socket is supported by glTF baseColorTexture.
+    # A separate grayscale alpha -> Math node previously produced black
+    # rectangles even under unlit rendering; verify actual GLB in Cycles.
+    links.new(color.outputs["Alpha"], bsdf.inputs["Alpha"])
     # Prevent stacking dozens of near-black backfaces in the Cycles review.
     # glTF alpha remains MASK; verify exported GLB independently.
     if hasattr(material, "surface_render_method"):
