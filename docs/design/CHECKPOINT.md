@@ -729,3 +729,9 @@
 - `dev2-modules/objects/unified/engine/nature/build_ocean_candidate_blender.py` 新設（commit `051547bf`）。32m四方の海面メッシュをnear/mid/far（64/32/12分割）で生成。外周高さをゼロに揃え、LOD三角形数降順を要求。候補GLB・未合格メタデータのみ出力。共通マスタ・2Dを変更しない。
 - `.github/workflows/dev2-ocean-candidate-review.yml` 新設（commit `1c738738`）。共通Blender依存再利用、GLB構造/UV/LOD/品質フラグ検査、Cycles3視覚画像、失敗時もartifact保存。Run `51724989456` 起動、最終結果未確認。
 - 海面は暫定材質・静的波形のみ。写真PBR、波動アニメーション、泡、岸辺接続、個別写実合格、共通マスタ登録、2D配置、3D実表示は未完了。検証前に完成・公開とは宣言しない。
+
+
+## 2026-12-25 海面初回3LOD実描画・境界回帰
+- Ocean Run `51724989456` success、artifact `17824267878` にocean-near/mid/far.glb、Cycles PNG各1、未承認JSON。near PNGを実画像確認: 暗い青緑の単純な平面波で、空・水平線・岸辺・泡・自然な反射がなく写実不合格。これはレビュー用暫定海面でありゲーム表示成功ではない。
+- 生成器に全LOD外周のZ=0と頂点finite検査、32mタイル/境界検証メタデータを追加（commit `da84e562`）。専用Actionsも3LODすべての境界契約を検査（commit `88b5928a`）。再検証Run `51725126739` 起動、結果未確認。
+- 海モデルは未承認・マスタ未登録・2D未配置・3D未公開。写真PBR・波アニメーション・泡・海岸接続・スマホ検証が残る。既存川・砂浜は保持。
