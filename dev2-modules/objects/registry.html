@@ -38,6 +38,7 @@ const d=document.createElement('details');d.dataset.group=g;d.open=true;const su
 for(const x of subset){const a=document.createElement('article');const target=new URL('./viewer.html',location.href);target.searchParams.set('objectId',x.id);target.searchParams.set('view','quality');target.searchParams.set('v','20261225-review-route-2');
 const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===false;
 const selectable=!inactive&&graph.resolve(x.id,{allowCandidate:true}).ok;
+const reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;
 const canPlace=selectable&&placeable.has(x.id);
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
@@ -49,7 +50,7 @@ if(x.categoryId==='map_tile'){
   const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+' 近距離LOD参考画像（GLB実描画の最終証明ではありません）';img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
  }
 }
-const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&graph.resolve(x.id,{allowCandidate:true}).ok;
+const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
 if(inactive&&!candidateReview||(x.categoryId==='map_assembly'&&!canPlace)){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target));
 if(canPlace&&isPhotorealisticApproved(x)&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
 if(candidateReview||selectable&&x.viewerEnabled){
