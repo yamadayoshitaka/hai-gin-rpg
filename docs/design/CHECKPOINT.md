@@ -1547,3 +1547,9 @@
 - 主要SHA: 718fd656（試作登録除外）、4a76ed98（旧11登録除外）、bea0ba71（release_gate整合）、e5f1352b（102ファイル一括削除）、d9b91afa（設計書現行化）。
 - CI: 最新REG04/05/07および統合Run起動中。完了・公開・実描画は未確認。旧資産の存在を前提とした他の検証処理が残る可能性あり。
 - 次工程: CI失敗原因修正→候補21件の個別写実画像・GLB/LOD/PBR検証→真に合格したモデルのみ承認→2D正本に配置→3D実描画→DEV2公開。
+
+## 2026-12-25 CI failure investigation and corrective commits
+- Full Engine Run 51779212505: `action-engine.test.mjs` attempted to read removed `designs/CHAIR_001.actions.json` (ENOENT). Replace retired furniture dependencies with isolated test fixtures in commit `d828179d`; no production chair asset restored.
+- DEV2 integration Run 51779327495: 22 registered GLBs passed header/SHA checks; `object-graph-ui.test.mjs` still asserted retired `revisesObjectId` contract while current release gate uses `revisionOfRetiredId`. Regression assertions updated in `1be8951c`; obsolete revision reference prohibition remains enforced.
+- Full Engine workflow test-change trigger updated in `2cf817a9`. These commits are fixes, not evidence of passing CI. New runs and publication/3D rendering require separate verification.
+- Preserve 22-item registry and empty `erindor-field.json`; no asset approved or placed by these changes.
