@@ -112,6 +112,8 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
         source = (OBJECTS / "unified/engine/build_volumetric_tree_blender.py").read_text(encoding="utf-8")
         ast.parse(source)
         self.assertIn("Add main-limb needle coverage once per branch", source)
+        self.assertIn("2.399963229728653", source)
+        self.assertIn("Phyllotactic spiral avoids stacked", source)
         marker = source.index("  # Add main-limb needle coverage once per branch")
         self.assertIn("  if args.species==\"conifer\":", source[marker:marker + 250])
         self.assertIn("   for needle in range(2):", source[marker:marker + 250])
