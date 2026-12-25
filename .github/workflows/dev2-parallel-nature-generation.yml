@@ -7,6 +7,7 @@ on:
       - '.github/workflows/dev2-parallel-nature-generation.yml'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
       - 'dev2-modules/objects/unified/engine/nature/build_nature_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/stage_candidates.py'
       - 'dev2-modules/objects/unified/engine/nature/fetch_sources.py'
       - 'dev2-modules/objects/unified/engine/nature/validate_glb.cjs'
       - 'dev2-modules/objects/unified/engine/nature/release_gate.py'
