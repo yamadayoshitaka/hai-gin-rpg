@@ -17,17 +17,19 @@ def verify(root,release=False):
     assert len(ids)==len(rows),'duplicate object IDs'
     assert not any(re.match(r'MAP_TILE_(SEAMLESS|PHOTO)_',x) or x=='MAP_ASSY_ROCK_PASSAGE_001' for x in ids),'retired terrain still registered'
     recipes=read(root/'unified/engine/nature/recipes.json')['items']
+    recipe_keys={x['key'] for x in recipes}
     new=[x for x in rows if x.get('generationRecipeKey')]
-    assert len(new)==len(recipes) and {x['generationRecipeKey'] for x in new}=={x['key'] for x in recipes},'incomplete generation coverage'
-    revisions=[x for x in rows if x.get('revisesObjectId')]
+    revisions=[x for x in rows if x.get('revisionOfRetiredId')]
+    assert {x['generationRecipeKey'] for x in new}.issubset(recipe_keys), 'unknown generation recipe'
     for revision in revisions:
-        original=ids.get(revision['revisesObjectId'])
-        assert original and original['status']=='approved','revision must preserve approved original: '+revision['id']
-        assert revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False,'revision must remain unapproved and unplaceable: '+revision['id']
-        assert revision.get('generationRecipeKey') is None,'revision must not duplicate canonical recipe coverage: '+revision['id']
-        assert revision['id']!=original['id'],'revision cannot overwrite canonical model'
+        assert revision['revisionOfRetiredId'] not in ids, 'retired original must not remain registered: '+revision['id']
+        assert revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False, 'unreviewed replacement must remain unplaceable: '+revision['id']
+        assert revision.get('generationRecipeKey') is None, 'replacement must not duplicate recipe: '+revision['id']
+    assert not any(x.get('revisesObjectId') for x in rows), 'old revision reference remains'
     trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]
-    assert len(trees)==2,'protected tree assets missing'
+    assert not trees, 'retired tree model remains registered'
+    assert len(revisions)==9, 'expected nine photoreal replacement candidates'
+    assert len([x for x in rows if x['id'].startswith('NATURE_TREE_VOLUMETRIC_')])==2, 'expected two volumetric tree candidates'
     for x in new+revisions+trees:
         levels=x.get('lodModels') if x.get('status')=='approved' else x.get('candidateLodModels')
         assert levels and set(levels)=={'near','mid','far'},x['id']

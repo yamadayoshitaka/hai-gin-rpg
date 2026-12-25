@@ -183,9 +183,10 @@ test('nature candidate registration persists verified Cycles JPG for individual 
 
 test('nature release integrity gate verifies protected revision candidate GLBs and JPGs',()=>{
  const source=read('unified/engine/nature/release_gate.py');
- assert(source.includes("revisions=[x for x in rows if x.get('revisesObjectId')]"));
- assert(source.includes("original['status']=='approved'"));
- assert(source.includes("revision['active'] is False"));
+ assert(source.includes("revisions=[x for x in rows if x.get('revisionOfRetiredId')]"));
+ assert(source.includes("assert not any(x.get('revisesObjectId') for x in rows)"));
+ assert(source.includes("revision['revisionOfRetiredId'] not in ids"));
+ assert(source.includes("revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False"));
  assert(source.includes('for x in new+revisions+trees:'));
  assert(source.includes('if x in new or x in revisions:'));
 });
