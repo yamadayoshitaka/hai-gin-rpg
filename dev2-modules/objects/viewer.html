@@ -25,6 +25,10 @@ if(item.categoryId==='map_tile'){
 }
 const params=new URLSearchParams(location.search);
 const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels;
+if(item.status==='candidate'){
+ const banner=document.createElement('p');banner.setAttribute('role','status');banner.textContent='未承認候補：GLB形状・LOD・参考画像の閲覧のみ可能。2D配置・物理実行・品質合格扱いは禁止。';banner.style.cssText='padding:8px 12px;border:1px solid #8b7845;border-radius:6px;margin:8px 12px';document.getElementById('review-mode').after(banner);
+}
+if(availableLods){const metrics=document.createElement('p');metrics.style.cssText='font-size:13px;white-space:normal';metrics.textContent='LOD登録値（生成記録・実機性能ではありません）: '+['near','mid','far'].map(k=>{const r=availableLods[k];return k+': '+(Number.isFinite(r?.triangles)?r.triangles.toLocaleString()+' triangles':'未登録');}).join(' / ');document.getElementById('lod-links').after(metrics);}
 if(availableLods){
  const nav=document.getElementById('lod-links');
  for(const lodName of ['near','mid','far']){
