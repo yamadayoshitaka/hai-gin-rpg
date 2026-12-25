@@ -691,3 +691,9 @@
 - 樹木候補生成 `dev2-modules/objects/unified/engine/build_branching_trees_blender.py` に任意 `--pbr-dir` を追加（commit `bded8adc`）。樹皮/葉それぞれbaseColor・normal・roughness、CC0-1.0/CC-BY-4.0、sourceUrl・attributionを要求。不正な素材を拒否。素材未指定時は従来候補生成を維持。承認・マスタ・2Dは変更しない。
 - `.github/workflows/dev2-branching-trees.yml` のBlender/NumPy無条件再インストールを共通依存ゲート＋不足libのみ導入に変更（commit `e6c80dee`）。Run `51722308276` 起動、6 GLB/6 Cyclesレンダリングの最終結果は未確認。
 - 既存承認済み樹木は削除/置換禁止。写真PBR素材の実登録、個別GLB写実品質合格、実機LOD/衝突回帰が未完了。
+
+
+## 2026-12-25 樹木6モデルActions失敗の原因修正
+- Run `51722308276`: Blender環境準備、樹木6GLB生成、GLB/LOD検査、Cycles 6枚レンダリングは成功。最終contact sheetで `ModuleNotFoundError: No module named 'PIL'` により失敗。成果物アップロード未実施。
+- 修正 commit `ffe50ac4`: Pillowのimportを先に検査し、不足時のみpip（失敗時apt）で導入。不要なBlender/NumPy再導入は行わない。再検証 Run `51722666679` 起動、結果待ち。
+- 既存承認樹木を上書きしない。写真PBR未投入、実写合格は未確定。
