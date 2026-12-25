@@ -810,3 +810,9 @@
 - `ce173b52` のRun `51729128985` は確認時点in_progress、artifactなし。完了・写実合格は未確認。
 - `qa/check_branching_tree_glb.py` はGLB構造・glTF材質・法線・LODのnear<=10000/mid<=7000/far<=4000を検査。`qa/create_branching_tree_contact_sheet.py` は画像・コントラスト・PBR入力有無を記録し、`photorealismVerified:false` を維持。CI successは写真PBR写実性を保証しない。
 - 写真PBR入力なし、個別実画像の合格証拠なし。マスタ昇格、2D配置、3D公開は禁止。既存良品と2D正本を保護。
+
+
+## 2026-12-25 放射配置Run 51729128985実画像評価
+- Run `51729128985` 全工程success、artifact `17826288520` 取得。Cyclesコンタクトシート6枚を実見。針葉樹の枝露出が大きく、広葉樹も樹冠密度不足。写実FAIL。`tree-render-metrics.json` は `pbrInputSupplied:false`、`photorealismVerified:false`、`lowContrastCandidates:["conifer_tree/far"]`。
+- 近景9732/中景4404/遠景2356 triangles。予算維持のまま針葉の幅0.052→0.075、長さ0.43→0.53に調整した候補commit `d5eba4c4`。新Runの実画像を再評価するまでは不合格のまま。
+- この5回超の候補反復は写実品質を達成していない。次は写真PBR/針葉束ジオメトリ/ライティングの根本改修が必要。品質基準緩和、既存良品上書き、マスタ昇格、2D配置、3D公開は禁止。
