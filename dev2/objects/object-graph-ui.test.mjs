@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 test('object list uses central graph and links to the individual GLB viewer',()=>{
  const page=read('registry.html');
  assert(page.includes('buildObjectGraph'));
- assert(page.includes('./viewer.html?objectId='));
+ assert(page.includes("new URL('./viewer.html',location.href)"));
  assert(page.includes('登録済み（品質合格とは別）'));
  assert(page.includes('isPhotorealisticApproved(x)'));
  assert(page.includes('未審査または不合格・2D配置不可'));
@@ -237,4 +237,15 @@ test('physics viewer refuses NOT_APPROVED without masking the individual GLB rev
  assert(source.includes('err.previewOnly=true'));
  assert(source.includes("if(!e.previewOnly)status('初期化失敗: '+e.message)"));
  assert(source.includes('loadVerifiedApprovedObject({'));
+});
+
+test('every inventory GLB quality link targets dedicated viewer, never physics engine',()=>{
+ const page=read('registry.html');
+ assert(page.includes("const reviewTarget=target.href"));
+ assert(page.includes("target.searchParams.set('objectId',x.id)"));
+ assert(page.includes("target.searchParams.set('view','quality')"));
+ assert(page.includes("target.searchParams.set('v','20261225-review-route-2')"));
+ assert(page.includes('個別GLB品質確認（物理検証とは別）'));
+ assert(!page.includes("reviewTarget='./unified/engine/index.html"));
+ assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
 });
