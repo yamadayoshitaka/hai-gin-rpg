@@ -1,0 +1,57 @@
+name: DEV2 volumetric trees near-only candidate QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py'
+      - 'qa/tree_dimensions.py'
+      - 'qa/test_tree_dimensions.py'
+      - '.github/workflows/dev2-volumetric-trees.yml'
+permissions:
+  contents: read
+jobs:
+  dimensions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate dimensional contract
+        run: |
+          python3 -m py_compile qa/tree_dimensions.py qa/test_tree_dimensions.py dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py
+          PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_dimensions.py -v
+  prototypes:
+    needs: dimensions
+    strategy:
+      fail-fast: false
+      matrix:
+        species: [broadleaf, conifer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Generate independent near-only volumetric candidate
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py -- --species ${{ matrix.species }} --output "$RUNNER_TEMP/volumetric"
+      - name: Validate GLB and fail-closed status
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,struct
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"volumetric"
+          species="${{ matrix.species }}"
+          m=json.loads((root/(species+"-near-prototype.json")).read_text())
+          assert m["approved"] is False and m["registryMutation"] is False and m["photorealismVerified"] is False
+          assert m["pbrEvidence"] is None and m["cyclesEvidence"] is None
+          assert m["triangles"]>0 and m["triangles"]<=10000, m["triangles"]
+          assert m["measuredBoundsM"]["height"]>0
+          glb=(root/(species+"-near-prototype.glb")).read_bytes()
+          assert len(glb)>2000
+          assert struct.unpack_from("<4sII",glb)==(b"glTF",2,len(glb))
+          print("PASS: prototype only; quality gate remains closed")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: volumetric-near-${{ matrix.species }}-unapproved
+          path: ${{ runner.temp }}/volumetric/
+          retention-days: 7
