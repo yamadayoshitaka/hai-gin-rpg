@@ -93,6 +93,20 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
         self.assertIn("fetchTimeout('./registry.json", self.listing)
         self.assertIn("graph.resolve(x.id,{allowCandidate:true})", self.listing)
 
+    def test_generator_keeps_quality_closed_and_real_geometry(self):
+        generator = (OBJECTS / "unified/engine/build_volumetric_tree_blender.py").read_text(encoding="utf-8")
+        registration = (ROOT / "qa/register_volumetric_tree_candidates.py").read_text(encoding="utf-8")
+        self.assertIn("def leaf_blade(", generator)
+        self.assertIn("flush_leaves()", generator)
+        self.assertNotIn("primitive_ico_sphere_add", generator)
+        self.assertIn('"approved":False', generator)
+        self.assertIn('"photorealismVerified":False', generator)
+        self.assertIn('"registrationReady": False', registration)
+        self.assertIn('hashlib.sha256(glb).hexdigest()', registration)
+        self.assertIn("REFUSE_OVERWRITE_GOOD_ASSET", registration)
+        self.assertLess(registration.index("REFUSE_OVERWRITE_GOOD_ASSET"),
+                        registration.index('(destination / "candidate.glb").write_bytes(glb)'))
+
     def test_quality_gate_cannot_place_unapproved_candidates(self):
         self.assertIn("q?.photorealistic===true", self.graph)
         self.assertIn("q?.mobilePerformance===true", self.graph)
