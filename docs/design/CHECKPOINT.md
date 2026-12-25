@@ -533,3 +533,9 @@
 - `audit_asset_categories.py`: glTF2.0のmetallic-roughness省略時デフォルトを考慮し `explicitPbrParameters` を別証拠に分離。インデックスなしTRIANGLESをPOSITION accessorから集計。コミット `ff1903cf34868db4d842f3572a4399160c5034e3`。
 - `.github/workflows/dev2-parallel-asset-regression.yml`: Python構文チェックを各並列ジョブの前段に追加。コミット `8870cc86b1bb94e70de7de2f59c9725c804fee5e`。
 - 既存良品/マスタ/2D配置に変更なし。Run `51718121850` は確認時点で実行中（新修正前のRun）。新修正の検証、実画像品質判定、公開は未完了。
+
+
+## 2026-12-25 GLBバッファ参照検査の追加
+- `audit_asset_categories.py` にBINチャンク存在、buffers数、accessorsのbufferView参照範囲とsparse例外の確認を追加。コミット `7aff71cea85c1d4767417a7da42cbb6da86f956d`。
+- 現段階は evidence gap として記録。bufferView本体のバイト範囲/stride/画像の完全検証、実レンダリング、修復は未実装。
+- 前コミットのActions Run `51718178636` は確認時点で進行中。最新変更の成功を未確認。
