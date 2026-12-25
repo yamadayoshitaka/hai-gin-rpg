@@ -1533,3 +1533,10 @@
 - 変更：`release_gate.py` の map_tile に同じ品質証拠条件を追加、`test_release_gate_approval.py` に欠落項目ごとの拒否・完全証拠の許可を追加。SHA `4851658d3c1799babfcae211ad1dbd8541d9243f`、`13bdcb4d3a6ea6feda511250e71e119aafb55f8d`。
 - CI：最新SHAの並列回帰Run `51778165816`、統合Run `51778165854`、full engine Run `51778165969` 起動。確認時点では結果未確定。
 - 2D正本は配置0件、既存11承認済み地形に `qualityReview.photorealistic=true` 記録は0件。証拠のない合格扱い・自動配置は行わない。
+
+## 2026-12-25 DEV2旧モデル完全撤去・引継ぎチェックポイント
+- 対象: dev2-objectsのみ。非写実試作品5件をマスタから削除、関連GLB5件とその他付属ファイルを削除。続いて旧自然/樹木11件をマスタから削除（4a76ed982549653830f26d637cd1a8cff3d942e7）。旧モデル専用ディレクトリ102ファイル削除コミット e5f1352bb67926bd520c0438df7adf8227bc7236。再帰Gitツリー照合で旧モデル専用ディレクトリ内の残存0件。
+- 残存マスタ22件（写実化改良候補11件＋他の写実化候補10件＋ガードレール1件）。品質合格を意味しない。旧IDの参照を解除するためrelease_gate.py修正 bea0ba7141516e3dae03e71a75c7d8da35377b85。
+- 統合失敗 Run 51779143968: field-construction.test.mjs が削除済みNATURE_REBUILD_GRASSLAND等を参照してTypeError。テストを候補基準に更新 6636ac89bdc9911dd871369f624e7b8c1cb12009、1e01cb679e3d8dce65bffdc497a0b0d32fbcf20c。修正後CIは未確定。
+- 未解決: 全テスト・生成レシピの旧ID参照を横断監査、release_gate.pyと全生成workflowの整合、Actions成功、dev2統合、Pages公開、写実候補個別目視合格、2D配置正本作成、3D実描画、Pixel 8a性能確認。2D配置0件・qualityReview証拠不足のまま品質ゲートを緩めない。
+- 旧モデル削除は現行ブランチのツリー上の削除でありGit履歴からの抹消ではない。旧ブランチや他環境への変更は禁止。
