@@ -144,5 +144,18 @@ class TreeMasterViewerRouteTests(unittest.TestCase):
                                  ("photorealistic", "geometry", "pbrMaterials", "seams", "mobilePerformance")))
 
 
+
+    def test_candidate_cycles_images_registered_for_review_only(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        source=(root/'qa/register_volumetric_tree_candidates.py').read_text()
+        workflow=(root/'.github/workflows/dev2-volumetric-trees.yml').read_text()
+        self.assertIn('"reviewImages": review_images',source)
+        self.assertIn('MISSING_CYCLES_REVIEW_IMAGE',source)
+        self.assertIn('for angle in 0 120 240',workflow)
+        self.assertIn('x["reviewImages"][view]',workflow)
+        self.assertIn('"active": False',source)
+        self.assertIn('"approved": False',source)
+
 if __name__ == "__main__":
     unittest.main()
