@@ -912,3 +912,9 @@
 - `a55d7091`: `qa/register_volumetric_tree_candidates.py`追加。CIで生成・寸法・三角形数・GLBヘッダ・未承認状態を確認した2樹種の実体GLBを`dev2-modules/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_{BROADLEAF,CONIFER}_CANDIDATE/candidate.glb`へ保存し、**唯一の`dev2-modules/objects/registry.json`**へ候補レコードを追加。既存採用済み樹木IDは上書きしない。候補`viewerEnabled:true`、`approved:false`、`qualityReview.photorealistic:false`、2D配置不可。
 - `fd2e7d77`: 並列matrix両方成功を前提に`register-candidates`ジョブ追加。Actions artifactをダウンロードし、候補GLBとマスタを`dev2-objects`へコミット。個別ビューアは登録マスタからのみGLBを解決する既存実装を使用。旧環境・2D正本・公開リポジトリ変更なし。
 - 実行開始確認：Run `51738110714` queued（照会時）。**登録ジョブ成功、マスタ実体存在、一覧表示、個別3D描画は未検証**。技術QA合格でも写実品質・ライセンス・モバイル性能は未合格扱い。これらを満たすまで2D配置/3D公開禁止。
+
+
+## 2026-12-25 共通マスタ登録実証
+- Run `51738110714`：dimensions、prototypes(broadleaf)、prototypes(conifer)、register-candidatesの**全4ジョブ成功**。両樹種の実GLBがCIから`dev2-objects`へコミットされ、`dev2-modules/objects/registry.json`に新候補`NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE`/`NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE`が追加されたことをGitHub再取得で確認。
+- GLBの実体SHA: broadleaf `cce529f8d0dbef57059640bb9bb1322ac5db8c3a`、conifer `a7f9942d15f74d6e86defb2dd52fa133ce9da3cb`。いずれも`status:candidate`、`approved:false`、`viewerEnabled:true`、`qualityReview.photorealistic:false`。既存良品IDは保持。
+- **マスタ登録・実体存在は実証済み**。公開URLのオブジェクト一覧に実表示されること、端末の個別GLB描画、写真PBRと写実品質の合格、LOD/性能、2D配置、3D公開は**未実証**。成功扱いを拡大しない。
