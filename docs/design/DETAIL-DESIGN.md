@@ -228,3 +228,8 @@
 - `qa/build_tree_foliage_atlas_blender.py`：Blender標準Pythonで個別3D葉メッシュを24枚（広葉樹）/48枚（針葉樹）ずつ異なる奥行き・角度で4クラスタ生成。Cyclesの透過RGBA画像256px×4を512×512の2×2アトラスに合成。追加の有料ソフト・API・外部素材不要。**合成画像は実写PBRの代替証拠ではない**。
 - `.github/workflows/dev2-volumetric-trees.yml`の両樹種QAでアトラスを生成し、PNG寸法・未承認メタデータを検証してartifactに同梱。近景GLBの立体葉は維持。現段階は**中遠景LOD向けアトラス生成・評価素材のみ**であり、ゲームへのLOD切替/Impostor配置/2D正本接続は未実装。
 - アトラスは`approved:false`, `lodPromoted:false`, `photoPBRVerified:false`。実画像で形状・アルファ縁・過度の平面感・描画負荷を確認し、近景GLBの写実・写真PBR・商用許諾・Pixel 8a実測が合格するまで配置/公開禁止。
+
+
+### 中遠景LOD候補GLB生成（2026-12-25）
+- `qa/build_tree_foliage_atlas_blender.py`は3D葉→Cycles透過アトラスに加え、4クラスタ×3交差平面=12枚のUVマッピング済み中遠景専用GLB `{species}-midfar-unapproved.glb`をartifactに生成する。GLBはアトラスをマテリアルに接続し、アルファを使用する。近景の3D葉モデルは不変。
+- **LOD切替ロジック/距離判定/2D正本配置/共通マスタ登録は未実装**。中遠景GLBは写実・アルファ輪郭・性能の検証候補であり、`approved:false`を維持し自動登録・公開を禁止。新規QAではGLBヘッダ/サイズを確認する。
