@@ -25,9 +25,18 @@ for iy in range(N):
 # Curved, tapered blades with a raised midrib; no alpha cards.
 # The base terrain remains a review-only placeholder, not the registered tile.
 for k in range(5200):
- x=rng.uniform(-1.98,1.98);y=rng.uniform(-1.98,1.98);h=rng.uniform(.085,.34)
+ # Mixed sward: clustered tussocks plus scattered meadow grasses.
+ if k % 5:
+  cx=rng.uniform(-1.83,1.83) if k % 23 == 1 else clump_x
+  cy=rng.uniform(-1.83,1.83) if k % 23 == 1 else clump_y
+  if k % 23 == 1: clump_x,clump_y=cx,cy
+  x=max(-1.98,min(1.98,cx+rng.gauss(0,.115)))
+  y=max(-1.98,min(1.98,cy+rng.gauss(0,.115)))
+ else:
+  x=rng.uniform(-1.98,1.98);y=rng.uniform(-1.98,1.98)
+ h=rng.uniform(.065,.29) if k%7 else rng.uniform(.25,.42)
  a=rng.random()*math.tau;dx=math.cos(a);dy=math.sin(a)
- width=rng.uniform(.009,.020);lean=rng.uniform(.035,.12)
+ width=rng.uniform(.006,.016) if k%7 else rng.uniform(.012,.026);lean=rng.uniform(.045,.16)
  base=z(x,y);mi=1+rng.randrange(len(greens))
  # Three height stations produce a curved, narrowing leaf rather than a needle.
  stations=[]
@@ -41,13 +50,17 @@ for k in range(5200):
    quad(lower[j],lower[j+1],upper[j+1],upper[j],mi)
 # Real 3D flowers: tapered stalk and radial petal triangles.
 for k in range(180):
- x=rng.uniform(-1.9,1.9);y=rng.uniform(-1.9,1.9);base=z(x,y);h=rng.uniform(.16,.40)
+ # Flower colonies are uneven, not evenly scattered.
+ if k%12==0: flower_cx,flower_cy=rng.uniform(-1.65,1.65),rng.uniform(-1.65,1.65)
+ x=max(-1.9,min(1.9,flower_cx+rng.gauss(0,.22)))
+ y=max(-1.9,min(1.9,flower_cy+rng.gauss(0,.22)))
+ base=z(x,y);h=rng.uniform(.16,.40)
  a=rng.random()*math.tau;off=.035
  quad((x-.005,y,base),(x+.005,y,base),(x+off+.004,y,base+h),(x+off-.004,y,base+h),6)
  cx=x+off;cy=y;cz=base+h
  petals=7 if k%3 else 5;mi=7+(k%3)
  for j in range(petals):
-  ang=j*math.tau/petals;ux=math.cos(ang);uy=math.sin(ang);r=.024 if k%3 else .033
+  ang=j*math.tau/petals;ux=math.cos(ang);uy=math.sin(ang);r=rng.uniform(.018,.031) if k%3 else rng.uniform(.027,.040)
   n=len(verts);verts.extend(((cx,cy,cz),(cx+ux*r-uy*.010,cy+uy*r+ux*.010,cz+.012),(cx+ux*r+uy*.010,cy+uy*r-ux*.010,cz+.012)))
   faces.append((n,n+1,n+2));indices.append(mi)
 # Explicit dimensional constraints are the same approach used for character/building assets.
@@ -62,5 +75,5 @@ for poly,mi in zip(mesh.polygons,indices):poly.material_index=mi
 for m in materials:m.use_backface_culling=False
 bpy.ops.object.select_all(action="DESELECT");obj.select_set(True);bpy.context.view_layer.objects.active=obj
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
-(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.085,0.34],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"dense-wide-curved-midrib","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
+(out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"mixed-height-clustered-sward-flower-colonies","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
