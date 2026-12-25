@@ -98,14 +98,26 @@ def surface(recipe,sample,mat,n):
             terrace=.16*math.sin(x*2.3+v*4.1)*rise
             z+=edge*(1.95*rise+terrace+.20*field((x*2,y*2,3)))
         if shape=='ground' and recipe['key']=='road':
-            # A slightly crowned road with broad worn wheel tracks, rather
-            # than a uniformly flat sheet. Preserve zero-height outer edges.
-            crown=.11*math.exp(-((x/1.05)**2))
-            ruts=-.072*(math.exp(-(((x-.68)/.23)**2))+math.exp(-(((x+.68)/.23)**2)))
-            # Raised irregular verges and compacted longitudinal wheel paths.
-            verge=.13*(math.exp(-(((abs(x)-1.57)/.28)**2)))
-            erosion=.034*field((x*3.1,y*2.7,13))+.018*field((x*9.2,y*7.8,19))
-            z+=edge*(crown+ruts+verge+erosion)
+            # Fifth and final candidate: model a roadbed cross-section, not a
+            # flat rectangular texture sheet. The two long outer margins feather
+            # to the shared ground elevation for overlapping terrain tiles.
+            # Use a smooth longitudinal taper at the open ends.
+            longitudinal=math.sin(math.pi*v)**.45
+            lateral=min(1.0,max(0.0,(2.05-abs(x))/.42))
+            feather=lateral*lateral*(3-2*lateral)
+            # Wheel tracks, compacted central crown and displaced gravel shoulders.
+            crown=.17*math.exp(-(x/.96)**2)
+            rut_a=math.exp(-((x-.68)/.24)**2)
+            rut_b=math.exp(-((x+.68)/.24)**2)
+            ruts=-.125*(rut_a+rut_b)
+            shoulder=.24*math.exp(-((abs(x)-1.52)/.32)**2)
+            drainage=-.065*math.exp(-((abs(x)-1.94)/.16)**2)
+            erosion=.065*field((x*2.8,y*2.4,13))+.032*field((x*7.5,y*8.1,19))
+            # The actual mesh, not just its normal map, carries the relief.
+            z+=longitudinal*feather*(crown+ruts+shoulder+drainage+erosion)
+            # Avoid the previous raised slab silhouette: both road margins
+            # return continuously to the surrounding terrain at tile edges.
+            z*=.38+.62*feather
         if shape in ('river','shallows'):
             # Eroded, meandering banks and a deeper central channel.
             center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
