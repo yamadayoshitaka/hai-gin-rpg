@@ -106,7 +106,7 @@ for tier in range(tiers):
   angle=phase+2*math.pi*(k+rng.uniform(-.44,.44))/count
   branch_len=reach*rng.uniform(.58,1.05)
   direction=Vector((math.cos(angle),math.sin(angle),0))
-  origin=Vector((0,0,z+rng.uniform(-.32,.32)))
+  origin=Vector((0,0,z+rng.uniform(-.72,.72) if args.species=="conifer" else z+rng.uniform(-.32,.32)))
   # Conifer limbs droop slightly, broadleaf limbs climb toward the canopy.
   tip=origin+direction*branch_len+Vector((0,0,branch_len*(-.12 if args.species=="conifer" else .24)))
   tapered(origin,tip,diameter*.13*(1-.65*t),.006,bark,6)
@@ -126,7 +126,7 @@ for tier in range(tiers):
        azimuth=2*math.pi*j/2+rng.uniform(-.25,.25)
        lateral=side*math.cos(azimuth)+Vector((0,0,math.sin(azimuth)))
        leaf_blade(center,twig*.48+lateral*.85,lateral.cross(twig),
-                  max(.16,branch_len*.24),max(.024,branch_len*.035),(tier+k+n+j)%3)
+                  max(.16,branch_len*.24),max(.045,branch_len*.060),(tier+k+n+j)%3)
     if args.species!="conifer":
      # Individual curved leaf blades with randomized orientation and length.
      for n in range(6):
