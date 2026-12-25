@@ -654,3 +654,9 @@
 - Run `51720501463` success、artifact `17822981975`。GLB監査: `checks.uvPresent=true`, `checks.texturePresent=true`, `checks.pbrDefined=true`, meshCount=23, triangleCount=868, bytes=317992、qualityStatus=NOT_VERIFIED。
 - front/side/top PNG実画像を確認。単色より木の色むらは改善。ただし手続き型模様で写真PBRでなく、柱・横桟・石基礎は単純形状。写実品質は不合格。マスタ承認・2D配置禁止を継続。
 - 新規回帰検査Run `51720574701` が失敗。原因は監査JSONの `checks` ネストを見ずトップレベルを参照したこと。`95f55add` で `report['checks']` 参照へ修正、Run `51720790215` 起動。結果未確定。
+
+
+## 2026-12-25 ガードレール角材造形候補
+- `053dbc9e` で木製柱・横桟を丸パイプ形状から角材メッシュ（ベベル付き）へ変更。鉄キャップ・石基礎は従来どおり別メッシュ。UV画像材質と未承認ゲートは維持。
+- 角材変更後の専用Run `51720873223` 起動。形状・UV・GLB・3方向画像の回帰結果は未確定。旧監査修正Run `51720790215` も実行中。
+- 写実品質は未合格。写真PBRとUV展開、接合部の自然さ、LOD/衝突、道路勾配追従の実画像評価が残る。2D配置禁止。
