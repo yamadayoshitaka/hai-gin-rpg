@@ -5,6 +5,7 @@ on:
     branches: [dev2-objects]
     paths:
       - 'qa/test_tree_master_viewer_route.py'
+      - 'qa/test_tree_master_http.py'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/viewer.html'
@@ -19,4 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify real candidate GLBs and master-first individual viewer route
-        run: python3 -m unittest discover -s qa -p test_tree_master_viewer_route.py -v
+        run: |
+          python3 -m unittest discover -s qa -p test_tree_master_viewer_route.py -v
+          python3 -m unittest discover -s qa -p test_tree_master_http.py -v
