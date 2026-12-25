@@ -97,8 +97,19 @@ def surface(recipe,sample,mat,n):
             rise=max(0,min(1,(v-face_center)/.22))
             terrace=.16*math.sin(x*2.3+v*4.1)*rise
             z+=edge*(1.95*rise+terrace+.20*field((x*2,y*2,3)))
+        if shape=='ground' and recipe['key']=='road':
+            # A slightly crowned road with broad worn wheel tracks, rather
+            # than a uniformly flat sheet. Preserve zero-height outer edges.
+            crown=.085*math.exp(-((x/.95)**2))
+            ruts=-.045*(math.exp(-(((x-.68)/.20)**2))+math.exp(-(((x+.68)/.20)**2)))
+            z+=edge*(crown+ruts+.025*field((x*2.2,y*.9,13)))
         if shape in ('river','shallows'):
-            z-= (.34 if shape=='river' else .14)*(.6+.4*math.cos(x*1.2))
+            # Eroded, meandering banks and a deeper central channel.
+            center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
+            distance=abs(x-center)
+            channel=max(0,1-(distance/1.30)**2)
+            z-=(.38 if shape=='river' else .15)*channel
+            z+=edge*.055*field((x*2.1,y*1.4,17))
             z+=.09*y
         if shape=='waterfall':
             # Undulating steep rock face with a ledge and irregular rock wall.
@@ -301,8 +312,9 @@ def liquid(recipe,n,folder):
     mat.use_backface_culling=False
     shape=recipe['shape']
     def point(u,v):
-        width=2.5+.15*math.sin(v*math.tau)
-        x=(u-.5)*width+.18*math.sin(v*math.tau);y=(v-.5)*4
+        width=2.35+.16*math.sin(v*math.tau)
+        y=(v-.5)*4
+        x=(u-.5)*width+.18*math.sin(y*.82)+.07*math.sin(y*1.9)
         # Low-amplitude coherent surface ripples: prevent granular high-frequency
         # water appearance in Cycles and the baked mobile GLB normal map.
         wave=.0035*math.sin(v*13+u*3)+.0018*math.sin(v*23-u*5)
