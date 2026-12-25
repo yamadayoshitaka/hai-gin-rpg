@@ -1115,17 +1115,15 @@
       "revisionOfRetiredId": "NATURE_REBUILD_GRASS"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "rejected_needs_regeneration",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null,
-        "rejectionReason": "Fourth near/mid/far Cycles images show improved granular texture, but still a thin isolated brown terrain sheet with inadequate irregular road edge integration, visible aggregate scale and convincing terrain relief. Photoreal FAIL.",
-        "rejectionReference": "docs/design/CHECKPOINT.md"
+        "evidence": null
       },
       "id": "NATURE_REBUILD_ROAD_REVISION",
       "name": "土・街道（再構築候補）",
@@ -1135,21 +1133,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/candidate.json",
-      "candidateRevision": "05af543206d740b489907c7d631cc4e08224585bf762b2a22f605110cd7f38c4",
+      "candidateRevision": "76da27e5f10f0040efa454f162dd142132f6ce000b4b18b843768238b8d875d8",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
-          "sha256": "05af543206d740b489907c7d631cc4e08224585bf762b2a22f605110cd7f38c4",
+          "sha256": "76da27e5f10f0040efa454f162dd142132f6ce000b4b18b843768238b8d875d8",
           "triangles": 8192
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/mid.glb",
-          "sha256": "e80241ba79a1a0360c95c4cb0c58d192bfffef4d8471db987ff092a6c8cdf901",
+          "sha256": "3380f3413c4bed85bdd546ed5bb1ab670b901dd860bdca99cda990653638cbd7",
           "triangles": 2048
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/far.glb",
-          "sha256": "71b207a77cb352a267be927ce0155037fa5f4d81e78cfc9a2c0b8f3311601eb8",
+          "sha256": "31a1cc12793b28c05d89ed7a1d46f5a71952b128273d22e1b7c5056f41a97f1b",
           "triangles": 392
         }
       },
@@ -1163,7 +1161,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "generated:SilverReign/compacted-earth-road-v2",
       "materialLicense": "original-generated-by-project",
       "collision": {
