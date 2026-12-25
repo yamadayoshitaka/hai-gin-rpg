@@ -113,6 +113,21 @@ jobs:
           pattern: volumetric-near-*-unapproved
           path: ${{ runner.temp }}/tree-candidates
           merge-multiple: false
+      - name: Reject stale artifacts if tree generator changed since triggering commit
+        run: |
+          git fetch origin dev2-objects
+          python3 - <<'PY'
+          import subprocess
+          path="dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py"
+          def blob(ref):
+              return subprocess.check_output(["git","rev-parse",f"{ref}:{path}"],text=True).strip()
+          import os
+          triggering=os.environ["GITHUB_SHA"]
+          latest="origin/dev2-objects"
+          if blob(triggering)!=blob(latest):
+              raise SystemExit("STALE_TREE_GENERATOR_ARTIFACTS: skip candidate registration; rerun latest source")
+          print("TREE_GENERATOR_PROVENANCE_MATCH")
+          PY
       - name: Stage both verified candidates in common registry for individual GLB viewer
         run: |
           mkdir -p "$RUNNER_TEMP/tree-input/broadleaf" "$RUNNER_TEMP/tree-input/conifer"
