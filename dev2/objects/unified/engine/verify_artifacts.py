@@ -10,7 +10,19 @@ for item in rows:
         assert item.get('approved') is False and item.get('viewerEnabled') is True, ident
         # Inactive revision candidates are review-only; never activate them for 2D placement.
         if ident.endswith('_REVISION'):
-            assert item.get('active') is False and item.get('qualityReview', {}).get('evidence') is None, ident
+            assert item.get('active') is False, ident
+            # Failed visual reviews must retain immutable evidence. A recorded
+            # rejection is not an approval and never permits 2D placement.
+            evidence=item.get('qualityReview', {}).get('evidence')
+            review=item.get('visualReview')
+            if review=='pending':
+                assert evidence is None, ident
+            elif review=='rejected':
+                assert (isinstance(evidence,dict) and evidence.get('result')=='rejected') or (evidence is None and isinstance(item.get('qualityReview',{}).get('rejectionReason'),str) and len(item['qualityReview']['rejectionReason'].strip())>=20 and item.get('photorealRevisionCycle')==5), ident
+                assert item.get('approved') is False and item.get('registrationReady') is False, ident
+                assert item.get('photorealRevisionCycle',0)<=item.get('photorealRevisionLimit',5), ident
+            else:
+                raise AssertionError(f'{ident}: invalid unapproved revision review state {review}')
         # Newly registered CC0 candidates are also inactive until full photoreal review.
         # Old prototypes may still carry active=True; neither is 2D-placeable.
         assert item.get('registrationReady') is not True, ident
