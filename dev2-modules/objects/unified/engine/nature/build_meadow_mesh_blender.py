@@ -114,5 +114,12 @@ bpy.ops.object.select_all(action="DESELECT")
 ground.select_set(True);vegetation.select_set(True)
 bpy.context.view_layer.objects.active=vegetation
 bpy.ops.export_scene.gltf(filepath=str(out/"meadow-geometry-test.glb"),export_format="GLB",use_selection=True)
+# Separate portable vegetation GLB; placeholder terrain must never be transferred to a registered tile.
+ground.select_set(False)
+assert vegetation.select_get() and not ground.select_get()
+bpy.context.view_layer.objects.active=vegetation
+bpy.ops.export_scene.gltf(filepath=str(out/"meadow-vegetation-only.glb"),export_format="GLB",use_selection=True)
+assert (out/"meadow-vegetation-only.glb").stat().st_size>10000
+
 (out/"candidate.json").write_text(json.dumps({"approved":False,"visualApproved":False,"registryMutation":False,"grassBlades":5200,"flowers":180,"tileMeters":4,"grassHeightMeters":[0.065,0.42],"flowerHeightMeters":[0.16,0.40],"petalRadiusMeters":[0.024,0.033],"geometryRevision":"separate-ground-and-vegetation-nodes","note":"Curved real geometry proof; existing registered terrain integration pending; NOT photoreal approved."},indent=2))
 print("EXPORTED",out/"meadow-geometry-test.glb")
