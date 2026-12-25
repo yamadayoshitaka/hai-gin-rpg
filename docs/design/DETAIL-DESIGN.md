@@ -222,3 +222,9 @@
 - **写真PBRの自動合格禁止**：manifestの記載・画像署名・SHA・HTTPSは真正な写真・商用許諾の証明ではない。qa/tree_pbr_sources.pyは`pbrVerified:false`と`requiresManualPhotoAndLicenseReview:true`を返し、独立した画像/出典審査なしでは承認不可（commit `ac637e79f967805181ceb42bfc5b30e75af164b7`、回帰テスト`bca7c311964df801b5041388cf6795cf46818eee`）。
 - 近景：自然な分枝と立体メッシュ葉（写真板不可）。中景：LODで枝葉を簡略化、遠景：必要に応じて自前生成したImpostor。GPU Instancingで同一GLBの大量配置を最適化。LOD/Impostorは**個別モデルの写実合格後**に派生させる。性能はPixel 8a実測が必要。
 - 絶対導線は共通オブジェクトマスタ→個別GLB実画像・品質検査→写実承認→2D正本に配置・保存→3D描画。未承認候補は2Dに配置不可。旧環境変更禁止。
+
+
+### 葉集合3D→Cyclesアトラス→中遠景LOD（2026-12-25追加）
+- `qa/build_tree_foliage_atlas_blender.py`：Blender標準Pythonで個別3D葉メッシュを24枚（広葉樹）/48枚（針葉樹）ずつ異なる奥行き・角度で4クラスタ生成。Cyclesの透過RGBA画像256px×4を512×512の2×2アトラスに合成。追加の有料ソフト・API・外部素材不要。**合成画像は実写PBRの代替証拠ではない**。
+- `.github/workflows/dev2-volumetric-trees.yml`の両樹種QAでアトラスを生成し、PNG寸法・未承認メタデータを検証してartifactに同梱。近景GLBの立体葉は維持。現段階は**中遠景LOD向けアトラス生成・評価素材のみ**であり、ゲームへのLOD切替/Impostor配置/2D正本接続は未実装。
+- アトラスは`approved:false`, `lodPromoted:false`, `photoPBRVerified:false`。実画像で形状・アルファ縁・過度の平面感・描画負荷を確認し、近景GLBの写実・写真PBR・商用許諾・Pixel 8a実測が合格するまで配置/公開禁止。
