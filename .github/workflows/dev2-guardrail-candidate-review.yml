@@ -35,6 +35,8 @@ jobs:
           failures=mod.classify_glb_issues(report)['hardFailures']
           assert glb.stat().st_size>1000 and report.get('triangleCount',0)>100,report
           assert not failures,failures
+          assert report.get('uvPresent') is True, 'UV_MISSING_IN_EXPORTED_GLB'
+          assert report.get('texturePresent') is True, 'IMAGE_TEXTURE_MISSING_IN_EXPORTED_GLB'
           metadata=json.loads((p/'guardrail-curved-candidate.json').read_text())
           assert metadata['objectId']=='FIELD_GUARDRAIL_001'
           assert metadata['approvalRequired'] is True
