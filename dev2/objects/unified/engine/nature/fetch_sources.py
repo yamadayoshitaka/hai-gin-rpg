@@ -3,6 +3,61 @@ import argparse, concurrent.futures, hashlib, io, json, pathlib, time, urllib.er
 from PIL import Image
 HERE=pathlib.Path(__file__).resolve().parent
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def generate_road_maps(folder):
+    """Explicitly authored fallback for Ground039 only; never mislabel as CC0 photo."""
+    import math, random
+    from PIL import Image, ImageFilter
+    size=1024
+    rng=random.Random(39039)
+    # Multiscale soil variation, compacted wheel tracks, scattered gravel.
+    low=Image.new('L',(64,64))
+    low.putdata([rng.randrange(75,190) for _ in range(64*64)])
+    low=low.resize((size,size),Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(15))
+    medium=Image.new('L',(256,256))
+    medium.putdata([rng.randrange(60,200) for _ in range(256*256)])
+    medium=medium.resize((size,size),Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(3))
+    lpx=list(low.getdata());mpx=list(medium.getdata())
+    height=Image.new('L',(size,size));color=Image.new('RGB',(size,size))
+    heights=[];colors=[]
+    for y in range(size):
+        v=y/size
+        for x in range(size):
+            u=x/size
+            idx=y*size+x
+            # Two worn wheel paths run longitudinally along the tile.
+            rut=sum(math.exp(-((u-c)/.055)**2) for c in (.30,.70))
+            grit=rng.gauss(0,11)
+            h=max(0,min(255,round(126+(lpx[idx]-128)*.32+(mpx[idx]-128)*.21+grit-23*rut)))
+            heights.append(h)
+            base=max(0,min(255,round(109+(lpx[idx]-128)*.22+(mpx[idx]-128)*.12+grit*.55-9*rut)))
+            colors.append((min(255,round(base*1.12)),round(base*.94),round(base*.76)))
+    height.putdata(heights);color.putdata(colors)
+    # Tangent-space normal map computed from the actual heightfield.
+    normal=Image.new('RGB',(size,size));normals=[]
+    for y in range(size):
+        for x in range(size):
+            k=y*size+x
+            dx=(heights[y*size+min(size-1,x+1)]-heights[y*size+max(0,x-1)])/255
+            dy=(heights[min(size-1,y+1)*size+x]-heights[max(0,y-1)*size+x])/255
+            nx=-dx*2.5;ny=-dy*2.5
+            norm=math.sqrt(nx*nx+ny*ny+1)
+            normals.append(tuple(max(0,min(255,round((v/norm*.5+.5)*255))) for v in (nx,ny,1)))
+    normal.putdata(normals)
+    rough=Image.new('L',(size,size))
+    rough.putdata([max(0,min(255,round(205+(h-126)*.12))) for h in heights])
+    maps={}
+    for key,img in [('color',color),('height',height),('normal',normal),('roughness',rough)]:
+        path=folder/(key+'.jpg')
+        img.save(path,'JPEG',quality=93,subsampling=0)
+        maps[key]={'file':path.name,'sha256':digest(path),'dimensions':[size,size]}
+    data={'asset':'Ground039','source':'generated:SilverReign/compacted-earth-road-v1',
+          'assetPage':None,'license':'original-generated-by-project',
+          'licenseUrl':None,'archiveSha256':None,'images':maps,
+          'provenance':'Locally generated PBR textures; NOT ambientCG photography or a downloaded CC0 asset.'}
+    (folder/'source.json').write_text(json.dumps(data,indent=2)+'\n')
+    print('Ground039: ORIGINAL_GENERATED_ROAD_PBR',flush=True)
+    return prepare_lods(folder,data)
+
 def fetch(asset,root):
     url=f'https://ambientcg.com/get?file={asset}_1K-JPG.zip'
     folder=root/asset; folder.mkdir(parents=True,exist_ok=True)
@@ -10,6 +65,8 @@ def fetch(asset,root):
     if report.exists():
         data=json.loads(report.read_text())
         if all((folder/v['file']).exists() and digest(folder/v['file'])==v['sha256'] for v in data['images'].values()):return prepare_lods(folder,data)
+    if asset=='Ground039':
+        return generate_road_maps(folder)
     req=urllib.request.Request(url,headers={'User-Agent':'SilverReign-DEV2-Nature/1.0'})
     # Do not silently reuse or synthesize photographs. Report the exact upstream
     # host and source identifier so CI failures can be diagnosed and retried.
