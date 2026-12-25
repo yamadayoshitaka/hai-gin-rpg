@@ -1303,3 +1303,10 @@
 - コミット 93ab8028cd457375e99597594fd376a011e4cc5a: dev2-parallel-nature-generation.yml に register-unapproved-candidates を追加。5系統のartifactをマージして、個別上限未到達かつ実GLB/画像を持つキーだけ stage_candidates.py で共通マスタに未承認登録。release_gate.py と回帰テスト後、単一コミット。承認済み資産は上書き禁止。
 - Run 51764210078: 5系統ジョブ起動を確認。登録ジョブ成功・目視品質合格・2D配置・3D公開は未確認。
 - 次のゲート: 生成と単一候補登録の実行結果、候補一覧でのGLB実画像確認、個別写実判定、合格品のみ2D保存→3D遷移。
+
+
+### 2026-12-25 実登録成功と回帰制御
+- Run 51764424201: 道路・岩山・植生・その他地形の4系統success、水系はambientCG Ground021/Rock051のネットワークtimeoutでfailure。水系は過去run 51764210078でsuccess済み。
+- 同run register-unapproved-candidates job 160028512954 success: 13キー（road,cobblestone,rock,sand,snow,snowmountain,ice,mud,forestfloor,wasteland,lava,cliff,shrub）を未承認として登録。release_gate.py PASS: 19 verified generated models, 2 protected trees, 0 2D placements。GitHubへのpush be52121..9b88b52 を確認。
+- コミット a8a54d1dbdd4bf2a69de1698573ab043993edb96: stage_candidates.pyは既登録候補のnear GLB SHA256が同一なら登録・品質回数加算を省略。回帰検査の実行結果は未確認。
+- 登録ジョブsuccessは写実品質合格を意味しない。エリンドル2Dは0配置であり、個別GLB画像の写実評価→承認→2D保存→3D実表示→公開が残る。既存良品は保護する。
