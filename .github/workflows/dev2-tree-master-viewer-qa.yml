@@ -1,0 +1,22 @@
+name: DEV2 tree master-list-viewer fail-closed QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'qa/test_tree_master_viewer_route.py'
+      - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/viewer.html'
+      - 'dev2-modules/objects/object-graph.mjs'
+      - 'dev2-modules/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_*/candidate.glb'
+      - '.github/workflows/dev2-tree-master-viewer-qa.yml'
+permissions:
+  contents: read
+jobs:
+  central-master-route:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify real candidate GLBs and master-first individual viewer route
+        run: python3 -m unittest discover -s qa -p test_tree_master_viewer_route.py -v
