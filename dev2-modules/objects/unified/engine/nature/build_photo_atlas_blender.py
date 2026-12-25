@@ -70,7 +70,13 @@ for level, count in levels.items():
     alpha.image.pack()
     alpha.image.colorspace_settings.name = "Non-Color"
     links.new(color.outputs["Color"], bsdf.inputs["Base Color"])
-    links.new(alpha.outputs["Color"], bsdf.inputs["Alpha"])
+    # Photo alpha occupies only ~2% of atlas pixels; discard faint fringe
+    # instead of stacking translucent card shadows into black masses.
+    cutoff = nodes.new("ShaderNodeMath")
+    cutoff.operation = "GREATER_THAN"
+    cutoff.inputs[1].default_value = 0.38
+    links.new(alpha.outputs["Color"], cutoff.inputs[0])
+    links.new(cutoff.outputs[0], bsdf.inputs["Alpha"])
     if hasattr(material, "surface_render_method"):
         material.surface_render_method = "DITHERED"
     else:
