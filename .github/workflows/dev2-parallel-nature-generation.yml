@@ -121,7 +121,7 @@ jobs:
           print('UNAPPROVED_INDEPENDENT_VISUAL_EVIDENCE_READY')
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: env.ALLOWED_NATURE_KEYS != '' && success()
         with:
           name: dev2-nature-candidates-${{ matrix.group }}
           path: ${{ runner.temp }}/nature-review/
