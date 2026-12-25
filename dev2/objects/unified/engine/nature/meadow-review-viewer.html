@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 未承認 草原GLB検証</title><style>body{margin:0;background:#111827;color:white;font-family:system-ui}header{padding:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}#view{height:calc(100dvh - 110px);min-height:320px}small{color:#ffcc80}button,input{font:inherit}</style></head><body><header><strong>DEV2 草原GLB（未承認）</strong><input type="file" id="file" accept=".glb"><button id="reset">視点を戻す</button><small id="status">同梱GLBを読み込み中。表示されなければファイルを選択してください。</small></header><div id="view"></div><script type="module">
+import {requireRegisteredScreen} from '../../../map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/unified/engine/nature/meadow-review-viewer','../../../map-studio/screen-object-master.json');
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import {OrbitControls} from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader} from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+const host=document.getElementById('view'), status=document.getElementById('status');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8295a7);
+const camera=new THREE.PerspectiveCamera(45,1,.02,100);camera.position.set(5,4,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x526044,2));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(4,-3,8);scene.add(sun);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,.1,0);orbit.update();
+let current;const loader=new GLTFLoader();
+function display(glb){if(current)scene.remove(current);current=glb.scene;scene.add(current);status.textContent='未承認：回転・拡大で立体品質を確認してください';}
+function load(url,revoke=false){loader.load(url,g=>{display(g);if(revoke)URL.revokeObjectURL(url)},undefined,e=>{status.textContent='読み込み失敗。GLBファイルを選択してください。'+e.message;});}
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)load(URL.createObjectURL(f),true)});
+document.getElementById('reset').onclick=()=>{camera.position.set(5,4,7);orbit.target.set(0,.1,0);orbit.update()};
+new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}).observe(host);
+renderer.setAnimationLoop(()=>{orbit.update();renderer.render(scene,camera)});
+load('./meadow-geometry-test.glb');
+</script></body></html>
