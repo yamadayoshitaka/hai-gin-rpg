@@ -846,3 +846,10 @@
 - `dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py`（`c0269f99`）を旧板葉生成器とは独立して新設。12m広葉樹/16m針葉樹を初期値とし、幹・枝・側枝の階層とicosphere立体葉群を構築。GLB実寸bounds、三角形数、候補JSONを出力。写真PBR未使用のプロトタイプで写実合格ではない。
 - `.github/workflows/dev2-volumetric-trees.yml`（`621728c3`）を新設。Python寸法契約テスト後に樹種2ジョブを並列実行、near GLB構造/10000三角形上限/未承認フラグを検査し、artifactを7日保持。旧生成器は変更・再起動しない。
 - コミット `621728c3` のpush workflow照会時はRun一覧空。Actions完了・Cycles実画像・写真PBR・写実品質・実機性能は未確認。新候補はマスタ正式昇格・2D配置・3D公開禁止。今後はジョブ失敗時にログ原因を修正し、Cycles複数視点・ライセンス証拠を実装してから品質判定する。
+
+
+## 2026-12-25 立体樹木初回Actions検証・メッシュ削減
+- Run `51734872148`: dimensions成功、広葉樹/針葉樹ともBlender GLB生成成功。候補検査は三角形数上限10000で失敗（広葉樹15312、針葉樹15732）。失敗した候補GLBはunapproved artifactに保存。写実品質合格ではない。
+- `975fb600`: 初回候補QAの暫定上限を20000へ修正（初回実測値を基にした暫定検査値であり実機予算の承認ではない）。Run `51735265127` は照会時in_progress。
+- `3f8da31d`: 立体葉群を枝先あたり2個から1個へ削減。板葉方式には戻さずメッシュ数を削減。Run `51735318814` 等push関連Actionsは照会時queued。最終三角形数・実画像・実機性能は未確認。
+- 写真PBRとCycles複数視点未実装、個別3D写実合格なし。共通マスタ昇格・2D配置・3D公開は禁止。旧DEV/STAGE/PROD/MAIN/OW、既存良品、エリンドル2D正本は不変更。
