@@ -578,3 +578,9 @@
 - 修正コミット `c664a524` / `e42acb75` を含む統合Actions Run `51718666602` の `integrate` ジョブが `completed/success` と確認できた。
 - 原因だった草原GLB検証画面の未登録/起動ガード欠落を修正後、統合ゲートが成功。正規の共通画面マスタ経路を維持。
 - 本Runのartifact一覧は空。DEV2 Pagesへの公開、実機2D→3D表示、ガードレールの写実品質合格は未確認。未承認候補の配置は禁止継続。
+
+
+## 2026-12-25 GLBアクセサ参照の構造破損をfail-closed化
+- `audit_asset_categories.py` で `ACCESSORREFERENCESVALID_NOT_VERIFIED` を構造エラーに分類し、GLBアクセサの不正bufferView参照を単なる品質証拠不足として通さない。コミット `0e461fb5`。
+- `test_audit_asset_categories.py` に不正アクセサがhardFailuresへ分類される回帰検査を追加。コミット `1b7f562e`。
+- 読み取り専用のGLB監査変更のみ。共通マスタ、GLB、2D保存原本、3D描画コードは変更なし。Actions実行結果は別途確認必要。
