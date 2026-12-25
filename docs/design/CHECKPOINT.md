@@ -1135,3 +1135,9 @@
 - 生成artifacts `17835826705`（広葉樹）、`17834588614`（針葉樹）のGLB JSONとCycles各0/120/240度画像を取得し実画像監査。広葉樹16740tri、12.0m×8.0m、針葉樹19320tri、16.0m×5.5m。寸法/ポリゴンPASS、写実は両方FAIL。広葉樹は枝葉が上部偏在、針葉樹は幹が露出しすぎる。
 - 針葉樹の針葉クラスタを小枝末端の短い区間`p.lerp(end,...)`から幹側～枝先`origin.lerp(end,...)`に再分配し、同一三角形数のまま樹冠内側を被覆する改修`a6c571f0fbebc57652cd35572258dc3c0165e433`。効果は次回Cycles実画像で要判定。
 - 無料Blender Python以外の新依存無し。写真PBR・個別ビューア・実機性能未合格。未承認維持、2D配置/3D公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 並列樹木CIの旧生成物上書き防止
+- Run `51752906725` 照会時点dimensions success、両prototypes in_progress、全体Run `51752906695` verify in_progress。実画像は未取得、合格判定禁止。
+- 複数pushで同時実行する樹木CIの旧artifactが新しい候補GLBを上書きする競合を防止。register-candidatesの直前に起動コミット`GITHUB_SHA`と最新`origin/dev2-objects`の生成器Git blobを比較し、不一致ならfail-closedで登録拒否。commit `e73ea3f1f58e236277e2f044020ee664578be77a`。このガード自体のCI成功は未確認。
+- 共通マスタ起点・候補未承認・2D正本経由・旧環境変更禁止を継続。
