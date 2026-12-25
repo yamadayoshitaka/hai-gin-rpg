@@ -64,6 +64,20 @@ class AuditGlbTest(unittest.TestCase):
                              "unapproved guardrail must not become placement-ready")
         self.assertEqual(guardrail.get("status"), "candidate")
 
+    def test_guardrail_prototype_cannot_be_published(self):
+        root = SCRIPT.parent.parents[2]
+        metadata = json.loads((root / "generated/FIELD_GUARDRAIL_001/candidate.json").read_text(encoding="utf-8"))
+        structure = json.loads((root / "generated/FIELD_GUARDRAIL_001/structure.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["assetId"], "FIELD_GUARDRAIL_001")
+        self.assertEqual(metadata["sourceMode"], "structured_prototype")
+        self.assertTrue(metadata["approvalRequired"])
+        self.assertFalse(metadata["registrationReady"])
+        self.assertFalse(metadata["publicationAllowed"])
+        self.assertEqual(structure["objectId"], "FIELD_GUARDRAIL_001")
+        self.assertTrue(structure["parts"])
+        self.assertTrue(all(part.get("shape") == "box" for part in structure["parts"]),
+                        "current guardrail is a box prototype, not verified photoreal geometry")
+
     def test_existing_guardrail_is_roads_only_and_unapproved(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "dev2-modules" / "objects"
