@@ -273,3 +273,17 @@ test('candidate GLB viewer explicitly distinguishes LOD registration from actual
  assert(page.includes("const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels"));
  assert(page.includes('GLB実体確認済み・3D読込中'));
 });
+
+test('all candidate objects are viewer-only, including furniture and guardrails',()=>{
+ const registry=JSON.parse(read('registry.json'));
+ const graph=buildObjectGraph(registry,{files:[]});
+ const placeable=mapPreviewObjects(registry);
+ for(const item of registry.items.filter(x=>x.status==='candidate')){
+  assert(!placeable.has(item.id),'candidate leaked into 2D: '+item.id);
+  if(item.viewerEnabled===true&&item.candidateModel){
+   assert(graph.resolve(item.id,{allowCandidate:true}).ok,'candidate review blocked: '+item.id);
+  }
+ }
+ const source=read('object-graph.mjs');
+ assert(source.includes("row.status==='candidate'||row.approved===false"));
+});
