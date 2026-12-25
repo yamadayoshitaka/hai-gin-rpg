@@ -79,6 +79,21 @@ bpy.ops.object.convert(target="MESH")
 bpy.ops.object.join()
 obj=bpy.context.object
 bpy.context.view_layer.update()
+# Normalize measured geometry to requested real-world dimensions; preserve zero-ground.
+pre=[obj.matrix_world @ Vector(v) for v in obj.bound_box]
+z0=min(v.z for v in pre);z1=max(v.z for v in pre)
+x0=min(v.x for v in pre);x1=max(v.x for v in pre)
+y0=min(v.y for v in pre);y1=max(v.y for v in pre)
+span=max(x1-x0,y1-y0)
+assert span>0 and z1>z0
+xy=width/span
+zz=height/(z1-z0)
+for v in obj.data.vertices:
+ v.co.x*=xy
+ v.co.y*=xy
+ v.co.z=(v.co.z-z0)*zz
+obj.data.update()
+bpy.context.view_layer.update()
 bounds=[obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
 mins=[min(v[i] for v in bounds) for i in range(3)]
 maxs=[max(v[i] for v in bounds) for i in range(3)]
