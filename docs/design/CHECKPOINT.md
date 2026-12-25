@@ -951,3 +951,10 @@
 - 両volumetric樹木は未合格候補のまま。共通マスタ候補登録は過去Runで実証済みだが、今回の再生成GLBが最新マスタへ更新されたかはコミット実体の再照合が必要。品質ゲートを変更せず、2D配置・3Dフィールド公開への昇格は行わない。
 - 次工程: 最新Runのhead SHA・生成artifact・マスタ候補GLB SHAを照合し、実Cycles画像を目視評価。実写真PBR素材のライセンス・SHAを検証し、個別GLB実描画とスマホ性能を検査。不合格品を参照する2Dコミット・公開は安全停止。並列に草・海・道路・ガードレール・岩山の既存候補を監査。
 - 本記録は監査の追記であり、品質合格・2D配置・統合・公開成功の宣言ではない。
+
+
+## 2026-12-25 樹木HTTP品質ゲート回帰強化
+- 現行 `registry.json` を再取得し、volumetric広葉樹・針葉樹の両候補が `viewerEnabled:true`、`approved:false`、`qualityReview` 5軸すべてfalseであることを確認。GLBパスは共通マスタ起点。実ブラウザ描画や写真PBRの合格は未確認。
+- Run `51740065409` のartifactを照会: broadleaf `17831075797`、conifer `17831455432`、head SHA `c558a15e`、両方未期限切れ。artifact内容の直接目視は未実施。
+- `qa/test_tree_master_http.py` を修正（commit `c3e264557f808741684beba1f474f7e6d96f3d4a`）。既存GET/GLBヘッダ検査に、候補状態・approved=false・品質5軸falseのfail-closed検査、HEAD応答/MIME/Content-Lengthの検査を追加。品質ゲートの緩和なし。
+- コミット直後のpush workflow照会ではRun未検出。CI成功・実ブラウザ・Pixel 8a性能・2D配置・統合・公開は未確認。旧環境、既存良品、2D正本は不変更。
