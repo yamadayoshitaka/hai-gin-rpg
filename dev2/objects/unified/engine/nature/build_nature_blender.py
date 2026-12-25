@@ -129,11 +129,15 @@ def boulder(sample,mat,n):
             # Keep texture UV continuous along each ring. Warping UV by 3D
             # noise caused obvious marble-like swirls and LOD texture tearing.
             # Irregularity belongs in geometry, not the photographic UV lookup.
-            tex_u=u*2
+            # Avoid repeating the source photograph twice around the boulder:
+            # the repeated polar texture created a visibly stretched swirl.
+            tex_u=u
             tex_v=j/bands
-            macro=.25*field((x*2.1+2.4,y*2.5,z*2.8))
-            detail=.10*field((x*7.2,y*6.1,z*6.8))
-            q=max(.62,1+macro+detail+.07*sample(tex_u,tex_v))
+            macro=.28*field((x*2.1+2.4,y*2.5,z*2.8))
+            detail=.12*field((x*7.2,y*6.1,z*6.8))
+            # Latitude-aligned photo height generated unnatural stacked ledges.
+            # Keep photo height subordinate to orientation-independent 3D relief.
+            q=max(.62,1+macro+detail+.018*sample(tex_u,tex_v))
             v.append((x*q*1.4+.17*z,y*q*1.0,.95+z*q*.85));uv.append((tex_u,tex_v))
     top=len(v);v.append((0,0,1.82));uv.append((.5,1))
     for i in range(segments):f.append((0,1+i+1,1+i))
