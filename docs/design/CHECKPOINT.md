@@ -636,3 +636,9 @@
 - レビュー専用中立地面と正面・側面・上方の3方向Cycles PNG、画像サイズの出力検査を追加（`6c8ab029`）。地面はGLBにエクスポートしない。
 - `quality-gate.json` に `photorealQuality: NOT_VERIFIED`、`approvalAllowed: false`、`publicationAllowed: false`、必要改善を記録（`cc97e695`）。
 - 変更後のRun `51720171371` 起動確認、結果未確定。写真PBR、UV、継ぎ目、LOD、接地、2D配置は未合格・未実施。
+
+
+## 2026-12-25 ガードレール3方向Cycles実画像の再判定
+- Run `51720171371` でGLB・3方向PNG・`quality-gate.json` をartifact `17821954089` に生成。front/side/top画像を実見。曲線・勾配・接地位置は視認できるが、木・石・金属が単色に近く写真PBRなし。地面はレビュー用平面で実際の道路勾配追従を保証しない。写実品質は不合格を維持。
+- 制御点の不正型をBlender Vector変換前に検査する修正 `bd9762e8` の後、Run `51720246950` はsuccess。DEV2独立モジュール統合Run `51720247024` もsuccess。ただし実ゲーム内の表示・2D保存導線の合格ではない。
+- 次はライセンス確認済みの実写系PBR画像とUV、連続した曲面・継ぎ目、実地形接地、LOD/当たり判定を改善し、3方向画像で反復評価。未承認GLBの2D配置は禁止。
