@@ -158,8 +158,11 @@ jobs:
               if not (folder/'candidate.json').is_file():continue
               oid='NATURE_REBUILD_'+key.upper()
               if byid.get(oid,{}).get('status')=='approved':oid+='_REVISION'
-              if byid.get(oid,{}).get('photorealRevisionCycle',0)>=5:
+              existing=byid.get(oid,{})
+              if existing.get('photorealRevisionCycle',0)>=5:
                   print('SKIP_EXHAUSTED',oid,flush=True);continue
+              if existing.get('status')=='candidate' and existing.get('visualReview')=='pending':
+                  print('SKIP_AWAITING_VISUAL_REVIEW',oid,flush=True);continue
               selected.append(key)
           print('REGISTER_UNAPPROVED',selected,flush=True)
           if selected:
