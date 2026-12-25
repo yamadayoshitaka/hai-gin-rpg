@@ -559,3 +559,10 @@
 - `test_audit_asset_categories.py` に実 `registry.json` の `FIELD_GUARDRAIL_001` が一意登録、`placementRole=road_guardrail`、個別viewer有効、候補GLB存在、未承認なら `registrationReady=false`、候補状態を検査するテストを追加。コミット `8d5a2fa7a08823ec21c67f8893cdac5c2414c9e1`。
 - テストは読み取り専用で2D/3D導線を迂回せず、既存モデルやマスタを変更しない。実ブラウザでの2D保存→3D読み込みのE2E検証とは別。
 - Run `51718414462` は確認時点でroadsとrock_mountain成功、他実行中。今回追加テストを含むRunの完了は未確認。
+
+
+## 2026-12-25 街道ガードレール実資産監査
+- Run `51718414462` 全6カテゴリ成功。roadsログは inspected=13, missingInCheckout=0, hashMismatch=0, structuralIssues=0, evidenceGaps=1。どのGLBの証拠不足かは集計ログのみでは未確定。
+- `FIELD_GUARDRAIL_001` の `structure.json` は7パーツ全てbox形状、`candidate.json` は `sourceMode=structured_prototype`, `approvalRequired=true`, `registrationReady=false`, `publicationAllowed=false`。現候補を写実完成品と扱わない。
+- `test_audit_asset_categories.py` に上記の既存候補と公開禁止条件を検証する回帰テスト追加。コミット `bec3962f75f2492af826664a8de0f2e7eeede931`。
+- 次工程は立体造形の写実化、道路曲率/勾配への適合、個別GLBの実画像レビュー。承認前に2D配置や3D公開しない。既存良品・マスタ・2D原本未変更。
