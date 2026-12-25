@@ -49,6 +49,7 @@ class AuditGlbTest(unittest.TestCase):
         result = self.check_document(doc)
         self.assertEqual(result["invalidAccessorIndices"], [0])
         self.assertFalse(result["checks"]["accessorReferencesValid"])
+        self.assertIn("ACCESSORREFERENCESVALID_NOT_VERIFIED", audit.classify_glb_issues(result)["hardFailures"])
 
     def test_real_master_guardrail_cannot_bypass_quality_gate(self):
         master = SCRIPT.parent.parents[2] / "registry.json"
