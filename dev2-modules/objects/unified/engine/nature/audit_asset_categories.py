@@ -63,7 +63,9 @@ def inspect_glb(path):
     result["meshCount"] = len(meshes)
     result["materialCount"] = len(materials)
     result["checks"]["meshPresent"] = bool(meshes)
-    result["checks"]["pbrDefined"] = bool(materials) and all(
+    # glTF 2.0 defines default metallic-roughness PBR values when omitted.
+    result["checks"]["pbrDefined"] = bool(materials)
+    result["checks"]["explicitPbrParameters"] = bool(materials) and all(
         "pbrMetallicRoughness" in m for m in materials)
     result["checks"]["uvPresent"] = any(
         "TEXCOORD_0" in primitive.get("attributes", {})
@@ -72,12 +74,18 @@ def inspect_glb(path):
     triangles = 0
     for mesh in meshes:
         for primitive in mesh.get("primitives", []):
+            if primitive.get("mode", 4) != 4:
+                continue
             idx = primitive.get("indices")
-            mode = primitive.get("mode", 4)
-            if mode == 4 and isinstance(idx, int) and 0 <= idx < len(accessors):
-                triangles += accessors[idx].get("count", 0) // 3
-    result["indexedTriangleCount"] = triangles
-    result["checks"]["indexedTriangles"] = triangles > 0
+            if isinstance(idx, int) and 0 <= idx < len(accessors):
+                count = accessors[idx].get("count", 0)
+            else:
+                pos = primitive.get("attributes", {}).get("POSITION")
+                count = accessors[pos].get("count", 0) if isinstance(pos, int) and 0 <= pos < len(accessors) else 0
+            if isinstance(count, int) and count > 0:
+                triangles += count // 3
+    result["triangleCount"] = triangles
+    result["checks"]["trianglesPresent"] = triangles > 0
     for key, ok in result["checks"].items():
         if not ok:
             result["issues"].append(key.upper() + "_NOT_VERIFIED")
