@@ -1639,3 +1639,9 @@
 - Cycle 4 real Cycles images rejected and recorded (`2f4625f6`). Fifth and final road geometry revision `4817dee6` changes the actual roadbed mesh: stronger crown, deeper dual ruts, raised gravel shoulders, drainage depressions and feathered edges, rather than relying only on the PBR normal/color maps.
 - New parallel nature Run `51787417247` queued; it must generate a distinct fifth GLB, register as pending, and undergo near/mid/far visual inspection. Never auto-approve or place in 2D. If it fails, mark terminal rejected at cycle 5 and require a separate explicit design decision, never reset the counter.
 - Previous river build Run `51786994484` still waiting in CC0 source download at checkpoint; river master remains cycle 2 rejected. Rock cycle 5 terminal rejected remains protected. No 2D→3D field display verified.
+
+## 2026-12-25 road final review and architecture stop
+- Parallel generation run `51787417247` completed successfully across all five build domains plus registration.
+- Road fifth GLB was registered as pending, and actual near/mid/far Cycles JPGs were inspected. Despite relief and texture updates, the output remains a thin isolated brown slab with insufficient visible road cross-section, granular scale and terrain blending. Fifth photoreal review REJECTED and max-cycle stop recorded in registry commit `8e40cb20` (`approved=false`, `photorealRevisionState=rejected_max_cycles`).
+- Road must NOT be regenerated with a reset counter or approved/placed in 2D; a distinct terrain architecture redesign and new explicit decision is required. Rock cycle 5 remains rejected. River still cycle 2 rejected at review time despite successful water generation, pending distinct staged candidate.
+- Object master -> individual GLB real quality -> approval -> authoritative 2D save -> 3D is unchanged; no field rendering claim.
