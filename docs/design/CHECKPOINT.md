@@ -1181,3 +1181,9 @@
 - Run `51754697481` は照会時点dimensions success、conifer in_progress、broadleaf queued。Run `51754697540` verify in_progress。
 - workflow全体に`concurrency.group=dev2-tree-prototypes-${{ github.ref }}`、`cancel-in-progress: true`を設定。新しい生成器修正がpushされた場合、旧樹木QAをキャンセルしてActions/Blenderの実行時間浪費を抑制。既存の登録時Git blob一致検証は二重安全策として維持。commit `60658bcf167b518d55ce0ffb05e05dacf2f5261a`。変更後のQAは未確認。
 - 無料Blender Pythonのみ。樹木写実品質未合格、共通マスタ候補未承認、2D配置・3D公開禁止、旧環境変更禁止。
+
+
+## 2026-12-25 樹木GLB登録のrebase後競合対策
+- Run `51754803419` 照会時点dimensions success、broadleaf/conifer queued。以前のregister-candidates失敗は旧成果物の安全拒否であり品質合格を意味しない。
+- 登録ジョブは以前、起動コミットと最新生成器の照合を「GLB staging前」の1回だけ実施し、その後`git pull --rebase`で新しい生成器コミットを取り込んでも旧GLBをpushする競合窓があった。rebase後、push直前に`GITHUB_SHA`とHEADの生成器Git blobを再比較して不一致ならpush拒否するガードを追加。commit `5f5bd566162c698623cf44c0bf5546b38ad7a43b`。
+- 樹木モデルの写実品質・写真PBR・Pixel 8a実機評価は未合格。共通マスタ候補未承認、2D配置/3D公開禁止、旧環境変更禁止。
