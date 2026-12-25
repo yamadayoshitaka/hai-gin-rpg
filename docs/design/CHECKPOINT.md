@@ -566,3 +566,9 @@
 - `FIELD_GUARDRAIL_001` の `structure.json` は7パーツ全てbox形状、`candidate.json` は `sourceMode=structured_prototype`, `approvalRequired=true`, `registrationReady=false`, `publicationAllowed=false`。現候補を写実完成品と扱わない。
 - `test_audit_asset_categories.py` に上記の既存候補と公開禁止条件を検証する回帰テスト追加。コミット `bec3962f75f2492af826664a8de0f2e7eeede931`。
 - 次工程は立体造形の写実化、道路曲率/勾配への適合、個別GLBの実画像レビュー。承認前に2D配置や3D公開しない。既存良品・マスタ・2D原本未変更。
+
+
+## 2026-12-25 DEV2統合エラー修正：未登録草原GLB検証画面
+- 統合Run `51718497593` の81テスト中79成功・2失敗。`unified/engine/nature/meadow-review-viewer.html` が共通画面マスタ未登録、`requireRegisteredScreen` 未使用だった。
+- `map-studio/screen-object-master.json` に `objects/unified/engine/nature/meadow-review-viewer` をレビュー専用画面として登録（`c664a524`）。HTMLに共通画面マスタ検証を追加（`e42acb75`）。
+- オブジェクト一覧→個別品質検証→合格→2D配置・保存→3D読み込みを維持。変更後Actions再検証・公開・実ブラウザE2Eは未確認。
