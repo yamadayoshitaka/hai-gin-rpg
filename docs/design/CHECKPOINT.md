@@ -859,3 +859,9 @@
 - Run `51735318764` completed success: dimensions / broadleaf prototype / conifer prototype 全成功。実測候補 triangles は広葉樹15312、針葉樹10692。前回conifer15732から削減、広葉樹は15312のまま。いずれも暫定20000以内だがPixel 8aの性能合格とはみなさない。
 - 同一commitの full engine pipeline / four-domain candidate / REG04 / REG05 / REG07 全success。これは写実品質の合格ではない。
 - `qa/render_volumetric_tree_cycles.py`（`7cefb059`）で近景各樹種の0/120/240度、640x640、Cycles CPUの実画像生成を新設。`.github/workflows/dev2-volumetric-trees.yml`（`ec16eee9`）で2樹種並列のレンダリングとPNGヘッダ/解像度検査、artifact保存を追加。画像目視評価・写真PBR・スマホ負荷は引き続き未合格。品質ゲートを閉じたまま維持。
+
+
+## 2026-12-25 実寸誤差の検出・補正と3視点Cycles検証中
+- Run `51735318764` のGLB出力ログを再監査。広葉樹の実測高さ12.128656m/幅7.547294m（指定12m/8m）、針葉樹高さ16m/幅5.026537m（指定16m/5.5m）。両樹種の幅が指定値より5.7%/8.6%不足し、3%実寸契約に不合格だった。従来のQAはheight>0のみで幅未検査。
+- `2ea1ce19`: 結合メッシュのバウンディングボックス実測からXY幅とZ高さをメートル単位で正規化し、地表Z=0へ補正。`178b6d2d`: Actionsに実測幅/高さ3%または5cm以内の強制検査を追加。寸法合格は次Runの結果待ち。
+- 3方向Cycles実画像Run `51735682744` は最終照会時in_progress。新規RunでCycles/GLB寸法が通っても、写真PBR・目視写実判定・Pixel 8a性能は未合格。正式マスタ登録・2D配置・3D公開禁止、既存良品保護。
