@@ -128,3 +128,10 @@
 - Run `51717459463`: 6カテゴリのレシピ構造監査は全件success。写実品質の認定ではない。
 - `nature/audit_asset_categories.py` は `--glb <path>` を繰り返し指定でき、明示したGLB実体のSHA256、GLB v2構文、メッシュ、PBR材質定義、UV、テクスチャ存在、インデックス三角形数を読取専用で記録する（SHA `b5999ab9791338ae951cad6513dbd8ae09113cb2`）。不備はエラーとして停止し、修正・承認・配置はしない。
 - 監査の対象GLBをマスタから自動列挙する接続、実PBR画像の品質、接地・継ぎ目、Cycles複数視点、LODとAndroid性能、原因別安全修正は未完了。これらの証拠が揃うまで `qualityReview` は不合格/未確認を維持する。樹木レシピ欠落は調査対象。
+
+
+### Blender/GLB生成の共通依存環境ゲート（2026-12-25）
+- GitHub ActionsでGLB生成・レビューを行うワークフローは、個別のBlender/NumPy導入コードを重複させず、`.github/actions/setup-blender-glb/action.yml` を `actions/checkout` 後に呼び出す。
+- 共通アクションは Blender 本体、Blender内蔵Pythonからの NumPy import、glTF/GLBエクスポーターの存在を検査する。既に使えるものは再インストールせず、不足時だけ導入する。依存が解決しなければ生成前に失敗させる。
+- 適用済み: `.github/workflows/dev2-guardrail-candidate-review.yml`、`.github/workflows/dev2-meadow-geometry-review.yml`。今後の人物・建造物・マップチップ生成にも同一ゲートを適用する。
+- Run `51719046959` の Blender 5.0.1 GLB出力失敗（NumPy不足）を契機に共通化。新しい共通ゲートのActions成功・実GLB・個別PNG品質は未検証。未承認GLBをオブジェクト一覧の承認なしに2D配置・3D公開してはならない。
