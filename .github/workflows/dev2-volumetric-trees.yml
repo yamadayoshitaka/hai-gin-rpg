@@ -13,6 +13,7 @@ on:
       - 'qa/test_tree_pbr_sources.py'
       - 'qa/make_tree_pbr_smoke_fixture.py'
       - 'qa/register_volumetric_tree_candidates.py'
+      - 'qa/test_tree_master_viewer_route.py'
 permissions:
   contents: write
 jobs:
@@ -25,6 +26,7 @@ jobs:
           python3 -m py_compile qa/tree_dimensions.py qa/test_tree_dimensions.py qa/tree_pbr_sources.py qa/test_tree_pbr_sources.py dev2-modules/objects/unified/engine/build_volumetric_tree_blender.py
           PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_dimensions.py -v
           PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_pbr_sources.py -v
+          PYTHONPATH=qa python3 -m unittest discover -s qa -p test_tree_master_viewer_route.py -v
   prototypes:
     needs: dimensions
     strategy:
