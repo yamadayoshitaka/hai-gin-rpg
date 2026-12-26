@@ -41,6 +41,15 @@ for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))
 # Research-only mobile LOD candidates. Preserve the imported source.
 stats=[]
 for level,budget in enumerate((12000,4000,1500)):
+    # Downscale only the in-memory candidate textures; original source files stay intact.
+    cap=(1024,512,256)[level]
+    for image in bpy.data.images:
+        if image.source not in {"FILE","GENERATED"} or not image.has_data: continue
+        w,h=image.size
+        if max(w,h)>cap:
+            ratio=cap/max(w,h)
+            image.scale(max(1,round(w*ratio)),max(1,round(h*ratio)))
+            image.pack()
     copies=[]
     total=sum(len(o.data.polygons) for o in meshes)
     for o in meshes:
