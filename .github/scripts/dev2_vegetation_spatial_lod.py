@@ -442,6 +442,8 @@ def main():
             return occupied/max(1,total)
         source_coverage={v:silhouette_coverage("source",v) for v in ("front","rear")}
         stats=[]
+        records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"foliageCardFeasibility":card_feasibility,"lods":stats})
+        save_checkpoint()
         for level,budget in enumerate((12000,4000,1500)):
             scale_override=CANOPY_SCALE_RESEARCH.get(source[0].stem,{}).get(index,{}).get(level)
             objs,diag=spatial_lod(original,budget,span,level,scale_override)
@@ -469,7 +471,7 @@ def main():
                 if o.type=="MESH":remove(o)
                 else:bpy.data.objects.remove(o,do_unlink=True)
             stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"silhouetteCoverageRatio":coverage_ratio,"silhouettePassed":silhouette_passed,"bytes":target.stat().st_size,**diag})
-        records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"foliageCardFeasibility":card_feasibility,"lods":stats})
+            save_checkpoint()
         remove(original)
         save_checkpoint()
     # Storage bytes and GPU rendering complexity are separate measurements.
