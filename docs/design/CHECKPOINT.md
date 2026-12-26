@@ -1,3 +1,8 @@
+## 2026-12-26 水系GLB光学回帰ゲート追加
+- `56cfb70bf0087aca7c9476c01f383e2a4ccf8c48`: `.github/workflows/dev2-structural-water-redesign.yml` にGLB材質の `KHR_materials_transmission` と `baseColorFactor` alphaの回帰assertを追加。光学数値の最低条件であり、写実合格判定ではない。
+- 先行Run `51876469535` は head `84b13be1` で開始し、確認時Blender準備中。後続workflow変更 `56cfb70b` はこのRunに含まれない。新ゲートのActions検証、近中遠6枚の直接目視、GLB/LODの実結果は未確認。
+- 新候補未承認、2D未配置、公開昇格禁止。旧5/5停止履歴は維持。
+
 ## 2026-12-26 新構造水系の光学パラメータ回帰候補（実画像審査待ち）
 - 原因: Run 51875725964 の滝は白い布状、浅瀬は白色不透明で河床が見えない。旧候補の5/5不合格履歴は維持。
 - 変更: `render_water_redesign.py` commit `84b13be1197029067cf41df1835d794bb744a3aa` で浅瀬水面の透過/alpha/色、落水の透過/alpha/色、泡の色/alphaを調整。形状・地形肩は今回変更なし。
