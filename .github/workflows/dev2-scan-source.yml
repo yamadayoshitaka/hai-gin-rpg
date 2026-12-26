@@ -12,6 +12,9 @@ on:
       - '.github/workflows/dev2-scan-source.yml'
       - 'dev2-modules/objects/unified/engine/nature/fetch_scan_source.py'
       - 'dev2-modules/objects/unified/engine/nature/render_scan_preview.py'
+concurrency:
+  group: dev2-scan-${{ github.ref }}-${{ github.event_name }}-${{ inputs.asset || 'matrix' }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
