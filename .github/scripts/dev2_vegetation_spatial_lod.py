@@ -71,9 +71,11 @@ def spatial_lod(original,budget,span):
     for part in foliage:
         buckets.setdefault(part["cell"],[]).append(part)
     for bucket in buckets.values():
-        bucket.sort(key=lambda p:(p["cost"],p["center"],p["first"]))
+        bucket.sort(key=lambda p:(-p["cost"],p["center"],p["first"]))
     selected=[]; spent=0
-    # Round-robin among spatial cells, so retained patches span the canopy.
+    # Prefer large coherent leaf patches in each cell; tiny-first selection
+    # exhausts the budget on fragments and collapses the canopy silhouette.
+    # This remains an unapproved research candidate pending render review.
     cells=sorted(buckets)
     while cells and spent<leaf_target:
         nxt=[]
