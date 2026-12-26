@@ -1,3 +1,10 @@
+## 2026-12-26 森林床実写真5/5 最終検証・公開監査
+- `dev2-forestfloor-existing-fifth-verify.yml` Run 51891331274 は **success**。元のRun 51890799552からアーティファクト17890220660を再取得し、GLB alphaMode=BLEND、実写真baseColorTexture/normalTexture、3LOD三角形数・GLB SHA・Cycles near/mid/far/detailの実ファイルハッシュが人手の不合格QA台帳と一致することを検証した。新規GLB生成は行っていない。
+- 元Run 51890799552 の機械検査失敗はGLB内の正常な実材質名 `CC0 LeafSet030 photographed individual oak leaves alpha` を旧検査器の部分文字列で識別できなかっただけ。検査器名を実GLBへ合わせて修正後、再生成なしで検査passを実証。
+- QA台帳 `photo_research_reviews.json` に最終5/5不合格の画像/GLB SHAと実画像審査理由を保存、`photo_research_gate.py` で6回目を拒否。ユニットテストを実際の5件確定に合わせて更新（7a7feca6）。旧4回目までの記録、旧道路/岩5/5停止候補は保護。
+- 直接審査では葉の実物写真・葉脈・シルエットが改善したが、ゲームマップとしては地形の境界・LOD切り替え/密度とPixel 8a性能検証が残るため写実品質合格としない。**正式マスタ承認0/26、2D正本配置0、ゲーム内3D未配置**。
+- DEV2統合ブランチは最新確認時 b2f53b93。公開repoの過去成功Run 51890973154/51890883843等を確認。最新Run 51891403422は確認時進行中のため公開成功断定はしない。
+
 ## 2026-12-26 森林床の5/5最終GLB・実画像レビュー確定
 - Run 51890799552 でLeafSet030実写落葉の最終版GLB（near19,250/mid5,298/far938 tris）とCycles near/mid/far/detail 4枚を生成。artifact 17890220660をダウンロード・展開し、画像とGLB glTF JSONを直接審査。実葉の輪郭/葉脈の写実性は改善したが、タイル境界/LOD間密度・地形接合とPixel 8a性能が未達。**固定した合格基準に対する最終判定は不合格**。
 - 4回目までの不合格履歴を維持したまま5回目のRun/アーティファクト/近中遠GLB SHA/近中遠+detail画像SHAと原因を `photo_research_reviews.json` へ追記。5/5到達でCLIの追加生成は拒否。workflow push自動起動も解除、検査器だけ既存artifactを再検証する別CIを追加。
