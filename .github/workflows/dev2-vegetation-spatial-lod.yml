@@ -1,0 +1,41 @@
+name: DEV2 vegetation spatial LOD research
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-vegetation-spatial-lod.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        asset: [fir_tree_01, fir_sapling, island_tree_01, didelta_spinosa]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-blender-glb
+      - uses: actions/download-artifact@v4
+        with:
+          name: unapproved-scan-source-${{ matrix.asset }}
+          run-id: '51912458800'
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rebuild independent individuals
+        timeout-minutes: 27
+        run: blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_vegetation_spatial_lod.py -- input/scan-source output
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && !cancelled() }}
+        with:
+          name: unapproved-spatial-lod-${{ matrix.asset }}
+          path: output
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 14
