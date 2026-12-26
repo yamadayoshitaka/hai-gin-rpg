@@ -810,3 +810,12 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - フォールバック後、`CANOPY_3D_OCCUPANCY_REGRESSION: 0.3550 < 0.55` でfail-closed。樹冠の空間的欠損が残るため、削減率を達成しても品質不合格。
 - 未承認成果物 artifact ID 17919511091（Run 51966307013）を生成。これは合格証拠ではない。実画像確認・配置・公開禁止。
 - 原因仮説: 空間セルごとに最安の葉島を選ぶ現在のセレクタは、各セルを代表しても体積・シルエットを維持できない。次の改善では元の葉島分布に対する3D占有率と前後シルエットを目的関数にし、予算内で成立しない場合はfail-closed。閾値変更は禁止。
+
+### 2026-12-27 全カテゴリ並列実行・品質保留状況
+- 自然5カテゴリ候補 Run 51967553989: 5つのbuild-candidates jobはsuccessだが、全19レシピが品質保留のためBlender生成/画像出力/アップロードはすべてskip。successを新GLB生成成功と誤認しない。登録ジョブもsuccess（新規生成無し）。
+- 5回修正上限: rock, road, river, waterfall, shallows, grassland, flowermeadow, grass。審査待ち: snowmountain, cliff, cobblestone, sand, snow, ice, mud, wasteland, lava, shrub, forestfloor。審査/原因解析なしに上限リセット・ゲート緩和禁止。
+- 6カテゴリ監査 Run 51967627148: 6ジョブsuccess、各カテゴリの監査artifactあり。これは写実承認ではない。
+- フィールド小物 Run 51967589040: success、未承認成果物 `dev2-unapproved-field-prototypes` artifact 17920035242。
+- ガードレール Run 51967594558: success、未承認成果物 `dev2-guardrail-unapproved-review` artifact 17919387675。個別実画像審査・品質承認は未実施。
+- 占有率優先樹冠セレクタは研究ブランチ `dev2-lod-fallback-research-20261226` のみ。単体CI Run 51967242052 success、実Blender品質は未検証。正式ブランチへの導入禁止継続。
+- 優先後続: 既存未承認GLB/実画像をカテゴリ別に審査、欠点と必要な生成器変更を特定し、独立ラインで修正・再検証。承認済みのみ2D保存→3D反映→統合公開。
