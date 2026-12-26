@@ -15,6 +15,10 @@ permissions:
   actions: read
 jobs:
   candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -36,13 +40,14 @@ jobs:
           if (( ${#models[@]} == 0 )); then echo 'No GLB found'; exit 1; fi
           failures=0
           for i in "${!models[@]}"; do
+            if (( i % 4 != ${{ matrix.shard }} )); then continue; fi
             mkdir -p "output/$i"
             if ! blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_universal_quality.py -- "${models[$i]}" "output/$i"; then
               echo "Candidate $i failed: ${models[$i]}" >&2
               failures=$((failures+1))
             fi
           done
-          echo "Completed ${#models[@]} candidates; failures=$failures"
+          echo "Shard ${{ matrix.shard }} processed assigned candidates; failures=$failures"
           if (( failures > 0 )); then exit 1; fi
       - name: Enforce unapproved status
         run: |
@@ -50,7 +55,8 @@ jobs:
           import json
           from pathlib import Path
           reports=list(Path("output").glob("*/quality-review.json"))
-          assert reports, "No review reports"
+          # A shard may be empty when fewer than four GLBs are supplied.
+          print("Reviewed", len(reports), "candidates in this shard")
           for p in reports:
               d=json.loads(p.read_text())
               assert d["status"]=="candidate_needs_visual_review"
@@ -61,6 +67,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: unapproved-universal-quality-${{ github.run_id }}
+          name: unapproved-universal-quality-${{ github.run_id }}-shard-${{ matrix.shard }}
           path: output
           retention-days: 14
