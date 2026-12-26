@@ -16,6 +16,7 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py'
       - 'dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
+      - 'dev2-modules/objects/unified/engine/nature/verify_photoreal_output.py'
 permissions:
   contents: read
 jobs:
@@ -79,6 +80,13 @@ jobs:
             --input "$RUNNER_TEMP/photo-pbr" \
             --output "$RUNNER_TEMP/photoreal-candidate" \
             --passes "${{ github.event.inputs.passes || '1' }}"
+      - name: Verify actual GLB binary structure, 3 LOD budgets and Cycles image evidence
+        run: |
+          set -euo pipefail
+          for d in "$RUNNER_TEMP"/photoreal-candidate/pass-*; do
+            python3 dev2-modules/objects/unified/engine/nature/verify_photoreal_output.py \
+              --input "$d" --output "$d/automated-evidence.json"
+          done
       - name: Verify no automatic registration or approval
         run: |
           python3 - <<'PY'
