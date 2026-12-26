@@ -291,6 +291,11 @@ def clustered_foliage_lod(foliage, object_from, target):
     feasibility = clustered_foliage_budget_diagnostic(foliage, target)
     print("LOD_CLUSTER_BUDGET_DIAGNOSTIC",
           json.dumps(feasibility, sort_keys=True), flush=True)
+    if not feasibility["anyMinimumFeasible"]:
+        raise RuntimeError(
+            f"CLUSTER_MINIMUM_BUDGET_INFEASIBLE: target={target} "
+            f"bestFloor={min(x['minimumTriangles'] for x in feasibility['levels'])}"
+        )
     last_failure = None
     for factor in (1, 2, 4, 8, 16, 32):
         groups = {}
