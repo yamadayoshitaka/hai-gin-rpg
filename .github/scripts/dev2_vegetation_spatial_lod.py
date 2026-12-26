@@ -370,7 +370,11 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
     retained_leaf_triangles=tris(leaves) if leaves else 0
     # Record canopy volume preservation independently of 2D silhouette.
-    source_cells=canopy_occupancy(original,span)
+    # Compare foliage to foliage, not foliage to the combined trunk+canopy.
+    # The latter incorrectly penalizes every LOD for legitimate wood removal.
+    source_canopy=object_from(foliage,"source-canopy-occupancy")
+    source_cells=canopy_occupancy(source_canopy,span) if source_canopy else set()
+    if source_canopy:remove(source_canopy)
     reduced_cells=canopy_occupancy(leaves,span) if leaves else set()
     canopy_cell_ratio=len(source_cells & reduced_cells)/max(1,len(source_cells))
     if level>0 and canopy_cell_ratio<0.55:
