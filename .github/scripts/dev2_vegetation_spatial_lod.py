@@ -453,6 +453,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     # layers and allows the reducer to distribute the triangle budget globally.
     # This is a research candidate only; rendered-image quality gates still apply.
     cluster_details=[]
+    spatial_trim=None
     if level>0 and foliage and actual_leaf_budget>0:
         try:
             leaves,cluster_details=clustered_foliage_lod(
@@ -471,7 +472,6 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     else:
         leaves=object_from(foliage,"full-canopy-decimated-foliage")
         leaf_surface_reduction=simplify_leaf_surfaces(leaves) if leaves else None
-    spatial_trim=locals().get('spatial_trim',None)
     # Rejected by Run 51944982824: pre-trimming dropped most canopy cells
     # (didelta part0 LOD2 retained 25/158; front coverage only 0.1151).
     # Do not prune source leaf islands before decimation.
