@@ -58,14 +58,16 @@ jobs:
       - name: Render shard
         timeout-minutes: 24
         run: blender -b --python-exit-code 1 -t 2 --python dev2-modules/objects/unified/engine/nature/render_scan_preview.py -- "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --mode ${{ matrix.mode }} --shard-index ${{ matrix.index }} --shard-count ${{ matrix.count }}
-      - name: Record overall reuse integrity
-        if: ${{ success() && matrix.mode == 'overall' }}
+      - name: Record shard reuse integrity
+        if: ${{ success() }}
         run: |
-          python3 dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --renderer dev2-modules/objects/unified/engine/nature/render_scan_preview.py --manifest "$RUNNER_TEMP/reuse-manifest.json"
+          args=()
+          if [ "${{ matrix.mode }}" = parts ]; then args+=(--parts); fi
+          python3 dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --renderer dev2-modules/objects/unified/engine/nature/render_scan_preview.py --manifest "$RUNNER_TEMP/reuse-manifest.json" "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: ${{ success() && matrix.mode == 'overall' }}
         with:
-          name: unapproved-overall-reuse-manifest
+          name: unapproved-reuse-manifest-${{ matrix.label }}
           path: ${{ runner.temp }}/reuse-manifest.json
           overwrite: true
       - uses: actions/upload-artifact@v4
