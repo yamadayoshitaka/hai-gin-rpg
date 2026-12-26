@@ -1,3 +1,8 @@
+## 2026-12-26 第5回の森林床：実写落葉アトラスを利用した構造再設計
+- 新しい写真原本のCC0実体がActions Run 51890426609（artifact 17889646412）で取得・検証成功。公式LeafSet030_1K-JPG.zip SHA256 8a1930f98e3888ac6f8ec3e45da1a04adab0a397c74cb6e59cf044009a7a1854、Opacity SHA256 09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75、色+alpha画像SHA256 b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299。16枚の実写落葉と透過部分をChatGPTが目視確認、1024×1024 alpha 0/255、マスク16%被覆。
+- 旧Ground053地面写真を人工の葉形へ流用して石片状になる失敗を避け、独立した `build_forestfloor_oak_leafset_blender.py` にてLeafSet030実物の葉写真RGBA、NormalGL、Roughnessを組み合わせ、地面はCC0 Ground053の3ch写真PBRを維持。色とOpacityの原本照合/改竄検知 `verify_fallen_leaf_alpha.py`、GLB内MASK/BLENDとnormal・LOD/PNG検査 `verify_final_oak_leaf_glb.py` を追加。
+- 生成物は4/5研究履歴の最後の1回に限る。生成成功は品質合格ではない。近景/中景/遠景+追加detail実画像をChatGPTが直接審査し、合格未達なら5/5停止・再生成禁止、成功してもPixel8a負荷と世界地形接合、権利検証が未了なら承認・2D・3D配置禁止。既存マスタの個別GLBと2D正本は一切変更しない。
+
 ## 2026-12-26 森林床第5回に先立つ実葉フォトアトラスの原本検証
 - ambientCG公式CC0のLeafSet030（実物の枯れたオーク葉16種、photometric stereo、公開2025-12-09）を候補原本に選定。旧Ground053森林地面の写真とは別に、単葉の写真色・透明シルエット（Opacity）・NormalGL・Roughnessが揃っていることを別バッチで検証する。
 - `preflight_fallen_leaf_atlas.py` は公式1K-JPG ZIPを3回まで再取得し、ZIPサイズ、実画像署名、4種類の写真マップ、画素サイズ、Opacity実透過範囲、4×4の実葉mask境界、SHAを検査。合格した場合だけCC0原本と検証manifest・本物の透過画像を未承認アーティファクトへ保存する。

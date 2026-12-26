@@ -1,3 +1,7 @@
+## 2026-12-26 正真正銘の落葉写真+alpha原本を使った森林床最終候補
+- Run 51890426609 `DEV2 CC0 fallen-oak leaf alpha preflight` はsuccess、artifact 17889646412を展開して色/Opacity/NormalGL/Roughnessと葉16枚の実画像をChatGPTが確認。原本 ZIP SHA256 8a1930f98e3888ac6f8ec3e45da1a04adab0a397c74cb6e59cf044009a7a1854、source opacity SHA256 09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75、RGBA SHA256 b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299、1024x1024。
+- 写真原本に基づく第5回だけを許可するためQA ledgerの第五ソースを検証証拠付きで有効化。`dev2-forestfloor-leafset-final.yml` が原本artifactとGround053のCC0写真地面を厳格検証し、16葉の実カラー/alpha/normal/roughnessを近中遠の変形メッシュに利用する。人工葉写真の偽装なし。
+- 生成物は別隔離研究候補として未承認。Cycles near/mid/far/detail目視・モバイル実測・世界地形継ぎ目検証の前に一覧正式承認、2D配置、ゲーム3D表示を行わない。現行マスタ26件、approved0、正本2D placements0。
 ## 2026-12-26 写真付き落葉セットLeafSet030を独立原本候補として選定
 - 新情報：ambientCG公式のLeafSet030（乾いたオーク単葉16種、2025-12-09公開、photometric stereo、CC0）を確認。従来のGround053地面全体の写真とは違い、個別落葉の写真色と透明maskを備える可能性が高い。ただしZIP実体の各マップと透過画素はActionsで検証するまで未確認。
 - `dev2-fallen-leaf-source-preflight.yml` により写真色/opacity/normal/roughnessの公式アーカイブ・原本ハッシュ・mask形状だけを検証し、写実GLBの第五試行には進めない。正式マスタ26件/approved0件/2D配置0件を維持。

@@ -1,0 +1,93 @@
+name: DEV2 final forest-floor photographed oak leaves 3LOD Cycles QA (no approval)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-forestfloor-leafset-final.yml'
+      - 'dev2-modules/objects/unified/engine/nature/build_forestfloor_oak_leafset_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py'
+      - 'dev2-modules/objects/unified/engine/nature/verify_fallen_leaf_alpha.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate-final-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check forest-floor one-pass quality budget before any visual iteration
+        run: |
+          set -euo pipefail
+          python3 dev2-modules/objects/unified/engine/nature/photo_research_gate.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('dev2-modules/objects/unified/engine/nature/photo_research_reviews.json')
+          d=json.loads(p.read_text())
+          assert len(d["attempts"])==4 and d["approved"] is False
+          assert d["fifthSourceReady"] is True and d["fifthSourceEvidence"]["license"]=="CC0-1.0"
+          assert d["fifthSourceEvidence"]["alphaSha256"]=="09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75"
+          print("FINAL_FIFTH_QA_ONLY_ONE_PASS_NOT_APPROVED")
+          PY
+  render-photographed-leaf:
+    needs: validate-final-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Blender, reuse installed dependencies
+        uses: ./.github/actions/setup-blender-glb
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore independently verified official photographed oak leaves and 16 alpha silhouettes
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51890426609
+          name: dev2-leafset030-photographed-cc0-unapproved
+          path: ${{ runner.temp }}/oak-source
+      - name: Install Pillow only if absent, then verify original source SHA and actual cutout alpha
+        run: |
+          python3 -c 'from PIL import Image' || python3 -m pip install --disable-pip-version-check Pillow
+          python3 dev2-modules/objects/unified/engine/nature/verify_fallen_leaf_alpha.py "$RUNNER_TEMP/oak-source"
+      - name: Restore official CC0 photographed forest ground (Ground053)
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/forest-ground
+          key: dev2-photo-pbr-forestfloor-v2-${{ hashFiles('dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py') }}
+      - name: Verify forest ground source, never use generated pseudo-photography fallback
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RUNNER_TEMP/forest-ground/manifest.json" ]; then
+            python3 dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py \
+              --category forestfloor --output "$RUNNER_TEMP/forest-ground"
+          fi
+          python3 dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py \
+            --input "$RUNNER_TEMP/forest-ground" --output "$RUNNER_TEMP/ground-source-evidence.json"
+      - name: Blender/Cycles REAL photogrammetric leaf alpha, near-mid-far GLBs and macro image
+        run: |
+          set -euo pipefail
+          blender -b -t 2 --python-exit-code 1 \
+            --python dev2-modules/objects/unified/engine/nature/build_forestfloor_oak_leafset_blender.py \
+            -- "$RUNNER_TEMP/forest-ground" "$RUNNER_TEMP/oak-source" "$RUNNER_TEMP/forest-floor-leaf-final"
+      - name: Validate actual GLB alpha mode, photographic PBR, LOD order and four Cycles images
+        run: |
+          python3 dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py \
+            --input "$RUNNER_TEMP/forest-floor-leaf-final" \
+            --output "$RUNNER_TEMP/forest-floor-leaf-final/automated-evidence.json"
+      - name: Retain final research candidate for manual real-image evaluation ONLY
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-forestfloor-leafset030-final-fifth-unapproved
+          path: |
+            ${{ runner.temp }}/oak-source/leaf-atlas-preflight.json
+            ${{ runner.temp }}/oak-source/leaf-verified.json
+            ${{ runner.temp }}/oak-source/photographed-oak-leaves-alpha.png
+            ${{ runner.temp }}/ground-source-evidence.json
+            ${{ runner.temp }}/forest-floor-leaf-final/
+          if-no-files-found: warn
+          retention-days: 14

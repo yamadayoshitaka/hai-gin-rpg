@@ -58,7 +58,16 @@
       "reason": "Seven-section organic leaves and UV selection retain hard chipped-rock look in macro; no true photographed leaf silhouette"
     }
   ],
-  "next": "Review a new explicit CC0 isolated single fallen-leaf photo+alpha atlas and revise Blender material before enabling the final fifth attempt. The old uploaded candidate run is not a human review.",
-  "fifthSourceReady": false,
-  "fifthSourceEvidence": null
+  "next": "ONE fifth candidate Cycles near/mid/far/detail QA may run via separate photographed oak-leaf workflow; no auto approval or registry/2D mutation.",
+  "fifthSourceReady": true,
+  "fifthSourceEvidence": {
+    "assetId": "LeafSet030",
+    "license": "CC0-1.0",
+    "alphaSha256": "09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75",
+    "rgbaSha256": "b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299",
+    "sourceArchiveSha256": "8a1930f98e3888ac6f8ec3e45da1a04adab0a397c74cb6e59cf044009a7a1854",
+    "artifactId": 17889646412,
+    "preflightRun": 51890426609,
+    "manualOriginalReview": "2026-12-26 full 16 photographed oak leaf silhouettes confirmed; real alpha 0/255; all 4 CC0 maps confirmed; final candidate still requires render review."
+  }
 }
