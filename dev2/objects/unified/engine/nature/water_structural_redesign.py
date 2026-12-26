@@ -17,16 +17,16 @@ def shallows():
     stations=[]
     for j in range(33):
         v=j/32
-        stations.append((4*(v-.5),.16*math.sin(2.8*math.pi*v),
-                         1.15*(.77+.14*math.sin(2*math.pi*v))*
-                         (.42+.58*math.sin(math.pi*(.04+.92*v))**.6)))
-    bed=strip("PhotoPBRRiverbed",stations,lambda u,v:-.20+.02*math.sin(11*u+7*v))
+        stations.append((4*(v-.5),.30*math.sin(1.8*math.pi*v)+.045*math.sin(13*v),
+                         1.15*(.82+.17*math.sin(2*math.pi*v))*
+                         (.78+.22*math.sin(math.pi*(.04+.92*v))**.6)))
+    bed=strip("PhotoPBRRiverbed",stations,lambda u,v:-.20+.035*math.sin(11*u+7*v)+.025*math.cos(19*u-8*v))
     water=strip("TransparentWater",[(y,c,w*.94) for y,c,w in stations],
                 lambda u,v:-.06+.004*math.sin(8*u+13*v))
-    left=strip("LeftBank",[(y,c-w*.94,w*.18) for y,c,w in stations],
-               lambda u,v:-.13+.09*u)
-    right=strip("RightBank",[(y,c+w*.94,w*.18) for y,c,w in stations],
-                lambda u,v:-.04-.09*u)
+    left=strip("LeftBank",[(y,c-w*1.25,w*.46) for y,c,w in stations],
+               lambda u,v:-.08+.25*(1-u)+.04*math.sin(v*23+u*5))
+    right=strip("RightBank",[(y,c+w*1.25,w*.46) for y,c,w in stations],
+                lambda u,v:-.08+.25*u+.04*math.sin(v*19+u*7))
     return {"bed":bed,"water":water,"left_bank":left,"right_bank":right,
             "water_alpha":.24,"water_ior":1.333,
             "photo_pbr_required":True}
@@ -37,7 +37,7 @@ def waterfall():
         stations=[]
         for j in range(36):
             v=j/35
-            stations.append((v*3.1,(k-3)*.14+.07*math.sin(9*v+k),
+            stations.append((.16*v+.045*math.sin(5*v+k),(k-3)*.14+.07*math.sin(9*v+k),
                              .16*(1-.12*v)*(0.83+.17*math.sin(k*1.4+v*12))))
         ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
                             lambda u,v:1.55-2.2*v+.05*math.sin(28*v+u*7+k),
