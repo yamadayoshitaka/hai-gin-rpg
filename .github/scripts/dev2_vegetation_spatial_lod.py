@@ -120,6 +120,53 @@ def trim_foliage_islands(obj,target):
     bm.free()
     return {"removedFoliageIslands":removed,"remainingTriangles":tris(obj)}
 
+def trim_foliage_spatially(obj,target,span):
+    """Retain geographically distributed leaf islands rather than only large patches.
+
+    The source mesh/UV/material coordinates of surviving components are untouched.
+    This is a research fallback, never a substitute for rendered-image approval.
+    """
+    bm=bmesh.new();bm.from_mesh(obj.data)
+    unseen=set(bm.verts);components=[]
+    while unseen:
+        seed=unseen.pop();stack=[seed];vertices=[seed]
+        while stack:
+            v=stack.pop()
+            for edge in v.link_edges:
+                other=edge.other_vert(v)
+                if other in unseen:
+                    unseen.remove(other);stack.append(other);vertices.append(other)
+        faces={f for v in vertices for f in v.link_faces}
+        if not faces:continue
+        cost=sum(max(1,len(f.verts)-2) for f in faces)
+        center=sum((v.co for v in vertices),Vector())/len(vertices)
+        cell=tuple(min(7,max(0,int((center[i]/max(span[i],1e-6)+0.5)*8))) for i in range(2))+(min(7,max(0,int(center.z/max(span.z,1e-6)*8))),)
+        components.append({"verts":vertices,"cost":cost,"cell":cell})
+    # First distribute the budget across cells; within each cell prefer smaller
+    # original islands so a single huge branch cannot consume all canopy budget.
+    cells={}
+    for item in components:cells.setdefault(item["cell"],[]).append(item)
+    for group in cells.values():group.sort(key=lambda x:x["cost"])
+    ordered=[];depth=0
+    while any(len(group)>depth for group in cells.values()):
+        for cell in sorted(cells):
+            group=cells[cell]
+            if depth<len(group):ordered.append(group[depth])
+        depth+=1
+    retained=[];spent=0
+    for item in ordered:
+        if spent+item["cost"]<=target:
+            retained.append(item);spent+=item["cost"]
+    if not retained:
+        bm.free()
+        raise RuntimeError("SPATIAL_FOLIAGE_NO_RETAINED_GEOMETRY")
+    keep={v for item in retained for v in item["verts"]}
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in keep],context="VERTS")
+    bm.to_mesh(obj.data);bm.free();obj.data.update()
+    return {"spatialCellsRepresented":len({item["cell"] for item in retained}),
+            "sourceSpatialCells":len(cells),"retainedIslands":len(retained),
+            "remainingTriangles":tris(obj)}
+
 def expand_foliage_islands(obj,scale,span):
     """Experimental canopy-density compensation for distant LODs.
 
@@ -298,7 +345,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
         if tris(leaves)>actual_leaf_budget:
             decimate(leaves,actual_leaf_budget)
         if tris(leaves)>actual_leaf_budget:
-            trim_foliage_islands(leaves,actual_leaf_budget)
+            spatial_trim=trim_foliage_spatially(leaves,actual_leaf_budget,span)
     if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
@@ -311,7 +358,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation","generatedCards":0}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_spatial_fallback","spatialTrim":locals().get("spatial_trim"),"generatedCards":0}
 
 def glb_count(path):
     with path.open("rb") as f:
