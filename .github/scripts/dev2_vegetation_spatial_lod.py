@@ -152,7 +152,23 @@ def expand_foliage_islands(obj,scale,span):
     bm.free()
     return expanded
 
-def spatial_lod(original,budget,span,level=0):
+# Research-only, measured from Run 51942544076 front/rear silhouette audits.
+# Asset-specific corrections are deliberately not treated as quality approval.
+CANOPY_SCALE_RESEARCH={
+    "island_tree_01":{0:{1:1.35*1.096,2:1.65*1.286}},
+    "fir_sapling":{
+        0:{1:1.35*1.024,2:1.65*1.034},
+        1:{1:1.35*1.022,2:1.65*1.035},
+        2:{1:1.35,2:1.65*1.095},
+    },
+    "didelta_spinosa":{
+        0:{1:1.35*1.254,2:1.65*1.186},
+        1:{1:1.35*1.235,2:1.65*1.165},
+        2:{1:1.35,2:1.65*0.972},
+    },
+}
+
+def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
     bmesh.ops.triangulate(bm,faces=list(bm.faces))
@@ -244,7 +260,7 @@ def spatial_lod(original,budget,span,level=0):
     retained_leaf_triangles=tris(leaves) if leaves else 0
     # Preserve source UVs while testing increased projected leaf coverage at
     # LOD1/2. This does not relax the triangle or silhouette quality gates.
-    canopy_scale=(1.0,1.35,1.65)[level]
+    canopy_scale=canopy_scale_override if canopy_scale_override is not None else (1.0,1.35,1.65)[level]
     expanded_leaf_patches=expand_foliage_islands(leaves,canopy_scale,span) if leaves else 0
     chosen=foliage
     bm.free()
@@ -312,7 +328,8 @@ def main():
         source_coverage={v:silhouette_coverage("source",v) for v in ("front","rear")}
         stats=[]
         for level,budget in enumerate((12000,4000,1500)):
-            objs,diag=spatial_lod(original,budget,span,level)
+            scale_override=CANOPY_SCALE_RESEARCH.get(source[0].stem,{}).get(index,{}).get(level)
+            objs,diag=spatial_lod(original,budget,span,level,scale_override)
             target=folder/f"lod{level}.glb"
             object_counts=[{"name":o.name,"triangles":tris(o)} for o in objs]
             export(objs,target)
