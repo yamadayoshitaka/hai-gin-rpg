@@ -1,3 +1,5 @@
+- 2026-12-26 / 原因: 森林床第5回で葉の実写形状は改善したが自然な地形接合/LOD/スマホ検証が未合格 / 変更: 実Cycles4画像・GLB3LODのSHAと5/5不合格を記録、同一資産の6回目自動生成禁止。既存GLBのphoto alpha材質名検査器の文字列不一致を修正し再生成なしで元artifactのみ監査 / 対象: photo_research_reviews.json、verify_final_oak_leaf_glb.py、dev2-forestfloor-leafset-final.yml、dev2-forestfloor-existing-fifth-verify.yml / Run:51890799552／artifact17890220660 / 未解決: 写実品質・自然境界・Pixel8a・正式2D→3D配置。
+
 - 2026-12-26 / 原因: 森林床の4回目の実Cycles目視で写真地面に重ねた葉が板/石片に見え、写真級品質が未達 / 変更: 写真PBR研究4件の独立Run・artifact・SHAと失敗理由を `photo_research_reviews.json` に記録し、残り1回を厳格ゲートで保護 / 対象: `photo_research_reviews.json`, `photo_research_gate.py`, `run_two_pass_photoreal.py`, workflow / SHA: (this checkpoint commit) / CI: commit後のRunで検証 / 未解決: 実葉写真alpha原本・写真級合格・Pixel 8a実測・正式2D→3D。
 
 ## 2026-12-26 水系構造再設計・光学回帰

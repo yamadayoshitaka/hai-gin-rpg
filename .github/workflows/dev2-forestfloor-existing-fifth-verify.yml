@@ -1,0 +1,41 @@
+name: DEV2 verify existing fifth oak-leaf GLB without regenerate
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-forestfloor-existing-fifth-verify.yml'
+      - 'dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py'
+      - 'dev2-modules/objects/unified/engine/nature/photo_research_reviews.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-previously-rendered-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact previously rendered fifth candidate, never regenerate
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51890799552
+          name: dev2-forestfloor-leafset030-final-fifth-unapproved
+          path: ${{ runner.temp }}/reviewed
+      - name: Verify every GLB alpha and PBR material plus SHA-bound manual QA evidence
+        run: |
+          set -euo pipefail
+          python3 -m py_compile dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py
+          python3 dev2-modules/objects/unified/engine/nature/photo_research_gate.py
+          python3 dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py \
+            --input "$RUNNER_TEMP/reviewed/forest-floor-leaf-final" \
+            --output "$RUNNER_TEMP/reviewed/forest-floor-leaf-final/verified-after-manual-qa.json"
+          node --test dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs
+          python3 dev2-modules/objects/unified/engine/nature/release_gate.py
+      - name: Retain tamper-checked report, no object approval
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-final-oak-leaf-existing-verified-only
+          path: ${{ runner.temp }}/reviewed/forest-floor-leaf-final/verified-after-manual-qa.json
+          retention-days: 14

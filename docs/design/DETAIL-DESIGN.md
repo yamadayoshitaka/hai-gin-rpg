@@ -1,3 +1,9 @@
+## 2026-12-26 森林床実物落葉最終候補の判定と再生成禁止
+- 本物のLeafSet030 CC0実葉16シルエット+Opacity/normal/roughness と Ground053写真地面を接続した最終独立候補をRun 51890799552 でBlender/Cycles near/mid/far/detailの4画像まで生成。GLB近19250/中5298/遠938 tris（8.29/7.56/7.34MB）。画像をChatGPTが直接見た結果、葉の輪郭/葉脈と写真材質は旧石片状メッシュより明確に改善。しかしゲームマップとしては四角いタイル境界、葉密度のLOD遷移、地形への自然な接合とPixel 8a実測が残り、**全体写実合格には達せず5/5不合格**。
+- 旧5/5履歴を尊重し、独立研究QA台帳にも第5回Run/artifact/7つのGLB/PNG hashを追加、品質緩和・履歴リセット・6回目の同一研究バッチ生成禁止。新規Runをpushで自動生成しないよう最終版workflowを手動起動に変更。手動起動してもCLI試行回数ゲートで停止。
+- 初回CIは手続き的な検証名 `verify_final_oak_leaf_glb.py` の文字列の一部がGLBの実材質名に一致せずfailureとなった。GLB自体には `CC0 LeafSet030 photographed individual oak leaves alpha` が `alphaMode=BLEND`、baseColorTexture/normalTextureを3LODとも実装。検査器の材質名を実GLBの名称に合わせて修正し、**既存 artifact 17890220660 のみを再検証**する専用Workflowを追加。再レンダリングによる5回上限の回避をしない。
+- DEV2マスタ26件中 approved 0、2D正本0を維持。ゲーム内3D配置は一切昇格させない。次は別の地形接合・LOD・端末性能設計を個別審議し、リリースゲートを守る。
+
 ## 2026-12-26 第5回の森林床：実写落葉アトラスを利用した構造再設計
 - 新しい写真原本のCC0実体がActions Run 51890426609（artifact 17889646412）で取得・検証成功。公式LeafSet030_1K-JPG.zip SHA256 8a1930f98e3888ac6f8ec3e45da1a04adab0a397c74cb6e59cf044009a7a1854、Opacity SHA256 09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75、色+alpha画像SHA256 b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299。16枚の実写落葉と透過部分をChatGPTが目視確認、1024×1024 alpha 0/255、マスク16%被覆。
 - 旧Ground053地面写真を人工の葉形へ流用して石片状になる失敗を避け、独立した `build_forestfloor_oak_leafset_blender.py` にてLeafSet030実物の葉写真RGBA、NormalGL、Roughnessを組み合わせ、地面はCC0 Ground053の3ch写真PBRを維持。色とOpacityの原本照合/改竄検知 `verify_fallen_leaf_alpha.py`、GLB内MASK/BLENDとnormal・LOD/PNG検査 `verify_final_oak_leaf_glb.py` を追加。

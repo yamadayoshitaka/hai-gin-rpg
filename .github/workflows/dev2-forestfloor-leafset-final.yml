@@ -1,13 +1,8 @@
 name: DEV2 final forest-floor photographed oak leaves 3LOD Cycles QA (no approval)
+# The fifth real visual review is exhausted: no implicit PUSH rerender.
+# Manual workflow_dispatch remains available for audit, but the history gate fails closed.
 on:
   workflow_dispatch:
-  push:
-    branches: [dev2-objects]
-    paths:
-      - '.github/workflows/dev2-forestfloor-leafset-final.yml'
-      - 'dev2-modules/objects/unified/engine/nature/build_forestfloor_oak_leafset_blender.py'
-      - 'dev2-modules/objects/unified/engine/nature/verify_final_oak_leaf_glb.py'
-      - 'dev2-modules/objects/unified/engine/nature/verify_fallen_leaf_alpha.py'
 permissions:
   contents: read
   actions: read

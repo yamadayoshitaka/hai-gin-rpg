@@ -1,3 +1,8 @@
+## 2026-12-26 森林床の5/5最終GLB・実画像レビュー確定
+- Run 51890799552 でLeafSet030実写落葉の最終版GLB（near19,250/mid5,298/far938 tris）とCycles near/mid/far/detail 4枚を生成。artifact 17890220660をダウンロード・展開し、画像とGLB glTF JSONを直接審査。実葉の輪郭/葉脈の写実性は改善したが、タイル境界/LOD間密度・地形接合とPixel 8a性能が未達。**固定した合格基準に対する最終判定は不合格**。
+- 4回目までの不合格履歴を維持したまま5回目のRun/アーティファクト/近中遠GLB SHA/近中遠+detail画像SHAと原因を `photo_research_reviews.json` へ追記。5/5到達でCLIの追加生成は拒否。workflow push自動起動も解除、検査器だけ既存artifactを再検証する別CIを追加。
+- RunはGLB自体に写真材質 `CC0 LeafSet030 photographed individual oak leaves alpha` alphaMode=BLENDを出力していたが、名前を誤検知する検査器がエラー。材質名の照合だけ修正し、別Workflowで再生成なしの再検証を実行。承認0・2D配置0、ゲーム内3D未表示、旧5/5資産は改変なし。
+
 ## 2026-12-26 正真正銘の落葉写真+alpha原本を使った森林床最終候補
 - Run 51890426609 `DEV2 CC0 fallen-oak leaf alpha preflight` はsuccess、artifact 17889646412を展開して色/Opacity/NormalGL/Roughnessと葉16枚の実画像をChatGPTが確認。原本 ZIP SHA256 8a1930f98e3888ac6f8ec3e45da1a04adab0a397c74cb6e59cf044009a7a1854、source opacity SHA256 09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75、RGBA SHA256 b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299、1024x1024。
 - 写真原本に基づく第5回だけを許可するためQA ledgerの第五ソースを検証証拠付きで有効化。`dev2-forestfloor-leafset-final.yml` が原本artifactとGround053のCC0写真地面を厳格検証し、16葉の実カラー/alpha/normal/roughnessを近中遠の変形メッシュに利用する。人工葉写真の偽装なし。
