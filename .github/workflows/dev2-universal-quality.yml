@@ -34,10 +34,16 @@ jobs:
           set -euo pipefail
           mapfile -d '' models < <(find input -type f -iname '*.glb' -print0 | sort -z)
           if (( ${#models[@]} == 0 )); then echo 'No GLB found'; exit 1; fi
+          failures=0
           for i in "${!models[@]}"; do
             mkdir -p "output/$i"
-            blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_universal_quality.py -- "${models[$i]}" "output/$i"
+            if ! blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_universal_quality.py -- "${models[$i]}" "output/$i"; then
+              echo "Candidate $i failed: ${models[$i]}" >&2
+              failures=$((failures+1))
+            fi
           done
+          echo "Completed ${#models[@]} candidates; failures=$failures"
+          if (( failures > 0 )); then exit 1; fi
       - name: Enforce unapproved status
         run: |
           python3 - <<'PY'
