@@ -1,3 +1,8 @@
+## 2026-12-26 共通品質成果物の厳格な実体検査
+- 5c816301: dev2-universal-quality.ymlで各候補のfront/back/left/right PNGが非空、candidate.glbが非空、quality-review.jsonのcandidateBytesと実ファイルサイズが一致することを検証。品質未承認ゲートは維持。
+- 樹冠LOD Run 51947681987は確認時3種進行中、didelta_spinosaは6515>4000で不合格。生成中の樹冠コードは変更せず。
+- 4分割共通品質バッチのCI成功、実画像の人間/ChatGPTによる目視合格、5回改善ループは未実施・未達。公開・2D配置不可。
+
 ## 2026-12-26 共通品質の画像証拠・サイズ・境界監査
 - 7e93091c: dev2_universal_quality.pyに原本/候補GLBバイト数、容量比、ワールド座標のAABB、品質ゲート別JSONを追加。front/back/left/rightの4枚PNG存在を検証し、不足時はFOUR_VIEW_RENDER_INCOMPLETEで失敗。写実審査は常にfalse、正式配置/公開不可。
 - 樹冠LOD Run 51947681987は確認時3ジョブ進行中、didelta_spinosa不合格。共通バッチのActions実行検証は未実施。画像生成コードがBlender実機で動作することは未確認。
