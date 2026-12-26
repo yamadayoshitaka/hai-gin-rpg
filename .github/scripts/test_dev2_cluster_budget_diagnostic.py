@@ -38,6 +38,21 @@ class ClusterBudgetDiagnosticTests(unittest.TestCase):
         report = diagnose(foliage, 4)
         self.assertFalse(report["anyMinimumFeasible"])
 
+    def test_tiny_mesh_decimate_guard_present(self):
+        """Regression: do not repeatedly invoke COLLAPSE on <=3 triangles."""
+        decimators = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+                      and node.name == "decimate"]
+        self.assertEqual(len(decimators), 1)
+        guards = [node for node in ast.walk(decimators[0])
+                  if isinstance(node, ast.If)
+                  and isinstance(node.test, ast.Compare)
+                  and isinstance(node.test.left, ast.Name)
+                  and node.test.left.id == "actual"
+                  and any(isinstance(op, ast.LtE) for op in node.test.ops)
+                  and any(isinstance(value, ast.Constant) and value.value == 3
+                          for value in node.test.comparators)]
+        self.assertTrue(guards, "Expected tiny-mesh early-return guard")
+
     def test_no_mutation(self):
         foliage = [{"cell": (0, 1, 2), "cost": 8}]
         original = [dict(part) for part in foliage]
