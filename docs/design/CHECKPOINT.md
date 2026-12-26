@@ -786,3 +786,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - didelta_spinosa実ジョブログ: Blender 5.0.1、複数の `Modifier requires more than 3 input faces` 警告後、`CLUSTER_GLOBAL_BUDGET_UNMET: 6006>4000 factor=32` で例外終了。警告と予算不足の因果は未確定。診断追加コードはこのRunの開発元e9200500には未反映。
 - Draft PR #1213: open/draft、head=34b68bbcb039e4f9ea2c47808ab17608157f1ad6、mergeable=false。dev2-objectsとの比較はahead=7、behind=37（分岐）。競合の具体箇所は未特定。安易な統合は禁止。
 - 次の実装検証: 5ケースの新規純Pythonテストを実際に実行、cluster構成の下限とBlender削減限界を区別、生成時間上限と部分チェックポイントを検証、4素材の新Runで前後画像を再審査。実画像の新規合格確認なし、全4素材photorealApproved=false / placementAllowed=falseを維持。
+
+### 2026-12-27 微小メッシュDecimate警告対策
+- 失敗ログで `Modifier requires more than 3 input faces` 警告が大量発生。decimate() に actual<=3 の早期returnを追加 (7b366629)。呼出側の厳格な三角形予算判定は維持し、葉島を削除して帳尻を合わせない。
+- 純Pythonテストファイルに早期returnのAST静的回帰テストを追加 (cf6e718e)。既存5ケースに加え計6ケース。CI未実行のためテスト成功とは扱わない。
+- didelta_spinosa 6006>4000 の根本解消は未達。クラスタ予算診断の下限は楽観的理論値であり、Blender実削減可能下限を証明するものではない。全候補未承認、2D配置・3D公開禁止を継続。
