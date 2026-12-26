@@ -117,7 +117,7 @@ def spatial_lod(original,budget,span,level=0):
     # Keep large structural pieces separate from leaf patches. Preserve UVs and material slots.
     structure=[p for p in parts if p["structure"]]
     foliage=[p for p in parts if not p["structure"]]
-    wood_target=min(sum(p["cost"] for p in structure), max(1,int(budget*0.35))) if foliage else budget
+    wood_target=min(sum(p["cost"] for p in structure), max(1,int(budget*(0.18,0.14,0.10)[level]))) if foliage else budget
     leaf_target=budget-wood_target if structure else budget
     if not foliage: leaf_target=0
     def object_from(subset,name):
