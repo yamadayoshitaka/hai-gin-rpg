@@ -1,3 +1,9 @@
+## 2026-12-26 新水系形状・スマホ描画負荷の追加回帰
+- 前回の実画像で滝飛沫が細い針状、全LOD50メッシュである問題を確認。
+- water_structural_redesign.py: 飛沫42個を低い不規則な8角泡パッチに変更（commit 184ac5ebfb2864c84b1164140c3dcfe3ebf750bb）。
+- render_water_redesign.py: 各LODのGLB出力前に同材質メッシュをjoinし、ドローコールを減らす処理を追加（commit c472eea5dee2bef8eb82bf46c4a8c3013165c57c）。
+- Run 51871696699 queuedを確認。実際のメッシュ数減少、Cycles画像、GLBの検証結果は未確認。既存の5/5不合格記録と未承認・2D未配置を維持。CC0写真PBR接続と自然な地形接合は次工程。
+
 ## 2026-12-26 水系構造再設計 実画像再審査
 - Run 51871392850 SUCCESS; artifact 17882500236 の shallows/waterfall near/mid/far 計6枚のCycles画像と6GLBを実際に取得・目視。GLB出力導通は成功。
 - waterfall: 位置修正により落水と滝壺が接近したが、落水が細線束、飛沫が針状、実在の岩壁・流水・泡・滝壺の一体感不足。写実不合格。
