@@ -2003,3 +2003,10 @@
 - Source commit `fc0f76963920b65aac71edca4d5a49075c6a546e`; run completed success; artifact `17885725135` contains six near/mid/far PNGs and six GLBs. Success is structural evidence only, NOT photoreal approval.
 - ChatGPT directly inspected all six actual PNGs. `shallows`: REJECTED, isolated clipped terrain slabs and exposed artificial bank borders; river-to-canonical-terrain continuity missing. `waterfall`: REJECTED, newly added rock blocks form conspicuous repetitive vertical stacks; falling water lacks convincing volume, spray and impact turbulence. No approval or 2D placement.
 - The 38 droplets / 18 blocks experiment does not solve the failure; avoid adding more repeated rock stacks. Next structural redesign must use integrated terrain geometry and physically informed waterfall spray/flow, with independent candidate history and mandatory real-image gate.
+
+## 2026-12-26 汎用基盤の品質ゲートとモバイルGLB監査
+- 既存DEV2設計・候補レジストリ・並列自然生成workflow・水系Cycles workflowを直接照合。旧DEV/STAGE/PROD/MAIN/OW変更なし。候補の承認/2D配置なし。
+- `1f20d743` の品質契約CIは GitHub Actions Run `51880742302` **success**。これは候補履歴と並列保護の検証であり写実合格・Pixel 8a性能の証明ではない。
+- `836e727f` で読み取り専用 `audit_mobile_glb.py` を追加。GLB 2.0 JSON/バイト長/三角形/メッシュ/マテリアル/テクスチャ/skin/animation/LOD単調性を監査。FPSや品質承認は行わない。
+- `83ee4b9f` でCIへ既存石畳候補のnear/mid/far GLB構造監査とJSON証拠artifact保存を追加。**当該CIの成功・失敗は未確認**。GLB構造検査の次に実機描画/アニメーション/負荷測定が必要。
+- 既存の高品質原本、5回不合格停止履歴、単一2D正本を変更せず。未解決: ソフトライセンス最新検証、最適化実変換、複数人物モーション試験、Pixel 8a実機測定。
