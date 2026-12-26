@@ -374,3 +374,7 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 
 ## 2026-12-26 道路カテゴリ実測監査証拠
 - Run 51944065315 / artifact 17910413480 のroads.json: 5 GLB検査、ハッシュ不一致0、構造不良0、証拠不足1。FIELD_GUARDRAIL_001のcandidate.glbにTEXTUREPRESENT_NOT_VERIFIED。監査ジョブsuccessは写実承認ではない。マスタ承認・2D配置・3D公開は変更しない。
+
+## 2026-12-26 樹冠実画像比較の不合格判定
+- didelta_spinosa artifact 17910322252: part-000/001の正面画像を原本とLOD0/1/2で比較し、LOD1/2で葉が大幅に消失することを確認。数値ゲートと実画像の両方で不合格。Alpha実測は3パーツのdiff/normal/roughすべて透明率0で、透過カード方式は許可しない。part2 LOD2 rear 1.4912で上限1.45も超過。
+- 樹木カテゴリの構造監査Run 51944065315は成功したが、trees.jsonのmissingRecipe=true、evidenceGaps=2、photorealQualityVerified=false。構造監査成功と写実品質承認は別の判定。
