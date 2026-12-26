@@ -19,6 +19,15 @@ for o in meshes:
                   "boundsMax":[max(p[i] for p in corners) for i in range(3)],
                   "materials":[m.name for m in o.data.materials if m]})
 (out/"source-parts.json").write_text(json.dumps({"parts":parts,"approved":False,"placementAllowed":False,"individualSeparationVerified":False},indent=2))
+# Export named source mesh parts as isolated research candidates, not approved assets.
+if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
+    part_dir=out/"individual-candidates";part_dir.mkdir(exist_ok=True)
+    for index,o in enumerate(meshes):
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active=o
+        bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d.glb"%index)),export_format="GLB",use_selection=True)
+    bpy.ops.object.select_all(action="DESELECT")
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
 hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
