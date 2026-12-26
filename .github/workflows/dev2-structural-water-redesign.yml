@@ -70,7 +70,23 @@ jobs:
                   for ext in ('png','glb'):
                       path=root/f'{key}_{lod}.{ext}'
                       assert path.is_file() and path.stat().st_size>1000,path
-          print('SHAPE_ONLY_ASSETS_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
+          # Validate actual GLB material bindings, not only image files on disk.
+          import struct
+          for key in ('shallows','waterfall'):
+              glb=(root/f'{key}_near.glb').read_bytes()
+              assert glb[:4]==b'glTF' and len(glb)>20
+              chunk_length,chunk_type=struct.unpack_from('<II',glb,12)
+              assert chunk_type==0x4E4F534A
+              gltf=json.loads(glb[20:20+chunk_length])
+              materials=gltf.get('materials',[])
+              names={m.get('name','') for m in materials}
+              required='CC0_Ground021_Riverbed' if key=='shallows' else 'CC0_Rock051_WetBank'
+              assert required in names,(key,'PBR material not assigned',sorted(names))
+              selected=next(m for m in materials if m.get('name')==required)
+              assert 'baseColorTexture' in selected.get('pbrMetallicRoughness',{}),(key,'PBR texture missing')
+              assert gltf.get('images'),(key,'No embedded texture images')
+              assert data['assets'][key]['near']['meshes']<=5,(key,'mobile mesh budget exceeded')
+          print('GLB_CC0_MATERIALS_AND_MOBILE_MESH_BUDGET_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
           PY
       - uses: actions/upload-artifact@v4
         with:
