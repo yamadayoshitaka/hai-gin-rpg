@@ -449,3 +449,8 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - Run 51968479172 / job 160677682174 は failure。LOD0 front=0.6378/rear=0.6330（合格）、LOD1 front=0.5242/rear=0.5115（不合格）、LOD2 front=0.5067/rear=0.4998（不合格）。下限0.55を維持し、三角形数予算合格のみでは承認しない。
 - LOD1/2の診断用追加線形スケール候補1.037/1.049は目安であり、実画像の形状・葉密度・継ぎ目審査を経ずに自動適用・合格扱いしない。
 - 同Runの didelta_spinosa / fir_sapling / island_tree_01 は不合格、fir_tree_01 は確認時点で実行中。Run 51968754029 水系詳細も入力取得中。正式2D配置・公開は禁止。
+
+### 水系CC0 PBR取得失敗（2026-12-27 実測）
+- Run 51968754029 / job 160678538603 は failure。`Ensure verified CC0 photo PBR inputs` で ambientCG `Rock051_1K-JPG.zip` / `Ground021_1K-JPG.zip` の4回取得がすべて timeout。`RuntimeError: Ground021: authentic CC0 PBR source unreachable; no procedural fallback allowed` で停止。
+- この失敗は素材取得の外部依存障害であり、滝/浅瀬の形状・写実品質の合否を示さない。ライセンス不明の代替テクスチャや手続き生成を自動採用しない。正規CC0のキャッシュまたは出典確認済み素材を確保した後に再実行する。
+- 樹木Run 51968479172は didelta_spinosa / fir_sapling / island_tree_01 が不合格、fir_tree_01 は確認時点で実行中。未承認候補は正式2D配置・公開禁止。
