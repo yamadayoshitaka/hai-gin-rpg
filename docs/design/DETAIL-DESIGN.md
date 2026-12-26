@@ -454,3 +454,7 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - Run 51968754029 / job 160678538603 は failure。`Ensure verified CC0 photo PBR inputs` で ambientCG `Rock051_1K-JPG.zip` / `Ground021_1K-JPG.zip` の4回取得がすべて timeout。`RuntimeError: Ground021: authentic CC0 PBR source unreachable; no procedural fallback allowed` で停止。
 - この失敗は素材取得の外部依存障害であり、滝/浅瀬の形状・写実品質の合否を示さない。ライセンス不明の代替テクスチャや手続き生成を自動採用しない。正規CC0のキャッシュまたは出典確認済み素材を確保した後に再実行する。
 - 樹木Run 51968479172は didelta_spinosa / fir_sapling / island_tree_01 が不合格、fir_tree_01 は確認時点で実行中。未承認候補は正式2D配置・公開禁止。
+
+### 並列研究ブランチの候補登録先を修正（2026-12-27）
+- `.github/workflows/dev2-parallel-nature-generation.yml` の後続登録ジョブが、研究ブランチ起動でも `git pull/push origin dev2-objects` を固定していたため、実行元と登録先が不一致になる危険を検出。コミット `3839683b` で pull/push を `$GITHUB_REF_NAME` に変更し、研究ブランチ実行が開発本線を直接更新しないよう修正した。
+- 本変更は登録先の分離であり、GLB品質の承認や公開を意味しない。Run 51968754029 の失敗は ambientCG の `Rock051` / `Ground021` 取得タイムアウト（各4回）。正規CC0素材なしで代替生成・公開しない。
