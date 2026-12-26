@@ -1,3 +1,9 @@
+## 2026-12-26 Run 51959122167 実障害と修正
+- island_tree_01、fir_sapling の生成失敗原因: clustered_foliage_lodのfinallyでBlenderのjoinによって破棄されたStructRNA Objectにobj.nameでアクセスしReferenceError。e9200500で成功時cleanupを抑止、失敗時は保持済み名称からbpy.data.objects.getで生存確認して削除するよう修正。
+- didelta_spinosaは別原因: factor=32までクラスタ統合してもCLUSTER_GLOBAL_BUDGET_UNMET 6007>4000。予算緩和・自動承認は禁止。更なるジオメトリ削減方式が必要。
+- island_tree_01 part0 LOD0は11802/12000三角形、前0.6377・後0.6333で数値検査通過。全LOD/実画像合格ではない。
+- Run 51959122167のfir_tree_01は確認時点で実行中。全体品質未承認。変更pushによる旧Runキャンセルの可能性に注意。
+
 ## 2026-12-26 LOD品質ゲート回帰テストをCIに接続
 - e679c359: .github/scripts/test_dev2_lod_failure_summary.py に7件のunittestを新設（正常数値でも未承認、LOD欠落、予算超過、front下限、rear上限、比率欠落、未完了）。
 - efc766c8: dev2-vegetation-spatial-lod.yml の各候補ジョブのBlender前にunittest discoverを追加。push監視対象へ診断・テストファイルを追加。実際のCIテスト結果は未確認。
