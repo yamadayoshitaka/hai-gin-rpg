@@ -1998,3 +1998,8 @@
 ## 2026-12-26 water experiment continuation
 - New prototype geometry commit `fc0f76963920b65aac71edca4d5a49075c6a546e`: 38 localized impact droplets and 18 rock blocks around waterfall, keeping prior CC0 photo PBR and separate water material. Not a Mantaflow simulation.
 - New water render Run `51879605478` queued at inspection; no new Cycles images reviewed yet. Both water objects remain unapproved; no 2D placement, integration promotion or publish. Old exhausted candidates remain stopped.
+
+## 2026-12-26 Run 51879605478 — real Cycles visual review
+- Source commit `fc0f76963920b65aac71edca4d5a49075c6a546e`; run completed success; artifact `17885725135` contains six near/mid/far PNGs and six GLBs. Success is structural evidence only, NOT photoreal approval.
+- ChatGPT directly inspected all six actual PNGs. `shallows`: REJECTED, isolated clipped terrain slabs and exposed artificial bank borders; river-to-canonical-terrain continuity missing. `waterfall`: REJECTED, newly added rock blocks form conspicuous repetitive vertical stacks; falling water lacks convincing volume, spray and impact turbulence. No approval or 2D placement.
+- The 38 droplets / 18 blocks experiment does not solve the failure; avoid adding more repeated rock stacks. Next structural redesign must use integrated terrain geometry and physically informed waterfall spray/flow, with independent candidate history and mandatory real-image gate.
