@@ -1,3 +1,8 @@
+## 2026-12-26 写真PBR水系実画像とGLB内部検査
+- Run 51872071727 SUCCESS、artifact 17881759087。Cycles近中遠×滝/浅瀬=6枚実画像確認。浅瀬は人工水路、滝は細い筋で自然地形に見えず写実FAIL。浅瀬/滝ともGLBメッシュ数各LOD3。
+- GLB内部をJSON chunk解析: shallows_near.glb はCC0_Ground021_RiverbedとCC0_Rock051_WetBankにbaseColorTextureがあり、画像6枚を内包。waterfall_near.glb は材質3種がすべて試作材質、画像0枚。つまり滝ではCC0岩材質を生成してもメッシュへ未割当だった。
+- 対策: 滝の背面にCC0 Rock051材質を割り当てた岩壁メッシュを追加（commit 519ec5ef4c3dc43de217299f1e402c0a73dcfa2b）。Actions再検証・実画像評価は未完了。旧5/5不合格履歴を保持、承認・2D配置なし。
+
 ## 2026-12-26 水系構造再設計 CC0写真PBR接続
 - render_water_redesign.py で Ground021河床とRock051岸を写真PBR化（commit 518d82e8520e69ced2f68ead925fa81d33b186b7）。color/normal/roughnessをPrincipled BSDFへ接続し、CC0 source.json のasset/licenseと各元画像SHA-256を厳密検証。不一致・不足はfail closed。水/泡は引き続き試作材質。
 - workflow dev2-structural-water-redesign.yml にfetch_sources.py --keys waterfall shallowsの真正CC0取得を追加（commit 3c9ccf0891354980793fd8b941268068de0382ff）、既存水系キャッシュrestore-key追加（commit b42ed7117bf0ff1c3d0d4169c652c22dfa2bd23e）。manifestはPBR_CANDIDATE_NOT_APPROVEDに変更。
