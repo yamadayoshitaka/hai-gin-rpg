@@ -1,3 +1,8 @@
+## 2026-12-26 水系構造再設計CI：NumPy依存修正
+- Run 51870794517: topology検証PASS、Blender 5.0.1導入PASS、Cycles/GLB工程で glTF exporter の import numpy が ModuleNotFoundError となり失敗。GLB6件・画像6枚の成果物未検証。
+- WorkflowにBlender組み込みPythonで numpy import を検査し、不足時のみ python3-numpy を導入し再検証する前提条件を追加。commit ee4d6e552c539e04d58d351afac7776896b07d85。
+- 既存の滝/浅瀬5/5品質不合格は維持。環境エラーを品質評価に算入しない。実画像検査前の自動承認/2D配置は禁止。
+
 ## 2026-12-26 構造再設計CI初回失敗と修正
 - Run 51870716342: 純Python topology validate成功、Blender導入時にUbuntu resolute-updates の stale apt index 由来404で失敗。Cycles/GLB画像未生成。
 - .github/workflows/dev2-structural-water-redesign.yml にBlender未導入時だけ apt-get update -qq を追加し、install失敗時に再度index更新して再試行（commit 99a3afac85809bf2c18fc3660da2c95b77f26da1）。
