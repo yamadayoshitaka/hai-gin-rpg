@@ -1,0 +1,20 @@
+name: DEV2 occupancy selector research tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-lod-fallback-research-20261226]
+    paths:
+      - '.github/scripts/dev2_occupancy_selector_research.py'
+      - '.github/scripts/test_dev2_occupancy_selector_research.py'
+      - '.github/workflows/dev2-occupancy-selector-research.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_dev2_occupancy_selector_research.py' -v
