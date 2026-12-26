@@ -58,9 +58,10 @@ def photo_pbr(asset,name):
 
 bed=photo_pbr("Ground021","CC0_Ground021_Riverbed")
 bank=photo_pbr("Rock051","CC0_Rock051_WetBank")
-water=material("PROTOTYPE_Water_Alpha",(.43,.67,.70),.10,.16,.75)
-foam=material("PROTOTYPE_Foam",(.88,.93,.93),.32,.56)
-ribbon=material("PROTOTYPE_Flow",(.74,.85,.86),.16,.44,.46)
+water=material("PROTOTYPE_Water_Alpha",(.24,.48,.52),.055,.72,.88)
+foam=material("PROTOTYPE_Foam",(.77,.87,.88),.42,.46)
+ribbon=material("PROTOTYPE_Flow",(.32,.58,.63),.09,.24,.82)
+# Unapproved optical experiment: real near/mid/far images must determine quality.
 def add(data,mat):
     m=bpy.data.meshes.new(data["name"])
     m.from_pydata(data["vertices"],[],data["faces"]);m.update()
