@@ -1,3 +1,8 @@
+## 2026-12-26 水系 Revision 5 最終生成器改修（実画像判定待ち）
+- build_nature_blender.py を変更（commit 83022a02edf022c4d7819fdb65715dd9eb1e130b）。浅瀬に glTF 互換の半透明DITHERED水面、蛇行した岸端と縦端の変化。滝には飛沫の独立メッシュと滝壺水面を追加。
+- Rev4の実画像不合格と4/5の履歴を維持。Rev5は実際の近中遠レンダリングを確認するまで未判定。承認/配置/公開不可。Rev5不合格なら自動6回目を禁止し構造再設計へ移行。
+- 注意：水系の写真PBR元データ、LOD/三角形制約、GLBエクスポートと透明表現の検証はActions成果物による確認が必要。
+
 ## 2026-12-26 Revision 4 実レンダリング審査結果
 - Source Actions run 51868967427 の water artifact 17880852929 をダウンロード。waterfall/shallows の near/mid/far 合計6枚をChatGPTが実画像で審査。GLB/画像の生成・検証ジョブは成功。
 - WATERFALL Rev4/5 不合格：水が布状に連続し、白濁落水の分裂・飛沫・滝壺との接続が欠落。
