@@ -1,0 +1,39 @@
+name: DEV2 scan resume contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-scan-resume-contract.yml'
+      - 'dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify manifest contract
+        shell: bash
+        run: |
+          set -eu
+          script=dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py
+          python3 -m py_compile "$script"
+          tmp=$(mktemp -d)
+          mkdir "$tmp/source" "$tmp/preview"
+          echo source > "$tmp/source/model.gltf"
+          echo '{"lodGenerated":true}' > "$tmp/preview/review.json"
+          touch "$tmp/preview/lod-metrics.json" "$tmp/preview/"{near,mid,far}.png
+          for n in 0 1 2; do
+            touch "$tmp/preview/lod$n.glb" "$tmp/preview/lod$n-near.png" "$tmp/preview/lod$n-rear.png"
+          done
+          args=("$tmp/source" "$tmp/preview" --renderer "$script" --manifest "$tmp/manifest.json")
+          python3 "$script" "${args[@]}"
+          python3 "$script" "${args[@]}" --verify
+          echo changed >> "$tmp/preview/lod0.glb"
+          if python3 "$script" "${args[@]}" --verify; then exit 1; fi
+          rm "$tmp/preview/lod1.glb"
+          if python3 "$script" "${args[@]}"; then exit 1; fi
