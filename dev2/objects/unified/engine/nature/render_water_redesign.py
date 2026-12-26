@@ -110,21 +110,46 @@ def scene(key):
         for item in group["spray"]:
             item={**item,"vertices":[(x,y,z) for x,y,z in item["vertices"]]}
             add(item,foam)
-        # Physical rock substrate behind the falling water; prevents floating ribbons.
+        # Jagged cliff silhouette, variable rock depth and fractured ledges.
+        # Unlike the former rectangular grid, side edges are not vertical.
         cliff_verts=[];cliff_faces=[]
-        for j in range(25):
-            v=j/24
-            y=.16*v
-            for i in range(17):
-                u=i/16
-                x=(u-.5)*2.35
-                z=1.65-2.32*v+.13*math.sin(u*19+v*11)*math.sin(math.pi*u)
-                cliff_verts.append((x,y+.20+.07*math.sin(u*7+v*5)+.06*math.sin(u*17-v*9),z))
-        for j in range(24):
-            for i in range(16):
-                a=j*17+i
-                cliff_faces.append((a,a+1,a+18,a+17))
+        cols=25;rows=37
+        for j in range(rows):
+            v=j/(rows-1)
+            z=1.69-2.38*v
+            half_width=1.08+.18*math.sin(v*8.3)+.13*math.sin(v*21.7)
+            center=.08*math.sin(v*6.7)
+            for i in range(cols):
+                u=i/(cols-1)
+                x=center+(2*u-1)*half_width
+                # Layered weathering, broad fractures, and broken shelves.
+                depth=.29+.14*math.sin(u*12.7+v*15.2)
+                depth+=.075*math.sin(u*36.4-v*22.1)
+                depth+=.08*math.sin(v*34.5)*math.sin(u*11.9)
+                depth+=.07*math.cos(v*10.8+u*7.3)
+                cliff_verts.append((x,depth,z+.035*math.sin(u*17+v*23)))
+        for j in range(rows-1):
+            for i in range(cols-1):
+                a=j*cols+i
+                cliff_faces.append((a,a+1,a+cols+1,a+cols))
         add({"name":"PhotoPBR_RockCliff","vertices":cliff_verts,"faces":cliff_faces},bank)
+        # Broken rock shoulders, varied silhouette and projecting masses.
+        for side in (-1,1):
+            verts=[];faces=[]
+            for j in range(19):
+                v=j/18
+                z=1.7-2.42*v
+                for i in range(9):
+                    u=i/8
+                    x=side*(.85+u*.95+.12*math.sin(v*15+u*7))
+                    y=.14+.28*math.sin(v*9+u*5)+.12*u
+                    verts.append((x,y,z+.11*math.sin(v*18+u*9)))
+            for j in range(18):
+                for i in range(8):
+                    a=j*9+i
+                    faces.append((a,a+1,a+10,a+9) if side==1 else (a+1,a,a+9,a+10))
+            add({"name":"CliffShoulder_%s"%("R" if side==1 else "L"),
+                 "vertices":verts,"faces":faces},bank)
         # Pool is a curved terrain-following ring, not a square card.
         rings=[];faces=[]
         for j in range(9):
