@@ -2,7 +2,7 @@ name: DEV2 vegetation spatial LOD research
 on:
   workflow_dispatch:
   push:
-    branches: [dev2-objects]
+    branches: [dev2-objects, dev2-lod-recovery-20261226]
     paths:
       - '.github/workflows/dev2-vegetation-spatial-lod.yml'
       - '.github/scripts/dev2_vegetation_spatial_lod.py'
