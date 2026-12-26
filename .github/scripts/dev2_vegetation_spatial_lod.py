@@ -1,0 +1,169 @@
+"""Research-only spatial component LOD for vegetation; no object registration."""
+import argparse
+import bpy
+import bmesh
+import json
+import math
+import struct
+import sys
+from pathlib import Path
+from mathutils import Vector
+
+def tris(obj):
+    obj.data.calc_loop_triangles()
+    return len(obj.data.loop_triangles)
+
+def remove(obj):
+    data=obj.data
+    bpy.data.objects.remove(obj,do_unlink=True)
+    if data.users==0:bpy.data.meshes.remove(data)
+
+def normalized(src):
+    mesh=src.data.copy()
+    mesh.transform(src.matrix_world)
+    coords=[v.co for v in mesh.vertices]
+    lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)))
+    hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)))
+    pivot=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+    for v in mesh.vertices:v.co-=pivot
+    obj=bpy.data.objects.new(src.name+"-individual",mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj,hi-lo
+
+def decimate(obj,target):
+    if tris(obj)<=target:return
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    mod=obj.modifiers.new("Opaque structural reduction","DECIMATE")
+    mod.ratio=max(0.0001,min(1,target/max(1,tris(obj))))
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+
+def spatial_lod(original,budget,span):
+    bm=bmesh.new();bm.from_mesh(original.data)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
+    bmesh.ops.triangulate(bm,faces=list(bm.faces))
+    bm.verts.ensure_lookup_table();bm.verts.index_update()
+    unseen=set(bm.verts); parts=[]
+    while unseen:
+        seed=unseen.pop();stack=[seed];vertices=[seed]
+        while stack:
+            v=stack.pop()
+            for edge in v.link_edges:
+                n=edge.other_vert(v)
+                if n in unseen:
+                    unseen.remove(n);stack.append(n);vertices.append(n)
+        faces={f for v in vertices for f in v.link_faces}
+        if not faces:continue
+        center=sum((v.co for v in vertices),Vector())/len(vertices)
+        height=max(v.co.z for v in vertices)-min(v.co.z for v in vertices)
+        materials={original.data.materials[f.material_index].name.lower() for f in faces if f.material_index<len(original.data.materials) and original.data.materials[f.material_index]}
+        wood=bool(materials) and all(any(k in name for k in ("branch","bark","trunk","wood")) and not any(k in name for k in ("twig","leaf","leaves")) for name in materials)
+        structure=wood or height>max(span.z,1e-6)*0.45
+        cell=tuple(int(math.floor(center[i]/max(span[i],1e-6)*16)) for i in range(3))
+        parts.append({"faces":faces,"vertices":vertices,"cost":len(faces),"structure":structure,"center":tuple(center),"cell":cell,"first":min(v.index for v in vertices)})
+    # Keep large structural pieces separate from leaf patches. Preserve UVs and material slots.
+    structure=[p for p in parts if p["structure"]]
+    foliage=[p for p in parts if not p["structure"]]
+    wood_target=min(sum(p["cost"] for p in structure), max(1,int(budget*0.35))) if foliage else budget
+    leaf_target=budget-wood_target if structure else budget
+    if not foliage: leaf_target=0
+    buckets={}
+    for part in foliage:
+        buckets.setdefault(part["cell"],[]).append(part)
+    for bucket in buckets.values():
+        bucket.sort(key=lambda p:(p["cost"],p["center"],p["first"]))
+    selected=[]; spent=0
+    # Round-robin among spatial cells, so retained patches span the canopy.
+    cells=sorted(buckets)
+    while cells and spent<leaf_target:
+        nxt=[]
+        for cell in cells:
+            bucket=buckets[cell]
+            part=bucket.pop(0)
+            if spent+part["cost"]<=leaf_target:
+                selected.append(part);spent+=part["cost"]
+            if bucket:nxt.append(cell)
+        cells=nxt
+    def object_from(subset,name):
+        if not subset:return None
+        keep={v.index for p in subset for v in p["vertices"]}
+        copy=bm.copy();copy.verts.ensure_lookup_table();copy.verts.index_update()
+        bmesh.ops.delete(copy,geom=[v for v in copy.verts if v.index not in keep],context="VERTS")
+        mesh=original.data.copy()
+        copy.to_mesh(mesh);copy.free();mesh.update()
+        obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj)
+        return obj
+    wood=object_from(structure,"structural")
+    leaves=object_from(selected,"spatial-foliage")
+    bm.free()
+    result=[o for o in (wood,leaves) if o is not None]
+    if wood:decimate(wood,wood_target)
+    if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"leafBudget":leaf_target}
+
+def glb_count(path):
+    with path.open("rb") as f:
+        magic,v,length=struct.unpack("<4sII",f.read(12))
+        n,kind=struct.unpack("<I4s",f.read(8))
+        if magic!=b"glTF" or v!=2 or length!=path.stat().st_size or kind!=b"JSON":raise RuntimeError("INVALID_GLB")
+        j=json.loads(f.read(n))
+    return sum(j["accessors"][p.get("indices",p["attributes"]["POSITION"])]["count"]//3 for node in j.get("nodes",[]) if "mesh" in node for p in j["meshes"][node["mesh"]]["primitives"] if p.get("mode",4)==4)
+
+def export(objects,path):
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objects:obj.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",use_selection=True)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("source",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--part-limit",type=int)
+    a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
+    a.output.mkdir(parents=True,exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    source=list(a.source.glob("*.gltf"))
+    if len(source)!=1:raise RuntimeError("EXPECTED_ONE_GLTF")
+    bpy.ops.import_scene.gltf(filepath=str(source[0]))
+    originals=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    for o in originals:o.hide_render=True
+    scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.samples=12;scene.cycles.use_denoising=False
+    scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
+    scene.render.image_settings.file_format="PNG"
+    scene.world=bpy.data.worlds.new("Diagnostic world");scene.world.use_nodes=True
+    scene.world.node_tree.nodes["Background"].inputs[0].default_value=(0.6,0.6,0.6,1)
+    scene.world.node_tree.nodes["Background"].inputs[1].default_value=0.7
+    bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam
+    bpy.ops.object.light_add(type="AREA");light=bpy.context.object
+    records=[]
+    for index,src in enumerate(originals[:a.part_limit]):
+        original,span=normalized(src);size=max(span)
+        if size<=0:raise RuntimeError("INVALID_BOUNDS")
+        center=Vector((0,0,span.z/2))
+        light.location=center+Vector((2,-3,4))*size
+        light.data.energy=700*size**2;light.data.size=3*size
+        light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
+        folder=a.output/f"part-{index:03d}";folder.mkdir(exist_ok=True)
+        def render(prefix):
+            for name,dir in (("front",(1,-1,0.45)),("rear",(-1,1,0.45))):
+                cam.location=center+Vector(dir).normalized()*size*2.2
+                cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+                scene.render.filepath=str(folder/(prefix+"-"+name+".png"));bpy.ops.render.render(write_still=True)
+        render("source");original.hide_render=True
+        stats=[]
+        for level,budget in enumerate((12000,4000,1500)):
+            objs,diag=spatial_lod(original,budget,span)
+            target=folder/f"lod{level}.glb";export(objs,target)
+            for o in objs:remove(o)
+            actual=glb_count(target)
+            before=set(bpy.data.objects)
+            bpy.ops.import_scene.gltf(filepath=str(target))
+            imported=[o for o in bpy.data.objects if o not in before]
+            render("lod"+str(level))
+            for o in imported:
+                if o.type=="MESH":remove(o)
+                else:bpy.data.objects.remove(o,do_unlink=True)
+            stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"bytes":target.stat().st_size,**diag})
+        records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"lods":stats})
+        remove(original)
+    (a.output/"rebuild-review.json").write_text(json.dumps({"asset":source[0].stem,"parts":records,"approved":False,"placementAllowed":False,"visualReviewRequired":True,"devicePerformanceVerified":False},indent=2))
+if __name__=="__main__":main()
