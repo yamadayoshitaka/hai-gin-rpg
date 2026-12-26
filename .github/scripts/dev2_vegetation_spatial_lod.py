@@ -454,5 +454,19 @@ def main():
             stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"silhouetteCoverageRatio":coverage_ratio,"silhouettePassed":silhouette_passed,"bytes":target.stat().st_size,**diag})
         records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"foliageCardFeasibility":card_feasibility,"lods":stats})
         remove(original)
-    (a.output/"rebuild-review.json").write_text(json.dumps({"asset":source[0].stem,"parts":records,"approved":False,"placementAllowed":False,"visualReviewRequired":True,"devicePerformanceVerified":False},indent=2))
+    # Storage bytes and GPU rendering complexity are separate measurements.
+    source_bytes=sum(p.stat().st_size for p in a.source.rglob("*") if p.is_file())
+    per_level={str(level):{
+        "exportedGlbBytes":sum(part["lods"][level]["bytes"] for part in records),
+        "exportedTriangles":sum(part["lods"][level]["triangles"] for part in records),
+        "allTriangleBudgetsPassed":bool(records) and all(part["lods"][level]["budgetPassed"] for part in records),
+        "allSilhouetteGatesPassed":bool(records) and all(part["lods"][level]["silhouettePassed"] for part in records),
+    } for level in range(3)}
+    report={"asset":source[0].stem,"parts":records,
+            "storageAndRuntimeMetrics":{"sourceDirectoryBytes":source_bytes,
+                "byLod":per_level,"fileSizeIsNotRuntimePerformance":True,
+                "glbBytesExcludeRuntimeGpuTextureExpansion":True},
+            "approved":False,"placementAllowed":False,
+            "visualReviewRequired":True,"devicePerformanceVerified":False}
+    (a.output/"rebuild-review.json").write_text(json.dumps(report,indent=2))
 if __name__=="__main__":main()
