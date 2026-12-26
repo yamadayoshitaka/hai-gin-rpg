@@ -349,7 +349,11 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
         if tris(leaves)>actual_leaf_budget:
             decimate(leaves,actual_leaf_budget)
         if tris(leaves)>actual_leaf_budget:
-            spatial_trim=trim_foliage_spatially(leaves,actual_leaf_budget,span)
+            # Do not destroy whole canopy islands to satisfy triangle budgets.
+            # The spatial fallback failed silhouette audits for three assets.
+            raise RuntimeError(
+                f"CANOPY_PRESERVATION_BUDGET_CONFLICT: {tris(leaves)} > {actual_leaf_budget}"
+            )
     if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
@@ -362,7 +366,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_spatial_fallback","spatialTrim":locals().get("spatial_trim"),"generatedCards":0}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_fail_closed","spatialTrim":locals().get("spatial_trim"),"generatedCards":0}
 
 def glb_count(path):
     with path.open("rb") as f:
