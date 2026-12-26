@@ -99,6 +99,18 @@ for level,budget in enumerate((12000,4000,1500)):
         cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
         scene.render.filepath=str(out/("lod%d-%s.png"%(level,view)))
         bpy.ops.render.render(write_still=True)
+    # Diagnostic ground only: never exported or registered as a game asset.
+    bpy.ops.mesh.primitive_plane_add(size=size*5,location=(center.x,center.y,lo.z+size*0.025))
+    ground=bpy.context.object
+    mat=bpy.data.materials.new("Diagnostic neutral ground")
+    mat.diffuse_color=(0.18,0.19,0.16,1)
+    ground.data.materials.append(mat)
+    for view,direction in [("contact-front",(1,-1,0.25)),("contact-rear",(-1,1,0.25))]:
+        cam.location=center+Vector(direction).normalized()*size*2.5
+        cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+        scene.render.filepath=str(out/("lod%d-%s.png"%(level,view)))
+        bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(ground,do_unlink=True)
     for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
 (out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats,"meshDiagnostics":mesh_diagnostics},indent=2))
