@@ -1,3 +1,8 @@
+## 2026-12-26 容量と描画負荷の分離計測
+- 098cf952: dev2_vegetation_spatial_lod.pyのrebuild-review.jsonにstorageAndRuntimeMetricsを追加。入力ファイル合計bytes、LOD別GLB bytes、三角形数、予算・シルエット判定を記録。
+- GLB容量はGPUテクスチャ展開後メモリやPixel 8aのFPSを意味しない。実機性能は未検証。写実画像承認も別ゲート。
+- 研究用成果物のみ。未合格品の登録・配置・公開なし。
+
 ## 2026-12-26 樹冠前処理の不合格・ロールバック
 - Run 51944982824 / didelta_spinosa: part0 LOD1 front 0.3079、LOD2 front 0.1151（合格下限0.55）。LOD2の保持セルは25/158。part1 LOD2 0.3092、part2 LOD2 0.5127。空間分散の前処理は葉の密度を著しく破壊。
 - d60665cc: 211b9909で追加した事前の葉間引きを撤回。後段フォールバックは残るが品質合格ではない。
