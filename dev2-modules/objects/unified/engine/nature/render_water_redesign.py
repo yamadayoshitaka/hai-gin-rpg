@@ -96,7 +96,7 @@ def scene(key):
                 for i in range(9):
                     u=i/8
                     x=center+side*(width*1.0+u*2.6)
-                    z=.12+.22*u+.065*math.sin(v*18+u*8)+.04*math.sin(x*7+y*5)
+                    z=.07+.17*u+.055*math.sin(v*18+u*8)+.04*math.sin(x*7+y*5)
                     vertices.append((x,y,z))
             for j in range(32):
                 for i in range(8):
@@ -117,7 +117,7 @@ def scene(key):
         for j in range(rows):
             v=j/(rows-1)
             z=1.69-2.38*v
-            half_width=1.08+.18*math.sin(v*8.3)+.13*math.sin(v*21.7)
+            half_width=1.08+.24*math.sin(v*8.3)+.19*math.sin(v*21.7)
             center=.08*math.sin(v*6.7)
             for i in range(cols):
                 u=i/(cols-1)
@@ -141,7 +141,7 @@ def scene(key):
                 z=1.7-2.42*v
                 for i in range(9):
                     u=i/8
-                    x=side*(.85+u*.95+.12*math.sin(v*15+u*7))
+                    x=side*(.80+u*.75+.18*math.sin(v*15+u*7))
                     y=.14+.28*math.sin(v*9+u*5)+.12*u
                     verts.append((x,y,z+.11*math.sin(v*18+u*9)))
             for j in range(18):
