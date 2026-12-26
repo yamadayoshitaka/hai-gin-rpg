@@ -1,3 +1,8 @@
+## 2026-12-26 樹木4ジョブ並列CIとGLB構造保護
+- 樹木LOD Run 51949451866: 確認時 fir_sapling/fir_tree_01/didelta_spinosa/island_tree_01 の4ジョブがin_progress。結果未確定、旧Run 51947681987の失敗を成功扱いしない。
+- 10456721: dev2_universal_quality.pyにGLB JSONチャンク検査を追加。原本と再出力候補のmeshes/skins/animationsの件数を比較し、減少時はGLB_ROUNDTRIP_STRUCTURE_LOSSで失敗。materials件数は診断のみ。
+- 件数比較は骨格・モーションの意味的同一性や再生品質を保証しない。Blender実行/画像/CIでの再検証は未実施。写実承認/2D配置/公開は未実施。
+
 ## 2026-12-26 樹冠セルのメッシュ生成アルゴリズム刷新
 - efe61428: dev2_vegetation_spatial_lod.pyのobject_fromを「元bmesh全体コピー→不要頂点削除」から「選択された連結成分の頂点・面のみを新規bmesh構築」に変更。面ごとの材質インデックス・smooth・UVを転写し、原本の材質スロットを維持。計算量を削減する狙い。
 - 元メッシュにUV以外のカスタム属性・頂点カラー等がある場合の転写は未対応。Blender実行、画像比較、性能実測は未検証。写実品質基準・未承認ゲートは維持。
