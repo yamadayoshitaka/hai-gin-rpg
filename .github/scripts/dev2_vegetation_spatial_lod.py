@@ -120,6 +120,38 @@ def trim_foliage_islands(obj,target):
     bm.free()
     return {"removedFoliageIslands":removed,"remainingTriangles":tris(obj)}
 
+def expand_foliage_islands(obj,scale,span):
+    """Experimental canopy-density compensation for distant LODs.
+
+    Expand each retained disconnected leaf patch around its own centroid, not
+    the tree origin. UV coordinates and material assignments are unchanged.
+    Geometry remains unapproved until actual render review.
+    """
+    if scale<=1.0:return 0
+    bm=bmesh.new();bm.from_mesh(obj.data)
+    unseen=set(bm.verts);expanded=0
+    while unseen:
+        seed=unseen.pop();stack=[seed];group=[seed]
+        while stack:
+            v=stack.pop()
+            for edge in v.link_edges:
+                n=edge.other_vert(v)
+                if n in unseen:
+                    unseen.remove(n);stack.append(n);group.append(n)
+        if len(group)<3:continue
+        center=sum((v.co for v in group),Vector())/len(group)
+        # Bound the expansion of each patch to avoid turning tiny leaves into
+        # giant opaque planes or distorting the whole connected canopy.
+        extent=max((v.co-center).length for v in group)
+        if extent>max(span)*0.16:continue
+        for v in group:
+            v.co=center+(v.co-center)*scale
+        expanded+=1
+    if expanded:
+        bm.to_mesh(obj.data);obj.data.update()
+    bm.free()
+    return expanded
+
 def spatial_lod(original,budget,span,level=0):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
@@ -210,12 +242,15 @@ def spatial_lod(original,budget,span,level=0):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
     retained_leaf_triangles=tris(leaves) if leaves else 0
-    canopy_scale=1.0
+    # Preserve source UVs while testing increased projected leaf coverage at
+    # LOD1/2. This does not relax the triangle or silhouette quality gates.
+    canopy_scale=(1.0,1.35,1.65)[level]
+    expanded_leaf_patches=expand_foliage_islands(leaves,canopy_scale,span) if leaves else 0
     chosen=foliage
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"global_full_canopy_decimation","generatedCards":0}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation","generatedCards":0}
 
 def glb_count(path):
     with path.open("rb") as f:
