@@ -33,18 +33,19 @@ def shallows():
 
 def waterfall():
     ribbons=[]
-    # Each strand widens and narrows independently, with occasional spray
-    # and a continuous but irregular waterfall envelope.
-    for k in range(13):
+    # Four overlapping turbulent sheets rather than thirteen wire-like streams.
+    # Width changes, folds and offsets produce a broken natural waterfall edge.
+    for k in range(4):
         stations=[]
-        for j in range(36):
-            v=j/35
-            lateral=(k-6)*.095+.038*math.sin(14*v+k*1.7)
-            width=.045*(.65+.35*math.sin(17*v+k*2.3))*(1+.45*math.sin(v*8+k))
-            stations.append((.12*v+.025*math.sin(7*v+k),lateral,max(.012,width)))
-        ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
-                            lambda u,v:1.55-2.2*v+.065*math.sin(32*v+u*7+k),
-                            segments=5))
+        for j in range(44):
+            v=j/43
+            lateral=(k-1.5)*.27+.08*math.sin(9*v+k*1.8)
+            width=.24*(.72+.22*math.sin(v*15+k*1.9)+.13*math.cos(v*29+k))
+            stations.append((.12*v+.045*math.sin(v*11+k),lateral,max(.09,width)))
+        ribbons.append(strip("TurbulentSheet_%02d"%k,stations,
+                            lambda u,v:1.55-2.2*v+.045*math.sin(24*v+u*8+k)
+                            +.028*math.sin(47*v+u*21+k*2),
+                            segments=14))
     # Break up the continuous curtain: each flow has distinct lateral gaps and
     # an irregular width profile rather than forming a single fabric sheet.
     spray=[]
