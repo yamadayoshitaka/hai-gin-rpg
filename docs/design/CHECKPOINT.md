@@ -1,3 +1,7 @@
+## 2026-12-26 空間クラスタLODの実装改修
+- 52ea539c / 65d4353a: .github/scripts/dev2_vegetation_spatial_lod.py のclustered_foliage_lodを改修。従来の単一セル粒度でCLUSTER_BUDGET_INFEASIBLE / CLUSTER_GLOBAL_BUDGET_UNMETになる場合、factor=1/2/4/8/16/32で隣接クラスタを段階統合し、実三角形数を再計測。候補の全クラスタを残し、UV/材質を引き継ぐobject_fromを維持。失敗した試行の一時メッシュを削除。全試行失敗なら例外で閉じる。三角形予算/シルエット/実画像合格条件の緩和なし。
+- この変更はソースコミット完了。新Runの成功、品質、画像、性能は未確認。承認・2D配置・3D公開は禁止を維持。
+
 ## 2026-12-26 LOD横断診断のフェイルクローズ修正
 - 933150a4: .github/scripts/dev2_lod_failure_summary.py を実際のrebuild-review.jsonのsilhouetteCoverageRatio形式に整合。各partのLOD0/1/2の欠落を検出し、LOD別固定上限12000/4000/1500と実三角形数を再検証。expectedParts未設定・0・不一致を不合格とする。photorealApproved/placementAllowed/publicationAllowedは常にfalse。
 - Run 51949451866の既知の4件失敗は未解消。新スクリプトのCIテスト・GLB画像の実審査・他カテゴリ並列実行・正式配置は未実施。
