@@ -167,10 +167,36 @@ def spatial_lod(original,budget,span):
                 kept.append(part);new_spent+=part["cost"]
         selected=kept;spent=new_spent
     leaves=object_from(selected,"spatial-foliage")
+    # Research-only canopy-area compensation: preserve original material/UV and
+    # expand retained foliage islands around their own centers rather than
+    # deleting 90% of the apparent leaf area. Never bypass silhouette/render gates.
+    canopy_scale=1.0
+    if leaves and spent:
+        total_foliage=sum(p["cost"] for p in foliage)
+        canopy_scale=min(2.6,max(1.0,math.sqrt(total_foliage/max(spent,1))))
+        lb=bmesh.new()
+        lb.from_mesh(leaves.data)
+        unseen_leaves=set(lb.verts)
+        while unseen_leaves:
+            seed=unseen_leaves.pop()
+            stack=[seed]; island=[seed]
+            while stack:
+                vertex=stack.pop()
+                for edge in vertex.link_edges:
+                    neighbor=edge.other_vert(vertex)
+                    if neighbor in unseen_leaves:
+                        unseen_leaves.remove(neighbor)
+                        stack.append(neighbor);island.append(neighbor)
+            centroid=sum((v.co for v in island),Vector())/len(island)
+            for v in island:
+                v.co=centroid+(v.co-centroid)*canopy_scale
+        lb.to_mesh(leaves.data)
+        lb.free()
+        leaves.data.update()
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale}
 
 def glb_count(path):
     with path.open("rb") as f:
