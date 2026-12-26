@@ -45,6 +45,7 @@ if(envAction){
  const play=document.getElementById('env-action-play');
  const stop=document.getElementById('env-action-stop');
  panel.hidden=false;
+ const lab=document.createElement('a');lab.href='./environment-action-3d-preview.html?objectId='+encodeURIComponent(id);lab.textContent='水流・破壊の手続き的3D試験を開く（別画面・未承認）';panel.append(lab);
  play.textContent=envAction.name+'（論理テスト）';
  let ctx=null,osc=null,gain=null,timer=null;
  const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null;}if(osc){try{osc.stop();}catch{}osc.disconnect();osc=null;}if(gain){gain.disconnect();gain=null;}state.textContent='停止（未承認・2D配置不可）';};
