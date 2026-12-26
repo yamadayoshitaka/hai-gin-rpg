@@ -83,7 +83,27 @@ for level,budget in enumerate((12000,4000,1500)):
         bm.to_mesh(dup.data);bm.free();dup.data.update()
         bpy.ops.object.select_all(action="DESELECT");dup.select_set(True)
         mod=dup.modifiers.new("Mobile LOD","DECIMATE")
+        # Preserve UV and material boundaries where Blender supports delimiters.
         mod.ratio=min(1.0,budget/max(1,total))
+        if models[0].stem.startswith(("fir_","island_tree","grass_","dandelion","celandine","flower_","fern_","didelta")):
+            mod.use_collapse_triangulate=True
+            # Weight vertices on small disconnected components to retain foliage.
+            bm=bmesh.new();bm.from_mesh(dup.data);bm.verts.ensure_lookup_table()
+            unseen=set(bm.verts)
+            group=dup.vertex_groups.new(name="Foliage retention")
+            while unseen:
+                seed=unseen.pop();component=[seed];stack=[seed]
+                while stack:
+                    v=stack.pop()
+                    for e in v.link_edges:
+                        w=e.other_vert(v)
+                        if w in unseen:
+                            unseen.remove(w);stack.append(w);component.append(w)
+                weight=0.15 if len(component)<=12 else 1.0
+                group.add([v.index for v in component],weight,"REPLACE")
+            bm.free()
+            mod.vertex_group=group.name
+            mod.vertex_group_factor=1.0
         bpy.context.view_layer.objects.active=dup
         bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.ops.object.select_all(action="DESELECT")
