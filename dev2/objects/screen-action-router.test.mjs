@@ -100,7 +100,7 @@ test('map 3D viewer, world hierarchy and tile preview enforce screen master at r
  }
 });
 
-test('all 16 DEV2 HTML pages load the canonical screen root before their UI runtime',async()=>{
+test('all DEV2 HTML pages load the canonical screen root before their UI runtime',async()=>{
  const {readFile,readdir}=await import('node:fs/promises');
  const {join,relative}=await import('node:path');
  const {fileURLToPath}=await import('node:url');
@@ -226,4 +226,19 @@ test('inactive nature candidate may be opened only by an explicitly master-regis
  assert.equal((await router.invoke({screenId:'s',componentId:'review',eventId:'click',objectId:'new'})).ok,true);
  assert.equal((await router.invoke({screenId:'s',componentId:'place',eventId:'click',objectId:'new'})).ok,false);
  assert.equal((await router.invoke({screenId:'s',componentId:'review',eventId:'click',objectId:'deleted'})).ok,false);
+});
+
+test('both isolated 3D diagnostic screens are registered and block runtime before scene initialization',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const root=JSON.parse(await readFile(new URL('./map-studio/screen-object-master.json',import.meta.url),'utf8'));
+ for(const [file,id] of [['environment-action-3d-preview.html','objects/environment-action-3d-preview'],['motion-audio-logic-preview.html','objects/motion-audio-logic-preview']]){
+  const page=await readFile(new URL('./'+file,import.meta.url),'utf8');
+  const entry=root.screens.find(s=>s.id===id);
+  assert.equal(entry?.path,'../'+file);
+  assert.equal(entry.registrationStatus,'registered-review-only');
+  assert.ok(page.includes('screen-root-guard.mjs'));
+  assert.ok(page.indexOf('await requireRegisteredScreen(')>=0);
+  assert.ok(page.indexOf('await requireRegisteredScreen(')<page.indexOf('const scene='),'screen guard must run before the renderer starts');
+  assert.ok(page.includes('catch(error)')&&page.includes('throw error;'));
+ }
 });

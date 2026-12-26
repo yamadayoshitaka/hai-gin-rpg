@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><nav id="lod-links" aria-label="LOD別3D品質確認" style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap"></nav><div id="review-images" style="padding:4px 12px;display:flex;gap:8px;overflow-x:auto"></div><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><nav id="lod-links" aria-label="LOD別3D品質確認" style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap"></nav><div id="review-images" style="padding:4px 12px;display:flex;gap:8px;overflow-x:auto"></div><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><section id="environment-action-test" hidden style="margin:8px 12px;padding:12px;border:1px solid #647386;border-radius:8px"><strong>環境アクション・音源同期（未承認の論理テスト）</strong><p>登録GLBの表示と独立したイベント検査です。実際のGLB破砕・水流UVアニメーションではありません。音は合成テスト信号です。</p><button type="button" id="env-action-play" style="padding:9px">動作イベント・音源を試す</button><button type="button" id="env-action-stop" style="padding:9px">停止</button><p id="env-action-state" role="status">未実行</p></section><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
 import {buildObjectGraph,isPhotorealisticApproved} from './object-graph.mjs';
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 try{await requireRegisteredScreen('objects/viewer','./map-studio/screen-object-master.json');}catch(e){console.warn('個別3D品質確認: 画面構成マスタ警告',e); /* Read-only GLB review remains accessible; no placement or runtime execution. */}
@@ -18,6 +18,56 @@ const resolved=graph.resolve(id,{allowCandidate:true});
 const item=resolved.ok&&(resolved.object.data.active!==false||resolved.object.data.status==='candidate'&&resolved.object.data.viewerEnabled===true)&&!['retired','deleted','disabled'].includes(resolved.object.data.status)?resolved.object.data:null;
 if(!item)throw Error('オブジェクト未登録: '+id);
 document.getElementById('name').textContent=(item.name||id)+' / 個別3D確認';
+// Registered candidate object -> action -> audio: read-only simulation only.
+// Never writes to registry, approves, enables placement or runs actual GLB animation.
+let envAction=null;
+try{
+ const masterResponse=await timeout(fetch('./environment-action-audio-master.json',{cache:'no-store'}),12000);
+ if(masterResponse.ok){
+   const master=await timeout(masterResponse.json());
+   if(master.schema==='dev2-object-action-audio-v1'&&master.approved===false&&master.placementAllowed===false&&master.fixtureOnly===true){
+     const binding=master.objectBindings?.find(b=>b.objectId===id&&b.runtimeEnabled===false);
+     const allowed=new Set(['FLOW_WATER_TEST','BREAK_ROCK_TEST']);
+     const action=master.actionMaster?.find(a=>binding?.actionRefs?.includes(a.actionId)&&allowed.has(a.actionId));
+     if(action&&action.events?.length===1){
+       const event=action.events[0];
+       const sound=master.audioMaster?.find(a=>a.audioId===event.audioId&&a.licenseVerified===true);
+       if(sound&&Number.isFinite(event.atSeconds)&&event.atSeconds>=0&&event.atSeconds<=action.durationSeconds){
+         envAction={name:action.actionId==='FLOW_WATER_TEST'?'流水':'岩の破壊',kind:action.actionId==='FLOW_WATER_TEST'?'flow':'break',delayMs:Math.round(event.atSeconds*1000)};
+       }
+     }
+   }
+ }
+}catch(e){console.warn('環境アクション契約を読めません。テストUIを非表示にします:',e);}
+if(envAction){
+ const panel=document.getElementById('environment-action-test');
+ const state=document.getElementById('env-action-state');
+ const play=document.getElementById('env-action-play');
+ const stop=document.getElementById('env-action-stop');
+ panel.hidden=false;
+ const lab=document.createElement('a');lab.href='./environment-action-3d-preview.html?objectId='+encodeURIComponent(id);lab.textContent='水流・破壊の手続き的3D試験を開く（別画面・未承認）';panel.append(lab);
+ play.textContent=envAction.name+'（論理テスト）';
+ let ctx=null,osc=null,gain=null,timer=null;
+ const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null;}if(osc){try{osc.stop();}catch{}osc.disconnect();osc=null;}if(gain){gain.disconnect();gain=null;}state.textContent='停止（未承認・2D配置不可）';};
+ const beep=async(loop)=>{
+   ctx??=new (window.AudioContext||window.webkitAudioContext)();
+   await ctx.resume();
+   osc=ctx.createOscillator();gain=ctx.createGain();osc.type=loop?'triangle':'sawtooth';
+   osc.frequency.value=loop?95:165;gain.gain.value=loop?.028:.06;
+   osc.connect(gain).connect(ctx.destination);osc.start();
+   if(!loop){gain.gain.setTargetAtTime(.001,ctx.currentTime,.06);osc.stop(ctx.currentTime+.25);}
+ };
+ play.addEventListener('click',async()=>{
+   clear();
+   try{
+     if(envAction.kind==='flow'){await beep(true);state.textContent='FLOW_WATER_TEST: 0.00秒 音源ループ開始（合成音・GLB形状は不変）';}
+     else{state.textContent='BREAK_ROCK_TEST: 0.00秒 破壊イベント開始（論理値のみ）';timer=setTimeout(async()=>{timer=null;try{await beep(false);state.textContent='BREAK_ROCK_TEST: 0.28秒 破砕テスト音発火（GLB破壊未実装）';}catch(e){state.textContent='音源失敗: '+e.message;}},envAction.delayMs);}
+   }catch(e){state.textContent='音源失敗: '+e.message;}
+ });
+ stop.addEventListener('click',clear);
+ window.addEventListener('pagehide',clear,{once:true});
+}
+
 if(item.categoryId==='map_tile'){
  const approved=isPhotorealisticApproved(item),q=item.qualityReview||{};
  const fields=[['造形',q.geometry],['PBR材質',q.pbrMaterials],['継ぎ目',q.seams],['スマホ性能',q.mobilePerformance]];
