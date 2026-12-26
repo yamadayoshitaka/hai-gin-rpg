@@ -55,5 +55,11 @@ for level,budget in enumerate((12000,3000,600)):
     target=out/("lod%d.glb"%level)
     bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True)
     stats.append({"level":level,"faces":sum(len(o.data.polygons) for o in copies),"bytes":target.stat().st_size})
+    for o in meshes:o.hide_render=True
+    cam.location=center+Vector((1,-1,0.7)).normalized()*size*2.1
+    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+    scene.render.filepath=str(out/("lod%d-near.png"%level))
+    bpy.ops.render.render(write_still=True)
+    for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
 (out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats},indent=2))
