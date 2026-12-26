@@ -1,3 +1,8 @@
+## 2026-12-26 樹木LOD CIの滞留対策
+- 96a5d9fb: dev2-vegetation-spatial-lod.ymlにbranch別concurrency/cancel-in-progressを追加。古いコードの4素材並列Runが新しい実験を待たせる問題を抑制。実行中の旧Runもキャンセルされ得るため、途中成果物を失うリスクあり。
+- 変更前のRun 51946667933/51946747697は実行中、51946817850は全4ジョブqueuedを確認。設定後のキャンセル動作・新Runの完了は未確認。
+- 葉面先行簡略化の実画像品質、樹冠密度、実機性能は未合格・未検証。正式配置・公開禁止。
+
 ## 2026-12-26 葉面先行簡略化の研究実装
 - 83be5b5b: simplify_leaf_surfacesを追加。葉島を削除せず、1度以内の共平面面をDISSOLVEし、MATERIAL/UV/SHARP境界を保護してから全樹冠COLLAPSEへ進める。before/after trianglesを診断記録。
 - 目的は既存葉パッチの空間分布を残して三角形削減すること。未検証の研究候補であり、実画像合格・Pixel 8a性能改善の主張はしない。
