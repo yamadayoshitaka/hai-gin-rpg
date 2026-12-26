@@ -1,3 +1,8 @@
+## 2026-12-26 樹冠空間分散LOD修正
+- a37314e9: Blender LOD生成器にtrim_foliage_spatiallyを追加。decimate/DISSOLVEで予算超過の場合、葉アイランドを8x8x8セルで分散保持し、残存セル数・アイランド数を診断記録。従来のcoverage/cost順の一括削除を代替。
+- 研究候補であり写実品質合格ではない。UV/マテリアル保持、カード生成なし、三角形数とシルエットのゲートは従来通り。新Runの成功・実画像審査は未確認。
+- 未合格GLBのマスタ承認・2D配置・3D公開は禁止。
+
 ## 2026-12-26 GLB accessor境界と樹木LOD並列確認
 - 6162b703 / 41e916a3: dense accessorのcomponentType/type/count/byteOffset/byteStrideから必要バイト長を計算しbufferView範囲外をhard failureにする。特殊な小サイズMATは誤判定回避のため保留。
 - 9425ebaa: 不正accessor境界の回帰テストを追加。新CI成功は未確認。
