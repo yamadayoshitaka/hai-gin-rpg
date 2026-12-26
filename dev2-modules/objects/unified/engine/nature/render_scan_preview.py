@@ -40,7 +40,7 @@ for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))
 
 # Research-only mobile LOD candidates. Preserve the imported source.
 stats=[]
-for level,budget in enumerate((12000,3000,600)):
+for level,budget in enumerate((12000,4000,1500)):
     copies=[]
     total=sum(len(o.data.polygons) for o in meshes)
     for o in meshes:
@@ -53,7 +53,7 @@ for level,budget in enumerate((12000,3000,600)):
     bpy.ops.object.select_all(action="DESELECT")
     for o in copies:o.select_set(True)
     target=out/("lod%d.glb"%level)
-    bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True)
+    bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True,export_image_format="AUTO",export_jpeg_quality=80)
     stats.append({"level":level,"faces":sum(len(o.data.polygons) for o in copies),"bytes":target.stat().st_size})
     for o in meshes:o.hide_render=True
     cam.location=center+Vector((1,-1,0.7)).normalized()*size*2.1
