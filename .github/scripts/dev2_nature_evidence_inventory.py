@@ -33,7 +33,7 @@ def inspect(root,group):
             valid=False
             if exists:
                 header=path.open("rb").read(12)
-                valid=header[:4]==b"glTF" and len(header)==12 if kind.endswith("GLB") else header[:3]==b"\\xff\\xd8\\xff"
+                valid=header[:4]==b"glTF" and len(header)==12 if kind.endswith("GLB") else header[:3]==bytes((255,216,255))
             evidence[kind]={"present":exists,"signatureValid":valid,"path":rel}
         results.append({
             "key":key,"objectId":oid,"status":row.get("status"),
