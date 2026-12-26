@@ -1,3 +1,9 @@
+## 2026-12-26 最新Actions監査・水系構造再設計の保留条件
+- DEV2統合Run `51875331670`（head `e530bb82`）はcompleted/success。統合成功と水系の写実合格・公開成功は別判定。
+- 構造再設計Run `51875331540`（`e530bb82`）はBlender準備中、Run `51875318468`（`53f58337`）はCC0 PBR準備中、Run `51874944148`（`f8dc4623`）もBlender準備中。これらの最新形状の近中遠6画像は未取得・未審査。
+- registry上の旧 `NATURE_REBUILD_WATERFALL` と `NATURE_REBUILD_SHALLOWS` は両方5/5 rejected、`redesign_required`。川も5/5 exhausted。旧候補の6回目再試行・自動承認・2D配置は禁止。新方式は独立構造候補として既存の失敗履歴を維持。
+- 次工程は最新版Runの終了を確認し、トリガーSHAと成果物の対応を確認したうえで近中遠画像・GLB/LOD/PBR/UVを実物審査。不合格なら不合格のまま維持。
+
 ## 2026-12-26 岩壁折れと浅瀬黒継ぎ目の原因別修正
 - Run 51874944148は確認時Blenderセットアップ中。先行4層版Run 51874933445の実画像FAIL（布状の水、折れた岩壁、浅瀬の黒い継ぎ目）を根拠として修正。
 - render_water_redesign.py commit 53f5833739edb84c03ef78199b31190fab1d5e9a: 崖面の深度振幅を低減して急な折れを抑制。左右CliffShoulderの写真PBR UVを水平xy投影から垂直xz投影へ修正し、岩肩の不自然な伸びを改善する仮説。
