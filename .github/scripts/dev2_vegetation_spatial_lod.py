@@ -45,6 +45,46 @@ def decimate(obj,target):
     # Total exported triangles remain a hard failure gate in the workflow audit.
     return tris(obj)
 
+def prune_disconnected_structure(obj,target):
+    """Research fallback: preserve the largest connected trunk/branches, prune small
+    disconnected twigs. Keeps existing UV/material loops; never grants approval."""
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    unseen=set(bm.verts)
+    components=[]
+    while unseen:
+        seed=unseen.pop()
+        stack=[seed]
+        verts=[seed]
+        while stack:
+            v=stack.pop()
+            for e in v.link_edges:
+                n=e.other_vert(v)
+                if n in unseen:
+                    unseen.remove(n)
+                    stack.append(n)
+                    verts.append(n)
+        faces={face for v in verts for face in v.link_faces}
+        if faces:
+            components.append((len(faces),verts))
+    components.sort(key=lambda item:-item[0])
+    spent=0
+    keep=set()
+    for cost,verts in components:
+        if spent+cost<=target:
+            keep.update(verts)
+            spent+=cost
+    if not keep:
+        bm.free()
+        raise RuntimeError("STRUCTURE_PRUNING_NO_GEOMETRY")
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in keep],context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    if tris(obj)>target:
+        raise RuntimeError(f"STRUCTURE_PRUNING_OVER_BUDGET: {tris(obj)} > {target}")
+    return {"sourceStructuralComponents":len(components),"retainedStructuralTriangles":tris(obj)}
+
 def spatial_lod(original,budget,span):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
@@ -103,7 +143,11 @@ def spatial_lod(original,budget,span):
         obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj)
         return obj
     wood=object_from(structure,"structural")
-    if wood:decimate(wood,wood_target)
+    structural_pruning=None
+    if wood:
+        decimate(wood,wood_target)
+        if tris(wood)>wood_target:
+            structural_pruning=prune_disconnected_structure(wood,wood_target)
     actual_wood=tris(wood) if wood else 0
     if actual_wood>=budget and foliage:
         raise RuntimeError(f"STRUCTURE_EXHAUSTS_TOTAL_BUDGET: {actual_wood} >= {budget}; cannot retain canopy")
@@ -121,7 +165,7 @@ def spatial_lod(original,budget,span):
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning}
 
 def glb_count(path):
     with path.open("rb") as f:
