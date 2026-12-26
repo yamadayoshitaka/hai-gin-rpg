@@ -106,7 +106,8 @@ def trim_foliage_islands(obj,target):
         if faces:
             xs=[v.co.x for v in verts];ys=[v.co.y for v in verts];zs=[v.co.z for v in verts]
             coverage=max((max(xs)-min(xs))*(max(zs)-min(zs)),(max(ys)-min(ys))*(max(zs)-min(zs)))
-            components.append((coverage/max(1,len(faces)),len(faces),verts))
+            triangle_cost=sum(max(1,len(face.verts)-2) for face in faces)
+            components.append((coverage/max(1,triangle_cost),triangle_cost,verts))
     total=sum(cost for _,cost,_ in components)
     removed=0
     delete=[]
