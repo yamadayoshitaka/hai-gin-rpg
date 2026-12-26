@@ -779,3 +779,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 独立研究ブランチ dev2-lod-recovery-20261226 / Draft PR #1213: 測定値に基づく島樹・苗木の樹冠補正倍率更新、クラスタ最小予算診断とログ出力、純Python 5ケーステストとActions事前テスト接続。研究用未検証、開発ブランチ未統合。
 - 残課題: didelta_spinosaのメッシュ削減不能な島構造、fir_tree_01最終結果、4素材の再生成・実画像比較。数値合格でも写実品質審査必須。
 - 品質ゲート0.55〜1.45、LOD三角形上限12000/4000/1500を維持。全候補photorealApproved=false、placementAllowed=false。オブジェクト一覧正式承認、2D保存、3D反映、公開は行わない。
+
+
+### 2026-12-27 Run 51959694127 最終状態の再監査
+- GitHub Actions jobs APIで4ジョブすべて終了を確認: fir_tree_01=cancelled (Rebuild independent individuals中断、artifactなし)、fir_sapling=failure、island_tree_01=failure、didelta_spinosa=failure。後3素材は unapproved-spatial-lod-* artifact保存済み。
+- didelta_spinosa実ジョブログ: Blender 5.0.1、複数の `Modifier requires more than 3 input faces` 警告後、`CLUSTER_GLOBAL_BUDGET_UNMET: 6006>4000 factor=32` で例外終了。警告と予算不足の因果は未確定。診断追加コードはこのRunの開発元e9200500には未反映。
+- Draft PR #1213: open/draft、head=34b68bbcb039e4f9ea2c47808ab17608157f1ad6、mergeable=false。dev2-objectsとの比較はahead=7、behind=37（分岐）。競合の具体箇所は未特定。安易な統合は禁止。
+- 次の実装検証: 5ケースの新規純Pythonテストを実際に実行、cluster構成の下限とBlender削減限界を区別、生成時間上限と部分チェックポイントを検証、4素材の新Runで前後画像を再審査。実画像の新規合格確認なし、全4素材photorealApproved=false / placementAllowed=falseを維持。
