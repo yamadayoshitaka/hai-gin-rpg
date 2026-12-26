@@ -22,11 +22,32 @@ for o in meshes:
 # Export named source mesh parts as isolated research candidates, not approved assets.
 if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
     part_dir=out/"individual-candidates";part_dir.mkdir(exist_ok=True)
+    part_stats=[]
     for index,o in enumerate(meshes):
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active=o
         bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d.glb"%index)),export_format="GLB",use_selection=True)
+        # Independent part LODs, preserving the source and its transform.
+        for level,budget in enumerate((12000,4000,1500)):
+            dup=o.copy();dup.data=o.data.copy();bpy.context.scene.collection.objects.link(dup)
+            dup.data.calc_loop_triangles()
+            bpy.ops.object.select_all(action="DESELECT");dup.select_set(True)
+            bpy.context.view_layer.objects.active=dup
+            mod=dup.modifiers.new("Part LOD","DECIMATE")
+            mod.ratio=min(1.0,budget/max(1,len(dup.data.loop_triangles)))
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            target=part_dir/("part-%03d-lod%d.glb"%(index,level))
+            bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True)
+            with target.open("rb") as stream:
+                magic,version,length=struct.unpack("<4sII",stream.read(12))
+                chunk,kind=struct.unpack("<I4s",stream.read(8))
+                if magic!=b"glTF" or version!=2 or kind!=b"JSON" or length!=target.stat().st_size: raise RuntimeError("INVALID_PART_GLB")
+                doc=json.loads(stream.read(chunk))
+            count=sum(doc["accessors"][p.get("indices",p["attributes"]["POSITION"])]["count"]//3 for node in doc.get("nodes",[]) if "mesh" in node for p in doc["meshes"][node["mesh"]]["primitives"] if p.get("mode",4)==4)
+            part_stats.append({"part":index,"level":level,"triangles":count,"budget":budget,"budgetPassed":0<count<=budget,"bytes":target.stat().st_size})
+            bpy.data.objects.remove(dup,do_unlink=True)
+    (part_dir/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":part_stats},indent=2))
     bpy.ops.object.select_all(action="DESELECT")
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
@@ -63,11 +84,32 @@ if (out/"individual-candidates").is_dir():
         light.data.energy=700*part_size**2
         light.data.size=3*part_size
         light.rotation_euler=(part_center-light.location).to_track_quat("-Z","Y").to_euler()
+        bpy.ops.mesh.primitive_plane_add(size=part_size*4,location=(part_center.x,part_center.y,low.z+part_size*0.005))
+        part_ground=bpy.context.object
+        part_ground_mat=bpy.data.materials.new("Individual diagnostic ground")
+        part_ground_mat.diffuse_color=(0.18,0.12,0.07,1)
+        part_ground.data.materials.append(part_ground_mat)
         for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
             cam.location=part_center+Vector(direction).normalized()*part_size*2.1
             cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
             scene.render.filepath=str(out/"individual-candidates"/("part-%03d-%s.png"%(index,view)))
             bpy.ops.render.render(write_still=True)
+        for level in range(3):
+            candidate=out/"individual-candidates"/("part-%03d-lod%d.glb"%(index,level))
+            if not candidate.exists(): continue
+            before=set(bpy.data.objects)
+            bpy.ops.import_scene.gltf(filepath=str(candidate))
+            imported=[obj for obj in bpy.data.objects if obj not in before]
+            o.hide_render=True
+            for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
+                cam.location=part_center+Vector(direction).normalized()*part_size*2.1
+                cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
+                scene.render.filepath=str(out/"individual-candidates"/("part-%03d-lod%d-%s.png"%(index,level,view)))
+                bpy.ops.render.render(write_still=True)
+            for obj in imported:bpy.data.objects.remove(obj,do_unlink=True)
+            o.hide_render=False
+        bpy.data.objects.remove(part_ground,do_unlink=True)
+        bpy.data.materials.remove(part_ground_mat)
     for o in meshes:o.hide_render=False
     light.location=center+Vector((2,-3,4))*size
     light.data.energy=700*size**2
