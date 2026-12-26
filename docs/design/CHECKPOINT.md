@@ -779,3 +779,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - ca5ef0df / a01a3ca0 / 967f385d / 91196079: GLBのアニメーション対象パス/ノードを構造検査と回帰テストに追加。Run 51961835760 success。
 - 5e39ab56 / db749f27: GLB JSONチャンク長、切断、不正ルートを検査・テスト。Run 51962226649 success。
 - 審査方針: 透明テクスチャ・UVを未確認の不透明板ポリゴン生成は禁止。予算/シルエット数値合格後も原本との実画像比較とPixel 8a性能検査が必要。photorealApproved=false、placementAllowed=false、publicationAllowed=false。未承認の2D配置・3D統合・公開禁止。
+
+## 2026-12-27 DEV2 樹木LOD空間フォールバック統合・並列検証
+- 研究ブランチ `dev2-lod-fallback-research-20261226` で、クラスタ削減が `CLUSTER_GLOBAL_BUDGET_UNMET` 等に達した場合のみ、元の葉島のUV/材質を保持して空間分散選択する研究フォールバックを追加。研究コミット a142ba2c / 4a9bf6fc。
+- 決定的な葉島選択単体テスト成功 Run 51963932791。研究ブランチ構文・単体テスト成功 Run 51964855245。開発ブランチ `dev2-objects` に生成スクリプトをコミット 2d394a57 で反映。
+- 旧Run 51962665473 は4樹木すべて不合格。fir_sapling LOD2前面0.5055/0.5179/0.5290（下限0.55）、fir_tree_01 LOD0前面0.2765、LOD1葉予算3440に対し最少3564。didelta_spinosa は葉予算4000に対し6006で下げ止まり。
+- 新Run 51965164254: island_tree_01 / didelta_spinosa / fir_sapling / fir_tree_01 の4ジョブ並列実行中。フォールバック実画像・三角形数・樹冠占有率・前後シルエット・材質・性能の結果は未確定。
+- フォールバックは過去に樹冠欠落を起こした葉島間引きの再研究であり、数値ゲートを通っても実画像を見ずに写実合格としない。photorealApproved=false / placementAllowed=false / publicationAllowed=false を維持。旧DEV/STAGE/PROD/MAIN/OWは変更しない。
