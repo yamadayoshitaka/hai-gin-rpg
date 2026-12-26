@@ -120,24 +120,6 @@ def spatial_lod(original,budget,span,level=0):
     wood_target=min(sum(p["cost"] for p in structure), max(1,int(budget*0.35))) if foliage else budget
     leaf_target=budget-wood_target if structure else budget
     if not foliage: leaf_target=0
-    buckets={}
-    for part in foliage:
-        buckets.setdefault(part["cell"],[]).append(part)
-    for bucket in buckets.values():
-        bucket.sort(key=lambda p:(-p["coverageScore"],p["cost"],p["center"],p["first"]))
-    selected=[]; spent=0
-    # Prefer leaf components with greater projected silhouette per triangle,
-    # distributed across spatial cells. Experimental: render gate still applies.
-    cells=sorted(buckets)
-    while cells and spent<leaf_target:
-        nxt=[]
-        for cell in cells:
-            bucket=buckets[cell]
-            part=bucket.pop(0)
-            if spent+part["cost"]<=leaf_target:
-                selected.append(part);spent+=part["cost"]
-            if bucket:nxt.append(cell)
-        cells=nxt
     def object_from(subset,name):
         if not subset:return None
         keep={v.index for p in subset for v in p["vertices"]}
@@ -159,17 +141,6 @@ def spatial_lod(original,budget,span,level=0):
     # When disconnected bark/branches resist collapse, reclaim triangle allowance
     # from foliage rather than failing a feasible total budget. Never exceed budget.
     actual_leaf_budget=max(0,budget-actual_wood)
-    if spent>actual_leaf_budget:
-        selected.sort(key=lambda p:(-p["cost"],p["cell"],p["first"]))
-        kept=[];new_spent=0
-        for part in selected:
-            if new_spent+part["cost"]<=actual_leaf_budget:
-                kept.append(part);new_spent+=part["cost"]
-        selected=kept;spent=new_spent
-    # Experimental foliage-card LOD: distribute one UV-mapped source triangle
-    # per foliage component across the original canopy. Unlike island pruning,
-    # this retains the spatial positions of many more leaf clusters.
-    # Each triangle is a textured card with its original material and UV.
     # Preserve complete source leaf islands, their outlines, UVs and material
     # instead of replacing each island with a stretched single triangle.
     # Use deterministic spatially distributed selection under the hard budget.
@@ -197,12 +168,12 @@ def spatial_lod(original,budget,span,level=0):
         ):break
         active=next_active
     leaves=object_from(chosen,"complete-uv-foliage-islands")
-    faces_out=[None]*sum(p["cost"] for p in chosen)
+    retained_leaf_triangles=sum(p["cost"] for p in chosen)
     canopy_scale=1.0
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"complete_source_uv_foliage_islands","generatedCards":len(faces_out)}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"complete_source_uv_foliage_islands","generatedCards":0}
 
 def glb_count(path):
     with path.open("rb") as f:
