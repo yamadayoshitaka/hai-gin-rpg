@@ -32,6 +32,33 @@ jobs:
       - name: Rebuild independent individuals
         timeout-minutes: 27
         run: blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_vegetation_spatial_lod.py -- input/scan-source output
+      - name: Audit generated LOD budgets and publish machine-readable gate
+        if: ${{ success() }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("output/rebuild-review.json")
+          data = json.loads(p.read_text())
+          parts = data.get("parts", [])
+          failures = []
+          for part in parts:
+              lods = part.get("lods", [])
+              if len(lods) != 3:
+                  failures.append(f"{part.get('index')}: expected 3 LODs")
+              for lod in lods:
+                  if not lod.get("budgetPassed") or not (0 < lod.get("triangles", 0) <= lod.get("budget", 0)):
+                      failures.append(f"{part.get('index')}: LOD {lod.get('level')} triangle budget")
+          report = {"asset": data.get("asset"), "partsChecked": len(parts),
+                    "budgetPassed": bool(parts) and not failures, "failures": failures,
+                    "photorealApproved": False, "visualReviewRequired": True,
+                    "placementAllowed": False}
+          Path("output/lod-budget-audit.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report))
+          if failures or not parts:
+              raise SystemExit("LOD_BUDGET_AUDIT_FAILED")
+          PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
