@@ -189,6 +189,38 @@ def scene(key):
                              (x+.07,-.38,z+.13+.04*math.sin(k)),
                              (x-.065,-.38,z+.11)],
                  "faces":[(0,1,2,3)]},foam)
+        # New independent experimental architecture: discrete 3D impact droplets,
+        # not long wall-hugging ribbons or painted foam stripes.  This remains
+        # UNAPPROVED until real near/mid/far Cycles images are reviewed.
+        for k in range(38):
+            theta=k*2.399963229728653
+            radius=.11+.48*math.sqrt((k+.5)/38)
+            cx=radius*math.cos(theta)
+            cy=-.38+radius*.42*math.sin(theta)
+            cz=-.60+.055*math.sin(k*1.73)+.08*(1-radius)
+            size=.018+.027*(.5+.5*math.sin(k*3.17))
+            verts=[(cx,cy,cz+size*1.8),
+                   (cx-size,cy-size*.7,cz),
+                   (cx+size,cy-size*.7,cz),
+                   (cx,cy+size,cz-size*.45)]
+            add({"name":f"PlungeDroplet_{k}","vertices":verts,
+                 "faces":[(0,1,2),(0,2,3),(0,3,1),(1,3,2)]},foam)
+        # Offset rock chunks flank the fall, adding real silhouette and depth.
+        # Never intersect the central falling-water corridor.
+        for side in (-1,1):
+            for k in range(9):
+                z=1.35-k*.24
+                x=side*(.57+.13*math.sin(k*2.1)+.09*(k%3))
+                y=.17+.10*math.cos(k*1.7)
+                sx=.16+.04*(k%3);sy=.13+.025*(k%2);sz=.11+.025*(k%4)
+                verts=[(x-sx,y-sy,z-sz),(x+sx,y-sy,z-sz),
+                       (x+sx*.83,y+sy,z-sz*.75),(x-sx*.9,y+sy,z-sz*.8),
+                       (x-sx*.55,y-sy*.65,z+sz),(x+sx*.7,y-sy*.8,z+sz*.8),
+                       (x+sx*.6,y+sy*.8,z+sz*.75),(x-sx*.75,y+sy*.7,z+sz*.9)]
+                faces=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),
+                       (2,6,7,3),(3,7,4,0)]
+                add({"name":f"CliffBlock_{side}_{k}",
+                     "vertices":verts,"faces":faces},bank)
         # Jagged cliff silhouette, variable rock depth and fractured ledges.
         # Unlike the former rectangular grid, side edges are not vertical.
         cliff_verts=[];cliff_faces=[]
