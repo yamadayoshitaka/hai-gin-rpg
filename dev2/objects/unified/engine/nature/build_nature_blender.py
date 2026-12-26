@@ -336,8 +336,12 @@ def liquid(recipe,n,folder):
                     .045 if is_shallows else (.075 if is_river else .11))
     b.inputs['IOR'].default_value=1.333
     b.inputs['Transmission Weight'].default_value=.90 if is_shallows else (.72 if is_river else .48)
-    b.inputs['Alpha'].default_value=1.0
-    mat.diffuse_color=(.72,.88,.91,1)
+    # Rev5 shallows: alpha blending must expose the actual underlying bed
+    # in glTF viewers; transmission alone looked like an opaque grey slab.
+    b.inputs['Alpha'].default_value=.28 if is_shallows else 1.0
+    if is_shallows:
+        mat.surface_render_method='DITHERED'
+    mat.diffuse_color=(.72,.88,.91,.28 if is_shallows else 1)
     mat.use_backface_culling=False
     shape=recipe['shape']
     def point(u,v):
@@ -357,10 +361,14 @@ def liquid(recipe,n,folder):
                     1.15-1.7*v+.22*field((x,v*6,7))-.11+recession+turbulence,
                     3.6*v)
         if shape=='shallows':
-            # Revision 4: broad, quiet refractive sheet with a feathered,
-            # wandering shoreline. Avoid the old uniform opaque rectangle.
-            bank=max(0.,min(1.,(abs(u-.5)-.32)/.18))
-            return x,y,.09*y-.085+wave*(1-.65*bank)
+            # Rev5: expose the riverbed through a transparent, shallow lens.
+            # Curved banks and an irregular longitudinal end taper remove
+            # the hard rectangular water-slab silhouette.
+            bank=max(0.,min(1.,(abs(u-.5)-.30)/.20))
+            end=max(0.,min(1.,(abs(v-.5)-.43)/.07))
+            x+=.09*math.sin(v*13+u*7)*bank
+            return x,y,.09*y-.082+wave*(1-.65*bank)+.018*(bank+end)
+
         return x,y,.09*y+wave-.10
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
@@ -412,6 +420,27 @@ def liquid(recipe,n,folder):
             for j in range(4):
                 k=off+j*2;ff.append((k,k+1,k+3,k+2))
         mesh('AeratedFlowStreaks',fv,ff,fu,foam)
+        # Rev5: independent turbulent splash plume and connected plunge pool.
+        # Keep foam as real low-poly geometry, not an opaque white waterfall card.
+        splash_v=[];splash_f=[];splash_uv=[]
+        for i in range(max(28,int(n*2))):
+            angle=rng.uniform(0,math.tau);radius=rng.uniform(.05,.78)
+            cx=radius*math.cos(angle);cy=1.08+radius*.42*math.sin(angle)
+            h=rng.uniform(.025,.23)*(1-radius*.45)
+            w=rng.uniform(.012,.048);off=len(splash_v)
+            splash_v.extend([(cx-w,cy,0.025),(cx+w,cy,0.025),
+                             (cx+w*.3,cy-.03,h),(cx-w*.3,cy-.03,h)])
+            splash_uv.extend([(0,0),(1,0),(1,1),(0,1)])
+            splash_f.append((off,off+1,off+2,off+3))
+        mesh('PlungePoolSpray',splash_v,splash_f,splash_uv,foam)
+        pool,bp=principled('PlungePoolSurface',(.22,.42,.46),.14)
+        bp.inputs['Alpha'].default_value=.64
+        pool.surface_render_method='DITHERED'
+        def pool_point(u,v):
+            xx=(u-.5)*2.45;yy=1.03+(v-.5)*1.85
+            rr=math.hypot(xx/1.25,(yy-1.03)/.93)
+            return (xx,yy,.008+.018*math.sin(11*u+8*v)*(1-min(1,rr)))
+        grid('ConnectedPlungePool',max(8,n//2),pool_point,pool,repeat=1)
     return ob
 
 def render(path,mesh_objects):
