@@ -1,0 +1,45 @@
+name: DEV2 parallel existing nature evidence inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_nature_evidence_inventory.py'
+      - '.github/workflows/dev2-nature-evidence-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [vegetation, rock_mountain, roads, water, other_terrain]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile .github/scripts/dev2_nature_evidence_inventory.py
+      - name: Inspect tracked source GLB and JPG evidence
+        run: python3 .github/scripts/dev2_nature_evidence_inventory.py --group "${{ matrix.group }}" --output "review-evidence/${{ matrix.group }}.json"
+      - name: Verify report remains unapproved
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('review-evidence')/(os.environ['GROUP']+'.json')
+          data=json.loads(p.read_text())
+          assert data['approvalGranted'] is False
+          assert all(not x['visualApproval'] for x in data['items'])
+          assert all(not x.get('placementAllowed',False) for x in data['items'])
+          assert all(not x.get('publicationAllowed',False) for x in data['items'])
+          PY
+        env:
+          GROUP: ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-existing-evidence-${{ matrix.group }}
+          path: review-evidence/
+          retention-days: 14
