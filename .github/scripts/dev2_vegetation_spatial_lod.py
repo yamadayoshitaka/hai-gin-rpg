@@ -326,15 +326,9 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     # This is a research candidate only; rendered-image quality gates still apply.
     leaves=object_from(foliage,"full-canopy-decimated-foliage")
     spatial_trim=None
-    # On LOD1/2, first retain a geographically distributed sample of original
-    # foliage islands. Global collapse alone destroys the canopy silhouette.
-    # Preserve original UVs, face materials and leaf shape on selected islands.
-    if leaves and level>0 and len(foliage)>32 and tris(leaves)>actual_leaf_budget and actual_leaf_budget>0:
-        try:
-            spatial_trim=trim_foliage_spatially(leaves,actual_leaf_budget,span)
-        except RuntimeError as exc:
-            if str(exc)!="SPATIAL_FOLIAGE_NO_RETAINED_GEOMETRY":
-                raise
+    # Rejected by Run 51944982824: pre-trimming dropped most canopy cells
+    # (didelta part0 LOD2 retained 25/158; front coverage only 0.1151).
+    # Do not prune source leaf islands before decimation.
     if leaves and actual_leaf_budget>0:
         decimate(leaves,actual_leaf_budget)
         # Blender decimate can stall a few faces above a strict budget.
