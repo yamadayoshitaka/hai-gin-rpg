@@ -786,3 +786,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 旧Run 51962665473 は4樹木すべて不合格。fir_sapling LOD2前面0.5055/0.5179/0.5290（下限0.55）、fir_tree_01 LOD0前面0.2765、LOD1葉予算3440に対し最少3564。didelta_spinosa は葉予算4000に対し6006で下げ止まり。
 - 新Run 51965164254: island_tree_01 / didelta_spinosa / fir_sapling / fir_tree_01 の4ジョブ並列実行中。フォールバック実画像・三角形数・樹冠占有率・前後シルエット・材質・性能の結果は未確定。
 - フォールバックは過去に樹冠欠落を起こした葉島間引きの再研究であり、数値ゲートを通っても実画像を見ずに写実合格としない。photorealApproved=false / placementAllowed=false / publicationAllowed=false を維持。旧DEV/STAGE/PROD/MAIN/OWは変更しない。
+
+### 2026-12-27 最新再実行・回帰修正
+- 空間フォールバックの `trim_foliage_spatially` で `sourceSpatialCells` が未定義 `cells` を参照する不具合を静的監査で発見。選択結果 `selection["sourceCells"]` 参照へ修正（78c54349）。
+- 追加3単体テスト（葉島index保持・非分割予算・予算不能fail-closed）を追加 08b3b43f、CI Run 51965333238 success。
+- 旧Run 51965164254 は修正コミットにより4ジョブcancelled。最新Run 51965464918 は4ジョブすべてin_progress。旧Runと新Runの合否を混同しない。
+- 生成スクリプトへの追加コミットは長時間CIをキャンセルするため、新Run完了までは非トリガー対象の監査・記録を優先。実GLB、実画像、占有率、シルエット、Pixel 8aの承認は未完了。正式配置・公開は禁止継続。
