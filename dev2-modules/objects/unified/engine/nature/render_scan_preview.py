@@ -49,6 +49,30 @@ cam=bpy.context.object;scene.camera=cam
 scene.render.engine="CYCLES";scene.cycles.samples=32
 scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
+# Render each named mesh in isolation, using its own bounds.
+if (out/"individual-candidates").is_dir():
+    for index,o in enumerate(meshes):
+        corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
+        low=Vector(tuple(min(p[i] for p in corners) for i in range(3)))
+        high=Vector(tuple(max(p[i] for p in corners) for i in range(3)))
+        part_center=(low+high)/2
+        part_size=max(high-low)
+        if part_size<=0: continue
+        for other in meshes:other.hide_render=other!=o
+        light.location=part_center+Vector((2,-3,4))*part_size
+        light.data.energy=700*part_size**2
+        light.data.size=3*part_size
+        light.rotation_euler=(part_center-light.location).to_track_quat("-Z","Y").to_euler()
+        for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
+            cam.location=part_center+Vector(direction).normalized()*part_size*2.1
+            cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
+            scene.render.filepath=str(out/"individual-candidates"/("part-%03d-%s.png"%(index,view)))
+            bpy.ops.render.render(write_still=True)
+    for o in meshes:o.hide_render=False
+    light.location=center+Vector((2,-3,4))*size
+    light.data.energy=700*size**2
+    light.data.size=3*size
+    light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
 for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))]:
     cam.location=center+Vector(direction).normalized()*size*({"near":2.1,"mid":2.8,"far":3.6}[name])
     cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
