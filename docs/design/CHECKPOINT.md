@@ -2179,3 +2179,7 @@
 
 ### Scan evidence 51896949017
 All three jobs succeeded. Downloaded artifacts boulder 17892506262, rock 17892182246, mountainside 17892575970; inspected actual near/rear PNG contact sheet. Reported LOD triangles respectively 12000/4000/1500, 12000/4000/1500, 11999/3999/1499. Boulder and rock visual candidates promising; mountainside requires terrain boundary integration, not a standalone mountain. Device performance and final approval pending. Commit 05fbccff adds exported GLB triangle inspection and final review metadata; validation pending. No placement or publication authorized.
+
+
+### Exported GLB verification — run 51897374973
+All three source jobs and contract succeeded. Actual ZIP artifacts inspected: boulder 17892176986, rock 17892805303, mountainside 17892696201. All nine exported GLB triangle budgets pass; review.json lodGenerated and lodBudgetPassed true, approval and placement false. LOD bytes boulder 3160916/283512/99020; rock 1954236/194864/69320; mountainside 3275632/285824/94760. Actual PNG comparison shows near detail retained, far detail softened; mountainside is a cliff fragment requiring terrain seam testing. Pixel 8a performance unverified. No final approval or placement. Next: terrain connection and device performance validation.
