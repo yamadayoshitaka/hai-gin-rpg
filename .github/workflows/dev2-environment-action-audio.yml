@@ -7,6 +7,7 @@ on:
       - 'dev2-modules/objects/unified/engine/build_environment_action_audio.py'
       - 'dev2-modules/objects/unified/engine/validate_object_action_audio.py'
       - '.github/workflows/dev2-environment-action-audio.yml'
+      - 'dev2-modules/objects/viewer.html'
 permissions:
   contents: read
 jobs:
@@ -30,6 +31,16 @@ jobs:
           for a in doc["audioMaster"]:
               with wave.open(str(p/a["file"])) as w:assert w.getnframes()>0
           print("ENVIRONMENT_ACTION_AUDIO_TEST_PASS; NO_2D_PLACEMENT")
+          PY
+      - name: Assert registered GLB viewer exposes candidate-only environmental action test
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('dev2-modules/objects/viewer.html').read_text()
+          for token in ('environment-action-test','NATURE_REBUILD_RIVER_REVISION','NATURE_REBUILD_WATERFALL','NATURE_REBUILD_ROCK_REVISION','BREAK_ROCK_TEST','FLOW_WATER_TEST','GLB破壊未実装'):
+              assert token in s,token
+          assert "isPhotorealisticApproved" in s
+          print("REGISTERED_OBJECT_VIEWER_ACTION_UI_STATIC_CHECK_PASS")
           PY
       - uses: actions/upload-artifact@v4
         with:
