@@ -41,8 +41,9 @@ def decimate(obj,target):
         mod=obj.modifiers.new("Opaque structural reduction","DECIMATE")
         mod.ratio=max(0.0001,min(0.98,(target/max(1,actual))*(0.94 if attempt else 0.98)))
         bpy.ops.object.modifier_apply(modifier=mod.name)
-    if tris(obj)>target:
-        raise RuntimeError(f"STRUCTURAL_LOD_BUDGET_EXCEEDED: {tris(obj)} > {target}; likely disconnected or non-collapsible geometry; requires structural remeshing, not further ratio retries")
+    # Return actual geometry size: foliage budget can absorb non-collapsible structural faces.
+    # Total exported triangles remain a hard failure gate in the workflow audit.
+    return tris(obj)
 
 def spatial_lod(original,budget,span):
     bm=bmesh.new();bm.from_mesh(original.data)
@@ -102,12 +103,25 @@ def spatial_lod(original,budget,span):
         obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj)
         return obj
     wood=object_from(structure,"structural")
+    if wood:decimate(wood,wood_target)
+    actual_wood=tris(wood) if wood else 0
+    if actual_wood>=budget and foliage:
+        raise RuntimeError(f"STRUCTURE_EXHAUSTS_TOTAL_BUDGET: {actual_wood} >= {budget}; cannot retain canopy")
+    # When disconnected bark/branches resist collapse, reclaim triangle allowance
+    # from foliage rather than failing a feasible total budget. Never exceed budget.
+    actual_leaf_budget=max(0,budget-actual_wood)
+    if spent>actual_leaf_budget:
+        selected.sort(key=lambda p:(-p["cost"],p["cell"],p["first"]))
+        kept=[];new_spent=0
+        for part in selected:
+            if new_spent+part["cost"]<=actual_leaf_budget:
+                kept.append(part);new_spent+=part["cost"]
+        selected=kept;spent=new_spent
     leaves=object_from(selected,"spatial-foliage")
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
-    if wood:decimate(wood,wood_target)
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"leafBudget":leaf_target}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target}
 
 def glb_count(path):
     with path.open("rb") as f:
