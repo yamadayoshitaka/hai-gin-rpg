@@ -54,6 +54,9 @@ def run(source, output):
         candidate = output / "candidate.glb"
         bpy.ops.export_scene.gltf(filepath=str(candidate), export_format="GLB")
         report["candidate"] = candidate.name
+        report["sourceBytes"] = source.stat().st_size
+        report["candidateBytes"] = candidate.stat().st_size
+        report["sizeRatio"] = round(report["candidateBytes"] / max(1, report["sourceBytes"]), 4)
 
         corners = [obj.matrix_world @ Vector(c) for obj in meshes for c in obj.bound_box]
         minimum = Vector(tuple(min(v[i] for v in corners) for i in range(3)))
@@ -95,6 +98,20 @@ def run(source, output):
             scene.render.filepath = str(output / (label + ".png"))
             bpy.ops.render.render(write_still=True)
         report["views"] = ["front.png", "back.png", "left.png", "right.png"]
+        report["bounds"] = {"min": list(minimum), "max": list(maximum),
+                            "extent": extent}
+        report["qualityGates"] = {
+            "finiteVertices": True,
+            "nonemptyGeometry": True,
+            "renderedFourViews": all((output / name).is_file() for name in report["views"]),
+            "materialsPresent": report["missingMaterials"] == 0,
+            "uvPresent": report["uvlessMeshes"] == 0,
+            "topologyReviewRequired": any(o["nonmanifoldEdges"] or o["degenerateFaces"]
+                                          for o in report["objects"]),
+            "photorealVisualReview": False
+        }
+        if not report["qualityGates"]["renderedFourViews"]:
+            raise RuntimeError("FOUR_VIEW_RENDER_INCOMPLETE")
 
         report["status"] = "candidate_needs_visual_review"
         report["nextStep"] = "Render multiple views, review PBR/UV/silhouette/LOD, then manually approve in object registry."
