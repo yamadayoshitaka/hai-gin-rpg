@@ -304,14 +304,32 @@ def clustered_foliage_lod(foliage, object_from, target):
             simplify_leaf_surfaces(obj)
             if tris(obj)>limit:decimate(obj,limit)
         actual=tris(obj)
-        if actual>limit:
-            for previous in objects:remove(previous)
-            remove(obj)
-            raise RuntimeError(f"CLUSTER_REDUCTION_UNMET: {cell}: {actual}>{limit}")
+        # A disconnected cluster can have an irreducible floor higher than
+        # its proportional allowance. Reallocate unused budget globally instead
+        # of rejecting it prematurely or dropping an occupied canopy cell.
         objects.append(obj)
-        details.append({"cell":list(cell),"before":before,"after":actual,"target":limit})
+        details.append({"cell":list(cell),"before":before,"after":actual,
+                        "target":limit,"budgetDelta":actual-limit})
     if not objects:
         raise RuntimeError("EMPTY_FOLIAGE_CLUSTERS")
+    total_actual=sum(item["after"] for item in details)
+    if total_actual>target:
+        # Spend any spare budget by reducing the largest reducible clusters
+        # again, but never delete entire canopy clusters to force a pass.
+        for i in sorted(range(len(objects)),key=lambda i:-details[i]["after"]):
+            excess=total_actual-target
+            if excess<=0:break
+            obj=objects[i]
+            current=tris(obj)
+            if current<=2:continue
+            decimate(obj,max(2,current-excess))
+            reduced=tris(obj)
+            total_actual-=current-reduced
+            details[i]["after"]=reduced
+            details[i]["budgetDelta"]=reduced-details[i]["target"]
+    if total_actual>target:
+        for obj in objects:remove(obj)
+        raise RuntimeError(f"CLUSTER_GLOBAL_BUDGET_UNMET: {total_actual}>{target}")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
