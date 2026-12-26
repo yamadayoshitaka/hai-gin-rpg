@@ -116,7 +116,7 @@ for level,budget in enumerate((12000,4000,1500)):
     # Isolated continuous terrain test, not a registered map or production placement.
     import math
     asset=models[0].stem
-    depth={"rock_09":0.025,"boulder_01":0.20,"mountainside":0.20}.get(asset,0.10)
+    depth={"rock_09":0.05,"boulder_01":0.20,"mountainside":0.20}.get(asset,0.10)
     n=65
     verts=[]
     for iy in range(n):
@@ -125,7 +125,8 @@ for level,budget in enumerate((12000,4000,1500)):
             y=(iy/(n-1)-0.5)*size*5
             z=lo.z+size*depth+size*0.035*math.sin(x/size*3)*math.cos(y/size*3)
             if asset=="mountainside":
-                z+=size*0.65*math.exp(-((x/size+0.45)**2+(y/size-0.55)**2)*2)
+                z+=size*0.85*math.exp(-((x/size+0.15)**2+(y/size-0.65)**2)*1.2)
+                z+=size*0.25*math.exp(-((x/size-0.65)**2+(y/size-0.15)**2)*3)
             verts.append((center.x+x,center.y+y,z))
     faces=[(y*n+x,y*n+x+1,(y+1)*n+x+1,(y+1)*n+x) for y in range(n-1) for x in range(n-1)]
     terrain_mesh=bpy.data.meshes.new("Diagnostic continuous terrain")
