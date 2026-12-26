@@ -1,0 +1,21 @@
+name: DEV2 GLB structure regression tests
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_universal_quality.py'
+      - '.github/scripts/tests/test_dev2_glb_structure.py'
+      - '.github/workflows/dev2-glb-structure-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  glb-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run isolated GLB metadata tests without Blender
+        run: python3 -m unittest discover -s .github/scripts/tests -p 'test_dev2_glb_structure.py' -v
