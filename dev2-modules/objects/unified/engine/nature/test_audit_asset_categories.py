@@ -73,6 +73,17 @@ class AuditGlbTest(unittest.TestCase):
         self.assertIn("BUFFERVIEWSWITHINDECLAREDBUFFERS_NOT_VERIFIED",
                       audit.classify_glb_issues(result)["hardFailures"])
 
+    def test_accessor_byte_range_overflows_buffer_view(self):
+        doc = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": 36}],
+               "bufferViews": [{"buffer": 0, "byteLength": 36}],
+               "accessors": [{"bufferView": 0, "byteOffset": 8, "count": 3,
+                              "type": "VEC3", "componentType": 5126}],
+               "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}]}
+        result = self.check_document(doc, bytes(36))
+        self.assertEqual(result["invalidAccessorByteRanges"], [0])
+        self.assertIn("ACCESSORBYTERANGESVALID_NOT_VERIFIED",
+                      audit.classify_glb_issues(result)["hardFailures"])
+
     def test_invalid_accessor_reference(self):
         doc = {"asset": {"version": "2.0"}, "accessors": [{"bufferView": 4, "count": 3}],
                "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}]}
