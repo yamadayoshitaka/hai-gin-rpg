@@ -41,7 +41,7 @@ def glb_structure(path):
     # (translation/rotation/scale/weights) or sampler references.
     summary["animationTargets"] = sorted(
         sorted((channel.get("target", {}).get("path", ""),
-                channel.get("target", {}).get("node", -1) is not None)
+                "node" in channel.get("target", {}))
                for channel in animation.get("channels", []))
         for animation in data.get("animations", []))
     summary["skinJointTotals"] = sum(summary["jointCounts"])
