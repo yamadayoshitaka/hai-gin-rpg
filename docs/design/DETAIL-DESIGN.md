@@ -458,3 +458,9 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 ### 並列研究ブランチの候補登録先を修正（2026-12-27）
 - `.github/workflows/dev2-parallel-nature-generation.yml` の後続登録ジョブが、研究ブランチ起動でも `git pull/push origin dev2-objects` を固定していたため、実行元と登録先が不一致になる危険を検出。コミット `3839683b` で pull/push を `$GITHUB_REF_NAME` に変更し、研究ブランチ実行が開発本線を直接更新しないよう修正した。
 - 本変更は登録先の分離であり、GLB品質の承認や公開を意味しない。Run 51968754029 の失敗は ambientCG の `Rock051` / `Ground021` 取得タイムアウト（各4回）。正規CC0素材なしで代替生成・公開しない。
+
+### 重大監査訂正：5系統CI success は生成ゼロ（2026-12-27）
+- Run 51968735475 の5カテゴリの実ジョブログを個別検証。**全カテゴリ `CANDIDATE_ONLY_KEYS []`** で生成ステップは実行されず、GLB/画像Artifactもゼロ。後続登録ジョブは `REGISTER_UNAPPROVED []` / `No eligible new candidates`。従来の「候補生成5系統成功」は**CI制御フローの正常終了**のみであり、新規GLB生成成功と解釈してはならない。
+- vegetation: grassland/flowermeadow/grass は回帰5回上限、shrub/forestfloor は画像審査待ち。rock-mountain: rock は5回上限、snowmountain/cliff は画像審査待ち。roads: road は5回上限、cobblestone は画像審査待ち。water: river/waterfall/shallows は5回上限。other-terrain: sand/snow/ice/mud/wasteland/lava はすべて画像審査待ち。
+- 監査6カテゴリの success も、未承認候補の写実合格や新規GLB生成を意味しない。品質保護ゲートを解除して無条件生成することは禁止。審査待ちは既存Artifactの実画像評価、5回上限は原因と履歴を確認して別途設計判断する。
+- CIレポートは以後 `workflowSucceeded` と `generatedCandidateCount` と `visualApprovedCount` を分離して報告する。0件の場合は `NO_NEW_CANDIDATES_QUALITY_HOLD` と明記する。正式2D配置・公開は未承認のまま禁止。
