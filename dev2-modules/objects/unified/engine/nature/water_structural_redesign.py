@@ -33,15 +33,18 @@ def shallows():
 
 def waterfall():
     ribbons=[]
-    for k in range(7):
+    # Each strand widens and narrows independently, with occasional spray
+    # and a continuous but irregular waterfall envelope.
+    for k in range(13):
         stations=[]
         for j in range(36):
             v=j/35
-            stations.append((.16*v+.045*math.sin(5*v+k),(k-3)*.14+.07*math.sin(9*v+k),
-                             .095*(.64+.36*math.sin(k*1.4+v*12))*(.75+.25*math.cos(v*17+k))))
+            lateral=(k-6)*.095+.038*math.sin(14*v+k*1.7)
+            width=.045*(.65+.35*math.sin(17*v+k*2.3))*(1+.45*math.sin(v*8+k))
+            stations.append((.12*v+.025*math.sin(7*v+k),lateral,max(.012,width)))
         ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
-                            lambda u,v:1.55-2.2*v+.05*math.sin(28*v+u*7+k),
-                            segments=7))
+                            lambda u,v:1.55-2.2*v+.065*math.sin(32*v+u*7+k),
+                            segments=5))
     # Break up the continuous curtain: each flow has distinct lateral gaps and
     # an irregular width profile rather than forming a single fabric sheet.
     spray=[]
