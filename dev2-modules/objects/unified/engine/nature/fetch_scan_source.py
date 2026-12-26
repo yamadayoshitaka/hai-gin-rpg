@@ -19,8 +19,11 @@ def fetch(asset, output):
         raise ValueError("INVALID_ASSET_ID")
     base="https://api.polyhaven.com/"
     info=json.loads(get(base+"info/"+asset, 2_000_000))
-    if info.get("type") != 2: raise ValueError("MODEL_REQUIRED")
+    print("SOURCE_METADATA_TYPE", repr(info.get("type")), "ASSET", asset, flush=True)
+    # Validate the actual model bundle below rather than assuming the info endpoint exposes a numeric type.
+    if not isinstance(info, dict) or not info: raise ValueError("MISSING_SOURCE_METADATA")
     files=json.loads(get(base+"files/"+asset, 5_000_000))
+    if "gltf" not in files: raise ValueError("MODEL_REQUIRED: no glTF bundle")
     entry=files["gltf"]["1k"]["gltf"]
     # Preserve the complete glTF bundle, including external dependencies.
     entries={asset+".gltf":entry, **entry.get("include",{})}
