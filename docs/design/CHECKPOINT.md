@@ -1,3 +1,8 @@
+## 2026-12-26 継続実行: Alphaサンプリング上限修正
+- Run 51943279038再確認: fir_sapling/island_tree_01/didelta_spinosa failure、fir_tree_01 in_progress（確認時）。
+- 0c76f94a: .github/scripts/dev2_vegetation_spatial_lod.py のRGBA実ピクセル診断を4096点上限に固定。既存のアルファ有無診断のメモリ/処理量を制限。新Runの検証・画像審査は未実施。
+- 樹冠LOD再構成方式・独立カテゴリの追加生成は未実施。写実合格・配置・公開の状態に変更なし。
+
 ## 2026-12-26 追加並列調査とAlphaピクセル診断
 - Run 51943279038: island_tree_01 はfailure確定、fir_sapling/didelta_spinosaもfailure、fir_tree_01は再確認時in_progress。全素材未承認。
 - 1a5dda84: RGBA画像のAlpha値を最大約4096点抽出しmin/max/透明サンプル率を診断ログに追加。画像のAlphaチャネルだけで葉マスク有効と認めず、カード生成禁止を維持。新コードのCI結果は未確認。
