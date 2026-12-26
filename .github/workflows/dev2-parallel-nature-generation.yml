@@ -43,6 +43,7 @@ jobs:
       - name: Check selected recipes and revision limit
         env:
           NATURE_KEYS: ${{ matrix.keys }}
+          NATURE_GROUP: ${{ matrix.group }}
         run: |
           python - <<'PY'
           import json,os
@@ -70,6 +71,16 @@ jobs:
                   continue
               allowed.append(key)
           print('CANDIDATE_ONLY_KEYS',allowed)
+          report={'group':os.environ.get('NATURE_GROUP','unknown'),'requested':keys,'eligible':allowed,
+                  'generatedCandidateCount':0,'visualApprovedCount':0,
+                  'state':'QUALITY_HOLD' if not allowed else 'BUILD_PENDING',
+                  'exhausted':exhausted,'pendingVisualReview':[key for key in keys if key not in allowed and ('NATURE_REBUILD_'+key.upper()) not in exhausted and ('NATURE_REBUILD_'+key.upper()+'_REVISION') not in exhausted]}
+          out=Path('regression-report');out.mkdir(exist_ok=True)
+          (out/'candidate-preflight.json').write_text(json.dumps(report,indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+              summary.write('### Candidate preflight: '+report['group']+'\n')
+              summary.write('State: **'+report['state']+'**; eligible: **'+str(len(allowed))+' / '+str(len(keys))+'**.\n')
+              if not allowed:summary.write('No GLBs generated; CI green is NOT asset quality approval.\n')
           if not allowed:
               print('NO_NEW_CANDIDATES_QUALITY_HOLD: zero generation; CI success is not a build success',flush=True)
           with open(os.environ['GITHUB_ENV'],'a') as out:out.write('ALLOWED_NATURE_KEYS='+' '.join(allowed)+'\n')
@@ -136,6 +147,12 @@ jobs:
                   assert source.with_suffix('.jpg').stat().st_size>5000,source
           print('UNAPPROVED_INDEPENDENT_VISUAL_EVIDENCE_READY')
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-nature-preflight-${{ matrix.group }}
+          path: regression-report/candidate-preflight.json
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: env.ALLOWED_NATURE_KEYS != '' && success()
         with:
