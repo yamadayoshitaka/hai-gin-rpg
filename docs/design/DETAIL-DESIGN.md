@@ -378,3 +378,6 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 ## 2026-12-26 樹冠実画像比較の不合格判定
 - didelta_spinosa artifact 17910322252: part-000/001の正面画像を原本とLOD0/1/2で比較し、LOD1/2で葉が大幅に消失することを確認。数値ゲートと実画像の両方で不合格。Alpha実測は3パーツのdiff/normal/roughすべて透明率0で、透過カード方式は許可しない。part2 LOD2 rear 1.4912で上限1.45も超過。
 - 樹木カテゴリの構造監査Run 51944065315は成功したが、trees.jsonのmissingRecipe=true、evidenceGaps=2、photorealQualityVerified=false。構造監査成功と写実品質承認は別の判定。
+
+## 2026-12-26 bufferView参照範囲の構造監査
+- 28f9381cでGLB bufferViewsのバッファ索引・offset・lengthが宣言されたバッファ範囲内にあることを検証し、不正参照をhard failureに分類。35f9c938で回帰テスト追加。全6カテゴリに適用、承認・配置・公開は変更しない。
