@@ -656,6 +656,20 @@
       "label": "草原GLB未承認品質検証",
       "components": [],
       "registrationStatus": "registered-review-only"
+    },
+    {
+      "id": "objects/environment-action-3d-preview",
+      "path": "../environment-action-3d-preview.html",
+      "label": "環境アクション3D試験（未承認）",
+      "components": [],
+      "registrationStatus": "registered-review-only"
+    },
+    {
+      "id": "objects/motion-audio-logic-preview",
+      "path": "../motion-audio-logic-preview.html",
+      "label": "動作・音源論理3D試験（未承認）",
+      "components": [],
+      "registrationStatus": "registered-review-only"
     }
   ]
 }

@@ -1,4 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 動作・音源 論理3Dプレビュー（未承認）</title><style>body{margin:0;background:#151b22;color:#eee;font:15px system-ui}header{padding:12px}a{color:#bde}#view{height:65vh;min-height:300px}button,select{padding:9px;font:inherit}#status{padding:12px}</style><header><a href="./registry.html">オブジェクト一覧へ戻る</a><h2>動作・音源 論理3Dプレビュー</h2><p>検証専用の幾何学的人形。未登録・未承認。写実モーション、実音源、2D配置、ゲーム3D表示ではありません。</p><label>アクション <select id="action"><option>IDLE</option><option>WALK</option><option>RUN</option><option>ATTACK</option><option>DEFEND</option><option>HIT</option></select></label> <button id="play">動作とテスト音を再生</button></header><div id="view"></div><p id="status">プレビュー準備中</p><script type="module">
+import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
+try{await requireRegisteredScreen('objects/motion-audio-logic-preview','./map-studio/screen-object-master.json');}catch(error){document.querySelector('#status').textContent='画面構成マスタの検証に失敗: '+error.message;throw error;}
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const status=document.querySelector('#status'),action=document.querySelector('#action');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x26303b);

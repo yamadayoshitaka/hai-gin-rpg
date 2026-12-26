@@ -1,4 +1,8 @@
 # SILVER REIGN DEV2 — 詳細設計（現行仕様・軽量版）
+## 2026-12-26 DEV2隔離3D試験画面のマスタ管理
+- `objects/environment-action-3d-preview` と `objects/motion-audio-logic-preview` は `map-studio/screen-object-master.json` に未承認の診断画面として登録する。初期化前に共通 `requireRegisteredScreen` によって画面構成の存在・重複を確認し、未登録または検証エラー時に表示処理を止める。
+- 画面表示の修正はGLB写実合格、2D配置許可、ゲーム内3D実装を意味しない。候補だけを隔離し、品質ゲートを維持する。
+
 ## 2026-12-26 水系立体化実験（実画像審査待ち）
 - `fc0f7696` により滝の着水飛沫38個と左右の岩塊18個を立体メッシュとして追加。これは物理流体シミュレーションではなく、個別形状の実験。既存のCC0写真PBR・Cycles・GLB LOD処理を維持。
 - 水系Cyclesワークフロー Run `51879605478` は起動確認済み（確認時 queued）。実画像未審査のため写実合格・マスタ昇格・2D配置・公開は禁止。浅瀬の地形正本との接続は未解決。

@@ -1,4 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 環境アクション3D試験（未承認）</title><style>body{margin:0;background:#151b23;color:#eef;font:15px system-ui}header{padding:12px}a{color:#bce}#stage{height:65vh;min-height:320px}button,select{font:inherit;padding:8px}#state{padding:10px}</style><header><a href="./registry.html">オブジェクト一覧</a><h2>環境アクション3D試験</h2><p>検証用の手続き的3D表現。登録GLBの写実合格・破壊実装・2D配置・本番3D表示ではありません。</p><label>対象 <select id="target"><option value="river">川の流水</option><option value="waterfall">滝の流水</option><option value="rock">岩の破壊</option></select></label> <button id="play">アクション開始・テスト音</button> <button id="stop">停止・初期化</button></header><div id="stage"></div><p id="state">読み込み中</p><script type="module">
+import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
+try{await requireRegisteredScreen('objects/environment-action-3d-preview','./map-studio/screen-object-master.json');}catch(error){document.querySelector('#state').textContent='画面構成マスタの検証に失敗: '+error.message;throw error;}
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const state=document.querySelector('#state'),target=document.querySelector('#target'),stage=document.querySelector('#stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x27323c);

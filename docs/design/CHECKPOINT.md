@@ -1,3 +1,8 @@
+## 2026-12-26 画面構成契約の統合CI修正（新しい3D診断画面は未承認のまま）
+- Run 51884900981（DEV2統合）と 51884900950（フルエンジン）は、共通screen-action-router.test.mjsが `environment-action-3d-preview.html` のマスタ未登録と画面ガード欠落を検出して失敗。新規 `motion-audio-logic-preview.html` も画面マスタ未登録/ガード欠落をコード監査で確認。
+- 両画面を `map-studio/screen-object-master.json` に `registered-review-only` として明示登録し、画面マスタ検証が失敗した際はThree.js初期化を中止する `requireRegisteredScreen` を両画面に追加。19 HTML画面に対する共通契約テストと新規テストで保護。CI実行結果はコミット後にSHAごと確認する。
+- これは隔離3D論理テストの画面構成を修正しただけ。実GLBアニメーション、写実審査合格、マスタ正式承認、2D配置、3Dフィールド公開、Pixel 8a実測は行わない。旧環境/良品/5回失敗履歴に変更なし。
+
 ## 2026-12-26 水系CI失敗原因と修正
 - Run `51878578781` と `51878770135` は両方failure。jobログから `Validate six GLB and image artifacts without approving` の `AssertionError: ('waterfall', 'waterfall volume lost')` を特定。
 - 不合格だった旧岩壁貼り付き水リボン・長い白波を削除した結果、旧形状を前提にした三角形数7500下限が不適切になった。`b06689fcd9f0dbb391db2eab042ba7df3ed6632e` で滝の最低形状存在チェックを3000へ修正。これは**写実品質基準の緩和ではない**。目視の近中遠6画像審査、透過/PBR/UV/LOD/メッシュ予算検査は維持。
