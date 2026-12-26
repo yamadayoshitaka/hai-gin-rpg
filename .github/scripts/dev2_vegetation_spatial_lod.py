@@ -309,12 +309,15 @@ def clustered_foliage_lod(foliage, object_from, target):
                         key=lambda i: (-(fractions[i] - extras[i]), i))[:remainder]:
             extras[i] += 1
         objects = []
+        cluster_object_names = []
         details = []
         total_actual = target + 1
+        joined_successfully = False
         try:
             for i, (cell, parts) in enumerate(clusters):
                 obj = object_from(parts, f"foliage-cluster-{factor}-{i}")
                 objects.append(obj)
+                cluster_object_names.append(obj.name)
                 limit = minimum[i] + extras[i]
                 before = tris(obj)
                 if before > limit:
@@ -348,15 +351,18 @@ def clustered_foliage_lod(foliage, object_from, target):
                     obj.select_set(True)
                 bpy.context.view_layer.objects.active = objects[0]
                 bpy.ops.object.join()
-                return objects[0], details
+                joined_successfully = True
+                return bpy.context.view_layer.objects.active, details
             last_failure = (f"CLUSTER_GLOBAL_BUDGET_UNMET: "
                             f"{total_actual}>{target} factor={factor}")
         finally:
             # On success the join consumes the other objects. On failure
             # remove all temporary geometry before trying a coarser grouping.
-            for obj in objects:
-                if obj.name in bpy.data.objects and total_actual > target:
-                    remove(obj)
+            if not joined_successfully:
+                for name in cluster_object_names:
+                    live = bpy.data.objects.get(name)
+                    if live is not None:
+                        remove(live)
     raise RuntimeError(last_failure or "CLUSTER_NO_FEASIBLE_GROUPING")
 
 def canopy_occupancy(obj, span, divisions=8):
