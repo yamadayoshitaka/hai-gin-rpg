@@ -411,3 +411,25 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 単体CI: Run 51963932791 成功。研究構文/単体CI: Run 51964855245 成功。研究コミット a142ba2c、開発反映コミット 2d394a57。GLB実行検証 Run 51965164254 は4素材並列で進行中（結果未確定）。
 - 既知の重大リスク: 葉島の削減は樹冠投影密度と占有セルを減らす。既存の間引きはシルエット回帰で不合格になった実績がある。よって前後シルエット下限、樹冠占有率、GLB実構造、PBR材質、原本との実レンダリング画像比較、Pixel 8a負荷検証を全て維持する。品質ゲートを下げず、5回まで各回の実画像確認と原因別修正を行う。
 - 正式配置経路は共通オブジェクト一覧→個別GLB実画像写実合格→2D保存→3D反映→統合公開のみ。未合格候補は配置・公開しない。旧開発ラインは変更禁止。
+
+
+## 全資産カテゴリ並列生成・回帰監査（2026-12-27 現行追加仕様）
+
+### 運用目的・適用範囲
+- 樹木の完了を待たず、独立したカテゴリを同時並列で制作・検証する。生成と回帰検査を独立ジョブに分離し、各カテゴリ内の素材も可能な範囲で並列化する。GitHub Actionsの同時実行枠、CPU、メモリ、タイムアウトを超える場合はキューで待機させる。
+- 対象: **樹木**（fir_tree_01 / fir_sapling / island_tree_01 / didelta_spinosa）、**草・花・低木・森林床**（grassland / flowermeadow / grass / shrub / forestfloor）、**岩・山・崖**（rock / snowmountain / cliff）、**道路・石畳**（road / cobblestone）、**川・滝・浅瀬**（river / waterfall / shallows）、**その他地形**（sand / snow / ice / mud / wasteland / lava）、**ガードレール**（FIELD_GUARDRAIL_001）。各対象を共通オブジェクトマスタのカテゴリと照合する。
+- 候補生成時の品質確認は、造形・実写PBR（出典/商用ライセンス）・UV/アルファ・継ぎ目・当たり判定・LOD三段階・三角形数・実機性能を対象とする。生成ごとに実レンダリング画像を確認し、不合格原因別に最大5回まで回帰修正する。写真板のみで立体植生を代用せず、樹木は葉密度・樹冠投影と立体感を審査する。
+- **品質ゲートは厳格に維持する。** CI success / 数値予算合格 / artifact生成は正式承認ではない。未合格候補はオブジェクト一覧への正式登録・2D配置・3D公開・統合を禁止。既存承認済み良品を上書きしない。正式経路は「共通オブジェクト一覧→個別GLB実画像品質合格→2D正本に配置保存→3D反映→dev2統合・公開」のみ。
+
+### 分離したGitHub Actionsと確認済みRun
+| 作業 | ワークフロー | Run | 構成 |
+| --- | --- | --- | --- |
+| 樹木4種のLOD再生成 | `dev2-vegetation-spatial-lod.yml` | 51968479172 | 4並列・研究ブランチ `dev2-lod-recovery-20261226` |
+| 自然/地形候補生成 | `dev2-parallel-nature-generation.yml` | 51968735475 | vegetation / rock-mountain / roads / water / other-terrain の5並列 |
+| 共通資産の回帰監査 | `dev2-parallel-asset-regression.yml` | 51968741634 | vegetation / trees / rock_mountain / roads / water / other_terrain の6並列 |
+| ガードレール候補・画像検査 | `dev2-guardrail-candidate-review.yml` | 51968747682 | 1ジョブ |
+| 滝・浅瀬の水系形状再設計 | `dev2-structural-water-redesign.yml` | 51968754029 | 1ジョブ |
+
+- 合計17ジョブ。樹木は独立研究ブランチ、他カテゴリは `dev2-all-assets-parallel-20261227` から起動。旧DEV/STAGE/PROD/MAIN/OWと統合済み `dev2` は変更しない。
+- 最終確認時点で候補生成の vegetation / rock-mountain / roads / water と回帰監査の vegetation / rock_mountain / roads / water の**8ジョブがCI成功**。残り9ジョブは最終結果未確認。実画像による写実合格は一件も確認していないため、全新規候補は未承認。最新のジョブ状態は `CHECKPOINT.md` とGitHub Actionsを正本とする。
+- 次の工程: 残ジョブの結果/ログ/Artifactを収集→カテゴリ別GLBの実レンダリング画像審査→不合格原因分類と最大5回の回帰修正→合格した個別素材のみ登録・2D保存・3D反映・Pixel 8a性能検証→統合・公開。品質未達や入力不足の場合は fail-closed として保留する。
