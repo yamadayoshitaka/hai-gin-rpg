@@ -72,7 +72,11 @@ scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolut
 scene.render.image_settings.file_format="PNG"
 # Render each named mesh in isolation, using its own bounds.
 if (out/"individual-candidates").is_dir():
+    scene.cycles.samples=8
+    scene.render.resolution_percentage=50
+    print("INDIVIDUAL_SCREENING",len(meshes),"meshes",flush=True)
     for index,o in enumerate(meshes):
+        print("INDIVIDUAL_SCREENING_PART",index+1,len(meshes),flush=True)
         corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
         low=Vector(tuple(min(p[i] for p in corners) for i in range(3)))
         high=Vector(tuple(max(p[i] for p in corners) for i in range(3)))
@@ -110,6 +114,8 @@ if (out/"individual-candidates").is_dir():
             o.hide_render=False
         bpy.data.objects.remove(part_ground,do_unlink=True)
         bpy.data.materials.remove(part_ground_mat)
+    scene.cycles.samples=32
+    scene.render.resolution_percentage=100
     for o in meshes:o.hide_render=False
     light.location=center+Vector((2,-3,4))*size
     light.data.energy=700*size**2
