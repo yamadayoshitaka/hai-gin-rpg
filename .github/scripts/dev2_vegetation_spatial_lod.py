@@ -403,6 +403,16 @@ def main():
     bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam
     bpy.ops.object.light_add(type="AREA");light=bpy.context.object
     records=[]
+    def save_checkpoint(complete=False):
+        # Keep finished parts available even if a later render times out.
+        report={"asset":source[0].stem,"parts":records,
+                "completed":complete,"expectedParts":len(originals[:a.part_limit]),
+                "approved":False,"placementAllowed":False,
+                "visualReviewRequired":True,"devicePerformanceVerified":False}
+        temporary=a.output/"rebuild-review.json.tmp"
+        temporary.write_text(json.dumps(report,indent=2))
+        temporary.replace(a.output/"rebuild-review.json")
+    save_checkpoint()
     for index,src in enumerate(originals[:a.part_limit]):
         original,span=normalized(src);size=max(span)
         card_feasibility=foliage_card_feasibility(original)
@@ -458,6 +468,7 @@ def main():
             stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"silhouetteCoverageRatio":coverage_ratio,"silhouettePassed":silhouette_passed,"bytes":target.stat().st_size,**diag})
         records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"foliageCardFeasibility":card_feasibility,"lods":stats})
         remove(original)
+        save_checkpoint()
     # Storage bytes and GPU rendering complexity are separate measurements.
     source_bytes=sum(p.stat().st_size for p in a.source.rglob("*") if p.is_file())
     per_level={str(level):{
@@ -472,5 +483,7 @@ def main():
                 "glbBytesExcludeRuntimeGpuTextureExpansion":True},
             "approved":False,"placementAllowed":False,
             "visualReviewRequired":True,"devicePerformanceVerified":False}
+    report["completed"]=True
+    report["expectedParts"]=len(originals[:a.part_limit])
     (a.output/"rebuild-review.json").write_text(json.dumps(report,indent=2))
 if __name__=="__main__":main()
