@@ -95,8 +95,8 @@ def scene(key):
                 width=1.15*(.82+.17*math.sin(2*math.pi*v))*(.78+.22*math.sin(math.pi*(.04+.92*v))**.6)
                 for i in range(9):
                     u=i/8
-                    x=center+side*(width*1.0+u*2.6)
-                    z=.07+.17*u+.055*math.sin(v*18+u*8)+.04*math.sin(x*7+y*5)
+                    x=center+side*(width*1.55+u*2.15)
+                    z=.21+.15*u+.028*math.sin(v*18+u*8)*u+.02*math.sin(x*7+y*5)*u
                     vertices.append((x,y,z))
             for j in range(32):
                 for i in range(8):
@@ -123,10 +123,10 @@ def scene(key):
                 u=i/(cols-1)
                 x=center+(2*u-1)*half_width
                 # Layered weathering, broad fractures, and broken shelves.
-                depth=.40+.07*math.sin(u*12.7+v*15.2)
-                depth+=.035*math.sin(u*36.4-v*22.1)
-                depth+=.035*math.sin(v*34.5)*math.sin(u*11.9)
-                depth+=.045*math.cos(v*10.8+u*7.3)
+                depth=.40+.035*math.sin(u*12.7+v*15.2)
+                depth+=.012*math.sin(u*36.4-v*22.1)
+                depth+=.012*math.sin(v*34.5)*math.sin(u*11.9)
+                depth+=.02*math.cos(v*10.8+u*7.3)
                 cliff_verts.append((x,depth,z+.035*math.sin(u*17+v*23)))
         for j in range(rows-1):
             for i in range(cols-1):
@@ -142,8 +142,8 @@ def scene(key):
                 for i in range(9):
                     u=i/8
                     x=side*(.80+u*.75+.18*math.sin(v*15+u*7))
-                    y=.28+.11*math.sin(v*9+u*5)+.10*u
-                    verts.append((x,y,z+.11*math.sin(v*18+u*9)))
+                    y=.35+.045*math.sin(v*9+u*5)+.055*u
+                    verts.append((x,y,z+.035*math.sin(v*18+u*9)))
             for j in range(18):
                 for i in range(8):
                     a=j*9+i

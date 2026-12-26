@@ -24,9 +24,9 @@ def shallows():
     water=strip("TransparentWater",[(y,c,w*.94) for y,c,w in stations],
                 lambda u,v:-.025+.008*math.sin(8*u+13*v)+.004*math.sin(23*u-17*v))
     left=strip("LeftBank",[(y,c-w*1.25,w*.46) for y,c,w in stations],
-               lambda u,v:-.12+.29*(1-u)+.025*math.sin(v*23+u*5))
+               lambda u,v:-.025+.25*(1-u)**1.6+.008*math.sin(v*13)*(1-u))
     right=strip("RightBank",[(y,c+w*1.25,w*.46) for y,c,w in stations],
-                lambda u,v:-.12+.29*u+.025*math.sin(v*19+u*7))
+                lambda u,v:-.025+.25*u**1.6+.008*math.sin(v*13)*u)
     return {"bed":bed,"water":water,"left_bank":left,"right_bank":right,
             "water_alpha":.24,"water_ior":1.333,
             "photo_pbr_required":True}
