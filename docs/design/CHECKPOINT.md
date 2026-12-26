@@ -1,3 +1,8 @@
+## 2026-12-26 樹冠LOD回帰フィードバックの保存
+- Run 51947681987: fir_saplingの3個体LOD2は三角形予算合格、シルエット不合格。実測front/rearは個体0=0.3400/0.4080、個体1=0.3694/0.4509、個体2=0.4119/0.4967。下限0.55は維持。
+- 98a924a6: 不合格LODの現行倍率、推奨次回倍率、前後視点の不一致、実測比をlodN-scale-feedback.jsonに出力。次回の倍率調整用診断であり自動再試行・合格ではない。
+- didelta_spinosaはLOD1で6515>4000の予算超過。island_tree_01/fir_tree_01は確認時生成中。樹冠の根本的な軽量表現は未完成。未承認資産の正式登録/2D/3D/公開は禁止。
+
 ## 2026-12-26 共通品質成果物の厳格な実体検査
 - 5c816301: dev2-universal-quality.ymlで各候補のfront/back/left/right PNGが非空、candidate.glbが非空、quality-review.jsonのcandidateBytesと実ファイルサイズが一致することを検証。品質未承認ゲートは維持。
 - 樹冠LOD Run 51947681987は確認時3種進行中、didelta_spinosaは6515>4000で不合格。生成中の樹冠コードは変更せず。
