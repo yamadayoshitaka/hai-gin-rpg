@@ -1,0 +1,21 @@
+name: DEV2 spatial foliage selector unit tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_spatial_island_selector.py'
+      - '.github/scripts/test_dev2_spatial_island_selector.py'
+      - '.github/workflows/dev2-spatial-island-tests.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deterministic spatial island budget selection
+        run: python3 -m unittest discover -s .github/scripts -p 'test_dev2_spatial_island_selector.py' -v
