@@ -78,6 +78,22 @@ jobs:
         with:
           path: ${{ runner.temp }}/photo-pbr
           key: dev2-photo-pbr-${{ matrix.category }}-v2-${{ hashFiles('dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py') }}
+      - name: Restore photographed grassland from previously verified road verge
+        if: matrix.category == 'grassland'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/shared-grassland-pbr
+          key: dev2-grassland-verge-cc0-v1-${{ hashFiles('dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py') }}
+      - name: Import only validated cross-category photographs
+        if: matrix.category == 'grassland'
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RUNNER_TEMP/photo-pbr/manifest.json" ] && [ -f "$RUNNER_TEMP/shared-grassland-pbr/manifest.json" ]; then
+            python3 dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py \
+              --input "$RUNNER_TEMP/shared-grassland-pbr" --output "$RUNNER_TEMP/shared-source-evidence.json"
+            mkdir -p "$RUNNER_TEMP/photo-pbr"
+            cp -a "$RUNNER_TEMP/shared-grassland-pbr/." "$RUNNER_TEMP/photo-pbr/"
+          fi
       - name: Download actual photographed CC0 PBR and check all three maps
         run: |
           set -euo pipefail
@@ -87,6 +103,20 @@ jobs:
           fi
           python3 dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py \
             --input "$RUNNER_TEMP/photo-pbr" --output "$RUNNER_TEMP/source-evidence.json"
+      - name: Verify photographed grass verge for cross-category cache
+        if: matrix.category == 'road'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shared-grassland-pbr"
+          cp -a "$RUNNER_TEMP/photo-pbr/verge-pbr/." "$RUNNER_TEMP/shared-grassland-pbr/"
+          python3 dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py \
+            --input "$RUNNER_TEMP/shared-grassland-pbr" --output "$RUNNER_TEMP/shared-verge-evidence.json"
+      - name: Save verified road verge as reusable grassland source
+        if: matrix.category == 'road'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/shared-grassland-pbr
+          key: dev2-grassland-verge-cc0-v1-${{ hashFiles('dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py') }}
       - name: Generate up to two independent 3LOD GLB and Cycles review sets
         run: |
           set -euo pipefail
