@@ -11,13 +11,59 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 GROUPS = {
-    "vegetation": {"grassland", "flowermeadow", "grass", "shrub"},
+    "vegetation": {"grassland", "flowermeadow", "grass", "shrub", "forestfloor"},
     "trees": {"tree", "forest"},
     "rock_mountain": {"rock", "snowmountain", "cliff"},
     "roads": {"road", "cobblestone"},
     "water": {"river", "waterfall", "shallows"},
-    "other_terrain": {"sand", "snow", "ice", "mud", "forestfloor", "wasteland", "lava"},
+    "other_terrain": {"sand", "snow", "ice", "mud", "wasteland", "lava"},
 }
+
+def relevant_item(item):
+    return (item.get("placementRole") == "road_guardrail" or
+            item.get("categoryId") == "map_tile" or item.get("domain") == "map_tile")
+
+
+def category_for_item(item):
+    """Classify current, retired-revision and research lineage, not just recipe keys."""
+    if not relevant_item(item):
+        return None
+    if item.get("placementRole") == "road_guardrail":
+        return "roads"
+    identifiers = [item.get(field) for field in
+                   ("id", "revisionOfRetiredId", "revisesObjectId", "prototypeOf")]
+    matches = set()
+    for group, keys in GROUPS.items():
+        if item.get("generationRecipeKey") in keys:
+            matches.add(group)
+        for identifier in identifiers:
+            if not isinstance(identifier, str):
+                continue
+            if group == "trees" and identifier.startswith("NATURE_TREE_"):
+                matches.add(group)
+            for key in keys:
+                canonical = "NATURE_REBUILD_" + key.upper()
+                research = "PHOTO_PBR_RESEARCH_" + key.upper() + "_"
+                if identifier in (canonical, canonical + "_REVISION") or identifier.startswith(research):
+                    matches.add(group)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+def master_coverage(items):
+    relevant = [item for item in items if relevant_item(item)]
+    groups = {group: [] for group in GROUPS}
+    unclassified = []
+    ids = [str(item.get("id", "")) for item in relevant]
+    duplicates = sorted({i for i in ids if ids.count(i) > 1 or not i})
+    for item in relevant:
+        group = category_for_item(item)
+        if group:
+            groups[group].append(item.get("id"))
+        else:
+            unclassified.append(item.get("id"))
+    return {"total": len(relevant), "classified": sum(map(len, groups.values())),
+            "groups": groups, "unclassified": unclassified, "duplicateIds": duplicates}
+
 
 def inspect_glb(path):
     """Read-only GLB v2 structural, buffer, mesh, UV and PBR evidence audit."""
@@ -190,20 +236,13 @@ def inventory_registry(registry_path, group=None):
     base = registry_path.parent.resolve()
     checkout = base.parent.parent.resolve()
     rows = []
+    inspection_cache = {}
     for item in registry.get("items", []):
-        guardrail = item.get("placementRole") == "road_guardrail"
-        if not guardrail and item.get("categoryId") != "map_tile" and item.get("domain") != "map_tile":
+        if not relevant_item(item):
+            continue
+        if group and category_for_item(item) != group:
             continue
         key = item.get("generationRecipeKey")
-        if group:
-            if guardrail:
-                if group != "roads":
-                    continue
-            elif group == "trees":
-                if not (str(item.get("id", "")).startswith("NATURE_TREE_") or key in GROUPS[group]):
-                    continue
-            elif key not in GROUPS[group]:
-                continue
         refs = []
         for field in ("candidateModel", "activeModel", "model", "glb", "modelPath"):
             value = item.get(field)
@@ -227,7 +266,9 @@ def inventory_registry(registry_path, group=None):
             if not path.is_relative_to(checkout):
                 entry["issue"] = "PATH_OUTSIDE_CHECKOUT"
             elif path.is_file():
-                inspected = inspect_glb(path)
+                if path not in inspection_cache:
+                    inspection_cache[path] = inspect_glb(path)
+                inspected = inspection_cache[path]
                 entry["inspection"] = inspected
                 if expected:
                     entry["sha256MatchesMaster"] = inspected.get("sha256") == expected
@@ -241,11 +282,14 @@ def inventory_registry(registry_path, group=None):
                      "approved": item.get("approved"), "models": models,
                      "qualityStatus": "NOT_VERIFIED"})
     summary = {"inspected": 0, "missingInCheckout": 0,
-               "hashMismatch": 0, "structuralIssues": 0, "evidenceGaps": 0, "noModelReferences": 0}
+               "hashMismatch": 0, "structuralIssues": 0, "evidenceGaps": 0, "noModelReferences": 0,
+               "unsafePaths": 0, "uniqueFilesInspected": len(inspection_cache)}
     for row in rows:
         if not row["models"]:
             summary["noModelReferences"] += 1
         for model in row["models"]:
+            if model.get("issue") == "PATH_OUTSIDE_CHECKOUT":
+                summary["unsafePaths"] += 1
             if model.get("issue") == "NOT_PRESENT_IN_CHECKOUT":
                 summary["missingInCheckout"] += 1
             if model.get("sha256MatchesMaster") is False:
@@ -259,6 +303,8 @@ def inventory_registry(registry_path, group=None):
                     summary["evidenceGaps"] += 1
     diagnostics = []
     for row in rows:
+        if not row["models"]:
+            diagnostics.append({"id": row["id"], "cause": "NO_MODEL_REFERENCE", "action": "restore_or_verify_master_reference"})
         for model in row["models"]:
             issue = model.get("issue")
             if issue == "PATH_OUTSIDE_CHECKOUT":
@@ -302,17 +348,18 @@ def inventory_registry(registry_path, group=None):
 def audit(group, recipes, glbs=None, registry=None):
     items = recipes["items"]
     keys = [x.get("key") for x in items]
-    duplicate = sorted({k for k in keys if keys.count(k) > 1})
+    duplicate = sorted({str(k) for k in keys if keys.count(k) > 1})
     malformed = [i for i, x in enumerate(items) if not all(x.get(k) for k in ("key", "name", "shape", "source"))]
-    selected = [x for x in items if x.get("key") in GROUPS[group]]
+    selected = items if group == "global" else [x for x in items if x.get("key") in GROUPS[group]]
     report = {
-        "group": group, "recipes": [x["key"] for x in selected],
+        "group": group, "recipes": [x.get("key") for x in selected],
         "checks": {"uniqueKeys": not duplicate, "requiredFields": not malformed},
         "errors": {"duplicateKeys": duplicate, "malformedRows": malformed},
         "qualityStatus": "NOT_VERIFIED",
         "missingRecipe": not bool(selected),
         "glbInspections": [inspect_glb(Path(p)) for p in (glbs or [])],
-        "masterInventory": inventory_registry(Path(registry), group) if registry else None,
+        "masterInventory": inventory_registry(Path(registry), group) if registry and group != "global" else None,
+        "masterCoverage": master_coverage(json.loads(Path(registry).read_text(encoding="utf-8"))["items"]) if registry and group == "global" else None,
         "pendingEvidence": ["individual GLB + SHA", "real PBR maps and source/license",
                             "near/mid/far geometry and mobile cost", "seams and terrain fit",
                             "individual viewer render", "2D save to 3D load regression"],
@@ -320,9 +367,21 @@ def audit(group, recipes, glbs=None, registry=None):
     }
     return report
 
+def regression_failed(report):
+    summary = (report["masterInventory"] or {}).get("summary", {})
+    coverage = report.get("masterCoverage") or {}
+    return (not all(report["checks"].values()) or
+            any(x["issues"] for x in report["glbInspections"]) or
+            any(summary.get(key, 0) > 0 for key in
+                ("hashMismatch", "structuralIssues", "missingInCheckout", "unsafePaths", "noModelReferences")) or
+            bool(coverage.get("unclassified") or coverage.get("duplicateIds")) or
+            (report["group"] != "trees" and report["missingRecipe"]) or
+            (report["group"] == "trees" and not (report["masterInventory"] or {}).get("mapTileCount")))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group", choices=sorted(GROUPS), required=True)
+    ap.add_argument("--group", choices=sorted([*GROUPS, "global"]), required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--registry", help="Read-only common object master path")
     ap.add_argument("--glb", action="append", default=[], help="Explicit existing GLB path to inspect (read-only)")
@@ -335,13 +394,8 @@ def main():
     print(json.dumps({"group": report["group"], "checks": report["checks"],
                       "masterSummary": (report["masterInventory"] or {}).get("summary"),
                       "qualityStatus": report["qualityStatus"]}, ensure_ascii=False))
-    master = report["masterInventory"] or {}
-    summary = master.get("summary", {})
-    if (not all(report["checks"].values()) or
-            any(x["issues"] for x in report["glbInspections"]) or
-            summary.get("hashMismatch", 0) > 0 or
-            summary.get("structuralIssues", 0) > 0):
-        raise SystemExit("RECIPE_REGRESSION_FAILED")
+    if regression_failed(report):
+        raise SystemExit("ASSET_REGRESSION_FAILED")
 
 if __name__ == "__main__":
     main()

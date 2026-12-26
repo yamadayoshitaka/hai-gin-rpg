@@ -6,6 +6,10 @@ on:
     branches: [dev2-objects, dev2-all-assets-parallel-20261227]
     paths:
       - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
+      - 'dev2-modules/objects/unified/engine/nature/candidate_policy.py'
+      - 'dev2-modules/objects/unified/engine/nature/test_candidate_policy.py'
+      - 'dev2-modules/objects/unified/engine/nature/run_candidate_batch.py'
+      - 'dev2-modules/objects/unified/engine/nature/test_run_candidate_batch.py'
       - 'dev2-modules/objects/unified/engine/nature/test_audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
       - 'dev2-modules/objects/registry.json'
@@ -24,27 +28,38 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [vegetation, trees, rock_mountain, roads, water, other_terrain]
+        group: [global, vegetation, trees, rock_mountain, roads, water, other_terrain]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Check audit script syntax
+        if: matrix.group == 'global'
         run: python -m py_compile dev2-modules/objects/unified/engine/nature/audit_asset_categories.py
       - name: Run synthetic GLB regression tests
+        if: matrix.group == 'global'
         run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_audit_asset_categories.py' -v
+      - name: Verify generation policy and failure isolation
+        if: matrix.group == 'global'
+        run: |
+          python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_candidate_policy.py' -v
+          python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_run_candidate_batch.py' -v
       - name: Verify 2D release approval gate
+        if: matrix.group == 'global'
         run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_release_gate_approval.py' -v
       - name: Inspect category recipes and tracked nature GLBs
         shell: bash
         run: |
           set -euo pipefail
           args=()
-          while IFS= read -r path; do
-            args+=(--glb "$path")
-          done < <(git ls-files 'dev2-modules/objects/unified/engine/nature/*.glb' 'dev2-modules/objects/unified/engine/nature/**/*.glb')
+          if [[ "${{ matrix.group }}" == global ]]; then
+            while IFS= read -r -d '' path; do
+              args+=(--glb "$path")
+            done < <(git ls-files -z 'dev2-modules/objects/unified/engine/nature/*.glb' 'dev2-modules/objects/unified/engine/nature/**/*.glb')
+          fi
           echo "GLB paths: ${#args[@]} arguments"
           python dev2-modules/objects/unified/engine/nature/audit_asset_categories.py --group "${{ matrix.group }}" --output "regression-report/${{ matrix.group }}.json" --registry dev2-modules/objects/registry.json "${args[@]}"
           test -s "regression-report/${{ matrix.group }}.json"

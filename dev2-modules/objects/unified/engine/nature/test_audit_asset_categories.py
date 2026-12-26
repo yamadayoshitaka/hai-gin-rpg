@@ -137,6 +137,44 @@ class AuditGlbTest(unittest.TestCase):
             self.assertFalse(roads["items"][0]["approved"])
             self.assertEqual(roads["summary"]["missingInCheckout"], 1)
 
+    def test_current_master_all_relevant_rows_classified_once(self):
+        master = SCRIPT.parent.parents[2] / "registry.json"
+        items = json.loads(master.read_text(encoding="utf-8"))["items"]
+        coverage = audit.master_coverage(items)
+        self.assertEqual(coverage["total"], coverage["classified"])
+        self.assertEqual(coverage["unclassified"], [])
+        self.assertEqual(coverage["duplicateIds"], [])
+        self.assertIn("NATURE_REBUILD_FORESTFLOOR_REVISION", coverage["groups"]["vegetation"])
+        self.assertIn("PHOTO_PBR_RESEARCH_ROAD_20261226", coverage["groups"]["roads"])
+
+    def test_lineage_conflict_and_unknown_fail_coverage(self):
+        rows = [{"id": "UNKNOWN", "categoryId": "map_tile"},
+                {"id": "NATURE_REBUILD_ROAD_REVISION", "domain": "map_tile",
+                 "generationRecipeKey": "grass"}]
+        cover = audit.master_coverage(rows)
+        self.assertEqual(cover["classified"], 0)
+        self.assertEqual(len(cover["unclassified"]), 2)
+
+    def test_missing_reference_and_unsafe_paths_fail_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "dev2-modules" / "objects"
+            root.mkdir(parents=True)
+            registry = root / "registry.json"
+            registry.write_text(json.dumps({"items": [
+                {"id": "NATURE_REBUILD_ROAD", "categoryId": "map_tile",
+                 "candidateModel": "../../../outside.glb"},
+                {"id": "NATURE_REBUILD_COBBLESTONE", "categoryId": "map_tile"},
+                {"id": "PHOTO_PBR_RESEARCH_ROAD_20261226", "categoryId": "map_tile",
+                 "candidateModel": "absent.glb"}
+            ]}), encoding="utf-8")
+            report = audit.audit("roads", {"items": [{"key": "road", "name": "road",
+                                 "shape": "ground", "source": "test"}]}, registry=registry)
+            summary = report["masterInventory"]["summary"]
+            self.assertEqual(summary["unsafePaths"], 1)
+            self.assertEqual(summary["missingInCheckout"], 1)
+            self.assertEqual(summary["noModelReferences"], 1)
+            self.assertTrue(audit.regression_failed(report))
+
     def test_truncated_header_is_hard_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "bad.glb"

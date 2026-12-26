@@ -7,15 +7,19 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
+        install_missing() {
+          if timeout 420s sudo apt-get -o Acquire::Retries=1 install -y "$@"; then return 0; fi
+          echo "Refreshing stale apt indexes once"
+          timeout 120s sudo apt-get -o Acquire::Retries=1 update -qq
+          timeout 420s sudo apt-get -o Acquire::Retries=1 install -y "$@"
+        }
         if ! command -v blender >/dev/null 2>&1; then
-          sudo apt-get update
-          sudo apt-get install -y blender
+          install_missing blender python3-numpy libegl1 libgl1 libopengl0 libgl1-mesa-dri
         fi
         if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
           # APT NumPy may not be visible to Blender's embedded Python; verify again.
           if ! dpkg-query -W -f='${Status}' python3-numpy 2>/dev/null | grep -q 'install ok installed'; then
-            sudo apt-get update
-            sudo apt-get install -y python3-numpy
+            install_missing python3-numpy
           fi
         fi
         if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then

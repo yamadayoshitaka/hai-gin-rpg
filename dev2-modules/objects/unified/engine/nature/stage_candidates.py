@@ -3,6 +3,7 @@ No artistic approval, no placement, no fallback, no mutation of existing non-nat
 """
 import argparse, hashlib, json, shutil, struct
 from pathlib import Path
+from candidate_policy import candidate_decision
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -34,20 +35,19 @@ def validate(src,recipe):
         assert jpg[:2]==bytes.fromhex('ffd8') and jpg[-2:]==bytes.fromhex('ffd9') and len(jpg)>5000
     return meta
 def target_id(by_id,canonical):
-    # Reuse an existing revision even after its retired canonical was removed.
-    # Never recreate a duplicate canonical or reset the five-attempt counter.
     revision=canonical+'_REVISION'
-    return revision if revision in by_id or by_id.get(canonical,{}).get('status')=='approved' else canonical
+    return revision if revision in by_id else canonical
 
 def stage(output,root=ROOT,keys=None):
     recipes=json.loads((HERE/'recipes.json').read_text())['items']
-    if keys:
+    if keys is not None:
         assert len(set(keys))==len(keys) and set(keys)<={r['key'] for r in recipes},'unknown or duplicate recipe key'
         recipes=[r for r in recipes if r['key'] in keys]
     registry=root/'registry.json';data=json.loads(registry.read_text())
     # Validate ALL outputs before modifying any registry files.
     rows=[(r,validate(output/r['key'],r)) for r in recipes]
     by_id={r['id']:r for r in data['items']}
+    if len(by_id)!=len(data['items']):raise ValueError('DUPLICATE_MASTER_ID')
     # Identical GLB output is not a new artistic revision. Keep its review cycle intact.
     # Compare against the near-LOD digest already recorded in the common master.
     changed=[]
@@ -58,14 +58,17 @@ def stage(output,root=ROOT,keys=None):
         if prior.get('candidateRevision')==meta['models'][0]['sha256']:
             print('UNCHANGED_CANDIDATE',oid,flush=True)
             continue
-        # Exhausted candidates are immutable. A fresh build of a terminal
-        # rejected key must not block unrelated river/vegetation registration.
-        # Do not reset the counter, overwrite GLBs, or silently approve.
-        if prior.get('photorealRevisionCycle')==5 and prior.get('visualReview')=='rejected':
-            print('EXHAUSTED_CANDIDATE_SKIPPED',oid,'cycle=5; redesign required',flush=True)
+        # Apply the same decision at the actual write boundary, including
+        # manual invocations. Pending, exhausted, approved and unknown rows stay intact.
+        oid,decision=candidate_decision(by_id,recipe['key'])
+        if decision!='ELIGIBLE':
+            print('QUALITY_HOLD',oid,decision,flush=True)
             continue
         changed.append((recipe,meta))
     rows=changed
+    if not rows:
+        print("No eligible changed candidates; master unchanged")
+        return
     # Preflight every revision cap BEFORE creating directories or copying GLBs.
     # A mixed batch with one exhausted key must leave all candidates untouched.
     for recipe,_ in rows:

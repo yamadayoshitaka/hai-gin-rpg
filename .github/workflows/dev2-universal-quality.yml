@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup-blender-glb
       - uses: actions/download-artifact@v4
@@ -38,9 +39,12 @@ jobs:
           set -euo pipefail
           mapfile -d '' models < <(find input -type f -iname '*.glb' -print0 | sort -z)
           if (( ${#models[@]} == 0 )); then echo 'No GLB found'; exit 1; fi
+          mkdir -p output
+          : > output/expected-indices.txt
           failures=0
           for i in "${!models[@]}"; do
             if (( i % 4 != ${{ matrix.shard }} )); then continue; fi
+            printf "%s\n" "$i" >> output/expected-indices.txt
             mkdir -p "output/$i"
             if ! blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_universal_quality.py -- "${models[$i]}" "output/$i"; then
               echo "Candidate $i failed: ${models[$i]}" >&2
@@ -49,12 +53,20 @@ jobs:
           done
           echo "Shard ${{ matrix.shard }} processed assigned candidates; failures=$failures"
           if (( failures > 0 )); then exit 1; fi
-      - name: Enforce unapproved status
+      - name: Enforce unapproved status and complete evidence
+        if: always()
         run: |
           python3 - <<'PY'
           import json
           from pathlib import Path
-          reports=list(Path("output").glob("*/quality-review.json"))
+          import struct
+          root=Path("output")
+          expected=root/"expected-indices.txt"
+          assert expected.is_file(), "Missing expected shard manifest"
+          indices=set(expected.read_text().splitlines())
+          reports=list(root.glob("*/quality-review.json"))
+          actual={p.parent.name for p in reports}
+          assert actual==indices, f"Missing or unexpected reports: expected={indices}, actual={actual}"
           # A shard may be empty when fewer than four GLBs are supplied.
           print("Reviewed", len(reports), "candidates in this shard")
           for p in reports:
@@ -66,7 +78,11 @@ jobs:
               assert d["qualityGates"]["renderedFourViews"] is True
               for view in ("front.png", "back.png", "left.png", "right.png"):
                   image = p.parent / view
-                  assert image.is_file() and image.stat().st_size > 0, f"Missing render: {image}"
+                  assert image.is_file() and image.stat().st_size > 24, f"Missing render: {image}"
+                  with image.open("rb") as f:
+                      header=f.read(24)
+                  assert header[:8]==bytes.fromhex("89504e470d0a1a0a") and header[12:16]==b"IHDR", f"Invalid PNG: {image}"
+                  assert struct.unpack(">II",header[16:24])==(512,512), f"Incorrect render resolution: {image}"
               candidate = p.parent / "candidate.glb"
               assert candidate.is_file() and candidate.stat().st_size > 0, f"Missing candidate: {candidate}"
               assert d["candidateBytes"] == candidate.stat().st_size
