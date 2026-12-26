@@ -70,6 +70,8 @@ jobs:
                   continue
               allowed.append(key)
           print('CANDIDATE_ONLY_KEYS',allowed)
+          if not allowed:
+              print('NO_NEW_CANDIDATES_QUALITY_HOLD: zero generation; CI success is not a build success',flush=True)
           with open(os.environ['GITHUB_ENV'],'a') as out:out.write('ALLOWED_NATURE_KEYS='+' '.join(allowed)+'\n')
           PY
       - name: Reuse runner Blender when available, install missing dependencies only
