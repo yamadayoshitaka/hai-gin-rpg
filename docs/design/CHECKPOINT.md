@@ -1,3 +1,8 @@
+## 2026-12-26 構造再設計CI初回失敗と修正
+- Run 51870716342: 純Python topology validate成功、Blender導入時にUbuntu resolute-updates の stale apt index 由来404で失敗。Cycles/GLB画像未生成。
+- .github/workflows/dev2-structural-water-redesign.yml にBlender未導入時だけ apt-get update -qq を追加し、install失敗時に再度index更新して再試行（commit 99a3afac85809bf2c18fc3660da2c95b77f26da1）。
+- 修正後run 51870794517 queuedを確認。実レンダリング・GLB検証・写実承認は未完了。既存水系5/5不合格保持、旧環境不変更。
+
 ## 2026-12-26 水系構造再設計 Blender実レンダリング導通
 - 新規 render_water_redesign.py を dev2-objects に追加（commit 87c1afae6a7b42daa0761cf6f1756f5d05edf3a0）。water_structural_redesign.py の浅瀬/滝ジオメトリを独立Blenderメッシュ化し、各near/mid/farで実LODデシメーション、Cycles 400px画像、GLBを生成する設計。品質合格・マスタ登録・2D配置はしない。
 - 新規 Actions workflow .github/workflows/dev2-structural-water-redesign.yml（commit 16d1ef83df7b40a403d9cd371f5e4da5e026dd3a）。Run 51870716342 をqueued→in_progressで確認。結果と実画像品質は未確認。
