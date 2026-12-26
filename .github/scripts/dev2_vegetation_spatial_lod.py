@@ -188,7 +188,11 @@ def foliage_card_feasibility(obj):
                 if node.type=="BSDF_PRINCIPLED":
                     alpha_links.extend(link.from_node.name for link in node.inputs["Alpha"].links)
         materials.append({"name":material.name,"blendMethod":getattr(material,"surface_render_method",getattr(material,"blend_method","UNKNOWN")),"imageTextures":sorted(images),"alphaLinkedFrom":alpha_links})
-    return {"uvLayers":uv_layers,"materials":materials,"cardGenerationPermitted":False,"reason":"requires validated alpha-bearing foliage atlas and actual multi-view render"}
+    for record in materials:
+        record["alphaInputConnected"] = bool(record["alphaLinkedFrom"])
+        record["textureChannels"] = {name: int(bpy.data.images[name].channels) for name in record["imageTextures"] if name in bpy.data.images}
+        record["alphaMaskValidated"] = False
+    return {"uvLayers":uv_layers,"materials":materials,"cardGenerationPermitted":False,"reason":"alpha pixels, UV correspondence and multi-view render must be validated"}
 
 def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm=bmesh.new();bm.from_mesh(original.data)
