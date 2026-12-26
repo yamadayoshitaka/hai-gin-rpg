@@ -105,11 +105,13 @@ for level,budget in enumerate((12000,4000,1500)):
     mat=bpy.data.materials.new("Diagnostic neutral ground")
     mat.diffuse_color=(0.18,0.19,0.16,1)
     ground.data.materials.append(mat)
-    for view,direction in [("contact-front",(1,-1,0.25)),("contact-rear",(-1,1,0.25))]:
-        cam.location=center+Vector(direction).normalized()*size*2.5
-        cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
-        scene.render.filepath=str(out/("lod%d-%s.png"%(level,view)))
-        bpy.ops.render.render(write_still=True)
+    for depth in (0.025,0.10,0.20):
+        ground.location.z=lo.z+size*depth
+        for view,direction in [("contact-front",(1,-1,0.25)),("contact-rear",(-1,1,0.25))]:
+            cam.location=center+Vector(direction).normalized()*size*2.5
+            cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+            scene.render.filepath=str(out/("lod%d-%s-depth%03d.png"%(level,view,round(depth*1000))))
+            bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(ground,do_unlink=True)
     for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
