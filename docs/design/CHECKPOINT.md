@@ -1,3 +1,8 @@
+## 2026-12-26 樹冠セルのメッシュ生成アルゴリズム刷新
+- efe61428: dev2_vegetation_spatial_lod.pyのobject_fromを「元bmesh全体コピー→不要頂点削除」から「選択された連結成分の頂点・面のみを新規bmesh構築」に変更。面ごとの材質インデックス・smooth・UVを転写し、原本の材質スロットを維持。計算量を削減する狙い。
+- 元メッシュにUV以外のカスタム属性・頂点カラー等がある場合の転写は未対応。Blender実行、画像比較、性能実測は未検証。写実品質基準・未承認ゲートは維持。
+- 前回Run 51947681987はfir_sapling/didelta_spinosa失敗、island_tree_01/fir_tree_01キャンセル。現コードのCI再検証が必要。
+
 ## 2026-12-26 樹冠LOD2倍率回帰の実装
 - Run 51947681987: island_tree_01/fir_tree_01は最終的にcancelled、fir_sapling/didelta_spinosaはfailure。前者を生成中と扱わない。
 - f7145a4e: fir_saplingのLOD2個体別拡大倍率を実測シルエットから1.272/1.220/1.156倍へ調整。front/rear合格下限0.55、三角形予算、3D占有率基準は維持。
