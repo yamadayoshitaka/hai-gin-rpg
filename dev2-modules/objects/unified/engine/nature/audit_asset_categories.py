@@ -136,9 +136,9 @@ def inspect_glb(path):
         element_size = component * width
         stride = view.get("byteStride", element_size)
         view_length = view.get("byteLength", -1)
+        end = start + ((count - 1) * stride + element_size if count else 0) if isinstance(stride, int) else -1
         if (not isinstance(stride, int) or stride < element_size or
-                not isinstance(view_length, int) or
-                start + (count - 1) * stride + element_size > view_length if count else start > view_length):
+                not isinstance(view_length, int) or end > view_length):
             invalid_ranges.append(i)
     result["invalidAccessorByteRanges"] = invalid_ranges
     result["checks"]["accessorByteRangesValid"] = not invalid_ranges
