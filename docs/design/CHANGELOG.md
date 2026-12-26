@@ -1,3 +1,8 @@
+## 2026-12-26 水系構造再設計・光学回帰
+- 原因: 既存実画像で滝の白布状落水と浅瀬の不透明な水面が写実FAIL。
+- 変更: `render_water_redesign.py` の水・落水・泡のalpha/透過/色/roughness調整。コミット `84b13be1197029067cf41df1835d794bb744a3aa`。
+- CHECKPOINT更新 `bee1c32ab4d3dee290e0d60bfefdf5ddbf37f1e4`。新規Cycles近中遠6枚・GLB・LODの検証待ち。未承認、2D未配置。旧5/5候補は停止を継続。
+
 ## 2026-12-25 川Revision 4 実装
 - `72b6a67a6ff7fbc83a918934ef1d4e0bf17b41cd`: 河岸の平滑な掘削断面、水面の光学設定と幅、Cyclesデノイズを変更。対象 `build_nature_blender.py`。
 - 自動Actions: parallel nature `51789758029`、nature rebuild `51789758010`。いずれも実画像・品質結果未確定。未承認維持。道路/岩の5回上限は変更なし。
