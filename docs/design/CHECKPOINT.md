@@ -1,3 +1,10 @@
+## 2026-12-26 Revision 3 Actions完了・GLB静的監査（画像目視未実施）
+- 並列自然生成 Run 51805545696、フルエンジン Run 51805545711、統合 Run 51805545695 は completed/success（head 102323899c79f8dd326de519c142b963adb39fc0）。現行開発HEAD確認値 2d50f1cabc26c69cd82c640c3df35181c98b1256。
+- Run 51805545696 の water artifact 17855988024 が存在。共通候補ディレクトリに NATURE_REBUILD_WATERFALL と NATURE_REBUILD_SHALLOWS の near/mid/far GLB・JPEG・PNG・candidate.json が存在。
+- candidate.json静的検証：滝 near/mid/far 三角形 18944/5376/1344、浅瀬 17408/4608/1008。各LOD validation.errors=0、warnings=0、cyclesRendered=true、visualApproved=false、approved=false。
+- GitHub上の画像ファイル存在は確認したが、今回の実画像目視は未実施。Revision 3を写実合格・不合格と判定せず、従来のRevision 2不合格履歴を維持。品質回数を自動加算・リセットしない。2D配置・3D公開合格は宣言しない。
+- 次工程：滝・浅瀬それぞれ近中遠JPEGを実際に取得・目視し、形状/水面/泡/河床/岸境界/LODを審査。不合格なら根拠をマスタへ記録し、残回数内で原因別修正。川5/5停止、道路・岩5/5停止は維持。
+
 ## 2026-12-26 滝・浅瀬Revision 3生成開始
 - Revision 2のChatGPT実画像審査不合格記録は `8c7a1964`。生成器 `10232389` で滝の泡筋の太さ・長さ・立体オフセットと浅瀬の水面下小石メッシュを改善。川5/5停止維持。
 - GitHub Actions `51805545696`（並列自然生成）、`51805545695`（統合）がqueuedで起動確認。両方とも未完了。Revision 3のGLBと近中遠実画像をChatGPTが確認するまで承認・2D配置・3D公開は不可。
