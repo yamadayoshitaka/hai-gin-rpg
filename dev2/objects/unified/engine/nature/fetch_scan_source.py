@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 def get(url, limit):
-    with urllib.request.urlopen(url, timeout=60) as response:
+    request=urllib.request.Request(url, headers={"User-Agent":"SILVER-REIGN-DEV2/1.0 (github.com/yamadayoshitaka/hai-gin-rpg; asset research)"})
+    with urllib.request.urlopen(request, timeout=60) as response:
         if urlparse(response.geturl()).scheme != "https":
             raise ValueError("HTTPS_REQUIRED")
         raw=response.read(limit+1)
