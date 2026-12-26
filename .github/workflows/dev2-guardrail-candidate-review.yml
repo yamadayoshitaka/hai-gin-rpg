@@ -1,4 +1,5 @@
 name: DEV2 Blender guardrail candidate review
+# 2026-12-27 independent candidate-only parallel execution; no automatic visual approval.
 on:
   workflow_dispatch:
   push:
