@@ -17,8 +17,11 @@ def main():
   dest=out/('pass-'+str(n));dest.mkdir(exist_ok=True)
   cmd=[a.blender,'-b','-t','2','--python',str(script),'--',str(src),str(dest),a.category,str(n)]
   subprocess.run(cmd,check=True,timeout=900)
-  required=[dest/'candidate.glb',*[dest/(v+'.png') for v in ('near','mid','far')],dest/'candidate-review.json']
+  required=[dest/'candidate.glb',*[dest/(v+'.glb') for v in ('near','mid','far')],*[dest/(v+'.png') for v in ('near','mid','far')],dest/'candidate-review.json']
   if any(not f.is_file() or f.stat().st_size<100 for f in required):raise RuntimeError('MISSING_CANDIDATE_EVIDENCE')
+  review=json.loads((dest/'candidate-review.json').read_text())
+  if review.get('approved') is not False or review.get('placementAllowed') is not False or sorted(review.get('lod',{}))!=['far','mid','near']:
+   raise RuntimeError('UNSAFE_OR_INCOMPLETE_REVIEW_CONTRACT')
  (out/'SUMMARY.json').write_text(json.dumps({'category':a.category,'passes':a.passes,'approved':False,'placementAllowed':False,'photoInput':evidence,'next':'Review real near/mid/far renders; do not auto-approve'},indent=2)+'\n')
  print('TWO_PASS_MAX_CANDIDATE_GENERATION_COMPLETE; NOT_PHOTOREAL_APPROVED')
 if __name__=='__main__':main()
