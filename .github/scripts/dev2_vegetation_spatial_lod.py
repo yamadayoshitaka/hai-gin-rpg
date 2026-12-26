@@ -192,6 +192,25 @@ def foliage_card_feasibility(obj):
         record["alphaInputConnected"] = bool(record["alphaLinkedFrom"])
         record["textureChannels"] = {name: int(bpy.data.images[name].channels) for name in record["imageTextures"] if name in bpy.data.images}
         record["alphaMaskValidated"] = False
+        record["alphaPixelSamples"] = []
+        for name in record["imageTextures"]:
+            img = bpy.data.images.get(name)
+            if img is None or img.channels != 4:
+                continue
+            try:
+                width, height = img.size
+                # Read only a bounded sample; RGBA alone does not prove transparency.
+                total = width * height
+                step = max(1, total // 4096)
+                samples = [float(img.pixels[4 * i + 3]) for i in range(0, total, step)]
+                record["alphaPixelSamples"].append({
+                    "image": name, "sampleCount": len(samples),
+                    "min": round(min(samples), 5), "max": round(max(samples), 5),
+                    "transparentFraction": round(sum(a < 0.95 for a in samples) / len(samples), 5),
+                    "diagnosticOnly": True
+                })
+            except (RuntimeError, ValueError, IndexError, ZeroDivisionError) as exc:
+                record["alphaPixelSamples"].append({"image": name, "error": str(exc), "diagnosticOnly": True})
     return {"uvLayers":uv_layers,"materials":materials,"cardGenerationPermitted":False,"reason":"alpha pixels, UV correspondence and multi-view render must be validated"}
 
 def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
