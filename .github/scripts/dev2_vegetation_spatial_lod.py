@@ -365,6 +365,24 @@ def clustered_foliage_lod(foliage, object_from, target):
                         remove(live)
     raise RuntimeError(last_failure or "CLUSTER_NO_FEASIBLE_GROUPING")
 
+def clustered_foliage_budget_diagnostic(foliage, target):
+    """Compute coarsening feasibility without constructing Blender meshes."""
+    if target < 2:
+        return {"feasible": False, "reason": "CLUSTER_BUDGET_TOO_SMALL"}
+    levels = []
+    for factor in (1, 2, 4, 8, 16, 32):
+        groups = {}
+        for part in foliage:
+            cell = tuple(c // factor for c in part["cell"])
+            groups.setdefault(cell, []).append(part)
+        floor = sum(min(2, sum(p["cost"] for p in parts))
+                    for parts in groups.values())
+        levels.append({"factor": factor, "clusters": len(groups),
+                       "minimumTriangles": floor,
+                       "minimumFeasible": floor <= target})
+    return {"target": target, "levels": levels,
+            "anyMinimumFeasible": any(x["minimumFeasible"] for x in levels)}
+
 def canopy_occupancy(obj, span, divisions=8):
     """Measure occupied 3D canopy cells without inferring approval from triangles."""
     occupied=set()
