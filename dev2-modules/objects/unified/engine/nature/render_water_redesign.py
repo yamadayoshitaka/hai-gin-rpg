@@ -97,6 +97,22 @@ for key in ("shallows","waterfall"):
         bpy.context.scene.render.resolution_percentage=100
         bpy.context.scene.render.filepath=str(out/(key+"_"+lod+".png"))
         bpy.ops.render.render(write_still=True)
+        # Merge by material to reduce waterfall draw calls on mobile.
+        # Keep each material as a separate mesh so PBR water/foam remain distinct.
+        groups={}
+        for ob in copies:
+            mat=ob.data.materials[0] if ob.data.materials else None
+            groups.setdefault(mat.name if mat else "NONE",[]).append(ob)
+        merged=[]
+        for group in groups.values():
+            if len(group)==1:
+                merged.append(group[0]);continue
+            bpy.ops.object.select_all(action="DESELECT")
+            for ob in group:ob.select_set(True)
+            bpy.context.view_layer.objects.active=group[0]
+            bpy.ops.object.join()
+            merged.append(bpy.context.view_layer.objects.active)
+        copies=merged
         bpy.ops.object.select_all(action="DESELECT")
         for o in copies:o.select_set(True)
         bpy.context.view_layer.objects.active=copies[0]
