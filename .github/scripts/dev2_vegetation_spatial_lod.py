@@ -85,7 +85,7 @@ def prune_disconnected_structure(obj,target):
         raise RuntimeError(f"STRUCTURE_PRUNING_OVER_BUDGET: {tris(obj)} > {target}")
     return {"sourceStructuralComponents":len(components),"retainedStructuralTriangles":tris(obj)}
 
-def spatial_lod(original,budget,span):
+def spatial_lod(original,budget,span,level=0):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
     bmesh.ops.triangulate(bm,faces=list(bm.faces))
@@ -173,7 +173,7 @@ def spatial_lod(original,budget,span):
     canopy_scale=1.0
     if leaves and spent:
         total_foliage=sum(p["cost"] for p in foliage)
-        canopy_scale=min(2.6,max(1.0,math.sqrt(total_foliage/max(spent,1))))
+        canopy_scale=min((2.1,3.5,5.0)[level],max(1.0,math.sqrt(total_foliage/max(spent,1))))
         lb=bmesh.new()
         lb.from_mesh(leaves.data)
         unseen_leaves=set(lb.verts)
@@ -258,7 +258,7 @@ def main():
         source_coverage={v:silhouette_coverage("source",v) for v in ("front","rear")}
         stats=[]
         for level,budget in enumerate((12000,4000,1500)):
-            objs,diag=spatial_lod(original,budget,span)
+            objs,diag=spatial_lod(original,budget,span,level)
             target=folder/f"lod{level}.glb"
             object_counts=[{"name":o.name,"triangles":tris(o)} for o in objs]
             export(objs,target)
