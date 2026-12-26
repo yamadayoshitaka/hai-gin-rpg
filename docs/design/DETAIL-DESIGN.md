@@ -492,3 +492,7 @@ All three source jobs and contract succeeded. Actual ZIP artifacts inspected: bo
 
 ### Ground contact review — run 51898005357
 All three jobs succeeded. Artifacts 17893165070 (boulder), 17891683929 (rock), 17893065590 (cliff). Actual contact PNGs inspected at LOD0 and LOD2 front/rear: boulder has rear overhang/gap, rock appears comparatively well seated, cliff exposes cut edges and requires terrain embedding. Neutral diagnostic plane is not actual Elindor terrain. No final approval, placement or device performance verification. Next validate adjustable burial depth and cliff seam against registered terrain, preserving source geometry.
+
+
+### 接地深度暫定選定 — 51898718005
+大型岩 artifact 17892448131 の近景正背面比較を目視確認。最大外形寸法比20%で背面隙間が最も抑制される。小型岩2.5%、大型岩20%は診断平面上の暫定値であり正式承認ではない。山崖実行中。実地形・LOD全段・端末性能検証を残す。未承認配置禁止。
