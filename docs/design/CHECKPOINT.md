@@ -1,3 +1,8 @@
+## 2026-12-26 並列GLB構造監査強化
+- f3e60f09: GLBのbuffers[].byteLengthが正数なのにBINチャンクが存在しない場合、REQUIRED_BINARY_PAYLOAD_MISSINGをhard failureとして報告。全6カテゴリ共通のread-only監査。
+- bb1b28f1: 上記欠落を検出するユニットテスト追加。新Actions Runは確認時未検出で、CI成功は未確認。
+- 樹木Run 51943876957は4素材とも確認時in_progress。実画像合格・配置・公開は未実施。
+
 ## 2026-12-26 継続実行: Alphaサンプリング上限修正
 - Run 51943279038再確認: fir_sapling/island_tree_01/didelta_spinosa failure、fir_tree_01 in_progress（確認時）。
 - 0c76f94a: .github/scripts/dev2_vegetation_spatial_lod.py のRGBA実ピクセル診断を4096点上限に固定。既存のアルファ有無診断のメモリ/処理量を制限。新Runの検証・画像審査は未実施。
