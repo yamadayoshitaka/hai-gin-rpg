@@ -53,6 +53,23 @@ class GLBStructureTests(unittest.TestCase):
             self.assertEqual(result["jointCounts"], [])
             self.assertEqual(result["animations"], 0)
 
+    def test_reject_oversized_json_chunk(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "oversized.glb"
+            make_glb(path, {})
+            with path.open("r+b") as handle:
+                handle.seek(12)
+                handle.write(struct.pack("<I", 100000))
+            with self.assertRaisesRegex(ValueError, "GLB_JSON_CHUNK_LENGTH_INVALID"):
+                glb_structure(path)
+
+    def test_reject_json_array_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "array.glb"
+            make_glb(path, [])
+            with self.assertRaisesRegex(ValueError, "GLB_JSON_ROOT_INVALID"):
+                glb_structure(path)
+
     def test_reject_corrupt_length(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "broken.glb"
