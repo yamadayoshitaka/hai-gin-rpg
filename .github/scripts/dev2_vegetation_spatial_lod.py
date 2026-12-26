@@ -163,6 +163,7 @@ def main():
             target=folder/f"lod{level}.glb";export(objs,target)
             for o in objs:remove(o)
             actual=glb_count(target)
+            print("LOD_EXPORT_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"budget":budget,"exportedTriangles":actual,"objectTriangles":[{"name":o.name,"triangles":tris(o)} for o in objs],"diagnostics":diag}),flush=True)
             before=set(bpy.data.objects)
             bpy.ops.import_scene.gltf(filepath=str(target))
             imported=[o for o in bpy.data.objects if o not in before]
