@@ -381,3 +381,14 @@
 - 実装: `build_environment_action_audio.py` で現行マスタの `NATURE_REBUILD_RIVER_REVISION`、`NATURE_REBUILD_WATERFALL`、`NATURE_REBUILD_ROCK_REVISION` に対応する未承認テスト参照とオリジナル合成WAVを生成。`validate_object_action_audio.py` はオブジェクトID実在、アクション/音源ID一意性、参照整合、イベント時刻、ループ開始、出典、未承認のruntimeEnabled=falseを検査。
 - CI `dev2-environment-action-audio.yml` で論理値・WAVを検査。**実際の岩GLBの破砕・水面UV流動・写実音源・マスタ永続登録・個別ビューア再生・2D配置・3Dフィールド公開は未実装/未検証**。テスト音源を写実録音と偽らない。
 - 実ゲーム内実行は、当該GLBが個別写実合格・承認され、2D正本に配置された後のみ許可。未承認の現行22候補はマスタ上の候補のまま維持し、テスト参照を本番に昇格させない。
+
+## 2026-12-26 写実マップチップ制作・承認・2D配置の最新確定ゲート
+
+- 最優先の目標は**写実的な草原・道路・岩・森林床→承認→エリンドル単一2D正本保存→ゲーム3D実表示→ユーザー実機検証**。従来の仮アクション・音源は後順位。変更許可は `dev2-objects` のみ。旧DEV/STAGE/PROD/MAIN/OWを変更しない。
+- 無料・商用利用可能なBlender/Cycles、ambientCGのCC0写真測量PBR（個別出典・SHA・素材適合は証跡照合）、標準Pythonを用いる。 `fetch_ambientcg_photogrammetry.py` が許可リストの4種類を取得し、`validate_photoreal_pbr.py` がCC0メタデータ、原本画像3chとハッシュ検証（**ライセンスの真正性・写実合格の証明ではない**）。
+- `build_photoreal_terrain_blender.py` は1パスにつき3LOD GLB、Cycles near/mid/far画像、未承認review JSONを出す。`run_two_pass_photoreal.py` は最大1〜2パスで出力検査。`verify_photoreal_output.py` がGLBのglTF2形式・三角形数・LOD順序・PNG証拠を確認。2パスは現状**別候補生成であり、不合格原因を自動理解して回帰修正する完成ループではない**。実画像を毎回ChatGPTが確認して原因別修正をする。
+- `.github/workflows/dev2-two-pass-photoreal.yml` が4カテゴリを独立並列生成。Run **51884500627 は4生成ジョブすべて成功**、画像も実物審査済みで全4カテゴリ**不合格**。草の三角突起、草原の灰色地面、道路が見えない/道路・周辺の区別不足、岩の尖った結晶形、森林床の不自然な草を確認。CI成功と写実合格は厳密に区別。
+- 初回障害: Blender `read_factory_settings(use_empty=True)` 後の `world=None` を `89ea6951` で補修。Blender例外の終了コードを `3853c390` で修正。写真PBRの草原素材と道路の別verge PBR入力を `40a199c1` で変更、実画像合否は再検証必要。
+- `map-studio/approved-photoreal-pilot.mjs` は、4件全てに正規の登録済み合格証拠、active GLB/SHA、near/mid/far LOD、mobilePerformance=true が揃い、単一2D原本が空の時のみ、576セルの検証区画を2D正本へ書き出す実装。既存の `erindor-field.json` は `placements:[]`、未承認22件で**書込禁止**。 `approved-photoreal-pilot.test.mjs` でフェイルクローズと疑似承認fixtureのみのコンパイルを検証。疑似承認fixtureは絶対に本マスタに反映しない。
+- **絶対経路**: オブジェクト一覧（マスタ存在）→個別GLB/実画像近中遠審査→写真PBR・造形・継ぎ目・LOD・実機負荷を全合格→承認記録と正規GLB資産登録→2D正本保存→3D描画→検証。未合格は候補・Artif​actとして隔離。自動承認・無断2D配置・公開は禁止。既存5/5不合格候補（道路・川・滝・岩など）は再利用して6回目にせず、新構造方式の独立審査として扱う。
+- 次工程: 最新Actionsのエラー監査→4カテゴリの第1回実画像不合格原因に基づくメッシュ・写真PBR採用/ブレンド・草の曲線帯形状・岩の自然形状を修正→新Cycles3LOD画像を実確認→合格後のマスタ/GLB資産接続と実機計測→最後に承認/2D/3D。ゲーム公開は写実審査・実機性能・統合が揃うまで行わない。
