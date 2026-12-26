@@ -66,6 +66,15 @@ def add(data,mat):
     m.from_pydata(data["vertices"],[],data["faces"]);m.update()
     ob=bpy.data.objects.new(data["name"],m);bpy.context.collection.objects.link(ob)
     m.materials.append(mat)
+    # glTF requires UV coordinates for photo textures. Without UVs the CC0
+    # images are embedded but sample as an almost uniform dark patch.
+    if mat in (bed,bank):
+        uv=m.uv_layers.new(name="CC0_PBR_UV")
+        is_cliff=data["name"]=="PhotoPBR_RockCliff"
+        for poly in m.polygons:
+            for li in poly.loop_indices:
+                vertex=m.vertices[m.loops[li].vertex_index].co
+                uv.data[li].uv=(vertex.x*.72,vertex.z*.72 if is_cliff else vertex.y*.72)
     for face in m.polygons:face.use_smooth=True
     return ob
 
