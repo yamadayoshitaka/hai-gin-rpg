@@ -1,3 +1,5 @@
+- 2026-12-26 / 原因: 森林床の4回目の実Cycles目視で写真地面に重ねた葉が板/石片に見え、写真級品質が未達 / 変更: 写真PBR研究4件の独立Run・artifact・SHAと失敗理由を `photo_research_reviews.json` に記録し、残り1回を厳格ゲートで保護 / 対象: `photo_research_reviews.json`, `photo_research_gate.py`, `run_two_pass_photoreal.py`, workflow / SHA: (this checkpoint commit) / CI: commit後のRunで検証 / 未解決: 実葉写真alpha原本・写真級合格・Pixel 8a実測・正式2D→3D。
+
 ## 2026-12-26 水系構造再設計・光学回帰
 - 原因: 既存実画像で滝の白布状落水と浅瀬の不透明な水面が写実FAIL。
 - 変更: `render_water_redesign.py` の水・落水・泡のalpha/透過/色/roughness調整。コミット `84b13be1197029067cf41df1835d794bb744a3aa`。

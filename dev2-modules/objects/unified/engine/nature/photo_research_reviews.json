@@ -1,0 +1,62 @@
+{
+  "schema": "dev2-photo-pbr-human-qa-ledger-v1",
+  "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+  "category": "forestfloor",
+  "source": "ambientCG Ground053 (CC0, 3 photo-PBR channels)",
+  "maxVisualRevisions": 5,
+  "approved": false,
+  "placementAllowed": false,
+  "canonicalObjectUnchanged": "NATURE_REBUILD_FORESTFLOOR_REVISION",
+  "reviewPolicy": "Manual ChatGPT observation of actual Cycles renders; never auto-approve or overwrite previous failures.",
+  "attempts": [
+    {
+      "revision": 1,
+      "workflowRun": 51886226121,
+      "artifactId": 17886949327,
+      "glbNearSha256": "255c97bb185c433daca9d750e981de86b4a7d3ae9b559962ee8a96f234d641b7",
+      "cyclesNearSha256": "4357837255b4367a9171b529fe9f57dd2bbd7b406677a812d2ad65e79bade605",
+      "cyclesDetailSha256": null,
+      "reviewedOn": "2026-12-26",
+      "reviewer": "ChatGPT actual Cycles image visual inspection",
+      "result": "rejected",
+      "reason": "Photographic flat texture, no convincing microgeometry"
+    },
+    {
+      "revision": 2,
+      "workflowRun": 51888518432,
+      "artifactId": 17889011946,
+      "glbNearSha256": "4ed52bbe20f9c59ae88175fa08bb2e80771ece0c6956d664867f75ee5dd432c5",
+      "cyclesNearSha256": "6b58c25ddb0de0153d4035a99fb8a4c90e4be39d612a478967244893138bc259",
+      "cyclesDetailSha256": null,
+      "reviewedOn": "2026-12-26",
+      "reviewer": "ChatGPT actual Cycles image visual inspection",
+      "result": "rejected",
+      "reason": "Scattered thin dark fragments, near limited depth and mid flat"
+    },
+    {
+      "revision": 3,
+      "workflowRun": 51889030257,
+      "artifactId": 17888559704,
+      "glbNearSha256": "9f3c1e8e59ee5aa1d786303b3f17d8850d3b797acaa19ab10edbd6c21a8ef3a7",
+      "cyclesNearSha256": "2c0d9e46a5693b51b658ff86b9036be62af9b502122d2c5fb5e3222698bf1c55",
+      "cyclesDetailSha256": "10e8dd0a79e871cfcf2837c883bff81c3b1021c41aaceb2f5776e9414932d793",
+      "reviewedOn": "2026-12-26",
+      "reviewer": "ChatGPT actual Cycles image visual inspection",
+      "result": "rejected",
+      "reason": "Widened curled leaves resemble chips of stone and paper, not leaf silhouettes"
+    },
+    {
+      "revision": 4,
+      "workflowRun": 51889534169,
+      "artifactId": 17888629068,
+      "glbNearSha256": "7b565c2a5b3b850d6210b1c485ad5d9b9d354641348a02e9de40cabd8428a447",
+      "cyclesNearSha256": "885bfb500be3792fb9a97d92fd6b59c6a570c636e99fabecb8a9f75997babcd2",
+      "cyclesDetailSha256": "ebd9d46695f101aee0a4d38ace5f1dc76f075c70a2e1467896f944c6955c077b",
+      "reviewedOn": "2026-12-26",
+      "reviewer": "ChatGPT actual Cycles image visual inspection",
+      "result": "rejected",
+      "reason": "Seven-section organic leaves and UV selection retain hard chipped-rock look in macro; no true photographed leaf silhouette"
+    }
+  ],
+  "next": "One remaining iteration, only after obtaining and validating photographed isolated foliage/leaf alpha source; preserve canonical five-review history."
+}

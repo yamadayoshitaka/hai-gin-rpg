@@ -4,12 +4,14 @@ Example: python run_two_pass_photoreal.py --input /licensed-cc0 --output /tmp/qa
 import argparse, json, subprocess, sys
 from pathlib import Path
 from validate_photoreal_pbr import validate
+from photo_research_gate import assert_can_generate
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('--input',required=True);p.add_argument('--output',required=True)
  p.add_argument('--category',choices=['grassland','road','rock','forestfloor','sand','mud','cobblestone'],required=True)
  p.add_argument('--passes',type=int,choices=[1,2],default=1);p.add_argument('--blender',default='blender')
  a=p.parse_args();src=Path(a.input).resolve();out=Path(a.output).resolve()
+ assert_can_generate(a.category,a.passes)
  evidence=validate(src)
  script=Path(__file__).with_name('build_photoreal_terrain_blender.py')
  out.mkdir(parents=True,exist_ok=True)

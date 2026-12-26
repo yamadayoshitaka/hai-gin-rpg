@@ -19,6 +19,9 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/test_forestfloor_geometry.py'
       - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
       - 'dev2-modules/objects/unified/engine/nature/verify_photoreal_output.py'
+      - 'dev2-modules/objects/unified/engine/nature/photo_research_gate.py'
+      - 'dev2-modules/objects/unified/engine/nature/photo_research_reviews.json'
+      - 'dev2-modules/objects/unified/engine/nature/test_photo_research_gate.py'
       - 'dev2-modules/objects/map-studio/approved-photoreal-pilot.mjs'
       - 'dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs'
 permissions:
@@ -59,6 +62,7 @@ jobs:
       - name: Check deterministic curled leaf and twig geometry (CPU only)
         run: |
           python3 -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_forestfloor_geometry.py' -v
+          python3 -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_photo_research_gate.py' -v
           python3 -m py_compile dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py
       - name: Verify canonical 2D placement is blocked without visual approval
         run: |
