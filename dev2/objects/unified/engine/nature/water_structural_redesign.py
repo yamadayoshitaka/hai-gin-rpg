@@ -42,14 +42,22 @@ def waterfall():
         ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
                             lambda u,v:1.55-2.2*v+.05*math.sin(28*v+u*7+k),
                             segments=3))
+    # Low, irregular foam patches around the plunge point instead of tall needles.
     spray=[]
     for k in range(42):
-        theta=k*2.3999632297;r=.12+.65*math.sqrt((k+.5)/42)
-        x=r*math.cos(theta);y=.55*r*math.sin(theta)
-        spray.append({"name":"Spray_%02d"%k,
-                      "vertices":[(x-.02,y,-.64),(x+.02,y,-.64),
-                                  (x+.01,y-.03,-.46),(x-.01,y-.03,-.46)],
-                      "faces":[(0,1,2,3)]})
+        theta=k*2.3999632297
+        radius=.10+.65*math.sqrt((k+.5)/42)
+        x=radius*math.cos(theta)
+        y=.55*radius*math.sin(theta)
+        size=.045+.055*(1-radius)
+        height=-.633+.014*math.sin(k*1.8)
+        verts=[]
+        for i in range(8):
+            a=math.tau*i/8
+            radial=size*(.76+.24*math.sin(k*1.31+i*2.2))
+            verts.append((x+radial*math.cos(a),y+radial*.65*math.sin(a),height))
+        spray.append({"name":"FoamPatch_%02d"%k,
+                      "vertices":verts,"faces":[tuple(range(8))]})
     return {"ribbons":ribbons,"spray":spray,
             "pool_required":"terrain_fitted_nonrectangular",
             "photo_pbr_required":True}
