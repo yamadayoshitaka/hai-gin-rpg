@@ -798,3 +798,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - fir_sapling: LOD2前面 0.5055/0.5179/0.5291 < 0.55、LOD0/1は前後シルエット数値合格。island_tree_01: LOD1前後 0.5123/0.5023、LOD2前後 0.4992/0.4773 < 0.55。
 - didelta_spinosa: LOD1のクラスタ予算 4000 に対し 5997 でフォールバック起動したが、Blender `--python` のモジュール検索パスにより `ModuleNotFoundError: No module named 'dev2_spatial_island_selector'`。補助モジュールを `Path(__file__)` から明示ロードする修正 2770f1ab。
 - 修正後Run 51966307013 は4樹木すべてin_progress。再実行の合否は未確定。シルエット・樹冠・実画像・材質・性能の基準緩和なし。未承認品は2D/3D配置・統合公開しない。
+
+### 2026-12-27 Blenderフォールバック再発防止CI
+- 06023f23: Blenderスクリプト隣接モジュールの明示読込、フォールバック起動条件、樹冠品質ゲートを検査する静的契約テストを追加。
+- c34bdd29: 独立した軽量CI `dev2-blender-fallback-contract.yml` を追加。Run 51966484900 success。
+- 新規テストはPython構文/静的契約の検証であり、実GLBの画質や端末性能を保証しない。樹木生成 Run 51966307013 は4ジョブin_progress（確認時点）。写実合格・2D配置・公開は未実施。
