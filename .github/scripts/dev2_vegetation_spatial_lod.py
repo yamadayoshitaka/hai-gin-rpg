@@ -160,10 +160,12 @@ def main():
         stats=[]
         for level,budget in enumerate((12000,4000,1500)):
             objs,diag=spatial_lod(original,budget,span)
-            target=folder/f"lod{level}.glb";export(objs,target)
+            target=folder/f"lod{level}.glb"
+            object_counts=[{"name":o.name,"triangles":tris(o)} for o in objs]
+            export(objs,target)
             for o in objs:remove(o)
             actual=glb_count(target)
-            print("LOD_EXPORT_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"budget":budget,"exportedTriangles":actual,"objectTriangles":[{"name":o.name,"triangles":tris(o)} for o in objs],"diagnostics":diag}),flush=True)
+            print("LOD_EXPORT_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"budget":budget,"exportedTriangles":actual,"objectTriangles":object_counts,"diagnostics":diag}),flush=True)
             before=set(bpy.data.objects)
             bpy.ops.import_scene.gltf(filepath=str(target))
             imported=[o for o in bpy.data.objects if o not in before]
