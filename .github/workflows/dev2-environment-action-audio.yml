@@ -8,6 +8,7 @@ on:
       - 'dev2-modules/objects/unified/engine/validate_object_action_audio.py'
       - '.github/workflows/dev2-environment-action-audio.yml'
       - 'dev2-modules/objects/viewer.html'
+      - 'dev2-modules/objects/environment-action-3d-preview.html'
       - 'dev2-modules/objects/environment-action-audio-master.json'
 permissions:
   contents: read
@@ -46,6 +47,10 @@ jobs:
           assert all(not b['runtimeEnabled'] for b in master['objectBindings'])
           for token in ('environment-action-test','environment-action-audio-master.json','envAction.delayMs','isPhotorealisticApproved'):
               assert token in viewer,token
+          preview=Path('dev2-modules/objects/environment-action-3d-preview.html').read_text()
+          for token in ('BREAK_ROCK_TEST','FLOW_WATER_TEST','THREE.WebGLRenderer','impactFired','objectToTarget'):
+              assert token in preview,token
+          assert 'environment-action-3d-preview.html' in viewer
           print('OBJECT_FIRST_ACTION_MASTER_AND_VIEWER_PASS')
           PY
       - uses: actions/upload-artifact@v4
