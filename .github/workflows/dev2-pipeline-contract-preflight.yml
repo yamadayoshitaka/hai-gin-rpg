@@ -6,6 +6,7 @@ on:
     paths:
       - 'dev2-modules/objects/unified/engine/validate_pipeline_contract.py'
       - 'dev2-modules/objects/unified/engine/audit_mobile_glb.py'
+      - 'dev2-modules/objects/unified/engine/validate_character_action_audio.py'
       - 'dev2-modules/objects/registry.json'
       - '.github/workflows/dev2-parallel-nature-generation.yml'
       - '.github/workflows/dev2-pipeline-contract-preflight.yml'
@@ -19,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate candidate quality history and parallel generation safeguards
         run: python3 dev2-modules/objects/unified/engine/validate_pipeline_contract.py
+      - name: Verify candidate-only character, motion and audio contract
+        run: python3 dev2-modules/objects/unified/engine/validate_character_action_audio.py --selftest
       - name: Audit existing candidate GLB LOD without granting approval
         run: |
           python3 dev2-modules/objects/unified/engine/audit_mobile_glb.py \
