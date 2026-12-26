@@ -2,7 +2,17 @@
 import bpy, sys, json, bmesh, struct
 from pathlib import Path
 from mathutils import Vector
-src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument("source",type=Path)
+parser.add_argument("output",type=Path)
+parser.add_argument("--mode",choices=("all","overall","parts"),default="all")
+parser.add_argument("--shard-index",type=int,default=0)
+parser.add_argument("--shard-count",type=int,default=1)
+args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
+if not 0<=args.shard_index<args.shard_count: parser.error("invalid shard")
+if args.mode=="all" and args.shard_count!=1: parser.error("sharding requires parts mode")
+src,out=args.source,args.output
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 models=list(src.glob("*.gltf"))
@@ -20,10 +30,11 @@ for o in meshes:
                   "materials":[m.name for m in o.data.materials if m]})
 (out/"source-parts.json").write_text(json.dumps({"parts":parts,"approved":False,"placementAllowed":False,"individualSeparationVerified":False},indent=2))
 # Export named source mesh parts as isolated research candidates, not approved assets.
-if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
+if args.mode!="overall" and models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
     part_dir=out/"individual-candidates";part_dir.mkdir(exist_ok=True)
     part_stats=[]
     for index,o in enumerate(meshes):
+        if index % args.shard_count != args.shard_index: continue
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active=o
@@ -71,11 +82,12 @@ scene.render.engine="CYCLES";scene.cycles.samples=32
 scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
 # Render each named mesh in isolation, using its own bounds.
-if (out/"individual-candidates").is_dir():
+if args.mode!="overall" and (out/"individual-candidates").is_dir():
     scene.cycles.samples=8
     scene.render.resolution_percentage=50
     print("INDIVIDUAL_SCREENING",len(meshes),"meshes",flush=True)
     for index,o in enumerate(meshes):
+        if index % args.shard_count != args.shard_index: continue
         print("INDIVIDUAL_SCREENING_PART",index+1,len(meshes),flush=True)
         corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
         low=Vector(tuple(min(p[i] for p in corners) for i in range(3)))
@@ -121,6 +133,9 @@ if (out/"individual-candidates").is_dir():
     light.data.energy=700*size**2
     light.data.size=3*size
     light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
+if args.mode=="parts":
+    (out/"shard-complete.json").write_text(json.dumps({"index":args.shard_index,"count":args.shard_count,"approved":False,"placementAllowed":False}))
+    sys.exit(0)
 for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))]:
     cam.location=center+Vector(direction).normalized()*size*({"near":2.1,"mid":2.8,"far":3.6}[name])
     cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
