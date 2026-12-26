@@ -288,6 +288,9 @@ def clustered_foliage_lod(foliage, object_from, target):
     """
     if target < 2:
         raise RuntimeError(f"CLUSTER_BUDGET_TOO_SMALL: {target}")
+    feasibility = clustered_foliage_budget_diagnostic(foliage, target)
+    print("LOD_CLUSTER_BUDGET_DIAGNOSTIC",
+          json.dumps(feasibility, sort_keys=True), flush=True)
     last_failure = None
     for factor in (1, 2, 4, 8, 16, 32):
         groups = {}
