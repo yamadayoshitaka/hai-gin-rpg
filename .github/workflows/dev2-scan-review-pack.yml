@@ -1,0 +1,78 @@
+name: DEV2 existing scan review pack
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Existing complete scan candidate run
+        type: string
+        default: '51912458800'
+        required: true
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-scan-review-pack.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        asset: [boulder_01, celandine_01, dandelion_01, didelta_spinosa, fern_02, fir_sapling, fir_tree_01, flower_gazania, grass_bermuda_01, grass_medium_01, grass_medium_02, island_tree_01, large_castle_door, modular_fort_01, mountainside, rock_09]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: unapproved-scan-source-${{ matrix.asset }}
+          run-id: ${{ inputs.source_run_id || '51912458800' }}
+          github-token: ${{ github.token }}
+          path: input
+      - name: Prepare review pack
+        env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          python3 -c 'import PIL' || python3 -m pip install --break-system-packages Pillow
+          python3 dev2-modules/objects/unified/engine/nature/scan_review_pack.py input output --asset "$ASSET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unapproved-review-pack-${{ matrix.asset }}
+          path: output
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+  summary:
+    needs: pack
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unapproved-review-pack-*
+          path: packs
+      - name: Summarize all candidate reviews without approval
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          expected = ["boulder_01","celandine_01","dandelion_01","didelta_spinosa","fern_02","fir_sapling","fir_tree_01","flower_gazania","grass_bermuda_01","grass_medium_01","grass_medium_02","island_tree_01","large_castle_door","modular_fort_01","mountainside","rock_09"]
+          rows = [json.loads(p.read_text()) for p in sorted(Path("packs").glob("*/review-summary.json"))]
+          found = {r["asset"] for r in rows}
+          missing = sorted(set(expected)-found)
+          report = {"expected":expected,"completed":len(found),"missing":missing,"assets":rows,"approved":False,"placementAllowed":False}
+          Path("review-batch.json").write_text(json.dumps(report,indent=2))
+          print("REVIEW_PACKS",len(found),"/",len(expected),"MISSING",missing)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unapproved-review-batch-summary
+          path: review-batch.json
+          if-no-files-found: error
+          overwrite: true
+      - name: Fail incomplete coverage
+        run: python3 -c 'import json; assert not json.load(open("review-batch.json"))["missing"]'
