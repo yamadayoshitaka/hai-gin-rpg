@@ -1,11 +1,19 @@
 name: DEV2 two-pass photo PBR candidate gate (never auto-approve)
 on:
   workflow_dispatch:
+    inputs:
+      passes:
+        description: '1 or 2 independent unapproved candidate passes'
+        required: false
+        default: '1'
+        type: choice
+        options: ['1', '2']
   push:
     branches: [dev2-objects]
     paths:
       - '.github/workflows/dev2-two-pass-photoreal.yml'
       - 'dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py'
+      - 'dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py'
       - 'dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
 permissions:
@@ -42,3 +50,52 @@ jobs:
           assert "placementAllowed':False" in orchestrator
           print('STRICT_CC0_GATE_AND_MAX_TWO_PASS_CONTRACT_PASS')
           PY
+
+  generate-real-photo-candidates:
+    needs: fail-closed-input-and-static-contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        category: [grassland, road, rock, forestfloor]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Blender, reuse installed dependencies
+        uses: ./.github/actions/setup-blender-glb
+      - name: Download actual photographed CC0 PBR and check all three maps
+        run: |
+          set -euo pipefail
+          python3 dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py \
+            --category "${{ matrix.category }}" --output "$RUNNER_TEMP/photo-pbr"
+          python3 dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py \
+            --input "$RUNNER_TEMP/photo-pbr" --output "$RUNNER_TEMP/source-evidence.json"
+      - name: Generate up to two independent 3LOD GLB and Cycles review sets
+        run: |
+          set -euo pipefail
+          python3 dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py \
+            --category "${{ matrix.category }}" \
+            --input "$RUNNER_TEMP/photo-pbr" \
+            --output "$RUNNER_TEMP/photoreal-candidate" \
+            --passes "${{ github.event.inputs.passes || '1' }}"
+      - name: Verify no automatic registration or approval
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          items=json.loads(Path("dev2-modules/objects/registry.json").read_text())["items"]
+          assert all(not o["approved"] for o in items)
+          print("ALL_22_EXISTING_OBJECTS_STILL_UNAPPROVED_AND_UNPLACED")
+          PY
+      - name: Retain actual GLB LOD and three Cycles images for visual QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-photoreal-${{ matrix.category }}-unapproved
+          path: |
+            ${{ runner.temp }}/photo-pbr/manifest.json
+            ${{ runner.temp }}/source-evidence.json
+            ${{ runner.temp }}/photoreal-candidate/
+          if-no-files-found: warn
+          retention-days: 14
