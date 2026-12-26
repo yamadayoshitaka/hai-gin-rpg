@@ -58,7 +58,7 @@ export function assertApprovedGlbFiles(registry){
     ...['near','mid','far'].map(level=>row.lodModels[level])];
   for(const entry of all){
    const p=entry.repoPath;
-   if(typeof p!=='string'||!/^dev2-modules\\/objects\\/[A-Za-z0-9_./-]+\\.glb$/.test(p)||p.split('/').includes('..'))
+   if(typeof p!=='string'||!/^dev2-modules\/objects\/[A-Za-z0-9_./-]+\.glb$/.test(p)||p.split('/').includes('..'))
     throw Error('UNSAFE_APPROVED_ASSET_PATH:'+id);
    const file=new URL('../'+p.slice('dev2-modules/objects/'.length),import.meta.url);
    if(!existsSync(file))throw Error('APPROVED_GLB_MISSING:'+id+':'+p);
