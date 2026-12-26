@@ -64,7 +64,12 @@ blade_bs.inputs["Alpha"].default_value=1.0
 
 def terrain_height(x,y):
     # All tile borders taper to the same zero plane; displacement remains inside.
-    edge=(max(0,1-(abs(x)/4)**6)*max(0,1-(abs(y)/4)**6))
+    # Smoothstep on each border factor makes both height and normal continuous
+    # against a flat neighbor; this does not certify arbitrary terrain joins.
+    def border_factor(v):
+        t=max(0.0,min(1.0,1-(abs(v)/4)**6))
+        return t*t*(3-2*t)
+    edge=border_factor(x)*border_factor(y)
     h=(math.sin(x*1.2+y*.3)*.045+math.sin(y*2.1-x*.8)*.025+math.sin(x*3.3+y*.9)*.009)*edge
     if category=="road":
         center=.35*math.sin(y*.45)
@@ -286,7 +291,7 @@ for lod,segments in samples.items():
     "category":category,"pass":passno,"approved":False,
     "placementAllowed":False,"registrationReady":False,
     "requiresHumanVisualReview":True,"requiresPixel8aBenchmark":True,
-    "terrainEdges":"height_tapered_to_zero","lod":stats,
+    "terrainEdges":"height_and_first_derivative_tapered_to_zero","lod":stats,
     "photoInputGate":evidence,
     "knownLimitations":["Procedural grass blades are not photoscanned",
       "Forest-floor near/mid leaf and twig microgeometry samples CC0 photo PBR UVs, but no leaf silhouette scan is asserted",
