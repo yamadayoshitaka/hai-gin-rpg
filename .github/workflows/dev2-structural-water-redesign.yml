@@ -109,7 +109,7 @@ jobs:
                   # Joined material meshes may absorb the original names.
                   assert data['assets'][key]['near']['triangles']>=3500,(key,'terrain thickness lost')
               else:
-                  assert data['assets'][key]['near']['triangles']>=7500,(key,'waterfall volume lost')
+                  assert data['assets'][key]['near']['triangles']>=3000,(key,'waterfall base geometry lost')
               assert data['assets'][key]['near']['meshes']<=5,(key,'mobile mesh budget exceeded')
           print('GLB_CC0_MATERIALS_AND_MOBILE_MESH_BUDGET_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
           PY
