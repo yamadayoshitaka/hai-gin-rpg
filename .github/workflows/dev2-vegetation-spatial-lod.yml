@@ -32,7 +32,7 @@ jobs:
           path: input
       - name: Rebuild independent individuals
         timeout-minutes: 27
-        run: blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_vegetation_spatial_lod.py -- input/scan-source output --render-size 384
+        run: blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_vegetation_spatial_lod.py -- input/scan-source output --render-size 384 --cycles-samples 4
       - name: Audit generated LOD budgets and publish machine-readable gate
         if: ${{ success() }}
         shell: bash
