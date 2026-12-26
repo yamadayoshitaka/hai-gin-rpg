@@ -5,8 +5,8 @@ This creates UNAPPROVED research candidates only; no placement or review mutatio
 import math
 import random
 
-STATIONS=(0.0,.22,.48,.76,1.0)
-WIDTH=(.035,.73,1.0,.58,.015)
+STATIONS=(0.0,.20,.49,.78,1.0)
+WIDTH=(.045,.82,1.0,.72,.015)
 
 def generate_leaf_litter(count, seed, terrain_height):
     """Return combined low-profile curved leaf meshes and per-vertex UV samples."""
@@ -21,9 +21,9 @@ def generate_leaf_litter(count, seed, terrain_height):
         dx,dy=math.cos(theta),math.sin(theta)
         px,py=-dy,dx
         length=rng.uniform(.065,.185)
-        width=length*rng.uniform(.22,.43)
+        width=length*rng.uniform(.38,.66)
         bend=rng.uniform(-.21,.21)*length
-        arch=rng.uniform(.006,.033)
+        arch=rng.uniform(.004,.019)
         twist=rng.uniform(-.38,.38)
         photo_u=rng.uniform(.08,.92)
         photo_v=rng.uniform(.08,.92)
@@ -45,9 +45,9 @@ def generate_leaf_litter(count, seed, terrain_height):
                    +.005*abs(side)*math.sin(math.pi*t)**2
                    +twist*.011*side*(t-.5))
                 vertices.append((x,y,max(terrain_height(x,y)+.002,z)))
-                uv_span=.10*length
-                uvs.append((photo_u+du*(t-.5)*uv_span-dv*side*width*.22,
-                            photo_v+dv*(t-.5)*uv_span+du*side*width*.22))
+                uv_span=.12
+                uvs.append((photo_u+du*(t-.5)*uv_span-dv*side*width*.40,
+                            photo_v+dv*(t-.5)*uv_span+du*side*width*.40))
         for j in range(len(STATIONS)-1):
             for k in range(2):
                 a=base+j*3+k

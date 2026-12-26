@@ -75,6 +75,11 @@ def verify(folder):
         raise ValueError("GLB_TOO_LARGE_FOR_MOBILE_CANDIDATE")
     if len({summary[l]["render"]["sha256"] for l in LOD}) != 3:
         raise ValueError("DUPLICATE_REVIEW_IMAGES")
+    if review.get("category") == "forestfloor":
+        detail = inspect_png(folder / "detail.png")
+        if detail["sha256"] in {summary[l]["render"]["sha256"] for l in LOD}:
+            raise ValueError("DETAIL_RENDER_DUPLICATES_LOD_IMAGE")
+        summary["detail"] = detail
     summary["quality"] = "UNAPPROVED_VISUAL_AND_DEVICE_REVIEW_REQUIRED"
     return summary
 

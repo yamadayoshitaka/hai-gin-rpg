@@ -119,7 +119,7 @@ def add_forest_litter(lod):
     if category!="forestfloor" or lod=="far":
         return
     from forestfloor_geometry import generate_leaf_litter, generate_twig_litter
-    counts={"near":(1200,95),"mid":(190,20)}
+    counts={"near":(1500,36),"mid":(310,8)}
     leaves,twigs=counts[lod]
     for name,geometry in (
         ("curled_fallen_leaves",generate_leaf_litter(leaves,20261226+passno,terrain_height)),
@@ -137,6 +137,10 @@ def add_forest_litter(lod):
         obj=bpy.data.objects.new(name+"_"+lod,mesh)
         bpy.context.collection.objects.link(obj)
         obj.data.materials.append(mat)
+        if name=="curled_fallen_leaves":
+            for polygon in mesh.polygons:
+                polygon.use_smooth=True
+
 
 def add_road_surface(lod):
     """Curved photographic dirt track on continuous grass ground; avoid step-shaped road faces."""
@@ -250,6 +254,16 @@ for lod,segments in samples.items():
     cam.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
     bpy.context.scene.render.filepath=str(out/(lod+".png"))
     bpy.ops.render.render(write_still=True)
+    if category=="forestfloor" and lod=="near":
+        # Real close-up Cycles evidence: a full-tile render cannot verify leaf forms.
+        original_lens=camdata.lens
+        camdata.lens=55
+        cam.location=(1.05,-1.62,1.12)
+        target=Vector((0,0,.025))
+        cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+        bpy.context.scene.render.filepath=str(out/"detail.png")
+        bpy.ops.render.render(write_still=True)
+        camdata.lens=original_lens
     stats[lod]={"meshes":len(meshes),"triangles":sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons),"bytes":glb.stat().st_size}
 (out/"candidate-review.json").write_text(json.dumps({
     "category":category,"pass":passno,"approved":False,

@@ -18,6 +18,7 @@ def main():
   cmd=[a.blender,'-b','--python-exit-code','1','-t','2','--python',str(script),'--',str(src),str(dest),a.category,str(n)]
   subprocess.run(cmd,check=True,timeout=900)
   required=[dest/'candidate.glb',*[dest/(v+'.glb') for v in ('near','mid','far')],*[dest/(v+'.png') for v in ('near','mid','far')],dest/'candidate-review.json']
+  if a.category=='forestfloor':required.append(dest/'detail.png')
   if any(not f.is_file() or f.stat().st_size<100 for f in required):raise RuntimeError('MISSING_CANDIDATE_EVIDENCE')
   review=json.loads((dest/'candidate-review.json').read_text())
   if review.get('approved') is not False or review.get('placementAllowed') is not False or sorted(review.get('lod',{}))!=['far','mid','near']:
