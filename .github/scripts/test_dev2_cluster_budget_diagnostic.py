@@ -21,10 +21,14 @@ class ClusterBudgetDiagnosticTests(unittest.TestCase):
     def test_empty_canopy(self):
         report = diagnose([], 4000)
         self.assertTrue(report["anyMinimumFeasible"])
+        self.assertTrue(report["feasible"])
         self.assertEqual(report["levels"][0]["minimumTriangles"], 0)
 
     def test_budget_too_small(self):
-        self.assertFalse(diagnose([], 1)["feasible"])
+        report = diagnose([], 1)
+        self.assertFalse(report["feasible"])
+        self.assertFalse(report["anyMinimumFeasible"])
+        self.assertEqual(report["levels"], [])
 
     def test_coarsening_reduces_cluster_floor(self):
         foliage = [{"cell": (x, 0, 0), "cost": 10} for x in range(10)]
