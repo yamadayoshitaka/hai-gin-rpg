@@ -1,3 +1,10 @@
+## 2026-12-26 island_tree / fir_sapling 実画像審査
+- 旧Run 51943876957のartifact 17910822098 (island_tree_01) / 17910756737 (fir_sapling) をダウンロードし、source・LOD0・LOD1・LOD2の正面PNGを原本比較。LOD1/2では葉が脱落し、枝が露出するため写実不合格。
+- island_tree_01 part0: LOD0 front 0.6210/rear 0.6164; LOD1 0.4895/0.4827; LOD2 0.3800/0.3744（許容0.55〜1.45）。
+- fir_sapling part0 LOD1 0.5374/0.5608、LOD2 0.5360/0.5668。part1 LOD2 0.5332/0.5537、part2 LOD2 0.5016/0.5051。
+- 新方式Run 51944741797は4素材ジョブin_progress（確認時）。旧画像と新画像を混同しない。新方式の実画像合格は未確認。
+- 構造監査Run 51944425504は6カテゴリ全success。構造監査成功は写実品質合格を意味しない。
+
 ## 2026-12-26 樹冠空間分散LOD修正
 - a37314e9: Blender LOD生成器にtrim_foliage_spatiallyを追加。decimate/DISSOLVEで予算超過の場合、葉アイランドを8x8x8セルで分散保持し、残存セル数・アイランド数を診断記録。従来のcoverage/cost順の一括削除を代替。
 - 研究候補であり写実品質合格ではない。UV/マテリアル保持、カード生成なし、三角形数とシルエットのゲートは従来通り。新Runの成功・実画像審査は未確認。
