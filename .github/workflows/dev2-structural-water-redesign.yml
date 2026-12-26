@@ -32,6 +32,13 @@ jobs:
             fi
           fi
           blender --version | head -n 2
+          # Blender's glTF exporter imports numpy from Blender's own Python.
+          # Install only when its interpreter cannot import it.
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            timeout 150s sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 420s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print("BLENDER_NUMPY_READY", numpy.__version__)'
       - name: Render three real geometry LODs and export GLBs
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
