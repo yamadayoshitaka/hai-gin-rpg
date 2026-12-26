@@ -31,6 +31,7 @@ jobs:
           path: ${{ runner.temp }}/scan-source
           if-no-files-found: error
           retention-days: 14
+          overwrite: true
   render:
     needs: source
     runs-on: ubuntu-latest
@@ -64,6 +65,7 @@ jobs:
           path: ${{ runner.temp }}/scan-preview
           if-no-files-found: warn
           retention-days: 14
+          overwrite: true
   aggregate:
     needs: render
     runs-on: ubuntu-latest
@@ -100,3 +102,4 @@ jobs:
         with:
           name: unapproved-shard-coverage
           path: coverage.json
+          overwrite: true
