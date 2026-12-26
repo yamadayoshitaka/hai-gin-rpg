@@ -2327,3 +2327,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 樹木4素材LOD run 51921288080: fir_sapling/island_tree_01/fir_tree_01/didelta_spinosa の4ジョブが並列で再生成段階。結果は未確定。
 - 構造メッシュ削減上限超過は未解決。前回の診断ログに削除済みBlenderオブジェクト参照の不具合があり、削除前に数値を退避する修正 e481ba76 を実装済み。
 - 依然として正式写実合格0件、オブジェクト一覧の正式登録・2D配置・3D公開は未実施。旧環境変更なし。
+
+### 2026-12-26 原本全件成功・LOD構造限界（追加）
+- 原本生成 run 51920512660: contract + 16/16 source jobs successful, 16 artifacts saved. 原本成功は写実承認ではない。
+- 修正版LOD run 51921633585: fir_sapling / didelta_spinosa success; fir_tree_01 failed. fir_tree_01 LOD0=12000/12000 triangles; LOD1は構造部分だけで7496 triangles > total budget 4000。葉予算の再配分では解消不可、幹・枝の再構築が必要。island_tree_01 は確認時実行中。
+- 現時点の写実承認0件、正式2D配置/3D公開なし。未合格資産の公開禁止を維持。
