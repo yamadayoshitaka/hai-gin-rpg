@@ -5,10 +5,10 @@ This creates UNAPPROVED research candidates only; no placement or review mutatio
 import math
 import random
 
-STATIONS=(0.0,.20,.49,.78,1.0)
-WIDTH=(.045,.82,1.0,.72,.015)
+STATIONS=(0.0,.14,.32,.50,.68,.86,1.0)
+WIDTH=(.02,.44,.84,1.0,.81,.37,.01)
 
-def generate_leaf_litter(count, seed, terrain_height):
+def generate_leaf_litter(count, seed, terrain_height, uv_accept=None):
     """Return combined low-profile curved leaf meshes and per-vertex UV samples."""
     if type(count) is not int or not 0 <= count <= 1800:
         raise ValueError("FOREST_LEAF_COUNT_BUDGET")
@@ -25,17 +25,23 @@ def generate_leaf_litter(count, seed, terrain_height):
         bend=rng.uniform(-.21,.21)*length
         arch=rng.uniform(.004,.019)
         twist=rng.uniform(-.38,.38)
-        photo_u=rng.uniform(.15,.85)
-        photo_v=rng.uniform(.15,.85)
+        # Select leaf-colored pixels only from the verified source photo, never from fake assets.
+        for attempt in range(16):
+            photo_u=rng.uniform(.15,.85)
+            photo_v=rng.uniform(.15,.85)
+            if uv_accept is None or uv_accept(photo_u,photo_v):
+                break
         uv_angle=rng.random()*math.tau
         du,dv=math.cos(uv_angle),math.sin(uv_angle)
+        edge_phase=rng.random()*math.tau
         base=len(vertices)
         for j,t in enumerate(STATIONS):
             along=(t-.46)*length
             shift=bend*math.sin(math.pi*t)
             cx=ox+dx*along+px*shift
             cy=oy+dy*along+py*shift
-            span=width*WIDTH[j]*.5
+            serration=1+.065*math.sin(7.3*t*math.pi+edge_phase)*math.sin(math.pi*t)
+            span=width*WIDTH[j]*.5*serration
             for k,side in enumerate((-1,0,1)):
                 x=cx+px*span*side
                 y=cy+py*span*side
@@ -43,7 +49,8 @@ def generate_leaf_litter(count, seed, terrain_height):
                 z=(terrain_height(x,y)+.004
                    +arch*math.sin(math.pi*t)**2
                    +.005*abs(side)*math.sin(math.pi*t)**2
-                   +twist*.011*side*(t-.5))
+                   +twist*.011*side*(t-.5)
+                   +.0045*(1-abs(side))*math.sin(math.pi*t))
                 vertices.append((x,y,max(terrain_height(x,y)+.002,z)))
                 uv_span=.12
                 uvs.append((photo_u+du*(t-.5)*uv_span-dv*side*width*.40,

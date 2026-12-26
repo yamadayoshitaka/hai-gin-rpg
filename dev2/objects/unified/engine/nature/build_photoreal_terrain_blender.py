@@ -119,10 +119,27 @@ def add_forest_litter(lod):
     if category!="forestfloor" or lod=="far":
         return
     from forestfloor_geometry import generate_leaf_litter, generate_twig_litter
-    counts={"near":(1500,36),"mid":(310,8)}
+    counts={"near":(1200,24),"mid":(220,6)}
     leaves,twigs=counts[lod]
+    color_name=manifest["maps"]["baseColor"]["file"]
+    node=next((node for node in mat.node_tree.nodes
+               if node.type=="TEX_IMAGE" and node.image
+               and node.image.filepath.endswith(color_name)),None)
+    if node is None:raise ValueError("VERIFIED_CC0_FOREST_COLOR_IMAGE_REQUIRED")
+    photo=node.image
+    width,height=photo.size
+    channels=photo.channels
+    if width<128 or height<128 or channels<3:raise ValueError("INVALID_FOREST_PHOTO_PIXELS")
+    def photo_leaf_uv(u,v):
+        # Prefer warm brown photographed regions, not gray mineral-like photo fragments.
+        x=min(width-1,max(0,int(u*(width-1))))
+        y=min(height-1,max(0,int(v*(height-1))))
+        offset=(y*width+x)*channels
+        pixels=photo.pixels
+        red,green,blue=pixels[offset],pixels[offset+1],pixels[offset+2]
+        return red>.12 and red>green*1.07 and red>blue*1.12
     for name,geometry in (
-        ("curled_fallen_leaves",generate_leaf_litter(leaves,20261226+passno,terrain_height)),
+        ("curled_fallen_leaves",generate_leaf_litter(leaves,20261226+passno,terrain_height,photo_leaf_uv)),
         ("irregular_fallen_twigs",generate_twig_litter(twigs,20261226+passno*9,terrain_height))
     ):
         vertices,faces,uvs=geometry
