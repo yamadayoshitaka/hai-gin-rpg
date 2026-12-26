@@ -51,10 +51,13 @@ jobs:
           python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
       - uses: ./.github/actions/setup-blender-glb
       - name: Render imported model photos
+        timeout-minutes: 24
         run: |
           blender -b --python-exit-code 1 -t 2 --python dev2-modules/objects/unified/engine/nature/render_scan_preview.py -- "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview"
       - uses: actions/upload-artifact@v4
+        if: ${{ always() && !cancelled() }}
         with:
+          if-no-files-found: warn
           name: unapproved-scan-source-${{ matrix.asset }}
           path: |
             ${{ runner.temp }}/scan-source
