@@ -380,7 +380,9 @@ def clustered_foliage_lod(foliage, object_from, target):
 def clustered_foliage_budget_diagnostic(foliage, target):
     """Compute coarsening feasibility without constructing Blender meshes."""
     if target < 2:
-        return {"feasible": False, "reason": "CLUSTER_BUDGET_TOO_SMALL"}
+        return {"feasible": False, "anyMinimumFeasible": False,
+                "levels": [], "target": target,
+                "reason": "CLUSTER_BUDGET_TOO_SMALL"}
     levels = []
     for factor in (1, 2, 4, 8, 16, 32):
         groups = {}
@@ -392,8 +394,9 @@ def clustered_foliage_budget_diagnostic(foliage, target):
         levels.append({"factor": factor, "clusters": len(groups),
                        "minimumTriangles": floor,
                        "minimumFeasible": floor <= target})
+    feasible = any(x["minimumFeasible"] for x in levels)
     return {"target": target, "levels": levels,
-            "anyMinimumFeasible": any(x["minimumFeasible"] for x in levels)}
+            "feasible": feasible, "anyMinimumFeasible": feasible}
 
 def canopy_occupancy(obj, span, divisions=8):
     """Measure occupied 3D canopy cells without inferring approval from triangles."""
