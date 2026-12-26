@@ -1,0 +1,47 @@
+name: DEV2 character rig and walk diagnostic (candidate only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/build_character_motion_candidate_blender.py'
+      - 'dev2-modules/objects/unified/engine/validate_character_action_audio.py'
+      - '.github/workflows/dev2-character-motion-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  rig-motion-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender if installed, install only if missing
+        run: |
+          if command -v blender >/dev/null 2>&1; then
+            blender --version | head -n 2
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y blender
+          fi
+      - name: Generate rigged diagnostic GLB with walking animation
+        run: |
+          blender -b --python dev2-modules/objects/unified/engine/build_character_motion_candidate_blender.py -- --output "$RUNNER_TEMP/character-diagnostic"
+      - name: Validate candidate contract and exported GLB
+        run: |
+          python3 dev2-modules/objects/unified/engine/validate_character_action_audio.py --input "$RUNNER_TEMP/character-diagnostic/motion_contract.json"
+          python3 - "$RUNNER_TEMP/character-diagnostic/character_motion_candidate.glb" <<'PY'
+          import importlib.util,sys
+          spec=importlib.util.spec_from_file_location("audit","dev2-modules/objects/unified/engine/audit_mobile_glb.py")
+          mod=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          result=mod.inspect(sys.argv[1])
+          print(result)
+          assert result["skins"]>=1 and result["skinned_primitives"]>=1 and result["animations"]>=1 and result["triangles"]>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-character-motion-diagnostic-unapproved
+          path: ${{ runner.temp }}/character-diagnostic/
+          if-no-files-found: warn
+          retention-days: 7
