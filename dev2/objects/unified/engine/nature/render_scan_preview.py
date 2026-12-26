@@ -104,6 +104,24 @@ for level,budget in enumerate((12000,4000,1500)):
     ground=bpy.context.object
     mat=bpy.data.materials.new("Diagnostic neutral ground")
     mat.diffuse_color=(0.18,0.19,0.16,1)
+    mat.use_nodes=True
+    nodes=mat.node_tree.nodes
+    links=mat.node_tree.links
+    shader=nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value=0.88
+    noise=nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value=18
+    noise.inputs["Detail"].default_value=4
+    ramp=nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color=(0.065,0.045,0.025,1)
+    ramp.color_ramp.elements[1].color=(0.22,0.19,0.10,1)
+    links.new(noise.outputs["Fac"],ramp.inputs[0])
+    links.new(ramp.outputs["Color"],shader.inputs["Base Color"])
+    bump=nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value=0.25
+    bump.inputs["Distance"].default_value=size*0.008
+    links.new(noise.outputs["Fac"],bump.inputs["Height"])
+    links.new(bump.outputs["Normal"],shader.inputs["Normal"])
     ground.data.materials.append(mat)
     for depth in (() if models[0].stem in {'rock_09','boulder_01','mountainside'} else (0.025,0.10,0.20)):
         ground.location.z=lo.z+size*depth
