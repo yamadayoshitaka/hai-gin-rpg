@@ -3,7 +3,7 @@ name: DEV2 parallel nature candidate generation
 on:
   workflow_dispatch:
   push:
-    branches: [dev2-objects]
+    branches: [dev2-objects, dev2-all-assets-parallel-20261227]
     paths:
       - '.github/workflows/dev2-parallel-nature-generation.yml'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev2-objects
+          ref: ${{ github.ref_name }}
       - name: Check selected recipes and revision limit
         env:
           NATURE_KEYS: ${{ matrix.keys }}
@@ -154,7 +154,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev2-objects
+          ref: ${{ github.ref_name }}
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
