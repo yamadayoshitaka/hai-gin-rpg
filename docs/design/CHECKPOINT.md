@@ -1,3 +1,10 @@
+## 2026-12-26 水系写真PBR UV・落水面再設計
+- 原因分析: 旧GLBはCC0画像を内包していたが、Blender生成メッシュに明示的UVがなく、岩壁の写真模様が表示されず黒い平板に見える可能性。実画像の黒い岩壁は確認済み、UV欠落自体は新検査で判定予定。
+- render_water_redesign.pyでGround021河床/岸およびRock051岩壁にCC0_PBR_UVを生成（commit 33afb8f9e05a7c5928e760f0713edd607d7f3c6c）。岩壁はX/Z、河床/岸はX/Y投影。
+- water_structural_redesign.pyで滝7本のリボン幅を増加し、幅のゆらぎと横断分割7へ変更（commit f1f44b7735405edc6a2578be47c3de137bf498a9）。細い線から重なった落水面を目指すが実画像判定前。
+- CIでGLB glTF primitiveのTEXCOORD_0存在を検証（commit 79e3463950ad7ae96d346510bb9915141aff2b2f）。写真素材を内包するだけでは合格不可。
+- 最新の修正を含むActionsの成功・実画像・品質PASSは未確認。旧資産5/5履歴と新方式未承認、2D未配置を維持。
+
 ## 2026-12-26 滝の岩壁写真PBRをCycles実画像で審査
 - Run 51872473949 SUCCESS、artifact 17882566114。滝/浅瀬の近中遠計6枚を実際に確認。
 - GLB JSON実検査: waterfall_near.glb にCC0_Rock051_WetBankのbaseColorTextureと画像3枚を内包。shallows_near.glb にCC0_Ground021_RiverbedとCC0_Rock051_WetBankのbaseColorTextureと画像6枚を内包。ダウンロードだけでなくGLB内材質接続まで実証。
