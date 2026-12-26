@@ -178,13 +178,13 @@ def spatial_lod(original,budget,span,level=0):
     vertices=[];faces_out=[];uvs=[];material_ids=[]
     uv_layer=bm.loops.layers.uv.active
     for part in card_parts:
-        face=min(part["faces"],key=lambda x:x.index)
+        face=max(part["faces"],key=lambda x:x.calc_area())
         if len(face.verts)!=3:continue
         base=len(vertices)
         center=sum((v.co for v in face.verts),Vector())/3
         for loop in face.loops:
             # Preserve original UV and texture; no synthetic solid-color canopy.
-            vertices.append(tuple(center+(loop.vert.co-center)*1.0))
+            vertices.append(tuple(center+(loop.vert.co-center)*min(3.0,max(1.0,math.sqrt(sum(f.calc_area() for f in part["faces"])/max(face.calc_area(),1e-12))))))
             uvs.append(tuple(loop[uv_layer].uv) if uv_layer else (0.0,0.0))
         faces_out.append((base,base+1,base+2))
         material_ids.append(face.material_index)
