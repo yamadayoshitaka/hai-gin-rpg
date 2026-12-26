@@ -1,5 +1,5 @@
 """Blender headless scan preview, preserving imported geometry and materials."""
-import bpy, sys, json, bmesh
+import bpy, sys, json, bmesh, struct
 from pathlib import Path
 from mathutils import Vector
 src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
@@ -42,6 +42,22 @@ for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))
 def triangles(o):
     o.data.calc_loop_triangles()
     return len(o.data.loop_triangles)
+def exported_triangles(path):
+    with path.open("rb") as stream:
+        magic,version,length=struct.unpack("<4sII",stream.read(12))
+        chunk,kind=struct.unpack("<I4s",stream.read(8))
+        if magic!=b"glTF" or version!=2 or kind!=b"JSON" or length!=path.stat().st_size:
+            raise RuntimeError("INVALID_GLB")
+        doc=json.loads(stream.read(chunk))
+    count=0
+    for node in doc.get("nodes",[]):
+        if "mesh" not in node: continue
+        for primitive in doc["meshes"][node["mesh"]]["primitives"]:
+            if primitive.get("mode",4)!=4: raise RuntimeError("NON_TRIANGLE_PRIMITIVE")
+            accessor=primitive.get("indices",primitive["attributes"]["POSITION"])
+            count+=doc["accessors"][accessor]["count"]//3
+    return count
+
 stats=[]
 mesh_diagnostics=[]
 for level,budget in enumerate((12000,4000,1500)):
@@ -74,8 +90,9 @@ for level,budget in enumerate((12000,4000,1500)):
     for o in copies:o.select_set(True)
     target=out/("lod%d.glb"%level)
     bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True,export_image_format="AUTO",export_jpeg_quality=80)
-    actual=sum(triangles(o) for o in copies)
-    stats.append({"level":level,"faces":actual,"triangles":actual,"budget":budget,"budgetPassed":actual<=budget,"bytes":target.stat().st_size})
+    actual=exported_triangles(target)
+    mesh_actual=sum(triangles(o) for o in copies)
+    stats.append({"level":level,"faces":mesh_actual,"triangles":actual,"meshTriangles":mesh_actual,"budget":budget,"budgetPassed":actual<=budget,"bytes":target.stat().st_size})
     for o in meshes:o.hide_render=True
     for view,direction in [("near",(1,-1,0.7)),("rear",(-1,1,0.7))]:
         cam.location=center+Vector(direction).normalized()*size*2.1
@@ -85,3 +102,5 @@ for level,budget in enumerate((12000,4000,1500)):
     for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
 (out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats,"meshDiagnostics":mesh_diagnostics},indent=2))
+
+(out/"review.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"meshCount":len(meshes),"source":"imported glTF","lodGenerated":len(stats)==3,"lodBudgetPassed":all(s["budgetPassed"] for s in stats),"visualReviewRequired":True,"devicePerformanceVerified":False},indent=2))
