@@ -1,0 +1,44 @@
+name: DEV2 two-pass photo PBR candidate gate (never auto-approve)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-two-pass-photoreal.yml'
+      - 'dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py'
+      - 'dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
+permissions:
+  contents: read
+jobs:
+  fail-closed-input-and-static-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify strict CC0 photographic PBR gate and two-pass design
+        run: |
+          python3 - <<'PY'
+          import importlib.util, tempfile, json
+          from pathlib import Path
+          p=Path('dev2-modules/objects/unified/engine/nature')
+          spec=importlib.util.spec_from_file_location('gate',p/'validate_photoreal_pbr.py')
+          mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+          with tempfile.TemporaryDirectory() as d:
+              root=Path(d)
+              try:mod.validate(root)
+              except FileNotFoundError:pass
+              else:raise AssertionError('missing source must fail')
+              (root/'manifest.json').write_text(json.dumps({'license':'unknown','captureMethod':'procedural'}))
+              try:mod.validate(root)
+              except ValueError as e:assert 'REAL_PHOTO_CC0_REQUIRED' in str(e)
+              else:raise AssertionError('procedural source must fail')
+          generator=(p/'build_photoreal_terrain_blender.py').read_text()
+          orchestrator=(p/'run_two_pass_photoreal.py').read_text()
+          assert "if passno not in (1,2)" in generator
+          assert "choices=[1,2]" in orchestrator
+          assert "bpy.ops.export_scene.gltf" in generator
+          assert "bpy.ops.render.render(write_still=True)" in generator
+          assert "placementAllowed':False" in orchestrator
+          print('STRICT_CC0_GATE_AND_MAX_TWO_PASS_CONTRACT_PASS')
+          PY
