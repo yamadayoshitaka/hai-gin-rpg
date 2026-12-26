@@ -6,8 +6,6 @@ on:
     paths:
       - '.github/workflows/dev2-vegetation-spatial-lod.yml'
       - '.github/scripts/dev2_vegetation_spatial_lod.py'
-      - '.github/scripts/dev2_lod_failure_summary.py'
-      - '.github/scripts/test_dev2_lod_failure_summary.py'
       - '.github/workflows/dev2-scan-source.yml'
 permissions:
   contents: read
