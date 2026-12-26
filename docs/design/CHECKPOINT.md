@@ -1,3 +1,10 @@
+## 2026-12-26 水系Revision 5/5 実画像審査・構造再設計移行
+- Run 51869382750 attempt 1 はambientCG Rock051ダウンロード4回timeoutで失敗。failed jobのみ再実行 attempt 2 はsuccess。water artifact 17881154266 から waterfall/shallows の near/mid/far 6枚を取得しChatGPTが実画像を目視。
+- 滝：水は連続した布/膜状、滝壺は四角い平面、乱流・泡・飛沫の一体感なし。近中遠すべて写実基準不合格。
+- 浅瀬：灰色の粒状矩形板、水面の透明感と川底の分離、自然な岸の形状なし。近中遠すべて不合格。
+- registry.json commit 1ca2052b07e829dce021d11502d88e407553e0c8 にて2件とも cycle=5、visualReview=rejected、photorealRevisionState=redesign_required、approved/active/registrationReady=false。6回目の同方式再生成禁止。
+- 次工程：水系をメッシュ構造・透明材質・水底・岸・泡粒子の独立構成から再設計し、別方式として設計レビュー。未合格GLBは2D正本へ配置しない。旧環境・既存良品変更なし。
+
 ## 2026-12-26 水系 Revision 5 最終生成器改修（実画像判定待ち）
 - build_nature_blender.py を変更（commit 83022a02edf022c4d7819fdb65715dd9eb1e130b）。浅瀬に glTF 互換の半透明DITHERED水面、蛇行した岸端と縦端の変化。滝には飛沫の独立メッシュと滝壺水面を追加。
 - Rev4の実画像不合格と4/5の履歴を維持。Rev5は実際の近中遠レンダリングを確認するまで未判定。承認/配置/公開不可。Rev5不合格なら自動6回目を禁止し構造再設計へ移行。
