@@ -170,42 +170,39 @@ def spatial_lod(original,budget,span,level=0):
     # per foliage component across the original canopy. Unlike island pruning,
     # this retains the spatial positions of many more leaf clusters.
     # Each triangle is a textured card with its original material and UV.
+    # Preserve complete source leaf islands, their outlines, UVs and material
+    # instead of replacing each island with a stretched single triangle.
+    # Use deterministic spatially distributed selection under the hard budget.
     card_budget=actual_leaf_budget
-    card_parts=sorted(foliage,key=lambda p:(p["cell"],p["first"]))
-    if len(card_parts)>card_budget:
-        # Deterministic even sampling across the complete component population.
-        card_parts=[card_parts[min(len(card_parts)-1,int((i+0.5)*len(card_parts)/card_budget))] for i in range(card_budget)]
-    vertices=[];faces_out=[];uvs=[];material_ids=[]
-    uv_layer=bm.loops.layers.uv.active
-    for part in card_parts:
-        face=max(part["faces"],key=lambda x:x.calc_area())
-        if len(face.verts)!=3:continue
-        base=len(vertices)
-        center=sum((v.co for v in face.verts),Vector())/3
-        for loop in face.loops:
-            # Preserve original UV and texture; no synthetic solid-color canopy.
-            vertices.append(tuple(center+(loop.vert.co-center)*min((3.4,3.8,5.0)[level],max(1.0,math.sqrt(sum(f.calc_area() for f in part["faces"])/max(face.calc_area(),1e-12))))))
-            uvs.append(tuple(loop[uv_layer].uv) if uv_layer else (0.0,0.0))
-        faces_out.append((base,base+1,base+2))
-        material_ids.append(face.material_index)
-    leaves=None
-    if faces_out:
-        mesh=bpy.data.meshes.new("uv-foliage-cards")
-        mesh.from_pydata(vertices,[],faces_out)
-        mesh.update()
-        for mat in original.data.materials:mesh.materials.append(mat)
-        uv=mesh.uv_layers.new(name="UVMap")
-        for polygon,material_id in zip(mesh.polygons,material_ids):
-            polygon.material_index=material_id
-            for li in polygon.loop_indices:
-                uv.data[li].uv=uvs[mesh.loops[li].vertex_index]
-        leaves=bpy.data.objects.new("distributed-uv-foliage-cards",mesh)
-        bpy.context.scene.collection.objects.link(leaves)
+    leaf_buckets={}
+    for part in foliage:
+        leaf_buckets.setdefault(part["cell"],[]).append(part)
+    for bucket in leaf_buckets.values():
+        bucket.sort(key=lambda p:(p["cost"],-p["coverageScore"],p["first"]))
+    chosen=[];remaining=card_budget
+    active=sorted(leaf_buckets)
+    while active and remaining>0:
+        next_active=[]
+        for cell in active:
+            bucket=leaf_buckets[cell]
+            # Prefer an entire small island rather than a triangle fragment.
+            eligible=next((i for i,p in enumerate(bucket) if p["cost"]<=remaining),None)
+            if eligible is not None:
+                part=bucket.pop(eligible)
+                chosen.append(part)
+                remaining-=part["cost"]
+            if bucket:next_active.append(cell)
+        if len(next_active)==len(active) and not any(
+            p["cost"]<=remaining for c in next_active for p in leaf_buckets[c]
+        ):break
+        active=next_active
+    leaves=object_from(chosen,"complete-uv-foliage-islands")
+    faces_out=[None]*sum(p["cost"] for p in chosen)
     canopy_scale=1.0
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"distributed_source_uv_triangle_cards","generatedCards":len(faces_out)}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(selected),"retainedFoliageTriangles":spent,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"complete_source_uv_foliage_islands","generatedCards":len(faces_out)}
 
 def glb_count(path):
     with path.open("rb") as f:
