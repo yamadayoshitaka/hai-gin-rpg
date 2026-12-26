@@ -49,6 +49,20 @@ jobs:
           ASSET: ${{ matrix.asset }}
         run: |
           python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
+      - name: Verify downloaded source exists before rendering
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          source = Path(os.environ["RUNNER_TEMP"]) / "scan-source"
+          files = list(source.rglob("*.gltf")) + list(source.rglob("*.glb"))
+          if not files:
+              raise SystemExit("SOURCE_MODEL_MISSING")
+          if any(f.stat().st_size == 0 for f in files):
+              raise SystemExit("SOURCE_MODEL_EMPTY")
+          print("Source models:", [(str(f.relative_to(source)), f.stat().st_size) for f in files])
+          PY
       - uses: ./.github/actions/setup-blender-glb
       - name: Render imported model photos
         timeout-minutes: 24
