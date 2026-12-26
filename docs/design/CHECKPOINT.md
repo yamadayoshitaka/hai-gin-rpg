@@ -1,3 +1,7 @@
+## 2026-12-26 共通品質の画像証拠・サイズ・境界監査
+- 7e93091c: dev2_universal_quality.pyに原本/候補GLBバイト数、容量比、ワールド座標のAABB、品質ゲート別JSONを追加。front/back/left/rightの4枚PNG存在を検証し、不足時はFOUR_VIEW_RENDER_INCOMPLETEで失敗。写実審査は常にfalse、正式配置/公開不可。
+- 樹冠LOD Run 51947681987は確認時3ジョブ進行中、didelta_spinosa不合格。共通バッチのActions実行検証は未実施。画像生成コードがBlender実機で動作することは未確認。
+
 ## 2026-12-26 共通品質バッチ4分割並列化
 - eddd869a: dev2-universal-quality.ymlをmatrix.shard=[0,1,2,3]、fail-fast:falseで4ジョブ並列化。入力GLBのソート順インデックスを4で剰余分配し、shard固有名で未承認成果物を保存。GLBが4件未満の場合の空shardを許容。
 - 各shard内は逐次・失敗隔離、全ジョブの実画像とレポートは未承認。実際のworkflow_dispatch成功・性能向上は未検証。
