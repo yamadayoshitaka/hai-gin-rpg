@@ -1,3 +1,7 @@
+## 2026-12-26 LOD横断診断のフェイルクローズ修正
+- 933150a4: .github/scripts/dev2_lod_failure_summary.py を実際のrebuild-review.jsonのsilhouetteCoverageRatio形式に整合。各partのLOD0/1/2の欠落を検出し、LOD別固定上限12000/4000/1500と実三角形数を再検証。expectedParts未設定・0・不一致を不合格とする。photorealApproved/placementAllowed/publicationAllowedは常にfalse。
+- Run 51949451866の既知の4件失敗は未解消。新スクリプトのCIテスト・GLB画像の実審査・他カテゴリ並列実行・正式配置は未実施。
+
 ## 2026-12-26 最新樹冠Run 51949451866 実ログ確定
 - head efe61428。4ジョブ全件completed/failure。fir_saplingは生成成功・品質監査失敗、残り3素材は生成中の予算不可能エラーで失敗。4素材とも未承認。
 - fir_sapling: LOD1は3個体すべてシルエット数値合格。LOD2 front/rearはpart0 0.4393/0.5443、part1 0.4661/0.5670、part2 0.4894/0.5817で全個体不合格。
