@@ -348,11 +348,20 @@ def liquid(recipe,n,folder):
         # water appearance in Cycles and the baked mobile GLB normal map.
         wave=.0055*math.sin(v*9+u*2)+.0028*math.sin(v*17-u*3)
         if shape=='waterfall':
-            # Revision 2: broad, smoothly billowing water with independent
-            # thickness, instead of a single planar cloth surface.
-            billow=.055*math.sin(14*v+4*u)+.028*math.sin(29*v-8*u)
-            return (x,1.15-1.7*v+.22*field((x,v*6,7))-.075+wave+billow,3.6*v)
-        return x,y,.09*y+wave+(-.10 if shape=='river' else -.11)
+            # Revision 4: broken, tapered fall ribbons instead of a uniform
+            # striped curtain. Keep water in front of the sculpted rock face.
+            ribbon=math.sin(7*math.pi*u+1.8*math.sin(5*v))
+            turbulence=(.045+.065*(1-v))*math.sin(19*v+9*u)
+            recession=.07*math.sin(3*math.pi*u+4*v)
+            return (x+(.035+.045*(1-v))*ribbon,
+                    1.15-1.7*v+.22*field((x,v*6,7))-.11+recession+turbulence,
+                    3.6*v)
+        if shape=='shallows':
+            # Revision 4: broad, quiet refractive sheet with a feathered,
+            # wandering shoreline. Avoid the old uniform opaque rectangle.
+            bank=max(0.,min(1.,(abs(u-.5)-.32)/.18))
+            return x,y,.09*y-.085+wave*(1-.65*bank)
+        return x,y,.09*y+wave-.10
     ob=grid('RefractingFlowSurface',n,point,mat,repeat=1)
     # Bake original rippling bump into tangent-space normal for mobile glTF.
     nodes=mat.node_tree.nodes;links=mat.node_tree.links
@@ -379,7 +388,7 @@ def liquid(recipe,n,folder):
         for i in range(max(48,int(n*4))):
             u=rng.uniform(.12,.88);v=rng.uniform(.04,.96)
             cx,cy,cz=point(u,v)
-            radius=rng.uniform(.018,.065)
+            radius=rng.uniform(.026,.085)
             off=len(pv)
             for j in range(6):
                 angle=2*math.pi*j/6
@@ -393,7 +402,7 @@ def liquid(recipe,n,folder):
         fb.inputs['Alpha'].default_value=.86;foam.surface_render_method='DITHERED'
         fv=[];ff=[];fu=[]
         for i in range(max(45,int(n*5))):
-            u=rng.uniform(.13,.87);v0=rng.uniform(.01,.87);length=rng.uniform(.09,.32);width=rng.uniform(.008,.022)
+            u=rng.uniform(.08,.92);v0=rng.uniform(.02,.92);length=rng.uniform(.025,.12);width=rng.uniform(.003,.014)
             off=len(fv)
             for j in range(5):
                 t=j/4;v=min(.995,v0+t*length)
