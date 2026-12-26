@@ -1,3 +1,9 @@
+## 2026-12-26 新水系構造・初回実レンダリング判定
+- Run 51870980467 success、artifact 17881212626 に浅瀬/滝 near/mid/far PNG6枚、GLB6件、manifestを取得し実画像を目視。GLB近中遠三角形数: 浅瀬2913/1685/702、滝2202/1305/595。形状のみの実験で写真PBR未適用。
+- 画像判定：浅瀬は曲がった水路形状になったが人工的な樋状・平坦な水面・岸の継ぎ目が不自然。滝は落水帯と滝壺が空間的に分断し、飛沫が針状で不自然。両方PHOTOREAL FAIL、マスタ承認/2D配置禁止。
+- 根本原因の一つは落水の下端y≈3.1に対して滝壺と飛沫をy≈0に配置した座標不一致。render_water_redesign.pyで滝壺/飛沫をy=3.1へ移動し、カメラ注視点を落水中心へ補正。commit 08f14550e2e56d629abda107dfef7b27b3a219fe。修正後実画像の判定は未完了。
+- 旧方式の滝/浅瀬5/5品質不合格は維持。新方式は別の構造再設計として扱い、品質基準緩和・自動承認を行わない。
+
 ## 2026-12-26 水系構造再設計CI：NumPy依存修正
 - Run 51870794517: topology検証PASS、Blender 5.0.1導入PASS、Cycles/GLB工程で glTF exporter の import numpy が ModuleNotFoundError となり失敗。GLB6件・画像6枚の成果物未検証。
 - WorkflowにBlender組み込みPythonで numpy import を検査し、不足時のみ python3-numpy を導入し再検証する前提条件を追加。commit ee4d6e552c539e04d58d351afac7776896b07d85。
