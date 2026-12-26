@@ -476,13 +476,26 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "redesign_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 5,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT actual Cycles render visual inspection 2026-12-26",
+          "sourceRun": 51869382750,
+          "sourceArtifact": 17881154266,
+          "reason": "Continuous opaque waterfall sheet, rectangular plunge-pool plane, no believable turbulent foam or spray; all three LODs fail photorealism.",
+          "nextAction": "STRUCTURAL_REDESIGN_REQUIRED_NO_SIXTH_REVISION"
+        }
       },
       "id": "NATURE_REBUILD_WATERFALL",
       "name": "滝（再構築候補）",
@@ -521,7 +534,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -546,13 +559,26 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "redesign_required",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 5,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT actual Cycles render visual inspection 2026-12-26",
+          "sourceRun": 51869382750,
+          "sourceArtifact": 17881154266,
+          "reason": "Grey rectangular granular plane without convincing transparent shallow water, bed separation or natural shoreline at any LOD.",
+          "nextAction": "STRUCTURAL_REDESIGN_REQUIRED_NO_SIXTH_REVISION"
+        }
       },
       "id": "NATURE_REBUILD_SHALLOWS",
       "name": "浅瀬（再構築候補）",
@@ -591,7 +617,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground021_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
