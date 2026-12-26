@@ -195,6 +195,7 @@ def main():
     scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.samples=12;scene.cycles.use_denoising=False
     scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
+    scene.render.film_transparent=True
     scene.world=bpy.data.worlds.new("Diagnostic world");scene.world.use_nodes=True
     scene.world.node_tree.nodes["Background"].inputs[0].default_value=(0.6,0.6,0.6,1)
     scene.world.node_tree.nodes["Background"].inputs[1].default_value=0.7
@@ -215,6 +216,15 @@ def main():
                 cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
                 scene.render.filepath=str(folder/(prefix+"-"+name+".png"));bpy.ops.render.render(write_still=True)
         render("source");original.hide_render=True
+        def silhouette_coverage(prefix,view):
+            path=folder/(prefix+"-"+view+".png")
+            img=bpy.data.images.load(str(path),check_existing=False)
+            pixels=img.pixels[:]
+            occupied=sum(1 for i in range(3,len(pixels),4) if pixels[i]>0.15)
+            total=len(pixels)//4
+            bpy.data.images.remove(img)
+            return occupied/max(1,total)
+        source_coverage={v:silhouette_coverage("source",v) for v in ("front","rear")}
         stats=[]
         for level,budget in enumerate((12000,4000,1500)):
             objs,diag=spatial_lod(original,budget,span)
@@ -228,10 +238,14 @@ def main():
             bpy.ops.import_scene.gltf(filepath=str(target))
             imported=[o for o in bpy.data.objects if o not in before]
             render("lod"+str(level))
+            coverage={v:silhouette_coverage("lod"+str(level),v) for v in ("front","rear")}
+            coverage_ratio={v:round(coverage[v]/max(source_coverage[v],0.0001),4) for v in coverage}
+            silhouette_passed=all(0.55<=coverage_ratio[v]<=1.45 for v in coverage_ratio)
+            print("LOD_SILHOUETTE_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"coverageRatio":coverage_ratio,"passed":silhouette_passed}),flush=True)
             for o in imported:
                 if o.type=="MESH":remove(o)
                 else:bpy.data.objects.remove(o,do_unlink=True)
-            stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"bytes":target.stat().st_size,**diag})
+            stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"silhouetteCoverageRatio":coverage_ratio,"silhouettePassed":silhouette_passed,"bytes":target.stat().st_size,**diag})
         records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"lods":stats})
         remove(original)
     (a.output/"rebuild-review.json").write_text(json.dumps({"asset":source[0].stem,"parts":records,"approved":False,"placementAllowed":False,"visualReviewRequired":True,"devicePerformanceVerified":False},indent=2))
