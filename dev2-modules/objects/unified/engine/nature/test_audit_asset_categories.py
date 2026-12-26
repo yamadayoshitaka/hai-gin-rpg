@@ -52,6 +52,17 @@ class AuditGlbTest(unittest.TestCase):
         self.assertIn("REQUIRED_BINARY_PAYLOAD_MISSING",
                       audit.classify_glb_issues(result)["hardFailures"])
 
+    def test_declared_binary_length_exceeds_actual_payload(self):
+        doc = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": 72}],
+               "bufferViews": [{"buffer": 0, "byteLength": 36}],
+               "accessors": [{"bufferView": 0, "count": 3, "type": "VEC3", "componentType": 5126}],
+               "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}]}
+        result = self.check_document(doc, bytes(36))
+        self.assertTrue(result["checks"]["binChunkPresent"])
+        self.assertFalse(result["checks"]["declaredBinaryLengthFits"])
+        self.assertIn("DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD",
+                      audit.classify_glb_issues(result)["hardFailures"])
+
     def test_invalid_accessor_reference(self):
         doc = {"asset": {"version": "2.0"}, "accessors": [{"bufferView": 4, "count": 3}],
                "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}]}
