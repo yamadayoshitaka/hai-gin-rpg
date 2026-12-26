@@ -91,6 +91,11 @@ def inspect_glb(path):
     result["checks"]["requiredBinaryPayloadPresent"] = not requires_bin or result["checks"]["binChunkPresent"]
     if not result["checks"]["requiredBinaryPayloadPresent"]:
         result["issues"].append("REQUIRED_BINARY_PAYLOAD_MISSING")
+    binary_size = sum(len(payload) for kind, payload in chunks if kind == bytes((66, 73, 78, 0)))
+    declared_size = sum(b.get("byteLength", 0) for b in buffers if isinstance(b.get("byteLength"), int))
+    result["checks"]["declaredBinaryLengthFits"] = binary_size >= declared_size
+    if not result["checks"]["declaredBinaryLengthFits"]:
+        result["issues"].append("DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD")
 
     triangles = 0
     for mesh in meshes:
@@ -120,7 +125,7 @@ HARD_GLB_ISSUES = {
     "GLB_MISSING", "GLB_HEADER_TRUNCATED", "GLB_HEADER_INVALID",
     "GLB_CHUNK_HEADER_TRUNCATED", "GLB_CHUNK_BOUNDS_INVALID",
     "GLB_JSON_CHUNK_MISSING", "GLB_JSON_INVALID",
-    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING",
+    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING", "DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD",
 }
 
 def classify_glb_issues(inspection):
