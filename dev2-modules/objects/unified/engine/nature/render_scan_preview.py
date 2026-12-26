@@ -27,6 +27,17 @@ if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dan
         o.select_set(True)
         bpy.context.view_layer.objects.active=o
         bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d.glb"%index)),export_format="GLB",use_selection=True)
+        # Independent part LODs, preserving the source and its transform.
+        for level,budget in enumerate((12000,4000,1500)):
+            dup=o.copy();dup.data=o.data.copy();bpy.context.scene.collection.objects.link(dup)
+            dup.data.calc_loop_triangles()
+            bpy.ops.object.select_all(action="DESELECT");dup.select_set(True)
+            bpy.context.view_layer.objects.active=dup
+            mod=dup.modifiers.new("Part LOD","DECIMATE")
+            mod.ratio=min(1.0,budget/max(1,len(dup.data.loop_triangles)))
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d-lod%d.glb"%(index,level))),export_format="GLB",use_selection=True)
+            bpy.data.objects.remove(dup,do_unlink=True)
     bpy.ops.object.select_all(action="DESELECT")
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
