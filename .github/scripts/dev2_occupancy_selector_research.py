@@ -21,11 +21,12 @@ def select_coverage_islands(islands, budget, min_coverage=0.55):
         raise ValueError("FOLIAGE_ISLANDS_EMPTY")
     retained=set()
     chosen=[]
+    chosen_set=set()
     remaining=budget
     while True:
         candidates=[]
         for index,cost,voxels in records:
-            if index in chosen or cost>remaining:
+            if index in chosen_set or cost>remaining:
                 continue
             gain=len(voxels-retained)
             # Prefer highest marginal voxel coverage per triangle.
@@ -45,6 +46,7 @@ def select_coverage_islands(islands, budget, min_coverage=0.55):
         if gain==0:
             break
         chosen.append(index)
+        chosen_set.add(index)
         retained.update(voxels)
         remaining-=cost
     ratio=len(retained)/len(source)
