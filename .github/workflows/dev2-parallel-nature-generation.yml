@@ -198,11 +198,11 @@ jobs:
           git add -- dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/
           if git diff --cached --quiet; then echo "No eligible new candidates"; exit 0; fi
           git commit -m "Register parallel nature candidates for individual GLB visual review"
-          git pull --rebase origin dev2-objects
+          git pull --rebase origin "$GITHUB_REF_NAME"
           for attempt in 1 2 3; do
-            if git push origin HEAD:dev2-objects; then exit 0; fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             sleep $((attempt * 3))
-            git pull --rebase origin dev2-objects
+            git pull --rebase origin "$GITHUB_REF_NAME"
           done
           echo 'Candidate commit push failed after bounded retries' >&2
           exit 1
