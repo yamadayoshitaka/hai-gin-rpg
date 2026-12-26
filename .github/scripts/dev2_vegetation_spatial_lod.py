@@ -184,7 +184,7 @@ def spatial_lod(original,budget,span,level=0):
         center=sum((v.co for v in face.verts),Vector())/3
         for loop in face.loops:
             # Preserve original UV and texture; no synthetic solid-color canopy.
-            vertices.append(tuple(center+(loop.vert.co-center)*min(3.0,max(1.0,math.sqrt(sum(f.calc_area() for f in part["faces"])/max(face.calc_area(),1e-12))))))
+            vertices.append(tuple(center+(loop.vert.co-center)*min((3.0,3.8,5.0)[level],max(1.0,math.sqrt(sum(f.calc_area() for f in part["faces"])/max(face.calc_area(),1e-12))))))
             uvs.append(tuple(loop[uv_layer].uv) if uv_layer else (0.0,0.0))
         faces_out.append((base,base+1,base+2))
         material_ids.append(face.material_index)
