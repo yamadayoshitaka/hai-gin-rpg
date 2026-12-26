@@ -2050,3 +2050,9 @@
 - `viewer.html` (97df45d6) は登録済み川/滝/岩の個別GLB審査から隔離3D試験へリンク。未承認GLBは従来のレビュー経路のみで、本番2D配置・3D描画を禁止。
 - `dev2-environment-action-audio.yml` (cdb72b16) にプレビュー導線の静的検査追加。ブラウザ実画面と端末性能・統合公開は未検証。
 - 次の写実化は不合格候補の再試行ではなく、新しい構造方式の設計審査を先行。流水は透明度・反射・泡・水際・流速と連続性、破壊はメッシュ分割・材質内部面・破片衝突・LOD・音源イベントを別途実装し実画像で合否判断。
+
+## 2026-12-26 写真PBR・最大2パス候補生成の初期実装
+- `validate_photoreal_pbr.py` (167580fc): 実写由来CC0メタデータ・原本画像3chのSHA256を検証。URL・権利主張の真偽や実写品質は自動では証明できず、人間による原典照合必須。
+- `build_photoreal_terrain_blender.py` (9e3aa6c0): grassland/road/rock/forestfloor/sand/mud/cobblestoneの実写真PBR入力を前提とするGLB候補とCycles近中遠画像を出力。道路は地形に埋め込む形の初期試作。草葉・地形隣接・自然な岩形状の品質完成ではない。
+- `run_two_pass_photoreal.py` (d3e6c1fb): 最大2パス、各パス別成果物を生成。**2パス合格保証ではない**。実写PBRファイル未投入の状態ではfail-closed、候補生成不可。既存22件の品質状態・配置・公開は変更しない。
+- `dev2-two-pass-photoreal.yml` (2a5beb5d): CIは入力拒否・静的契約のみ検査。Blenderでの実GLB生成・Cycles画像・実画像目視・Pixel 8a計測は未検証。写真PBRの取得と原典ライセンス証拠確認、Blender実行検証が次の必須工程。
