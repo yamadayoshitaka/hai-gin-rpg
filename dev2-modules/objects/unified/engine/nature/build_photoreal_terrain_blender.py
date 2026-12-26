@@ -109,6 +109,9 @@ bpy.context.scene.render.resolution_y=480
 bpy.context.scene.render.resolution_percentage=100
 bpy.context.scene.render.image_settings.file_format="PNG"
 world=bpy.context.scene.world
+if world is None:
+    world=bpy.data.worlds.new('DEV2 natural outdoor world')
+    bpy.context.scene.world=world
 world.use_nodes=True
 world.node_tree.nodes.get("Background").inputs["Color"].default_value=(.65,.75,.9,1)
 world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.55
