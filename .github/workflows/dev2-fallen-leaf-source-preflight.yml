@@ -1,0 +1,46 @@
+name: DEV2 CC0 fallen-oak leaf alpha preflight (no quality pass consumed)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-fallen-leaf-source-preflight.yml'
+      - 'dev2-modules/objects/unified/engine/nature/preflight_fallen_leaf_atlas.py'
+permissions:
+  contents: read
+jobs:
+  verify-photographed-leaf-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare Pillow only if absent
+        run: python3 -c 'from PIL import Image' || python3 -m pip install --disable-pip-version-check Pillow
+      - name: Download and validate real CC0 oak leaf atlas without 3D generation
+        run: |
+          set -euo pipefail
+          python3 -m py_compile dev2-modules/objects/unified/engine/nature/preflight_fallen_leaf_atlas.py
+          python3 dev2-modules/objects/unified/engine/nature/preflight_fallen_leaf_atlas.py --output "$RUNNER_TEMP/leaf-preflight"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"leaf-preflight"
+          m=json.loads((root/"leaf-atlas-preflight.json").read_text())
+          assert m["sourceUrl"]=="https://ambientcg.com/view?id=LeafSet030"
+          assert m["license"]=="CC0-1.0"
+          assert m["photoSilhouettesVerified"] is True
+          assert len(m["regions"])>=8
+          assert m["approved"] is False and m["placementAllowed"] is False and m["fifthSourceReady"] is False
+          print("REAL_LEAF_ATLAS_PREFLIGHT_ONLY_NEVER_AUTO_APPROVE")
+          PY
+      - name: Retain actual official source, alpha composition and hashes for ChatGPT visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-leafset030-photographed-cc0-unapproved
+          path: ${{ runner.temp }}/leaf-preflight/
+          if-no-files-found: warn
+          retention-days: 14

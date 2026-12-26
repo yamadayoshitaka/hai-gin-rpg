@@ -1,3 +1,8 @@
+## 2026-12-26 森林床第5回に先立つ実葉フォトアトラスの原本検証
+- ambientCG公式CC0のLeafSet030（実物の枯れたオーク葉16種、photometric stereo、公開2025-12-09）を候補原本に選定。旧Ground053森林地面の写真とは別に、単葉の写真色・透明シルエット（Opacity）・NormalGL・Roughnessが揃っていることを別バッチで検証する。
+- `preflight_fallen_leaf_atlas.py` は公式1K-JPG ZIPを3回まで再取得し、ZIPサイズ、実画像署名、4種類の写真マップ、画素サイズ、Opacity実透過範囲、4×4の実葉mask境界、SHAを検査。合格した場合だけCC0原本と検証manifest・本物の透過画像を未承認アーティファクトへ保存する。
+- このバッチはGLB生成・品質回帰の第5回・オブジェクト一覧/2D/3Dへの書込を一切行わない。実物の切り抜き画像をChatGPTが見て確認後、別構造のGLB葉材質へ接続し、初めて最後の品質回帰の利用を判断する。
+
 ## 2026-12-26 最終1回の森林床研究生成を原本取得まで一時停止
 - 森林床の直近4回の実Cycles目視はすべて不合格。最後の1回を新しい写真切り抜き原本なしに浪費しないため、独立写真PBR Runのforestfloor矩陣を一時保留。道路/岩/草原の独立バッチは並列稼働を継続。
 - `photo_research_reviews.json` の `fifthSourceReady=false` と `photo_research_gate.py` が、実際にCC0単葉写真+alphaが検証されるまでは `run_two_pass_photoreal.py` の森林床第5回生成を拒否する。新原本のライセンスとalpha SHA証拠を追加し、現行generatorがそれを使用する構造変更と直接目視を経た場合にだけ再開。
