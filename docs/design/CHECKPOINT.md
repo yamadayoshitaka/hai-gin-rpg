@@ -791,3 +791,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 失敗ログで `Modifier requires more than 3 input faces` 警告が大量発生。decimate() に actual<=3 の早期returnを追加 (7b366629)。呼出側の厳格な三角形予算判定は維持し、葉島を削除して帳尻を合わせない。
 - 純Pythonテストファイルに早期returnのAST静的回帰テストを追加 (cf6e718e)。既存5ケースに加え計6ケース。CI未実行のためテスト成功とは扱わない。
 - didelta_spinosa 6006>4000 の根本解消は未達。クラスタ予算診断の下限は楽観的理論値であり、Blender実削減可能下限を証明するものではない。全候補未承認、2D配置・3D公開禁止を継続。
+
+### 2026-12-27 クラスタ診断スキーマ修正
+- commit 686a0222: clustered_foliage_budget_diagnostic の target<2 ケースでも levels/anyMinimumFeasible/feasible/target を返すよう統一。通常ケースも feasible を追加し、診断呼出側のキー欠落を防止。
+- commit 56a7b33d: 既存の純Pythonテストに実行不能判定とfeasible整合性のアサーションを追加。既存6テストケースの枠組みを維持。
+- 実GitHub Actions再実行・実画像審査は未実施。PR #1213は研究Draft、未統合。4素材は未承認・配置禁止・公開禁止。
