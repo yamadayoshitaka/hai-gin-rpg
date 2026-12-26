@@ -1,3 +1,11 @@
+## 2026-12-26 Run 51943279038 再監査・アルファ診断強化
+- GitHubジョブ確認時点: fir_sapling (160598494335) failure、didelta_spinosa (160598494636) failure、island_tree_01 (160598494632) in_progress、fir_tree_01 (160598494712) in_progress。後二者の最終結果は未確認。
+- 前二者のログでは各パーツ uvLayers=1、画像diff/normal/roughnessあり、Principled BSDF Alphaへの入力リンクは空。双方LOD1/LOD2のシルエット回帰で失敗。Alphaリンクなしだけで画像ファイルのアルファ有無は断定できない。
+- 原因: 単純な葉面削減/拡大では投影密度が保持されない。葉カードの有効な透明マスク・UV対応・実画像の証拠が不足。
+- 修正: .github/scripts/dev2_vegetation_spatial_lod.py の診断に各画像のチャネル数、alphaInputConnected、alphaMaskValidated=false を追加（commit 23895d48）。候補の自動承認・カード生成は引き続き禁止。
+- 検証: 既存Runのログ確認のみ。新コミットのActions再検証、Artifact PNGの今回の目視確認、GLBの写実審査、Pixel 8a性能確認は未実施。全素材未承認・2D配置/3D公開禁止。
+- 次工程: 新コミットで診断Run実行→RGBA実ピクセルのマスクとUV領域確認→不透明ソースなら元の葉ジオメトリを使うクラスタ再構成を別候補で検証→原本/LOD0/1/2の正背面実画像を目視審査。独立カテゴリは既存並列監査の成果物から順に検証し、合格資産のみ正式経路へ進める。
+
 ## 2026-12-26 樹冠カード化の前提条件監査
 - `2b5afa06`: 各GLTF個体のUV層、材質、画像テクスチャ、Principled BSDF Alpha入力接続を `LOD_FOLIAGE_CARD_FEASIBILITY` と `rebuild-review.json` に出力する研究用監査を追加。透明度の裏付けがない単純な四角板は不透明な板になるため自動生成しない。`cardGenerationPermitted:false` を固定し、実画像と権利・UV・アルファの検証が済むまで正式化しない。
 - 現在の樹冠拡大方式は未合格。研究バッチでの画像生成・品質検査と、オブジェクト一覧→個別GLB審査→2D保存→3D表示の承認経路を厳守。
