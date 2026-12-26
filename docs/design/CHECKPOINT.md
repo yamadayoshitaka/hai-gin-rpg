@@ -1,3 +1,8 @@
+## 2026-12-26 全GLB品質候補の失敗隔離
+- 66f6f009: dev2-universal-quality.ymlのGLBループをfail-isolatedに変更。個別Blender生成失敗後も残りの全GLBを処理し、全件終了後に失敗数>0でジョブ失敗。upload-artifact(if:always)により生成済み診断結果を回収可能。並列実行そのものではなく逐次処理の失敗隔離である。
+- 樹冠LOD Run 51947681987は確認時3種進行中、didelta_spinosaは6515>4000で不合格。実行中Runのキャンセルを避け、樹冠生成スクリプトは変更していない。
+- 共通品質バッチは未実行・未承認。品質改善の5回反復と実画像審査は未完成。正式登録/2D/3D/公開禁止。
+
 ## 2026-12-26 並列回帰・共通品質診断の非破壊化
 - Run 51947681987: didelta_spinosa CLUSTER_GLOBAL_BUDGET_UNMET 6515>4000で不合格、他3種は確認時Rebuild independent individuals進行中。樹冠LODは別ワークフローのため実行中コードを変更せず結果回収を優先。
 - b644659f: 全カテゴリ共通品質候補バッチで無条件の面法線再計算を撤去し、looseEdges/nonmanifoldEdges/degenerateFacesを記録。既存の意図的な法線・UV・リグ・材質を保護し、破壊的補正はレビュー後に限定。
