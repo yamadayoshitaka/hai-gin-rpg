@@ -1,3 +1,9 @@
+## 2026-12-26 GLB bufferView境界監査
+- 28f9381c: GLB bufferViewのbuffer索引、byteOffset、byteLengthが宣言されたbuffers[].byteLength内に収まるか検査し、範囲外を構造不良として拒否。
+- 35f9c938: 範囲外bufferViewの回帰テスト追加。新コードのCI成功は未確認。
+- Run 51944135159は6カテゴリ全ジョブsuccess（旧版）。樹木LOD Run 51943876957ではdidelta_spinosaがシルエット不合格、他3件実行中（直近確認）。
+- GLB構造監査成功は写実品質承認ではない。未合格モデルの配置・公開禁止。
+
 ## 2026-12-26 didelta_spinosa実画像審査（Run 51943876957）
 - artifact 17910322252のrebuild-review.jsonおよびpart-000/001のsource/lod0/lod1/lod2正面PNGを実際に比較。LOD1/2は葉が著しく脱落し枝だけの不自然な外観。写実不合格。
 - 3パーツのdiff/normal/rough画像サンプルは全てalpha min=max=1.0、透明サンプル率0。葉カードの透過マスクが未検証でありカード生成禁止。
