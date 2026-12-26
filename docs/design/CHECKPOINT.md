@@ -2168,3 +2168,10 @@
 
 ## 2026-12-26 スキャンLOD検証
 - モデルカタログ照合 5286b4d3、並列候補 1a5a915a。Run 51893867543 全3件成功。LOD生成 dbee6bf7、比較写真 d32c0f962。Run 51894334340 小型岩・山崖成功、遠景形状と容量に改善余地。1686d93c で暫定面数12000/4000/1500、8475984d で画像上限1024/512/256。Run 51894788632 構文成功、3件実行中。最終承認0、配置禁止、実機性能未検証。
+
+
+### Scan intake regression / checkout guard (2026-12-26)
+- 92f62b76: triangulated mesh budget diagnostics; run 51895576455 completed all three jobs. No final visual approval.
+- 60c1128c: candidate vertex welding and rear-view regression; run 51896064577 had rock_09 checkout stall while boulder and mountainside succeeded.
+- 037135ee: checkout step timeout 3 minutes, shallow checkout, no persisted credentials, single-asset manual matrix and both Python syntax checks. New workflow validation pending; existing runs unaffected.
+- No candidate may enter 2D placement until actual image, exported GLB budget and performance review pass. Final approvals: zero.
