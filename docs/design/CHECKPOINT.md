@@ -1,3 +1,7 @@
+## 2026-12-26 Run 51929002360 最終実画像判定
+- 4素材すべて品質ゲート不合格で終了。`island_tree_01` artifact `17904578744` の `part-000/source-front.png` と `lod0-front.png` / `lod1-front.png` / `lod2-front.png` を取得して直接比較。原本は葉の密度が高い樹木だが、LOD0では葉がほぼ欠落して幹・枝が露出、LOD1/2では樹木自体がほぼ消失。**実画像で不合格**。
+- 投影面積効率を優先したコミット `0704ff1c` でも解消せず。単純な葉島選択順変更・幹の予算配分変更では根本解決しない。葉の輪郭・樹冠密度・幹の継続性を維持するLOD構造再設計が必要。未合格資産は正式承認・2D配置・3D公開禁止。原本画像と3LOD画像の比較はチャット内 `island_tree_lod_comparison.jpg` とartifactで確認可能。
+
 # DEV2 最新CHECKPOINT
 
 正式仕様: [DETAIL-DESIGN.md](DETAIL-DESIGN.md)。古い実行・検証履歴（原文保存）: [archive/CHECKPOINT-2026-12-26-HISTORY.md](archive/CHECKPOINT-2026-12-26-HISTORY.md)。変更概要: [CHANGELOG.md](CHANGELOG.md)。
