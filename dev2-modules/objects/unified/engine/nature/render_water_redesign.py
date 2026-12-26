@@ -48,14 +48,16 @@ def scene(key):
     else:
         group=topo.waterfall()
         for item in group["ribbons"]:add(item,ribbon)
-        for item in group["spray"]:add(item,foam)
+        for item in group["spray"]:
+            item={**item,"vertices":[(x,y+3.1,z) for x,y,z in item["vertices"]]}
+            add(item,foam)
         # Pool is a curved terrain-following ring, not a square card.
         rings=[];faces=[]
         for j in range(9):
             radius=j/8
             for i in range(49):
                 t=math.tau*i/48
-                rings.append((radius*1.12*math.cos(t),radius*.62*math.sin(t),
+                rings.append((radius*1.12*math.cos(t),3.1+radius*.62*math.sin(t),
                               -.66+.015*math.sin(t*9)*radius))
         for j in range(8):
             for i in range(48):
@@ -87,7 +89,7 @@ for key in ("shallows","waterfall"):
         original=[o for o in bpy.context.scene.objects if o.type=="MESH" and o not in copies]
         for o in original:o.hide_render=True
         cam.location=(distance*.72,-distance*.85,distance*.65 if key=="shallows" else distance*.38)
-        target=Vector((0,0,-.25 if key=="waterfall" else 0))
+        target=Vector((0,1.65,-.25)) if key=="waterfall" else Vector((0,0,0))
         cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
         bpy.context.scene.render.engine="CYCLES"
         bpy.context.scene.cycles.samples=24
