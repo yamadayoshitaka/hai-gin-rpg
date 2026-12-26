@@ -26,7 +26,18 @@ def glb_structure(path):
         if kind != b"JSON":
             raise ValueError("GLB_JSON_CHUNK_INVALID")
         data = json.loads(handle.read(size).decode("utf-8"))
-    return {key: len(data.get(key, [])) for key in ("meshes", "skins", "animations", "materials")}
+    summary = {key: len(data.get(key, [])) for key in
+               ("meshes", "skins", "animations", "materials")}
+    summary["jointCounts"] = sorted(len(skin.get("joints", []))
+                                    for skin in data.get("skins", []))
+    summary["animationChannelCounts"] = sorted(
+        len(animation.get("channels", []))
+        for animation in data.get("animations", []))
+    summary["morphTargetCounts"] = sorted(
+        len(primitive.get("targets", []))
+        for mesh in data.get("meshes", [])
+        for primitive in mesh.get("primitives", []))
+    return summary
 
 
 def run(source, output):
@@ -82,7 +93,14 @@ def run(source, output):
         report["structurePreserved"] = all(
             report["candidateStructure"][key] >= report["sourceStructure"][key]
             for key in ("meshes", "skins", "animations"))
-        if not report["structurePreserved"]:
+        report["rigAndAnimationPreserved"] = (
+            report["sourceStructure"]["jointCounts"] ==
+            report["candidateStructure"]["jointCounts"] and
+            report["sourceStructure"]["animationChannelCounts"] ==
+            report["candidateStructure"]["animationChannelCounts"] and
+            report["sourceStructure"]["morphTargetCounts"] ==
+            report["candidateStructure"]["morphTargetCounts"])
+        if not report["structurePreserved"] or not report["rigAndAnimationPreserved"]:
             raise RuntimeError("GLB_ROUNDTRIP_STRUCTURE_LOSS")
 
 
