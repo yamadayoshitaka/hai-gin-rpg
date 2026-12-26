@@ -19,6 +19,8 @@ def fetch(asset, output):
         raise ValueError("INVALID_ASSET_ID")
     base="https://api.polyhaven.com/"
     info=json.loads(get(base+"info/"+asset, 2_000_000))
+    catalog=json.loads(get(base+"assets?t=models", 10_000_000))
+    if asset not in catalog: raise ValueError("NOT_IN_MODEL_CATALOG: "+asset)
     print("SOURCE_METADATA_TYPE", repr(info.get("type")), "ASSET", asset, flush=True)
     # Validate the actual model bundle below rather than assuming the info endpoint exposes a numeric type.
     if not isinstance(info, dict) or not info: raise ValueError("MISSING_SOURCE_METADATA")
