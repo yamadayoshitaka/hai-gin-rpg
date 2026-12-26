@@ -97,6 +97,22 @@ def inspect_glb(path):
     if not result["checks"]["declaredBinaryLengthFits"]:
         result["issues"].append("DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD")
 
+    # Buffer views must fit inside their declared buffer, not merely the BIN chunk.
+    invalid_views = []
+    for i, view in enumerate(buffer_views):
+        index = view.get("buffer")
+        start = view.get("byteOffset", 0)
+        size = view.get("byteLength")
+        if (not isinstance(index, int) or isinstance(index, bool) or
+                not 0 <= index < len(buffers) or
+                not isinstance(start, int) or isinstance(start, bool) or start < 0 or
+                not isinstance(size, int) or isinstance(size, bool) or size < 0 or
+                not isinstance(buffers[index].get("byteLength"), int) or
+                start + size > buffers[index]["byteLength"]):
+            invalid_views.append(i)
+    result["invalidBufferViewIndices"] = invalid_views
+    result["checks"]["bufferViewsWithinDeclaredBuffers"] = not invalid_views
+
     triangles = 0
     for mesh in meshes:
         for primitive in mesh.get("primitives", []):
@@ -125,7 +141,7 @@ HARD_GLB_ISSUES = {
     "GLB_MISSING", "GLB_HEADER_TRUNCATED", "GLB_HEADER_INVALID",
     "GLB_CHUNK_HEADER_TRUNCATED", "GLB_CHUNK_BOUNDS_INVALID",
     "GLB_JSON_CHUNK_MISSING", "GLB_JSON_INVALID",
-    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING", "DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD",
+    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING", "DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD", "BUFFERVIEWSWITHINDECLAREDBUFFERS_NOT_VERIFIED",
 }
 
 def classify_glb_issues(inspection):
