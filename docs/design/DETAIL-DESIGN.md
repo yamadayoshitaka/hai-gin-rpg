@@ -381,3 +381,6 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 
 ## 2026-12-26 bufferView参照範囲の構造監査
 - 28f9381cでGLB bufferViewsのバッファ索引・offset・lengthが宣言されたバッファ範囲内にあることを検証し、不正参照をhard failureに分類。35f9c938で回帰テスト追加。全6カテゴリに適用、承認・配置・公開は変更しない。
+
+## 2026-12-26 GLB accessorバイト範囲ゲート
+- dense accessorのbyteOffset、count、componentType、type、bufferView.byteStrideから参照最終位置を計算し、bufferView.byteLength超過をACCESSORBYTERANGESVALID_NOT_VERIFIEDとしてhard failure扱いにする（6162b703、41e916a3）。小サイズのMATパディングは誤判定回避のため自動拒否しない。回帰テスト9425ebaa。未承認モデルの配置はしない。
