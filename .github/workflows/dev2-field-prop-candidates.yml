@@ -1,4 +1,5 @@
 name: DEV2 isolated field prop candidates
+# 2026-12-27 independent candidate-only parallel execution; no automatic visual approval.
 on:
   push:
     branches: [dev2-objects]
