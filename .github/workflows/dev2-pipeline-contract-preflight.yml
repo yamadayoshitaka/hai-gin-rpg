@@ -1,0 +1,20 @@
+name: DEV2 pipeline contract preflight (no approval)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/validate_pipeline_contract.py'
+      - 'dev2-modules/objects/registry.json'
+      - '.github/workflows/dev2-parallel-nature-generation.yml'
+      - '.github/workflows/dev2-pipeline-contract-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  validate-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate candidate quality history and parallel generation safeguards
+        run: python3 dev2-modules/objects/unified/engine/validate_pipeline_contract.py
