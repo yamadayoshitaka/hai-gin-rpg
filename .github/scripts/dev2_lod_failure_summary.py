@@ -16,7 +16,7 @@ def summarize(path):
         errors.append("MISSING_PARTS")
     for part in data.get("parts", []):
         levels = [lod.get("level") for lod in part.get("lods", [])]
-        if sorted(levels) != [0, 1, 2]:
+        if len(levels) != 3 or sorted(levels) != [0, 1, 2]:
             errors.append(f"PART_{part.get('index')}_INCOMPLETE_LODS")
         for lod in part.get("lods", []):
             ratios = lod.get("coverageRatio") or lod.get("silhouetteCoverageRatio") or {}
