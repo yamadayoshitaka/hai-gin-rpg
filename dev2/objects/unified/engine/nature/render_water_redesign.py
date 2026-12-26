@@ -97,7 +97,7 @@ def scene(key):
                 for i in range(9):
                     u=i/8
                     x=center+side*(width*1.55+u*2.15)
-                    z=.21+.15*u+.028*math.sin(v*18+u*8)*u+.02*math.sin(x*7+y*5)*u
+                    z=.21+.15*u+.028*math.sin(v*18+u*8)*u+.02*math.sin(x*7+y*5)*u+.06*u*u*math.sin(v*9+side*1.8)
                     vertices.append((x,y,z))
             for j in range(32):
                 for i in range(8):
@@ -152,6 +152,22 @@ def scene(key):
                     a=2*(j-1);side_faces.append((a,a+1,a+3,a+2))
             add({"name":f"GravityFallSide_{side}",
                  "vertices":side_vertices,"faces":side_faces},ribbon)
+        # Broken whitewater streaks: separate visible strands, not a single
+        # translucent glass sheet. Sparse strips keep mobile draw calls bounded.
+        for strand in range(11):
+            verts=[];faces=[]
+            offset=(strand-5)*.062
+            for j in range(28):
+                t=j/27
+                z=1.37-2.02*t
+                x=offset+.025*math.sin(18*t+strand*1.7)
+                y=-.49-.13*math.sin(math.pi*t)-.03*math.sin(t*23+strand)
+                width=.007+.008*(.5+.5*math.sin(t*29+strand))
+                verts.extend(((x-width,y,z),(x+width,y,z+.015)))
+                if j:
+                    a=2*(j-1);faces.append((a,a+1,a+3,a+2))
+            add({"name":f"WhitewaterStrand_{strand}",
+                 "vertices":verts,"faces":faces},foam)
         # Narrow turbulent spray filaments spread across the impact zone.
         for k in range(7):
             t=k/6
