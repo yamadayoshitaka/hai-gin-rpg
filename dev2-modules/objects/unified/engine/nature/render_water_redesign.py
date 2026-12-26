@@ -105,12 +105,48 @@ def scene(key):
                     faces.append((a,a+1,a+10,a+9) if side==1 else (a+1,a,a+9,a+10))
             add({"name":"TerrainShoulder_%s"%("Right" if side==1 else "Left"),
                  "vertices":vertices,"faces":faces},bank)
+            # Give each shoulder a visible soil/rock cross-section, rather than
+            # leaving a paper-thin silhouette at the outer terrain boundary.
+            edge=[vertices[j*9+8] for j in range(33)]
+            skirt_vertices=edge+[(x,y,z-.32-.04*math.sin(j*.7)) for j,(x,y,z) in enumerate(edge)]
+            skirt_faces=[(j,j+1,j+34,j+33) for j in range(32)]
+            add({"name":"BankOuterSkirt_%s"%("Right" if side==1 else "Left"),
+                 "vertices":skirt_vertices,"faces":skirt_faces},bank)
     else:
         group=topo.waterfall()
         for item in group["ribbons"]:add(item,ribbon)
         for item in group["spray"]:
             item={**item,"vertices":[(x,y,z) for x,y,z in item["vertices"]]}
             add(item,foam)
+        # A detached, gravity-directed fall volume in front of the cliff.
+        # This is intentionally distinct from the rock surface ribbons.
+        flow_vertices=[];flow_faces=[]
+        fall_sections=34;across=9
+        for j in range(fall_sections):
+            t=j/(fall_sections-1)
+            z=1.42-2.08*t
+            width=.24+.13*math.sin(math.pi*t)+.025*math.sin(t*23)
+            front=-.12-.13*math.sin(math.pi*t)+.025*math.sin(t*17)
+            for i in range(across):
+                u=i/(across-1)
+                x=(2*u-1)*width+.025*math.sin(t*14+u*9)
+                y=front-.025*math.sin(u*math.pi*4+t*18)
+                flow_vertices.append((x,y,z+.025*math.sin(u*15+t*25)))
+        for j in range(fall_sections-1):
+            for i in range(across-1):
+                a=j*across+i
+                flow_faces.append((a,a+1,a+across+1,a+across))
+        add({"name":"DetachedGravityFall","vertices":flow_vertices,"faces":flow_faces},ribbon)
+        # Narrow turbulent spray filaments spread across the impact zone.
+        for k in range(7):
+            t=k/6
+            x=(t-.5)*.85
+            z=-.58+.07*math.sin(k*2.7)
+            add({"name":f"ImpactSpray_{k}",
+                 "vertices":[(x-.035,-.34,z),(x+.035,-.34,z+.018),
+                             (x+.07,-.38,z+.13+.04*math.sin(k)),
+                             (x-.065,-.38,z+.11)],
+                 "faces":[(0,1,2,3)]},foam)
         # Jagged cliff silhouette, variable rock depth and fractured ledges.
         # Unlike the former rectangular grid, side edges are not vertical.
         cliff_verts=[];cliff_faces=[]
