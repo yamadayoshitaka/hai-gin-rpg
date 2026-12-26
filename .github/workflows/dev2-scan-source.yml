@@ -11,6 +11,7 @@ on:
     paths:
       - '.github/workflows/dev2-scan-source.yml'
       - 'dev2-modules/objects/unified/engine/nature/fetch_scan_source.py'
+      - 'dev2-modules/objects/unified/engine/nature/render_scan_preview.py'
 permissions:
   contents: read
 jobs:
@@ -24,7 +25,7 @@ jobs:
   source:
     needs: contract
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Fetch source with provenance
@@ -32,8 +33,14 @@ jobs:
           ASSET: ${{ inputs.asset || 'rock_boulder_cracked' }}
         run: |
           python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Render imported model photos
+        run: |
+          blender -b --python-exit-code 1 -t 2 --python dev2-modules/objects/unified/engine/nature/render_scan_preview.py -- "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview"
       - uses: actions/upload-artifact@v4
         with:
           name: unapproved-scan-source
-          path: ${{ runner.temp }}/scan-source
+          path: |
+            ${{ runner.temp }}/scan-source
+            ${{ runner.temp }}/scan-preview
           retention-days: 14
