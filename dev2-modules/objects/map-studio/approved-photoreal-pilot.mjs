@@ -2,7 +2,8 @@
  * AFTER four individually approved photo-PBR GLB objects are registered.
  * Neither generation nor this planning step can approve an object.
  */
-import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {mapPreviewObjects,isPhotorealisticApproved} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
@@ -47,6 +48,28 @@ export function planApprovedPilot(layout,registry){
   throw Error('NO_WALKABLE_AREA');
  return {ok:true,blocked:[],placements,compiledCount:compiled.instances.length};
 }
+// Separate physical asset check required before writing to the one authoritative 2D JSON.
+// A registry boolean alone is not evidence that the approved GLB actually exists.
+export function assertApprovedGlbFiles(registry){
+ for(const id of Object.values(REQUIRED)){
+  const row=registry.items.find(x=>x.id===id);
+  if(!approved(registry,id))throw Error('NOT_APPROVED_FOR_2D:'+id);
+  const all=[{repoPath:'dev2-modules/objects/'+row.activeModel,sha256:row.activeModelSha256},
+    ...['near','mid','far'].map(level=>row.lodModels[level])];
+  for(const entry of all){
+   const p=entry.repoPath;
+   if(typeof p!=='string'||!/^dev2-modules\\/objects\\/[A-Za-z0-9_./-]+\\.glb$/.test(p)||p.split('/').includes('..'))
+    throw Error('UNSAFE_APPROVED_ASSET_PATH:'+id);
+   const file=new URL('../'+p.slice('dev2-modules/objects/'.length),import.meta.url);
+   if(!existsSync(file))throw Error('APPROVED_GLB_MISSING:'+id+':'+p);
+   if(typeof entry.sha256==='string'){
+    const digest=createHash('sha256').update(readFileSync(file)).digest('hex');
+    if(entry.sha256!==digest)throw Error('APPROVED_GLB_HASH_MISMATCH:'+id+':'+p);
+   }
+  }
+ }
+}
+
 function main(){
  const hierarchy=JSON.parse(readFileSync(new URL('./world-hierarchy.json',import.meta.url),'utf8'));
  const refs=hierarchy.nodes.filter(x=>typeof x.layoutPath==='string');
@@ -62,6 +85,7 @@ function main(){
   console.log('FAIL_CLOSED_NO_2D_MUTATION');
   return;
  }
+ assertApprovedGlbFiles(registry);
  const next={...layout,placements:report.placements,constructionStatus:'materialized-approved-photoreal-pilot'};
  const dest=fileURLToPath(path),tmp=dest+'.safe.tmp';
  writeFileSync(tmp,JSON.stringify(next,null,2)+'\n');
