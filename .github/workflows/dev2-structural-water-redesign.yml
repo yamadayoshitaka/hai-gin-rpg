@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # Check out the exact triggering commit to prevent parallel runs
+      # from silently rendering newer geometry than their recorded SHA.
       - uses: actions/checkout@v4
-        with:
-          ref: dev2-objects
       - name: Validate isolated topology
         run: python dev2-modules/objects/unified/engine/nature/water_structural_redesign.py
       - name: Reuse installed Blender or install missing package
