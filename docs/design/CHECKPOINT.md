@@ -1,3 +1,8 @@
+## 2026-12-26 長時間LODジョブの途中結果保存
+- 4c887812: dev2_vegetation_spatial_lod.pyにsave_checkpointを追加。処理開始時・各パーツ終了時にrebuild-review.jsonを原子的に保存し、完了フラグと期待パーツ数を明示。最終保存時にstorageAndRuntimeMetricsを付加。
+- GitHub Actionsのupload-artifactが実行される場合のみ途中成果物を回収可能。ジョブ強制終了では保証しない。未承認・配置禁止は維持。
+- Run 51944982824は3素材failure、fir_tree_01生成中（確認時点）。
+
 ## 2026-12-26 LOD不合格の追加実測と安全側停止
 - Run 51944982824: island_tree_01 LOD1 front 0.0258、LOD2 0.0166。fir_saplingの3パーツはLOD1 front 0.1724/0.1904/0.1913、LOD2 0.1439/0.1523/0.1548。いずれも合格下限0.55を大幅に下回る。
 - 9bb559ac: ポリゴン予算超過時に葉島を削除する空間フォールバックを禁止。CANOPY_PRESERVATION_BUDGET_CONFLICTとして不合格停止。品質を犠牲にして予算を通す動作を防止。
