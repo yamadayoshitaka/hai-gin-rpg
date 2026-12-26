@@ -1,3 +1,11 @@
+## 2026-12-26 写真PBR4件の実体付きオブジェクト一覧更新・DEV2統合・Pages進捗
+- GitHub Actions run 51886226121 で草原、道路、岩、森林床の4件それぞれ近/中/遠GLBと実Cycles画像を生成。12枚の目視品質審査では全4種類が写実不合格であり、この判定を緩和しない。
+- Run 51886942219 のGLB・PNG・ライセンス証拠の厳格検査に成功し、専用研究ID4件をオブジェクト一覧へ実ファイルとともに登録（登録コミット0273a197）。岩の審査状態と出典を補正（25b14bda）。登録総数26件、approved 0、2D正本placements 0。元の5/5不合格候補は改変なし。
+- 旧候補と研究候補のcandidate metadata差異で統合が KeyError: validation により失敗したため、研究候補を独立したSHA/LOD/PNG/写真CC0契約で検証するよう修正（beaeb070）。legacy検査は維持。
+- full engine run 51887290719 の verify と integrate/integrate は両方成功。DEV2統合ブランチ commit 90fd56f07652a3eb38051061ddc7edec89e8d601 に26件のマスタと実GLB/PNGが保存されていることをGitHub APIで確認。
+- Pages Run 51887493156 は actions/deploy-pages 成功、公開HTTPファイル一致検査は直近確認時進行中。公開HTTP一致の完全成功、ブラウザWebGL表示、Pixel 8a実機描画/FPSは別途証拠が必要。
+- **絶対順序厳守**：4件は個別品質確認専用（不合格・非active・未承認）。写実品質合格および実機性能合格までは2D正本への配置/ゲーム内3D配置は拒否する。合格に見せかける承認フラグ変更、旧5/5履歴リセット、品質基準緩和は一切行わない。
+
 ## 2026-12-26 4件の研究候補：初回統合失敗原因と契約修正
 - 追加4件の登録ジョブ成功、保存 0273a197。Run 51887091881 統合ジョブは verify_artifacts.py 53行相当の KeyError: validation で失敗。研究メタデータが legacy candidate.json と異なるため。
 - 写真PBR研究候補だけ個別の閉鎖的検証分岐を追加。GLB SHAとPNG・LOD・CC0出典をすべて再検証、写真品質未合格と2D配置不可を保持。既存の正式候補の validation.errors/warnings 検査は変更しない。修正後の統合Runは結果確認まで未完了。
