@@ -25,7 +25,14 @@ def glb_structure(path):
         size, kind = struct.unpack("<I4s", chunk)
         if kind != b"JSON":
             raise ValueError("GLB_JSON_CHUNK_INVALID")
-        data = json.loads(handle.read(size).decode("utf-8"))
+        if size < 2 or size > length - 20 or size % 4:
+            raise ValueError("GLB_JSON_CHUNK_LENGTH_INVALID")
+        raw = handle.read(size)
+        if len(raw) != size:
+            raise ValueError("GLB_JSON_CHUNK_TRUNCATED")
+        data = json.loads(raw.decode("utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("GLB_JSON_ROOT_INVALID")
     summary = {key: len(data.get(key, [])) for key in
                ("meshes", "skins", "animations", "materials")}
     summary["jointCounts"] = sorted(len(skin.get("joints", []))
