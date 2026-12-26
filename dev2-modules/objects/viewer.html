@@ -20,7 +20,25 @@ if(!item)throw Error('オブジェクト未登録: '+id);
 document.getElementById('name').textContent=(item.name||id)+' / 個別3D確認';
 // Registered candidate object -> action -> audio: read-only simulation only.
 // Never writes to registry, approves, enables placement or runs actual GLB animation.
-const envAction={NATURE_REBUILD_RIVER_REVISION:{name:'流水',kind:'flow'},NATURE_REBUILD_WATERFALL:{name:'滝の流水',kind:'flow'},NATURE_REBUILD_ROCK_REVISION:{name:'岩の破壊',kind:'break'}}[id];
+let envAction=null;
+try{
+ const masterResponse=await timeout(fetch('./environment-action-audio-master.json',{cache:'no-store'}),12000);
+ if(masterResponse.ok){
+   const master=await timeout(masterResponse.json());
+   if(master.schema==='dev2-object-action-audio-v1'&&master.approved===false&&master.placementAllowed===false&&master.fixtureOnly===true){
+     const binding=master.objectBindings?.find(b=>b.objectId===id&&b.runtimeEnabled===false);
+     const allowed=new Set(['FLOW_WATER_TEST','BREAK_ROCK_TEST']);
+     const action=master.actionMaster?.find(a=>binding?.actionRefs?.includes(a.actionId)&&allowed.has(a.actionId));
+     if(action&&action.events?.length===1){
+       const event=action.events[0];
+       const sound=master.audioMaster?.find(a=>a.audioId===event.audioId&&a.licenseVerified===true);
+       if(sound&&Number.isFinite(event.atSeconds)&&event.atSeconds>=0&&event.atSeconds<=action.durationSeconds){
+         envAction={name:action.actionId==='FLOW_WATER_TEST'?'流水':'岩の破壊',kind:action.actionId==='FLOW_WATER_TEST'?'flow':'break',delayMs:Math.round(event.atSeconds*1000)};
+       }
+     }
+   }
+ }
+}catch(e){console.warn('環境アクション契約を読めません。テストUIを非表示にします:',e);}
 if(envAction){
  const panel=document.getElementById('environment-action-test');
  const state=document.getElementById('env-action-state');
@@ -42,7 +60,7 @@ if(envAction){
    clear();
    try{
      if(envAction.kind==='flow'){await beep(true);state.textContent='FLOW_WATER_TEST: 0.00秒 音源ループ開始（合成音・GLB形状は不変）';}
-     else{state.textContent='BREAK_ROCK_TEST: 0.00秒 破壊イベント開始（論理値のみ）';timer=setTimeout(async()=>{timer=null;try{await beep(false);state.textContent='BREAK_ROCK_TEST: 0.28秒 破砕テスト音発火（GLB破壊未実装）';}catch(e){state.textContent='音源失敗: '+e.message;}},280);}
+     else{state.textContent='BREAK_ROCK_TEST: 0.00秒 破壊イベント開始（論理値のみ）';timer=setTimeout(async()=>{timer=null;try{await beep(false);state.textContent='BREAK_ROCK_TEST: 0.28秒 破砕テスト音発火（GLB破壊未実装）';}catch(e){state.textContent='音源失敗: '+e.message;}},envAction.delayMs);}
    }catch(e){state.textContent='音源失敗: '+e.message;}
  });
  stop.addEventListener('click',clear);
