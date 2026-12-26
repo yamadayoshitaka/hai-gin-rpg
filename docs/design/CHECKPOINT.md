@@ -1,3 +1,9 @@
+## 2026-12-26 GLBバイナリ容量監査と並列Actions
+- 5962e409: GLBのBINチャンク実容量がbuffers[].byteLength合計に満たない場合、DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOADをhard failureとする。
+- 75cf31cc: 破損GLBの回帰テスト追加。
+- Run 51944065315: 6カテゴリのジョブ全てin_progress（確認時）。Run 51943876957: 4樹木ジョブ全てin_progress（確認時）。最新コードのCI成功・写実画像合格は未確認。
+- 未合格GLBの2D配置・3D公開は引き続き禁止。
+
 ## 2026-12-26 並列GLB構造監査強化
 - f3e60f09: GLBのbuffers[].byteLengthが正数なのにBINチャンクが存在しない場合、REQUIRED_BINARY_PAYLOAD_MISSINGをhard failureとして報告。全6カテゴリ共通のread-only監査。
 - bb1b28f1: 上記欠落を検出するユニットテスト追加。新Actions Runは確認時未検出で、CI成功は未確認。
