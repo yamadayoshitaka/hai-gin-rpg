@@ -1,3 +1,9 @@
+## 2026-12-26 追加並列調査とAlphaピクセル診断
+- Run 51943279038: island_tree_01 はfailure確定、fir_sapling/didelta_spinosaもfailure、fir_tree_01は再確認時in_progress。全素材未承認。
+- 1a5dda84: RGBA画像のAlpha値を最大約4096点抽出しmin/max/透明サンプル率を診断ログに追加。画像のAlphaチャネルだけで葉マスク有効と認めず、カード生成禁止を維持。新コードのCI結果は未確認。
+- 独立カテゴリ監査ワークフローを調査。現在6分類のみで、建造物・家具・人物は監査グループ未定義。根拠なしにmatrixへ追加せず、分類と専用監査を設計する必要がある。
+- 今回は新規GLB生成・実画像審査・独立カテゴリのActions起動・2D配置・公開を実施していない。
+
 ## 2026-12-26 Run 51943279038 再監査・アルファ診断強化
 - GitHubジョブ確認時点: fir_sapling (160598494335) failure、didelta_spinosa (160598494636) failure、island_tree_01 (160598494632) in_progress、fir_tree_01 (160598494712) in_progress。後二者の最終結果は未確認。
 - 前二者のログでは各パーツ uvLayers=1、画像diff/normal/roughnessあり、Principled BSDF Alphaへの入力リンクは空。双方LOD1/LOD2のシルエット回帰で失敗。Alphaリンクなしだけで画像ファイルのアルファ有無は断定できない。
