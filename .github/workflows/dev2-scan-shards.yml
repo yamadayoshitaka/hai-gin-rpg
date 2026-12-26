@@ -14,7 +14,25 @@ on:
 permissions:
   contents: read
 jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch source once
+        env:
+          ASSET: ${{ inputs.asset || 'modular_fort_01' }}
+        run: python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-scan-source
+          path: ${{ runner.temp }}/scan-source
+          if-no-files-found: error
+          retention-days: 14
   render:
+    needs: source
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -32,10 +50,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-blender-glb
-      - name: Fetch source
-        env:
-          ASSET: ${{ inputs.asset || 'modular_fort_01' }}
-        run: python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-scan-source
+          path: ${{ runner.temp }}/scan-source
       - name: Render shard
         timeout-minutes: 24
         run: blender -b --python-exit-code 1 -t 2 --python dev2-modules/objects/unified/engine/nature/render_scan_preview.py -- "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --mode ${{ matrix.mode }} --shard-index ${{ matrix.index }} --shard-count ${{ matrix.count }}
@@ -46,3 +64,39 @@ jobs:
           path: ${{ runner.temp }}/scan-preview
           if-no-files-found: warn
           retention-days: 14
+  aggregate:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unapproved-shard-*
+          path: shards
+      - name: Verify shard coverage
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("shards")
+          overall=root/"unapproved-shard-overall"
+          assert json.loads((overall/"review.json").read_text())["lodGenerated"]
+          parts=json.loads((overall/"source-parts.json").read_text())["parts"]
+          for i in range(4):
+              shard=root/f"unapproved-shard-part-{i}"
+              marker=json.loads((shard/"shard-complete.json").read_text())
+              assert marker["index"]==i and marker["count"]==4 and not marker["approved"]
+              for n in range(i,len(parts),4):
+                  base=shard/"individual-candidates"
+                  assert (base/f"part-{n:03d}.glb").is_file()
+                  for level in range(3):
+                      assert (base/f"part-{n:03d}-lod{level}.glb").is_file()
+                      for view in ("front","rear"):
+                          assert (base/f"part-{n:03d}-lod{level}-{view}.png").is_file()
+                  for view in ("front","rear"):
+                      assert (base/f"part-{n:03d}-{view}.png").is_file()
+          Path("coverage.json").write_text(json.dumps({"parts":len(parts),"shards":4,"approved":False,"placementAllowed":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unapproved-shard-coverage
+          path: coverage.json
