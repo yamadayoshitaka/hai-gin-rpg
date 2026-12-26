@@ -112,27 +112,12 @@ def scene(key):
             skirt_faces=[(j,j+1,j+34,j+33) for j in range(32)]
             add({"name":"BankOuterSkirt_%s"%("Right" if side==1 else "Left"),
                  "vertices":skirt_vertices,"faces":skirt_faces},bank)
-        # Terrain continues past the visible river ends with an irregular
-        # ground apron; avoid an exposed rectangular front/back edge.
-        for end in (-1,1):
-            vertices=[];faces=[]
-            for j in range(7):
-                v=j/6
-                y=end*(2+v*1.6)
-                for i in range(25):
-                    u=i/24
-                    x=(u-.5)*10.4+.10*math.sin(v*9+u*17)
-                    z=.17+.13*abs(2*u-1)+.06*v+.035*math.sin(x*2.4+y*2.1)
-                    vertices.append((x,y,z))
-            for j in range(6):
-                for i in range(24):
-                    a=j*25+i
-                    faces.append((a,a+1,a+26,a+25))
-            add({"name":f"RiverEndTerrain_{end}",
-                 "vertices":vertices,"faces":faces},bank)
+        # End aprons removed: disconnected planar strips created dark gaps.
+        # Terrain continuity must be solved in the canonical 2D terrain mesh.
     else:
         group=topo.waterfall()
-        for item in group["ribbons"]:add(item,ribbon)
+        # Legacy cliff-hugging ribbons are omitted: they read as painted stripes.
+        # The detached gravity sheet below is the sole continuous fall surface.
         for item in group["spray"]:
             item={**item,"vertices":[(x,y,z) for x,y,z in item["vertices"]]}
             add(item,foam)
@@ -170,22 +155,8 @@ def scene(key):
                     a=2*(j-1);side_faces.append((a,a+1,a+3,a+2))
             add({"name":f"GravityFallSide_{side}",
                  "vertices":side_vertices,"faces":side_faces},ribbon)
-        # Broad broken whitewater patches replace artificial crossing lines.
-        # Each patch is a short irregular ribbon with tapered ends.
-        for strand in range(7):
-            verts=[];faces=[]
-            offset=(strand-3)*.085
-            for j in range(13):
-                t=j/12
-                z=1.24-1.83*t
-                x=offset+.035*math.sin(10*t+strand*1.3)
-                y=-.49-.13*math.sin(math.pi*t)-.025*math.sin(t*15+strand)
-                width=(.014+.032*math.sin(math.pi*t)**2)*(.8+.2*math.sin(strand*2+t*13))
-                verts.extend(((x-width,y,z),(x+width,y+.007,z+.012)))
-                if j:
-                    a=2*(j-1);faces.append((a,a+1,a+3,a+2))
-            add({"name":f"BrokenFoamPatch_{strand}",
-                 "vertices":verts,"faces":faces},foam)
+        # Do not add long white foam ribbons: prior renders showed artificial
+        # parallel lines. Retain only localized impact foam near the plunge.
         # Narrow turbulent spray filaments spread across the impact zone.
         for k in range(7):
             t=k/6
