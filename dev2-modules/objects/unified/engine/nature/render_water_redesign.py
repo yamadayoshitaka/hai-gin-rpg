@@ -130,13 +130,28 @@ def scene(key):
             for i in range(across):
                 u=i/(across-1)
                 x=(2*u-1)*width+.025*math.sin(t*14+u*9)
-                y=front-.025*math.sin(u*math.pi*4+t*18)
+                y=front-.16-.055*math.sin(u*math.pi*4+t*18)
                 flow_vertices.append((x,y,z+.025*math.sin(u*15+t*25)))
         for j in range(fall_sections-1):
             for i in range(across-1):
                 a=j*across+i
                 flow_faces.append((a,a+1,a+across+1,a+across))
         add({"name":"DetachedGravityFall","vertices":flow_vertices,"faces":flow_faces},ribbon)
+        # Side returns give the falling sheet an actual volume rather than
+        # a translucent plane projected onto the rock texture.
+        for side in (-1,1):
+            side_vertices=[];side_faces=[]
+            for j in range(fall_sections):
+                t=j/(fall_sections-1)
+                z=1.42-2.08*t
+                width=.24+.13*math.sin(math.pi*t)+.025*math.sin(t*23)
+                x=side*width+.025*math.sin(t*14+(1 if side==1 else 0)*9)
+                front=-.28-.13*math.sin(math.pi*t)
+                side_vertices.extend(((x,front-.08,z),(x,front+.09,z)))
+                if j:
+                    a=2*(j-1);side_faces.append((a,a+1,a+3,a+2))
+            add({"name":f"GravityFallSide_{side}",
+                 "vertices":side_vertices,"faces":side_faces},ribbon)
         # Narrow turbulent spray filaments spread across the impact zone.
         for k in range(7):
             t=k/6
@@ -224,7 +239,9 @@ for key in ("shallows","waterfall"):
             copies.append(cp)
         original=[o for o in bpy.context.scene.objects if o.type=="MESH" and o not in copies]
         for o in original:o.hide_render=True
-        cam.location=(distance*.52,-distance*.85,distance*.65 if key=="shallows" else distance*.27)
+        # Waterfall must be judged from a frontal three-quarter angle so the
+        # detached flow and plunge pool are visible, not hidden by cliff relief.
+        cam.location=(distance*.20,-distance*.94,distance*.65 if key=="shallows" else distance*.22)
         target=Vector((0,.2,.2)) if key=="waterfall" else Vector((0,0,0))
         cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
         bpy.context.scene.render.engine="CYCLES"
