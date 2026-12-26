@@ -2332,3 +2332,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 原本生成 run 51920512660: contract + 16/16 source jobs successful, 16 artifacts saved. 原本成功は写実承認ではない。
 - 修正版LOD run 51921633585: fir_sapling / didelta_spinosa success; fir_tree_01 failed. fir_tree_01 LOD0=12000/12000 triangles; LOD1は構造部分だけで7496 triangles > total budget 4000。葉予算の再配分では解消不可、幹・枝の再構築が必要。island_tree_01 は確認時実行中。
 - 現時点の写実承認0件、正式2D配置/3D公開なし。未合格資産の公開禁止を維持。
+
+### 2026-12-26 実画像による写実品質審査（LOD4/4数値成功後）
+- run 51922241397: 4/4 LODジョブ成功、4/4成果物保存。これは三角形数・バッチ検査合格であり写実品質合格ではない。
+- 実成果物 ZIP の part-000/source-front.png と lod0/1/2-front.png を目視比較。fir_tree_01 はLOD0から葉がほぼ消失し枝片だけ残る。island_tree_01 はLOD0で樹冠大幅欠落、LOD1で幹が破綻、LOD2で樹木として認識困難。両素材は写実品質不合格と判定。
+- 原因仮説: 接続成分ごとの間引き・構造枝片の削除が樹冠・樹形の連続性を損ねる。次回は幹/枝の連続性と葉の面積・分布を保つLOD生成方式へ見直す。単なるtriangle budget達成では承認しない。
+- fir_sapling / didelta_spinosa はLOD数値検査成功だが実画像未審査。全4素材正式承認0、2D配置/公開禁止継続。
