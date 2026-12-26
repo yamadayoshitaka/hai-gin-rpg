@@ -1,0 +1,42 @@
+name: DEV2 vegetation canopy coverage audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_canopy_coverage_audit.py'
+      - '.github/workflows/dev2-vegetation-canopy-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        asset: [fir_tree_01, fir_sapling, island_tree_01, didelta_spinosa]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: unapproved-spatial-lod-${{ matrix.asset }}
+          run-id: '51917186384'
+          github-token: ${{ github.token }}
+          path: input
+      - name: Check image parser availability before installing
+        shell: bash
+        run: python -c 'from PIL import Image' || python -m pip install Pillow
+      - name: Compare original canopy with all 3 LODs and both views
+        run: python .github/scripts/dev2_canopy_coverage_audit.py input --output output/coverage-audit.json
+      - name: Save research-only audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: unapproved-canopy-coverage-${{ matrix.asset }}
+          path: output/coverage-audit.json
+          if-no-files-found: error
+          retention-days: 14
