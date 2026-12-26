@@ -1,0 +1,35 @@
+name: DEV2 nature visual review queue
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_nature_review_queue.py'
+      - '.github/workflows/dev2-nature-review-queue.yml'
+permissions:
+  contents: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/dev2_nature_review_queue.py
+      - name: Verify all links are review-only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("review-evidence/nature-review-queue.md")
+          s=p.read_text()
+          assert "未承認" in s and "品質基準緩和" in s
+          assert s.count("## NATURE_REBUILD_") >= 19
+          assert s.count("[実画像](") >= 19
+          print("REVIEW_ONLY_QUEUE_OK")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-nature-visual-review-queue
+          path: review-evidence/nature-review-queue.md
+          retention-days: 14
