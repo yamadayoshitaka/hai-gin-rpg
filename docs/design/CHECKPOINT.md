@@ -1,3 +1,8 @@
+## 2026-12-26 人物GLBのジョイント・モーション・モーフ構造検査
+- 50225603: 共通品質バッチの原本/候補GLB構造比較を強化。skins[*].joints、animations[*].channels、mesh primitive targetsの件数配列を比較し、不一致をGLB_ROUNDTRIP_STRUCTURE_LOSSで失敗扱い。件数一致は意味的同一性の証明ではない。
+- 樹木Run 51949451866の4ジョブは確認時in_progress。完了・合格・写実承認の主張は不可。
+- Blenderでの実行検証、4視点実画像評価、5回の人間確認回帰、2D配置/3D公開は未完了。
+
 ## 2026-12-26 樹木4ジョブ並列CIとGLB構造保護
 - 樹木LOD Run 51949451866: 確認時 fir_sapling/fir_tree_01/didelta_spinosa/island_tree_01 の4ジョブがin_progress。結果未確定、旧Run 51947681987の失敗を成功扱いしない。
 - 10456721: dev2_universal_quality.pyにGLB JSONチャンク検査を追加。原本と再出力候補のmeshes/skins/animationsの件数を比較し、減少時はGLB_ROUNDTRIP_STRUCTURE_LOSSで失敗。materials件数は診断のみ。
