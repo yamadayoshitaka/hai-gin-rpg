@@ -58,9 +58,9 @@ def photo_pbr(asset,name):
 
 bed=photo_pbr("Ground021","CC0_Ground021_Riverbed")
 bank=photo_pbr("Rock051","CC0_Rock051_WetBank")
-water=material("PROTOTYPE_Water_Alpha",(.27,.64,.73),.13,.24,.68)
-foam=material("PROTOTYPE_Foam",(.86,.93,.96),.3,.78)
-ribbon=material("PROTOTYPE_Flow",(.48,.78,.88),.18,.55,.32)
+water=material("PROTOTYPE_Water_Alpha",(.43,.67,.70),.10,.16,.75)
+foam=material("PROTOTYPE_Foam",(.88,.93,.93),.32,.56)
+ribbon=material("PROTOTYPE_Flow",(.74,.85,.86),.16,.44,.46)
 def add(data,mat):
     m=bpy.data.meshes.new(data["name"])
     m.from_pydata(data["vertices"],[],data["faces"]);m.update()
