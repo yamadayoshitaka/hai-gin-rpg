@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 環境アクション3D試験（未承認）</title><style>body{margin:0;background:#151b23;color:#eef;font:15px system-ui}header{padding:12px}a{color:#bce}#stage{height:65vh;min-height:320px}button,select{font:inherit;padding:8px}#state{padding:10px}</style><header><a href="./registry.html">オブジェクト一覧</a><h2>環境アクション3D試験</h2><p>検証用の手続き的3D表現。登録GLBの写実合格・破壊実装・2D配置・本番3D表示ではありません。</p><label>対象 <select id="target"><option value="river">川の流水</option><option value="waterfall">滝の流水</option><option value="rock">岩の破壊</option></select></label> <button id="play">アクション開始・テスト音</button> <button id="stop">停止・初期化</button></header><div id="stage"></div><p id="state">読み込み中</p><script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const state=document.querySelector('#state'),target=document.querySelector('#target'),stage=document.querySelector('#stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x27323c);
+const camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.set(4,3.2,6);camera.lookAt(0,.6,0);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(2,5,4);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x55634a,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const group=new THREE.Group();scene.add(group);
+const waterMat=new THREE.MeshStandardMaterial({color:0x4f9fb9,transparent:true,opacity:.68,roughness:.18,metalness:.1,side:THREE.DoubleSide});
+const stoneMat=new THREE.MeshStandardMaterial({color:0x92918c,roughness:.9});
+let water=[],shards=[],ctx=null,osc=null,gain=null,active=false,started=0,impactFired=false,actionId='';
+function stopSound(){if(osc){try{osc.stop()}catch{}osc.disconnect();osc=null}if(gain){gain.disconnect();gain=null}}
+function sound(kind){stopSound();if(!ctx)return;osc=ctx.createOscillator();gain=ctx.createGain();osc.type=kind==='water'?'triangle':'sawtooth';osc.frequency.value=kind==='water'?100:185;gain.gain.value=kind==='water'?.025:.07;osc.connect(gain).connect(ctx.destination);osc.start();if(kind==='break'){gain.gain.setTargetAtTime(.001,ctx.currentTime,.05);osc.stop(ctx.currentTime+.23)}}
+function reset(){stopSound();while(group.children.length){const x=group.children[0];group.remove(x);x.geometry?.dispose()}water=[];shards=[];active=false;impactFired=false;group.position.set(0,0,0);
+ if(target.value==='rock'){
+   const base=new THREE.Mesh(new THREE.DodecahedronGeometry(.85,1),stoneMat);base.position.y=.95;group.add(base);
+   for(let i=0;i<9;i++){const mesh=new THREE.Mesh(new THREE.TetrahedronGeometry(.28+i%3*.04),stoneMat);mesh.position.set(0,.95,0);mesh.visible=false;group.add(mesh);shards.push(mesh)}
+ }else{
+   const falls=target.value==='waterfall';
+   for(let i=0;i<7;i++){
+     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(falls?1.7:2.6,falls?2.4:3.4,1,12),waterMat);
+     if(falls){mesh.position.set((i-3)*.09,1.35,i*.025);mesh.rotation.y=.07*i}
+     else{mesh.rotation.x=-Math.PI/2;mesh.position.set((i-3)*.035,.07+i*.008,0)}
+     group.add(mesh);water.push(mesh)
+   }
+ }
+ state.textContent='停止・未承認。実GLBではない手続き的3D試験。';
+}
+target.addEventListener('change',reset);
+document.querySelector('#stop').onclick=reset;
+document.querySelector('#play').onclick=async()=>{
+ ctx??=new AudioContext();await ctx.resume();reset();active=true;started=performance.now()/1000;
+ actionId=target.value==='rock'?'BREAK_ROCK_TEST':'FLOW_WATER_TEST';
+ if(target.value!=='rock')sound('water');
+ state.textContent=actionId+' 実行中。音は合成テスト信号。';
+};
+function tick(ms){requestAnimationFrame(tick);const t=ms/1000-started;
+ if(active){
+  if(target.value==='rock'){
+   if(t>=.28&&!impactFired){impactFired=true;sound('break');group.children[0].visible=false;shards.forEach(s=>s.visible=true);state.textContent='0.28秒：破壊イベント＋音源同期（検証用破片）';}
+   if(impactFired)shards.forEach((s,i)=>{const angle=i*Math.PI*2/shards.length;const v=Math.min(1.8,t-.28);s.position.set(Math.cos(angle)*v,.95+v*.6-v*v*.65,Math.sin(angle)*v);s.rotation.set(v*3,v*2,0)});
+  }else water.forEach((w,i)=>{w.position.x=(i-3)*.05+Math.sin(t*2+i*.9)*.07;w.material.opacity=.68});
+ }
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(renderer.domElement.clientWidth!==w||renderer.domElement.clientHeight!==h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ renderer.render(scene,camera);
+}reset();requestAnimationFrame(tick);
+</script></html>
