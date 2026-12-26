@@ -29,12 +29,21 @@ class GLBStructureTests(unittest.TestCase):
             make_glb(path, {
                 "meshes": [{"primitives": [{"targets": [{}, {}]}]}],
                 "skins": [{"joints": [0, 1, 2]}],
-                "animations": [{"channels": [{}, {}]}],
+                "animations": [{"channels": [{"target": {"node": 0, "path": "rotation"}}, {"target": {"node": 1, "path": "translation"}}]}],
                 "materials": [{}]})
             self.assertEqual(glb_structure(path), {
                 "meshes": 1, "skins": 1, "animations": 1, "materials": 1,
                 "jointCounts": [3], "animationChannelCounts": [2],
-                "morphTargetCounts": [2]})
+                "morphTargetCounts": [2], "animationTargets": [[["rotation", True], ["translation", True]]], "skinJointTotals": 3})
+
+    def test_animation_target_path_and_missing_node(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "targets.glb"
+            make_glb(path, {"animations": [{"channels": [
+                {"target": {"path": "weights"}},
+                {"target": {"node": 4, "path": "scale"}}]}]})
+            self.assertEqual(glb_structure(path)["animationTargets"],
+                             [[["scale", True], ["weights", False]]])
 
     def test_empty_sections(self):
         with tempfile.TemporaryDirectory() as directory:
