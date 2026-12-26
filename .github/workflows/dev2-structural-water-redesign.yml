@@ -39,12 +39,17 @@ jobs:
             timeout 420s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
           fi
           blender -b --python-exit-code 1 --python-expr 'import numpy; print("BLENDER_NUMPY_READY", numpy.__version__)'
+      - name: Ensure verified CC0 photo PBR inputs
+        run: |
+          set -euo pipefail
+          python3 -c 'import PIL' || (timeout 150s sudo apt-get -o Acquire::Retries=1 update -qq && timeout 420s sudo apt-get -o Acquire::Retries=1 install -y python3-pil)
+          timeout --signal=TERM --kill-after=20s 460s python3 -u dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys waterfall shallows
       - name: Render three real geometry LODs and export GLBs
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           EGL_PLATFORM: surfaceless
         run: |
-          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_water_redesign.py -- --output "$RUNNER_TEMP/water-redesign"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_water_redesign.py -- --output "$RUNNER_TEMP/water-redesign" --sources "$RUNNER_TEMP/nature-pbr"
       - name: Validate six GLB and image artifacts without approving
         run: |
           python - <<'PY'
@@ -52,7 +57,7 @@ jobs:
           from pathlib import Path
           root=Path(os.environ['RUNNER_TEMP'])/'water-redesign'
           data=json.loads((root/'manifest.json').read_text())
-          assert data['status']=='SHAPE_ONLY_NOT_APPROVED'
+          assert data['status']=='PBR_CANDIDATE_NOT_APPROVED'
           for key in ('shallows','waterfall'):
               for lod in ('near','mid','far'):
                   for ext in ('png','glb'):
