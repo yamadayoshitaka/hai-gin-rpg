@@ -473,3 +473,10 @@
 - 単体近中遠と隣接配置の実レンダリングを審査し、高品質原本からスマホ用LODを生成。Pixel 8a性能を別途検証。
 - 既存5回不合格履歴を維持し、ID変更による回避禁止。新方式は設計・素材ライセンス・検証条件を先に確定する。未合格の登録承認・2D配置・公開禁止。旧環境変更禁止。
 - 次工程：無料スキャン素材の出典・ライセンス検証、連続地形の試験設計、独立カテゴリ並列実装。現時点では方針承認のみ、生成・品質合格は未達。
+
+
+### Scan intake regression / checkout guard (2026-12-26)
+- 92f62b76: triangulated mesh budget diagnostics; run 51895576455 completed all three jobs. No final visual approval.
+- 60c1128c: candidate vertex welding and rear-view regression; run 51896064577 had rock_09 checkout stall while boulder and mountainside succeeded.
+- 037135ee: checkout step timeout 3 minutes, shallow checkout, no persisted credentials, single-asset manual matrix and both Python syntax checks. New workflow validation pending; existing runs unaffected.
+- No candidate may enter 2D placement until actual image, exported GLB budget and performance review pass. Final approvals: zero.
