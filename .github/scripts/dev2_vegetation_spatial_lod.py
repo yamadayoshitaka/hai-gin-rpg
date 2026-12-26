@@ -202,14 +202,14 @@ def expand_foliage_islands(obj,scale,span):
 # Research-only, measured from Run 51942544076 front/rear silhouette audits.
 # Asset-specific corrections are deliberately not treated as quality approval.
 CANOPY_SCALE_RESEARCH={
-    "island_tree_01":{0:{1:1.35*1.096,2:1.65*1.286}},
+    "island_tree_01":{0:{1:1.35*1.096*1.078,2:1.65*1.286*1.084}},
     "fir_sapling":{
         # Measured Run 51947681987 LOD2 front/rear silhouette ratios:
         # 0=0.340/0.408, 1=0.3694/0.4509, 2=0.4119/0.4967.
         # Apply bounded sqrt(area ratio) feedback without changing the 0.55 gate.
-        0:{1:1.35*1.024,2:1.65*1.034*1.272},
-        1:{1:1.35*1.022,2:1.65*1.035*1.220},
-        2:{1:1.35,2:1.65*1.095*1.156},
+        0:{1:1.35*1.024,2:1.65*1.034*1.272*1.10},
+        1:{1:1.35*1.022,2:1.65*1.035*1.220*1.086},
+        2:{1:1.35,2:1.65*1.095*1.156*1.06},
     },
     "didelta_spinosa":{
         0:{1:1.35*1.254,2:1.65*1.186},
