@@ -8,6 +8,8 @@ import io
 import json
 import re
 import urllib.request
+import urllib.error
+import time
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,17 +34,28 @@ def fetch(category, dest):
     asset = ASSETS[category]
     source_url = "https://ambientcg.com/view?id=" + asset
     zip_url = "https://ambientcg.com/get?file=" + asset + "_1K-JPG.zip"
-    req = urllib.request.Request(zip_url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=100) as response:
-        stream = io.BytesIO()
-        while True:
-            block = response.read(65536)
-            if not block:
-                break
-            if stream.tell() + len(block) > MAX_ZIP_BYTES:
-                raise ValueError("ZIP_OVER_MAX_BYTES")
-            stream.write(block)
-    stream.seek(0)
+    # Retry transport failures only. Never manufacture PBR maps or relax license checks.
+    stream = None
+    for attempt in range(1,4):
+        req = urllib.request.Request(zip_url,headers={"User-Agent":USER_AGENT})
+        try:
+            with urllib.request.urlopen(req,timeout=55) as response:
+                stream=io.BytesIO()
+                while True:
+                    block=response.read(65536)
+                    if not block:break
+                    if stream.tell()+len(block)>MAX_ZIP_BYTES:raise ValueError("ZIP_OVER_MAX_BYTES")
+                    stream.write(block)
+            stream.seek(0)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code not in (429,500,502,503,504) or attempt==3:raise
+            print("CC0_SOURCE_RETRY_HTTP",asset,error.code,attempt,flush=True)
+        except (urllib.error.URLError,TimeoutError,ConnectionResetError) as error:
+            if attempt==3:raise
+            print("CC0_SOURCE_RETRY_TRANSPORT",asset,str(error),attempt,flush=True)
+        time.sleep(attempt*2)
+    if stream is None:raise RuntimeError("CC0_SOURCE_UNAVAILABLE")
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     maps = {}

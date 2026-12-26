@@ -1,3 +1,10 @@
+## 2026-12-26 写実バッチの取得障害と形状原因別回帰実装（実レンダリング確認待ち）
+- Run 51884900990：road/forestfloorの2ジョブは生成成功、grassland/rockはambientCG公式ZIP取得で各約100秒後 `urllib.error.URLError: timed out`。素材取得失敗であり品質回帰失敗回数には加算しない。画像実審査を行っていない成功ジョブを合格扱いしない。
+- `fetch_ambientcg_photogrammetry.py` に通信障害のみ最大3試行（55秒/回、間隔2/4秒）を追加。404など非再試行HTTP、ダウンロードサイズ制限・JPEG署名・3ch/SHA/CC0検査は維持。
+- `dev2-two-pass-photoreal.yml` にカテゴリ単位の公式写真素材キャッシュを追加し、キャッシュヒットでも既存の全3chハッシュ・ライセンス構造検査を実施。写真原本の本物性は目視原典確認が別途必要。
+- `build_photoreal_terrain_blender.py` は草葉を直線の三角スパイクから曲がり・幅減衰の5段リボンメッシュに変更。道路はRoad Ground103とVerge Ground037の2枚の独立した写真PBRマテリアルを連続地形上の曲線境界で配置。岩は高周波のギザギザを低周波の風化塊形状に変更して地形へ半埋没。**これは未審査の新形状仮説であり、写実合格を宣言しない。**
+- 次は上記コミットSHAの新Actionsを実測し、4カテゴリ×近中遠の本物のCycles画像を確認、独立候補として合否判定。既存5/5停止IDの再試行や履歴リセット、既存22件の承認/2D配置/公開は行わない。
+
 ## 2026-12-26 画面構成契約の統合CI修正（新しい3D診断画面は未承認のまま）
 - Run 51884900981（DEV2統合）と 51884900950（フルエンジン）は、共通screen-action-router.test.mjsが `environment-action-3d-preview.html` のマスタ未登録と画面ガード欠落を検出して失敗。新規 `motion-audio-logic-preview.html` も画面マスタ未登録/ガード欠落をコード監査で確認。
 - 両画面を `map-studio/screen-object-master.json` に `registered-review-only` として明示登録し、画面マスタ検証が失敗した際はThree.js初期化を中止する `requireRegisteredScreen` を両画面に追加。19 HTML画面に対する共通契約テストと新規テストで保護。CI実行結果はコミット後にSHAごと確認する。
