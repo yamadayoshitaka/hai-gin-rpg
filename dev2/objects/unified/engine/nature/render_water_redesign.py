@@ -81,6 +81,21 @@ def scene(key):
         for item in group["spray"]:
             item={**item,"vertices":[(x,y+3.1,z) for x,y,z in item["vertices"]]}
             add(item,foam)
+        # Physical rock substrate behind the falling water; prevents floating ribbons.
+        cliff_verts=[];cliff_faces=[]
+        for j in range(25):
+            v=j/24
+            y=3.1*v
+            for i in range(17):
+                u=i/16
+                x=(u-.5)*2.35
+                z=1.65-2.32*v+.13*math.sin(u*19+v*11)*math.sin(math.pi*u)
+                cliff_verts.append((x,y+.12+.10*math.sin(u*7+v*5),z))
+        for j in range(24):
+            for i in range(16):
+                a=j*17+i
+                cliff_faces.append((a,a+1,a+18,a+17))
+        add({"name":"PhotoPBR_RockCliff","vertices":cliff_verts,"faces":cliff_faces},bank)
         # Pool is a curved terrain-following ring, not a square card.
         rings=[];faces=[]
         for j in range(9):
