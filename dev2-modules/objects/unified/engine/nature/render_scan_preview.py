@@ -94,6 +94,20 @@ if (out/"individual-candidates").is_dir():
             cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
             scene.render.filepath=str(out/"individual-candidates"/("part-%03d-%s.png"%(index,view)))
             bpy.ops.render.render(write_still=True)
+        for level in range(3):
+            candidate=out/"individual-candidates"/("part-%03d-lod%d.glb"%(index,level))
+            if not candidate.exists(): continue
+            before=set(bpy.data.objects)
+            bpy.ops.import_scene.gltf(filepath=str(candidate))
+            imported=[obj for obj in bpy.data.objects if obj not in before]
+            o.hide_render=True
+            for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
+                cam.location=part_center+Vector(direction).normalized()*part_size*2.1
+                cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
+                scene.render.filepath=str(out/"individual-candidates"/("part-%03d-lod%d-%s.png"%(index,level,view)))
+                bpy.ops.render.render(write_still=True)
+            for obj in imported:bpy.data.objects.remove(obj,do_unlink=True)
+            o.hide_render=False
         bpy.data.objects.remove(part_ground,do_unlink=True)
         bpy.data.materials.remove(part_ground_mat)
     for o in meshes:o.hide_render=False
