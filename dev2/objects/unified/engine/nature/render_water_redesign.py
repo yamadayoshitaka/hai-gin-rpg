@@ -70,7 +70,7 @@ def add(data,mat):
     # images are embedded but sample as an almost uniform dark patch.
     if mat in (bed,bank):
         uv=m.uv_layers.new(name="CC0_PBR_UV")
-        is_cliff=data["name"]=="PhotoPBR_RockCliff"
+        is_cliff=data["name"]=="PhotoPBR_RockCliff" or data["name"].startswith("CliffShoulder_")
         for poly in m.polygons:
             for li in poly.loop_indices:
                 vertex=m.vertices[m.loops[li].vertex_index].co
@@ -123,10 +123,10 @@ def scene(key):
                 u=i/(cols-1)
                 x=center+(2*u-1)*half_width
                 # Layered weathering, broad fractures, and broken shelves.
-                depth=.29+.14*math.sin(u*12.7+v*15.2)
-                depth+=.075*math.sin(u*36.4-v*22.1)
-                depth+=.08*math.sin(v*34.5)*math.sin(u*11.9)
-                depth+=.07*math.cos(v*10.8+u*7.3)
+                depth=.40+.07*math.sin(u*12.7+v*15.2)
+                depth+=.035*math.sin(u*36.4-v*22.1)
+                depth+=.035*math.sin(v*34.5)*math.sin(u*11.9)
+                depth+=.045*math.cos(v*10.8+u*7.3)
                 cliff_verts.append((x,depth,z+.035*math.sin(u*17+v*23)))
         for j in range(rows-1):
             for i in range(cols-1):
@@ -142,7 +142,7 @@ def scene(key):
                 for i in range(9):
                     u=i/8
                     x=side*(.80+u*.75+.18*math.sin(v*15+u*7))
-                    y=.14+.28*math.sin(v*9+u*5)+.12*u
+                    y=.28+.11*math.sin(v*9+u*5)+.10*u
                     verts.append((x,y,z+.11*math.sin(v*18+u*9)))
             for j in range(18):
                 for i in range(8):
