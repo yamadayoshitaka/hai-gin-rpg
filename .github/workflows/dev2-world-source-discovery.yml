@@ -1,0 +1,40 @@
+name: DEV2 world source discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-world-source-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        category: [tree, grass, flower, bush, rock, mountain, sand, snow, mud, ground, road, bridge, fence, castle, house, water]
+    steps:
+      - name: Discover official CC0 catalog candidates without approving
+        env:
+          CATEGORY: ${{ matrix.category }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          from pathlib import Path
+          category=os.environ["CATEGORY"]
+          result={}
+          for kind in ("models","textures"):
+              req=urllib.request.Request("https://api.polyhaven.com/assets?t="+kind,headers={"User-Agent":"SILVER-REIGN-DEV2/1.0 (github.com/yamadayoshitaka/hai-gin-rpg; world asset research)"})
+              with urllib.request.urlopen(req,timeout=60) as response:
+                  catalog=json.load(response)
+              result[kind]=[{"id":key,"metadata":value} for key,value in catalog.items() if category in (key+" "+json.dumps(value)).lower()][:30]
+          Path("source-candidates.json").write_text(json.dumps({"category":category,"licenseReference":"https://polyhaven.com/license","approved":False,"placementAllowed":False,"captureMethodVerified":False,"candidates":result},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-source-${{ matrix.category }}
+          path: source-candidates.json
+          if-no-files-found: error
+          retention-days: 14
