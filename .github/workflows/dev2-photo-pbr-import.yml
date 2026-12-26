@@ -1,0 +1,83 @@
+name: DEV2 import photographed PBR research to object list
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-photo-pbr-import.yml'
+      - 'dev2-modules/objects/unified/engine/nature/stage_photo_pbr_research.py'
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Success run ID containing four CC0 photo PBR GLB/PNG artifacts'
+        required: false
+        default: '51886226121'
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import-reviewed-candidates:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    concurrency:
+      group: dev2-photo-reviewed-research-import
+      cancel-in-progress: false
+    env:
+      SOURCE_RUN: ${{ inputs.source_run || '51886226121' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Reject unverified workflow runs before importing anything
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > "$RUNNER_TEMP/photo-source-run.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          run=json.loads((Path(os.environ['RUNNER_TEMP'])/'photo-source-run.json').read_text())
+          assert run['head_branch']=='dev2-objects'
+          assert run['name']=='DEV2 two-pass photo PBR candidate gate (never auto-approve)'
+          assert run['status']=='completed' and run['conclusion']=='success'
+          print('VERIFIED_FOUR_DOMAIN_SOURCE_RUN',run['id'])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || '51886226121' }}
+          pattern: dev2-photoreal-*-unapproved
+          path: ${{ runner.temp }}/photographed-review
+          merge-multiple: false
+      - name: Register actual GLB and near/mid/far Cycles PNG for individual quality viewer
+        run: |
+          set -euo pipefail
+          python3 -m py_compile dev2-modules/objects/unified/engine/nature/stage_photo_pbr_research.py
+          python3 dev2-modules/objects/unified/engine/nature/stage_photo_pbr_research.py \
+            --artifacts "$RUNNER_TEMP/photographed-review" --source-run "$SOURCE_RUN"
+          node dev2-modules/objects/verify-object-glbs.mjs
+          python3 dev2-modules/objects/unified/engine/nature/release_gate.py
+          node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
+          node dev2-modules/objects/map-studio/approved-photoreal-pilot.mjs
+      - name: Persist preview-only models without altering 2D authoring data
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_*
+          if git diff --cached --quiet; then echo 'Already staged identically'; exit 0; fi
+          git commit -m 'Register four photographed research GLBs in object list (no 2D placement)'
+          for attempt in 1 2 3; do
+            git pull --rebase origin dev2-objects
+            if git push origin HEAD:dev2-objects; then exit 0; fi
+            sleep "$((attempt*3))"
+          done
+          exit 1
+  integrate-preview:
+    needs: import-reviewed-candidates
+    permissions:
+      contents: write
+    uses: ./.github/workflows/dev2-integrate.yml
+    secrets: inherit
