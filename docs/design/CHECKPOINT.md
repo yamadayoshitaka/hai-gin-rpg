@@ -769,3 +769,13 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run 51927519473: fir_sapling 3個体・didelta_spinosa 3個体・island_tree_01 1個体は全て三角形予算合格、前後シルエット検査不合格。fir_tree_01は確認時点で処理中。元の葉島を間引く方式では樹冠密度が不足する疑いがある。合格基準は変更しない。
 - コミット77a948e9: 未使用の旧選択処理を除去し、retainedFoliageTriangles/keptFoliageComponentsを実際の選択葉島に一致させた。再検証Run 51927848365を4素材並列起動。
 - 次段階: 画像を原本と比較し、葉島間引きではなく輪郭と密度を維持するクラスタ最適化を検討。数値合格のみで写実承認しない。未合格GLBは2D配置・3D公開禁止。
+
+
+### 2026-12-26 樹冠LOD回帰 Run 51959694127 / Draft PR #1213
+- 対象4素材: fir_tree_01、fir_sapling、island_tree_01、didelta_spinosa。開発元コミット e9200500。現時点でfir_tree_01はRebuild independent individuals実行中、残り3素材は不合格。
+- didelta_spinosa: LOD1 CLUSTER_GLOBAL_BUDGET_UNMET 6006>4000 (factor=32)。Blender削除済みObject参照例外はこのジョブで再発していない。
+- island_tree_01: 三角形予算合格、LOD1前面0.4982/後面0.4729、LOD2前面0.4888/後面0.4679でシルエット不合格（下限0.55）。
+- fir_sapling: 三角形予算合格、LOD2全3個体シルエット不合格。例: part1前面0.4661/後面0.5672、part2前面0.4894/後面0.5817。
+- 独立研究ブランチ dev2-lod-recovery-20261226 / Draft PR #1213: 測定値に基づく島樹・苗木の樹冠補正倍率更新、クラスタ最小予算診断とログ出力、純Python 5ケーステストとActions事前テスト接続。研究用未検証、開発ブランチ未統合。
+- 残課題: didelta_spinosaのメッシュ削減不能な島構造、fir_tree_01最終結果、4素材の再生成・実画像比較。数値合格でも写実品質審査必須。
+- 品質ゲート0.55〜1.45、LOD三角形上限12000/4000/1500を維持。全候補photorealApproved=false、placementAllowed=false。オブジェクト一覧正式承認、2D保存、3D反映、公開は行わない。
