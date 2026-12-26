@@ -1,3 +1,8 @@
+## 2026-12-26 LOD品質ゲート回帰テストをCIに接続
+- e679c359: .github/scripts/test_dev2_lod_failure_summary.py に7件のunittestを新設（正常数値でも未承認、LOD欠落、予算超過、front下限、rear上限、比率欠落、未完了）。
+- efc766c8: dev2-vegetation-spatial-lod.yml の各候補ジョブのBlender前にunittest discoverを追加。push監視対象へ診断・テストファイルを追加。実際のCIテスト結果は未確認。
+- 既存Run 51958869082は確認時点で4素材ともRebuild independent individuals工程実行中、Artifactはまだ0件。実画像合格、正式配置、公開なし。
+
 ## 2026-12-26 新規空間LOD並列検証
 - 自動起動Run 51958869082 (head 65d4353a): 4素材 fir_tree_01 / fir_sapling / didelta_spinosa / island_tree_01 の4ジョブ並列実行を確認。確認時点で3素材が再生成工程、didelta_spinosaがソースArtifact取得中。まだ成功・画像合格を主張しない。
 - 4a4d9897: .github/scripts/dev2_lod_failure_summary.py がsilhouettePassedフラグだけでなく前後の実測値0.55〜1.45を独立検査するよう変更。欠損値・非数値は不合格。実Runとは別の診断コード変更であり、実行中Runへの適用は次回以降。
