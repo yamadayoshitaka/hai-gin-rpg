@@ -168,6 +168,28 @@ CANOPY_SCALE_RESEARCH={
     },
 }
 
+def foliage_card_feasibility(obj):
+    """Inspect source texture/alpha/UV provenance before any card generation.
+
+    A flattened quad without a valid alpha texture would create opaque slabs.
+    Therefore this diagnostic never creates or approves geometry.
+    """
+    uv_layers=len(obj.data.uv_layers)
+    materials=[]
+    for material in obj.data.materials:
+        if material is None:continue
+        images=set()
+        alpha_links=[]
+        if material.use_nodes and material.node_tree:
+            for node in material.node_tree.nodes:
+                if node.type=="TEX_IMAGE" and node.image:
+                    images.add(node.image.name)
+            for node in material.node_tree.nodes:
+                if node.type=="BSDF_PRINCIPLED":
+                    alpha_links.extend(link.from_node.name for link in node.inputs["Alpha"].links)
+        materials.append({"name":material.name,"blendMethod":getattr(material,"surface_render_method",getattr(material,"blend_method","UNKNOWN")),"imageTextures":sorted(images),"alphaLinkedFrom":alpha_links})
+    return {"uvLayers":uv_layers,"materials":materials,"cardGenerationPermitted":False,"reason":"requires validated alpha-bearing foliage atlas and actual multi-view render"}
+
 def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
@@ -305,6 +327,8 @@ def main():
     records=[]
     for index,src in enumerate(originals[:a.part_limit]):
         original,span=normalized(src);size=max(span)
+        card_feasibility=foliage_card_feasibility(original)
+        print("LOD_FOLIAGE_CARD_FEASIBILITY",json.dumps({"asset":source[0].stem,"part":index,**card_feasibility}),flush=True)
         if size<=0:raise RuntimeError("INVALID_BOUNDS")
         center=Vector((0,0,span.z/2))
         light.location=center+Vector((2,-3,4))*size
@@ -354,7 +378,7 @@ def main():
                 if o.type=="MESH":remove(o)
                 else:bpy.data.objects.remove(o,do_unlink=True)
             stats.append({"level":level,"budget":budget,"triangles":actual,"budgetPassed":0<actual<=budget,"silhouetteCoverageRatio":coverage_ratio,"silhouettePassed":silhouette_passed,"bytes":target.stat().st_size,**diag})
-        records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"lods":stats})
+        records.append({"index":index,"sourceName":src.name,"sourceTriangles":tris(original),"dimensionsMeters":list(span),"foliageCardFeasibility":card_feasibility,"lods":stats})
         remove(original)
     (a.output/"rebuild-review.json").write_text(json.dumps({"asset":source[0].stem,"parts":records,"approved":False,"placementAllowed":False,"visualReviewRequired":True,"devicePerformanceVerified":False},indent=2))
 if __name__=="__main__":main()
