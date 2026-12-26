@@ -145,18 +145,20 @@ def spatial_lod(original,budget,span,level=0):
     # instead of replacing each island with a stretched single triangle.
     # Use deterministic spatially distributed selection under the hard budget.
     card_budget=actual_leaf_budget
+    # Allocate foliage by projected coverage rather than minimum triangle cost.
+    # The former cheapest-first policy preferentially kept tiny islands and
+    # removed the broad leaves that define the source canopy silhouette.
     leaf_buckets={}
     for part in foliage:
         leaf_buckets.setdefault(part["cell"],[]).append(part)
     for bucket in leaf_buckets.values():
-        bucket.sort(key=lambda p:(p["cost"],-p["coverageScore"],p["first"]))
+        bucket.sort(key=lambda p:(-p["coverageScore"],-max(1.0,p["coverageScore"]*p["cost"]),p["first"]))
     chosen=[];remaining=card_budget
     active=sorted(leaf_buckets)
     while active and remaining>0:
         next_active=[]
         for cell in active:
             bucket=leaf_buckets[cell]
-            # Prefer an entire small island rather than a triangle fragment.
             eligible=next((i for i,p in enumerate(bucket) if p["cost"]<=remaining),None)
             if eligible is not None:
                 part=bucket.pop(eligible)
