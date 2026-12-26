@@ -433,3 +433,10 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 合計17ジョブ。樹木は独立研究ブランチ、他カテゴリは `dev2-all-assets-parallel-20261227` から起動。旧DEV/STAGE/PROD/MAIN/OWと統合済み `dev2` は変更しない。
 - 最終確認時点で候補生成の vegetation / rock-mountain / roads / water と回帰監査の vegetation / rock_mountain / roads / water の**8ジョブがCI成功**。残り9ジョブは最終結果未確認。実画像による写実合格は一件も確認していないため、全新規候補は未承認。最新のジョブ状態は `CHECKPOINT.md` とGitHub Actionsを正本とする。
 - 次の工程: 残ジョブの結果/ログ/Artifactを収集→カテゴリ別GLBの実レンダリング画像審査→不合格原因分類と最大5回の回帰修正→合格した個別素材のみ登録・2D保存・3D反映・Pixel 8a性能検証→統合・公開。品質未達や入力不足の場合は fail-closed として保留する。
+
+### 2026-12-27 並列CI実測追記（Runの確定範囲）
+- Run 51968735475 は候補生成5カテゴリ（vegetation / rock-mountain / roads / water / other-terrain）すべて success。後続 `register-unapproved-candidates` も success。**未承認候補の登録処理成功は写実承認ではない**。
+- Run 51968741634 は6カテゴリ（trees / water / vegetation / rock_mountain / other_terrain / roads）すべて success。各カテゴリ監査レポート artifact あり。Run 51968747682 ガードレールのGLB生成・監査 success、未承認レビュー artifact あり。
+- Run 51968479172 樹木 `didelta_spinosa` は失敗。実ログで `CLUSTER_GLOBAL_BUDGET_UNMET: 6006>4000 factor=32`、Blender `Modifier requires more than 3 input faces` 警告を確認。予算超過は厳格に不合格、間引きや品質閾値緩和による安易な合格扱い禁止。他の3樹木は確認時点で実行中。
+- Run 51968754029 滝・浅瀬の詳細水系検証は確認時点で実行中（CC0 PBR入力確認）。
+- 監査ジョブと候補生成ジョブの成功は実画像の人手審査合格を示さない。すべての未承認候補は正式2D配置・3D公開禁止。ジョブ合計は5+1（後続登録）+6+1+1+4=18。前節の17は初期マトリクスの見積もりで、後続登録ジョブを含まない。
