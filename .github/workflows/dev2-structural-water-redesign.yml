@@ -87,6 +87,16 @@ jobs:
               assert required in names,(key,'PBR material not assigned',sorted(names))
               selected=next(m for m in materials if m.get('name')==required)
               assert 'baseColorTexture' in selected.get('pbrMetallicRoughness',{}),(key,'PBR texture missing')
+              # Regression: the former white-fabric waterfall and opaque
+              # shallows must not silently return through material export.
+              optical=[m for m in materials if m.get('name') in ('PROTOTYPE_Water_Alpha','PROTOTYPE_Flow')]
+              assert optical,(key,'Water optical material missing')
+              for m in optical:
+                  ext=m.get('extensions',{}).get('KHR_materials_transmission',{})
+                  transmission=ext.get('transmissionFactor',0)
+                  assert transmission>=.75,(key,m.get('name'),'transmission regression',transmission)
+                  alpha=m.get('pbrMetallicRoughness',{}).get('baseColorFactor',[1,1,1,1])[3]
+                  assert alpha<=.75,(key,m.get('name'),'opacity regression',alpha)
               assert gltf.get('images'),(key,'No embedded texture images')
               # Texture must be addressable: image presence alone does not
               # guarantee the glTF mesh has UVs to sample it.
