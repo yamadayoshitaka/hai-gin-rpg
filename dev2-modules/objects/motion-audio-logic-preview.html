@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 動作・音源 論理3Dプレビュー（未承認）</title><style>body{margin:0;background:#151b22;color:#eee;font:15px system-ui}header{padding:12px}a{color:#bde}#view{height:65vh;min-height:300px}button,select{padding:9px;font:inherit}#status{padding:12px}</style><header><a href="./registry.html">オブジェクト一覧へ戻る</a><h2>動作・音源 論理3Dプレビュー</h2><p>検証専用の幾何学的人形。未登録・未承認。写実モーション、実音源、2D配置、ゲーム3D表示ではありません。</p><label>アクション <select id="action"><option>IDLE</option><option>WALK</option><option>RUN</option><option>ATTACK</option><option>DEFEND</option><option>HIT</option></select></label> <button id="play">動作とテスト音を再生</button></header><div id="view"></div><p id="status">プレビュー準備中</p><script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const status=document.querySelector('#status'),action=document.querySelector('#action');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x26303b);
+const camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.set(3,2.5,5);camera.lookAt(0,1,0);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.querySelector('#view').append(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x47596c,2));
+const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,7,5);scene.add(light);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x516b57}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const mat=new THREE.MeshStandardMaterial({color:0xb6c7db,roughness:.75});
+function limb(parent,x,y,z,sx,sy,sz){const pivot=new THREE.Group();pivot.position.set(x,y,z);parent.add(pivot);const mesh=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);mesh.position.y=-sy/2;pivot.add(mesh);return pivot}
+const root=new THREE.Group();scene.add(root);
+const torso=new THREE.Mesh(new THREE.BoxGeometry(.6,.85,.28),mat);torso.position.y=1.35;root.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),mat);head.position.y=1.98;root.add(head);
+const leftLeg=limb(root,-.19,.95,0,.23,.88,.24),rightLeg=limb(root,.19,.95,0,.23,.88,.24);
+const leftArm=limb(root,-.43,1.72,0,.18,.65,.2),rightArm=limb(root,.43,1.72,0,.18,.65,.2);
+const durations={IDLE:2,WALK:1,RUN:.8,ATTACK:1.2,DEFEND:1,HIT:.8};
+const events={IDLE:[],WALK:[7,22],RUN:[5,17],ATTACK:[19],DEFEND:[],HIT:[]};
+let audioCtx=null,started=performance.now()/1000,lastFrame=-1,lastAction='';
+function tone(impact){if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),now=audioCtx.currentTime;osc.type='sine';osc.frequency.value=impact?190:110;gain.gain.setValueAtTime(.08,now);gain.gain.exponentialRampToValueAtTime(.001,now+.11);osc.connect(gain).connect(audioCtx.destination);osc.start(now);osc.stop(now+.12)}
+document.querySelector('#play').onclick=()=>{audioCtx??=new AudioContext();audioCtx.resume();started=performance.now()/1000;lastFrame=-1;status.textContent='テスト信号を有効化。写実音源ではありません。'};
+function tick(ms){requestAnimationFrame(tick);const a=action.value,t=ms/1000-started;if(a!==lastAction){started=ms/1000;lastFrame=-1;lastAction=a}
+const duration=durations[a],p=((ms/1000-started)%duration)/duration,frame=Math.floor(p*(a==='RUN'?24:a==='ATTACK'?36:a==='HIT'?24:a==='IDLE'?60:30));
+if(frame<lastFrame)lastFrame=-1;
+for(const f of events[a])if(f>lastFrame&&f<=frame)tone(a==='ATTACK');
+lastFrame=frame;
+const walk=a==='WALK'||a==='RUN',s=Math.sin(p*2*Math.PI),amp=a==='RUN'?.65:.38;
+leftLeg.rotation.x=walk?s*amp:0;rightLeg.rotation.x=walk?-s*amp:0;
+leftArm.rotation.x=walk?-s*amp*.7:a==='ATTACK'?-Math.sin(p*Math.PI)*1.4:0;
+rightArm.rotation.x=walk?s*amp*.7:a==='ATTACK'?-Math.sin(p*Math.PI)*1.4:a==='DEFEND'?-1:0;
+root.position.y=walk?Math.abs(s)*.035:0;root.rotation.z=a==='HIT'?Math.sin(p*Math.PI)*.14:0;
+const view=document.querySelector('#view'),w=view.clientWidth,h=view.clientHeight;if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+renderer.render(scene,camera);
+}requestAnimationFrame(tick);status.textContent='3D論理プレビュー起動。音は再生ボタン押下後のみ。';
+</script></html>
