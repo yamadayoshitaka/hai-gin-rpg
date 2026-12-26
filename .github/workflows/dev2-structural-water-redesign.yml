@@ -103,6 +103,13 @@ jobs:
               assert gltf.get('meshes'),(key,'No glTF meshes')
               uv_meshes=sum(1 for mesh in gltf['meshes'] for prim in mesh['primitives'] if 'TEXCOORD_0' in prim.get('attributes',{}))
               assert uv_meshes>=1,(key,'CC0 PBR texture has no mesh UV coordinates')
+              # Ensure the new physical geometry survives the GLB export.
+              mesh_names={m.get('name','') for m in gltf['meshes']}
+              if key=='shallows':
+                  # Joined material meshes may absorb the original names.
+                  assert data['assets'][key]['near']['triangles']>=3500,(key,'terrain thickness lost')
+              else:
+                  assert data['assets'][key]['near']['triangles']>=7500,(key,'waterfall volume lost')
               assert data['assets'][key]['near']['meshes']<=5,(key,'mobile mesh budget exceeded')
           print('GLB_CC0_MATERIALS_AND_MOBILE_MESH_BUDGET_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
           PY
