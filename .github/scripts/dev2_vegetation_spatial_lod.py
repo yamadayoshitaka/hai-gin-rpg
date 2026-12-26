@@ -202,14 +202,14 @@ def expand_foliage_islands(obj,scale,span):
 # Research-only, measured from Run 51942544076 front/rear silhouette audits.
 # Asset-specific corrections are deliberately not treated as quality approval.
 CANOPY_SCALE_RESEARCH={
-    "island_tree_01":{0:{1:1.35*1.096,2:1.65*1.286}},
+    "island_tree_01":{0:{1:1.35*1.096*1.078,2:1.65*1.286*1.084}},
     "fir_sapling":{
         # Measured Run 51947681987 LOD2 front/rear silhouette ratios:
         # 0=0.340/0.408, 1=0.3694/0.4509, 2=0.4119/0.4967.
         # Apply bounded sqrt(area ratio) feedback without changing the 0.55 gate.
-        0:{1:1.35*1.024,2:1.65*1.034*1.272},
-        1:{1:1.35*1.022,2:1.65*1.035*1.220},
-        2:{1:1.35,2:1.65*1.095*1.156},
+        0:{1:1.35*1.024,2:1.65*1.034*1.272*1.10},
+        1:{1:1.35*1.022,2:1.65*1.035*1.220*1.086},
+        2:{1:1.35,2:1.65*1.095*1.156*1.06},
     },
     "didelta_spinosa":{
         0:{1:1.35*1.254,2:1.65*1.186},
@@ -288,6 +288,14 @@ def clustered_foliage_lod(foliage, object_from, target):
     """
     if target < 2:
         raise RuntimeError(f"CLUSTER_BUDGET_TOO_SMALL: {target}")
+    feasibility = clustered_foliage_budget_diagnostic(foliage, target)
+    print("LOD_CLUSTER_BUDGET_DIAGNOSTIC",
+          json.dumps(feasibility, sort_keys=True), flush=True)
+    if not feasibility["anyMinimumFeasible"]:
+        raise RuntimeError(
+            f"CLUSTER_MINIMUM_BUDGET_INFEASIBLE: target={target} "
+            f"bestFloor={min(x['minimumTriangles'] for x in feasibility['levels'])}"
+        )
     last_failure = None
     for factor in (1, 2, 4, 8, 16, 32):
         groups = {}
@@ -364,6 +372,24 @@ def clustered_foliage_lod(foliage, object_from, target):
                     if live is not None:
                         remove(live)
     raise RuntimeError(last_failure or "CLUSTER_NO_FEASIBLE_GROUPING")
+
+def clustered_foliage_budget_diagnostic(foliage, target):
+    """Compute coarsening feasibility without constructing Blender meshes."""
+    if target < 2:
+        return {"feasible": False, "reason": "CLUSTER_BUDGET_TOO_SMALL"}
+    levels = []
+    for factor in (1, 2, 4, 8, 16, 32):
+        groups = {}
+        for part in foliage:
+            cell = tuple(c // factor for c in part["cell"])
+            groups.setdefault(cell, []).append(part)
+        floor = sum(min(2, sum(p["cost"] for p in parts))
+                    for parts in groups.values())
+        levels.append({"factor": factor, "clusters": len(groups),
+                       "minimumTriangles": floor,
+                       "minimumFeasible": floor <= target})
+    return {"target": target, "levels": levels,
+            "anyMinimumFeasible": any(x["minimumFeasible"] for x in levels)}
 
 def canopy_occupancy(obj, span, divisions=8):
     """Measure occupied 3D canopy cells without inferring approval from triangles."""

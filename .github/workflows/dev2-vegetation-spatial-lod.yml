@@ -8,6 +8,7 @@ on:
       - '.github/scripts/dev2_vegetation_spatial_lod.py'
       - '.github/scripts/dev2_lod_failure_summary.py'
       - '.github/scripts/test_dev2_lod_failure_summary.py'
+      - '.github/scripts/test_dev2_cluster_budget_diagnostic.py'
       - '.github/workflows/dev2-scan-source.yml'
 permissions:
   contents: read
@@ -32,6 +33,8 @@ jobs:
           persist-credentials: false
       - name: Test fail-closed LOD diagnostic (stdlib only)
         run: python3 -m unittest discover -s .github/scripts -p 'test_dev2_lod_failure_summary.py' -v
+      - name: Test canopy cluster budget diagnostic (stdlib only)
+        run: python3 -m unittest discover -s .github/scripts -p 'test_dev2_cluster_budget_diagnostic.py' -v
       - uses: ./.github/actions/setup-blender-glb
       - uses: actions/download-artifact@v4
         with:
