@@ -1,3 +1,7 @@
+## 2026-12-26 新規空間LOD並列検証
+- 自動起動Run 51958869082 (head 65d4353a): 4素材 fir_tree_01 / fir_sapling / didelta_spinosa / island_tree_01 の4ジョブ並列実行を確認。確認時点で3素材が再生成工程、didelta_spinosaがソースArtifact取得中。まだ成功・画像合格を主張しない。
+- 4a4d9897: .github/scripts/dev2_lod_failure_summary.py がsilhouettePassedフラグだけでなく前後の実測値0.55〜1.45を独立検査するよう変更。欠損値・非数値は不合格。実Runとは別の診断コード変更であり、実行中Runへの適用は次回以降。
+
 ## 2026-12-26 空間クラスタLODの実装改修
 - 52ea539c / 65d4353a: .github/scripts/dev2_vegetation_spatial_lod.py のclustered_foliage_lodを改修。従来の単一セル粒度でCLUSTER_BUDGET_INFEASIBLE / CLUSTER_GLOBAL_BUDGET_UNMETになる場合、factor=1/2/4/8/16/32で隣接クラスタを段階統合し、実三角形数を再計測。候補の全クラスタを残し、UV/材質を引き継ぐobject_fromを維持。失敗した試行の一時メッシュを削除。全試行失敗なら例外で閉じる。三角形予算/シルエット/実画像合格条件の緩和なし。
 - この変更はソースコミット完了。新Runの成功、品質、画像、性能は未確認。承認・2D配置・3D公開は禁止を維持。
