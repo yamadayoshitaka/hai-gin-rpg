@@ -1,3 +1,9 @@
+## 2026-12-26 並列監査実績と道路成果物の確認
+- Run 51944065315: roads/vegetation/water/rock_mountain/other_terrain の5ジョブsuccess、trees実行中（確認時）。
+- Run 51944135159: 6カテゴリ全ジョブqueued（確認時）。樹木LOD Run 51943876957は4ジョブin_progress。
+- roads成果物17910413480のroads.jsonを実際に解析: inspected=5、hashMismatch=0、structuralIssues=0、evidenceGaps=1、photorealQualityVerified=false。
+- FIELD_GUARDRAIL_001のcandidate.glbはTEXTUREPRESENT_NOT_VERIFIED。未承認を維持し、個別GLB実画像/PBR品質合格まで2D配置禁止。
+
 ## 2026-12-26 GLBバイナリ容量監査と並列Actions
 - 5962e409: GLBのBINチャンク実容量がbuffers[].byteLength合計に満たない場合、DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOADをhard failureとする。
 - 75cf31cc: 破損GLBの回帰テスト追加。
