@@ -1,3 +1,9 @@
+## 2026-12-26 全カテゴリ共通GLB品質候補バッチ初版
+- 7861008e: .github/scripts/dev2_universal_quality.py。GLBのメッシュ有無・非有限頂点を検査し、法線方向の再計算、原本を変更しないcandidate.glbとquality-review.jsonを出力。
+- 255de1a8: .github/workflows/dev2-universal-quality.yml。workflow_dispatchで指定した既存Runの未承認artifactから全GLBを抽出し、順次候補生成・未承認ゲート検証・artifact保存。カテゴリに依存しないため樹木/草/花/岩/道路/水/建物/家具/人物を入力可能。
+- 初版は品質改善の基盤であり、写真PBR再生成・骨格補正・形状再構築・複数視点レンダリング・自動5回回帰・ChatGPT実画像審査は未実装。GLBを読み込めることと写実合格は別。workflow_dispatch実行と成果物検証は未実施。
+- 全候補photorealApproved=false, placementAllowed=false, publicationAllowed=false。オブジェクト一覧→個別実画像合格→2D保存→3D反映を厳守。旧環境は変更しない。
+
 ## 2026-12-26 空間クラスタ予算再配分
 - Run 51947256441: didelta_spinosa CLUSTER_REDUCTION_UNMET 235>120、fir_sapling CLUSTER_REDUCTION_UNMET 29>2を実ログで確認。個別クラスタの比例予算とBlenderの削減可能下限が不一致。
 - 04ae078d: 個別クラスタ超過で即失敗する判定を撤去し、全クラスタの実三角形数を合算。全体予算超過時は最大クラスタから追加削減、なお超過する場合はCLUSTER_GLOBAL_BUDGET_UNMETで停止。全体予算・シルエット・写実品質の基準は緩和しない。
