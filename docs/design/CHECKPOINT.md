@@ -1986,3 +1986,11 @@
 - Run `51789148547` all five nature build groups and registration completed successfully; terminal road and rock candidates remained rejected at cycle 5.
 - River third candidate registered; inspected actual reimport Cycles near/mid/far JPGs. Dark speckled water remains visually noisy; banks are gray rectangular slabs without natural terrain feathering. REJECTED cycle 3 (`2aced688`), approved=false. Two remaining review attempts; change geometry and water rendering, not only tint.
 - No candidate was approved or placed into the 2D map, and no 3D field rendering verified.
+
+
+## 2026-12-26 Run 51879079206 — direct Cycles review (unapproved)
+- Run `51879079206` (`b06689fcd9f0dbb391db2eab042ba7df3ed6632e`) completed SUCCESS; artifact `17885480083` downloaded and six actual Cycles PNGs (shallows/waterfall near/mid/far) inspected directly. CI success is NOT visual acceptance.
+- `shallows`: FAIL. Meandering channel exists, but straight artificial outer bank cuts, thin isolated terrain slab and exposed abrupt near water boundary remain; no verified continuous authoritative 2D terrain join.
+- `waterfall`: FAIL. Falling water remains visually indistinguishable from rock wall; insufficient separated water volume, plunge foam and turbulence. Do not revive prior wall ribbons or long parallel white streaks.
+- GLB checks from six files: shallows near/mid/far triangle counts 5827/3373/1402, 3 meshes each; waterfall 3836/2347/1154, 4 meshes each. All have material entries; UV TEXCOORD_0 appears on 2/3 shallows primitives and 1/4 waterfall primitives; other primitives require per-material/attribute evaluation, not an automatic UV pass. Full PBR, seams, performance and Pixel 8a checks NOT signed off.
+- Both remain NOT APPROVED; no registration promotion, authoritative 2D placement, integration or publication. Before any new regeneration, reconcile candidate IDs and five-cycle limits; do not restart exhausted prior candidates.
