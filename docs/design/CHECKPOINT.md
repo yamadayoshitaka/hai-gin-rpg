@@ -1,3 +1,10 @@
+## 2026-12-26 滝・浅瀬Revision 3 実画像6枚審査・不合格確定
+- Run 51805545696 artifact 17855988024 のZIPを取得・展開し、waterfall/shallowsそれぞれ near/mid/far.jpg 計6枚をChatGPTが実際に目視。比較コンタクトシートを作成。
+- 滝：岩の造形はあるが落水が薄い布状の不透明ストライプに見え、乱流・飛沫・滝壺接続が欠落。遠景も平板。Revision 3/5不合格。
+- 浅瀬：灰色の粒状不透明板、矩形境界が目立ち、透過・水中小石・岸の遷移・流水感が不足。Revision 3/5不合格。
+- 共通マスタ registry.json の両候補を visualReview=rejected、qualityReview.evidence.result=rejected、revision=3、画像3枚と理由を保存。コミット 6551f6f194cadf159ba6a327b690d83dab1053a2。approved=false/active=false/registrationReady=false、2D placements=0を維持。
+- 両候補は残2回（最大5回）。次は生成器で水面と地形/泡/流れの造形を分離して原因別に修正し、各回GLBと実画像を再審査。川・道路・岩の5/5停止は変更禁止。
+
 ## 2026-12-26 Revision 3 Actions完了・GLB静的監査（画像目視未実施）
 - 並列自然生成 Run 51805545696、フルエンジン Run 51805545711、統合 Run 51805545695 は completed/success（head 102323899c79f8dd326de519c142b963adb39fc0）。現行開発HEAD確認値 2d50f1cabc26c69cd82c640c3df35181c98b1256。
 - Run 51805545696 の water artifact 17855988024 が存在。共通候補ディレクトリに NATURE_REBUILD_WATERFALL と NATURE_REBUILD_SHALLOWS の near/mid/far GLB・JPEG・PNG・candidate.json が存在。
