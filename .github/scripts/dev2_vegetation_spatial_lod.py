@@ -204,9 +204,12 @@ def expand_foliage_islands(obj,scale,span):
 CANOPY_SCALE_RESEARCH={
     "island_tree_01":{0:{1:1.35*1.096,2:1.65*1.286}},
     "fir_sapling":{
-        0:{1:1.35*1.024,2:1.65*1.034},
-        1:{1:1.35*1.022,2:1.65*1.035},
-        2:{1:1.35,2:1.65*1.095},
+        # Measured Run 51947681987 LOD2 front/rear silhouette ratios:
+        # 0=0.340/0.408, 1=0.3694/0.4509, 2=0.4119/0.4967.
+        # Apply bounded sqrt(area ratio) feedback without changing the 0.55 gate.
+        0:{1:1.35*1.024,2:1.65*1.034*1.272},
+        1:{1:1.35*1.022,2:1.65*1.035*1.220},
+        2:{1:1.35,2:1.65*1.095*1.156},
     },
     "didelta_spinosa":{
         0:{1:1.35*1.254,2:1.65*1.186},
