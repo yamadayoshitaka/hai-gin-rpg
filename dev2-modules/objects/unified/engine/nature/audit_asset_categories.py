@@ -86,6 +86,11 @@ def inspect_glb(path):
     result["invalidAccessorIndices"] = invalid_accessors
     result["checks"]["accessorReferencesValid"] = not invalid_accessors
     result["bufferCount"] = len(buffers)
+    # A declared nonempty GLB buffer requires a BIN chunk.
+    requires_bin = any(isinstance(b.get("byteLength"), int) and b["byteLength"] > 0 for b in buffers)
+    result["checks"]["requiredBinaryPayloadPresent"] = not requires_bin or result["checks"]["binChunkPresent"]
+    if not result["checks"]["requiredBinaryPayloadPresent"]:
+        result["issues"].append("REQUIRED_BINARY_PAYLOAD_MISSING")
 
     triangles = 0
     for mesh in meshes:
@@ -115,7 +120,7 @@ HARD_GLB_ISSUES = {
     "GLB_MISSING", "GLB_HEADER_TRUNCATED", "GLB_HEADER_INVALID",
     "GLB_CHUNK_HEADER_TRUNCATED", "GLB_CHUNK_BOUNDS_INVALID",
     "GLB_JSON_CHUNK_MISSING", "GLB_JSON_INVALID",
-    "ACCESSORREFERENCESVALID_NOT_VERIFIED",
+    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING",
 }
 
 def classify_glb_issues(inspection):
