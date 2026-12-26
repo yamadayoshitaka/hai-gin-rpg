@@ -36,6 +36,10 @@ def decimate(obj,target):
     for attempt in range(5):
         actual=tris(obj)
         if actual<=target:return
+        # COLLAPSE cannot reduce an isolated triangle or two-triangle island.
+        # Avoid repeated Blender modifier warnings; the strict caller still
+        # rejects an over-budget result rather than silently deleting leaves.
+        if actual<=3:return actual
         # Decimate COLLAPSE cannot remove certain disconnected UV islands;
         # use the non-destructive Blender modifier first, then fail closed.
         bpy.ops.object.select_all(action="DESELECT")
