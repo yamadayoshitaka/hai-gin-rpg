@@ -1,0 +1,59 @@
+{
+  "category": "grassland",
+  "pass": 1,
+  "approved": false,
+  "placementAllowed": false,
+  "registrationReady": false,
+  "requiresHumanVisualReview": true,
+  "requiresPixel8aBenchmark": true,
+  "terrainEdges": "height_tapered_to_zero",
+  "lod": {
+    "near": {
+      "meshes": 2,
+      "triangles": 19250,
+      "bytes": 7051344
+    },
+    "mid": {
+      "meshes": 2,
+      "triangles": 4098,
+      "bytes": 6052568
+    },
+    "far": {
+      "meshes": 1,
+      "triangles": 578,
+      "bytes": 5819060
+    }
+  },
+  "photoInputGate": {
+    "sourceUrl": "https://ambientcg.com/view?id=Ground037",
+    "license": "CC0-1.0",
+    "captureMethod": "photogrammetry",
+    "maps": {
+      "baseColor": {
+        "file": "Ground037_baseColor.jpg",
+        "sha256": "d92bec8a35b9cb16ec79b421ca0f572a7400286eae109beafa266629ef49a6cf",
+        "bytes": 2187764
+      },
+      "normal": {
+        "file": "Ground037_normal.jpg",
+        "sha256": "ea59dbdcfa5bf2f28bdd4aa896d4e5f96c4cce5939100dcc6db4bbbcdebfe38d",
+        "bytes": 2474236
+      },
+      "roughness": {
+        "file": "Ground037_roughness.jpg",
+        "sha256": "3786b088e981aae562f06b6477972d379cffd09a5cc542ab42f9ffd94f9bcb0e",
+        "bytes": 694944
+      }
+    },
+    "verifiedMetadataOnly": true,
+    "photorealApproved": false
+  },
+  "knownLimitations": [
+    "Procedural grass blades are not photoscanned",
+    "Some boulder shapes are procedural and require visual review",
+    "Bend-taper ribbon grasses are procedural not photo scanned",
+    "Road and verge use distinct verified CC0 photos with hard-ish mesh transitions",
+    "Seam and photographic realism need visual verification",
+    "No mobile hardware benchmark; no object registry modification"
+  ]
+}

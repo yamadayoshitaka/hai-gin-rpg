@@ -1680,6 +1680,278 @@
         "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png"
       },
       "source": "dev2-volumetric-trees.yml"
+    },
+    {
+      "id": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
+      "name": "草原・芝生（写真PBR研究・未承認）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "prototypeOf": "NATURE_REBUILD_GRASSLAND_REVISION",
+      "researchOnly": true,
+      "preserveExhaustedRevisionHistory": true,
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "placementAllowed": false,
+      "visualReview": "rejected",
+      "photorealRevisionState": "isolated_research_not_review_budget_reset",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "ChatGPT verified 12 real Cycles images (four categories), 2026-12-26, run 51886226121: rejected. Sparse thin spikes rather than natural grass"
+      },
+      "candidateModel": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/near.glb",
+      "candidateMetadata": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/candidate-review.json",
+      "candidateRevision": "0c895c3f105c82402d8d9b2c5098b67c31759fff4838ab079d29eda1761de5e4",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/near.glb",
+          "sha256": "0c895c3f105c82402d8d9b2c5098b67c31759fff4838ab079d29eda1761de5e4",
+          "triangles": 19250,
+          "bytes": 7051344
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/mid.glb",
+          "sha256": "60ebde29822acd85e0041949594d00db0e9fe2cb25a10e3068373fb4da47fb3c",
+          "triangles": 4098,
+          "bytes": 6052568
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/far.glb",
+          "sha256": "9eb932f4c736f2d613b8245bc07e915f798c788df53d10469e68d4838f08c9b1",
+          "triangles": 578,
+          "bytes": 5819060
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/near.png",
+        "mid": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/mid.png",
+        "far": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/far.png"
+      },
+      "materialSource": "https://ambientcg.com/view?id=Ground037",
+      "materialLicense": "CC0-1.0",
+      "photoInputEvidence": "unified/engine/candidates/PHOTO_PBR_RESEARCH_GRASSLAND_20261226/source-evidence.json",
+      "candidateSourceRun": 51886226121,
+      "dimensions": {
+        "width": 8,
+        "depth": 8,
+        "height": 0.4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      }
+    },
+    {
+      "id": "PHOTO_PBR_RESEARCH_ROAD_20261226",
+      "name": "土・街道（写真PBR研究・未承認）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "prototypeOf": "NATURE_REBUILD_ROAD_REVISION",
+      "researchOnly": true,
+      "preserveExhaustedRevisionHistory": true,
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "placementAllowed": false,
+      "visualReview": "rejected",
+      "photorealRevisionState": "isolated_research_not_review_budget_reset",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "ChatGPT verified 12 real Cycles images (four categories), 2026-12-26, run 51886226121: rejected. Hard pasted-on track edge, no natural soil verge blending"
+      },
+      "candidateModel": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/near.glb",
+      "candidateMetadata": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/candidate-review.json",
+      "candidateRevision": "572cf8eaf8a1def64a4861ddd0673eb1793d5e52c1a928b846e1a0651ca1df27",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/near.glb",
+          "sha256": "572cf8eaf8a1def64a4861ddd0673eb1793d5e52c1a928b846e1a0651ca1df27",
+          "triangles": 10754,
+          "bytes": 11486216
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/mid.glb",
+          "sha256": "94bc24327e2be6d09fcb3a64e5cb37028127c2a7d6a0d58fd2b56645a91f907f",
+          "triangles": 2774,
+          "bytes": 10928100
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/far.glb",
+          "sha256": "07f01e029e9c5cebc49006d91d2f0360039b646ea146d1fdf7455139e96fd783",
+          "triangles": 658,
+          "bytes": 10778084
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/near.png",
+        "mid": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/mid.png",
+        "far": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/far.png"
+      },
+      "materialSource": "https://ambientcg.com/view?id=Ground103",
+      "materialLicense": "CC0-1.0",
+      "photoInputEvidence": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROAD_20261226/source-evidence.json",
+      "candidateSourceRun": 51886226121,
+      "dimensions": {
+        "width": 8,
+        "depth": 8,
+        "height": 0.4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      }
+    },
+    {
+      "id": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "name": "岩・石（写真PBR研究・未承認）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "prototypeOf": "NATURE_REBUILD_ROCK_REVISION",
+      "researchOnly": true,
+      "preserveExhaustedRevisionHistory": true,
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "placementAllowed": false,
+      "visualReview": "pending",
+      "photorealRevisionState": "isolated_research_not_review_budget_reset",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "candidateModel": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/near.glb",
+      "candidateMetadata": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/candidate-review.json",
+      "candidateRevision": "7f4d7e2081dda4be6b0dec9699e05bc49031cdcf3a785496b1c890db3c990fe0",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/near.glb",
+          "sha256": "7f4d7e2081dda4be6b0dec9699e05bc49031cdcf3a785496b1c890db3c990fe0",
+          "triangles": 10970,
+          "bytes": 6325200
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/mid.glb",
+          "sha256": "88d0c665848ec56286e5dead97878eab7adb0cfe3f6028983e4a8c6fc1c15ee2",
+          "triangles": 2850,
+          "bytes": 5748868
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/far.glb",
+          "sha256": "bebde38ca6725b87f8a2d024ca2f1083bf69ff0c2977ea4a6096d96094cb2535",
+          "triangles": 578,
+          "bytes": 5582856
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/near.png",
+        "mid": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/mid.png",
+        "far": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/far.png"
+      },
+      "materialSource": "https://ambientcg.com/view?id=Ground091",
+      "materialLicense": "CC0-1.0",
+      "photoInputEvidence": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/source-evidence.json",
+      "candidateSourceRun": 51886226121,
+      "dimensions": {
+        "width": 8,
+        "depth": 8,
+        "height": 0.4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      }
+    },
+    {
+      "id": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "name": "森林地面（写真PBR研究・未承認）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_surface",
+      "placementRole": "ground_surface",
+      "prototypeOf": "NATURE_REBUILD_FORESTFLOOR_REVISION",
+      "researchOnly": true,
+      "preserveExhaustedRevisionHistory": true,
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "placementAllowed": false,
+      "visualReview": "rejected",
+      "photorealRevisionState": "isolated_research_not_review_budget_reset",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "ChatGPT verified 12 real Cycles images (four categories), 2026-12-26, run 51886226121: rejected. Flat photographic layer, no believable leaf volume"
+      },
+      "candidateModel": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/near.glb",
+      "candidateMetadata": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/candidate-review.json",
+      "candidateRevision": "255c97bb185c433daca9d750e981de86b4a7d3ae9b559962ee8a96f234d641b7",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/near.glb",
+          "sha256": "255c97bb185c433daca9d750e981de86b4a7d3ae9b559962ee8a96f234d641b7",
+          "triangles": 10250,
+          "bytes": 6080680
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/mid.glb",
+          "sha256": "703fc4f1c8360c340d3e5af3ff14bd736309500ac316fb21f0e0085886d9dfce",
+          "triangles": 2498,
+          "bytes": 5541212
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/far.glb",
+          "sha256": "423f933dbcce7a6d72e5ee1cdfb5272290e8757abb4fe6552b0779acb6d543cb",
+          "triangles": 578,
+          "bytes": 5406836
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/near.png",
+        "mid": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/mid.png",
+        "far": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/far.png"
+      },
+      "materialSource": "https://ambientcg.com/view?id=Ground053",
+      "materialLicense": "CC0-1.0",
+      "photoInputEvidence": "unified/engine/candidates/PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226/source-evidence.json",
+      "candidateSourceRun": 51886226121,
+      "dimensions": {
+        "width": 8,
+        "depth": 8,
+        "height": 0.4
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      }
     }
   ]
 }
