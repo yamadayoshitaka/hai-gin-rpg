@@ -37,7 +37,8 @@ def fetch(asset, output):
         url=item["url"]
         if urlparse(url).scheme!="https" or urlparse(url).hostname not in ("dl.polyhaven.org","dl.polyhaven.com"):
             raise ValueError("UNTRUSTED_SOURCE")
-        raw=get(url,100_000_000)
+        if not isinstance(item.get('size'), int) or not 0 < item['size'] <= 500_000_000: raise ValueError('SOURCE_FILE_BUDGET_EXCEEDED')
+        raw=get(url,item['size'])
         if len(raw)!=item["size"]: raise ValueError("SIZE_MISMATCH")
         if item.get("md5") and hashlib.md5(raw).hexdigest()!=item["md5"]: raise ValueError("CHECKSUM_MISMATCH")
         dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
