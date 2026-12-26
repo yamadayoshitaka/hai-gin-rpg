@@ -42,7 +42,7 @@ def decimate(obj,target):
         mod.ratio=max(0.0001,min(0.98,(target/max(1,actual))*(0.94 if attempt else 0.98)))
         bpy.ops.object.modifier_apply(modifier=mod.name)
     if tris(obj)>target:
-        raise RuntimeError(f"STRUCTURAL_LOD_BUDGET_EXCEEDED: {tris(obj)} > {target}")
+        raise RuntimeError(f"STRUCTURAL_LOD_BUDGET_EXCEEDED: {tris(obj)} > {target}; likely disconnected or non-collapsible geometry; requires structural remeshing, not further ratio retries")
 
 def spatial_lod(original,budget,span):
     bm=bmesh.new();bm.from_mesh(original.data)
