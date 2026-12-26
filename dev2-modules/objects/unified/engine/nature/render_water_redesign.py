@@ -84,11 +84,31 @@ def scene(key):
         group=topo.shallows()
         for name,mat in (("bed",bed),("water",water),("left_bank",bank),("right_bank",bank)):
             add(group[name],mat)
+        # Broad terrain shoulders continue the banks beyond the river channel.
+        # The water object must not look like a free-standing canal slab.
+        for side in (-1,1):
+            vertices=[];faces=[]
+            for j in range(33):
+                v=j/32
+                y=4*(v-.5)
+                center=.30*math.sin(1.8*math.pi*v)+.045*math.sin(13*v)
+                width=1.15*(.82+.17*math.sin(2*math.pi*v))*(.78+.22*math.sin(math.pi*(.04+.92*v))**.6)
+                for i in range(9):
+                    u=i/8
+                    x=center+side*(width*1.0+u*2.6)
+                    z=.12+.22*u+.065*math.sin(v*18+u*8)+.04*math.sin(x*7+y*5)
+                    vertices.append((x,y,z))
+            for j in range(32):
+                for i in range(8):
+                    a=j*9+i
+                    faces.append((a,a+1,a+10,a+9) if side==1 else (a+1,a,a+9,a+10))
+            add({"name":"TerrainShoulder_%s"%("Right" if side==1 else "Left"),
+                 "vertices":vertices,"faces":faces},bank)
     else:
         group=topo.waterfall()
         for item in group["ribbons"]:add(item,ribbon)
         for item in group["spray"]:
-            item={**item,"vertices":[(x,y+.18,z) for x,y,z in item["vertices"]]}
+            item={**item,"vertices":[(x,y,z) for x,y,z in item["vertices"]]}
             add(item,foam)
         # Physical rock substrate behind the falling water; prevents floating ribbons.
         cliff_verts=[];cliff_faces=[]
