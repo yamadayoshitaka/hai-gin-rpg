@@ -132,23 +132,23 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 2791020,
-      "sha256": "dd62127b43683ee73444536cde5d70c293e82e249d7a1416397ead2f56ab454f",
-      "triangles": 18944
+      "bytes": 2883908,
+      "sha256": "c2b5a2ca3f999074c89f7313d1cc1e7cb6c84c895aac5972a938793e5ddf2acc",
+      "triangles": 21248
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 783084,
-      "sha256": "69184d6ce3494b619cb8e8f3a47f5919775c921f6269d637470cc5f6cc251b18",
-      "triangles": 5376
+      "bytes": 815280,
+      "sha256": "942e465b6dc576b9ce99e7d584dcf577637d0c4006db4f5111bfe3777be5c77e",
+      "triangles": 6016
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 211728,
-      "sha256": "3ec0c0b0391e5d181d14b4015fc4f71dd8c2f98c837aa83774d1da72a7c5347b",
-      "triangles": 1344
+      "bytes": 224280,
+      "sha256": "36719dceb352e24ebf00dbae5452562537fdb536dedac9db91fe94e736c94231",
+      "triangles": 1528
     }
   ],
   "visualApproved": false,
@@ -176,6 +176,30 @@
             "message": "This object may be unused.",
             "severity": 2,
             "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
           }
         ]
       },
@@ -195,6 +219,30 @@
             "message": "This object may be unused.",
             "severity": 2,
             "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
           }
         ]
       },
@@ -214,6 +262,30 @@
             "message": "This object may be unused.",
             "severity": 2,
             "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_MESH_TANGENT",
+            "message": "Tangents are not used because the material has no normal texture.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TANGENT"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/4/primitives/0/attributes/TEXCOORD_0"
           }
         ]
       }
