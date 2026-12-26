@@ -105,7 +105,10 @@ def spatial_lod(original,budget,span,level=0):
         height=max(v.co.z for v in vertices)-min(v.co.z for v in vertices)
         materials={original.data.materials[f.material_index].name.lower() for f in faces if f.material_index<len(original.data.materials) and original.data.materials[f.material_index]}
         wood=bool(materials) and all(any(k in name for k in ("branch","bark","trunk","wood")) and not any(k in name for k in ("twig","leaf","leaves")) for name in materials)
-        structure=wood or height>max(span.z,1e-6)*0.45
+        # Tall connected foliage is still foliage; height alone is not wood.
+        # Treat unlabelled tall components as foliage to avoid collapsing canopy
+        # through the aggressive structural decimator.
+        structure=wood
         cell=tuple(int(math.floor(center[i]/max(span[i],1e-6)*16)) for i in range(3))
         # Projected leaf area per triangle favors visible canopy coverage rather than
         # arbitrarily large disconnected fragments. Geometry is still unapproved.
