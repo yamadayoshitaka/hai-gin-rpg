@@ -1,3 +1,8 @@
+## 2026-12-26 LOD不合格の追加実測と安全側停止
+- Run 51944982824: island_tree_01 LOD1 front 0.0258、LOD2 0.0166。fir_saplingの3パーツはLOD1 front 0.1724/0.1904/0.1913、LOD2 0.1439/0.1523/0.1548。いずれも合格下限0.55を大幅に下回る。
+- 9bb559ac: ポリゴン予算超過時に葉島を削除する空間フォールバックを禁止。CANOPY_PRESERVATION_BUDGET_CONFLICTとして不合格停止。品質を犠牲にして予算を通す動作を防止。
+- 葉クラスタ再構成の実装・画像確認は未完。未合格品の登録・配置・公開禁止。
+
 ## 2026-12-26 容量と描画負荷の分離計測
 - 098cf952: dev2_vegetation_spatial_lod.pyのrebuild-review.jsonにstorageAndRuntimeMetricsを追加。入力ファイル合計bytes、LOD別GLB bytes、三角形数、予算・シルエット判定を記録。
 - GLB容量はGPUテクスチャ展開後メモリやPixel 8aのFPSを意味しない。実機性能は未検証。写実画像承認も別ゲート。
