@@ -30,8 +30,9 @@ jobs:
     needs: contract
     strategy:
       fail-fast: false
+      max-parallel: 16
       matrix:
-        asset: ${{ fromJSON(inputs.asset && format('["{0}"]', inputs.asset) || '["boulder_01","rock_09","mountainside"]') }}
+        asset: ${{ fromJSON(inputs.asset && format('["{0}"]', inputs.asset) || '["boulder_01","rock_09","mountainside","fir_tree_01","fir_sapling","island_tree_01","grass_bermuda_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania","fern_02","didelta_spinosa","large_castle_door","modular_fort_01"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
