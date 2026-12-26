@@ -152,7 +152,7 @@ def trim_foliage_spatially(obj,target,span):
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in keep],context="VERTS")
     bm.to_mesh(obj.data);bm.free();obj.data.update()
     return {"spatialCellsRepresented":len({item["cell"] for item in retained}),
-            "sourceSpatialCells":len(cells),"retainedIslands":len(retained),
+            "sourceSpatialCells":selection["sourceCells"],"retainedIslands":len(retained),
             "remainingTriangles":tris(obj)}
 
 def expand_foliage_islands(obj,scale,span):
