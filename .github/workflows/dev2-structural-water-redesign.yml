@@ -85,6 +85,11 @@ jobs:
               selected=next(m for m in materials if m.get('name')==required)
               assert 'baseColorTexture' in selected.get('pbrMetallicRoughness',{}),(key,'PBR texture missing')
               assert gltf.get('images'),(key,'No embedded texture images')
+              # Texture must be addressable: image presence alone does not
+              # guarantee the glTF mesh has UVs to sample it.
+              assert gltf.get('meshes'),(key,'No glTF meshes')
+              uv_meshes=sum(1 for mesh in gltf['meshes'] for prim in mesh['primitives'] if 'TEXCOORD_0' in prim.get('attributes',{}))
+              assert uv_meshes>=1,(key,'CC0 PBR texture has no mesh UV coordinates')
               assert data['assets'][key]['near']['meshes']<=5,(key,'mobile mesh budget exceeded')
           print('GLB_CC0_MATERIALS_AND_MOBILE_MESH_BUDGET_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
           PY
