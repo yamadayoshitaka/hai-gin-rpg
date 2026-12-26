@@ -1,3 +1,10 @@
+## 2026-12-26 didelta_spinosa実画像審査（Run 51943876957）
+- artifact 17910322252のrebuild-review.jsonおよびpart-000/001のsource/lod0/lod1/lod2正面PNGを実際に比較。LOD1/2は葉が著しく脱落し枝だけの不自然な外観。写実不合格。
+- 3パーツのdiff/normal/rough画像サンプルは全てalpha min=max=1.0、透明サンプル率0。葉カードの透過マスクが未検証でありカード生成禁止。
+- silhouette part0 LOD1 front 0.4517, LOD2 front 0.4796; part1 LOD1 front 0.4869, LOD2 front 0.4876。part2 LOD2 rear 1.4912。許容0.55〜1.45に不合格。
+- Run 51944065315の6カテゴリ監査は全ジョブsuccess。ただしtrees artifact 17911120020はinspected=2, evidenceGaps=2, missingRecipe=true, photorealQualityVerified=false。自動承認不可。
+- 樹冠の再構成は葉密度・枝との接続を保持する別方式を要する。未合格資産のマスタ承認・2D配置・公開は禁止。
+
 ## 2026-12-26 並列監査実績と道路成果物の確認
 - Run 51944065315: roads/vegetation/water/rock_mountain/other_terrain の5ジョブsuccess、trees実行中（確認時）。
 - Run 51944135159: 6カテゴリ全ジョブqueued（確認時）。樹木LOD Run 51943876957は4ジョブin_progress。
