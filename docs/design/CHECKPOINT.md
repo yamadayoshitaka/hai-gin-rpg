@@ -819,3 +819,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - ガードレール Run 51967594558: success、未承認成果物 `dev2-guardrail-unapproved-review` artifact 17919387675。個別実画像審査・品質承認は未実施。
 - 占有率優先樹冠セレクタは研究ブランチ `dev2-lod-fallback-research-20261226` のみ。単体CI Run 51967242052 success、実Blender品質は未検証。正式ブランチへの導入禁止継続。
 - 優先後続: 既存未承認GLB/実画像をカテゴリ別に審査、欠点と必要な生成器変更を特定し、独立ラインで修正・再検証。承認済みのみ2D保存→3D反映→統合公開。
+
+### 2026-12-27 実GLB・画像証拠棚卸しとレビューキュー
+- 5カテゴリ並列証拠棚卸し Run 51967931194: vegetation 5、rock_mountain 3、roads 2、water 3、other_terrain 6、合計19候補すべて成功。欠損証拠0、未登録0、GLB/JPEG基本シグネチャ検査済み。画像の写実性・LOD品質の合格ではない。
+- 画像審査一覧生成 `.github/scripts/dev2_nature_review_queue.py`、CI `dev2-nature-review-queue.yml`、Run 51968113849 起動。既存近中遠画像、GLB、修正回数、審査状態をリンクする未承認レビュー用artifact。個別の実画像目視判定は未実施。
+- 樹木 Run 51966307013: didelta_spinosa 3D占有率0.3550<0.55、fir_sapling LOD2前面0.5055/0.5184/0.5290<0.55、island_tree_01 LOD1前/後0.5262/0.5164およびLOD2前/後0.5018/0.5056<0.55で不合格。fir_tree_01は実行中。基準を緩めず不合格保留。
+- 研究ブランチの占有率優先葉島セレクタは単体CI 51967242052 success。研究用最適化 commit 5ad26ebc。実Blenderで合格するまで正式導入禁止。
