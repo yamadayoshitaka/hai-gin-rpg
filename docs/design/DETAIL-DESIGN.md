@@ -384,3 +384,6 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 
 ## 2026-12-26 GLB accessorバイト範囲ゲート
 - dense accessorのbyteOffset、count、componentType、type、bufferView.byteStrideから参照最終位置を計算し、bufferView.byteLength超過をACCESSORBYTERANGESVALID_NOT_VERIFIEDとしてhard failure扱いにする（6162b703、41e916a3）。小サイズのMATパディングは誤判定回避のため自動拒否しない。回帰テスト9425ebaa。未承認モデルの配置はしない。
+
+## 2026-12-26 空間分散型葉アイランド保持（研究LOD）
+- a37314e9で葉削減の最終フォールバックを空間セル優先方式へ変更。8分割/軸のセルに残存葉を分散し、元のUVと材質を保持する。元のcoverage/cost優先の葉削除は使わず、予算超過時のみ発動。実画像の写実判定と三角形/シルエット検査は引き続き必須で、自動承認しない。
