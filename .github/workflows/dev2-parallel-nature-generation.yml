@@ -1,4 +1,5 @@
 name: DEV2 parallel nature candidate generation
+# 2026-12-27: initiate independent five-category candidate build; retain fail-closed visual approval.
 on:
   workflow_dispatch:
   push:
