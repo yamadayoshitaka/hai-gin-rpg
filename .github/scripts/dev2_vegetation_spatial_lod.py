@@ -385,6 +385,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("source",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--part-limit",type=int)
+    p.add_argument("--render-size",type=int,default=384,choices=(256,384,512,640),help="Diagnostic silhouette render resolution; never a quality approval")
     a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
     a.output.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -394,8 +395,9 @@ def main():
     originals=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     for o in originals:o.hide_render=True
     scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.samples=12;scene.cycles.use_denoising=False
-    scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100
+    scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
+    scene.render.threads_mode="FIXED";scene.render.threads=2
     scene.render.film_transparent=True
     scene.world=bpy.data.worlds.new("Diagnostic world");scene.world.use_nodes=True
     scene.world.node_tree.nodes["Background"].inputs[0].default_value=(0.6,0.6,0.6,1)
