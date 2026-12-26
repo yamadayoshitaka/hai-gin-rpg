@@ -152,21 +152,21 @@ def scene(key):
                     a=2*(j-1);side_faces.append((a,a+1,a+3,a+2))
             add({"name":f"GravityFallSide_{side}",
                  "vertices":side_vertices,"faces":side_faces},ribbon)
-        # Broken whitewater streaks: separate visible strands, not a single
-        # translucent glass sheet. Sparse strips keep mobile draw calls bounded.
-        for strand in range(11):
+        # Broad broken whitewater patches replace artificial crossing lines.
+        # Each patch is a short irregular ribbon with tapered ends.
+        for strand in range(7):
             verts=[];faces=[]
-            offset=(strand-5)*.062
-            for j in range(28):
-                t=j/27
-                z=1.37-2.02*t
-                x=offset+.025*math.sin(18*t+strand*1.7)
-                y=-.49-.13*math.sin(math.pi*t)-.03*math.sin(t*23+strand)
-                width=.007+.008*(.5+.5*math.sin(t*29+strand))
-                verts.extend(((x-width,y,z),(x+width,y,z+.015)))
+            offset=(strand-3)*.085
+            for j in range(13):
+                t=j/12
+                z=1.24-1.83*t
+                x=offset+.035*math.sin(10*t+strand*1.3)
+                y=-.49-.13*math.sin(math.pi*t)-.025*math.sin(t*15+strand)
+                width=(.014+.032*math.sin(math.pi*t)**2)*(.8+.2*math.sin(strand*2+t*13))
+                verts.extend(((x-width,y,z),(x+width,y+.007,z+.012)))
                 if j:
                     a=2*(j-1);faces.append((a,a+1,a+3,a+2))
-            add({"name":f"WhitewaterStrand_{strand}",
+            add({"name":f"BrokenFoamPatch_{strand}",
                  "vertices":verts,"faces":faces},foam)
         # Narrow turbulent spray filaments spread across the impact zone.
         for k in range(7):
