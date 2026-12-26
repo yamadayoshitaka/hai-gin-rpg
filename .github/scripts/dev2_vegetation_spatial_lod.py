@@ -386,6 +386,7 @@ def main():
     p.add_argument("source",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--part-limit",type=int)
     p.add_argument("--render-size",type=int,default=384,choices=(256,384,512,640),help="Diagnostic silhouette render resolution; never a quality approval")
+    p.add_argument("--cycles-samples",type=int,default=4,choices=(4,8,12,24),help="Preview only; high-quality image approval is separate")
     a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
     a.output.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -394,7 +395,7 @@ def main():
     bpy.ops.import_scene.gltf(filepath=str(source[0]))
     originals=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     for o in originals:o.hide_render=True
-    scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.samples=12;scene.cycles.use_denoising=False
+    scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.samples=a.cycles_samples;scene.cycles.use_denoising=False
     scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
     scene.render.threads_mode="FIXED";scene.render.threads=2
