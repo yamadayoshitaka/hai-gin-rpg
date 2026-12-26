@@ -132,23 +132,23 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 3611724,
-      "sha256": "ab3f27db9f07bb9d75e3d13edb7e15d5c3f7532b631affec43b9c8d26702de53",
-      "triangles": 16384
+      "bytes": 3668072,
+      "sha256": "343ce904191bea03f149e9cfed03a94b80a4200373cea395711c93160884952b",
+      "triangles": 17408
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 865948,
-      "sha256": "408ecfc162e437b67d64c03e88c8aff6dd76696cc2bfcf4907bd9b844173f31f",
-      "triangles": 4096
+      "bytes": 894636,
+      "sha256": "786338050dc929b004b77ce2c4560344806cca7903a05aaf63a890ef6cf5a459",
+      "triangles": 4608
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 191292,
-      "sha256": "fe34cf8a21a9a27c49822b8e9210bf20f0563abed16cc2dff3e21f9ac9b901e9",
-      "triangles": 784
+      "bytes": 204428,
+      "sha256": "d65b6297780b080c57eefea4c690b5021ffd37795a44b3964a45d0dc7e76d417",
+      "triangles": 1008
     }
   ],
   "visualApproved": false,
@@ -164,19 +164,40 @@
         "level": "near",
         "errors": 0,
         "warnings": 0,
-        "messages": []
+        "messages": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
       },
       {
         "level": "mid",
         "errors": 0,
         "warnings": 0,
-        "messages": []
+        "messages": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
       },
       {
         "level": "far",
         "errors": 0,
         "warnings": 0,
-        "messages": []
+        "messages": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+          }
+        ]
       }
     ]
   }

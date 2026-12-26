@@ -474,9 +474,9 @@
       ]
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "revision_2_rejected_revision_3_allowed",
+      "photorealRevisionState": "rejected",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -484,14 +484,15 @@
         "mobilePerformance": false,
         "evidence": {
           "result": "rejected",
-          "revision": 2,
+          "revision": 3,
           "images": [
             "near.jpg",
             "mid.jpg",
             "far.jpg"
           ],
-          "reviewer": "ChatGPT visual inspection 2026-12-25",
-          "reason": "Revision 2 near/mid/far images show thin curtain-like water and unnatural vertical streaks, with insufficient volume, spray and pool transition."
+          "reviewer": "ChatGPT visual inspection 2026-12-26",
+          "sourceRun": 51805545696,
+          "reason": "Thin fabric-like waterfall, missing turbulence and spray, no plunge pool, flat far LOD."
         }
       },
       "id": "NATURE_REBUILD_WATERFALL",
@@ -503,22 +504,22 @@
       "generationRecipeKey": "waterfall",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_WATERFALL/candidate.json",
-      "candidateRevision": "aa28aad774c444eadfe99efe3e44f1e27034adc13634d831cdfeca4a33e93bf2",
+      "candidateRevision": "7fe87f5ed3bc4cff70afc17fb663b8aebd1b0f7a80c9c9e34c301f15d0718fc6",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
-          "sha256": "aa28aad774c444eadfe99efe3e44f1e27034adc13634d831cdfeca4a33e93bf2",
-          "triangles": 18688
+          "sha256": "7fe87f5ed3bc4cff70afc17fb663b8aebd1b0f7a80c9c9e34c301f15d0718fc6",
+          "triangles": 18944
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
-          "sha256": "354e36a2a21896847498a5c1bf39f13661b78f3717b129d8f9b8aee1f8789560",
-          "triangles": 5248
+          "sha256": "be6f94b74537d5065995d795870d62cdab3c71b69ca045f12a4f457bed53d918",
+          "triangles": 5376
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
-          "sha256": "bcc8fb06548e2f8a6db7787bf8a6ad6861e9cef0c99a85c68fc3f1e0986cc6c1",
-          "triangles": 1288
+          "sha256": "a2f9c924b12b25f8a819772585b0a334ae92a4a0e2a29b3dca8fe2d8bd8c918a",
+          "triangles": 1344
         }
       },
       "reviewImages": {
@@ -554,9 +555,9 @@
       }
     },
     {
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "revision_2_rejected_revision_3_allowed",
+      "photorealRevisionState": "rejected",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -564,14 +565,15 @@
         "mobilePerformance": false,
         "evidence": {
           "result": "rejected",
-          "revision": 2,
+          "revision": 3,
           "images": [
             "near.jpg",
             "mid.jpg",
             "far.jpg"
           ],
-          "reviewer": "ChatGPT visual inspection 2026-12-25",
-          "reason": "Revision 2 near/mid/far images remain a dark granular slab; transparent water, visible riverbed and natural shoreline transitions are missing."
+          "reviewer": "ChatGPT visual inspection 2026-12-26",
+          "sourceRun": 51805545696,
+          "reason": "Grey opaque granular sheet, hard rectangular border, missing water transparency, visible riverbed and natural flow."
         }
       },
       "id": "NATURE_REBUILD_SHALLOWS",
@@ -583,22 +585,22 @@
       "generationRecipeKey": "shallows",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHALLOWS/candidate.json",
-      "candidateRevision": "ab3f27db9f07bb9d75e3d13edb7e15d5c3f7532b631affec43b9c8d26702de53",
+      "candidateRevision": "343ce904191bea03f149e9cfed03a94b80a4200373cea395711c93160884952b",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
-          "sha256": "ab3f27db9f07bb9d75e3d13edb7e15d5c3f7532b631affec43b9c8d26702de53",
-          "triangles": 16384
+          "sha256": "343ce904191bea03f149e9cfed03a94b80a4200373cea395711c93160884952b",
+          "triangles": 17408
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.glb",
-          "sha256": "408ecfc162e437b67d64c03e88c8aff6dd76696cc2bfcf4907bd9b844173f31f",
-          "triangles": 4096
+          "sha256": "786338050dc929b004b77ce2c4560344806cca7903a05aaf63a890ef6cf5a459",
+          "triangles": 4608
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.glb",
-          "sha256": "fe34cf8a21a9a27c49822b8e9210bf20f0563abed16cc2dff3e21f9ac9b901e9",
-          "triangles": 784
+          "sha256": "d65b6297780b080c57eefea4c690b5021ffd37795a44b3964a45d0dc7e76d417",
+          "triangles": 1008
         }
       },
       "reviewImages": {
