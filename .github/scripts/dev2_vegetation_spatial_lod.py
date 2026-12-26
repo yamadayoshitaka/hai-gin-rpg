@@ -260,6 +260,17 @@ def foliage_card_feasibility(obj):
                 record["alphaPixelSamples"].append({"image": name, "error": str(exc), "diagnosticOnly": True})
     return {"uvLayers":uv_layers,"materials":materials,"cardGenerationPermitted":False,"reason":"alpha pixels, UV correspondence and multi-view render must be validated"}
 
+def canopy_occupancy(obj, span, divisions=8):
+    """Measure occupied 3D canopy cells without inferring approval from triangles."""
+    occupied=set()
+    for v in obj.data.vertices:
+        co=v.co
+        occupied.add(tuple(min(divisions-1,max(0,int(
+            ((co[i]/max(span[i],1e-6)+0.5) if i<2 else
+             co.z/max(span.z,1e-6))*divisions)))
+            for i in range(3)))
+    return occupied
+
 def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
@@ -358,6 +369,14 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
     retained_leaf_triangles=tris(leaves) if leaves else 0
+    # Record canopy volume preservation independently of 2D silhouette.
+    source_cells=canopy_occupancy(original,span)
+    reduced_cells=canopy_occupancy(leaves,span) if leaves else set()
+    canopy_cell_ratio=len(source_cells & reduced_cells)/max(1,len(source_cells))
+    if level>0 and canopy_cell_ratio<0.55:
+        raise RuntimeError(
+            f"CANOPY_3D_OCCUPANCY_REGRESSION: {canopy_cell_ratio:.4f} < 0.55"
+        )
     # Preserve source UVs while testing increased projected leaf coverage at
     # LOD1/2. This does not relax the triangle or silhouette quality gates.
     canopy_scale=canopy_scale_override if canopy_scale_override is not None else (1.0,1.35,1.65)[level]
@@ -366,7 +385,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_fail_closed","spatialTrim":locals().get("spatial_trim"),"generatedCards":0}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_fail_closed","spatialTrim":locals().get("spatial_trim"),"generatedCards":0,"canopy3dCellRetention":round(canopy_cell_ratio,4),"canopy3dSourceCells":len(source_cells),"canopy3dRetainedCells":len(source_cells & reduced_cells)}
 
 def glb_count(path):
     with path.open("rb") as f:
