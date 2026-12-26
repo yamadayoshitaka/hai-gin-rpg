@@ -107,7 +107,13 @@ def spatial_lod(original,budget,span):
         wood=bool(materials) and all(any(k in name for k in ("branch","bark","trunk","wood")) and not any(k in name for k in ("twig","leaf","leaves")) for name in materials)
         structure=wood or height>max(span.z,1e-6)*0.45
         cell=tuple(int(math.floor(center[i]/max(span[i],1e-6)*16)) for i in range(3))
-        parts.append({"faces":faces,"vertices":vertices,"cost":len(faces),"structure":structure,"center":tuple(center),"cell":cell,"first":min(v.index for v in vertices)})
+        # Projected leaf area per triangle favors visible canopy coverage rather than
+        # arbitrarily large disconnected fragments. Geometry is still unapproved.
+        xs=[v.co.x for v in vertices];ys=[v.co.y for v in vertices];zs=[v.co.z for v in vertices]
+        footprint=max(max(xs)-min(xs),1e-6)*max(max(zs)-min(zs),1e-6)
+        sideprint=max(max(ys)-min(ys),1e-6)*max(max(zs)-min(zs),1e-6)
+        coverage_score=max(footprint,sideprint)/max(1,len(faces))
+        parts.append({"faces":faces,"vertices":vertices,"cost":len(faces),"structure":structure,"center":tuple(center),"cell":cell,"first":min(v.index for v in vertices),"coverageScore":coverage_score})
     # Keep large structural pieces separate from leaf patches. Preserve UVs and material slots.
     structure=[p for p in parts if p["structure"]]
     foliage=[p for p in parts if not p["structure"]]
@@ -118,11 +124,10 @@ def spatial_lod(original,budget,span):
     for part in foliage:
         buckets.setdefault(part["cell"],[]).append(part)
     for bucket in buckets.values():
-        bucket.sort(key=lambda p:(-p["cost"],p["center"],p["first"]))
+        bucket.sort(key=lambda p:(-p["coverageScore"],p["cost"],p["center"],p["first"]))
     selected=[]; spent=0
-    # Prefer large coherent leaf patches in each cell; tiny-first selection
-    # exhausts the budget on fragments and collapses the canopy silhouette.
-    # This remains an unapproved research candidate pending render review.
+    # Prefer leaf components with greater projected silhouette per triangle,
+    # distributed across spatial cells. Experimental: render gate still applies.
     cells=sorted(buckets)
     while cells and spent<leaf_target:
         nxt=[]
