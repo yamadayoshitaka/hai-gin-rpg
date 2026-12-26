@@ -144,7 +144,19 @@ def trim_foliage_spatially(obj,target,span):
         components.append({"verts":vertices,"cost":cost,"cell":cell})
     # Research fallback: deterministic cell-balanced selection, preserving
     # each surviving source island and its original UV/material loops.
-    from dev2_spatial_island_selector import select_spatial_islands
+    # Blender --python may omit the script directory from sys.path.
+    # Resolve this sibling module by absolute file path instead.
+    import importlib.util
+    from pathlib import Path
+    helper_path=Path(__file__).resolve().with_name("dev2_spatial_island_selector.py")
+    if not helper_path.is_file():
+        raise RuntimeError(f"SPATIAL_SELECTOR_MISSING: {helper_path}")
+    spec=importlib.util.spec_from_file_location("dev2_spatial_island_selector",helper_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"SPATIAL_SELECTOR_IMPORT_FAILED: {helper_path}")
+    helper=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    select_spatial_islands=helper.select_spatial_islands
     selection=select_spatial_islands(
         [(item["cell"],item["cost"]) for item in components],target)
     retained=[components[i] for i in selection["indices"]]
