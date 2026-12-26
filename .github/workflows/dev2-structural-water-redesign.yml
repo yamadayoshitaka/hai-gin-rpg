@@ -1,0 +1,54 @@
+name: DEV2 structural water redesign shape-only evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/nature/water_structural_redesign.py'
+      - 'dev2-modules/objects/unified/engine/nature/render_water_redesign.py'
+      - '.github/workflows/dev2-structural-water-redesign.yml'
+permissions:
+  contents: read
+jobs:
+  render-unapproved-water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Validate isolated topology
+        run: python dev2-modules/objects/unified/engine/nature/water_structural_redesign.py
+      - name: Reuse installed Blender or install missing package
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null 2>&1; then
+            timeout 420s sudo apt-get -o Acquire::Retries=1 install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Render three real geometry LODs and export GLBs
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          EGL_PLATFORM: surfaceless
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_water_redesign.py -- --output "$RUNNER_TEMP/water-redesign"
+      - name: Validate six GLB and image artifacts without approving
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'water-redesign'
+          data=json.loads((root/'manifest.json').read_text())
+          assert data['status']=='SHAPE_ONLY_NOT_APPROVED'
+          for key in ('shallows','waterfall'):
+              for lod in ('near','mid','far'):
+                  for ext in ('png','glb'):
+                      path=root/f'{key}_{lod}.{ext}'
+                      assert path.is_file() and path.stat().st_size>1000,path
+          print('SHAPE_ONLY_ASSETS_VALIDATED; PHOTOREAL_APPROVAL_NOT_GRANTED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-water-structural-redesign-unapproved
+          path: ${{ runner.temp }}/water-redesign/
+          retention-days: 14
