@@ -1,3 +1,8 @@
+## 2026-12-26 共通GLB品質の独立単体テスト
+- 13dc5544: .github/scripts/tests/test_dev2_glb_structure.pyを新設。Blenderを起動せずASTでglb_structure関数を抽出し、スキン/ジョイント/アニメーションチャンネル/モーフターゲットの計数、空データ、破損ヘッダー拒否をテスト。
+- 18b9e57b: dev2-glb-structure-tests.yml新設。dev2-objectsへの関連ファイルpushで軽量unittestを実行。ワークフロー新設直後のrun取得は0件でありCI成功未確認。
+- 樹木LOD Run 51949451866は確認時4ジョブin_progress。共通品質バッチのBlenderレンダリング、実画像審査、承認/2D/3D/公開は未完了。
+
 ## 2026-12-26 人物GLBのジョイント・モーション・モーフ構造検査
 - 50225603: 共通品質バッチの原本/候補GLB構造比較を強化。skins[*].joints、animations[*].channels、mesh primitive targetsの件数配列を比較し、不一致をGLB_ROUNDTRIP_STRUCTURE_LOSSで失敗扱い。件数一致は意味的同一性の証明ではない。
 - 樹木Run 51949451866の4ジョブは確認時in_progress。完了・合格・写実承認の主張は不可。
