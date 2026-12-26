@@ -1,3 +1,8 @@
+## 2026-12-26 最終1回の森林床研究生成を原本取得まで一時停止
+- 森林床の直近4回の実Cycles目視はすべて不合格。最後の1回を新しい写真切り抜き原本なしに浪費しないため、独立写真PBR Runのforestfloor矩陣を一時保留。道路/岩/草原の独立バッチは並列稼働を継続。
+- `photo_research_reviews.json` の `fifthSourceReady=false` と `photo_research_gate.py` が、実際にCC0単葉写真+alphaが検証されるまでは `run_two_pass_photoreal.py` の森林床第5回生成を拒否する。新原本のライセンスとalpha SHA証拠を追加し、現行generatorがそれを使用する構造変更と直接目視を経た場合にだけ再開。
+- 既に並列起動済みの古いRunが生成する未審査artifactは回数に加算しない。判断根拠を捏造せず、正式オブジェクト承認/2D/3Dへの配置は0のまま維持する。
+
 ## 2026-12-26 森林床実Cycles第四審査・最後の回帰枠保護
 - Run 51889534169 は4カテゴリともGLB/near-mid-far・Cycles CI全成功。森林床artifact 17888629068 のnear/mid/far/detailを実際に確認し、従来の石片に似た乾燥葉状メッシュは改善したものの、依然として輪郭が板/石片、実葉の葉脈写真・凹凸・土への馴染みが不足し、**写実不合格（研究履歴4/5）**。近中遠 triangles=37730/7578/578。モバイルLOD形式の検査成功は実機FPS合格ではない。
 - 新しい `photo_research_reviews.json` に独立4件のRun/artifact/近景GLBと実レンダリングSHA/失敗理由を保存。`photo_research_gate.py` が順序・重複・ハッシュ・未承認を監査し、5/5達成後は新規森林床候補生成を拒否する。4/5時点で2pass同時生成も拒否、最後の1passのみ認める。既存 NATURE_REBUILD_FORESTFLOOR_REVISION と道路・岩の正式5/5履歴は一切変更しない。

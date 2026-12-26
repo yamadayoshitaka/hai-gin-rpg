@@ -78,7 +78,10 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        category: [grassland, road, rock, forestfloor]
+        # Forest-floor is held at 4/5 actual rejected reviews until a new CC0
+        # isolated photographed leaf+alpha input is inspected and explicitly
+        # enabled in the ledger. Keep the other independent jobs running.
+        category: [grassland, road, rock]
     steps:
       - uses: actions/checkout@v4
       - name: Prepare Blender, reuse installed dependencies
