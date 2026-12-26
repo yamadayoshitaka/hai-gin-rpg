@@ -1,0 +1,38 @@
+name: DEV2 environment object action audio contract (unapproved)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/unified/engine/build_environment_action_audio.py'
+      - 'dev2-modules/objects/unified/engine/validate_object_action_audio.py'
+      - '.github/workflows/dev2-environment-action-audio.yml'
+permissions:
+  contents: read
+jobs:
+  verify-environment-action-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate water and rock action audio fixtures
+        run: python3 dev2-modules/objects/unified/engine/build_environment_action_audio.py --output "$RUNNER_TEMP/environment-audio"
+      - name: Validate object registration, action events and audio references
+        run: |
+          python3 dev2-modules/objects/unified/engine/validate_object_action_audio.py --registry dev2-modules/objects/registry.json --selftest
+          python3 dev2-modules/objects/unified/engine/validate_object_action_audio.py --registry dev2-modules/objects/registry.json --input "$RUNNER_TEMP/environment-audio/environment_action_audio.json"
+          python3 - "$RUNNER_TEMP/environment-audio" <<'PY'
+          import json,sys,wave
+          from pathlib import Path
+          p=Path(sys.argv[1]);doc=json.loads((p/"environment_action_audio.json").read_text())
+          assert len(doc["objectBindings"])==3 and len(doc["actionMaster"])==3
+          assert all(not x["runtimeEnabled"] for x in doc["objectBindings"])
+          for a in doc["audioMaster"]:
+              with wave.open(str(p/a["file"])) as w:assert w.getnframes()>0
+          print("ENVIRONMENT_ACTION_AUDIO_TEST_PASS; NO_2D_PLACEMENT")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-environment-action-audio-unapproved
+          path: ${{ runner.temp }}/environment-audio/
+          retention-days: 7
