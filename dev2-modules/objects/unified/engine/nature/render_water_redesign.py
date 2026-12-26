@@ -112,6 +112,28 @@ def scene(key):
             skirt_faces=[(j,j+1,j+34,j+33) for j in range(32)]
             add({"name":"BankOuterSkirt_%s"%("Right" if side==1 else "Left"),
                  "vertices":skirt_vertices,"faces":skirt_faces},bank)
+        # A single connected shoulder surface spans the full river length.
+        # End vertices are part of the same mesh rather than detached aprons.
+        for side in (-1,1):
+            verts=[];faces=[]
+            for j in range(41):
+                v=j/40
+                y=5.2*(v-.5)
+                base_v=max(0.0,min(1.0,(y+2)/4))
+                center=.30*math.sin(1.8*math.pi*base_v)+.045*math.sin(13*base_v)
+                width=1.15*(.82+.17*math.sin(2*math.pi*base_v))*(.78+.22*math.sin(math.pi*(.04+.92*base_v))**.6)
+                for i in range(13):
+                    u=i/12
+                    x=center+side*(width*1.55+u*3.1)
+                    z=.21+.15*u+.03*math.sin(v*18+u*8)*u
+                    z+=.035*u*math.sin(x*3.7+y*2.9)
+                    verts.append((x,y,z))
+            for j in range(40):
+                for i in range(12):
+                    a=j*13+i
+                    faces.append((a,a+1,a+14,a+13) if side==1 else (a+1,a,a+13,a+14))
+            add({"name":f"ConnectedBank_{side}",
+                 "vertices":verts,"faces":faces},bank)
         # End aprons removed: disconnected planar strips created dark gaps.
         # Terrain continuity must be solved in the canonical 2D terrain mesh.
     else:
