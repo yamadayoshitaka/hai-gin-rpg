@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Isolated shape-only Blender/Cycles evidence for the NEW water topology.
+Never register, approve, or place generated assets. PBR photo gate remains open.
+"""
+import argparse, importlib.util, json, math, sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+ap=argparse.ArgumentParser()
+ap.add_argument("--output",required=True)
+args=ap.parse_args(sys.argv[sys.argv.index("--")+1:])
+out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
+source=Path(__file__).with_name("water_structural_redesign.py")
+spec=importlib.util.spec_from_file_location("water_topology",source)
+topo=importlib.util.module_from_spec(spec);spec.loader.exec_module(topo)
+assert topo.validate()
+
+def material(name,color,rough=.55,alpha=1,transmission=0):
+    mat=bpy.data.materials.new(name);mat.diffuse_color=(*color,alpha)
+    mat.use_nodes=True;bs=mat.node_tree.nodes.get("Principled BSDF")
+    bs.inputs["Base Color"].default_value=(*color,1)
+    bs.inputs["Roughness"].default_value=rough
+    bs.inputs["Alpha"].default_value=alpha
+    bs.inputs["Transmission Weight"].default_value=transmission
+    if alpha<1:mat.surface_render_method="DITHERED"
+    return mat
+
+bed=material("PROTOTYPE_Bed_NEEDS_PHOTO_PBR",(.23,.21,.17))
+bank=material("PROTOTYPE_Bank_NEEDS_PHOTO_PBR",(.31,.27,.19))
+water=material("PROTOTYPE_Water_Alpha",(.27,.64,.73),.13,.24,.68)
+foam=material("PROTOTYPE_Foam",(.86,.93,.96),.3,.78)
+ribbon=material("PROTOTYPE_Flow",(.48,.78,.88),.18,.55,.32)
+def add(data,mat):
+    m=bpy.data.meshes.new(data["name"])
+    m.from_pydata(data["vertices"],[],data["faces"]);m.update()
+    ob=bpy.data.objects.new(data["name"],m);bpy.context.collection.objects.link(ob)
+    m.materials.append(mat)
+    for face in m.polygons:face.use_smooth=True
+    return ob
+
+def scene(key):
+    bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+    if key=="shallows":
+        group=topo.shallows()
+        for name,mat in (("bed",bed),("water",water),("left_bank",bank),("right_bank",bank)):
+            add(group[name],mat)
+    else:
+        group=topo.waterfall()
+        for item in group["ribbons"]:add(item,ribbon)
+        for item in group["spray"]:add(item,foam)
+        # Pool is a curved terrain-following ring, not a square card.
+        rings=[];faces=[]
+        for j in range(9):
+            radius=j/8
+            for i in range(49):
+                t=math.tau*i/48
+                rings.append((radius*1.12*math.cos(t),radius*.62*math.sin(t),
+                              -.66+.015*math.sin(t*9)*radius))
+        for j in range(8):
+            for i in range(48):
+                a=j*49+i;faces.append((a,a+1,a+50,a+49))
+        add({"name":"IrregularPlungePool","vertices":rings,"faces":faces},water)
+    world=bpy.context.scene.world
+    world.color=(.24,.24,.24)
+    light_data=bpy.data.lights.new("AreaKey","AREA");light=bpy.data.objects.new("AreaKey",light_data)
+    bpy.context.collection.objects.link(light);light.location=(1.5,-3,5)
+    light_data.energy=850;light_data.shape="DISK";light_data.size=5
+    camera_data=bpy.data.cameras.new("Camera");camera=bpy.data.objects.new("Camera",camera_data)
+    bpy.context.collection.objects.link(camera)
+    bpy.context.scene.camera=camera
+    return camera
+
+manifest={"status":"SHAPE_ONLY_NOT_APPROVED","source":"water_structural_redesign.py","assets":{}}
+for key in ("shallows","waterfall"):
+    cam=scene(key);manifest["assets"][key]={}
+    for lod,distance,ratio in (("near",6,.95),("mid",8,.55),("far",11,.23)):
+        # Geometry LOD is a real decimated copy of each mesh.
+        copies=[]
+        for ob in list(bpy.context.scene.objects):
+            if ob.type!="MESH":continue
+            cp=ob.copy();cp.data=ob.data.copy();bpy.context.collection.objects.link(cp)
+            mod=cp.modifiers.new("LOD","DECIMATE");mod.ratio=ratio
+            bpy.context.view_layer.objects.active=cp
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            copies.append(cp)
+        original=[o for o in bpy.context.scene.objects if o.type=="MESH" and o not in copies]
+        for o in original:o.hide_render=True
+        cam.location=(distance*.72,-distance*.85,distance*.65 if key=="shallows" else distance*.38)
+        target=Vector((0,0,-.25 if key=="waterfall" else 0))
+        cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+        bpy.context.scene.render.engine="CYCLES"
+        bpy.context.scene.cycles.samples=24
+        bpy.context.scene.render.resolution_x=400;bpy.context.scene.render.resolution_y=400
+        bpy.context.scene.render.resolution_percentage=100
+        bpy.context.scene.render.filepath=str(out/(key+"_"+lod+".png"))
+        bpy.ops.render.render(write_still=True)
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in copies:o.select_set(True)
+        bpy.context.view_layer.objects.active=copies[0]
+        target_glb=out/(key+"_"+lod+".glb")
+        bpy.ops.export_scene.gltf(filepath=str(target_glb),export_format="GLB",use_selection=True)
+        manifest["assets"][key][lod]={"render":str(out/(key+"_"+lod+".png")),
+                                      "glb":str(target_glb),
+                                      "meshes":len(copies),
+                                      "triangles":sum(len(p.vertices)-2 for ob in copies for p in ob.data.polygons)}
+        for o in copies:bpy.data.objects.remove(o,do_unlink=True)
+        for o in original:o.hide_render=False
+(out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+print("STRUCTURAL_WATER_SHAPE_ONLY_EVIDENCE_READY; NO_APPROVAL")
