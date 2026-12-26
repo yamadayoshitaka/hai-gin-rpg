@@ -38,26 +38,26 @@ def waterfall():
         for j in range(36):
             v=j/35
             stations.append((.16*v+.045*math.sin(5*v+k),(k-3)*.14+.07*math.sin(9*v+k),
-                             .16*(1-.12*v)*(0.83+.17*math.sin(k*1.4+v*12))))
+                             .095*(.64+.36*math.sin(k*1.4+v*12))*(.75+.25*math.cos(v*17+k))))
         ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
                             lambda u,v:1.55-2.2*v+.05*math.sin(28*v+u*7+k),
                             segments=7))
-    # Low, irregular foam patches around the plunge point instead of tall needles.
+    # Break up the continuous curtain: each flow has distinct lateral gaps and
+    # an irregular width profile rather than forming a single fabric sheet.
     spray=[]
-    for k in range(42):
-        theta=k*2.3999632297
-        radius=.10+.65*math.sqrt((k+.5)/42)
-        x=radius*math.cos(theta)
-        y=.55*radius*math.sin(theta)
-        size=.045+.055*(1-radius)
-        height=-.633+.014*math.sin(k*1.8)
+    for k in range(57):
+        # Deterministic irregular scatter, no concentric/golden-angle rings.
+        x=.91*math.sin(k*2.713+.37)*math.sqrt((k+.7)/57)
+        y=.18+.44*math.sin(k*1.917+1.3)*math.sqrt((k+.4)/57)
+        size=.026+.062*(.5+.5*math.sin(k*4.17))
+        height=-.635+.018*math.sin(k*1.83)
         verts=[]
-        for i in range(8):
-            a=math.tau*i/8
-            radial=size*(.76+.24*math.sin(k*1.31+i*2.2))
-            verts.append((x+radial*math.cos(a),y+radial*.65*math.sin(a),height))
+        for i in range(7):
+            a=math.tau*i/7
+            radial=size*(.64+.36*math.sin(k*1.31+i*2.2))
+            verts.append((x+radial*math.cos(a),y+radial*.66*math.sin(a),height))
         spray.append({"name":"FoamPatch_%02d"%k,
-                      "vertices":verts,"faces":[tuple(range(8))]})
+                      "vertices":verts,"faces":[tuple(range(7))]})
     return {"ribbons":ribbons,"spray":spray,
             "pool_required":"terrain_fitted_nonrectangular",
             "photo_pbr_required":True}
