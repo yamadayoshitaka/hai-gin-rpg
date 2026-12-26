@@ -390,11 +390,27 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     if not foliage: leaf_target=0
     def object_from(subset,name):
         if not subset:return None
-        keep={v.index for p in subset for v in p["vertices"]}
-        copy=bm.copy();copy.verts.ensure_lookup_table();copy.verts.index_update()
-        bmesh.ops.delete(copy,geom=[v for v in copy.verts if v.index not in keep],context="VERTS")
-        mesh=original.data.copy()
+        # Build only selected connected components. Copying and deleting the
+        # entire source bmesh for every canopy cell is O(cells * source mesh)
+        # and caused prohibitively long multi-individual CI runs.
+        copy=bmesh.new()
+        vertices={v for p in subset for v in p["vertices"]}
+        faces={face for p in subset for face in p["faces"]}
+        vmap={v:copy.verts.new(v.co) for v in vertices}
+        uv_source=bm.loops.layers.uv.keys()
+        uv_pairs=[(bm.loops.layers.uv.get(key),copy.loops.layers.uv.new(key))
+                  for key in uv_source]
+        for face in faces:
+            new_face=copy.faces.new([vmap[v] for v in face.verts])
+            new_face.material_index=face.material_index
+            new_face.smooth=face.smooth
+            for old_loop,new_loop in zip(face.loops,new_face.loops):
+                for src_uv,dst_uv in uv_pairs:
+                    new_loop[dst_uv].uv=old_loop[src_uv].uv
+        mesh=bpy.data.meshes.new(name+"-mesh")
         copy.to_mesh(mesh);copy.free();mesh.update()
+        for material in original.data.materials:
+            mesh.materials.append(material)
         obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj)
         return obj
     wood=object_from(structure,"structural")
