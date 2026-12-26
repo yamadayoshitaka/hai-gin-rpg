@@ -105,7 +105,7 @@ for level,budget in enumerate((12000,4000,1500)):
     mat=bpy.data.materials.new("Diagnostic neutral ground")
     mat.diffuse_color=(0.18,0.19,0.16,1)
     ground.data.materials.append(mat)
-    for depth in (0.025,0.10,0.20):
+    for depth in (() if models[0].stem in {'rock_09','boulder_01','mountainside'} else (0.025,0.10,0.20)):
         ground.location.z=lo.z+size*depth
         for view,direction in [("contact-front",(1,-1,0.25)),("contact-rear",(-1,1,0.25))]:
             cam.location=center+Vector(direction).normalized()*size*2.5
@@ -113,6 +113,34 @@ for level,budget in enumerate((12000,4000,1500)):
             scene.render.filepath=str(out/("lod%d-%s-depth%03d.png"%(level,view,round(depth*1000))))
             bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(ground,do_unlink=True)
+    # Isolated continuous terrain test, not a registered map or production placement.
+    import math
+    asset=models[0].stem
+    depth={"rock_09":0.025,"boulder_01":0.20,"mountainside":0.20}.get(asset,0.10)
+    n=65
+    verts=[]
+    for iy in range(n):
+        for ix in range(n):
+            x=(ix/(n-1)-0.5)*size*5
+            y=(iy/(n-1)-0.5)*size*5
+            z=lo.z+size*depth+size*0.035*math.sin(x/size*3)*math.cos(y/size*3)
+            if asset=="mountainside":
+                z+=size*0.65*math.exp(-((x/size+0.45)**2+(y/size-0.55)**2)*2)
+            verts.append((center.x+x,center.y+y,z))
+    faces=[(y*n+x,y*n+x+1,(y+1)*n+x+1,(y+1)*n+x) for y in range(n-1) for x in range(n-1)]
+    terrain_mesh=bpy.data.meshes.new("Diagnostic continuous terrain")
+    terrain_mesh.from_pydata(verts,[],faces);terrain_mesh.update()
+    terrain=bpy.data.objects.new("Diagnostic continuous terrain",terrain_mesh)
+    scene.collection.objects.link(terrain)
+    terrain.data.materials.append(mat)
+    for poly in terrain.data.polygons:poly.use_smooth=True
+    for view,direction in [("front",(1,-1,0.35)),("rear",(-1,1,0.35))]:
+        cam.location=center+Vector(direction).normalized()*size*2.8
+        cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+        scene.render.filepath=str(out/("lod%d-terrain-%s.png"%(level,view)))
+        bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(terrain,do_unlink=True)
+    bpy.data.meshes.remove(terrain_mesh)
     for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
 (out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats,"meshDiagnostics":mesh_diagnostics},indent=2))
