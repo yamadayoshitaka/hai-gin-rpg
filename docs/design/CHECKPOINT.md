@@ -792,3 +792,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 追加3単体テスト（葉島index保持・非分割予算・予算不能fail-closed）を追加 08b3b43f、CI Run 51965333238 success。
 - 旧Run 51965164254 は修正コミットにより4ジョブcancelled。最新Run 51965464918 は4ジョブすべてin_progress。旧Runと新Runの合否を混同しない。
 - 生成スクリプトへの追加コミットは長時間CIをキャンセルするため、新Run完了までは非トリガー対象の監査・記録を優先。実GLB、実画像、占有率、シルエット、Pixel 8aの承認は未完了。正式配置・公開は禁止継続。
+
+### 2026-12-27 Blender補助モジュール読込不具合・再検証
+- Run 51965464918: fir_sapling / island_tree_01 / didelta_spinosa はfailure、fir_tree_01 は次Run開始でcancelled。
+- fir_sapling: LOD2前面 0.5055/0.5179/0.5291 < 0.55、LOD0/1は前後シルエット数値合格。island_tree_01: LOD1前後 0.5123/0.5023、LOD2前後 0.4992/0.4773 < 0.55。
+- didelta_spinosa: LOD1のクラスタ予算 4000 に対し 5997 でフォールバック起動したが、Blender `--python` のモジュール検索パスにより `ModuleNotFoundError: No module named 'dev2_spatial_island_selector'`。補助モジュールを `Path(__file__)` から明示ロードする修正 2770f1ab。
+- 修正後Run 51966307013 は4樹木すべてin_progress。再実行の合否は未確定。シルエット・樹冠・実画像・材質・性能の基準緩和なし。未承認品は2D/3D配置・統合公開しない。
