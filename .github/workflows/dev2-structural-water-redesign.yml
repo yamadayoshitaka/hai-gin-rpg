@@ -13,6 +13,9 @@ jobs:
   render-unapproved-water:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: dev2-water-evidence-${{ github.sha }}
+      cancel-in-progress: false
     steps:
       # Check out the exact triggering commit to prevent parallel runs
       # from silently rendering newer geometry than their recorded SHA.
