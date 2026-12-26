@@ -173,7 +173,7 @@ def spatial_lod(original,budget,span,level=0):
     canopy_scale=1.0
     if leaves and spent:
         total_foliage=sum(p["cost"] for p in foliage)
-        canopy_scale=min((2.1,3.5,5.0)[level],max(1.0,math.sqrt(total_foliage/max(spent,1))))
+        canopy_scale=min((1.65,2.7,4.0)[level],max(1.0,math.sqrt(total_foliage/max(spent,1))))
         lb=bmesh.new()
         lb.from_mesh(leaves.data)
         unseen_leaves=set(lb.verts)
