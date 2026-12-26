@@ -464,3 +464,8 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - vegetation: grassland/flowermeadow/grass は回帰5回上限、shrub/forestfloor は画像審査待ち。rock-mountain: rock は5回上限、snowmountain/cliff は画像審査待ち。roads: road は5回上限、cobblestone は画像審査待ち。water: river/waterfall/shallows は5回上限。other-terrain: sand/snow/ice/mud/wasteland/lava はすべて画像審査待ち。
 - 監査6カテゴリの success も、未承認候補の写実合格や新規GLB生成を意味しない。品質保護ゲートを解除して無条件生成することは禁止。審査待ちは既存Artifactの実画像評価、5回上限は原因と履歴を確認して別途設計判断する。
 - CIレポートは以後 `workflowSucceeded` と `generatedCandidateCount` と `visualApprovedCount` を分離して報告する。0件の場合は `NO_NEW_CANDIDATES_QUALITY_HOLD` と明記する。正式2D配置・公開は未承認のまま禁止。
+
+### バッチ品質・構造改善（2026-12-27）
+- `.github/workflows/dev2-parallel-nature-generation.yml` をコミット `c5663cc1` で改善。各5カテゴリのプリフライトで `candidate-preflight.json` を生成し、`requested` / `eligible` / `generatedCandidateCount` / `visualApprovedCount` / `state` / `exhausted` / `pendingVisualReview` を記録する。実行前は生成数・承認数を0、状態を `QUALITY_HOLD` または `BUILD_PENDING` と明記。Artifact `dev2-nature-preflight-*` を生成ゼロ時にもアップロードし、GitHub Step Summary にも出す。
+- `BUILD_PENDING` は生成完了を意味しない。GLB生成・PBR/LOD検証・実画像合格・2D配置・公開の各段階を独立したゲートとして扱う。回帰5回上限は緩和せず、未承認候補は配置しない。
+- 次段階: 候補生成後のGLB件数と品質監査レポートをArtifactから集約し、CI成功と実資産完成を混同しない集約監査を設ける。全バッチ一括品質改善の完了とはまだ判定しない。
