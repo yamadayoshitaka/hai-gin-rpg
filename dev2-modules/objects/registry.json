@@ -1833,7 +1833,7 @@
       "viewerEnabled": true,
       "registrationReady": false,
       "placementAllowed": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "photorealRevisionState": "isolated_research_not_review_budget_reset",
       "qualityReview": {
         "photorealistic": false,
@@ -1841,7 +1841,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "ChatGPT 2026-12-26: actual Cycles near/mid/far images reviewed from workflow run 51886226121. Rejected: angular cut-stone shapes and unnatural contact with photographed ground. Exact image SHA-256 checks completed."
       },
       "candidateModel": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/near.glb",
       "candidateMetadata": "unified/engine/candidates/PHOTO_PBR_RESEARCH_ROCK_20261226/candidate-review.json",
