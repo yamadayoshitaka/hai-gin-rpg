@@ -37,11 +37,11 @@ def waterfall():
         stations=[]
         for j in range(36):
             v=j/35
-            stations.append((v*3.1,(k-3)*.17+.06*math.sin(9*v+k),
-                             .055*(1-.18*v)))
+            stations.append((v*3.1,(k-3)*.14+.07*math.sin(9*v+k),
+                             .16*(1-.12*v)*(0.83+.17*math.sin(k*1.4+v*12))))
         ribbons.append(strip("SeparateRibbon_%02d"%k,stations,
                             lambda u,v:1.55-2.2*v+.05*math.sin(28*v+u*7+k),
-                            segments=3))
+                            segments=7))
     # Low, irregular foam patches around the plunge point instead of tall needles.
     spray=[]
     for k in range(42):
