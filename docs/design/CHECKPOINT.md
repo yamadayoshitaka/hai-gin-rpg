@@ -1,3 +1,11 @@
+## 2026-12-26 滝の岩壁写真PBRをCycles実画像で審査
+- Run 51872473949 SUCCESS、artifact 17882566114。滝/浅瀬の近中遠計6枚を実際に確認。
+- GLB JSON実検査: waterfall_near.glb にCC0_Rock051_WetBankのbaseColorTextureと画像3枚を内包。shallows_near.glb にCC0_Ground021_RiverbedとCC0_Rock051_WetBankのbaseColorTextureと画像6枚を内包。ダウンロードだけでなくGLB内材質接続まで実証。
+- 滝near/mid/far: 4メッシュ、3099/1896/939三角形。浅瀬: 3メッシュ、2913/1685/702三角形。
+- ChatGPT実画像判定: 岩壁は黒く平板状、落水は細い筋、滝壺と岩の自然な接合不足。浅瀬は明るい灰青色の人工水路で自然河床・岸の連続性不足。写実FAIL、承認不可。
+- 今回のCI強化commit 2761ab734c88d28f0917e118d063cc8fcb75dc9fは、GLB内部のCC0材質・画像とnearメッシュ上限5を検査。強化後Runの結果は別途確認が必要。
+- 次工程: 岩壁の向き・表面法線・照明を修正し、幅のある不規則な落水面・水泡・自然な岩形状を再設計。既存5/5履歴保持、未承認・2D未配置。
+
 ## 2026-12-26 滝岩壁PBRの再実行とGLB検査ゲート
 - Run 51872473949: CC0写真PBR取得・検証工程SUCCESS、Cycles/GLB生成工程進行中を確認。最終結果と実画像品質は未確認。
 - 旧Run 51872081784は素材取得で失敗。最新版では同工程を通過。
