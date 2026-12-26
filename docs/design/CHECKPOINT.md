@@ -2360,3 +2360,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - didelta_spinosa: part1全LODの数値ゲート合格、part2 LOD2 rear 2.0628と過大、part0はLOD全段階不足。
 - 2素材ともbudgetPassed true / silhouettePassed false / photorealApproved false。上限の単純変更では不足と過大が共存する。次の実装では葉の空間配置・見かけ面積を個体別/LOD別に制御し、原本UVとアルファを維持する葉カード等の手法を研究する。
 - 他2素材の結果待ち。未承認の正式配置・公開禁止継続。
+
+### 2026-12-26 Run 51924891370 完了・方式判定
+- fir_tree_01 / island_tree_01 / fir_sapling / didelta_spinosa の4並列ジョブすべて failure。全件budgetPassed true、全件silhouettePassed false、photorealApproved false。
+- fir_tree_01: 3個体×3LODの全9検査不合格。LOD2の前後占有率は約0.04〜0.13。island_tree_01: LOD2 front 0.0313/rear 0.0453。
+- 結論: 葉メッシュ島の間引き＋拡大率調整方式は写実承認に至らない。これ以上の上限値調整のみを主対策とせず、原本のUV/透過材質と空間分布を保つ葉カード/クラスタLODを別方式として試作し、原本/LODの前後実レンダリング比較、三角形予算、Pixel 8a負荷を検証する。
+- 現行候補は未承認。オブジェクト一覧への正式登録、2D保存、3D統合・公開は禁止。
