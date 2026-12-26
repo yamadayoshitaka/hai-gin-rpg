@@ -1,0 +1,24 @@
+{
+  "sourceUrl": "https://ambientcg.com/view?id=Ground091",
+  "license": "CC0-1.0",
+  "captureMethod": "photogrammetry",
+  "maps": {
+    "baseColor": {
+      "file": "Ground091_baseColor.jpg",
+      "sha256": "5853b325a05fc40c6eb7af285e44f8bfb0229b29af03fa170e61cc0d64c7b89a",
+      "bytes": 1843985
+    },
+    "normal": {
+      "file": "Ground091_normal.jpg",
+      "sha256": "21960d2c3c869de06a5154dd472b35b1f6367d655ac0b0033924549f6b6ab9cb",
+      "bytes": 2394606
+    },
+    "roughness": {
+      "file": "Ground091_roughness.jpg",
+      "sha256": "d673ed57a35d018ace735d09f69362879918cd81645522ccfa6387ced32f07d2",
+      "bytes": 848694
+    }
+  },
+  "verifiedMetadataOnly": true,
+  "photorealApproved": false
+}

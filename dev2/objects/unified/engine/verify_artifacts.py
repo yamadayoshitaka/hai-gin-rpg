@@ -48,6 +48,57 @@ for item in rows:
             assert {'NO_LICENSED_PHOTO_PBR','NO_MOBILE_PERFORMANCE_TEST'}.issubset(info.get('qualityBlockers',[])), ident
             if item.get('candidateRevision'):
                 assert digest==item['candidateRevision'], ident
+        elif item.get('researchOnly') is True and ident.startswith('PHOTO_PBR_RESEARCH_'):
+            # A second, isolated schema for photographed research previews only.
+            # It NEVER satisfies the canonical map's formal photoreal approval.
+            assert item.get('approved') is False and item.get('active') is False, ident
+            assert item.get('placementAllowed') is False and item.get('registrationReady') is False, ident
+            assert item.get('photorealRevisionState')=='isolated_research_not_review_budget_reset', ident
+            original=next((x for x in rows if x['id']==item.get('prototypeOf')),None)
+            assert original and original.get('approved') is False, ident
+            assert original.get('photorealRevisionCycle',0)<=original.get('photorealRevisionLimit',5), ident
+            if original['id'] in ('NATURE_REBUILD_ROAD_REVISION','NATURE_REBUILD_ROCK_REVISION'):
+                assert original.get('photorealRevisionCycle')==5 and original.get('visualReview')=='rejected', ident
+            review=item.get('visualReview')
+            quality=item.get('qualityReview') or {}
+            assert review in ('pending','rejected'), ident
+            assert all(quality.get(x) is False for x in ('photorealistic','geometry','pbrMaterials','seams','mobilePerformance')), ident
+            if review=='rejected':
+                assert isinstance(quality.get('evidence'),str) and len(quality['evidence'].strip())>=20, ident
+            else:
+                assert quality.get('evidence') is None, ident
+            assert digest==item['candidateRevision'], ident
+            assert info.get('approved') is False and info.get('placementAllowed') is False, ident
+            assert info.get('registrationReady') is False and info.get('requiresHumanVisualReview') is True, ident
+            assert info.get('category') in ('grassland','road','rock','forestfloor') and info.get('pass')==1, ident
+            lods=item.get('candidateLodModels')
+            assert isinstance(lods,dict) and set(lods)=={'near','mid','far'}, ident
+            tri=[]
+            for lod in ('near','mid','far'):
+                entry=lods[lod]
+                path=entry.get('repoPath','')
+                assert path.startswith('dev2-modules/objects/') and path.endswith('/'+lod+'.glb'), (ident,lod)
+                physical=(root/path.removeprefix('dev2-modules/objects/')).resolve()
+                assert physical.is_relative_to(root) and physical.is_file(), (ident,lod)
+                raw=physical.read_bytes()
+                assert raw[:4]==b'glTF' and struct.unpack('<II',raw[4:12])==(2,len(raw)), (ident,lod)
+                assert hashlib.sha256(raw).hexdigest()==entry['sha256'], (ident,lod)
+                assert entry['bytes']==len(raw) and isinstance(entry['triangles'],int) and entry['triangles']>0, (ident,lod)
+                tri.append(entry['triangles'])
+                png=(root/item['reviewImages'][lod]).resolve()
+                assert png.is_relative_to(root) and png.is_file(), (ident,lod)
+                data_png=png.read_bytes()
+                assert len(data_png)>5000 and data_png[:8]==bytes.fromhex('89504e470d0a1a0a'), (ident,lod)
+                width,height=struct.unpack('>II',data_png[16:24])
+                assert width>=480 and height>=320, (ident,lod)
+            assert tri[0]>tri[1]>tri[2], ident
+            evidence_path=(root/item['photoInputEvidence']).resolve()
+            assert evidence_path.is_relative_to(root) and evidence_path.is_file(), ident
+            photo=json.loads(evidence_path.read_text())
+            assert photo.get('license')=='CC0-1.0' and photo.get('captureMethod')=='photogrammetry', ident
+            assert photo.get('photorealApproved') is False and photo.get('verifiedMetadataOnly') is True, ident
+            assert photo.get('sourceUrl')==item.get('materialSource'), ident
+            assert set(photo.get('maps',{}))=={'baseColor','normal','roughness'}, ident
         else:
             assert digest==item['candidateRevision'], ident
             assert info['approved'] is False and info['validation']['errors']==info['validation']['warnings']==0, ident

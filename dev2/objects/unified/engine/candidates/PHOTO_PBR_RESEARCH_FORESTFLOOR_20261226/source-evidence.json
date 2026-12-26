@@ -1,0 +1,24 @@
+{
+  "sourceUrl": "https://ambientcg.com/view?id=Ground053",
+  "license": "CC0-1.0",
+  "captureMethod": "photogrammetry",
+  "maps": {
+    "baseColor": {
+      "file": "Ground053_baseColor.jpg",
+      "sha256": "c3853d543a903f165ca75eacfe8b1611a27086e667a89ea87185065b9675eb8b",
+      "bytes": 1740114
+    },
+    "normal": {
+      "file": "Ground053_normal.jpg",
+      "sha256": "925025b1d27ca91b9bb8988f71acc48517955acd769cd2e51d991a895a9336b2",
+      "bytes": 2449577
+    },
+    "roughness": {
+      "file": "Ground053_roughness.jpg",
+      "sha256": "59eb8dad0f05b5ad6a264d0b7dc6983b5148a54e868ede8e8e6e85f885bea298",
+      "bytes": 754679
+    }
+  },
+  "verifiedMetadataOnly": true,
+  "photorealApproved": false
+}
