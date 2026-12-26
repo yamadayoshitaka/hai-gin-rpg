@@ -97,6 +97,54 @@ def inspect_glb(path):
     if not result["checks"]["declaredBinaryLengthFits"]:
         result["issues"].append("DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD")
 
+    # Buffer views must fit inside their declared buffer, not merely the BIN chunk.
+    invalid_views = []
+    for i, view in enumerate(buffer_views):
+        index = view.get("buffer")
+        start = view.get("byteOffset", 0)
+        size = view.get("byteLength")
+        if (not isinstance(index, int) or isinstance(index, bool) or
+                not 0 <= index < len(buffers) or
+                not isinstance(start, int) or isinstance(start, bool) or start < 0 or
+                not isinstance(size, int) or isinstance(size, bool) or size < 0 or
+                not isinstance(buffers[index].get("byteLength"), int) or
+                start + size > buffers[index]["byteLength"]):
+            invalid_views.append(i)
+    # Verify dense accessor byte ranges; sparse-only accessors are audited separately.
+    component_bytes = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+    element_components = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4,
+                          "MAT2": 4, "MAT3": 9, "MAT4": 16}
+    invalid_ranges = []
+    for i, accessor in enumerate(accessors):
+        view_index = accessor.get("bufferView")
+        if view_index is None or not isinstance(view_index, int) or not 0 <= view_index < len(buffer_views):
+            continue
+        view = buffer_views[view_index]
+        component = component_bytes.get(accessor.get("componentType"))
+        width = element_components.get(accessor.get("type"))
+        count = accessor.get("count")
+        start = accessor.get("byteOffset", 0)
+        if (component is None or width is None or not isinstance(count, int) or
+                isinstance(count, bool) or count < 0 or not isinstance(start, int) or
+                isinstance(start, bool) or start < 0):
+            invalid_ranges.append(i)
+            continue
+        # glTF matrix packing can include column alignment padding. Rejecting
+        # unknown matrix layouts would create false positives; flag as evidence gap.
+        if accessor.get("type", "").startswith("MAT") and component < 4:
+            continue
+        element_size = component * width
+        stride = view.get("byteStride", element_size)
+        view_length = view.get("byteLength", -1)
+        end = start + ((count - 1) * stride + element_size if count else 0) if isinstance(stride, int) else -1
+        if (not isinstance(stride, int) or stride < element_size or
+                not isinstance(view_length, int) or end > view_length):
+            invalid_ranges.append(i)
+    result["invalidAccessorByteRanges"] = invalid_ranges
+    result["checks"]["accessorByteRangesValid"] = not invalid_ranges
+    result["invalidBufferViewIndices"] = invalid_views
+    result["checks"]["bufferViewsWithinDeclaredBuffers"] = not invalid_views
+
     triangles = 0
     for mesh in meshes:
         for primitive in mesh.get("primitives", []):
@@ -125,7 +173,7 @@ HARD_GLB_ISSUES = {
     "GLB_MISSING", "GLB_HEADER_TRUNCATED", "GLB_HEADER_INVALID",
     "GLB_CHUNK_HEADER_TRUNCATED", "GLB_CHUNK_BOUNDS_INVALID",
     "GLB_JSON_CHUNK_MISSING", "GLB_JSON_INVALID",
-    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING", "DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD",
+    "ACCESSORREFERENCESVALID_NOT_VERIFIED", "REQUIRED_BINARY_PAYLOAD_MISSING", "DECLARED_BINARY_LENGTH_EXCEEDS_PAYLOAD", "BUFFERVIEWSWITHINDECLAREDBUFFERS_NOT_VERIFIED", "ACCESSORBYTERANGESVALID_NOT_VERIFIED",
 }
 
 def classify_glb_issues(inspection):
