@@ -1,3 +1,8 @@
+## 2026-12-26 共通品質バッチ4分割並列化
+- eddd869a: dev2-universal-quality.ymlをmatrix.shard=[0,1,2,3]、fail-fast:falseで4ジョブ並列化。入力GLBのソート順インデックスを4で剰余分配し、shard固有名で未承認成果物を保存。GLBが4件未満の場合の空shardを許容。
+- 各shard内は逐次・失敗隔離、全ジョブの実画像とレポートは未承認。実際のworkflow_dispatch成功・性能向上は未検証。
+- Run 51947681987の樹木3種は確認時進行中、didelta_spinosa不合格。樹冠スクリプト変更による実行中ジョブのキャンセルは避けた。
+
 ## 2026-12-26 全GLB品質候補の失敗隔離
 - 66f6f009: dev2-universal-quality.ymlのGLBループをfail-isolatedに変更。個別Blender生成失敗後も残りの全GLBを処理し、全件終了後に失敗数>0でジョブ失敗。upload-artifact(if:always)により生成済み診断結果を回収可能。並列実行そのものではなく逐次処理の失敗隔離である。
 - 樹冠LOD Run 51947681987は確認時3種進行中、didelta_spinosaは6515>4000で不合格。実行中Runのキャンセルを避け、樹冠生成スクリプトは変更していない。
