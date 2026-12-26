@@ -1,0 +1,39 @@
+"""Blender headless scan preview, preserving imported geometry and materials."""
+import bpy, sys, json
+from pathlib import Path
+from mathutils import Vector
+src,out=map(Path,sys.argv[sys.argv.index("--")+1:])
+out.mkdir(parents=True,exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+models=list(src.glob("*.gltf"))
+if len(models)!=1: raise RuntimeError("EXPECTED_ONE_GLTF")
+bpy.ops.import_scene.gltf(filepath=str(models[0]))
+meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+if not meshes: raise RuntimeError("NO_IMPORTED_MESH")
+points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
+hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
+center=(lo+hi)/2
+size=max(hi-lo)
+if size<=0: raise RuntimeError("INVALID_BOUNDS")
+scene=bpy.context.scene
+scene.world=bpy.data.worlds.new("Preview world")
+scene.world.use_nodes=True
+scene.world.node_tree.nodes["Background"].inputs[0].default_value=(0.6,0.6,0.6,1)
+scene.world.node_tree.nodes["Background"].inputs[1].default_value=0.65
+bpy.ops.object.light_add(type="AREA",location=center+Vector((2,-3,4))*size)
+light=bpy.context.object
+light.data.energy=700*size**2
+light.data.shape="DISK";light.data.size=3*size
+light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
+bpy.ops.object.camera_add()
+cam=bpy.context.object;scene.camera=cam
+scene.render.engine="CYCLES";scene.cycles.samples=32
+scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG"
+for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))]:
+    cam.location=center+Vector(direction).normalized()*size*({"near":2.1,"mid":2.8,"far":3.6}[name])
+    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+    scene.render.filepath=str(out/(name+".png"))
+    bpy.ops.render.render(write_still=True)
+(out/"review.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"meshCount":len(meshes),"source":"imported glTF","lodGenerated":False},indent=2))
