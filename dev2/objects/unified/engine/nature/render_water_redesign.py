@@ -112,6 +112,24 @@ def scene(key):
             skirt_faces=[(j,j+1,j+34,j+33) for j in range(32)]
             add({"name":"BankOuterSkirt_%s"%("Right" if side==1 else "Left"),
                  "vertices":skirt_vertices,"faces":skirt_faces},bank)
+        # Terrain continues past the visible river ends with an irregular
+        # ground apron; avoid an exposed rectangular front/back edge.
+        for end in (-1,1):
+            vertices=[];faces=[]
+            for j in range(7):
+                v=j/6
+                y=end*(2+v*1.6)
+                for i in range(25):
+                    u=i/24
+                    x=(u-.5)*10.4+.10*math.sin(v*9+u*17)
+                    z=.17+.13*abs(2*u-1)+.06*v+.035*math.sin(x*2.4+y*2.1)
+                    vertices.append((x,y,z))
+            for j in range(6):
+                for i in range(24):
+                    a=j*25+i
+                    faces.append((a,a+1,a+26,a+25))
+            add({"name":f"RiverEndTerrain_{end}",
+                 "vertices":vertices,"faces":faces},bank)
     else:
         group=topo.waterfall()
         for item in group["ribbons"]:add(item,ribbon)
