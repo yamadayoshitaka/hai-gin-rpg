@@ -1,3 +1,10 @@
+## 2026-12-26 GLB accessor境界と樹木LOD並列確認
+- 6162b703 / 41e916a3: dense accessorのcomponentType/type/count/byteOffset/byteStrideから必要バイト長を計算しbufferView範囲外をhard failureにする。特殊な小サイズMATは誤判定回避のため保留。
+- 9425ebaa: 不正accessor境界の回帰テストを追加。新CI成功は未確認。
+- 樹木LOD Run 51943876957: island_tree_01、fir_sapling、didelta_spinosaはシルエット回帰でfailure、fir_tree_01はin_progress（確認時）。葉カードはAlpha未検証で生成不可。
+- Run 51944135159: 6カテゴリ監査は全ジョブsuccess。新しい構造監査の成功とは区別する。
+- 実画像写実品質合格、マスタ承認、2D配置、3D公開は未実施。
+
 ## 2026-12-26 GLB bufferView境界監査
 - 28f9381c: GLB bufferViewのbuffer索引、byteOffset、byteLengthが宣言されたbuffers[].byteLength内に収まるか検査し、範囲外を構造不良として拒否。
 - 35f9c938: 範囲外bufferViewの回帰テスト追加。新コードのCI成功は未確認。
