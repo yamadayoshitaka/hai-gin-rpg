@@ -831,3 +831,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 樹木4種は独立研究ブランチ Run 51968479172 で同時実行中。計17ジョブ。
 - 初回確認で候補生成 rock-mountain / vegetation / roads / water の4件、カテゴリ監査 roads / water の2件が成功。次回確認でカテゴリ監査 vegetation / rock_mountain も成功。その他地形、樹木、ガードレール、水系詳細は未完了。
 - CI成功は写実画像の目視合格を意味しない。候補生成は承認保留の設計。個別GLB画像・LOD・ライセンス・性能の検査前にオブジェクト登録/2D配置/3D公開しない。既存の合格資産を変更しない。
+
+### 2026-12-27 並列生成監査チェックポイント
+- Run 51968735475: vegetation / rock-mountain / roads / water / other-terrain の全5グループは `CANDIDATE_ONLY_KEYS []`。GLB新規生成0、Artifact0、登録0 (`REGISTER_UNAPPROVED []`)。CI成功を制作完了と誤認しない。
+- 回帰5回上限: grassland, flowermeadow, grass, rock, road, river, waterfall, shallows。その他の該当カテゴリは実画像審査待ち。品質基準緩和・無審査リセット禁止。
+- Run 51968479172: didelta_spinosa 三角形予算超過、fir_sapling と island_tree_01 はLODシルエット不足。fir_tree_01 は最終確認時実行中。
+- Run 51968754029: ambientCG CC0 Rock051/Ground021 取得が各4回timeoutで停止。形状の写実審査未実施。
+- 研究ブランチ dev2-all-assets-parallel-20261227 の登録先固定を修正 (3839683b)、ゼロ生成表示追加 (ee6ed14a)。本線統合・2D配置・公開は未実施。
