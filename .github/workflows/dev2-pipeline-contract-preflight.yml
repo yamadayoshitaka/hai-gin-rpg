@@ -21,8 +21,8 @@ jobs:
         run: python3 dev2-modules/objects/unified/engine/validate_pipeline_contract.py
       - name: Audit existing candidate GLB LOD without granting approval
         run: |
-          python3 dev2-modules/objects/unified/engine/audit_mobile_glb.py \\
-            dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE \\
+          python3 dev2-modules/objects/unified/engine/audit_mobile_glb.py \
+            dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE \
             --report "$RUNNER_TEMP/mobile-glb-audit.json"
       - uses: actions/upload-artifact@v4
         if: always()
