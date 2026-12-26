@@ -1,3 +1,10 @@
+## 2026-12-26 Revision 4 実レンダリング審査結果
+- Source Actions run 51868967427 の water artifact 17880852929 をダウンロード。waterfall/shallows の near/mid/far 合計6枚をChatGPTが実画像で審査。GLB/画像の生成・検証ジョブは成功。
+- WATERFALL Rev4/5 不合格：水が布状に連続し、白濁落水の分裂・飛沫・滝壺との接続が欠落。
+- SHALLOWS Rev4/5 不合格：灰色の矩形板、透過・水底・岸への自然な馴染み不足。
+- 共通 registry.json で両候補を rejected/approved=false/active=false/registrationReady=false に変更（commit 29ed0d3303c34ba2362dde2bb677a638f0bd0761）。各1回の修正余地。Rev5は実画像を見てから判定し、上限超過は禁止。
+- 2D配置・3Dフィールド公開は引き続き不可。良品・旧環境は変更しない。
+
 ## 2026-12-26 Revision 4生成器修正・Actions起動
 - 滝/浅瀬のRevision 3不合格（3/5）を保持したまま Blender生成器 build_nature_blender.py の落水形状・泡筋・浅瀬水面と小石寸法を変更。コミット ece4deff790f67910f7a3207fbd428643bff7078。
 - pushにより並列自然候補生成 Run 51868967427、写真ベース自然候補 Run 51868967382、統合 Run 51868967381、フルエンジン Run 51868967435 がqueuedで起動したことを確認。成功・GLB登録・実画像合格は未確認。
