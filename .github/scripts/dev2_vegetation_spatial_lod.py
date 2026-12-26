@@ -310,6 +310,7 @@ def clustered_foliage_lod(foliage, object_from, target):
             extras[i] += 1
         objects = []
         details = []
+        total_actual = target + 1
         try:
             for i, (cell, parts) in enumerate(clusters):
                 obj = object_from(parts, f"foliage-cluster-{factor}-{i}")
@@ -354,9 +355,8 @@ def clustered_foliage_lod(foliage, object_from, target):
             # On success the join consumes the other objects. On failure
             # remove all temporary geometry before trying a coarser grouping.
             for obj in objects:
-                if obj.name in bpy.data.objects and len(objects) > 0:
-                    if total_actual > target:
-                        remove(obj)
+                if obj.name in bpy.data.objects and total_actual > target:
+                    remove(obj)
     raise RuntimeError(last_failure or "CLUSTER_NO_FEASIBLE_GROUPING")
 
 def canopy_occupancy(obj, span, divisions=8):
