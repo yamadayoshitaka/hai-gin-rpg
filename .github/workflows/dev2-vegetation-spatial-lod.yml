@@ -44,6 +44,11 @@ jobs:
           data = json.loads(p.read_text())
           parts = data.get("parts", [])
           failures = []
+          if not data.get("completed", False):
+              failures.append("partial or interrupted generation: completed flag is false")
+          expected = data.get("expectedParts")
+          if expected is None or expected != len(parts):
+              failures.append(f"part count mismatch: expected {expected}, received {len(parts)}")
           for part in parts:
               lods = part.get("lods", [])
               if len(lods) != 3:
