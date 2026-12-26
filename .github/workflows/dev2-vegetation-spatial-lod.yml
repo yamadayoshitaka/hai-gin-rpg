@@ -61,7 +61,7 @@ jobs:
           Path("output/lod-budget-audit.json").write_text(json.dumps(report, indent=2))
           print(json.dumps(report))
           if failures or not parts:
-              raise SystemExit("LOD_BUDGET_AUDIT_FAILED")
+              raise SystemExit("LOD_QUALITY_GATE_FAILED: " + "; ".join(failures[:8]))
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
