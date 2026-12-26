@@ -142,24 +142,12 @@ def trim_foliage_spatially(obj,target,span):
         center=sum((v.co for v in vertices),Vector())/len(vertices)
         cell=tuple(min(7,max(0,int((center[i]/max(span[i],1e-6)+0.5)*8))) for i in range(2))+(min(7,max(0,int(center.z/max(span.z,1e-6)*8))),)
         components.append({"verts":vertices,"cost":cost,"cell":cell})
-    # First distribute the budget across cells; within each cell prefer smaller
-    # original islands so a single huge branch cannot consume all canopy budget.
-    cells={}
-    for item in components:cells.setdefault(item["cell"],[]).append(item)
-    for group in cells.values():group.sort(key=lambda x:x["cost"])
-    ordered=[];depth=0
-    while any(len(group)>depth for group in cells.values()):
-        for cell in sorted(cells):
-            group=cells[cell]
-            if depth<len(group):ordered.append(group[depth])
-        depth+=1
-    retained=[];spent=0
-    for item in ordered:
-        if spent+item["cost"]<=target:
-            retained.append(item);spent+=item["cost"]
-    if not retained:
-        bm.free()
-        raise RuntimeError("SPATIAL_FOLIAGE_NO_RETAINED_GEOMETRY")
+    # Research fallback: deterministic cell-balanced selection, preserving
+    # each surviving source island and its original UV/material loops.
+    from dev2_spatial_island_selector import select_spatial_islands
+    selection=select_spatial_islands(
+        [(item["cell"],item["cost"]) for item in components],target)
+    retained=[components[i] for i in selection["indices"]]
     keep={v for item in retained for v in item["verts"]}
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in keep],context="VERTS")
     bm.to_mesh(obj.data);bm.free();obj.data.update()
@@ -466,13 +454,24 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     # This is a research candidate only; rendered-image quality gates still apply.
     cluster_details=[]
     if level>0 and foliage and actual_leaf_budget>0:
-        leaves,cluster_details=clustered_foliage_lod(
-            foliage,object_from,actual_leaf_budget)
+        try:
+            leaves,cluster_details=clustered_foliage_lod(
+                foliage,object_from,actual_leaf_budget)
+        except RuntimeError as exc:
+            if not str(exc).startswith(("CLUSTER_GLOBAL_BUDGET_UNMET:",
+                                        "CLUSTER_BUDGET_INFEASIBLE:")):
+                raise
+            print("LOD_SPATIAL_FALLBACK_RESEARCH", str(exc), flush=True)
+            leaves=object_from(foliage,"spatial-source-foliage")
+            spatial_trim=trim_foliage_spatially(leaves,actual_leaf_budget,span)
+            cluster_details=[{"researchFallback":"spatial-original-islands",
+                              "clusterFailure":str(exc),
+                              "selection":spatial_trim}]
         leaf_surface_reduction=None
     else:
         leaves=object_from(foliage,"full-canopy-decimated-foliage")
         leaf_surface_reduction=simplify_leaf_surfaces(leaves) if leaves else None
-    spatial_trim=None
+    spatial_trim=locals().get('spatial_trim',None)
     # Rejected by Run 51944982824: pre-trimming dropped most canopy cells
     # (didelta part0 LOD2 retained 25/158; front coverage only 0.1151).
     # Do not prune source leaf islands before decimation.
