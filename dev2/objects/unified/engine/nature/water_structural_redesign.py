@@ -77,7 +77,23 @@ def validate():
             for v in obj.values():check(v)
         elif isinstance(obj,list):
             for v in obj:check(v)
-    check(shallows());check(waterfall())
+    shallow=shallows()
+    check(shallow);check(waterfall())
+    # The banks must reach the water surface without exposing a dark gap.
+    # Compare the actual shared station boundaries, not just mesh existence.
+    water=shallow["water"]["vertices"]
+    left=shallow["left_bank"]["vertices"]
+    right=shallow["right_bank"]["vertices"]
+    count=13
+    for j in range(33):
+        wl=water[j*count];wr=water[j*count+12]
+        # The bank inner edge must cover the water edge horizontally, and
+        # vertical separation must be small enough for the waterline.
+        li=left[j*count+12];ri=right[j*count]
+        assert li[0]>=wl[0]-.20,(j,"left shoreline gap",li,wl)
+        assert ri[0]<=wr[0]+.20,(j,"right shoreline gap",ri,wr)
+        assert abs(li[2]-wl[2])<.055,(j,"left shoreline elevation",li,wl)
+        assert abs(ri[2]-wr[2])<.055,(j,"right shoreline elevation",ri,wr)
     return True
 
 if __name__=="__main__":
