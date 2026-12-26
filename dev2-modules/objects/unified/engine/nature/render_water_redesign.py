@@ -9,6 +9,7 @@ from mathutils import Vector
 
 ap=argparse.ArgumentParser()
 ap.add_argument("--output",required=True)
+ap.add_argument("--sources",type=Path,required=True)
 args=ap.parse_args(sys.argv[sys.argv.index("--")+1:])
 out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 source=Path(__file__).with_name("water_structural_redesign.py")
@@ -26,8 +27,37 @@ def material(name,color,rough=.55,alpha=1,transmission=0):
     if alpha<1:mat.surface_render_method="DITHERED"
     return mat
 
-bed=material("PROTOTYPE_Bed_NEEDS_PHOTO_PBR",(.23,.21,.17))
-bank=material("PROTOTYPE_Bank_NEEDS_PHOTO_PBR",(.31,.27,.19))
+def photo_pbr(asset,name):
+    folder=args.sources/asset
+    report=folder/"source.json"
+    if not report.is_file():raise FileNotFoundError(f"Verified CC0 provenance missing: {report}")
+    data=json.loads(report.read_text())
+    if data.get("license")!="CC0-1.0" or data.get("asset")!=asset:
+        raise ValueError(f"Unverified CC0 provenance: {asset}")
+    import hashlib
+    for kind in ("color","normal","roughness"):
+        row=data["images"][kind]
+        image=folder/row["file"]
+        if not image.is_file() or hashlib.sha256(image.read_bytes()).hexdigest()!=row["sha256"]:
+            raise ValueError(f"CC0 digest mismatch: {image}")
+    mat=material(name,(.5,.5,.5))
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    bs=nodes.get("Principled BSDF")
+    for kind,input_name in (("color","Base Color"),("roughness","Roughness")):
+        node=nodes.new("ShaderNodeTexImage")
+        node.image=bpy.data.images.load(str(folder/data["images"][kind]["file"]),check_existing=True)
+        if kind!="color":node.image.colorspace_settings.name="Non-Color"
+        links.new(node.outputs["Color"],bs.inputs[input_name])
+    normal=nodes.new("ShaderNodeTexImage")
+    normal.image=bpy.data.images.load(str(folder/data["images"]["normal"]["file"]),check_existing=True)
+    normal.image.colorspace_settings.name="Non-Color"
+    converter=nodes.new("ShaderNodeNormalMap")
+    links.new(normal.outputs["Color"],converter.inputs["Color"])
+    links.new(converter.outputs["Normal"],bs.inputs["Normal"])
+    return mat
+
+bed=photo_pbr("Ground021","CC0_Ground021_Riverbed")
+bank=photo_pbr("Rock051","CC0_Rock051_WetBank")
 water=material("PROTOTYPE_Water_Alpha",(.27,.64,.73),.13,.24,.68)
 foam=material("PROTOTYPE_Foam",(.86,.93,.96),.3,.78)
 ribbon=material("PROTOTYPE_Flow",(.48,.78,.88),.18,.55,.32)
@@ -73,7 +103,7 @@ def scene(key):
     bpy.context.scene.camera=camera
     return camera
 
-manifest={"status":"SHAPE_ONLY_NOT_APPROVED","source":"water_structural_redesign.py","assets":{}}
+manifest={"status":"PBR_CANDIDATE_NOT_APPROVED","source":"water_structural_redesign.py","verifiedCC0":["Ground021","Rock051"],"assets":{}}
 for key in ("shallows","waterfall"):
     cam=scene(key);manifest["assets"][key]={}
     for lod,distance,ratio in (("near",6,.95),("mid",8,.55),("far",11,.23)):
