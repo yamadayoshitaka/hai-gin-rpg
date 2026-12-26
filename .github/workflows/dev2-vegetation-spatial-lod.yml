@@ -5,6 +5,7 @@ on:
     branches: [dev2-objects]
     paths:
       - '.github/workflows/dev2-vegetation-spatial-lod.yml'
+      - '.github/scripts/dev2_vegetation_spatial_lod.py'
 permissions:
   contents: read
   actions: read
