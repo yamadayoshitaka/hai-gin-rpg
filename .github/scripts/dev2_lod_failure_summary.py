@@ -11,7 +11,13 @@ from pathlib import Path
 def summarize(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     rows = []
+    errors = []
+    if not isinstance(data.get("parts"), list):
+        errors.append("MISSING_PARTS")
     for part in data.get("parts", []):
+        levels = [lod.get("level") for lod in part.get("lods", [])]
+        if sorted(levels) != [0, 1, 2]:
+            errors.append(f"PART_{part.get('index')}_INCOMPLETE_LODS")
         for lod in part.get("lods", []):
             ratios = lod.get("coverageRatio") or lod.get("silhouetteCoverageRatio") or {}
             if not isinstance(ratios, dict):
@@ -21,7 +27,10 @@ def summarize(path):
                 "lod": lod.get("level"),
                 "triangles": lod.get("triangles"),
                 "budget": lod.get("budget"),
-                "budgetPassed": lod.get("budgetPassed") is True,
+                "budgetPassed": (lod.get("budgetPassed") is True
+                                 and isinstance(lod.get("triangles"), int)
+                                 and 0 < lod["triangles"] <= {0:12000,1:4000,2:1500}.get(lod.get("level"), 0)
+                                 and lod.get("budget") == {0:12000,1:4000,2:1500}.get(lod.get("level"))),
                 "silhouettePassed": lod.get("silhouettePassed") is True,
                 "front": ratios.get("front"),
                 "rear": ratios.get("rear"),
@@ -33,6 +42,7 @@ def summarize(path):
         "expectedParts": data.get("expectedParts"),
         "partsFound": len(data.get("parts", [])),
         "lods": rows,
+        "errors": errors,
         "photorealApproved": False,
         "placementAllowed": False,
         "publicationAllowed": False,
@@ -46,7 +56,8 @@ def main():
     summaries = [summarize(p) for p in args.reviews]
     print(json.dumps(summaries, ensure_ascii=False, indent=2))
     return 1 if any(
-        not s["completed"] or s["expectedParts"] != s["partsFound"]
+        s["errors"] or not s["completed"] or not isinstance(s["expectedParts"], int)
+        or s["expectedParts"] < 1 or s["expectedParts"] != s["partsFound"]
         or not s["lods"] or any(not x["budgetPassed"] or not x["silhouettePassed"] for x in s["lods"])
         for s in summaries
     ) else 0
