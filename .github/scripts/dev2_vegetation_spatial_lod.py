@@ -159,6 +159,18 @@ def spatial_lod(original,budget,span,level=0):
         # discard entire canopy islands or relax the hard exported budget.
         if tris(leaves)>actual_leaf_budget:
             decimate(leaves,max(1,int(actual_leaf_budget*0.97)))
+    if leaves and actual_leaf_budget>0 and tris(leaves)>actual_leaf_budget:
+        # Disconnected leaf islands can block COLLAPSE decimation. A planar
+        # modifier dissolves coplanar faces while retaining existing material
+        # and UV layers; its output still faces the same hard quality gates.
+        bpy.ops.object.select_all(action="DESELECT")
+        leaves.select_set(True);bpy.context.view_layer.objects.active=leaves
+        planar=leaves.modifiers.new("Research coplanar reduction","DECIMATE")
+        planar.decimate_type="DISSOLVE"
+        planar.angle_limit=math.radians(2)
+        bpy.ops.object.modifier_apply(modifier=planar.name)
+        if tris(leaves)>actual_leaf_budget:
+            decimate(leaves,actual_leaf_budget)
     if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
