@@ -3,7 +3,7 @@ name: DEV2 parallel asset regression audit
 on:
   workflow_dispatch:
   push:
-    branches: [dev2-objects]
+    branches: [dev2-objects, dev2-all-assets-parallel-20261227]
     paths:
       - 'dev2-modules/objects/unified/engine/nature/audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/test_audit_asset_categories.py'
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev2-objects
+          ref: ${{ github.ref_name }}
       - name: Check audit script syntax
         run: python -m py_compile dev2-modules/objects/unified/engine/nature/audit_asset_categories.py
       - name: Run synthetic GLB regression tests
