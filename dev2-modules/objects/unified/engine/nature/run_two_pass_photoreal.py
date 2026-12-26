@@ -15,7 +15,7 @@ def main():
  out.mkdir(parents=True,exist_ok=True)
  for n in range(1,a.passes+1):
   dest=out/('pass-'+str(n));dest.mkdir(exist_ok=True)
-  cmd=[a.blender,'-b','-t','2','--python',str(script),'--',str(src),str(dest),a.category,str(n)]
+  cmd=[a.blender,'-b','--python-exit-code','1','-t','2','--python',str(script),'--',str(src),str(dest),a.category,str(n)]
   subprocess.run(cmd,check=True,timeout=900)
   required=[dest/'candidate.glb',*[dest/(v+'.glb') for v in ('near','mid','far')],*[dest/(v+'.png') for v in ('near','mid','far')],dest/'candidate-review.json']
   if any(not f.is_file() or f.stat().st_size<100 for f in required):raise RuntimeError('MISSING_CANDIDATE_EVIDENCE')
