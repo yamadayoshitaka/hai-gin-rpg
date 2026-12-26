@@ -476,13 +476,24 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 3,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT visual inspection 2026-12-26",
+          "sourceRun": 51805545696,
+          "reason": "Thin fabric-like waterfall, missing turbulence and spray, no plunge pool, flat far LOD."
+        }
       },
       "id": "NATURE_REBUILD_WATERFALL",
       "name": "滝（再構築候補）",
@@ -521,7 +532,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -546,13 +557,24 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": {
+          "result": "rejected",
+          "revision": 3,
+          "images": [
+            "near.jpg",
+            "mid.jpg",
+            "far.jpg"
+          ],
+          "reviewer": "ChatGPT visual inspection 2026-12-26",
+          "sourceRun": 51805545696,
+          "reason": "Grey opaque granular sheet, hard rectangular border, missing water transparency, visible riverbed and natural flow."
+        }
       },
       "id": "NATURE_REBUILD_SHALLOWS",
       "name": "浅瀬（再構築候補）",
@@ -591,7 +613,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground021_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
