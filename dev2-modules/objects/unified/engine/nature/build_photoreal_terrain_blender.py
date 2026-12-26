@@ -57,7 +57,7 @@ stone_material.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].defaul
 blade_material=bpy.data.materials.new("grass_blades_procedural_unverified")
 blade_material.use_nodes=True
 blade_bs=blade_material.node_tree.nodes.get("Principled BSDF")
-blade_bs.inputs["Base Color"].default_value=(.11,.22,.065,1)
+blade_bs.inputs["Base Color"].default_value=(.23,.34,.11,1)
 blade_bs.inputs["Roughness"].default_value=.8
 blade_bs.inputs["Metallic"].default_value=0
 blade_bs.inputs["Alpha"].default_value=1.0
@@ -86,8 +86,9 @@ def add_grass_mesh(number,seed):
         if category=="road" and abs(x-.35*math.sin(y*.45))<1.48:
             continue
         h=terrain_height(x,y)
-        height=rng.uniform(.09,.25) if category=="grassland" else rng.uniform(.055,.15)
-        width=height*rng.uniform(.12,.21)
+        height=(rng.uniform(.065,.20) if category=="grassland" else
+                rng.uniform(.035,.105) if category=="road" else rng.uniform(.025,.08))
+        width=height*rng.uniform(.18,.34)
         angle=rng.random()*math.tau
         nx,ny=-math.sin(angle),math.cos(angle)
         bend_angle=angle+rng.uniform(-1.2,1.2)
@@ -111,26 +112,63 @@ def add_grass_mesh(number,seed):
         ob=bpy.data.objects.new("3D_bent_grass_LOD_"+str(number),mesh)
         bpy.context.collection.objects.link(ob);ob.data.materials.append(blade_material)
 
+def add_road_surface(lod):
+    """Curved photographic dirt track on continuous grass ground; avoid step-shaped road faces."""
+    if category!="road":return
+    steps={"near":144,"mid":82,"far":40}[lod]
+    verts=[];faces=[]
+    for j in range(steps+1):
+        y=-4+8*j/steps
+        center=.35*math.sin(y*.45)
+        width=1.29+.08*math.sin(y*2.1)+.05*math.sin(y*5.7)
+        left=center-width-.045*math.sin(y*11.3+.7)
+        right=center+width+.048*math.sin(y*10.7+1.2)
+        verts.extend([(x,y,terrain_height(x,y)+.012) for x in (left,right)])
+        if j:
+            k=2*j
+            faces.extend([(k-2,k-1,k+1),(k-2,k+1,k)])
+    mesh=bpy.data.meshes.new("continuous_road_surface_"+lod)
+    mesh.from_pydata(verts,[],faces);mesh.update()
+    uv=mesh.uv_layers.new(name="PhotoUV")
+    for polygon in mesh.polygons:
+        for loop_index in polygon.loop_indices:
+            v=verts[mesh.loops[loop_index].vertex_index]
+            uv.data[loop_index].uv=((v[0]+4)/8,(v[1]+4)/8)
+    ob=bpy.data.objects.new("photographed_dirt_track_"+lod,mesh)
+    bpy.context.collection.objects.link(ob)
+    ob.data.materials.append(mat)
+
+
 def add_rock_meshes(lod):
-    """Low-frequency weathered rock masses, partly embedded into terrain."""
+    """Separated squat, irregularly angular rocks using real photographed material."""
     if category!="rock" or lod=="far":return
-    count=6 if lod=="near" else 3
+    count=7 if lod=="near" else 4
     rng=random.Random(2026+passno)
+    placed=[]
     for i in range(count):
-        x,y=rng.uniform(-2.9,2.9),rng.uniform(-2.9,2.9)
-        radius=rng.uniform(.40,.95)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=24 if lod=="near" else 14,
-                                            ring_count=14 if lod=="near" else 8,
-                                            location=(x,y,terrain_height(x,y)+radius*.23))
+        for attempt in range(90):
+            radius=rng.uniform(.34,.79)
+            x,y=rng.uniform(-3.15,3.15),rng.uniform(-3.15,3.15)
+            if all(math.hypot(x-px,y-py)>(radius+pr)*1.13 for px,py,pr in placed):
+                placed.append((x,y,radius));break
+    for i,(x,y,radius) in enumerate(placed):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=18 if lod=="near" else 12,
+                                            ring_count=11 if lod=="near" else 8,
+                                            location=(x,y,terrain_height(x,y)+radius*.14))
         ob=bpy.context.object
-        ob.name="weathered_embedded_boulder_"+str(i)
+        ob.name="angular_embedded_photographed_stone_"+str(i)
         phase=rng.random()*math.tau
+        ob.rotation_euler[2]=rng.random()*math.tau
         for v in ob.data.vertices:
             a,b,c=v.co
-            scale=1+.10*math.sin(a*2.7+b*1.5+phase)+.075*math.cos(b*2.2-c*2.1+phase)
-            v.co=(a*radius*1.12*scale,b*radius*.94*scale,c*radius*.55*scale)
+            theta=math.atan2(b,a)
+            radial=1+.17*math.sin(3*theta+phase)+.085*math.cos(5*theta-phase)
+            vertical=1+.13*math.sin(theta*2+phase)*max(0,c)
+            v.co=(a*radius*1.18*radial,
+                  b*radius*.92*radial,
+                  c*radius*.49*vertical)
         ob.data.materials.append(mat)
-        for polygon in ob.data.polygons:polygon.use_smooth=True
+        for polygon in ob.data.polygons:polygon.use_smooth=False
 
 bpy.context.scene.render.engine="CYCLES"
 bpy.context.scene.cycles.samples=20
@@ -164,18 +202,13 @@ for lod,segments in samples.items():
     for v in obj.data.vertices:
         x,y=v.co.x,v.co.y
         v.co.z=terrain_height(x,y)
-    obj.data.materials.append(mat)
+    # Photo grass base with overlaid continuous photographed dirt-ribbon.
+    obj.data.materials.append(verge_mat if verge_mat is not None else mat)
     if verge_mat is not None:
-        # The same contiguous mesh uses two independently validated CC0 photo materials.
-        # Meandering, nonuniform boundary; no fake uniform tint for road/verge.
-        obj.data.materials.append(verge_mat)
-        for polygon in obj.data.polygons:
-            center_x=sum(obj.data.vertices[i].co.x for i in polygon.vertices)/len(polygon.vertices)
-            center_y=sum(obj.data.vertices[i].co.y for i in polygon.vertices)/len(polygon.vertices)
-            axis=.35*math.sin(center_y*.45)
-            margin=1.29+.085*math.sin(center_y*4.7)+.045*math.sin(center_y*9.1+center_x*2)
-            polygon.material_index=0 if abs(center_x-axis)<=margin else 1
-    add_grass_mesh(grass[lod],seed=1000+passno*10+len(lod))
+        add_road_surface(lod)
+    grass_count=(grass[lod] if category=="grassland" else
+                 grass[lod]//3 if category=="road" else grass[lod]//6)
+    add_grass_mesh(grass_count,seed=1000+passno*10+len(lod))
     add_rock_meshes(lod)
     meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     bpy.ops.object.select_all(action="DESELECT")
