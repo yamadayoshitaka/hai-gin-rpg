@@ -51,8 +51,11 @@ jobs:
               for lod in lods:
                   if not lod.get("budgetPassed") or not (0 < lod.get("triangles", 0) <= lod.get("budget", 0)):
                       failures.append(f"{part.get('index')}: LOD {lod.get('level')} triangle budget")
+                  if not lod.get("silhouettePassed", False):
+                      failures.append(f"{part.get('index')}: LOD {lod.get('level')} silhouette coverage regression")
           report = {"asset": data.get("asset"), "partsChecked": len(parts),
-                    "budgetPassed": bool(parts) and not failures, "failures": failures,
+                    "budgetPassed": bool(parts) and all(all(lod.get("budgetPassed") for lod in part.get("lods", [])) for part in parts),
+                    "silhouettePassed": bool(parts) and all(all(lod.get("silhouettePassed", False) for lod in part.get("lods", [])) for part in parts), "failures": failures,
                     "photorealApproved": False, "visualReviewRequired": True,
                     "placementAllowed": False}
           Path("output/lod-budget-audit.json").write_text(json.dumps(report, indent=2))
