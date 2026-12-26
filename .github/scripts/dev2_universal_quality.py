@@ -37,6 +37,14 @@ def glb_structure(path):
         len(primitive.get("targets", []))
         for mesh in data.get("meshes", [])
         for primitive in mesh.get("primitives", []))
+    # glTF channels may retain their count but silently lose target paths
+    # (translation/rotation/scale/weights) or sampler references.
+    summary["animationTargets"] = sorted(
+        sorted((channel.get("target", {}).get("path", ""),
+                channel.get("target", {}).get("node", -1) is not None)
+               for channel in animation.get("channels", []))
+        for animation in data.get("animations", []))
+    summary["skinJointTotals"] = sum(summary["jointCounts"])
     return summary
 
 
@@ -99,7 +107,9 @@ def run(source, output):
             report["sourceStructure"]["animationChannelCounts"] ==
             report["candidateStructure"]["animationChannelCounts"] and
             report["sourceStructure"]["morphTargetCounts"] ==
-            report["candidateStructure"]["morphTargetCounts"])
+            report["candidateStructure"]["morphTargetCounts"] and
+            report["sourceStructure"]["animationTargets"] ==
+            report["candidateStructure"]["animationTargets"])
         if not report["structurePreserved"] or not report["rigAndAnimationPreserved"]:
             raise RuntimeError("GLB_ROUNDTRIP_STRUCTURE_LOSS")
 
