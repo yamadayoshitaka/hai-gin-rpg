@@ -56,9 +56,25 @@
       "reviewer": "ChatGPT actual Cycles image visual inspection",
       "result": "rejected",
       "reason": "Seven-section organic leaves and UV selection retain hard chipped-rock look in macro; no true photographed leaf silhouette"
+    },
+    {
+      "revision": 5,
+      "workflowRun": 51890799552,
+      "artifactId": 17890220660,
+      "glbNearSha256": "7e2e95d30596147604d8595e9ba2827e88950439684a1eaeb7b38e849b9f8127",
+      "glbMidSha256": "4e90926604dc974e11f32b56422a860f1dc86f460204249c76fe80914969d5ae",
+      "glbFarSha256": "1d3ee4a48398a9ca3601f4c07769c350b4602bc16c0fd429b96092b93b7ddbec",
+      "cyclesNearSha256": "fef0b9575af8012c3589af042ea7490c8255cd15f540acee849be6b57ece1e71",
+      "cyclesMidSha256": "94a8316b33ad698c24dfd27f872452c768f617e95371139bfb81a4c66f94a988",
+      "cyclesFarSha256": "4bb0e50462c0740301c9a62cad17b25189f9c1e8f4a16883f8c181f172fdef68",
+      "cyclesDetailSha256": "398737d5d57a06b7f43495c0184f8ceac8eaa97c3431bc4227965e20a22e7a64",
+      "reviewedOn": "2026-12-26",
+      "reviewer": "ChatGPT actual Cycles image visual inspection",
+      "result": "rejected",
+      "reason": "Real LeafSet030 oak leaf silhouettes, veins and PBR are visibly more natural than geometric shards. But the overall tile retains a hard square edge; near/mid/far foliage density and ground transition are not seamless, and Pixel 8a multiple-object performance and real-world map tiling are unvalidated. Therefore the full photoreal game-map asset does not meet the fixed completion threshold."
     }
   ],
-  "next": "ONE fifth candidate Cycles near/mid/far/detail QA may run via separate photographed oak-leaf workflow; no auto approval or registry/2D mutation.",
+  "next": "FIVE/FIVE manual visual review attempts exhausted; do not regenerate forestfloor candidate, reassign review IDs, or autoapprove. Structural landscape seam/LOD/gameplay integration redesign requires a separate, explicitly reviewed plan; keep 2D/3D placement blocked.",
   "fifthSourceReady": true,
   "fifthSourceEvidence": {
     "assetId": "LeafSet030",
