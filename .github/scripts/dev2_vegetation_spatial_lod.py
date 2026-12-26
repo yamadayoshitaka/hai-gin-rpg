@@ -298,6 +298,10 @@ def clustered_foliage_lod(foliage, object_from, target):
         weights = [sum(p["cost"] for p in parts) for _, parts in clusters]
         minimum = [min(2, w) for w in weights]
         if sum(minimum) > target:
+            print("LOD_CLUSTER_FLOOR_DIAGNOSTIC", json.dumps({
+                "coarseningFactor": factor, "clusterCount": len(clusters),
+                "minimumTriangles": sum(minimum), "budget": target,
+                "excess": sum(minimum) - target}), flush=True)
             last_failure = f"CLUSTER_BUDGET_INFEASIBLE: {sum(minimum)}>{target} factor={factor}"
             continue
         allowance = target - sum(minimum)
@@ -353,6 +357,10 @@ def clustered_foliage_lod(foliage, object_from, target):
                 bpy.ops.object.join()
                 joined_successfully = True
                 return bpy.context.view_layer.objects.active, details
+            print("LOD_CLUSTER_REDUCTION_DIAGNOSTIC", json.dumps({
+                "coarseningFactor": factor, "clusterCount": len(clusters),
+                "actualTriangles": total_actual, "budget": target,
+                "excess": total_actual-target}), flush=True)
             last_failure = (f"CLUSTER_GLOBAL_BUDGET_UNMET: "
                             f"{total_actual}>{target} factor={factor}")
         finally:
