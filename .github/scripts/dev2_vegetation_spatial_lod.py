@@ -144,41 +144,24 @@ def spatial_lod(original,budget,span,level=0):
     # When disconnected bark/branches resist collapse, reclaim triangle allowance
     # from foliage rather than failing a feasible total budget. Never exceed budget.
     actual_leaf_budget=max(0,budget-actual_wood)
-    # Preserve complete source leaf islands, their outlines, UVs and material
-    # instead of replacing each island with a stretched single triangle.
-    # Use deterministic spatially distributed selection under the hard budget.
-    card_budget=actual_leaf_budget
-    # Allocate foliage by projected coverage rather than minimum triangle cost.
-    # The former cheapest-first policy preferentially kept tiny islands and
-    # removed the broad leaves that define the source canopy silhouette.
-    leaf_buckets={}
-    for part in foliage:
-        leaf_buckets.setdefault(part["cell"],[]).append(part)
-    for bucket in leaf_buckets.values():
-        bucket.sort(key=lambda p:(-p["coverageScore"],-max(1.0,p["coverageScore"]*p["cost"]),p["first"]))
-    chosen=[];remaining=card_budget
-    active=sorted(leaf_buckets)
-    while active and remaining>0:
-        next_active=[]
-        for cell in active:
-            bucket=leaf_buckets[cell]
-            eligible=next((i for i,p in enumerate(bucket) if p["cost"]<=remaining),None)
-            if eligible is not None:
-                part=bucket.pop(eligible)
-                chosen.append(part)
-                remaining-=part["cost"]
-            if bucket:next_active.append(cell)
-        if len(next_active)==len(active) and not any(
-            p["cost"]<=remaining for c in next_active for p in leaf_buckets[c]
-        ):break
-        active=next_active
-    leaves=object_from(chosen,"complete-uv-foliage-islands")
-    retained_leaf_triangles=sum(p["cost"] for p in chosen)
+    # Preserve the full spatial distribution of the canopy. Dropping entire
+    # connected foliage islands removed most of the tree silhouette, even at LOD0.
+    # Decimate a single full-canopy mesh instead: this retains source UV/material
+    # layers and allows the reducer to distribute the triangle budget globally.
+    # This is a research candidate only; rendered-image quality gates still apply.
+    leaves=object_from(foliage,"full-canopy-decimated-foliage")
+    if leaves and actual_leaf_budget>0:
+        decimate(leaves,actual_leaf_budget)
+    if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
+        # Never publish an over-budget candidate; fail explicitly instead.
+        raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
+    retained_leaf_triangles=tris(leaves) if leaves else 0
     canopy_scale=1.0
+    chosen=foliage
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"complete_source_uv_foliage_islands","generatedCards":0}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"foliageMethod":"global_full_canopy_decimation","generatedCards":0}
 
 def glb_count(path):
     with path.open("rb") as f:
