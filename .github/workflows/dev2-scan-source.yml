@@ -19,22 +19,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          fetch-depth: 1
+          persist-credentials: false
       - run: |
-          python3 -m py_compile dev2-modules/objects/unified/engine/nature/fetch_scan_source.py
+          python3 -m py_compile dev2-modules/objects/unified/engine/nature/{fetch_scan_source,render_scan_preview}.py
           python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --help
   source:
     needs: contract
     strategy:
       fail-fast: false
       matrix:
-        asset: [boulder_01, rock_09, mountainside]
+        asset: ${{ fromJSON(inputs.asset && format('["{0}"]', inputs.asset) || '["boulder_01","rock_09","mountainside"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          fetch-depth: 1
+          persist-credentials: false
       - name: Fetch source with provenance
         env:
-          ASSET: ${{ inputs.asset || matrix.asset }}
+          ASSET: ${{ matrix.asset }}
         run: |
           python3 dev2-modules/objects/unified/engine/nature/fetch_scan_source.py --asset "$ASSET" --output "$RUNNER_TEMP/scan-source"
       - uses: ./.github/actions/setup-blender-glb
