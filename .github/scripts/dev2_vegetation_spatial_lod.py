@@ -277,6 +277,47 @@ def simplify_leaf_surfaces(obj):
     bpy.ops.object.modifier_apply(modifier=mod.name)
     return {"before":before,"after":tris(obj)}
 
+def clustered_foliage_lod(foliage, object_from, target):
+    """Keep every occupied foliage cell, reducing each spatial cluster separately."""
+    groups={}
+    for part in foliage:
+        groups.setdefault(part["cell"],[]).append(part)
+    clusters=sorted(groups.items())
+    weights=[sum(p["cost"] for p in parts) for _,parts in clusters]
+    minimum=[min(2,w) for w in weights]
+    if sum(minimum)>target:
+        raise RuntimeError(f"CLUSTER_BUDGET_INFEASIBLE: {sum(minimum)}>{target}")
+    allowance=target-sum(minimum)
+    total=sum(weights)
+    fractions=[allowance*w/total for w in weights]
+    extras=[int(v) for v in fractions]
+    remainder=allowance-sum(extras)
+    for i in sorted(range(len(clusters)),key=lambda i:(-(fractions[i]-extras[i]),i))[:remainder]:
+        extras[i]+=1
+    objects=[]
+    details=[]
+    for i,(cell,parts) in enumerate(clusters):
+        obj=object_from(parts,f"foliage-cluster-{i}")
+        limit=minimum[i]+extras[i]
+        before=tris(obj)
+        if before>limit:
+            simplify_leaf_surfaces(obj)
+            if tris(obj)>limit:decimate(obj,limit)
+        actual=tris(obj)
+        if actual>limit:
+            for previous in objects:remove(previous)
+            remove(obj)
+            raise RuntimeError(f"CLUSTER_REDUCTION_UNMET: {cell}: {actual}>{limit}")
+        objects.append(obj)
+        details.append({"cell":list(cell),"before":before,"after":actual,"target":limit})
+    if not objects:
+        raise RuntimeError("EMPTY_FOLIAGE_CLUSTERS")
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objects:obj.select_set(True)
+    bpy.context.view_layer.objects.active=objects[0]
+    bpy.ops.object.join()
+    return objects[0],details
+
 def canopy_occupancy(obj, span, divisions=8):
     """Measure occupied 3D canopy cells without inferring approval from triangles."""
     occupied=set()
@@ -352,8 +393,14 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     # Decimate a single full-canopy mesh instead: this retains source UV/material
     # layers and allows the reducer to distribute the triangle budget globally.
     # This is a research candidate only; rendered-image quality gates still apply.
-    leaves=object_from(foliage,"full-canopy-decimated-foliage")
-    leaf_surface_reduction=simplify_leaf_surfaces(leaves) if leaves else None
+    cluster_details=[]
+    if level>0 and foliage and actual_leaf_budget>0:
+        leaves,cluster_details=clustered_foliage_lod(
+            foliage,object_from,actual_leaf_budget)
+        leaf_surface_reduction=None
+    else:
+        leaves=object_from(foliage,"full-canopy-decimated-foliage")
+        leaf_surface_reduction=simplify_leaf_surfaces(leaves) if leaves else None
     spatial_trim=None
     # Rejected by Run 51944982824: pre-trimming dropped most canopy cells
     # (didelta part0 LOD2 retained 25/158; front coverage only 0.1151).
@@ -407,7 +454,7 @@ def spatial_lod(original,budget,span,level=0,canopy_scale_override=None):
     bm.free()
     result=[o for o in (wood,leaves) if o is not None]
     if not result:raise RuntimeError("NO_RETAINED_GEOMETRY")
-    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"foliageMethod":"global_full_canopy_decimation_fail_closed","spatialTrim":locals().get("spatial_trim"),"generatedCards":0,"leafSurfaceSimplification":leaf_surface_reduction,"canopy3dCellRetention":round(canopy_cell_ratio,4),"canopy3dSourceCells":len(source_cells),"canopy3dRetainedCells":len(source_cells & reduced_cells)}
+    return result,{"sourceComponents":len(parts),"sourceFoliageComponents":len(foliage),"keptFoliageComponents":len(chosen),"retainedFoliageTriangles":retained_leaf_triangles,"woodBudget":wood_target,"actualWoodTriangles":actual_wood,"leafBudget":actual_leaf_budget,"foliageRebalanced":actual_wood>wood_target,"structuralPruning":structural_pruning,"canopyScale":canopy_scale,"expandedLeafPatches":expanded_leaf_patches,"spatialTrim":locals().get("spatial_trim"),"generatedCards":0,"leafSurfaceSimplification":leaf_surface_reduction,"clusterReduction":cluster_details,"foliageMethod":"spatial_cluster_preserving" if cluster_details else "global_full_canopy_decimation_fail_closed","canopy3dCellRetention":round(canopy_cell_ratio,4),"canopy3dSourceCells":len(source_cells),"canopy3dRetainedCells":len(source_cells & reduced_cells)}
 
 def glb_count(path):
     with path.open("rb") as f:
