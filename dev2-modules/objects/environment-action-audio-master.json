@@ -1,0 +1,87 @@
+{
+  "schema": "dev2-object-action-audio-v1",
+  "approved": false,
+  "placementAllowed": false,
+  "fixtureOnly": true,
+  "photorealVerified": false,
+  "audioMaster": [
+    {
+      "audioId": "WATER_LOOP_TEST",
+      "source": "original procedural fixture",
+      "licenseVerified": true,
+      "photorealAudio": false
+    },
+    {
+      "audioId": "ROCK_BREAK_TEST",
+      "source": "original procedural fixture",
+      "licenseVerified": true,
+      "photorealAudio": false
+    }
+  ],
+  "actionMaster": [
+    {
+      "actionId": "FLOW_WATER_TEST",
+      "durationSeconds": 1,
+      "loop": true,
+      "animationType": "uv_offset",
+      "events": [
+        {
+          "atSeconds": 0,
+          "audioId": "WATER_LOOP_TEST",
+          "mode": "loop_start"
+        }
+      ]
+    },
+    {
+      "actionId": "STOP_WATER_TEST",
+      "durationSeconds": 1,
+      "loop": false,
+      "animationType": "uv_stop",
+      "events": [
+        {
+          "atSeconds": 0,
+          "audioId": "WATER_LOOP_TEST",
+          "mode": "loop_stop"
+        }
+      ]
+    },
+    {
+      "actionId": "BREAK_ROCK_TEST",
+      "durationSeconds": 0.9,
+      "loop": false,
+      "animationType": "fragment_motion",
+      "events": [
+        {
+          "atSeconds": 0.28,
+          "audioId": "ROCK_BREAK_TEST",
+          "mode": "oneshot"
+        }
+      ]
+    }
+  ],
+  "objectBindings": [
+    {
+      "objectId": "NATURE_REBUILD_RIVER_REVISION",
+      "runtimeEnabled": false,
+      "actionRefs": [
+        "FLOW_WATER_TEST",
+        "STOP_WATER_TEST"
+      ]
+    },
+    {
+      "objectId": "NATURE_REBUILD_WATERFALL",
+      "runtimeEnabled": false,
+      "actionRefs": [
+        "FLOW_WATER_TEST",
+        "STOP_WATER_TEST"
+      ]
+    },
+    {
+      "objectId": "NATURE_REBUILD_ROCK_REVISION",
+      "runtimeEnabled": false,
+      "actionRefs": [
+        "BREAK_ROCK_TEST"
+      ]
+    }
+  ]
+}
