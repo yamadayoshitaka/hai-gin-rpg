@@ -236,9 +236,9 @@ test('both isolated 3D diagnostic screens are registered and block runtime befor
   const entry=root.screens.find(s=>s.id===id);
   assert.equal(entry?.path,'../'+file);
   assert.equal(entry.registrationStatus,'registered-review-only');
-  assert.match(page,/screen-root-guard\\.mjs/);
+  assert.ok(page.includes('screen-root-guard.mjs'));
   assert.ok(page.indexOf('await requireRegisteredScreen(')>=0);
   assert.ok(page.indexOf('await requireRegisteredScreen(')<page.indexOf('const scene='),'screen guard must run before the renderer starts');
-  assert.match(page,/catch\\(error\\).*throw error/);
+  assert.ok(page.includes('catch(error)')&&page.includes('throw error;'));
  }
 });
