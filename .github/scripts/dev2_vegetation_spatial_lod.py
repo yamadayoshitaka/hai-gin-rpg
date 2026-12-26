@@ -31,12 +31,18 @@ def normalized(src):
     return obj,hi-lo
 
 def decimate(obj,target):
-    if tris(obj)<=target:return
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True);bpy.context.view_layer.objects.active=obj
-    mod=obj.modifiers.new("Opaque structural reduction","DECIMATE")
-    mod.ratio=max(0.0001,min(1,target/max(1,tris(obj))))
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+    # Blender's decimate ratio is approximate; retry against the actual triangle count.
+    # Never silently approve a model with an unmet triangle budget.
+    for attempt in range(5):
+        actual=tris(obj)
+        if actual<=target:return
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True);bpy.context.view_layer.objects.active=obj
+        mod=obj.modifiers.new("Opaque structural reduction","DECIMATE")
+        mod.ratio=max(0.0001,min(0.98,(target/max(1,actual))*(0.94 if attempt else 0.98)))
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    if tris(obj)>target:
+        raise RuntimeError(f"STRUCTURAL_LOD_BUDGET_EXCEEDED: {tris(obj)} > {target}")
 
 def spatial_lod(original,budget,span):
     bm=bmesh.new();bm.from_mesh(original.data)
