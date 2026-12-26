@@ -1,0 +1,60 @@
+name: DEV2 universal object quality candidates
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Run ID containing unapproved GLB artifact'
+        required: true
+        type: string
+      artifact_name:
+        description: 'Exact unapproved artifact name'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-blender-glb
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: input
+      - name: Inspect and generate isolated candidates for all GLBs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' models < <(find input -type f -iname '*.glb' -print0 | sort -z)
+          if (( ${#models[@]} == 0 )); then echo 'No GLB found'; exit 1; fi
+          for i in "${!models[@]}"; do
+            mkdir -p "output/$i"
+            blender -b -t 2 --python-exit-code 1 --python .github/scripts/dev2_universal_quality.py -- "${models[$i]}" "output/$i"
+          done
+      - name: Enforce unapproved status
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          reports=list(Path("output").glob("*/quality-review.json"))
+          assert reports, "No review reports"
+          for p in reports:
+              d=json.loads(p.read_text())
+              assert d["status"]=="candidate_needs_visual_review"
+              assert d["photorealApproved"] is False
+              assert d["placementAllowed"] is False
+              assert d["publicationAllowed"] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unapproved-universal-quality-${{ github.run_id }}
+          path: output
+          retention-days: 14
