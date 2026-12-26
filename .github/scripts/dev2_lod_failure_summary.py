@@ -31,7 +31,11 @@ def summarize(path):
                                  and isinstance(lod.get("triangles"), int)
                                  and 0 < lod["triangles"] <= {0:12000,1:4000,2:1500}.get(lod.get("level"), 0)
                                  and lod.get("budget") == {0:12000,1:4000,2:1500}.get(lod.get("level"))),
-                "silhouettePassed": lod.get("silhouettePassed") is True,
+                "silhouettePassed": (lod.get("silhouettePassed") is True
+                                     and all(isinstance(ratios.get(v), (int, float))
+                                             and not isinstance(ratios.get(v), bool)
+                                             and 0.55 <= ratios[v] <= 1.45
+                                             for v in ("front", "rear"))),
                 "front": ratios.get("front"),
                 "rear": ratios.get("rear"),
             })
