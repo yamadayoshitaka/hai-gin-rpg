@@ -796,3 +796,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit 686a0222: clustered_foliage_budget_diagnostic の target<2 ケースでも levels/anyMinimumFeasible/feasible/target を返すよう統一。通常ケースも feasible を追加し、診断呼出側のキー欠落を防止。
 - commit 56a7b33d: 既存の純Pythonテストに実行不能判定とfeasible整合性のアサーションを追加。既存6テストケースの枠組みを維持。
 - 実GitHub Actions再実行・実画像審査は未実施。PR #1213は研究Draft、未統合。4素材は未承認・配置禁止・公開禁止。
+
+### 2026-12-27 Run 51968479172 並列LOD再検証
+- 研究ブランチの workflow push 対象に dev2-lod-recovery-20261226 を追加 (9fd5928f)。保護された dev2-objects / dev2 等のブランチは変更していない。
+- GitHub Actions Run 51968479172: didelta_spinosa job 160677681758、fir_sapling job 160677682080、fir_tree_01 job 160677682118、island_tree_01 job 160677682174 が実行開始。
+- 4ジョブすべてで stdlib の fail-closed LOD diagnostic と canopy cluster budget diagnostic のテストが success。Blenderセットアップ以降は確認時点で進行中、成果物なし。
+- 4素材の生成・実レンダリング品質は未判定。全素材は未承認を維持し、2D配置・統合・公開禁止。
