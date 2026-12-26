@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 def audit(registry_path, workflow_path):
     errors=[]
     registry=json.loads(Path(registry_path).read_text(encoding="utf-8"))
