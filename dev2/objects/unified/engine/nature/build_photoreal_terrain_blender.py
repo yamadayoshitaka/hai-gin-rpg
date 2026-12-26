@@ -77,7 +77,7 @@ def terrain_height(x,y):
 
 def add_grass_mesh(number,seed):
     """Bent, tapered 3D leaf ribbons: no triangular spike impostors."""
-    if number<=0 or category not in ("grassland","road","forestfloor"):
+    if number<=0 or category not in ("grassland","road"):
         return
     rng=random.Random(seed)
     verts=[];faces=[]
@@ -111,6 +111,32 @@ def add_grass_mesh(number,seed):
         mesh.from_pydata(verts,[],faces);mesh.update()
         ob=bpy.data.objects.new("3D_bent_grass_LOD_"+str(number),mesh)
         bpy.context.collection.objects.link(ob);ob.data.materials.append(blade_material)
+
+def add_forest_litter(lod):
+    """Add low-profile leaf/twig geometry with the actual verified CC0 photographed PBR.
+    Near and mid remain actual 3D surfaces; far uses the baked photo surface only.
+    """
+    if category!="forestfloor" or lod=="far":
+        return
+    from forestfloor_geometry import generate_leaf_litter, generate_twig_litter
+    counts={"near":(1200,95),"mid":(190,20)}
+    leaves,twigs=counts[lod]
+    for name,geometry in (
+        ("curled_fallen_leaves",generate_leaf_litter(leaves,20261226+passno,terrain_height)),
+        ("irregular_fallen_twigs",generate_twig_litter(twigs,20261226+passno*9,terrain_height))
+    ):
+        vertices,faces,uvs=geometry
+        mesh=bpy.data.meshes.new(name+"_photographic_UV")
+        mesh.from_pydata(vertices,[],faces)
+        mesh.update()
+        texcoords=mesh.uv_layers.new(name="PhotoPBRUV")
+        for polygon in mesh.polygons:
+            for loop_index in polygon.loop_indices:
+                vertex_index=mesh.loops[loop_index].vertex_index
+                texcoords.data[loop_index].uv=uvs[vertex_index]
+        obj=bpy.data.objects.new(name+"_"+lod,mesh)
+        bpy.context.collection.objects.link(obj)
+        obj.data.materials.append(mat)
 
 def add_road_surface(lod):
     """Curved photographic dirt track on continuous grass ground; avoid step-shaped road faces."""
@@ -207,8 +233,9 @@ for lod,segments in samples.items():
     if verge_mat is not None:
         add_road_surface(lod)
     grass_count=(grass[lod] if category=="grassland" else
-                 grass[lod]//3 if category=="road" else grass[lod]//6)
+                 grass[lod]//3 if category=="road" else 0)
     add_grass_mesh(grass_count,seed=1000+passno*10+len(lod))
+    add_forest_litter(lod)
     add_rock_meshes(lod)
     meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     bpy.ops.object.select_all(action="DESELECT")
@@ -231,6 +258,7 @@ for lod,segments in samples.items():
     "terrainEdges":"height_tapered_to_zero","lod":stats,
     "photoInputGate":evidence,
     "knownLimitations":["Procedural grass blades are not photoscanned",
+      "Forest-floor near/mid leaf and twig microgeometry samples CC0 photo PBR UVs, but no leaf silhouette scan is asserted",
       "Some boulder shapes are procedural and require visual review",
       "Bend-taper ribbon grasses are procedural not photo scanned",
       "Road and verge use distinct verified CC0 photos with hard-ish mesh transitions","Seam and photographic realism need visual verification",
