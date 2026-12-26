@@ -1,4 +1,5 @@
 name: DEV2 parallel asset regression audit
+# 2026-12-27: run independent six-category regression alongside candidate generation.
 on:
   workflow_dispatch:
   push:
