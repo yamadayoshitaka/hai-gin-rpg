@@ -87,6 +87,38 @@ def prune_disconnected_structure(obj,target):
         raise RuntimeError(f"STRUCTURE_PRUNING_OVER_BUDGET: {tris(obj)} > {target}")
     return {"sourceStructuralComponents":len(components),"retainedStructuralTriangles":tris(obj)}
 
+
+def trim_foliage_islands(obj,target):
+    """Last-resort strict budget fallback: remove the smallest connected leaf
+    components, retaining their original UV/material data on survivors.
+    This is deliberately a research-only candidate subject to image gates."""
+    bm=bmesh.new();bm.from_mesh(obj.data)
+    unseen=set(bm.verts);components=[]
+    while unseen:
+        seed=unseen.pop();stack=[seed];verts=[seed]
+        while stack:
+            v=stack.pop()
+            for e in v.link_edges:
+                n=e.other_vert(v)
+                if n in unseen:
+                    unseen.remove(n);stack.append(n);verts.append(n)
+        faces={face for v in verts for face in v.link_faces}
+        if faces:
+            xs=[v.co.x for v in verts];ys=[v.co.y for v in verts];zs=[v.co.z for v in verts]
+            coverage=max((max(xs)-min(xs))*(max(zs)-min(zs)),(max(ys)-min(ys))*(max(zs)-min(zs)))
+            components.append((coverage/max(1,len(faces)),len(faces),verts))
+    total=sum(cost for _,cost,_ in components)
+    removed=0
+    delete=[]
+    for _,cost,verts in sorted(components,key=lambda x:(x[0],x[1])):
+        if total<=target:break
+        total-=cost;removed+=1;delete.extend(verts)
+    if delete:
+        bmesh.ops.delete(bm,geom=delete,context="VERTS")
+        bm.to_mesh(obj.data);obj.data.update()
+    bm.free()
+    return {"removedFoliageIslands":removed,"remainingTriangles":tris(obj)}
+
 def spatial_lod(original,budget,span,level=0):
     bm=bmesh.new();bm.from_mesh(original.data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(max(span)*1e-8,1e-10))
@@ -171,6 +203,8 @@ def spatial_lod(original,budget,span,level=0):
         bpy.ops.object.modifier_apply(modifier=planar.name)
         if tris(leaves)>actual_leaf_budget:
             decimate(leaves,actual_leaf_budget)
+        if tris(leaves)>actual_leaf_budget:
+            trim_foliage_islands(leaves,actual_leaf_budget)
     if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
