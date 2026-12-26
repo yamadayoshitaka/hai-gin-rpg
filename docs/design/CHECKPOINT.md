@@ -1,3 +1,9 @@
+## 2026-12-26 滝岩壁PBRの再実行とGLB検査ゲート
+- Run 51872473949: CC0写真PBR取得・検証工程SUCCESS、Cycles/GLB生成工程進行中を確認。最終結果と実画像品質は未確認。
+- 旧Run 51872081784は素材取得で失敗。最新版では同工程を通過。
+- .github/workflows/dev2-structural-water-redesign.yml にGLB JSON chunkを直接解析するCIゲートを追加（commit 2761ab734c88d28f0917e118d063cc8fcb75dc9f）。浅瀬はGround021、滝はRock051のマテリアルがGLBに実在し、baseColorTextureと画像が内包され、nearメッシュ数5以下を要求する。単にPBR素材をダウンロードしただけでは成功と判定しない。
+- この新ゲートを含むRunの完了は未確認。旧資産5/5不合格記録・未承認・2D未配置を保持。
+
 ## 2026-12-26 写真PBR水系実画像とGLB内部検査
 - Run 51872071727 SUCCESS、artifact 17881759087。Cycles近中遠×滝/浅瀬=6枚実画像確認。浅瀬は人工水路、滝は細い筋で自然地形に見えず写実FAIL。浅瀬/滝ともGLBメッシュ数各LOD3。
 - GLB内部をJSON chunk解析: shallows_near.glb はCC0_Ground021_RiverbedとCC0_Rock051_WetBankにbaseColorTextureがあり、画像6枚を内包。waterfall_near.glb は材質3種がすべて試作材質、画像0枚。つまり滝ではCC0岩材質を生成してもメッシュへ未割当だった。
