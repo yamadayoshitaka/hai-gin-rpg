@@ -41,6 +41,13 @@ def assert_can_generate(category,passes,path=LEDGER):
     current=len(validate(path)["attempts"])
     if current+passes>5:
         raise RuntimeError("FORESTFLOOR_PHOTO_RESEARCH_FIVE_REVISION_LIMIT:"+str(current)+"_prior_rejected")
+    data=validate(path)
+    if current==4:
+        if data.get("fifthSourceReady") is not True:
+            raise RuntimeError("FINAL_FOREST_REVISION_REQUIRES_VERIFIED_INDIVIDUAL_LEAF_PHOTO_ALPHA")
+        evidence=data.get("fifthSourceEvidence")
+        if not isinstance(evidence,dict) or evidence.get("license")!="CC0-1.0" or not SHA.fullmatch(str(evidence.get("alphaSha256",""))):
+            raise RuntimeError("FIFTH_PHOTO_ALPHA_PROVENANCE_NOT_VERIFIED")
     print("FORESTFLOOR_REVIEW_BUDGET",current,"used,",5-current,"left; no visual approval implied")
 
 if __name__=="__main__":
