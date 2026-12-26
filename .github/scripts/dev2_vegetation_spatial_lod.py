@@ -572,6 +572,16 @@ def main():
             upper=min(1.45/max(coverage_ratio[v],0.0001) for v in coverage_ratio)
             suggested_area_factor=round(math.sqrt(max(0.01,lower)),3) if lower>1 else (round(math.sqrt(max(0.01,upper)),3) if upper<1 else 1.0)
             print("LOD_CANOPY_COMPENSATION_DIAGNOSTIC",json.dumps({"asset":source[0].stem,"part":index,"level":level,"currentScale":diag.get("canopyScale"),"coverageRatio":coverage_ratio,"suggestedAdditionalLinearScale":suggested_area_factor,"frontRearDisagree":lower>upper}),flush=True)
+            # The next run can use measured per-part scale feedback; keep the
+            # hard silhouette gate unchanged and never mark this candidate approved.
+            if not silhouette_passed:
+                feedback = {"asset": source[0].stem, "part": index, "level": level,
+                            "previousScale": diag.get("canopyScale"),
+                            "suggestedNextScale": round((diag.get("canopyScale") or 1.0) * suggested_area_factor, 4),
+                            "frontRearDisagree": lower > upper,
+                            "coverageRatio": coverage_ratio}
+                feedback_path = folder / ("lod" + str(level) + "-scale-feedback.json")
+                feedback_path.write_text(json.dumps(feedback, indent=2), encoding="utf-8")
             print("LOD_SILHOUETTE_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"coverageRatio":coverage_ratio,"passed":silhouette_passed}),flush=True)
             for o in imported:
                 if o.type=="MESH":remove(o)
