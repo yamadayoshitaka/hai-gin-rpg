@@ -326,6 +326,12 @@ def main():
             coverage={v:silhouette_coverage("lod"+str(level),v) for v in ("front","rear")}
             coverage_ratio={v:round(coverage[v]/max(source_coverage[v],0.0001),4) for v in coverage}
             silhouette_passed=all(0.55<=coverage_ratio[v]<=1.45 for v in coverage_ratio)
+            # Diagnostic feedback for per-part/per-LOD canopy compensation.
+            # Report only: do not silently relax the silhouette or visual gate.
+            lower=max(0.55/max(coverage_ratio[v],0.0001) for v in coverage_ratio)
+            upper=min(1.45/max(coverage_ratio[v],0.0001) for v in coverage_ratio)
+            suggested_area_factor=round(math.sqrt(max(0.01,lower)),3) if lower>1 else (round(math.sqrt(max(0.01,upper)),3) if upper<1 else 1.0)
+            print("LOD_CANOPY_COMPENSATION_DIAGNOSTIC",json.dumps({"asset":source[0].stem,"part":index,"level":level,"currentScale":diag.get("canopyScale"),"coverageRatio":coverage_ratio,"suggestedAdditionalLinearScale":suggested_area_factor,"frontRearDisagree":lower>upper}),flush=True)
             print("LOD_SILHOUETTE_AUDIT",json.dumps({"asset":source[0].stem,"part":index,"level":level,"coverageRatio":coverage_ratio,"passed":silhouette_passed}),flush=True)
             for o in imported:
                 if o.type=="MESH":remove(o)
