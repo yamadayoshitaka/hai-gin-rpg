@@ -60,8 +60,15 @@ jobs:
         with:
           name: shared-scan-source
           path: ${{ runner.temp }}/scan-source
+      - name: Fingerprint render environment
+        id: environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          fingerprint=$( { blender --version; python3 --version; uname -m; sha256sum .github/actions/setup-blender-glb/action.yml; blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_FINGERPRINT",numpy.__version__)' | grep 'NUMPY_FINGERPRINT'; } | sha256sum | cut -d' ' -f1 )
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
       - name: Download prior preview
-        if: ${{ inputs.prior_run_id != '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.prior_run_id != '' }}
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -70,7 +77,7 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.prior_run_id }}
       - name: Download prior manifest
-        if: ${{ inputs.prior_run_id != '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.prior_run_id != '' }}
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -81,9 +88,9 @@ jobs:
       - name: Verify reuse or clear stale preview
         id: reuse
         run: |
-          args=()
+          args=(--environment "${{ steps.environment.outputs.fingerprint }}" --shard-index ${{ matrix.index }} --shard-count ${{ matrix.count }})
           if [ "${{ matrix.mode }}" = parts ]; then args+=(--parts); fi
-          if python3 dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --renderer dev2-modules/objects/unified/engine/nature/render_scan_preview.py --manifest "$RUNNER_TEMP/prior-manifest/reuse-manifest.json" --verify "${args[@]}"; then
+          if [ -f "$RUNNER_TEMP/prior-manifest/reuse-manifest.json" ] && python3 dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --renderer dev2-modules/objects/unified/engine/nature/render_scan_preview.py --manifest "$RUNNER_TEMP/prior-manifest/reuse-manifest.json" --verify "${args[@]}"; then
             echo "valid=true" >> "$GITHUB_OUTPUT"
           else
             rm -rf "$RUNNER_TEMP/scan-preview"
@@ -96,14 +103,16 @@ jobs:
       - name: Record shard reuse integrity
         if: ${{ success() }}
         run: |
-          args=()
+          args=(--environment "${{ steps.environment.outputs.fingerprint }}" --shard-index ${{ matrix.index }} --shard-count ${{ matrix.count }})
           if [ "${{ matrix.mode }}" = parts ]; then args+=(--parts); fi
           python3 dev2-modules/objects/unified/engine/nature/scan_resume_manifest.py "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scan-preview" --renderer dev2-modules/objects/unified/engine/nature/render_scan_preview.py --manifest "$RUNNER_TEMP/reuse-manifest.json" "${args[@]}"
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && matrix.mode == 'overall' }}
+        if: ${{ success() }}
         with:
           name: unapproved-reuse-manifest-${{ matrix.label }}
           path: ${{ runner.temp }}/reuse-manifest.json
+          if-no-files-found: error
+          retention-days: 14
           overwrite: true
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
@@ -133,7 +142,8 @@ jobs:
           for i in range(4):
               shard=root/f"unapproved-shard-part-{i}"
               marker=json.loads((shard/"shard-complete.json").read_text())
-              assert marker["index"]==i and marker["count"]==4 and not marker["approved"]
+              assert marker["index"]==i and marker["count"]==4 and marker["approved"] is False and marker["placementAllowed"] is False
+              assert json.loads((shard/"source-parts.json").read_text())["parts"] == parts
               for n in range(i,len(parts),4):
                   base=shard/"individual-candidates"
                   assert (base/f"part-{n:03d}.glb").is_file()
