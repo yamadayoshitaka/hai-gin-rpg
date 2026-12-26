@@ -2,7 +2,7 @@ name: DEV2 structural water redesign shape-only evidence
 on:
   workflow_dispatch:
   push:
-    branches: [dev2-objects]
+    branches: [dev2-objects, dev2-all-assets-parallel-20261227]
     paths:
       - 'dev2-modules/objects/unified/engine/nature/water_structural_redesign.py'
       - 'dev2-modules/objects/unified/engine/nature/render_water_redesign.py'
