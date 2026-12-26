@@ -1,3 +1,8 @@
+## 2026-12-26 水系構造再設計 Blender実レンダリング導通
+- 新規 render_water_redesign.py を dev2-objects に追加（commit 87c1afae6a7b42daa0761cf6f1756f5d05edf3a0）。water_structural_redesign.py の浅瀬/滝ジオメトリを独立Blenderメッシュ化し、各near/mid/farで実LODデシメーション、Cycles 400px画像、GLBを生成する設計。品質合格・マスタ登録・2D配置はしない。
+- 新規 Actions workflow .github/workflows/dev2-structural-water-redesign.yml（commit 16d1ef83df7b40a403d9cd371f5e4da5e026dd3a）。Run 51870716342 をqueued→in_progressで確認。結果と実画像品質は未確認。
+- 今回は形状のみのプロトタイプ材質。CC0写真PBR出典検証・写実品質・自然な地形接合・Pixel 8a負荷は未合格。旧滝/浅瀬5/5再設計保留と旧環境保護を維持。
+
 ## 2026-12-26 水系の構造再設計：独立試作実装
 - dev2-modules/objects/unified/engine/nature/water_structural_redesign.py 新設、commit 88cae0e0ecf86fc97bbf67e78d8ed719bf0a9657。旧waterfall/shallowsの5/5不合格をリセットせず別方式で検証するための純Python幾何試作。
 - shallows(): 独立水底/透明水面/左右岸、曲がる河道と不規則な幅、water_alpha=.24, IOR=1.333。実写真PBRが別途必須。
