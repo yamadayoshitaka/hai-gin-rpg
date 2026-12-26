@@ -17,6 +17,8 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
       - 'dev2-modules/objects/unified/engine/nature/verify_photoreal_output.py'
+      - 'dev2-modules/objects/map-studio/approved-photoreal-pilot.mjs'
+      - 'dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs'
 permissions:
   contents: read
 jobs:
@@ -51,6 +53,12 @@ jobs:
           assert "placementAllowed':False" in orchestrator
           print('STRICT_CC0_GATE_AND_MAX_TWO_PASS_CONTRACT_PASS')
           PY
+
+      - name: Verify canonical 2D placement is blocked without visual approval
+        run: |
+          node --test dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs
+          node dev2-modules/objects/map-studio/approved-photoreal-pilot.mjs
+
 
   generate-real-photo-candidates:
     needs: fail-closed-input-and-static-contract
