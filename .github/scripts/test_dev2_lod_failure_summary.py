@@ -39,6 +39,11 @@ class AuditTests(unittest.TestCase):
         self.assertFalse(result["placementAllowed"])
         self.assertFalse(result["publicationAllowed"])
 
+    def test_duplicate_lod_fails(self):
+        result = self.review(lambda d: d["parts"][0]["lods"].append(
+            dict(d["parts"][0]["lods"][2])))
+        self.assertTrue(result["errors"])
+
     def test_missing_lod_fails(self):
         result = self.review(lambda d: d["parts"][0]["lods"].pop())
         self.assertTrue(result["errors"])
