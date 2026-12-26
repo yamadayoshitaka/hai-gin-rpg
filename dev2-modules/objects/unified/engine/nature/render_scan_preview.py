@@ -63,11 +63,18 @@ if (out/"individual-candidates").is_dir():
         light.data.energy=700*part_size**2
         light.data.size=3*part_size
         light.rotation_euler=(part_center-light.location).to_track_quat("-Z","Y").to_euler()
+        bpy.ops.mesh.primitive_plane_add(size=part_size*4,location=(part_center.x,part_center.y,low.z+part_size*0.005))
+        part_ground=bpy.context.object
+        part_ground_mat=bpy.data.materials.new("Individual diagnostic ground")
+        part_ground_mat.diffuse_color=(0.18,0.12,0.07,1)
+        part_ground.data.materials.append(part_ground_mat)
         for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
             cam.location=part_center+Vector(direction).normalized()*part_size*2.1
             cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
             scene.render.filepath=str(out/"individual-candidates"/("part-%03d-%s.png"%(index,view)))
             bpy.ops.render.render(write_still=True)
+        bpy.data.objects.remove(part_ground,do_unlink=True)
+        bpy.data.materials.remove(part_ground_mat)
     for o in meshes:o.hide_render=False
     light.location=center+Vector((2,-3,4))*size
     light.data.energy=700*size**2
