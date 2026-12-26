@@ -15,6 +15,8 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/validate_photoreal_pbr.py'
       - 'dev2-modules/objects/unified/engine/nature/fetch_ambientcg_photogrammetry.py'
       - 'dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py'
+      - 'dev2-modules/objects/unified/engine/nature/forestfloor_geometry.py'
+      - 'dev2-modules/objects/unified/engine/nature/test_forestfloor_geometry.py'
       - 'dev2-modules/objects/unified/engine/nature/run_two_pass_photoreal.py'
       - 'dev2-modules/objects/unified/engine/nature/verify_photoreal_output.py'
       - 'dev2-modules/objects/map-studio/approved-photoreal-pilot.mjs'
@@ -54,6 +56,10 @@ jobs:
           print('STRICT_CC0_GATE_AND_MAX_TWO_PASS_CONTRACT_PASS')
           PY
 
+      - name: Check deterministic curled leaf and twig geometry (CPU only)
+        run: |
+          python3 -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_forestfloor_geometry.py' -v
+          python3 -m py_compile dev2-modules/objects/unified/engine/nature/build_photoreal_terrain_blender.py
       - name: Verify canonical 2D placement is blocked without visual approval
         run: |
           node --test dev2-modules/objects/map-studio/approved-photoreal-pilot.test.mjs
@@ -139,7 +145,7 @@ jobs:
           from pathlib import Path
           items=json.loads(Path("dev2-modules/objects/registry.json").read_text())["items"]
           assert all(not o["approved"] for o in items)
-          print("ALL_22_EXISTING_OBJECTS_STILL_UNAPPROVED_AND_UNPLACED")
+          print("ALL_EXISTING_OBJECTS_STILL_UNAPPROVED_AND_UNPLACED",len(items))
           PY
       - name: Retain actual GLB LOD and three Cycles images for visual QA
         if: always()
