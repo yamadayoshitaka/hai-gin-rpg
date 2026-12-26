@@ -10,6 +10,24 @@ if len(models)!=1: raise RuntimeError("EXPECTED_ONE_GLTF")
 bpy.ops.import_scene.gltf(filepath=str(models[0]))
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
 if not meshes: raise RuntimeError("NO_IMPORTED_MESH")
+# Inventory source parts independently before any candidate simplification.
+parts=[]
+for o in meshes:
+    corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
+    parts.append({"name":o.name,"parent":o.parent.name if o.parent else None,
+                  "boundsMin":[min(p[i] for p in corners) for i in range(3)],
+                  "boundsMax":[max(p[i] for p in corners) for i in range(3)],
+                  "materials":[m.name for m in o.data.materials if m]})
+(out/"source-parts.json").write_text(json.dumps({"parts":parts,"approved":False,"placementAllowed":False,"individualSeparationVerified":False},indent=2))
+# Export named source mesh parts as isolated research candidates, not approved assets.
+if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
+    part_dir=out/"individual-candidates";part_dir.mkdir(exist_ok=True)
+    for index,o in enumerate(meshes):
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active=o
+        bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d.glb"%index)),export_format="GLB",use_selection=True)
+    bpy.ops.object.select_all(action="DESELECT")
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
 hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
@@ -31,6 +49,30 @@ cam=bpy.context.object;scene.camera=cam
 scene.render.engine="CYCLES";scene.cycles.samples=32
 scene.render.resolution_x=960;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"
+# Render each named mesh in isolation, using its own bounds.
+if (out/"individual-candidates").is_dir():
+    for index,o in enumerate(meshes):
+        corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
+        low=Vector(tuple(min(p[i] for p in corners) for i in range(3)))
+        high=Vector(tuple(max(p[i] for p in corners) for i in range(3)))
+        part_center=(low+high)/2
+        part_size=max(high-low)
+        if part_size<=0: continue
+        for other in meshes:other.hide_render=other!=o
+        light.location=part_center+Vector((2,-3,4))*part_size
+        light.data.energy=700*part_size**2
+        light.data.size=3*part_size
+        light.rotation_euler=(part_center-light.location).to_track_quat("-Z","Y").to_euler()
+        for view,direction in [("front",(1,-1,0.7)),("rear",(-1,1,0.7))]:
+            cam.location=part_center+Vector(direction).normalized()*part_size*2.1
+            cam.rotation_euler=(part_center-cam.location).to_track_quat("-Z","Y").to_euler()
+            scene.render.filepath=str(out/"individual-candidates"/("part-%03d-%s.png"%(index,view)))
+            bpy.ops.render.render(write_still=True)
+    for o in meshes:o.hide_render=False
+    light.location=center+Vector((2,-3,4))*size
+    light.data.energy=700*size**2
+    light.data.size=3*size
+    light.rotation_euler=(center-light.location).to_track_quat("-Z","Y").to_euler()
 for name,direction in [("near",(1,-1,0.7)),("mid",(-1,-1,0.8)),("far",(1,1,1.2))]:
     cam.location=center+Vector(direction).normalized()*size*({"near":2.1,"mid":2.8,"far":3.6}[name])
     cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
@@ -83,7 +125,27 @@ for level,budget in enumerate((12000,4000,1500)):
         bm.to_mesh(dup.data);bm.free();dup.data.update()
         bpy.ops.object.select_all(action="DESELECT");dup.select_set(True)
         mod=dup.modifiers.new("Mobile LOD","DECIMATE")
+        # Preserve UV and material boundaries where Blender supports delimiters.
         mod.ratio=min(1.0,budget/max(1,total))
+        if models[0].stem.startswith(("fir_","island_tree","grass_","dandelion","celandine","flower_","fern_","didelta")):
+            mod.use_collapse_triangulate=True
+            # Weight vertices on small disconnected components to retain foliage.
+            bm=bmesh.new();bm.from_mesh(dup.data);bm.verts.ensure_lookup_table()
+            unseen=set(bm.verts)
+            group=dup.vertex_groups.new(name="Foliage retention")
+            while unseen:
+                seed=unseen.pop();component=[seed];stack=[seed]
+                while stack:
+                    v=stack.pop()
+                    for e in v.link_edges:
+                        w=e.other_vert(v)
+                        if w in unseen:
+                            unseen.remove(w);stack.append(w);component.append(w)
+                weight=0.15 if len(component)<=12 else 1.0
+                group.add([v.index for v in component],weight,"REPLACE")
+            bm.free()
+            mod.vertex_group=group.name
+            mod.vertex_group_factor=1.0
         bpy.context.view_layer.objects.active=dup
         bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.ops.object.select_all(action="DESELECT")
