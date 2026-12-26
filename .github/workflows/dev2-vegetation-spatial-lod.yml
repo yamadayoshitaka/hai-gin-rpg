@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
   actions: read
+# Only the latest research revision needs expensive four-asset rendering.
+# Prevent obsolete queued runs from starving current LOD experiments.
+concurrency:
+  group: dev2-vegetation-spatial-lod-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   candidates:
     runs-on: ubuntu-latest
