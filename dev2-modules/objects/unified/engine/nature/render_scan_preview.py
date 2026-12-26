@@ -10,6 +10,15 @@ if len(models)!=1: raise RuntimeError("EXPECTED_ONE_GLTF")
 bpy.ops.import_scene.gltf(filepath=str(models[0]))
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
 if not meshes: raise RuntimeError("NO_IMPORTED_MESH")
+# Inventory source parts independently before any candidate simplification.
+parts=[]
+for o in meshes:
+    corners=[o.matrix_world @ Vector(c) for c in o.bound_box]
+    parts.append({"name":o.name,"parent":o.parent.name if o.parent else None,
+                  "boundsMin":[min(p[i] for p in corners) for i in range(3)],
+                  "boundsMax":[max(p[i] for p in corners) for i in range(3)],
+                  "materials":[m.name for m in o.data.materials if m]})
+(out/"source-parts.json").write_text(json.dumps({"parts":parts,"approved":False,"placementAllowed":False,"individualSeparationVerified":False},indent=2))
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
 hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
