@@ -202,7 +202,7 @@ def foliage_card_feasibility(obj):
                 # Read only a bounded sample; RGBA alone does not prove transparency.
                 total = width * height
                 step = max(1, total // 4096)
-                samples = [float(img.pixels[4 * i + 3]) for i in range(0, total, step)]
+                samples = [float(img.pixels[4 * i + 3]) for i in range(0, total, step)][:4096]
                 record["alphaPixelSamples"].append({
                     "image": name, "sampleCount": len(samples),
                     "min": round(min(samples), 5), "max": round(max(samples), 5),
