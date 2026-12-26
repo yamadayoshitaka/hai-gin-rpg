@@ -22,6 +22,7 @@ for o in meshes:
 # Export named source mesh parts as isolated research candidates, not approved assets.
 if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dandelion_01","celandine_01","flower_gazania"}:
     part_dir=out/"individual-candidates";part_dir.mkdir(exist_ok=True)
+    part_stats=[]
     for index,o in enumerate(meshes):
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
@@ -36,8 +37,17 @@ if models[0].stem in {"modular_fort_01","grass_medium_01","grass_medium_02","dan
             mod=dup.modifiers.new("Part LOD","DECIMATE")
             mod.ratio=min(1.0,budget/max(1,len(dup.data.loop_triangles)))
             bpy.ops.object.modifier_apply(modifier=mod.name)
-            bpy.ops.export_scene.gltf(filepath=str(part_dir/("part-%03d-lod%d.glb"%(index,level))),export_format="GLB",use_selection=True)
+            target=part_dir/("part-%03d-lod%d.glb"%(index,level))
+            bpy.ops.export_scene.gltf(filepath=str(target),export_format="GLB",use_selection=True)
+            with target.open("rb") as stream:
+                magic,version,length=struct.unpack("<4sII",stream.read(12))
+                chunk,kind=struct.unpack("<I4s",stream.read(8))
+                if magic!=b"glTF" or version!=2 or kind!=b"JSON" or length!=target.stat().st_size: raise RuntimeError("INVALID_PART_GLB")
+                doc=json.loads(stream.read(chunk))
+            count=sum(doc["accessors"][p.get("indices",p["attributes"]["POSITION"])]["count"]//3 for node in doc.get("nodes",[]) if "mesh" in node for p in doc["meshes"][node["mesh"]]["primitives"] if p.get("mode",4)==4)
+            part_stats.append({"part":index,"level":level,"triangles":count,"budget":budget,"budgetPassed":0<count<=budget,"bytes":target.stat().st_size})
             bpy.data.objects.remove(dup,do_unlink=True)
+    (part_dir/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":part_stats},indent=2))
     bpy.ops.object.select_all(action="DESELECT")
 points=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
