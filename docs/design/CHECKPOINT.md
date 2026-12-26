@@ -1,3 +1,10 @@
+## 2026-12-26 水系の構造再設計：独立試作実装
+- dev2-modules/objects/unified/engine/nature/water_structural_redesign.py 新設、commit 88cae0e0ecf86fc97bbf67e78d8ed719bf0a9657。旧waterfall/shallowsの5/5不合格をリセットせず別方式で検証するための純Python幾何試作。
+- shallows(): 独立水底/透明水面/左右岸、曲がる河道と不規則な幅、water_alpha=.24, IOR=1.333。実写真PBRが別途必須。
+- waterfall(): 7本の分離落水帯、42飛沫メッシュ。自然な滝壺は設計契約のみで未実装。
+- validate(): メッシュ頂点の有限性と面インデックス範囲の検査。Blenderレンダリング、GLB生成、近中遠実画像検査、品質承認、2D配置、3D公開は未実施。
+- 次の実作業：新方式を独立Blenderパイプラインへ接続し、商用利用可能な実写真PBRの出典検証、地形適合した滝壺・川底、near/mid/far Cycles画像の目視審査。旧5/5資産を自動再生成しない。
+
 ## 2026-12-26 水系Revision 5/5 実画像審査・構造再設計移行
 - Run 51869382750 attempt 1 はambientCG Rock051ダウンロード4回timeoutで失敗。failed jobのみ再実行 attempt 2 はsuccess。water artifact 17881154266 から waterfall/shallows の near/mid/far 6枚を取得しChatGPTが実画像を目視。
 - 滝：水は連続した布/膜状、滝壺は四角い平面、乱流・泡・飛沫の一体感なし。近中遠すべて写実基準不合格。
