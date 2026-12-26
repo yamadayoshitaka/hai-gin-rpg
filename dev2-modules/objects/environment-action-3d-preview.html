@@ -28,6 +28,9 @@ function reset(){stopSound();while(group.children.length){const x=group.children
  }
  state.textContent='停止・未承認。実GLBではない手続き的3D試験。';
 }
+const requested=new URLSearchParams(location.search).get('objectId');
+const objectToTarget={'NATURE_REBUILD_RIVER_REVISION':'river','NATURE_REBUILD_WATERFALL':'waterfall','NATURE_REBUILD_ROCK_REVISION':'rock'};
+if(Object.prototype.hasOwnProperty.call(objectToTarget,requested))target.value=objectToTarget[requested];
 target.addEventListener('change',reset);
 document.querySelector('#stop').onclick=reset;
 document.querySelector('#play').onclick=async()=>{
