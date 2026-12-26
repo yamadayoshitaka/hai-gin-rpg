@@ -2019,3 +2019,7 @@
 - 実装: `build_character_motion_candidate_blender.py` (e1a772d0) はBlender標準機能で診断用人物メッシュ、骨格、スキニング、30フレーム歩行キーフレームをGLB出力する。診断用の単純形状であり写実合格ではない。音声は参照無しで音源捏造を避ける。
 - CI: `dev2-character-motion-diagnostic.yml` (4345760d) はBlender有無を確認し不足時のみ導入、GLBのskin/animation/trianglesと候補契約を検証して未承認artifactに保存。成功Run・実画像・音源同期・スマホ性能は未確認。
 - **厳格な境界**: `PERSON_MOTION_DIAGNOSTIC_UNREGISTERED` はテスト用IDであり共通オブジェクトマスタへ登録しない。オブジェクト一覧に未表示のため個別審査/承認/2D配置/3D公開を実施しない。次は生成GLBの実確認、マスタ候補登録の設計、一覧→個別ビューア導通、写実的形状・モーション品質改善。既存22件・2D正本・旧環境は不変更。
+
+## 2026-12-26 人物診断バッチ初回Actions失敗と回帰
+- Run 51881486609: Blender 5.0.1 のglTFエクスポータで `ModuleNotFoundError: No module named 'numpy'`。後続 `motion_contract.json` 欠損は一次失敗の派生。品質FAILではない。
+- `93e45c76` でBlender PythonのNumPy存在検査→不足時のみインストール→再検査を追加。新Runの成否は未確認。承認・マスタ登録・2D配置・公開は行っていない。
