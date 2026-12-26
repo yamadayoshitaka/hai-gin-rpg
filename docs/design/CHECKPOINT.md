@@ -1,3 +1,8 @@
+## 2026-12-26 水系構造再設計 CC0写真PBR接続
+- render_water_redesign.py で Ground021河床とRock051岸を写真PBR化（commit 518d82e8520e69ced2f68ead925fa81d33b186b7）。color/normal/roughnessをPrincipled BSDFへ接続し、CC0 source.json のasset/licenseと各元画像SHA-256を厳密検証。不一致・不足はfail closed。水/泡は引き続き試作材質。
+- workflow dev2-structural-water-redesign.yml にfetch_sources.py --keys waterfall shallowsの真正CC0取得を追加（commit 3c9ccf0891354980793fd8b941268068de0382ff）、既存水系キャッシュrestore-key追加（commit b42ed7117bf0ff1c3d0d4169c652c22dfa2bd23e）。manifestはPBR_CANDIDATE_NOT_APPROVEDに変更。
+- 修正後のActions完了、実画像、GLB、写実合格は未確認。既存5/5不合格の履歴保持。個別品質PASSまでは承認・2D配置・公開禁止。
+
 ## 2026-12-26 水系泡改善・メッシュ統合の実画像検証
 - Run 51871696699 SUCCESS。artifact 17881908523 をダウンロードし滝/浅瀬 near/mid/far のCycles実画像6枚とGLB6個を確認。
 - 滝: 旧50メッシュ/LOD→3メッシュ/LOD（94%削減）。泡は針状から低い斑点へ改善。三角形数 near/mid/far=2370/1474/763。落水は依然細線束で写真写実未達。
