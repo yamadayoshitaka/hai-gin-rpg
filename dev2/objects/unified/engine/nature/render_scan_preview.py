@@ -43,6 +43,7 @@ def triangles(o):
     o.data.calc_loop_triangles()
     return len(o.data.loop_triangles)
 stats=[]
+mesh_diagnostics=[]
 for level,budget in enumerate((12000,4000,1500)):
     # Downscale only the in-memory candidate textures; original source files stay intact.
     cap=(1024,512,256)[level]
@@ -59,7 +60,10 @@ for level,budget in enumerate((12000,4000,1500)):
         dup=o.copy();dup.data=o.data.copy();scene.collection.objects.link(dup)
         copies.append(dup)
         bm=bmesh.new();bm.from_mesh(dup.data)
+        before=len(bm.verts)
+        bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=max(size*1e-7,1e-9))
         bmesh.ops.triangulate(bm,faces=list(bm.faces))
+        mesh_diagnostics.append({'level':level,'mesh':o.name,'verticesBefore':before,'verticesAfter':len(bm.verts),'boundaryEdges':sum(e.is_boundary for e in bm.edges)})
         bm.to_mesh(dup.data);bm.free();dup.data.update()
         bpy.ops.object.select_all(action="DESELECT");dup.select_set(True)
         mod=dup.modifiers.new("Mobile LOD","DECIMATE")
@@ -73,10 +77,11 @@ for level,budget in enumerate((12000,4000,1500)):
     actual=sum(triangles(o) for o in copies)
     stats.append({"level":level,"faces":actual,"triangles":actual,"budget":budget,"budgetPassed":actual<=budget,"bytes":target.stat().st_size})
     for o in meshes:o.hide_render=True
-    cam.location=center+Vector((1,-1,0.7)).normalized()*size*2.1
-    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
-    scene.render.filepath=str(out/("lod%d-near.png"%level))
-    bpy.ops.render.render(write_still=True)
+    for view,direction in [("near",(1,-1,0.7)),("rear",(-1,1,0.7))]:
+        cam.location=center+Vector(direction).normalized()*size*2.1
+        cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+        scene.render.filepath=str(out/("lod%d-%s.png"%(level,view)))
+        bpy.ops.render.render(write_still=True)
     for o in meshes:o.hide_render=False
     for o in copies:bpy.data.objects.remove(o,do_unlink=True)
-(out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats},indent=2))
+(out/"lod-metrics.json").write_text(json.dumps({"approved":False,"placementAllowed":False,"lods":stats,"meshDiagnostics":mesh_diagnostics},indent=2))
