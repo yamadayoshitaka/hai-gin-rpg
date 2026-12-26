@@ -27,15 +27,17 @@ def run(source, output):
             invalid = sum(1 for v in mesh.vertices if not all(math.isfinite(c) for c in v.co))
             if invalid:
                 raise ValueError(f"NONFINITE_VERTICES: {obj.name}: {invalid}")
-            # Correct inconsistent face winding without altering silhouette or UVs.
+            # Preserve authored normals and rigged meshes; diagnose topology.
             bm = bmesh.new()
             bm.from_mesh(mesh)
-            bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-            bm.to_mesh(mesh)
+            loose = sum(1 for e in bm.edges if not e.link_faces)
+            nonmanifold = sum(1 for e in bm.edges if len(e.link_faces) > 2)
+            degenerate = sum(1 for face in bm.faces if face.calc_area() <= 1e-12)
             bm.free()
-            mesh.update()
             report["objects"].append({"name": obj.name, "trianglesBefore": sum(max(0,len(p.vertices)-2) for p in mesh.polygons),
                                       "facesBefore": before, "facesAfter": len(mesh.polygons),
+                                      "looseEdges": loose, "nonmanifoldEdges": nonmanifold,
+                                      "degenerateFaces": degenerate,
                                       "materials": [m.name if m else None for m in mesh.materials]})
 
         report["armatures"] = [o.name for o in bpy.context.scene.objects if o.type == "ARMATURE"]
@@ -44,6 +46,11 @@ def run(source, output):
         report["uvlessMeshes"] = sum(len(obj.data.uv_layers) == 0 for obj in meshes)
         report["triangleTotal"] = sum(x["trianglesBefore"] for x in report["objects"])
         report["issues"] = (["MISSING_MATERIAL"] if report["missingMaterials"] else []) + (["MISSING_UV"] if report["uvlessMeshes"] else [])
+        if any(o["nonmanifoldEdges"] for o in report["objects"]):
+            report["issues"].append("NONMANIFOLD_GEOMETRY")
+        if any(o["degenerateFaces"] for o in report["objects"]):
+            report["issues"].append("DEGENERATE_FACES")
+        report["repairPolicy"] = "preserve source geometry, normals, UV, rig and animations"
         candidate = output / "candidate.glb"
         bpy.ops.export_scene.gltf(filepath=str(candidate), export_format="GLB")
         report["candidate"] = candidate.name
