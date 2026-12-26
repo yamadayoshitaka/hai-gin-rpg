@@ -281,63 +281,83 @@ def simplify_leaf_surfaces(obj):
     return {"before":before,"after":tris(obj)}
 
 def clustered_foliage_lod(foliage, object_from, target):
-    """Keep every occupied foliage cell, reducing each spatial cluster separately."""
-    groups={}
-    for part in foliage:
-        groups.setdefault(part["cell"],[]).append(part)
-    clusters=sorted(groups.items())
-    weights=[sum(p["cost"] for p in parts) for _,parts in clusters]
-    minimum=[min(2,w) for w in weights]
-    if sum(minimum)>target:
-        raise RuntimeError(f"CLUSTER_BUDGET_INFEASIBLE: {sum(minimum)}>{target}")
-    allowance=target-sum(minimum)
-    total=sum(weights)
-    fractions=[allowance*w/total for w in weights]
-    extras=[int(v) for v in fractions]
-    remainder=allowance-sum(extras)
-    for i in sorted(range(len(clusters)),key=lambda i:(-(fractions[i]-extras[i]),i))[:remainder]:
-        extras[i]+=1
-    objects=[]
-    details=[]
-    for i,(cell,parts) in enumerate(clusters):
-        obj=object_from(parts,f"foliage-cluster-{i}")
-        limit=minimum[i]+extras[i]
-        before=tris(obj)
-        if before>limit:
-            simplify_leaf_surfaces(obj)
-            if tris(obj)>limit:decimate(obj,limit)
-        actual=tris(obj)
-        # A disconnected cluster can have an irreducible floor higher than
-        # its proportional allowance. Reallocate unused budget globally instead
-        # of rejecting it prematurely or dropping an occupied canopy cell.
-        objects.append(obj)
-        details.append({"cell":list(cell),"before":before,"after":actual,
-                        "target":limit,"budgetDelta":actual-limit})
-    if not objects:
-        raise RuntimeError("EMPTY_FOLIAGE_CLUSTERS")
-    total_actual=sum(item["after"] for item in details)
-    if total_actual>target:
-        # Spend any spare budget by reducing the largest reducible clusters
-        # again, but never delete entire canopy clusters to force a pass.
-        for i in sorted(range(len(objects)),key=lambda i:-details[i]["after"]):
-            excess=total_actual-target
-            if excess<=0:break
-            obj=objects[i]
-            current=tris(obj)
-            if current<=2:continue
-            decimate(obj,max(2,current-excess))
-            reduced=tris(obj)
-            total_actual-=current-reduced
-            details[i]["after"]=reduced
-            details[i]["budgetDelta"]=reduced-details[i]["target"]
-    if total_actual>target:
-        for obj in objects:remove(obj)
-        raise RuntimeError(f"CLUSTER_GLOBAL_BUDGET_UNMET: {total_actual}>{target}")
-    bpy.ops.object.select_all(action="DESELECT")
-    for obj in objects:obj.select_set(True)
-    bpy.context.view_layer.objects.active=objects[0]
-    bpy.ops.object.join()
-    return objects[0],details
+    """Adaptive canopy clustering with a hard exported triangle budget.
+
+    Coarsen neighboring cells when independent UV islands have an irreducible
+    per-cluster floor. Never drop canopy cells or claim visual approval.
+    """
+    if target < 2:
+        raise RuntimeError(f"CLUSTER_BUDGET_TOO_SMALL: {target}")
+    last_failure = None
+    for factor in (1, 2, 4, 8, 16, 32):
+        groups = {}
+        for part in foliage:
+            cell = tuple(c // factor for c in part["cell"])
+            groups.setdefault(cell, []).append(part)
+        clusters = sorted(groups.items())
+        weights = [sum(p["cost"] for p in parts) for _, parts in clusters]
+        minimum = [min(2, w) for w in weights]
+        if sum(minimum) > target:
+            last_failure = f"CLUSTER_BUDGET_INFEASIBLE: {sum(minimum)}>{target} factor={factor}"
+            continue
+        allowance = target - sum(minimum)
+        total = max(1, sum(weights))
+        fractions = [allowance * w / total for w in weights]
+        extras = [int(v) for v in fractions]
+        remainder = allowance - sum(extras)
+        for i in sorted(range(len(clusters)),
+                        key=lambda i: (-(fractions[i] - extras[i]), i))[:remainder]:
+            extras[i] += 1
+        objects = []
+        details = []
+        try:
+            for i, (cell, parts) in enumerate(clusters):
+                obj = object_from(parts, f"foliage-cluster-{factor}-{i}")
+                objects.append(obj)
+                limit = minimum[i] + extras[i]
+                before = tris(obj)
+                if before > limit:
+                    simplify_leaf_surfaces(obj)
+                    if tris(obj) > limit:
+                        decimate(obj, limit)
+                actual = tris(obj)
+                details.append({"cell": list(cell), "before": before,
+                                "after": actual, "target": limit,
+                                "budgetDelta": actual-limit,
+                                "coarseningFactor": factor})
+            total_actual = sum(item["after"] for item in details)
+            if total_actual > target:
+                for i in sorted(range(len(objects)),
+                                key=lambda i: -details[i]["after"]):
+                    excess = total_actual - target
+                    if excess <= 0:
+                        break
+                    obj = objects[i]
+                    current = tris(obj)
+                    if current <= 2:
+                        continue
+                    decimate(obj, max(2, current-excess))
+                    reduced = tris(obj)
+                    total_actual -= current-reduced
+                    details[i]["after"] = reduced
+                    details[i]["budgetDelta"] = reduced-details[i]["target"]
+            if total_actual <= target:
+                bpy.ops.object.select_all(action="DESELECT")
+                for obj in objects:
+                    obj.select_set(True)
+                bpy.context.view_layer.objects.active = objects[0]
+                bpy.ops.object.join()
+                return objects[0], details
+            last_failure = (f"CLUSTER_GLOBAL_BUDGET_UNMET: "
+                            f"{total_actual}>{target} factor={factor}")
+        finally:
+            # On success the join consumes the other objects. On failure
+            # remove all temporary geometry before trying a coarser grouping.
+            for obj in objects:
+                if obj.name in bpy.data.objects and len(objects) > 0:
+                    if total_actual > target:
+                        remove(obj)
+    raise RuntimeError(last_failure or "CLUSTER_NO_FEASIBLE_GROUPING")
 
 def canopy_occupancy(obj, span, divisions=8):
     """Measure occupied 3D canopy cells without inferring approval from triangles."""
