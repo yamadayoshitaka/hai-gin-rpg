@@ -23,7 +23,13 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v blender >/dev/null 2>&1; then
-            timeout 420s sudo apt-get -o Acquire::Retries=1 install -y blender
+            # Runner package indexes can point to removed .deb revisions (404).
+            # Refresh only when Blender is absent, then install with bounded retry.
+            timeout 150s sudo apt-get -o Acquire::Retries=1 update -qq
+            if ! timeout 420s sudo apt-get -o Acquire::Retries=1 install -y blender; then
+              timeout 150s sudo apt-get -o Acquire::Retries=1 update -qq
+              timeout 420s sudo apt-get -o Acquire::Retries=1 install -y blender
+            fi
           fi
           blender --version | head -n 2
       - name: Render three real geometry LODs and export GLBs
