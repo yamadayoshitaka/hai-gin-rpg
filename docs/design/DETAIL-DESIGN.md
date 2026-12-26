@@ -469,3 +469,13 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - `.github/workflows/dev2-parallel-nature-generation.yml` をコミット `c5663cc1` で改善。各5カテゴリのプリフライトで `candidate-preflight.json` を生成し、`requested` / `eligible` / `generatedCandidateCount` / `visualApprovedCount` / `state` / `exhausted` / `pendingVisualReview` を記録する。実行前は生成数・承認数を0、状態を `QUALITY_HOLD` または `BUILD_PENDING` と明記。Artifact `dev2-nature-preflight-*` を生成ゼロ時にもアップロードし、GitHub Step Summary にも出す。
 - `BUILD_PENDING` は生成完了を意味しない。GLB生成・PBR/LOD検証・実画像合格・2D配置・公開の各段階を独立したゲートとして扱う。回帰5回上限は緩和せず、未承認候補は配置しない。
 - 次段階: 候補生成後のGLB件数と品質監査レポートをArtifactから集約し、CI成功と実資産完成を混同しない集約監査を設ける。全バッチ一括品質改善の完了とはまだ判定しない。
+
+
+## 2026-12-27 全カテゴリ生成・品質ゲート横断整理（研究ブランチ）
+- 8d6f2348: 改訂9件・写真PBR研究4件が generationRecipeKey 不在で監査除外される不具合を修正。系譜により全26件を6分類へ重複なく割当（植生7・木2・岩山4・道路4・水3・他地形6）。森林床分類統一、欠損GLB/checkout外参照/参照なし/不明分類を失敗扱い。global単体テストと明示GLB検査を1回に統合。Run 51970721287 の7ジョブ全件success。写実承認ではない。
+- 8d6f2348: candidate_policy.pyを生成preflightとstage_candidates.pyの書込境界で共有。未審査/5回上限/承認済・不明状態/不正な版数を変更禁止。既存承認品からの自動新規改訂は明示設計のない限り停止。共通Blender setupに統合し不足時のみAPT/NumPyを導入、APT等を時間制限。universal qualityはshard期待レポート集合と512×512 PNGヘッダを検証。共通バッチの実画像は未承認のまま。
+- Run 51970721215 は5カテゴリのpreflight成功、当時の19レシピは11目視待ち・8上限到達・実生成0。登録ジョブはNode 40/41成功、1失敗（旧UIテストが以前のapproved canonical→自動revisionのソース文字列を固定）。共有保護ルールに合わせてテストを改訂。承認品保護は緩和しない。再実行結果は未確認。
+- 現行11候補の登録済みnear/mid/far JPEG計33枚を実読取・目視。すべて写実不合格（石畳目地凹凸、雪の平板、雪山単峰、氷の反復と光沢、泥の乾燥感、荒地の均質、溶岩地殻、崖板状、砂の均質、林床の落葉欠如、低木LOD消失）。registryへreviewHistory（版数、候補ダイジェスト、3画像SHA256、理由、次改修）を追記しrejectedへ。版数・承認・配置許可は変更なし。次回生成時に5回以内の履歴を引継ぐ。
+- build_nature_blender.py: 10地形の写真変位/多尺度起伏、雪風紋、砂風向、氷/泥/溶岩のクリアコート、雪山独立3峰、急崖3段岩棚を変更。surfaceReliefを実生成の同じ関数から取得。低木は全LODで36主枝・安定seed、代表葉を間引きながら形状LODを変更。Blender 4.3.2合成テスト: 10地形の有限値/辺0/64格子を通過、低木近10944、中5256、遠2736三角形（遠4000以内）、全軸の遠近AABB比0.8〜1.2を通過。合成fixtureは制作素材・写実品質の証明ではない。
+- nature generationをeligibility動的matrixへ改修（最大12独立ジョブ、保留はジョブを作らない）、事前共通Blender形状テスト、カテゴリではなくレシピ単位で失敗隔離。実生成数・未承認成果物を記録し、検証成功候補だけ共通マスタへ。レポート失敗や未審査を合格としない。ローカル23単体テストとYAML/bash/埋込Python構文を確認。
+- 今回の修正は dev2-all-assets-parallel-20261227 のみ。旧環境・2D原本・既存承認品は無変更。実PBR CC0取得・11新候補の生成/再輸入Cycles/実画像目視、樹冠LOD別研究、林床の写真葉・枝追加、キャラ/建物/モーション/音源・Pixel 8a実機性能・統合公開は未完了。画像を審査し5回基準を維持する。

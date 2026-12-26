@@ -36,13 +36,14 @@
     {
       "photorealRevisionCycle": 1,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 石の間の段差・目地の凹凸が弱く、画像貼付の平板に見える。外縁と継ぎ目は未実証。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_COBBLESTONE",
       "name": "石畳（再構築候補）",
@@ -81,7 +82,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "PavingStones070",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -119,18 +120,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 1,
+          "candidateRevision": "af3d0fd3ccfda798463b4d568ec62af356a749c503c3e6b0dadecb77ac76ce54",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "a9587317ef40533050f7a0a9d938044f706d21db38ca421952a27b47f5962784"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "30823bc1747ed6118e37bf1cee192c276bbe848ccb357f2c988cd9629b638ec8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "94a07efaa23213d52cf7f330dd03a855d59f933b7a6b905f6f3e7286ab968b9f"
+            }
+          },
+          "reason": "石の間の段差・目地の凹凸が弱く、画像貼付の平板に見える。外縁と継ぎ目は未実証。",
+          "nextChange": "写真高さマップの幾何変位を強化し、微小起伏を分離。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 一様な白い薄板で吹き溜まりや雪面の起伏が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SNOW",
       "name": "雪原（再構築候補）",
@@ -169,7 +197,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Snow004",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -207,18 +235,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "cbbbebe236ede2f1875a73aa244a0b42fef2bf893bb53ccb4cb6aa870a6567f8",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.jpg",
+              "sha256": "7aa396218d03f4707ad6ab74af638195cfbef2ce7e9498547e714bdeba22ff9a"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/mid.jpg",
+              "sha256": "b9b9246f385beae684448d2929cb259be0f9e1dcbf8f4e38d000c9852c51cba8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/far.jpg",
+              "sha256": "9b99deb16dfc8c984238e99c0767c689890edd402383f6301c1b3d80e0bd72e6"
+            }
+          },
+          "reason": "一様な白い薄板で吹き溜まりや雪面の起伏が弱い。",
+          "nextChange": "風紋・吹き溜まりの広域起伏と写真変位を分離。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 近遠とも単一円錐状の山体で、稜線・鞍部・峰の独立性が不足。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SNOWMOUNTAIN",
       "name": "雪山（再構築候補）",
@@ -257,7 +312,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Snow006",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -295,18 +350,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "655feb3300432202f7267c6c751413d0b67972e923c1052ba41f6e381fa88ded",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.jpg",
+              "sha256": "beac42058bb9648f464b3311a3d29958fdd37b6776ad7412ae6e073740393f6e"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.jpg",
+              "sha256": "601fcee1dc5017ecc4bc24275c873f3b6217236ceb79b0a8790840c8a7cc6f18"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.jpg",
+              "sha256": "057879cf02ce30f03789534d06f65b15ca81cf59d120b3c7803c44dd79ffd027"
+            }
+          },
+          "reason": "近遠とも単一円錐状の山体で、稜線・鞍部・峰の独立性が不足。",
+          "nextChange": "非対称3峰の最大包絡、稜線と侵食起伏を分離。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 均一な青緑の反復模様が強く、固体氷の質感・光沢が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_ICE",
       "name": "氷（再構築候補）",
@@ -345,7 +427,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ice002",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -383,18 +465,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "581218ab215b3760a46b80a2623182b8b7eda97cec4d0c073f5f1b503c94b62c",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/near.jpg",
+              "sha256": "70a339af0ff041fb298fb8fd7e12cc768aced00900afe54abde373b5b4645895"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/mid.jpg",
+              "sha256": "a050118c840bbb0b388109e8c1a70aa5e6d9e71a61c16d8bbf8a9ce531499d05"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/far.jpg",
+              "sha256": "f6582da2b4e061eaea5a13d0350d0663cb83540997b8b7787b71fdb63ea11649"
+            }
+          },
+          "reason": "均一な青緑の反復模様が強く、固体氷の質感・光沢が弱い。",
+          "nextChange": "UV反復を減らし、小起伏と物理的クリアコートを適用。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 乾いた均一な茶色の地面に見え、湿潤反射と不規則な起伏が不足。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_MUD",
       "name": "泥（再構築候補）",
@@ -433,7 +542,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground025",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -471,6 +580,32 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "d59de2e77e87edb47853637056ed592017eb782c98ca86a0d7b2063f12b8df11",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near.jpg",
+              "sha256": "7fc723fa7c2f391e01e7a9103e19f6d7683c1eb2fcb5637f7be418db8c393d87"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/mid.jpg",
+              "sha256": "ecfadf003d97a010ac3c6f147369c1d7c8289bc1070a635b7ef936df5e9039db"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/far.jpg",
+              "sha256": "15caa0c38aa60f93099f0a42495b55f72ea0c83b2d0a1054fa4040c5711eca6a"
+            }
+          },
+          "reason": "乾いた均一な茶色の地面に見え、湿潤反射と不規則な起伏が不足。",
+          "nextChange": "写真変位と湿潤クリアコートを強化。"
+        }
       ]
     },
     {
@@ -642,13 +777,14 @@
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 粒状の均一模様に寄り、荒地としての不規則起伏が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_WASTELAND",
       "name": "荒地（再構築候補）",
@@ -687,7 +823,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground040",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -725,18 +861,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "1f27b6b3b86d6a3068b4163c5284713a96860c9c2f31c76f432f276356b00a9f",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "3dfc0ef613e3fcd9b9ff4ffe235168702c17a65ba9b0f9a327ed5034451a9a7a"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "e178579a18e4bc7f01261089f9db701dae36b934f7a8523982366fbc8d5fedef"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "ebbbf68e3c6f2d44389f38a22dfb75e1de982f93874bf24134828b4e31a84f23"
+            }
+          },
+          "reason": "粒状の均一模様に寄り、荒地としての不規則起伏が弱い。",
+          "nextChange": "多尺度の地形起伏を強化。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 暗い赤模様の平坦な板に見え、流動・冷却地殻の起伏が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_LAVA",
       "name": "溶岩（再構築候補）",
@@ -775,7 +938,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Lava002",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -813,18 +976,45 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "23e87c3b1e8ba2ab9d9a309a4ce149e94ba062e0ce65b1cb8c2058e5dc077af7",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "28bc903f27989c7f65309fd80318bd46cde649bd1d2e5b76b3adb94df461ce7f"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "7136c63a4d73a92a426970d7b30da4ffd385cd1f839cef7b317875344beb0180"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "716636d952fcc6545ad0e8e6f1df0e8905c29e6a77fcec98cae78029ee8bb0aa"
+            }
+          },
+          "reason": "暗い赤模様の平坦な板に見え、流動・冷却地殻の起伏が弱い。",
+          "nextChange": "写真変位と多尺度の地殻起伏、弱い反射を追加。"
+        }
       ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 斜めの薄い板に岩のテクスチャを貼った形で、垂直面と岩棚が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_CLIFF",
       "name": "崖・自然斜面（再構築候補）",
@@ -863,7 +1053,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Rock051",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -901,6 +1091,32 @@
         0,
         0,
         0
+      ],
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "eb529ed92a8bfe1c15e2aba66c7b7248be1c739927b5c99606d6caf214a9cd4a",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "1372d46dd03220fce6fac68d4eda38f72f5fae98826b747cb6eafcb356667fc3"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "7faa61fdca7562b6fdf3fa6cbf146898bd64c120ae0b308da12256f84b85890f"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "08d2b93c42ecb3ca1f8dc1153138499c2c0f23e8f812f13489898e24f1f3a922"
+            }
+          },
+          "reason": "斜めの薄い板に岩のテクスチャを貼った形で、垂直面と岩棚が弱い。",
+          "nextChange": "3段の非対称岩棚・短い急斜面を生成。"
+        }
       ]
     },
     {
@@ -1295,13 +1511,14 @@
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 均一な灰色の薄板で風紋・砂丘の立体性が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SAND_REVISION",
       "name": "砂・砂浜（再構築候補）",
@@ -1339,7 +1556,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground060",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1378,18 +1595,45 @@
         0,
         0
       ],
-      "revisionOfRetiredId": "NATURE_REBUILD_SAND"
+      "revisionOfRetiredId": "NATURE_REBUILD_SAND",
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "6c91f5f2fa704dcb507eadf76e754d273b8a98a9ee9dc116441fd437e39048ad",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.jpg",
+              "sha256": "8e635e67762b60328e0e9e995cd94346a15e5e460abc2440c959af714962a3e1"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/mid.jpg",
+              "sha256": "afb78717269e28fdffaa3ca3d654ff8170b8a6803a70cbc362fe0a0756788278"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/far.jpg",
+              "sha256": "8ee41f14e51aa394b9595379f8eb9261ae11964110982d6fc94b0890f07812ac"
+            }
+          },
+          "reason": "均一な灰色の薄板で風紋・砂丘の立体性が弱い。",
+          "nextChange": "UV反復を減らし、風向性のある波形と広域起伏を追加。"
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 均一な茶色の地面で落葉や有機的な起伏が弱い。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_FORESTFLOOR_REVISION",
       "name": "森林地面（再構築候補）",
@@ -1427,7 +1671,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Ground053",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1466,18 +1710,45 @@
         0,
         0
       ],
-      "revisionOfRetiredId": "NATURE_REBUILD_FORESTFLOOR"
+      "revisionOfRetiredId": "NATURE_REBUILD_FORESTFLOOR",
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "6d0f0b16e8e9c7dec1889e9e19bb4ef77de1039ce43baaf75e2dd8c05ec194e6"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "c8f290d4136f58fa3d979cb4274b6f2ac561747bb8ae1a66e24abd20081f44b4"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "a0718a8c968ca4bbd10723e28e8e1e2a8b56fdd9a471c6a55c2adce0f9c41b6e"
+            }
+          },
+          "reason": "均一な茶色の地面で落葉や有機的な起伏が弱い。",
+          "nextChange": "写真変位と多尺度の林床起伏を強化。実葉・小枝の追加は未達。"
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27: near/mid/far actual registered JPEGs reviewed; 中景から葉と枝が減り、遠景は数本の枝しか残らず樹冠が消える。 See reviewHistory for exact digests.",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SHRUB_REVISION",
       "name": "低木（再構築候補）",
@@ -1515,7 +1786,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "LeafSet001",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1527,7 +1798,33 @@
         "depth": 1,
         "height": 1
       },
-      "revisionOfRetiredId": "NATURE_REBUILD_SHRUB"
+      "revisionOfRetiredId": "NATURE_REBUILD_SHRUB",
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "5401795f4269eb3353fff39e71f878cdcf484df2e7a5d63a564196e93d0ae544",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.jpg",
+              "sha256": "3b88edcdaaeb974e3ae135b4efec27fbdd128b9bf048c9b56c613d7828665465"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/mid.jpg",
+              "sha256": "80e3d2cb3d4ae6ebb8193cf905ea2b9152544d54b61eb89a76e3207b778ff69a"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/far.jpg",
+              "sha256": "20e76f4c4aaa945ebd8de7c29903bf5b125d4fd6353186fd6375b2ac3829541b"
+            }
+          },
+          "reason": "中景から葉と枝が減り、遠景は数本の枝しか残らず樹冠が消える。",
+          "nextChange": "全LODで36主枝を維持し、葉の空間サブセットと形状簡略化へ変更。"
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 5,

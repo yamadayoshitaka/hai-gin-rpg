@@ -116,6 +116,8 @@ def stage(output,root=ROOT,keys=None):
              'visualReview':'pending','materialSource':meta['source']['source'],'materialLicense':meta['source']['license'],
              'collision':{'type':'none' if plant else 'static_obstacle' if prop else 'mesh','walkable':not (water or prop or key in ('lava','cliff'))},
              'dimensions':{'width':1 if plant else 4,'depth':1 if plant else 4,'height':3.6 if shape=='waterfall' else 1 if prop else .3}}
+        if previous.get('reviewHistory'):
+            row['reviewHistory']=previous['reviewHistory'][-5:]
         if meta.get('surfaceRelief') is not None:row['surfaceRelief']=meta['surfaceRelief']
         if water:
             row['materialCandidateRequirements']={'surfaceType':'water','materialName':'WaterOpticalSurface','transparent':True,

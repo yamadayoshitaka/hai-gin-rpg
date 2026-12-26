@@ -66,76 +66,112 @@ def grid(name,n,func,mat,repeat=2):
         for i in range(n):
             k=j*(n+1)+i;f.append((k,k+1,k+n+2,k+n+1))
     return mesh(name,v,f,uv,mat)
-def surface(recipe,sample,mat,n):
+def terrain_point(recipe,sample,u,v):
     shape=recipe['shape'];amp=recipe['relief']
-    def surface_point(u,v):
-        x=(u-.5)*4;y=(v-.5)*4
-        # Smooth irregular outline for stand-alone overlap tiles, not an image on a rectangular plane.
-        # A 4.4 m envelope provides overlap; the continuous 2D compiler shares grid vertices.
-        if shape=='ground':
-            rx,ry=2*u-1,2*v-1
-            bend=1.08+.07*field((rx*3,ry*3,8))
-            x=2.15*rx*math.sqrt(max(0,1-.30*ry*ry))*bend
-            y=2.15*ry*math.sqrt(max(0,1-.30*rx*rx))*bend
-        edge=math.sin(math.pi*u)*math.sin(math.pi*v)
-        # Photogrammetry microrelief plus multiscale landform, shared zero microrelief edges.
-        z=(sample(u*2,v*2)*amp+.09*field((x*.9,y*.9,2)))*edge
-        if shape=='mountain':
-            # Asymmetric multi-ridge massif instead of a solitary symmetric cone.
-            # The broad parent ridge has three offset peaks and eroded saddles;
-            # taper to zero at the mesh boundary for future terrain blending.
-            ridge=max(0,1-math.hypot((x+.20)*.34,(y-.12)*.43))**1.4
-            peak_a=max(0,1-math.hypot((x+.72)*.83,(y-.22)*.82))**1.9
-            peak_b=max(0,1-math.hypot((x-.65)*.95,(y+.48)*.88))**2.0
-            peak_c=max(0,1-math.hypot((x-.05)*1.25,(y-.78)*1.1))**2.3
-            erosion=.28*field((x*2.1,y*2.1,5))+.12*field((x*5,y*5,7))
-            z+=edge*(1.55*ridge+2.45*peak_a+2.05*peak_b+1.15*peak_c+erosion*ridge)
-        if shape=='cliff':
-            # A continuous irregular escarpment: the vertical face and its
-            # recessed ledges are part of the mesh, not just a textured plane.
-            face_center=.42+.10*math.sin(x*1.3)+.06*field((x*1.5,0,9))
-            rise=max(0,min(1,(v-face_center)/.22))
-            terrace=.16*math.sin(x*2.3+v*4.1)*rise
-            z+=edge*(1.95*rise+terrace+.20*field((x*2,y*2,3)))
-        if shape=='ground' and recipe['key']=='road':
-            # Fifth and final candidate: model a roadbed cross-section, not a
-            # flat rectangular texture sheet. The two long outer margins feather
-            # to the shared ground elevation for overlapping terrain tiles.
-            # Use a smooth longitudinal taper at the open ends.
-            longitudinal=math.sin(math.pi*v)**.45
-            lateral=min(1.0,max(0.0,(2.05-abs(x))/.42))
-            feather=lateral*lateral*(3-2*lateral)
-            # Wheel tracks, compacted central crown and displaced gravel shoulders.
-            crown=.17*math.exp(-(x/.96)**2)
-            rut_a=math.exp(-((x-.68)/.24)**2)
-            rut_b=math.exp(-((x+.68)/.24)**2)
-            ruts=-.125*(rut_a+rut_b)
-            shoulder=.24*math.exp(-((abs(x)-1.52)/.32)**2)
-            drainage=-.065*math.exp(-((abs(x)-1.94)/.16)**2)
-            erosion=.065*field((x*2.8,y*2.4,13))+.032*field((x*7.5,y*8.1,19))
-            # The actual mesh, not just its normal map, carries the relief.
-            z+=longitudinal*feather*(crown+ruts+shoulder+drainage+erosion)
-            # Avoid the previous raised slab silhouette: both road margins
-            # return continuously to the surrounding terrain at tile edges.
-            z*=.38+.62*feather
-        if shape in ('river','shallows'):
-            # Revision 4: a continuous excavated cross-section. Bank slopes
-            # rise smoothly from the wetted channel into the terrain envelope.
-            # No independent rectangular grey bank slab is exported.
-            center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
-            distance=abs(x-center)
-            half_width=1.04+.10*math.sin(y*1.3)
-            t=max(0.,min(1.,(distance-half_width)/.72))
-            blend=t*t*(3.-2.*t)
-            channel_depth=.31 if shape=='river' else .13
-            z-=channel_depth*(1.-blend)
-            z+=edge*.035*field((x*1.4,y*1.1,17))*blend
-            z+=.09*y
-        if shape=='waterfall':
-            # Undulating steep rock face with a ledge and irregular rock wall.
-            return (x,1.15-1.7*v+.22*field((x,v*6,7)),v*3.6+z)
-        return x,y,z
-    return grid(name='PhotogrammetricRelief',n=n,func=surface_point,mat=mat)
+    x=(u-.5)*4;y=(v-.5)*4
+    # Smooth irregular outline for stand-alone overlap tiles, not an image on a rectangular plane.
+    # A 4.4 m envelope provides overlap; the continuous 2D compiler shares grid vertices.
+    if shape=='ground':
+        rx,ry=2*u-1,2*v-1
+        bend=1.08+.07*field((rx*3,ry*3,8))
+        x=2.15*rx*math.sqrt(max(0,1-.30*ry*ry))*bend
+        y=2.15*ry*math.sqrt(max(0,1-.30*rx*rx))*bend
+    edge=math.sin(math.pi*u)*math.sin(math.pi*v)
+    # Photogrammetry microrelief plus multiscale landform, shared zero microrelief edges.
+    key=recipe['key']
+    repeat=1 if key in ('ice','sand','snow') else 2
+    micro=sample(u*repeat,v*repeat)*amp
+    # Source maps remain photographic. These geometric profiles add physically
+    # meaningful landform relief; no generated replacement texture is used.
+    broad=field((x*1.1,y*1.1,2)); fine=field((x*4.5,y*4.5,23))
+    if key=='cobblestone':
+        detail=1.75*micro+.035*broad+.018*fine
+    elif key=='forestfloor':
+        detail=1.45*micro+.13*broad+.045*fine
+    elif key=='sand':
+        wind=math.sin(2.8*x+.95*y+.7*broad)
+        detail=.85*micro+.10*wind+.075*broad
+    elif key=='snow':
+        drift=math.sin(1.65*x+.8*y+.9*broad)
+        detail=.8*micro+.16*drift+.10*broad
+    elif key=='ice':
+        detail=.65*micro+.022*broad+.008*fine
+    elif key=='mud':
+        detail=1.65*micro+.085*broad+.025*fine
+    elif key=='wasteland':
+        detail=1.45*micro+.17*broad+.045*fine
+    elif key=='lava':
+        detail=1.5*micro+.12*broad+.045*fine
+    else:
+        detail=micro+.09*field((x*.9,y*.9,2))
+    z=detail*edge
+    if shape=='mountain':
+        # Three separate asymmetrical ridge summits with distinct saddles.
+        # Max-envelope prevents overlapping peaks forming one smooth central cone.
+        ridge=max(0,1-math.hypot((x+.05)*.38,(y+.1)*.40))**1.2
+        peak_a=max(0,1-math.hypot((x+.82)*1.0,(y+.25)*1.15))**1.15
+        peak_b=max(0,1-math.hypot((x-.73)*1.1,(y-.15)*.90))**1.2
+        peak_c=max(0,1-math.hypot((x-.1)*1.35,(y+.82)*1.15))**1.35
+        summit=max(3.30*peak_a,2.85*peak_b,2.15*peak_c)
+        erosion=(.28*field((x*2.1,y*2.1,5))+.13*field((x*5,y*5,7)))*ridge
+        z+=edge*(1.10*ridge+summit+erosion)
+    if shape=='cliff':
+        # Short, steep escarpment with three irregular rock ledges rather than
+        # a single inclined textured sheet. Taper the lateral and back margins.
+        center=.42+.065*math.sin(x*1.8)+.045*field((x*2.3,0,9))
+        def smoothstep(lo,hi,value):
+            t=max(0.,min(1.,(value-lo)/(hi-lo)))
+            return t*t*(3.-2.*t)
+        rise1=smoothstep(center-.075,center-.015,v)
+        rise2=smoothstep(center+.015,center+.065,v)
+        rise3=smoothstep(center+.12,center+.18,v)
+        height=1.10*rise1+.85*rise2+.55*rise3
+        lateral=math.sin(math.pi*u)**.55
+        back=1-smoothstep(.79,1.,v)
+        ledges=.18*field((x*3.9,v*9,17))*(rise1-rise3)
+        z+=lateral*back*(height+ledges)
+    if shape=='ground' and recipe['key']=='road':
+        # Fifth and final candidate: model a roadbed cross-section, not a
+        # flat rectangular texture sheet. The two long outer margins feather
+        # to the shared ground elevation for overlapping terrain tiles.
+        # Use a smooth longitudinal taper at the open ends.
+        longitudinal=math.sin(math.pi*v)**.45
+        lateral=min(1.0,max(0.0,(2.05-abs(x))/.42))
+        feather=lateral*lateral*(3-2*lateral)
+        # Wheel tracks, compacted central crown and displaced gravel shoulders.
+        crown=.17*math.exp(-(x/.96)**2)
+        rut_a=math.exp(-((x-.68)/.24)**2)
+        rut_b=math.exp(-((x+.68)/.24)**2)
+        ruts=-.125*(rut_a+rut_b)
+        shoulder=.24*math.exp(-((abs(x)-1.52)/.32)**2)
+        drainage=-.065*math.exp(-((abs(x)-1.94)/.16)**2)
+        erosion=.065*field((x*2.8,y*2.4,13))+.032*field((x*7.5,y*8.1,19))
+        # The actual mesh, not just its normal map, carries the relief.
+        z+=longitudinal*feather*(crown+ruts+shoulder+drainage+erosion)
+        # Avoid the previous raised slab silhouette: both road margins
+        # return continuously to the surrounding terrain at tile edges.
+        z*=.38+.62*feather
+    if shape in ('river','shallows'):
+        # Revision 4: a continuous excavated cross-section. Bank slopes
+        # rise smoothly from the wetted channel into the terrain envelope.
+        # No independent rectangular grey bank slab is exported.
+        center=.18*math.sin(y*.82)+.07*math.sin(y*1.9)
+        distance=abs(x-center)
+        half_width=1.04+.10*math.sin(y*1.3)
+        t=max(0.,min(1.,(distance-half_width)/.72))
+        blend=t*t*(3.-2.*t)
+        channel_depth=.31 if shape=='river' else .13
+        z-=channel_depth*(1.-blend)
+        z+=edge*.035*field((x*1.4,y*1.1,17))*blend
+        z+=.09*y
+    if shape=='waterfall':
+        # Undulating steep rock face with a ledge and irregular rock wall.
+        return (x,1.15-1.7*v+.22*field((x,v*6,7)),v*3.6+z)
+    return x,y,z
+
+def surface(recipe,sample,mat,n):
+    repeat=1 if recipe['key'] in ('ice','sand','snow') else 2
+    return grid(name='PhotogrammetricRelief',n=n,func=lambda u,v:terrain_point(recipe,sample,u,v),mat=mat,repeat=repeat)
 def boulder(sample,mat,n):
     # Closed stratified boulder mesh: displace a sphere using the photograph height and
     # coherent angular variation. No primitive-only final shape and no pole degeneracy.
@@ -293,36 +329,47 @@ def leafy_shrub(photo_mat,folder,fraction):
     # Pixel-normalized bounds of six measured leaves in LeafSet001 atlas, from its opacity image.
     boxes=[(.055,.535,.247,.973),(.378,.625,.53,.87),(.678,.535,.865,.916),
            (.066,.065,.238,.45),(.39,.037,.585,.457),(.72,.055,.893,.44)]
+    sides=6 if fraction>.9 else 5 if fraction>.2 else 4
+    leaf_rows=3 if fraction>.9 else 3 if fraction>.2 else 2
+    leaf_cols=3 if fraction>.9 else 2
+    subset=tuple(range(14)) if fraction>.9 else (0,2,3,5,7,9,10,12,13) if fraction>.2 else (0,3,5,8,11,13)
     def twig(start,end,r):
         axis=(end-start).normalized();side=axis.cross(Vector((0,0,1)))
         if side.length<.001:side=Vector((1,0,0))
         side.normalize();up=axis.cross(side);off=len(V)
         for q in range(2):
             center=start if q==0 else end
-            for j in range(6):
-                t=j*math.tau/6;V.append(tuple(center+(side*math.cos(t)+up*math.sin(t))*r*(1 if q==0 else .25)));U.append((j/6,q))
-        for j in range(6):F.append((off+j,off+(j+1)%6,off+6+(j+1)%6,off+6+j))
-    branches=max(5,int(36*fraction))
-    for j in range(branches):
-        az=j*2.399963;reach=rng.uniform(.27,.68)
-        base=Vector((0,0,.035));end=Vector((reach*math.cos(az),reach*math.sin(az),rng.uniform(.38,.92)))
+            for j in range(sides):
+                t=j*math.tau/sides
+                V.append(tuple(center+(side*math.cos(t)+up*math.sin(t))*r*(1 if q==0 else .25)))
+                U.append((j/sides,q))
+        for j in range(sides):
+            F.append((off+j,off+(j+1)%sides,off+sides+(j+1)%sides,off+sides+j))
+    # Keep all main branch locations in every LOD. A stable per-branch and
+    # per-leaf seed preserves crown distribution instead of removing sectors.
+    for j in range(36):
+        brng=random.Random(62014+j*1777)
+        az=j*2.399963;reach=brng.uniform(.27,.68)
+        base=Vector((0,0,.035));end=Vector((reach*math.cos(az),reach*math.sin(az),brng.uniform(.38,.92)))
         mid=base.lerp(end,.56)+Vector((0,0,.13));twig(base,mid,.012);twig(mid,end,.007)
-        for k in range(max(3,int(14*fraction**.35))):
-            at=.35+.65*(k+1)/max(3,int(14*fraction**.35));stem=mid.lerp(end,at)
-            angle=az+((-1)**k)*rng.uniform(.65,1.65)
-            direction=Vector((math.cos(angle),math.sin(angle),rng.uniform(-.45,.55))).normalized()
+        for k in subset:
+            lrng=random.Random(62014+j*1777+k*101+123)
+            at=.35+.65*(k+1)/14;stem=mid.lerp(end,at)
+            angle=az+((-1)**k)*lrng.uniform(.65,1.65)
+            direction=Vector((math.cos(angle),math.sin(angle),lrng.uniform(-.45,.55))).normalized()
             side=direction.cross(Vector((0,0,1))).normalized()
             stem2=stem+direction*.045;twig(stem,stem2,.002)
-            length=rng.uniform(.095,.20);width=length*rng.uniform(.39,.53)
+            length=lrng.uniform(.095,.20);width=length*lrng.uniform(.39,.53)
             u0,v0,u1,v1=boxes[(j+k)%6];off=len(lv)
-            for q in range(3):
-                t=q/2;center=stem2+direction*length*t+Vector((0,0,.035*math.sin(t*math.pi)))
-                for x in (-1,0,1):
+            for q in range(leaf_rows):
+                t=q/(leaf_rows-1);center=stem2+direction*length*t+Vector((0,0,.035*math.sin(t*math.pi)))
+                for col in range(leaf_cols):
+                    x=2*col/(leaf_cols-1)-1
                     lv.append(tuple(center+side*(width*.5*x)+Vector((0,0,-.011*abs(x)*math.sin(math.pi*t)))))
                     lu.append((u0+(x+1)/2*(u1-u0),v0+t*(v1-v0)))
-            for y in range(2):
-                for x in range(2):
-                    k0=off+y*3+x;lf.append((k0,k0+1,k0+4,k0+3))
+            for y in range(leaf_rows-1):
+                for x in range(leaf_cols-1):
+                    k0=off+y*leaf_cols+x;lf.append((k0,k0+1,k0+1+leaf_cols,k0+leaf_cols))
     mesh('BranchConnectedPhotographicLeaves',lv,lf,lu,photo_mat)
     mesh('TaperedShrubBranches',V,F,U,bark)
 
@@ -474,9 +521,14 @@ def run(recipe):
     for level,(n,fraction) in LOD.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mat=photo(folder/'lod'/level,'CC0_'+recipe['source']);s=recipe['shape']
+        shader=mat.node_tree.nodes.get('Principled BSDF')
+        if recipe['key'] in ('mud','ice','lava'):
+            coat={'mud':(.23,.20),'ice':(.35,.09),'lava':(.12,.32)}[recipe['key']]
+            shader.inputs['Coat Weight'].default_value=coat[0]
+            shader.inputs['Coat Roughness'].default_value=coat[1]
         h=sampler(folder)
         if level=='near' and s in ('ground','cliff','mountain'):
-            surface_relief=[round((h(i/2,j/2)*recipe['relief']+.09*field(((i/4-.5)*3.6,(j/4-.5)*3.6,2)))*math.sin(math.pi*i/4)*math.sin(math.pi*j/4),6) for j in range(5) for i in range(5)]
+            surface_relief=[round(terrain_point(recipe,h,i/4,j/4)[2],6) for j in range(5) for i in range(5)]
         if s=='boulder':boulder(h,mat,n)
         elif s=='shrub':leafy_shrub(mat,folder/'lod'/level,fraction)
         elif s=='grass':green_blades(recipe,mat,fraction)

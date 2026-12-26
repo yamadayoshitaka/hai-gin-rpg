@@ -166,12 +166,14 @@ test('all generated nature assets export actual near mid far JPG review evidence
  assert(workflow.indexOf('Export actual Cycles preview JPGs')<workflow.indexOf('Khronos actual GLB validation'));
 });
 
-test('regenerated approved nature assets remain protected and use isolated review candidates',()=>{
+test('approved nature remains protected and existing isolated revisions use shared eligibility policy',()=>{
  const source=read('unified/engine/nature/stage_candidates.py');
- assert(source.includes("protected=canonical in by_id and by_id[canonical].get('status')=='approved'"));
- assert(source.includes('oid=target_id(by_id,canonical)'));
- assert(source.includes("return revision if revision in by_id or by_id.get(canonical,{}).get('status')=='approved' else canonical"));
- assert(source.includes("row['revisesObjectId']=canonical"));
+ const policy=read('unified/engine/nature/candidate_policy.py');
+ assert(source.includes("from candidate_policy import candidate_decision"));
+ assert(source.includes("oid,decision=candidate_decision(by_id,recipe['key'])"));
+ assert(source.includes("if decision!='ELIGIBLE':"));
+ assert(policy.includes('"PROTECTED_APPROVED"'));
+ assert(policy.includes('revision if revision in by_id else canonical'));
  assert(source.includes("row.pop('generationRecipeKey',None)"));
  assert(source.includes("'status':'candidate','approved':False,'active':False"));
 });
