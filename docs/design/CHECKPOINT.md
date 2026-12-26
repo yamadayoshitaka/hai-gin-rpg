@@ -1,3 +1,12 @@
+## 2026-12-26 最新樹冠Run 51949451866 実ログ確定
+- head efe61428。4ジョブ全件completed/failure。fir_saplingは生成成功・品質監査失敗、残り3素材は生成中の予算不可能エラーで失敗。4素材とも未承認。
+- fir_sapling: LOD1は3個体すべてシルエット数値合格。LOD2 front/rearはpart0 0.4393/0.5443、part1 0.4661/0.5670、part2 0.4894/0.5817で全個体不合格。
+- fir_tree_01: part0 LOD0 front/rear 0.2793/0.2976で不合格。CLUSTER_GLOBAL_BUDGET_UNMET 4457>3440。
+- island_tree_01: part0 LOD1 front/rear 0.4832/0.4748で不合格。CLUSTER_BUDGET_INFEASIBLE 1924>1350。
+- didelta_spinosa: CLUSTER_GLOBAL_BUDGET_UNMET 6517>4000。
+- Artifact: fir_sapling=17911739744、fir_tree_01=17912643991、island_tree_01=17912951356、didelta_spinosa=17912293858。存在確認済み、ZIP画像の目視審査は今回未実施。
+- 診断: 空間クラスタを保つだけではLOD予算と密度を両立できない。アルファ/UV/材質の実証なしにカード化しない。新規表現の試作と多視点実画像審査が必要。旧環境・良品・2D正本は未変更。
+
 ## 2026-12-26 Run 51943279038 再監査と読取専用診断
 - 旧Run 51943279038 (head 2b5afa06): fir_tree_01 / fir_sapling / island_tree_01 / didelta_spinosa の4ジョブはすべて completed/failure。Blender生成ステップは4件成功、LOD品質監査ステップは4件失敗。全4件でbudgetPassed=true、silhouettePassed=false。
 - 代表値: fir_tree_01 part2 LOD2 front/rear=0.2482/0.2424、fir_sapling part2 LOD2=0.5016/0.5051、island_tree_01 part0 LOD2=0.3801/0.3745、didelta_spinosa part2 LOD2=1.4367/1.4912。許容0.55〜1.45に対して不合格。
