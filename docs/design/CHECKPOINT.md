@@ -1994,3 +1994,7 @@
 - `waterfall`: FAIL. Falling water remains visually indistinguishable from rock wall; insufficient separated water volume, plunge foam and turbulence. Do not revive prior wall ribbons or long parallel white streaks.
 - GLB checks from six files: shallows near/mid/far triangle counts 5827/3373/1402, 3 meshes each; waterfall 3836/2347/1154, 4 meshes each. All have material entries; UV TEXCOORD_0 appears on 2/3 shallows primitives and 1/4 waterfall primitives; other primitives require per-material/attribute evaluation, not an automatic UV pass. Full PBR, seams, performance and Pixel 8a checks NOT signed off.
 - Both remain NOT APPROVED; no registration promotion, authoritative 2D placement, integration or publication. Before any new regeneration, reconcile candidate IDs and five-cycle limits; do not restart exhausted prior candidates.
+
+## 2026-12-26 water experiment continuation
+- New prototype geometry commit `fc0f76963920b65aac71edca4d5a49075c6a546e`: 38 localized impact droplets and 18 rock blocks around waterfall, keeping prior CC0 photo PBR and separate water material. Not a Mantaflow simulation.
+- New water render Run `51879605478` queued at inspection; no new Cycles images reviewed yet. Both water objects remain unapproved; no 2D placement, integration promotion or publish. Old exhausted candidates remain stopped.
