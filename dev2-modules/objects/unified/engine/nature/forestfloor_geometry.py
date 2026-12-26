@@ -25,8 +25,8 @@ def generate_leaf_litter(count, seed, terrain_height):
         bend=rng.uniform(-.21,.21)*length
         arch=rng.uniform(.004,.019)
         twist=rng.uniform(-.38,.38)
-        photo_u=rng.uniform(.08,.92)
-        photo_v=rng.uniform(.08,.92)
+        photo_u=rng.uniform(.15,.85)
+        photo_v=rng.uniform(.15,.85)
         uv_angle=rng.random()*math.tau
         du,dv=math.cos(uv_angle),math.sin(uv_angle)
         base=len(vertices)
