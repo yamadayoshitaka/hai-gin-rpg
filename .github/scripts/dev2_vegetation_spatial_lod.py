@@ -152,6 +152,11 @@ def spatial_lod(original,budget,span,level=0):
     leaves=object_from(foliage,"full-canopy-decimated-foliage")
     if leaves and actual_leaf_budget>0:
         decimate(leaves,actual_leaf_budget)
+        # Blender decimate can stall a few faces above a strict budget.
+        # Retry on the remaining geometry with a small target margin; do not
+        # discard entire canopy islands or relax the hard exported budget.
+        if tris(leaves)>actual_leaf_budget:
+            decimate(leaves,max(1,int(actual_leaf_budget*0.97)))
     if leaves and (actual_leaf_budget==0 or tris(leaves)>actual_leaf_budget):
         # Never publish an over-budget candidate; fail explicitly instead.
         raise RuntimeError(f"FOLIAGE_BUDGET_UNMET: {tris(leaves)} > {actual_leaf_budget}")
