@@ -3,11 +3,31 @@ import argparse
 import json
 import math
 import sys
+import struct
 from pathlib import Path
 
 import bpy
 import bmesh
 from mathutils import Vector
+
+def glb_structure(path):
+    """Read glTF JSON metadata without mutating or re-importing geometry."""
+    with Path(path).open("rb") as handle:
+        header = handle.read(12)
+        if len(header) != 12:
+            raise ValueError("GLB_HEADER_TRUNCATED")
+        magic, version, length = struct.unpack("<4sII", header)
+        if magic != b"glTF" or version != 2 or length != Path(path).stat().st_size:
+            raise ValueError("INVALID_GLB_HEADER")
+        chunk = handle.read(8)
+        if len(chunk) != 8:
+            raise ValueError("GLB_JSON_CHUNK_MISSING")
+        size, kind = struct.unpack("<I4s", chunk)
+        if kind != b"JSON":
+            raise ValueError("GLB_JSON_CHUNK_INVALID")
+        data = json.loads(handle.read(size).decode("utf-8"))
+    return {key: len(data.get(key, [])) for key in ("meshes", "skins", "animations", "materials")}
+
 
 def run(source, output):
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -57,6 +77,14 @@ def run(source, output):
         report["sourceBytes"] = source.stat().st_size
         report["candidateBytes"] = candidate.stat().st_size
         report["sizeRatio"] = round(report["candidateBytes"] / max(1, report["sourceBytes"]), 4)
+        report["sourceStructure"] = glb_structure(source)
+        report["candidateStructure"] = glb_structure(candidate)
+        report["structurePreserved"] = all(
+            report["candidateStructure"][key] >= report["sourceStructure"][key]
+            for key in ("meshes", "skins", "animations"))
+        if not report["structurePreserved"]:
+            raise RuntimeError("GLB_ROUNDTRIP_STRUCTURE_LOSS")
+
 
         corners = [obj.matrix_world @ Vector(c) for obj in meshes for c in obj.bound_box]
         minimum = Vector(tuple(min(v[i] for v in corners) for i in range(3)))
