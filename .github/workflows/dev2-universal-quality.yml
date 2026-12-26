@@ -63,6 +63,13 @@ jobs:
               assert d["photorealApproved"] is False
               assert d["placementAllowed"] is False
               assert d["publicationAllowed"] is False
+              assert d["qualityGates"]["renderedFourViews"] is True
+              for view in ("front.png", "back.png", "left.png", "right.png"):
+                  image = p.parent / view
+                  assert image.is_file() and image.stat().st_size > 0, f"Missing render: {image}"
+              candidate = p.parent / "candidate.glb"
+              assert candidate.is_file() and candidate.stat().st_size > 0, f"Missing candidate: {candidate}"
+              assert d["candidateBytes"] == candidate.stat().st_size
           PY
       - uses: actions/upload-artifact@v4
         if: always()
