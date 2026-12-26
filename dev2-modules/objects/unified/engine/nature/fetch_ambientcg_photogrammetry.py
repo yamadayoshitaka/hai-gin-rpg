@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ASSETS = {
-    "grassland": "Ground030",   # grass, dirt and path; surface photogrammetry
+    "grassland": "Ground037",   # green moss, grass and damp earth; surface photogrammetry
     "road": "Ground103",        # natural soil; surface photogrammetry
     "rock": "Ground091",        # grey gravel/ground; surface photogrammetry
     "forestfloor": "Ground053", # forest leaves; surface photogrammetry
@@ -80,6 +80,11 @@ def fetch(category, dest):
         "maps": maps,
         "evidenceNotice": "Source selected from official ambientCG photo-scanned asset pages; individual license/imagery review still required."
     }
+    if category == "road":
+        # Two genuine photo PBRs form a distinct dirt track and green verge.
+        verge = fetch("grassland", dest / "verge-pbr")
+        manifest["vergeSourceUrl"] = verge["sourceUrl"]
+        manifest["vergePbrDir"] = "verge-pbr"
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
