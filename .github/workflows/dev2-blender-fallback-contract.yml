@@ -1,0 +1,20 @@
+name: DEV2 Blender fallback contract tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/test_dev2_blender_fallback_contract.py'
+      - '.github/workflows/dev2-blender-fallback-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate Blender sibling import and fail-closed fallback
+        run: python3 -m unittest discover -s .github/scripts -p 'test_dev2_blender_fallback_contract.py' -v
