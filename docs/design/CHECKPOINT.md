@@ -1,3 +1,10 @@
+## 2026-12-26 Run 51943279038 再監査と読取専用診断
+- 旧Run 51943279038 (head 2b5afa06): fir_tree_01 / fir_sapling / island_tree_01 / didelta_spinosa の4ジョブはすべて completed/failure。Blender生成ステップは4件成功、LOD品質監査ステップは4件失敗。全4件でbudgetPassed=true、silhouettePassed=false。
+- 代表値: fir_tree_01 part2 LOD2 front/rear=0.2482/0.2424、fir_sapling part2 LOD2=0.5016/0.5051、island_tree_01 part0 LOD2=0.3801/0.3745、didelta_spinosa part2 LOD2=1.4367/1.4912。許容0.55〜1.45に対して不合格。
+- 成果物ID: fir_tree_01=17910606468、fir_sapling=17910591541、island_tree_01=17909753307、didelta_spinosa=17909904936。artifact存在は確認したが今回ZIP内のPNG/GLBは未展開・未目視審査。
+- 10eece93: .github/scripts/dev2_lod_failure_summary.py を新設。複数のrebuild-review.jsonを読み取り専用で横断要約し、予算/シルエット/完了フラグの不合格を非ゼロ終了で返す。写実承認は常にfalse。新スクリプトのCI実行は未確認。
+- 根本課題は葉の空間分布・材質/UV/アルファを維持した樹冠LOD再構成。倍率のみの調整は解決策としない。最新の別Run 51949451866と現行実装は本旧Runと混同しない。未承認GLBの2D配置・3D公開禁止。
+
 ## 2026-12-26 共通GLB品質の独立単体テスト
 - 13dc5544: .github/scripts/tests/test_dev2_glb_structure.pyを新設。Blenderを起動せずASTでglb_structure関数を抽出し、スキン/ジョイント/アニメーションチャンネル/モーフターゲットの計数、空データ、破損ヘッダー拒否をテスト。
 - 18b9e57b: dev2-glb-structure-tests.yml新設。dev2-objectsへの関連ファイルpushで軽量unittestを実行。ワークフロー新設直後のrun取得は0件でありCI成功未確認。
