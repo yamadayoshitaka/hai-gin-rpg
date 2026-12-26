@@ -30,3 +30,7 @@
 - 対象: `docs/design/DETAIL-DESIGN.md` / SHA: `a91b1bed`。
 - 品質関連: 道路最終拒否 `8e40cb20`、川3回目拒否 `2aced688`、上限資産を他候補から隔離 `2c7abdf9`、川水面改良 `82d06f40`。実画像審査は道路/川とも不合格。
 - 未解決: 川の4回目構造改良、未審査候補の個別GLB品質、2D→3D実描画、最新変更の公開反映・Pixel 8a実測。承認・配置・公開を推測で完了扱いしない。
+
+## 2026-12-26 water prototype geometry experiment
+- `fc0f7696`: added 38 independent plunge droplets and 18 fractured cliff blocks to the isolated unapproved water render generator. No legacy candidate reset or approval.
+- Cycles evidence run `51879605478` queued when checked. Await six near/mid/far images and GLB structure review before accepting or iterating.
