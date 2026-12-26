@@ -36,6 +36,8 @@ def decimate(obj,target):
     for attempt in range(5):
         actual=tris(obj)
         if actual<=target:return
+        # Decimate COLLAPSE cannot remove certain disconnected UV islands;
+        # use the non-destructive Blender modifier first, then fail closed.
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True);bpy.context.view_layer.objects.active=obj
         mod=obj.modifiers.new("Opaque structural reduction","DECIMATE")
