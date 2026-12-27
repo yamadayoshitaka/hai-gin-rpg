@@ -1,3 +1,7 @@
+## 2026-12-28 — V4 UV投影コードの修正（未実行）
+- `project_face_uv_v4.py`: Blenderの2D UVベクトルの加重和を明示的な `Vector((0,0))` 加算に変更（139ebe55）。`calibrate_photo_uv_v4.py`: 画像外ランドマークのレイキャストを拒否（979dfdf0）。
+- 修正はGitHub `dev2-objects` へのコード反映のみ。実GLBへのUV投影、Blender実行、レンダリング、品質審査は未確認。Actions未起動、旧ブランチ・公開・registry変更なし。
+
 ## 2026-12-28 — V4 顔UV自動投影の追加（未実行・未承認）
 - `project_face_uv_v4.py` (8a828525): `render_front_glb.py` の正面直交カメラと一致する画素位置から、実GLB `ContinuousBody` にレイキャストし、交差面のループUVを重心座標補間して顔UVアンカーを得る。既知の頂点ID手入力を必須としない。輪郭/隠面/口腔部位の投影誤差は未解決。
 - `calibrate_photo_uv_v4.py` (485be451): 同一GLBの正面画像と参照写真をFaceMeshで解析し、実GLB投影UVと参照写真の顔ランドマークを接続。三角形トポロジーは明示入力を必須とし、目玉や輪郭の不確実な点は対象外。出力はapproved=falseで手動審査待ち。workflow静的事前検査登録 ef29c281。
