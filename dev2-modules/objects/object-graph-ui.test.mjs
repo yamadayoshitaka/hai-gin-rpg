@@ -307,7 +307,7 @@ test('inventory review links use registered GLB path and graph for every categor
 
 test('inventory never advertises an absent near/mid/far GLB LOD',()=>{
  const page=read('registry.html');
- assert(page.includes("const lod=(x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level]"));
+ assert(page.includes("const lod=(x.temporaryApproval===true&&x.lodModels?x.lodModels:x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level]"));
  assert(page.includes("if(lod?.repoPath)a.append(link("));
  assert(!page.includes("for(const level of ['near','mid','far'])a.append(link("));
 });
