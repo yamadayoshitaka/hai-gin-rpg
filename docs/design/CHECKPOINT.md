@@ -1332,3 +1332,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Audit `8023fb4e`: reviewed actual seven-lane PNG evidence; photoreal FAIL; no candidate approvals.
 - `e4352e68`: terrain and relief generator now uses multiscale fractal displacement, differentiated geological profiles (valley, ravine, pass, boulders, plateau, snow mountain), near/mid/far mesh density and procedural noise-driven rock/soil/sand/snow color, roughness and bump. Changes are unapproved prototypes, not proof of realistic appearance.
 - Pending: Actions Blender GLB export and static/mobile QA, review new actual near-view PNG against prior images, check glTF shader support; licensed photo-sourced textures and other five lanes require separate remediation. No 2D/registry/production writes.
+
+### 2026-12-27 All 198 V2 prototypes scope
+- Explicit scope: 66 candidate IDs x near/mid/far = 198 GLBs, all seven lanes. Never claim 198 photoreal approvals from build success.
+- `e4352e68` geological profiles and PBR; `a72cfa10` additional water micro-normals, bark bump, and multiscale geometry across water/road/transition/vegetation/detail. All remain unapproved prototypes. The Blender GLB exporter may not preserve unsupported procedural node graphs; confirm actual GLB renders before quality judgment.
+- Parallel build run `52118669162` and full visual QA run `52118669140` were running when checked; new commit triggers fresh validation. Do not place assets into 2D until candidate-specific actual-image review passes; revisions 2-5 require human visual feedback.
