@@ -37,6 +37,20 @@ jobs:
         with:
           path: /tmp/dev2-v4-assets
           key: v4-cc0-${{ hashFiles('dev2-modules/characters/mannequin/v4/assets.lock.json') }}
+      - name: Validate V4 fitting code and candidate presets before rendering
+        run: |
+          set -euo pipefail
+          python3 -m py_compile dev2-modules/characters/mannequin/v4/fit_geometry.py dev2-modules/characters/mannequin/v4/fit_landmarks.py dev2-modules/characters/mannequin/v4/extract_face_landmarks.py dev2-modules/characters/mannequin/v4/model_data.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("dev2-modules/characters/mannequin/v4")
+          for name in ("preset_female.json","preset_silver_reference_candidate.json"):
+              cfg=json.loads((root/name).read_text())
+              assert isinstance(cfg.get("shape",{}),dict)
+              assert all(isinstance(v,(int,float)) and -1<=v<=1 for v in cfg["shape"].values())
+          print("V4 fitting syntax and preset range preflight passed")
+          PY
       - name: License-locked anatomy, generate and reimport candidate
         env:
           LOD: ${{ matrix.lod }}
