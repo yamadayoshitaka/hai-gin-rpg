@@ -54,6 +54,8 @@ def run(args):
     for idx in changed:candidate["shape"][names[idx]]=round(float(next_x[idx]),6)
     candidate["reference_status"]="measured_image_regression_trial_unapproved"
     candidate["approved"]=False;candidate["publicationAllowed"]=False
+    candidate["regression_parent"]=str(args.base)
+    candidate["regression_observations"]=[path for _,_,path in samples]
     out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
     (out/"next_preset.json").write_text(json.dumps(candidate,indent=2)+"\n")
     report={"approved":False,"publicationAllowed":False,"method":"bounded_real_render_ratio_regression",
