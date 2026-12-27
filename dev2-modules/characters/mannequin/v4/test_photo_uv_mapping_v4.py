@@ -21,6 +21,11 @@ def main():
     try:build(points,mirrored,[["nose_tip","mouth_left","mouth_right"]])
     except ValueError:pass
     else:raise AssertionError("Mirrored correspondence accepted")
+    for bad_uv,bad_tri in (([],[["nose_tip","mouth_left","mouth_right"]]),
+                           (uv,[["nose_tip","mouth_left","mouth_right"],["mouth_right","nose_tip","mouth_left"]])):
+        try:build(points,bad_uv,bad_tri)
+        except ValueError:pass
+        else:raise AssertionError("Malformed or duplicate UV mapping accepted")
     print("photo UV mapping regression PASS")
 
 if __name__=="__main__":main()
