@@ -17,6 +17,10 @@ def main():
               [["nose_tip","mouth_left","mouth_right"]])
     except ValueError:pass
     else:raise AssertionError("Nonfinite UV accepted")
+    mirrored={**uv,"nose_tip":[.5,.1]}
+    try:build(points,mirrored,[["nose_tip","mouth_left","mouth_right"]])
+    except ValueError:pass
+    else:raise AssertionError("Mirrored correspondence accepted")
     print("photo UV mapping regression PASS")
 
 if __name__=="__main__":main()
