@@ -43,8 +43,13 @@ def main():
  # Run the first *shape-changing* revision for every candidate, not merely
  # those failing technical image checks. Do not treat this as AI approval.
  shape_plan=evidence/"shape-repair-plan.json"
- run(sys.executable,ROOT/"v2_shape_diagnosis.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
-     "--lane",a.lane,"--output",shape_plan)
+ if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL"):
+  run(sys.executable,ROOT/"v2_vision_shape_review.py","--evidence-dir",evidence,
+      "--lane",a.lane,"--output",shape_plan)
+ else:
+  run(sys.executable,ROOT/"v2_shape_diagnosis.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
+      "--lane",a.lane,"--output",shape_plan)
+  print("VISION_UNAVAILABLE: fallback rules are NOT AI image diagnosis")
  revised=a.work/"regression-r1";revised.mkdir(exist_ok=True)
  revised_evidence=a.work/"regression-evidence-r1"
  build(a.lane,revised,1,evidence/"combined-regression.json",shape_plan)
@@ -56,7 +61,7 @@ def main():
  run(sys.executable,ROOT/"v2_regression_ledger.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
      "--reports",*reports,"--output",evidence/"regression-ledger.json")
  summary={"lane":a.lane,"generated":len(json.loads((base/"manifest.json").read_text())["outputs"]),
-          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":"not_automated",
+          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":("model_inspected_actual_png" if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL") else "not_automated"),
           "next":"inspect actual GLB-rendered PNGs and diagnose each candidate before another revision"}
  (evidence/"unified-pipeline-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
  print("UNIFIED_PIPELINE_COMPLETE",json.dumps(summary))
