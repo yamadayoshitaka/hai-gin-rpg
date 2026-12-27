@@ -119,7 +119,8 @@ def main():
             with (d/'process.log').open('w') as log:
                 for cmd in cmds:subprocess.run(cmd,cwd=a.root,stdout=log,stderr=subprocess.STDOUT,check=True)
             glb=d/'mannequin_v4_lod0.glb';front=d/'face_front_glb.png'
-            if not glb.is_file() or not front.is_file():raise FileNotFoundError('actual GLB or frontal render')
+            if not glb.is_file() or glb.stat().st_size==0 or not front.is_file() or front.stat().st_size==0:
+                raise FileNotFoundError('actual nonempty GLB or frontal render')
             points=detect(front)
             metrics=compare(reference_points,points)
             (d/'landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
