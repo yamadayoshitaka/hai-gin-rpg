@@ -147,7 +147,20 @@ def assert_lod_budget(lod):
 def cube(loc,scale,m):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
 def ico(loc,scale,m,sub=2):
- bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
+ """Faceted weathered rock, not a mathematically smooth ellipsoid.
+ Deterministic anisotropic erosion changes the actual exported mesh vertices.
+ """
+ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1,location=loc)
+ o=bpy.context.object;o.scale=scale;o.data.materials.append(m)
+ if 'stone' in m.name or 'ground_variation' in m.name:
+  seed=sum(ord(c) for c in m.name)
+  for v in o.data.vertices:
+   x,y,z=v.co
+   warp=(.14*math.sin(x*7.7+y*3.3+seed)*math.cos(z*6.1-y*4.7)
+        +.075*math.sin(y*15.1+z*9.7+seed*.2))
+   v.co*=1+warp
+  o.data.update()
+ return o
 def beam(a,b,r,m):
  v=Vector(b)-Vector(a);o=cube((Vector(a)+Vector(b))*.5,(r,r,v.length),m);o.rotation_euler=v.to_track_quat('Z','Y').to_euler();return o
 def surface(fn,m,res=25):
@@ -312,7 +325,23 @@ for item in items:
   else:
    surface(lambda x,y:.02*math.sin(x*3+y*2)+.02*fractal(x,y,len(key)),earth,33 if lod=='near' else 17);count+=1
    if key=='CAVE_ENTRANCE':
-    for i in range(29 if lod=='near' else 13):
+    # Continuous rock arch with an open entrance, replacing stacked spheres.
+    segments=32 if lod=='near' else 20 if lod=='mid' else 12
+    verts=[];faces=[]
+    for j in range(segments+1):
+     t=math.pi*j/segments
+     x=1.35*math.cos(t);z=.12+1.55*math.sin(t)
+     for depth,rad in ((-.38,.31),(.38,.31)):
+      for side in (-1,1):
+       verts.append((x+side*rad*math.cos(t),depth,z+side*rad*math.sin(t)))
+    for j in range(segments):
+     k=j*4
+     for q in range(4):faces.append((k+q,k+(q+1)%4,k+4+(q+1)%4,k+4+q))
+    archmesh=bpy.data.meshes.new('continuous_eroded_cave_arch')
+    archmesh.from_pydata(verts,[],faces);archmesh.update()
+    arch=bpy.data.objects.new('cave_rock_arch',archmesh)
+    bpy.context.collection.objects.link(arch);arch.data.materials.append(rock);count+=1
+    for i in range(9 if lod=='near' else 5):
      t=math.pi*i/(28 if lod=='near' else 12)
      ico((1.3*math.cos(t),rng.uniform(-.14,.14),.15+1.5*math.sin(t)),(.23+rng.random()*.14,.40,.23+rng.random()*.12),rock,1);count+=1
     shadow=mat('cave_interior',(.009,.009,.012),1)
