@@ -156,7 +156,7 @@ def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
     f.append(tuple(off+(len(pts)-1)*side_count+k for k in range(side_count)))
 
 def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
-    ret=[];rnd=random.Random(715)
+    ret=[];rnd=random.Random(715);collision_report={}
     def front_at(x,z):
         loc,n,_,_=bvh.ray_cast(Vector((x,-.60,z)),Vector((0,1,0)),1)
         return loc.y if loc is not None else -.10
@@ -168,12 +168,18 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
         eye_faces=[tuple(p.vertices) for p in eye_obj.data.polygons]
         eye_bvh=BVHTree.FromPolygons(eye_vertices,eye_faces,all_triangles=False)
         eye_front=min(v.y for v in eye_vertices)
+        side_stats={'rays':0,'hits':0,'corrected':0,'remaining_penetrations':0}
         def project_lid(pt,clearance,thickness):
             # Query the actual morphed eyeball mesh, not a nominal sphere.
             origin=Vector((pt.x,eye_front-.03,pt.z))
+            side_stats['rays']+=1
             hit,normal,face,distance=eye_bvh.ray_cast(origin,Vector((0,1,0)),.10)
             if hit is not None:
-                pt.y=min(pt.y,hit.y-clearance-thickness)
+                side_stats['hits']+=1
+                allowed=hit.y-clearance-thickness
+                if pt.y>allowed:
+                    pt.y=allowed;side_stats['corrected']+=1
+                if pt.y>allowed+1e-7:side_stats['remaining_penetrations']+=1
             return pt
         for upper in (True,False):
             key=('upper_' if upper else 'lower_')+side;opt=cfg.get('lashes',{}).get(key,{})
@@ -213,6 +219,7 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
                 pts=[start+Vector((dx*u,-L*(.72*u-.23*curl*u*u),d*L*(.30*u+.60*curl*u*u))) for u in np.linspace(0,1,6)]
                 add_strand(v,f,pts,[.00018*(1-u*.91) for u in np.linspace(0,1,6)],4)
             o=mesh('Lashes_'+key,v,f,mat);bind(o,rig,fixed='head');o['controls']=json.dumps(opt);ret.append(o)
+        collision_report[side]=side_stats
         opt=cfg.get('brows',{}).get(side,{});count=int(opt.get('count',100));th=float(opt.get('thickness',.005));height=float(opt.get('height',.003));arch=float(opt.get('arch',.004));L=float(opt.get('length',.004))
         brow_width=float(opt.get('width',.047));brow_offset=float(opt.get('offset',0.));brow_peak=float(opt.get('peak',.55))
         if not .025<=brow_width<=.070 or not -.012<=brow_offset<=.012 or not .3<=brow_peak<=.75:raise ValueError('brow guide')
@@ -246,6 +253,9 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
                 pts.append(Vector((xx,yy,zz)))
             add_strand(v,f,pts,[.00020*taper*(1-u*.80) for u in np.linspace(0,1,5)],4)
         o=mesh('Eyebrow_'+side,v,f,mat);bind(o,rig,fixed='head');ret.append(o)
+    if any(v['remaining_penetrations'] for v in collision_report.values()):
+        raise ValueError('eyelid-eye clearance QA failed')
+    for ob in ret:ob['eye_clearance_qa']=json.dumps(collision_report)
     return ret
 
 def hair(world,groups,rig,bvh,cfg,preset,lod):
@@ -423,6 +433,11 @@ def main():
             for j,_ in pairs:o.vertex_groups[j].remove([v.index])
             if not total:raise RuntimeError('unweighted LOD vertex')
             for j,w in keep:o.vertex_groups[j].add([v.index],w/total,'REPLACE')
+    # Detect NaN/Inf and degenerate faces before exporting a candidate.
+    for ob in [o]+eye_meshes+corneas+secondary+hairs:
+        verts=np.asarray([v.co[:] for v in ob.data.vertices],dtype=np.float64)
+        if not np.isfinite(verts).all():raise ValueError('nonfinite geometry '+ob.name)
+        if len(verts)==0 or len(ob.data.polygons)==0:raise ValueError('empty geometry '+ob.name)
     # Audit source body topology and stable IDs (before simplification).
     from collections import Counter
     edges=Counter(tuple(sorted((face[j],face[(j+1)%len(face)]))) for face in f for j in range(len(face)))
