@@ -99,6 +99,37 @@ def build(sex,lod):
     path=os.path.join(out,sex+"_lod"+str(lod)+".glb")
     bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",use_selection=True,export_skins=True,export_morph=True,export_apply=False)
     assert os.path.getsize(path)>1024,path
+    # Human-review preview from the exact LOD0 scene exported to GLB.
+    # This is an engineering prototype, not a photoreal quality approval.
+    if sex=="female" and lod==0:
+        from mathutils import Vector
+        scene=bpy.context.scene
+        scene.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version[0]<5 else "BLENDER_EEVEE"
+        scene.render.resolution_x=720;scene.render.resolution_y=960
+        scene.render.resolution_percentage=100
+        scene.render.film_transparent=True
+        scene.render.image_settings.file_format="PNG"
+        scene.render.image_settings.color_mode="RGBA"
+        for label,location in (("front",(0,-4.2,1.15)),("side",(4.2,0,1.15)),("back",(0,4.2,1.15))):
+            camera_data=bpy.data.cameras.new("preview_camera_"+label)
+            camera=bpy.data.objects.new("preview_camera_"+label,camera_data)
+            scene.collection.objects.link(camera)
+            camera.location=location
+            direction=Vector((0,0,0.95))-camera.location
+            camera.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
+            camera_data.type="ORTHO";camera_data.ortho_scale=2.25
+            scene.camera=camera
+            light_data=bpy.data.lights.new("preview_light_"+label,"AREA")
+            light=bpy.data.objects.new("preview_light_"+label,light_data)
+            scene.collection.objects.link(light)
+            light.location=(location[0]*0.65-1.2,location[1]*0.65-1.0,3.0)
+            light_data.energy=900;light_data.shape="DISK";light_data.size=4
+            light.rotation_euler=(Vector((0,0,1))-light.location).to_track_quat("-Z","Y").to_euler()
+            scene.render.filepath=os.path.join(out,"female_lod0_preview_"+label+".png")
+            bpy.ops.render.render(write_still=True)
+            assert os.path.getsize(scene.render.filepath)>1024
+            bpy.data.objects.remove(light,do_unlink=True)
+            bpy.data.objects.remove(camera,do_unlink=True)
     return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"approved":False,"placementAllowed":False}
 manifest=[]
 for sex in ("female","male"):
