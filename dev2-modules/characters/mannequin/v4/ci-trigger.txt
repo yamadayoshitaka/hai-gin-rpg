@@ -1,0 +1,3 @@
+Integrated common mannequin + silver-front candidate validation
+Run 2026-12-28
+Do not approve or publish without human visual QA.
