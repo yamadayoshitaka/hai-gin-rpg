@@ -1,3 +1,8 @@
+## 2026-12-27 連続クアッド人体ベース生成の独立試作（cdbf7433）
+- `dev2-modules/characters/mannequin/topology_base.py` を新設。骨盤から胸郭・首・頭・両腕・両脚までの単一連結グラフを構成し、Blender Skinモディファイアで連続したクアッド主体の表面を生成。形状寸法は既存 `body_parameters.profile` を使用。
+- `test_topology_graph.py` にグラフ連結検証、`dev2-mannequin-quad-topology.yml` に独立Blender生成・3方向画像・GLB・検査レポートを追加。GLBは現段階では未リグ・未承認のトポロジー候補で、従来正式生成器はまだ変更しない。
+- 制限：顔・五指のエッジループ、筋肉・関節の自然形状、UV・ウェイト・IK・写実品質は未完成。Skin出力の接続状態・実画像はCI結果で確認する。失敗時はログから回帰修正し、品質ゲートを緩和しない。
+
 ## 2026-12-27 連続人体プロキシへの変更（c1620b82）
 - ユーザー実画像で、楕円体パーツが離れた不自然なマネキンを確認。これを正式な人体品質として扱わない。
 - `continuous_body.py` を新設し、Blenderのvoxel remeshで各パーツを一体化したメッシュに置き換え、既存の共通ボーンへ最大4ウェイトでスキニングする。LODごとにボクセル寸法を変更。GLB manifestに surface_audit を記録する。
