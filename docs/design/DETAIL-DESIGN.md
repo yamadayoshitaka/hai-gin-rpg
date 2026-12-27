@@ -1,3 +1,11 @@
+## 2026-12-27 V2生成CI復旧確認（Run 52097365048）
+- GitHub Actions Run `52097365048` は `completed/success`、head SHA `183c0121bac3a0fcd4f4bc61ea6561b48e01f76b`。terrain/relief/vegetation/water/road/transition/detail の7独立jobがすべてsuccess。初回失敗Run `52097098845` のnumpy不足に対する修正後の生成CI復旧を確認。
+- 未承認Artifactは7件：terrain `17971047267`、relief `17971312101`、vegetation `17970919472`、water `17970924723`、road `17971346407`、transition `17971052678`、detail `17970902773`。いずれも照会時expired=false。
+- **検証範囲**：7jobとArtifact存在の確認のみ。ZIP内部198 GLBの個別検査・near/mid/far実画像レンダリング・人手写実審査は未実施。V2正式承認0、2D配置0、3D反映0。CI成功を品質合格として扱わない。
+- 次工程：Artifact展開→66候補×3LODのGLB構造・ID・ライセンス・LOD検査→カテゴリ別レンダリング→毎回実画像の人手審査→合格品のみ承認。V1原本・旧環境・既存回帰履歴は保護する。
+
+---
+
 # SILVER REIGN DEV2 — 現行設計・引き継ぎインデックス（2026-12-27）
 
 > この冒頭が最新の正本要約。以下の詳細節は履歴・実装根拠として保持し、過去の「最新」表記より本節とGitHub最新状態を優先する。作業前にCHECKPOINT、設計書、ARCHIVE、registry、候補回帰履歴、CIを再取得すること。
