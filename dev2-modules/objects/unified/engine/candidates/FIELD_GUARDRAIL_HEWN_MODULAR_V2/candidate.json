@@ -1,0 +1,121 @@
+{
+  "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+  "attempt": 2,
+  "limit": 5,
+  "oldCandidateUnchanged": true,
+  "approved": false,
+  "placementAllowed": false,
+  "publicationAllowed": false,
+  "devicePerformanceVerified": false,
+  "manualReviewRequired": true,
+  "sources": {
+    "door": "https://polyhaven.com/a/large_castle_door",
+    "stone": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)"
+  },
+  "triangleBudgetPassed": true,
+  "lod": [
+    {
+      "file": "near.glb",
+      "bytes": 4574008,
+      "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+      "triangles": 784,
+      "images": 7,
+      "materials": 3,
+      "level": "near",
+      "renders": [
+        {
+          "file": "near-front.jpg",
+          "sha256": "999ffb565fffb805ccc82bd39d72fce0b7265b108319fca7cd2bebe9ab1e64d0"
+        },
+        {
+          "file": "near-rear.jpg",
+          "sha256": "d49dafa29af7e87d22c11744f0f77b4f3f6a58e5e1057d273ca302d165fae0a4"
+        },
+        {
+          "file": "near-left.jpg",
+          "sha256": "bcd53b229ce1360c80bf800db97d5bb8375e70c1b17ea84cdbe9e4e0fac49bcb"
+        },
+        {
+          "file": "near-right.jpg",
+          "sha256": "6a8563c8baa563ce12da4bd22c5eae7d4c7113368c2db9d9fcbb82888424fb94"
+        },
+        {
+          "file": "near-detail.jpg",
+          "sha256": "5b7f9eda78218fe344a0d5b1885c789682780c74be5c7d4d98614a2b1e9fd9e5"
+        },
+        {
+          "file": "near-seam.jpg",
+          "sha256": "20afaa271ff54a29038c8487d328bfe63b4ec6618ec8bbfde8c7fdded9b71b37"
+        }
+      ]
+    },
+    {
+      "file": "mid.glb",
+      "bytes": 1555708,
+      "sha256": "3d02dec825cb61f0db3171f4388d2bac26a38287b90a2cb9c2b864107e5944f3",
+      "triangles": 608,
+      "images": 7,
+      "materials": 3,
+      "level": "mid",
+      "renders": [
+        {
+          "file": "mid-front.jpg",
+          "sha256": "f1493d08b2fd3c6a9dd16ab11e117c502622d44759cd0d31475ac2dccb9d9450"
+        },
+        {
+          "file": "mid-rear.jpg",
+          "sha256": "f79b7b988a3d0822b0993024936a7487a39209d5e512641a33dbaa0a7a4c154e"
+        }
+      ]
+    },
+    {
+      "file": "far.glb",
+      "bytes": 418900,
+      "sha256": "0d647de1be6740e24b79e38f10a8936c88aedfbb2ab726427c447a44c3806452",
+      "triangles": 352,
+      "images": 7,
+      "materials": 3,
+      "level": "far",
+      "renders": [
+        {
+          "file": "far-front.jpg",
+          "sha256": "7f267d7ff24ee873fa55fd1b895b02213552cddca656bdfc7b724b485cb99ea5"
+        },
+        {
+          "file": "far-rear.jpg",
+          "sha256": "bf8e50516058bcf6a740a49fc6159503449386361b7f043206d5035dc1a4fd3c"
+        }
+      ]
+    }
+  ],
+  "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "sourceMode": "structured_prototype",
+  "glbSha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+  "visualInspection": "PASS isolated front/rear/side/closeup and diagnostic double section; not full authorization",
+  "actualMapSeamVerified": false,
+  "materialCapturePerAssetVerified": false,
+  "meshCount": 3,
+  "skinCount": 0,
+  "actions": [],
+  "animations": [],
+  "measuredBoundsM": {
+    "x": [
+      -1.2095656394958496,
+      1.214032530784607
+    ],
+    "y": [
+      -0.2118237167596817,
+      0.3629067838191986
+    ],
+    "z": [
+      -0.2142658531665802,
+      1.2899999618530273
+    ]
+  },
+  "designPitchM": 2.4
+}
