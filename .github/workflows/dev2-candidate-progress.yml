@@ -1,0 +1,28 @@
+name: DEV2 candidate progress dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/scripts/dev2_candidate_progress.py'
+      - '.github/workflows/dev2-candidate-progress.yml'
+      - 'dev2-modules/objects/registry.json'
+permissions:
+  contents: read
+jobs:
+  progress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Produce all candidate progress by independent lane
+        run: python3 .github/scripts/dev2_candidate_progress.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-candidate-progress
+          path: |
+            review-evidence/dev2-candidate-progress.json
+            review-evidence/dev2-candidate-progress.md
+          retention-days: 14
