@@ -1012,3 +1012,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - オブジェクトグラフRun 52087155345、統合Run 52087155313、REG04/05/07 Run 52087155382/339/348、並列資産回帰Run 52087155371はsuccess。
 - `dev2-modules/objects/map-studio/placement-compile.test.mjs`（commit 4e1fd3f4）に`approved`が未定義でもmapPreviewObjectsと直接compilePlacements双方で拒否する回帰テストを追加。テスト追加後のCI結果は未確認。
 - 幾何GLB試作は正式な写実候補ではない。正式承認0件、2D配置/3D公開未実施を維持。
+
+## 2026-12-27 第一フェーズ66種×3LOD試作完走・独立成果物監査
+- Blender試作Run 52087138715：terrain/relief/vegetation/water/road/transition/detailの全7レーンsuccess。GitHub artifactも7件存在を確認。66タスクの3LOD GLB試作バッチは完走したが、写実モデル・正式レジストリ承認・2D配置・3D公開は未完了。
+- `.github/workflows/dev2-phase1-prototype-artifact-qa.yml`（commit fc1a6173）を追加。成功Runのimmutable artifactを7レーン並列で再取得し、66候補IDとの完全一致、3LODのGLB実体・JSON構造・頂点数 near>mid>far、承認/配置/写実falseを独立再検証する。新監査Run結果は未確認。
+- Object graph audit 52087155345、isolated integration 52087155313、parallel regression 52087155371、REG04/05/07 52087290279/318/307はsuccess。承認未定義回帰テストcommit 4e1fd3f4後の独立CI結果は要追跡。
+- 本番制作はカテゴリ別専用メッシュ・検証済みCC0写真PBR・複数方向の実レンダリング・人手承認・Pixel 8a負荷監査が必要。試作メッシュの写実合格への格上げは禁止。
