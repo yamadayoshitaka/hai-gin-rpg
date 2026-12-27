@@ -1,3 +1,8 @@
+## 2026-12-27 Blender実リグの関節・アクション整合性監査（24d5bb1c）
+- `rig_anatomy_audit.py` と `test_rig_anatomy_audit.py`、独立CI `dev2-mannequin-rig-anatomy-audit.yml` を追加。生成時に骨格必須20ボーン、関節可動域Limit Rotation、共通歩行アクションからの対応ボーンを監査し、不整合ならGLB出力前に失敗させる。
+- `generate.py` のmanifestに `rig_audit` を含める。検査はBlender内部の実リグ対象であり、GLB再インポート時の拘束・IK・接地・写実品質を保証しない。
+- 開発コミット24d5bb1c。既存生成ジョブは順次キュー投入、CI成功・GLB画像品質は確認待ち。旧環境は変更せず、未承認モデルの配置禁止を維持。
+
 ## 2026-12-27 共通アクション→汎用リグ対応（04263d30）
 - `action_rig_adapter.py` を追加。共通アクションの shoulder/elbow/wrist/hip/knee/ankle/toe と既存Blenderリグの upper_arm/forearm/hand/thigh/shin/foot/toe を対応付ける。既存 `humanoid_motion_retarget.py` の歩行等のサンプルを変換する `adapt_action` を提供。
 - 既存リグに独立前腕回旋ボーンがないため、forearm（回内回外）の非ゼロ角度は上書きせず未対応と記録。IK・接地・GLBランタイム制約は未実装、アクションの実再生・写実審査は未合格。
