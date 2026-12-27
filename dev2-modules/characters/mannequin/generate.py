@@ -4,6 +4,7 @@ import bpy, math, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from body_parameters import profile, DEFAULTS
 from rig_joint_limits import apply_joint_constraints
+from rig_anatomy_audit import audit_rig
 from mathutils import Vector
 
 def args():
@@ -71,6 +72,7 @@ def build(sex,lod,height_cm=None,mass_kg=None,build_type="standard"):
     for name,h,t,p in spec:bone(data,name,h,t,p)
     bpy.ops.object.mode_set(mode="OBJECT");rig.select_set(False)
     constrained=apply_joint_constraints(rig)
+    rig_audit=audit_rig(rig,sex)
     skin=material("neutral_skin_"+sex,(.56,.39,.30) if female else (.50,.34,.27))
     eyes=material("neutral_eyes",(.8,.78,.74))
     seg=16 if lod==0 else (12 if lod==1 else 8)
@@ -137,7 +139,7 @@ def build(sex,lod,height_cm=None,mass_kg=None,build_type="standard"):
             assert os.path.getsize(scene.render.filepath)>1024
             bpy.data.objects.remove(light,do_unlink=True)
             bpy.data.objects.remove(camera,do_unlink=True)
-    return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"constrained_bones":constrained,"approved":False,"placementAllowed":False}
+    return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"constrained_bones":constrained,"rig_audit":rig_audit,"approved":False,"placementAllowed":False}
 manifest=[]
 height_cm=float(argv[argv.index("--height-cm")+1]) if "--height-cm" in argv else None
 mass_kg=float(argv[argv.index("--mass-kg")+1]) if "--mass-kg" in argv else None
