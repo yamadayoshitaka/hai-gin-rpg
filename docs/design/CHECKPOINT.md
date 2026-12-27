@@ -1182,3 +1182,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit ff0215e7：`build_phase1_v2_redesign.py`を新規実装。V1原本に依存せず、66件のV2 ID別にnear/mid/farを生成。terrain/relief/water/road/transitionは連続地形メッシュ、vegetation/detailは独立した枝葉・洞窟等の試作造形。実GLB出力はすべて未承認の試作であり、写実品質は未判定。
 - commit f30cb652：`dev2-phase1-v2-glb-build.yml`新設。7カテゴリ並列、計198 GLBの形式/ID/承認禁止ゲート検証と21日アーティファクト保存。Run 52097098845 queued。
 - V2候補をregistry/2D正本へ登録・配置せず、旧V1と履歴を保護。次は実行ログ確認・生成物の実レンダリング・人手品質審査。品質基準を緩和しない。
+
+## 2026-12-27 引き継ぎ用設計最適化・V2 CI障害対処
+- V2 GLB Run 52097098845は7/7失敗。全カテゴリ共通の直接原因はBlender glTF exporterの `ModuleNotFoundError: No module named 'numpy'`。造形品質失敗と混同しない。
+- commit 183c0121：Blender内部numpyの存在を検査し、不足時のみpython3-numpyを導入するようV2 workflow修正。再実行Run 52097365048は確認時in_progress。成功未確認。
+- commit 10098974：`DETAIL-DESIGN.md`冒頭に現行正本インデックスを追加。旧設計・履歴は削除せず、最新実績・失敗原因・V2の7カテゴリ並列レーン・承認ゲートを明確化。
+- 次の担当：Run 52097365048の全7ジョブ結果とログ確認→失敗時の環境診断→成功後の198 GLB構造検査→near/mid/far実画像生成・人手審査。66候補V2は未承認・未配置、旧資産/旧履歴保護。
