@@ -23,6 +23,9 @@ def calibrate(root,glb,render,photo,triangles,out,blender="blender"):
     if any(k not in allowed for tri in triangles for k in tri):
         raise ValueError("Triangles must use face-surface landmarks only")
     if len(selected)<3:raise ValueError("At least three facial landmarks required")
+    for k,point in selected.items():
+        if any(not 0<=float(v)<=1 for v in point):
+            raise ValueError("Render landmark outside camera image: "+k)
     rendered_path=out/"render_landmarks.json"
     rendered_path.write_text(json.dumps(selected,indent=2))
     anchors_path=out/"projected_uv_anchors.json"
