@@ -27,6 +27,11 @@ jobs:
             timeout 180s sudo apt-get update -qq
             timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y blender
           fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            timeout 180s sudo apt-get update -qq
+            timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
           blender --version | head -n 1
       - name: Generate separate V2 candidate GLBs
         run: |
