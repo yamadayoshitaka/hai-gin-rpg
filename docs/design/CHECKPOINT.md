@@ -972,3 +972,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 完了確認：24カテゴリPoly Haven公式カタログ探索Run 52086200311 success、66件7レーン準備監査Run 52086119041 success、統合Run 52086033731 success、承認契約Run 52086033726 success。実画像エビデンスRun 52083957126 successはレンダリング工程であり品質合格ではない。
 - `.github/workflows/dev2-phase1-source-match.yml`（commit 9dc0bb8e）を追加。66タスクを7並列でPoly Haven公式APIのモデル/テクスチャカタログへ照合し、各候補の公式アセットURL・一致スコア・出典をレーン別artifact化。名前による候補照合は誤一致があり得るため、実ダウンロード・個別商用ライセンス確認・形状適合・PBRマップ検証・実GLB生成・実画像目視承認は未実施として明示する。
 - 今後の実制作：各タスクの候補artifactから素材を個別検査し、確認済みの素材だけを形状別Blender生成器へ渡す。既存レジストリや2D配置正本への未承認書き込みは禁止。
+
+## 2026-12-27 第一フェーズCC0候補の実ファイルメタデータ照合
+- 公式CC0素材66件の7並列照合Run 52086340839 success。24カテゴリ探索Run 52086200311 success。素材一致は候補検索の成功であり、実素材採用/GLB生成/品質承認ではない。
+- `.github/workflows/dev2-phase1-source-file-audit.yml`（commit dbe96a79）を追加。各タスクの公式候補最大2件についてPoly Haven公式`/files/{assetId}`から実際の提供ファイル形式とPBR/3Dの存在を照合し、7レーンartifactへ記録。未取得やAPI失敗も候補別に記録。個別ライセンス解釈、実ファイル取得、Blender生成、品質承認は引き続き別ゲート。
+- 旧DEV/PROD/MAIN、registry承認状態、2D配置正本は変更しない。
