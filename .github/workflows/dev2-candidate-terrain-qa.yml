@@ -1,0 +1,23 @@
+name: DEV2 candidate terrain visual QA (unapproved)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terrain-qa:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Render isolated terrain fixture for both candidates and all LODs
+        run: blender -b --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_candidate_terrain_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-candidate-terrain-qa-unapproved
+          path: ${{ runner.temp }}/dev2-terrain-candidate-qa/
+          retention-days: 14
