@@ -80,6 +80,15 @@ jobs:
           python3 dev2-modules/objects/map-tiles/create_v2_review_sheet.py \
             --evidence-dir "$RUNNER_TEMP/evidence" \
             --lane "$V2_LANE"
+      - name: Free offline image diagnostics and regression feedback
+        if: success()
+        env:
+          V2_LANE: ${{ matrix.lane }}
+        run: |
+          python3 dev2-modules/objects/map-tiles/v2_free_visual_qa.py \
+            --evidence-dir "$RUNNER_TEMP/evidence" \
+            --lane "$V2_LANE" \
+            --output "$RUNNER_TEMP/evidence/free-visual-qa.json"
       - name: Upload PNG evidence for human visual review (not approval)
         if: always()
         uses: actions/upload-artifact@v4
