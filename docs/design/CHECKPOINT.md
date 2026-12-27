@@ -1,3 +1,12 @@
+## 2026-12-27 引き継ぎチェックポイント：低木・ガードレール地形QA
+- 最新修正コミット `64f4df7937580bf3ada5d22fa39694a7aae8a576`（`dev2-objects`）。`d0e9c793` 品質ゲート文書、`d172efeb` QA専用Blenderレンダラ、`6c3b3764` workflow追加、`034cbaa6` pushトリガ追加、`64f4df79` OpenImageDenoise非対応環境への修正。
+- 初回GitHub Actions Run `52080444287` はfailed。ログの直接原因：`RuntimeError: Error: Build without OpenImageDenoiser`。GLB自体の不合格ではない。修正後Run `52080673718` は最終確認時点in_progress。後続担当は結果・ログ・artifactを最初に確認。
+- 対象：`NATURE_OAK_THICKET_BRANCHING_V2` 4/5、`FIELD_GUARDRAIL_HEWN_MODULAR_V2` 3/5。最新6 GLBはKhronosエラー0警告0。正式承認・配置・3D反映なし。氷 `NATURE_ICE_FRACTURED_SOLID_V2` は5/5最終不合格で凍結。
+- 重要：現QAは平坦なテスト地形上での18視点画像であり、実際の起伏・連結道路・Pixel 8a実測の代替ではない。レンダリング成功と写実合格を混同しない。旧原本・回帰履歴・2D正本を保護。
+- 作業順：再Run確認→失敗ならログに沿って修正→artifact実画像の人手審査→実地形QA/端末性能→合格品だけ承認→2D配置保存→3D反映→統合・公開。各段階で設計書とチェックポイントを更新。
+
+---
+
 ## 2026-12-26 Run 51959122167 実障害と修正
 - island_tree_01、fir_sapling の生成失敗原因: clustered_foliage_lodのfinallyでBlenderのjoinによって破棄されたStructRNA Objectにobj.nameでアクセスしReferenceError。e9200500で成功時cleanupを抑止、失敗時は保持済み名称からbpy.data.objects.getで生存確認して削除するよう修正。
 - didelta_spinosaは別原因: factor=32までクラスタ統合してもCLUSTER_GLOBAL_BUDGET_UNMET 6007>4000。予算緩和・自動承認は禁止。更なるジオメトリ削減方式が必要。
