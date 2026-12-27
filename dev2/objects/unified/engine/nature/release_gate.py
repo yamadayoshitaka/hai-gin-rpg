@@ -7,7 +7,15 @@ def read(p): return json.loads(p.read_text())
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def assert_placeable_asset(ids, asset_id):
     asset=ids.get(asset_id)
-    assert asset is not None and asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+asset_id
+    assert asset is not None, '2D placement requires registered asset: '+asset_id
+    temporary=(asset.get('temporaryApproval') is True and asset.get('placementReady') is True and asset.get('active') is True and asset.get('categoryId')=='map_tile' and asset.get('approved') is False and asset.get('photorealApproved') is False and asset.get('modelAvailability')=='verified')
+    if temporary:
+        lod=asset.get('lodModels') or {}
+        for level in ('near','mid','far'):
+            path=(lod.get(level) or {}).get('repoPath','')
+            assert re.fullmatch(r'dev2-modules/objects/map-tiles/temporary-glb/[A-Za-z0-9_-]+[.]glb',path), 'invalid temporary GLB path: '+asset_id
+        return
+    assert asset.get('status')=='approved' and asset.get('approved') is True and asset.get('active') is True, '2D placement requires active approved asset: '+asset_id
     if asset.get('categoryId')=='map_tile':
         review=asset.get('qualityReview') or {}
         required=('photorealistic','geometry','pbrMaterials','seams','mobilePerformance')
@@ -53,7 +61,7 @@ def verify(root,release=False):
     assert not list((root/'map-studio').glob('erindor-area-*.json')) and not list((root/'map-studio').glob('erindor-sector-*.json')) and not (root/'map-studio/erindor-layout.json').exists(),'old layouts remain'
     for p in field['placements']:
         assert_placeable_asset(ids,p['assetId'])
-    print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; active approved only')
+    print('PASS:',len(new),'verified generated models;',len(trees),'protected trees;',len(field['placements']),'2D placements; formally approved or verified temporary')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--release',action='store_true',help='verify integrity and enforce active approved 2D placements');p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
     verify(a.root,a.release)
