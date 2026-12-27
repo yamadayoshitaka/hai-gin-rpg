@@ -938,3 +938,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `dev2-modules/objects/map-studio/compile.mjs` へ直接渡されたregistry型マップチップ/アセンブリについて、approved=false、status=candidate、placementAllowed=falseのいずれかなら拒否するfail-closed条件を追加（commit dfd557cb）。`placement-compile.test.mjs` に直接迂回ケースを追加（commit 0bd8fdbc）。既存UIの `mapPreviewObjects` 品質ゲートと二重化した。既存のメタデータを持たない古いコンパイラ入力への全面適用は未実施。
 - 回帰テストのCI結果は本記録時点で未確定。Run 52085284423（統合）/52085284424（マッププレビューバンドル）などが進行中。成功確認まで正式同期禁止。
 - 91種の制作タスク7/7成功、世界200区画QA4/4成功、既存候補28、LOD登録25/28、写実品質承認0/28、2D正式配置0。次は実画像の目視判定、66種の新規GLB生成実装、2D保存APIの承認迂回監査。
+
+## 2026-12-27 世界直下の六大陸・個性の設計確定
+- `map-studio/world-hierarchy.json` を確認：world `silver-reign-world` の直下に `erindor`, `zepharis`, `lagnas`, `nordia`, `orvana`, `aster` の6大陸が既存登録済み。既存IDと所属国家は保持。
+- `map-studio/continent-profiles.json`（commit 951581fe）を追加。エリンドル=多国家外交と温帯山岳街道、ゼファリス=乾燥峡谷と隊商水利、ラグナス=火山鉱山と工業、ノルディア=氷河と冬季補給、オルヴァーナ=巨木湿原と魔力水脈、アステル=白石高地と古代遺跡。気候・地形・文化建築・戦略・バイオームを差別化。
+- `world-200-sector-plan.json` は世界全体ではなく**エリンドル大陸のみの非正本試案**。他5大陸に自動適用しない。世界→大陸→周辺→エリアの導線を維持し、既存階層/国家/2D正本を変更しない。
+- `.github/workflows/dev2-continent-hierarchy-qa.yml`（commit ac338f8d）で6大陸の親子関係・独立個性・エリンドル限定200区画・未承認配置禁止を検査。CI結果は実行後確認が必要。
+- 大陸設定は設計のみ。実GLB制作・個別写実承認・オブジェクト一覧→2D保存→3D公開の唯一の導線を変更しない。
