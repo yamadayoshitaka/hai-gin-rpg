@@ -28,6 +28,13 @@ jobs:
         run: |
           if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
           blender --version | head -n 1
+      - name: Install headless EGL runtime only if missing
+        run: |
+          if ! ldconfig -p | grep -q 'libEGL.so.1'; then
+            sudo apt-get update
+            sudo apt-get install -y libegl1 libgl1-mesa-dri libopengl0
+          fi
+          ldconfig -p | grep 'libEGL.so.1'
       - name: Ensure Blender Python can import NumPy
         run: |
           set -euo pipefail
