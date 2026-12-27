@@ -22,6 +22,7 @@ jobs:
         with:
           ref: dev2-objects
       - name: Shared Blender GLB prerequisite gate
+        timeout-minutes: 12
         uses: ./.github/actions/setup-blender-glb
       - name: Ensure software-rendering libraries only when missing
         shell: bash
