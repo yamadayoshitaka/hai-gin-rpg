@@ -33,22 +33,22 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/dev2-blender-python
           export PYTHONPATH="/tmp/dev2-blender-python:${PYTHONPATH:-}"
-          blender -b --python-expr 'import sys; print("BLENDER_VERSION",sys.version); print("BLENDER_PATH",sys.path)' > /tmp/blender-env.txt 2>&1
+          blender -b --python-use-system-env --python-expr 'import sys; print("BLENDER_VERSION",sys.version); print("BLENDER_PATH",sys.path)' > /tmp/blender-env.txt 2>&1
           cat /tmp/blender-env.txt
-          if ! grep -q NUMPY_READY <(blender -b --python-expr 'import numpy; print("NUMPY_READY")' 2>&1); then
-            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PY=" + sys.executable)' 2>&1 | sed -n 's/.*BLENDER_PY=//p' | head -n 1)
+          if ! grep -q NUMPY_READY <(blender -b --python-use-system-env --python-expr 'import numpy; print("NUMPY_READY")' 2>&1); then
+            BLENDER_PY=$(blender -b --python-use-system-env --python-expr 'import sys; print("BLENDER_PY=" + sys.executable)' 2>&1 | sed -n 's/.*BLENDER_PY=//p' | head -n 1)
             test -n "$BLENDER_PY"
             "$BLENDER_PY" -m pip --version >/dev/null 2>&1 || "$BLENDER_PY" -m ensurepip --upgrade
             "$BLENDER_PY" -m pip install --target /tmp/dev2-blender-python numpy
           fi
-          blender -b --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)' > /tmp/blender-numpy-check.log 2>&1
+          blender -b --python-use-system-env --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)' > /tmp/blender-numpy-check.log 2>&1
           cat /tmp/blender-numpy-check.log
           grep -q NUMPY_READY /tmp/blender-numpy-check.log
       - name: Generate unapproved female mannequin LODs
         env:
           PYTHONPATH: /tmp/dev2-blender-python
         run: |
-          blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-female-prototype
+          blender -b --python-use-system-env -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-female-prototype
           test -f /tmp/dev2-female-prototype/female_lod0.glb
           test -s /tmp/dev2-female-prototype/female_lod0_preview_front.png
           test -s /tmp/dev2-female-prototype/female_lod0_preview_side.png
