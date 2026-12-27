@@ -7,6 +7,7 @@ from mathutils import Vector
 p=argparse.ArgumentParser()
 p.add_argument('--input',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
+p.add_argument('--lod',choices=['near','mid','far','all'],default='near')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 m=json.loads((a.input/'manifest.json').read_text())
 assert m['approved'] is False and m['placementAllowed'] is False
@@ -27,7 +28,7 @@ camera.rotation_euler=(Vector((0,0,0))-camera.location).to_track_quat('-Z','Y').
 scene.camera=camera
 results=[]
 for entry in m['outputs']:
-    if entry['lod']!='near':continue
+    if a.lod!='all' and entry['lod']!=a.lod:continue
     for ob in list(bpy.data.objects):
         if ob.type=='MESH':bpy.data.objects.remove(ob,do_unlink=True)
     cid=entry['candidateId']
@@ -36,10 +37,10 @@ for entry in m['outputs']:
     assert meshes,cid
     materials=[mat for ob in meshes for mat in ob.data.materials if mat]
     assert materials and any(mat.use_nodes and any(n.type=='TEX_IMAGE' for n in mat.node_tree.nodes) for mat in materials),cid
-    target=a.output/(cid+'_pbr_near.png')
+    target=a.output/(cid+'_pbr_'+entry['lod']+'.png')
     scene.render.filepath=str(target)
     bpy.ops.render.render(write_still=True)
     assert target.stat().st_size>1000
-    results.append({'candidateId':cid,'file':target.name,'pbrEmbedded':True,'prototypeGeometry':True,'approved':False,'placementAllowed':False})
+    results.append({'candidateId':cid,'lod':entry['lod'],'file':target.name,'pbrEmbedded':True,'prototypeGeometry':True,'approved':False,'placementAllowed':False})
 (a.output/'manifest.json').write_text(json.dumps({'lane':m['lane'],'sourceAssetId':m.get('sourceAssetId','specialized_geometry_trial'),'items':results,'photorealApproved':False,'approved':False,'placementAllowed':False},indent=2)+'\n')
 print('UNAPPROVED_PBR_PREVIEWS',m['lane'],len(results))
