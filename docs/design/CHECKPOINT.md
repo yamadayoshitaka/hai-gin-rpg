@@ -1081,3 +1081,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit ca712565：`audit_phase1_pbr_geometry.py`を新設。198 GLBの3LOD構造を読み込み、頂点/三角形/メッシュ/テクスチャ数を候補別集計。surface-only試作の意味的な写実不足をカテゴリ別に明示し、正式合格とはしない。
 - commit 2f73eecb：7独立ジョブの`dev2-phase1-pbr-semantic-geometry-audit.yml`を新設、Run 52091070652 queued。未成功の監査結果は完了扱いしない。
 - 残り：カテゴリ固有の立体造形、実レンダリング画像の人手審査、個別候補承認、正本2D保存と3D公開。旧環境・承認ゲート・最大5回履歴を保護。
+
+## 2026-12-27 形状監査成功・立体造形3並列試作開始
+- Run 52091070652：7/7 success。66候補×3LODの198 PBR GLB構造・カテゴリ別意味形状不足を監査した。写実合格とは判定していない。
+- commit 2c97f2ab：`build_phase1_semantic_trials.py`新設。既存PBR埋込GLBを元にvegetationは茎＋葉の立体メッシュ、roadは道路両側の支柱・ガードレール、waterは流れ方向の立体フォームをLOD密度別に追加。あくまで形状改善の試作で、葉・水・ガードレールの写実完成や物理・アニメーション実装を意味しない。
+- commit 7751d387：`dev2-phase1-semantic-geometry-trials.yml`を新設。vegetation/road/waterの3独立Blenderジョブ、候補ごとnear/mid/farを実GLB出力・検証・artifact保存。Run 52091252300 in_progress、成功未確認。
+- 依存は各レーン内のみ。品質審査・正式承認・2D配置は未実施。旧ブランチとregistryを変更せず、回帰履歴を保護。
