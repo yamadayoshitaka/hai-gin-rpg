@@ -1,3 +1,8 @@
+## 2026-12-28 198 GLB artifact visual and SHA audit (49eb9d74)
+- Downloaded all seven Run 52125985595 artifact ZIPs. Inspected 28 PNG renders; GLB header, byte length and manifest SHA256 21/21 PASS (7 candidates x 3 LOD). Source manifests inspected, independent upstream source validation outstanding.
+- Image findings: BOULDER appearance promising but game/device gate pending; LEAF_LITTER and SCATTERED_PEBBLES HOLD; FERN, PATH_FOOT, FOREST_GRASS, RIVERBANK REJECT. FERN near/mid/far triangles all 784, not effective LOD reduction.
+- No fresh GLB rebuild, CI run, new revision, formal approval, placement or publication. Remaining 59 candidates pending. See docs/design/DEV2-198-ARTIFACT-IMAGE-AUDIT-20261228.md. All legacy and quality gates protected.
+
 ## 2026-12-28 198 GLB 7-lane GitHub audit (93ee3c85)
 - Actions 52125985595: 7/7 success, 7 artifacts unexpired (2027-01-17 UTC); head ca565392. CI technical success only.
 - Source-backed pilot 7 candidates / 21 unique LOD slots, 30 GLB outputs including nine revised outputs, 40 PNG documented; formal approval/registry/2D/3D all zero. 59 candidate slots pending.
