@@ -1,0 +1,36 @@
+name: DEV2 phase one PBR semantic geometry audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-pbr-semantic-geometry-audit.yml'
+      - 'dev2-modules/objects/map-tiles/audit_phase1_pbr_geometry.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52088514872
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-pbr-glb-trial-${{ matrix.lane }}
+          path: ${{ runner.temp }}/glb
+      - name: Inspect GLB topology and flag semantic geometry gaps
+        run: |
+          python3 dev2-modules/objects/map-tiles/audit_phase1_pbr_geometry.py --input "$RUNNER_TEMP/glb" --backlog dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json --lane "${{ matrix.lane }}" --output "$RUNNER_TEMP/semantic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-unapproved-pbr-semantic-audit-${{ matrix.lane }}
+          path: ${{ runner.temp }}/semantic/
+          retention-days: 21
