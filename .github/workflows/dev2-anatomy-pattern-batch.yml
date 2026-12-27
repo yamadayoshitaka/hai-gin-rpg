@@ -1,0 +1,32 @@
+name: DEV2 anatomical pattern batch
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/anatomy_pattern_batch.py'
+      - 'dev2-modules/characters/mannequin/test_anatomy_pattern_batch.py'
+      - '.github/workflows/dev2-anatomy-pattern-batch.yml'
+permissions:
+  contents: read
+jobs:
+  pattern-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [female, male, proportions]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test anatomical and image-fit schema
+        run: |
+          cd dev2-modules/characters/mannequin
+          python3 -m unittest -v test_anatomy_pattern_batch test_image_mesh_contract test_hair_customization
+      - name: Build unapproved variant data
+        run: |
+          python3 dev2-modules/characters/mannequin/anatomy_pattern_batch.py --out /tmp/dev2-anatomy-${{ matrix.family }} --limit 24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-anatomy-${{ matrix.family }}-unapproved
+          path: /tmp/dev2-anatomy-${{ matrix.family }}/
+          retention-days: 7
