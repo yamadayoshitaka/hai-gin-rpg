@@ -91,7 +91,7 @@ jobs:
             exit 0
           fi
           mkdir -p "$RUNNER_TEMP/regression-r1" "$RUNNER_TEMP/regression-evidence-r1"
-          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/regression-r1" --lane "$LANE" --revision 1
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/regression-r1" --lane "$LANE" --revision 1 --diagnostics "$RUNNER_TEMP/evidence/combined-regression.json"
           python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$RUNNER_TEMP/regression-r1" --output "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --lane "$LANE"
           V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
           python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
@@ -119,7 +119,7 @@ jobs:
             model_dir="$RUNNER_TEMP/regression-r$revision"
             evidence_dir="$RUNNER_TEMP/regression-evidence-r$revision"
             mkdir -p "$model_dir" "$evidence_dir"
-            blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$model_dir" --lane "$LANE" --revision "$revision"
+            blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$model_dir" --lane "$LANE" --revision "$revision" --diagnostics "$previous"
             python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$model_dir" --output "$model_dir/mobile-preflight.json" --lane "$LANE"
             V2_INPUT="$model_dir" V2_OUTPUT="$evidence_dir" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
             python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$evidence_dir/free-visual-qa.json" --mobile "$model_dir/mobile-preflight.json" --output "$evidence_dir/combined-regression.json"
