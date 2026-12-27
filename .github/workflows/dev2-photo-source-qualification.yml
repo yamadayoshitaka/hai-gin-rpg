@@ -1,0 +1,37 @@
+name: DEV2 independent source qualification after review
+on:
+  push:
+    branches: [dev2-all-assets-parallel-20261227]
+    paths: ['dev2-modules/objects/unified/engine/nature/photo_source_qualification.py']
+permissions:
+  contents: read
+jobs:
+  originals:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+  source:
+    if: github.run_attempt == 1
+    needs: originals
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [ice, vegetation, roadside]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse available dependencies
+        run: python -c 'import PIL,numpy' || python -m pip install Pillow numpy
+      - name: Fetch exact source photographs and PBR inputs
+        run: python dev2-modules/objects/unified/engine/nature/photo_source_qualification.py '${{ matrix.group }}' "$RUNNER_TEMP/qualification"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-photo-source-${{ matrix.group }}
+          path: ${{ runner.temp }}/qualification
+          if-no-files-found: error

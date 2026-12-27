@@ -981,3 +981,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - CI 52045048944 の原本51 GLB照合成功。旧job 160919346949 はBlender準備中でレンダー未開始、新jobは旧停止確認ゲートで待機（2026-12-27時点）。旧ジョブのログAPIは未完成で404、失敗確定前に重複生成しない。荒地回帰4/5を維持。
 - 正確な候補metadataを再取得して独立7件を確認：広葉樹/針葉樹は写真PBR・Cycles実画像・個別ビューア・実機性能が未検証（16,740/19,320 triangles）、ガードレールはstructured_prototype、registrationReady=false。写真PBR研究4件は継ぎ目・写実実画像・Pixel 8aの検証不足、registrationReady=false。承認済みとして扱わない。既存正式配置0、登録候補26件承認0。
 - 荒地が完全候補を出力し、実際の手動審査で不合格が確定した場合のみ、単一専用manifestのpushで該当CI 52045048944のartifactをSHA照合して最終履歴を登録する専用stageを準備。現時点ではmanifestなし、起動なし、原本/正式配置/公開は不変。登録の場合のみ保護18件54 GLBへ拡張する。
+
+
+### 2026-12-27 荒地最終登録確定・次の原材料品質ゲート
+- CI 52045048944 complete/success、artifact 17950870216 ZIP SHA256 d5392baa9baca203c2a5454edd35c79e35942bb98b3ab04d369a861c1d83fc3d、実GLB3件と実PNG/JPG5視点の一致を確認。礫/凹凸改善は確認したが地形の起伏、礫の立体密度/LOD外観、平板な外周が残るため第5回不合格。専用バッチ `.github/workflows/dev2-stage-held-wasteland.yml`、manifest `held-wasteland-reviewed.json`、stage CI 52046602434 success。登録commit 682ff39c1cb50c3906d5753525c5c0bc01ef7552、register 26件承認0・荒地5/5・凍結18件54 GLBを再取得確認。正式2D・統合・公開は変更なし。
+- 氷は4/5を保持。固体氷の実写真としてTed.nsのバイカル湖上空写真（CC BY 4.0、元ページ https://commons.wikimedia.org/wiki/File:Трещина_на_льду_Байкала.jpg ）とJenn Richardsonの氷洞写真（CC0、 https://commons.wikimedia.org/wiki/File:Ice_Texture.jpg ）を原典で目視。前者はテクスチャ候補、後者は厚み/光学参照のみ。原本SHA1・寸法・サイズ固定で回収し、色の境界補正と亀裂マスク、normal/roughness仮説を分離する研究コードを新設。実測PBRではないため現行正式stageのCC0/ambientCGの出典ゲートは変更せず、最終回のGLB生成・承認は未実施。実写真入力と仮説マップを別々にレビューする。
+- 独立並列の写真入力準備として植生Bark005/LeafSet030と道路設備Wood080/Rock051（CC0）を既存取り込み器で照合し、氷と3ジョブ並列。ガードレール金具の適切な写真素材と樹種/幹枝葉造形は未確定。研究CIはread-only、原本54 GLB照合、原本・回帰数・正式2D/公開無変更、出典欠落時停止。既存品質基準は維持する。
