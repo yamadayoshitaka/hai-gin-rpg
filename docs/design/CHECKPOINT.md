@@ -1040,3 +1040,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run 52087902293：road/terrain/vegetation/detail/water/reliefの6レーンsuccess、transitionのみin_progress（最終照会時）。PNG artifactの出力を確認。全7完了は未確認。
 - 前回の`libEGL.so.1`不足はcommit 763c9d9fで修正。GLB読み込み→Blenderレンダリング→PNG証跡出力が複数レーンで成功。
 - 次段階は既存`unified/engine/nature/build_nature_blender.py`のCC0写真PBR（color/normal/roughness）を活用し、形状試作と分離した写実専用候補を生成すること。現試作PNGは写実審査の合格証拠ではない。
+
+## 2026-12-27 66件幾何画像7/7完走・写真PBR実ファイル回収バッチ開始
+- Run 52087902293：66候補near GLBのPNG画像生成、7/7レーンsuccess、7件の画像artifact存在を確認。これらは灰色の形状確認用であり写実承認不可。
+- commit b60357b1：`.github/workflows/dev2-phase1-pbr-source-download.yml`追加。7レーンでPoly Haven公式CC0 texture catalog/files APIを照会、カテゴリ別に実際のBase Color/Normal/Roughness 1k/2kファイルをダウンロードし、SHA256・公式URL・サイズ・候補IDをartifactに記録。候補マッチは暫定で個別素材ライセンス/適合性は人手確認待ち。各レーン1素材の試行であり66件の本番素材確保を意味しない。
+- 新PBR素材回収Run 52088234487 queued。取得成功・素材品質・本番GLBへの埋込は未確認。registry/2D/3Dの変更なし、approved/placementAllowedはfalse。
