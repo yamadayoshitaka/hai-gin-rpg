@@ -276,7 +276,7 @@ test('candidate GLB viewer explicitly distinguishes LOD registration from actual
  assert(page.includes('未承認候補：GLB形状・LOD・参考画像の閲覧のみ可能'));
  assert(page.includes('LOD登録値（生成記録・実機性能ではありません）'));
  assert(page.includes("Number.isFinite(r?.triangles)"));
- assert(page.includes("const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels"));
+ assert(page.includes("const availableLods=item.temporaryApproval===true&&item.lodModels?item.lodModels:item.status==='candidate'?item.candidateLodModels:item.lodModels"));
  assert(page.includes('GLB実体確認済み・3D読込中'));
 });
 
@@ -307,7 +307,7 @@ test('inventory review links use registered GLB path and graph for every categor
 
 test('inventory never advertises an absent near/mid/far GLB LOD',()=>{
  const page=read('registry.html');
- assert(page.includes("const lod=(x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level]"));
+ assert(page.includes("const lod=(x.temporaryApproval===true&&x.lodModels?x.lodModels:x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level]"));
  assert(page.includes("if(lod?.repoPath)a.append(link("));
  assert(!page.includes("for(const level of ['near','mid','far'])a.append(link("));
 });

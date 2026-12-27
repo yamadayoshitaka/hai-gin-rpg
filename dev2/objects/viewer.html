@@ -74,7 +74,7 @@ if(item.categoryId==='map_tile'){
  document.getElementById('review-mode').textContent='写実品質: '+(approved?'合格・2D配置可能':'未合格・2D配置禁止')+' / '+fields.map(([name,ok])=>name+':'+(ok===true?'合格':ok===false?'不合格':'未審査')).join(' / ')+' / 証拠: '+(q.evidence||'未登録');
 }
 const params=new URLSearchParams(location.search);
-const availableLods=item.status==='candidate'?item.candidateLodModels:item.lodModels;
+const availableLods=item.temporaryApproval===true&&item.lodModels?item.lodModels:item.status==='candidate'?item.candidateLodModels:item.lodModels;
 if(item.status==='candidate'){
  const banner=document.createElement('p');banner.setAttribute('role','status');banner.textContent='未承認候補：GLB形状・LOD・参考画像の閲覧のみ可能。2D配置・物理実行・品質合格扱いは禁止。';banner.style.cssText='padding:8px 12px;border:1px solid #8b7845;border-radius:6px;margin:8px 12px';document.getElementById('review-mode').after(banner);
 }
@@ -103,12 +103,12 @@ let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
 const level=new URLSearchParams(location.search).get('lod');
 if(level){
  if(!['near','mid','far'].includes(level))throw Error('不正なLOD');
- const lod=item.status==='candidate'?item.candidateLodModels:item.lodModels;
+ const lod=item.temporaryApproval===true&&item.lodModels?item.lodModels:item.status==='candidate'?item.candidateLodModels:item.lodModels;
  if(!lod?.[level]?.repoPath)throw Error('指定LOD未登録');
  path=lod[level].repoPath;
 }
 if(path?.startsWith('dev2-modules/objects/'))path=path.slice('dev2-modules/objects/'.length);
-if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates)|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
+if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates|temporary-glb)|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
 const candidateURL=new URL('./'+path,location.href);
 if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
