@@ -952,3 +952,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `.github/workflows/dev2-phase1-world-nature-qa.yml`（commit e02b530c）で7カテゴリを並列検証。成功してもGLB制作・品質承認・2D配置完了ではない。
 - 完了ゲート：P1-01世界/大陸定義、P1-02チップ計画、P1-03商用可PBR実GLB/LOD、P1-04個別実画像目視とオブジェクト一覧承認、P1-05承認品のみ2D保存→3D反映・端末性能検証。P1-03〜05未完了。
 - 旧環境・既存原本・回帰5回履歴を保護。世界200区画はエリンドル限定の非正本試案。他大陸の区画数や正式2D配置は未決定。
+
+## 2026-12-27 第一フェーズ制作タスク具体化
+- 第一フェーズ7並列計画QA Run 52085860214 success。大陸階層QA Run 52085615664 success、統合Run 52085842882 success、承認データ契約Run 52085843075 success。
+- `dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json`（commit 831ce36b）を追加。既存レシピに対応しない66種をID別の制作タスクへ分解（地表7、起伏12、植生7、水11、道路10、境界14、装飾5）。全件新規候補ID、生成器種別、商用ライセンスの出典、近中遠LOD、実画像の目視品質審査、Pixel 8a性能、回帰5回上限を必須化。
+- 本タスクは制作仕様の定義であり、素材ライセンス確認・Blender実GLB生成・品質承認は未実施。sourceLicenseVerified=false / approved=false / placementAllowed=false を維持。7独立レーンは原本と履歴を保護し、共通registry/2D保存の段階のみ同期する。
