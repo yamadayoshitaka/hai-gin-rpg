@@ -2,7 +2,8 @@
 Does not export models or grant approval. Coordinates are glTF world X,Z."""
 import hashlib,json,struct,sys
 from pathlib import Path
-def extract(path):
+def extract(path,steps=16):
+ assert steps in (16,32), 'unsupported runtime grid'
  b=Path(path).read_bytes()
  assert b[:4]==b'glTF'
  n,typ=struct.unpack_from('<II',b,12);assert typ==0x4e4f534a
@@ -20,8 +21,7 @@ def extract(path):
   assert abs(u-(x+2)/2)<1e-4 and abs(v-z/2)<1e-4,'unexpected source UV'
   key=(round(x,4),round(z,4));assert key not in grid or abs(grid[key]-y)<1e-6
   grid[key]=y
- steps=16
  h=[round(grid[(round(-2+4*x/steps,4),round(-2+4*z/steps,4))],6) for z in range(steps+1) for x in range(steps+1)]
  assert all(abs(h[z*(steps+1)+x])<1e-5 for z in range(steps+1) for x in range(steps+1) if x in (0,steps) or z in (0,steps))
  return {'sourceSha256':hashlib.sha256(b).hexdigest(),'steps':steps,'heightSamples':h,'uvRepeatPer4m':2}
-if __name__=='__main__':print(json.dumps(extract(sys.argv[1])))
+if __name__=='__main__':print(json.dumps(extract(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 16)))

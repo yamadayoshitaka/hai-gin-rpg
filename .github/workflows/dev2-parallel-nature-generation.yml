@@ -20,6 +20,7 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/build_nature_blender.py'
       - 'dev2-modules/objects/unified/engine/nature/blender_geometry_smoke.py'
       - 'dev2-modules/objects/unified/engine/nature/stage_candidates.py'
+      - 'dev2-modules/objects/unified/engine/nature/extract_runtime_relief.py'
       - 'dev2-modules/objects/unified/engine/nature/candidate_policy.py'
       - 'dev2-modules/objects/unified/engine/nature/run_candidate_batch.py'
       - '.github/actions/setup-blender-glb/action.yml'
@@ -196,6 +197,8 @@ jobs:
           retention-days: 14
 
   register-unapproved-candidates:
+    outputs:
+      registered_sha: ${{ steps.commit.outputs.registered_sha }}
     needs: [plan, geometry-smoke, build-candidates]
     if: ${{ always() && needs.plan.result == 'success' && needs.geometry-smoke.result == 'success' }}
     concurrency:
@@ -235,6 +238,7 @@ jobs:
           python dev2-modules/objects/unified/engine/nature/release_gate.py
           node --test dev2-modules/objects/object-graph.test.mjs dev2-modules/objects/object-graph-ui.test.mjs dev2-modules/objects/map-studio/rebuild.test.mjs
       - name: Commit unapproved candidates without overwriting accepted assets
+        id: commit
         run: |
           set -euo pipefail
           git config user.name github-actions
@@ -244,9 +248,46 @@ jobs:
           git commit -m "Register parallel nature candidates for individual GLB visual review"
           git pull --rebase origin "$GITHUB_REF_NAME"
           for attempt in 1 2 3; do
-            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then echo "registered_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep $((attempt * 3))
             git pull --rebase origin "$GITHUB_REF_NAME"
           done
           echo 'Candidate commit push failed after bounded retries' >&2
           exit 1
+
+  cobblestone-final-seam-review:
+    needs: [plan, register-unapproved-candidates]
+    if: github.ref_name == 'dev2-all-assets-parallel-20261227' && needs.register-unapproved-candidates.outputs.registered_sha != '' && contains(needs.plan.outputs.matrix, 'cobblestone')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.register-unapproved-candidates.outputs.registered_sha }}
+          persist-credentials: false
+      - name: Verify registered final cycle and SHA-bound profile
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          row=next(r for r in json.loads((root/'registry.json').read_text())['items'] if r['id']=='NATURE_REBUILD_COBBLESTONE')
+          assert row['photorealRevisionCycle']==5 and row['visualReview']=='pending' and row['status']=='candidate' and row['approved'] is False and row['active'] is False
+          profile=row['runtimeRelief']
+          assert profile['steps']==32 and len(profile['heightSamples'])==1089 and profile['sourceSha256']==row['candidateRevision']
+          PY
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Render original mixed LODs and the candidate runtime 32-grid
+        run: |
+          set -euo pipefail
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_seam_review.py -- --root dev2-modules/objects --asset NATURE_REBUILD_COBBLESTONE --output "$RUNNER_TEMP/final-cobblestone" --allow-pending
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_seam_review.py -- --root dev2-modules/objects --asset NATURE_REBUILD_COBBLESTONE --output "$RUNNER_TEMP/final-cobblestone/runtime" --allow-pending --canonical-runtime
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-cobblestone-seam-review
+          path: ${{ runner.temp }}/final-cobblestone
+          if-no-files-found: warn
+          retention-days: 14

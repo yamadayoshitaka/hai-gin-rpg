@@ -9,10 +9,11 @@ p.add_argument('--root',type=Path,required=True)
 p.add_argument('--asset',required=True)
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--canonical-runtime',action='store_true')
+p.add_argument('--allow-pending',action='store_true',help='Review evidence only, never grants approval')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 root=a.root.resolve();a.output.mkdir(parents=True,exist_ok=True)
 row=next(r for r in json.loads((root/'registry.json').read_text())['items'] if r['id']==a.asset)
-assert row['status']=='candidate' and row['approved'] is False and row['visualReview']=='seam_review_pending'
+assert row['status']=='candidate' and row['approved'] is False and row['visualReview'] in (('seam_review_pending','pending') if a.allow_pending else ('seam_review_pending',))
 assert row['categoryId']=='map_tile'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 report={'asset':a.asset,'candidateRevision':row['candidateRevision'],'approved':False,'mobileDeviceTested':False,'instances':[]}

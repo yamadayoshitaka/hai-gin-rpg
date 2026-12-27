@@ -4,6 +4,7 @@ No artistic approval, no placement, no fallback, no mutation of existing non-nat
 import argparse, hashlib, json, shutil, struct
 from pathlib import Path
 from candidate_policy import candidate_decision
+from extract_runtime_relief import extract
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -77,6 +78,8 @@ def stage(output,root=ROOT,keys=None):
     registry=root/'registry.json';data=json.loads(registry.read_text())
     # Validate ALL outputs before modifying any registry files.
     rows=[(r,validate(output/r['key'],r)) for r in recipes]
+    # Extract the exact hash-bound runtime shape before writing any candidates.
+    runtime_profiles={r['key']:extract(output/r['key']/'near.glb',32) for r,_ in rows if r['key']=='cobblestone'}
     by_id={r['id']:r for r in data['items']}
     if len(by_id)!=len(data['items']):raise ValueError('DUPLICATE_MASTER_ID')
     # Identical GLB output is not a new artistic revision. Keep its review cycle intact.
@@ -149,7 +152,12 @@ def stage(output,root=ROOT,keys=None):
              'dimensions':{'width':1 if plant else 4,'depth':1 if plant else 4,'height':3.6 if shape=='waterfall' else 1 if prop else .3}}
         if previous.get('reviewHistory'):
             row['reviewHistory']=previous['reviewHistory'][-5:]
+        if previous.get('seamReviewHistory'):
+            row['seamReviewHistory']=previous['seamReviewHistory'][-5:]
         if meta.get('surfaceRelief') is not None:row['surfaceRelief']=meta['surfaceRelief']
+        if key in runtime_profiles:
+            assert runtime_profiles[key]['sourceSha256']==row['candidateRevision']
+            row['runtimeRelief']=runtime_profiles[key]
         if water:
             row['materialCandidateRequirements']={'surfaceType':'water','materialName':'WaterOpticalSurface','transparent':True,
               'geometry':'vertical' if shape=='waterfall' else 'horizontal','flowDirection':'placement','flowSpeedMps':3 if shape=='waterfall' else 1.4,'runtimeEnabled':True}

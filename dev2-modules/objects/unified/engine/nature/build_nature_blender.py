@@ -87,7 +87,14 @@ def terrain_point(recipe,sample,u,v):
     # meaningful landform relief; no generated replacement texture is used.
     broad=field((x*1.1,y*1.1,2)); fine=field((x*4.5,y*4.5,23))
     if key=='cobblestone':
-        detail=3.15*micro+.018*broad+.009*fine
+        # Final cobblestone revision: preserve the photographed mortar layout.
+        # Smooth contrast through the source displacement separates low joints
+        # from rounded stone crowns instead of adding unrelated procedural stones.
+        raw=sample(u*repeat,v*repeat)
+        t=max(0.,min(1.,(raw+.14)/.30))
+        crown=t*t*(3.-2.*t)-.5
+        detail=.21*raw+.115*crown+.010*broad+.004*fine
+        detail=max(-.12,min(.13,detail))
     elif key=='forestfloor':
         detail=1.45*micro+.105*broad+.035*fine
     elif key=='sand':
@@ -670,6 +677,12 @@ def run(recipe):
         mat=photo(folder/'lod'/level,'CC0_'+recipe['source']);s=recipe['shape']
         if recipe['key'] in ('cobblestone','forestfloor','wasteland','lava','sand','snow','mud','cliff'):
             n={'near':96,'mid':40,'far':16}[level]
+        if recipe['key']=='cobblestone':
+            # Retain the source normal/roughness/color; reduce double-counting
+            # of slopes already represented by the geometry, without erasing grain.
+            normal=next(node for node in mat.node_tree.nodes if node.bl_idname=='ShaderNodeNormalMap')
+            normal.inputs['Strength'].default_value=0.9
+            material_evidence[level]={'heightSource':'verified_photo_displacement','normalStrength':0.9,'uvRepeatPer4m':2}
         if recipe['key']=='lava':material_evidence[level]={'emission':lava_emission(mat,folder/'lod'/level)}
         shader=mat.node_tree.nodes.get('Principled BSDF')
         if recipe['key'] in ('mud','ice','lava'):

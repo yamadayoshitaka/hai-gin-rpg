@@ -91,3 +91,12 @@ test('hash-bound dense GLB relief keeps 16-grid shape, UV scale and shared edge 
  assert.equal(groundAt({width:2,height:1,cellSizeM:4,cells:c.walkCells},new Map(),2,2),.22);
  const stale=mapPreviewObjects({items:[{...a,candidateRevision:'b'.repeat(64)}]});assert.equal(compilePlacements([placement('dense',0,0)],stale,{width:1,height:1,cellSizeM:4}).terrain[0].indices.length/3,32);
 });
+
+test('32-grid photo relief matches 16-grid boundary and exact walk height',()=>{
+ const hash='c'.repeat(64),mk=(id,steps)=>item(id,'approved',{candidateRevision:hash,runtimeRelief:{sourceSha256:hash,steps,heightSamples:Array((steps+1)**2).fill(.07),uvRepeatPer4m:2}});
+ const c=compilePlacements([placement('stone',0,0),placement('other',1,0)],mapPreviewObjects({items:[mk('stone',32),mk('other',16)]}),{width:2,height:1,cellSizeM:4});
+ const a=c.terrain.find(t=>t.assetId==='stone'&&!t.surfaceRole),b=c.terrain.find(t=>t.assetId==='other'&&!t.surfaceRole);
+ assert.equal(a.indices.length/3,2048);assert.equal(b.indices.length/3,512);assert.equal(c.walkCells[0].surfaceRelief.length,1089);
+ for(let j=0;j<=16;j++){const i=(j*2*33+32)*3,k=j*17*3;assert.deepEqual(a.vertices.slice(i,i+3),b.vertices.slice(k,k+3));assert.deepEqual(a.normals.slice(i,i+3),b.normals.slice(k,k+3));}
+ assert.equal(groundAt({width:2,height:1,cellSizeM:4,cells:c.walkCells},new Map(),2,2),.07);
+});

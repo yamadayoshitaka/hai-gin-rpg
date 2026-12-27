@@ -85,7 +85,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "seam_review_pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=PavingStones070_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -270,6 +270,21 @@
           "canonicalTriangles": 2048,
           "sourceEdgeHeightErrorM": 0,
           "reason": "元GLB周期と16格子で立体感は回復、混合LODの段差は見えない。ただし近景の個別石の厚みや角の立体感が原本より低く、正式品質未達。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "rejected_final_revision_requested",
+          "reviewer": "ChatGPT",
+          "runId": 52037381501,
+          "artifactId": 17947056151,
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "CI画像の石個々の厚み不足。第5回のみ、原典変位コントラストと32格子を改善。",
           "deviceTested": false
         }
       ],
