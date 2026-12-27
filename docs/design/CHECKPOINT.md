@@ -1,3 +1,7 @@
+## 2026-12-28 — V4 顔構造改修（銀髪正面参考・未承認）
+- [MANNEQUIN-V4-STRUCTURE.md](MANNEQUIN-V4-STRUCTURE.md) に設計、既存履歴保護、12追加構造制御、実皮膚縁根付きまつ毛、虹彩/眉/毛流、検査および制約を集約。通常CIは旧5回探索ではなく単発構造候補、legacy-fiveは手動維持。
+- ローカル実GLB・再読み込み・Cycles正面と同一GLB髪なし正面を確認。13,380頂点／13,378クアッド、非多様体0、163骨、126モーフ（部分鎖定素材）、面反転0、左右独立・人体不変。目開口縦横比0.371→0.289。髪・皮膚・口鼻の写実/類似性は未合格。405,820三角形の高品質原本候補でPixel 8a/LOD・全素材CI未確認。registry/2D/公開は変更せず、旧ライン維持。
+
 ## 2026-12-28 — Phase1 198枠の先行仮登録（正式品質承認と分離）
 - `dev2-modules/objects/map-tiles/phase1-temporary-catalog.json` に66種類×3 LOD=198枠を永続化（58abcec2）。候補IDは既存V1を継承し、正式registry 28件は変更しない。各LODの実GLBパスは未検証のためnull、placementReady=false。正式 photorealApproved=false。
 - 既存2Dのコンボはこの仮承認台帳を読込（a7d4be9b）、各名称に「（仮）」を付け、実GLB未接続には「［GLB未接続］」を表示。未接続候補は配置可能資産mapに含めず、偽のGLB参照を生成しない。

@@ -1,6 +1,12 @@
 name: DEV2 mannequin V4 candidate (no publication)
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Candidate build mode
+        type: choice
+        options: [structure, legacy-five]
+        default: structure
   push:
     branches: [dev2-objects]
     paths:
@@ -10,11 +16,9 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        lod: [0]
-        preset: [preset_silver_front_reference_trial_02.json]
+    env:
+      MODE: ${{ inputs.mode || 'structure' }}
+      PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || 'preset_silver_structure_r1.json' }}
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender 4.3+ or use pinned free Blender
@@ -36,56 +40,45 @@ jobs:
         with:
           path: /tmp/dev2-v4-assets
           key: v4-cc0-${{ hashFiles('dev2-modules/characters/mannequin/v4/assets.lock.json') }}
-      - name: Validate V4 fitting code and candidate presets before rendering
-        run: |
-          set -euo pipefail
-          python3 -m py_compile dev2-modules/characters/mannequin/v4/generate_v4.py dev2-modules/characters/mannequin/v4/texture_v4.py dev2-modules/characters/mannequin/v4/make_textures.py dev2-modules/characters/mannequin/v4/qa_v4.py dev2-modules/characters/mannequin/v4/fit_geometry.py dev2-modules/characters/mannequin/v4/fit_landmarks.py dev2-modules/characters/mannequin/v4/extract_face_landmarks.py dev2-modules/characters/mannequin/v4/model_data.py dev2-modules/characters/mannequin/v4/parameter_sensitivity.py dev2-modules/characters/mannequin/v4/overlay_face_qa.py dev2-modules/characters/mannequin/v4/regress_render_ratios.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          root=Path("dev2-modules/characters/mannequin/v4")
-          for name in ("preset_female.json","preset_silver_reference_candidate.json","preset_silver_ai_visual_trial.json","preset_silver_measured_trial_01.json","preset_silver_front_reference_trial_01.json","preset_silver_front_reference_trial_02.json"):
-              cfg=json.loads((root/name).read_text())
-              assert isinstance(cfg.get("shape",{}),dict)
-              assert all(isinstance(v,(int,float)) and -1<=v<=1 for v in cfg["shape"].values())
-          print("V4 fitting syntax and preset range preflight passed")
-          PY
-      - name: License-locked anatomy, generate and reimport candidate
-        env:
-          LOD: ${{ matrix.lod }}
-          PRESET: ${{ matrix.preset }}
+      - name: Validate code and fetch hash-locked anatomy assets
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
+          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py fetch_assets.py
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
-          mkdir -p "/tmp/v4-lod$LOD"
-          python3 parameter_sensitivity.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out "/tmp/v4-lod$LOD/face_control_sensitivity.json"
-          python3 make_textures.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/dev2-v4-textures
-          morph=none
-          opts=()
-          if [ "$LOD" = 0 ]; then morph=all; opts=(--render); fi
-          blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
-          blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-lod$LOD/mannequin_v4_lod$LOD.glb" "/tmp/v4-lod$LOD/roundtrip.json"
-      - name: Reference-driven 5 sequential GLB optimization iterations
-        if: ${{ matrix.lod == 0 }}
-        timeout-minutes: 330
-        env:
-          PRESET: ${{ matrix.preset }}
+      - name: Generate structural candidate with editable morphs and render real exported GLB
+        if: env.MODE == 'structure'
+        timeout-minutes: 25
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          # A metadata JSON is not the image. Never run fake image matching.
-          test -s reference_silver_front.png || { echo 'BLOCKED: actual approved reference image is missing from runner'; exit 1; }
+          mkdir -p /tmp/v4-structure
+          python3 test_face_structure.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/v4-structure/structure_test.json
+          python3 make_textures.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/dev2-v4-textures
+          blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out /tmp/v4-structure --lod 0 --morph-set all --save-blend
+          blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/roundtrip.json
+          blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_glb.png
+          blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_no_hair.png --hide-hair
+          cp "$PRESET" /tmp/v4-structure/preset.json
+      - name: Preserve legacy five-iteration experiment when explicitly selected
+        if: env.MODE == 'legacy-five'
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          cd dev2-modules/characters/mannequin/v4
+          test -s reference_silver_front.png
           python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-5 --iterations 5
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.MODE == 'structure'
+        with:
+          name: mannequin-v4-structure-unapproved
+          path: /tmp/v4-structure
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && env.MODE == 'legacy-five'
         with:
           name: mannequin-v4-5-iteration-results
           path: /tmp/v4-5
           if-no-files-found: warn
           retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mannequin-v4-unapproved-${{ matrix.preset }}-lod-${{ matrix.lod }}
-          path: /tmp/v4-lod${{ matrix.lod }}
-          if-no-files-found: error

@@ -7,6 +7,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
 from model_data import *
+from face_structure import deform as deform_face, rim as anatomical_rim, metrics as face_metrics, SCHEMA as FACE_SCHEMA
 # textures are created with host Python before Blender; portable on system NumPy/Pillow.
 def material(n,color,rough=.48,texture=None,normal=None,rough_map=None):
     m=bpy.data.materials.new(n);m.diffuse_color=(*color,1);m.use_nodes=True;n=m.node_tree.nodes;b=n.get('Principled BSDF')
@@ -168,7 +169,7 @@ def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
     f.append(tuple(off+k for k in range(side_count-1,-1,-1)))
     f.append(tuple(off+(len(pts)-1)*side_count+k for k in range(side_count)))
 
-def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
+def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes,brow_mat=None):
     ret=[];rnd=random.Random(715);collision_report={}
     def front_at(x,z):
         loc,n,_,_=bvh.ray_cast(Vector((x,-.60,z)),Vector((0,1,0)),1)
@@ -181,7 +182,7 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
         eye_faces=[tuple(p.vertices) for p in eye_obj.data.polygons]
         eye_bvh=BVHTree.FromPolygons(eye_vertices,eye_faces,all_triangles=False)
         eye_front=min(v.y for v in eye_vertices)
-        side_stats={'rays':0,'hits':0,'corrected':0,'remaining_penetrations':0}
+        side_stats={'rays':0,'hits':0,'corrected':0,'remaining_penetrations':0,'root_surface_max_m':0.0}
         def project_lid(pt,clearance,thickness):
             # Query the actual morphed eyeball mesh, not a nominal sphere.
             origin=Vector((pt.x,eye_front-.03,pt.z))
@@ -201,8 +202,14 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
             group='helper-'+side.lower()+'-eyelashes-'+('2' if upper else '1')
             ids,_,_=subset(groups,[group]);q=world[ids]; # helper curve follows the morph
             # Centers of binned eyelash proxy vertices form root path.
-            q=q[np.argsort(q[:,0])];bins=np.array_split(q,12)
-            roots=np.array([a[np.argmin(a[:,1])] if len(a) else q[0] for a in bins]);order=np.argsort(roots[:,0]);roots=roots[order]
+            if cfg.get("anatomical_lash_roots",False):
+                # Correct root curve: actual skin-side rim, rather than the
+                # farthest anterior helper vertices (free eyelash tips).
+                roots=anatomical_rim(world,side,upper)
+                roots=roots[np.argsort(roots[:,0])]
+            else:
+                q=q[np.argsort(q[:,0])];bins=np.array_split(q,12)
+                roots=np.array([a[np.argmin(a[:,1])] if len(a) else q[0] for a in bins]);order=np.argsort(roots[:,0]);roots=roots[order]
             v=[];f=[]
             # Continuous eyelid margin tube: uses the morphed anatomical lash-root guide.
             # This fills visible gaps without changing the underlying face topology.
@@ -220,17 +227,37 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
             # Avoid an uncontrolled spherical projection at the fixed eye corners.
             eye_clearance=float(cfg.get('eyelid_clearance',.00035))
             if not .00015<=eye_clearance<=.0015:raise ValueError('eyelid clearance')
-            for j,pt in enumerate(margin_pts):
-                project_lid(pt,eye_clearance,.00055 if upper else .00040)
+            if not cfg.get("anatomical_lash_roots",False):
+                for j,pt in enumerate(margin_pts):
+                    project_lid(pt,eye_clearance,.00055 if upper else .00040)
             margin_r=[.00055 if upper else .00040 for _ in margin_pts]
-            add_strand(v,f,margin_pts,margin_r,6)
+            # With anatomically anchored lashes the continuous skin cage forms
+            # the lid rim. A separate dark tube at the outer helper tips is wrong.
+            if not cfg.get("anatomical_lash_roots",False):
+                add_strand(v,f,margin_pts,margin_r,6)
             for i in range(count):
                 t=(i+.5)/count;x=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,0]));z=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,2]))
                 y=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,1]));y+=.0003
-                start=project_lid(Vector((x,y,z)),eye_clearance,.00018);L=length*(.48+.55*math.sin(math.pi*t))*rnd.uniform(.8,1.15)
+                anatom=cfg.get("anatomical_lash_roots",False)
+                # Root stays at the original skin rim. Project each lash
+                # against the eyeball only by submillimetric clearance.
+                lash_radius=float(opt.get("radius",.00018))
+                if not .000045<=lash_radius<=.00025:raise ValueError("lash radius")
+                start=Vector((x,y-.00025 if anatom else y,z))
+                if anatom:
+                    loc,n,face,distance=bvh.find_nearest(start)
+                    if loc is None or distance>.0025:
+                        raise ValueError("Detached eyelash root")
+                    side_stats['root_surface_max_m']=max(side_stats['root_surface_max_m'],distance)
+                if not anatom:
+                    start=project_lid(start,eye_clearance,lash_radius)
+                L=length*(.48+.55*math.sin(math.pi*t))*rnd.uniform(.8,1.15)
                 d=1 if upper else -1;dx=(t-.5)*fan*L
                 pts=[start+Vector((dx*u,-L*(.72*u-.23*curl*u*u),d*L*(.30*u+.60*curl*u*u))) for u in np.linspace(0,1,6)]
-                add_strand(v,f,pts,[.00018*(1-u*.91) for u in np.linspace(0,1,6)],4)
+                if anatom:
+                    for j in range(1,len(pts)):
+                        project_lid(pts[j],eye_clearance,lash_radius)
+                add_strand(v,f,pts,[lash_radius*(1-u*.91) for u in np.linspace(0,1,6)],4)
             o=mesh('Lashes_'+key,v,f,mat);bind(o,rig,fixed='head');o['controls']=json.dumps(opt);ret.append(o)
         collision_report[side]=side_stats
         opt=cfg.get('brows',{}).get(side,{});count=int(opt.get('count',100));th=float(opt.get('thickness',.005));height=float(opt.get('height',.003));arch=float(opt.get('arch',.004));L=float(opt.get('length',.004))
@@ -255,7 +282,10 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
             taper=max(.12,math.sin(math.pi*t)**.65)
             z=ec.z+.020+height+arch*brow_guide(t)
             # Two interleaved follicle rows give continuous brow coverage.
-            row=(i%2-.5)*th*.27*taper
+            if cfg.get("anatomical_lash_roots",False):
+                row=(rnd.random()-.5)*th*.85*taper
+            else:
+                row=(i%2-.5)*th*.27*taper
             z+=row+(rnd.random()-.5)*th*.10*taper
             strand_length=L*(.48+.52*taper)*rnd.uniform(.92,1.08)
             pts=[]
@@ -265,7 +295,7 @@ def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
                 yy=front_at(xx,zz)-.0007
                 pts.append(Vector((xx,yy,zz)))
             add_strand(v,f,pts,[.00020*taper*(1-u*.80) for u in np.linspace(0,1,5)],4)
-        o=mesh('Eyebrow_'+side,v,f,mat);bind(o,rig,fixed='head');ret.append(o)
+        o=mesh('Eyebrow_'+side,v,f,brow_mat or mat);bind(o,rig,fixed='head');ret.append(o)
     if any(v['remaining_penetrations'] for v in collision_report.values()):
         raise ValueError('eyelid-eye clearance QA failed')
     for ob in ret:ob['eye_clearance_qa']=json.dumps(collision_report)
@@ -283,6 +313,9 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
         # Cast from outside inward to find the actual outer head surface.
         location,_,_,_=bvh.ray_cast(center+d*.32,-d,.55)
         return (location if location is not None else center+d*.092)+d*extra
+    if cfg.get('style')=='flow':
+        from hair_flow import build_flow
+        return build_flow(cfg,lod,at,mesh,bind,add_strand,material,rig)
     # Reusable hairstyle parameters: geometry is controlled by the character preset,
     # not by the identity or appearance of a reference photograph.
     hairline=float(cfg.get('hairline',0.))
@@ -369,10 +402,19 @@ def render(out,height,threads,close=True):
             scene.render.resolution_x=780;scene.render.resolution_y=900;target=Vector((0,-.012,height*.935));d.ortho_scale=.32*height/1.68;cam.location=(pos[0],pos[1],target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(out/(label+'.png'));bpy.ops.render.render(write_still=True)
 
 def main():
-    arg=argparse.ArgumentParser();arg.add_argument('--assets',required=True);arg.add_argument('--preset',required=True);arg.add_argument('--textures',required=True);arg.add_argument('--out',required=True);arg.add_argument('--lod',type=int,choices=[0,1,2],default=0);arg.add_argument('--render',action='store_true');arg.add_argument('--clay',action='store_true');arg.add_argument('--threads',type=int,default=4);arg.add_argument('--morph-set',choices=['all','expression','none'],default='all')
+    arg=argparse.ArgumentParser();arg.add_argument('--assets',required=True);arg.add_argument('--preset',required=True);arg.add_argument('--textures',required=True);arg.add_argument('--out',required=True);arg.add_argument('--lod',type=int,choices=[0,1,2],default=0);arg.add_argument('--render',action='store_true');arg.add_argument('--save-blend',action='store_true');arg.add_argument('--clay',action='store_true');arg.add_argument('--threads',type=int,default=4);arg.add_argument('--morph-set',choices=['all','expression','none'],default='all')
     a=arg.parse_args(sys.argv[sys.argv.index('--')+1:]);assets=Path(a.assets);data=assets/'makehuman/data';out=Path(a.out);out.mkdir(parents=True,exist_ok=True);cfg=get_cfg(a.preset);raw,uv,groups=obj(data/'3dobjs/base.obj');controls=load_controls(data,len(raw));q,height=preset(data,raw,cfg,controls)
     ids,f,fu=subset(groups,['body']);ground=q[ids,1].min();scale=height/(q[ids,1].max()-ground);world=to_world(q,ground,scale)
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False);rig,spec=armature(data,world);wt=weights_table(data,len(raw))
+    initial_world=world.copy()
+    struct_cfg=cfg.get('face_structure')
+    structural_report=None
+    if struct_cfg is not None:
+        world=deform_face(world,ids,struct_cfg)
+        structural_report={'before':face_metrics(initial_world),'after':face_metrics(world),'parameters':struct_cfg}
+        (out/'face_structure_schema.json').write_text(json.dumps(FACE_SCHEMA,indent=2))
+        # The rig and circular eye proxies intentionally use the pre-deformation
+        # anatomical source. Only the skin cage/attached guides are warped.
     texture=Path(a.textures);skin=material('Skin_Clay' if a.clay else 'Skin_Atlas',(.42,.45,.47) if a.clay else (.57,.33,.23),.53,None if a.clay else texture/'skin_albedo.png',None if a.clay else texture/'skin_normal.png',None if a.clay else texture/'skin_roughness.png')
     # Shared anatomical lip-region shaping. Preset values are optional and neutral
     # by default; never bake a particular reference face into the mannequin.
@@ -410,7 +452,9 @@ def main():
     ior=cornea_shader.inputs.get('IOR')
     if ior is not None:ior.default_value=1.376
     corneas=[]
-    for side in ('L','R'):
+    cornea_mode=cfg.get('eye',{}).get('cornea_mode','dome')
+    if cornea_mode not in ('dome','surface'):raise ValueError('cornea mode')
+    for side in (('L','R') if cornea_mode=='dome' else ()):
         eye_ob=next(ob for ob in eye_meshes if ob.name=='Eyeball_'+side)
         eye_pts=np.array([v.co[:] for v in eye_ob.data.vertices])
         eye_ctr=rig.data.bones['eye.'+side].head_local
@@ -418,7 +462,8 @@ def main():
     lash=material('Lash_Brow',(.027,.016,.010),.53)
     face_cfg=dict(cfg);face_cfg['eye_radius_L']=cfg.get('eye',{}).get('radius_L',1.)
     face_cfg['eye_radius_R']=cfg.get('eye',{}).get('radius_R',1.)
-    secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash,eye_meshes)
+    brow_material=material('Brow_Hair',(.064,.048,.035),.56) if cfg.get('anatomical_lash_roots',False) else lash
+    secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash,eye_meshes,brow_material)
     toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
     oral=cfg.get('oral',{});oralobjs=[]
     for name,group,mat,axes in [('UpperTeeth','helper-upper-teeth',toothmat,(oral.get('upper_teeth_width',1),1,oral.get('upper_teeth_height',1))),('LowerTeeth','helper-lower-teeth',toothmat,(oral.get('lower_teeth_width',1),1,oral.get('lower_teeth_height',1))),('Tongue','helper-tongue',tonguemat,(oral.get('tongue_width',1),oral.get('tongue_length',1),oral.get('tongue_height',1)))]:
@@ -436,6 +481,8 @@ def main():
                 slot=c[dir]
                 if not slot:continue
                 d=delta_world(read_delta(data/'targets'/slot,len(raw)),scale);nm=k+'__'+('MIN' if dir=='negative' else 'MAX')
+                if struct_cfg is not None:
+                    d=deform_face(initial_world+d,ids,struct_cfg)-deform_face(initial_world,ids,struct_cfg)
                 if not np.any(np.abs(d[ids])>1e-8):continue
                 for ob,ind in maps:
                     delta=d[ind];base=np.array([v.co[:] for v in ob.data.vertices])
@@ -488,7 +535,10 @@ def main():
     (out/'parameter_schema.json').write_text(json.dumps(controls,indent=2));(out/'rig_aliases.json').write_text(json.dumps({k:bone_name(k) for k in spec['bones']},indent=2))
     p=out/f'mannequin_v4_lod{a.lod}.glb'
     bpy.ops.export_scene.gltf(filepath=str(p),export_format='GLB',export_skins=True,export_animations=False,export_morph=bool(targets),export_morph_normal=False,export_morph_tangent=False,export_try_sparse_sk=True,export_try_omit_sparse_sk=True)
-    report['glb']=glbinfo(p);(out/'report.json').write_text(json.dumps(report,indent=2));print('V4_REPORT',json.dumps(report),flush=True)
+    report['face_structure']=structural_report;report['lash_contact']=json.loads(secondary[0]['eye_clearance_qa']) if secondary else {};report['cornea_mode']=cornea_mode;report['glb']=glbinfo(p);(out/'report.json').write_text(json.dumps(report,indent=2));print('V4_REPORT',json.dumps(report),flush=True)
+    if a.render or a.save_blend:
+        bpy.ops.wm.save_as_mainfile(filepath=str(out/'mannequin_v4.blend'))
     if a.render:
-        bpy.ops.wm.save_as_mainfile(filepath=str(out/'mannequin_v4.blend'));render(out,height,a.threads)
+        render(out,height,a.threads)
 if __name__=='__main__':main()
+

@@ -27,7 +27,7 @@ def make_skin(assets,out,skin=None,tone=(184,133,109),lip_options=None):
         # UV-mask-constrained fine vertical lip striations; avoid affecting surrounding skin.
         lipmask=mask('lips')
         stripes=np.sin(np.arange(size,dtype=np.float32)*.22)[None,:]
-        stripes+=.4*np.sin(np.arange(size,dtype=np.float32)[None,:]*.53)
+        stripes=stripes+.4*np.sin(np.arange(size,dtype=np.float32)[None,:]*.53)
         color+=lipmask[...,None]*stripes[...,None]*(2.8*lip_detail)
         Image.fromarray(np.uint8(np.clip(color,0,255))).save(out/'skin_albedo.png')
         rough=np.clip(154+low*20+mid*12+high*8-mask('lips')*(20+75*lip_gloss)-mask('eyelids')*10,50,230)
@@ -49,6 +49,9 @@ def make_eye(assets,out,options):
     color=np.asarray(options.get('iris_color',[.56,.36,.20]));scale=float(options.get('iris_scale',1));pupil=float(options.get('pupil_scale',1))
     if color.shape!=(3,) or np.any(color<0) or np.any(color>1) or not .8<=scale<=1.18 or not .65<=pupil<=1.45:raise ValueError('eye settings')
     detail=float(options.get('iris_detail',.35))
+    tint_strength=float(options.get('tint_strength',.65))
+    brightness=float(options.get('iris_brightness',1.))
+    if not 0<=tint_strength<=1 or not .65<=brightness<=1.8:raise ValueError('iris tint settings')
     if not 0<=detail<=1:raise ValueError('iris detail')
     outpix=pix.copy()
     for cx,cy in [(722,302),(300,726)]:
@@ -58,11 +61,11 @@ def make_eye(assets,out,options):
         s=np.where(radius>0,mapped/np.maximum(radius,1),1)
         sx=np.clip(np.rint(cx+(xx-cx)*s),0,w-1).astype(int);sy=np.clip(np.rint(cy+(yy-cy)*s),0,h-1).astype(int)
         region=radius<180; patch=pix[sy,sx];iris=(radius>pupil_r)&(radius<iris_r)
-        lum=patch.mean(-1)[...,None];tint=lum*(color/max(.1,float(color.mean())))
+        lum=patch.mean(-1)[...,None];tint=np.clip((lum*brightness+14*(brightness-1))*(color/max(.1,float(color.mean()))),0,255)
         angle=np.arctan2(yy-cy,xx-cx)
         radial=np.sin(angle*68+radius*.13)*.5+np.sin(angle*113-radius*.08)*.25
         fibrous=(radial*32*detail)[...,None]
-        patch=np.where(iris[...,None],np.clip(.35*patch+.65*tint+fibrous,0,255),patch)
+        patch=np.where(iris[...,None],np.clip((1-tint_strength)*patch+tint_strength*tint+fibrous,0,255),patch)
         outpix[region]=patch[region]
     p=Path(out)/'eye_albedo.png';Image.fromarray(outpix.astype('uint8')).save(p)
     # Neutral tangent-space normal; controlled roughness avoids an unlit white eye.
@@ -74,3 +77,4 @@ def make_eye(assets,out,options):
     normal=np.zeros((h,w,3),dtype=np.uint8);normal[:]=[128,128,255]
     Image.fromarray(normal).save(Path(out)/'eye_normal.png')
     return p
+
