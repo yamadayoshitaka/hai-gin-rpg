@@ -144,6 +144,11 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
             q=q[np.argsort(q[:,0])];bins=np.array_split(q,12)
             roots=np.array([a[np.argmin(a[:,1])] if len(a) else q[0] for a in bins]);order=np.argsort(roots[:,0]);roots=roots[order]
             v=[];f=[]
+            # Continuous eyelid margin tube: uses the morphed anatomical lash-root guide.
+            # This fills visible gaps without changing the underlying face topology.
+            margin_pts=[Vector((float(r[0]),float(r[1])-.00045,float(r[2]))) for r in roots]
+            margin_r=[.00055 if upper else .00040 for _ in margin_pts]
+            add_strand(v,f,margin_pts,margin_r,6)
             for i in range(count):
                 t=(i+.5)/count;x=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,0]));z=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,2]))
                 y=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,1]));y+=.0003
@@ -234,9 +239,15 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
             for k in range(count):
                 t=k/(count-1);a=min(t/.76,1);phi=root+(endphi-root)*a;theta2=theta+sweep*(1-a)+.035*wave*math.sin(t*8+phase)
                 location=at(theta2,phi,shell_offset)
+                # Raise a controlled swept front-fringe silhouette above the scalp.
+                if name.startswith('bang_'):
+                    front_curve=math.sin(math.pi*min(1.,t))
+                    location.y-=.006*volume*front_curve
+                    location.x+=.009*sweep*t*t
                 if t>.76:
                     q=(t-.76)/.24;location.z-=hang*length*q*(.88+.18*math.sin(phase));location.x+=.015*wave*math.sin(q*5+phase)*q;location.y+=.012*wave*math.sin(q*8+phase)*q
                 points.append(location);radii.append(max(.00010,radius*(.65+.35*math.sin(math.pi*t))*(1-t**(3*tip))))
+            # Hair strand taper and curvature are generated as geometry, not image cards.
             old=len(f);add_strand(v,f,points,radii,5 if lod==0 else 4,.56);shades.extend([shade]*(len(f)-old))
         o=mesh('Hair_'+name,v,f,mats[0]);[o.data.materials.append(m) for m in mats[1:]]
         for face,i in zip(o.data.polygons,shades):face.material_index=i
