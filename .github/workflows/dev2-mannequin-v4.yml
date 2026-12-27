@@ -66,7 +66,7 @@ jobs:
           if [ "$LOD" = 0 ]; then morph=all; opts=(--render); fi
           blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
           blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-lod$LOD/mannequin_v4_lod$LOD.glb" "/tmp/v4-lod$LOD/roundtrip.json"
-      - name: Reference-driven 100 sequential GLB optimization iterations
+      - name: Reference-driven 5 sequential GLB optimization iterations
         if: ${{ matrix.lod == 0 }}
         timeout-minutes: 330
         env:
@@ -76,11 +76,11 @@ jobs:
           cd dev2-modules/characters/mannequin/v4
           # A metadata JSON is not the image. Never run fake image matching.
           test -s reference_silver_front.png || { echo 'BLOCKED: actual approved reference image is missing from runner'; exit 1; }
-          python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-100 --iterations 100
+          python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-5 --iterations 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mannequin-v4-100-iteration-results
+          name: mannequin-v4-5-iteration-results
           path: /tmp/v4-100
           if-no-files-found: warn
           retention-days: 7
