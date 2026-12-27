@@ -9,7 +9,7 @@ import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261227-r64';
+export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261227-r65';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
@@ -22,13 +22,14 @@ export async function showCompiled(container,compiled){
  const environmentPresets={
   spring:{ground:0xa6b98c},summer:{ground:0xffffff},autumn:{ground:0xc7aa87},winter:{ground:0xc5d7e7}
  };
+ let appliedSeason=null,seasonMaterialWrites=0;
  const applyEnvironment=()=>{
   const season=environmentPresets[environment.season]||environmentPresets.summer;
   scene.background=new THREE.Color(environment.weather==='rain'?0x657c90:environment.weather==='storm'?0x3b4b60:environment.time==='night'?0x18283e:0x91b4d1);
   const intensity=environment.time==='night'?.35:environment.weather==='storm'?.55:environment.weather==='rain'?.75:1;
   sun.intensity=2*intensity;
   ambient.intensity=2*(environment.time==='night'?.35:1);
-  for(const mesh of terrainMeshes){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
+  if(appliedSeason!==season){const tint=new THREE.Color(season.ground),seen=new Set();for(const mesh of terrainMeshes){if(seen.has(mesh.material))continue;seen.add(mesh.material);mesh.material.color.copy(mesh.userData.baseColor).multiply(tint);seasonMaterialWrites++;}appliedSeason=season;}
  };
  const terrainMeshes=[];
 
@@ -90,7 +91,7 @@ export async function showCompiled(container,compiled){
     material=original.clone();if(material.map)material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
     if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;if(g.surfaceRole==='seam'){material.side=THREE.DoubleSide;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-2;material.depthWrite=true;}terrainMaterialCache.set(materialKey,material);
    }
-   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);geo.computeBoundingBox();geo.computeBoundingSphere();
    const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';mesh.userData.registeredAssetId=g.assetId;if(g.surfaceRole==='seam'){mesh.renderOrder=100+Math.max(0,Number(g.seamOverlayPriority)||0);mesh.material.depthWrite=false;}terrainMeshes.push(mesh);scene.add(mesh);
   }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
  }));
@@ -108,7 +109,8 @@ export async function showCompiled(container,compiled){
  if(!blendedMaterial&&(landMaterials.size>=2||atlasMissingIds.length||!atlasGridValid))errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
  if(blendedMaterial){const seamAtlases=new Map();for(const mesh of terrainMeshes){if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}else if(mesh.userData.surfaceRole==='seam'){const id=mesh.userData.registeredAssetId;if(!seamAtlases.has(id)){const atlas=terrainBlendMaterial(compiled,landMaterials,id,blendedMaterial);if(atlas){atlas.side=THREE.DoubleSide;atlas.polygonOffset=true;atlas.polygonOffsetFactor=-1;atlas.polygonOffsetUnits=-2;atlas.depthWrite=false;}seamAtlases.set(id,atlas);}const atlas=seamAtlases.get(id);if(atlas){mesh.material=atlas;mesh.userData.baseColor=atlas.color.clone();}}}}
  // Read-only diagnostics for CI: proves the actual registered terrain shader compiled on GPU.
- window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});
+ const terrainDiagnostics=()=>({seasonMaterialWrites,render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??0},groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});
+ window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=terrainDiagnostics;
  await Promise.all(compiled.instances.filter(p=>!p.compiledSurface).map(async p=>{try{const gltf=await loadRegistered(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.set(0,0,0);
  if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
@@ -283,5 +285,5 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
   avatarMixer.update(dt);
  }
  swordsman.position.y=walker.y;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
- return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
+ return {errors,dispose(){renderer.setAnimationLoop(null);if(window.DEV2_TERRAIN_SHADER_DIAGNOSTICS===terrainDiagnostics)delete window.DEV2_TERRAIN_SHADER_DIAGNOSTICS;resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
 }

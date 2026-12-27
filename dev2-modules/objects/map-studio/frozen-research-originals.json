@@ -1,0 +1,970 @@
+{
+  "baseline": "3999dc58185cdf78cba4637f5e19da1c0a8d6620",
+  "items": [
+    {
+      "id": "NATURE_REBUILD_COBBLESTONE",
+      "cycle": 5,
+      "revision": "42f974aa051456b09322c1850d14e808a318eaff1156143930fc577abac5b4ec",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.glb",
+          "sha256": "42f974aa051456b09322c1850d14e808a318eaff1156143930fc577abac5b4ec",
+          "triangles": 18432
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.glb",
+          "sha256": "d209ffbadd6dfd2d01a1a8cdb1da205cc528b4b2e3d2bca86f7182b6436cdf28",
+          "triangles": 3200
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.glb",
+          "sha256": "b4ab2f0b5e337e9736728e2d66edae301988b7ba8c50a65ad5d5d3b559c487b0",
+          "triangles": 512
+        }
+      },
+      "reviewHistory": [
+        {
+          "cycle": 1,
+          "candidateRevision": "af3d0fd3ccfda798463b4d568ec62af356a749c503c3e6b0dadecb77ac76ce54",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "a9587317ef40533050f7a0a9d938044f706d21db38ca421952a27b47f5962784"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "30823bc1747ed6118e37bf1cee192c276bbe848ccb357f2c988cd9629b638ec8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "94a07efaa23213d52cf7f330dd03a855d59f933b7a6b905f6f3e7286ab968b9f"
+            }
+          },
+          "reason": "石の間の段差・目地の凹凸が弱く、画像貼付の平板に見える。外縁と継ぎ目は未実証。",
+          "nextChange": "写真高さマップの幾何変位を強化し、微小起伏を分離。"
+        },
+        {
+          "candidateRevision": "55212eedc06b02dff9bd234396c8bc736278cf885f3c136e49119bb1d7c525b8",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "20a488d4dc3d4a3529434ee1ae1b8bb869deb2edeffb145b24796f2f54340178"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "8a1a02fc16264b4b58c340ff1d3898847e76d3bc6faf491cf44ebb3fceaa2426"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "2d46c2c3230928c11c1bf9dfb42d9473e3d7610cfdebcd532fd7454eb7a22102"
+            }
+          },
+          "reason": "石畳の色は自然寄りだが、目地の深さや石の縁の丸みが遠目でもほぼ平板。",
+          "nextChange": "写真高さを双線形補間し近景96格子、細粒起伏と目地の再確認。",
+          "cycle": 2
+        },
+        {
+          "cycle": 3,
+          "candidateRevision": "eb27a3f6575213d720ffc98615ded26f6c164389d1b15a4748daadadf7f9310c",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "ffdb169e0563c4b2c333c6fe90b0f9df412a0239",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "66cafc4bc71c03773919566f9e4882ddd3f580caf45640b60d77c1094ddd74d3"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "74232a996b157e9be40bce92604cf82931f94e5867ee733df89675b610723461"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "a9c4bb9031408a085e231d3b5971433d4db377661fe26dd372d5b9edf008b745"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-opposite.jpg",
+              "sha256": "5ab38f3ca146b710802e516a763d17c82ed8dc4a9b5279dab584bf6a86da7027"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-detail.jpg",
+              "sha256": "5ef92116c62301d4f962d49f863216cd9fee827d578cdbf46ff08731013d37b5"
+            }
+          },
+          "reason": "石畳の色・目地は改善したが近接で平板、丸めた外周で4mセルの角が欠ける。",
+          "nextChange": "4m正方形地形基盤、目地変位増加、LOD実GLB境界と隣接高さ検査。"
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "result": "seam_review_pending",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "b69c98ce43f2c81a17ce29db08095af046aecae949526f6689d25e2dba30d265"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "c7c886ff7b97948d3f9cfb378694fca1223f104e8d36e291543a9a58b983da8c"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "a486e9de4e48b5ad3234aa3a1ea9ec9bfbc0e0100cd8c6988efac36826d5e839"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-opposite.jpg",
+              "sha256": "be97c0fa38d8461a858ddf6c3e4af16b79ae4973727b2d31f99c65001c414168"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-detail.jpg",
+              "sha256": "9d8c077b11c6cf134e0daf5086dbaf7013e03207e0ed37b169d3cb7c15634a33"
+            }
+          },
+          "reason": "写真由来の石色、苔目地、石ごとの凹凸が近接で判別でき、近中遠の石柄も維持。個別写実の次段階へ進める。",
+          "nextChange": "実GLBの2×2同種混合LOD継ぎ目、ゲームコンパイラでの材質・描画、端末負荷を検証。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "42f974aa051456b09322c1850d14e808a318eaff1156143930fc577abac5b4ec",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "cf53f06d50c45264a488128ee561df1a0e6076af",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "02174ff0fbe80ad42e4a4ce58381a5fa73b0141ec65e896926693b058f408adf"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "c2118cea4589a21ad947630d492dea9c4c6bda4135bc25e77bd97401fbe02d1e"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "e7f51940513a85075dbcc5bd28bce5a8ad43788ac8d0dd24cec75fef23de9179"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-opposite.jpg",
+              "sha256": "a6fbdfeb7d5aaa12f62d6a9a335b09c213397e805f5a07723635de71e65a2325"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-detail.jpg",
+              "sha256": "5f3f9119b4c00c5ada50c09ee9d56ba144d81f62db3dc8927eb07a3e73a02967"
+            }
+          },
+          "reason": "個別nearは石の厚み・苔目地が改善したが、実連結32格子では局所的な尖り・反復が見えるため正式写実品質未合格。近遠LOD原本の起伏差も依然残る。",
+          "nextChange": "第5回上限到達。GLBの再生成禁止。元GLBを保持した描画表現・残差法線、チャンク単位の性能設計のみ。"
+        }
+      ],
+      "seamReviewHistory": [
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "c5415e14e68104be35a6b9cf86e56257883e2bf1",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "runtime_detail_rejected",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-runtime-review.jpg",
+          "evidenceSha256": "56caecc6e572acf21f218759ac28983b918275923d4188ffc3ea2d4f8811547b",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 128,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "LOD境界の大きな凹凸差は見えなくなったが、4×4格子に石ごとの立体感が失われ、石が平板に見える。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "shared_boundary_improved_quality_hold",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-dense-review.jpg",
+          "evidenceSha256": "725ab834016e53e8cead8f17d4ba1d9d12fdda4ccd2e30c93cd41009d20a5931",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "元GLB周期と16格子で立体感は回復、混合LODの段差は見えない。ただし近景の個別石の厚みや角の立体感が原本より低く、正式品質未達。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "rejected_final_revision_requested",
+          "reviewer": "ChatGPT",
+          "runId": 52037381501,
+          "artifactId": 17947056151,
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "CI画像の石個々の厚み不足。第5回のみ、原典変位コントラストと32格子を改善。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "cf53f06d50c45264a488128ee561df1a0e6076af",
+          "candidateRevision": "42f974aa051456b09322c1850d14e808a318eaff1156143930fc577abac5b4ec",
+          "generatedCycle": 5,
+          "result": "runtime_detail_rejected",
+          "reviewer": "ChatGPT",
+          "runId": 52038600640,
+          "artifactId": 17947861759,
+          "evidence": "docs/design/evidence/20261227-cobblestone-cycle5-seams-ci.jpg",
+          "evidenceSha256": "f4317e0812a40611d5f821e7aae5499fcc935381f782c0a1fd6360d52c2bcf13",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 8192,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "共有32格子のLOD境界差は見えないが、近接で角が尖り、4mセル内の高さパターンが反復。実機負荷と混合GPU未確認。",
+          "deviceTested": false
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_WATERFALL",
+      "cycle": 5,
+      "revision": "c2b5a2ca3f999074c89f7313d1cc1e7cb6c84c895aac5972a938793e5ddf2acc",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/near.glb",
+          "sha256": "c2b5a2ca3f999074c89f7313d1cc1e7cb6c84c895aac5972a938793e5ddf2acc",
+          "triangles": 21248
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/mid.glb",
+          "sha256": "942e465b6dc576b9ce99e7d584dcf577637d0c4006db4f5111bfe3777be5c77e",
+          "triangles": 6016
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WATERFALL/far.glb",
+          "sha256": "36719dceb352e24ebf00dbae5452562537fdb536dedac9db91fe94e736c94231",
+          "triangles": 1528
+        }
+      },
+      "reviewHistory": [],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_SHALLOWS",
+      "cycle": 5,
+      "revision": "8c14ea86c27ccf43938c0cf10149034dbc03e144372edfd9adcc217c595ded6b",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/near.glb",
+          "sha256": "8c14ea86c27ccf43938c0cf10149034dbc03e144372edfd9adcc217c595ded6b",
+          "triangles": 17408
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/mid.glb",
+          "sha256": "d4fc5f664e6c58459154c54a7eb7bfb4a2210772c65baa7ddba8490b46d01446",
+          "triangles": 4608
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHALLOWS/far.glb",
+          "sha256": "3f7889e01f72e508e499340c22ef7dca143d683571312e37bf9dfebaee70c021",
+          "triangles": 1008
+        }
+      },
+      "reviewHistory": [],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_LAVA",
+      "cycle": 5,
+      "revision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/near.glb",
+          "sha256": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "triangles": 18432
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/mid.glb",
+          "sha256": "97c0329192e4ad692891dca1e1f0f43b68c7630f8782113e97473b3d19cf26ef",
+          "triangles": 3200
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_LAVA/far.glb",
+          "sha256": "4f90ac8ea7925c30ab4d709d29db90b2e3fec9d4fda0b5536bb52abf31fee724",
+          "triangles": 512
+        }
+      },
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "23e87c3b1e8ba2ab9d9a309a4ce149e94ba062e0ce65b1cb8c2058e5dc077af7",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "28bc903f27989c7f65309fd80318bd46cde649bd1d2e5b76b3adb94df461ce7f"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "7136c63a4d73a92a426970d7b30da4ffd385cd1f839cef7b317875344beb0180"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "716636d952fcc6545ad0e8e6f1df0e8905c29e6a77fcec98cae78029ee8bb0aa"
+            }
+          },
+          "reason": "暗い赤模様の平坦な板に見え、流動・冷却地殻の起伏が弱い。",
+          "nextChange": "写真変位と多尺度の地殻起伏、弱い反射を追加。"
+        },
+        {
+          "candidateRevision": "daea4e8e79da3a4105dc904162d8744a0e04e2f75d8ad8e31836fec7974450f8",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "b5ee2510525e4188329f0e6ec7af1b1c5e4647a4dc00d09552c71e3a51f68137"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "6232b5bab2d1bc1d00566a5cb76a9367c43386fef909f6d74e7bce912b1d9e3e"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "cff9d10c3a9b89d8d1b2043cad033d445f1bfdd0f4e11d5d961c473249438a00"
+            }
+          },
+          "reason": "暗い黒赤模様の板の印象、熱い裂け目の発光と地殻の起伏が弱い。",
+          "nextChange": "実Emissionがあれば優先、なければ実色の赤成分から発光チャンネルを派生、詳細画像。",
+          "cycle": 3
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "559716e91b5dc4792a9684cc3af190e499fd64252e41f956c9cfb90465e05544",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "ffdb169e0563c4b2c333c6fe90b0f9df412a0239",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "8f7df42907ab9f15dcc3416917c6390a26fbc318664d0232eae3a654fb26fdf9"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "1acda3c8e5226e897d5d2afc34ee7857042c99b9b29ab19c70cb7833c61f303a"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "ead36ba7d4b7f506831c0a08dc3c4ce894252d51a4eff07a1f2845f5c5b28296"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-opposite.jpg",
+              "sha256": "7a5dfed270c9d142732e9dc678b840ed62f72984e55314af97c029acea313816"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-detail.jpg",
+              "sha256": "2ea8ba4d7c99e07e838d1115f3f9d15af88702dd5d4c0d00d8bb9779586b34b7"
+            }
+          },
+          "reason": "源色由来発光は実画像で改善。地殻が平板、外周が欠けるためタイル未合格。",
+          "nextChange": "4m基盤・地殻凹凸強化・発光とLOD境界再確認。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "result": "seam_review_pending",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "cae3abb49a0381bb76d9811d3bf7455f71a88ed8a7d9fba0ad1ea78c1cd5177d"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "68b55585d4c3b46add058adc487ea21dd1aa7e1af2b1389de685ae26a1521915"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "d0a98603bc8c22566f77b864218174c2328503d142b22c2c57827bc5cd65c5fd"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-opposite.jpg",
+              "sha256": "1311c1b03422df5a5266b95b6748b354e4355149a5a934f034bc288cb7081db6"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-detail.jpg",
+              "sha256": "4f080f4ca225822cd7e18a23859eead5f7c46f253d8bf9f8482152a4d5ae6457"
+            }
+          },
+          "reason": "黒い固化地殻と発光する割れ目・起伏が近接で確認でき、地形タイルとして個別写実の次段階へ進める。流動溶岩ではない。",
+          "nextChange": "実GLBの2×2同種混合LOD継ぎ目、発光と描画負荷検証。第5回を保護。"
+        }
+      ],
+      "seamReviewHistory": [
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "c5415e14e68104be35a6b9cf86e56257883e2bf1",
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "generatedCycle": 5,
+          "result": "runtime_detail_rejected",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-runtime-review.jpg",
+          "evidenceSha256": "56caecc6e572acf21f218759ac28983b918275923d4188ffc3ea2d4f8811547b",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 128,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "境界のLOD差は減ったが、地殻の隆起が平板で同じ起伏/発光柄の反復が目立つ。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "generatedCycle": 5,
+          "result": "shared_boundary_improved_quality_hold",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-dense-review.jpg",
+          "evidenceSha256": "725ab834016e53e8cead8f17d4ba1d9d12fdda4ccd2e30c93cd41009d20a5931",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "隆起と亀裂柄が回復、距離差の急変は見えない。ただし反復模様と凹凸の周期が目立ち、混合材質時の発光再現も未検証。正式品質未達。",
+          "deviceTested": false
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_CLIFF",
+      "cycle": 5,
+      "revision": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/near.glb",
+          "sha256": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
+          "triangles": 18432
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.glb",
+          "sha256": "8abd15c4aad196004d9f76a87f952289a7fe40af0825c1b7630440a9d4062316",
+          "triangles": 3200
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/far.glb",
+          "sha256": "e31bede104867d3980c9a59fd5efdf49a04e14bd72ccab91b4f8934e0f438ecb",
+          "triangles": 512
+        }
+      },
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "eb529ed92a8bfe1c15e2aba66c7b7248be1c739927b5c99606d6caf214a9cd4a",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "1372d46dd03220fce6fac68d4eda38f72f5fae98826b747cb6eafcb356667fc3"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "7faa61fdca7562b6fdf3fa6cbf146898bd64c120ae0b308da12256f84b85890f"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "08d2b93c42ecb3ca1f8dc1153138499c2c0f23e8f812f13489898e24f1f3a922"
+            }
+          },
+          "reason": "斜めの薄い板に岩のテクスチャを貼った形で、垂直面と岩棚が弱い。",
+          "nextChange": "3段の非対称岩棚・短い急斜面を生成。"
+        },
+        {
+          "cycle": 3,
+          "candidateRevision": "97419eecb32d7ee2f4a29c93bdcf68d34e27840d882634778c9463bde11e5c4c",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "ffdb169e0563c4b2c333c6fe90b0f9df412a0239",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "54eb00c192476406ff2e5ac9bd8ce933a9c8f94073d59ed74d7345b8e81d6013"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "25d4765592172efa69c651c1a697918c29582460e28ff111f400411c4f856c68"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "a8d594e72152b725c85f09793900a9b59e7355d3a7df328ae704ea54798a6f02"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-opposite.jpg",
+              "sha256": "1f73e12f0b338ec02d26836f3051a8bc2073fc506a77d8e02978c436810d5b40"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-detail.jpg",
+              "sha256": "38a0771441171b757c0bcb93a5e506ceeff679f263d7c00b5f54e4ce557b46e8"
+            }
+          },
+          "reason": "岩肌の写真材質は改善したが正面は丸い岩丘・引き伸ばされた岩面、背面はドーム。",
+          "nextChange": "左右の崖棚を広げ、3段の非対称岩棚と高周波岩稜を強化。"
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "499171ba08df01be0e6e1807a975005eabb4270413b0defd9e93ad95da607750",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "73d77da359d2c28430593771c344d89d19a91bcaf920874a9df4db4a9630f803"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "45881076a5a6ef2e8944678cb012140d6f7d98aa066dce376e977934c7df1f17"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "0eead1c90c8fe26e6014c55cc0b3eab0e743101dd251119780f04732907f7ded"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-opposite.jpg",
+              "sha256": "080b1ab9580d3f749b68be19baba40ab57aff531d9b3da22b8e5cb74aed3689f"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-detail.jpg",
+              "sha256": "d7388d08a0dc9a20c8bf1635ee6c4ecfeac884f0cb5e6cd336a550e7f9d0e482"
+            }
+          },
+          "reason": "段丘輪郭は改善したがほぼ垂直の岩面に写真が縦に伸び、地形の岩層が不自然。",
+          "nextChange": "曲面弧長に沿うUV、近96・中40・遠16格子で岩肌起伏を再生成。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "acf7dc3d86ac3a7c4f97ab48df9a16450a72ff8d",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "1e56c2fa5f07a53896cc8cedf02f2dc12f3d035abeea66a6ed0dff10187a1465"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "e4ed921c4b50be836ffe59f53c7d888fa216d7f3513185e8382212aa5f6ae7dc"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "67042da9dd8af2e9c03ed03b93998dbd04110ed06ae0ab17c7d8138f5a32602e"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-opposite.jpg",
+              "sha256": "b4962d9445ef3e5fed56c4819a6bb5f21a5e9c1c13131b354670cc0e75f8343b"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-detail.jpg",
+              "sha256": "cbca4128aefe07488ea3b97d1517488ddbdacd99ad40ad213c249620ec804b34"
+            }
+          },
+          "reason": "弧長UVでも波形の岩層歪み、裏面の縦筋、遠景の丸い塊が残る。",
+          "nextChange": "回帰上限到達。再生成禁止。研究設計のみ。"
+        }
+      ],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_GRASSLAND_REVISION",
+      "cycle": 5,
+      "revision": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.glb",
+          "sha256": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
+          "triangles": 33096
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.glb",
+          "sha256": "499c27d2ebbf1b94b386d27989855b19782de08c3fed53b5ba9dbf8ddc53c318",
+          "triangles": 16816
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.glb",
+          "sha256": "dbe94f82be699811916e8874ea85e1d5024e66435c1d497031366eb7ebf7629e",
+          "triangles": 2606
+        }
+      },
+      "reviewHistory": [
+        {
+          "candidateRevision": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.jpg",
+              "sha256": "8a79593de15d49aff0caaa9007ef6997204cdda56bcf1d094777c11faab7052c"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.jpg",
+              "sha256": "371b6a7a244266941aa8123b7c6d571caa3c99498e545b1c335bae68a87a2006"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.jpg",
+              "sha256": "3c9906abf3bc2f6e7bf5d485e97d3d0a264cf484fd48e133693ab4e3320e06f6"
+            }
+          },
+          "reason": "明るい緑の板に疎な草束が点在、遠景の被覆が低下。写実未達。",
+          "nextChange": "5回到達、追加の正式生成は禁止、別設計の検討のみ。",
+          "cycle": 5
+        }
+      ],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_FLOWERMEADOW_REVISION",
+      "cycle": 5,
+      "revision": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.glb",
+          "sha256": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
+          "triangles": 36190
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.glb",
+          "sha256": "d490c36fa7d66864263a46703db22cfbd7e803ad5ed84569a36fe99cac1cfac4",
+          "triangles": 18664
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.glb",
+          "sha256": "6db4fdb7c6ae08633be99ed7e184c26cb17f4cb51dde101bd9dbe0f44c510f48",
+          "triangles": 3376
+        }
+      },
+      "reviewHistory": [
+        {
+          "candidateRevision": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.jpg",
+              "sha256": "a1fa23e0a2ac49cd82faab012a87d7f27f53bd33e1511c3a7c8fecf32d5beb27"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.jpg",
+              "sha256": "e772f704abf685ab41a756ac731e8ef1a23167638f2c4ed6e3054975434f7ee8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.jpg",
+              "sha256": "f08c81102199b40dd78a720db9050c3c4c480eb416e7ba44c8d10f3327d1698f"
+            }
+          },
+          "reason": "花の色と数が人工的で草床が暗く、遠景で被覆が消失。",
+          "nextChange": "5回到達、追加の正式生成は禁止。",
+          "cycle": 5
+        }
+      ],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_GRASS_REVISION",
+      "cycle": 5,
+      "revision": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.glb",
+          "sha256": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
+          "triangles": 10000
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.glb",
+          "sha256": "6228d2c40b61446f81fa385b82affa88d059dd88f630588e466270a98f575438",
+          "triangles": 5944
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.glb",
+          "sha256": "6472f5d5a0f7816a491e1ab83b262878a7220a79982551e4316126bd5463a3d3",
+          "triangles": 1986
+        }
+      },
+      "reviewHistory": [
+        {
+          "candidateRevision": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.jpg",
+              "sha256": "110c21c811ba8bb1a128da23321311362d42793e58d70fec8b152e75253df94c"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.jpg",
+              "sha256": "f57d3b04d2b34cd5b07ec7032c5339e23ae8867dd08fbd66448e3d67ed4c8f4f"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.jpg",
+              "sha256": "2be3b4d4d97c8df1ed15964fb0e2d202757f1efecfb9385a62d51e58078ae984"
+            }
+          },
+          "reason": "束状シルエットはあるが均一で暗い針状の草が目立ち、実写の自然な葉の広がり不足。",
+          "nextChange": "5回到達、追加の正式生成は禁止。",
+          "cycle": 5
+        }
+      ],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_ROAD_REVISION",
+      "cycle": 5,
+      "revision": "76da27e5f10f0040efa454f162dd142132f6ce000b4b18b843768238b8d875d8",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/near.glb",
+          "sha256": "76da27e5f10f0040efa454f162dd142132f6ce000b4b18b843768238b8d875d8",
+          "triangles": 8192
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/mid.glb",
+          "sha256": "3380f3413c4bed85bdd546ed5bb1ab670b901dd860bdca99cda990653638cbd7",
+          "triangles": 2048
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROAD_REVISION/far.glb",
+          "sha256": "31a1cc12793b28c05d89ed7a1d46f5a71952b128273d22e1b7c5056f41a97f1b",
+          "triangles": 392
+        }
+      },
+      "reviewHistory": [],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_ROCK_REVISION",
+      "cycle": 5,
+      "revision": "1825fd3c6d2d914744d432a4a04c4f643a0aad87884f143383bbba6bc3e2ffa2",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/near.glb",
+          "sha256": "1825fd3c6d2d914744d432a4a04c4f643a0aad87884f143383bbba6bc3e2ffa2",
+          "triangles": 3968
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/mid.glb",
+          "sha256": "d67602b1196d78ec7c23e3946b23943af5a6e03b0ce6255131ad16e82c79232b",
+          "triangles": 960
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ROCK_REVISION/far.glb",
+          "sha256": "dd9c682300d1b84222d9ba27d86a62439ab75b00c5db0bfe01182cb5c26c38c4",
+          "triangles": 196
+        }
+      },
+      "reviewHistory": [],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_FORESTFLOOR_REVISION",
+      "cycle": 5,
+      "revision": "58b956913c1efc4c658507db31ca4061723ec4574c15de248701a6efb89951a1",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.glb",
+          "sha256": "58b956913c1efc4c658507db31ca4061723ec4574c15de248701a6efb89951a1",
+          "triangles": 25728
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.glb",
+          "sha256": "80e78abc8c4908be2233652b544cf654ed4c17cbd48c7f4d7f5ce21e1c88e209",
+          "triangles": 4928
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.glb",
+          "sha256": "dcbb2285946818e4e7479c35685cb9b03988d2f88eba2f78d3aa36419dcb234f",
+          "triangles": 676
+        }
+      },
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "f5f0401d9f86c8cb23a0e990239073745ac616d2e0344de089b03cf4cf6c33bb",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "6d0f0b16e8e9c7dec1889e9e19bb4ef77de1039ce43baaf75e2dd8c05ec194e6"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "c8f290d4136f58fa3d979cb4274b6f2ac561747bb8ae1a66e24abd20081f44b4"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "a0718a8c968ca4bbd10723e28e8e1e2a8b56fdd9a471c6a55c2adce0f9c41b6e"
+            }
+          },
+          "reason": "均一な茶色の地面で落葉や有機的な起伏が弱い。",
+          "nextChange": "写真変位と多尺度の林床起伏を強化。実葉・小枝の追加は未達。"
+        },
+        {
+          "candidateRevision": "377198aca065907513e46cec9361344c807e423cd00729995acb7da2e4f17fe3",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "65cc91bdaf0847d5068084072aa665b28651a8fefa1c08d8c3f83f5b021afad9"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "279cfdb6d76889f9bb4d4b54df41ebbe9cb630df820bbd14345b79f05e31a2e5"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "6163563eef8aa4af05d97245dcdf6414ddd8ffa95b14b22c82b7786850f68f78"
+            }
+          },
+          "reason": "まだ均一な茶色土台だけで落葉や有機的凹凸を判別できない。",
+          "nextChange": "既知のLeafSet030写真落葉を実地形に接地した曲面メッシュとして追加。",
+          "cycle": 3
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "76c530f44f1ff19650ad1dec071e2e548b4d8792ed7ea50bb168d6b126eddf22",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "ffdb169e0563c4b2c333c6fe90b0f9df412a0239",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "0ba8e2cf84ade6bf18453b7124724f8bf7bb1aef52de12881ffb60ed644c242b"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "b350451d7502837d2db2261fb3ef81b3c2483a4c23fcce574b04a72d82fd4bab"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "e95057edf3d8765d8e84ab412165fcb61ee3565f22c79ce07a40ce1eab24e00a"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-opposite.jpg",
+              "sha256": "a903b34efe9c475c5c4017583807da9913b7ba09c4ed02568e7cef6364404df2"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-detail.jpg",
+              "sha256": "d810d2a2491c3b4a3242f46326b27d4645d2e3d0462973eb125b52933bd1dce4"
+            }
+          },
+          "reason": "近接で立体落葉を確認。葉がまばらで土色が均一、外周が欠ける。",
+          "nextChange": "4m正方形基盤、葉密度増加620/220/84、立体接地とLOD予算。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "58b956913c1efc4c658507db31ca4061723ec4574c15de248701a6efb89951a1",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "2d9e329c2a16a755204b849e6e53e4430a2d589e3e578b1582e07bce8aebe9e1"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "a7ff6fb4b73522b2c555ccef7311897330a8c92b5591d980a26687642cdb98e9"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "f33348d33f7a2b7f7187d0ad2bc6c715a7f36ec285820eeefe8d02b05df90a4a"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-opposite.jpg",
+              "sha256": "5095b4c2ff39c49c7287c794bf5afcfc82edbea500eff79ac9db6985e65f4872"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-detail.jpg",
+              "sha256": "42bdd802e9ec4866e1d86209f92389319617df6a2ed297c220ee626eb4d057ed"
+            }
+          },
+          "reason": "近接の立体落葉は改善。中・遠では葉の密度が大きく減り急な見た目の差がある。第5回不合格。",
+          "nextChange": "回数リセット禁止。近の葉分布を中遠の材質へ焼込む研究設計、LOD切替確認を別途検討。"
+        }
+      ],
+      "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_RIVER_REVISION",
+      "cycle": 5,
+      "revision": "56a2a8da4a26071bdbedef1cc42ac92a8f0e97a90a9b538ddfbd356023e9eeac",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/near.glb",
+          "sha256": "56a2a8da4a26071bdbedef1cc42ac92a8f0e97a90a9b538ddfbd356023e9eeac",
+          "triangles": 16384
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/mid.glb",
+          "sha256": "867edd885d1a0015400cbb6b4df8ecc103e1f76d54c031413fa06a8365c045d7",
+          "triangles": 4096
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_RIVER_REVISION/far.glb",
+          "sha256": "069377ec6f8dffc7100177716f7bd9efef415d31ecb45e1b8d7ffc1cd85f7361",
+          "triangles": 784
+        }
+      },
+      "reviewHistory": [],
+      "seamReviewHistory": []
+    }
+  ]
+}

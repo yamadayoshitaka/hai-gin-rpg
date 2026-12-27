@@ -36,3 +36,51 @@ jobs:
           path: runtime-research/scene.bundle.js
           if-no-files-found: error
           retention-days: 14
+  webgl:
+    needs: runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev2-isolated-runtime-bundle
+          path: runtime-research
+      - name: Actual GLB WebGL regression
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dev2-browser" --no-audit --no-fund --no-save playwright@1.56.1
+          "$RUNNER_TEMP/dev2-browser/node_modules/.bin/playwright" install --with-deps chromium
+          DEV2_PLAYWRIGHT_PATH="$RUNNER_TEMP/dev2-browser/node_modules/playwright" node dev2-modules/objects/map-studio/runtime-webgl-research.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-actual-webgl-review
+          path: |
+            runtime-research/*-actual.png
+            runtime-research/webgl-report.json
+          if-no-files-found: warn
+          retention-days: 14
+  originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-frozen-originals-audit
+          path: runtime-research/original-protection.json
+          if-no-files-found: error
