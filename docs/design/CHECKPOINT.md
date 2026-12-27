@@ -1237,3 +1237,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - fee3fe13: V2 Blender generator accepts --revision 0..5 and deterministically changes geometry scatter, terrain amplitude, and vegetation density for each revision; candidate IDs and original source remain unchanged. This is a bounded *actual geometry modification*, not an exposure-only image rerender, but is not yet diagnostic-specific PBR repair.
 - 96d818fd: seven independent V2 CI lanes now detect combined static/image regression flags, produce separate revision-1 GLBs, rerun mobile static QA and five-attempt technical image screening, and upload separate revision-1 artifacts. No photoreal approval is granted by the batch.
 - Remaining critical scope: quality-cause-specific geometry/PBR redesign, per-candidate 5-revision ledger, photoreal approval mechanism, strict registry contract and approved-only 2D map commit/save. Do not claim end-to-end 2D regression complete until verified. Pixel 8a physical device tests remain separate from this 2D batch scope.
+
+### 2026-12-27 Candidate-specific V2 regression ledger
+- `f935e174`: added `v2_regression_ledger.py`, retaining revision-indexed per-candidate technical visual and mobile screening evidence, max 5 revision policy, and fail-closed approval/2D flags.
+- `eeac4d6a`: seven-lane workflow uploads the candidate ledger in visual-evidence artifacts after baseline and optional actual geometry revision 1. Workflow CI validation pending.
+- Not complete: diagnostics-driven PBR/geometry repair revisions 2–5, human real-image photoreal approval, approved-only object registration and 2D map save. Never equate CI success with 2D completion.
