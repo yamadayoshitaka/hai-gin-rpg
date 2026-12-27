@@ -8,7 +8,7 @@ const layout=JSON.parse(readFileSync(new URL('./erindor-field.json',import.meta.
 const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
 test('Erindor authored 2D source uses original 28 temporary-approved candidates only',()=>{
  assert.equal(layout.constructionPlan,undefined);
- assert.equal(layout.placements.length,768);
+ assert.equal(layout.placements.length,1728);
  const byId=new Map(registry.items.map(x=>[x.id,x]));
  const occupied=new Set();
  for(const p of layout.placements){
