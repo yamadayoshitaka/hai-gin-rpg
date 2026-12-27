@@ -5,8 +5,9 @@ on:
     paths: ['dev2-modules/objects/unified/engine/nature/held-redesign-recipes.json']
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: dev2-held-redesign-infrastructure-recovery-four
+  group: dev2-held-redesign-final-technical-resume
   cancel-in-progress: false
 jobs:
   originals:
@@ -31,18 +32,34 @@ jobs:
       max-parallel: 7
       matrix:
         include:
+          - key: snow
+            source: Snow006
+            group: other-terrain
+            previous_job: 160919033676
+          - key: sand
+            source: Ground060
+            group: other-terrain
+            previous_job: 160919033627
+          - key: shrub
+            source: LeafSet001
+            group: vegetation
+            previous_job: 160919033606
           - key: snowmountain
             source: Snow006
             group: rock-mountain
+            previous_job: 160919346931
           - key: ice
             source: Snow006
             group: other-terrain
+            previous_job: 160919346920
           - key: mud
             source: Ground083
             group: other-terrain
+            previous_job: 160919346839
           - key: wasteland
             source: Ground109
             group: other-terrain
+            previous_job: 160919346949
     env:
       KEY: ${{ matrix.key }}
       NATURE: dev2-modules/objects/unified/engine/nature
@@ -53,6 +70,22 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Confirm prior technical job failed before any full candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_JOB: ${{ matrix.previous_job }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            payload="$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$PRIOR_JOB")"
+            status="$(jq -r '.status' <<<"$payload")"
+            if [ "$status" = completed ]; then
+              jq -e '.conclusion=="failure" and ([.steps[] | select(.name=="Render exact exported near mid far GLBs" and .conclusion=="success")] | length)==0' <<<"$payload"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Prior job still active; prevent duplicate generation"; exit 1
       - name: Check one exact unapproved prior revision and reserve one attempt
         run: |
           mkdir -p "$RUNNER_TEMP/held-redesign"
@@ -85,7 +118,7 @@ jobs:
           python -u "$NATURE/fetch_sources.py" --recipes "$NATURE/held-redesign-recipes.json" --output "$RUNNER_TEMP/nature-pbr" --keys "$KEY"
       - uses: ./.github/actions/setup-blender-glb
       - name: Verify Blender API compatible with prior successful renderer
-        run: blender -b --python-exit-code 1 --python-expr 'import bpy; assert bpy.app.version >= (4,2,0); assert hasattr(bpy.types.Material,"surface_render_method"); print(bpy.app.version_string)'
+        run: blender -b --python-exit-code 1 --python-expr 'import bpy; assert bpy.app.version >= (4,2,0); assert hasattr(bpy.data.materials.new("api-probe"),"surface_render_method"); print(bpy.app.version_string)'
       - name: Render exact exported near mid far GLBs
         run: |
           blender -b -t 2 --python-exit-code 1 --python "$NATURE/held_redesign_blender.py" -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/held-redesign" --recipes "$NATURE/held-redesign-recipes.json" --render-size 400 --samples 48 --keys "$KEY"

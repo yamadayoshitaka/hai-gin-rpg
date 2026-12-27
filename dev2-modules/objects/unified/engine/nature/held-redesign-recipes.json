@@ -94,14 +94,20 @@
     ],
     "reason": "Ubuntu24.04 Blender4.0.2 lacks OIDN and alpha material API; no complete candidate images; same intended cycle only"
   },
-  "infrastructureRecoveryFour": {
-    "priorRun": 52043527541,
+  "finalTechnicalResume": {
+    "priorRuns": [
+      52043892446,
+      52043968539
+    ],
     "keys": [
+      "snow",
+      "sand",
+      "shrub",
       "snowmountain",
       "ice",
       "mud",
       "wasteland"
     ],
-    "reason": "All authentic source downloads timed out before Blender; same uncompleted attempt, restore existing verified CC0 caches"
+    "reason": "Class-level Blender RNA attribute assertion false even on compatible 5.0.1; verified instance-level API probe locally; retry only prior technical failure before successful render."
   }
 }
