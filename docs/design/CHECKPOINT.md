@@ -1057,3 +1057,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit e8c2828d：`build_phase1_pbr_trials.py`を新設。実取得したDiffuse/Rough/NormalのSHA256を再検証し、Blenderマテリアルへ接続、GLBにテクスチャ埋め込み、66候補×3LODを独立出力する。UV欠落時は暫定UVを付与。
 - commit eb1fc4a1：`dev2-phase1-pbr-glb-trials.yml`を7カテゴリ並列化。198 GLBの構造とmaterials/textures/imagesの存在を検査、未承認artifactとして保存。Run 52088514872 in_progress、生成成功未確認。
 - このバッチはgeneric geometryへのPBR試行であり、カテゴリ固有の写実造形・多角度実画像審査・Pixel 8a性能評価を満たさない。registry変更、品質自動承認、2D配置は実施しない。
+
+## 2026-12-27 198 PBR埋込GLB生成成功・66 PBR実画像審査準備
+- PBR textured GLB trials Run 52088514872は7/7 success。66候補×3LOD=198 GLBを実PBRテクスチャ埋込で出力し、GLB JSONにmaterials/textures/imagesを検証済み。未承認generic geometryであり写実合格ではない。
+- commit 6c874a71：`render_phase1_pbr_trials.py`を新設。埋込PBRを維持したnear GLBを読み込み、各候補512×384 PNGを生成し、material textureノードを検証。registry非変更。
+- commit 736095ca：`dev2-phase1-pbr-visual-evidence.yml`を新設。7独立レーンで66件の実PBR描画、候補ID照合、未承認証跡をartifactに出力。Run 52089255598 queued、成功未確認。
+- 進捗：P1-01/02定義完了、P1-03写実的カテゴリ専用造形未完了、P1-04実画像人手審査未完了、P1-05正式2D保存→3D公開未完了。旧環境保護、5回回帰上限、品質基準を維持。
