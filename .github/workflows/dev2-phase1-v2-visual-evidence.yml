@@ -20,7 +20,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 7
@@ -96,6 +96,51 @@ jobs:
           V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
           python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
           echo "REDESIGN_R1_GENERATED_AND_RETESTED; no automatic photoreal approval or 2D placement"
+      - name: Continue real redesign revisions 2 through 5 when static/image QA still fails
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
+          if ! test -s "$previous"; then
+            echo "No revision 1 needed; stop technical redesign"
+            exit 0
+          fi
+          for revision in 2 3 4 5; do
+            if python3 - "$previous" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          sys.exit(0 if not any(x["regressionRequired"] for x in d["candidates"]) else 1)
+          PY
+            then
+              echo "All candidates passed static/image screening; awaiting human photoreal approval"
+              break
+            fi
+            model_dir="$RUNNER_TEMP/regression-r$revision"
+            evidence_dir="$RUNNER_TEMP/regression-evidence-r$revision"
+            mkdir -p "$model_dir" "$evidence_dir"
+            blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$model_dir" --lane "$LANE" --revision "$revision"
+            python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$model_dir" --output "$model_dir/mobile-preflight.json" --lane "$LANE"
+            V2_INPUT="$model_dir" V2_OUTPUT="$evidence_dir" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
+            python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$evidence_dir/free-visual-qa.json" --mobile "$model_dir/mobile-preflight.json" --output "$evidence_dir/combined-regression.json"
+            previous="$evidence_dir/combined-regression.json"
+          done
+      - name: Upload bounded redesign revisions 2-5 and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v2-regression-r2-r5-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/regression-r2/
+            ${{ runner.temp }}/regression-r3/
+            ${{ runner.temp }}/regression-r4/
+            ${{ runner.temp }}/regression-r5/
+            ${{ runner.temp }}/regression-evidence-r2/
+            ${{ runner.temp }}/regression-evidence-r3/
+            ${{ runner.temp }}/regression-evidence-r4/
+            ${{ runner.temp }}/regression-evidence-r5/
+          if-no-files-found: ignore
+          retention-days: 21
       - name: Write candidate-specific revision ledger (no automatic 2D writes)
         env:
           LANE: ${{ matrix.lane }}
@@ -105,6 +150,10 @@ jobs:
           if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
             reports+=("$RUNNER_TEMP/regression-evidence-r1/combined-regression.json")
           fi
+          for revision in 2 3 4 5; do
+            report="$RUNNER_TEMP/regression-evidence-r$revision/combined-regression.json"
+            if test -s "$report"; then reports+=("$report"); fi
+          done
           python3 dev2-modules/objects/map-tiles/v2_regression_ledger.py --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --reports "${reports[@]}" --output "$RUNNER_TEMP/evidence/regression-ledger.json"
       - name: Upload unapproved redesign revision 1 GLBs
         if: always()
