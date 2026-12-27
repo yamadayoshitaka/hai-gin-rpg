@@ -2,7 +2,7 @@
 
 Usage: python3 candidate_evidence_v4.py --directory iteration_001
 """
-import argparse,json,hashlib
+import argparse,json,hashlib,math
 from pathlib import Path
 
 REQUIRED=("mannequin_v4_lod0.glb","face_front_glb.png",
@@ -27,12 +27,14 @@ def collect(directory):
         try:result[name.removesuffix(".json")]=json.loads((d/name).read_text())
         except (ValueError,UnicodeError) as exc:
             result["missing"].append("invalid JSON: "+name)
-    if result.get("roundtrip",{}).get("passed") is False:
+    if result.get("roundtrip",{}).get("passed") is not True:
         result["missing"].append("GLB roundtrip explicitly failed")
     if result.get("skin_glb_audit",{}).get("issues"):
         result["missing"].append("Skin GLB audit reported issues")
-    if not isinstance(result.get("landmark_metrics",{}).get("landmark_mean"),(int,float)):
-        result["missing"].append("Missing landmark error metric")
+    landmark=result.get("landmark_metrics",{}).get("landmark_mean")
+    if (isinstance(landmark,bool) or not isinstance(landmark,(int,float))
+            or not math.isfinite(landmark) or landmark<0):
+        result["missing"].append("Invalid landmark error metric")
     result["evidence_complete"]=not result["missing"]
     return result
 
