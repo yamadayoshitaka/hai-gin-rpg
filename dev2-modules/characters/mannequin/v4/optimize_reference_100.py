@@ -45,10 +45,14 @@ def score(ref,render):
     return float(np.mean(scores))
 def mutate(cfg,control,direction):
     node=cfg
-    for key in control[:-2]:node=node[key]
+    for part in control[:-2]:
+        if not isinstance(node,dict) or part not in node:
+            return False
+        node=node[part]
     key,step=control[-2:]
-    if key not in node: return False
+    if not isinstance(node,dict) or key not in node: return False
     old=float(node[key])
+    if not np.isfinite(old):raise ValueError('Nonfinite optimization control')
     if control[0]=='shape':
         lo,hi=-1.,1.
     elif control[0]=='face_structure':
@@ -58,7 +62,7 @@ def mutate(cfg,control,direction):
     if control[0]=='hair':
         lo,hi = ((.00015,.0012) if key=='strand_radius' else ((0.,1.) if key=='part' else (.05,2.5)))
     elif control[0]=='brows':
-        lo,hi = ((0.,1.) if key=='peak' else ((-.010,.012) if key=='height' else ((-.005,.012) if key=='arch' else ((.025,.070) if key=='width' else (.001,.10)))))
+        lo,hi = ((.3,.75) if key=='peak' else ((-.010,.012) if key=='height' else ((-.005,.012) if key=='arch' else ((.025,.070) if key=='width' else (.001,.10)))))
     node[key]=round(max(lo,min(hi,old+direction*step)),6)
     return node[key]!=old
 def main():
