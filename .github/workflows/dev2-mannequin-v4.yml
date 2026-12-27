@@ -1,0 +1,56 @@
+name: DEV2 mannequin V4 candidate (no publication)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/**'
+      - '.github/workflows/dev2-mannequin-v4.yml'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lod: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender 4.3+ or use pinned free Blender
+        run: |
+          set -euo pipefail
+          if command -v blender >/dev/null && blender --version | head -1 | grep -Eq 'Blender (4\.[3-9]|[5-9]\.)'; then
+            blender --version
+          else
+            curl --fail --retry 3 --location https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz -C /tmp
+            echo /tmp/blender-4.3.2-linux-x64 >> "$GITHUB_PATH"
+          fi
+          if ! python3 -c 'import numpy; from PIL import Image'; then
+            python3 -m venv /tmp/dev2-v4-venv
+            /tmp/dev2-v4-venv/bin/pip install numpy pillow
+            echo /tmp/dev2-v4-venv/bin >> "$GITHUB_PATH"
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/dev2-v4-assets
+          key: v4-cc0-${{ hashFiles('dev2-modules/characters/mannequin/v4/assets.lock.json') }}
+      - name: License-locked anatomy, generate and reimport candidate
+        env:
+          LOD: ${{ matrix.lod }}
+        run: |
+          set -euo pipefail
+          cd dev2-modules/characters/mannequin/v4
+          python3 fetch_assets.py --out /tmp/dev2-v4-assets
+          python3 make_textures.py --assets /tmp/dev2-v4-assets --preset preset_female.json --out /tmp/dev2-v4-textures
+          morph=none
+          opts=()
+          if [ "$LOD" = 0 ]; then morph=all; opts=(--render); fi
+          blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset preset_female.json --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
+          blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-lod$LOD/mannequin_v4_lod$LOD.glb" "/tmp/v4-lod$LOD/roundtrip.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mannequin-v4-unapproved-lod-${{ matrix.lod }}
+          path: /tmp/v4-lod${{ matrix.lod }}
+          if-no-files-found: error

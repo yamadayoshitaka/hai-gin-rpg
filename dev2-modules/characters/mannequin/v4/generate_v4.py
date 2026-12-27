@@ -1,0 +1,298 @@
+"""DEV2 parametric anatomy candidate. Blender 4.x. Never publish/approve a candidate."""
+import argparse, json, sys, math, random, struct, hashlib
+from pathlib import Path
+import numpy as np
+import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+sys.path.insert(0,str(Path(__file__).parent))
+from model_data import *
+# textures are created with host Python before Blender; portable on system NumPy/Pillow.
+def material(n,color,rough=.48,texture=None,normal=None,rough_map=None):
+    m=bpy.data.materials.new(n);m.diffuse_color=(*color,1);m.use_nodes=True;n=m.node_tree.nodes;b=n.get('Principled BSDF')
+    b.inputs['Base Color'].default_value=(*color,1);b.inputs['Roughness'].default_value=rough
+    if texture:
+        t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(Path(texture).resolve()),check_existing=True);t.image.pack();m.node_tree.links.new(t.outputs['Color'],b.inputs['Base Color'])
+    if normal and Path(normal).exists():
+        t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(Path(normal).resolve()),check_existing=True);t.image.colorspace_settings.name='Non-Color';t.image.pack();nn=n.new('ShaderNodeNormalMap');nn.inputs['Strength'].default_value=.35;m.node_tree.links.new(t.outputs['Color'],nn.inputs['Color']);m.node_tree.links.new(nn.outputs['Normal'],b.inputs['Normal'])
+    if rough_map and Path(rough_map).exists():
+        t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(Path(rough_map).resolve()),check_existing=True);t.image.colorspace_settings.name='Non-Color';t.image.pack();m.node_tree.links.new(t.outputs['Color'],b.inputs['Roughness'])
+    if n.get('Principled BSDF') and m.name.startswith('Skin'):
+        s=b.inputs.get('Subsurface Weight');s.default_value=.06 if s is not None else 0
+    return m
+
+def mesh(n,v,f,mat=None,uv=None,fuv=None):
+    m=bpy.data.meshes.new(n);m.from_pydata(np.array(v).tolist(),[],f);m.update()
+    if m.validate(verbose=False):raise ValueError('invalid mesh: '+n)
+    o=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(o)
+    if mat:m.materials.append(mat)
+    for p in m.polygons:p.use_smooth=True
+    if uv is not None and fuv:
+        arr=m.uv_layers.new(name='AnatomicalUV')
+        for p,ids in zip(m.polygons,fuv):
+            for l,i in zip(p.loop_indices,ids):arr.data[l].uv=uv[i] if i>=0 else (0,0)
+    return o
+def armature(data,world):
+    spec=json.loads((data/'rigs/default.mhskel').read_text()); assert spec['license']=='CC0'
+    joints={k:Vector(world[np.asarray(v)].mean(0)) for k,v in spec['joints'].items()}
+    a=bpy.data.armatures.new('DEV2_AnatomicalSkeleton');rig=bpy.data.objects.new('DEV2_AnatomicalSkeleton',a);bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active=rig;rig.select_set(True);bpy.ops.object.mode_set(mode='EDIT')
+    for n,b in spec['bones'].items():
+        bn=a.edit_bones.new(bone_name(n));bn.head=joints[b['head']];bn.tail=joints[b['tail']]
+        if (bn.tail-bn.head).length<.0001:bn.tail=bn.head+Vector((0,0,.003))
+        plane=spec['planes'].get(b['rotation_plane'])
+        if plane:
+            pts=[joints[k] for k in plane];norm=(pts[1]-pts[0]).cross(pts[2]-pts[0])
+            if norm.length>.000001:bn.align_roll(norm)
+    for n,b in spec['bones'].items():
+        if b['parent']:a.edit_bones[bone_name(n)].parent=a.edit_bones[bone_name(b['parent'])]
+    bpy.ops.object.mode_set(mode='OBJECT');rig.select_set(False)
+    for side in ('L','R'):
+        for name,lo,hi in [('forearm',-150,5),('shin',-5,150)]:
+            b=rig.pose.bones[name+'.'+side];b.rotation_mode='XYZ';c=b.constraints.new('LIMIT_ROTATION');c.owner_space='LOCAL';c.use_limit_x=True;c.min_x=math.radians(lo);c.max_x=math.radians(hi)
+    rig['source_rig']='MakeHuman default CC0; stable DEV2 aliases in rig_aliases.json'
+    return rig,spec
+def weights_table(data,n):
+    w=json.loads((data/'rigs/default_weights.mhw').read_text());assert w['license']=='CC0'
+    result=[[] for _ in range(n)]
+    for name,pairs in w['weights'].items():
+        for i,z in pairs:
+            if 0<=i<n and z>0:result[i].append((bone_name(name),z))
+    return result
+def bind(o,rig,ids=None,weights=None,fixed=None):
+    names={};fallback=0;maxerr=0;maxn=0
+    for j,v in enumerate(o.data.vertices):
+        arr=[(fixed,1)] if fixed else weights[int(ids[j])]
+        arr=[(n,w) for n,w in arr if n in rig.data.bones]
+        if not arr:arr=[('head',1)];fallback+=1
+        arr=sorted(arr,key=lambda p:p[1],reverse=True)[:4];total=sum(w for _,w in arr)
+        for n,w in arr:
+            if n not in names:names[n]=o.vertex_groups.new(name=n)
+            names[n].add([j],w/total,'REPLACE')
+        maxn=max(maxn,len(arr));maxerr=max(maxerr,abs(sum(w/total for _,w in arr)-1))
+    mod=o.modifiers.new('DEV2_Skeleton','ARMATURE');mod.object=rig;mod.use_deform_preserve_volume=True;o.parent=rig
+    return {'fallback':fallback,'max_influences':maxn,'weight_error':maxerr}
+def group_mesh(name,groups,selected,world,uv,mat,rig,w,offset=None):
+    ids,f,fu=subset(groups,selected);vs=world[ids].copy()
+    if offset:vs=offset(vs)
+    o=mesh(name,vs,f,mat,uv,fu);report=bind(o,rig,ids,w)
+    o['source_group']=';'.join(selected)
+    return o,ids,report
+
+def pose_eye_mesh(data,raw,world_src,ground,scale,rig,mat,cfg):
+    eyev,uv,g=obj(data/'eyes/high-poly/high-poly.obj')
+    mh=(data/'eyes/high-poly/high-poly.mhclo').read_text().splitlines();rat=[1,1,1];rows=[];start=False
+    for l in mh:
+        a=l.split()
+        if not a or a[0].startswith('#'):continue
+        if a[0] in ('x_scale','y_scale','z_scale'):
+            i='xyz'.index(a[0][0]);rat[i]=abs(world_src[int(a[1]),i]-world_src[int(a[2]),i])/float(a[3])
+        elif a[0]=='verts':start=True
+        elif start and len(a)==9:
+            try:
+                idx=list(map(int,a[:3]));w=np.asarray(list(map(float,a[3:6])));off=np.asarray(list(map(float,a[6:9])));rows.append((world_src[idx]*w[:,None]).sum(0)+off*rat)
+            except ValueError:break
+        elif start and len(a)==1 and a[0].isdigit():rows.append(world_src[int(a[0])])
+        elif start:break
+    assert len(rows)==len(eyev),(len(rows),len(eyev))
+    world=to_world(np.array(rows),ground,scale);faces=[x for gg in g.values() for x in gg if not (np.mean(uv[list(x[1])],axis=0)[0]>.86 and np.mean(uv[list(x[1])],axis=0)[1]<.14)];ret=[] # omit opaque corneal proxy; glossy iris/sclera surface
+    for side,s in [('L',1),('R',-1)]:
+        selected=[(v,uvs) for v,uvs in faces if world[list(v),0].mean()*s>0];ids,f,fu=subset({'eyes':selected},['eyes'])
+        points=world[ids].copy();ctr=Vector(rig.data.bones['eye.'+side].head_local);radius=float(cfg.get('radius_'+side,1))
+        if not .85<=radius<=1.15:raise ValueError('eye radius')
+        points=(points-np.asarray(ctr))*radius+np.asarray(ctr)
+        o=mesh('Eyeball_'+side,points,f,mat,uv,fu);bind(o,rig,fixed='eye.'+side)
+        o['radius_scale']=radius;ret.append(o)
+        bone=rig.pose.bones['eye.'+side];bone.rotation_mode='XYZ';yaw=float(cfg.get('yaw_'+side,0));pitch=float(cfg.get('pitch_'+side,0))
+        if abs(yaw)>30 or abs(pitch)>25:raise ValueError('gaze out of range')
+        bone.rotation_euler.x=math.radians(pitch);bone.rotation_euler.z=math.radians(yaw)
+    return ret
+
+def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
+    off=len(v)
+    for j,pt in enumerate(pts):
+        t=(pts[min(j+1,len(pts)-1)]-pts[max(0,j-1)]).normalized();a=t.cross(Vector((0,1,0)))
+        if a.length<.00001:a=t.cross(Vector((1,0,0)))
+        a.normalize();b=t.cross(a).normalized()
+        for k in range(side_count):
+            angle=2*math.pi*k/side_count;v.append(tuple(pt+float(radii[j])*(math.cos(angle)*a+aspect*math.sin(angle)*b)))
+    for j in range(len(pts)-1):
+        for k in range(side_count):
+            a=off+j*side_count+k;b=off+j*side_count+(k+1)%side_count;f.append((a,b,b+side_count,a+side_count))
+    f.append(tuple(off+k for k in range(side_count-1,-1,-1)))
+    f.append(tuple(off+(len(pts)-1)*side_count+k for k in range(side_count)))
+
+def lash_brow(world,groups,rig,bvh,cfg,mat):
+    ret=[];rnd=random.Random(715)
+    def front_at(x,z):
+        loc,n,_,_=bvh.ray_cast(Vector((x,-.60,z)),Vector((0,1,0)),1)
+        return loc.y if loc is not None else -.10
+    for side,s in [('L',1),('R',-1)]:
+        ec=Vector(rig.data.bones['eye.'+side].head_local)
+        for upper in (True,False):
+            key=('upper_' if upper else 'lower_')+side;opt=cfg.get('lashes',{}).get(key,{})
+            count=int(opt.get('count',65 if upper else 28));length=float(opt.get('length',.007 if upper else .004));curl=float(opt.get('curl',.7));fan=float(opt.get('fan',.3))
+            if not 5<=count<=160 or not .001<=length<=.018 or not 0<=curl<=1.5 or not 0<=fan<=1:raise ValueError('lash '+key)
+            group='helper-'+side.lower()+'-eyelashes-'+('2' if upper else '1')
+            ids,_,_=subset(groups,[group]);q=world[ids]; # helper curve follows the morph
+            # Centers of binned eyelash proxy vertices form root path.
+            q=q[np.argsort(q[:,0])];bins=np.array_split(q,12)
+            roots=np.array([a[np.argmin(a[:,1])] if len(a) else q[0] for a in bins]);order=np.argsort(roots[:,0]);roots=roots[order]
+            v=[];f=[]
+            for i in range(count):
+                t=(i+.5)/count;x=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,0]));z=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,2]))
+                y=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,1]));y+=.0003
+                start=Vector((x,y,z));L=length*(.48+.55*math.sin(math.pi*t))*rnd.uniform(.8,1.15)
+                d=1 if upper else -1;dx=(t-.5)*fan*L
+                pts=[start+Vector((dx*u,-L*(.72*u-.23*curl*u*u),d*L*(.30*u+.60*curl*u*u))) for u in np.linspace(0,1,6)]
+                add_strand(v,f,pts,[.00018*(1-u*.91) for u in np.linspace(0,1,6)],4)
+            o=mesh('Lashes_'+key,v,f,mat);bind(o,rig,fixed='head');o['controls']=json.dumps(opt);ret.append(o)
+        opt=cfg.get('brows',{}).get(side,{});count=int(opt.get('count',100));th=float(opt.get('thickness',.005));height=float(opt.get('height',.003));arch=float(opt.get('arch',.004));L=float(opt.get('length',.004))
+        if not 20<=count<=250 or not .001<=th<=.009 or not -.010<=height<=.012 or not -.005<=arch<=.012 or not .001<=L<=.009:raise ValueError('brow')
+        v=[];f=[]
+        for i in range(count):
+            t=rnd.random();x=ec.x+s*(t-.5)*.047;z=ec.z+.020+height+arch*math.sin(math.pi*t)+(rnd.random()-.5)*th*(1-.45*t);y=front_at(x,z)-.00035
+            base=Vector((x,y,z));pts=[]
+            for u in np.linspace(0,1,5):
+                xx=x+s*L*(.25+.75*t)*u;zz=z+L*(.9-1.0*t)*u;yy=front_at(xx,zz)-.0005
+                pts.append(Vector((xx,yy,zz)))
+            add_strand(v,f,pts,[.00021*(1-u*.93) for u in np.linspace(0,1,5)],4)
+        o=mesh('Eyebrow_'+side,v,f,mat);bind(o,rig,fixed='head');ret.append(o)
+    return ret
+
+def hair(world,groups,rig,bvh,cfg,preset,lod):
+    if not cfg.get('enabled',False):return []
+    color=cfg.get('color',[.07,.045,.026]);mats=[material('Hair_%02d'%j,tuple(min(1,c*q) for c in color),.32+.016*j) for j,q in enumerate([.68,.85,1,1.20,1.40])]
+    rng=random.Random(20261227)
+    head=np.array([world[i] for face,_ in groups['body'] for i in face if world[i,2]>preset*.87]);center=Vector((0,float(np.median(head[:,1])),preset*.936))
+    # Use actual scalp surface, not an ellipsoid substitute for skin.
+    top=float(head[:,2].max()); center.z=top-.106*(preset/1.68)
+    def at(theta,phi,extra=.004):
+        d=Vector((math.sin(phi)*math.cos(theta),math.sin(phi)*math.sin(theta),math.cos(phi)))
+        # Cast from outside inward to find the actual outer head surface.
+        location,_,_,_=bvh.ray_cast(center+d*.32,-d,.55)
+        return (location if location is not None else center+d*.092)+d*extra
+    zones={
+      'bang_center':(-1.83,-1.28,.99,.0,40),
+      'bang_left':(-1.28,-.27,1.13,.005,56),
+      'bang_right':(-2.93,-1.83,1.13,.005,56),
+      'temple_left':(-.34,.14,1.70,.048,42),
+      'temple_right':(-3.28,-2.81,1.70,.048,42),
+      'side_left':(.14,.85,1.77,.10,55),
+      'side_right':(2.29,3.00,1.77,.10,55),
+      'back_upper':(.66,2.48,1.72,.075,126),
+      'back_middle':(.46,2.68,1.91,.110,144),
+      'back_lower':(.38,2.76,2.03,.147,140)}
+    # Scalp cap follows outer surface and a varying, naturally recessed hairline.
+    v=[];f=[];N=100;K=13
+    for j in range(K):
+        for i in range(N):
+            theta=i*2*math.pi/N;front=max(0,-math.sin(theta));end=1.77-.77*front
+            v.append(tuple(at(theta,.025+(end-.025)*j/(K-1),.0065)))
+    for j in range(K-1):
+        for i in range(N):
+            a=j*N+i;b=j*N+(i+1)%N;f.append((a,b,b+N,a+N))
+    f.append(tuple(range(N-1,-1,-1)));o=mesh('Hair_Scalp',v,f,mats[1]);bind(o,rig,fixed='head');ret=[o]
+    for name,(lo,hi,end,hang,n) in zones.items():
+        p=cfg.get('sections',{}).get(name,{})
+        length=float(p.get('length',1));volume=float(p.get('volume',1));wave=float(p.get('wave',.23));sweep=float(p.get('sweep',.30));density=float(p.get('density',1));width=float(p.get('width',1));tip=float(p.get('tip',1))
+        if not .3<=length<=2 or not .3<=volume<=2 or not 0<=wave<=1 or not -1<=sweep<=1 or not .2<=density<=2 or not .3<=width<=2 or not .5<=tip<=2:raise ValueError('hair '+name)
+        n=max(5,int(n*density/(1 if lod==0 else 2 if lod==1 else 4)));v=[];f=[];shades=[]
+        for j in range(n):
+            frac=(j+rng.random())/n;theta=lo+(hi-lo)*frac;root=.025+.25*rng.random();endphi=end+rng.uniform(-.08,.09);points=[];radii=[];count=16 if lod==0 else 11 if lod==1 else 7
+            radius=.00125*width*rng.uniform(.73,1.25)*(1 if lod==0 else 1.5)
+            phase=rng.uniform(0,6.28);shell_offset=.0045+.007*volume+rng.uniform(.000,.0018);shade=rng.choices(range(len(mats)),weights=[1,3,5,3,1])[0]
+            for k in range(count):
+                t=k/(count-1);a=min(t/.76,1);phi=root+(endphi-root)*a;theta2=theta+sweep*(1-a)+.035*wave*math.sin(t*8+phase)
+                location=at(theta2,phi,shell_offset)
+                if t>.76:
+                    q=(t-.76)/.24;location.z-=hang*length*q*(.88+.18*math.sin(phase));location.x+=.015*wave*math.sin(q*5+phase)*q;location.y+=.012*wave*math.sin(q*8+phase)*q
+                points.append(location);radii.append(max(.00010,radius*(.65+.35*math.sin(math.pi*t))*(1-t**(3*tip))))
+            old=len(f);add_strand(v,f,points,radii,5 if lod==0 else 4,.56);shades.extend([shade]*(len(f)-old))
+        o=mesh('Hair_'+name,v,f,mats[0]);[o.data.materials.append(m) for m in mats[1:]]
+        for face,i in zip(o.data.polygons,shades):face.material_index=i
+        bind(o,rig,fixed='head');o['controls']=json.dumps(p);ret.append(o)
+    return ret
+
+def glbinfo(path):
+    with open(path,'rb') as f:
+        magic,version,size=struct.unpack('<4sII',f.read(12));n,t=struct.unpack('<II',f.read(8));d=json.loads(f.read(n))
+    assert magic==b'glTF' and version==2 and size==path.stat().st_size
+    prim=[p for m in d['meshes'] for p in m['primitives']];tri=sum(d['accessors'][p['indices']]['count']//3 for p in prim if 'indices'in p)
+    return {'bytes':size,'triangles':tri,'joint_count':max(len(k['joints']) for k in d['skins']),'morph_targets':max([len(p.get('targets',[])) for p in prim]),'skinned_primitives':sum('JOINTS_0'in p['attributes'] for p in prim),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+def render(out,height,threads,close=True):
+    scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=threads
+    scene.world.color=(.23,.23,.23);scene.render.image_settings.file_format='PNG';scene.render.resolution_percentage=100
+    scene.view_settings.view_transform='AgX'
+    for name,loc,power,size in [('key',(-2.5,-3.2,4),440,3),('fill',(2,-2.0,2.8),190,2.1),('rim',(1.5,2,3),360,2)]:
+        d=bpy.data.lights.new(name,'AREA');d.energy=power;d.size=size;o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector((0,0,height*.65))-o.location).to_track_quat('-Z','Y').to_euler()
+    d=bpy.data.cameras.new('Camera');cam=bpy.data.objects.new('Camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'
+    for label,pos in [('front',(0,-5)),('side',(5,0)),('back',(0,5))]:
+        scene.render.resolution_x=540;scene.render.resolution_y=850;d.ortho_scale=height*1.13;target=Vector((0,0,height*.51));cam.location=(pos[0],pos[1],target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(out/(label+'.png'));bpy.ops.render.render(write_still=True)
+    if close:
+        for label,pos in [('face_front',(0,-3)),('face_3quarter',(1.65,-3)),('face_side',(3,0))]:
+            scene.render.resolution_x=780;scene.render.resolution_y=900;target=Vector((0,-.012,height*.935));d.ortho_scale=.32*height/1.68;cam.location=(pos[0],pos[1],target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(out/(label+'.png'));bpy.ops.render.render(write_still=True)
+
+def main():
+    arg=argparse.ArgumentParser();arg.add_argument('--assets',required=True);arg.add_argument('--preset',required=True);arg.add_argument('--textures',required=True);arg.add_argument('--out',required=True);arg.add_argument('--lod',type=int,choices=[0,1,2],default=0);arg.add_argument('--render',action='store_true');arg.add_argument('--clay',action='store_true');arg.add_argument('--threads',type=int,default=4);arg.add_argument('--morph-set',choices=['all','expression','none'],default='all')
+    a=arg.parse_args(sys.argv[sys.argv.index('--')+1:]);assets=Path(a.assets);data=assets/'makehuman/data';out=Path(a.out);out.mkdir(parents=True,exist_ok=True);cfg=get_cfg(a.preset);raw,uv,groups=obj(data/'3dobjs/base.obj');controls=load_controls(data,len(raw));q,height=preset(data,raw,cfg,controls)
+    ids,f,fu=subset(groups,['body']);ground=q[ids,1].min();scale=height/(q[ids,1].max()-ground);world=to_world(q,ground,scale)
+    bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False);rig,spec=armature(data,world);wt=weights_table(data,len(raw))
+    texture=Path(a.textures);skin=material('Skin_Clay' if a.clay else 'Skin_Atlas',(.42,.45,.47) if a.clay else (.57,.33,.23),.53,None if a.clay else texture/'skin_albedo.png',None if a.clay else texture/'skin_normal.png',None if a.clay else texture/'skin_roughness.png')
+    o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
+    bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
+    e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
+    lash=material('Lash_Brow',(.027,.016,.010),.53);secondary=lash_brow(world,groups,rig,bvh,cfg,lash)
+    toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
+    oral=cfg.get('oral',{});oralobjs=[]
+    for name,group,mat,axes in [('UpperTeeth','helper-upper-teeth',toothmat,(oral.get('upper_teeth_width',1),1,oral.get('upper_teeth_height',1))),('LowerTeeth','helper-lower-teeth',toothmat,(oral.get('lower_teeth_width',1),1,oral.get('lower_teeth_height',1))),('Tongue','helper-tongue',tonguemat,(oral.get('tongue_width',1),oral.get('tongue_length',1),oral.get('tongue_height',1)))]:
+        if any(not .7<=float(x)<=1.3 for x in axes):raise ValueError('oral '+name)
+        ob,i,rr=group_mesh(name,groups,[group],world,uv,mat,rig,wt,lambda v: (v-v.mean(0))*np.asarray(axes)+v.mean(0));oralobjs.append((ob,i))
+    hairs=[] if a.clay else hair(world,groups,rig,bvh,cfg.get('hair',{}),height,a.lod)
+    # Editor shape keys, one positive and negative morph per actual target.
+    # Accessories with source vertex correspondence share the same delta data for oral shapes.
+    maps=[(o,ids)]+oralobjs;targets=[]
+    if a.lod==0 and a.morph_set!='none':
+        for ob,idx in maps:ob.shape_key_add(name='Basis')
+        for k,c in controls.items():
+            if a.morph_set=='expression' and c['group']!='expression':continue
+            for dir in ['negative','positive']:
+                slot=c[dir]
+                if not slot:continue
+                d=delta_world(read_delta(data/'targets'/slot,len(raw)),scale);nm=k+'__'+('MIN' if dir=='negative' else 'MAX')
+                if not np.any(np.abs(d[ids])>1e-8):continue
+                for ob,ind in maps:
+                    delta=d[ind];base=np.array([v.co[:] for v in ob.data.vertices])
+                    if ob==o or np.any(np.abs(delta)>1e-8):
+                        key=ob.shape_key_add(name=nm);key.data.foreach_set('co',(base+delta).astype(np.float32).ravel());key.slider_min=0;key.slider_max=1
+                targets.append(nm)
+    # Distant LOD geometry simplification after binding, baked parameter preset.
+    if a.lod>0:
+        bpy.context.view_layer.objects.active=o;o.select_set(True)
+        dec=o.modifiers.new('LOD_Decimate','DECIMATE');dec.ratio=.58 if a.lod==1 else .22
+        bpy.ops.object.modifier_move_up(modifier=dec.name);bpy.ops.object.modifier_apply(modifier=dec.name);o.select_set(False)
+        for v in o.data.vertices:
+            pairs=sorted([(x.group,x.weight) for x in v.groups],key=lambda x:-x[1]);keep=pairs[:4];total=sum(w for _,w in keep)
+            for j,_ in pairs:o.vertex_groups[j].remove([v.index])
+            if not total:raise RuntimeError('unweighted LOD vertex')
+            for j,w in keep:o.vertex_groups[j].add([v.index],w/total,'REPLACE')
+    # Audit source body topology and stable IDs (before simplification).
+    from collections import Counter
+    edges=Counter(tuple(sorted((face[j],face[(j+1)%len(face)]))) for face in f for j in range(len(face)))
+    adj=defaultdict(set)
+    for i,j in edges:adj[i].add(j);adj[j].add(i)
+    seen=set();stack=[0]
+    while stack:
+        k=stack.pop()
+        if k not in seen:seen.add(k);stack.extend(adj[k]-seen)
+    weights_err=max(abs(sum(g.weight for g in vv.groups)-1) for vv in o.data.vertices);maxinf=max(len(vv.groups) for vv in o.data.vertices)
+    report={'approved':False,'placementAllowed':False,'publicationAllowed':False,'human_reviewed':False,'controls':len(controls),'control_groups':{g:sum(v['group']==g for v in controls.values()) for g in sorted({c['group'] for c in controls.values()})},'body_cage':{'vertices':len(ids),'faces':len(f),'quads':sum(len(x)==4 for x in f),'components':1 if len(seen)==len(ids) else 'multiple','nonmanifold':sum(n!=2 for n in edges.values())},'body_weights':{'max_influences':maxinf,'max_error':weights_err},'rig_bones':len(rig.data.bones),'runtime_morphs':len(targets),'lod':a.lod,'limitations':['Bone compatibility aliases not yet tested with existing game motions','Morph combinations and joints require render and collision validation','Lashes/brows/hair regenerate from parameters; accessory mesh does not have all live morph targets','Skin atlas synthesized from UV masks unless a rights-cleared atlas supplied','Dental helpers are generic approximations; oral animation QA required','No Pixel 8a measurement']}
+    assert maxinf<=4 and weights_err<1e-5
+    # Store parameter contract and export candidate. Sparse morph deltas reduce GLB size.
+    (out/'parameter_schema.json').write_text(json.dumps(controls,indent=2));(out/'rig_aliases.json').write_text(json.dumps({k:bone_name(k) for k in spec['bones']},indent=2))
+    p=out/f'mannequin_v4_lod{a.lod}.glb'
+    bpy.ops.export_scene.gltf(filepath=str(p),export_format='GLB',export_skins=True,export_animations=False,export_morph=bool(targets),export_morph_normal=False,export_morph_tangent=False,export_try_sparse_sk=True,export_try_omit_sparse_sk=True)
+    report['glb']=glbinfo(p);(out/'report.json').write_text(json.dumps(report,indent=2));print('V4_REPORT',json.dumps(report),flush=True)
+    if a.render:
+        bpy.ops.wm.save_as_mainfile(filepath=str(out/'mannequin_v4.blend'));render(out,height,a.threads)
+if __name__=='__main__':main()

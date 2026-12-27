@@ -1371,3 +1371,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `35b9fba1`: unified pipeline now requires an actual configured VLM; processes real near/mid/far PNG evidence per candidate and iterates vision diagnosis -> geometry revision -> rerender/technical audits for at most 5 revisions. No rule-only silent fallback, no approval/2D write.
 - `82598c8a`: workflow preflight blocks expensive 7-lane jobs when V2_VISION_ENDPOINT / V2_VISION_MODEL are absent. Manual-only workflow remains on hold.
 - Still incomplete: self-hosted model provisioning and commercial license verification, real vision endpoint integration test, semantic geometry operator coverage beyond current constrained actions, candidate-by-candidate visual quality acceptance, real 198-GLB CI run. Do not claim complete or launch automatically.
+
+
+## 2026-12-27 人体V4：CC0解剖学ベース候補（未承認）
+- V3の独自ケージを不合格のまま保持。V4は371点のCC0データを upstream commit + SHA256 + Git blob SHAで固定し、連続クアッド13,378面（13,380頂点、連結1、非多様体0）、163骨、4ウェイト、179独立形状パラメータ、339方向別モーフを実装。画像投影入力は権利確認済み肌のみの校正済みパネル。合成画像投影15713画素を確認。肌は現在はUVマスクと生成PBR、虹彩のみCC0画像。参照ゲームキャラの複製はしない。
+- 3 LOD実GLBと再読込・4ウェイト・骨格・LOD0の鼻口左右目耳頬表情モーフ変位検査成功（165610/68104/36476三角形）。初回不合格画像から不透明角膜除去・毛束平滑化の1回目修正。修正後実画像を審査、目は改善したが髪・眉・肌は未合格。関節補正/口内・まつ毛の連動モーフ、既存モーション、モバイルLOD/端末負荷は未検証。CI/設計/生成コード: dev2-modules/characters/mannequin/v4/。未承認、配置・公開不可。旧DEV/STAGE/PROD/MAIN/OW、registry、2D正本、統合ブランチ触らず。
