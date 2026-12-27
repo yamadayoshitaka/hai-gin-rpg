@@ -1,3 +1,6 @@
+## 2026-12-28 — CI 52128432650 completed and visually reviewed
+- All seven jobs success; 7 artifact ZIPs opened, 21 GLB SHA256 matches, 28 render PNGs reviewed. FERN r2 LOD fixed (780/420/180 triangles). PATH_FOOT r3, FOREST_GRASS r3 and RIVERBANK r3 remain visually REJECT; BOULDER r1, LEAF_LITTER r1 and SCATTERED_PEBBLES r1 HOLD. Zero formal approvals, registry/2D/published zero. Details: docs/design/DEV2-198-RUN-52128432650-REVIEW.md. Next: correct grass substrate, path geometry and water optics without quality relaxation or revision-history reset.
+
 ## 2026-12-28 198 GLB artifact visual and SHA audit (49eb9d74)
 - Downloaded all seven Run 52125985595 artifact ZIPs. Inspected 28 PNG renders; GLB header, byte length and manifest SHA256 21/21 PASS (7 candidates x 3 LOD). Source manifests inspected, independent upstream source validation outstanding.
 - Image findings: BOULDER appearance promising but game/device gate pending; LEAF_LITTER and SCATTERED_PEBBLES HOLD; FERN, PATH_FOOT, FOREST_GRASS, RIVERBANK REJECT. FERN near/mid/far triangles all 784, not effective LOD reduction.
