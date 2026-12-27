@@ -1,0 +1,86 @@
+name: DEV2 phase one CC0 PBR source acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-pbr-source-download.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve and download one candidate CC0 PBR material per lane
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse,time,hashlib
+          from pathlib import Path
+          lane=os.environ['LANE']
+          output=Path('pbr-sources');output.mkdir(exist_ok=True)
+          search={'terrain':['ground','gravel','soil'],'relief':['rock','cliff'],'vegetation':['grass','leaf'],'water':['water','river'],'road':['road','cobblestone'],'transition':['ground','sand'],'detail':['stone','rock']}
+          headers={'User-Agent':'SILVER-REIGN-DEV2/1.0 (CC0 PBR research)'}
+          def fetch(url,binary=False):
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=55) as f:
+                          return f.read() if binary else json.load(f)
+                  except Exception:
+                      if attempt==2:raise
+                      time.sleep(2*(attempt+1))
+          catalog=fetch('https://api.polyhaven.com/assets?t=textures')
+          ids=sorted(catalog,key=lambda aid:(-sum(token in (aid+' '+str(catalog[aid].get('name',''))).lower() for token in search[lane]),aid))
+          result={'lane':lane,'sourceCatalog':'https://api.polyhaven.com/assets?t=textures','licenseReference':'https://polyhaven.com/license','approved':False,'placementAllowed':False,'sourceDownloaded':False,'pbrComplete':False,'candidatesExamined':[]}
+          for aid in ids[:18]:
+              name=(aid+' '+str(catalog[aid].get('name',''))).lower()
+              if not any(token in name for token in search[lane]):break
+              try:
+                  files=fetch('https://api.polyhaven.com/files/'+aid)
+                  selection={}
+                  for role,keys in [('color',('Diffuse','BaseColor','Albedo')),('normal',('nor_gl','Normal')),('roughness',('Rough','Roughness'))]:
+                      found=None
+                      for key in keys:
+                          entry=files.get(key)
+                          if not isinstance(entry,dict):continue
+                          for resolution in ('1k','2k'):
+                              formats=entry.get(resolution,{})
+                              if not isinstance(formats,dict):continue
+                              for ext in ('jpg','png'):
+                                  value=formats.get(ext)
+                                  if isinstance(value,dict) and value.get('url'):
+                                      found={'url':value['url'],'map':key,'resolution':resolution,'format':ext};break
+                              if found:break
+                          if found:break
+                      if found:selection[role]=found
+                  result['candidatesExamined'].append({'id':aid,'roles':list(selection)})
+                  if len(selection)!=3:continue
+                  assetdir=output/aid;assetdir.mkdir(exist_ok=True)
+                  downloaded={}
+                  for role,entry in selection.items():
+                      raw=fetch(entry['url'],True)
+                      assert 1000<len(raw)<25_000_000
+                      path=assetdir/(role+'.'+entry['format']);path.write_bytes(raw)
+                      downloaded[role]={'file':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'officialSourceUrl':entry['url'],'map':entry['map'],'resolution':entry['resolution']}
+                  result.update({'sourceDownloaded':True,'pbrComplete':True,'assetId':aid,'assetUrl':'https://polyhaven.com/a/'+aid,'maps':downloaded,'licensePolicyReviewPending':True})
+                  break
+              except Exception as exc:
+                  result['candidatesExamined'][-1]['error']=str(exc)[:180]
+          (output/'report.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('CC0_PBR_ACQUISITION',lane,'downloaded=',result['sourceDownloaded'],'asset=',result.get('assetId','none'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-unapproved-pbr-source-${{ matrix.lane }}
+          path: pbr-sources/
+          if-no-files-found: warn
+          retention-days: 21
