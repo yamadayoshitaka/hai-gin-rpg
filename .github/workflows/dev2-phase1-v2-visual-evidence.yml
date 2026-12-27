@@ -66,6 +66,9 @@ jobs:
       - name: Run unified 198 GLB build, analysis, bounded repair and reinspection
         env:
           LANE: ${{ matrix.lane }}
+          V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
+          V2_VISION_MODEL: ${{ vars.V2_VISION_MODEL }}
+          V2_VISION_TOKEN: ${{ secrets.V2_VISION_TOKEN }}
         run: |
           if ! python3 -c 'import PIL' >/dev/null 2>&1; then
             python3 -m pip install --user --break-system-packages Pillow
