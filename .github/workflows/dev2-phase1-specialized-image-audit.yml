@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 45); do
-            if gh api "repos/${{ github.repository }}/actions/runs/52091662386/artifacts?per_page=100" --jq '.artifacts[].name' | grep -Fxq "phase1-unapproved-specialized-visual-evidence-$LANE"; then
+            if gh api "repos/${{ github.repository }}/actions/runs/52092466276/artifacts?per_page=100" --jq '.artifacts[].name' | grep -Fxq "phase1-unapproved-specialized-visual-evidence-$LANE"; then
               echo "Upstream PBR visual artifact ready: $LANE"
               exit 0
             fi
@@ -36,7 +36,7 @@ jobs:
           exit 1
       - uses: actions/download-artifact@v4
         with:
-          run-id: 52091662386
+          run-id: 52092466276
           github-token: ${{ github.token }}
           name: phase1-unapproved-specialized-visual-evidence-${{ matrix.lane }}
           path: ${{ runner.temp }}/images
