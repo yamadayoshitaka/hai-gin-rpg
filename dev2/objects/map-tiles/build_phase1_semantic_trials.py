@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Independent category-specific geometry trials, NOT photoreal-approved assets."""
+import argparse,json,sys,math,random
+from pathlib import Path
+import bpy
+p=argparse.ArgumentParser()
+p.add_argument('--input',type=Path,required=True)
+p.add_argument('--output',type=Path,required=True)
+p.add_argument('--lane',choices=['vegetation','road','water'],required=True)
+a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+m=json.loads((a.input/'manifest.json').read_text())
+assert m['lane']==a.lane and m['approved'] is False
+a.output.mkdir(parents=True,exist_ok=True)
+results=[]
+def material(name,color,rough=.8,alpha=1):
+    mat=bpy.data.materials.new(name);mat.diffuse_color=(*color,alpha);mat.use_nodes=True
+    node=mat.node_tree.nodes.get('Principled BSDF');node.inputs['Base Color'].default_value=(*color,alpha);node.inputs['Roughness'].default_value=rough
+    return mat
+def stem_between(start,end,radius,mat,vertices=6):
+    s=__import__('mathutils').Vector(start);e=__import__('mathutils').Vector(end)
+    d=e-s
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=radius,depth=d.length,location=(s+e)*.5)
+    ob=bpy.context.object;ob.rotation_euler=d.to_track_quat('Z','Y').to_euler();ob.data.materials.append(mat)
+def leaf(loc,scale,mat):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=loc)
+    ob=bpy.context.object;ob.scale=scale;ob.data.materials.append(mat)
+for item in m['outputs']:
+    cid=item['candidateId'];lod=item['lod']
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(a.input/item['file']))
+    base=[o for o in bpy.context.scene.objects if o.type=='MESH']
+    assert base,cid
+    rng=random.Random(cid+'-'+lod)
+    density={'near':1,'mid':.48,'far':.18}[lod]
+    extra=0
+    if a.lane=='vegetation':
+        bark=material('TRIAL_BARK',(0.18,.10,.055))
+        green=material('TRIAL_FOLIAGE',(.12,.31,.07))
+        count=max(3,int(25*density))
+        for i in range(count):
+            x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+            h=rng.uniform(.18,.65)
+            stem_between((x,y,0),(x+rng.uniform(-.05,.05),y,h),.012 if lod=='near' else .018,bark)
+            leaf((x,y,h),(.10,.06,.18),green)
+            if lod=='near':
+                leaf((x+.08,y,h*.7),(.06,.04,.12),green)
+            extra+=2+(lod=='near')
+    elif a.lane=='road':
+        gravel=material('TRIAL_SHOULDER',(.31,.29,.26))
+        steel=material('TRIAL_GUARDRAIL',(.35,.38,.39),.35)
+        for side in (-1,1):
+            for i in range(max(3,int(9*density))):
+                y=-1.7+i*(3.4/max(2,int(9*density)-1))
+                stem_between((side*1.65,y,0),(side*1.65,y,.48),.035,steel)
+                extra+=1
+            stem_between((side*1.65,-1.75,.42),(side*1.65,1.75,.42),.045,steel)
+            extra+=1
+    else:
+        foam=material('TRIAL_WATER_FOAM',(.62,.75,.74),.25)
+        for i in range(max(2,int(12*density))):
+            x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+            stem_between((x,y,.025),(x+.24,y+.08,.025),.012,foam)
+            extra+=1
+    path=a.output/(cid+'_'+lod+'.glb')
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
+    assert path.stat().st_size>1024
+    results.append({'candidateId':cid,'lod':lod,'file':path.name,'addedObjects':extra,'geometrySpecialization':a.lane,'pbrSourceRetainedFromInput':True,'photorealApproved':False,'approved':False,'placementAllowed':False})
+(a.output/'manifest.json').write_text(json.dumps({'lane':a.lane,'outputs':results,'prototypeGeometry':True,'specializedGeometryTrial':True,'photorealApproved':False,'approved':False,'placementAllowed':False},indent=2)+'\n')
+print('SEMANTIC_TRIAL',a.lane,len(results))
