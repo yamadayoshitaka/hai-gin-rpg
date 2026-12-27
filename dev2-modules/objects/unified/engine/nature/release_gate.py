@@ -9,7 +9,7 @@ def assert_placeable_asset(ids, asset_id):
     asset=ids.get(asset_id)
     assert asset is not None, '2D placement requires registered asset: '+asset_id
     temporary=(asset.get('temporaryApproval') is True and asset.get('placementReady') is True and asset.get('active') is True and asset.get('categoryId')=='map_tile' and asset.get('approved') is False and asset.get('photorealApproved') is False and asset.get('modelAvailability')=='verified')
-    original_temporary=(asset.get('temporaryApproval') is True and asset.get('categoryId')=='map_tile' and asset.get('status')=='candidate' and asset.get('approved') is False and asset.get('id','').startswith(('NATURE_REBUILD_','NATURE_TREE_','PHOTO_PBR_','NATURE_OAK_')))
+    original_temporary=(asset.get('temporaryApproval') is True and asset.get('categoryId') in ('map_tile','building') and asset.get('status')=='candidate' and asset.get('approved') is False and asset.get('id','').startswith(('NATURE_REBUILD_','NATURE_TREE_','PHOTO_PBR_','NATURE_OAK_','FIELD_GUARDRAIL_')))
     if original_temporary:
         path=asset.get('candidateModel','')
         assert re.fullmatch(r'unified/engine/candidates/[A-Za-z0-9_/-]+[.]glb',path) and '..' not in path.split('/'), 'invalid original candidate path: '+asset_id
