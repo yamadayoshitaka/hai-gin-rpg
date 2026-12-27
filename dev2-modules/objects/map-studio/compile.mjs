@@ -1,4 +1,5 @@
 import {placementTransform} from './terrain.mjs';
+import {canonicalRelief,reliefVertex,reliefHeight,reliefGradient,RELIEF_STEPS} from './terrain-relief.mjs';
 import {normalizeWorld} from './environment.mjs';
 
 // Legacy 3D map geometry has been removed, not merely hidden.
@@ -127,17 +128,18 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   };
   // Four subdivisions per axis preserve authored corner heights while allowing
   // continuous bilinear slopes and shared, interpolated normals across tiles.
-  const steps=4,relief=assets.get(instance.assetId)?.surfaceRelief;
-  if(Array.isArray(relief)&&relief.length===25&&relief.every(Number.isFinite))cells[i].surfaceRelief=[...relief];
+  const steps=RELIEF_STEPS,relief=canonicalRelief(assets.get(instance.assetId)?.surfaceRelief);
+  if(relief)cells[i].surfaceRelief=relief;
   const cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
   for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
    const u=ix/steps,v=iz/steps,mix=(a,b,t)=>a*(1-t)+b*t;
-   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v)+(cells[i].surfaceRelief?.[iz*5+ix]||0);
+   const y=reliefVertex(h,relief,ix,iz);
    batch.vertices.push((x+u)*s,y,(z+v)*s);
    const nx=mix(mix(cornerNormals[0][0],cornerNormals[1][0],u),mix(cornerNormals[2][0],cornerNormals[3][0],u),v);
    const ny=mix(mix(cornerNormals[0][1],cornerNormals[1][1],u),mix(cornerNormals[2][1],cornerNormals[3][1],u),v);
    const nz=mix(mix(cornerNormals[0][2],cornerNormals[1][2],u),mix(cornerNormals[2][2],cornerNormals[3][2],u),v);
-   const len=Math.hypot(nx,ny,nz)||1;batch.normals.push(nx/len,ny/len,nz/len);
+   const [rx,rz]=reliefGradient(relief,ix,iz,s),gx=nx-rx*ny,gz=nz-rz*ny;
+   const len=Math.hypot(gx,ny,gz)||1;batch.normals.push(gx/len,ny/len,gz/len);
    batch.uvs.push((x+u)*s/4,(z+v)*s/4);
   }
   for(let iz=0;iz<steps;iz++)for(let ix=0;ix<steps;ix++){
@@ -165,7 +167,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const h=(x,z)=>{x=Math.max(0,Math.min(width-1e-8,x));z=Math.max(0,Math.min(height-1e-8,z));const ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;
    const a=corner(ix,iz),bb=corner(ix+1,iz),cc=corner(ix,iz+1),dd=corner(ix+1,iz+1);
    if([a,bb,cc,dd].some(n=>n==null))return null;
-   return (a*(1-u)+bb*u)*(1-v)+(cc*(1-u)+dd*u)*v;};
+   return reliefHeight([a,bb,cc,dd],cells[iz*width+ix]?.surfaceRelief,u,v);};
   for(let j=0;j<=steps;j++){
    const t=j/steps;
    // Low-frequency continuous contour: avoid sawtooth spikes and sharp corners.

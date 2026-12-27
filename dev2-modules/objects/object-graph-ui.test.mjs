@@ -188,7 +188,9 @@ test('nature release integrity gate verifies protected revision candidate GLBs a
  assert(source.includes("revisions=[x for x in rows if x.get('revisionOfRetiredId')]"));
  assert(source.includes("assert not any(x.get('revisesObjectId') for x in rows)"));
  assert(source.includes("revision['revisionOfRetiredId'] not in ids"));
- assert(source.includes("revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False"));
+ assert(source.includes("revision.get('status')=='candidate' and revision.get('approved') is False and revision.get('active') is False"));
+ assert(source.includes("if revision.get('status')=='approved':"));
+ assert(source.includes("assert_placeable_asset(ids,revision['id'])"));
  assert(source.includes('for x in new+revisions+trees:'));
  assert(source.includes('if x in new or x in revisions:'));
 });

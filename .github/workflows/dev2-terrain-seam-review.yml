@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/dev2-terrain-seam-review.yml'
       - 'dev2-modules/objects/unified/engine/nature/render_seam_review.py'
+      - 'dev2-modules/objects/map-studio/terrain-relief.mjs'
 permissions:
   contents: read
 jobs:
@@ -25,6 +26,8 @@ jobs:
       - uses: ./.github/actions/setup-blender-glb
       - name: Render actual adjacent near/mid/far GLBs without changing 2D source
         run: blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_seam_review.py -- --root dev2-modules/objects --asset "${{ matrix.asset }}" --output "$RUNNER_TEMP/seam-review"
+      - name: Render shared canonical terrain path with actual registered GLB PBR
+        run: blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_seam_review.py -- --root dev2-modules/objects --asset "${{ matrix.asset }}" --output "$RUNNER_TEMP/seam-review/runtime" --canonical-runtime
       - uses: actions/upload-artifact@v4
         if: always()
         with:

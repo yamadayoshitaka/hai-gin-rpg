@@ -67,3 +67,15 @@ test('2x2 seam junction at unequal elevations matches rendered and collision ver
  }
  assert.equal(seen.size,81);
 });
+
+test('canonical relief locks shared borders, shades interior relief, and preserves collision',()=>{
+ const profile=Array(25).fill(.3);profile[12]=.1;profile[11]=.02;
+ const g=mapPreviewObjects({items:[item('a','approved',{surfaceRelief:profile}),item('b')]});
+ const c=compilePlacements([placement('a',0,0),placement('b',1,0)],g,{width:2,height:1,cellSizeM:4});
+ const a=c.terrain.find(t=>t.assetId==='a'&&!t.surfaceRole),b=c.terrain.find(t=>t.assetId==='b'&&!t.surfaceRole);
+ for(let z=0;z<5;z++){const j=(z*5+4)*3,k=z*5*3;assert.deepEqual(a.vertices.slice(j,j+3),b.vertices.slice(k,k+3));assert.deepEqual(a.normals.slice(j,j+3),b.normals.slice(k,k+3));}
+ assert(a.normals.some((n,i)=>i%3!==1&&Math.abs(n)>.001));
+ const map={width:2,height:1,cellSizeM:4,cells:c.walkCells};
+ for(let i=0;i<a.vertices.length;i+=3){const [x,y,z]=a.vertices.slice(i,i+3);if(z<4&&x<4)assert(Math.abs(groundAt(map,new Map(),x,z)-y)<1e-8);}
+ const seam=c.terrain.find(t=>t.surfaceRole==='seam');for(let i=0;i<seam.vertices.length;i+=3){const [x,y,z]=seam.vertices.slice(i,i+3);if(z<4)assert(Math.abs(groundAt(map,new Map(),x,z)+.012-y)<1e-8);}
+});
