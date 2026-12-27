@@ -1,0 +1,38 @@
+name: DEV2 stage exact reviewed rejected wasteland candidate
+on:
+  push:
+    branches: [dev2-all-assets-parallel-20261227]
+    paths: ['dev2-modules/objects/unified/engine/nature/held-wasteland-reviewed.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.run_attempt == 1 && github.ref_name == 'dev2-all-assets-parallel-20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '52045048944'
+          github-token: ${{ github.token }}
+          pattern: dev2-held-redesign-wasteland
+          path: ${{ runner.temp }}/review-source
+      - name: Record exact rejected candidate GLBs and freeze newly exhausted records
+        run: |
+          python dev2-modules/objects/unified/engine/nature/stage_held_wasteland.py "$RUNNER_TEMP/review-source" "$RUNNER_TEMP/review-stage"
+          node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+          git diff --exit-code -- dev2-modules/objects/map-studio/erindor-field.json dev2-modules/objects/unified/engine/nature/recipes.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dev2-modules/objects/registry.json dev2-modules/objects/unified/engine/candidates dev2-modules/objects/map-studio/frozen-research-originals.json
+          git diff --cached --stat
+          git commit -m "DEV2 record exact rejected wasteland candidate and freeze exhausted original"
+          git push origin HEAD:refs/heads/dev2-all-assets-parallel-20261227
