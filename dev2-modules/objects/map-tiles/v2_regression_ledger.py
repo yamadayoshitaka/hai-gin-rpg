@@ -30,9 +30,9 @@ for cid in sorted(ids):
  h=history[cid]
  if not h:continue
  last=h[-1]
- out.append({"candidateId":cid,"attempts":len(h)-1,"maxRedesignAttempts":5,
+ out.append({"candidateId":cid,"generatedRedesignPrototypes":len(h)-1,"humanReviewedRedesignAttempts":0,"maxRedesignAttempts":5,
   "history":h,"technicalScreenPass":last["technicalImagePass"] and last["mobileStaticScreenPass"],
-  "awaitsHumanPhotorealReview":True,"photorealApproved":False,"placementAllowed":False,
+  "awaitsHumanPhotorealReview":True,"unreviewedRevisionsDoNotConsumeFiveReviewSlots":True,"photorealApproved":False,"placementAllowed":False,
   "regressionExhausted":last["revision"]>=5 and last["regressionRequired"],
   "nextAction":("redesign_exhausted_manual_review" if last["revision"]>=5 and last["regressionRequired"] else "manual_photoreal_review" if not last["regressionRequired"] else "further_causal_redesign_required")})
 result={"schemaVersion":1,"candidateCount":len(out),"candidates":out,
