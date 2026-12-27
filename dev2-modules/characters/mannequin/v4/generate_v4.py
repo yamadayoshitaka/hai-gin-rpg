@@ -156,6 +156,16 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
                 weight=math.sin(math.pi*min(1.,max(0.,len(margin_pts)/max(1,len(roots)-1))))**2
                 pt+=Vector((0.,0.,(eye_radius-1.)*(pt.z-eye_center.z)*weight))
                 margin_pts.append(pt)
+            # Keep a minimum front clearance to the actual eyeball surface.
+            # Avoid an uncontrolled spherical projection at the fixed eye corners.
+            eye_clearance=float(cfg.get('eyelid_clearance',.00035))
+            if not .00015<=eye_clearance<=.0015:raise ValueError('eyelid clearance')
+            eye_front=eye_center.y-.012*eye_radius
+            for j,pt in enumerate(margin_pts):
+                u=j/max(1,len(margin_pts)-1)
+                center_weight=math.sin(math.pi*u)**2
+                if center_weight>.05 and pt.y>eye_front-eye_clearance:
+                    pt.y+=(eye_front-eye_clearance-pt.y)*center_weight
             margin_r=[.00055 if upper else .00040 for _ in margin_pts]
             add_strand(v,f,margin_pts,margin_r,6)
             for i in range(count):
@@ -213,6 +223,13 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
         # Cast from outside inward to find the actual outer head surface.
         location,_,_,_=bvh.ray_cast(center+d*.32,-d,.55)
         return (location if location is not None else center+d*.092)+d*extra
+    # Reusable hairstyle parameters: geometry is controlled by the character preset,
+    # not by the identity or appearance of a reference photograph.
+    hairline=float(cfg.get('hairline',0.))
+    parting=float(cfg.get('parting',0.))
+    fringe_curve=float(cfg.get('fringe_curve',.5))
+    if not -.15<=hairline<=.15 or not -.65<=parting<=.65 or not 0<=fringe_curve<=1:
+        raise ValueError('hairline/parting/fringe_curve')
     zones={
       'bang_center':(-1.83,-1.28,.99,.0,40),
       'bang_left':(-1.28,-.27,1.13,.005,56),
@@ -228,7 +245,7 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
     v=[];f=[];N=100;K=13
     for j in range(K):
         for i in range(N):
-            theta=i*2*math.pi/N;front=max(0,-math.sin(theta));end=1.77-1.28*front
+            theta=i*2*math.pi/N;front=max(0,-math.sin(theta));end=1.77-(1.28+hairline)*front
             v.append(tuple(at(theta,.025+(end-.025)*j/(K-1),.002)))
     for j in range(K-1):
         for i in range(N):
@@ -244,7 +261,7 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
         if not .3<=length<=2 or not .3<=volume<=2 or not 0<=wave<=1 or not -1<=sweep<=1 or not .2<=density<=2 or not .3<=width<=2 or not .5<=tip<=2:raise ValueError('hair '+name)
         n=max(5,int(n*density/(1 if lod==0 else 2 if lod==1 else 4)));v=[];f=[];shades=[]
         for j in range(n):
-            frac=(j+rng.random())/n;theta=lo+(hi-lo)*frac;root=.025+.25*rng.random();endphi=end+rng.uniform(-.08,.09);points=[];radii=[];count=16 if lod==0 else 11 if lod==1 else 7
+            frac=(j+rng.random())/n;theta=lo+(hi-lo)*frac+(parting*.20 if name.startswith('bang_') else 0.);root=.025+.25*rng.random();endphi=end+rng.uniform(-.08,.09);points=[];radii=[];count=16 if lod==0 else 11 if lod==1 else 7
             radius=.00125*width*rng.uniform(.73,1.25)*(1 if lod==0 else 1.5)
             phase=rng.uniform(0,6.28);shell_offset=.0045+.007*volume+rng.uniform(.000,.0018);shade=rng.choices(range(len(mats)),weights=[1,3,5,3,1])[0]
             for k in range(count):
@@ -254,7 +271,8 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
                 if name.startswith('bang_'):
                     front_curve=math.sin(math.pi*min(1.,t))
                     location.y-=.006*volume*front_curve
-                    location.x+=.009*sweep*t*t
+                    location.x+=.009*sweep*t*t+.014*parting*math.sin(math.pi*t)
+                    location.z-=.010*fringe_curve*t*t
                 if t>.76:
                     q=(t-.76)/.24;location.z-=hang*length*q*(.88+.18*math.sin(phase));location.x+=.015*wave*math.sin(q*5+phase)*q;location.y+=.012*wave*math.sin(q*8+phase)*q
                 points.append(location);radii.append(max(.00010,radius*(.65+.35*math.sin(math.pi*t))*(1-t**(3*tip))))
@@ -290,6 +308,32 @@ def main():
     ids,f,fu=subset(groups,['body']);ground=q[ids,1].min();scale=height/(q[ids,1].max()-ground);world=to_world(q,ground,scale)
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False);rig,spec=armature(data,world);wt=weights_table(data,len(raw))
     texture=Path(a.textures);skin=material('Skin_Clay' if a.clay else 'Skin_Atlas',(.42,.45,.47) if a.clay else (.57,.33,.23),.53,None if a.clay else texture/'skin_albedo.png',None if a.clay else texture/'skin_normal.png',None if a.clay else texture/'skin_roughness.png')
+    # Shared anatomical lip-region shaping. Preset values are optional and neutral
+    # by default; never bake a particular reference face into the mannequin.
+    lip_cfg=cfg.get('lip_geometry',{})
+    upper=float(lip_cfg.get('upper',0.));lower=float(lip_cfg.get('lower',0.))
+    corner=float(lip_cfg.get('corner',0.));bow=float(lip_cfg.get('cupid_bow',0.))
+    if any(not -.008<=v<=.008 for v in (upper,lower,corner,bow)):
+        raise ValueError('lip geometry control')
+    if any(abs(v)>1e-9 for v in (upper,lower,corner,bow)):
+        # Use the morphed oral helper geometry as a generic local mouth anchor.
+        oral_faces=groups.get('helper-upper-teeth',[])+groups.get('helper-lower-teeth',[])
+        oral_ids={i for face,_ in oral_faces for i in face}
+        if not oral_ids:raise ValueError('missing oral landmarks')
+        center=np.median(world[list(oral_ids)],axis=0)
+        mouth_x,mouth_y,mouth_z=map(float,center)
+        width=.042*height/1.68;rad_z=.019*height/1.68
+        for vi in ids:
+            x,y,z=world[vi]
+            dx=(x-mouth_x)/width;dz=(z-mouth_z)/rad_z
+            if abs(dx)>=1.8 or abs(dz)>=2.0 or y>mouth_y+.055:continue
+            fall=math.exp(-2.2*dx*dx-1.4*dz*dz)
+            side=math.sin(math.pi*min(1.,abs(dx)/1.5))**2
+            if dz>=0:
+                shift=upper*fall+bow*fall*(math.exp(-((abs(dx)-.35)/.20)**2)-.45)
+            else:shift=-lower*fall
+            shift+=corner*fall*side
+            world[vi,2]+=shift
     o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
     bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
     e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png',texture/'eye_normal.png',texture/'eye_roughness.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
