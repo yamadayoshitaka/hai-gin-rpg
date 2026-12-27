@@ -1024,3 +1024,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `dev2-modules/objects/map-tiles/render_phase1_prototypes.py`（commit d5ec7a9f）を追加。各候補のnear GLBをBlenderで読み込み、灰色の幾何検証用PNGを生成。正式レジストリ/2D/3Dには一切反映しない。
 - `.github/workflows/dev2-phase1-geometry-render-evidence.yml`（commit 477709be）を追加。元の生成Run 52087138715の7 artifactを7独立レーンで再取得し、66件のPNG/evidence.jsonと候補ID整合性を検査。新Run 52087527403 queued、成功未確認。レンダリング画像は幾何検証専用で写真PBR/写実審査証拠には流用不可。
 - 承認0件、2D正式配置0件、P1-03本番写実GLB制作は未完了。各レーン独立実行を維持。
+
+## 2026-12-27 幾何レンダリング初回失敗・Blender World初期化修正
+- 66件近景GLB画像生成Run 52087527403：7レーンの多くが`render_phase1_prototypes.py`の`scene.world.color`で`AttributeError: 'NoneType' object has no attribute 'color'`。空factory reset後はworldが存在しないことが原因。
+- commit 114c17f2で`bpy.data.worlds.new('Phase1GeometryEvidenceWorld')`を作成してから色設定。修正版Run 52087686190 queued。レンダリング画像の生成成功は未確認。
+- 198 GLB独立検証Run 52087403466 success。直近isolated integration Run 52087503107、approval contract Run 52087503099、REG04/05/07 Run 52087503140/143/115はsuccess。
+- 画像は灰色の幾何形状試作専用であり、写真PBRや写実品質の承認には使わない。正式承認0件、2D配置0件。
