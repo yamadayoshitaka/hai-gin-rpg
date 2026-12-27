@@ -926,3 +926,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 200区画の非正本試案に対し `.github/workflows/dev2-world-sector-topology-qa.yml`（commit 7ce5da90）を追加。4並列で重複/欠落、海岸接続、島の隣接、配置安全性を監査し、不整合があればfail-closed。CI結果確認までは200区画を正式2Dへ同期しない。
 - 写実画像Run 52083957126はterrain-a/vegetation/treesの3ジョブ成功、terrain-bは直近照会時点で進行中。17件の個別画像目視・承認は未完了。LOD登録25/28、補完3件生成成功。
 - 既存候補28件、世界チップ91種（既存未承認候補に対応25種/新規レシピ必要66種）、正式承認0、正式配置0。同期ゲートは共通registry・2D保存・公開のみ。
+
+## 2026-12-27 海岸線QA回帰修正・承認ゲート監査
+- 世界200区画QA Run 52084718052：4ジョブ中3成功、coastline-connectivityのみ失敗。対象はEL-046/EL-086/EL-126/EL-146の4区画。非正本試案を修正（commit be4b8e98）、再計算上の海岸接続警告0件、内訳：本土46・海岸18・島6・海130。再実行Run 52084892223は本記録時点でqueued。既存2D正本には未反映。
+- 唯一の導線を守るデータ契約CI `.github/workflows/dev2-object-approval-gate.yml`（commit 8a9c9e6e）を追加。registryの未承認候補にregistrationReady/activeRevisionが付かないこと、世界91種が全件approved=false/placementAllowed=false、200区画が非正本で配置0件であることを検証。実際の2Dエディタ/UI・保存APIの迂回防止までは未監査で、今後の必須工程。
+- 91種の制作タスク7/7成功、既存28候補、17件実画像目視待ち、LOD登録25/28、正式承認0/28、2D正式配置0。先行写実画像Run 52083957126は前回照会時点で3/4ジョブ成功・残り実行中。未承認品は配置禁止、共通registry・2D保存・統合公開で同期。
