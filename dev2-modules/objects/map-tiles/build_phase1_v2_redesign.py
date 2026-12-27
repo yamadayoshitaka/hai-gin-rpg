@@ -24,6 +24,30 @@ def mat(name,rgb,rough=.75,metal=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True
  p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*rgb,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
  return m
+def geological_pbr(m, kind):
+ """Object-space multiscale color and micro-normal detail; exportable glTF nodes."""
+ nodes=m.node_tree.nodes; links=m.node_tree.links
+ bsdf=nodes.get('Principled BSDF')
+ tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value={'rock':7.5,'earth':13.0,'sand':19.0,'snow':11.0}.get(kind,10)
+ tex.inputs['Detail'].default_value=5.0
+ ramp=nodes.new('ShaderNodeValToRGB')
+ colors={'rock':((.075,.068,.060,1),(.43,.39,.33,1)),
+         'earth':((.065,.043,.026,1),(.37,.26,.15,1)),
+         'sand':((.28,.19,.095,1),(.75,.62,.39,1)),
+         'snow':((.46,.50,.53,1),(.91,.93,.94,1))}
+ lo,hi=colors.get(kind,colors['earth'])
+ ramp.color_ramp.elements[0].color=lo;ramp.color_ramp.elements[1].color=hi
+ links.new(tex.outputs['Fac'],ramp.inputs['Fac']);links.new(ramp.outputs['Color'],bsdf.inputs['Base Color'])
+ bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.24
+ bump.inputs['Distance'].default_value=.035 if kind=='rock' else .012
+ links.new(tex.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bsdf.inputs['Normal'])
+ rough=nodes.new('ShaderNodeMapRange');rough.inputs['From Min'].default_value=0;rough.inputs['From Max'].default_value=1
+ rough.inputs['To Min'].default_value=.61;rough.inputs['To Max'].default_value=.93
+ links.new(tex.outputs['Fac'],rough.inputs['Value']);links.new(rough.outputs['Result'],bsdf.inputs['Roughness'])
+def fractal(x,y,seed=0):
+ return (.53*math.sin(2.7*x+1.8*y+seed)*math.cos(3.3*y-.8*x)
+        +.23*math.sin(7.3*x-4.1*y+seed*.3)*math.cos(5.1*y+3.2*x)
+        +.10*math.sin(16.4*x+11.3*y)*math.cos(13.2*y-8.7*x))
 def cube(loc,scale,m):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
 def ico(loc,scale,m,sub=2):
@@ -67,12 +91,13 @@ for item in items:
 
   sand=mat('sand',(.62,.48,.27));wood=mat('wood',(.28,.17,.09))
   snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
+  for material,kind in ((earth,'earth'),(rock,'rock'),(sand,'sand'),(snow,'snow')):geological_pbr(material,kind)
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
     amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)*(1.35 if relief_fix else 1.15 if actions else 1)
     base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
-    ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
+    ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.11*fractal(x,y,len(key)*.15),base,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
     # Geometry + material diversity is candidate-specific, not exposure-only.
     palette={
      'GRAVEL':[(.24,.23,.21),(.43,.41,.37),(.32,.31,.29)],
@@ -110,7 +135,24 @@ for item in items:
        o=cube((x,y,z+.02),(r,.035,.025),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
    elif args.lane=='relief':
     h=1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45
-    surface(lambda x,y:h*(abs(math.sin(x*.85)*math.cos(y*.7)) if key not in ('VALLEY','RAVINE','MOUNTAIN_PASS') else min(1,abs(x)*.8))+.09*math.sin(x*5+y*3),snow if 'SNOW' in key else rock,33 if lod=='near' else 17);count+=1
+    def relief_height(x,y):
+     f=fractal(x,y,len(key)*.21)
+     if key in ('VALLEY','RAVINE','MOUNTAIN_PASS'):
+      corridor=.20*math.sin(y*.72)
+      width=.50 if key=='VALLEY' else .24 if key=='RAVINE' else .43
+      d=abs(x-corridor)
+      return max(0,d-width)**(.9 if key=='RAVINE' else 1.45)*h + .15*f
+     if key in ('BOULDER','GIANT_BOULDER','SMALL_STONE','ROCK_CLUSTER'):
+      radius={'BOULDER':1.1,'GIANT_BOULDER':1.55,'SMALL_STONE':.65,'ROCK_CLUSTER':1.7}[key]
+      d=math.sqrt((x*.91)**2+(y*1.12)**2)
+      return h*max(0,1-d/radius)**.53 + .23*f*max(0,1-d/radius)
+     if key=='PLATEAU':
+      d=max(abs(x)*.75,abs(y)*.8)
+      return h*(1/(1+math.exp(12*(d-1.2))))+.16*f
+     if key=='SNOW_MOUNTAIN':
+      return h*max(0,1-math.sqrt((x*.55)**2+(y*.7)**2)/1.65)**1.25 + .24*f
+     return h*max(0,abs(math.sin(x*.85)*math.cos(y*.7)))+.28*f
+    surface(relief_height,snow if 'SNOW' in key else rock,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
    elif args.lane=='water':
     surface(lambda x,y:.018*math.sin(x*3+y*1.5),water,33 if lod=='near' else 17);count+=1
     if key not in ('OCEAN','LAKE','POND'):
