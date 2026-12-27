@@ -150,22 +150,33 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
         opt=cfg.get('brows',{}).get(side,{});count=int(opt.get('count',100));th=float(opt.get('thickness',.005));height=float(opt.get('height',.003));arch=float(opt.get('arch',.004));L=float(opt.get('length',.004))
         if not 20<=count<=250 or not .001<=th<=.009 or not -.010<=height<=.012 or not -.005<=arch<=.012 or not .001<=L<=.009:raise ValueError('brow')
         v=[];f=[]
-        # Stratified follicles: random sampling left gaps and spiky, disconnected brows.
-        # Follow a continuous arch and taper density and length at both ends.
+        # Anatomical brow guide: continuous, surface-projected root path.
+        # Hermite interpolation avoids the sharp central peak of a fixed sine arch.
+        def brow_guide(t):
+            knots=((0.,0.),(.24,.28),(.55,1.),(.79,.50),(1.,0.))
+            for k in range(len(knots)-1):
+                t0,h0=knots[k];t1,h1=knots[k+1]
+                if t<=t1:
+                    u=max(0.,min(1.,(t-t0)/(t1-t0)))
+                    u=u*u*(3.-2.*u)
+                    return h0+(h1-h0)*u
+            return 0.
         for i in range(count):
             t=(i+.5)/count
             x=ec.x+s*(t-.5)*.047
             taper=max(.12,math.sin(math.pi*t)**.65)
-            z=ec.z+.020+height+arch*math.sin(math.pi*t)
-            z+=(rnd.random()-.5)*th*.45*taper
-            strand_length=L*(.48+.52*taper)*rnd.uniform(.85,1.10)
+            z=ec.z+.020+height+arch*brow_guide(t)
+            # Two interleaved follicle rows give continuous brow coverage.
+            row=(i%2-.5)*th*.27*taper
+            z+=row+(rnd.random()-.5)*th*.10*taper
+            strand_length=L*(.48+.52*taper)*rnd.uniform(.92,1.08)
             pts=[]
             for u in np.linspace(0,1,5):
                 xx=x+s*strand_length*(.30+.35*t)*u
                 zz=z+strand_length*(.48-.70*t)*u
-                yy=front_at(xx,zz)-.0013
+                yy=front_at(xx,zz)-.0007
                 pts.append(Vector((xx,yy,zz)))
-            add_strand(v,f,pts,[.00022*taper*(1-u*.80) for u in np.linspace(0,1,5)],4)
+            add_strand(v,f,pts,[.00020*taper*(1-u*.80) for u in np.linspace(0,1,5)],4)
         o=mesh('Eyebrow_'+side,v,f,mat);bind(o,rig,fixed='head');ret.append(o)
     return ret
 
