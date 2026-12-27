@@ -38,6 +38,10 @@ jobs:
             timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
           fi
           blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+          if ! ldconfig -p | grep -q 'libEGL.so.1'; then
+            timeout 180s sudo apt-get update -qq
+            timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libgl1 libgl1-mesa-dri
+          fi
           blender --version | head -n 1
       - name: Fetch isolated V2 candidate GLBs
         env:
