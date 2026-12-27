@@ -41,5 +41,5 @@ for entry in m['outputs']:
     bpy.ops.render.render(write_still=True)
     assert target.stat().st_size>1000
     results.append({'candidateId':cid,'file':target.name,'pbrEmbedded':True,'prototypeGeometry':True,'approved':False,'placementAllowed':False})
-(a.output/'manifest.json').write_text(json.dumps({'lane':m['lane'],'sourceAssetId':m['sourceAssetId'],'items':results,'photorealApproved':False,'approved':False,'placementAllowed':False},indent=2)+'\n')
+(a.output/'manifest.json').write_text(json.dumps({'lane':m['lane'],'sourceAssetId':m.get('sourceAssetId','specialized_geometry_trial'),'items':results,'photorealApproved':False,'approved':False,'placementAllowed':False},indent=2)+'\n')
 print('UNAPPROVED_PBR_PREVIEWS',m['lane'],len(results))
