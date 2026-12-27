@@ -1224,3 +1224,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 81adaf0e / 7d3c56d4: independently restarted branching tree prototype CI with six broadleaf/conifer near/mid/far GLBs, Cycles image QA, and new `qa/audit_branching_tree_mobile.py` static mobile budget/PBR/LOD screening.
 - Tree run 52102165601 queued when checked. V2 seven-lane visual/mobile/combined regression run 52101468794 remained in progress (6/7 completed, vegetation still running when checked). These are independent lanes; do not stop one for the other.
 - Tree mobile limits are provisional and missing photo PBR is flagged. No tree asset approved or placed; no physical Pixel 8a measurement performed. Review actual tree contact sheet and per-candidate failure reasons before genuine design regression, maximum five revisions.
+
+
+### 2026-12-27 CI parallel lane stall diagnosis and recovery
+- Run 52101468794: six of seven V2 lanes completed successfully; vegetation job 161103152789 stalled at Blender prerequisite step, before candidate generation. This is a setup bottleneck, not a verified failed vegetation asset.
+- Run 52102165601: branching tree lane reached shared Blender prerequisite step but had not started generation when checked.
+- Commit 361b44db bounds shared Blender apt setup; commits ebd5de01 and 19fff8b4 add 12-minute per-step Blender prerequisite timeouts to V2 and tree workflows. New runs 52102267642 (V2) and 52102272333 (trees) queued; no success asserted yet.
+- Keep independent lanes running, but avoid interpreting workflow success as visual/mobile approval. Do not alter old branches or promote unapproved assets.
