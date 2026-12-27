@@ -1327,3 +1327,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run `52114332998` had six successful lanes while relief remained in technical image screening at inspection; this is not evidence of a relief failure.
 - `7f24fe1e`: V2 workflow_dispatch input `lane` allows a single selected lane (terrain/relief/vegetation/water/road/transition/detail) or all seven, using matrix selection before job expansion. Standard push still checks all seven when source changes. Existing GitHub 'rerun failed jobs' also preserves successful lanes on same run.
 - Prior `712539fe` job-level matrix condition replaced because GitHub evaluates job-level `if` before matrix expansion. No quality relaxation or 2D writes.
+
+### 2026-12-27 Actual-render audit follow-up — geometry and PBR prototype
+- Audit `8023fb4e`: reviewed actual seven-lane PNG evidence; photoreal FAIL; no candidate approvals.
+- `e4352e68`: terrain and relief generator now uses multiscale fractal displacement, differentiated geological profiles (valley, ravine, pass, boulders, plateau, snow mountain), near/mid/far mesh density and procedural noise-driven rock/soil/sand/snow color, roughness and bump. Changes are unapproved prototypes, not proof of realistic appearance.
+- Pending: Actions Blender GLB export and static/mobile QA, review new actual near-view PNG against prior images, check glTF shader support; licensed photo-sourced textures and other five lanes require separate remediation. No 2D/registry/production writes.
