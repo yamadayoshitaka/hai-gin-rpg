@@ -40,29 +40,37 @@ def main():
  evidence=a.work/"evidence"
  build(a.lane,base)
  report=inspect(a.lane,base,evidence)
- # All seven lanes have documented prior visual geometry failures.
- # Run the first *shape-changing* revision for every candidate, not merely
- # those failing technical image checks. Do not treat this as AI approval.
- shape_plan=evidence/"shape-repair-plan.json"
- if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL"):
-  run(sys.executable,ROOT/"v2_vision_shape_review.py","--evidence-dir",evidence,
-      "--lane",a.lane,"--output",shape_plan)
- else:
-  run(sys.executable,ROOT/"v2_shape_diagnosis.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
-      "--lane",a.lane,"--output",shape_plan)
-  print("VISION_UNAVAILABLE: fallback rules are NOT AI image diagnosis")
- revised=a.work/"regression-r1";revised.mkdir(exist_ok=True)
- revised_evidence=a.work/"regression-evidence-r1"
- build(a.lane,revised,1,evidence/"combined-regression.json",shape_plan)
- inspect(a.lane,revised,revised_evidence)
- print("SHAPE_CHANGING_REVISION_R1_COMPLETE; AI visual review still mandatory")
+ # No silent fallback: a rule-only diagnosis is not an AI self-repair batch.
+ if not (os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL")):
+  raise SystemExit("SELF_REPAIR_BLOCKED: V2_VISION_ENDPOINT and V2_VISION_MODEL required")
  reports=[evidence/"combined-regression.json"]
- if (a.work/"regression-evidence-r1"/"combined-regression.json").exists():
-  reports.append(a.work/"regression-evidence-r1"/"combined-regression.json")
+ previous=evidence
+ last_folder=base
+ completed=0
+ for revision in range(1,6):
+  shape_plan=previous/"shape-repair-plan.json"
+  run(sys.executable,ROOT/"v2_vision_shape_review.py","--evidence-dir",previous,
+      "--lane",a.lane,"--output",shape_plan)
+  diagnosis=json.loads(shape_plan.read_text())
+  if not all(x["aiImageInspected"] for x in diagnosis["candidates"]):
+   raise SystemExit("SELF_REPAIR_BLOCKED: incomplete real-image diagnosis")
+  if not any(x["shapeActions"] for x in diagnosis["candidates"]):
+   print("NO_SUPPORTED_GEOMETRY_ACTIONS; stop without automatic approval")
+   break
+  revised=a.work/("regression-r"+str(revision));revised.mkdir(exist_ok=True)
+  revised_evidence=a.work/("regression-evidence-r"+str(revision))
+  build(a.lane,revised,revision,previous/"combined-regression.json",shape_plan)
+  inspect(a.lane,revised,revised_evidence)
+  reports.append(revised_evidence/"combined-regression.json")
+  completed=revision
+  previous=revised_evidence
+  last_folder=revised
+  print("AI_DIAGNOSED_SHAPE_REVISION",a.lane,revision,"of 5")
+ # Every revision has real render evidence; no automatic photoreal approval.
  run(sys.executable,ROOT/"v2_regression_ledger.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
      "--reports",*reports,"--output",evidence/"regression-ledger.json")
  summary={"lane":a.lane,"generated":len(json.loads((base/"manifest.json").read_text())["outputs"]),
-          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":("model_inspected_actual_png" if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL") else "not_automated"),
+          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":"model_inspected_actual_png","geometryRevisions":completed,
           "next":"inspect actual GLB-rendered PNGs and diagnose each candidate before another revision"}
  (evidence/"unified-pipeline-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
  print("UNIFIED_PIPELINE_COMPLETE",json.dumps(summary))
