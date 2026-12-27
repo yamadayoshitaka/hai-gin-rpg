@@ -54,7 +54,7 @@ import {mapPreviewObjects} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
 const [actionMaster,objectMaster]=await Promise.all(['../action-master.json','../registry.json'].map(async url=>{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('共通マスタ取得失敗: '+url);return response.json();}));
 const status=document.getElementById('status'),scene=document.getElementById('scene');
-window.DEV2_MAP_SHARED_WALK=true;
+window.DEV2_MAP_SHARED_WALK=false; // Use the scene's synchronous native stick, not asynchronous action routing.
 window.DEV2_MAP_ACTION_AXES={x:0,z:0};
 window.addEventListener('pagehide',()=>{window.DEV2_MAP_ACTION_AXES={x:0,z:0}});
 const screenRouter=createScreenActionRouter({screenMaster,actionMaster,objectMaster,dispatch:async ({actionId,payload})=>{
