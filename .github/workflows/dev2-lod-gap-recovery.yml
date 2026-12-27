@@ -1,0 +1,55 @@
+name: DEV2 parallel LOD gap recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-lod-gap-recovery.yml'
+      - 'dev2-modules/objects/registry.json'
+permissions:
+  contents: read
+jobs:
+  gap-recovery:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        candidate:
+          - FIELD_GUARDRAIL_001
+          - NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE
+          - NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Inspect original GLB and LOD eligibility (never approve)
+        env:
+          CANDIDATE_ID: ${{ matrix.candidate }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,struct
+          root=pathlib.Path('dev2-modules/objects')
+          rows=json.loads((root/'registry.json').read_text())['items']
+          row=next(x for x in rows if x['id']==os.environ['CANDIDATE_ID'])
+          raw=row.get('candidateModel','')
+          path=root/raw
+          exists=path.is_file()
+          valid=False
+          if exists:
+              with path.open('rb') as f:
+                  h=f.read(12)
+              valid=len(h)==12 and h[:4]==b'glTF' and struct.unpack('<I',h[4:8])[0]==2 and struct.unpack('<I',h[8:12])[0]==path.stat().st_size
+          result={'id':row['id'],'source':str(path),'sourceExists':exists,'validGLBHeader':valid,'lodRegistered':bool(row.get('candidateLodModels')),'approved':False,'action':('GENERATE_LOD_AFTER_VISUAL_AND_LICENSE_CHECK' if valid else 'RESTORE_OR_REDESIGN_SOURCE_FIRST'),'note':'Read-only gap recovery; no unreviewed assets may enter 2D/3D'}
+          out=pathlib.Path('lod-recovery')
+          out.mkdir(exist_ok=True)
+          (out/(row['id']+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lod-gap-${{ matrix.candidate }}
+          path: lod-recovery/
+          retention-days: 14
