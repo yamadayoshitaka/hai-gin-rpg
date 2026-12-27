@@ -1,0 +1,78 @@
+name: DEV2 phase one PBR textured GLB trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-pbr-glb-trials.yml'
+      - 'dev2-modules/objects/map-tiles/build_phase1_pbr_trials.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  pbr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52087138715
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-geometry-${{ matrix.lane }}
+          path: ${{ runner.temp }}/geometry
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52088343748
+          github-token: ${{ github.token }}
+          name: phase1-cc0-pbr-source-trial-${{ matrix.lane }}
+          path: ${{ runner.temp }}/sources
+      - name: Reuse Blender; install missing components only
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y blender
+          fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y python3-numpy
+          fi
+      - name: Generate actual PBR embedded GLBs in seven independent lanes
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_pbr_trials.py -- --geometry "$RUNNER_TEMP/geometry" --sources "$RUNNER_TEMP/sources" --output "$RUNNER_TEMP/pbr-glb"
+      - name: Verify expected 3LOD count and no approval
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json,struct
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'pbr-glb'
+          m=json.loads((root/'manifest.json').read_text())
+          backlog=json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())
+          expected={t['proposedCandidateId'] for t in backlog['tasks'] if t['lane']==os.environ['LANE']}
+          assert m['approved'] is False and m['placementAllowed'] is False and m['photorealApproved'] is False
+          assert m['pbrTrial'] is True and m['prototypeGeometry'] is True
+          assert len(m['outputs'])==3*len(expected)
+          assert {x['candidateId'] for x in m['outputs']}==expected
+          for x in m['outputs']:
+              b=(root/x['file']).read_bytes()
+              assert b[:4]==b'glTF' and len(b)==struct.unpack_from('<I',b,8)[0]
+              n=struct.unpack_from('<I',b,12)[0]
+              obj=json.loads(b[20:20+n])
+              assert obj.get('materials') and obj.get('textures') and obj.get('images'),x
+          print('PBR_EMBEDDED_TRIALS',os.environ['LANE'],len(m['outputs']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-unapproved-pbr-glb-trial-${{ matrix.lane }}
+          path: ${{ runner.temp }}/pbr-glb/
+          if-no-files-found: warn
+          retention-days: 14
