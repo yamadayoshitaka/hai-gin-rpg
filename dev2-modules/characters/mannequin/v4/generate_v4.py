@@ -241,7 +241,7 @@ def main():
     texture=Path(a.textures);skin=material('Skin_Clay' if a.clay else 'Skin_Atlas',(.42,.45,.47) if a.clay else (.57,.33,.23),.53,None if a.clay else texture/'skin_albedo.png',None if a.clay else texture/'skin_normal.png',None if a.clay else texture/'skin_roughness.png')
     o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
     bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
-    e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
+    e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png',texture/'eye_normal.png',texture/'eye_roughness.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
     lash=material('Lash_Brow',(.027,.016,.010),.53);secondary=lash_brow(world,groups,rig,bvh,cfg,lash)
     toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
     oral=cfg.get('oral',{});oralobjs=[]
