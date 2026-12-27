@@ -1030,3 +1030,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit 114c17f2で`bpy.data.worlds.new('Phase1GeometryEvidenceWorld')`を作成してから色設定。修正版Run 52087686190 queued。レンダリング画像の生成成功は未確認。
 - 198 GLB独立検証Run 52087403466 success。直近isolated integration Run 52087503107、approval contract Run 52087503099、REG04/05/07 Run 52087503140/143/115はsuccess。
 - 画像は灰色の幾何形状試作専用であり、写真PBRや写実品質の承認には使わない。正式承認0件、2D配置0件。
+
+## 2026-12-27 Blender headlessレンダリング依存EGL修正
+- 修正版Run 52087686190はfailure。terrainログで`Couldn't open libEGL.so.1`、Blender abort exit 134を確認。先行のworld初期化エラーとは独立したUbuntu headless実行環境のEGL欠落。
+- commit 763c9d9f：`dev2-phase1-geometry-render-evidence.yml`で`ldconfig`によりlibEGL存在を確認し、欠落時のみ`libegl1 libgl1 libopengl0`をapt導入、再確認。新Run 52087902293 queued。成功未確認。
+- 198 GLB生成/独立構造検証はsuccess、正式写実合格・2D配置・公開は未実施。実画像生成の問題を正式品質承認とは混同しない。
