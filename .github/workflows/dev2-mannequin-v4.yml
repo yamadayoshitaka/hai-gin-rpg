@@ -1,6 +1,10 @@
 name: DEV2 mannequin V4 candidate (no publication)
 on:
   workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/ci-trigger.txt'
 permissions:
   contents: read
 jobs:
