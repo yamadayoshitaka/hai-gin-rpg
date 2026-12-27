@@ -256,6 +256,21 @@
           "sourceEdgeHeightErrorM": 0,
           "reason": "LOD境界の大きな凹凸差は見えなくなったが、4×4格子に石ごとの立体感が失われ、石が平板に見える。",
           "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "shared_boundary_improved_quality_hold",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-dense-review.jpg",
+          "evidenceSha256": "725ab834016e53e8cead8f17d4ba1d9d12fdda4ccd2e30c93cd41009d20a5931",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "元GLB周期と16格子で立体感は回復、混合LODの段差は見えない。ただし近景の個別石の厚みや角の立体感が原本より低く、正式品質未達。",
+          "deviceTested": false
         }
       ],
       "runtimeRelief": {
@@ -1800,6 +1815,21 @@
           "canonicalTriangles": 128,
           "sourceEdgeHeightErrorM": 0,
           "reason": "境界のLOD差は減ったが、地殻の隆起が平板で同じ起伏/発光柄の反復が目立つ。",
+          "deviceTested": false
+        },
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "ff7fa11d99ad0cc7d37e4087bfdbab01906682fe",
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "generatedCycle": 5,
+          "result": "shared_boundary_improved_quality_hold",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-dense-review.jpg",
+          "evidenceSha256": "725ab834016e53e8cead8f17d4ba1d9d12fdda4ccd2e30c93cd41009d20a5931",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 2048,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "隆起と亀裂柄が回復、距離差の急変は見えない。ただし反復模様と凹凸の周期が目立ち、混合材質時の発光再現も未検証。正式品質未達。",
           "deviceTested": false
         }
       ],
