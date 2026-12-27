@@ -11,7 +11,7 @@ missed intersections fail closed; output is NOT an approved photo mapping.
 """
 import bpy,sys,json,math
 from pathlib import Path
-from mathutils import Vector,geometry
+from mathutils import Vector
 
 def main():
     args=sys.argv[sys.argv.index('--')+1:]
@@ -70,7 +70,9 @@ def main():
             if abs(denom)<1e-18:continue
             b=(bb*da-ab*db)/denom;c=(aa*db-ab*da)/denom;a=1-b-c
             if min(a,b,c)<-1e-4:continue
-            uv=sum((layer.data[k].uv*weight for k,weight in zip(ids,(a,b,c))),Vector((0,0)))
+            uv=Vector((0.0,0.0))
+            for loop_index,weight in zip(ids,(a,b,c)):
+                uv += layer.data[loop_index].uv*weight
             found=(float(uv.x),float(uv.y));break
         if found is None:raise ValueError("No containing UV triangle for "+name)
         if not all(math.isfinite(t) and -.0001<=t<=1.0001 for t in found):
