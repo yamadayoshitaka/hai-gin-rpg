@@ -22,6 +22,15 @@ jobs:
         lane: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.lane != 'all' && format('["{0}"]', inputs.lane) || '["terrain","relief","vegetation","water","road","transition","detail"]') }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fail closed unless actual vision model is configured
+        env:
+          V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
+          V2_VISION_MODEL: ${{ vars.V2_VISION_MODEL }}
+        run: |
+          test -n "$V2_VISION_ENDPOINT" && test -n "$V2_VISION_MODEL" || {
+            echo "::error::AI shape self-repair requires configured V2_VISION_ENDPOINT and V2_VISION_MODEL"
+            exit 1
+          }
       - name: Reuse Blender if available (bounded apt mirror retries)
         timeout-minutes: 35
         run: |
@@ -46,15 +55,6 @@ jobs:
           fi
           blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)'
           blender --version | head -n 1
-      - name: Fail closed unless actual vision model is configured
-        env:
-          V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
-          V2_VISION_MODEL: ${{ vars.V2_VISION_MODEL }}
-        run: |
-          test -n "$V2_VISION_ENDPOINT" && test -n "$V2_VISION_MODEL" || {
-            echo "::error::AI shape self-repair requires configured V2_VISION_ENDPOINT and V2_VISION_MODEL"
-            exit 1
-          }
       - name: Run unified 198 GLB build, analysis, bounded repair and reinspection
         env:
           LANE: ${{ matrix.lane }}
