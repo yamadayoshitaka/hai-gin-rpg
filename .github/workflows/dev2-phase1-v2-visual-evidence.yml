@@ -1,0 +1,60 @@
+name: DEV2 V2 seven-lane visual evidence rendering
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-v2-visual-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - {lane: terrain, artifact: 17971047267}
+          - {lane: relief, artifact: 17971312101}
+          - {lane: vegetation, artifact: 17970919472}
+          - {lane: water, artifact: 17970924723}
+          - {lane: road, artifact: 17971346407}
+          - {lane: transition, artifact: 17971052678}
+          - {lane: detail, artifact: 17970902773}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender if available
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            timeout 180s sudo apt-get update -qq
+            timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+          fi
+          blender --version | head -n 1
+      - name: Fetch isolated V2 candidate GLBs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.artifact }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v2"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/v2.zip"
+          unzip -q "$RUNNER_TEMP/v2.zip" -d "$RUNNER_TEMP/v2"
+      - name: Render each near-LOD candidate with neutral studio lighting
+        env:
+          V2_INPUT: ${{ runner.temp }}/v2
+          V2_OUTPUT: ${{ runner.temp }}/evidence
+          V2_LANE: ${{ matrix.lane }}
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/render_phase1_v2_evidence.py
+      - name: Upload PNG evidence for human visual review (not approval)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v2-unapproved-visual-evidence-${{ matrix.lane }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn
+          retention-days: 21
