@@ -1251,3 +1251,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run `52104936596` completed success, 7/7 lanes. This validates CI execution only; photoreal approval and 2D saves remain zero confirmed.
 - `917b6011`: ledger now stops counting revisions for candidates that already passed static/image screening, validates lane report completeness, and records explicit candidate next action. This change requires fresh CI validation.
 - Critical remaining: lane-wide generator still regenerates technically passed candidates, so per-candidate selective geometry/PBR remediation is not complete. Actual photoreal human approval and approved-only 2D write are not implemented; preserve fail-closed state.
+
+### 2026-12-27 Feedback-guided V2 regression implementation
+- `435472c6`: V2 Blender generator optionally ingests prior combined QA JSON per candidate, records diagnostic actions and adjusts actual terrain geometry/scatter and PBR roughness during revisions. This is only limited rule-based remediation, NOT a photorealism model or full causal material/texture repair.
+- `b23b6a06`: seven-lane workflow now passes previous combined QA evidence into revision 1 and revisions 2..5. CI validation pending. Keep original GLBs, QA evidence and candidate histories.
+- Blockers to user's requested complete 2D batch: trustworthy photoreal visual evaluation of actual rendered GLBs, targeted repairs beyond simple parameter changes, per-candidate revision isolation, approved-only registry/2D save. Never claim CI success equals photoreal approval.
