@@ -10,10 +10,10 @@
     "sectorHeightMeters": 360
   },
   "counts": {
-    "mainland": 44,
+    "mainland": 46,
+    "coast": 18,
     "island": 6,
-    "coast": 21,
-    "ocean": 129
+    "ocean": 130
   },
   "sectors": [
     {
@@ -650,7 +650,7 @@
       "id": "EL-046",
       "col": 5,
       "row": 2,
-      "kind": "coast",
+      "kind": "ocean",
       "stageId": "WORLD_ELINDOR",
       "widthMeters": 480,
       "heightMeters": 360,
@@ -1210,7 +1210,7 @@
       "id": "EL-086",
       "col": 5,
       "row": 4,
-      "kind": "coast",
+      "kind": "mainland",
       "stageId": "WORLD_ELINDOR",
       "widthMeters": 480,
       "heightMeters": 360,
@@ -1770,7 +1770,7 @@
       "id": "EL-126",
       "col": 5,
       "row": 6,
-      "kind": "coast",
+      "kind": "mainland",
       "stageId": "WORLD_ELINDOR",
       "widthMeters": 480,
       "heightMeters": 360,
