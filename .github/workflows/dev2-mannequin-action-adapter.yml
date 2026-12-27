@@ -1,0 +1,18 @@
+name: DEV2 mannequin action rig adapter QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/action_rig_adapter.py'
+      - 'dev2-modules/characters/mannequin/test_action_rig_adapter.py'
+      - 'dev2-modules/characters/mannequin/humanoid_motion_retarget.py'
+      - '.github/workflows/dev2-mannequin-action-adapter.yml'
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd dev2-modules/characters/mannequin && python3 -m unittest -v test_action_rig_adapter test_rig_joint_limits test_body_parameters
