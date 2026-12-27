@@ -1,0 +1,43 @@
+name: DEV2 object approval and 2D placement contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-object-approval-gate.yml'
+      - 'dev2-modules/objects/registry.json'
+      - 'dev2-modules/objects/map-tiles/**'
+permissions:
+  contents: read
+jobs:
+  approval-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Reject unapproved world tile placement and registry contradictions
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          registry=json.loads((root/'registry.json').read_text())['items']
+          catalog=json.loads((root/'map-tiles/world-tile-catalog.json').read_text())['items']
+          queue=json.loads((root/'map-tiles/world-tile-production-queue.json').read_text())['items']
+          plan=json.loads((root/'map-tiles/world-200-sector-plan.json').read_text())['sectors']
+          ids={r['id'] for r in registry}
+          assert len(ids)==len(registry)
+          for item in registry:
+              if not item.get('approved',False):
+                  assert not item.get('registrationReady',False),item['id']
+                  assert not item.get('activeRevision'),item['id']
+          assert len(catalog)==len(queue)==91
+          assert all(not x['approved'] and not x['placementAllowed'] for x in catalog)
+          assert all(not x['approved'] and not x['placementAllowed'] for x in queue)
+          assert len(plan)==200
+          assert all(x['planningOnly'] and not x['approvedObjects'] and x['placementSource']=='2D_SAVE_ONLY' for x in plan)
+          print('PASS: all 91 planning tiles blocked from 2D, 200 sectors non-authoritative, registry approval flags consistent')
+          print('LIMITATION: this is a data contract audit; editor runtime/save API bypass tests are separate.')
+          PY
