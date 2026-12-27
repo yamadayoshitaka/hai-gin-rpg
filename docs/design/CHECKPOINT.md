@@ -1218,3 +1218,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 208269e5 / a7cdcc4f: integrated `v2_combined_regression_gate.py` after visual QA and mobile preflight in each of seven lanes; generates per-candidate `combined-regression.json` with geometry/PBR, LOD, compression and device-validation remediation categories.
 - Both visual and mobile static screens must pass before human photoreal review and physical Pixel 8a/whole-map acceptance. A CI pass never implies asset approval. Five real candidate redesign revisions max; technical rerender exposure attempts are not redesign revisions.
 - Current combined batch classifies/queues remediation; it does not yet automatically regenerate geometry/PBR or run physical-device FPS/thermal checks. Both remain mandatory and unverified; never mark placementAllowed true automatically.
+
+
+### 2026-12-27 Branching tree lane resumed in parallel
+- 81adaf0e / 7d3c56d4: independently restarted branching tree prototype CI with six broadleaf/conifer near/mid/far GLBs, Cycles image QA, and new `qa/audit_branching_tree_mobile.py` static mobile budget/PBR/LOD screening.
+- Tree run 52102165601 queued when checked. V2 seven-lane visual/mobile/combined regression run 52101468794 remained in progress (6/7 completed, vegetation still running when checked). These are independent lanes; do not stop one for the other.
+- Tree mobile limits are provisional and missing photo PBR is flagged. No tree asset approved or placed; no physical Pixel 8a measurement performed. Review actual tree contact sheet and per-candidate failure reasons before genuine design regression, maximum five revisions.
