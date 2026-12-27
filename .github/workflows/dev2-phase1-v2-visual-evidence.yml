@@ -1,4 +1,4 @@
-name: DEV2 V2 seven-lane visual evidence rendering
+name: DEV2 V2 refreshed seven-lane build and visual QA
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/dev2-phase1-v2-visual-evidence.yml'
       - 'dev2-modules/objects/map-tiles/render_phase1_v2_evidence.py'
+      - 'dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py'
       - 'dev2-modules/objects/map-tiles/v2_free_visual_qa.py'
       - 'dev2-modules/objects/map-tiles/v2_review_gate.py'
       - 'dev2-modules/objects/map-tiles/create_v2_review_sheet.py'
@@ -22,13 +23,13 @@ jobs:
       max-parallel: 7
       matrix:
         include:
-          - {lane: terrain, artifact: 17971047267}
-          - {lane: relief, artifact: 17971312101}
-          - {lane: vegetation, artifact: 17970919472}
-          - {lane: water, artifact: 17970924723}
-          - {lane: road, artifact: 17971346407}
-          - {lane: transition, artifact: 17971052678}
-          - {lane: detail, artifact: 17970902773}
+          - {lane: terrain}
+          - {lane: relief}
+          - {lane: vegetation}
+          - {lane: water}
+          - {lane: road}
+          - {lane: transition}
+          - {lane: detail}
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender if available
@@ -48,15 +49,9 @@ jobs:
             timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libgl1 libgl1-mesa-dri
           fi
           blender --version | head -n 1
-      - name: Fetch isolated V2 candidate GLBs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ matrix.artifact }}
+      - name: Build current-commit isolated V2 candidate GLBs
         run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/v2"
-          gh api "repos/${{ github.repository }}/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/v2.zip"
-          unzip -q "$RUNNER_TEMP/v2.zip" -d "$RUNNER_TEMP/v2"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/v2" --lane "${{ matrix.lane }}"
       - name: Run free five-attempt technical image screening and render correction
         env:
           V2_INPUT: ${{ runner.temp }}/v2
@@ -67,6 +62,14 @@ jobs:
             python3 -m pip install --user --break-system-packages Pillow
           fi
           bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
+      - name: Upload current-commit unapproved GLBs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v2-current-glb-${{ matrix.lane }}
+          path: ${{ runner.temp }}/v2/
+          if-no-files-found: warn
+          retention-days: 21
       - name: Upload PNG evidence for human visual review (not approval)
         if: always()
         uses: actions/upload-artifact@v4
