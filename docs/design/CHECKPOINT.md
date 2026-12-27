@@ -1204,3 +1204,11 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Terrain contact sheet downloaded and visually inspected: gravel/volcanic ash are near-white surfaces; farmland/wetland/leaf litter are largely identical flat-colored relief; terrain is NOT photoreal. Root concern: inadequate category-specific geometry/material detail, not simply exposure.
 - Existing 5-attempt batch adjusts render exposure only. It does NOT modify GLB geometry/PBR and does NOT count as candidate design regression. No candidates approved or placed; old branches untouched.
 - Next: modify candidate geometry/material generation per category, rerender, inspect actual images before any photoreal approval; preserve original files and 5-round review cap.
+
+
+### 2026-12-27 V2 mobile preflight integration
+- Commits 5e782e8a and fab88ca5: added `v2_mobile_budget_audit.py` and wired it into all seven independent GLB generation/render QA lanes.
+- Checks per near/mid/far GLB: binary integrity, byte size, triangle/vertex counts, estimated draw calls, PBR material/embedded image presence and size, all LODs present, monotonic triangle counts. Report `mobile-preflight.json` uploaded with GLBs.
+- Budget thresholds are provisional engineering screens; no claim of measured Pixel 8a FPS/GPU RAM. Missing image-based PBR is flagged, never silently approved. Screen pass != photoreal or device acceptance.
+- Device-only tests still required: real Pixel 8a FPS/frame-time, GPU/CPU memory, thermal throttling, concurrent actors, shader/texture decode, load time and 200-sector scene-wide draw calls. No mobile test is fabricated by Ubuntu CI.
+- New CI run 52101351795 pending at checkpoint; previous run 52100948478 succeeded for seven lanes before mobile preflight integration.
