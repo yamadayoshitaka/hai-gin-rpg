@@ -2,18 +2,18 @@ import * as THREE from 'three';
 import {terrainBlendMaterial} from './terrain-blend.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {groundAt,moveWalker} from './walk.mjs';
+import {groundAt,moveWalker,buildWalkMap} from './walk.mjs';
 import {compileMap} from './compile.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261225-r63';
+export const MAP_VIEWER_BUILD_ID='nature-rebuild-20261227-r64';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
- const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable,heightCorners:c.heightCorners,shells:c.shells,walkable:c.walkable}))};
+ const map=buildWalkMap(compiled);
  const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,.0018);
  // Shared mobile-friendly environment presets; materials are not duplicated.
@@ -105,7 +105,7 @@ export async function showCompiled(container,compiled){
   ...(!(compiled.cellSizeM>0)?['invalid_cell_size']:[])
  ];
  const blendedMaterial=terrainBlendMaterial(compiled,landMaterials);
- if(!blendedMaterial)errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
+ if(!blendedMaterial&&landMaterials.size>=2)errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
  if(blendedMaterial){const seamAtlases=new Map();for(const mesh of terrainMeshes){if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}else if(mesh.userData.surfaceRole==='seam'){const id=mesh.userData.registeredAssetId;if(!seamAtlases.has(id)){const atlas=terrainBlendMaterial(compiled,landMaterials,id,blendedMaterial);if(atlas){atlas.side=THREE.DoubleSide;atlas.polygonOffset=true;atlas.polygonOffsetFactor=-1;atlas.polygonOffsetUnits=-2;atlas.depthWrite=false;}seamAtlases.set(id,atlas);}const atlas=seamAtlases.get(id);if(atlas){mesh.material=atlas;mesh.userData.baseColor=atlas.color.clone();}}}}
  // Read-only diagnostics for CI: proves the actual registered terrain shader compiled on GPU.
  window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});

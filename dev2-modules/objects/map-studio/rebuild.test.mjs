@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {mapPreviewObjects} from '../object-graph.mjs';
 import {compilePlacements} from './compile.mjs';
-import {groundAt,moveWalker} from './walk.mjs';
+import {groundAt,moveWalker,buildWalkMap} from './walk.mjs';
 const parse=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const registry=parse('../registry.json'),hierarchy=parse('./world-hierarchy.json');
 const reviewedQuality={photorealistic:true,geometry:true,pbrMaterials:true,seams:true,mobilePerformance:true,evidence:'test-fixture-only'};
@@ -108,3 +108,5 @@ test('dense terrain chunks remain 16-bit indexable without dropping geometry',()
  assert.equal(c.terrain.length,4);assert.equal(c.terrain.reduce((n,g)=>n+g.indices.length/3,0),64*2048);
  assert(c.terrain.every(g=>g.vertices.length/3===16*1089&&g.indices.every(i=>i<65536)));
 });
+
+test('browser walk-map retains exact compiled dense relief and avoids repeated validation',()=>{ const r=Array(1089).fill(0);r[544]=.12; const a=item('cobble','approved',{candidateRevision:'a'.repeat(64),runtimeRelief:{steps:32,sourceSha256:'a'.repeat(64),heightSamples:r,uvRepeatPer4m:2}});const c=compilePlacements([placement('cobble',0,0)],mapPreviewObjects({items:[a]}),{width:1,height:1,cellSizeM:4});const map=buildWalkMap(c);assert.equal(map.cells[0].shape,c.walkCells[0].shape);assert(Object.isFrozen(map.cells[0].surfaceRelief));assert.equal(groundAt(map,new Map(),2,2),.12);assert.deepEqual(map.cells[0].surfaceRelief,c.walkCells[0].surfaceRelief);});

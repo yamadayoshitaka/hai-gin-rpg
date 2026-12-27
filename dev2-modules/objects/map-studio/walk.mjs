@@ -1,14 +1,27 @@
 import {canonicalRelief,reliefHeight} from './terrain-relief.mjs';
 import {rockTerrainRise} from './terrain.mjs';
+// Build the actual browser collision map from the compiler's exact rendered surface.
+export function buildWalkMap(compiled){
+ return {width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({...c,tile:c.tile||c.shape+':'+c.walkable,effect:c.effect||'normal',surfaceRelief:freezeRelief(c.surfaceRelief)}))};
+}
+const canonicalCache=new WeakMap();
+function freezeRelief(profile){const p=canonicalRelief(profile);if(p){Object.freeze(p);canonicalCache.set(p,p);}return p;}
+function collisionRelief(profile){
+ if(!Array.isArray(profile))return null;
+ // Only immutable compiler snapshots are cached; external mutable callers remain validated.
+ if(!Object.isFrozen(profile))return canonicalRelief(profile);
+ if(!canonicalCache.has(profile))canonicalCache.set(profile,canonicalRelief(profile));
+ return canonicalCache.get(profile);
+}
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
  const c=map.cells[j*map.width+i],t=tiles.get(c.tile);if(c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
  const f=z/s-j;
  if(Array.isArray(c.heightCorners)&&c.heightCorners.length===4){
-  return reliefHeight(c.heightCorners,canonicalRelief(c.surfaceRelief),x/s-i,f);
+  return reliefHeight(c.heightCorners,collisionRelief(c.surfaceRelief),x/s-i,f);
  }
- if(t.shape==='steps'||t.shape==='cliff'||t.shape==='water')return c.height+(t.shape==='steps'?Math.floor(f*4)*.25:t.shape==='cliff'?2:0);
+ if(t?.shape==='steps'||t?.shape==='cliff'||t.shape==='water')return c.height+(t.shape==='steps'?Math.floor(f*4)*.25:t.shape==='cliff'?2:0);
  const corner=(cx,cz)=>{let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){let ax=cx+dx,az=cz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const q=map.cells[az*map.width+ax],shape=tiles.get(q.tile)?.shape;if(['cliff','steps','water'].includes(shape))continue;sum+=q.height+(shape==='slope'?.5:0);n++}return n?sum/n:0};
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
  // Match the two rendered triangles [a,d,e] and [a,e,b], split at u=f.
