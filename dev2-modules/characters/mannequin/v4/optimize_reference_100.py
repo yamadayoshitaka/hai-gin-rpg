@@ -104,8 +104,11 @@ def main():
             # Hair-on/off paired renders isolate occlusion as a possible cause
             # of black cheek patches; this is diagnostic, not automatic approval.
             from cheek_diagnostics_v4 import diagnose
+            from hair_diagnostics_v4 import analyze
             cheek=diagnose(front,d/'face_front_no_hair.png',points)
             (d/'cheek_diagnostics.json').write_text(json.dumps(cheek,indent=2))
+            hair_metrics=analyze(front,d/'face_front_no_hair.png',points)
+            (d/'hair_diagnostics.json').write_text(json.dumps(hair_metrics,indent=2))
             # Landmark accuracy is primary. A failed detector aborts the iteration.
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
             improved=best_score is None or value>best_score
@@ -115,8 +118,9 @@ def main():
                 shutil.copy2(d/'landmarks_overlay.png',a.out/'best_landmarks_overlay.png')
                 shutil.copy2(d/'face_front_no_hair.png',a.out/'best_front_no_hair.png')
                 shutil.copy2(d/'cheek_diagnostics.json',a.out/'best_cheek_diagnostics.json')
+                shutil.copy2(d/'hair_diagnostics.json',a.out/'best_hair_diagnostics.json')
                 (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
-            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'hair_diagnostics':hair_metrics,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
