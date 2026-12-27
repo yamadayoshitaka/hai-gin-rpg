@@ -1,0 +1,45 @@
+name: DEV2 phase one world nature plan QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-world-nature-qa.yml'
+      - 'dev2-modules/objects/map-tiles/phase1-world-nature-plan.json'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate phase one category and approval invariants
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path('dev2-modules/objects/map-tiles')
+          plan=json.loads((p/'phase1-world-nature-plan.json').read_text())
+          catalog=json.loads((p/'world-tile-catalog.json').read_text())
+          queue=json.loads((p/'world-tile-production-queue.json').read_text())
+          ids={x['id'] for x in catalog['items']}
+          lane=os.environ['LANE']
+          subset=[x for x in plan['tiles'] if x['category']==lane]
+          assert subset and len(plan['tiles'])==len(catalog['items'])==91
+          assert len({x['tileId'] for x in plan['tiles']})==91
+          assert {x['tileId'] for x in plan['tiles']}==ids
+          assert len(plan['continents'])==6 and len({x['continentId'] for x in plan['continents']})==6
+          assert all(set(x['priorityTileIds']).issubset(ids) and x['priorityTileIds'] for x in plan['continents'])
+          assert all(not x['approved'] and not x['placementAllowed'] for x in subset)
+          assert plan['production']['newRecipeNeeded']==sum(x['status']=='requires_new_recipe' for x in queue['items'])
+          assert plan['production']['existingUnapprovedCorrespondence']==sum(x['status']=='existing_unapproved_candidate' for x in queue['items'])
+          assert plan['scope']['excluded'] and plan['gates'][0]['status']=='complete'
+          print(lane,len(subset),'PASS: definitions-only, no unapproved 2D placement')
+          PY
