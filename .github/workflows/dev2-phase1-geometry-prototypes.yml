@@ -34,6 +34,17 @@ jobs:
             fi
           fi
           blender --version | head -n 2
+      - name: Verify Blender glTF exporter NumPy dependency
+        run: |
+          set -euo pipefail
+          if blender -b --python-exit-code 1 --python-expr "import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)" >/dev/null 2>&1; then
+            echo "Existing Blender Python NumPy available"
+          else
+            echo "Install missing Blender Python NumPy dependency"
+            timeout 120s sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 240s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
+            blender -b --python-exit-code 1 --python-expr "import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)"
+          fi
       - name: Generate 3-LOD GLB geometry prototypes in isolated output
         env:
           LANE: ${{ matrix.lane }}
