@@ -44,6 +44,21 @@ def geological_pbr(m, kind):
  rough=nodes.new('ShaderNodeMapRange');rough.inputs['From Min'].default_value=0;rough.inputs['From Max'].default_value=1
  rough.inputs['To Min'].default_value=.61;rough.inputs['To Max'].default_value=.93
  links.new(tex.outputs['Fac'],rough.inputs['Value']);links.new(rough.outputs['Result'],bsdf.inputs['Roughness'])
+def layered_water(m):
+ nodes=m.node_tree.nodes; links=m.node_tree.links; p=nodes.get('Principled BSDF')
+ p.inputs['Roughness'].default_value=.13
+ p.inputs['Metallic'].default_value=0
+ p.inputs['Alpha'].default_value=.84
+ m.diffuse_color=(.055,.19,.24,.84)
+ noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=27
+ noise.inputs['Detail'].default_value=4
+ bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.12;bump.inputs['Distance'].default_value=.018
+ links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],p.inputs['Normal'])
+def bark_detail(m):
+ nodes=m.node_tree.nodes;links=m.node_tree.links;p=nodes.get('Principled BSDF')
+ tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=32;tex.inputs['Detail'].default_value=4
+ bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.35;bump.inputs['Distance'].default_value=.012
+ links.new(tex.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],p.inputs['Normal'])
 def fractal(x,y,seed=0):
  return (.53*math.sin(2.7*x+1.8*y+seed)*math.cos(3.3*y-.8*x)
         +.23*math.sin(7.3*x-4.1*y+seed*.3)*math.cos(5.1*y+3.2*x)
@@ -92,6 +107,7 @@ for item in items:
   sand=mat('sand',(.62,.48,.27));wood=mat('wood',(.28,.17,.09))
   snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
   for material,kind in ((earth,'earth'),(rock,'rock'),(sand,'sand'),(snow,'snow')):geological_pbr(material,kind)
+  layered_water(water);bark_detail(wood)
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
@@ -154,13 +170,13 @@ for item in items:
      return h*max(0,abs(math.sin(x*.85)*math.cos(y*.7)))+.28*f
     surface(relief_height,snow if 'SNOW' in key else rock,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
    elif args.lane=='water':
-    surface(lambda x,y:.018*math.sin(x*3+y*1.5),water,33 if lod=='near' else 17);count+=1
+    surface(lambda x,y:.025*math.sin(x*3+y*1.5)+.012*fractal(x,y,3),water,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
     if key not in ('OCEAN','LAKE','POND'):
      for i in range(max(3,int(22*level))):
       y=-1.8+3.6*i/max(2,int(22*level)-1);x=.7*math.sin(y*.85)
       ico((x+1.3,y,.12),(.23,.23,.14),rock);count+=1
    elif args.lane=='road':
-    surface(lambda x,y:.035*math.sin(x*3+y*2),sand if 'GRAVEL' in key or 'FOOT' in key else earth,25);count+=1
+    surface(lambda x,y:.035*math.sin(x*3+y*2)+.025*fractal(x,y,len(key)),sand if 'GRAVEL' in key or 'FOOT' in key else earth,49 if lod=='near' else 25);count+=1
     if key in ('BRIDGE','ROAD_EMBANKMENT','ROAD_CUT'):
      for side in (-1,1):
       for j in range(5):
@@ -179,12 +195,12 @@ for item in items:
       ico((x,y,.06),(.08,.09,.045),rock,1);count+=1
    else:
     iswater=any(k in key for k in ('RIVER','WATER','OCEAN','REEF'))
-    surface(lambda x,y:.08*math.tanh(2*(y-.5*math.sin(x*1.3))),water if iswater else grass,33 if lod=='near' else 17);count+=1
+    surface(lambda x,y:.08*math.tanh(2*(y-.5*math.sin(x*1.3)))+.028*fractal(x,y,len(key)),water if iswater else grass,49 if lod=='near' else 25);count+=1
     for j in range(max(4,int(16*level))):
      x=rng.uniform(-1.8,1.8);y=.5*math.sin(x*1.3)+rng.uniform(-.15,.15)
      ico((x,y,.10),(.13,.12,.08),rock,1);count+=1
   elif args.lane=='vegetation':
-   surface(lambda x,y:.012*math.sin(x*4+y*2),earth,13);count+=1
+   surface(lambda x,y:.012*math.sin(x*4+y*2)+.014*fractal(x,y,len(key)),earth,33 if lod=='near' else 17);count+=1
    n=max(2,int(13*level*(1+.10*args.revision)))
    for i in range(n):
     x=rng.uniform(-1.65,1.65);y=rng.uniform(-1.65,1.65)
@@ -203,7 +219,7 @@ for item in items:
       theta=2*math.pi*k/5
       ico((x+.15*math.cos(theta),y+.15*math.sin(theta),h*.7),(.18,.055,.018),grass,1);count+=1
   else:
-   surface(lambda x,y:.02*math.sin(x*3+y*2),earth,13);count+=1
+   surface(lambda x,y:.02*math.sin(x*3+y*2)+.02*fractal(x,y,len(key)),earth,33 if lod=='near' else 17);count+=1
    if key=='CAVE_ENTRANCE':
     for i in range(17 if lod=='near' else 9):
      t=math.pi*i/(16 if lod=='near' else 8)
