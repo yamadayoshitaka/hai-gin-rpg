@@ -110,7 +110,13 @@ def main():
             hair_metrics=analyze(front,d/'face_front_no_hair.png',points)
             (d/'hair_diagnostics.json').write_text(json.dumps(hair_metrics,indent=2))
             # Landmark accuracy is primary. A failed detector aborts the iteration.
+            # Hair controls cannot improve a landmark-only objective. For those
+            # trials, use a small, explicitly non-semantic photo/edge proxy
+            # as a tie-breaker; never treat it as verified hair correspondence.
+            hair_trial = bool(i and axis[0]=='hair')
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
+            if hair_trial:
+                value += .025*photometric + .015*geometric
             improved=best_score is None or value>best_score
             if improved:
                 best_score=value;best=trial
@@ -120,7 +126,7 @@ def main():
                 shutil.copy2(d/'cheek_diagnostics.json',a.out/'best_cheek_diagnostics.json')
                 shutil.copy2(d/'hair_diagnostics.json',a.out/'best_hair_diagnostics.json')
                 (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
-            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'hair_diagnostics':hair_metrics,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'hair_diagnostics':hair_metrics,'hair_proxy_tiebreak':hair_trial,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
