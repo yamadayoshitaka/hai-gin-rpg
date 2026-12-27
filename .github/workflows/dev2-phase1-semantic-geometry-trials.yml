@@ -1,0 +1,73 @@
+name: DEV2 phase one specialized geometry trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-semantic-geometry-trials.yml'
+      - 'dev2-modules/objects/map-tiles/build_phase1_semantic_trials.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  specialized:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [vegetation, road, water]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52088514872
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-pbr-glb-trial-${{ matrix.lane }}
+          path: ${{ runner.temp }}/input
+      - name: Reuse Blender and install only missing runtime dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+          fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
+          fi
+          if ! ldconfig -p | grep -F 'libEGL.so.1' >/dev/null; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libgl1 libopengl0
+          fi
+      - name: Produce category-specific real 3D geometry and LOD GLBs
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_semantic_trials.py -- --input "$RUNNER_TEMP/input" --output "$RUNNER_TEMP/output" --lane "${{ matrix.lane }}"
+      - name: Validate specialized geometry and preserve approval block
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json,struct
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'output'
+          m=json.loads((root/'manifest.json').read_text())
+          tasks=json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())['tasks']
+          expected={t['proposedCandidateId'] for t in tasks if t['lane']==os.environ['LANE']}
+          assert m['approved'] is False and m['placementAllowed'] is False
+          assert len(m['outputs'])==3*len(expected)
+          assert {x['candidateId'] for x in m['outputs']}==expected
+          for x in m['outputs']:
+            assert x['addedObjects']>0 and not x['approved'] and not x['placementAllowed']
+            b=(root/x['file']).read_bytes()
+            assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+          print('SPECIALIZED_TRIAL_OK',os.environ['LANE'],len(m['outputs']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-unapproved-specialized-geometry-${{ matrix.lane }}
+          path: ${{ runner.temp }}/output/
+          if-no-files-found: warn
+          retention-days: 21
