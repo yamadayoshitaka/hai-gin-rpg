@@ -46,6 +46,11 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
  const ground=new Map(),overlap=new Set(),shellSurfaces=[];
  for(const {p,index,assembly} of ordered){
   const a=assets.get(p?.assetId);
+  // Fail closed for registry-shaped world assets even when callers bypass the object-list selector.
+  // Legacy compiler fixtures without registry metadata remain supported; the 2D UI must use mapPreviewObjects.
+  if(a && (a.categoryId==='map_tile'||a.categoryId==='map_assembly') && (a.approved===false || a.status==='candidate' || a.placementAllowed===false)){
+   diagnostics.push({index,assetId:p?.assetId,reason:'object_not_approved_for_2d'});continue;
+  }
   const scale=p?.scale??[1,1,1];
   const offsets=p?.cornerOffsetsM;
   if(!a?.model||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.z<0||p.x>=width||p.z>=height||!Number.isFinite(p.height)||!Array.isArray(scale)||scale.length!==3||scale.some(n=>!Number.isFinite(n)||n<=0)||(offsets!=null&&(!Array.isArray(offsets)||offsets.length!==4||offsets.some(n=>!Number.isFinite(n)||Math.abs(n)>20)))||['rotation','pitch','roll','layer','offsetXM','offsetZM'].some(k=>p[k]!=null&&(!Number.isFinite(p[k])||(['offsetXM','offsetZM'].includes(k)&&Math.abs(p[k])>20)))){
