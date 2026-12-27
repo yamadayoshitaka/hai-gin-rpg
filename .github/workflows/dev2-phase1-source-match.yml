@@ -1,0 +1,65 @@
+name: DEV2 phase one official CC0 source matching
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-source-match.yml'
+      - 'dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json'
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match 66 tasks to official CC0 catalog entries
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re,time,urllib.request
+          from pathlib import Path
+          lane=os.environ['LANE']
+          root=Path('dev2-modules/objects/map-tiles')
+          tasks=[x for x in json.loads((root/'phase1-glb-production-backlog.json').read_text())['tasks'] if x['lane']==lane]
+          assert tasks
+          catalogs={}
+          for kind in ('textures','models'):
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request('https://api.polyhaven.com/assets?t='+kind,headers={'User-Agent':'SILVER-REIGN-DEV2/1.0 (CC0 candidate matching)'})
+                      with urllib.request.urlopen(req,timeout=65) as res: catalogs[kind]=json.load(res)
+                      break
+                  except Exception:
+                      if attempt==2:raise
+                      time.sleep(2*(attempt+1))
+          synonyms={'gravel':['gravel','pebbles'],'farmland':['soil','field','ground'],'wetland':['mud','wet','swamp'],'moss':['moss'],'leaf':['leaves','forest floor'],'ash':['ash','volcanic'],'dune':['sand','dune'],'boulder':['rock','boulder'],'stone':['stone','rock'],'mountain':['mountain','rock'],'valley':['rock','cliff'],'slope':['rock','ground'],'ridge':['rock','mountain'],'ravine':['cliff','rock'],'fern':['fern','plant'],'reed':['reed','grass'],'stump':['stump','wood'],'water':['water','ocean'],'river':['river','water'],'road':['road','ground'],'bridge':['bridge','wood'],'cobble':['cobblestone','paving'],'snow':['snow'],'ice':['ice'],'lava':['lava','volcanic']}
+          out=[]
+          for task in tasks:
+              key=task['tileId'].replace('WORLD_TILE_','').lower()
+              terms=key.split('_')
+              query=[key.replace('_',' ')]+[v for term in terms for v in synonyms.get(term,[])]+terms
+              matches=[]
+              for kind,assets in catalogs.items():
+                  for aid,metadata in assets.items():
+                      hay=(aid+' '+str(metadata.get('name',''))+' '+str(metadata.get('categories',[]))).lower().replace('_',' ')
+                      score=sum(3 if term==aid.replace('_',' ') else 1 for term in set(query) if term and term in hay)
+                      if score>0:matches.append({'assetId':aid,'type':kind,'score':score,'officialAssetUrl':'https://polyhaven.com/a/'+aid})
+              matches=sorted(matches,key=lambda x:(-x['score'],x['assetId']))[:8]
+              out.append({'taskId':task['taskId'],'tileId':task['tileId'],'searchTerms':query,'officialCatalogMatches':matches,'licenseReference':'https://polyhaven.com/license','licenseVerifiedForSpecificFile':False,'sourceDownloaded':False,'geometryRecipeVerified':False,'glbGenerated':False,'approved':False,'placementAllowed':False,'status':'catalog_matches_require_manual_source_and_geometry_review'})
+          d=Path('source-matches');d.mkdir(exist_ok=True)
+          (d/(lane+'.json')).write_text(json.dumps({'lane':lane,'taskCount':len(out),'matchedTaskCount':sum(bool(x['officialCatalogMatches']) for x in out),'tasks':out},ensure_ascii=False,indent=2)+'\n')
+          print('MATCHED',lane,sum(bool(x['officialCatalogMatches']) for x in out),'/',len(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-official-source-matches-${{ matrix.lane }}
+          path: source-matches/*.json
+          retention-days: 21
