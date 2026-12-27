@@ -45,6 +45,8 @@ jobs:
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
+          mkdir -p "/tmp/v4-lod$LOD"
+          python3 parameter_sensitivity.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out "/tmp/v4-lod$LOD/face_control_sensitivity.json"
           python3 make_textures.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/dev2-v4-textures
           morph=none
           opts=()
