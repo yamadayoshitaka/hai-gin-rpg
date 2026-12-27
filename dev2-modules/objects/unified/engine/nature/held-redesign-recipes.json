@@ -84,5 +84,14 @@
       ],
       "redesign": "held-v1"
     }
-  ]
+  ],
+  "infrastructureRecovery": {
+    "priorRun": 52043527541,
+    "keys": [
+      "snow",
+      "sand",
+      "shrub"
+    ],
+    "reason": "Ubuntu24.04 Blender4.0.2 lacks OIDN and alpha material API; no complete candidate images; same intended cycle only"
+  }
 }

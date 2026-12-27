@@ -1,4 +1,4 @@
-name: DEV2 held seven one-shot redesign candidates
+name: DEV2 held candidate infrastructure recovery
 on:
   push:
     branches: [dev2-all-assets-parallel-20261227]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dev2-held-redesign-one-shot
+  group: dev2-held-redesign-infrastructure-recovery
   cancel-in-progress: false
 jobs:
   originals:
@@ -24,13 +24,13 @@ jobs:
   redesign:
     if: github.run_attempt == 1
     needs: originals
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 7
       matrix:
-        key: [snow, snowmountain, ice, mud, wasteland, sand, shrub]
+        key: [snow, sand, shrub]
     env:
       KEY: ${{ matrix.key }}
       NATURE: dev2-modules/objects/unified/engine/nature
@@ -63,6 +63,8 @@ jobs:
           python -c 'import PIL' || python -m pip install Pillow
           python -u "$NATURE/fetch_sources.py" --recipes "$NATURE/held-redesign-recipes.json" --output "$RUNNER_TEMP/nature-pbr" --keys "$KEY"
       - uses: ./.github/actions/setup-blender-glb
+      - name: Verify Blender API compatible with prior successful renderer
+        run: blender -b --python-exit-code 1 --python-expr 'import bpy; assert bpy.app.version >= (4,2,0); assert hasattr(bpy.types.Material,"surface_render_method"); print(bpy.app.version_string)'
       - name: Render exact exported near mid far GLBs
         run: |
           blender -b -t 2 --python-exit-code 1 --python "$NATURE/held_redesign_blender.py" -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/held-redesign" --recipes "$NATURE/held-redesign-recipes.json" --render-size 400 --samples 48 --keys "$KEY"
