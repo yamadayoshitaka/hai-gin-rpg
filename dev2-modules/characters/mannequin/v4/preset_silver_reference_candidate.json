@@ -9,18 +9,18 @@
     0.35
   ],
   "shape": {
-    "nose-scale-horiz": -0.12,
+    "nose-scale-horiz": -0.17,
     "nose-point-width": -0.13,
     "nose-hump": -0.1,
-    "mouth-upperlip-volume": 0.12,
-    "mouth-lowerlip-volume": 0.1,
-    "mouth-scale-horiz": 0.04,
-    "chin-width": -0.05,
-    "l-eye-height1": 0.06,
-    "r-eye-height1": 0.06,
+    "mouth-upperlip-volume": 0.03,
+    "mouth-lowerlip-volume": 0.03,
+    "mouth-scale-horiz": -0.08,
+    "chin-width": -0.14,
+    "l-eye-height1": -0.04,
+    "r-eye-height1": -0.04,
     "l-ear-lobe": 0.08,
     "r-ear-lobe": 0.08,
-    "head-oval": 0.12
+    "head-oval": 0.24
   },
   "eye": {
     "iris_color": [
@@ -40,25 +40,25 @@
   "lashes": {
     "upper_L": {
       "count": 68,
-      "length": 0.008,
+      "length": 0.006,
       "curl": 0.8,
       "fan": 0.3
     },
     "upper_R": {
       "count": 68,
-      "length": 0.008,
+      "length": 0.006,
       "curl": 0.8,
       "fan": 0.3
     },
     "lower_L": {
       "count": 32,
-      "length": 0.004,
+      "length": 0.0025,
       "curl": 0.5,
       "fan": 0.2
     },
     "lower_R": {
       "count": 32,
-      "length": 0.004,
+      "length": 0.0025,
       "curl": 0.5,
       "fan": 0.2
     }
@@ -66,16 +66,16 @@
   "brows": {
     "L": {
       "count": 110,
-      "thickness": 0.005,
+      "thickness": 0.0025,
       "height": 0.003,
-      "arch": 0.004,
+      "arch": 0.006,
       "length": 0.004
     },
     "R": {
       "count": 110,
-      "thickness": 0.005,
+      "thickness": 0.0025,
       "height": 0.003,
-      "arch": 0.004,
+      "arch": 0.006,
       "length": 0.004
     }
   },
@@ -91,11 +91,64 @@
   "hair": {
     "enabled": true,
     "color": [
-      0.57,
-      0.56,
-      0.59
+      0.38,
+      0.38,
+      0.42
     ],
-    "sections": {}
+    "sections": {
+      "bang_center": {
+        "length": 1.35,
+        "sweep": 0.88,
+        "density": 0.38,
+        "width": 1.45,
+        "wave": 0.2
+      },
+      "bang_left": {
+        "length": 1.55,
+        "sweep": 0.92,
+        "density": 0.55,
+        "width": 1.4,
+        "wave": 0.24
+      },
+      "bang_right": {
+        "length": 1.45,
+        "sweep": 0.78,
+        "density": 0.48,
+        "width": 1.4
+      },
+      "temple_left": {
+        "length": 1.28,
+        "density": 0.65,
+        "width": 1.3
+      },
+      "temple_right": {
+        "length": 1.28,
+        "density": 0.65,
+        "width": 1.3
+      },
+      "side_left": {
+        "length": 1.3,
+        "wave": 0.42,
+        "width": 1.4
+      },
+      "side_right": {
+        "length": 1.3,
+        "wave": 0.42,
+        "width": 1.4
+      },
+      "back_upper": {
+        "wave": 0.38,
+        "width": 1.45
+      },
+      "back_middle": {
+        "wave": 0.38,
+        "width": 1.45
+      },
+      "back_lower": {
+        "wave": 0.45,
+        "width": 1.45
+      }
+    }
   },
-  "reference_status": "manual_visual_initialization_not_image_fitted"
+  "reference_status": "manual_parameter_revision_1_unverified"
 }
