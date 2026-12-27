@@ -22,6 +22,14 @@ jobs:
         lane: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.lane != 'all' && format('["{0}"]', inputs.lane) || '["terrain","relief","vegetation","water","road","transition","detail"]') }}
     steps:
       - uses: actions/checkout@v4
+      - name: Block unverified photoreal sources before mass generation
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 dev2-modules/objects/map-tiles/v2_photoreal_source_gate.py \
+            --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json \
+            --sources dev2-modules/objects/map-tiles/phase1-v2-photoreal-sources.json \
+            --lane "$LANE"
       - name: Fail closed unless actual vision model is configured
         env:
           V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
