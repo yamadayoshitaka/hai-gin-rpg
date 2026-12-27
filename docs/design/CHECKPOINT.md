@@ -1176,3 +1176,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit 0cc2711b：`phase1-near-visual-review-66.json`に修正版Runの66候補ごとの不合格原因を更新。mid/far画像は生成済みだが目視未審査。
 - 回帰履歴の回数はこの一括審査を機械的に全候補の新規5回枠としてカウントしない。既存履歴と照合し、5回上限の候補は旧履歴保護と抜本的別設計・別IDを要する。
 - 200区画はplanning-only、registry/正本2D/公開変更なし。写実合格0、正式配置0。
+
+## 2026-12-27 V2専用Blender生成器・7並列CI着手
+- Run 52096906069：V2設計66候補の安全性QA 7/7 SUCCESS。
+- commit ff0215e7：`build_phase1_v2_redesign.py`を新規実装。V1原本に依存せず、66件のV2 ID別にnear/mid/farを生成。terrain/relief/water/road/transitionは連続地形メッシュ、vegetation/detailは独立した枝葉・洞窟等の試作造形。実GLB出力はすべて未承認の試作であり、写実品質は未判定。
+- commit f30cb652：`dev2-phase1-v2-glb-build.yml`新設。7カテゴリ並列、計198 GLBの形式/ID/承認禁止ゲート検証と21日アーティファクト保存。Run 52097098845 queued。
+- V2候補をregistry/2D正本へ登録・配置せず、旧V1と履歴を保護。次は実行ログ確認・生成物の実レンダリング・人手品質審査。品質基準を緩和しない。
