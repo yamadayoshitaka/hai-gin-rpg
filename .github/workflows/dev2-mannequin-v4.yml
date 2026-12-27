@@ -1,11 +1,6 @@
 name: DEV2 mannequin V4 candidate (no publication)
 on:
   workflow_dispatch:
-  push:
-    branches: [dev2-objects]
-    paths:
-      - 'dev2-modules/characters/mannequin/v4/**'
-      - '.github/workflows/dev2-mannequin-v4.yml'
 permissions:
   contents: read
 jobs:
@@ -14,8 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lod: [0, 1, 2]
-        preset: [preset_female.json, preset_silver_reference_candidate.json, preset_silver_ai_visual_trial.json, preset_silver_measured_trial_01.json, preset_silver_front_reference_trial_01.json, preset_silver_front_reference_trial_02.json]
+        lod: [0]
+        preset: [preset_silver_front_reference_trial_02.json]
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender 4.3+ or use pinned free Blender

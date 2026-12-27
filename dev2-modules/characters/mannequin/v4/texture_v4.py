@@ -33,7 +33,7 @@ def make_skin(assets,out,skin=None,tone=(184,133,109),lip_options=None):
         rough=np.clip(154+low*20+mid*12+high*8-mask('lips')*(20+75*lip_gloss)-mask('eyelids')*10,50,230)
         Image.fromarray(rough.astype('uint8')).save(out/'skin_roughness.png')
         # Low-amplitude detail normal from seeded procedural pore height, not photo relief.
-        h=mid*.06+high*.025;gy,gx=np.gradient(h);norm=np.stack((-gx*2,-gy*2,np.ones_like(h)),axis=-1);norm/=np.linalg.norm(norm,axis=-1,keepdims=True)
+        h=mid*.06+high*.025+lipmask*(stripes*.025*lip_detail);gy,gx=np.gradient(h);norm=np.stack((-gx*2,-gy*2,np.ones_like(h)),axis=-1);norm/=np.linalg.norm(norm,axis=-1,keepdims=True)
         Image.fromarray(np.uint8((norm*.5+.5)*255)).save(out/'skin_normal.png')
     if skin:
         # Authorized albedo must not silently inherit stale maps from another identity.

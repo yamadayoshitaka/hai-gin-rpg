@@ -17,6 +17,11 @@ def material(n,color,rough=.48,texture=None,normal=None,rough_map=None):
         t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(Path(normal).resolve()),check_existing=True);t.image.colorspace_settings.name='Non-Color';t.image.pack();nn=n.new('ShaderNodeNormalMap');nn.inputs['Strength'].default_value=.35;m.node_tree.links.new(t.outputs['Color'],nn.inputs['Color']);m.node_tree.links.new(nn.outputs['Normal'],b.inputs['Normal'])
     if rough_map and Path(rough_map).exists():
         t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(Path(rough_map).resolve()),check_existing=True);t.image.colorspace_settings.name='Non-Color';t.image.pack();m.node_tree.links.new(t.outputs['Color'],b.inputs['Roughness'])
+    if m.name.startswith('Eye_'):
+        coat=b.inputs.get('Coat Weight')
+        if coat is not None:coat.default_value=.28
+        coat_rough=b.inputs.get('Coat Roughness')
+        if coat_rough is not None:coat_rough.default_value=.12
     if n.get('Principled BSDF') and m.name.startswith('Skin'):
         s=b.inputs.get('Subsurface Weight');s.default_value=.06 if s is not None else 0
     return m
@@ -251,10 +256,10 @@ def render(out,height,threads,close=True):
     for name,loc,power,size in [('key',(-2.5,-3.2,4),440,3),('fill',(2,-2.0,2.8),190,2.1),('rim',(1.5,2,3),360,2)]:
         d=bpy.data.lights.new(name,'AREA');d.energy=power;d.size=size;o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector((0,0,height*.65))-o.location).to_track_quat('-Z','Y').to_euler()
     d=bpy.data.cameras.new('Camera');cam=bpy.data.objects.new('Camera',d);scene.collection.objects.link(cam);scene.camera=cam;d.type='ORTHO'
-    for label,pos in [('front',(0,-5)),('side',(5,0)),('back',(0,5))]:
+    for label,pos in [('front',(0,-5))]:
         scene.render.resolution_x=540;scene.render.resolution_y=850;d.ortho_scale=height*1.13;target=Vector((0,0,height*.51));cam.location=(pos[0],pos[1],target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(out/(label+'.png'));bpy.ops.render.render(write_still=True)
     if close:
-        for label,pos in [('face_front',(0,-3)),('face_3quarter',(1.65,-3)),('face_side',(3,0))]:
+        for label,pos in [('face_front',(0,-3))]:
             scene.render.resolution_x=780;scene.render.resolution_y=900;target=Vector((0,-.012,height*.935));d.ortho_scale=.32*height/1.68;cam.location=(pos[0],pos[1],target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(out/(label+'.png'));bpy.ops.render.render(write_still=True)
 
 def main():
