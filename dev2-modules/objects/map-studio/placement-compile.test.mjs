@@ -161,11 +161,11 @@ test('flower GLSL material ID is a runtime uniform, not a literal template marke
  assert.doesNotMatch(shader,/const float overlayTerrainId=/);
 });
 
-test('organic seam contour and PBR shader share identical harmonic frequencies and phase',()=>{
+test('straight seam contour and PBR shader share the same zero-bulge edge',()=>{
  const compiler=readFileSync(new URL('./compile.mjs',import.meta.url),'utf8');
  const shader=readFileSync(new URL('./terrain-blend.mjs',import.meta.url),'utf8');
- assert.match(compiler,/const broadCurve=\.24\*envelope/);
- assert.match(shader,/return \.015\+\.24\*envelope/);
+ assert.match(compiler,/const broadCurve=0\*envelope/);
+ assert.match(shader,/return \.015\+0\.\*envelope/);
  const c=compilePlacements([p('a',0,0,0),p('b',1,0,0)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:2});
  const seam=c.terrain.find(g=>g.surfaceRole==='seam');
  const xs=Array.from({length:49},(_,j)=>seam.vertices[(j*2+1)*3]/2);
