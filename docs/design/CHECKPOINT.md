@@ -967,3 +967,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `.github/workflows/dev2-world-source-discovery.yml`（commit 130ef97e）を24カテゴリのCC0公式カタログ探索に変更。旧の城・家などステージ素材カテゴリを探索マトリクスから外し、gravel/moss/ice/lava/cobblestone/dune/river/waterfall/wetland/cliff/stone等を追加。24独立ジョブがPoly Haven公式APIのモデル/テクスチャ候補を収集しartifact化する。自動承認・レジストリ更新・2D配置なし。
 - GLB source readiness Run 52086119041 は最新照会時in_progress。REG04/REG05/REG07・統合・承認ゲートの直近Run 52086033773/738/724/731/726はsuccess。
 - 次ゲート：素材探索CI成功確認→候補ごとの実ファイル・ライセンス・PBRマップ確認→形状生成レシピ作成→近中遠GLB生成→実画像目視審査。探索で得た名前だけでは写真PBR原本の確認完了としない。
+
+## 2026-12-27 第一フェーズ66件の公式CC0候補自動照合
+- 完了確認：24カテゴリPoly Haven公式カタログ探索Run 52086200311 success、66件7レーン準備監査Run 52086119041 success、統合Run 52086033731 success、承認契約Run 52086033726 success。実画像エビデンスRun 52083957126 successはレンダリング工程であり品質合格ではない。
+- `.github/workflows/dev2-phase1-source-match.yml`（commit 9dc0bb8e）を追加。66タスクを7並列でPoly Haven公式APIのモデル/テクスチャカタログへ照合し、各候補の公式アセットURL・一致スコア・出典をレーン別artifact化。名前による候補照合は誤一致があり得るため、実ダウンロード・個別商用ライセンス確認・形状適合・PBRマップ検証・実GLB生成・実画像目視承認は未実施として明示する。
+- 今後の実制作：各タスクの候補artifactから素材を個別検査し、確認済みの素材だけを形状別Blender生成器へ渡す。既存レジストリや2D配置正本への未承認書き込みは禁止。
