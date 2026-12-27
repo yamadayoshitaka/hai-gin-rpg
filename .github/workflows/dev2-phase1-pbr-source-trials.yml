@@ -1,0 +1,56 @@
+name: DEV2 phase one CC0 PBR source trial downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-pbr-source-trials.yml'
+      - 'dev2-modules/objects/map-tiles/download_phase1_cc0_pbr.py'
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download limited actual PBR source maps with SHA256 evidence
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 dev2-modules/objects/map-tiles/download_phase1_cc0_pbr.py --lane "$LANE" --output "$RUNNER_TEMP/pbr-trial" --max-assets 1
+      - name: Check source files and fail-closed placement status
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'pbr-trial'
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['lane']==os.environ['LANE']
+          assert manifest['approved'] is False and manifest['placementAllowed'] is False
+          assert len(manifest['results'])==1
+          count=0
+          for item in manifest['results']:
+              assert item['approved'] is False and item['placementAllowed'] is False
+              assert item['licenseVerifiedForSpecificFile'] is False
+              for entry in item['maps'].values():
+                  data=(root/entry['path']).read_bytes()
+                  assert len(data)==entry['bytes'] and hashlib.sha256(data).hexdigest()==entry['sha256']
+                  count+=1
+          assert count>=1, 'No actual CC0 PBR image file downloaded'
+          print('SOURCE_FILE_SHA256_VERIFIED',os.environ['LANE'],count)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-cc0-pbr-source-trial-${{ matrix.lane }}
+          path: ${{ runner.temp }}/pbr-trial/
+          if-no-files-found: warn
+          retention-days: 14
