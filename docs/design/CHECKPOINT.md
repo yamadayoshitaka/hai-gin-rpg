@@ -1,3 +1,9 @@
+## 2026-12-28 — V4 顔UV自動投影の追加（未実行・未承認）
+- `project_face_uv_v4.py` (8a828525): `render_front_glb.py` の正面直交カメラと一致する画素位置から、実GLB `ContinuousBody` にレイキャストし、交差面のループUVを重心座標補間して顔UVアンカーを得る。既知の頂点ID手入力を必須としない。輪郭/隠面/口腔部位の投影誤差は未解決。
+- `calibrate_photo_uv_v4.py` (485be451): 同一GLBの正面画像と参照写真をFaceMeshで解析し、実GLB投影UVと参照写真の顔ランドマークを接続。三角形トポロジーは明示入力を必須とし、目玉や輪郭の不確実な点は対象外。出力はapproved=falseで手動審査待ち。workflow静的事前検査登録 ef29c281。
+- 写真ベイク/GLB最適化への接続は既存の任意 `--photo-mapping` を使用する。投影が自動でも見えない肌面のテクスチャ生成や左右・UV島の整合性まで保証しない。
+- **Actionsは未起動。実GLB生成・画像確認・黒頬修正の合格判定は行っていない。** 旧ブランチ、registry、公開は不変更。
+
 ## 2026-12-28 — V4 写真UVベイク実生成経路接続（実行待ち）
 - `optimize_reference_100.py` に任意 `--photo-mapping` を追加。指定時は参照画像を `make_textures.py --photo --photo-mapping` に渡し、生成した肌アルベドを実GLBに使用する。ベイクのcoverage報告とmask欠落・空のcoverageを拒否する。未指定時は既存手続き肌を使用。コミット e78ac9cd、f78d3c51。
 - `photo_uv_bake_v4.py` は三角形の小数/文字列インデックスを暗黙変換せず拒否（c62dae95）。対応回帰テスト（49a055e3）。
