@@ -35,7 +35,7 @@ def main():
     token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:ap.error("GH_TOKEN or GITHUB_TOKEN is required; do not hardcode secrets")
     raw=a.image.read_bytes()
-    if not raw.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):ap.error("Reference must be a real PNG")
+    if not raw.startswith(bytes.fromhex("89504e470d0a1a0a")):ap.error("Reference must be a real PNG")
     digest=hashlib.sha256(raw).hexdigest()
     dest=urllib.parse.quote(DEST,safe="/")
     previous=request("GET","contents/"+dest+"?ref="+BRANCH,token,allow404=True)
