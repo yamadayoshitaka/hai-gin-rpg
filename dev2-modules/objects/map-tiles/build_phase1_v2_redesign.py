@@ -70,25 +70,76 @@ def fractal(x,y,seed=0):
         +.23*math.sin(7.3*x-4.1*y+seed*.3)*math.cos(5.1*y+3.2*x)
         +.10*math.sin(16.4*x+11.3*y)*math.cos(13.2*y-8.7*x))
 def export_safe_material(m):
- """GLB cannot serialize arbitrary Blender Noise/Bump graphs. Bake a stable
- representative PBR base color and roughness instead of silently losing them.
- This is a compatibility fallback, not a photoreal texture bake."""
+ """Create UV-mapped packed raster PBR textures rather than flattening procedural nodes.
+ The generated textures are deterministic, glTF-compatible, and shared by meshes
+ using each material. No photoreal approval is implied by texture presence.
+ """
  p=m.node_tree.nodes.get('Principled BSDF')
  if p is None:return
+ import math
+ from mathutils import Vector
+ from mathutils.noise import multi_fractal
+ name=m.name.lower()
+ palette={
+  'earth':((.075,.052,.030),(.34,.23,.12)),
+  'weathered_stone':((.095,.085,.077),(.48,.44,.39)),
+  'sand':((.34,.24,.12),(.78,.65,.42)),
+  'wood':((.095,.045,.022),(.43,.24,.105)),
+  'snow':((.53,.57,.61),(.96,.97,.98)),
+  'foliage':((.045,.13,.025),(.28,.43,.11)),
+  'water':((.025,.12,.16),(.12,.35,.40)),
+  'steel':((.23,.25,.27),(.52,.55,.58)),
+ }
+ lo,hi=next(((v[0],v[1]) for k,v in palette.items() if k in name),
+            ((.12,.09,.06),(.42,.32,.19)))
+ size=128
+ color=bpy.data.images.new(m.name+'_basecolor',width=size,height=size,alpha=True)
+ normal=bpy.data.images.new(m.name+'_normal',width=size,height=size,alpha=True)
+ def height(u,v):
+  return (.50+.23*math.sin(u*19.1+v*8.3)*math.cos(v*23.7-u*5.1)
+          +.13*math.sin(u*51.3-v*27.1)*math.cos(v*46.7+u*15.9)
+          +.07*math.sin(u*103.1+v*88.3))
+ rgba=[];nrgba=[]
+ for y in range(size):
+  v=y/size
+  for x in range(size):
+   u=x/size
+   h=max(0,min(1,height(u,v)))
+   rgba.extend([lo[i]*(1-h)+hi[i]*h for i in range(3)]+[1])
+   dx=(height((x+1)/size,v)-height((x-1)/size,v))*2
+   dy=(height(u,(y+1)/size)-height(u,(y-1)/size))*2
+   nx,ny,nz=-dx,-dy,1.0
+   length=math.sqrt(nx*nx+ny*ny+nz*nz)
+   nrgba.extend([.5+.5*nx/length,.5+.5*ny/length,.5+.5*nz/length,1])
+ color.pixels[:]=rgba;normal.pixels[:]=nrgba
+ for im in (color,normal):
+  im.file_format='PNG';im.pack()
+ normal.colorspace_settings.name='Non-Color'
  for link in list(m.node_tree.links):
   if link.to_node==p and link.to_socket.name in ('Base Color','Roughness','Normal'):
    m.node_tree.links.remove(link)
- if 'water' in m.name:
-  p.inputs['Base Color'].default_value=(.055,.19,.24,1)
-  p.inputs['Roughness'].default_value=.13
- elif 'wood' in m.name:
-  p.inputs['Base Color'].default_value=(.28,.17,.09,1)
-  p.inputs['Roughness'].default_value=.79
- elif 'snow' in m.name:
-  p.inputs['Base Color'].default_value=(.77,.81,.84,1)
-  p.inputs['Roughness'].default_value=.78
- elif 'stone' in m.name or 'ground_variation' in m.name:
-  p.inputs['Roughness'].default_value=.84
+ base_node=m.node_tree.nodes.new('ShaderNodeTexImage');base_node.image=color
+ norm_node=m.node_tree.nodes.new('ShaderNodeTexImage');norm_node.image=normal
+ normal_map=m.node_tree.nodes.new('ShaderNodeNormalMap');normal_map.inputs['Strength'].default_value=.7
+ m.node_tree.links.new(base_node.outputs['Color'],p.inputs['Base Color'])
+ m.node_tree.links.new(norm_node.outputs['Color'],normal_map.inputs['Color'])
+ m.node_tree.links.new(normal_map.outputs['Normal'],p.inputs['Normal'])
+ p.inputs['Roughness'].default_value=.15 if 'water' in name else .80
+ # Project each polygon on its dominant axis so vertical rocks and trunks
+ # receive a texture as well as horizontal ground.
+ for obj in bpy.context.scene.objects:
+  if obj.type!='MESH' or m.name not in obj.data.materials:continue
+  mesh=obj.data
+  uv=mesh.uv_layers.active or mesh.uv_layers.new(name='PBR_UV')
+  slot=next((i for i,mat in enumerate(mesh.materials) if mat==m),None)
+  if slot is None:continue
+  for poly in mesh.polygons:
+   if poly.material_index!=slot:continue
+   normal_axis=max(range(3),key=lambda i:abs(poly.normal[i]))
+   axes=((1,2),(0,2),(0,1))[normal_axis]
+   for li in poly.loop_indices:
+    co=mesh.vertices[mesh.loops[li].vertex_index].co
+    uv.data[li].uv=(co[axes[0]]*.38+.5,co[axes[1]]*.38+.5)
 def assert_lod_budget(lod):
  # Guard against silently exporting extremely dense meshes.
  triangles=sum(len(poly.vertices)-2 for obj in bpy.context.scene.objects if obj.type=='MESH' for poly in obj.data.polygons)
@@ -283,6 +334,6 @@ for item in items:
   path=args.output/(cid+'_'+lod+'.glb')
   bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
   assert path.stat().st_size>1024
-  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'triangles':triangles,'materialExportFallback':'constant_pbr_requires_real_texture_bake','approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions),'shapeActions':sorted(shape_actions)})
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'triangles':triangles,'materialExportFallback':None,'pbrTextures':'packed_uv_basecolor_and_normal_png','approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions),'shapeActions':sorted(shape_actions)})
 (args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','redesignRevision':args.revision,'outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
 print('V2_GLBS',args.lane,len(out))
