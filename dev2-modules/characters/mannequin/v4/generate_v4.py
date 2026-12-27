@@ -151,12 +151,12 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
         if not 20<=count<=250 or not .001<=th<=.009 or not -.010<=height<=.012 or not -.005<=arch<=.012 or not .001<=L<=.009:raise ValueError('brow')
         v=[];f=[]
         for i in range(count):
-            t=rnd.random();x=ec.x+s*(t-.5)*.047;z=ec.z+.020+height+arch*math.sin(math.pi*t)+(rnd.random()-.5)*th*(1-.45*t);y=front_at(x,z)-.00035
+            t=rnd.random();x=ec.x+s*(t-.5)*.047;z=ec.z+.020+height+arch*math.sin(math.pi*t)+(rnd.random()-.5)*th*(1-.45*t);y=front_at(x,z)-.0012
             base=Vector((x,y,z));pts=[]
             for u in np.linspace(0,1,5):
-                xx=x+s*L*(.25+.75*t)*u;zz=z+L*(.9-1.0*t)*u;yy=front_at(xx,zz)-.0005
+                xx=x+s*L*(.25+.75*t)*u;zz=z+L*(.9-1.0*t)*u;yy=front_at(xx,zz)-.0013
                 pts.append(Vector((xx,yy,zz)))
-            add_strand(v,f,pts,[.00021*(1-u*.93) for u in np.linspace(0,1,5)],4)
+            add_strand(v,f,pts,[.00032*(1-u*.82) for u in np.linspace(0,1,5)],4)
         o=mesh('Eyebrow_'+side,v,f,mat);bind(o,rig,fixed='head');ret.append(o)
     return ret
 
@@ -191,7 +191,11 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
             v.append(tuple(at(theta,.025+(end-.025)*j/(K-1),.002)))
     for j in range(K-1):
         for i in range(N):
-            a=j*N+i;b=j*N+(i+1)%N;f.append((a,b,b+N,a+N))
+            a=j*N+i;b=j*N+(i+1)%N
+            theta=(i+.5)*2*math.pi/N
+            # Leave the forehead uncovered: an opaque cap produced a dark headband.
+            if math.sin(theta)<-.32:continue
+            f.append((a,b,b+N,a+N))
     f.append(tuple(range(N-1,-1,-1)));o=mesh('Hair_Scalp',v,f,mats[2]);bind(o,rig,fixed='head');ret=[o]
     for name,(lo,hi,end,hang,n) in zones.items():
         p=cfg.get('sections',{}).get(name,{})
