@@ -110,13 +110,11 @@ def main():
             hair_metrics=analyze(front,d/'face_front_no_hair.png',points)
             (d/'hair_diagnostics.json').write_text(json.dumps(hair_metrics,indent=2))
             # Landmark accuracy is primary. A failed detector aborts the iteration.
-            # Hair controls cannot improve a landmark-only objective. For those
-            # trials, use a small, explicitly non-semantic photo/edge proxy
-            # as a tie-breaker; never treat it as verified hair correspondence.
+            # A common objective for ALL trials avoids giving hair candidates
+            # an artificial score bonus. Image terms are coarse proxies only.
             hair_trial = bool(i and axis[0]=='hair')
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
-            if hair_trial:
-                value += .025*photometric + .015*geometric
+            value += .025*photometric + .015*geometric
             improved=best_score is None or value>best_score
             if improved:
                 best_score=value;best=trial
