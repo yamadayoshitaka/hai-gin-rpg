@@ -1,0 +1,21 @@
+name: DEV2 V4 reference to preset candidate
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/prepare_character_candidate.py'
+      - 'dev2-modules/characters/mannequin/v4/test_prepare_character_candidate.py'
+      - '.github/workflows/dev2-mannequin-v4-character-pipeline.yml'
+  workflow_dispatch:
+jobs:
+  pipeline-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify reference to V4 candidate integration
+        run: |
+          cd dev2-modules/characters/mannequin/v4
+          python -m unittest test_register_reference test_fit_landmarks test_extract_face_landmarks test_prepare_character_candidate -v
