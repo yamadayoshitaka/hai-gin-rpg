@@ -1,0 +1,49 @@
+{
+  "reference_id": "silver-female-20261228-user-provided",
+  "baseline_id": "dev2-anatomical-mannequin-v4-baseline",
+  "role": "canonical_visual_reference",
+  "registered_on": "2026-12-28",
+  "images": [
+    {
+      "name": "12578.png",
+      "role": "primary_single_portrait",
+      "sha256": "035902a0091e9be4b93c416f012c115e23ea796e0ad949e4fa284ddce60d39e2",
+      "dimensions": [
+        752,
+        1536
+      ],
+      "format": "webp_in_png_named_upload"
+    },
+    {
+      "name": "12577.png",
+      "role": "comparison_panel_secondary_reference",
+      "sha256": "6d875b47fcdf73686d56fb03ad3729174b0e2ed5dd3b7101ef9bdb95faf85659",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "format": "webp_in_png_named_upload"
+    }
+  ],
+  "reference_traits": [
+    "silver layered side-swept hair",
+    "visible natural eyebrows",
+    "gray-green eyes",
+    "subtle nose",
+    "natural pink lips",
+    "slim tapered chin",
+    "metallic shoulder armor",
+    "white-and-dark outfit",
+    "burgundy cloak"
+  ],
+  "quality": {
+    "approved": false,
+    "image_match_measured": false
+  },
+  "caveats": [
+    "The uploaded binary images are conversation attachments; this metadata registration does not upload image bytes into GitHub.",
+    "The comparison panel's 97% figure is unverified illustrative text, not a measured GLB fit score.",
+    "Rights for commercial redistribution of the images have not been confirmed."
+  ],
+  "publicationAllowed": false
+}
