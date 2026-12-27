@@ -9,6 +9,7 @@ ap.add_argument('--backlog',type=Path,required=True)
 ap.add_argument('--output',type=Path,required=True)
 ap.add_argument('--revision',type=int,default=0,choices=range(0,6))
 ap.add_argument('--diagnostics',type=Path,default=None)
+ap.add_argument('--shape-feedback',type=Path,default=None)
 ap.add_argument('--lane',required=True,choices=['terrain','relief','vegetation','water','road','transition','detail'])
 args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
 data=json.loads(args.backlog.read_text())
@@ -16,6 +17,11 @@ items=[x for x in data['candidates'] if x['lane']==args.lane]
 assert items and not data['approved'] and not data['placementAllowed']
 args.output.mkdir(parents=True,exist_ok=True)
 diagnostics={}
+shape_feedback={}
+if args.shape_feedback:
+ shape_report=json.loads(args.shape_feedback.read_text())
+ assert shape_report['lane']==args.lane
+ shape_feedback={x['candidateId']:x for x in shape_report['candidates']}
 if args.diagnostics:
  report=json.loads(args.diagnostics.read_text())
  assert report['lane']==args.lane
@@ -114,6 +120,9 @@ for item in items:
   bpy.ops.wm.read_factory_settings(use_empty=True)
   cid=item['proposedCandidateId'];key=cid.replace('P1_','').replace('_V2_REDESIGN','')
   feedback=diagnostics.get(cid,{})
+  shape=shape_feedback.get(cid,{})
+  shape_actions=set(shape.get('shapeActions',[]))
+  if shape_actions and not args.revision:raise RuntimeError('Shape remediation requires revision > 0')
   actions=set(feedback.get('regressionActions',[]))
   detail_fix='increase_visible_geometry_structure_and_silhouette' in actions
   tone_fix='increase_material_color_variation_and_surface_detail' in actions
@@ -134,6 +143,8 @@ for item in items:
   snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
   for material,kind in ((earth,'earth'),(rock,'rock'),(sand,'sand'),(snow,'snow')):geological_pbr(material,kind)
   layered_water(water);bark_detail(wood)
+  if shape_actions.intersection({'increase_relief_and_erosion','improve_silhouette','add_geological_strata','add_road_ruts_and_banks','reshape_water_shoreline'}):relief_fix=True
+  if shape_actions.intersection({'replace_symbolic_primitives','add_branch_leaf_structure','reshape_cave_entrance'}):detail_fix=True
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
@@ -176,7 +187,7 @@ for item in items:
        r=rng.uniform(.08,.17)
        o=cube((x,y,z+.02),(r,.035,.025),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
    elif args.lane=='relief':
-    h=1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45
+    h=(1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45)*(1.22 if relief_fix else 1)
     def relief_height(x,y):
      f=fractal(x,y,len(key)*.21)
      if key in ('VALLEY','RAVINE','MOUNTAIN_PASS'):
@@ -196,13 +207,13 @@ for item in items:
      return h*max(0,abs(math.sin(x*.85)*math.cos(y*.7)))+.28*f
     surface(relief_height,snow if 'SNOW' in key else rock,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
    elif args.lane=='water':
-    surface(lambda x,y:.025*math.sin(x*3+y*1.5)+.012*fractal(x,y,3),water,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
+    surface(lambda x,y:.025*math.sin(x*3+y*1.5)+(.035 if relief_fix else .012)*fractal(x,y,3),water,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
     if key not in ('OCEAN','LAKE','POND'):
      for i in range(max(3,int(22*level))):
       y=-1.8+3.6*i/max(2,int(22*level)-1);x=.7*math.sin(y*.85)
       ico((x+1.3,y,.12),(.23,.23,.14),rock);count+=1
    elif args.lane=='road':
-    surface(lambda x,y:.035*math.sin(x*3+y*2)+.025*fractal(x,y,len(key)),sand if 'GRAVEL' in key or 'FOOT' in key else earth,49 if lod=='near' else 25);count+=1
+    surface(lambda x,y:.035*math.sin(x*3+y*2)+(.06 if relief_fix else .025)*fractal(x,y,len(key)),sand if 'GRAVEL' in key or 'FOOT' in key else earth,49 if lod=='near' else 25);count+=1
     if key in ('BRIDGE','ROAD_EMBANKMENT','ROAD_CUT'):
      for side in (-1,1):
       for j in range(5):
@@ -272,6 +283,6 @@ for item in items:
   path=args.output/(cid+'_'+lod+'.glb')
   bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
   assert path.stat().st_size>1024
-  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'triangles':triangles,'materialExportFallback':'constant_pbr_requires_real_texture_bake','approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions)})
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'triangles':triangles,'materialExportFallback':'constant_pbr_requires_real_texture_bake','approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions),'shapeActions':sorted(shape_actions)})
 (args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','redesignRevision':args.revision,'outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
 print('V2_GLBS',args.lane,len(out))

@@ -10,10 +10,11 @@ LANES=("terrain","relief","vegetation","water","road","transition","detail")
 def run(*cmd,env=None):
  print("PIPELINE",*map(str,cmd),flush=True)
  subprocess.run(list(map(str,cmd)),check=True,env=env)
-def build(lane,folder,revision=0,diagnostics=None):
+def build(lane,folder,revision=0,diagnostics=None,shape_feedback=None):
  cmd=["blender","-b","-t","2","--python-exit-code","1","--python",ROOT/"build_phase1_v2_redesign.py","--",
       "--backlog",ROOT/"phase1-v2-redesign-backlog.json","--output",folder,"--lane",lane,"--revision",revision]
  if diagnostics:cmd+=["--diagnostics",diagnostics]
+ if shape_feedback:cmd+=["--shape-feedback",shape_feedback]
  run(*cmd)
  manifest=json.loads((folder/"manifest.json").read_text())
  expected=sum(x["lane"]==lane for x in json.loads((ROOT/"phase1-v2-redesign-backlog.json").read_text())["candidates"])*3
@@ -38,22 +39,29 @@ def main():
  evidence=a.work/"evidence"
  build(a.lane,base)
  report=inspect(a.lane,base,evidence)
- # A first prototype remediation can be driven by measurable technical failures.
- # No AI vision model is wired here; do not label this photoreal correction.
- if any(x["regressionRequired"] for x in report["candidates"]):
-  revised=a.work/"regression-r1";revised.mkdir(exist_ok=True)
-  revised_evidence=a.work/"regression-evidence-r1"
-  build(a.lane,revised,1,evidence/"combined-regression.json")
-  inspect(a.lane,revised,revised_evidence)
-  print("TECHNICAL_REVISION_R1_COMPLETE; visual review mandatory")
- else:print("NO_TECHNICAL_REPAIR_REQUIRED; visual review mandatory")
+ # All seven lanes have documented prior visual geometry failures.
+ # Run the first *shape-changing* revision for every candidate, not merely
+ # those failing technical image checks. Do not treat this as AI approval.
+ shape_plan=evidence/"shape-repair-plan.json"
+ if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL"):
+  run(sys.executable,ROOT/"v2_vision_shape_review.py","--evidence-dir",evidence,
+      "--lane",a.lane,"--output",shape_plan)
+ else:
+  run(sys.executable,ROOT/"v2_shape_diagnosis.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
+      "--lane",a.lane,"--output",shape_plan)
+  print("VISION_UNAVAILABLE: fallback rules are NOT AI image diagnosis")
+ revised=a.work/"regression-r1";revised.mkdir(exist_ok=True)
+ revised_evidence=a.work/"regression-evidence-r1"
+ build(a.lane,revised,1,evidence/"combined-regression.json",shape_plan)
+ inspect(a.lane,revised,revised_evidence)
+ print("SHAPE_CHANGING_REVISION_R1_COMPLETE; AI visual review still mandatory")
  reports=[evidence/"combined-regression.json"]
  if (a.work/"regression-evidence-r1"/"combined-regression.json").exists():
   reports.append(a.work/"regression-evidence-r1"/"combined-regression.json")
  run(sys.executable,ROOT/"v2_regression_ledger.py","--backlog",ROOT/"phase1-v2-redesign-backlog.json",
      "--reports",*reports,"--output",evidence/"regression-ledger.json")
  summary={"lane":a.lane,"generated":len(json.loads((base/"manifest.json").read_text())["outputs"]),
-          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":"not_automated",
+          "photorealApproved":False,"twoDWriteAllowed":False,"aiVisualReview":("model_inspected_actual_png" if os.environ.get("V2_VISION_ENDPOINT") and os.environ.get("V2_VISION_MODEL") else "not_automated"),
           "next":"inspect actual GLB-rendered PNGs and diagnose each candidate before another revision"}
  (evidence/"unified-pipeline-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
  print("UNIFIED_PIPELINE_COMPLETE",json.dumps(summary))
