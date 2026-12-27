@@ -30,7 +30,8 @@ def audit(assets,preset_path,out):
                         "active_value":cfg.get("shape",{}).get(name,0)})
     unknown=set(cfg.get("shape",{}))-set(controls)
     if unknown:raise ValueError("Unknown V4 morphs: "+str(sorted(unknown)))
-    report={"approved":False,"image_match_measured":False,"method":"actual_morph_delta_sensitivity","head_mask":"upper_21_percent_height_center_73_percent_width",\n            "head_mask_vertices":int(head.sum()),
+    report={"approved":False,"image_match_measured":False,"method":"actual_morph_delta_sensitivity","head_mask":"upper_21_percent_height_center_73_percent_width",
+            "head_mask_vertices":int(head.sum()),
             "controls_total":len(controls),"face_controls_audited":len(records),
             "inactive_face_controls":sum(not x["active_value"] for x in records),
             "controls":records}
