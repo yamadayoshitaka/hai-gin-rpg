@@ -1231,3 +1231,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run 52102165601: branching tree lane reached shared Blender prerequisite step but had not started generation when checked.
 - Commit 361b44db bounds shared Blender apt setup; commits ebd5de01 and 19fff8b4 add 12-minute per-step Blender prerequisite timeouts to V2 and tree workflows. New runs 52102267642 (V2) and 52102272333 (trees) queued; no success asserted yet.
 - Keep independent lanes running, but avoid interpreting workflow success as visual/mobile approval. Do not alter old branches or promote unapproved assets.
+
+
+### 2026-12-27 First real V2 geometry regression attempt (not yet 2D end-to-end)
+- fee3fe13: V2 Blender generator accepts --revision 0..5 and deterministically changes geometry scatter, terrain amplitude, and vegetation density for each revision; candidate IDs and original source remain unchanged. This is a bounded *actual geometry modification*, not an exposure-only image rerender, but is not yet diagnostic-specific PBR repair.
+- 96d818fd: seven independent V2 CI lanes now detect combined static/image regression flags, produce separate revision-1 GLBs, rerun mobile static QA and five-attempt technical image screening, and upload separate revision-1 artifacts. No photoreal approval is granted by the batch.
+- Remaining critical scope: quality-cause-specific geometry/PBR redesign, per-candidate 5-revision ledger, photoreal approval mechanism, strict registry contract and approved-only 2D map commit/save. Do not claim end-to-end 2D regression complete until verified. Pixel 8a physical device tests remain separate from this 2D batch scope.
