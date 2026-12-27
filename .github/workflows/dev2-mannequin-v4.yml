@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py fetch_assets.py
+          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py audit_skin_glb_v4.py fetch_assets.py
           python3 test_landmarks_v4.py
           python3 test_cheek_diagnostics_v4.py
           python3 test_hair_diagnostics_v4.py
@@ -76,6 +76,7 @@ jobs:
           python3 make_textures.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/dev2-v4-textures
           blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out /tmp/v4-structure --lod 0 --morph-set all --save-blend
           blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/roundtrip.json
+          blender -b -t 4 --python-exit-code 1 -P audit_skin_glb_v4.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/skin_glb_audit.json
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_glb.png
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_no_hair.png --hide-hair
           cp "$PRESET" /tmp/v4-structure/preset.json
