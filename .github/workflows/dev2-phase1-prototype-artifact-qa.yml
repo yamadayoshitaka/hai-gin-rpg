@@ -1,0 +1,74 @@
+name: DEV2 phase one generated GLB artifact QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-prototype-artifact-qa.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download successfully generated source artifacts (immutable source run)
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 52087138715
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-geometry-${{ matrix.lane }}
+          path: ${{ runner.temp }}/phase1-audit/
+      - name: Verify every expected prototype, GLB payload, LOD geometry and fail-closed manifest
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import json,os,struct
+          from pathlib import Path
+          lane=os.environ['LANE']
+          root=Path(os.environ['RUNNER_TEMP'])/'phase1-audit'
+          backlog=json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())
+          expected={x['proposedCandidateId']:x for x in backlog['tasks'] if x['lane']==lane}
+          manifest=json.loads((root/'manifest.json').read_text())
+          rows=manifest['items']
+          assert manifest['lane']==lane
+          assert len(rows)==len(expected),(lane,len(rows),len(expected))
+          assert {x['candidateId'] for x in rows}==set(expected)
+          result=[]
+          for row in rows:
+              cid=row['candidateId']
+              assert row['taskId']==expected[cid]['taskId']
+              assert row['approved'] is False and row['placementAllowed'] is False
+              assert row['photorealReady'] is False and row['pbrSourceVerified'] is False
+              counts=[]
+              for lod in ('near','mid','far'):
+                  path=root/(cid+'_'+lod+'.glb')
+                  raw=path.read_bytes()
+                  assert raw[:4]==b'glTF' and struct.unpack_from('<I',raw,8)[0]==len(raw)
+                  length,typ=struct.unpack_from('<II',raw,12)
+                  assert typ==0x4E4F534A
+                  gltf=json.loads(raw[20:20+length])
+                  assert gltf['meshes'] and gltf['nodes'] and gltf['scenes']
+                  vertices=sum(gltf['accessors'][p['attributes']['POSITION']]['count'] for m in gltf['meshes'] for p in m['primitives'])
+                  assert vertices>0
+                  counts.append(vertices)
+              assert counts[0]>counts[1]>counts[2],(cid,counts)
+              result.append({'candidateId':cid,'vertexCounts':dict(zip(('near','mid','far'),counts)),'verified':'geometry_only','approved':False})
+          assert len(list(root.glob('*.glb')))==len(rows)*3
+          output=Path('verified');output.mkdir(exist_ok=True)
+          (output/(lane+'.json')).write_text(json.dumps({'lane':lane,'sourceRun':52087138715,'count':len(rows),'items':result},indent=2)+'\n')
+          print('VERIFIED',lane,len(rows),'prototype GLB triplets; NOT photoreal quality approval')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-verified-geometry-report-${{ matrix.lane }}
+          path: verified/*.json
+          retention-days: 21
