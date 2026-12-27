@@ -1,0 +1,41 @@
+name: DEV2 six continent hierarchy QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-continent-hierarchy-qa.yml'
+      - 'dev2-modules/objects/map-studio/continent-profiles.json'
+      - 'dev2-modules/objects/map-studio/world-hierarchy.json'
+      - 'dev2-modules/objects/map-tiles/world-200-sector-plan.json'
+permissions:
+  contents: read
+jobs:
+  continents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate world > continent hierarchy and non-authoritative planning
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          profiles=json.loads((root/'map-studio/continent-profiles.json').read_text())
+          hierarchy=json.loads((root/'map-studio/world-hierarchy.json').read_text())
+          world=json.loads((root/'map-tiles/world-200-sector-plan.json').read_text())
+          nodes={x['id']:x for x in hierarchy['nodes']}
+          continents=profiles['continents']
+          assert len(continents)==6 and len({x['id'] for x in continents})==6
+          assert profiles['worldId']=='silver-reign-world' and nodes['silver-reign-world']['kind']=='world'
+          for c in continents:
+              n=nodes[c['hierarchyNodeId']]
+              assert n['kind']=='continent' and n['parentId']==profiles['worldId']
+              assert c['planningOnly'] and not c['approved'] and not c['placementAllowed']
+              assert c['nationIds'] and c['biomeConcepts'] and c['terrainSignature'] and c['strategicIdentity']
+              assert c['mapPlanPath'] is None or c['id']=='erindor'
+          assert world['stageId']=='WORLD_ELINDOR' and len(world['sectors'])==200
+          assert all(x['planningOnly'] and not x['approvedObjects'] for x in world['sectors'])
+          print('PASS: six distinct world children; 200-sector draft scoped to Eryndor; no 2D authority bypass')
+          PY
