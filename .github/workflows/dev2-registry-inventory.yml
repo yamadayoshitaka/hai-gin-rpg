@@ -1,0 +1,26 @@
+name: DEV2 full candidate inventory (read only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/audit_registry_candidates.py'
+      - '.github/workflows/dev2-registry-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Audit all candidates and LOD file presence
+        run: python3 dev2-modules/objects/audit_registry_candidates.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-full-candidate-inventory
+          path: ${{ runner.temp }}/dev2-registry-audit/report.json
+          retention-days: 14
