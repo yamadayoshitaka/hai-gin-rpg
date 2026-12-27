@@ -8,39 +8,28 @@ from mathutils import Vector
 def generate(out):
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
+    # Build each branch as a genuine manifold quad extrusion: remove the
+    # source cap before bridging the old ring to the new ring.
+    verts=[
+        (-.54,-.30,.62),(.54,-.30,.62),(.54,.30,.62),(-.54,.30,.62),
+        (-.54,-.30,1.78),(.54,-.30,1.78),(.54,.30,1.78),(-.54,.30,1.78)]
+    faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]
+    # Research-only: one torso control cage with extruded neck and arms.
+    # Face indices refer to the initial six cube faces.
+    for face_index,delta in ((1,(0,0,.42)),(3,(-.50,0,0)),(4,(0,.50,0))):
+        ring=faces[face_index]
+        new=[]
+        for i in ring:
+            p=verts[i]
+            new.append(len(verts))
+            verts.append(tuple(p[k]+delta[k] for k in range(3)))
+        faces[face_index]=new
+        for j in range(4):
+            k=(j+1)%4
+            faces.append([ring[j],ring[k],new[k],new[j]])
     bm=bmesh.new()
-    bmesh.ops.create_cube(bm,size=1)
-    bm.verts.ensure_lookup_table()
-    # Torso: x width, y depth, z height.
-    for v in bm.verts:
-        v.co.x*=.54
-        v.co.y*=.30
-        v.co.z=.58
-        v.co.z+=1.20
-    bm.normal_update()
-    # Face-region extrusions keep a single connected manifold control cage.
-    branches=[
-        ((1,0,0),[(.12,0,-.03),(.18,0,-.12),(.20,0,-.12)]),
-        ((-1,0,0),[(-.12,0,-.03),(-.18,0,-.12),(-.20,0,-.12)]),
-        ((0,0,1),[(0,0,.10),(0,0,.12),(0,0,.18)]),
-    ]
-    for direction,steps in branches:
-        bm.normal_update()
-        face=max(bm.faces,key=lambda f:f.normal.dot(Vector(direction)))
-        # Extrude region; move only newly generated vertices.
-        result=bmesh.ops.extrude_face_region(bm,geom=[face])
-        newverts=[g for g in result['geom'] if isinstance(g,bmesh.types.BMVert)]
-        # New vertices include rim duplicates; old torso vertices stay unchanged.
-        for offset in steps:
-            for v in newverts:v.co+=Vector(offset)
-            # Intermediate ring is extruded from outward-facing cap.
-            if offset != steps[-1]:
-                bm.normal_update()
-                cap=max((f for f in bm.faces if all(v in newverts for v in f.verts)),
-                        key=lambda f:f.normal.dot(Vector(direction)),default=None)
-                if cap is None:break
-                r=bmesh.ops.extrude_face_region(bm,geom=[cap])
-                newverts=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]
+    bmv=[bm.verts.new(p) for p in verts]
+    for f in faces:bm.faces.new([bmv[i] for i in f])
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     mesh=bpy.data.meshes.new('ExplicitQuadResearchMesh')
     bm.to_mesh(mesh);bm.free()
