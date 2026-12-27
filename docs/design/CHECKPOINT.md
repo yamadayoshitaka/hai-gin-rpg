@@ -994,3 +994,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 実ログ：`apt-get install blender`の依存パッケージ（libsndfile1、libcaca0、libboost-locale、libgphoto2、gstreamer等）取得でUbuntu mirror 404 Not Found、exit 100。根本原因はrunnerの古いapt索引/更新された配布パッケージの不整合。
 - 修正commit 9291a861：Blender既存なら再利用。未導入の場合はapt installを360秒上限で試行し、失敗時のみapt updateを120秒上限で実行、再installを420秒上限で再試行。無制限update/再インストールは禁止。品質・承認ゲート・レジストリは変更しない。
 - 再実行の成功は次Runで要確認。成功した場合も幾何試作品の生成成功であり写実合格ではない。
+
+## 2026-12-27 並列試作継続・承認ゲートのfail-closed強化
+- 修正版Blender 7レーンRun 52086896711：全7ジョブin_progress、いずれもBlender環境準備段階。apt 404の再試行結果/GLB生成成否は未確定。独立レーンは待ち合わせず継続。
+- `object-graph.mjs`（commit 73c19918）でmap_tile/map_assemblyの2Dプレビュー解決に`approved===true`を必須化。承認値未定義を許可しない。
+- `map-studio/compile.mjs`（commit 5c179044）で直接コンパイラ経由でもregistry形状のmap_tile/map_assemblyは`approved!==true`を拒否。旧legacy fixture（categoryIdなし）の互換性は維持。回帰CIはRun 52087001559/52087001585等がqueued/in_progressで結果待ち。
+- 未承認候補の正式配置、旧DEV/PROD/MAIN変更、品質基準の緩和はなし。
