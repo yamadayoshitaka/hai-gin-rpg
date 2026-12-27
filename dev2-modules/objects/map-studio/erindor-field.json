@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "DEV2 canonical registry temporary-approved map tiles; authored 2D source",
+  "source": "DEV2 original registry: PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226 / PHOTO_PBR_RESEARCH_ROCK_20261226 / NATURE_REBUILD_SHRUB_REVISION / FIELD_GUARDRAIL_HEWN_MODULAR_V2",
   "title": "エリンドル — 写真PBR森林・岩・低木・木製ガードレール試験区画",
   "width": 120,
   "height": 90,
@@ -6027,5 +6027,6 @@
     }
   ],
   "constructionStatus": "photo-pbr-shrub-guardrail-temporary-demo-v3",
-  "description": "ユーザー指定の一覧画像にある森林地面、岩・石、低木と木製連結ガードレールの実GLBのみを使用。旧エリンドル配置は全置換。正式品質未合格・仮承認。"
+  "description": "写真PBR森林地面375、写真PBR岩57、低木17、木製連結ガードレール14。旧配置を再使用せず、実GLB参照の新しい463件を2D正本に設定。仮承認であり正式写実合格ではない。",
+  "layoutRevision": "erindor-screenshot-four-assets-v4"
 }
