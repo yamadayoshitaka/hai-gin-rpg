@@ -1,0 +1,27 @@
+name: DEV2 face and hair micro-part contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/facial_micro_parts.py'
+      - 'dev2-modules/characters/mannequin/micro_part_ir.py'
+      - 'dev2-modules/characters/mannequin/test_facial_micro_parts.py'
+      - '.github/workflows/dev2-micro-parts.yml'
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd dev2-modules/characters/mannequin
+          python3 -m unittest -v test_facial_micro_parts test_image_mesh_contract
+          python3 facial_micro_parts.py > /tmp/facial-micro-parts.json
+          python3 micro_part_ir.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-face-micro-parts-schema-unapproved
+          path: /tmp/facial-micro-parts.json
+          retention-days: 7
