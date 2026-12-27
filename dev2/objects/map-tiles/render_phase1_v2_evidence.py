@@ -47,7 +47,10 @@ for item in manifest["outputs"]:
     scene.render.resolution_y = 576
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
-    scene.world.color = (0.28, 0.28, 0.28)
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new('V2_review_world')
+    scene.world.use_nodes = True
+    scene.world.node_tree.nodes.get('Background').inputs['Color'].default_value = (0.28, 0.28, 0.28, 1.0)
     png = target / (item["candidateId"] + "_near.png")
     scene.render.filepath = str(png)
     bpy.ops.render.render(write_still=True)
