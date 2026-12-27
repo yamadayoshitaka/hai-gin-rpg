@@ -36,15 +36,46 @@ for item in m['outputs']:
     if a.lane=='vegetation':
         bark=material('TRIAL_BARK',(0.18,.10,.055))
         green=material('TRIAL_FOLIAGE',(.12,.31,.07))
+        dry=material('TRIAL_DRY_WOOD',(.25,.19,.12))
+        species=cid.replace('P1_','').replace('_V1','')
         count=max(3,int(25*density))
-        for i in range(count):
-            x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
-            h=rng.uniform(.18,.65)
-            stem_between((x,y,0),(x+rng.uniform(-.05,.05),y,h),.012 if lod=='near' else .018,bark)
-            leaf((x,y,h),(.10,.06,.18),green)
-            if lod=='near':
-                leaf((x+.08,y,h*.7),(.06,.04,.12),green)
-            extra+=2+(lod=='near')
+        if species in ('STUMP','FALLEN_TREE','DEAD_TREE'):
+            count=max(2,int(5*density))
+            for i in range(count):
+                x=rng.uniform(-1.5,1.5);y=rng.uniform(-1.5,1.5)
+                if species=='STUMP':
+                    stem_between((x,y,0),(x,y,rng.uniform(.18,.36)),.16,dry,vertices=9)
+                elif species=='FALLEN_TREE':
+                    stem_between((x-.65,y,.14),(x+.65,y,.14),.12,dry,vertices=9)
+                    for j in range(3):
+                        stem_between((x-.35+j*.35,y,.14),(x-.55+j*.35,y+.35,.08),.035,dry)
+                else:
+                    h=rng.uniform(.75,1.5)
+                    stem_between((x,y,0),(x,y,h),.07,dry,vertices=8)
+                    for j in range(3):
+                        stem_between((x,y,h*(.5+j*.15)),(x+rng.uniform(-.5,.5),y+rng.uniform(-.5,.5),h*(.65+j*.14)),.025,dry)
+                extra+=1
+        elif species=='FALLEN_LEAVES':
+            for i in range(max(12,int(85*density))):
+                x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+                leaf((x,y,.018),(.075,.045,.008),dry);extra+=1
+        elif species=='MOSS':
+            for i in range(max(15,int(100*density))):
+                x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+                leaf((x,y,.025),(.08,.08,.025),green);extra+=1
+        elif species in ('FERN','REED'):
+            for i in range(count):
+                x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+                h=rng.uniform(.25,.65) if species=='REED' else rng.uniform(.12,.35)
+                for j in range(3 if lod=='near' else 2):
+                    dx=rng.uniform(-.15,.15);dy=rng.uniform(-.15,.15)
+                    stem_between((x,y,0),(x+dx,y+dy,h),.008,green)
+                    if species=='FERN':
+                        for k in range(3):
+                            leaf((x+dx*(k+1)/3,y+dy*(k+1)/3,h*(k+1)/3),(.09,.035,.014),green)
+                extra+=1
+        else:
+            raise ValueError('Unknown vegetation species: '+species)
     elif a.lane=='road':
         gravel=material('TRIAL_SHOULDER',(.31,.29,.26))
         steel=material('TRIAL_GUARDRAIL',(.35,.38,.39),.35)
