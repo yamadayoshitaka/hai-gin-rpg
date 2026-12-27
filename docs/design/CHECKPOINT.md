@@ -1099,3 +1099,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit bb603304：実PBR画像レンダラーが専用形状manifest（sourceAssetId未指定）を受け入れるよう修正。
 - commit ddc96525：`dev2-phase1-specialized-visual-evidence.yml`新設。7レーンがそれぞれ上流専用GLB artifactの存在を待機してからnear LODの実画像を生成・候補ID/未承認を検証する。Run 52091662386 queued。これにより遅いカテゴリが他レーンを阻害しない。
 - 注意：生成した画像の人手写実審査、専用形状の品質合格、オブジェクト一覧での正式承認、2D保存/3D反映は未完了。自動承認・回帰上限のリセットはしない。
+
+## 2026-12-27 専用立体形状7/7生成成功・実画像監査7並列化
+- Run 52091528733：terrain/relief/vegetation/water/road/transition/detail 7/7 success。66候補×3LODの専用形状GLB試作を出力。造形は簡易プロトタイプであり写実合格ではない。
+- Run 52091662386：専用形状GLB nearの実画像生成、7ジョブin_progress（最終確認時）。
+- commit ced4723c：`dev2-phase1-specialized-image-audit.yml`追加。上流カテゴリ別artifactを独立待機し、66候補のPNGヘッダ・寸法・ID対応・未承認状態を7並列監査。Run 52091803520 queued。画像の視覚品質審査の代替ではない。
+- 既存28候補・旧DEV系・正本2D・承認情報を変更しない。写実品質の人手承認0、配置0。
