@@ -18,10 +18,11 @@ button{cursor:pointer}button:focus{outline:2px solid #80b8ff}
 <h2>2D仮配置（ピンをドラッグ）</h2><div id="map"></div><div id="items"></div>
 <h2>3D表示</h2><div id="stage"></div>
 <small>ファイルはブラウザ内だけで保持。再読込時はGLBを再選択してください。JSONにGLBバイナリは含まれません。</small>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
-import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const entries=new Map(), scene=new THREE.Scene(), map=document.getElementById('map'), items=document.getElementById('items');
 scene.background=new THREE.Color(0x28343c);scene.add(new THREE.HemisphereLight(0xffffff,0x65755d,2));
 const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(8,15,7);scene.add(light);
