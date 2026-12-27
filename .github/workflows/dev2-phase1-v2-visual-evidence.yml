@@ -13,6 +13,7 @@ on:
       - 'dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh'
       - 'dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py'
       - 'dev2-modules/objects/map-tiles/v2_combined_regression_gate.py'
+      - 'dev2-modules/objects/map-tiles/v2_regression_ledger.py'
 permissions:
   contents: read
   actions: read
@@ -95,6 +96,16 @@ jobs:
           V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
           python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
           echo "REDESIGN_R1_GENERATED_AND_RETESTED; no automatic photoreal approval or 2D placement"
+      - name: Write candidate-specific revision ledger (no automatic 2D writes)
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          reports=("$RUNNER_TEMP/evidence/combined-regression.json")
+          if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
+            reports+=("$RUNNER_TEMP/regression-evidence-r1/combined-regression.json")
+          fi
+          python3 dev2-modules/objects/map-tiles/v2_regression_ledger.py --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --reports "${reports[@]}" --output "$RUNNER_TEMP/evidence/regression-ledger.json"
       - name: Upload unapproved redesign revision 1 GLBs
         if: always()
         uses: actions/upload-artifact@v4
