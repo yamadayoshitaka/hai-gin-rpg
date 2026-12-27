@@ -1,0 +1,21 @@
+name: DEV2 image regression QA contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/image_regression_batch.py'
+      - 'dev2-modules/characters/mannequin/test_image_regression_batch.py'
+      - '.github/workflows/dev2-image-regression-qa.yml'
+permissions:
+  contents: read
+jobs:
+  regression-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure Pillow
+        run: python3 -c 'import PIL' || python3 -m pip install Pillow
+      - run: |
+          cd dev2-modules/characters/mannequin
+          python3 -m unittest -v test_image_regression_batch
