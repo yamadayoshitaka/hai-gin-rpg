@@ -1,0 +1,1164 @@
+{
+  "schemaVersion": 1,
+  "phaseId": "PHASE_1_WORLD_NATURE",
+  "title": "第一フェーズ：世界・6大陸・自然環境",
+  "status": "in_progress",
+  "scope": {
+    "included": [
+      "world-to-continent hierarchy",
+      "six continent landscape identities",
+      "91 shared natural-world tile definitions",
+      "continent-specific biome overlays",
+      "Eryndor 200-sector draft topology",
+      "photorealistic GLB and LOD production",
+      "individual object-list approval",
+      "authoritative 2D placement and save",
+      "3D reflection and Pixel 8a performance QA"
+    ],
+    "excluded": [
+      "town interiors",
+      "castles and dungeon stages",
+      "quests",
+      "scripted events",
+      "character production",
+      "battle content"
+    ]
+  },
+  "gates": [
+    {
+      "id": "P1-01",
+      "name": "world and continent definitions",
+      "criteria": "six continent identities and world hierarchy validated",
+      "status": "complete"
+    },
+    {
+      "id": "P1-02",
+      "name": "tile catalog and per-continent allocation",
+      "criteria": "91 tile definitions assigned by biome; 66 missing recipe tasks classified",
+      "status": "complete"
+    },
+    {
+      "id": "P1-03",
+      "name": "photoreal production",
+      "criteria": "required GLBs, licensed PBR sources and near/mid/far LOD created",
+      "status": "pending"
+    },
+    {
+      "id": "P1-04",
+      "name": "manual visual quality approval",
+      "criteria": "individual real-image review and object-list approval for every placed asset",
+      "status": "pending"
+    },
+    {
+      "id": "P1-05",
+      "name": "2D-to-3D integration",
+      "criteria": "approved-only objects saved in authoritative 2D and reflected in 3D; Pixel 8a QA",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "catalogTileCount": 91,
+    "existingUnapprovedCorrespondence": 25,
+    "newRecipeNeeded": 66,
+    "approvedCount": 0,
+    "sourceOfTruth": "object registry approval -> 2D saved map -> 3D publish",
+    "parallelLanes": [
+      "terrain",
+      "relief",
+      "vegetation",
+      "water",
+      "road",
+      "transition",
+      "detail"
+    ],
+    "manualReviewPerIteration": true,
+    "maxRegressionIterationsPerCandidate": 5
+  },
+  "continents": [
+    {
+      "continentId": "erindor",
+      "name": "エリンドル",
+      "identity": "温帯の山岳街道と多国家の交易路",
+      "biomes": [
+        "temperate-forest",
+        "grassland",
+        "alpine",
+        "coast",
+        "river"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR",
+        "WORLD_TILE_SNOW",
+        "WORLD_TILE_ROCK_SURFACE",
+        "WORLD_TILE_ROCK_CLUSTER",
+        "WORLD_TILE_CLIFF",
+        "WORLD_TILE_MOUNTAIN",
+        "WORLD_TILE_SNOW_MOUNTAIN",
+        "WORLD_TILE_MOUNTAIN_PASS",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_CONIFER_TREE",
+        "WORLD_TILE_GRASS_TUFT",
+        "WORLD_TILE_WILDFLOWER",
+        "WORLD_TILE_DEAD_TREE",
+        "WORLD_TILE_FALLEN_TREE",
+        "WORLD_TILE_RIVER",
+        "WORLD_TILE_WATERFALL",
+        "WORLD_TILE_SHALLOW_WATER",
+        "WORLD_TILE_WATER_SURFACE",
+        "WORLD_TILE_COASTAL_REEF",
+        "WORLD_TILE_RIVERBANK",
+        "WORLD_TILE_COASTAL_CLIFF",
+        "WORLD_TILE_ISLAND_LANDFORM",
+        "WORLD_TILE_RIVER_SOURCE",
+        "WORLD_TILE_ROAD_STRAIGHT",
+        "WORLD_TILE_ROAD_CURVE",
+        "WORLD_TILE_ROAD_JUNCTION",
+        "WORLD_TILE_MOUNTAIN_TRAIL",
+        "WORLD_TILE_ROAD_EMBANKMENT",
+        "WORLD_TILE_ROAD_CUT",
+        "WORLD_TILE_BRIDGE",
+        "WORLD_TILE_ROAD_GRAVEL",
+        "WORLD_TILE_GRASS_SOIL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SNOW_ROCK",
+        "WORLD_TILE_SOIL_WATER",
+        "WORLD_TILE_FOREST_GRASS",
+        "WORLD_TILE_MUD_GRASS",
+        "WORLD_TILE_CLIFF_SLOPE",
+        "WORLD_TILE_COAST_INLAND",
+        "WORLD_TILE_RIVER_TURN",
+        "WORLD_TILE_RIVER_JUNCTION",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_ROAD_SLOPE"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    },
+    {
+      "continentId": "zepharis",
+      "name": "ゼファリス",
+      "identity": "乾燥高原・峡谷・オアシス",
+      "biomes": [
+        "desert",
+        "badlands",
+        "oasis",
+        "salt-flat"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_GRAVEL",
+        "WORLD_TILE_ROCK_SURFACE",
+        "WORLD_TILE_DUNE",
+        "WORLD_TILE_ROCK_CLUSTER",
+        "WORLD_TILE_CLIFF",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_WATERFALL",
+        "WORLD_TILE_SHALLOW_WATER",
+        "WORLD_TILE_WATER_SURFACE",
+        "WORLD_TILE_SAND_BEACH",
+        "WORLD_TILE_COASTAL_CLIFF",
+        "WORLD_TILE_ROAD_STRAIGHT",
+        "WORLD_TILE_ROAD_CURVE",
+        "WORLD_TILE_ROAD_JUNCTION",
+        "WORLD_TILE_ROAD_EMBANKMENT",
+        "WORLD_TILE_ROAD_CUT",
+        "WORLD_TILE_ROAD_GRAVEL",
+        "WORLD_TILE_GRASS_SOIL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SAND_OCEAN",
+        "WORLD_TILE_SNOW_ROCK",
+        "WORLD_TILE_SOIL_WATER",
+        "WORLD_TILE_CLIFF_SLOPE",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_ROAD_SLOPE",
+        "WORLD_TILE_GRASSLAND"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    },
+    {
+      "continentId": "lagnas",
+      "name": "ラグナス",
+      "identity": "火山鉱山・工業盆地",
+      "biomes": [
+        "volcanic",
+        "rock",
+        "highland",
+        "river"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_GRAVEL",
+        "WORLD_TILE_FORESTFLOOR",
+        "WORLD_TILE_MUD",
+        "WORLD_TILE_ROCK_SURFACE",
+        "WORLD_TILE_COBBLESTONE",
+        "WORLD_TILE_LAVA",
+        "WORLD_TILE_VOLCANIC_ASH",
+        "WORLD_TILE_SMALL_STONE",
+        "WORLD_TILE_ROCK_CLUSTER",
+        "WORLD_TILE_CLIFF",
+        "WORLD_TILE_MOUNTAIN",
+        "WORLD_TILE_SNOW_MOUNTAIN",
+        "WORLD_TILE_MOUNTAIN_PASS",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_RIVER",
+        "WORLD_TILE_SHORELINE",
+        "WORLD_TILE_RIVERBANK",
+        "WORLD_TILE_COASTAL_CLIFF",
+        "WORLD_TILE_RIVER_SOURCE",
+        "WORLD_TILE_ROAD_STRAIGHT",
+        "WORLD_TILE_ROAD_CURVE",
+        "WORLD_TILE_ROAD_JUNCTION",
+        "WORLD_TILE_MOUNTAIN_TRAIL",
+        "WORLD_TILE_ROAD_EMBANKMENT",
+        "WORLD_TILE_ROAD_CUT",
+        "WORLD_TILE_STEPPING_STONES",
+        "WORLD_TILE_ROAD_GRAVEL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SNOW_ROCK",
+        "WORLD_TILE_FOREST_GRASS",
+        "WORLD_TILE_MUD_GRASS",
+        "WORLD_TILE_CLIFF_SLOPE",
+        "WORLD_TILE_RIVER_TURN",
+        "WORLD_TILE_RIVER_JUNCTION",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_ROAD_SLOPE",
+        "WORLD_TILE_SHORE_REEF",
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    },
+    {
+      "continentId": "nordia",
+      "name": "ノルディア",
+      "identity": "氷河・雪原・フィヨルド",
+      "biomes": [
+        "tundra",
+        "glacier",
+        "snowfield",
+        "conifer-forest"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_FORESTFLOOR",
+        "WORLD_TILE_SNOW",
+        "WORLD_TILE_ICE",
+        "WORLD_TILE_ROCK_SURFACE",
+        "WORLD_TILE_ROCK_CLUSTER",
+        "WORLD_TILE_MOUNTAIN",
+        "WORLD_TILE_SNOW_MOUNTAIN",
+        "WORLD_TILE_MOUNTAIN_PASS",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_CONIFER_TREE",
+        "WORLD_TILE_RIVER",
+        "WORLD_TILE_WATERFALL",
+        "WORLD_TILE_SHALLOW_WATER",
+        "WORLD_TILE_WATER_SURFACE",
+        "WORLD_TILE_COASTAL_REEF",
+        "WORLD_TILE_RIVERBANK",
+        "WORLD_TILE_COASTAL_CLIFF",
+        "WORLD_TILE_RIVER_SOURCE",
+        "WORLD_TILE_ROAD_STRAIGHT",
+        "WORLD_TILE_ROAD_CURVE",
+        "WORLD_TILE_ROAD_JUNCTION",
+        "WORLD_TILE_MOUNTAIN_TRAIL",
+        "WORLD_TILE_ROAD_EMBANKMENT",
+        "WORLD_TILE_ROAD_CUT",
+        "WORLD_TILE_ROAD_GRAVEL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SNOW_ROCK",
+        "WORLD_TILE_SOIL_WATER",
+        "WORLD_TILE_FOREST_GRASS",
+        "WORLD_TILE_COAST_INLAND",
+        "WORLD_TILE_RIVER_TURN",
+        "WORLD_TILE_RIVER_JUNCTION",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_ROAD_SLOPE",
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    },
+    {
+      "continentId": "orvana",
+      "name": "オルヴァーナ",
+      "identity": "巨木森林・湿原・水脈",
+      "biomes": [
+        "rainforest",
+        "wetland",
+        "mossy-rock",
+        "river"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR",
+        "WORLD_TILE_MUD",
+        "WORLD_TILE_WETLAND",
+        "WORLD_TILE_MOSS_GROUND",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_CONIFER_TREE",
+        "WORLD_TILE_SHRUB",
+        "WORLD_TILE_GRASS_TUFT",
+        "WORLD_TILE_WILDFLOWER",
+        "WORLD_TILE_DEAD_TREE",
+        "WORLD_TILE_FALLEN_TREE",
+        "WORLD_TILE_MOSS",
+        "WORLD_TILE_RIVER",
+        "WORLD_TILE_WATERFALL",
+        "WORLD_TILE_SHALLOW_WATER",
+        "WORLD_TILE_WATER_SURFACE",
+        "WORLD_TILE_RIVERBANK",
+        "WORLD_TILE_RIVER_SOURCE",
+        "WORLD_TILE_GRASS_SOIL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SOIL_WATER",
+        "WORLD_TILE_FOREST_GRASS",
+        "WORLD_TILE_MUD_GRASS",
+        "WORLD_TILE_RIVER_TURN",
+        "WORLD_TILE_RIVER_JUNCTION",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_DRIFTWOOD"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    },
+    {
+      "continentId": "aster",
+      "name": "アステル",
+      "identity": "白石高地・古代運河・段丘",
+      "biomes": [
+        "limestone",
+        "dry-steppe",
+        "terrace",
+        "coast"
+      ],
+      "priorityTileIds": [
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_ROCK_SURFACE",
+        "WORLD_TILE_COBBLESTONE",
+        "WORLD_TILE_SMALL_STONE",
+        "WORLD_TILE_ROCK_CLUSTER",
+        "WORLD_TILE_CLIFF",
+        "WORLD_TILE_BROADLEAF_TREE",
+        "WORLD_TILE_WATERFALL",
+        "WORLD_TILE_SHALLOW_WATER",
+        "WORLD_TILE_WATER_SURFACE",
+        "WORLD_TILE_COASTAL_REEF",
+        "WORLD_TILE_SAND_BEACH",
+        "WORLD_TILE_COASTAL_CLIFF",
+        "WORLD_TILE_ROAD_STRAIGHT",
+        "WORLD_TILE_ROAD_CURVE",
+        "WORLD_TILE_ROAD_JUNCTION",
+        "WORLD_TILE_ROAD_EMBANKMENT",
+        "WORLD_TILE_ROAD_CUT",
+        "WORLD_TILE_STEPPING_STONES",
+        "WORLD_TILE_ROAD_GRAVEL",
+        "WORLD_TILE_GRASS_SOIL",
+        "WORLD_TILE_GRASS_ROCK",
+        "WORLD_TILE_SAND_OCEAN",
+        "WORLD_TILE_SNOW_ROCK",
+        "WORLD_TILE_SOIL_WATER",
+        "WORLD_TILE_CLIFF_SLOPE",
+        "WORLD_TILE_COAST_INLAND",
+        "WORLD_TILE_RIVER_WATERFALL",
+        "WORLD_TILE_ROAD_SLOPE",
+        "WORLD_TILE_GRASSLAND"
+      ],
+      "sharedCatalog": "world-tile-catalog.json",
+      "newCandidatePolicy": "new distinct candidate IDs; no legacy history reset",
+      "stageContent": "excluded"
+    }
+  ],
+  "tiles": [
+    {
+      "tileId": "WORLD_TILE_GRASSLAND",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_GRASSLAND_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SOIL",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_ROAD_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SAND",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SAND_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GRAVEL",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FORESTFLOOR",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_FORESTFLOOR_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MUD",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_MUD"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SNOW",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SNOW"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ICE",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_ICE"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_WASTELAND",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_WASTELAND"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROCK_SURFACE",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_ROCK_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_COBBLESTONE",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_COBBLESTONE"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FARMLAND",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_WETLAND",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MOSS_GROUND",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_LEAF_LITTER",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_LAVA",
+      "category": "terrain",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_LAVA"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_VOLCANIC_ASH",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_DUNE",
+      "category": "terrain",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_BOULDER",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SMALL_STONE",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROCK_CLUSTER",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GIANT_BOULDER",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_CLIFF",
+      "category": "relief",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_CLIFF"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MOUNTAIN",
+      "category": "relief",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SNOWMOUNTAIN"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SNOW_MOUNTAIN",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_VALLEY",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MOUNTAIN_PASS",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_NATURAL_SLOPE",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_CUT_SLOPE",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_PLATEAU",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIDGE",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RAVINE",
+      "category": "relief",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_BROADLEAF_TREE",
+      "category": "vegetation",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_CONIFER_TREE",
+      "category": "vegetation",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SHRUB",
+      "category": "vegetation",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SHRUB_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GRASS_TUFT",
+      "category": "vegetation",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_GRASS_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_WILDFLOWER",
+      "category": "vegetation",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_FLOWERMEADOW_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FERN",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_DEAD_TREE",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FALLEN_TREE",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_STUMP",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_REED",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MOSS",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FALLEN_LEAVES",
+      "category": "vegetation",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_OCEAN",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_LAKE",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_POND",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVER",
+      "category": "water",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_RIVER_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_STREAM",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_WATERFALL",
+      "category": "water",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_WATERFALL"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SHALLOW_WATER",
+      "category": "water",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SHALLOWS"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_WATER_SURFACE",
+      "category": "water",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SHALLOWS"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SHORELINE",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SURF",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_COASTAL_REEF",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVERBANK",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SAND_BEACH",
+      "category": "water",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_SAND_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_COASTAL_CLIFF",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ISLAND_LANDFORM",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVER_SOURCE",
+      "category": "water",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_STRAIGHT",
+      "category": "road",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "NATURE_REBUILD_ROAD_REVISION"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_CURVE",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_JUNCTION",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MOUNTAIN_TRAIL",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_EMBANKMENT",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_CUT",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GUARDRAIL",
+      "category": "road",
+      "recipeStatus": "existing_unapproved_candidate",
+      "candidateIds": [
+        "FIELD_GUARDRAIL_001"
+      ],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_BRIDGE",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FORD",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_STEPPING_STONES",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_GRAVEL",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_PATH_FOOT",
+      "category": "road",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GRASS_SOIL",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_GRASS_ROCK",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SAND_OCEAN",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SNOW_ROCK",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SOIL_WATER",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_FOREST_GRASS",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_MUD_GRASS",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_CLIFF_SLOPE",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_COAST_INLAND",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVER_TURN",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVER_JUNCTION",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_RIVER_WATERFALL",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_ROAD_SLOPE",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SHORE_REEF",
+      "category": "transition",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_DRIFTWOOD",
+      "category": "detail",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_CAVE_ENTRANCE",
+      "category": "detail",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_NATURAL_CAVE_WALL",
+      "category": "detail",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_EROSION_RILL",
+      "category": "detail",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    },
+    {
+      "tileId": "WORLD_TILE_SCATTERED_PEBBLES",
+      "category": "detail",
+      "recipeStatus": "requires_new_recipe",
+      "candidateIds": [],
+      "approved": false,
+      "placementAllowed": false
+    }
+  ]
+}
