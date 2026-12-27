@@ -88,14 +88,14 @@ test('seam geometry stays finite over mixed-material sloped four-way junction',(
  }
 });
 
-test('broad seam curves displace the contour significantly without serration',()=>{
+test('straight seam contours avoid wave-like displacement and serration',()=>{
  const c=compilePlacements([p('a',0,0,0),p('b',1,0,0)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:2});
  const seam=c.terrain.find(g=>g.surfaceRole==='seam');
  assert.ok(seam);
  const xs=Array.from({length:49},(_,j)=>seam.vertices[(j*2+1)*3]/2);
  const endpoint=1+.015;
  assert.ok(Math.abs(xs[0]-endpoint)<1e-10&&Math.abs(xs[48]-endpoint)<1e-10);
- assert.ok(Math.max(...xs)-endpoint>.12,'contour needs a large organic curve, not fine noise');
+ assert.ok(Math.max(...xs.map(x=>Math.abs(x-endpoint)))<.04,'straight contour must not create wave-like bulges');
  const steps=xs.slice(1).map((x,i)=>Math.abs(x-xs[i]));
  assert.ok(Math.max(...steps)<.08,'adjacent contour segments must remain smooth');
 });
@@ -121,7 +121,7 @@ test('terrain atlas indices are deterministic regardless of registered GLB async
  assert.match(source,/const ids=\[\.\.\.materials\.keys\(\)\]\.sort\(\)/);
 });
 
-test('flower meadow seam overlays neighboring ground from either tile direction',()=>{
+test('flower meadow seam retains priority without wavy overhang from either direction',()=>{
  const flower='fixture_flower',grass='fixture_grass';
  const assets=mapPreviewObjects({items:[{...row(flower),seamOverlayPriority:10},row(grass)]});
  for(const [placements,axis] of [
@@ -137,7 +137,7 @@ test('flower meadow seam overlays neighboring ground from either tile direction'
   const flowerOnPositiveSide=placements[1].assetId===flower;
   const outer=seam.vertices[(24*2+(flowerOnPositiveSide?0:1))*3+(axis==='x'?0:2)]/2;
   const boundary=1;
-  assert.ok(flowerOnPositiveSide?outer<boundary-.2:outer>boundary+.2,'flower must extend into neighboring cell');
+  assert.ok(Math.abs(outer-boundary)<.06,'flower seam must remain near the straight shared boundary');
  }
 });
 
