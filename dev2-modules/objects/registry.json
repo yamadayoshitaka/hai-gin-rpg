@@ -727,7 +727,7 @@
         0,
         0.007072,
         0.008498,
-        0.000085,
+        8.5e-05,
         0,
         0,
         0,
@@ -1475,9 +1475,9 @@
       ]
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "review_required_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1494,22 +1494,22 @@
       "generationRecipeKey": "cliff",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_CLIFF/candidate.json",
-      "candidateRevision": "499171ba08df01be0e6e1807a975005eabb4270413b0defd9e93ad95da607750",
+      "candidateRevision": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/near.glb",
-          "sha256": "499171ba08df01be0e6e1807a975005eabb4270413b0defd9e93ad95da607750",
-          "triangles": 8192
+          "sha256": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
+          "triangles": 18432
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.glb",
-          "sha256": "37328572d7db60273f5770ac22e5fa4922b01a64dd960d0977af577306fa7e92",
-          "triangles": 2048
+          "sha256": "8abd15c4aad196004d9f76a87f952289a7fe40af0825c1b7630440a9d4062316",
+          "triangles": 3200
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_CLIFF/far.glb",
-          "sha256": "eadf81d48a0c70446f1df7e9f5dfb42e14878f8b70ab830943c1d9b02b436ad9",
-          "triangles": 392
+          "sha256": "e31bede104867d3980c9a59fd5efdf49a04e14bd72ccab91b4f8934e0f438ecb",
+          "triangles": 512
         }
       },
       "reviewImages": {
@@ -1526,7 +1526,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "rejected",
+      "visualReview": "pending",
       "materialSource": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
