@@ -977,3 +977,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 公式CC0素材66件の7並列照合Run 52086340839 success。24カテゴリ探索Run 52086200311 success。素材一致は候補検索の成功であり、実素材採用/GLB生成/品質承認ではない。
 - `.github/workflows/dev2-phase1-source-file-audit.yml`（commit dbe96a79）を追加。各タスクの公式候補最大2件についてPoly Haven公式`/files/{assetId}`から実際の提供ファイル形式とPBR/3Dの存在を照合し、7レーンartifactへ記録。未取得やAPI失敗も候補別に記録。個別ライセンス解釈、実ファイル取得、Blender生成、品質承認は引き続き別ゲート。
 - 旧DEV/PROD/MAIN、registry承認状態、2D配置正本は変更しない。
+
+## 2026-12-27 第一フェーズBlender GLB幾何試作バッチ
+- 素材候補66件照合Run 52086340839 success。実ファイルメタデータ監査Run 52086448213は照会時in_progress。
+- `dev2-modules/objects/map-tiles/build_phase1_geometry_prototypes.py`（commit 9f4ed9ad）と`.github/workflows/dev2-phase1-geometry-prototypes.yml`（commit 33104817）を追加。66件について7独立レーン×各近中遠LODのGLB幾何試作をGitHub Actions artifactへ出力する。GLBヘッダ/サイズ/3LOD検査、Blender存在確認後の不足時のみ導入、レジストリ/2D正本の非変更を徹底。
+- **重要**：現段階の試作形状は簡易共通メッシュであり、特に樹木・水系・道路設備等の完成形状ではない。写真PBR/素材ライセンス/写実合格を一切主張しない。正式候補IDへは登録せず、quality candidateと混同しない。工程P1-03（本番GLB制作）は未完了のまま。
