@@ -29,13 +29,15 @@ jobs:
           blender --version | head -n 1
       - name: Ensure Blender Python has NumPy for glTF export
         run: |
-          if ! blender -b --python-expr 'import numpy' >/dev/null 2>&1; then
-            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PY=" + sys.executable)' 2>&1 | sed -n 's/^BLENDER_PY=//p' | head -n 1)
+          set -euo pipefail
+          if ! blender -b --python-expr 'import numpy; print("NUMPY_READY")' 2>&1 | grep -q NUMPY_READY; then
+            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PY=" + sys.executable)' 2>&1 | sed -n 's/.*BLENDER_PY=//p' | head -n 1)
             test -n "$BLENDER_PY"
-            "$BLENDER_PY" -m ensurepip --upgrade || true
-            "$BLENDER_PY" -m pip install --user numpy || "$BLENDER_PY" -m pip install --break-system-packages numpy
+            "$BLENDER_PY" -m pip --version >/dev/null 2>&1 || "$BLENDER_PY" -m ensurepip --upgrade
+            "$BLENDER_PY" -m pip install --break-system-packages numpy || "$BLENDER_PY" -m pip install numpy
           fi
-          blender -b --python-expr 'import numpy; print(numpy.__version__)'
+          blender -b --python-expr 'import numpy; print("NUMPY_READY", numpy.__version__)' 2>&1 | tee /tmp/blender-numpy-check.log
+          grep -q NUMPY_READY /tmp/blender-numpy-check.log
       - name: Generate unapproved female mannequin LODs
         run: |
           blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-female-prototype
