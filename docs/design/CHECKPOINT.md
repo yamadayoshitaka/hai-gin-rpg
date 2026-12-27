@@ -1275,3 +1275,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `435472c6`: V2 Blender generator optionally ingests prior combined QA JSON per candidate, records diagnostic actions and adjusts actual terrain geometry/scatter and PBR roughness during revisions. This is only limited rule-based remediation, NOT a photorealism model or full causal material/texture repair.
 - `b23b6a06`: seven-lane workflow now passes previous combined QA evidence into revision 1 and revisions 2..5. CI validation pending. Keep original GLBs, QA evidence and candidate histories.
 - Blockers to user's requested complete 2D batch: trustworthy photoreal visual evaluation of actual rendered GLBs, targeted repairs beyond simple parameter changes, per-candidate revision isolation, approved-only registry/2D save. Never claim CI success equals photoreal approval.
+
+### 2026-12-27 Vegetation CI recovery and image-diagnostic remediation
+- Run `52108646537` completed success in all seven lanes including vegetation after setup timeout fix `1c6fa55e`; this is pipeline health, not photoreal approval.
+- `f1144404`: combined regression gate now propagates per-candidate image diagnostics (tonal diversity, visible structure, contrast) to explicit redesign actions.
+- `e7da9f3b`: generator uses diagnostic action flags for targeted relief/scatter/tonal adjustments. Still heuristic, not reliable photoreal human judgment; photo PBR and 2D approved-only save remain blockers. New CI pending.
