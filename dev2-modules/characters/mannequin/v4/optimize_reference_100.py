@@ -89,7 +89,8 @@ def main():
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'qa_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'roundtrip.json')],
-              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_glb.png')]]
+              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_glb.png')],
+              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_no_hair.png'),'--hide-hair']]
         try:
             with (d/'process.log').open('w') as log:
                 for cmd in cmds:subprocess.run(cmd,cwd=a.root,stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -100,6 +101,11 @@ def main():
             (d/'landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
             overlay(a.reference,front,reference_points,metrics,d/'landmarks_overlay.png')
             photometric=score(a.reference,front);geometric=geometry_proxy(a.reference,front)
+            # Hair-on/off paired renders isolate occlusion as a possible cause
+            # of black cheek patches; this is diagnostic, not automatic approval.
+            from cheek_diagnostics_v4 import diagnose
+            cheek=diagnose(front,d/'face_front_no_hair.png',points)
+            (d/'cheek_diagnostics.json').write_text(json.dumps(cheek,indent=2))
             # Landmark accuracy is primary. A failed detector aborts the iteration.
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
             improved=best_score is None or value>best_score
@@ -107,8 +113,10 @@ def main():
                 best_score=value;best=trial
                 shutil.copy2(glb,a.out/'best.glb');shutil.copy2(front,a.out/'best_front.png')
                 shutil.copy2(d/'landmarks_overlay.png',a.out/'best_landmarks_overlay.png')
+                shutil.copy2(d/'face_front_no_hair.png',a.out/'best_front_no_hair.png')
+                shutil.copy2(d/'cheek_diagnostics.json',a.out/'best_cheek_diagnostics.json')
                 (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
-            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
