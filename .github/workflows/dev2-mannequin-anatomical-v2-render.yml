@@ -17,14 +17,23 @@ jobs:
         run: |
           if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
           blender --version | head -n 1
-      - name: Ensure glTF exporter numpy dependency in Blender Python
+      - name: Verify Blender exporter dependency with positive marker
         run: |
-          if ! blender -b --python-expr 'import numpy' >/dev/null 2>&1; then
-            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PYTHON="+sys.executable)' 2>&1 | sed -n 's/^BLENDER_PYTHON=//p' | head -1)
-            test -n "$BLENDER_PY"
-            "$BLENDER_PY" -m pip --version >/dev/null 2>&1 || "$BLENDER_PY" -m ensurepip --upgrade
-            "$BLENDER_PY" -m pip install --user 'numpy>=1.24,<3'
-            blender -b --python-expr 'import numpy; print(numpy.__version__)'
+          set -euo pipefail
+          check_numpy() {
+            blender -b --python-expr 'import numpy; print("NUMPY_READY="+numpy.__version__)' 2>&1 | tee /tmp/blender-numpy-check.log
+            grep -q 'NUMPY_READY=' /tmp/blender-numpy-check.log
+          }
+          if ! check_numpy; then
+            sudo apt-get update
+            sudo apt-get install -y python3-numpy
+            if ! check_numpy; then
+              BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PYTHON="+sys.executable)' 2>&1 | sed -n 's/^BLENDER_PYTHON=//p' | head -1)
+              test -n "$BLENDER_PY"
+              "$BLENDER_PY" -m pip --version >/dev/null 2>&1 || "$BLENDER_PY" -m ensurepip --upgrade
+              "$BLENDER_PY" -m pip install --user --break-system-packages 'numpy>=1.24,<3'
+              check_numpy
+            fi
           fi
       - name: Generate explicit quad cage and three views
         run: |
