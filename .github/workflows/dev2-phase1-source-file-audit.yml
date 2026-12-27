@@ -1,0 +1,71 @@
+name: DEV2 phase one CC0 asset metadata audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-source-file-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve actual source file formats and licenses via official API
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error,time
+          from pathlib import Path
+          lane=os.environ['LANE']
+          root=Path('dev2-modules/objects/map-tiles')
+          tasks=[t for t in json.loads((root/'phase1-glb-production-backlog.json').read_text())['tasks'] if t['lane']==lane]
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'SILVER-REIGN-DEV2/1.0 (CC0 source preflight)'})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=45) as f:return json.load(f)
+                  except Exception:
+                      if attempt==2:raise
+                      time.sleep(2*(attempt+1))
+          catalogs={k:get('https://api.polyhaven.com/assets?t='+k) for k in ('textures','models')}
+          report=[]
+          for t in tasks:
+              key=t['tileId'].replace('WORLD_TILE_','').lower().replace('_',' ')
+              tokens=key.split()
+              ranked=[]
+              for kind,assets in catalogs.items():
+                  for aid,meta in assets.items():
+                      name=(aid+' '+str(meta.get('name',''))).lower().replace('_',' ')
+                      score=sum(1 for token in tokens if token in name)
+                      if score:ranked.append((score,aid,kind))
+              ranked.sort(key=lambda x:(-x[0],x[1]))
+              found=[]
+              for _,aid,kind in ranked[:2]:
+                  try:
+                      files=get('https://api.polyhaven.com/files/'+aid)
+                      keys=list(files)
+                      has_maps=kind=='textures' and any(k in files for k in ('Diffuse','Normal','Rough','Displacement'))
+                      has_model=kind=='models' and any(k in files for k in ('gltf','blend','fbx'))
+                      found.append({'assetId':aid,'kind':kind,'officialUrl':'https://polyhaven.com/a/'+aid,'fileKeys':keys,'hasRelevantFileTypes':bool(has_maps or has_model),'fileMetadataRetrieved':True,'licensePolicyUrl':'https://polyhaven.com/license','licensePolicyReviewPending':True,'sourceDownloaded':False})
+                  except Exception as exc:found.append({'assetId':aid,'kind':kind,'fileMetadataRetrieved':False,'error':str(exc)[:160]})
+              report.append({'taskId':t['taskId'],'tileId':t['tileId'],'candidateSources':found,'glbGenerated':False,'approved':False,'placementAllowed':False})
+          out=Path('audit');out.mkdir(exist_ok=True)
+          (out/(lane+'.json')).write_text(json.dumps({'lane':lane,'tasks':report},indent=2,ensure_ascii=False)+'\n')
+          print(lane,'audited',len(report),'tasks',sum(any(c.get('fileMetadataRetrieved') for c in x['candidateSources']) for x in report),'with source file metadata')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-cc0-file-audit-${{ matrix.lane }}
+          path: audit/*.json
+          if-no-files-found: warn
+          retention-days: 21
