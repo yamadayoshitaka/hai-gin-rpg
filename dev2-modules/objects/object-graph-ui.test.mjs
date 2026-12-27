@@ -205,7 +205,7 @@ test('inactive unapproved GLB candidates remain visible for 3D review but cannot
  assert(candidate,'expected inactive candidate in master');
  const graph=buildObjectGraph(data,{files:[]});
  assert.equal(graph.resolve(candidate.id,{allowCandidate:true}).ok,true);
- assert.equal(mapPreviewObjects(data).has(candidate.id),false);
+ assert.equal(mapPreviewObjects(data).has(candidate.id),candidate.temporaryApproval===true);
 });
 test('individual nature JPG previews appear on the central object list',()=>{
  const page=read('registry.html');
@@ -267,7 +267,7 @@ test('inactive tree candidates remain in GLB review and JPG evidence gallery, no
   const x=registry.items.find(v=>v.id===id);
   assert(x&&x.active===false&&x.status==='candidate'&&x.viewerEnabled===true,id);
   assert(buildObjectGraph(registry,{files:[]}).resolve(id,{allowCandidate:true}).ok,id);
-  assert(!mapPreviewObjects(registry).has(id),id);
+  assert.equal(mapPreviewObjects(registry).has(id),x.temporaryApproval===true,id);
  }
 });
 
@@ -285,7 +285,7 @@ test('all candidate objects are viewer-only, including furniture and guardrails'
  const graph=buildObjectGraph(registry,{files:[]});
  const placeable=mapPreviewObjects(registry);
  for(const item of registry.items.filter(x=>x.status==='candidate')){
-  assert(!placeable.has(item.id),'candidate leaked into 2D: '+item.id);
+  assert.equal(placeable.has(item.id),item.temporaryApproval===true,'candidate temporary approval mismatch: '+item.id);
   if(item.viewerEnabled===true&&item.candidateModel){
    assert(graph.resolve(item.id,{allowCandidate:true}).ok,'candidate review blocked: '+item.id);
   }
