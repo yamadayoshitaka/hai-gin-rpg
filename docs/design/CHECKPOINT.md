@@ -1,3 +1,9 @@
+## 2026-12-28 — V4 写真UVベイク実生成経路接続（実行待ち）
+- `optimize_reference_100.py` に任意 `--photo-mapping` を追加。指定時は参照画像を `make_textures.py --photo --photo-mapping` に渡し、生成した肌アルベドを実GLBに使用する。ベイクのcoverage報告とmask欠落・空のcoverageを拒否する。未指定時は既存手続き肌を使用。コミット e78ac9cd、f78d3c51。
+- `photo_uv_bake_v4.py` は三角形の小数/文字列インデックスを暗黙変換せず拒否（c62dae95）。対応回帰テスト（49a055e3）。
+- 残課題: 顔の頂点IDとUVアンカーの検証済み対応データの作成、写真の隠面処理、ベイク境界/色差、実GLB/レンダリング画像と頬黒ずみの目視審査。workflowの既存fitモードはUVマッピング未指定のため、写真ベイクは自動的には有効にならない。
+- **CI未起動。コード反映のみで実GLB/正面画像/Pixel 8a性能/品質合格を確認したものではない。** 旧DEV/STAGE/PROD/MAIN/OW、registry、公開経路は不変更。
+
 ## 2026-12-28 — V4 実GLB品質ゲート追補（未実行）
 - `candidate_evidence_v4.py` はGLB roundtrip `passed=true` を必須とし、顔ランドマーク誤差の非数・負数・NaN/Infを拒否（e6e11e6c）。回帰ケースを追加（ccb73b61）。
 - `optimize_reference_100.py` は空のGLB/正面画像を評価しない（d90ea452）。
