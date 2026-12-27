@@ -1,0 +1,2599 @@
+{
+  "oldIdsFrozen": true,
+  "authorization": "New distinct design and new IDs only, maximum 5 attempts explicitly permitted. Not a reset of previous attempts.",
+  "oldHistoryDiscrepancy": "Old ice and shrub ledger 2/5 contradicts prior chat ice 4/5 then final, shrub already 5/5; previous additional isolated shrub run may have exceeded cap. Freeze, preserve history. Guardrail old #1/#2 known, later count unclear; freeze.",
+  "attempts": [
+    {
+      "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 1,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "door": "https://polyhaven.com/a/large_castle_door",
+        "stone": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 9425000,
+          "sha256": "175b1cb1fd21fab470554ac9d4dbab76294d5df85c91c0bb9942e893fdb11a35",
+          "triangles": 784,
+          "images": 7,
+          "materials": 3,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "adec36db6db92fd6859c307e921ea3fd4df700fbbfac7934daf0ae3a7e0dc679",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "50a8377c816e002e0470ff9a6622705d2f8ae9ae331f5213b4be6162afe18c73",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "f1cfbbd619a60895d5f5029981c80ceabe07dbd4bb25709fe2122cbf3657923a",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "a8c16e050bfd8817e7555dc404ec05d524f8561b3a4498f49821c2c202ff01ca",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "99bef125fdb4491f14aec94e7dced811569b8c8f63740784bdb92cb2c3155ac0",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 3653644,
+          "sha256": "aa45f91a6eca51d18636c957c497ee980e36af814369793643747092519b6dac",
+          "triangles": 608,
+          "images": 7,
+          "materials": 3,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "8c8c2b120bffec3755d27c6f76adf03ab0fae739aed798643270518f4e5f8841",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "cf54e132ddb71684a13b1709e87462c57a64c5d004d57a3c011b87c5506e8d5d",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 949976,
+          "sha256": "b588be832393ffc715be404271deaf5a17bb71423014d3a7024b4dea411ed44f",
+          "triangles": 352,
+          "images": 7,
+          "materials": 3,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "3fa58f64ae28796448a9e2e444e8441b50ef96a34eff96cefd7881f194d8acf1",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "c0dd59144896acd325a822c6f6b1ba57767bb7bcf63cc445bed17fa69ee698c7",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REWORK: good isolated geometry/material but oversized textures and unverified modular endpoint join",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "8b44c5f595f7ee505065a918f880ad893647b2743caf5e94fb25c8268759d0cc"
+    },
+    {
+      "id": "NATURE_ICE_FRACTURED_SOLID_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 1,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 3712028,
+          "sha256": "f0c9b0319b8171fa6ce60035c9293ef5fef7c874a7712e07dbab41083e96cbc6",
+          "triangles": 5416,
+          "images": 3,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "347a7f1a5537c2f8c6000d2152ab38d6dd9a4d9ba4dbbf0fcf8c82fa95e9131e",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "a29a84ad0337a5c4cc3bbcfda2f171d2839669daa8d2c88ebdf93ea0f51eea45",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "e7c1bad0f1c9ba6b920bedf77e951d2359f055aa14085627677d7db1c12d7851",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "9c73800c2500e2d54b1c6063296065b482a1d90df524a4b82010195a1e857217",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "50f57b6343787b1e48f17c8c6ba6c69d5ddd0480c0ef86635fb5069851a77f41",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 1020988,
+          "sha256": "0c0d8e0093a8d53fff968e780d9a60f72a0ab96c97b74d50753be01bb0d3d00f",
+          "triangles": 1360,
+          "images": 3,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "9957952321d59f7b888f5b8236cdc5d7596ec15cdc76d47efe9ac7338b39f6fa",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "ff59f8847c5efa761cd90f9ae1d3a926e4c1132308f8348fab5b80169cde7624",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 276580,
+          "sha256": "2eca36fef7db945231e941a9f9f1afc2fc68446a2779bb142a1b5e2d1c671efd",
+          "triangles": 346,
+          "images": 3,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "723ab7f3eadf43e878ab33e2396960d038e92972058539b1079ac9f1a802d135",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "c8cf298ebb200696d142d84961dc1d6c6c23f379b2dc0c0f061d3c501129912e",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: artificial water-like caustic repetition and straight fractures",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "987f92c2d8d8ab02d072df17f62d01dc0f6777ff7fc071517be7fd4c55890af0"
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 1,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+        "bark": "https://polyhaven.com/a/island_tree_01"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 7245380,
+          "sha256": "a44a298d0d748f11cf089b5360b1f32ec7a2c2ed2fc4227ba11ec2bf42b17efd",
+          "triangles": 8720,
+          "images": 6,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "42bde0bfacc06f547a5eee20662b465f3c29c34e5683aedcbde198b7f13eab4d",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "cbdf98528c796aa9fde75aa5ed2257bca9a37afbc77b1c67514dc0279bf91dbd",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "0151a965f4539ea6ddfc4b8052f2a15d8b7c7bc31b2a1a4b474fb3a33a54edd8",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "457ebb4f53cefe27aa8acd172fae4fd54c902f6b7cf9994f3225aabd5b19c70a",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "ec85dd74802a38fd698745de9cb9361933f3f6ebda2b4cccf0459baa927ecb18",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "BLEND"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 2191804,
+          "sha256": "47c80ab6a2de6373ea29dcd27a98c8fcd15d3745f27f6edce51e02aa676916aa",
+          "triangles": 3880,
+          "images": 6,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "13441f461f54c603eded767e18a95ef398793ef64c32cbbc5a2f13461cca3527",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "9406697448c826301f00959650cf6ca54ec99005bd00199c55deb293d638175e",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "BLEND"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 649164,
+          "sha256": "8fc52fa7214fb9d45d9b20c52016fcfd62a26f442667fffdb7a2a033c804532c",
+          "triangles": 1460,
+          "images": 6,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "e2a0dd1db7081dc61257abd4a765f982dd01013e9f095babedc5885295baba16",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "cd17ac59d103679eaab7d953f037a73e512b7bcad298b200536ba19286b8dc3a",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "BLEND"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: detached twigs and hollow crown",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "19895cb7e86d0719d7c9c0a3983db79d1cc086a952a86b8bf01b772008c130ee"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 2,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "door": "https://polyhaven.com/a/large_castle_door",
+        "stone": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 4574008,
+          "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+          "triangles": 784,
+          "images": 7,
+          "materials": 3,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "999ffb565fffb805ccc82bd39d72fce0b7265b108319fca7cd2bebe9ab1e64d0",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "d49dafa29af7e87d22c11744f0f77b4f3f6a58e5e1057d273ca302d165fae0a4",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "bcd53b229ce1360c80bf800db97d5bb8375e70c1b17ea84cdbe9e4e0fac49bcb",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "6a8563c8baa563ce12da4bd22c5eae7d4c7113368c2db9d9fcbb82888424fb94",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "5b7f9eda78218fe344a0d5b1885c789682780c74be5c7d4d98614a2b1e9fd9e5",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "20afaa271ff54a29038c8487d328bfe63b4ec6618ec8bbfde8c7fdded9b71b37",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 1555708,
+          "sha256": "3d02dec825cb61f0db3171f4388d2bac26a38287b90a2cb9c2b864107e5944f3",
+          "triangles": 608,
+          "images": 7,
+          "materials": 3,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "f1493d08b2fd3c6a9dd16ab11e117c502622d44759cd0d31475ac2dccb9d9450",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "f79b7b988a3d0822b0993024936a7487a39209d5e512641a33dbaa0a7a4c154e",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 418900,
+          "sha256": "0d647de1be6740e24b79e38f10a8936c88aedfbb2ab726427c447a44c3806452",
+          "triangles": 352,
+          "images": 7,
+          "materials": 3,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "7f267d7ff24ee873fa55fd1b895b02213552cddca656bdfc7b724b485cb99ea5",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "bf8e50516058bcf6a740a49fc6159503449386361b7f043206d5035dc1a4fd3c",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "ISOLATED_VISUAL_PASS: wood grain, stone contact and metal hardware credible in 4 views plus paired section; all far maps 256px; runtime/provenance/map device gates pending",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "25e33a1ca07a544239ea50ffad99b5b3f7b21f3023ef563a43daf7563f973cbd"
+    },
+    {
+      "id": "NATURE_ICE_FRACTURED_SOLID_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 2,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)",
+        "frost": "Snow006 surface photogrammetry, existing GLB embedded derivative"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 801936,
+          "sha256": "d8c5c86d0f1f492c39518e05b60a5e3e9c6aef3ce449ddf1a89bcce207a6c475",
+          "triangles": 5416,
+          "images": 3,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "a79af22ac018543540bf94db4fcfbf515061a9f945931d9129d7ff75d2cffddf",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "f62752fe9d54921194b8446aed51d2b3746df025f9181c00cdb3cc600fdb6a8a",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "1db701dae0a5e4e6125cf2e94054e945e175d958bfb9a46d438ca46bb060dba3",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "42e94bf2b720a36d9744dd4ad4d99bd0387207250f457a8bea39de5f626b1770",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "39729455e6feed601613cb9f8149f62ab3db02ceb5eecb93459f874ac1a30732",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 284900,
+          "sha256": "deb7faea0ae220163be408f06351d2a8eee598239783379c9f00bd5702567c58",
+          "triangles": 1360,
+          "images": 3,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "df18b2f71812b0431df95a8c99695716eb68c10e6b4d63b532624892115eb5f0",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "61fbb3f58a8eb42a9f9cd0b54fc129ed5509d019b12132e6945dbda9547c8f90",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 83504,
+          "sha256": "a2381ba23460a8118795ce6531c2c398b8e8073f55f65c2973fd8dc03601bc04",
+          "triangles": 346,
+          "images": 3,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "d60622cb4ab6d8b198e2f1e5d17d1c8db5be1ff992c3a460ac934a9b5425fb9a",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "de92b7917b00e4a2c294a124c1f7e5b6c044d933404baf0c0bd34103e6f91c19",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: indistinct matte white slab and dashed fractures",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "55df6be8ab0f27661bf2aa7eeb59193a4768a6050b0ce5851e3e725d02ab0d3a"
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 2,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+        "bark": "https://polyhaven.com/a/island_tree_01"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 3368560,
+          "sha256": "78bc826d8791cdd9fcecb076da8a3306bdfd77b97c83a23004c28ef94cd9e13b",
+          "triangles": 9520,
+          "images": 6,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "cf4dda49cdb8a7aaf87fab46d0ef0fca346d4fdcac879e54f5edb1e82ec498cb",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "04f17cdb38fb4ee532e663d182ef15b545c7fa97f0e371fad19a0a61e3d1ea6a",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "58b4efef90635d6907558d196ad1404d3509c35a7489eb1e75aaf1a58f1e3d18",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "d52ff59460d58cb341495d3d5072609aaf2c7a2b3c8887fb9b8cb0df69c1ce1c",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "632c9e4687789b1ee571954c3a6939cb8ca82576fce1c9499e1c4f792742f479",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 1056004,
+          "sha256": "03de3cd0bd16d57826e4d3608f3a6bba7942e76490204e711fbc38f2e2e4b086",
+          "triangles": 3880,
+          "images": 6,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "635fae4f3160cab8e9c90bcbda20b85838d2655638ee68fb0417d69facf508ee",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "e08f9fb870668caa1896e8e255883c2fd6232c528149fe270548c5704f6f1400",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 337124,
+          "sha256": "7bd3bb9ab2826b7b703197601e4e27a726ff93a3610a2a2b019340d430023312",
+          "triangles": 1240,
+          "images": 6,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "9284f961108ed4f580f776790d5d4885409227b1b4a64a70f9397196c288f2ec",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "92e82ce92040e4a8b55b71fe0e8f86a6e66cdb87c4ad820756334edacb0be37a",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: persistent hollow V-shaped canopy and sparse central foliage",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "36af93d6784d3161557e28735b08b624d1bcea5daabe02da9fc2ea4243b52e87"
+    },
+    {
+      "id": "NATURE_ICE_FRACTURED_SOLID_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 3,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)",
+        "frost": "Snow006 surface photogrammetry, existing GLB embedded derivative"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 680416,
+          "sha256": "e36046d6cdc295d7876289a64214d020f0edf727352513a83c4bbdfd2cae30a5",
+          "triangles": 5416,
+          "images": 3,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "9b06414393c3c549c954e1b7f860d69ce2843dfe20dc361e91a2294defc6c958",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "db23f7804e5c7f0859df1f29eac3c0acf1ef789436f6d49774a76e873107c5b2",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "ed56377819527f56fe63fce7b2dc85d8d4f042d50d80568ade45325dca5714cc",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "49f92fcd15eb913a3ffc9c3da41d134f883c40fd388202cfba61cc38fa6b4a15",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "dbcf0ca3be1aedda179affc6dac804d73be2d12fa95005700c5586a9301eee62",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-section.jpg",
+              "sha256": "0244c789f1abf429b7fc9a6bcab25cf9fa2107aa2adf609be5558419ed7f376b",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 244664,
+          "sha256": "d1ef25f4efb47e7d66e0e8c2b1ebf1c5ae854356400689903dd4176b7c3b8b59",
+          "triangles": 1360,
+          "images": 3,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "bae378af3e824760090b0139dca560c0bc053e3c00c0cf7f423b2cb7fab5ca4a",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "1f6d00789c7d573307ab15965ea8bb9b673f237d92029312fce4f747c85e2b33",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 75884,
+          "sha256": "dfbde2b7e50af3ccafda08f7365a51aa289d29298abbfe2b5626a082e09529b9",
+          "triangles": 346,
+          "images": 3,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "a40c9800ddf7833abbd8c9948c59c047a1748c48e250c40d305a2eef66046fe2",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "5260ed521c5e8346efdfdaa09efd2097a70b585c0ebbee1b51411bcf5dda9762",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: camouflage-like abrupt snow patches and repeating pattern",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "1602f313394ca281a3be02a0082a7f709d105b4d9236738960c1ab49118a0f02"
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 3,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+        "bark": "https://polyhaven.com/a/island_tree_01"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 3408248,
+          "sha256": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+          "triangles": 10800,
+          "images": 6,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "aa46b03e9a6a5bb2934a70cdfd086ed41904c685d4f96cc02acae9deca81bebe",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "c14bb7a8a1a5d73f7958e30e8e0a4a34f20aa9840f31fe5a3f744a1d2dd01485",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "4b30106a89cf9c4633871bbeeb2ffa29c9cec5421cadadf7f08f4f65de008ebb",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "18d4ef61a7cede809d36ff6689b6b280f93348f8d175f0270658875eb92b2200",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "0505bf75779fe3e85486055aae7feb1e50accbb284a588a4504fe43456edf1dc",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 1041448,
+          "sha256": "b8178b374fba4152732674b987baeebfc3b33a59ef97159b7ecf3fa0281718bb",
+          "triangles": 3160,
+          "images": 6,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "4d51d0027b0c7b1d26f8671624758165a630f77c75cbdf128f6aa7b9a04e0e81",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "eb69df833de3eeebb60d24a6d6ca2d423395913f88afd14b1ba7e7975c0b2881",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 340408,
+          "sha256": "ae8a0faa06e070198b5ea45727957660746d121d34443120cb5e3b2cd8c3d09b",
+          "triangles": 1360,
+          "images": 6,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "20ec726a22a569978de8a83e89752b8f12a819e40e3a77660c70119ec0651e9d",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "29586b3567f613f8f42982009b4d48a3a6734dcefb3f608b726d18f26c3b3dec",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "MASK"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "ISOLATED_VISUAL_PASS: denser asymmetric autumn oak crown, actual photo leaf surfaces, connected branches; project-threshold silhouette and 3D occupied-cell checks pass. Runtime/map device approval pending",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "8c464a3e045f56b8e244b5f95413d441b47ab4be8f942016e539128b54e6448c"
+    },
+    {
+      "id": "NATURE_ICE_FRACTURED_SOLID_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 4,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)",
+        "frost": "Snow006 surface photogrammetry, existing GLB embedded derivative"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 710240,
+          "sha256": "27bbb67e5975e79f7ebfe2876a201d3cd7933648ef2c6ba4dba7d43b99346882",
+          "triangles": 5416,
+          "images": 3,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "4d1e53df77247673a89fefed4ea4fa84f97f36f63d5a75f7bd36c8e829702be2",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "37b001af55a6f1c4f6ac97e6fbf1c6b2f52ef435921dda4adb8efe9a09622a7d",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "24462c6c4bf7932318c830e0389cda7ae6e63ed0bd3527e116157f89afb1af7a",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "f948476e87359c9ada0a8decec7a4e5dea9fab83738a1c43f23cf7b028c182db",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "48bf01e23c4a956cf787cfd6e11d20cf9d901b71ceba43256fa6cff89831d5ad",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-section.jpg",
+              "sha256": "df17ff6faf7efbe20af2dbe5d60da13c18911afadae7b336fbe6e7ea0d2a1d4e",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 247800,
+          "sha256": "5e6e4a687dfc2256142b51fcc54a7cd4ec51a45b48513ebd1bec4563c5d8ca58",
+          "triangles": 1360,
+          "images": 3,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "5ede0a2b8c08f238dba36abd07c4cb7e6543d3ca648ed04fd0dd9a9730caa3ad",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "84571beffa9698a027a7e5cc05e9a3886e46db12cc10cf8dcb4bb85dfc304f3b",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 74828,
+          "sha256": "f800fe489dd9329607a025b7500c3020e072a398614a7d374802ec72f08af8c8",
+          "triangles": 346,
+          "images": 3,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "e289248ab51ffd07bba7d800a7f153c8c8e1bf89586bd16b606a17e32ae812f2",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "a75cf10cb9ada03454cf9eb290c10bd685d3b53fe96243c3c927604e456d4515",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "REJECTED: muted blurry surface, insufficient microstructure and convincing solid ice",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "3e3368a3cc85a4eba75c9758c2028d8befc3e0feba7044837f3e2cdb03dd48a7"
+    },
+    {
+      "id": "NATURE_ICE_FRACTURED_SOLID_V2",
+      "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+      "attempt": 5,
+      "limit": 5,
+      "oldCandidateUnchanged": true,
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "devicePerformanceVerified": false,
+      "manualReviewRequired": true,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)",
+        "frost": "Snow006 surface photogrammetry, existing GLB embedded derivative"
+      },
+      "triangleBudgetPassed": true,
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 1168328,
+          "sha256": "8f953a60210c63c1212be1d0a4d877eeb229edfd7be5faec7eb4a77324e20775",
+          "triangles": 5416,
+          "images": 3,
+          "materials": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "050b3d8d293e9c2a9a66a35825b30ac345628854e153f0c85c4c988aeda5d4b0",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "66e4b03aaea679c4fc9aa14c9c88f1eb316ccbc1c59c57bfdf4c40699416ba60",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-left.jpg",
+              "sha256": "c8167c496b447fdd8e0c70ebbfcf4f7551915607458f6d4a2043607ac44f34d7",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-right.jpg",
+              "sha256": "13d7c785e67c02063b629abf125f44a251f0062df2732f69a6f4379b667890c4",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "11c6ff850a3227a78e95d1e6279aa472294303226387e934e96f3804daad566f",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "near-section.jpg",
+              "sha256": "14743d77faf93ad9dcae33edb138744d0f03861b39bbfa8e42adae4a7a7476e6",
+              "dimensions": [
+                768,
+                576
+              ]
+            },
+            {
+              "file": "near-detail.jpg",
+              "sha256": "9cc07a58ce733691237c27db0b375610abc3c188aeb337f5bc8883a91869c18e",
+              "dimensions": [
+                768,
+                576
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 306356,
+          "sha256": "326ab13922e0a7737aadd8573c84d3116f82c90210fe2f670de880db49a61030",
+          "triangles": 1360,
+          "images": 3,
+          "materials": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "3ef7b2ad9209f84fae6b92661efc997fbe61dec4741070d803225eb79e9ea389",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "mid-rear.jpg",
+              "sha256": "ae2916f306a03e285b25311921a15b51681cadde84d672ed13931f8b414042d2",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 89300,
+          "sha256": "6fb893bfc76d25921bd81247c82a3be07aae1566cdb950652f3580ac7e13d3a4",
+          "triangles": 346,
+          "images": 3,
+          "materials": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "f13b32805c7c9622a4663502adb67225f992ff1dfb204dd1cdaed4cde6a62f99",
+              "dimensions": [
+                640,
+                480
+              ]
+            },
+            {
+              "file": "far-rear.jpg",
+              "sha256": "f2665a680a125098d0c64cde4855bbd4eb63b7ef720ce4eb056d7f9be39cee96",
+              "dimensions": [
+                640,
+                480
+              ]
+            }
+          ],
+          "officialHeaderMetadata": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageSizes": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "materialAlphaModes": [
+            "OPAQUE",
+            "OPAQUE"
+          ],
+          "check": "PASS header, buffer and accessor ranges, triangle totals, embedded images, render hashes"
+        }
+      ],
+      "visualDecision": "FINAL_REJECTED_HOLD: detailed photographed snow/frost but still reads like matte frosted snow/concrete; procedural Ice002-derived core and repeated texture, insufficient photoreal solid ice; no new attempt",
+      "khronosFullValidator": "NOT_RUN",
+      "contactSha256": "88305e0ff11e28d4186a429c64dd254c4d963e010ac2885c300d31701e865f5f"
+    }
+  ],
+  "formalApproved": 0,
+  "placed": 0,
+  "counts": {
+    "realGLBs": 30,
+    "renderedReviewImages": 95,
+    "isolatedVisualPass": 2,
+    "formalApproved": 0,
+    "newIDsRegisteredAsUnapproved": 2,
+    "iceAttempts": 5,
+    "vegetationAttempts": 3,
+    "guardrailAttempts": 2
+  },
+  "vegetationLOD": {
+    "silhouette": {
+      "maskPixels": {
+        "near": {
+          "front": 25944,
+          "rear": 26314
+        },
+        "mid": {
+          "front": 25217,
+          "rear": 25535
+        },
+        "far": {
+          "front": 24110,
+          "rear": 25239
+        }
+      },
+      "ratios": {
+        "mid": {
+          "front": 0.972,
+          "rear": 0.9704
+        },
+        "far": {
+          "front": 0.9293,
+          "rear": 0.9591
+        }
+      },
+      "alphaThreshold": 0.15,
+      "threshold": [
+        0.55,
+        1.45
+      ],
+      "passed": true
+    },
+    "occupancy": {
+      "method": "existing DEV2 canopy_occupancy 8^3 formula on reimported world-space foliage, near as source",
+      "counts": {
+        "near": 236,
+        "mid": 244,
+        "far": 235
+      },
+      "ratios": {
+        "mid": 0.9364406779661016,
+        "far": 0.8601694915254238
+      },
+      "threshold": 0.55,
+      "passed": true,
+      "bounds": {
+        "min": [
+          -0.6767972707748413,
+          -0.6809188723564148,
+          -0.02518954686820507
+        ],
+        "max": [
+          0.524387001991272,
+          0.5954334735870361,
+          1.2400842905044556
+        ],
+        "span": [
+          1.2011842727661133,
+          1.2763524055480957,
+          1.2652738094329834
+        ]
+      }
+    }
+  }
+}

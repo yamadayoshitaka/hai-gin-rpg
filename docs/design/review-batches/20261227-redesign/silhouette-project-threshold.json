@@ -1,0 +1,32 @@
+{
+  "maskPixels": {
+    "near": {
+      "front": 25944,
+      "rear": 26314
+    },
+    "mid": {
+      "front": 25217,
+      "rear": 25535
+    },
+    "far": {
+      "front": 24110,
+      "rear": 25239
+    }
+  },
+  "ratios": {
+    "mid": {
+      "front": 0.972,
+      "rear": 0.9704
+    },
+    "far": {
+      "front": 0.9293,
+      "rear": 0.9591
+    }
+  },
+  "alphaThreshold": 0.15,
+  "threshold": [
+    0.55,
+    1.45
+  ],
+  "passed": true
+}

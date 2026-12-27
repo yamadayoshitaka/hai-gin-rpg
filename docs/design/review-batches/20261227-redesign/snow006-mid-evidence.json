@@ -1,0 +1,21 @@
+{
+  "source": "https://ambientcg.com/view?id=Snow006",
+  "technique": "Surface Photogrammetry",
+  "license": "CC0",
+  "sourceGLB": "embedded derivative; original archive not recovered",
+  "sourceGLBSHA256": "be4eafcbfe84013249c7105c0088ea1c4700000e7ff2606b96fd12ed650c1c1e",
+  "maps": {
+    "normal": {
+      "file": "normal.jpg",
+      "sha256": "6b007fd70a9a1fe77c941db7f2eafe85ce5cc2bb33f4d88c580e8ca8a2871018"
+    },
+    "color": {
+      "file": "color.jpg",
+      "sha256": "d4e1b36ba2c8c238e3af514a2fff31b02692a0cb0fd3b2b2b26be391dc1ed02b"
+    },
+    "roughness": {
+      "file": "roughness.png",
+      "sha256": "fa01ee7641579c703022e7ca2d19ec6e1bfc0518c2fe171e7f5c4229f0e8585d"
+    }
+  }
+}

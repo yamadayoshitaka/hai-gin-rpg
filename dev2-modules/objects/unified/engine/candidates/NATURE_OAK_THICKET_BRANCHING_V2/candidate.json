@@ -1,0 +1,159 @@
+{
+  "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+  "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+  "attempt": 3,
+  "limit": 5,
+  "oldCandidateUnchanged": true,
+  "approved": false,
+  "placementAllowed": false,
+  "publicationAllowed": false,
+  "devicePerformanceVerified": false,
+  "manualReviewRequired": true,
+  "sources": {
+    "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+    "bark": "https://polyhaven.com/a/island_tree_01"
+  },
+  "triangleBudgetPassed": true,
+  "lod": [
+    {
+      "file": "near.glb",
+      "bytes": 3408248,
+      "sha256": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+      "triangles": 10800,
+      "images": 6,
+      "materials": 2,
+      "level": "near",
+      "renders": [
+        {
+          "file": "near-front.jpg",
+          "sha256": "aa46b03e9a6a5bb2934a70cdfd086ed41904c685d4f96cc02acae9deca81bebe"
+        },
+        {
+          "file": "near-rear.jpg",
+          "sha256": "c14bb7a8a1a5d73f7958e30e8e0a4a34f20aa9840f31fe5a3f744a1d2dd01485"
+        },
+        {
+          "file": "near-left.jpg",
+          "sha256": "4b30106a89cf9c4633871bbeeb2ffa29c9cec5421cadadf7f08f4f65de008ebb"
+        },
+        {
+          "file": "near-right.jpg",
+          "sha256": "18d4ef61a7cede809d36ff6689b6b280f93348f8d175f0270658875eb92b2200"
+        },
+        {
+          "file": "near-detail.jpg",
+          "sha256": "0505bf75779fe3e85486055aae7feb1e50accbb284a588a4504fe43456edf1dc"
+        }
+      ]
+    },
+    {
+      "file": "mid.glb",
+      "bytes": 1041448,
+      "sha256": "b8178b374fba4152732674b987baeebfc3b33a59ef97159b7ecf3fa0281718bb",
+      "triangles": 3160,
+      "images": 6,
+      "materials": 2,
+      "level": "mid",
+      "renders": [
+        {
+          "file": "mid-front.jpg",
+          "sha256": "4d51d0027b0c7b1d26f8671624758165a630f77c75cbdf128f6aa7b9a04e0e81"
+        },
+        {
+          "file": "mid-rear.jpg",
+          "sha256": "eb69df833de3eeebb60d24a6d6ca2d423395913f88afd14b1ba7e7975c0b2881"
+        }
+      ]
+    },
+    {
+      "file": "far.glb",
+      "bytes": 340408,
+      "sha256": "ae8a0faa06e070198b5ea45727957660746d121d34443120cb5e3b2cd8c3d09b",
+      "triangles": 1360,
+      "images": 6,
+      "materials": 2,
+      "level": "far",
+      "renders": [
+        {
+          "file": "far-front.jpg",
+          "sha256": "20ec726a22a569978de8a83e89752b8f12a819e40e3a77660c70119ec0651e9d"
+        },
+        {
+          "file": "far-rear.jpg",
+          "sha256": "29586b3567f613f8f42982009b4d48a3a6734dcefb3f608b726d18f26c3b3dec"
+        }
+      ]
+    }
+  ],
+  "assetId": "NATURE_OAK_THICKET_BRANCHING_V2",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "glbSha256": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+  "isolatedVisualResult": "pass-level for autumn shrub; not full approval",
+  "silhouetteMetrics": {
+    "maskPixels": {
+      "near": {
+        "front": 25944,
+        "rear": 26314
+      },
+      "mid": {
+        "front": 25217,
+        "rear": 25535
+      },
+      "far": {
+        "front": 24110,
+        "rear": 25239
+      }
+    },
+    "ratios": {
+      "mid": {
+        "front": 0.972,
+        "rear": 0.9704
+      },
+      "far": {
+        "front": 0.9293,
+        "rear": 0.9591
+      }
+    },
+    "alphaThreshold": 0.15,
+    "threshold": [
+      0.55,
+      1.45
+    ],
+    "passed": true
+  },
+  "occupancyMetrics": {
+    "method": "existing DEV2 canopy_occupancy 8^3 formula on reimported world-space foliage, near as source",
+    "counts": {
+      "near": 236,
+      "mid": 244,
+      "far": 235
+    },
+    "ratios": {
+      "mid": 0.9364406779661016,
+      "far": 0.8601694915254238
+    },
+    "threshold": 0.55,
+    "passed": true,
+    "bounds": {
+      "min": [
+        -0.6767972707748413,
+        -0.6809188723564148,
+        -0.02518954686820507
+      ],
+      "max": [
+        0.524387001991272,
+        0.5954334735870361,
+        1.2400842905044556
+      ],
+      "span": [
+        1.2011842727661133,
+        1.2763524055480957,
+        1.2652738094329834
+      ]
+    }
+  },
+  "actualMapSeamVerified": false,
+  "materialCapturePerAssetVerified": false
+}

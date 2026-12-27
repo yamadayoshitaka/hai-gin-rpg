@@ -843,3 +843,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 ### 2026-12-27 新造形枠許可・ガードレール候補先行
 - 旧ice/shrub上限到達の過去記録と台帳不一致を検出。旧ID全て固定。新IDのみ最大5回を明示許可。
 - FIELD_GUARDRAIL_HEWN_MODULAR_V2 第2回: 実GLB3本と近中遠・4面・接続画像を確認、単体目視合格水準。未承認候補のみ共通マスタに追加（active=false, approved=false, viewerEnabled=true）。通常のオブジェクトグラフで候補専用解決、2D対象集合不変。実地形・撮影方式・ブラウザ・Pixel 8a未確認につき正式採用不可。既存26マスタ行、旧GLB86件、2D原本固定。氷/低木は別IDで審査を継続。
+
+### 2026-12-27 別設計3カテゴリ審査完了
+- ユーザー許可別枠: 5/5氷（最終不合格停止）、3/5低木（個別目視合格水準）、2/5ガードレール（個別目視合格水準）。実GLB30/画像95、構造/画像SHA・三角形予算検査全件通過、正式承認0、2D配置0。新2 IDのみ候補登録（active=false, approved=false, viewerEnabled=true）。旧26行・旧86 GLB固定、唯一の2D正本未変更。旧上限回数矛盾をリセットしない。氷は追加審査禁止。
+- ガードレール先行 commit ff251e6d、統合 52077373443、公開検証 52077594716/52077467433 success。DEV2候補閲覧のみ、自動統合後も approved 0 / 2D placements 0。低木も同じ候補ルート。Khronos完全検証、実地形、端末実測、素材撮影方式未確定の正式品質ゲートは未合格。
+- [全回審査証跡](review-batches/20261227-redesign/README.md)、[数値とSHA](review-batches/20261227-redesign/review-audit.json)。チェックポイントZIP SHA256 89ddad4bb53052bfcf79b005e2de84997e0fef01a680cbf4c93c2381d5437fe8。次は新2 IDの個別ビューア/実地形とPixel 8aの確認。氷の新設計5/5で停止。

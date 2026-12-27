@@ -2013,6 +2013,70 @@
         "far": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.jpg"
       },
       "redesignOf": "FIELD_GUARDRAIL_001"
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "name": "低木（新設計・秋色の多幹広葉樹）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "natural_object",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "behaviorVerification": "review_required",
+      "candidateModel": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/candidate.json",
+      "candidateRevision": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+      "activeRevision": null,
+      "photorealRevisionCycle": 3,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "photorealistic": true,
+        "geometry": true,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "docs/design/review-batches/20261227-redesign/vegetation-attempt3-contact.jpg"
+      },
+      "dimensions": {
+        "width": 1.201,
+        "depth": 1.276,
+        "height": 1.265
+      },
+      "collision": {
+        "type": "none",
+        "walkable": false
+      },
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.glb",
+          "sha256": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+          "triangles": 10800
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/mid.glb",
+          "sha256": "b8178b374fba4152732674b987baeebfc3b33a59ef97159b7ecf3fa0281718bb",
+          "triangles": 3160
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/far.glb",
+          "sha256": "ae8a0faa06e070198b5ea45727957660746d121d34443120cb5e3b2cd8c3d09b",
+          "triangles": 1360
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.jpg",
+        "mid": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/mid.jpg",
+        "far": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/far.jpg"
+      },
+      "materialSource": "https://ambientcg.com/view?id=LeafSet030",
+      "materialLicense": "CC0-1.0",
+      "redesignOf": "NATURE_REBUILD_SHRUB_REVISION"
     }
   ]
 }
