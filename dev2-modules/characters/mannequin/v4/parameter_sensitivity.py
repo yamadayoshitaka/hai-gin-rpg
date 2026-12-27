@@ -13,7 +13,11 @@ def audit(assets,preset_path,out):
     controls=load_controls(data,len(raw))
     cfg=json.loads(Path(preset_path).read_text())
     base,_=preset(data,raw,cfg,controls)
-    # Cover the full facial height, including mouth and chin; the previous top 9%\n    # mask excluded many valid facial morphs and mislabeled them as ineffective.\n    # This remains a coarse spatial audit, not a landmark correspondence.\n    y=base[:,1]\n    head=(y>=np.quantile(y,.79)) & (np.abs(base[:,0])<=np.quantile(np.abs(base[:,0]),.73))
+    # Cover the full facial height, including mouth and chin; the previous top 9%
+    # mask excluded many valid facial morphs and mislabeled them as ineffective.
+    # This remains a coarse spatial audit, not a landmark correspondence.
+    y=base[:,1]
+    head=(y>=np.quantile(y,.79)) & (np.abs(base[:,0])<=np.quantile(np.abs(base[:,0]),.73))
     records=[]
     for name,c in sorted(controls.items()):
         if c["group"] not in ("nose","mouth","eyes","ears","head","forehead","eyebrows","chin","cheek"):continue
