@@ -23,7 +23,8 @@ def material(n,color,rough=.48,texture=None,normal=None,rough_map=None):
         coat_rough=b.inputs.get('Coat Roughness')
         if coat_rough is not None:coat_rough.default_value=.12
     if n.get('Principled BSDF') and m.name.startswith('Skin'):
-        s=b.inputs.get('Subsurface Weight');s.default_value=.06 if s is not None else 0
+        s=b.inputs.get('Subsurface Weight')
+        if s is not None:s.default_value=.06
     return m
 
 def mesh(n,v,f,mat=None,uv=None,fuv=None):
@@ -126,15 +127,20 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
     if len(anterior)==0:raise ValueError('cornea: no central anterior eye surface')
     base_y=float(np.min(anterior[:,1]))+.00025
     vertices=[];faces=[];rings=9;segments=24
-    for j in range(rings+1):
+    # One pole vertex + concentric rings: avoid 24 coincident center vertices
+    # and the degenerate zero-area faces they produced.
+    vertices.append((center_x,base_y-.0014,center_z))
+    for j in range(1,rings+1):
         rr=radius*j/rings
         depth=.0014*math.sqrt(max(0.,1.-(rr/radius)**2))
         for k in range(segments):
             ang=2*math.pi*k/segments
             vertices.append((center_x+rr*math.cos(ang),base_y-depth,center_z+rr*math.sin(ang)))
-    for j in range(rings):
+    for k in range(segments):
+        faces.append((0,1+k,1+(k+1)%segments))
+    for j in range(rings-1):
         for k in range(segments):
-            a=j*segments+k;b=j*segments+(k+1)%segments
+            a=1+j*segments+k;b=1+j*segments+(k+1)%segments
             faces.append((a,b,b+segments,a+segments))
     cornea=mesh('Cornea_'+side,vertices,faces,eye_material)
     bind(cornea,rig,fixed='eye.'+side)
@@ -438,6 +444,10 @@ def main():
         verts=np.asarray([v.co[:] for v in ob.data.vertices],dtype=np.float64)
         if not np.isfinite(verts).all():raise ValueError('nonfinite geometry '+ob.name)
         if len(verts)==0 or len(ob.data.polygons)==0:raise ValueError('empty geometry '+ob.name)
+        # Polygon area is evaluated on the actual Blender mesh.
+        ob.data.update()
+        bad_faces=sum(1 for poly in ob.data.polygons if poly.area<=1e-12)
+        if bad_faces:raise ValueError('degenerate polygons '+ob.name+': '+str(bad_faces))
     # Audit source body topology and stable IDs (before simplification).
     from collections import Counter
     edges=Counter(tuple(sorted((face[j],face[(j+1)%len(face)]))) for face in f for j in range(len(face)))
