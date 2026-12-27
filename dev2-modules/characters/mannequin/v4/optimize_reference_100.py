@@ -29,12 +29,12 @@ def main():
     ap=argparse.ArgumentParser()
     for k in ('root','assets','reference','preset','out'):ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--iterations',type=int,default=100);a=ap.parse_args()
-    if a.iterations!=100:raise ValueError('exactly 100 iterations required')
+    if not 1 <= a.iterations <= 100:raise ValueError('iterations must be between 1 and 100')
     for p in (a.reference,a.assets,a.preset,a.root/'generate_v4.py',a.root/'make_textures.py'):
         if not p.exists():raise FileNotFoundError(p)
     a.out.mkdir(parents=True,exist_ok=True)
     best=json.loads(a.preset.read_text());best_score=None;history=[]
-    for i in range(100):
+    for i in range(a.iterations):
         d=a.out/('iteration_%03d'%(i+1));d.mkdir(exist_ok=True)
         trial=copy.deepcopy(best)
         if i:

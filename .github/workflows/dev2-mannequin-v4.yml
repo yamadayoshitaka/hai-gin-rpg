@@ -81,7 +81,7 @@ jobs:
         if: always()
         with:
           name: mannequin-v4-5-iteration-results
-          path: /tmp/v4-100
+          path: /tmp/v4-5
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
