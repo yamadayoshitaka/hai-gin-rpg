@@ -1,0 +1,7 @@
+{
+  "key": "wasteland",
+  "expectedPriorCycle": 4,
+  "attemptCycle": 5,
+  "priorJob": 160919346949,
+  "reason": "Prior Blender setup not completed; wait bounded 10 minutes, fail closed until previous job failure and no complete candidate"
+}
