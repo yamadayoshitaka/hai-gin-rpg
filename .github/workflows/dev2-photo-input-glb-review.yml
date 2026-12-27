@@ -1,0 +1,60 @@
+name: DEV2 photo input independent actual GLB review
+on:
+  push:
+    branches: [dev2-all-assets-parallel-20261227]
+    paths: ['dev2-modules/objects/unified/engine/nature/photo_input_glb_review.py']
+permissions:
+  contents: read
+concurrency:
+  group: dev2-photo-input-final-ice
+  cancel-in-progress: false
+jobs:
+  originals:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+      - name: Reserve only remaining ice attempt
+        run: |
+          node -e "const r=require('./dev2-modules/objects/registry.json').items.find(x=>x.id==='NATURE_REBUILD_ICE');if(r.photorealRevisionCycle!==4||r.approved!==false||r.candidateRevision!=='13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1')process.exit(1)"
+  model:
+    if: github.run_attempt == 1
+    needs: originals
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [ice, vegetation, roadside]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '52046951962'
+          github-token: ${{ github.token }}
+          name: dev2-photo-source-${{ matrix.group }}
+          path: ${{ runner.temp }}/photo-input
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Generate and render exact exported GLBs
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/photo_input_glb_review.py -- --group '${{ matrix.group }}' --source "$RUNNER_TEMP/photo-input" --out "$RUNNER_TEMP/model"
+      - name: Validate GLB bytes and render evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/validator"
+          (cd "$RUNNER_TEMP/validator" && node -e "require('gltf-validator')") || npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+          NODE_PATH="$RUNNER_TEMP/validator/node_modules" node - <<'JS'
+          const fs=require('fs'),path=require('path'),crypto=require('crypto'),validator=require('gltf-validator');
+          const root=path.join(process.env.RUNNER_TEMP,'model'),m=JSON.parse(fs.readFileSync(path.join(root,'candidate.json')));
+          const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+          (async()=>{let reports=[];for(const row of m.models){const b=fs.readFileSync(path.join(root,row.file));if(digest(b)!==row.sha256||b.length!==row.bytes)throw Error('GLB digest');const r=await validator.validateBytes(new Uint8Array(b));reports.push({level:row.level,errors:r.issues.numErrors,warnings:r.issues.numWarnings});}for(const [v,h] of Object.entries(m.reviewEvidence)){const p=fs.readFileSync(path.join(root,v+'.png'));if(digest(p)!==h||p.readUInt32BE(16)!==400||p.readUInt32BE(20)!==400)throw Error('image digest');}fs.writeFileSync(path.join(root,'validation.json'),JSON.stringify(reports,null,2));if(reports.some(r=>r.errors||r.warnings))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-photo-input-glb-${{ matrix.group }}
+          path: ${{ runner.temp }}/model
+          if-no-files-found: warn
