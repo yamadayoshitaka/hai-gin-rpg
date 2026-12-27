@@ -1,0 +1,21 @@
+name: DEV2 V4 reference render comparison
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/compare_character_renders.py'
+      - 'dev2-modules/characters/mannequin/v4/test_compare_character_renders.py'
+      - '.github/workflows/dev2-v4-comparison.yml'
+  workflow_dispatch:
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - run: |
+          cd dev2-modules/characters/mannequin/v4
+          python -m unittest test_compare_character_renders -v
