@@ -1,0 +1,95 @@
+name: DEV2 held seven one-shot redesign candidates
+on:
+  push:
+    branches: [dev2-all-assets-parallel-20261227]
+    paths: ['dev2-modules/objects/unified/engine/nature/held-redesign-recipes.json']
+permissions:
+  contents: read
+concurrency:
+  group: dev2-held-redesign-one-shot
+  cancel-in-progress: false
+jobs:
+  originals:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node dev2-modules/objects/map-studio/frozen-research-audit.mjs
+  redesign:
+    if: github.run_attempt == 1
+    needs: originals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        key: [snow, snowmountain, ice, mud, wasteland, sand, shrub]
+    env:
+      KEY: ${{ matrix.key }}
+      NATURE: dev2-modules/objects/unified/engine/nature
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check one exact unapproved prior revision and reserve one attempt
+        run: |
+          mkdir -p "$RUNNER_TEMP/held-redesign"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          rows=json.loads((root/'registry.json').read_text())['items']
+          key=os.environ['KEY'];oid='NATURE_REBUILD_'+key.upper()
+          matches=[r for r in rows if r['id'] in (oid,oid+'_REVISION')]
+          assert len(matches)==1
+          r=matches[0];expected=3 if key=='ice' else 4
+          assert r['status']=='candidate' and r['approved'] is False and r['visualReview']=='rejected'
+          assert r['photorealRevisionCycle']==expected and r.get('generationHoldReason')
+          p=Path(os.environ['RUNNER_TEMP'])/'held-redesign'/'attempt.json'
+          p.write_text(json.dumps({'id':r['id'],'key':key,'previousCycle':expected,'attemptCycle':expected+1,'previousRevision':r['candidateRevision'],'sourceCommit':os.environ['GITHUB_SHA'],'approvalAllowed':False,'registrationAllowed':False,'pendingManualReview':True},indent=2))
+          PY
+      - name: Verify original licensed photo inputs
+        run: |
+          python -c 'import PIL' || python -m pip install Pillow
+          python -u "$NATURE/fetch_sources.py" --recipes "$NATURE/held-redesign-recipes.json" --output "$RUNNER_TEMP/nature-pbr" --keys "$KEY"
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Render exact exported near mid far GLBs
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python "$NATURE/held_redesign_blender.py" -- --sources "$RUNNER_TEMP/nature-pbr" --output "$RUNNER_TEMP/held-redesign" --recipes "$NATURE/held-redesign-recipes.json" --render-size 400 --samples 48 --keys "$KEY"
+      - name: Validate all GLBs and five exact reimport images
+        run: |
+          mkdir -p "$RUNNER_TEMP/validator"
+          (cd "$RUNNER_TEMP/validator" && node -e "require('gltf-validator')") || npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
+          NODE_PATH="$RUNNER_TEMP/validator/node_modules" node "$NATURE/validate_glb.cjs" "$RUNNER_TEMP/held-redesign" "$KEY"
+          python - <<'PY'
+          import os,json,sys
+          from pathlib import Path
+          from PIL import Image
+          root=Path(os.environ['NATURE']);sys.path.insert(0,str(root))
+          from stage_candidates import validate
+          key=os.environ['KEY'];folder=Path(os.environ['RUNNER_TEMP'])/'held-redesign'/key
+          recipe=next(r for r in json.loads((root/'held-redesign-recipes.json').read_text())['items'] if r['key']==key)
+          for v in ('near','mid','far','near-opposite','near-detail'):
+              with Image.open(folder/(v+'.png')) as im:
+                  assert im.size==(400,400)
+                  im.convert('RGB').save(folder/(v+'.jpg'),quality=93)
+          meta=validate(folder,recipe)
+          p=folder.parent/'attempt.json';a=json.loads(p.read_text());a.update({'technicalValidation':'PASS','candidateRevision':meta['models'][0]['sha256'],'visualApproved':False});p.write_text(json.dumps(a,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-held-redesign-${{ matrix.key }}
+          path: ${{ runner.temp }}/held-redesign/
+          if-no-files-found: error
+          retention-days: 14

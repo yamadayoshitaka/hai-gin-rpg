@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "description": "One isolated attempted candidate per key; no automatic retry or registration; source qualification and human review required.",
+  "revisionKeys": [
+    "snow",
+    "snowmountain",
+    "ice",
+    "mud",
+    "wasteland",
+    "sand",
+    "shrub"
+  ],
+  "items": [
+    {
+      "key": "sand",
+      "name": "砂・砂浜",
+      "shape": "ground",
+      "source": "Ground060",
+      "relief": 0.065,
+      "repeat": 3,
+      "redesign": "held-v1"
+    },
+    {
+      "key": "snow",
+      "name": "雪原",
+      "shape": "ground",
+      "source": "Snow006",
+      "relief": 0.1,
+      "repeat": 2,
+      "redesign": "held-v1"
+    },
+    {
+      "key": "snowmountain",
+      "name": "雪山",
+      "shape": "mountain",
+      "source": "Snow006",
+      "relief": 0.2,
+      "additionalSources": [
+        "Rock051"
+      ],
+      "repeat": 1,
+      "redesign": "held-v1"
+    },
+    {
+      "key": "ice",
+      "name": "氷",
+      "shape": "ground",
+      "source": "Snow006",
+      "relief": 0.035,
+      "repeat": 2,
+      "sourceQualification": "frosted ice hypothesis; pure solid ice not verified",
+      "redesign": "held-v1"
+    },
+    {
+      "key": "mud",
+      "name": "泥",
+      "shape": "ground",
+      "source": "Ground083",
+      "relief": 0.085,
+      "repeat": 2,
+      "redesign": "held-v1"
+    },
+    {
+      "key": "wasteland",
+      "name": "荒地",
+      "shape": "ground",
+      "source": "Ground109",
+      "relief": 0.13,
+      "repeat": 2,
+      "additionalSources": [
+        "Rock051"
+      ],
+      "redesign": "held-v1"
+    },
+    {
+      "key": "shrub",
+      "name": "低木",
+      "shape": "shrub",
+      "source": "LeafSet001",
+      "relief": 0.1,
+      "repeat": 1,
+      "additionalSources": [
+        "Bark005"
+      ],
+      "redesign": "held-v1"
+    }
+  ]
+}
