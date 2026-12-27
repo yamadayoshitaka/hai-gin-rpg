@@ -50,3 +50,20 @@ test('all old 2D transfers rejected; viewer compiles only the new registered sou
  assert.match(html,/params\.has\('compiled'\)/);assert.match(html,/compilePlacements\(source\.placements,assets/);
  assert.match(html,/if\(data\.diagnostics\.length\)throw Error/);assert.doesNotMatch(html,/createSectorStreamer|erindor-layout/);
 });
+
+test('2x2 seam junction at unequal elevations matches rendered and collision vertices without relief',()=>{
+ const graph=mapPreviewObjects({items:[item('a'),item('b')]});
+ const c=compilePlacements([placement('a',0,0,0),placement('b',1,0,.2),placement('b',0,1,.4),placement('a',1,1,1.1)],graph,{width:2,height:2,cellSizeM:4});
+ assert.equal(c.connectionEdges.length,4);
+ const map={width:2,height:2,cellSizeM:4,cells:c.walkCells};
+ const seen=new Map();
+ for(const batch of c.terrain.filter(t=>!t.surfaceRole)){
+  for(let i=0;i<batch.vertices.length;i+=3){
+   const [x,y,z]=batch.vertices.slice(i,i+3);const key=x+':'+z;
+   if(seen.has(key))assert(Math.abs(seen.get(key)-y)<1e-8, 'shared corner or edge gap '+key);
+   seen.set(key,y);
+   if(x<8&&z<8)assert(Math.abs(groundAt(map,new Map(),x,z)-y)<1e-8,'collision height mismatch '+key);
+  }
+ }
+ assert.equal(seen.size,81);
+});

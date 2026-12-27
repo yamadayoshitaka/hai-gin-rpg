@@ -15,6 +15,19 @@ for r in recipes:
  zs=[terrain_point(r,sample,i/64,j/64)[2] for i in range(65) for j in range(65)]
  assert all(math.isfinite(z) for z in zs) and max(zs)-min(zs)>.01
  assert max(abs(terrain_point(r,sample,u,v)[2]) for i in range(65) for t in (i/64,) for u,v in ((0,t),(1,t),(t,0),(t,1)))<1e-6, r['key']
+ if r['shape']=='ground':
+  # Exact 4m boundary at all tested subdivision levels, including mixed LOD;
+  # tangent flattening prevents a visible ridge when two tiles are adjacent.
+  for n in (16,40,96):
+   for i in range(n+1):
+    t=i/n
+    for u,v,expected_x,expected_y in ((0,t,-2,4*t-2),(1,t,2,4*t-2),(t,0,4*t-2,-2),(t,1,4*t-2,2)):
+     x,y,z=terrain_point(r,sample,u,v)
+     assert max(abs(x-expected_x),abs(y-expected_y),abs(z))<1e-6,(r['key'],n,u,v)
+   for t in (.1,.3,.5,.7,.9):
+    assert abs(terrain_point(r,sample,1e-5,t)[2])<1e-6
+   assert terrain_point(r,sample,1,.5)[0] == terrain_point(r,sample,0,.5)[0]+4
+  print('SQUARE_CELL_MIXED_LOD_EDGE_OK',r['key'],flush=True)
  bpy.ops.wm.read_factory_settings(use_empty=True)
  mat,_=principled('SyntheticGeometryOnly',(.4,.4,.4))
  ob=surface(r,sample,mat,64)

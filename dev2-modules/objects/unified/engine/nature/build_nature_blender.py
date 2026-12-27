@@ -72,14 +72,13 @@ def grid(name,n,func,mat,repeat=2):
 def terrain_point(recipe,sample,u,v):
     shape=recipe['shape'];amp=recipe['relief']
     x=(u-.5)*4;y=(v-.5)*4
-    # Smooth irregular outline for stand-alone overlap tiles, not an image on a rectangular plane.
-    # A 4.4 m envelope provides overlap; the continuous 2D compiler shares grid vertices.
-    if shape=='ground':
-        rx,ry=2*u-1,2*v-1
-        bend=1.08+.07*field((rx*3,ry*3,8))
-        x=2.15*rx*math.sqrt(max(0,1-.30*ry*ry))*bend
-        y=2.15*ry*math.sqrt(max(0,1-.30*rx*rx))*bend
-    edge=math.sin(math.pi*u)*math.sin(math.pi*v)
+    # Ground GLB and the 2D 4-metre cell share an exact square footprint.
+    # Natural outlines belong to separate overlay seam meshes, never to the
+    # underlying walkable base. Rounded-off corners left physical holes.
+    def fade(t):
+        q=max(0.,min(1.,min(t,1.-t)*8.))
+        return q*q*(3.-2.*q)
+    edge=fade(u)*fade(v) if shape=='ground' else math.sin(math.pi*u)*math.sin(math.pi*v)
     # Photogrammetry microrelief plus multiscale landform, shared zero microrelief edges.
     key=recipe['key']
     repeat=1 if key in ('ice','sand','snow') else 2
@@ -88,9 +87,9 @@ def terrain_point(recipe,sample,u,v):
     # meaningful landform relief; no generated replacement texture is used.
     broad=field((x*1.1,y*1.1,2)); fine=field((x*4.5,y*4.5,23))
     if key=='cobblestone':
-        detail=2.35*micro+.025*broad+.012*fine
+        detail=3.15*micro+.018*broad+.009*fine
     elif key=='forestfloor':
-        detail=1.45*micro+.13*broad+.045*fine
+        detail=1.45*micro+.105*broad+.035*fine
     elif key=='sand':
         wind=math.sin(2.8*x+.95*y+.7*broad)
         ripples=math.sin(17.0*x+5.0*y+1.7*broad)
@@ -102,11 +101,11 @@ def terrain_point(recipe,sample,u,v):
     elif key=='ice':
         detail=.65*micro+.022*broad+.008*fine
     elif key=='mud':
-        detail=1.65*micro+.085*broad+.025*fine
+        detail=2.0*micro+.12*broad+.035*fine-.035*max(0.,-broad)
     elif key=='wasteland':
         detail=1.9*micro+.15*broad+.065*fine
     elif key=='lava':
-        detail=2.0*micro+.12*broad+.05*fine
+        detail=2.5*micro+.15*broad+.065*fine
     else:
         detail=micro+.09*field((x*.9,y*.9,2))
     z=detail*edge
@@ -132,9 +131,9 @@ def terrain_point(recipe,sample,u,v):
         rise2=smoothstep(center+.015,center+.065,v)
         rise3=smoothstep(center+.12,center+.18,v)
         height=1.10*rise1+.85*rise2+.55*rise3
-        lateral=math.sin(math.pi*u)**.55
+        lateral=smoothstep(0.,.18,u)*(1.-smoothstep(.82,1.,u))
         back=1-smoothstep(.79,1.,v)
-        ledges=.18*field((x*3.9,v*9,17))*(rise1-rise3)
+        ledges=.27*field((x*3.9,v*9,17))*(rise1-rise3)+.12*field((x*6.5,v*4.5,25))*rise2
         z+=lateral*back*(height+ledges)
     if shape=='ground' and recipe['key']=='road':
         # Fifth and final candidate: model a roadbed cross-section, not a
@@ -232,7 +231,7 @@ def fallen_leaf_litter(terrain,folder,fraction):
     mat=photo(folder,'CC0_LeafSet030_OrganicLitter')
     regions=photo_alpha_atlas(mat,folder)
     bvh=BVHTree.FromObject(terrain,bpy.context.evaluated_depsgraph_get())
-    count=260 if fraction>.9 else 125 if fraction>.2 else 48
+    count=620 if fraction>.9 else 220 if fraction>.2 else 84
     rows,cols=(3,4) if fraction>.9 else (3,3) if fraction>.2 else (2,2)
     vs=[];fs=[];uv=[]
     rng=random.Random(986341)
@@ -243,7 +242,7 @@ def fallen_leaf_litter(terrain,folder,fraction):
         x=crng.uniform(-1.65,1.65)+rng.gauss(0,.20)
         y=crng.uniform(-1.65,1.65)+rng.gauss(0,.20)
         ang=rng.random()*math.tau;dx,dy=math.cos(ang),math.sin(ang)
-        span=rng.uniform(.075,.19);width=span/max(.55,min(2.5,aspect))
+        span=rng.uniform(.085,.22);width=span/max(.55,min(2.5,aspect))
         curl=rng.uniform(.004,.018);ridge=rng.uniform(.002,.008)
         points=[];coords=[]
         for j in range(rows):

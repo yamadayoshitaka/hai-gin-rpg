@@ -9,6 +9,16 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def write(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def validate_ground_footprint(blob):
+    size,kind=struct.unpack_from('<II',blob,12)
+    assert kind==0x4E4F534A, 'GLB JSON chunk missing'
+    data=json.loads(blob[20:20+size])
+    meshes=[m for m in data['meshes'] if m.get('name','').startswith('PhotogrammetricRelief')]
+    assert len(meshes)==1, 'one registered terrain base mesh required'
+    positions=[data['accessors'][p['attributes']['POSITION']] for p in meshes[0]['primitives']]
+    for axis in (0,2):
+        assert abs(min(p['min'][axis] for p in positions)+2)<1e-5, 'terrain base minimum footprint'
+        assert abs(max(p['max'][axis] for p in positions)-2)<1e-5, 'terrain base maximum footprint'
 def validate(src,recipe):
     meta=json.loads((src/'candidate.json').read_text())
     assert meta['recipe']==recipe and meta['approved'] is False and meta['visualApproved'] is False
@@ -33,6 +43,7 @@ def validate(src,recipe):
         p=src/m['file'];b=p.read_bytes()
         assert len(b)==m['bytes'] and sha(p)==m['sha256']
         assert struct.unpack('<4sII',b[:12])==(b'glTF',2,len(b))
+        if recipe['shape']=='ground':validate_ground_footprint(b)
         png=(src/(m['level']+'.png')).read_bytes()
         assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and len(png)>5000
         jpg=(src/(m['level']+'.jpg')).read_bytes()
