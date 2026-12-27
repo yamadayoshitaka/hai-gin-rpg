@@ -49,7 +49,12 @@ def mutate(cfg,control,direction):
     key,step=control[-2:]
     if key not in node: return False
     old=float(node[key])
-    lo,hi=((-1.,1.) if control[0]=='shape' else ({'width':(.85,1.18),'upper_open':(.55,1.25),'lower_open':(.55,1.25),'outer_tilt':(-.10,.10)}[key] if control[0]=='face_structure' else ((-.010,.012) if key=='height' else (-.005,.012))))
+    if control[0]=='shape':
+        lo,hi=-1.,1.
+    elif control[0]=='face_structure':
+        lo,hi={'width':(.85,1.18),'upper_open':(.55,1.25),'lower_open':(.55,1.25),'outer_tilt':(-.10,.10)}[key]
+    else:
+        lo,hi=-1.,1.
     if control[0]=='hair':
         lo,hi = ((.00015,.0012) if key=='strand_radius' else ((0.,1.) if key=='part' else (.05,2.5)))
     elif control[0]=='brows':
@@ -71,7 +76,8 @@ def main():
         trial=copy.deepcopy(best)
         if i:
             axis=CONTROLS[((i-1)//2)%len(CONTROLS)]
-            mutate(trial,axis,1 if (i-1)%2==0 else -1)
+            if not mutate(trial,axis,1 if (i-1)%2==0 else -1):
+                raise ValueError(f'Optimization control unavailable: {axis}')
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
