@@ -1,0 +1,9 @@
+{
+  "color": [0.055, 0.031, 0.018],
+  "bang_center": {"length": 0.9, "volume": 1.1, "sweep": 0.35},
+  "bang_left": {"length": 1.0, "volume": 1.0, "sweep": 0.35},
+  "bang_right": {"length": 0.85, "volume": 0.9, "sweep": 0.28},
+  "side_left": {"length": 1.0, "wave": 0.45},
+  "side_right": {"length": 0.93, "wave": 0.45},
+  "back_lower": {"length": 1.0, "wave": 0.55}
+}
