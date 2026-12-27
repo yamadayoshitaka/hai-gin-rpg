@@ -10,7 +10,7 @@ class ImageMeshContractTests(unittest.TestCase):
         self.assertNotEqual(left["scale"],right["scale"])
         self.assertNotEqual(left["color_tip"],right["color_tip"])
     def test_body_face_hair_share_contract(self):
-        self.assertEqual({x["kind"] for x in sample()},{"hair","face","arm"})
+        self.assertEqual({x.kind for x in sample()},{"hair","face","arm"})
     def test_occlusion_evidence(self):
         p=next(x for x in export_ir(sample())["parts"] if x["id"]=="back_hair")
         self.assertTrue(p["evidence"][0]["inferred"])
