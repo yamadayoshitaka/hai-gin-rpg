@@ -1,3 +1,8 @@
+## 2026-12-27 人体関節可動域のBlenderリグ適用（6ce41c93）
+- `rig_joint_limits.py` を追加。既存 `joint_combat_contract.py` の近似可動域（肩・肘・手首・股・膝・足首・足指・首・脊椎）を、生成GLBのBlenderポーズボーンにローカルXYZ Limit Rotation制約として適用。リグ骨名の対応表と制約数を検査する。
+- `test_rig_joint_limits.py` と独立CI `dev2-mannequin-rig-limits.yml` を追加。生成器の身長・体重・体格可変機能は維持。共通アクションのリターゲット、IK接地、臨床的な人体可動域、連続人体メッシュ、写実品質は未達。GLBのアニメーション再生側でBlender制約が自動的に強制される保証はないため、アクション出力前に姿勢をクランプする実装が別途必要。
+- 現状は候補未承認、2D配置不可。既存DEV系ブランチ変更なし。
+
 ## 2026-12-27 汎用マネキン可変体型バッチの実装
 - 開発コミット e77a6b08：body_parameters.py と test_body_parameters.py、独立CI dev2-mannequin-body-parameters.yml を追加。生成スクリプトは --height-cm / --mass-kg / --build-type (slim,standard,muscular,large) を受け取り、骨長・肩腰幅・軟部組織の楕円断面をパラメータ調整。既定値は女性170cm/65kg、男性180cm/78kg。身長120〜210cm、体重30〜150kgを入力検証。
 - 体重→形状は暫定的な体積比による近似であり、実測人体統計・物理質量計算・筋骨格変形ではない。既存メッシュは楕円の工学試作で写実未合格。骨格IDは保持し、共通アクションの本格リターゲットと関節制約のBlender実適用は未実装。
