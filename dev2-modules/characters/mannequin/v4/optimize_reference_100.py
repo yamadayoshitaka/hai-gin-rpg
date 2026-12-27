@@ -58,7 +58,7 @@ def mutate(cfg,control,direction):
     if control[0]=='hair':
         lo,hi = ((.00015,.0012) if key=='strand_radius' else ((0.,1.) if key=='part' else (.05,2.5)))
     elif control[0]=='brows':
-        lo,hi = ((0.,1.) if key=='peak' else ((-.025,.025) if key in ('height','arch') else (.001,.10)))
+        lo,hi = ((0.,1.) if key=='peak' else ((-.010,.012) if key=='height' else ((-.005,.012) if key=='arch' else ((.025,.070) if key=='width' else (.001,.10)))))
     node[key]=round(max(lo,min(hi,old+direction*step)),6)
     return node[key]!=old
 def main():
