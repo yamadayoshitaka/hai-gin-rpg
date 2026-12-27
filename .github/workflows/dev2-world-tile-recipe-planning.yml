@@ -1,0 +1,52 @@
+name: DEV2 world tile recipe planning
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-world-tile-recipe-planning.yml'
+      - 'dev2-modules/objects/map-tiles/world-tile-production-queue.json'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        category: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Generate safe category-specific recipe backlog
+        env:
+          CATEGORY: ${{ matrix.category }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          queue=json.loads((root/'map-tiles/world-tile-production-queue.json').read_text())
+          catalog=json.loads((root/'map-tiles/world-tile-catalog.json').read_text())
+          category=os.environ['CATEGORY']
+          definitions={x['id']:x for x in catalog['items']}
+          tasks=[]
+          for item in queue['items']:
+              if item['category']!=category: continue
+              definition=definitions[item['tileId']]
+              tasks.append({'tileId':item['tileId'],'name':definition['name'],'category':category,'sourceStatus':item['status'],'candidateIds':item['candidateIds'],'recipeKey':item['recipeKey'],'geometryMode':definition['renderMode'],'lodRequired':definition['lodRequired'],'steps':(['verify_existing_candidate','check_photo_pbr_license','render_multi_angle','manual_visual_review'] if item['candidateIds'] else ['design_geometry_and_uv','select_licensed_photo_pbr','implement_blender_recipe','generate_near_mid_far_glb','render_multi_angle','manual_visual_review']),'approval':'blocked_until_manual_quality_review','placementAllowed':False})
+          assert len(tasks)==catalog['counts'][category]
+          assert all(x['placementAllowed'] is False for x in tasks)
+          out=Path('world-tile-recipe-plan')
+          out.mkdir(exist_ok=True)
+          (out/(category+'.json')).write_text(json.dumps({'category':category,'tasks':tasks},ensure_ascii=False,indent=2))
+          print(f'{category}: {len(tasks)} tasks, {sum(x["sourceStatus"]=="requires_new_recipe" for x in tasks)} new recipe designs, no approval')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-world-recipe-plan-${{ matrix.category }}
+          path: world-tile-recipe-plan/
+          retention-days: 14
