@@ -1035,3 +1035,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 修正版Run 52087686190はfailure。terrainログで`Couldn't open libEGL.so.1`、Blender abort exit 134を確認。先行のworld初期化エラーとは独立したUbuntu headless実行環境のEGL欠落。
 - commit 763c9d9f：`dev2-phase1-geometry-render-evidence.yml`で`ldconfig`によりlibEGL存在を確認し、欠落時のみ`libegl1 libgl1 libopengl0`をapt導入、再確認。新Run 52087902293 queued。成功未確認。
 - 198 GLB生成/独立構造検証はsuccess、正式写実合格・2D配置・公開は未実施。実画像生成の問題を正式品質承認とは混同しない。
+
+## 2026-12-27 EGL修正後の幾何プレビュー生成
+- Run 52087902293：road/terrain/vegetation/detail/water/reliefの6レーンsuccess、transitionのみin_progress（最終照会時）。PNG artifactの出力を確認。全7完了は未確認。
+- 前回の`libEGL.so.1`不足はcommit 763c9d9fで修正。GLB読み込み→Blenderレンダリング→PNG証跡出力が複数レーンで成功。
+- 次段階は既存`unified/engine/nature/build_nature_blender.py`のCC0写真PBR（color/normal/roughness）を活用し、形状試作と分離した写実専用候補を生成すること。現試作PNGは写実審査の合格証拠ではない。
