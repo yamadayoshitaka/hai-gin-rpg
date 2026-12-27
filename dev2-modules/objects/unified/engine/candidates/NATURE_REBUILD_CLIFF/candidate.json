@@ -132,28 +132,28 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "9892c47ce95c0eabc2d7bd6082341b76eff74de1aec165e2b26aa93710728a38",
-      "bytes": 274033
+      "sha256": "b125652d6cd9d3e82601672790e3158e1013dddf2e6208c01e148b6c6237e5e0",
+      "bytes": 278242
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "382377fcc572c8da025f46e1524cfe943fb243946da54c471a5b70335d95cd19",
-      "bytes": 273328
+      "sha256": "2012df10525fa114d45f25a56fe57a141ae84c905b8d06d7e61007026d60940c",
+      "bytes": 276290
     },
     "far": {
       "file": "far.png",
-      "sha256": "8d03b9908e824fff3c08c9f7f4e1fff1a6295ba90b406c36f5978eddf1248ad2",
-      "bytes": 271452
+      "sha256": "de73ecd3aa3e8dd16bf979051b81690c089d5325f191e26a54215737f4ca1473",
+      "bytes": 273373
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "876097d26858c80750b1dd6d4b150b768182bfbda07c948db2c6c3d9b2059472",
-      "bytes": 251374
+      "sha256": "189854bf5854c352a4ead23d0197a687c11f5425ab05552d695f03d5fd18744d",
+      "bytes": 255101
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "8c5ed15b0a5315f7a67f1c9f13ea439f51ceefc53782cc312167d6c16f0aad40",
-      "bytes": 313197
+      "sha256": "1d1ca3d89bf161f71e3f2eb8143c6ef66207a9a5f74354dacb43570239e271ac",
+      "bytes": 306121
     }
   },
   "materialEvidence": {},
@@ -162,21 +162,21 @@
       "level": "near",
       "file": "near.glb",
       "bytes": 2645328,
-      "sha256": "97419eecb32d7ee2f4a29c93bdcf68d34e27840d882634778c9463bde11e5c4c",
+      "sha256": "499171ba08df01be0e6e1807a975005eabb4270413b0defd9e93ad95da607750",
       "triangles": 8192
     },
     {
       "level": "mid",
       "file": "mid.glb",
       "bytes": 700112,
-      "sha256": "a8c3dbe6d2b8eac2b5a4bab1da9b322a5d631568336063c5bcaf7fbbcd02e634",
+      "sha256": "37328572d7db60273f5770ac22e5fa4922b01a64dd960d0977af577306fa7e92",
       "triangles": 2048
     },
     {
       "level": "far",
       "file": "far.glb",
       "bytes": 175948,
-      "sha256": "fba45ecdd9b806eb8b4beb5d0b8e282f17271f40a16a910bd6991d2b7c470842",
+      "sha256": "eadf81d48a0c70446f1df7e9f5dfb42e14878f8b70ab830943c1d9b02b436ad9",
       "triangles": 392
     }
   ],
@@ -196,14 +196,14 @@
     0.006337,
     0,
     0,
-    1.856799,
-    1.904433,
-    1.086033,
+    2.216447,
+    1.869697,
+    1.263451,
     0,
     0,
-    2.079741,
-    2.525422,
-    2.089641,
+    2.467698,
+    2.564746,
+    2.567631,
     0,
     0,
     0,

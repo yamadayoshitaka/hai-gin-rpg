@@ -132,28 +132,28 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "19b1adb5442e625d0647c5110d3313b1df76fbd54d89f499a53e9ea440690e33",
-      "bytes": 236893
+      "sha256": "5029ba080f3a157b55042b987c5be51558ac96c52c3a260d2b546e20c7bf585b",
+      "bytes": 247977
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "10e73c05873e1e665f1dbb9eb8bd14df5bf2019af9523b922741b35e9d438f62",
-      "bytes": 235922
+      "sha256": "fdd892a59c017d241b35a49b4bb55863a6c631a9c1da7a4a0a52933d9e074fbc",
+      "bytes": 245714
     },
     "far": {
       "file": "far.png",
-      "sha256": "40c1dac6b6abd42f967b3f47f0cec04e89178045cd031b043296fe10ac6a8dbf",
-      "bytes": 236223
+      "sha256": "242965074e8984a439c16a761bf9a61a1678ff1c9ed6cbbae41b1dfbd6dad9f1",
+      "bytes": 245672
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "8a5159f42f1c456a339ffc7556562f4cbd9f82d47442171bf898f9ee90357b32",
-      "bytes": 230944
+      "sha256": "ede721ff8383c601d43a05cf37419739f6504c95e3fd04f8df3b5cf76cf0bbc3",
+      "bytes": 247461
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "e8929c442564b7fc91ff028e48de57a7cff68dac6bb25b3018fb5ec4454c6abe",
-      "bytes": 285890
+      "sha256": "144f003b297a9f6e9b8958d2eed3d2d70fd7b655ff0667558ba8555ce20c9fad",
+      "bytes": 307311
     }
   },
   "materialEvidence": {},
@@ -161,22 +161,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 3181220,
-      "sha256": "81f2afe5810dcd2fdff1c011e7fe2c75feee21bcb4fb33d5a8cc7da2cad51812",
+      "bytes": 3181156,
+      "sha256": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
       "triangles": 18432
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 795128,
-      "sha256": "c7c9d8f0f808ac38dc10a946f849f6ac7365ab1da52dea8288e9f3890dfb801f",
+      "bytes": 795060,
+      "sha256": "bdb00e86a2a6c92e9d82290a9fa5e4963f5f1a35ac945cef413e06fd573173eb",
       "triangles": 3200
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 193904,
-      "sha256": "549d4972aa1248adad44f526c1e838c5a384e0ae1f7d1a6a4cbceae8633938a4",
+      "bytes": 193836,
+      "sha256": "3d8268e45cf8c02f4928dc149cc9dd16f3c04f3cd1f5fbaf6f6f54e6454dee33",
       "triangles": 512
     }
   ],
@@ -191,19 +191,19 @@
     0,
     0,
     0,
-    0.009854,
-    -0.006735,
-    0.015653,
+    0.042595,
+    0.017522,
+    0.052905,
     0,
     0,
-    0.005132,
-    0.010191,
-    -0.023021,
+    -0.013018,
+    0.012353,
+    -0.038225,
     0,
     0,
-    0.024085,
-    0.016395,
-    -0.003875,
+    -0.007933,
+    0.034449,
+    0.005537,
     0,
     0,
     0,
