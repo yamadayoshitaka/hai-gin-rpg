@@ -124,7 +124,7 @@ def blended_ground(lod,mode):
 def footpath_corridor(lod):
  # Distinct meandering compacted footpath with photographic gravel PBR.
  # Slightly raised above the soil to prevent z-fighting and ensure readable edge.
- n={'near':49,'mid':25,'far':13}[lod];v=[];f=[];uv=[]
+ n={'near':33,'mid':17,'far':9}[lod];v=[];f=[];uv=[]
  for j in range(n):
   y=-2+4*j/(n-1);center=.30*math.sin(y*1.45)
   for i in range(n):
