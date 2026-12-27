@@ -1322,3 +1322,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run `52112870097`: six lanes completed; terrain stalled in `Reuse Blender if available` before geometry generation (at inspection time). Do not interpret as terrain model QA failure.
 - `7c53a938`: eliminate unconditional apt update; install Blender only when absent, use `--no-install-recommends`, bounded APT mirror retries/network timeout, refresh package indexes only on install failure; preserve Blender/NumPy/GL checks. Setup timeout 35 min. New CI validation pending.
 - No quality gate relaxation, approval, registry or 2D changes.
+
+### 2026-12-27 Skip successful lanes on targeted reruns
+- Run `52114332998` had six successful lanes while relief remained in technical image screening at inspection; this is not evidence of a relief failure.
+- `7f24fe1e`: V2 workflow_dispatch input `lane` allows a single selected lane (terrain/relief/vegetation/water/road/transition/detail) or all seven, using matrix selection before job expansion. Standard push still checks all seven when source changes. Existing GitHub 'rerun failed jobs' also preserves successful lanes on same run.
+- Prior `712539fe` job-level matrix condition replaced because GitHub evaluates job-level `if` before matrix expansion. No quality relaxation or 2D writes.
