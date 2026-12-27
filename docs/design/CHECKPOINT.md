@@ -1242,3 +1242,7 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `f935e174`: added `v2_regression_ledger.py`, retaining revision-indexed per-candidate technical visual and mobile screening evidence, max 5 revision policy, and fail-closed approval/2D flags.
 - `eeac4d6a`: seven-lane workflow uploads the candidate ledger in visual-evidence artifacts after baseline and optional actual geometry revision 1. Workflow CI validation pending.
 - Not complete: diagnostics-driven PBR/geometry repair revisions 2–5, human real-image photoreal approval, approved-only object registration and 2D map save. Never equate CI success with 2D completion.
+
+### 2026-12-27 Seven-lane V2 revision-2..5 CI implementation
+- `119d49d2`: V2 workflow extends actual Blender geometry regeneration and repeated mobile/image screening to revisions 2..5 when lane has remaining technical failures; outputs per-revision evidence and updates candidate history ledger. Seven lanes independent, max revision 5. Workflow CI result pending.
+- Limitation: currently lane-wide regeneration rather than per-candidate targeted repair; the geometry changes are parameterized, not causal PBR/texture remediation. Exposure-only render attempts are not counted as genuine redesign revisions. Human photoreal approval and approved-only 2D save remain unimplemented. Keep all assets unapproved/unplaced.
