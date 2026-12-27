@@ -45,7 +45,7 @@ jobs:
           assert manifest['character_id']==items[0]['id']
           assert manifest['quality_approved'] is False
           ui=pathlib.Path('dev2-character-assets.html').read_text()
-          for token in ('deletePaths','protectedFiles','confirmation','force:false','manifestPath','registryPath'):
+          for token in ('deletePaths','protectedFiles','confirm(','force:false','manifestPath','registryPath'):
               assert token in ui,token
           print('Registry/UI static contract OK; browser E2E and deletion NOT tested')
           PY
