@@ -187,12 +187,12 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
     v=[];f=[];N=100;K=13
     for j in range(K):
         for i in range(N):
-            theta=i*2*math.pi/N;front=max(0,-math.sin(theta));end=1.77-.77*front
-            v.append(tuple(at(theta,.025+(end-.025)*j/(K-1),.0065)))
+            theta=i*2*math.pi/N;front=max(0,-math.sin(theta));end=1.77-1.28*front
+            v.append(tuple(at(theta,.025+(end-.025)*j/(K-1),.002)))
     for j in range(K-1):
         for i in range(N):
             a=j*N+i;b=j*N+(i+1)%N;f.append((a,b,b+N,a+N))
-    f.append(tuple(range(N-1,-1,-1)));o=mesh('Hair_Scalp',v,f,mats[1]);bind(o,rig,fixed='head');ret=[o]
+    f.append(tuple(range(N-1,-1,-1)));o=mesh('Hair_Scalp',v,f,mats[2]);bind(o,rig,fixed='head');ret=[o]
     for name,(lo,hi,end,hang,n) in zones.items():
         p=cfg.get('sections',{}).get(name,{})
         length=float(p.get('length',1));volume=float(p.get('volume',1));wave=float(p.get('wave',.23));sweep=float(p.get('sweep',.30));density=float(p.get('density',1));width=float(p.get('width',1));tip=float(p.get('tip',1))
