@@ -982,3 +982,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 素材候補66件照合Run 52086340839 success。実ファイルメタデータ監査Run 52086448213は照会時in_progress。
 - `dev2-modules/objects/map-tiles/build_phase1_geometry_prototypes.py`（commit 9f4ed9ad）と`.github/workflows/dev2-phase1-geometry-prototypes.yml`（commit 33104817）を追加。66件について7独立レーン×各近中遠LODのGLB幾何試作をGitHub Actions artifactへ出力する。GLBヘッダ/サイズ/3LOD検査、Blender存在確認後の不足時のみ導入、レジストリ/2D正本の非変更を徹底。
 - **重要**：現段階の試作形状は簡易共通メッシュであり、特に樹木・水系・道路設備等の完成形状ではない。写真PBR/素材ライセンス/写実合格を一切主張しない。正式候補IDへは登録せず、quality candidateと混同しない。工程P1-03（本番GLB制作）は未完了のまま。
+
+## 2026-12-27 第一フェーズGLB試作実行・メッシュ検査強化
+- 公式CC0ファイルメタデータ監査Run 52086448213 success。
+- Blender試作Run 52086561293 は7レーンすべて起動し、照会時はBlenderの存在確認/導入工程でin_progress。生成成功やGLB artifactの完成はまだ未確認。
+- `.github/workflows/dev2-phase1-geometry-prototypes.yml`（commit 48be67ed）にGLBヘッダだけでなくJSON chunk、meshes/accessors/nodes/scenes、POSITION、indicesの検査を追加。新Run 52086641767 queued。生成が成功しても簡易形状試作であり写真PBR・写実合格・正式候補承認ではない。
+- REG04/REG05/REG07直近Run 52086543221/210/151はsuccess。統合Run 52086543187と承認契約Run 52086543208は照会時in_progress。旧ラインは未変更。
