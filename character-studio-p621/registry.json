@@ -342,6 +342,17 @@
       "sex": "male",
       "masterId": null,
       "registration": null
+    },
+    {
+      "id": "female-reference-mannequin-001",
+      "name": "女性マネキン・画像参照候補01",
+      "role": "人体モデル候補",
+      "sex": "female",
+      "masterId": "female-reference-mannequin-001",
+      "registration": null,
+      "assetManifest": "dev2-modules/characters/mannequin/female_reference_candidate.json",
+      "assetStatus": "candidate_unapproved",
+      "placementAllowed": false
     }
   ],
   "unmatchedMasterIds": [
