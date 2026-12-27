@@ -36,6 +36,14 @@ jobs:
             /tmp/dev2-v4-venv/bin/pip install numpy pillow
             echo /tmp/dev2-v4-venv/bin >> "$GITHUB_PATH"
           fi
+      - name: Ensure landmark detector dependency for reference fitting
+        if: env.MODE != 'structure'
+        run: |
+          set -euo pipefail
+          if ! python3 -c 'import mediapipe as mp; assert hasattr(mp, "solutions")'; then
+            python3 -m pip install --user 'mediapipe==0.10.21'
+          fi
+          python3 -c 'import mediapipe as mp; assert hasattr(mp, "solutions")'
       - uses: actions/cache@v4
         with:
           path: /tmp/dev2-v4-assets
@@ -44,7 +52,8 @@ jobs:
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py fetch_assets.py
+          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py test_landmarks_v4.py fetch_assets.py
+          python3 test_landmarks_v4.py
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
       - name: Generate structural candidate with editable morphs and render real exported GLB
         if: env.MODE == 'structure'
