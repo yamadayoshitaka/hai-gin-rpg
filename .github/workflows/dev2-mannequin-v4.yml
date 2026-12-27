@@ -36,14 +36,18 @@ jobs:
             /tmp/dev2-v4-venv/bin/pip install numpy pillow
             echo /tmp/dev2-v4-venv/bin >> "$GITHUB_PATH"
           fi
-      - name: Ensure landmark detector dependency for reference fitting
+      - name: Prepare isolated fitting dependencies (reuse installed packages when possible)
         if: env.MODE != 'structure'
         run: |
           set -euo pipefail
-          if ! python3 -c 'import mediapipe as mp; assert hasattr(mp, "solutions")'; then
-            python3 -m pip install --user 'mediapipe==0.10.21'
+          if python3 -c 'import numpy; from PIL import Image; import mediapipe as mp; assert hasattr(mp, "solutions")' 2>/dev/null; then
+            echo "Host Python already has fitting dependencies"
+          else
+            python3 -m venv /tmp/dev2-v4-fit-venv
+            /tmp/dev2-v4-fit-venv/bin/python -m pip install 'numpy<2' 'pillow>=10,<12' 'mediapipe==0.10.21'
+            echo /tmp/dev2-v4-fit-venv/bin >> "$GITHUB_PATH"
           fi
-          python3 -c 'import mediapipe as mp; assert hasattr(mp, "solutions")'
+          python3 -c 'import numpy; from PIL import Image; import mediapipe as mp; assert hasattr(mp, "solutions")'
       - uses: actions/cache@v4
         with:
           path: /tmp/dev2-v4-assets
