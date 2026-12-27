@@ -29,6 +29,7 @@ def make_cliff():
     rock=bpy.context.object;rock.name='CAVE_SOLID_CLIFF'
     rock.dimensions=(18,24,11)
     apply(rock)
+    # The mesh is rotated after Boolean, so the tunnel and rock remain aligned.
     return rock
 
 def tunnel_cutter():
@@ -58,6 +59,10 @@ def main():
     bpy.data.objects.remove(cutter,do_unlink=True)
     rock.data.materials.append(material('Rock_PBR_Base',(0.32,0.31,0.28)))
     # Collision is the actual boolean rock mesh; the tunnel is open and unobstructed.
+    # The whole carved solid is rotated together: cave passage stays open on slopes.
+    rock.rotation_euler[0]=math.radians(float(os.environ.get('CAVE_PITCH_DEG','18')))
+    rock.rotation_euler[1]=math.radians(float(os.environ.get('CAVE_ROLL_DEG','0')))
+    rock.rotation_euler[2]=math.radians(float(os.environ.get('CAVE_YAW_DEG','0')))
     rock['collision']='solid_rock_with_open_tunnel'
     rock['caveEntranceWidthM']=6.0
     rock['caveEntranceHeightM']=4.0
@@ -69,6 +74,7 @@ def main():
     floor=bpy.context.object;floor.name='CAVE_WALKABLE_FLOOR'
     floor.dimensions=(5.85,21.8,0.08);apply(floor)
     floor.data.materials.append(material('Cave_Floor_Rock',(0.22,0.21,0.19)))
+    floor.rotation_euler=rock.rotation_euler.copy()
     floor['walkable']=True
     floor['collision']='walkable'
     # Blender mesh validation, not a rendered photorealism approval.
