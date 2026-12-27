@@ -54,7 +54,7 @@ for item in items:
   earth=mat('earth',(.30,.24,.16));rock=mat('weathered_stone',(.36,.34,.32))
   grass=mat('foliage',(.16,.31,.12),.68 if args.revision and actions else .75);water=mat('water',(.05,.23,.35),.16)
   if args.revision and actions:
-   for material in (earth,rock,grass,sand,wood,snow):
+   for material in (earth,rock,grass):
     shader=material.node_tree.nodes.get('Principled BSDF')
     shader.inputs['Roughness'].default_value=max(.35,min(.95,.65+.045*args.revision))
    # Geometry remediation: candidate-specific surface relief and real mesh scatter.
