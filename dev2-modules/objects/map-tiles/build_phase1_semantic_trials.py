@@ -77,15 +77,39 @@ for item in m['outputs']:
         else:
             raise ValueError('Unknown vegetation species: '+species)
     elif a.lane=='road':
+        species=cid.replace('P1_','').replace('_V1','')
         gravel=material('TRIAL_SHOULDER',(.31,.29,.26))
         steel=material('TRIAL_GUARDRAIL',(.35,.38,.39),.35)
-        for side in (-1,1):
-            for i in range(max(3,int(9*density))):
-                y=-1.7+i*(3.4/max(2,int(9*density)-1))
-                stem_between((side*1.65,y,0),(side*1.65,y,.48),.035,steel)
-                extra+=1
-            stem_between((side*1.65,-1.75,.42),(side*1.65,1.75,.42),.045,steel)
-            extra+=1
+        if species in ('BRIDGE','ROAD_EMBANKMENT','ROAD_CUT'):
+            for side in (-1,1):
+                for i in range(max(3,int(9*density))):
+                    y=-1.7+i*(3.4/max(2,int(9*density)-1))
+                    stem_between((side*1.65,y,0),(side*1.65,y,.48),.035,steel);extra+=1
+                stem_between((side*1.65,-1.75,.42),(side*1.65,1.75,.42),.045,steel);extra+=1
+            if species=='BRIDGE':
+                for side in (-1,1):
+                    for y in (-1.45,0,1.45):
+                        stem_between((side*1.4,y,-.6),(side*1.4,y,.04),.11,gravel);extra+=1
+        elif species=='STEPPING_STONES':
+            for i in range(max(4,int(12*density))):
+                x=(-.8 if i%2 else .8)+rng.uniform(-.2,.2);y=-1.6+i*3.2/max(3,int(12*density)-1)
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.24,location=(x,y,.10))
+                ob=bpy.context.object;ob.scale=(1.3,.8,.35);ob.data.materials.append(gravel);extra+=1
+        elif species in ('MOUNTAIN_TRAIL','PATH_FOOT','ROAD_GRAVEL','FORD','ROAD_CURVE','ROAD_JUNCTION'):
+            count=max(6,int(34*density))
+            for i in range(count):
+                y=rng.uniform(-1.65,1.65)
+                offset=(.7*math.sin(y*1.1) if species=='ROAD_CURVE' else 0)
+                x=offset+rng.uniform(-.6,.6)
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.035,.10),location=(x,y,.035))
+                ob=bpy.context.object;ob.scale.z=.35;ob.data.materials.append(gravel);extra+=1
+            if species=='ROAD_JUNCTION':
+                for i in range(max(3,int(15*density))):
+                    x=rng.uniform(-1.65,1.65)
+                    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.065,location=(x,rng.uniform(-.55,.55),.03))
+                    ob=bpy.context.object;ob.scale.z=.35;ob.data.materials.append(gravel);extra+=1
+        else:
+            raise ValueError('Unmapped road species: '+species)
     elif a.lane=='terrain':
         earth=material('TRIAL_SOIL',(.23,.19,.12))
         count=max(3,int(22*density))
@@ -112,12 +136,31 @@ for item in m['outputs']:
             bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.15))
             ob=bpy.context.object;ob.scale=(rng.uniform(.12,.28),rng.uniform(.12,.28),rng.uniform(.15,.4))
             ob.data.materials.append(stone);extra+=1
-    else:
+    elif a.lane=='water':
+        species=cid.replace('P1_','').replace('_V1','')
+        watermat=material('TRIAL_WATER_SURFACE',(.055,.19,.27),.18)
         foam=material('TRIAL_WATER_FOAM',(.62,.75,.74),.25)
-        for i in range(max(2,int(12*density))):
-            x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
-            stem_between((x,y,.025),(x+.24,y+.08,.025),.012,foam)
-            extra+=1
+        shore=material('TRIAL_SHORE',(.40,.33,.24))
+        bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,.015))
+        surface=bpy.context.object;surface.scale=(3.6,3.6,.015);surface.data.materials.append(watermat);extra+=1
+        if species in ('STREAM','RIVER_SOURCE','RIVERBANK','SHORELINE','SURF','COASTAL_REEF','COASTAL_CLIFF','ISLAND_LANDFORM'):
+            for i in range(max(3,int(14*density))):
+                y=-1.7+3.4*i/max(2,int(14*density)-1)
+                x=math.sin(y*1.4)*(.65 if species in ('STREAM','RIVER_SOURCE') else .22)
+                if species in ('COASTAL_CLIFF','ISLAND_LANDFORM','COASTAL_REEF'):
+                    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.20,location=(x+1.2,y,.15))
+                    ob=bpy.context.object;ob.scale=(1,.9,2 if species=='COASTAL_CLIFF' else .8);ob.data.materials.append(shore)
+                else:
+                    stem_between((x-1.2,y,.04),(x-1.05,y,.04),.018,foam)
+                extra+=1
+        elif species in ('OCEAN','LAKE','POND'):
+            for i in range(max(3,int(9*density))):
+                x=rng.uniform(-1.4,1.4);y=rng.uniform(-1.4,1.4)
+                stem_between((x,y,.04),(x+.35,y+.05,.04),.008,foam);extra+=1
+        else:
+            raise ValueError('Unmapped water species: '+species)
+    else:
+        raise ValueError('Unmapped lane: '+a.lane)
     path=a.output/(cid+'_'+lod+'.glb')
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
     assert path.stat().st_size>1024
