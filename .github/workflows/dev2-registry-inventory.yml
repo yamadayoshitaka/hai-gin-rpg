@@ -24,3 +24,36 @@ jobs:
           name: dev2-full-candidate-inventory
           path: ${{ runner.temp }}/dev2-registry-audit/report.json
           retention-days: 14
+  domain-audit:
+    if: github.ref == 'refs/heads/dev2-objects'
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [priority, terrain, vegetation, road_water]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Audit candidate domain independently
+        env:
+          QA_DOMAIN: ${{ matrix.domain }}
+        run: |
+          python3 dev2-modules/objects/audit_registry_candidates.py
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"dev2-registry-audit"/"report.json"
+          data=json.loads(p.read_text())
+          domain=os.environ["QA_DOMAIN"]
+          rows=[x for x in data["candidates"] if x["parallelDomain"]==domain]
+          assert rows,domain
+          out=p.parent/("domain-"+domain+".json")
+          out.write_text(json.dumps({"domain":domain,"candidates":rows,"approved":False,"placementAllowed":False},ensure_ascii=False,indent=2))
+          print(domain,len(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-domain-${{ matrix.domain }}-unapproved
+          path: ${{ runner.temp }}/dev2-registry-audit/domain-${{ matrix.domain }}.json
+          retention-days: 14
