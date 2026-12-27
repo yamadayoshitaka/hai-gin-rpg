@@ -1,0 +1,21 @@
+name: DEV2 V4 face measurement contract
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/extract_face_landmarks.py'
+      - 'dev2-modules/characters/mannequin/v4/test_extract_face_landmarks.py'
+      - '.github/workflows/dev2-mannequin-v4-face-measurements.yml'
+  workflow_dispatch:
+jobs:
+  measurement-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate deterministic ratios without external model downloads
+        run: |
+          cd dev2-modules/characters/mannequin/v4
+          python -m unittest test_extract_face_landmarks -v
