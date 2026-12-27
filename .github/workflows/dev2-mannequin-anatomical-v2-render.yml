@@ -1,0 +1,40 @@
+name: DEV2 anatomical V2 research render (unapproved)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/anatomical_quad_generator_v2.py'
+      - '.github/workflows/dev2-mannequin-anatomical-v2-render.yml'
+permissions:
+  contents: read
+jobs:
+  explicit-quad-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender or install if missing
+        run: |
+          if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
+          blender --version | head -n 1
+      - name: Generate explicit quad cage and three views
+        run: |
+          blender -b -P dev2-modules/characters/mannequin/anatomical_quad_generator_v2.py -- --out /tmp/dev2-anatomical-v2
+      - name: Fail-closed artifact audit
+        run: |
+          python3 - <<'PY'
+          import json,os
+          p='/tmp/dev2-anatomical-v2'
+          r=json.load(open(p+'/report.json'))
+          assert r['components']==1 and r['nonmanifold_edges']==0 and r['boundary_edges']==0
+          assert r['quad_faces']==r['faces']
+          assert not r['approved'] and not r['placementAllowed'] and not r['publicationAllowed']
+          for n in ('front.png','side.png','back.png','explicit_quad_research.glb'):
+              assert os.path.getsize(p+'/'+n)>1024,n
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-anatomical-explicit-quad-research-unapproved
+          path: /tmp/dev2-anatomical-v2/
+          retention-days: 7
