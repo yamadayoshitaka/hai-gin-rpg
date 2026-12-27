@@ -46,6 +46,7 @@ jobs:
             python3 -m venv /tmp/dev2-v4-fit-venv
             /tmp/dev2-v4-fit-venv/bin/python -m pip install 'numpy<2' 'pillow>=10,<12' 'mediapipe==0.10.21'
             echo /tmp/dev2-v4-fit-venv/bin >> "$GITHUB_PATH"
+            export PATH="/tmp/dev2-v4-fit-venv/bin:$PATH"
           fi
           python3 -c 'import numpy; from PIL import Image; import mediapipe as mp; assert hasattr(mp, "solutions")'
       - uses: actions/cache@v4
