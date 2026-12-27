@@ -1045,3 +1045,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run 52087902293：66候補near GLBのPNG画像生成、7/7レーンsuccess、7件の画像artifact存在を確認。これらは灰色の形状確認用であり写実承認不可。
 - commit b60357b1：`.github/workflows/dev2-phase1-pbr-source-download.yml`追加。7レーンでPoly Haven公式CC0 texture catalog/files APIを照会、カテゴリ別に実際のBase Color/Normal/Roughness 1k/2kファイルをダウンロードし、SHA256・公式URL・サイズ・候補IDをartifactに記録。候補マッチは暫定で個別素材ライセンス/適合性は人手確認待ち。各レーン1素材の試行であり66件の本番素材確保を意味しない。
 - 新PBR素材回収Run 52088234487 queued。取得成功・素材品質・本番GLBへの埋込は未確認。registry/2D/3Dの変更なし、approved/placementAllowedはfalse。
+
+## 2026-12-27 66候補の画像出力成功・CC0写真PBR実ファイル取得
+- 幾何レンダリングRun 52087902293は7/7 success、66件のunapproved PNG evidenceを7 artifactとして保存。形状試作であり写実合格ではない。
+- 既存のDEV2 phase one CC0 PBR source acquisition Run 52088234487は7/7 success、7レーン分の写真PBRソースartifact（約1.5〜3.2MB/レーン）を保存。素材の取得とGLBへの埋め込みは別工程。
+- commit 69126597で`download_phase1_cc0_pbr.py`を追加。Poly Haven公式APIから候補テクスチャの実画像を取得し、SHA256・元URL・ライセンス参照・未承認フラグをmanifestに記録する独立試行。commit 6820c541で7並列workflow`dev2-phase1-pbr-source-trials.yml`を追加、Run 52088343748 queued/in_progress（結果未確認）。
+- 取得したCC0写真PBRはまだ新規66 GLBに適用されていない。正式承認0件、2D正式配置0件。レジストリ、旧環境は変更しない。
