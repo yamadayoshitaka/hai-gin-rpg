@@ -1,6 +1,6 @@
 """Fail-closed unit tests for the single 2D map placement approval gate."""
 import unittest
-from release_gate import assert_placeable_asset
+from release_gate import assert_placeable_asset, assert_revision_state
 
 class PlacementGateTests(unittest.TestCase):
     def test_approved_active_object_allowed(self):
@@ -32,6 +32,14 @@ class PlacementGateTests(unittest.TestCase):
             with self.subTest(missing=missing):
                 with self.assertRaisesRegex(AssertionError,'evidenced photoreal quality'):
                     assert_placeable_asset({'TILE':{**base,'qualityReview':bad}},'TILE')
+
+    def test_revision_graduation_does_not_bypass_full_gate(self):
+        row={'id':'replacement','categoryId':'map_tile','status':'candidate','active':False,'approved':False}
+        assert_revision_state({'replacement':row},row)
+        approved={**row,'status':'approved','active':True,'approved':True}
+        with self.assertRaises(AssertionError):assert_revision_state({'replacement':approved},approved)
+        approved['qualityReview']={**dict.fromkeys(('photorealistic','geometry','pbrMaterials','seams','mobilePerformance'),True),'evidence':'fixture only'}
+        assert_revision_state({'replacement':approved},approved)
 
     def test_missing_id_rejected(self):
         with self.assertRaises(AssertionError):

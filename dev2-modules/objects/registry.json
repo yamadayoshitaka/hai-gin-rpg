@@ -85,7 +85,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "seam_review_pending",
       "materialSource": "https://ambientcg.com/get?file=PavingStones070_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -179,6 +179,39 @@
           },
           "reason": "石畳の色・目地は改善したが近接で平板、丸めた外周で4mセルの角が欠ける。",
           "nextChange": "4m正方形地形基盤、目地変位増加、LOD実GLB境界と隣接高さ検査。"
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "result": "seam_review_pending",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "b69c98ce43f2c81a17ce29db08095af046aecae949526f6689d25e2dba30d265"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "c7c886ff7b97948d3f9cfb378694fca1223f104e8d36e291543a9a58b983da8c"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "a486e9de4e48b5ad3234aa3a1ea9ec9bfbc0e0100cd8c6988efac36826d5e839"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-opposite.jpg",
+              "sha256": "be97c0fa38d8461a858ddf6c3e4af16b79ae4973727b2d31f99c65001c414168"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near-detail.jpg",
+              "sha256": "9d8c077b11c6cf134e0daf5086dbaf7013e03207e0ed37b169d3cb7c15634a33"
+            }
+          },
+          "reason": "写真由来の石色、苔目地、石ごとの凹凸が近接で判別でき、近中遠の石柄も維持。個別写実の次段階へ進める。",
+          "nextChange": "実GLBの2×2同種混合LOD継ぎ目、ゲームコンパイラでの材質・描画、端末負荷を検証。"
         }
       ],
       "surfaceRelief": [
@@ -694,7 +727,7 @@
         0,
         0.007072,
         0.008498,
-        8.5e-05,
+        0.000085,
         0,
         0,
         0,
@@ -756,7 +789,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground025_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -825,6 +858,39 @@
           },
           "reason": "背面に光沢は出たが全体は乾いた明るい土色、丸い角の欠損。",
           "nextChange": "4m基盤・不規則な窪地と微地形強化。湿潤材質は再審査後適切な出典検討。"
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near.jpg",
+              "sha256": "e1285efc90d5b25895fb82b98d3816b3c12b5579e38937f16f02017e38930ef5"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/mid.jpg",
+              "sha256": "bc95d07af07f2103af5b7722546ec344b2cf690430b481e9a72dc67f1592dcd1"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/far.jpg",
+              "sha256": "05649b604fcfbd722cc82d6f6173728d5d7c82aa5cd3836c617c7216501dd65b"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near-opposite.jpg",
+              "sha256": "ed2633514fed25c5e41a4042d4d1c951b330e6fc977af637d72f4b658af149b2"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near-detail.jpg",
+              "sha256": "b386c2f900925724bd65c3f585f0937d8a7a11d84f44aefcf459bf55d8d6189b"
+            }
+          },
+          "reason": "明るい乾燥土の色が強く、背面の白い強反射のみで湿潤泥に見えない。",
+          "nextChange": "実湿潤泥の適切なCC0資料選定まで最後の第5回を保留。"
         }
       ],
       "surfaceRelief": [
@@ -853,7 +919,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "generationHoldReason": "実湿潤泥の適切なCC0資料選定まで最後の第5回を保留。"
     },
     {
       "photorealRevisionCycle": 5,
@@ -1250,7 +1317,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "seam_review_pending",
       "materialSource": "https://ambientcg.com/get?file=Lava002_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1344,6 +1411,39 @@
           },
           "reason": "源色由来発光は実画像で改善。地殻が平板、外周が欠けるためタイル未合格。",
           "nextChange": "4m基盤・地殻凹凸強化・発光とLOD境界再確認。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "result": "seam_review_pending",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "cae3abb49a0381bb76d9811d3bf7455f71a88ed8a7d9fba0ad1ea78c1cd5177d"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "68b55585d4c3b46add058adc487ea21dd1aa7e1af2b1389de685ae26a1521915"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "d0a98603bc8c22566f77b864218174c2328503d142b22c2c57827bc5cd65c5fd"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-opposite.jpg",
+              "sha256": "1311c1b03422df5a5266b95b6748b354e4355149a5a934f034bc288cb7081db6"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near-detail.jpg",
+              "sha256": "4f080f4ca225822cd7e18a23859eead5f7c46f253d8bf9f8482152a4d5ae6457"
+            }
+          },
+          "reason": "黒い固化地殻と発光する割れ目・起伏が近接で確認でき、地形タイルとして個別写実の次段階へ進める。流動溶岩ではない。",
+          "nextChange": "実GLBの2×2同種混合LOD継ぎ目、発光と描画負荷検証。第5回を保護。"
         }
       ],
       "surfaceRelief": [
@@ -1426,7 +1526,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1495,6 +1595,39 @@
           },
           "reason": "岩肌の写真材質は改善したが正面は丸い岩丘・引き伸ばされた岩面、背面はドーム。",
           "nextChange": "左右の崖棚を広げ、3段の非対称岩棚と高周波岩稜を強化。"
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "499171ba08df01be0e6e1807a975005eabb4270413b0defd9e93ad95da607750",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "73d77da359d2c28430593771c344d89d19a91bcaf920874a9df4db4a9630f803"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "45881076a5a6ef2e8944678cb012140d6f7d98aa066dce376e977934c7df1f17"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "0eead1c90c8fe26e6014c55cc0b3eab0e743101dd251119780f04732907f7ded"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-opposite.jpg",
+              "sha256": "080b1ab9580d3f749b68be19baba40ab57aff531d9b3da22b8e5cb74aed3689f"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-detail.jpg",
+              "sha256": "d7388d08a0dc9a20c8bf1635ee6c4ecfeac884f0cb5e6cd336a550e7f9d0e482"
+            }
+          },
+          "reason": "段丘輪郭は改善したがほぼ垂直の岩面に写真が縦に伸び、地形の岩層が不自然。",
+          "nextChange": "曲面弧長に沿うUV、近96・中40・遠16格子で岩肌起伏を再生成。"
         }
       ],
       "surfaceRelief": [
@@ -2226,7 +2359,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground053_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -2320,6 +2453,39 @@
           },
           "reason": "近接で立体落葉を確認。葉がまばらで土色が均一、外周が欠ける。",
           "nextChange": "4m正方形基盤、葉密度増加620/220/84、立体接地とLOD予算。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "58b956913c1efc4c658507db31ca4061723ec4574c15de248701a6efb89951a1",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "3fe8f45050d921f641c04df9a4230e55f66c3228",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "2d9e329c2a16a755204b849e6e53e4430a2d589e3e578b1582e07bce8aebe9e1"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "a7ff6fb4b73522b2c555ccef7311897330a8c92b5591d980a26687642cdb98e9"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "f33348d33f7a2b7f7187d0ad2bc6c715a7f36ec285820eeefe8d02b05df90a4a"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-opposite.jpg",
+              "sha256": "5095b4c2ff39c49c7287c794bf5afcfc82edbea500eff79ac9db6985e65f4872"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near-detail.jpg",
+              "sha256": "42bdd802e9ec4866e1d86209f92389319617df6a2ed297c220ee626eb4d057ed"
+            }
+          },
+          "reason": "近接の立体落葉は改善。中・遠では葉の密度が大きく減り急な見た目の差がある。第5回不合格。",
+          "nextChange": "回数リセット禁止。近の葉分布を中遠の材質へ焼込む研究設計、LOD切替確認を別途検討。"
         }
       ],
       "surfaceRelief": [

@@ -19,6 +19,8 @@ def candidate_decision(by_id, key):
     cycle = prior.get("photorealRevisionCycle")
     if type(cycle) is not int or not 0 <= cycle <= LIMIT:
         return oid, "INVALID_REVISION_COUNT"
+    if prior.get("visualReview") == "seam_review_pending":
+        return oid, "AWAITING_SEAM_QA"
     if cycle >= LIMIT:
         return oid, "EXHAUSTED"
     if prior.get("visualReview") == "pending":

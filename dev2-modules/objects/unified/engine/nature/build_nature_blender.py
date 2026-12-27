@@ -176,7 +176,20 @@ def terrain_point(recipe,sample,u,v):
 
 def surface(recipe,sample,mat,n):
     repeat=1 if recipe['key'] in ('ice','sand','snow') else 2
-    return grid(name='PhotogrammetricRelief',n=n,func=lambda u,v:terrain_point(recipe,sample,u,v),mat=mat,repeat=repeat)
+    obj=grid(name='PhotogrammetricRelief',n=n,func=lambda u,v:terrain_point(recipe,sample,u,v),mat=mat,repeat=repeat)
+    if recipe['shape']=='cliff':
+        # Arc-length UVs follow the steep rock surface instead of projecting
+        # the top-down map onto a vertical face, which stretched the strata.
+        coords=[]
+        for i in range(n+1):
+            length=0.
+            for j in range(n+1):
+                idx=j*(n+1)+i
+                if j:length+=(obj.data.vertices[idx].co-obj.data.vertices[idx-n-1].co).length
+                coords.append((idx,(i/n*2.,length*.5)))
+        uv=dict(coords);layer=obj.data.uv_layers.active
+        for loop in obj.data.loops:layer.data[loop.index].uv=uv[loop.vertex_index]
+    return obj
 def mountain_rock_faces(obj, rock):
     """Assign snow to accumulation areas and actual rock PBR to exposed slopes."""
     obj.data.materials.append(rock)
@@ -655,7 +668,7 @@ def run(recipe):
     for level,(n,fraction) in LOD.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mat=photo(folder/'lod'/level,'CC0_'+recipe['source']);s=recipe['shape']
-        if recipe['key'] in ('cobblestone','forestfloor','wasteland','lava','sand','snow','mud'):
+        if recipe['key'] in ('cobblestone','forestfloor','wasteland','lava','sand','snow','mud','cliff'):
             n={'near':96,'mid':40,'far':16}[level]
         if recipe['key']=='lava':material_evidence[level]={'emission':lava_emission(mat,folder/'lod'/level)}
         shader=mat.node_tree.nodes.get('Principled BSDF')

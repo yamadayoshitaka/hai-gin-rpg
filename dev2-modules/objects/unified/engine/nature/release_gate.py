@@ -12,6 +12,13 @@ def assert_placeable_asset(ids, asset_id):
         review=asset.get('qualityReview') or {}
         required=('photorealistic','geometry','pbrMaterials','seams','mobilePerformance')
         assert all(review.get(k) is True for k in required) and isinstance(review.get('evidence'),str) and bool(review['evidence'].strip()), '2D map tile requires evidenced photoreal quality approval: '+asset_id
+def assert_revision_state(ids, revision):
+    # An explicitly approved replacement may graduate through the same gate.
+    # Pending or partially reviewed candidates must remain inactive.
+    if revision.get('status')=='approved':
+        assert_placeable_asset(ids,revision['id'])
+    else:
+        assert revision.get('status')=='candidate' and revision.get('approved') is False and revision.get('active') is False, 'unreviewed replacement must remain unplaceable: '+revision['id']
 def verify(root,release=False):
     rows=read(root/'registry.json')['items']; ids={x['id']:x for x in rows}
     assert len(ids)==len(rows),'duplicate object IDs'
@@ -23,7 +30,7 @@ def verify(root,release=False):
     assert {x['generationRecipeKey'] for x in new}.issubset(recipe_keys), 'unknown generation recipe'
     for revision in revisions:
         assert revision['revisionOfRetiredId'] not in ids, 'retired original must not remain registered: '+revision['id']
-        assert revision['status']=='candidate' and revision['approved'] is False and revision['active'] is False, 'unreviewed replacement must remain unplaceable: '+revision['id']
+        assert_revision_state(ids,revision)
         assert revision.get('generationRecipeKey') is None, 'replacement must not duplicate recipe: '+revision['id']
     assert not any(x.get('revisesObjectId') for x in rows), 'old revision reference remains'
     trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]

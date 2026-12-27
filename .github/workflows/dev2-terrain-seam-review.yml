@@ -1,0 +1,34 @@
+name: DEV2 actual terrain seam review
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-all-assets-parallel-20261227]
+    paths:
+      - '.github/workflows/dev2-terrain-seam-review.yml'
+      - 'dev2-modules/objects/unified/engine/nature/render_seam_review.py'
+permissions:
+  contents: read
+jobs:
+  render-pair:
+    if: github.ref_name == 'dev2-all-assets-parallel-20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [NATURE_REBUILD_COBBLESTONE, NATURE_REBUILD_LAVA]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Render actual adjacent near/mid/far GLBs without changing 2D source
+        run: blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/render_seam_review.py -- --root dev2-modules/objects --asset "${{ matrix.asset }}" --output "$RUNNER_TEMP/seam-review"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seam-review-${{ matrix.asset }}
+          path: ${{ runner.temp }}/seam-review
+          if-no-files-found: warn
+          retention-days: 14

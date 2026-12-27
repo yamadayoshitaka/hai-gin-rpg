@@ -32,6 +32,10 @@ for r in recipes:
  mat,_=principled('SyntheticGeometryOnly',(.4,.4,.4))
  ob=surface(r,sample,mat,64)
  assert len(ob.data.polygons)==4096 and len(ob.data.vertices)==4225
+ if r['key']=='cliff':
+  # The along-slope UV extent must exceed the flat projection on the cliff.
+  assert max(r.uv.y for r in ob.data.uv_layers.active.data)>2.4
+  print('CLIFF_ARCLENGTH_UV_OK',flush=True)
  if r['key']=='snowmountain':
   rock,_=principled('SyntheticRockOnly',(.3,.3,.3))
   count=mountain_rock_faces(ob,rock)

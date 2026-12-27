@@ -34,6 +34,11 @@ class CandidatePolicyTest(unittest.TestCase):
         row["photorealRevisionCycle"]=5
         self.assertEqual(candidate_decision({"NATURE_REBUILD_ICE":row},"ice")[1],"EXHAUSTED")
 
+    def test_visual_candidate_awaiting_seams_is_not_regenerated(self):
+        for cycle in (4,5):
+            row={"status":"candidate","visualReview":"seam_review_pending","photorealRevisionCycle":cycle}
+            self.assertEqual(candidate_decision({"NATURE_REBUILD_LAVA":row},"lava")[1],"AWAITING_SEAM_QA")
+
     def test_duplicate_ids_or_keys_fail(self):
         with self.assertRaises(ValueError):
             plan({"items": [{"id": "a"}, {"id": "a"}]}, ["road"], ["road"])
@@ -49,7 +54,7 @@ class CandidatePolicyTest(unittest.TestCase):
         keys = [r["key"] for r in recipes]
         decisions = plan(registry, keys, keys)
         self.assertEqual(len(decisions), len(keys))
-        self.assertTrue(all(d["decision"] in {"ELIGIBLE", "EXHAUSTED", "PENDING_VISUAL_REVIEW", "PROTECTED_APPROVED", "DESIGN_HOLD"} for d in decisions))
+        self.assertTrue(all(d["decision"] in {"ELIGIBLE", "EXHAUSTED", "PENDING_VISUAL_REVIEW", "PROTECTED_APPROVED", "DESIGN_HOLD", "AWAITING_SEAM_QA"} for d in decisions))
 
 
 if __name__ == "__main__":
