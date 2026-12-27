@@ -22,11 +22,17 @@ def collect(directory):
     if missing:return result
     glb=d/REQUIRED[0]
     result["glb_sha256"]=hashlib.sha256(glb.read_bytes()).hexdigest()
-    for name in ("skin_glb_audit.json","landmark_metrics.json",
+    for name in ("roundtrip.json","skin_glb_audit.json","landmark_metrics.json",
                  "cheek_diagnostics.json","hair_diagnostics.json"):
         try:result[name.removesuffix(".json")]=json.loads((d/name).read_text())
         except (ValueError,UnicodeError) as exc:
             result["missing"].append("invalid JSON: "+name)
+    if result.get("roundtrip",{}).get("passed") is False:
+        result["missing"].append("GLB roundtrip explicitly failed")
+    if result.get("skin_glb_audit",{}).get("issues"):
+        result["missing"].append("Skin GLB audit reported issues")
+    if not isinstance(result.get("landmark_metrics",{}).get("landmark_mean"),(int,float)):
+        result["missing"].append("Missing landmark error metric")
     result["evidence_complete"]=not result["missing"]
     return result
 
