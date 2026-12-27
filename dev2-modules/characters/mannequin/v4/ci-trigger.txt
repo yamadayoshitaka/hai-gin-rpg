@@ -1,1 +1,1 @@
-2026-12-28: generate one unapproved V4 structural candidate, full locked assets, editable morphs, frontal GLB evidence; legacy five retained as manual mode.
+reference-fit-five trigger 2026-12-28; do not publish; preserve existing assets

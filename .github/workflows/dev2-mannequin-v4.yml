@@ -5,7 +5,7 @@ on:
       mode:
         description: Candidate build mode
         type: choice
-        options: [structure, legacy-five]
+        options: [structure, fit-five, legacy-five]
         default: structure
   push:
     branches: [dev2-objects]
@@ -60,6 +60,21 @@ jobs:
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_glb.png
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_no_hair.png --hide-hair
           cp "$PRESET" /tmp/v4-structure/preset.json
+      - name: Fit reference with five actual GLB renders and overlays
+        if: env.MODE == 'fit-five'
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          cd dev2-modules/characters/mannequin/v4
+          test -s reference_silver_front.png
+          python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset preset_silver_structure_r1.json --out /tmp/v4-fit-five --iterations 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.MODE == 'fit-five'
+        with:
+          name: mannequin-v4-reference-fit-five-unapproved
+          path: /tmp/v4-fit-five
+          if-no-files-found: warn
+          retention-days: 7
       - name: Preserve legacy five-iteration experiment when explicitly selected
         if: env.MODE == 'legacy-five'
         timeout-minutes: 30

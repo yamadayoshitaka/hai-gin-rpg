@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageOps,ImageFilter
 CONTROLS=[('shape',k,.03) for k in ('l-eye-scale','r-eye-scale','l-eye-height1','r-eye-height1','l-eye-height2','r-eye-height2','mouth-upperlip-volume','mouth-lowerlip-volume','mouth-scale-horiz','mouth-trans-down-up','nose-width1','chin-width','head-scale-horiz','head-scale-depth')]
-CONTROLS += [('brows',side,k,.001) for side in ('L','R') for k in ('height','arch')]
+CONTROLS = [('face_structure',side,key,step) for side in ('eye_L','eye_R') for key,step in [('upper_open',.06),('lower_open',.06),('width',.04),('outer_tilt',.01)]] + [('shape',key,.04) for key in ('nose-width1','mouth-upperlip-volume','mouth-lowerlip-volume','chin-width')] + CONTROLS
 def score(ref,render):
     def prep(p):
         im=Image.open(p).convert('RGB');w,h=im.size
@@ -22,7 +22,7 @@ def mutate(cfg,control,direction):
     node=cfg
     for key in control[:-2]:node=node[key]
     key,step=control[-2:];old=float(node[key])
-    lo,hi=(-1.,1.) if control[0]=='shape' else ((-.010,.012) if key=='height' else (-.005,.012))
+    lo,hi=((-1.,1.) if control[0]=='shape' else ({'width':(.85,1.18),'upper_open':(.55,1.25),'lower_open':(.55,1.25),'outer_tilt':(-.10,.10)}[key] if control[0]=='face_structure' else ((-.010,.012) if key=='height' else (-.005,.012))))
     node[key]=round(max(lo,min(hi,old+direction*step)),6)
     return node[key]!=old
 def main():
@@ -60,5 +60,10 @@ def main():
             raise
         history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
         (a.out/'best_preset.json').write_text(json.dumps(best,indent=2))
+    # Visual overlay is a review aid, never an approval decision.
+    reference=ImageOps.fit(Image.open(a.reference).convert('RGB'),(768,768))
+    rendered=ImageOps.fit(Image.open(a.out/'best_front.png').convert('RGB'),(768,768))
+    Image.blend(reference,rendered,.5).save(a.out/'best_overlay_50.png')
+    panel=Image.new('RGB',(1536,768));panel.paste(reference,(0,0));panel.paste(rendered,(768,0));panel.save(a.out/'reference_vs_best_front.png')
     (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Image SSIM proxy; human facial likeness review required'},indent=2))
 if __name__=='__main__':main()
