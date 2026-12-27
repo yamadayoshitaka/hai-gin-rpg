@@ -1296,3 +1296,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run `52108646537` completed success in all seven lanes including vegetation after setup timeout fix `1c6fa55e`; this is pipeline health, not photoreal approval.
 - `f1144404`: combined regression gate now propagates per-candidate image diagnostics (tonal diversity, visible structure, contrast) to explicit redesign actions.
 - `e7da9f3b`: generator uses diagnostic action flags for targeted relief/scatter/tonal adjustments. Still heuristic, not reliable photoreal human judgment; photo PBR and 2D approved-only save remain blockers. New CI pending.
+
+### 2026-12-27 Human image review gate restored
+- CI `52111112489`: all seven lanes succeeded (technical workflow only).
+- `d1ef1c98`: removed blind r2-r5 regeneration loop; revisions 2-5 now blocked until actual rendered images receive human photoreal review. This intentionally prevents false claims of five genuine visual regression attempts.
+- Ledger change distinguishes generated prototypes from human-reviewed redesign attempts. No approval or 2D save inferred.
