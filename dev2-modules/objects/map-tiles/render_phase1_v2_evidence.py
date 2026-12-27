@@ -47,6 +47,10 @@ for item in manifest["outputs"]:
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 12
+    scene.cycles.use_denoising = False
+    for view_layer in scene.view_layers:
+        if hasattr(view_layer, "cycles"):
+            view_layer.cycles.use_denoising = False
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = (render_attempt - 1) * 0.25
     scene.render.resolution_x = 768
