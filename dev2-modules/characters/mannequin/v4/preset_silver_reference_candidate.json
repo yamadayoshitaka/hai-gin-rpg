@@ -15,12 +15,44 @@
     "mouth-upperlip-volume": 0.03,
     "mouth-lowerlip-volume": 0.03,
     "mouth-scale-horiz": -0.08,
-    "chin-width": -0.14,
+    "chin-width": -0.23,
     "l-eye-height1": -0.04,
     "r-eye-height1": -0.04,
     "l-ear-lobe": 0.08,
     "r-ear-lobe": 0.08,
-    "head-oval": 0.24
+    "head-oval": 0.24,
+    "head-scale-vert": 0.12,
+    "head-scale-horiz": -0.13,
+    "head-scale-depth": -0.09,
+    "head-invertedtriangular": 0.17,
+    "head-round": -0.18,
+    "chin-height": 0.13,
+    "chin-prominent": 0.1,
+    "l-cheek-bones": 0.18,
+    "r-cheek-bones": 0.18,
+    "l-cheek-volume": -0.14,
+    "r-cheek-volume": -0.14,
+    "forehead-scale-vert": 0.07,
+    "l-eye-scale": -0.09,
+    "r-eye-scale": -0.09,
+    "l-eye-corner1": 0.13,
+    "r-eye-corner1": 0.13,
+    "l-eye-corner2": 0.1,
+    "r-eye-corner2": 0.1,
+    "l-eye-eyefold": 0.12,
+    "r-eye-eyefold": 0.12,
+    "l-eye-height2": -0.09,
+    "r-eye-height2": -0.09,
+    "nose-scale-depth": 0.09,
+    "nose-point": 0.08,
+    "nose-width1": -0.12,
+    "nose-width2": -0.09,
+    "nose-width3": -0.07,
+    "mouth-scale-vert": -0.07,
+    "mouth-cupidsbow": 0.1,
+    "mouth-upperlip-height": -0.07,
+    "mouth-lowerlip-height": -0.07,
+    "mouth-trans-down-up": -0.025
   },
   "eye": {
     "iris_color": [
@@ -150,5 +182,5 @@
       }
     }
   },
-  "reference_status": "manual_parameter_revision_1_unverified"
+  "reference_status": "manual_multicontrol_fit_iteration_2_not_image_measured"
 }
