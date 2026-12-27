@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "DEV2 original registry: PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226 / PHOTO_PBR_RESEARCH_ROCK_20261226 / NATURE_REBUILD_SHRUB_REVISION / FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-  "title": "エリンドル — 道路端ガードレールと混交林（仮）",
+  "title": "エリンドル — 高密度混交林と直線道路（仮）",
   "width": 120,
   "height": 90,
   "cellSizeM": 4,
@@ -7577,9 +7577,1127 @@
         1,
         1
       ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 50,
+      "z": 37,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 52,
+      "z": 37,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 56,
+      "z": 37,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 37,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 67,
+      "z": 37,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 69,
+      "z": 37,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 52,
+      "z": 38,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 53,
+      "z": 38,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 54,
+      "z": 38,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 55,
+      "z": 38,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 56,
+      "z": 38,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 38,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 66,
+      "z": 38,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 51,
+      "z": 39,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 63,
+      "z": 39,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 64,
+      "z": 39,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 69,
+      "z": 39,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 70,
+      "z": 39,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 50,
+      "z": 40,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 54,
+      "z": 40,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 55,
+      "z": 40,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 40,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 66,
+      "z": 40,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 69,
+      "z": 40,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 49,
+      "z": 41,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 54,
+      "z": 41,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 55,
+      "z": 41,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 41,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 66,
+      "z": 41,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 68,
+      "z": 41,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 49,
+      "z": 42,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 52,
+      "z": 42,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 66,
+      "z": 42,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 68,
+      "z": 42,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 52,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 53,
+      "z": 43,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 54,
+      "z": 43,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 55,
+      "z": 43,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 56,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 63,
+      "z": 43,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 64,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 43,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 69,
+      "z": 43,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 70,
+      "z": 43,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 52,
+      "z": 44,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 56,
+      "z": 44,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 64,
+      "z": 44,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 70,
+      "z": 44,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 49,
+      "z": 45,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 53,
+      "z": 45,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 54,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 66,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 68,
+      "z": 45,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 50,
+      "z": 46,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 51,
+      "z": 46,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 54,
+      "z": 46,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 46,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 66,
+      "z": 46,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 63,
+      "z": 47,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 64,
+      "z": 47,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 53,
+      "z": 48,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 54,
+      "z": 48,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 63,
+      "z": 48,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 64,
+      "z": 48,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 48,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 63,
+      "z": 49,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 49,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 50,
+      "z": 50,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 53,
+      "z": 50,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 54,
+      "z": 50,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 70,
+      "z": 50,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 49,
+      "z": 51,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 51,
+      "z": 51,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 54,
+      "z": 51,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 56,
+      "z": 51,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 51,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 67,
+      "z": 51,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 68,
+      "z": 51,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 70,
+      "z": 51,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 50,
+      "z": 52,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 54,
+      "z": 52,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 55,
+      "z": 52,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 63,
+      "z": 52,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 64,
+      "z": 52,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 68,
+      "z": 52,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 69,
+      "z": 52,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
     }
   ],
   "constructionStatus": "photo-pbr-shrub-guardrail-temporary-demo-v3",
-  "description": "草原道路4セル幅。左右のガードレールは道路との境界に各1mオフセットして配置。広葉樹・針葉樹・低木を道路外に高密度配置。2D配置を正本とし、仮承認素材のみ使用。",
-  "layoutRevision": "erindor-road-edge-woodland-v7"
+  "description": "登録済み仮承認GLBの広葉樹・針葉樹・低木を道路の両側に高密度追加。中央4セル幅の通路と両側ガードレールを維持。",
+  "layoutRevision": "erindor-forest-dense-v8"
 }
