@@ -69,6 +69,8 @@ jobs:
       - name: Reference-driven 100 sequential GLB optimization iterations
         if: ${{ matrix.lod == 0 }}
         timeout-minutes: 330
+        env:
+          PRESET: ${{ matrix.preset }}
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
