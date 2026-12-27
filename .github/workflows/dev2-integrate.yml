@@ -212,3 +212,5 @@ jobs:
 # Integrate validated ice and lava replacement from run 51447237468.
 
 # Integrate validated water replacement from run 51448564054.
+
+# Retry integration after straight-seam regression corrections (7d0628ea); verify 5770-cell-map publication.
