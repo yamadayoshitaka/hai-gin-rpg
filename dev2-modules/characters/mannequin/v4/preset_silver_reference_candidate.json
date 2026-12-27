@@ -70,13 +70,13 @@
   },
   "lashes": {
     "upper_L": {
-      "count": 68,
+      "count": 95,
       "length": 0.006,
       "curl": 0.8,
       "fan": 0.3
     },
     "upper_R": {
-      "count": 68,
+      "count": 95,
       "length": 0.006,
       "curl": 0.8,
       "fan": 0.3
@@ -96,18 +96,18 @@
   },
   "brows": {
     "L": {
-      "count": 110,
-      "thickness": 0.0025,
+      "count": 210,
+      "thickness": 0.005,
       "height": 0.003,
-      "arch": 0.006,
-      "length": 0.004
+      "arch": 0.005,
+      "length": 0.0055
     },
     "R": {
-      "count": 110,
-      "thickness": 0.0025,
+      "count": 210,
+      "thickness": 0.005,
       "height": 0.003,
-      "arch": 0.006,
-      "length": 0.004
+      "arch": 0.005,
+      "length": 0.0055
     }
   },
   "oral": {
@@ -181,5 +181,5 @@
       }
     }
   },
-  "reference_status": "manual_multicontrol_fit_iteration_2_not_image_measured"
+  "reference_status": "manual_reference_visual_candidate_20261228_not_landmark_optimized"
 }
