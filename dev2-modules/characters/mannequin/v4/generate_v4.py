@@ -123,9 +123,12 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
     eye_width=float(np.ptp(pts[:,0]))
     radius=max(.003,min(.007,eye_width*.23))
     center_x=float(center[0]);center_z=float(center[2])
+    # Fit the anterior surface from the eye mesh itself. The dome's edge
+    # must meet the eye rather than float at an arbitrary fixed depth.
     anterior=pts[(np.abs(pts[:,0]-center_x)<radius*.65)&(np.abs(pts[:,2]-center_z)<radius*.65)]
     if len(anterior)==0:raise ValueError('cornea: no central anterior eye surface')
     base_y=float(np.min(anterior[:,1]))+.00025
+    if not np.isfinite(base_y):raise ValueError('invalid anterior cornea depth')
     vertices=[];faces=[];rings=9;segments=24
     # One pole vertex + concentric rings: avoid 24 coincident center vertices
     # and the degenerate zero-area faces they produced.
@@ -146,6 +149,9 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
     cornea=mesh('Cornea_'+side,vertices,faces,eye_material)
     bind(cornea,rig,fixed='eye.'+side)
     cornea['anatomy']='generic corneal dome'
+    cornea['radius_m']=radius
+    cornea['anterior_depth_m']=base_y-.0014
+    cornea['requires_visual_validation']=True
     return cornea
 
 def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
@@ -458,6 +464,10 @@ def main():
         if ob.name.startswith('Cornea_'):
             if len(ob.data.vertices)!=1+9*24:
                 raise ValueError('cornea ring topology mismatch '+ob.name)
+            if len(ob.data.polygons)!=24+8*24:
+                raise ValueError('cornea polygon topology mismatch '+ob.name)
+            if ob.parent is None and not any(m.type=='ARMATURE' for m in ob.modifiers):
+                raise ValueError('cornea not attached to eye rig '+ob.name)
         # Detect duplicate polygon indices and non-manifold faces on auxiliary parts.
         for poly in ob.data.polygons:
             if len(set(poly.vertices))!=len(poly.vertices):
