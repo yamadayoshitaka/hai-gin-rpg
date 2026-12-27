@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         lod: [0, 1, 2]
-        preset: [preset_female.json, preset_silver_reference_candidate.json, preset_silver_ai_visual_trial.json]
+        preset: [preset_female.json, preset_silver_reference_candidate.json, preset_silver_ai_visual_trial.json, preset_silver_measured_trial_01.json]
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender 4.3+ or use pinned free Blender
@@ -45,7 +45,7 @@ jobs:
           import json
           from pathlib import Path
           root=Path("dev2-modules/characters/mannequin/v4")
-          for name in ("preset_female.json","preset_silver_reference_candidate.json","preset_silver_ai_visual_trial.json"):
+          for name in ("preset_female.json","preset_silver_reference_candidate.json","preset_silver_ai_visual_trial.json","preset_silver_measured_trial_01.json"):
               cfg=json.loads((root/name).read_text())
               assert isinstance(cfg.get("shape",{}),dict)
               assert all(isinstance(v,(int,float)) and -1<=v<=1 for v in cfg["shape"].values())
