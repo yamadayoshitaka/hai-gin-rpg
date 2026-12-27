@@ -1005,3 +1005,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Blender Run 52086896711：全7レーン失敗。apt 404は解消しBlender 4.0.2起動成功。実ログで`io_scene_gltf2`の`import numpy`が`ModuleNotFoundError`となりGLB exportに到達せず。commit 709b5774：Blender Python内でNumPy importを事前検査し、欠落時のみapt update+python3-numpy導入、再検査。新Run 52087138715 queued。
 - Object graph audit Run 52087001585：既存testが`row.status==='candidate'||row.approved===false`という旧コードの文字列一致を要求し失敗。実際のfail-closed承認条件を緩和せず、commit b1a6ffa6で候補除外・approved false除外・map_tile/map_assembly approved true必須を別々に検証するよう修正。新Run 52087155345 queued。
 - 並列でREG04/05/07 Run 52087012571/560/593 success、map preview bundle Run 52087012614 success。isolated integration Run 52087012692 in_progress。未承認配置なし、写実審査0件。
+
+## 2026-12-27 Blender試作バッチ復旧と承認未定義回帰
+- 失敗Run 52086896711の全7レーン原因はBlender 4.0.2 glTF exporterの`ModuleNotFoundError: No module named 'numpy'`。現行workflowにBlender内NumPy確認と不足時のみpython3-numpy導入が反映済み。
+- 修正版Run 52087138715：照会時road/terrain/vegetationの3レーンsuccess、detail/water/relief/transitionはin_progress。全66件×3LODの完了はまだ未確定。
+- オブジェクトグラフRun 52087155345、統合Run 52087155313、REG04/05/07 Run 52087155382/339/348、並列資産回帰Run 52087155371はsuccess。
+- `dev2-modules/objects/map-studio/placement-compile.test.mjs`（commit 4e1fd3f4）に`approved`が未定義でもmapPreviewObjectsと直接compilePlacements双方で拒否する回帰テストを追加。テスト追加後のCI結果は未確認。
+- 幾何GLB試作は正式な写実候補ではない。正式承認0件、2D配置/3D公開未実施を維持。
