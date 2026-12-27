@@ -1,0 +1,66 @@
+name: DEV2 phase one geometry visual evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-geometry-render-evidence.yml'
+      - 'dev2-modules/objects/map-tiles/render_phase1_prototypes.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52087138715
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-geometry-${{ matrix.lane }}
+          path: ${{ runner.temp }}/phase1-input
+      - name: Verify and reuse Blender; install only if missing
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 480s sudo apt-get -o Acquire::Retries=1 install -y blender
+          fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 240s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
+          fi
+          blender --version | head -n 2
+      - name: Render one preview for each geometry-only GLB
+        run: |
+          mkdir -p "$RUNNER_TEMP/phase1-images"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/render_phase1_prototypes.py -- --input "$RUNNER_TEMP/phase1-input" --output "$RUNNER_TEMP/phase1-images"
+      - name: Verify render evidence count and unapproved status
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'phase1-images'
+          evidence=json.loads((root/'evidence.json').read_text())
+          expected=[x for x in json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())['tasks'] if x['lane']==os.environ['LANE']]
+          assert len(evidence['items'])==len(expected)
+          assert {x['candidateId'] for x in evidence['items']}=={x['proposedCandidateId'] for x in expected}
+          for item in evidence['items']:
+              assert item['geometryOnly'] is True and item['photorealApproved'] is False and item['placementAllowed'] is False
+              assert (root/item['image']).stat().st_size>1000
+          print('GEOMETRY_RENDER_EVIDENCE',os.environ['LANE'],len(expected))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-unapproved-geometry-renders-${{ matrix.lane }}
+          path: ${{ runner.temp }}/phase1-images/
+          retention-days: 21
