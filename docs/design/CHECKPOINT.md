@@ -1,3 +1,9 @@
+## 2026-12-28 — 7種類×3LOD 実GLB仮配置済み独立3Dフィールド
+- Run 52128432650から7候補の実GLB artifactを回収。7種類×near/mid/far=21 GLBを使用して初期配置済み独立プレビュー `dev2_preplaced_3d_field.zip` を会話添付で作成。
+- `field.html` は7種類初期配置、2Dピン移動と3D座標同期、LOD切替、個別/一括撤去、再配置、座標JSON出力を実装。ローカルHTTPサーバーとThree.js CDNが必要。
+- **未完了**: 既存ゲーム本体の2D保存/3D公開との統合、実ブラウザ/Pixel実機検証、品質合格。独立プレビューを本番統合済みと表現しない。正式承認0、ゲーム本体への正式配置0。
+- 仮承認契約CI 52133287054、52133449929 completed/success。旧DEV/STAGE/PROD/MAIN/OW変更なし。
+
 ## 2026-12-28 — 仮承認GLBの独立2D/3Dプレビュー画面追加
 - `dev2-modules/objects/map-tiles/temporary-approval/preview-studio.html` を追加（409afe52、import map修正04a07e77）。ブラウザでユーザー選択GLBを読み込み、2Dドラッグ配置、Three.js 3D表示、個別/一括撤去、JSON座標保存/復元、同名GLB差替え時の座標保持を実装。
 - 正式registryや本番マップへの書込みは行わない。開発専用・品質未合格扱い。既存オブジェクト一覧・正式2D保存・既存3Dビューアへの統合は未完了。
