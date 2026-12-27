@@ -8,14 +8,14 @@ runs:
       run: |
         set -euo pipefail
         if ! command -v blender >/dev/null 2>&1; then
-          sudo apt-get update
-          sudo apt-get install -y blender
+          timeout 180s sudo apt-get update -qq
+          timeout 600s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y blender
         fi
         if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
           # APT NumPy may not be visible to Blender's embedded Python; verify again.
           if ! dpkg-query -W -f='${Status}' python3-numpy 2>/dev/null | grep -q 'install ok installed'; then
-            sudo apt-get update
-            sudo apt-get install -y python3-numpy
+            timeout 180s sudo apt-get update -qq
+            timeout 300s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
           fi
         fi
         if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
