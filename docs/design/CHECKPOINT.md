@@ -1,3 +1,9 @@
+## 2026-12-27 汎用マネキン可変体型バッチの実装
+- 開発コミット e77a6b08：body_parameters.py と test_body_parameters.py、独立CI dev2-mannequin-body-parameters.yml を追加。生成スクリプトは --height-cm / --mass-kg / --build-type (slim,standard,muscular,large) を受け取り、骨長・肩腰幅・軟部組織の楕円断面をパラメータ調整。既定値は女性170cm/65kg、男性180cm/78kg。身長120〜210cm、体重30〜150kgを入力検証。
+- 体重→形状は暫定的な体積比による近似であり、実測人体統計・物理質量計算・筋骨格変形ではない。既存メッシュは楕円の工学試作で写実未合格。骨格IDは保持し、共通アクションの本格リターゲットと関節制約のBlender実適用は未実装。
+- 次：生成CIで異なる身長/体格のGLB・3方向PNGを比較、骨長とメッシュ整合性を確認。解剖学的関節可動域とIKの実装は別工程。画像認識はマネキンパラメータ推定・テクスチャ適用に使い、ゼロからの3D復元はしない。
+- 地形V2 Run 52108646537 と人物CI Run 52110036159 / 52110036151 / 52110036125 / 52110036144 は success。ただし品質承認は別途必要。
+
 ## 2026-12-27 汎用女性マネキンと画像認識バッチのモード分離
 - 既存の `female-reference-mannequin-001` は参照整合性維持のためIDを変更せず、表示名・種別を「汎用女性マネキン（人体可動検証用）」に変更。楕円メッシュの既存GLBは generic_mannequin / 未承認・配置不可として扱う。過去Artifactのファイル名 female_lod*.glb は維持し、既存履歴・共有資産は保護。
 - `female_reference_candidate.json` は generic_mannequin と明示し、画像認識無効・元画像一致評価対象外。画像認識バッチ `image_regression_batch.py` は reference_candidate モードだけを受け付け、generic_mannequin での採点を拒否する。回帰履歴は誤った候補に記録しない。
