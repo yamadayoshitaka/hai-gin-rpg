@@ -1,0 +1,65 @@
+name: DEV2 world 200 sector topology QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-world-sector-topology-qa.yml'
+      - 'dev2-modules/objects/map-tiles/world-200-sector-plan.json'
+permissions:
+  contents: read
+jobs:
+  sector-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [unique-coverage, coastline-connectivity, inland-islands, safe-placement]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Validate independent world topology contract
+        env:
+          CHECK: ${{ matrix.check }}
+        run: |
+          python3 - <<'PY'
+          import json,os,collections
+          from pathlib import Path
+          p=Path('dev2-modules/objects/map-tiles/world-200-sector-plan.json')
+          data=json.loads(p.read_text())
+          cells=data['sectors']; lookup={(x['col'],x['row']):x for x in cells}
+          assert len(cells)==200 and len(lookup)==200
+          assert data['grid']['columns']==20 and data['grid']['rows']==10
+          assert set(lookup)=={(x,y) for x in range(20) for y in range(10)}
+          check=os.environ['CHECK']
+          warnings=[]
+          if check=='unique-coverage':
+              assert len({x['id'] for x in cells})==200
+              assert sum(data['counts'].values())==200
+              assert dict(collections.Counter(x['kind'] for x in cells))==data['counts']
+          if check=='safe-placement':
+              assert all(x['planningOnly'] is True and x['placementSource']=='2D_SAVE_ONLY' and x['approvedObjects']==[] for x in cells)
+          if check=='coastline-connectivity':
+              for x in cells:
+                  if x['kind']!='coast':continue
+                  neighbors=[lookup.get((x['col']+dx,x['row']+dy)) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))]
+                  types={n['kind'] for n in neighbors if n}
+                  if not {'mainland','ocean'}.issubset(types):warnings.append({'sector':x['id'],'issue':'coast_not_adjacent_to_both_land_and_sea','neighbors':sorted(types)})
+          if check=='inland-islands':
+              for x in cells:
+                  if x['kind']!='island':continue
+                  neighbors=[lookup.get((x['col']+dx,x['row']+dy)) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))]
+                  if any(n and n['kind']=='mainland' for n in neighbors):warnings.append({'sector':x['id'],'issue':'island_adjacent_to_mainland'})
+          out=Path('sector-qa');out.mkdir(exist_ok=True)
+          (out/(check+'.json')).write_text(json.dumps({'check':check,'passed':not warnings,'warnings':warnings,'count':len(warnings)},ensure_ascii=False,indent=2))
+          print(f'{check}: {len(warnings)} topology warnings; blueprint remains NON-AUTHORITATIVE')
+          if warnings: raise SystemExit('Topology draft needs correction before 2D synchronization')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-sector-topology-${{ matrix.check }}
+          path: sector-qa/
+          retention-days: 14
