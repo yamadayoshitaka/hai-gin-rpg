@@ -50,8 +50,14 @@ for item in items:
   cid=item['proposedCandidateId'];key=cid.replace('P1_','').replace('_V2_REDESIGN','')
   feedback=diagnostics.get(cid,{})
   actions=set(feedback.get('regressionActions',[]))
+  detail_fix='increase_visible_geometry_structure_and_silhouette' in actions
+  tone_fix='increase_material_color_variation_and_surface_detail' in actions
+  relief_fix='improve_surface_relief_and_light_response' in actions
   rng=random.Random(cid+lod+':redesign:'+str(args.revision));level={'near':1,'mid':.5,'far':.22}[lod]
   earth=mat('earth',(.30,.24,.16));rock=mat('weathered_stone',(.36,.34,.32))
+  if tone_fix and args.revision:
+   earth.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.30+.025*args.revision,.24,.16,1)
+   rock.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.36,.34+.015*args.revision,.32,1)
   grass=mat('foliage',(.16,.31,.12),.68 if args.revision and actions else .75);water=mat('water',(.05,.23,.35),.16)
   if args.revision and actions:
    for material in (earth,rock,grass):
@@ -64,7 +70,7 @@ for item in items:
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
-    amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)*(1.15 if actions else 1)
+    amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)*(1.35 if relief_fix else 1.15 if actions else 1)
     base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
     ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
     # Geometry + material diversity is candidate-specific, not exposure-only.
@@ -85,7 +91,7 @@ for item in items:
      v=math.sin(cx*5.4+cy*2.1)+math.sin(cx*2.6-cy*6.3)
      poly.material_index=1+(0 if v<-.35 else 1 if v<.65 else 2)
     # Surface scatter uses actual meshes, LOD-scaled and seeded deterministically.
-    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7)*(1+.10*args.revision)*(1.2 if actions else 1))
+    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7)*(1+.10*args.revision)*(1.4 if detail_fix else 1.2 if actions else 1))
     if key in ('GRAVEL','VOLCANIC_ASH','LEAF_LITTER','MOSS_GROUND','WETLAND','FARMLAND'):
      for k in range(scatter_n):
       x=rng.uniform(-1.85,1.85);y=rng.uniform(-1.85,1.85)
