@@ -17,7 +17,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ inputs.mode || 'structure' }}
+      MODE: ${{ inputs.mode || 'fit-five' }}
       PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || 'preset_silver_structure_r1.json' }}
     steps:
       - uses: actions/checkout@v4

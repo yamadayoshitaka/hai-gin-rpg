@@ -1,1 +1,1 @@
-reference-fit-five trigger 2026-12-28; do not publish; preserve existing assets
+reference-fit-five trigger 2026-12-28 05; review only
