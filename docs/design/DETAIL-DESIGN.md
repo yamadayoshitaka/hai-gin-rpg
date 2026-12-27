@@ -1,3 +1,9 @@
+## 2026-12-28 198 GLB 7-lane GitHub audit (93ee3c85)
+- Actions 52125985595: 7/7 success, 7 artifacts unexpired (2027-01-17 UTC); head ca565392. CI technical success only.
+- Source-backed pilot 7 candidates / 21 unique LOD slots, 30 GLB outputs including nine revised outputs, 40 PNG documented; formal approval/registry/2D/3D all zero. 59 candidate slots pending.
+- Review evidence: source-backed-pilot/REVIEW.md and qa-result.json. No fresh ZIP pixel review, new GLB generation, visual revision, or mobile benchmark in this audit.
+- New audit record: docs/design/DEV2-198-AUDIT-20261228.md. Preserve quality gates, five-revision limit, legacy branches and histories. Do not place or walk before formal approval.
+
 ## 2026-12-27 DEV2 198 実ソース再設計・ローカル実GLB/画像審査
 - 旧V1/V2候補・5回履歴は保護。真の写真PBR/実モデルを使う別設計V3_SOURCE_REDESIGNとして7独立系統代表（66枠のうち7枠）を実生成。Blender 4.3.2で近中遠21 GLB、道/草境界/川の修正9 GLB、計30ファイル・40再読込Cycles画像を生成し、全SHA・埋込素材寸法・三角形予算・画像デコード検査を通過。
 - 外観のみ大型岩1枠合格水準、6枠保留/不合格。正式承認0、2D配置0、公開0、Pixel 8a実測未確認。残59枠は源素材と固有造形待ち。木原本回収済、旧LODは樹冠欠落のため不可。198全体/歩行フィールドの完成ではない。
