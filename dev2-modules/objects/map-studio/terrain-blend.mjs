@@ -85,7 +85,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   if(hasGlow)shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance *= terrainSample(emissiveMap,true).rgb;');
   mat.userData.terrainShaderCompiled={version:'v20-registered-emission',hasWarp:shader.fragmentShader.includes('fract((terrainXZ+warp)/4.)'),hasAtlas:shader.fragmentShader.includes('terrainSample(map)'),hasTerrainIndex:shader.fragmentShader.includes('uniform sampler2D terrainIndex')};
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v19-continuous-warp-'+(fixedIndex??'ground')+'-uv-'+authoredUV.join(',')+'-ids-'+ids.length+'-glow-'+hasGlow;
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v20-registered-emission-'+(fixedIndex??'ground')+'-uv-'+authoredUV.join(',')+'-ids-'+ids.length+'-glow-'+hasGlow;
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();glow?.dispose();});
  return mat;
