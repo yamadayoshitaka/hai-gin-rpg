@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { createPreviewRegistry } from './preview_registry.js';
+const registry = createPreviewRegistry();
+assert.equal(registry.list().length,0);
+registry.add({id:'FOREST_GRASS_CLUMPS_V2',lod:'near',glbUrl:'/preview/grass-r1.glb'});
+registry.place('FOREST_GRASS_CLUMPS_V2','near',{x:12,y:3,z:7});
+registry.replaceGlb('FOREST_GRASS_CLUMPS_V2','near','/preview/grass-r2.glb',2);
+assert.deepEqual(registry.list()[0].placement,{x:12,y:3,z:7});
+assert.equal(registry.list()[0].qualityApproved,false);
+assert.equal(registry.list()[0].sourceRevision,2);
+assert.equal(registry.remove('FOREST_GRASS_CLUMPS_V2','near'),true);
+assert.equal(registry.list().length,0);
+registry.add({id:'BOULDER',lod:'mid',glbUrl:'/preview/boulder.glb'});
+assert.equal(registry.clear(),1);
+assert.equal(registry.list().length,0);
+assert.throws(()=>registry.add({id:'BAD',lod:'near',glbUrl:'/bad.txt'}));
+assert.throws(()=>registry.add({id:'BAD',lod:'near',glbUrl:'/bad.glb',qualityApproved:true}));
+console.log('temporary preview registry contract PASS');
