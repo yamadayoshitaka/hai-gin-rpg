@@ -6,7 +6,9 @@ from pathlib import Path
 from io import BytesIO
 from PIL import Image
 import numpy as np
-P=argparse.ArgumentParser();P.add_argument('--artifacts',type=Path,required=True);P.add_argument('--output',type=Path,required=True);P.add_argument('--candidate',choices=['LEAF_LITTER','BOULDER','FERN','RIVERBANK','PATH_FOOT','FOREST_GRASS','SCATTERED_PEBBLES']);a=P.parse_args()
+P=argparse.ArgumentParser();P.add_argument('--artifacts',type=Path,required=True);P.add_argument('--output',type=Path,required=True);P.add_argument('--candidate',choices=['LEAF_LITTER','BOULDER','FERN','RIVERBANK','PATH_FOOT','FOREST_GRASS','SCATTERED_PEBBLES','RIVERBANK_CHANNEL_V2','PATH_FOOT_CARVED_V2','FOREST_GRASS_CLUMPS_V2']);a=P.parse_args()
+NEW={'RIVERBANK_CHANNEL_V2':'RIVERBANK','PATH_FOOT_CARVED_V2':'PATH_FOOT','FOREST_GRASS_CLUMPS_V2':'FOREST_GRASS'}
+if a.candidate in NEW:a.candidate=NEW[a.candidate]
 sha=lambda b:hashlib.sha256(b).hexdigest()
 IDs={'forest':17887156598,'road':17887276669,'sparse':17886963789,'rock':17896046426,'boulder':17892448131,'fern':17897414744,'grass':17898651847,'mountain':17898955229}
 REQUIRED={'LEAF_LITTER':['forest'],'BOULDER':['boulder'],'FERN':['fern'],'RIVERBANK':['road','rock'],'PATH_FOOT':['forest','road','grass'],'FOREST_GRASS':['forest','sparse','grass'],'SCATTERED_PEBBLES':['road','rock']}
