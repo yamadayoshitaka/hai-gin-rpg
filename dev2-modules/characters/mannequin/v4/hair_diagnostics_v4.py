@@ -37,3 +37,21 @@ def analyze(hair_on, hair_off, landmarks, threshold=.065):
                                   if mask.any() else None),
             "mean_render_difference":float(delta.mean()),
             "method":"Paired GLB renders; silhouette proxy, not segmentation or identity match"}
+
+def save_difference_mask(hair_on,hair_off,landmarks,output,threshold=.065):
+    """Save full-resolution visual evidence for manual hair-silhouette review.
+
+    Pixels outside the same landmark ROI remain zero; this is a render
+    difference mask, NOT a semantic hair segmentation.
+    """
+    on=np.asarray(Image.open(hair_on).convert("RGB"),dtype=np.float32)/255
+    off=np.asarray(Image.open(hair_off).convert("RGB"),dtype=np.float32)/255
+    if on.shape!=off.shape or on.ndim!=3 or on.shape[2]!=3:
+        raise ValueError("Mismatched paired renders")
+    roi=analyze(hair_on,hair_off,landmarks,threshold)["roi_pixels"]
+    x0,y0,x1,y1=roi
+    mask=np.zeros(on.shape[:2],dtype=np.uint8)
+    delta=np.mean(np.abs(on[y0:y1,x0:x1]-off[y0:y1,x0:x1]),axis=2)
+    mask[y0:y1,x0:x1]=np.where(delta>threshold,255,0).astype(np.uint8)
+    Image.fromarray(mask).save(output)
+    return int(np.count_nonzero(mask))
