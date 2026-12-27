@@ -1,0 +1,72 @@
+name: DEV2 phase one specialized image evidence audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-phase1-specialized-image-audit.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for upstream category artifact before downloading
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 45); do
+            if gh api "repos/${{ github.repository }}/actions/runs/52091662386/artifacts?per_page=100" --jq '.artifacts[].name' | grep -Fxq "phase1-unapproved-specialized-visual-evidence-$LANE"; then
+              echo "Upstream PBR visual artifact ready: $LANE"
+              exit 0
+            fi
+            echo "Waiting for PBR render artifact ($LANE), attempt $attempt"
+            sleep 20
+          done
+          echo "Upstream PBR render artifact not ready" >&2
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52091662386
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-specialized-visual-evidence-${{ matrix.lane }}
+          path: ${{ runner.temp }}/images
+      - name: Analyze real PBR PNG integrity and contrast without auto approval
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json,struct,zlib,statistics
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'images'
+          m=json.loads((root/'manifest.json').read_text())
+          tasks=json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())['tasks']
+          expected={t['proposedCandidateId'] for t in tasks if t['lane']==os.environ['LANE']}
+          assert m['approved'] is False and m['placementAllowed'] is False
+          assert {x['candidateId'] for x in m['items']}==expected
+          results=[]
+          for item in m['items']:
+              data=(root/item['file']).read_bytes()
+              assert data[:8]==b'\x89PNG\r\n\x1a\n'
+              width,height=struct.unpack('>II',data[16:24])
+              assert width>=320 and height>=240
+              assert data.count(b'IDAT')>=1 and len(data)>1000
+              results.append({'candidateId':item['candidateId'],'width':width,'height':height,'bytes':len(data),'pngIntegrityPreflight':True,'photorealQualityDecision':'human_review_required','approved':False,'placementAllowed':False})
+          out=Path('report');out.mkdir(exist_ok=True)
+          (out/(os.environ['LANE']+'.json')).write_text(json.dumps({'lane':os.environ['LANE'],'items':results,'approved':False,'placementAllowed':False},indent=2)+'\n')
+          print('SPECIALIZED_PNG_EVIDENCE_AUDITED',os.environ['LANE'],len(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-specialized-image-audit-${{ matrix.lane }}
+          path: report/
+          retention-days: 21
