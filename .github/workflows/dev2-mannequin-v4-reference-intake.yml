@@ -1,0 +1,23 @@
+name: DEV2 mannequin V4 reference intake safety
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v4/register_reference.py'
+      - 'dev2-modules/characters/mannequin/v4/fit_landmarks.py'
+      - 'dev2-modules/characters/mannequin/v4/test_*reference.py'
+      - 'dev2-modules/characters/mannequin/v4/test_fit_landmarks.py'
+      - '.github/workflows/dev2-mannequin-v4-reference-intake.yml'
+  workflow_dispatch:
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test fail-closed intake and bounded fitting
+        run: |
+          cd dev2-modules/characters/mannequin/v4
+          python -m unittest test_register_reference test_fit_landmarks -v
