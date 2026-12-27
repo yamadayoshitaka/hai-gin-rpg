@@ -42,7 +42,7 @@ for item in manifest["outputs"]:
         light.data.size = size
         light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE" if bpy.app.version < (4, 2, 0) else "BLENDER_EEVEE_NEXT"
+    scene.render.engine = "CYCLES"\n    scene.cycles.device = "CPU"\n    scene.cycles.samples = 12
     scene.render.resolution_x = 768
     scene.render.resolution_y = 576
     scene.render.resolution_percentage = 100
