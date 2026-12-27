@@ -10,7 +10,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 7
@@ -18,6 +18,22 @@ jobs:
         lane: [terrain, relief, vegetation, water, road, transition, detail]
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for upstream category artifact before downloading
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 45); do
+            if gh api "repos/${{ github.repository }}/actions/runs/52089255598/artifacts?per_page=100" --jq '.artifacts[].name' | grep -Fxq "phase1-unapproved-pbr-visual-evidence-$LANE"; then
+              echo "Upstream PBR visual artifact ready: $LANE"
+              exit 0
+            fi
+            echo "Waiting for PBR render artifact ($LANE), attempt $attempt"
+            sleep 20
+          done
+          echo "Upstream PBR render artifact not ready" >&2
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           run-id: 52089255598
