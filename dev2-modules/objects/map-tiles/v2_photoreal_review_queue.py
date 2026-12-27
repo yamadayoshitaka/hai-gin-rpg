@@ -11,6 +11,16 @@ manifest=json.loads((a.evidence_dir/"render-evidence-manifest.json").read_text()
 combined=json.loads(a.combined.read_text())
 assert manifest["lane"]==combined["lane"] and manifest["approved"] is False
 diagnostics={x["candidateId"]:x for x in combined["candidates"]}
+# Deterministic triage hypotheses are NOT AI vision verdicts. Actual PNG review remains mandatory.
+LANE_FAILURES={
+ "terrain":("flat_uniform_ground","introduce_biome_specific_ground_material_and_microgeometry"),
+ "relief":("smooth_undifferentiated_geology","differentiate_erosion_strata_silhouette_and_rock_snow"),
+ "vegetation":("symbolic_foliage_geometry","replace_primitives_with_species_specific_leaf_branch_meshes"),
+ "water":("opaque_flat_water","improve_water_normals_refraction_and_shoreline_geometry"),
+ "road":("uniform_path_surface","add_ruts_wear_aggregate_and_bank_transitions"),
+ "transition":("hard_material_boundary","blend_adjacent_biomes_with_geometry_and_material_masks"),
+ "detail":("simplified_landmark_geometry","replace_placeholder_forms_with_anatomically_plausible_shapes")
+}
 rows=[]
 seen=set()
 for item in manifest["results"]:
@@ -27,6 +37,12 @@ for item in manifest["results"]:
   "technicalImagePass":qa["technicalImagePass"],
   "mobileStaticScreenPass":qa["mobileStaticScreenPass"],
   "recommendedRepairs":qa["regressionActions"],
+  "visualTriageHypothesis":LANE_FAILURES[manifest["lane"]][0],
+  "visualTriageRepair":LANE_FAILURES[manifest["lane"]][1],
+  "visualTriageSource":"prior actual-render seven-lane review; requires new PNG verification",
+  "aiVisualReviewStatus":"awaiting_actual_image_inspection",
+  "aiVisualReviewEvidence":None,
+  "lodReviewStatus":{"near":"pending","mid":"pending","far":"pending"},
   "photorealReview":"pending","humanReviewEvidence":None,
   "photorealApproved":False,"placementAllowed":False,"twoDWriteAllowed":False})
 assert seen==set(diagnostics)
