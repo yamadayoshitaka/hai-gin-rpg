@@ -98,8 +98,29 @@ def ground(lod,kind,fn=height,scale=4):
    z=j*n+i;f.append((z,z+1,z+n+1,z+n))
  return mesh(kind+' terrain',v,f,mat_photo(kind,lod),uv)
 def blended_ground(lod,mode):
+ # Revision 4: repair the actual ground substrate, not only grass count.
+ # Preserve verified photographic PBR inputs while suppressing the white
+ # atlas/substrate contamination through a separate soil/forest material.
  use('forest');use('road' if mode=='PATH_FOOT' else 'sparse')
- return ground(lod,mode)
+ if a.revision<4:return ground(lod,mode)
+ o=ground(lod,'forest' if mode=='FOREST_GRASS' else 'road')
+ m=o.data.materials[0]
+ bs=m.node_tree.nodes.get('Principled BSDF')
+ tex=next((n for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and
+           any(l.from_node==n and l.to_socket==bs.inputs['Base Color'] for l in m.node_tree.links)),None)
+ if tex:
+  # Convert overly bright pixels to darker organic soil, retaining
+  # the photographic spatial variation instead of a flat replacement.
+  ramp=m.node_tree.nodes.new('ShaderNodeValToRGB')
+  ramp.color_ramp.elements[0].position=.08
+  ramp.color_ramp.elements[0].color=(.055,.063,.036,1)
+  ramp.color_ramp.elements[1].position=.90
+  ramp.color_ramp.elements[1].color=(.24,.27,.13,1)
+  rgb=m.node_tree.nodes.new('ShaderNodeRGBToBW')
+  m.node_tree.links.new(tex.outputs['Color'],rgb.inputs['Color'])
+  m.node_tree.links.new(rgb.outputs['Val'],ramp.inputs['Fac'])
+  m.node_tree.links.new(ramp.outputs['Color'],bs.inputs['Base Color'])
+ return o
 def grass_scatter_r1(lod,mode):
  rng=random.Random(2178)
  # Use entire photographed/textured model elements. Never random card removal.
@@ -131,7 +152,7 @@ def grass_scatter(lod,mode):
  rng=random.Random(2178);v=[];faces=[];uv=[]
  # Nested clump and blade prefixes preserve positions at LOD changes.
  # Each blade has three cross-sections and a tip, ridged across its width.
- count=({'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
+ count=({'near':560,'mid':195,'far':85} if a.revision>=4 else {'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
  for i in range(count):
   if i%6==0:
    for retry in range(80):
@@ -178,7 +199,11 @@ def water(lod):
  bs.inputs['Roughness'].default_value=.16
  bs.inputs['IOR'].default_value=1.333
  bs.inputs['Transmission Weight'].default_value=.90
- if a.revision>=3:
+ if a.revision>=4:
+  bs.inputs['Base Color'].default_value=(.045,.095,.075,1)
+  bs.inputs['Roughness'].default_value=.11
+  bs.inputs['Transmission Weight'].default_value=.97
+ elif a.revision>=3:
   # Water remains dielectric, not an opaque painted blue/grey surface.
   bs.inputs['Base Color'].default_value=(.12,.23,.18,1)
   bs.inputs['Roughness'].default_value=.19
