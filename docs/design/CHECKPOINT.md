@@ -1051,3 +1051,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 既存のDEV2 phase one CC0 PBR source acquisition Run 52088234487は7/7 success、7レーン分の写真PBRソースartifact（約1.5〜3.2MB/レーン）を保存。素材の取得とGLBへの埋め込みは別工程。
 - commit 69126597で`download_phase1_cc0_pbr.py`を追加。Poly Haven公式APIから候補テクスチャの実画像を取得し、SHA256・元URL・ライセンス参照・未承認フラグをmanifestに記録する独立試行。commit 6820c541で7並列workflow`dev2-phase1-pbr-source-trials.yml`を追加、Run 52088343748 queued/in_progress（結果未確認）。
 - 取得したCC0写真PBRはまだ新規66 GLBに適用されていない。正式承認0件、2D正式配置0件。レジストリ、旧環境は変更しない。
+
+## 2026-12-27 PBRテクスチャ付きGLB実生成バッチ
+- CC0 PBR source trial downloads Run 52088343748は7/7 success。形状プレビューRun 52087902293も7/7 success。
+- commit e8c2828d：`build_phase1_pbr_trials.py`を新設。実取得したDiffuse/Rough/NormalのSHA256を再検証し、Blenderマテリアルへ接続、GLBにテクスチャ埋め込み、66候補×3LODを独立出力する。UV欠落時は暫定UVを付与。
+- commit eb1fc4a1：`dev2-phase1-pbr-glb-trials.yml`を7カテゴリ並列化。198 GLBの構造とmaterials/textures/imagesの存在を検査、未承認artifactとして保存。Run 52088514872 in_progress、生成成功未確認。
+- このバッチはgeneric geometryへのPBR試行であり、カテゴリ固有の写実造形・多角度実画像審査・Pixel 8a性能評価を満たさない。registry変更、品質自動承認、2D配置は実施しない。
