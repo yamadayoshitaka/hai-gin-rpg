@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dev2-held-redesign-infrastructure-recovery
+  group: dev2-held-redesign-infrastructure-recovery-four
   cancel-in-progress: false
 jobs:
   originals:
@@ -30,7 +30,19 @@ jobs:
       fail-fast: false
       max-parallel: 7
       matrix:
-        key: [snow, sand, shrub]
+        include:
+          - key: snowmountain
+            source: Snow006
+            group: rock-mountain
+          - key: ice
+            source: Snow006
+            group: other-terrain
+          - key: mud
+            source: Ground083
+            group: other-terrain
+          - key: wasteland
+            source: Ground109
+            group: other-terrain
     env:
       KEY: ${{ matrix.key }}
       NATURE: dev2-modules/objects/unified/engine/nature
@@ -58,6 +70,15 @@ jobs:
           p=Path(os.environ['RUNNER_TEMP'])/'held-redesign'/'attempt.json'
           p.write_text(json.dumps({'id':r['id'],'key':key,'previousCycle':expected,'attemptCycle':expected+1,'previousRevision':r['candidateRevision'],'sourceCommit':os.environ['GITHUB_SHA'],'approvalAllowed':False,'registrationAllowed':False,'pendingManualReview':True},indent=2))
           PY
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/nature-pbr
+          key: dev2-held-recovery-v1-${{ runner.os }}-${{ matrix.source }}
+          restore-keys: |
+            dev2-nature-cc0-source-v2-${{ runner.os }}-${{ matrix.source }}-
+            dev2-nature-cc0-source-v2-${{ runner.os }}-Snow006-
+            dev2-nature-cc0-source-v2-${{ runner.os }}-Rock051-
+            dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.group }}-
       - name: Verify original licensed photo inputs
         run: |
           python -c 'import PIL' || python -m pip install Pillow
