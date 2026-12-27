@@ -1000,3 +1000,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `object-graph.mjs`（commit 73c19918）でmap_tile/map_assemblyの2Dプレビュー解決に`approved===true`を必須化。承認値未定義を許可しない。
 - `map-studio/compile.mjs`（commit 5c179044）で直接コンパイラ経由でもregistry形状のmap_tile/map_assemblyは`approved!==true`を拒否。旧legacy fixture（categoryIdなし）の互換性は維持。回帰CIはRun 52087001559/52087001585等がqueued/in_progressで結果待ち。
 - 未承認候補の正式配置、旧DEV/PROD/MAIN変更、品質基準の緩和はなし。
+
+## 2026-12-27 並列障害解析・復旧（NumPy・回帰テスト）
+- Blender Run 52086896711：全7レーン失敗。apt 404は解消しBlender 4.0.2起動成功。実ログで`io_scene_gltf2`の`import numpy`が`ModuleNotFoundError`となりGLB exportに到達せず。commit 709b5774：Blender Python内でNumPy importを事前検査し、欠落時のみapt update+python3-numpy導入、再検査。新Run 52087138715 queued。
+- Object graph audit Run 52087001585：既存testが`row.status==='candidate'||row.approved===false`という旧コードの文字列一致を要求し失敗。実際のfail-closed承認条件を緩和せず、commit b1a6ffa6で候補除外・approved false除外・map_tile/map_assembly approved true必須を別々に検証するよう修正。新Run 52087155345 queued。
+- 並列でREG04/05/07 Run 52087012571/560/593 success、map preview bundle Run 52087012614 success。isolated integration Run 52087012692 in_progress。未承認配置なし、写実審査0件。
