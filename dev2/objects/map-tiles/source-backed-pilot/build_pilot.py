@@ -131,13 +131,13 @@ def grass_scatter(lod,mode):
  rng=random.Random(2178);v=[];faces=[];uv=[]
  # Nested clump and blade prefixes preserve positions at LOD changes.
  # Each blade has three cross-sections and a tip, ridged across its width.
- count={'near':390,'mid':145,'far':67}[lod]
+ count=({'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
  for i in range(count):
   if i%6==0:
    for retry in range(80):
     cx=rng.uniform(-1.88,1.88);cy=rng.uniform(-1.88,1.88)
-    if mode=='PATH_FOOT' and abs(cx-.3*math.sin(cy*1.45))>.55:break
-    if mode=='FOREST_GRASS' and cx+.27*math.sin(cy*1.8)>.08:break
+    if mode=='PATH_FOOT' and abs(cx-.3*math.sin(cy*1.45))>(.43 if a.revision>=3 else .55):break
+    if mode=='FOREST_GRASS' and cx+.27*math.sin(cy*1.8)>(-.12 if a.revision>=3 else .08):break
    else:continue
   x=cx+rng.uniform(-.12,.12);y=cy+rng.uniform(-.12,.12);angle=rng.random()*math.tau
   h=rng.uniform(.07,.23);width=rng.uniform(.009,.021);bend=rng.uniform(.025,.16);z=height(x,y)-.005
@@ -178,7 +178,11 @@ def water(lod):
  bs.inputs['Roughness'].default_value=.16
  bs.inputs['IOR'].default_value=1.333
  bs.inputs['Transmission Weight'].default_value=.90
- if a.revision>=2:
+ if a.revision>=3:
+  # Water remains dielectric, not an opaque painted blue/grey surface.
+  bs.inputs['Base Color'].default_value=(.12,.23,.18,1)
+  bs.inputs['Roughness'].default_value=.19
+ elif a.revision>=2:
   bs.inputs['Base Color'].default_value=(.62,.78,.71,1)
   bs.inputs['Roughness'].default_value=.09
  n={'near':32,'mid':16,'far':8}[lod];verts=[];faces=[];uv=[]
@@ -202,7 +206,7 @@ def build(lod):
   source('boulder',extent=2.6,target=LIMIT[lod]-10)
  elif c=='FERN':
   # use one single original plant, not whole vendor array; retain near/mid silhouette.
-  source('fern',choice='_a',extent=.65,target=LIMIT[lod])
+  source('fern',choice='_a',extent=.65,target={'near':780,'mid':420,'far':180}[lod] if a.revision>=2 else LIMIT[lod])
  elif c=='LEAF_LITTER':
   ground(lod,'forest',scale=4)
  elif c=='SCATTERED_PEBBLES':
