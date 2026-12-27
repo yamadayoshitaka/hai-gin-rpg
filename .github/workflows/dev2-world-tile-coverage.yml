@@ -1,0 +1,60 @@
+name: DEV2 world tile coverage parallel audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-world-tile-coverage.yml'
+      - 'dev2-modules/objects/map-tiles/world-tile-catalog.json'
+permissions:
+  contents: read
+jobs:
+  world-tile-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        category: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Audit planned world tile coverage without registering or approving
+        env:
+          TILE_CATEGORY: ${{ matrix.category }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          doc=json.loads((root/'map-tiles/world-tile-catalog.json').read_text())
+          rows=json.loads((root/'registry.json').read_text())['items']
+          recipes=json.loads((root/'unified/engine/nature/recipes.json').read_text())['items']
+          category=os.environ['TILE_CATEGORY']
+          items=[x for x in doc['items'] if x['category']==category]
+          assert items and len({x['id'] for x in doc['items']})==len(doc['items'])
+          assert len(doc['items'])==91
+          assert len(items)==doc['counts'][category]
+          assert all(x['definitionStatus']=='planned' and x['approved'] is False and x['placementAllowed'] is False for x in items)
+          known={x['key'] for x in recipes}
+          candidates={x['id'] for x in rows}
+          aliases={'soil':'road','gravel':'road','mountain':'snowmountain','broadleaf_tree':'tree_volumetric_broadleaf','conifer_tree':'tree_volumetric_conifer','grass_tuft':'grass','wildflower':'flowermeadow','shallow_water':'shallows','sand_beach':'sand','road_straight':'road','guardrail':'field_guardrail','water_surface':'shallows','rock_surface':'rock'}
+          result=[]
+          for item in items:
+              key=item['key']
+              match=aliases.get(key,key)
+              recipe=match in known
+              found=[cid for cid in candidates if cid.upper().endswith('_'+match.upper()) or cid.upper().endswith('_'+match.upper()+'_REVISION') or match.upper() in cid.upper()]
+              result.append({'id':item['id'],'key':key,'recipeExists':recipe,'candidateIds':sorted(found),'approved':False,'placementAllowed':False,'next':'review_existing' if found else 'generate_candidate'})
+          out=Path('world-tile-coverage')
+          out.mkdir(exist_ok=True)
+          (out/(category+'.json')).write_text(json.dumps({'category':category,'planned':len(items),'results':result},ensure_ascii=False,indent=2))
+          print(f'{category}: planned={len(items)}, recipe={sum(x["recipeExists"] for x in result)}, candidate_match={sum(bool(x["candidateIds"]) for x in result)}; no approvals')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-world-tile-coverage-${{ matrix.category }}
+          path: world-tile-coverage/
+          retention-days: 14
