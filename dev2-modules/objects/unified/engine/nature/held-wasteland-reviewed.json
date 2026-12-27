@@ -1,0 +1,67 @@
+{
+  "runId": 52045048944,
+  "sourceCommit": "71a09bcdbde8a134eb01bc09cddc99239d80505b",
+  "items": [
+    {
+      "id": "NATURE_REBUILD_WASTELAND",
+      "key": "wasteland",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
+      "sourceCommit": "71a09bcdbde8a134eb01bc09cddc99239d80505b",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+      "visualApproved": false,
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 5380024,
+          "sha256": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+          "triangles": 19762
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 1351912,
+          "sha256": "4454c03f78c41d07b5ec08dbb7962774e77d180af7f397174e6ea890a2a70437",
+          "triangles": 3600
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 329640,
+          "sha256": "0be543e7de6b50826e83d7c886ecb9a0eb809d4f7a90a34d08062e466d6aa38b",
+          "triangles": 632
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "63ec9452e5206daf72419d3df38da6f95aeab4ce2bd9b0918cf6d9642036656e",
+          "jpgSha256": "8f91ac25ea42074717170ee59b4ced9c32ea55cdee387a3de0a7e5ba1f1d8c71"
+        },
+        "mid": {
+          "pngSha256": "299b406e3ecb9f122e725b0277c4fcfa9b07dd53f5dc6be26708f6c4b3b1e2fb",
+          "jpgSha256": "eb4704be6758b64b94a28a92992ddc941bc66251f4ef5319c48eedcdf4bf37bb"
+        },
+        "far": {
+          "pngSha256": "12a01441ad628e907ec806c0a917fae673565f060ff8061dc6c5b55be42b8804",
+          "jpgSha256": "44e6152e41e87f3329193168d4a8109924ba1d7671f8c7868efd3d400939ee59"
+        },
+        "near-opposite": {
+          "pngSha256": "3c88af9220762d88a16d9a56774f02fb219fe5d51e5ed6b627de60a21a3494a5",
+          "jpgSha256": "9daa4ba3718855b10dc78111e295cd1687a99b7996a427474a7bacb2bd6d7866"
+        },
+        "near-detail": {
+          "pngSha256": "e39ff3f0bcf9f0d60402fe642745d4bc9710da6abed48f335154a9a7200b962b",
+          "jpgSha256": "ce1f89d161b60e0d7d433daf7d065e9db3509d86636910798feb4552b7c4dec9"
+        }
+      },
+      "result": "rejected",
+      "reason": "写真由来の地表・礫の凹凸は改善したが、近景の礫の立体密度と地形の起伏が弱く、近中遠LODで礫の立体差が消える。平板な外周も残る。"
+    }
+  ]
+}
