@@ -14,7 +14,10 @@ def bake(photo,base,correspondences,triangles,out,size=2048):
     src=np.asarray(Image.open(photo).convert("RGB"),dtype=np.uint8)
     atlas=np.asarray(Image.open(base).convert("RGB").resize((size,size)),dtype=np.uint8).copy()
     pts=np.asarray(correspondences,dtype=float)
-    tris=np.asarray(triangles,dtype=int)
+    raw_tris=np.asarray(triangles)
+    if raw_tris.ndim!=2 or raw_tris.shape[1]!=3 or raw_tris.dtype.kind not in "iu":
+        raise ValueError("Triangle indices must be exact integers")
+    tris=raw_tris.astype(np.int64)
     if pts.ndim!=2 or pts.shape[1]!=4 or len(pts)<3 or not np.isfinite(pts).all() or np.any((pts<0)|(pts>1)):
         raise ValueError("Expected finite normalized image/UV correspondences")
     if tris.ndim!=2 or tris.shape[1]!=3 or len(tris)==0 or np.any(tris<0) or np.any(tris>=len(pts)):
