@@ -214,16 +214,23 @@ for item in items:
        beam((x,y,z),(x+rng.uniform(-.55,.55),y+rng.uniform(-.5,.5),z+.22),.035,wood);count+=1
     else:
      h=.45 if key in ('FERN','REED') else .06
-     beam((x,y,0),(x,y,h),.015,grass);count+=1
-     for k in range(5 if lod=='near' else 2):
-      theta=2*math.pi*k/5
-      ico((x+.15*math.cos(theta),y+.15*math.sin(theta),h*.7),(.18,.055,.018),grass,1);count+=1
+     beam((x,y,0),(x,y,h),.012,grass);count+=1
+     for k in range(7 if lod=='near' else 4 if lod=='mid' else 2):
+      theta=2*math.pi*k/(7 if lod=='near' else 4 if lod=='mid' else 2)
+      length=.17+rng.uniform(0,.16)
+      dx=math.cos(theta);dy=math.sin(theta)
+      verts=[(x,y,h*.4),(x+dx*length*.5-dy*.045,y+dy*length*.5+dx*.045,h*.7),
+       (x+dx*length,y+dy*length,h*.57),(x+dx*length*.5+dy*.045,y+dy*length*.5-dx*.045,h*.7)]
+      mesh=bpy.data.meshes.new('leaf_blade');mesh.from_pydata(verts,[],[(0,1,2,3)]);mesh.update()
+      leaf=bpy.data.objects.new('leaf_blade',mesh);bpy.context.collection.objects.link(leaf);leaf.data.materials.append(grass);count+=1
   else:
    surface(lambda x,y:.02*math.sin(x*3+y*2)+.02*fractal(x,y,len(key)),earth,33 if lod=='near' else 17);count+=1
    if key=='CAVE_ENTRANCE':
-    for i in range(17 if lod=='near' else 9):
-     t=math.pi*i/(16 if lod=='near' else 8)
-     ico((1.3*math.cos(t),0,.15+1.5*math.sin(t)),(.25,.45,.32),rock);count+=1
+    for i in range(29 if lod=='near' else 13):
+     t=math.pi*i/(28 if lod=='near' else 12)
+     ico((1.3*math.cos(t),rng.uniform(-.14,.14),.15+1.5*math.sin(t)),(.23+rng.random()*.14,.40,.23+rng.random()*.12),rock,1);count+=1
+    shadow=mat('cave_interior',(.009,.009,.012),1)
+    cube((0,.37,.68),(2.1,.035,1.22),shadow);count+=1
    elif key=='DRIFTWOOD':
     for i in range(max(3,int(7*level))):
      x=rng.uniform(-1.2,1.2);y=rng.uniform(-1.2,1.2)
