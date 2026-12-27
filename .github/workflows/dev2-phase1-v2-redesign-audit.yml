@@ -1,0 +1,48 @@
+name: DEV2 phase one V2 redesign safety audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json'
+      - '.github/workflows/dev2-phase1-v2-redesign-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate distinct V2 designs and strict approval blocks
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path('dev2-modules/objects/map-tiles')
+          d=json.loads((root/'phase1-v2-redesign-backlog.json').read_text())
+          old=json.loads((root/'phase1-glb-production-backlog.json').read_text())
+          review=json.loads((root/'phase1-near-visual-review-66.json').read_text())
+          old_ids={x['proposedCandidateId'] for x in old['tasks']}
+          rejected={x['candidateId'] for x in review['results']}
+          lane=os.environ['LANE']
+          entries=[x for x in d['candidates'] if x['lane']==lane]
+          assert entries and d['approved'] is False and d['placementAllowed'] is False
+          assert d['candidateCount']==66 and len(d['candidates'])==66
+          assert len({x['proposedCandidateId'] for x in d['candidates']})==66
+          for x in entries:
+              assert x['sourceCandidateId'] in old_ids & rejected
+              assert x['proposedCandidateId']==x['sourceCandidateId'].replace('_V1','_V2_REDESIGN')
+              assert x['proposedCandidateId'] not in old_ids
+              assert len(x['geometryPlan'])>=3
+              assert x['status']=='design_only' and x['requiresRealImageReview'] is True
+              assert x['requiresRegressionHistoryCheck'] is True
+              assert x['photorealApproved'] is False and x['placementAllowed'] is False
+          print('V2_DESIGN_AUDIT_OK',lane,len(entries))
+          PY
