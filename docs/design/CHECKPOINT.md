@@ -1,3 +1,8 @@
+## 2026-12-28 — V4 UV三角形の入力契約強化（未実行）
+- `photo_uv_mapping_v4.py` はUVアンカー辞書型の検査順を修正し、三角形の頂点順序が異なっても重複登録を拒否（f8166c1c）。`test_photo_uv_mapping_v4.py` に不正コンテナと重複三角形の回帰ケースを追加（2cac3120）。
+- この作業環境ではBlenderとMediaPipe FaceMeshが利用できず、実GLB生成・実画像レンダリング・顔UVレイキャストの実行検証は未実施。CIはユーザーの明示許可まで起動しない。旧環境/registry/公開は不変更。
+- 次の優先は新規補助コード追加より、既存候補GLBと画像の実行検証、頬黒ずみの目視診断、顔UV較正の実証。
+
 ## 2026-12-28 — V4 UV投影コードの修正（未実行）
 - `project_face_uv_v4.py`: Blenderの2D UVベクトルの加重和を明示的な `Vector((0,0))` 加算に変更（139ebe55）。`calibrate_photo_uv_v4.py`: 画像外ランドマークのレイキャストを拒否（979dfdf0）。
 - 修正はGitHub `dev2-objects` へのコード反映のみ。実GLBへのUV投影、Blender実行、レンダリング、品質審査は未確認。Actions未起動、旧ブランチ・公開・registry変更なし。
