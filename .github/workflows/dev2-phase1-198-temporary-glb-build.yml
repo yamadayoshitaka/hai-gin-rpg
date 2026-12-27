@@ -27,6 +27,18 @@ jobs:
             sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
           fi
           blender --version | head -2
+      - name: Verify Blender Python NumPy dependency and install only if missing
+        run: |
+          if ! blender -b --python-expr "import numpy; print('numpy', numpy.__version__)" >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
+            if ! blender -b --python-expr "import numpy" >/dev/null 2>&1; then
+              BLENDER_PYTHON=$(blender -b --python-expr "import sys; print('BLENDER_PYTHON_PATH='+sys.executable)" 2>&1 | sed -n 's/^BLENDER_PYTHON_PATH=//p' | head -1)
+              "$BLENDER_PYTHON" -m ensurepip --upgrade || true
+              "$BLENDER_PYTHON" -m pip install --disable-pip-version-check --break-system-packages numpy
+            fi
+          fi
+          blender -b --python-expr "import numpy; print('numpy', numpy.__version__)"
       - name: Generate all Phase1 V2 GLB LODs in this lane
         run: |
           mkdir -p "$RUNNER_TEMP/phase1-v2"
