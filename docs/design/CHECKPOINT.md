@@ -1354,3 +1354,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Source review found Blender Noise/Bump procedural graphs with no proven GLB-compatible baking; primitive shapes in foliage/rocks/cave; no complete three-LOD rendered visual QA.
 - `49c9baa9`: adds near/mid/far per-GLB triangle ceiling (140k/65k/25k) and records triangle count. Procedural shader links are removed before GLB export and explicitly marked `constant_pbr_requires_real_texture_bake`; this is a compatibility fallback, NOT a realistic material solution. Photo/PBR texture baking and real GLB screenshot inspection are blocking quality work.
 - No photoreal approval, no 2D placement or integration until individual evidence-based passes. Do not use technical CI success as evidence of visual quality. Independent lanes can continue without waiting on each other; failed lanes must be isolated.
+
+### 2026-12-27 Unified 198-GLB batch
+- `a5ee063d`: new `v2_unified_pipeline.py` runs per-lane 3LOD GLB build, manifest count assertions, mobile audit, real PNG rendering, technical QA, combined diagnosis, candidate review queue, conditional technical revision 1, re-render and regression ledger.
+- `43aeb638`: seven-lane visual workflow now invokes the unified pipeline in a parallel matrix. Artifacts remain segregated by lane. No registry, 2D or approval writes.
+- LIMITATION: AI semantic image inspection and semantic model rewriting are NOT implemented in GitHub Actions. Automated revision 1 is technical only; human/AI real-image visual review is mandatory before further quality-driven revisions. Never claim unattended photoreal remediation is complete.
