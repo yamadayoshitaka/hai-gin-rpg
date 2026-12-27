@@ -143,8 +143,8 @@ for item in items:
   snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
   for material,kind in ((earth,'earth'),(rock,'rock'),(sand,'sand'),(snow,'snow')):geological_pbr(material,kind)
   layered_water(water);bark_detail(wood)
-  if 'increase_relief_and_erosion' in shape_actions:relief_fix=True
-  if 'replace_symbolic_primitives' in shape_actions:detail_fix=True
+  if shape_actions.intersection({'increase_relief_and_erosion','improve_silhouette','add_geological_strata','add_road_ruts_and_banks','reshape_water_shoreline'}):relief_fix=True
+  if shape_actions.intersection({'replace_symbolic_primitives','add_branch_leaf_structure','reshape_cave_entrance'}):detail_fix=True
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
@@ -187,7 +187,7 @@ for item in items:
        r=rng.uniform(.08,.17)
        o=cube((x,y,z+.02),(r,.035,.025),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
    elif args.lane=='relief':
-    h=(1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45)*(1.22 if 'increase_relief_and_erosion' in shape_actions else 1)
+    h=(1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45)*(1.22 if relief_fix else 1)
     def relief_height(x,y):
      f=fractal(x,y,len(key)*.21)
      if key in ('VALLEY','RAVINE','MOUNTAIN_PASS'):
@@ -207,13 +207,13 @@ for item in items:
      return h*max(0,abs(math.sin(x*.85)*math.cos(y*.7)))+.28*f
     surface(relief_height,snow if 'SNOW' in key else rock,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
    elif args.lane=='water':
-    surface(lambda x,y:.025*math.sin(x*3+y*1.5)+.012*fractal(x,y,3),water,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
+    surface(lambda x,y:.025*math.sin(x*3+y*1.5)+(.035 if relief_fix else .012)*fractal(x,y,3),water,65 if lod=='near' else 33 if lod=='mid' else 17);count+=1
     if key not in ('OCEAN','LAKE','POND'):
      for i in range(max(3,int(22*level))):
       y=-1.8+3.6*i/max(2,int(22*level)-1);x=.7*math.sin(y*.85)
       ico((x+1.3,y,.12),(.23,.23,.14),rock);count+=1
    elif args.lane=='road':
-    surface(lambda x,y:.035*math.sin(x*3+y*2)+.025*fractal(x,y,len(key)),sand if 'GRAVEL' in key or 'FOOT' in key else earth,49 if lod=='near' else 25);count+=1
+    surface(lambda x,y:.035*math.sin(x*3+y*2)+(.06 if relief_fix else .025)*fractal(x,y,len(key)),sand if 'GRAVEL' in key or 'FOOT' in key else earth,49 if lod=='near' else 25);count+=1
     if key in ('BRIDGE','ROAD_EMBANKMENT','ROAD_CUT'):
      for side in (-1,1):
       for j in range(5):
