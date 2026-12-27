@@ -1074,3 +1074,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 監査Run 52089440398：6/7 success、vegetationのみ`actions/download-artifact@v4`で失敗。原因は上流vegetationレンダリングが未完了でartifactが存在しない時点で下流監査を開始した競合。品質不合格ではない。
 - commit 680b550f：監査workflowにレーン別の上流artifact存在確認と最大15分の待機を追加。7レーンは互いに独立し、準備完了したレーンのみ検証へ進む。再実行結果は未確認。
 - 未承認・未配置・旧環境保護を継続。
+
+## 2026-12-27 PBR実画像・証跡完了と形状意味監査
+- Run 52090100355：7/7 success、66候補のPBR付きnear GLBを実画像にレンダリングし全7artifact確認。旧Run 52089255598はvegetationで停滞したが、成功済み新Runを正本として扱い待機不要。
+- Run 52090834926：7/7 success、66候補のPNG署名・寸法・候補ID対応・未承認状態の監査を完了、7artifact確認。
+- commit ca712565：`audit_phase1_pbr_geometry.py`を新設。198 GLBの3LOD構造を読み込み、頂点/三角形/メッシュ/テクスチャ数を候補別集計。surface-only試作の意味的な写実不足をカテゴリ別に明示し、正式合格とはしない。
+- commit 2f73eecb：7独立ジョブの`dev2-phase1-pbr-semantic-geometry-audit.yml`を新設、Run 52091070652 queued。未成功の監査結果は完了扱いしない。
+- 残り：カテゴリ固有の立体造形、実レンダリング画像の人手審査、個別候補承認、正本2D保存と3D公開。旧環境・承認ゲート・最大5回履歴を保護。
