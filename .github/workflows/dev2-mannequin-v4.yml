@@ -66,51 +66,15 @@ jobs:
           if [ "$LOD" = 0 ]; then morph=all; opts=(--render); fi
           blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
           blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-lod$LOD/mannequin_v4_lod$LOD.glb" "/tmp/v4-lod$LOD/roundtrip.json"
-      - name: Sequential 100 real GLB generations and frontal renders
+      - name: Reference-driven 100 sequential GLB optimization iterations
         if: ${{ matrix.lod == 0 }}
         timeout-minutes: 330
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          mkdir -p /tmp/v4-100
-          python3 - <<'PY'
-          import json,math
-          from pathlib import Path
-          base=json.loads(Path('preset_silver_front_reference_trial_02.json').read_text())
-          out=Path('/tmp/v4-100')
-          # Deterministic trust-region parameter sweep; 100 independent sequential
-          # full GLB render iterations. No unverified claim of visual optimization.
-          keys=['l-eye-scale','r-eye-scale','l-eye-height1','r-eye-height1',
-                'head-scale-horiz','nose-width1','mouth-upperlip-volume',
-                'mouth-lowerlip-volume','chin-width','head-scale-depth']
-          for i in range(100):
-              cfg=json.loads(json.dumps(base))
-              if i:
-                  axis=(i-1)%len(keys)
-                  step=((i-1)//len(keys))%9
-                  delta=(step-4)*.0125
-                  key=keys[axis]
-                  cfg['shape'][key]=round(max(-1,min(1,cfg['shape'][key]+delta)),5)
-                  if key.startswith('l-eye-'):
-                      k='r-eye-'+key[len('l-eye-'):]
-                      if k in cfg['shape']:cfg['shape'][k]=cfg['shape'][key]
-              (out/f'preset_{i+1:03}.json').write_text(json.dumps(cfg,indent=2))
-          PY
-          : > /tmp/v4-100/results.tsv
-          for i in $(seq -w 1 100); do
-            dir="/tmp/v4-100/iteration_$i"
-            mkdir -p "$dir"
-            echo "START iteration $i" | tee -a /tmp/v4-100/results.tsv
-            if blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "/tmp/v4-100/preset_$i.json" --textures /tmp/dev2-v4-textures --out "$dir" --lod 0 --morph-set none --render > "$dir/generate.log" 2>&1 &&
-               blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "$dir/mannequin_v4_lod0.glb" "$dir/roundtrip.json" > "$dir/qa.log" 2>&1; then
-              echo "PASS $i" | tee -a /tmp/v4-100/results.tsv
-            else
-              echo "FAIL $i" | tee -a /tmp/v4-100/results.tsv
-              tail -30 "$dir/generate.log" || true
-              tail -30 "$dir/qa.log" || true
-              exit 1
-            fi
-          done
+          # A metadata JSON is not the image. Never run fake image matching.
+          test -s reference_silver_front.png || { echo 'BLOCKED: actual approved reference image is missing from runner'; exit 1; }
+          python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-100 --iterations 100
       - uses: actions/upload-artifact@v4
         if: always()
         with:
