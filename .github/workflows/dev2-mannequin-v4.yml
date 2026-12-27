@@ -57,13 +57,14 @@ jobs:
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py audit_skin_glb_v4.py fetch_assets.py
+          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py audit_skin_glb_v4.py candidate_evidence_v4.py test_candidate_evidence_v4.py fetch_assets.py
           python3 test_landmarks_v4.py
           python3 test_cheek_diagnostics_v4.py
           python3 test_hair_diagnostics_v4.py
           python3 test_optimizer_controls_v4.py
           python3 test_photo_uv_bake_v4.py
           python3 test_photo_uv_mapping_v4.py
+          python3 test_candidate_evidence_v4.py
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
       - name: Generate structural candidate with editable morphs and render real exported GLB
         if: env.MODE == 'structure'
