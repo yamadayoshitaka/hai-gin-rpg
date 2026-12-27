@@ -1,2 +1,1 @@
-Run 100 sequential real Blender GLB generations, frontal renders and GLB round-trip checks.
-Trigger 2026-12-28. No automatic approval.
+Reference image confirmed in dev2-objects. Launch 100 sequential render-driven GLB fitting iterations, 2026-12-28.
