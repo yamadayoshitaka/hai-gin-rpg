@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image,ImageOps,ImageFilter
 from landmarks_v4 import detect, compare, overlay
 CONTROLS=[('shape',k,.03) for k in ('l-eye-scale','r-eye-scale','l-eye-height1','r-eye-height1','l-eye-height2','r-eye-height2','mouth-upperlip-volume','mouth-lowerlip-volume','mouth-scale-horiz','mouth-trans-down-up','nose-width1','chin-width','head-scale-horiz','head-scale-depth')]
-CONTROLS += [('hair','flow',key,step) for key,step in [('part',.035),('density',.08),('length',.06),('strand_radius',.00003),('sweep',.05),('volume',.05)]] + [('hair','sections',section,key,step) for section in ('bang_center','bang_left','bang_right','temple_left','temple_right','side_left','side_right','back_upper','back_middle','back_lower') for key,step in [('length',.05),('density',.05),('width',.05),('wave',.04)] if key in ('length','density','width','wave')] + [('brows',side,key,step) for side in ('L','R') for key,step in [('height',.0005),('arch',.0004),('width',.002),('peak',.025)]]
+CONTROLS += [('hair','flow',key,step) for key,step in [('part',.035),('density',.08),('length',.06),('strand_radius',.00003),('sweep',.05),('volume',.05)]] + [('hair','sections',section,key,step) for section in ('bang_center','bang_left','bang_right','temple_left','temple_right','side_left','side_right','back_upper','back_middle','back_lower') for key,step in [('width',.05)]] + [('brows',side,key,step) for side in ('L','R') for key,step in [('height',.0005),('arch',.0004),('width',.002),('peak',.025)]]
 CONTROLS = [('face_structure',side,key,step) for side in ('eye_L','eye_R') for key,step in [('upper_open',.06),('lower_open',.06),('width',.04),('outer_tilt',.01)]] + [('shape',key,.04) for key in ('nose-width1','mouth-upperlip-volume','mouth-lowerlip-volume','chin-width')] + CONTROLS
 def aligned_pair(ref,render):
     """Face-region normalization; explicitly NOT a facial-landmark detector.
@@ -46,7 +46,9 @@ def score(ref,render):
 def mutate(cfg,control,direction):
     node=cfg
     for key in control[:-2]:node=node[key]
-    key,step=control[-2:];old=float(node[key])
+    key,step=control[-2:]
+    if key not in node: return False
+    old=float(node[key])
     lo,hi=((-1.,1.) if control[0]=='shape' else ({'width':(.85,1.18),'upper_open':(.55,1.25),'lower_open':(.55,1.25),'outer_tilt':(-.10,.10)}[key] if control[0]=='face_structure' else ((-.010,.012) if key=='height' else (-.005,.012))))
     if control[0]=='hair':
         lo,hi = ((.00015,.0012) if key=='strand_radius' else ((0.,1.) if key=='part' else (.05,2.5)))
