@@ -13,9 +13,7 @@ def audit(assets,preset_path,out):
     controls=load_controls(data,len(raw))
     cfg=json.loads(Path(preset_path).read_text())
     base,_=preset(data,raw,cfg,controls)
-    face_groups=("body",)
-    # Head-area spatial mask in source coordinate system, not an invented landmark fit.
-    head=base[:,1] >= np.quantile(base[:,1],.91)
+    # Cover the full facial height, including mouth and chin; the previous top 9%\n    # mask excluded many valid facial morphs and mislabeled them as ineffective.\n    # This remains a coarse spatial audit, not a landmark correspondence.\n    y=base[:,1]\n    head=(y>=np.quantile(y,.79)) & (np.abs(base[:,0])<=np.quantile(np.abs(base[:,0]),.73))
     records=[]
     for name,c in sorted(controls.items()):
         if c["group"] not in ("nose","mouth","eyes","ears","head","forehead","eyebrows","chin","cheek"):continue
@@ -32,7 +30,7 @@ def audit(assets,preset_path,out):
                         "active_value":cfg.get("shape",{}).get(name,0)})
     unknown=set(cfg.get("shape",{}))-set(controls)
     if unknown:raise ValueError("Unknown V4 morphs: "+str(sorted(unknown)))
-    report={"approved":False,"image_match_measured":False,"method":"actual_morph_delta_sensitivity",
+    report={"approved":False,"image_match_measured":False,"method":"actual_morph_delta_sensitivity","head_mask":"upper_21_percent_height_center_73_percent_width",\n            "head_mask_vertices":int(head.sum()),
             "controls_total":len(controls),"face_controls_audited":len(records),
             "inactive_face_controls":sum(not x["active_value"] for x in records),
             "controls":records}
