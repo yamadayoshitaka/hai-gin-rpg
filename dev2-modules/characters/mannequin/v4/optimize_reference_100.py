@@ -89,14 +89,23 @@ def main():
         d=a.out/('iteration_%03d'%(i+1));d.mkdir(exist_ok=True)
         trial=copy.deepcopy(best)
         if i:
-            axis=priority[i-1] if i-1<len(priority) else CONTROLS[(i-1-len(priority))%len(CONTROLS)]
-            if not mutate(trial,axis,1 if (i-1)%2==0 else -1):
-                # The control may be at a bound; attempt the opposite direction.
-                if not mutate(trial,axis,-1 if (i-1)%2==0 else 1):
-                    raise ValueError(f'Optimization control unavailable or saturated: {axis}')
+            # Deterministic fallback avoids a full GLB render of an already
+            # visited candidate, including when a control is saturated.
+            axes=[priority[i-1]] if i-1<len(priority) else []
+            axes += CONTROLS[(i-1+j)%len(CONTROLS)] for j in range(len(CONTROLS))]
+            found=False
+            for axis in axes:
+                for direction in (1 if (i-1)%2==0 else -1,
+                                  -1 if (i-1)%2==0 else 1):
+                    candidate=copy.deepcopy(best)
+                    if not mutate(candidate,axis,direction):continue
+                    fingerprint=json.dumps(candidate,sort_keys=True)
+                    if fingerprint in visited:continue
+                    trial=candidate;found=True;break
+                if found:break
+            if not found:raise ValueError('No distinct bounded optimization candidate')
         fingerprint=json.dumps(trial,sort_keys=True)
-        if fingerprint in visited:
-            raise ValueError(f'Duplicate candidate at iteration {i+1}; refusing redundant render')
+        if fingerprint in visited:raise ValueError('Duplicate baseline candidate')
         visited.add(fingerprint)
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
