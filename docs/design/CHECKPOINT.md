@@ -1087,3 +1087,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit 2c97f2ab：`build_phase1_semantic_trials.py`新設。既存PBR埋込GLBを元にvegetationは茎＋葉の立体メッシュ、roadは道路両側の支柱・ガードレール、waterは流れ方向の立体フォームをLOD密度別に追加。あくまで形状改善の試作で、葉・水・ガードレールの写実完成や物理・アニメーション実装を意味しない。
 - commit 7751d387：`dev2-phase1-semantic-geometry-trials.yml`を新設。vegetation/road/waterの3独立Blenderジョブ、候補ごとnear/mid/farを実GLB出力・検証・artifact保存。Run 52091252300 in_progress、成功未確認。
 - 依存は各レーン内のみ。品質審査・正式承認・2D配置は未実施。旧ブランチとregistryを変更せず、回帰履歴を保護。
+
+## 2026-12-27 3カテゴリ造形成功→7カテゴリ並列化
+- Run 52091252300：vegetation/road/water 3/3 success。PBR試作を元に近中遠LOD別の茎葉・ガードレール・流れ方向の立体形状を出力。試作につき正式写実承認ではない。
+- commit 0cc204e0：terrainには土石の微細メッシュ、reliefには岩塊、transitionには境界石、detailには独立立体小物を追加する試作生成ロジックを実装。
+- commit 8719c284：Blender生成CIを3→7独立レーンに拡大。Run 52091517492 queued、完了結果は未確認。66候補×3LODの専門形状試作を目標とする。
+- 本番品質要件（カテゴリ別正確な形状、PBR適合、継ぎ目、LOD、Pixel 8a性能、人手実画像審査）は引き続き未合格。承認0、正式2D/3D配置0。既存28候補や旧DEV等は変更しない。
