@@ -5,7 +5,7 @@ on:
       mode:
         description: Candidate build mode
         type: choice
-        options: [structure, fit-five, legacy-five]
+        options: [structure, fit-ten, fit-five, legacy-five]
         default: structure
   push:
     branches: [dev2-objects]
@@ -17,7 +17,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ inputs.mode || 'fit-five' }}
+      MODE: ${{ inputs.mode || 'fit-ten' }}
       PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || 'preset_silver_structure_r1.json' }}
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +60,21 @@ jobs:
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_glb.png
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_no_hair.png --hide-hair
           cp "$PRESET" /tmp/v4-structure/preset.json
+      - name: Fit reference with ten GLB renders and face-region overlays
+        if: env.MODE == 'fit-ten'
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          cd dev2-modules/characters/mannequin/v4
+          test -s reference_silver_front.png
+          python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset preset_silver_structure_r1.json --out /tmp/v4-fit-ten --iterations 10
+      - uses: actions/upload-artifact@v4
+        if: always() && env.MODE == 'fit-ten'
+        with:
+          name: mannequin-v4-reference-fit-ten-unapproved
+          path: /tmp/v4-fit-ten
+          if-no-files-found: warn
+          retention-days: 7
       - name: Fit reference with five actual GLB renders and overlays
         if: env.MODE == 'fit-five'
         timeout-minutes: 40

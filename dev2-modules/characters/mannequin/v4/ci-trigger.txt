@@ -1,1 +1,1 @@
-reference-fit-five trigger 2026-12-28 05; review only
+fit-ten reference geometry proxy trigger 2026-12-28

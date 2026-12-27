@@ -6,6 +6,29 @@ import numpy as np
 from PIL import Image,ImageOps,ImageFilter
 CONTROLS=[('shape',k,.03) for k in ('l-eye-scale','r-eye-scale','l-eye-height1','r-eye-height1','l-eye-height2','r-eye-height2','mouth-upperlip-volume','mouth-lowerlip-volume','mouth-scale-horiz','mouth-trans-down-up','nose-width1','chin-width','head-scale-horiz','head-scale-depth')]
 CONTROLS = [('face_structure',side,key,step) for side in ('eye_L','eye_R') for key,step in [('upper_open',.06),('lower_open',.06),('width',.04),('outer_tilt',.01)]] + [('shape',key,.04) for key in ('nose-width1','mouth-upperlip-volume','mouth-lowerlip-volume','chin-width')] + CONTROLS
+def aligned_pair(ref,render):
+    """Face-region normalization; explicitly NOT a facial-landmark detector.
+    Use the same fixed facial region for both images to avoid comparing
+    background or hairstyle as though it were facial geometry.
+    """
+    def prep(path):
+        im=Image.open(path).convert('RGB')
+        w,h=im.size
+        return ImageOps.fit(im.crop((int(w*.27),int(h*.18),int(w*.73),int(h*.75))),(256,256))
+    return prep(ref),prep(render)
+
+def geometry_proxy(ref,render):
+    # Edge-map discrepancy is a separate coarse geometric signal; not
+    # landmark correspondence or proof of facial identity.
+    a,b=aligned_pair(ref,render)
+    def edges(im):
+        x=np.asarray(im.convert('L').filter(ImageFilter.GaussianBlur(2)),dtype=np.float32)/255
+        gy,gx=np.gradient(x)
+        e=np.hypot(gx,gy)
+        return e/(e.max()+1e-6)
+    a,b=edges(a),edges(b)
+    return float(1.-np.mean(np.abs(a-b)))
+
 def score(ref,render):
     def prep(p):
         im=Image.open(p).convert('RGB');w,h=im.size
@@ -49,11 +72,11 @@ def main():
                 for cmd in cmds:subprocess.run(cmd,cwd=a.root,stdout=log,stderr=subprocess.STDOUT,check=True)
             glb=d/'mannequin_v4_lod0.glb';front=d/'face_front.png'
             if not glb.is_file() or not front.is_file():raise FileNotFoundError('actual GLB or frontal render')
-            value=score(a.reference,front);improved=best_score is None or value>best_score
+            photometric=score(a.reference,front);geometric=geometry_proxy(a.reference,front);value=.35*photometric+.65*geometric;improved=best_score is None or value>best_score
             if improved:
                 best_score=value;best=trial
                 shutil.copy2(glb,a.out/'best.glb');shutil.copy2(front,a.out/'best_front.png')
-            record={'iteration':i+1,'score_proxy':value,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
@@ -64,6 +87,8 @@ def main():
     reference=ImageOps.fit(Image.open(a.reference).convert('RGB'),(768,768))
     rendered=ImageOps.fit(Image.open(a.out/'best_front.png').convert('RGB'),(768,768))
     Image.blend(reference,rendered,.5).save(a.out/'best_overlay_50.png')
+    ref_face,render_face=aligned_pair(a.reference,a.out/'best_front.png')
+    Image.blend(ref_face,render_face,.5).save(a.out/'face_region_overlay_50.png')
     panel=Image.new('RGB',(1536,768));panel.paste(reference,(0,0));panel.paste(rendered,(768,0));panel.save(a.out/'reference_vs_best_front.png')
-    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Image SSIM proxy; human facial likeness review required'},indent=2))
+    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Fixed-region normalization + edge-map proxy, NOT true eye/nose/mouth landmark detection; manual landmark review required'},indent=2))
 if __name__=='__main__':main()
