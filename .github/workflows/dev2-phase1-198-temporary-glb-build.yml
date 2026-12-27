@@ -5,6 +5,7 @@ on:
     branches: [dev2-objects]
     paths:
       - '.github/workflows/dev2-phase1-198-temporary-glb-build.yml'
+      - 'dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py'
 permissions:
   contents: read
 jobs:
