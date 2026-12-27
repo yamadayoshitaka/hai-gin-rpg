@@ -11,3 +11,8 @@
 - `test_fit_landmarks.py` は範囲クランプ、未対応項目の安全なスキップ、非有限数の拒否を検査。`test_register_reference.py` は登録時の権利確認、候補上書き拒否、未承認状態を検査。
 - `.github/workflows/dev2-mannequin-v4-reference-intake.yml` で独立CIを追加。コミット `6c96b69d`、Run `52124416209` は登録直後 queued。CI成功を写実合格とは扱わない。
 - **残課題**: 元画像の自動顔ランドマーク抽出、実在するV4モーフ名との全対応確認、複数モーフ同時最適化、顔/髪/体格の写真照合、画像からUV/PBRへの投影、実レンダリング目視審査、LODとPixel 8a実測。基準V4は写実不合格のまま、未承認・未配置・未公開。
+
+## 2026-12-27 画像特徴抽出ライン追加
+- `extract_face_landmarks.py`：任意導入のMediaPipe FaceMesh + OpenCVで単一人物の2D顔ランドマークを抽出。目間隔・鼻幅/長さ・口幅・唇厚・顎長などの比率を出力。複数顔/検出失敗は停止。耳・髪・3D奥行きは推定しない。外部依存がない環境では明示的に停止。
+- `test_extract_face_landmarks.py` と独立CI `dev2-mannequin-v4-face-measurements.yml`：正規化の計算と欠落点拒否を検証。実画像での顔検出精度、MediaPipe環境の実動作、V4モーフ対応、参照女性の一致度は未検証。
+- `fit_landmarks.py` はモーフ名の一意解決に失敗した項目を警告してスキップする。自動推定成功を保証しない。元画像の人物GLB生成、PBR投影、髪形状、目視QA、実機測定は未完了。基準素体の品質承認は不可。
