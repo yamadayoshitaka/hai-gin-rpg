@@ -1,0 +1,2542 @@
+{
+  "schemaVersion": 1,
+  "phaseId": "PHASE_1_WORLD_NATURE",
+  "stageId": "WORLD_ELINDOR",
+  "status": "planning_only",
+  "source": "world-200-sector-plan.json",
+  "authoritative2DModified": false,
+  "registryModified": false,
+  "placementAllowed": false,
+  "qualityGate": "photoreal approval in object list -> authoritative 2D save -> 3D",
+  "grid": {
+    "columns": 20,
+    "rows": 10,
+    "sectors": 200,
+    "sectorWidthMeters": 480,
+    "sectorHeightMeters": 360
+  },
+  "counts": {
+    "mainland": 46,
+    "coast": 18,
+    "island": 6,
+    "ocean": 130
+  },
+  "sectorDrafts": [
+    {
+      "sectorId": "EL-001",
+      "col": 0,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-002",
+      "col": 1,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-003",
+      "col": 2,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-004",
+      "col": 3,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-005",
+      "col": 4,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-006",
+      "col": 5,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-007",
+      "col": 6,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-008",
+      "col": 7,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-009",
+      "col": 8,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-010",
+      "col": 9,
+      "row": 0,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-011",
+      "col": 10,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-012",
+      "col": 11,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-013",
+      "col": 12,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-014",
+      "col": 13,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-015",
+      "col": 14,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-016",
+      "col": 15,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-017",
+      "col": 16,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-018",
+      "col": 17,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-019",
+      "col": 18,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-020",
+      "col": 19,
+      "row": 0,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-021",
+      "col": 0,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-022",
+      "col": 1,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-023",
+      "col": 2,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-024",
+      "col": 3,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-025",
+      "col": 4,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-026",
+      "col": 5,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-027",
+      "col": 6,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-028",
+      "col": 7,
+      "row": 1,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-029",
+      "col": 8,
+      "row": 1,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-030",
+      "col": 9,
+      "row": 1,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-031",
+      "col": 10,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-032",
+      "col": 11,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-033",
+      "col": 12,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-034",
+      "col": 13,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-035",
+      "col": 14,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-036",
+      "col": 15,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-037",
+      "col": 16,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-038",
+      "col": 17,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-039",
+      "col": 18,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-040",
+      "col": 19,
+      "row": 1,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-041",
+      "col": 0,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-042",
+      "col": 1,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-043",
+      "col": 2,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-044",
+      "col": 3,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-045",
+      "col": 4,
+      "row": 2,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-046",
+      "col": 5,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-047",
+      "col": 6,
+      "row": 2,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-048",
+      "col": 7,
+      "row": 2,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-049",
+      "col": 8,
+      "row": 2,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-050",
+      "col": 9,
+      "row": 2,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-051",
+      "col": 10,
+      "row": 2,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-052",
+      "col": 11,
+      "row": 2,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-053",
+      "col": 12,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-054",
+      "col": 13,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-055",
+      "col": 14,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-056",
+      "col": 15,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-057",
+      "col": 16,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-058",
+      "col": 17,
+      "row": 2,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-059",
+      "col": 18,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-060",
+      "col": 19,
+      "row": 2,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-061",
+      "col": 0,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-062",
+      "col": 1,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-063",
+      "col": 2,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-064",
+      "col": 3,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-065",
+      "col": 4,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-066",
+      "col": 5,
+      "row": 3,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-067",
+      "col": 6,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-068",
+      "col": 7,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-069",
+      "col": 8,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-070",
+      "col": 9,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-071",
+      "col": 10,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-072",
+      "col": 11,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-073",
+      "col": 12,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-074",
+      "col": 13,
+      "row": 3,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-075",
+      "col": 14,
+      "row": 3,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-076",
+      "col": 15,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-077",
+      "col": 16,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-078",
+      "col": 17,
+      "row": 3,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-079",
+      "col": 18,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-080",
+      "col": 19,
+      "row": 3,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-081",
+      "col": 0,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-082",
+      "col": 1,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-083",
+      "col": 2,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-084",
+      "col": 3,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-085",
+      "col": 4,
+      "row": 4,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-086",
+      "col": 5,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-087",
+      "col": 6,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-088",
+      "col": 7,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-089",
+      "col": 8,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-090",
+      "col": 9,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-091",
+      "col": 10,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-092",
+      "col": 11,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-093",
+      "col": 12,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-094",
+      "col": 13,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-095",
+      "col": 14,
+      "row": 4,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-096",
+      "col": 15,
+      "row": 4,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-097",
+      "col": 16,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-098",
+      "col": 17,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-099",
+      "col": 18,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-100",
+      "col": 19,
+      "row": 4,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-101",
+      "col": 0,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-102",
+      "col": 1,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-103",
+      "col": 2,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-104",
+      "col": 3,
+      "row": 5,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-105",
+      "col": 4,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-106",
+      "col": 5,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-107",
+      "col": 6,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-108",
+      "col": 7,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-109",
+      "col": 8,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-110",
+      "col": 9,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-111",
+      "col": 10,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-112",
+      "col": 11,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-113",
+      "col": 12,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-114",
+      "col": 13,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-115",
+      "col": 14,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-116",
+      "col": 15,
+      "row": 5,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-117",
+      "col": 16,
+      "row": 5,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-118",
+      "col": 17,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-119",
+      "col": 18,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-120",
+      "col": 19,
+      "row": 5,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-121",
+      "col": 0,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-122",
+      "col": 1,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-123",
+      "col": 2,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-124",
+      "col": 3,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-125",
+      "col": 4,
+      "row": 6,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-126",
+      "col": 5,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-127",
+      "col": 6,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-128",
+      "col": 7,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-129",
+      "col": 8,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-130",
+      "col": 9,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-131",
+      "col": 10,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-132",
+      "col": 11,
+      "row": 6,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-133",
+      "col": 12,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-134",
+      "col": 13,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-135",
+      "col": 14,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-136",
+      "col": 15,
+      "row": 6,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-137",
+      "col": 16,
+      "row": 6,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-138",
+      "col": 17,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-139",
+      "col": 18,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-140",
+      "col": 19,
+      "row": 6,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-141",
+      "col": 0,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-142",
+      "col": 1,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-143",
+      "col": 2,
+      "row": 7,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-144",
+      "col": 3,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-145",
+      "col": 4,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-146",
+      "col": 5,
+      "row": 7,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-147",
+      "col": 6,
+      "row": 7,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-148",
+      "col": 7,
+      "row": 7,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-149",
+      "col": 8,
+      "row": 7,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-150",
+      "col": 9,
+      "row": 7,
+      "kind": "mainland",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_SOIL",
+        "WORLD_TILE_FORESTFLOOR"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-151",
+      "col": 10,
+      "row": 7,
+      "kind": "coast",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_SAND",
+        "WORLD_TILE_SHORELINE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-152",
+      "col": 11,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-153",
+      "col": 12,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-154",
+      "col": 13,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-155",
+      "col": 14,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-156",
+      "col": 15,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-157",
+      "col": 16,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-158",
+      "col": 17,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-159",
+      "col": 18,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-160",
+      "col": 19,
+      "row": 7,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-161",
+      "col": 0,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-162",
+      "col": 1,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-163",
+      "col": 2,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-164",
+      "col": 3,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-165",
+      "col": 4,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-166",
+      "col": 5,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-167",
+      "col": 6,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-168",
+      "col": 7,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-169",
+      "col": 8,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-170",
+      "col": 9,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-171",
+      "col": 10,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-172",
+      "col": 11,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-173",
+      "col": 12,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-174",
+      "col": 13,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-175",
+      "col": 14,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-176",
+      "col": 15,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-177",
+      "col": 16,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-178",
+      "col": 17,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-179",
+      "col": 18,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-180",
+      "col": 19,
+      "row": 8,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-181",
+      "col": 0,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-182",
+      "col": 1,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-183",
+      "col": 2,
+      "row": 9,
+      "kind": "island",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_GRASSLAND",
+        "WORLD_TILE_ROCK_SURFACE"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-184",
+      "col": 3,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-185",
+      "col": 4,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-186",
+      "col": 5,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-187",
+      "col": 6,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-188",
+      "col": 7,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-189",
+      "col": 8,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-190",
+      "col": 9,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-191",
+      "col": 10,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-192",
+      "col": 11,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-193",
+      "col": 12,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-194",
+      "col": 13,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-195",
+      "col": 14,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-196",
+      "col": 15,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-197",
+      "col": 16,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-198",
+      "col": 17,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-199",
+      "col": 18,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    },
+    {
+      "sectorId": "EL-200",
+      "col": 19,
+      "row": 9,
+      "kind": "ocean",
+      "biome": "unassigned",
+      "plannedTileIds": [
+        "WORLD_TILE_OCEAN"
+      ],
+      "approvedObjectIds": [],
+      "planningOnly": true
+    }
+  ]
+}
