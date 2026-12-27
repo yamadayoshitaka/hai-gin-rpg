@@ -12,6 +12,7 @@ on:
       - 'dev2-modules/objects/map-tiles/create_v2_review_sheet.py'
       - 'dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh'
       - 'dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py'
+      - 'dev2-modules/objects/map-tiles/v2_combined_regression_gate.py'
 permissions:
   contents: read
   actions: read
@@ -68,6 +69,11 @@ jobs:
             python3 -m pip install --user --break-system-packages Pillow
           fi
           bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
+      - name: Combine visual and mobile diagnostics into candidate regression plan
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/evidence/free-visual-qa.json" --mobile "$RUNNER_TEMP/v2/mobile-preflight.json" --output "$RUNNER_TEMP/evidence/combined-regression.json"
       - name: Upload current-commit unapproved GLBs
         if: always()
         uses: actions/upload-artifact@v4
