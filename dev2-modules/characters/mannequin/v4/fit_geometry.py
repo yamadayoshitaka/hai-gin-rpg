@@ -59,7 +59,6 @@ def fit(assets,preset_path,measurements_path,correspondence_path,out,
     def evaluate(z):
         v=base_points.copy()
         for i,(neg,pos) in enumerate(columns):
-            delta=z[i]-original[i]
             # Preserve the actual piecewise sign behavior of MakeHuman morphs.
             before=original[i];after=z[i]
             def contribution(value):
@@ -70,7 +69,8 @@ def fit(assets,preset_path,measurements_path,correspondence_path,out,
                 return 0
             v+=contribution(after)-contribution(before)
         pts={k:(float(v[j,0]),float(v[j,1])) for j,k in enumerate(REQUIRED)}
-        return np.array([ratios(pts)[k] for k in FEATURES])
+        measured=ratios(pts)
+        return np.array([measured[k] for k in FEATURES])
     lo=np.array([v[0] for v in limits]);hi=np.array([v[1] for v in limits])
     history=[]
     for iteration in range(max_iterations):
@@ -92,8 +92,8 @@ def fit(assets,preset_path,measurements_path,correspondence_path,out,
                 x=candidate;accepted=True;break
         if not accepted:break
     updated=json.loads(json.dumps(cfg))
-    for name,value in zip(names,x):
-        if abs(value-original[names.index(name)])>1e-5:
+    for i,(name,value) in enumerate(zip(names,x)):
+        if abs(value-original[i])>1e-5:
             updated.setdefault("shape",{})[name]=round(float(value),6)
     updated["reference_status"]="geometry_landmark_fit_unapproved"
     report={"approved":False,"publicationAllowed":False,"method":"bounded_morph_landmark_least_squares",
