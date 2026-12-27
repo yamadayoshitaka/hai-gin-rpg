@@ -36,6 +36,10 @@ def bake(photo,base,correspondences,triangles,out,size=2048):
         bary=pixels@np.linalg.inv(matrix)
         inside=np.all(bary>=-1e-6,axis=-1)
         if not inside.any():continue
+        # Reject overlapping UV triangles rather than silently painting one
+        # photographic feature over another anatomical island.
+        if np.any(coverage[y0:y1,x0:x1][inside]):
+            raise ValueError('Overlapping UV triangles in photo mapping')
         uvxy=bary@source
         sx=np.clip(np.rint(uvxy[...,0]).astype(int),0,w-1)
         sy=np.clip(np.rint(uvxy[...,1]).astype(int),0,h-1)
