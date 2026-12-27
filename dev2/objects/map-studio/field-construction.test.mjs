@@ -6,19 +6,19 @@ import {compilePlacements} from './compile.mjs';
 const reviewedQuality={photorealistic:true,geometry:true,pbrMaterials:true,seams:true,mobilePerformance:true,evidence:'individual-viewer-review/example'};
 const layout=JSON.parse(readFileSync(new URL('./erindor-field.json',import.meta.url),'utf8'));
 const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
-test('Erindor authored 2D source uses registered temporary-approved tiles only',()=>{
+test('Erindor authored 2D source uses original 28 temporary-approved candidates only',()=>{
  assert.equal(layout.constructionPlan,undefined);
- assert.equal(layout.placements.length,1728);
+ assert.equal(layout.placements.length,768);
  const byId=new Map(registry.items.map(x=>[x.id,x]));
  const occupied=new Set();
  for(const p of layout.placements){
   const asset=byId.get(p.assetId);
-  assert(asset&&asset.categoryId==='map_tile'&&asset.temporaryApproval===true&&asset.placementReady===true,p.assetId);
+  assert(asset&&asset.categoryId==='map_tile'&&asset.temporaryApproval===true&&!asset.id.startsWith('P1_'),p.assetId);
   assert(Number.isInteger(p.x)&&p.x>=0&&p.x<layout.width&&Number.isInteger(p.z)&&p.z>=0&&p.z<layout.height);
   const key=p.x+','+p.z;assert(!occupied.has(key),key);occupied.add(key);
  }
- assert(layout.placements.some(p=>p.assetId==='P1_OCEAN_V1'));
- assert(layout.placements.some(p=>p.assetId==='P1_ROAD_GRAVEL_V1'));
+ assert(layout.placements.some(p=>p.assetId==='NATURE_REBUILD_SHALLOWS'));
+ assert(layout.placements.some(p=>p.assetId==='NATURE_REBUILD_ROAD_REVISION'));
 });
 test('candidate models remain visible for individual review, never placeable',()=>{
  const graph=buildObjectGraph(registry,{files:[]});
