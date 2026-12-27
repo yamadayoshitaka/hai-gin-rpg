@@ -1,0 +1,80 @@
+name: DEV2 parallel missing LOD candidate build
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-lod-gap-build.yml'
+permissions:
+  contents: read
+jobs:
+  lod-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        candidate: [FIELD_GUARDRAIL_001, NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE, NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Reuse Blender if present; install only if absent
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 update -qq
+            sudo apt-get -o Acquire::Retries=2 install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Build near mid far as unapproved review artifacts
+        env:
+          CANDIDATE_ID: ${{ matrix.candidate }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/lod-review"
+          cat > "$RUNNER_TEMP/lod_build.py" <<'PY'
+          import bpy, json, os, hashlib
+          from pathlib import Path
+          cid=os.environ['CANDIDATE_ID']
+          root=Path.cwd()/'dev2-modules/objects'
+          rows=json.loads((root/'registry.json').read_text())['items']
+          row=next(x for x in rows if x['id']==cid)
+          src=root/row['candidateModel']
+          assert src.is_file(),src
+          out=Path(os.environ['RUNNER_TEMP'])/'lod-review'/cid
+          out.mkdir(parents=True,exist_ok=True)
+          evidence=[]
+          for lod,ratio in [('near',1.0),('mid',0.5),('far',0.2)]:
+              bpy.ops.wm.read_factory_settings(use_empty=True)
+              bpy.ops.import_scene.gltf(filepath=str(src))
+              meshes=[x for x in bpy.context.scene.objects if x.type=='MESH']
+              assert meshes,'no meshes'
+              before=sum(len(x.data.polygons) for x in meshes)
+              if ratio<1:
+                  for obj in meshes:
+                      if len(obj.data.polygons)<12:continue
+                      bpy.context.view_layer.objects.active=obj
+                      mod=obj.modifiers.new('LOD_decimate','DECIMATE')
+                      mod.ratio=ratio
+                      try:
+                          bpy.ops.object.modifier_apply(modifier=mod.name)
+                      except Exception:
+                          obj.modifiers.remove(mod)
+              after=sum(len(x.data.polygons) for x in meshes)
+              target=out/(lod+'.glb')
+              bpy.ops.export_scene.gltf(filepath=str(target),export_format='GLB',export_apply=True)
+              assert target.stat().st_size>100
+              with target.open('rb') as f:h=f.read(12)
+              import struct
+              assert h[:4]==b'glTF' and struct.unpack('<I',h[8:12])[0]==target.stat().st_size
+              evidence.append(dict(lod=lod,sourceTriangles=before,outputTriangles=after,bytes=target.stat().st_size,sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+          (out/'report.json').write_text(json.dumps(dict(candidate=cid,approved=False,registered=False,placementAllowed=False,reviewRequired=True,results=evidence),indent=2))
+          print(json.dumps(evidence))
+          PY
+          blender -b -t 2 --python-exit-code 1 --python "$RUNNER_TEMP/lod_build.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-lod-review-${{ matrix.candidate }}
+          path: ${{ runner.temp }}/lod-review/
+          retention-days: 14
