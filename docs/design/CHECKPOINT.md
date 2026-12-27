@@ -1,3 +1,10 @@
+## 2026-12-27 地形QA Run成功・実画像確認（最新）
+- Run `52080673718` は全ステップ `success`。Artifact `17964860288` をダウンロード・展開しPNG18枚+report.jsonを確認。低木とガードレールの近中遠各3視点をコンタクトシートで目視。
+- 形式上のレンダリング成功。平面単体QAのため実地形・曲線・勾配・接続・衝突・Pixel 8a実機のゲートは未合格（未検証）。JSONも `approved=false`。正式承認0、2D配置0、3D反映0を維持。
+- 詳細は `review-batches/20261227-redesign/TERRAIN-DEVICE-QA-GATE.md`。次工程は非破壊の元座標/実地形/接続QA、Pixel 8a計測。氷5/5は凍結。
+
+---
+
 ## 2026-12-27 地形QA再確認・監査（進行中）
 - Run `52080673718`: `terrain-qa` のBlender準備成功、18枚レンダリング工程 `in_progress`、Artifact 0件（照会時）。ログ取得はBlobNotFound 404。最終成功・画像品質は未確認。
 - コード監査で元GLBの最低Zを0へ補正する平坦地形テストと判明。接地の真偽、勾配、曲線、接続、衝突、Pixel 8a実測の代替にはならない。詳細は `review-batches/20261227-redesign/TERRAIN-DEVICE-QA-GATE.md`。
