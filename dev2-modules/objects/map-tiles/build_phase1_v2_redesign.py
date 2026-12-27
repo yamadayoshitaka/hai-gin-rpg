@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Isolated V2 geometry prototypes. No registry, 2D, or approval writes."""
+import argparse,json,math,random,sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+ap=argparse.ArgumentParser()
+ap.add_argument('--backlog',type=Path,required=True)
+ap.add_argument('--output',type=Path,required=True)
+ap.add_argument('--lane',required=True,choices=['terrain','relief','vegetation','water','road','transition','detail'])
+args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
+data=json.loads(args.backlog.read_text())
+items=[x for x in data['candidates'] if x['lane']==args.lane]
+assert items and not data['approved'] and not data['placementAllowed']
+args.output.mkdir(parents=True,exist_ok=True)
+def mat(name,rgb,rough=.75,metal=0):
+ m=bpy.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True
+ p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*rgb,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
+ return m
+def cube(loc,scale,m):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
+def ico(loc,scale,m,sub=2):
+ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
+def beam(a,b,r,m):
+ v=Vector(b)-Vector(a);o=cube((Vector(a)+Vector(b))*.5,(r,r,v.length),m);o.rotation_euler=v.to_track_quat('Z','Y').to_euler();return o
+def surface(fn,m,res=25):
+ verts=[];faces=[]
+ for j in range(res):
+  y=-2+4*j/(res-1)
+  for i in range(res):
+   x=-2+4*i/(res-1);verts.append((x,y,fn(x,y)))
+ for j in range(res-1):
+  for i in range(res-1):
+   k=j*res+i;faces.append((k,k+1,k+res+1,k+res))
+ mesh=bpy.data.meshes.new('continuous_topography');mesh.from_pydata(verts,[],faces);mesh.update()
+ o=bpy.data.objects.new('terrain_mesh',mesh);bpy.context.collection.objects.link(o);o.data.materials.append(m)
+ for p in o.data.polygons:p.use_smooth=True
+ return o
+out=[]
+for item in items:
+ for lod in ('near','mid','far'):
+  bpy.ops.wm.read_factory_settings(use_empty=True)
+  cid=item['proposedCandidateId'];key=cid.replace('P1_','').replace('_V2_REDESIGN','')
+  rng=random.Random(cid+lod);level={'near':1,'mid':.5,'far':.22}[lod]
+  earth=mat('earth',(.30,.24,.16));rock=mat('weathered_stone',(.36,.34,.32))
+  grass=mat('foliage',(.16,.31,.12));water=mat('water',(.05,.23,.35),.16)
+  sand=mat('sand',(.62,.48,.27));wood=mat('wood',(.28,.17,.09))
+  snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
+  count=0
+  if args.lane in ('terrain','relief','transition','water','road'):
+   if args.lane=='terrain':
+    amplitude=.32 if key in ('DUNE','WETLAND') else .08
+    base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
+    surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
+   elif args.lane=='relief':
+    h=1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45
+    surface(lambda x,y:h*(abs(math.sin(x*.85)*math.cos(y*.7)) if key not in ('VALLEY','RAVINE','MOUNTAIN_PASS') else min(1,abs(x)*.8))+.09*math.sin(x*5+y*3),snow if 'SNOW' in key else rock,33 if lod=='near' else 17);count+=1
+   elif args.lane=='water':
+    surface(lambda x,y:.018*math.sin(x*3+y*1.5),water,33 if lod=='near' else 17);count+=1
+    if key not in ('OCEAN','LAKE','POND'):
+     for i in range(max(3,int(22*level))):
+      y=-1.8+3.6*i/max(2,int(22*level)-1);x=.7*math.sin(y*.85)
+      ico((x+1.3,y,.12),(.23,.23,.14),rock);count+=1
+   elif args.lane=='road':
+    surface(lambda x,y:.035*math.sin(x*3+y*2),sand if 'GRAVEL' in key or 'FOOT' in key else earth,25);count+=1
+    if key in ('BRIDGE','ROAD_EMBANKMENT','ROAD_CUT'):
+     for side in (-1,1):
+      for j in range(5):
+       y=-1.8+j*.9;beam((side*1.5,y,0),(side*1.5,y,.6),.06,metal);count+=1
+      beam((side*1.5,-1.8,.55),(side*1.5,1.8,.55),.065,metal);count+=1
+     if key=='BRIDGE':
+      for y in (-1.4,1.4):
+       for x in (-1.25,1.25):beam((x,y,-.9),(x,y,0),.22,rock);count+=1
+    elif key=='STEPPING_STONES':
+     for j in range(max(4,int(12*level))):
+      y=-1.7+3.4*j/max(3,int(12*level)-1)
+      ico(((-1)**j*.2,y,.13),(.42,.32,.17),rock);count+=1
+    else:
+     for j in range(max(6,int(25*level))):
+      y=rng.uniform(-1.8,1.8);x=rng.uniform(-.6,.6)+(.55*math.sin(y) if key=='ROAD_CURVE' else 0)
+      ico((x,y,.06),(.08,.09,.045),rock,1);count+=1
+   else:
+    iswater=any(k in key for k in ('RIVER','WATER','OCEAN','REEF'))
+    surface(lambda x,y:.08*math.tanh(2*(y-.5*math.sin(x*1.3))),water if iswater else grass,33 if lod=='near' else 17);count+=1
+    for j in range(max(4,int(16*level))):
+     x=rng.uniform(-1.8,1.8);y=.5*math.sin(x*1.3)+rng.uniform(-.15,.15)
+     ico((x,y,.10),(.13,.12,.08),rock,1);count+=1
+  elif args.lane=='vegetation':
+   surface(lambda x,y:.012*math.sin(x*4+y*2),earth,13);count+=1
+   n=max(2,int(13*level))
+   for i in range(n):
+    x=rng.uniform(-1.65,1.65);y=rng.uniform(-1.65,1.65)
+    if key in ('DEAD_TREE','FALLEN_TREE','STUMP'):
+     h=.28 if key=='STUMP' else 1.3
+     a=(x,y,.03);b=(x+(.75 if key=='FALLEN_TREE' else 0),y,h if key!='FALLEN_TREE' else .12)
+     beam(a,b,.13,wood);count+=1
+     if key!='STUMP':
+      for k in range(4):
+       z=h*(.45+.1*k) if key!='FALLEN_TREE' else .12
+       beam((x,y,z),(x+rng.uniform(-.55,.55),y+rng.uniform(-.5,.5),z+.22),.035,wood);count+=1
+    else:
+     h=.45 if key in ('FERN','REED') else .06
+     beam((x,y,0),(x,y,h),.015,grass);count+=1
+     for k in range(5 if lod=='near' else 2):
+      theta=2*math.pi*k/5
+      ico((x+.15*math.cos(theta),y+.15*math.sin(theta),h*.7),(.18,.055,.018),grass,1);count+=1
+  else:
+   surface(lambda x,y:.02*math.sin(x*3+y*2),earth,13);count+=1
+   if key=='CAVE_ENTRANCE':
+    for i in range(17 if lod=='near' else 9):
+     t=math.pi*i/(16 if lod=='near' else 8)
+     ico((1.3*math.cos(t),0,.15+1.5*math.sin(t)),(.25,.45,.32),rock);count+=1
+   elif key=='DRIFTWOOD':
+    for i in range(max(3,int(7*level))):
+     x=rng.uniform(-1.2,1.2);y=rng.uniform(-1.2,1.2)
+     beam((x-.5,y,.1),(x+.5,y+.2,.13),.075,wood);count+=1
+   else:
+    for i in range(max(4,int(17*level))):
+     x=rng.uniform(-1.6,1.6);y=rng.uniform(-1.6,1.6)
+     ico((x,y,.12),(.17,.20,.16),rock);count+=1
+  assert count>0
+  path=args.output/(cid+'_'+lod+'.glb')
+  bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
+  assert path.stat().st_size>1024
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True})
+(args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
+print('V2_GLBS',args.lane,len(out))
