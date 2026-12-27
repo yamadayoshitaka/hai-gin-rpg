@@ -988,3 +988,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Blender試作Run 52086561293 は7レーンすべて起動し、照会時はBlenderの存在確認/導入工程でin_progress。生成成功やGLB artifactの完成はまだ未確認。
 - `.github/workflows/dev2-phase1-geometry-prototypes.yml`（commit 48be67ed）にGLBヘッダだけでなくJSON chunk、meshes/accessors/nodes/scenes、POSITION、indicesの検査を追加。新Run 52086641767 queued。生成が成功しても簡易形状試作であり写真PBR・写実合格・正式候補承認ではない。
 - REG04/REG05/REG07直近Run 52086543221/210/151はsuccess。統合Run 52086543187と承認契約Run 52086543208は照会時in_progress。旧ラインは未変更。
+
+## 2026-12-27 Blender試作CI全7ジョブ失敗の原因・再構成
+- 失敗Run 52086561293 および 52086641767。全7レーンが`Reuse installed Blender or install missing dependency`で失敗し、GLB生成Pythonへ到達していない。
+- 実ログ：`apt-get install blender`の依存パッケージ（libsndfile1、libcaca0、libboost-locale、libgphoto2、gstreamer等）取得でUbuntu mirror 404 Not Found、exit 100。根本原因はrunnerの古いapt索引/更新された配布パッケージの不整合。
+- 修正commit 9291a861：Blender既存なら再利用。未導入の場合はapt installを360秒上限で試行し、失敗時のみapt updateを120秒上限で実行、再installを420秒上限で再試行。無制限update/再インストールは禁止。品質・承認ゲート・レジストリは変更しない。
+- 再実行の成功は次Runで要確認。成功した場合も幾何試作品の生成成功であり写実合格ではない。
