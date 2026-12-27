@@ -4,6 +4,7 @@ import argparse,copy,hashlib,json,shutil,subprocess,sys
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageOps,ImageFilter
+from landmarks_v4 import detect, compare, overlay
 CONTROLS=[('shape',k,.03) for k in ('l-eye-scale','r-eye-scale','l-eye-height1','r-eye-height1','l-eye-height2','r-eye-height2','mouth-upperlip-volume','mouth-lowerlip-volume','mouth-scale-horiz','mouth-trans-down-up','nose-width1','chin-width','head-scale-horiz','head-scale-depth')]
 CONTROLS = [('face_structure',side,key,step) for side in ('eye_L','eye_R') for key,step in [('upper_open',.06),('lower_open',.06),('width',.04),('outer_tilt',.01)]] + [('shape',key,.04) for key in ('nose-width1','mouth-upperlip-volume','mouth-lowerlip-volume','chin-width')] + CONTROLS
 def aligned_pair(ref,render):
@@ -57,6 +58,7 @@ def main():
         if not p.exists():raise FileNotFoundError(p)
     a.out.mkdir(parents=True,exist_ok=True)
     best=json.loads(a.preset.read_text());best_score=None;history=[]
+    reference_points=detect(a.reference)
     for i in range(a.iterations):
         d=a.out/('iteration_%03d'%(i+1));d.mkdir(exist_ok=True)
         trial=copy.deepcopy(best)
@@ -66,17 +68,27 @@ def main():
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
-              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'qa_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'roundtrip.json')]]
+              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'qa_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'roundtrip.json')],
+              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_glb.png')]]
         try:
             with (d/'process.log').open('w') as log:
                 for cmd in cmds:subprocess.run(cmd,cwd=a.root,stdout=log,stderr=subprocess.STDOUT,check=True)
-            glb=d/'mannequin_v4_lod0.glb';front=d/'face_front.png'
+            glb=d/'mannequin_v4_lod0.glb';front=d/'face_front_glb.png'
             if not glb.is_file() or not front.is_file():raise FileNotFoundError('actual GLB or frontal render')
-            photometric=score(a.reference,front);geometric=geometry_proxy(a.reference,front);value=.35*photometric+.65*geometric;improved=best_score is None or value>best_score
+            points=detect(front)
+            metrics=compare(reference_points,points)
+            (d/'landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
+            overlay(a.reference,front,reference_points,metrics,d/'landmarks_overlay.png')
+            photometric=score(a.reference,front);geometric=geometry_proxy(a.reference,front)
+            # Landmark accuracy is primary. A failed detector aborts the iteration.
+            value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
+            improved=best_score is None or value>best_score
             if improved:
                 best_score=value;best=trial
                 shutil.copy2(glb,a.out/'best.glb');shutil.copy2(front,a.out/'best_front.png')
-            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+                shutil.copy2(d/'landmarks_overlay.png',a.out/'best_landmarks_overlay.png')
+                (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
@@ -90,5 +102,5 @@ def main():
     ref_face,render_face=aligned_pair(a.reference,a.out/'best_front.png')
     Image.blend(ref_face,render_face,.5).save(a.out/'face_region_overlay_50.png')
     panel=Image.new('RGB',(1536,768));panel.paste(reference,(0,0));panel.paste(rendered,(768,0));panel.save(a.out/'reference_vs_best_front.png')
-    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Fixed-region normalization + edge-map proxy, NOT true eye/nose/mouth landmark detection; manual landmark review required'},indent=2))
+    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Landmark alignment is 2D similarity only; hair silhouette, photographic texture projection, camera calibration and manual realism approval remain outstanding'},indent=2))
 if __name__=='__main__':main()
