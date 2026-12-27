@@ -1,0 +1,7 @@
+# DEV2 V4 基準マネキンと画像登録パイプライン
+- 基準素体: `dev2-modules/characters/mannequin/v4/baseline_registry.json`。V4を不変の基準として固定し、個別人物は別IDで管理する。基準の写実審査は**未合格**であり、基準登録は品質承認を意味しない。
+- 画像受付: `register_reference.py`。権利確認必須、PNG/JPEG/WebPのヘッダと容量検査、SHA256、画像とテクスチャの出所、任意のランドマークを候補JSONに記録する。既存候補の上書きを拒否する。
+- 使用例: `python3 dev2-modules/characters/mannequin/v4/register_reference.py --image /path/authorized.png --character-id original_female_001 --rights-confirmed --out /tmp/original_female_001`
+- **未実装**: 画像からの自動ランドマーク抽出、画像特徴からV4の179パラメータへの最適化、髪の形状推定、肌/目/髪の自動UV投影・オクルージョン補完、画像一致スコア、人手審査後の自動登録。現時点の登録器は「画像→似た人物」自動生成器ではない。
+- V4生成器は既存の `--preset`、`--textures`、`--assets`、`--out` を使用。画像フィッティング後のプリセットが確定するまで参照画像人物のGLB生成・承認は不可。
+- QA: 各候補最大5回、毎回レンダリング画像を人手審査。未合格は approved/placementAllowed/publicationAllowed=false。旧DEV/STAGE/PROD/MAIN/OWを変更しない。原本・履歴保護。
