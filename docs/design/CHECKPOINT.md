@@ -1246,3 +1246,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 ### 2026-12-27 Seven-lane V2 revision-2..5 CI implementation
 - `119d49d2`: V2 workflow extends actual Blender geometry regeneration and repeated mobile/image screening to revisions 2..5 when lane has remaining technical failures; outputs per-revision evidence and updates candidate history ledger. Seven lanes independent, max revision 5. Workflow CI result pending.
 - Limitation: currently lane-wide regeneration rather than per-candidate targeted repair; the geometry changes are parameterized, not causal PBR/texture remediation. Exposure-only render attempts are not counted as genuine redesign revisions. Human photoreal approval and approved-only 2D save remain unimplemented. Keep all assets unapproved/unplaced.
+
+### 2026-12-27 Regression CI and candidate-level ledger verification
+- Run `52104936596` completed success, 7/7 lanes. This validates CI execution only; photoreal approval and 2D saves remain zero confirmed.
+- `917b6011`: ledger now stops counting revisions for candidates that already passed static/image screening, validates lane report completeness, and records explicit candidate next action. This change requires fresh CI validation.
+- Critical remaining: lane-wide generator still regenerates technically passed candidates, so per-candidate selective geometry/PBR remediation is not complete. Actual photoreal human approval and approved-only 2D write are not implemented; preserve fail-closed state.
