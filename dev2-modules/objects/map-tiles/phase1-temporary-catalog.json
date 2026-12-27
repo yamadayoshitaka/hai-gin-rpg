@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "temporary_phase1_catalog",
   "qualityApproval": false,
-  "sourceRunId": 52095319331,
+  "sourceRunId": 52143127434,
   "candidateCount": 66,
   "lodCount": 3,
   "expectedGlbCount": 198,
@@ -15,14 +15,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FARMLAND_V1",
@@ -32,14 +34,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_WETLAND_V1",
@@ -49,14 +53,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_MOSS_GROUND_V1",
@@ -66,14 +72,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_LEAF_LITTER_V1",
@@ -83,14 +91,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_VOLCANIC_ASH_V1",
@@ -100,14 +110,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_DUNE_V1",
@@ -117,14 +129,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_BOULDER_V1",
@@ -134,14 +148,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SMALL_STONE_V1",
@@ -151,14 +167,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROCK_CLUSTER_V1",
@@ -168,14 +186,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_GIANT_BOULDER_V1",
@@ -185,14 +205,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SNOW_MOUNTAIN_V1",
@@ -202,14 +224,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_VALLEY_V1",
@@ -219,14 +243,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_MOUNTAIN_PASS_V1",
@@ -236,14 +262,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_NATURAL_SLOPE_V1",
@@ -253,14 +281,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_CUT_SLOPE_V1",
@@ -270,14 +300,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_PLATEAU_V1",
@@ -287,14 +319,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIDGE_V1",
@@ -304,14 +338,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RAVINE_V1",
@@ -321,14 +357,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FERN_V1",
@@ -338,14 +376,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_DEAD_TREE_V1",
@@ -355,14 +395,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FALLEN_TREE_V1",
@@ -372,14 +414,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_STUMP_V1",
@@ -389,14 +433,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_REED_V1",
@@ -406,14 +452,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_REED_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_REED_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_MOSS_V1",
@@ -423,14 +471,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FALLEN_LEAVES_V1",
@@ -440,14 +490,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_OCEAN_V1",
@@ -457,14 +509,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_LAKE_V1",
@@ -474,14 +528,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_POND_V1",
@@ -491,14 +547,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_POND_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_POND_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_STREAM_V1",
@@ -508,14 +566,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SHORELINE_V1",
@@ -525,14 +585,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SURF_V1",
@@ -542,14 +604,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_COASTAL_REEF_V1",
@@ -559,14 +623,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIVERBANK_V1",
@@ -576,14 +642,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_COASTAL_CLIFF_V1",
@@ -593,14 +661,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ISLAND_LANDFORM_V1",
@@ -610,14 +680,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIVER_SOURCE_V1",
@@ -627,14 +699,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_CURVE_V1",
@@ -644,14 +718,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_JUNCTION_V1",
@@ -661,14 +737,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_MOUNTAIN_TRAIL_V1",
@@ -678,14 +756,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_EMBANKMENT_V1",
@@ -695,14 +775,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_CUT_V1",
@@ -712,14 +794,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_BRIDGE_V1",
@@ -729,14 +813,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FORD_V1",
@@ -746,14 +832,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_STEPPING_STONES_V1",
@@ -763,14 +851,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_GRAVEL_V1",
@@ -780,14 +870,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_PATH_FOOT_V1",
@@ -797,14 +889,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_GRASS_SOIL_V1",
@@ -814,14 +908,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_GRASS_ROCK_V1",
@@ -831,14 +927,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SAND_OCEAN_V1",
@@ -848,14 +946,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SNOW_ROCK_V1",
@@ -865,14 +965,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SOIL_WATER_V1",
@@ -882,14 +984,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_FOREST_GRASS_V1",
@@ -899,14 +1003,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_MUD_GRASS_V1",
@@ -916,14 +1022,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_CLIFF_SLOPE_V1",
@@ -933,14 +1041,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_COAST_INLAND_V1",
@@ -950,14 +1060,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIVER_TURN_V1",
@@ -967,14 +1079,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIVER_JUNCTION_V1",
@@ -984,14 +1098,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_RIVER_WATERFALL_V1",
@@ -1001,14 +1117,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_ROAD_SLOPE_V1",
@@ -1018,14 +1136,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SHORE_REEF_V1",
@@ -1035,14 +1155,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_DRIFTWOOD_V1",
@@ -1052,14 +1174,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_CAVE_ENTRANCE_V1",
@@ -1069,14 +1193,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_NATURAL_CAVE_WALL_V1",
@@ -1086,14 +1212,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_EROSION_RILL_V1",
@@ -1103,14 +1231,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb",
+      "previewOnly": false
     },
     {
       "id": "P1_SCATTERED_PEBBLES_V1",
@@ -1120,14 +1250,16 @@
       "status": "temporary_approved",
       "temporaryApproval": true,
       "photorealApproved": false,
-      "modelAvailability": "unverified",
+      "modelAvailability": "verified",
       "lodModels": {
-        "near": null,
-        "mid": null,
-        "far": null
+        "near": "map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb",
+        "mid": "map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_mid.glb",
+        "far": "map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_far.glb"
       },
-      "placementReady": false,
-      "sourceReviewStatus": "rejected_after_revision"
+      "placementReady": true,
+      "sourceReviewStatus": "rejected_after_revision",
+      "activeModel": "map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb",
+      "previewOnly": false
     }
   ]
 }
