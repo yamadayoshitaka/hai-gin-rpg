@@ -51,7 +51,42 @@ for item in items:
    if args.lane=='terrain':
     amplitude=.32 if key in ('DUNE','WETLAND') else .08
     base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
-    surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
+    ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
+    # Geometry + material diversity is candidate-specific, not exposure-only.
+    palette={
+     'GRAVEL':[(.24,.23,.21),(.43,.41,.37),(.32,.31,.29)],
+     'FARMLAND':[(.18,.105,.055),(.29,.18,.085),(.13,.09,.055)],
+     'WETLAND':[(.12,.16,.09),(.22,.20,.12),(.09,.12,.10)],
+     'MOSS_GROUND':[(.07,.17,.055),(.16,.28,.085),(.23,.22,.12)],
+     'LEAF_LITTER':[(.31,.15,.055),(.48,.26,.07),(.20,.12,.055)],
+     'VOLCANIC_ASH':[(.10,.10,.105),(.18,.18,.18),(.24,.22,.21)],
+     'DUNE':[(.58,.43,.23),(.72,.59,.35),(.47,.33,.17)]}
+    colors=palette.get(key,[(.22,.18,.12),(.30,.25,.17),(.18,.16,.12)])
+    mats=[mat('ground_variation_'+str(i),c) for i,c in enumerate(colors)]
+    for m in mats:ground.data.materials.append(m)
+    for poly in ground.data.polygons:
+     cx=ground.data.vertices[poly.vertices[0]].co.x
+     cy=ground.data.vertices[poly.vertices[0]].co.y
+     v=math.sin(cx*5.4+cy*2.1)+math.sin(cx*2.6-cy*6.3)
+     poly.material_index=1+(0 if v<-.35 else 1 if v<.65 else 2)
+    # Surface scatter uses actual meshes, LOD-scaled and seeded deterministically.
+    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7))
+    if key in ('GRAVEL','VOLCANIC_ASH','LEAF_LITTER','MOSS_GROUND','WETLAND','FARMLAND'):
+     for k in range(scatter_n):
+      x=rng.uniform(-1.85,1.85);y=rng.uniform(-1.85,1.85)
+      z=amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y)
+      if key in ('GRAVEL','VOLCANIC_ASH'):
+       r=rng.uniform(.035,.095)
+       ico((x,y,z+r*.3),(r,r*.7,r*.35),mats[k%3],1);count+=1
+      elif key=='LEAF_LITTER':
+       r=rng.uniform(.065,.15)
+       o=cube((x,y,z+.02),(r,r*.5,.009),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
+      elif key in ('WETLAND','MOSS_GROUND'):
+       r=rng.uniform(.06,.16)
+       ico((x,y,z+.035),(r,r,.065),mats[k%3],1);count+=1
+      else:
+       r=rng.uniform(.08,.17)
+       o=cube((x,y,z+.02),(r,.035,.025),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
    elif args.lane=='relief':
     h=1.5 if any(k in key for k in ('MOUNTAIN','RIDGE','RAVINE','VALLEY','PASS','CLIFF')) else .45
     surface(lambda x,y:h*(abs(math.sin(x*.85)*math.cos(y*.7)) if key not in ('VALLEY','RAVINE','MOUNTAIN_PASS') else min(1,abs(x)*.8))+.09*math.sin(x*5+y*3),snow if 'SNOW' in key else rock,33 if lod=='near' else 17);count+=1
