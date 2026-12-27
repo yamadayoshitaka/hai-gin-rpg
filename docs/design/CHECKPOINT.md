@@ -1337,3 +1337,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Explicit scope: 66 candidate IDs x near/mid/far = 198 GLBs, all seven lanes. Never claim 198 photoreal approvals from build success.
 - `e4352e68` geological profiles and PBR; `a72cfa10` additional water micro-normals, bark bump, and multiscale geometry across water/road/transition/vegetation/detail. All remain unapproved prototypes. The Blender GLB exporter may not preserve unsupported procedural node graphs; confirm actual GLB renders before quality judgment.
 - Parallel build run `52118669162` and full visual QA run `52118669140` were running when checked; new commit triggers fresh validation. Do not place assets into 2D until candidate-specific actual-image review passes; revisions 2-5 require human visual feedback.
+
+### 2026-12-27 Visual cause-led corrections and three-LOD review state
+- `93cf36bd`: actual mesh leaf blades for fern/reed and dark recessed cave interior, addressing observed symbolic foliage and torus-like cave. No claim of photoreal completion.
+- `d757a285`: per-candidate queue includes previous real-render failure-class hypothesis, targeted repair direction, explicit `aiVisualReviewStatus=awaiting_actual_image_inspection`, and separate near/mid/far pending statuses. These are triage hypotheses, NOT machine vision verdicts; no automatic approvals.
+- All 198 GLBs remain in scope; fresh CI must complete and new PNGs be inspected before further targeted repairs. Existing image evidence is near LOD only; mid/far evidence still needed. Preserve max 5 human-reviewed attempts and fail-closed 2D gate.
