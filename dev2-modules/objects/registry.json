@@ -240,6 +240,23 @@
         0,
         0,
         0
+      ],
+      "seamReviewHistory": [
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "c5415e14e68104be35a6b9cf86e56257883e2bf1",
+          "candidateRevision": "73dc60d79255d33762b5da2a514339d890183469d829a0d7026643c6cf4479e9",
+          "generatedCycle": 4,
+          "result": "runtime_detail_rejected",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-runtime-review.jpg",
+          "evidenceSha256": "56caecc6e572acf21f218759ac28983b918275923d4188ffc3ea2d4f8811547b",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 128,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "LOD境界の大きな凹凸差は見えなくなったが、4×4格子に石ごとの立体感が失われ、石が平板に見える。",
+          "deviceTested": false
+        }
       ]
     },
     {
@@ -727,7 +744,7 @@
         0,
         0.007072,
         0.008498,
-        8.5e-05,
+        0.000085,
         0,
         0,
         0,
@@ -1472,12 +1489,29 @@
         0,
         0,
         0
+      ],
+      "seamReviewHistory": [
+        {
+          "date": "2026-12-27",
+          "sourceCommit": "c5415e14e68104be35a6b9cf86e56257883e2bf1",
+          "candidateRevision": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d",
+          "generatedCycle": 5,
+          "result": "runtime_detail_rejected",
+          "reviewer": "ChatGPT",
+          "evidence": "docs/design/evidence/20261227-canonical-runtime-review.jpg",
+          "evidenceSha256": "56caecc6e572acf21f218759ac28983b918275923d4188ffc3ea2d4f8811547b",
+          "originalTriangles": 40576,
+          "canonicalTriangles": 128,
+          "sourceEdgeHeightErrorM": 0,
+          "reason": "境界のLOD差は減ったが、地殻の隆起が平板で同じ起伏/発光柄の反復が目立つ。",
+          "deviceTested": false
+        }
       ]
     },
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1526,7 +1560,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1628,6 +1662,39 @@
           },
           "reason": "段丘輪郭は改善したがほぼ垂直の岩面に写真が縦に伸び、地形の岩層が不自然。",
           "nextChange": "曲面弧長に沿うUV、近96・中40・遠16格子で岩肌起伏を再生成。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "4a4d259bd5c9b6a655b0c0596f33a62f7a33affc3370fdd5dda8d6098df88211",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "acf7dc3d86ac3a7c4f97ab48df9a16450a72ff8d",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near.jpg",
+              "sha256": "1e56c2fa5f07a53896cc8cedf02f2dc12f3d035abeea66a6ed0dff10187a1465"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/mid.jpg",
+              "sha256": "e4ed921c4b50be836ffe59f53c7d888fa216d7f3513185e8382212aa5f6ae7dc"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/far.jpg",
+              "sha256": "67042da9dd8af2e9c03ed03b93998dbd04110ed06ae0ab17c7d8138f5a32602e"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-opposite.jpg",
+              "sha256": "b4962d9445ef3e5fed56c4819a6bb5f21a5e9c1c13131b354670cc0e75f8343b"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_CLIFF/near-detail.jpg",
+              "sha256": "cbca4128aefe07488ea3b97d1517488ddbdacd99ad40ad213c249620ec804b34"
+            }
+          },
+          "reason": "弧長UVでも波形の岩層歪み、裏面の縦筋、遠景の丸い塊が残る。",
+          "nextChange": "回帰上限到達。再生成禁止。研究設計のみ。"
         }
       ],
       "surfaceRelief": [
@@ -1656,7 +1723,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "generationHoldReason": "第5回完了・岩面UVの波状歪み、背面の縦筋、遠景シルエットの不自然さ。第6回禁止。"
     },
     {
       "photorealRevisionCycle": 5,
