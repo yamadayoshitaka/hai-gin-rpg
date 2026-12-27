@@ -1,0 +1,372 @@
+{
+  "runId": 52044258627,
+  "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+  "items": [
+    {
+      "id": "NATURE_REBUILD_SNOW",
+      "key": "snow",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "142eaf24dcc4a7d3af1a75505d666004739b4d4f9cbbeac07f38685ce2151f72",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "正方形と微細凹凸は改善したが、雪粒の密度差、圧雪の立体感、地面との境界が不足し遠景が平板。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 2512936,
+          "sha256": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
+          "triangles": 18432
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 465652,
+          "sha256": "cadb9d02b224032c40745e9af2c7b1bc5c22f71d61d9961b7f02a44431e46222",
+          "triangles": 3200
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 105544,
+          "sha256": "a2ddc0409be27a767be0122012d54b8576226a34739530ef2204bb90d07f2fff",
+          "triangles": 512
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "148ef0a3768e6b79e28658d3516928c67b8481464e711062903e77aab334d9cb",
+          "jpgSha256": "9cc0e7cbbd9d7c0683a073f90d6b958ec550f4859ba15bf660f1a6e29ffb9c7e"
+        },
+        "mid": {
+          "pngSha256": "40e07279e341e35cfb75f6a8b0511def41bedc0fd359b7f63f79df1c68a9742c",
+          "jpgSha256": "e629dc38f735411033dbdca64d7d03b80921924f2a1f720d9bd1316c0ae04202"
+        },
+        "far": {
+          "pngSha256": "47cac014e250eefa99926195e8e263cf5b7fed805c7d9598b72315572a57cc75",
+          "jpgSha256": "8acdde485c27685207725ada11d0e112f05781430299250902a8b4e7c65a94b8"
+        },
+        "near-opposite": {
+          "pngSha256": "f53ffbed0d5c4dd1da72ede86529cdb6915b67e0e1e09ccd8acbbd578d29d0ae",
+          "jpgSha256": "c08c239ad09562bcb80d820393c11e081b5a422ac533a1aa0c5aadee79b67ce8"
+        },
+        "near-detail": {
+          "pngSha256": "b165db0d42282e0a5cd80a8d40fe208e5efd7ef11fc0fa79ad6b7609eb0befbc",
+          "jpgSha256": "4db2a53cd8b0894b0e8168544c78e5b84e864e805fcdf322de38cf8ee268eb45"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_SAND_REVISION",
+      "key": "sand",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "近景の風紋は改善したが同方向の縞が反復し、mid/farで風紋が消失。細粒形状不足。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 1753840,
+          "sha256": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
+          "triangles": 18432
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 447576,
+          "sha256": "ef127d9b8ba13a1c1441f310c8c43102cd783b371578905bf2c311186952a7fa",
+          "triangles": 3200
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 111412,
+          "sha256": "3cdd333a867d2432efac0cdbe94410141b226ad0ef2576917ec3cb0c153dc85f",
+          "triangles": 512
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "0d77b0af74b8ffdb82e6cbbb6b4cd4336f245864ed211c953f7b00ba503f578a",
+          "jpgSha256": "168c73a96a71f0bb6e90581d01e75c20761ab36daa11b07e89db3e90e087aeaf"
+        },
+        "mid": {
+          "pngSha256": "010c96c93295f73cc9a987aa485f5a4c8ab980b17f7af63d23e73a4c44941644",
+          "jpgSha256": "0a61a4fb62ccd89046281e3e8fd89f92adc2cc32678884fc4d05559780fe57f6"
+        },
+        "far": {
+          "pngSha256": "94610c7e02068f8f7ff9c9a512ab7a7298f0c0b8410391cadac9d32bfb6dff19",
+          "jpgSha256": "88a540b55b527564039be8a43fd9bc5fcb50cee3008f98e83bbaa19ee09ee587"
+        },
+        "near-opposite": {
+          "pngSha256": "c42147c36150b02b63feaeae20a7f558fcb2f8a950389d8f0922a0b74a7b65c0",
+          "jpgSha256": "0277ad4d0fee51b7e986b39ce281542f680aa849cd4bce9d20a6ba0dda894259"
+        },
+        "near-detail": {
+          "pngSha256": "8a2a529e73cde3c1ed563eb26c2717104b6ab2b02cc574e545dc32cf729d607f",
+          "jpgSha256": "55946c7db88b8137bcbb21995eada9178bfbc534bef8350169d6fdde9c2461ca"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_MUD",
+      "key": "mud",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "湿潤色は改善したが反対方向から白い過剰反射が目立ち、深さ・水溜まりと泥の形状差が未成立。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 4303980,
+          "sha256": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
+          "triangles": 18432
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 1098884,
+          "sha256": "2df1144c14da318b8ce14f65b5949db32d8611b63e3fbb0eeba6438efa92c552",
+          "triangles": 3200
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 265088,
+          "sha256": "b513273a4ecf01370ff30441054aabc16d9d87a869c789d4f72a7bc3a050586e",
+          "triangles": 512
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "c1f9355a6e75e18f24d9444189b61c76ae68e77a3ee5267251f994628b3ddd35",
+          "jpgSha256": "85551bd0fff12cf1df3cb416b8554049b0d4935f01f914c40a2092a64cbff363"
+        },
+        "mid": {
+          "pngSha256": "c833bfe740de818ff4cd1be69990052831ff7fe6707cdb1ba3ec1cab46175259",
+          "jpgSha256": "01508879a53d5af015b15d81f7b0f224f1c6c08587ed8fd09c7115a4ee4bb8c3"
+        },
+        "far": {
+          "pngSha256": "28aaf335ac3d6ec95b22e8747f871ccfa19464b865979325852d4b120ac52bc5",
+          "jpgSha256": "2c7cdb88aeef84cb74b5ff5d81f62415803eae12a69116eb1e5cd83aee525c4f"
+        },
+        "near-opposite": {
+          "pngSha256": "f630291c2ee55c162a2188f4a9a13436cda51f7e680953663f81f7d7a79e3133",
+          "jpgSha256": "63a1ce5b564f563f413eb8b25e84b7079def2c2352e29b32bb3fd0e85b0ded60"
+        },
+        "near-detail": {
+          "pngSha256": "24b219bfee3ca1bbd7c6649b86824118943e82ffa13478790f8b60b86474bc2c",
+          "jpgSha256": "fa9ffc5c6d60ea84a37cd88cb4b239453c0fd389f0389d750fdccbb4d0fcf031"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_SNOWMOUNTAIN",
+      "key": "snowmountain",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "af4ddaca0672b407ebafd65200d8a0955d3a1347594c4426183fab5c95b439f0",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "雪岩の連続境界は改善したが山体に大きな尖峰と引き伸ばされた岩肌が残り、自然な地質層が不足。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 5720304,
+          "sha256": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
+          "triangles": 8192
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 1450076,
+          "sha256": "6c61251990d77af18b66af556b6b6712b8175edbfef94815ab80cd9f2318e42b",
+          "triangles": 2048
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 365232,
+          "sha256": "fa19e7dcbbaa131428d71fdc01386d017c29195a50de9f95de6489a01c6faf42",
+          "triangles": 392
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "7246c201001caab75e2af4b1e50bf6f5f3367fdbc83a0bdd9d29b4b64b030915",
+          "jpgSha256": "403c92dbbd6a6bdd8bd05a6291f92b217da382ef8874432e8ca9adb0eb301e9b"
+        },
+        "mid": {
+          "pngSha256": "8e507adf5327ac57e79c94c73a69325d6584940a8145311b61828acc813f3537",
+          "jpgSha256": "163a30fe6370cb9b5ec1ee48703c1fbee35d420ca738e065b6cc30ec99f114d6"
+        },
+        "far": {
+          "pngSha256": "e21fce2589604c28f7e8934ce131713a2ddade09e4b0e85338a48b068cd1787f",
+          "jpgSha256": "40b552ac90fd53db1f9b998445f9b540a2a8b67cbe5afbc798012e9f43ef7c98"
+        },
+        "near-opposite": {
+          "pngSha256": "768713e0368206c1b64ee64d84d8ded8a55ffb46511cf2e1f644988720a0ccf6",
+          "jpgSha256": "fd3c5f865d958facc509e254659ec60c93ad62f98a9850840c54d65a48466630"
+        },
+        "near-detail": {
+          "pngSha256": "be6846746da41a9dd3e27853b149dbe08db08d0e42c66ce41233c8bd6a8c78d7",
+          "jpgSha256": "879bb8add7d2687a12d30c2102b03c1ab43bec0f75b71fe51aa36d495a082d6e"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_ICE",
+      "key": "ice",
+      "previousCycle": 3,
+      "attemptCycle": 4,
+      "previousRevision": "6e0f369a6bb9e692ba0b62a164d54bca979fd77eb9c3c7a803f72b03e3446f3d",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "水面状の旧柄は消えたが一様な青い平板で固体氷の厚み・階層亀裂・透明感不足。純固体氷出典未確認。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 2890456,
+          "sha256": "13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1",
+          "triangles": 8192
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 607196,
+          "sha256": "1a0a765fd57b2f5c35d5e003b18bc7d4e29bf3c69234b7922e80572d08456e33",
+          "triangles": 2048
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 148164,
+          "sha256": "a2575bbad2898e0d2996034efc5df661a5bdfffbb87e4d63ab59e0d9a12d3ed6",
+          "triangles": 392
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "a8ac70ed401caae69567512b5d2996dfd246bbd847a579990fa40154b314f922",
+          "jpgSha256": "af412d75837da0e1347b19aef6bbba85df88da893da1d9f2d36be4adab5fedbb"
+        },
+        "mid": {
+          "pngSha256": "5e011420df44bc3c48e735e05c28c5b08021a368631fda9530eb1fc9acb35b9f",
+          "jpgSha256": "438fc1c310e8a0d92dc345d1301b09732e291fd622aeae0a584a0dcb701d2eaa"
+        },
+        "far": {
+          "pngSha256": "6d01493888aff0210906df756c7c730588dfa2f3e3e4935573254594241033e4",
+          "jpgSha256": "df9f9a99312bd38e36f26ff34e59d623ae5f81b4e63ba07ba3e29bcb5e0fa514"
+        },
+        "near-opposite": {
+          "pngSha256": "acd64b0b9e9f85a50ffe9205e6c63515fbfb1baff7d2361cb5a61a9f2df54be7",
+          "jpgSha256": "b88b206e471a4a6fab7604d273af87efb79addd99f21bcc670f7776e615342ed"
+        },
+        "near-detail": {
+          "pngSha256": "9ede27943c51dcf7923a669f369e1e3a173db6c725f7e28fda0d77c9cc60372e",
+          "jpgSha256": "8a6f08b5315f93ab3b331642a7b00c6b7fb830faf713e55aa2b04f81b88691a3"
+        }
+      }
+    },
+    {
+      "id": "NATURE_REBUILD_SHRUB_REVISION",
+      "key": "shrub",
+      "previousCycle": 4,
+      "attemptCycle": 5,
+      "previousRevision": "6cdc4c98a72f1104beb6c258526e77346b9aca9382bdb95ddf313f0f24e530cc",
+      "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+      "approvalAllowed": false,
+      "registrationAllowed": false,
+      "pendingManualReview": true,
+      "technicalValidation": "PASS",
+      "candidateRevision": "f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9",
+      "visualApproved": false,
+      "result": "rejected",
+      "reason": "枝葉房の密度と近中遠の輪郭は改善したが幹の束と葉の人工的な角張り、枝先の自然な分岐・質感不足。",
+      "lods": [
+        {
+          "level": "near",
+          "file": "near.glb",
+          "bytes": 2405892,
+          "sha256": "f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9",
+          "triangles": 8176
+        },
+        {
+          "level": "mid",
+          "file": "mid.glb",
+          "bytes": 772372,
+          "sha256": "d0347dfb161a7f5ac7ce19f8b317626b9118671f43ce5733852ea78c69df8a2b",
+          "triangles": 3640
+        },
+        {
+          "level": "far",
+          "file": "far.glb",
+          "bytes": 287876,
+          "sha256": "4a72c4607e3b35a6beceee2bfe22e01a1c3217a68944144f0619cefac402cf57",
+          "triangles": 1904
+        }
+      ],
+      "images": {
+        "near": {
+          "pngSha256": "4b4d607b2f59ce11bad5c32681890a350cc87753c4b7689169a0ae88ac6d6744",
+          "jpgSha256": "ca947ce84d4bf4d1e1aadc2af4cc675803fe01459a189eb42e404e9184dd4a31"
+        },
+        "mid": {
+          "pngSha256": "0ef45af8c31ed1dae9ce4a67a9cf5ab2317aa522068f92735249c3b0d1de240a",
+          "jpgSha256": "a7fab500423e1e74d0e26a3a9af20f52b072853ec4e8c1a5309a919367db3d5b"
+        },
+        "far": {
+          "pngSha256": "5767816f93305a832aae236d9afa99717b914f53096f1fc223140bd66288b2c4",
+          "jpgSha256": "ff06434093ae9d10d1cb50efdf4cbb056de40f2822c3f6474ca62bfe3a479694"
+        },
+        "near-opposite": {
+          "pngSha256": "47e21c95620f1272675f273ff55134017646c9f27fd36ca3edfc047e98cbe1ea",
+          "jpgSha256": "e698256950d273c4c8535ff3f5a7cb17a9afeb5237a6863ee5455f84f4126062"
+        },
+        "near-detail": {
+          "pngSha256": "2956554346da143a65c9783f94c89595e16572aff30c8f7f0bdf1a23e8460ad1",
+          "jpgSha256": "8b542f385bda8f520a381267969e63690b675af7fd3544a4edab1773cf19c7fe"
+        }
+      }
+    }
+  ]
+}

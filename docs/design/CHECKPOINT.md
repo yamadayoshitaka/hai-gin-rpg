@@ -960,3 +960,14 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 元CIの部分成果物雪17949776099・砂17949361617から実near GLBを回収。ZIP SHA一致、near SHA256 雪 eca975311d33d5d37d6c59a7dc655327785c91d1bb4e165c03935e09408db6ad、砂 d40b9189e9d928647cff06b0077da355b3cb123e1537fcf490af58e02a8cb34d。ローカルBlender4.3.2で同一GLBを再取り込み400px/48samples/Cycles/denoiseなしの各3画像を確認。雪は正方形基盤連続性・微細な起伏が改善したが粒状感・圧雪差・境界が不足。砂は風紋と粒状感が改善したが過度に反復する風紋・平板な基盤が残る。予備近景不合格、正式審査は完全3LOD候補と同一hashの画像が必要。証跡 docs/design/evidence/20261227-held-redesign-partial-near.jpg SHA256 3eb85c82bf0a79801674b1a35baf4658daa01bb33ce5ee99bebeefafac398278。元CI部分成果物→回復CIは同じ設計・同一予定試行。正式承認0、正式配置0、旧環境不変更。回復CI 52043892446 (3種)、52043968539 (4種) は原本保護成功・生成工程進行中。
 
 - 回復3ジョブはBlender5.0.1取得成功後の不適切なクラスレベルRNA属性assertで失敗し、生成前に停止。ローカルBlender4.3.2で bpy.types.Material のhasattr=false、生成したMaterialインスタンスのhasattr=true を実証。インスタンス検査に修正。7種の前回回復ジョブの完了/失敗・正常レンダー未到達をGitHub Actions APIで個別に確認してから同一試行を復旧する最終技術再開を起動（成功済み候補の重複生成を禁止）。正式承認/配置/公開未実施。
+
+### 最終技術復旧CI 52044258627・6候補の実画像審査確定
+- 原本36 GLB保護成功。雪・砂・泥・雪山・氷・低木の3LOD実GLB計18件、実画像30枚、Khronos errors/warnings=0を確認、各ZIPのSHA一致。荒地は前回ジョブの停止確認待ちが上限120秒に達し重複防止ゲートで止まったため生成未完了、従来4回を保持。6種は技術合格だが写実不合格、正式承認0/26・2D配置0・公開なし。各候補の実SHAと画像SHA、理由は held-redesign-reviewed.json を参照。
+- snow 5/5: 正方形と微細凹凸は改善したが、雪粒の密度差、圧雪の立体感、地面との境界が不足し遠景が平板。  near ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b
+- sand 5/5: 近景の風紋は改善したが同方向の縞が反復し、mid/farで風紋が消失。細粒形状不足。  near 37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe
+- mud 5/5: 湿潤色は改善したが反対方向から白い過剰反射が目立ち、深さ・水溜まりと泥の形状差が未成立。  near 46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f
+- snowmountain 5/5: 雪岩の連続境界は改善したが山体に大きな尖峰と引き伸ばされた岩肌が残り、自然な地質層が不足。  near bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce
+- ice 4/5: 水面状の旧柄は消えたが一様な青い平板で固体氷の厚み・階層亀裂・透明感不足。純固体氷出典未確認。  near 13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1
+- shrub 5/5: 枝葉房の密度と近中遠の輪郭は改善したが幹の束と葉の人工的な角張り、枝先の自然な分岐・質感不足。  near f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9
+- 証跡 docs/design/evidence/20261227-held-redesign-final-three.jpg (SHA256 d7c32698b4a8d97e2e0a0f8502a007835a5d68ca246f94b76caaf3c7d874d518)、docs/design/evidence/20261227-held-redesign-final-other-three.jpg (SHA256 873da20708729c8801e8a982cd48e6349bb6edcbd7b66276a74781b45987168b)。
+- 承認ではなく、研究ブランチ限定の登録CIで実GLBと画像を回収し、原本12件を照合、対象6件の旧candidate hash/回帰番号を照合し、既存stageを用いて未承認候補を登録、実画像不合格履歴を記録する。雪/砂/泥/雪山/低木は5/5へ到達し原本保護に51 GLB（既存36+新15）へ拡張する。氷は4/5、適切な固体氷出典まで保留。研究ブランチ以外にpushしない。登録CI完了待ち、Pixel 8a実機性能非計測。
