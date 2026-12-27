@@ -962,3 +962,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 最新CI：Phase1計画Run 52085860214 success、世界6大陸Run 52085615664 success、統合Run 52085842882 success、承認ゲートRun 52085843075 success。後続Run 52086033731/33724/33773/33738/33726は照会時in_progress。
 - `.github/workflows/dev2-phase1-glb-readiness.yml`（commit d87347ed）を追加。66件を地表/起伏/植生/水系/道路/境界/装飾の7並列レーンで監査し、候補ID重複、登録済みID衝突、近中遠LOD必須、回帰5回上限、未承認配置禁止、商用ライセンス未確認状態を検証。各レーンの制作阻害要因をartifactとして出力。
 - 本監査はGLBを生成せず、未確認ライセンスを確認済みと偽装しない。既存19レシピと25対応チップは品質承認済みではなく、66件は商用利用可能な写真PBR原本・形状別レシピが整うまで制作未着手。CI成功は制作可能性・品質合格の証明ではない。
+
+## 2026-12-27 第一フェーズ自然環境向け素材探索の並列化
+- `.github/workflows/dev2-world-source-discovery.yml`（commit 130ef97e）を24カテゴリのCC0公式カタログ探索に変更。旧の城・家などステージ素材カテゴリを探索マトリクスから外し、gravel/moss/ice/lava/cobblestone/dune/river/waterfall/wetland/cliff/stone等を追加。24独立ジョブがPoly Haven公式APIのモデル/テクスチャ候補を収集しartifact化する。自動承認・レジストリ更新・2D配置なし。
+- GLB source readiness Run 52086119041 は最新照会時in_progress。REG04/REG05/REG07・統合・承認ゲートの直近Run 52086033773/738/724/731/726はsuccess。
+- 次ゲート：素材探索CI成功確認→候補ごとの実ファイル・ライセンス・PBRマップ確認→形状生成レシピ作成→近中遠GLB生成→実画像目視審査。探索で得た名前だけでは写真PBR原本の確認完了としない。
