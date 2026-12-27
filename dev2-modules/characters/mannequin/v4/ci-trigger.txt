@@ -1,1 +1,1 @@
-Reference image confirmed in dev2-objects. Launch 100 sequential render-driven GLB fitting iterations, 2026-12-28.
+Restart 100-iteration reference optimizer after PRESET environment fix.
