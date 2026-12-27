@@ -79,3 +79,15 @@ test('canonical relief locks shared borders, shades interior relief, and preserv
  for(let i=0;i<a.vertices.length;i+=3){const [x,y,z]=a.vertices.slice(i,i+3);if(z<4&&x<4)assert(Math.abs(groundAt(map,new Map(),x,z)-y)<1e-8);}
  const seam=c.terrain.find(t=>t.surfaceRole==='seam');for(let i=0;i<seam.vertices.length;i+=3){const [x,y,z]=seam.vertices.slice(i,i+3);if(z<4)assert(Math.abs(groundAt(map,new Map(),x,z)+.012-y)<1e-8);}
 });
+
+test('hash-bound dense GLB relief keeps 16-grid shape, UV scale and shared edge with legacy 4-grid',()=>{
+ const hash='a'.repeat(64),heightSamples=Array(289).fill(.1);heightSamples[8*17+8]=.22;
+ const a=item('dense','approved',{candidateRevision:hash,runtimeRelief:{sourceSha256:hash,steps:16,heightSamples,uvRepeatPer4m:2}});
+ const graph=mapPreviewObjects({items:[a,item('legacy')]});const c=compilePlacements([placement('dense',0,0),placement('legacy',1,0)],graph,{width:2,height:1,cellSizeM:4});
+ const d=c.terrain.find(t=>t.assetId==='dense'&&!t.surfaceRole),l=c.terrain.find(t=>t.assetId==='legacy'&&!t.surfaceRole);
+ assert.equal(d.indices.length/3,512);assert.equal(l.indices.length/3,32);assert.equal(c.terrainTextureRepeat.dense,2);
+ assert.equal(d.uvs[32],2);assert.equal(c.walkCells[0].surfaceRelief.length,289);
+ for(let j=0;j<=4;j++){const i=(j*4*17+16)*3,k=j*5*3;assert.deepEqual(d.vertices.slice(i,i+3),l.vertices.slice(k,k+3));assert.deepEqual(d.normals.slice(i,i+3),l.normals.slice(k,k+3));}
+ assert.equal(groundAt({width:2,height:1,cellSizeM:4,cells:c.walkCells},new Map(),2,2),.22);
+ const stale=mapPreviewObjects({items:[{...a,candidateRevision:'b'.repeat(64)}]});assert.equal(compilePlacements([placement('dense',0,0)],stale,{width:1,height:1,cellSizeM:4}).terrain[0].indices.length/3,32);
+});

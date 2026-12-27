@@ -6,6 +6,8 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
  // Reject stale ground IDs. Registered water cells have independent water geometry and intentionally map to index 0, never a substituted ground material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
  if(compiled.walkCells.length!==compiled.width*compiled.height||compiled.walkCells.some(cell=>cell?.tile!=null&&!lookup.has(cell.tile)&&cell?.shape!=='water'))return null;
+ const authoredUV=ids.map((id,i)=>compiled.terrainTextureRepeat?.[id]===2?i:null).filter(i=>i!==null);
+ const authoredUVCondition=authoredUV.length?authoredUV.map(i=>`id==${i.toFixed(1)}`).join('||'):'false';
  const overlayIndex=lookup.get(compiled.seamOverlayAssetId)??0;
  const straightIndices=(compiled.straightBoundaryAssetIds||[]).map(id=>lookup.get(id)||0).slice(0,4);while(straightIndices.length<4)straightIndices.push(0);
  const fixedIndex=fixedAssetId==null?null:lookup.get(fixedAssetId);if(fixedAssetId!=null&&!fixedIndex)return null;
@@ -30,7 +32,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
     varying vec2 terrainXZ;uniform sampler2D terrainIndex;uniform vec2 terrainGrid;uniform float terrainCell;uniform float terrainAtlas;\n    uniform float overlayTerrainId;uniform vec4 straightTerrainIds;
     bool straightTerrain(float id){return id>.5&&(id==straightTerrainIds.x||id==straightTerrainIds.y||id==straightTerrainIds.z||id==straightTerrainIds.w);}
     float terrainId(vec2 p){return floor(texture2D(terrainIndex,(clamp(p,vec2(0.),terrainGrid-1.)+.5)/terrainGrid).r*255.+.5);}
-    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 warp=vec2(sin(terrainXZ.y*.19)+sin(terrainXZ.x*.11+terrainXZ.y*.07),cos(terrainXZ.x*.17)+sin(terrainXZ.y*.13-terrainXZ.x*.05))*.28;vec2 repeatUV=fract((terrainXZ+warp)/4.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
+    vec2 terrainUV(float id){id=max(0.,id-1.);vec2 t=vec2(mod(id,terrainAtlas),floor(id/terrainAtlas));vec2 warp=vec2(sin(terrainXZ.y*.19)+sin(terrainXZ.x*.11+terrainXZ.y*.07),cos(terrainXZ.x*.17)+sin(terrainXZ.y*.13-terrainXZ.x*.05))*.28;vec2 repeatUV=(${authoredUVCondition})?fract(terrainXZ/2.):fract((terrainXZ+warp)/4.);vec2 safeUV=clamp(repeatUV,vec2(1./480.),vec2(479./480.));return (t+(safeUV*(480./512.)+16./512.))/terrainAtlas;}
     vec4 terrainTex(sampler2D tex,float id,float fallbackId){vec2 uv=terrainUV(id<.5?fallbackId:id);return texture2D(tex,uv);}
     float terrainCurve(float t,vec2 origin){float envelope=pow(sin(3.14159265*t),2.);return .015+.24*envelope;}
     float curvedTerrainId(vec2 pos){vec2 cell=floor(pos);vec2 uv=fract(pos);float own=terrainId(cell);
@@ -75,7 +77,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',THREE.ShaderChunk.roughnessmap_fragment.replace(/texture2D\(\s*roughnessMap\s*,\s*vRoughnessMapUv\s*\)/g,'terrainSample(roughnessMap)'));
   mat.userData.terrainShaderCompiled={version:'v19-continuous-warp',hasWarp:shader.fragmentShader.includes('fract((terrainXZ+warp)/4.)'),hasAtlas:shader.fragmentShader.includes('terrainSample(map)'),hasTerrainIndex:shader.fragmentShader.includes('uniform sampler2D terrainIndex')};
  };
- mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v19-continuous-warp-'+(fixedIndex??'ground');
+ mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v19-continuous-warp-'+(fixedIndex??'ground')+'-uv-'+authoredUV.join(',');
  mat.userData.terrainIndex=index;
  if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;

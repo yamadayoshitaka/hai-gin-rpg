@@ -20,9 +20,9 @@ canonical_material=None
 if a.canonical_runtime:
     # Pure helper shared with the real 2D compiler; no registry approval/placement.
     helper=root/'map-studio'/'terrain-relief.mjs'
-    js="""const {canonicalRelief,reliefVertex,reliefGradient}=await import(process.argv[1]); const p=canonicalRelief(JSON.parse(process.argv[2])); const verts=[],normals=[]; for(let z=0;z<5;z++)for(let x=0;x<5;x++){verts.push([x, z, reliefVertex([0,0,0,0],p,x,z)]);const [gx,gz]=reliefGradient(p,x,z,4);normals.push([-gx,-gz,1]);} console.log(JSON.stringify({verts,normals}));"""
-    patch=json.loads(subprocess.check_output(['node','--input-type=module','-e',js,helper.as_uri(),json.dumps(row['surfaceRelief'])],text=True))
-    report['runtimeSurface']='shared near-derived 4x4 canonical mesh, same near PBR material at every distance'
+    js="""const {registeredRuntimeRelief,reliefSteps,reliefVertex,reliefGradient}=await import(process.argv[1]);const {heights:p,uvRepeat}=registeredRuntimeRelief(JSON.parse(process.argv[2]));const steps=reliefSteps(p),verts=[],normals=[];for(let z=0;z<=steps;z++)for(let x=0;x<=steps;x++){verts.push([x*4/steps,z*4/steps,reliefVertex([0,0,0,0],p,x,z)]);const [gx,gz]=reliefGradient(p,x,z,4);normals.push([-gx,-gz,1]);}console.log(JSON.stringify({verts,normals,steps,uvRepeat}));"""
+    patch=json.loads(subprocess.check_output(['node','--input-type=module','-e',js,helper.as_uri(),json.dumps(row)],text=True))
+    steps=patch['steps'];report['runtimeSurface']=f'shared near-derived {steps}x{steps} canonical mesh, same near PBR material at every distance';report['uvRepeatPer4m']=patch['uvRepeat']
 for level,x,y in [('near',0,0),('near',4,0),('mid',0,4),('far',4,4)]:
     rec=row['candidateLodModels'][level]
     path=(root/rec['repoPath'].removeprefix('dev2-modules/objects/')).resolve()
@@ -45,10 +45,10 @@ for level,x,y in [('near',0,0),('near',4,0),('mid',0,4),('far',4,4)]:
         for o in imported:bpy.data.objects.remove(o,do_unlink=True)
         verts=[(x+vx-2,y+vy-2,h) for vx,vy,h in patch['verts']]
         faces=[]
-        for iz in range(4):
-            for ix in range(4):
-                i=iz*5+ix
-                faces.extend([(i,i+1,i+6),(i,i+6,i+5)])
+        for iz in range(steps):
+            for ix in range(steps):
+                i=iz*(steps+1)+ix
+                faces.extend([(i,i+1,i+steps+2),(i,i+steps+2,i+steps+1)])
         mesh=bpy.data.meshes.new('CanonicalRuntimeSurface')
         mesh.from_pydata(verts,[],faces);mesh.update()
         obj=bpy.data.objects.new('CanonicalRuntimeSurface',mesh);bpy.context.collection.objects.link(obj)
@@ -58,7 +58,7 @@ for level,x,y in [('near',0,0),('near',4,0),('mid',0,4),('far',4,4)]:
             poly.use_smooth=True
             for li in poly.loop_indices:
                 v=mesh.vertices[mesh.loops[li].vertex_index].co
-                uv.data[li].uv=((v.x+2)/4,1-(v.y+2)/4)
+                uv.data[li].uv=((v.x+2)*patch['uvRepeat']/4,1-(v.y+2)*patch['uvRepeat']/4)
         if hasattr(mesh,'normals_split_custom_set_from_vertices'):
             mesh.normals_split_custom_set_from_vertices([Vector(v).normalized() for v in patch['normals']])
     else:
@@ -79,7 +79,7 @@ for name,loc,target,scale in [('overview',(9,-8,11),(2,2,0),12),('seam-close',(5
     cam.data.type='ORTHO';cam.data.ortho_scale=scale
     scene.render.filepath=str(a.output/(name+'.png'));bpy.ops.render.render(write_still=True)
 report['totalTriangles']=sum(x['triangleCount'] for x in report['instances'])
-if a.canonical_runtime:report['runtimeTriangleCount']=128
+if a.canonical_runtime:report['runtimeTriangleCount']=8*steps*steps
 report['status']='RENDERED_UNAPPROVED_SEAM_EVIDENCE'
 (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

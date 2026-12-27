@@ -1,5 +1,5 @@
 import {placementTransform} from './terrain.mjs';
-import {canonicalRelief,reliefVertex,reliefHeight,reliefGradient,RELIEF_STEPS} from './terrain-relief.mjs';
+import {registeredRuntimeRelief,reliefVertex,reliefHeight,reliefGradient,reliefSteps} from './terrain-relief.mjs';
 import {normalizeWorld} from './environment.mjs';
 
 // Legacy 3D map geometry has been removed, not merely hidden.
@@ -111,7 +111,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     materialTransition:g.instance.assetId!==neighbor.instance.assetId});
   }
  }
- const groups=new Map(),s=cellSizeM;
+ const groups=new Map(),s=cellSizeM,terrainTextureRepeat={};
  for(const q of shellSurfaces){const key='shell:'+q.assetId; if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'shell',assetId:q.assetId,vertices:[],normals:[],uvs:[],indices:[]});const b=groups.get(key),o=b.vertices.length/3;const gx=(q.h[1]-q.h[0])/s,gz=(q.h[2]-q.h[0])/s,l=Math.hypot(gx,1,gz);for(const [k,dx,dz] of [[0,0,0],[1,1,0],[2,0,1],[3,1,1]]){b.vertices.push((q.x+dx)*s,q.h[k],(q.z+dz)*s);b.normals.push(-gx/l,1/l,-gz/l);b.uvs.push((q.x+dx)*s/4,(q.z+dz)*s/4);}b.indices.push(o,o+2,o+3,o,o+3,o+1);}
 
  for(const [i,g] of ground){
@@ -128,7 +128,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   };
   // Four subdivisions per axis preserve authored corner heights while allowing
   // continuous bilinear slopes and shared, interpolated normals across tiles.
-  const steps=RELIEF_STEPS,relief=canonicalRelief(assets.get(instance.assetId)?.surfaceRelief);
+  const {heights:relief,uvRepeat}=registeredRuntimeRelief(assets.get(instance.assetId)),steps=reliefSteps(relief);
+  terrainTextureRepeat[instance.assetId]=uvRepeat;
   if(relief)cells[i].surfaceRelief=relief;
   const cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
   for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
@@ -140,7 +141,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    const nz=mix(mix(cornerNormals[0][2],cornerNormals[1][2],u),mix(cornerNormals[2][2],cornerNormals[3][2],u),v);
    const [rx,rz]=reliefGradient(relief,ix,iz,s),gx=nx-rx*ny,gz=nz-rz*ny;
    const len=Math.hypot(gx,ny,gz)||1;batch.normals.push(gx/len,ny/len,gz/len);
-   batch.uvs.push((x+u)*s/4,(z+v)*s/4);
+   batch.uvs.push((x+u)*s*uvRepeat/4,(z+v)*s*uvRepeat/4);
   }
   for(let iz=0;iz<steps;iz++)for(let ix=0;ix<steps;ix++){
    const a=offset+iz*(steps+1)+ix,b=a+1,d=a+steps+1,e=d+1;
@@ -184,11 +185,11 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
     // Height follows the same shared-corner ground; keep a tiny depth offset.
     const y=h(x,z);const edgeHeights=edge.vertices.map(v=>v.height);const fallback=edgeHeights[0]*(1-t)+edgeHeights[1]*t;const seamY=y??fallback;b.vertices.push(x*s,seamY+.012,z*s);
     const epsilon=.015,dx=(h(Math.min(width-.0001,x+epsilon),z)??seamY)-(h(Math.max(0,x-epsilon),z)??seamY),dz=(h(x,Math.min(height-.0001,z+epsilon))??seamY)-(h(x,Math.max(0,z-epsilon))??seamY),len=Math.hypot(dx/(2*epsilon*s),1,dz/(2*epsilon*s));
-    b.normals.push(-dx/(2*epsilon*s*len),1/len,-dz/(2*epsilon*s*len));b.uvs.push(x*s/4,z*s/4);
+    b.normals.push(-dx/(2*epsilon*s*len),1/len,-dz/(2*epsilon*s*len));const repeat=terrainTextureRepeat[overlayAssetId]??1;b.uvs.push(x*s*repeat/4,z*s*repeat/4);
    }
   }
   for(let j=0;j<steps;j++){const a=base+j*2,d=a+2;if(edge.axis==='x')b.indices.push(a,d,a+1,d,d+1,a+1);else b.indices.push(a,a+1,d,d,a+1,d+1);}
  }
  const prioritized=[...assets.values()].filter(a=>a.categoryId==='map_tile'&&(Number(a.seamOverlayPriority)||0)>0).sort((a,b)=>(Number(b.seamOverlayPriority)||0)-(Number(a.seamOverlayPriority)||0));
- return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],connectionEdges,walkCells:cells,models,lodModels,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null,straightBoundaryAssetIds:[...assets.values()].filter(a=>a.seamBoundaryMode==='straight').map(a=>a.id)};
+ return {format:'silver-reign-map',version:1,width,height,cellSizeM,world:normalizeWorld(world),terrain:[...groups.values()],terrainTextureRepeat,connectionEdges,walkCells:cells,models,lodModels,instances,sourcePlacements,diagnostics,seamOverlayAssetId:prioritized[0]?.id||null,straightBoundaryAssetIds:[...assets.values()].filter(a=>a.seamBoundaryMode==='straight').map(a=>a.id)};
 }
