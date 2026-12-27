@@ -97,7 +97,7 @@ def main():
             # Deterministic fallback avoids a full GLB render of an already
             # visited candidate, including when a control is saturated.
             axes=[priority[i-1]] if i-1<len(priority) else []
-            axes += CONTROLS[(i-1+j)%len(CONTROLS)] for j in range(len(CONTROLS))]
+            axes += [CONTROLS[(i-1+j)%len(CONTROLS)] for j in range(len(CONTROLS))]
             found=False
             for axis in axes:
                 for direction in (1 if (i-1)%2==0 else -1,
