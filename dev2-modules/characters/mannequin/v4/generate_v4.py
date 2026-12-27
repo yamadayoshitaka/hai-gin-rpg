@@ -142,6 +142,7 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
         for k in range(segments):
             a=1+j*segments+k;b=1+j*segments+(k+1)%segments
             faces.append((a,b,b+segments,a+segments))
+    # No rear cap: transparent corneal dome is a surface, not an opaque shell.
     cornea=mesh('Cornea_'+side,vertices,faces,eye_material)
     bind(cornea,rig,fixed='eye.'+side)
     cornea['anatomy']='generic corneal dome'
@@ -307,7 +308,13 @@ def hair(world,groups,rig,bvh,cfg,preset,lod):
             # Leave the forehead uncovered: an opaque cap produced a dark headband.
             if math.sin(theta)<-.32:continue
             f.append((a,b,b+N,a+N))
-    f.append(tuple(range(N-1,-1,-1)));o=mesh('Hair_Scalp',v,f,mats[2]);bind(o,rig,fixed='head');ret=[o]
+    # Do not add an N-gon over the scalp pole: it spans a nonplanar ring
+    # and creates unstable triangulation. A single central vertex and fan
+    # make the crown deterministic and eliminate the overlapping N-gon.
+    pole=len(v);v.append(tuple(at(0.,0.,.002)))
+    for i in range(N):
+        f.append((pole,(i+1)%N,i))
+    o=mesh('Hair_Scalp',v,f,mats[2]);bind(o,rig,fixed='head');ret=[o]
     for name,(lo,hi,end,hang,n) in zones.items():
         p=cfg.get('sections',{}).get(name,{})
         length=float(p.get('length',1));volume=float(p.get('volume',1));wave=float(p.get('wave',.23));sweep=float(p.get('sweep',.30));density=float(p.get('density',1));width=float(p.get('width',1));tip=float(p.get('tip',1))
@@ -448,6 +455,9 @@ def main():
         ob.data.update()
         bad_faces=sum(1 for poly in ob.data.polygons if poly.area<=1e-12)
         if bad_faces:raise ValueError('degenerate polygons '+ob.name+': '+str(bad_faces))
+        if ob.name.startswith('Cornea_'):
+            if len(ob.data.vertices)!=1+9*24:
+                raise ValueError('cornea ring topology mismatch '+ob.name)
         # Detect duplicate polygon indices and non-manifold faces on auxiliary parts.
         for poly in ob.data.polygons:
             if len(set(poly.vertices))!=len(poly.vertices):
