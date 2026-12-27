@@ -1,10 +1,10 @@
 {
   "character_id": "female-reference-mannequin-001",
-  "name": "女性マネキン・画像参照候補01",
+  "name": "汎用女性マネキン（人体可動検証用）",
   "sex": "female",
-  "status": "candidate_unapproved",
+  "status": "generic_mannequin_unapproved",
   "base_profile": "neutral_female",
-  "reference_status": "sample_illustration_not_actual_character_photo",
+  "reference_status": "not_associated_with_reference_image",
   "image_recognition_completed": false,
   "geometry_generated": false,
   "quality_approved": false,
@@ -26,5 +26,9 @@
     "preview-back.png",
     "fit-history.json"
   ],
-  "deletion_mode": "dry_run_until_ui_confirmation_and_reference_scan"
+  "deletion_mode": "dry_run_until_ui_confirmation_and_reference_scan",
+  "mode": "generic_mannequin",
+  "image_recognition_enabled": false,
+  "reference_matching_excluded": true,
+  "notes": "Current ellipsoid Blender GLBs are reusable engineering mannequins; never count as image-matched or photoreal candidates. Use separate reference_candidate mode and ID for recognition."
 }

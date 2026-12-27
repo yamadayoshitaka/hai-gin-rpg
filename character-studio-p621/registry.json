@@ -345,14 +345,16 @@
     },
     {
       "id": "female-reference-mannequin-001",
-      "name": "女性マネキン・画像参照候補01",
-      "role": "人体モデル候補",
+      "name": "汎用女性マネキン（人体可動検証用）",
+      "role": "汎用マネキン",
       "sex": "female",
       "masterId": "female-reference-mannequin-001",
       "registration": null,
       "assetManifest": "dev2-modules/characters/mannequin/female_reference_candidate.json",
-      "assetStatus": "candidate_unapproved",
-      "placementAllowed": false
+      "assetStatus": "generic_mannequin_unapproved",
+      "placementAllowed": false,
+      "assetMode": "generic_mannequin",
+      "imageRecognitionMode": "reference_only_separate"
     }
   ],
   "unmatchedMasterIds": [

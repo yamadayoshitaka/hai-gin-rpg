@@ -1,3 +1,9 @@
+## 2026-12-27 汎用女性マネキンと画像認識バッチのモード分離
+- 既存の `female-reference-mannequin-001` は参照整合性維持のためIDを変更せず、表示名・種別を「汎用女性マネキン（人体可動検証用）」に変更。楕円メッシュの既存GLBは generic_mannequin / 未承認・配置不可として扱う。過去Artifactのファイル名 female_lod*.glb は維持し、既存履歴・共有資産は保護。
+- `female_reference_candidate.json` は generic_mannequin と明示し、画像認識無効・元画像一致評価対象外。画像認識バッチ `image_regression_batch.py` は reference_candidate モードだけを受け付け、generic_mannequin での採点を拒否する。回帰履歴は誤った候補に記録しない。
+- 将来の画像参照人物は別candidate IDと参照画像・部位マスク・実レンダリングを登録し、reference_candidate モードでのみ最大5回の手動審査を行う。画像認識そのもの（写真から自動3D形状復元）は未実装。品質基準緩和・自動合格なし。
+- 既存の女性マネキン生成CIは6GLB・3方向プレビューを継続生成する。人物一覧の削除保護対象IDは変えない。旧DEV/STAGE/PROD/MAIN/OWは変更しない。
+
 ## 2026-12-27 DEV2 人物候補・並列契約QA監査（コミット準備）
 - 開発ブランチ dev2-objects。女性マネキン生成 Run 52108678467 は female-prototype / asset-lifecycle とも success。Artifact 17975916968（未承認、2027-01-03期限）を確認。GLB/正面・側面・背面PNGの存在チェックはCI通過したが、画質・画像一致・可動・スマホ実機は未承認。
 - 人物レジストリに female-reference-mannequin-001 を未承認・配置不可で登録。専用資産管理画面 dev2-character-assets.html と人物スタジオ導線を追加。削除対象は専用生成フォルダのマニフェスト列挙ファイルに限定、共有参照・他人物参照は保護、事前表示と人物ID再入力と競合検出。削除は未実施、Git履歴は保持される。現UIの参照走査は他人物JSON中心で、全形式・外部リポジトリ参照までの完全保証ではないため、実運用前に追加監査が必要。

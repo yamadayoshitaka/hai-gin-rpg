@@ -12,6 +12,9 @@ class RegressionTests(unittest.TestCase):
    self.assertEqual(result["revision"],1)
    self.assertFalse(result["quality_approved"])
    with self.assertRaises(ValueError):assess(str(ref),str(render),{"eye.L":str(mask)},str(ledger),"female-test","without manual review")
+ def test_generic_mode_cannot_enter_reference_scoring(self):
+  with self.assertRaisesRegex(ValueError,"reference_candidate"):
+   assess("missing.png","missing.png",{"head":"missing.png"},"missing-ledger.json","generic-001","mode guard",mode="generic_mannequin")
  def test_no_masks(self):
   with self.assertRaises(ValueError):assess("a","b",{},"ledger","id","note")
 if __name__=="__main__":unittest.main()
