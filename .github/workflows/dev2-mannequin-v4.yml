@@ -17,7 +17,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ inputs.mode || 'fit-ten' }}
+      MODE: ${{ inputs.mode || 'structure' }}
       PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || 'preset_silver_structure_r1.json' }}
     steps:
       - uses: actions/checkout@v4
@@ -119,6 +119,16 @@ jobs:
           cd dev2-modules/characters/mannequin/v4
           test -s reference_silver_front.png
           python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-5 --iterations 5
+      - name: Publish frontal preview images as separate downloadable artifact
+        uses: actions/upload-artifact@v4
+        if: always() && env.MODE == 'structure'
+        with:
+          name: mannequin-v4-front-images-unapproved
+          path: |
+            /tmp/v4-structure/face_front_glb.png
+            /tmp/v4-structure/face_front_no_hair.png
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always() && env.MODE == 'structure'
         with:
