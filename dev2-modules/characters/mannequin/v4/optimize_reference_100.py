@@ -68,7 +68,11 @@ def mutate(cfg,control,direction):
 def main():
     ap=argparse.ArgumentParser()
     for k in ('root','assets','reference','preset','out'):ap.add_argument('--'+k,type=Path,required=True)
-    ap.add_argument('--iterations',type=int,default=100);a=ap.parse_args()
+    ap.add_argument('--iterations',type=int,default=100)
+    ap.add_argument('--photo-mapping',type=Path,help='Verified portrait-to-UV correspondence JSON; enables real photo skin bake')
+    a=ap.parse_args()
+    if a.photo_mapping is not None and not a.photo_mapping.is_file():
+        raise FileNotFoundError(a.photo_mapping)
     if not 1 <= a.iterations <= 100:raise ValueError('iterations must be between 1 and 100')
     for p in (a.reference,a.assets,a.preset,a.root/'generate_v4.py',a.root/'make_textures.py'):
         if not p.exists():raise FileNotFoundError(p)
@@ -109,7 +113,10 @@ def main():
         if fingerprint in visited:raise ValueError('Duplicate baseline candidate')
         visited.add(fingerprint)
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
-        cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
+        texture_cmd=[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')]
+        if a.photo_mapping is not None:
+            texture_cmd += ['--photo',str(a.reference),'--photo-mapping',str(a.photo_mapping)]
+        cmds=[texture_cmd,
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'qa_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'roundtrip.json')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'audit_skin_glb_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'skin_glb_audit.json')],
@@ -170,5 +177,5 @@ def main():
     ref_face,render_face=aligned_pair(a.reference,a.out/'best_front.png')
     Image.blend(ref_face,render_face,.5).save(a.out/'face_region_overlay_50.png')
     panel=Image.new('RGB',(1536,768));panel.paste(reference,(0,0));panel.paste(rendered,(768,0));panel.save(a.out/'reference_vs_best_front.png')
-    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'limitations':'Landmark alignment is 2D similarity only; hair silhouette, photographic texture projection, camera calibration and manual realism approval remain outstanding'},indent=2))
+    (a.out/'summary.json').write_text(json.dumps({'completed':len(history),'best_proxy':best_score,'approved':False,'photo_bake_enabled':bool(a.photo_mapping),'limitations':'Landmark alignment is 2D similarity only; photo bake requires verified UV mapping, camera calibration and manual realism approval remain outstanding'},indent=2))
 if __name__=='__main__':main()
