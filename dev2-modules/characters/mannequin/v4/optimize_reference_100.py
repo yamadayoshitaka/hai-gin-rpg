@@ -137,6 +137,10 @@ def main():
             # Landmark accuracy is primary. A failed detector aborts the iteration.
             # A common objective for ALL trials avoids giving hair candidates
             # an artificial score bonus. Image terms are coarse proxies only.
+            from candidate_evidence_v4 import collect
+            evidence=collect(d)
+            if evidence['missing']:raise ValueError('Incomplete GLB QA evidence: '+str(evidence['missing']))
+            (d/'candidate_evidence.json').write_text(json.dumps(evidence,indent=2))
             hair_trial = bool(axis is not None and axis[0]=='hair')
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
             value += .025*photometric + .015*geometric
