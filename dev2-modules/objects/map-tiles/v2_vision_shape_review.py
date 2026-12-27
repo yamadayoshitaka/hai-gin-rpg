@@ -47,7 +47,7 @@ for cid,views in groups.items():
   with urllib.request.urlopen(request,timeout=180) as response:
    payload=json.load(response)
   raw=payload["choices"][0]["message"]["content"].strip()
-  if raw.startswith("```"):raw=raw.split("\\n",1)[1].rsplit("```",1)[0]
+  if raw.startswith("```"):raw=raw.split(chr(10),1)[1].rsplit("```",1)[0]
   verdict=json.loads(raw)
   actions=verdict["shapeActions"]
   if verdict["verdict"] not in ("fail","needs_human_review") or not isinstance(actions,list) or any(x not in allowed for x in actions):
