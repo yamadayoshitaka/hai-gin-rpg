@@ -240,3 +240,8 @@ test('registered terrain PBR UV uses continuous world-space warp without mirrore
  assert.doesNotMatch(shader,/1\.-abs\(tilePhase-1\.\)/);
  assert.match(shader,/vec2 safeUV=clamp\(repeatUV/);
 });
+
+test('direct 2D compiler rejects unapproved world tiles even if a caller bypasses the object-list selector',()=>{
+ const bad={id:'unapproved',categoryId:'map_tile',status:'candidate',approved:false,placementAllowed:false,model:'candidates/unapproved/near.glb',collision:{walkable:true}};
+ assert.throws(()=>compilePlacements([p('unapproved',0,0,0)],new Map([['unapproved',bad]]),{width:1,height:1}),/配置可能な地形がありません/);
+});
