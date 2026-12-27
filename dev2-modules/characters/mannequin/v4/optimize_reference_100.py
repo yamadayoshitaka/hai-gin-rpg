@@ -112,6 +112,7 @@ def main():
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'qa_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'roundtrip.json')],
+              ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'audit_skin_glb_v4.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'skin_glb_audit.json')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_glb.png')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'render_front_glb.py'),'--',str(d/'mannequin_v4_lod0.glb'),str(d/'face_front_no_hair.png'),'--hide-hair']]
         try:
@@ -148,6 +149,7 @@ def main():
                 shutil.copy2(d/'cheek_diagnostics.json',a.out/'best_cheek_diagnostics.json')
                 shutil.copy2(d/'hair_diagnostics.json',a.out/'best_hair_diagnostics.json')
                 shutil.copy2(d/'hair_difference_mask.png',a.out/'best_hair_difference_mask.png')
+                shutil.copy2(d/'skin_glb_audit.json',a.out/'best_skin_glb_audit.json')
                 (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
             record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','cheek_diagnostics':cheek,'hair_diagnostics':hair_metrics,'hair_proxy_tiebreak':hair_trial,'region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
