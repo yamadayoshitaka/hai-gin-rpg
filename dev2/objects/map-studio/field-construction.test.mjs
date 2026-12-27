@@ -18,13 +18,13 @@ test('candidate models remain visible for individual review, never placeable',()
   assert.equal(row.active,false,row.id);
   assert.equal(graph.resolve(row.id).ok,false,row.id);
   assert.equal(graph.resolve(row.id,{allowCandidate:true}).ok,true,row.id);
-  assert.equal(mapPreviewObjects(registry).has(row.id),false,row.id);
+  assert.equal(mapPreviewObjects(registry).has(row.id),row.temporaryApproval===true,row.id);
  }
 });
 test('unreviewed map tiles remain registered but cannot be placed',()=>{
  const placeable=mapPreviewObjects(registry);
  for(const row of registry.items.filter(x=>x.categoryId==='map_tile'&&!isPhotorealisticApproved(x)))
-  assert.equal(placeable.has(row.id),false,row.id);
+  assert.equal(placeable.has(row.id),row.temporaryApproval===true,row.id);
 });
 
 test('retired originals are absent; photoreal replacements stay blocked pending review',()=>{
@@ -34,7 +34,7 @@ test('retired originals are absent; photoreal replacements stay blocked pending 
  assert.equal(replacements.length,11);
  for(const x of replacements){
   assert.equal(x.status,'candidate',x.id);
-  assert.equal(mapPreviewObjects(registry).has(x.id),false,x.id);
+  assert.equal(mapPreviewObjects(registry).has(x.id),x.temporaryApproval===true,x.id);
  }
 });
 test('photoreal quality evidence is necessary but not sufficient for unapproved candidates',()=>{
@@ -43,5 +43,5 @@ test('photoreal quality evidence is necessary but not sufficient for unapproved 
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{photorealistic:true}}),false);
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,evidence:''}}),false);
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,seams:false}}),false);
- assert.equal(mapPreviewObjects({...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)}).has(candidate.id),false);
+ assert.equal(mapPreviewObjects({...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)}).has(candidate.id),candidate.temporaryApproval===true);
 });

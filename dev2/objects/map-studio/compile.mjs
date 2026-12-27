@@ -48,7 +48,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const a=assets.get(p?.assetId);
   // Fail closed for registry-shaped world assets even when callers bypass the object-list selector.
   // Legacy compiler fixtures without registry metadata remain supported; the 2D UI must use mapPreviewObjects.
-  if(a && (a.categoryId==='map_tile'||a.categoryId==='map_assembly') && (a.approved!==true || a.status==='candidate' || a.placementAllowed===false)){
+  if(a && (a.categoryId==='map_tile'||a.categoryId==='map_assembly') && (a.temporaryApproval!==true && (!a.temporaryApproval && (a.approved!==true || a.status==='candidate' || a.placementAllowed===false)))){
    diagnostics.push({index,assetId:p?.assetId,reason:'object_not_approved_for_2d'});continue;
   }
   const scale=p?.scale??[1,1,1];

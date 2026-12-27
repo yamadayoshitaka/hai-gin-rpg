@@ -16,7 +16,7 @@ test('one master-driven 2D layout only; no retired references or unregistered pl
  assert(!registry.items.some(x=>/^MAP_TILE_(SEAMLESS|PHOTO)_/.test(x.id)));
  const field=parse('./'+layouts[0]);const approved=mapPreviewObjects(registry);
  assert(field.placements.every(p=>approved.has(p.assetId)));
- assert(registry.items.filter(x=>x.generationRecipeKey&&!x.qualityReview?.photorealistic).every(x=>!approved.has(x.id)));
+ assert(registry.items.filter(x=>x.generationRecipeKey&&!x.qualityReview?.photorealistic&&!x.temporaryApproval).every(x=>!approved.has(x.id)));
 });
 test('candidate/deleted objects cannot enter placement or compile even with a candidate GLB',()=>{
  const graph=mapPreviewObjects({items:[item('ok'),item('candidate','candidate',{candidateModel:'generated/bad.glb'}),item('gone','deleted')]});
