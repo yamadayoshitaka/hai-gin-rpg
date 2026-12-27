@@ -1,3 +1,8 @@
+## 2026-12-28 — V4 実GLB品質ゲート追補（未実行）
+- `candidate_evidence_v4.py` はGLB roundtrip `passed=true` を必須とし、顔ランドマーク誤差の非数・負数・NaN/Infを拒否（e6e11e6c）。回帰ケースを追加（ccb73b61）。
+- `optimize_reference_100.py` は空のGLB/正面画像を評価しない（d90ea452）。
+- GitHubコード反映のみ。**Actionsは未起動、CI/GLB再生成/レンダリングは未実行、写実承認なし**。旧ライン、公開、registryを変更しない。
+
 ## 2026-12-28 — V4 写真UV/GLB品質証跡の実装監査（未実行・未承認）
 - 対象: `dev2-modules/characters/mannequin/v4/`。銀髪参照画像に依存しない汎用人体メッシュは維持し、写真側は別のランドマーク/UV対応処理とする。
 - 写真UV: `photo_uv_mapping_v4.py`（MediaPipe顔点+事前較正済みUVアンカー）、`extract_uv_anchors_v4.py`（実GLBと既知の頂点IDからUV抽出）、`photo_uv_bake_v4.py`（明示三角形による転写、未被覆領域維持、重複・反転・異常入力の拒否）を追加。UVアンカーに対応する顔頂点番号と三角形は未自動同定、手動/検証済み対応が必要。
