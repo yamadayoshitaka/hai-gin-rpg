@@ -21,10 +21,6 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 const items=data.items.filter(valid);
-const temporaryCatalog=await fetchTimeout('./map-tiles/phase1-temporary-catalog.json?v='+Date.now()).catch(e=>{console.warn('temporary catalog unavailable',e);return {entries:[]};});
-const temporaryEntries=(temporaryCatalog.entries||[]).filter(x=>x.id&&x.temporaryApproval===true&&!items.some(y=>y.id===x.id));
-items.push(...temporaryEntries.map(x=>({...x,name:(x.name||x.id)+'（仮）',status:'temporary_approved',active:true,viewerEnabled:true,activeModel:x.activeModel,categoryId:x.categoryId||'map_tile'})));
-
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
@@ -50,7 +46,7 @@ const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===f
 let reviewResolvable=true;
 if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
 const selectable=!inactive&&reviewResolvable;
-const canPlace=x.temporaryApproval===true?x.placementReady===true:selectable&&placeable.has(x.id)&&isPhotorealisticApproved(x);
+const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
  review.textContent='写実品質: '+(passed?'合格・2D配置可能':x.temporaryApproval===true?'未合格・仮承認で2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
