@@ -24,6 +24,12 @@ def make_skin(assets,out,skin=None,tone=(184,133,109)):
         # Low-amplitude detail normal from seeded procedural pore height, not photo relief.
         h=mid*.06+high*.025;gy,gx=np.gradient(h);norm=np.stack((-gx*2,-gy*2,np.ones_like(h)),axis=-1);norm/=np.linalg.norm(norm,axis=-1,keepdims=True)
         Image.fromarray(np.uint8((norm*.5+.5)*255)).save(out/'skin_normal.png')
+    if skin:
+        # Authorized albedo must not silently inherit stale maps from another identity.
+        neutral=np.full((2048,2048),154,dtype=np.uint8)
+        Image.fromarray(neutral).save(out/'skin_roughness.png')
+        flat=np.zeros((2048,2048,3),dtype=np.uint8);flat[:]=[128,128,255]
+        Image.fromarray(flat).save(out/'skin_normal.png')
     return out/'skin_albedo.png'
 
 def make_eye(assets,out,options):
@@ -42,4 +48,13 @@ def make_eye(assets,out,options):
         lum=patch.mean(-1)[...,None];tint=lum*(color/max(.1,float(color.mean())))
         patch=np.where(iris[...,None],np.clip(.35*patch+.65*tint,0,255),patch)
         outpix[region]=patch[region]
-    p=Path(out)/'eye_albedo.png';Image.fromarray(outpix.astype('uint8')).save(p);return p
+    p=Path(out)/'eye_albedo.png';Image.fromarray(outpix.astype('uint8')).save(p)
+    # Neutral tangent-space normal; controlled roughness avoids an unlit white eye.
+    rough=np.full((h,w),58,dtype=np.uint8)
+    for cx,cy in [(722,302),(300,726)]:
+        radius=np.hypot(xx-cx,yy-cy)
+        rough[radius<120*scale]=82
+    Image.fromarray(rough).save(Path(out)/'eye_roughness.png')
+    normal=np.zeros((h,w,3),dtype=np.uint8);normal[:]=[128,128,255]
+    Image.fromarray(normal).save(Path(out)/'eye_normal.png')
+    return p
