@@ -61,7 +61,7 @@ concurrency:
   # v2 breaks the deadlocked legacy concurrency queue (run 51771454746).
   # Keep only the newest objects revision; do not block new publications behind stale runs.
   group: dev2-module-integration-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   integrate:
     runs-on: ubuntu-latest
