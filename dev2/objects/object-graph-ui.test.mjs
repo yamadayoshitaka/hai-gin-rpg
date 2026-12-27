@@ -291,7 +291,9 @@ test('all candidate objects are viewer-only, including furniture and guardrails'
   }
  }
  const source=read('object-graph.mjs');
- assert(source.includes("row.status==='candidate'||row.approved===false"));
+ assert(source.includes("row.status==='candidate'"));
+ assert(source.includes("row.approved===false"));
+ assert(source.includes("row.approved!==true"),'map tiles and assemblies require explicit approval');
 });
 
 test('inventory review links use registered GLB path and graph for every category',()=>{
