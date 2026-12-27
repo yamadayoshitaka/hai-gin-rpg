@@ -1,3 +1,11 @@
+## 2026-12-27 地形QA再確認・監査（進行中）
+- Run `52080673718`: `terrain-qa` のBlender準備成功、18枚レンダリング工程 `in_progress`、Artifact 0件（照会時）。ログ取得はBlobNotFound 404。最終成功・画像品質は未確認。
+- コード監査で元GLBの最低Zを0へ補正する平坦地形テストと判明。接地の真偽、勾配、曲線、接続、衝突、Pixel 8a実測の代替にはならない。詳細は `review-batches/20261227-redesign/TERRAIN-DEVICE-QA-GATE.md`。
+- 低木4/5・ガードレール3/5は正式未承認、氷5/5最終不合格。正式承認0、2D配置0、ゲーム内3D反映0。旧原本と履歴を保持し、旧環境への変更なし。
+- 次：Run完了→Artifact 18 PNG+JSON取得・目視→元座標接地/実地形/継手/衝突QA→Pixel 8a実機→承認可否。未承認品の配置・公開は禁止。
+
+---
+
 ## 2026-12-27 引き継ぎチェックポイント：低木・ガードレール地形QA
 - 最新修正コミット `64f4df7937580bf3ada5d22fa39694a7aae8a576`（`dev2-objects`）。`d0e9c793` 品質ゲート文書、`d172efeb` QA専用Blenderレンダラ、`6c3b3764` workflow追加、`034cbaa6` pushトリガ追加、`64f4df79` OpenImageDenoise非対応環境への修正。
 - 初回GitHub Actions Run `52080444287` はfailed。ログの直接原因：`RuntimeError: Error: Build without OpenImageDenoiser`。GLB自体の不合格ではない。修正後Run `52080673718` は最終確認時点in_progress。後続担当は結果・ログ・artifactを最初に確認。
