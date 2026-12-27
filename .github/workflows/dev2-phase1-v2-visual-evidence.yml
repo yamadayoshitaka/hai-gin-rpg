@@ -19,7 +19,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 7
@@ -75,6 +75,42 @@ jobs:
           LANE: ${{ matrix.lane }}
         run: |
           python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/evidence/free-visual-qa.json" --mobile "$RUNNER_TEMP/v2/mobile-preflight.json" --output "$RUNNER_TEMP/evidence/combined-regression.json"
+      - name: Run bounded first genuine geometry redesign and rerun quality/mobile QA
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          if ! python3 - "$RUNNER_TEMP/evidence/combined-regression.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          sys.exit(0 if any(x["regressionRequired"] for x in d["candidates"]) else 1)
+          PY
+          then
+            echo "NO_TECHNICAL_REGRESSION_REQUIRED; photoreal and physical device approval still pending"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/regression-r1" "$RUNNER_TEMP/regression-evidence-r1"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/regression-r1" --lane "$LANE" --revision 1
+          python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$RUNNER_TEMP/regression-r1" --output "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --lane "$LANE"
+          V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
+          python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
+          echo "REDESIGN_R1_GENERATED_AND_RETESTED; no automatic photoreal approval or 2D placement"
+      - name: Upload unapproved redesign revision 1 GLBs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v2-regression-r1-glb-${{ matrix.lane }}
+          path: ${{ runner.temp }}/regression-r1/
+          if-no-files-found: ignore
+          retention-days: 21
+      - name: Upload redesign revision 1 image and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v2-regression-r1-evidence-${{ matrix.lane }}
+          path: ${{ runner.temp }}/regression-evidence-r1/
+          if-no-files-found: ignore
+          retention-days: 21
       - name: Upload current-commit unapproved GLBs
         if: always()
         uses: actions/upload-artifact@v4
