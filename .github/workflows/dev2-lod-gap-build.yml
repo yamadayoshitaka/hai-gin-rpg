@@ -27,6 +27,14 @@ jobs:
             sudo apt-get -o Acquire::Retries=2 install -y blender
           fi
           blender --version | head -n 2
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            echo 'Blender numpy unavailable; installing missing system package'
+            sudo apt-get -o Acquire::Retries=2 install -y python3-numpy
+            if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+              echo 'Blender bundled Python cannot import system numpy; fail explicitly' >&2
+              exit 1
+            fi
+          fi
       - name: Build near mid far as unapproved review artifacts
         env:
           CANDIDATE_ID: ${{ matrix.candidate }}
