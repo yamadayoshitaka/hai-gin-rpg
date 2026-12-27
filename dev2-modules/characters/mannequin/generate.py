@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from body_parameters import profile, DEFAULTS
 from rig_joint_limits import apply_joint_constraints
 from rig_anatomy_audit import audit_rig
+from continuous_body import smooth_connected_body
 from mathutils import Vector
 
 def args():
@@ -95,11 +96,8 @@ def build(sex,lod,height_cm=None,mass_kg=None,build_type="standard"):
         part("foot."+side,(x*hip*.36,-.08,.09),(.092,.16,.06),"foot."+side)
         for j in range(5):
             part("finger%d.%s"%(j+1,side),(x*(shoulder*.62+.49+j*.008),0,.94),(.013,.014,.045),"finger%d.%s"%(j+1,side))
-    # Morph target on head, exported to GLB; neutral shape preserved.
-    basis=head.shape_key_add(name="Basis")
-    key=head.shape_key_add(name="headWidth")
-    for v in key.data:v.co.x*=1.10
-    key.value=0
+    # Replace disconnected ellipsoid pieces with one skinned proxy surface.
+    surface_audit=smooth_connected_body(rig,lod)
     bpy.ops.object.select_all(action="DESELECT")
     rig.select_set(True)
     for o in bpy.context.scene.objects:
@@ -139,7 +137,7 @@ def build(sex,lod,height_cm=None,mass_kg=None,build_type="standard"):
             assert os.path.getsize(scene.render.filepath)>1024
             bpy.data.objects.remove(light,do_unlink=True)
             bpy.data.objects.remove(camera,do_unlink=True)
-    return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"constrained_bones":constrained,"rig_audit":rig_audit,"approved":False,"placementAllowed":False}
+    return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"constrained_bones":constrained,"rig_audit":rig_audit,"surface_audit":surface_audit,"approved":False,"placementAllowed":False}
 manifest=[]
 height_cm=float(argv[argv.index("--height-cm")+1]) if "--height-cm" in argv else None
 mass_kg=float(argv[argv.index("--mass-kg")+1]) if "--mass-kg" in argv else None
