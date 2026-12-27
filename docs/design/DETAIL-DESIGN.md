@@ -1,3 +1,13 @@
+## 2026-12-27 現行最優先：新設計候補の実地形QA（引き継ぎ用）
+- 参照正本：[TERRAIN-DEVICE-QA-GATE.md](review-batches/20261227-redesign/TERRAIN-DEVICE-QA-GATE.md)、[審査README](review-batches/20261227-redesign/README.md)。本節は現在の状況を要約し、過去の研究履歴を置換しない。
+- 低木 `NATURE_OAK_THICKET_BRANCHING_V2` 4/5、ガードレール `FIELD_GUARDRAIL_HEWN_MODULAR_V2` 3/5。単体写実画像は合格水準、最新6 GLBのKhronos検証はエラー0・警告0。ただし正式承認・2D配置・ゲーム内3D反映はすべて0。マスタの `approved=false`、`registrationReady=false` を維持。
+- 氷 `NATURE_ICE_FRACTURED_SOLID_V2` は5/5最終不合格、再実行禁止。抜本的に別設計・別IDの新候補のみ、過去の明示許可と履歴保護を厳守する。
+- 追加実装：`nature/render_candidate_terrain_qa.py` と `.github/workflows/dev2-candidate-terrain-qa.yml`。独立テスト地形で2候補×3LOD×3視点＝18 PNGと未承認レポートを生成する設計。**これは平坦なQA専用地面であり、実際の起伏・道路勾配やPixel 8a実機性能を証明しない。**
+- 初回Run `52080444287` 失敗：UbuntuのBlenderがOpenImageDenoise非対応なのにCyclesデノイズ有効。修正 `64f4df79` でscene/view layerのデノイズ無効化。再Run `52080673718` は最終確認時点でin_progress。画像生成成功・実画像合格を未確認のまま主張しない。
+- 次の順序：再Run完了・Artifact 18 PNGとJSON確認→実画像目視→実地形の継ぎ目・接地・曲線/勾配・当たり判定→Pixel 8a実測→全ゲート合格時だけ正式承認→2D保存→3D反映→統合公開。旧DEV/STAGE/PROD/MAIN/OWには触れない。
+
+---
+
 # SILVER REIGN DEV2 詳細設計 — 現行仕様インデックス
 
 > この文書は設計決定と研究履歴を併記しています。**現行の品質ゲートは以下を優先**し、過去の成功Run・研究候補を正式承認と混同しないでください。実行履歴は [CHECKPOINT.md](CHECKPOINT.md)、旧履歴は [archive/CHECKPOINT-2026-12-26-HISTORY.md](archive/CHECKPOINT-2026-12-26-HISTORY.md)、変更要約は [CHANGELOG.md](CHANGELOG.md) を参照。
