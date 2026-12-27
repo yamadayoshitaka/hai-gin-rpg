@@ -1,1 +1,1 @@
-Restart 100-iteration reference optimizer after PRESET environment fix.
+Launch five-iteration V4 reference fitting smoke test; replaces 100-iteration setting.
