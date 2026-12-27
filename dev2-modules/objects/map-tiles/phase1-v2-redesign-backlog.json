@@ -1,0 +1,1274 @@
+{
+  "schemaVersion": 1,
+  "sourceRunId": 52095319331,
+  "sourceReviewCommit": "0cc2711b",
+  "scope": "design-only V2 distinct candidates; not GLB generation or regression reset",
+  "approved": false,
+  "placementAllowed": false,
+  "candidateCount": 66,
+  "lanes": [
+    "terrain",
+    "relief",
+    "vegetation",
+    "water",
+    "road",
+    "transition",
+    "detail"
+  ],
+  "candidates": [
+    {
+      "sourceCandidateId": "P1_GRAVEL_V1",
+      "proposedCandidateId": "P1_GRAVEL_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_GRAVEL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FARMLAND_V1",
+      "proposedCandidateId": "P1_FARMLAND_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_FARMLAND",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_WETLAND_V1",
+      "proposedCandidateId": "P1_WETLAND_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_WETLAND",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_MOSS_GROUND_V1",
+      "proposedCandidateId": "P1_MOSS_GROUND_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_MOSS_GROUND",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_LEAF_LITTER_V1",
+      "proposedCandidateId": "P1_LEAF_LITTER_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_LEAF_LITTER",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_VOLCANIC_ASH_V1",
+      "proposedCandidateId": "P1_VOLCANIC_ASH_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_VOLCANIC_ASH",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_DUNE_V1",
+      "proposedCandidateId": "P1_DUNE_V2_REDESIGN",
+      "lane": "terrain",
+      "tileId": "WORLD_TILE_DUNE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous heightfield with erosion/noise",
+        "biome-specific albedo and roughness",
+        "edge seamlessness"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_BOULDER_V1",
+      "proposedCandidateId": "P1_BOULDER_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_BOULDER",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SMALL_STONE_V1",
+      "proposedCandidateId": "P1_SMALL_STONE_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_SMALL_STONE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROCK_CLUSTER_V1",
+      "proposedCandidateId": "P1_ROCK_CLUSTER_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_ROCK_CLUSTER",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_GIANT_BOULDER_V1",
+      "proposedCandidateId": "P1_GIANT_BOULDER_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_GIANT_BOULDER",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SNOW_MOUNTAIN_V1",
+      "proposedCandidateId": "P1_SNOW_MOUNTAIN_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_SNOW_MOUNTAIN",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_VALLEY_V1",
+      "proposedCandidateId": "P1_VALLEY_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_VALLEY",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_MOUNTAIN_PASS_V1",
+      "proposedCandidateId": "P1_MOUNTAIN_PASS_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_MOUNTAIN_PASS",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_NATURAL_SLOPE_V1",
+      "proposedCandidateId": "P1_NATURAL_SLOPE_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_NATURAL_SLOPE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_CUT_SLOPE_V1",
+      "proposedCandidateId": "P1_CUT_SLOPE_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_CUT_SLOPE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_PLATEAU_V1",
+      "proposedCandidateId": "P1_PLATEAU_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_PLATEAU",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIDGE_V1",
+      "proposedCandidateId": "P1_RIDGE_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_RIDGE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RAVINE_V1",
+      "proposedCandidateId": "P1_RAVINE_V2_REDESIGN",
+      "lane": "relief",
+      "tileId": "WORLD_TILE_RAVINE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "geological stratification and erosion",
+        "connected cliffs and pass topography",
+        "snow deposition masks"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FERN_V1",
+      "proposedCandidateId": "P1_FERN_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_FERN",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_DEAD_TREE_V1",
+      "proposedCandidateId": "P1_DEAD_TREE_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_DEAD_TREE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FALLEN_TREE_V1",
+      "proposedCandidateId": "P1_FALLEN_TREE_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_FALLEN_TREE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_STUMP_V1",
+      "proposedCandidateId": "P1_STUMP_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_STUMP",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_REED_V1",
+      "proposedCandidateId": "P1_REED_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_REED",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_MOSS_V1",
+      "proposedCandidateId": "P1_MOSS_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_MOSS",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FALLEN_LEAVES_V1",
+      "proposedCandidateId": "P1_FALLEN_LEAVES_V2_REDESIGN",
+      "lane": "vegetation",
+      "tileId": "WORLD_TILE_FALLEN_LEAVES",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "branching mesh and bark detail",
+        "leaf/frond mesh silhouettes",
+        "species scale and LOD"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_OCEAN_V1",
+      "proposedCandidateId": "P1_OCEAN_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_OCEAN",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_LAKE_V1",
+      "proposedCandidateId": "P1_LAKE_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_LAKE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_POND_V1",
+      "proposedCandidateId": "P1_POND_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_POND",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_STREAM_V1",
+      "proposedCandidateId": "P1_STREAM_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_STREAM",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SHORELINE_V1",
+      "proposedCandidateId": "P1_SHORELINE_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_SHORELINE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SURF_V1",
+      "proposedCandidateId": "P1_SURF_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_SURF",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_COASTAL_REEF_V1",
+      "proposedCandidateId": "P1_COASTAL_REEF_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_COASTAL_REEF",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIVERBANK_V1",
+      "proposedCandidateId": "P1_RIVERBANK_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_RIVERBANK",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_COASTAL_CLIFF_V1",
+      "proposedCandidateId": "P1_COASTAL_CLIFF_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_COASTAL_CLIFF",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ISLAND_LANDFORM_V1",
+      "proposedCandidateId": "P1_ISLAND_LANDFORM_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_ISLAND_LANDFORM",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIVER_SOURCE_V1",
+      "proposedCandidateId": "P1_RIVER_SOURCE_V2_REDESIGN",
+      "lane": "water",
+      "tileId": "WORLD_TILE_RIVER_SOURCE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous bank-conforming water geometry",
+        "depth/foam/shore transitions",
+        "physically plausible reflections"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_CURVE_V1",
+      "proposedCandidateId": "P1_ROAD_CURVE_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_ROAD_CURVE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_JUNCTION_V1",
+      "proposedCandidateId": "P1_ROAD_JUNCTION_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_ROAD_JUNCTION",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_MOUNTAIN_TRAIL_V1",
+      "proposedCandidateId": "P1_MOUNTAIN_TRAIL_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_MOUNTAIN_TRAIL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_EMBANKMENT_V1",
+      "proposedCandidateId": "P1_ROAD_EMBANKMENT_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_ROAD_EMBANKMENT",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_CUT_V1",
+      "proposedCandidateId": "P1_ROAD_CUT_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_ROAD_CUT",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_BRIDGE_V1",
+      "proposedCandidateId": "P1_BRIDGE_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_BRIDGE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FORD_V1",
+      "proposedCandidateId": "P1_FORD_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_FORD",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_STEPPING_STONES_V1",
+      "proposedCandidateId": "P1_STEPPING_STONES_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_STEPPING_STONES",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_GRAVEL_V1",
+      "proposedCandidateId": "P1_ROAD_GRAVEL_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_ROAD_GRAVEL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_PATH_FOOT_V1",
+      "proposedCandidateId": "P1_PATH_FOOT_V2_REDESIGN",
+      "lane": "road",
+      "tileId": "WORLD_TILE_PATH_FOOT",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "roadbed and topology per road type",
+        "bridge deck/supports and safe guardrail",
+        "terrain-conforming slopes"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_GRASS_SOIL_V1",
+      "proposedCandidateId": "P1_GRASS_SOIL_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_GRASS_SOIL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_GRASS_ROCK_V1",
+      "proposedCandidateId": "P1_GRASS_ROCK_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_GRASS_ROCK",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SAND_OCEAN_V1",
+      "proposedCandidateId": "P1_SAND_OCEAN_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_SAND_OCEAN",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SNOW_ROCK_V1",
+      "proposedCandidateId": "P1_SNOW_ROCK_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_SNOW_ROCK",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SOIL_WATER_V1",
+      "proposedCandidateId": "P1_SOIL_WATER_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_SOIL_WATER",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_FOREST_GRASS_V1",
+      "proposedCandidateId": "P1_FOREST_GRASS_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_FOREST_GRASS",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_MUD_GRASS_V1",
+      "proposedCandidateId": "P1_MUD_GRASS_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_MUD_GRASS",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_CLIFF_SLOPE_V1",
+      "proposedCandidateId": "P1_CLIFF_SLOPE_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_CLIFF_SLOPE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_COAST_INLAND_V1",
+      "proposedCandidateId": "P1_COAST_INLAND_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_COAST_INLAND",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIVER_TURN_V1",
+      "proposedCandidateId": "P1_RIVER_TURN_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_RIVER_TURN",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIVER_JUNCTION_V1",
+      "proposedCandidateId": "P1_RIVER_JUNCTION_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_RIVER_JUNCTION",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_RIVER_WATERFALL_V1",
+      "proposedCandidateId": "P1_RIVER_WATERFALL_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_RIVER_WATERFALL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_ROAD_SLOPE_V1",
+      "proposedCandidateId": "P1_ROAD_SLOPE_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_ROAD_SLOPE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SHORE_REEF_V1",
+      "proposedCandidateId": "P1_SHORE_REEF_V2_REDESIGN",
+      "lane": "transition",
+      "tileId": "WORLD_TILE_SHORE_REEF",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "continuous cross-tile blending",
+        "curved water/road connection",
+        "slope and seam geometry"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_DRIFTWOOD_V1",
+      "proposedCandidateId": "P1_DRIFTWOOD_V2_REDESIGN",
+      "lane": "detail",
+      "tileId": "WORLD_TILE_DRIFTWOOD",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "true cave opening with interior",
+        "wood/stone topology not primitives",
+        "PBR microdetail"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_CAVE_ENTRANCE_V1",
+      "proposedCandidateId": "P1_CAVE_ENTRANCE_V2_REDESIGN",
+      "lane": "detail",
+      "tileId": "WORLD_TILE_CAVE_ENTRANCE",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "true cave opening with interior",
+        "wood/stone topology not primitives",
+        "PBR microdetail"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_NATURAL_CAVE_WALL_V1",
+      "proposedCandidateId": "P1_NATURAL_CAVE_WALL_V2_REDESIGN",
+      "lane": "detail",
+      "tileId": "WORLD_TILE_NATURAL_CAVE_WALL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "true cave opening with interior",
+        "wood/stone topology not primitives",
+        "PBR microdetail"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_EROSION_RILL_V1",
+      "proposedCandidateId": "P1_EROSION_RILL_V2_REDESIGN",
+      "lane": "detail",
+      "tileId": "WORLD_TILE_EROSION_RILL",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "true cave opening with interior",
+        "wood/stone topology not primitives",
+        "PBR microdetail"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    },
+    {
+      "sourceCandidateId": "P1_SCATTERED_PEBBLES_V1",
+      "proposedCandidateId": "P1_SCATTERED_PEBBLES_V2_REDESIGN",
+      "lane": "detail",
+      "tileId": "WORLD_TILE_SCATTERED_PEBBLES",
+      "status": "design_only",
+      "sourceNearVisualStatus": "rejected_after_revision",
+      "geometryPlan": [
+        "true cave opening with interior",
+        "wood/stone topology not primitives",
+        "PBR microdetail"
+      ],
+      "requiresDistinctGeometry": true,
+      "requiresRealImageReview": true,
+      "requiresRegressionHistoryCheck": true,
+      "photorealApproved": false,
+      "registryModified": false,
+      "placementAllowed": false
+    }
+  ]
+}
