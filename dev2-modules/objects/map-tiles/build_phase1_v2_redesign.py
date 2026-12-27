@@ -8,12 +8,18 @@ ap=argparse.ArgumentParser()
 ap.add_argument('--backlog',type=Path,required=True)
 ap.add_argument('--output',type=Path,required=True)
 ap.add_argument('--revision',type=int,default=0,choices=range(0,6))
+ap.add_argument('--diagnostics',type=Path,default=None)
 ap.add_argument('--lane',required=True,choices=['terrain','relief','vegetation','water','road','transition','detail'])
 args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
 data=json.loads(args.backlog.read_text())
 items=[x for x in data['candidates'] if x['lane']==args.lane]
 assert items and not data['approved'] and not data['placementAllowed']
 args.output.mkdir(parents=True,exist_ok=True)
+diagnostics={}
+if args.diagnostics:
+ report=json.loads(args.diagnostics.read_text())
+ assert report['lane']==args.lane
+ diagnostics={x['candidateId']:x for x in report['candidates']}
 def mat(name,rgb,rough=.75,metal=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True
  p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*rgb,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
@@ -42,15 +48,23 @@ for item in items:
  for lod in ('near','mid','far'):
   bpy.ops.wm.read_factory_settings(use_empty=True)
   cid=item['proposedCandidateId'];key=cid.replace('P1_','').replace('_V2_REDESIGN','')
+  feedback=diagnostics.get(cid,{})
+  actions=set(feedback.get('regressionActions',[]))
   rng=random.Random(cid+lod+':redesign:'+str(args.revision));level={'near':1,'mid':.5,'far':.22}[lod]
   earth=mat('earth',(.30,.24,.16));rock=mat('weathered_stone',(.36,.34,.32))
-  grass=mat('foliage',(.16,.31,.12));water=mat('water',(.05,.23,.35),.16)
+  grass=mat('foliage',(.16,.31,.12),.68 if args.revision and actions else .75);water=mat('water',(.05,.23,.35),.16)
+  if args.revision and actions:
+   for material in (earth,rock,grass,sand,wood,snow):
+    shader=material.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Roughness'].default_value=max(.35,min(.95,.65+.045*args.revision))
+   # Geometry remediation: candidate-specific surface relief and real mesh scatter.
+
   sand=mat('sand',(.62,.48,.27));wood=mat('wood',(.28,.17,.09))
   snow=mat('snow',(.79,.81,.83));metal=mat('steel',(.35,.37,.39),.3,.55)
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
-    amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)
+    amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)*(1.15 if actions else 1)
     base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
     ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
     # Geometry + material diversity is candidate-specific, not exposure-only.
@@ -71,7 +85,7 @@ for item in items:
      v=math.sin(cx*5.4+cy*2.1)+math.sin(cx*2.6-cy*6.3)
      poly.material_index=1+(0 if v<-.35 else 1 if v<.65 else 2)
     # Surface scatter uses actual meshes, LOD-scaled and seeded deterministically.
-    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7)*(1+.10*args.revision))
+    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7)*(1+.10*args.revision)*(1.2 if actions else 1))
     if key in ('GRAVEL','VOLCANIC_ASH','LEAF_LITTER','MOSS_GROUND','WETLAND','FARMLAND'):
      for k in range(scatter_n):
       x=rng.uniform(-1.85,1.85);y=rng.uniform(-1.85,1.85)
@@ -158,6 +172,6 @@ for item in items:
   path=args.output/(cid+'_'+lod+'.glb')
   bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
   assert path.stat().st_size>1024
-  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision})
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions)})
 (args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','redesignRevision':args.revision,'outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
 print('V2_GLBS',args.lane,len(out))
