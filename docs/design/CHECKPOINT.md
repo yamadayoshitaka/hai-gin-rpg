@@ -1317,3 +1317,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `52112160081`: seven-lane V2 CI success including vegetation, with human-review hold enabled.
 - `61048b77`: `v2_photoreal_review_queue.py` generates fail-closed review queue keyed to real PNG SHA256, per-candidate image diagnostics, mobile flags and proposed repairs. No approval or 2D save.
 - `a3912daa`: workflow builds baseline and revision-1 queues for each independent lane and includes them in existing evidence artifacts. Await CI confirmation and actual image review.
+
+### 2026-12-27 Terrain CI Blender provisioning latency fix
+- Run `52112870097`: six lanes completed; terrain stalled in `Reuse Blender if available` before geometry generation (at inspection time). Do not interpret as terrain model QA failure.
+- `7c53a938`: eliminate unconditional apt update; install Blender only when absent, use `--no-install-recommends`, bounded APT mirror retries/network timeout, refresh package indexes only on install failure; preserve Blender/NumPy/GL checks. Setup timeout 35 min. New CI validation pending.
+- No quality gate relaxation, approval, registry or 2D changes.
