@@ -10,8 +10,8 @@ import numpy as np
 from landmarks_v4 import detect,POINTS
 
 def build(photo_points,uv_anchors,triangles):
-    names=list(uv_anchors)
     if not isinstance(uv_anchors,dict):raise ValueError("UV anchors must be a dictionary")
+    names=list(uv_anchors)
     if len(names)<3 or len(set(names))!=len(names):
         raise ValueError("At least three unique calibrated UV anchors required")
     if any(name not in POINTS or name not in photo_points for name in names):
@@ -33,6 +33,8 @@ def build(photo_points,uv_anchors,triangles):
         if abs(area)<1e-7:raise ValueError("Degenerate UV triangle")
         out.append(ids)
     if not out:raise ValueError("No UV triangles")
+    if len({tuple(sorted(tri)) for tri in out})!=len(out):
+        raise ValueError("Duplicate correspondence triangles")
     # A reflected photo triangle is a strong indication of incorrect
     # landmark handedness or wrong topology, not a harmless texture tweak.
     for ids in out:
