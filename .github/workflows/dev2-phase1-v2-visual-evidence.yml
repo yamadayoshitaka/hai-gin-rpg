@@ -69,6 +69,17 @@ jobs:
             --evidence-dir "$RUNNER_TEMP/evidence" \
             --lane "$V2_LANE" \
             --output "$RUNNER_TEMP/evidence/review-queue.json"
+      - name: Assemble labeled contact sheet for each independent lane
+        if: success()
+        env:
+          V2_LANE: ${{ matrix.lane }}
+        run: |
+          if ! python3 -c 'import PIL' >/dev/null 2>&1; then
+            python3 -m pip install --user --break-system-packages Pillow
+          fi
+          python3 dev2-modules/objects/map-tiles/create_v2_review_sheet.py \
+            --evidence-dir "$RUNNER_TEMP/evidence" \
+            --lane "$V2_LANE"
       - name: Upload PNG evidence for human visual review (not approval)
         if: always()
         uses: actions/upload-artifact@v4
