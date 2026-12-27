@@ -20,6 +20,7 @@ def build(lane,folder,revision=0,diagnostics=None,shape_feedback=None):
  expected=sum(x["lane"]==lane for x in json.loads((ROOT/"phase1-v2-redesign-backlog.json").read_text())["candidates"])*3
  assert len(manifest["outputs"])==expected,(lane,len(manifest["outputs"]),expected)
  assert all(not x["approved"] and not x["placementAllowed"] for x in manifest["outputs"])
+ run(sys.executable,ROOT/"v2_glb_structure_gate.py","--input",folder,"--backlog",ROOT/"phase1-v2-redesign-backlog.json","--lane",lane,"--output",folder/"structure-audit.json")
 def inspect(lane,folder,evidence):
  evidence.mkdir(parents=True,exist_ok=True)
  run(sys.executable,ROOT/"v2_mobile_budget_audit.py","--input",folder,"--output",folder/"mobile-preflight.json","--lane",lane)
