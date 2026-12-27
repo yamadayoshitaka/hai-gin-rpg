@@ -8,8 +8,8 @@ const layout=JSON.parse(readFileSync(new URL('./erindor-field.json',import.meta.
 const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
 test('Erindor 2D source uses screenshot GLBs plus trees and walkable grassland',()=>{
  assert.equal(layout.constructionPlan,undefined);
- assert.equal(layout.placements.length,580);
- const ids=new Set(['PHOTO_PBR_RESEARCH_ROCK_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226','NATURE_REBUILD_SHRUB_REVISION','FIELD_GUARDRAIL_HEWN_MODULAR_V2','PHOTO_PBR_RESEARCH_GRASSLAND_20261226','NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']);
+ assert.equal(layout.placements.length,5770);
+ const ids=new Set(['PHOTO_PBR_RESEARCH_ROCK_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226','NATURE_REBUILD_SHRUB_REVISION','FIELD_GUARDRAIL_HEWN_MODULAR_V2','PHOTO_PBR_RESEARCH_GRASSLAND_20261226','NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE','NATURE_REBUILD_SNOW','NATURE_REBUILD_WASTELAND','NATURE_REBUILD_MUD','NATURE_REBUILD_COBBLESTONE','NATURE_REBUILD_SHALLOWS','NATURE_REBUILD_ICE','NATURE_REBUILD_FLOWERMEADOW_REVISION','NATURE_REBUILD_SNOWMOUNTAIN','NATURE_REBUILD_WATERFALL']);
  const byId=new Map(registry.items.map(x=>[x.id,x]));
  const occupied=new Set();
  for(const p of layout.placements){
@@ -18,7 +18,7 @@ test('Erindor 2D source uses screenshot GLBs plus trees and walkable grassland',
   assert(Number.isInteger(p.x)&&p.x>=0&&p.x<layout.width&&Number.isInteger(p.z)&&p.z>=0&&p.z<layout.height);
   const key=p.x+','+p.z+','+p.layer;assert(!occupied.has(key),key);occupied.add(key);
  }
- assert.equal(layout.placements.filter(p=>p.assetId==='FIELD_GUARDRAIL_HEWN_MODULAR_V2').length,32);
+ assert.equal(layout.placements.filter(p=>p.assetId==='FIELD_GUARDRAIL_HEWN_MODULAR_V2').length,52);
 });
 test('candidate models remain visible for individual review, never placeable',()=>{
  const graph=buildObjectGraph(registry,{files:[]});
