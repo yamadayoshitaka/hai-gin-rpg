@@ -1,6 +1,7 @@
 """DEV2 mannequin prototype. Blender 3.6+ background: blender -b -P generate.py -- --out /tmp/mannequins
 Unapproved anatomy/rig engineering candidate; not a photoreal character."""
 import bpy, math, json, os, sys
+from body_parameters import profile, DEFAULTS
 from mathutils import Vector
 
 def args():
@@ -32,10 +33,13 @@ def ellipsoid(name,loc,scale,mat,bone_name,rig,segments=24,rings=16):
     mod=o.modifiers.new("AnatomicalArmature","ARMATURE");mod.object=rig
     o.parent=rig
     return o
-def build(sex,lod):
+def build(sex,lod,height_cm=None,mass_kg=None,build_type="standard"):
     bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
-    female=sex=="female"; f=.94 if female else 1
-    shoulder=(.34 if female else .40);hip=(.36 if female else .33)
+    female=sex=="female"
+    body=profile(sex, height_cm=height_cm, mass_kg=mass_kg, build_type=build_type)
+    f=body["height_scale"]
+    shoulder=(.34 if female else .40)*body["shoulder_scale"]
+    hip=(.36 if female else .33)*body["hip_scale"]
     data=bpy.data.armatures.new("HumanoidSkeleton")
     rig=bpy.data.objects.new("Rig_"+sex,data);bpy.context.collection.objects.link(rig)
     bpy.context.view_layer.objects.active=rig;rig.select_set(True)
@@ -69,7 +73,7 @@ def build(sex,lod):
     seg=16 if lod==0 else (12 if lod==1 else 8)
     ring=12 if lod==0 else (8 if lod==1 else 6)
     def part(n,loc,scale,b,mat=skin):
-        return ellipsoid(n,tuple(v*f if i==2 else v for i,v in enumerate(loc)),scale,mat,b,rig,seg,ring)
+        return ellipsoid(n,tuple(v*f if i==2 else v for i,v in enumerate(loc)),tuple(v*body["soft_tissue_scale"] if i<2 else v*f for i,v in enumerate(scale)),mat,b,rig,seg,ring)
     part("pelvis", (0,0,1.04),(hip*.66,.18,.16),"pelvis")
     part("abdomen",(0,0,1.24),(.19,.15,.22),"spine")
     part("thorax",(0,0,1.44),(shoulder*.79,.17,.20),"chest")
@@ -132,7 +136,10 @@ def build(sex,lod):
             bpy.data.objects.remove(camera,do_unlink=True)
     return {"file":os.path.basename(path),"bytes":os.path.getsize(path),"bones":len(data.bones),"mesh_parts":len([o for o in bpy.context.scene.objects if o.type=="MESH"]),"approved":False,"placementAllowed":False}
 manifest=[]
+height_cm=float(argv[argv.index("--height-cm")+1]) if "--height-cm" in argv else None
+mass_kg=float(argv[argv.index("--mass-kg")+1]) if "--mass-kg" in argv else None
+build_type=argv[argv.index("--build-type")+1] if "--build-type" in argv else "standard"
 for sex in ("female","male"):
-    for lod in (0,1,2):manifest.append(build(sex,lod))
-with open(os.path.join(out,"manifest.json"),"w") as f:json.dump({"status":"prototype_unapproved","assets":manifest},f,indent=2)
+    for lod in (0,1,2):manifest.append(build(sex,lod,height_cm,mass_kg,build_type))
+with open(os.path.join(out,"manifest.json"),"w") as f:json.dump({"status":"prototype_unapproved","parameters":{"height_cm":height_cm,"mass_kg":mass_kg,"build_type":build_type},"assets":manifest},f,indent=2)
 print("MANNEQUIN_GENERATED",len(manifest))
