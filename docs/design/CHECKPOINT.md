@@ -1348,3 +1348,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `93cf36bd`: actual mesh leaf blades for fern/reed and dark recessed cave interior, addressing observed symbolic foliage and torus-like cave. No claim of photoreal completion.
 - `d757a285`: per-candidate queue includes previous real-render failure-class hypothesis, targeted repair direction, explicit `aiVisualReviewStatus=awaiting_actual_image_inspection`, and separate near/mid/far pending statuses. These are triage hypotheses, NOT machine vision verdicts; no automatic approvals.
 - All 198 GLBs remain in scope; fresh CI must complete and new PNGs be inspected before further targeted repairs. Existing image evidence is near LOD only; mid/far evidence still needed. Preserve max 5 human-reviewed attempts and fail-closed 2D gate.
+
+### 2026-12-27 198-GLB preflight quality failure containment
+- User requires diagnosis BEFORE bulk generation; 66 candidate IDs x 3 LOD, seven independent lanes.
+- Source review found Blender Noise/Bump procedural graphs with no proven GLB-compatible baking; primitive shapes in foliage/rocks/cave; no complete three-LOD rendered visual QA.
+- `49c9baa9`: adds near/mid/far per-GLB triangle ceiling (140k/65k/25k) and records triangle count. Procedural shader links are removed before GLB export and explicitly marked `constant_pbr_requires_real_texture_bake`; this is a compatibility fallback, NOT a realistic material solution. Photo/PBR texture baking and real GLB screenshot inspection are blocking quality work.
+- No photoreal approval, no 2D placement or integration until individual evidence-based passes. Do not use technical CI success as evidence of visual quality. Independent lanes can continue without waiting on each other; failed lanes must be isolated.
