@@ -50,6 +50,17 @@ jobs:
                   raw=path.read_bytes()
                   assert raw[:4]==b'glTF' and len(raw)>=20
                   assert struct.unpack_from('<I',raw,8)[0]==len(raw)
+                  json_len,chunk_type=struct.unpack_from('<II',raw,12)
+                  assert chunk_type==0x4E4F534A
+                  payload=json.loads(raw[20:20+json_len].decode('utf-8'))
+                  assert payload.get('meshes') and payload.get('accessors')
+                  assert payload.get('nodes') and payload.get('scenes')
+                  for mesh in payload['meshes']:
+                      for primitive in mesh['primitives']:
+                          assert primitive.get('attributes',{}).get('POSITION') is not None
+                          if 'indices' in primitive:
+                              accessor=payload['accessors'][primitive['indices']]
+                              assert accessor['count']>=3
           print('PASS',lane,len(rows),'geometry-only prototypes, not photoreal approval')
           PY
       - uses: actions/upload-artifact@v4
