@@ -17,9 +17,19 @@ jobs:
         run: |
           if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
           blender --version | head -n 1
+      - name: Ensure glTF exporter numpy dependency in Blender Python
+        run: |
+          if ! blender -b --python-expr 'import numpy' >/dev/null 2>&1; then
+            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PYTHON="+sys.executable)' 2>&1 | sed -n 's/^BLENDER_PYTHON=//p' | head -1)
+            test -n "$BLENDER_PY"
+            "$BLENDER_PY" -m pip --version >/dev/null 2>&1 || "$BLENDER_PY" -m ensurepip --upgrade
+            "$BLENDER_PY" -m pip install --user 'numpy>=1.24,<3'
+            blender -b --python-expr 'import numpy; print(numpy.__version__)'
+          fi
       - name: Generate explicit quad cage and three views
         run: |
           blender -b -P dev2-modules/characters/mannequin/anatomical_quad_generator_v2.py -- --out /tmp/dev2-anatomical-v2
+          test -s /tmp/dev2-anatomical-v2/report.json
       - name: Fail-closed artifact audit
         run: |
           python3 - <<'PY'
