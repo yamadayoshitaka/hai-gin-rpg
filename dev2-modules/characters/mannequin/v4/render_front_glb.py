@@ -22,7 +22,9 @@ dark=nodes.new('ShaderNodeBackground');dark.inputs[0].default_value=(.009,.009,.
 ray=nodes.new('ShaderNodeLightPath');mix=nodes.new('ShaderNodeMixShader')
 links.new(ray.outputs['Is Camera Ray'],mix.inputs[0]);links.new(ambient.outputs[0],mix.inputs[1]);links.new(dark.outputs[0],mix.inputs[2]);links.new(mix.outputs[0],nodes['World Output'].inputs['Surface'])
 scene.view_settings.view_transform='AgX'
-for name,off,power,size in [('key',(-.40,-.56,.36),17,.45),('fill',(.40,-.35,.15),8,.38),('rim',(.15,.18,.34),16,.26)]:
+# Broad, near-axis fill reduces artificial cheek occlusion without modifying anatomy,
+# albedo, UVs or bone weights. Inspect both hair-on and hair-off renders.
+for name,off,power,size in [('key',(-.40,-.56,.36),17,.45),('fill',(.40,-.35,.15),14,.55),('face_softbox',(0,-.72,-.025),9,.65),('rim',(.15,.18,.34),16,.26)]:
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.size=size
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=center+Vector(off);o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 camdata=bpy.data.cameras.new('ReferenceFront');cam=bpy.data.objects.new('ReferenceFront',camdata);scene.collection.objects.link(cam);scene.camera=cam
