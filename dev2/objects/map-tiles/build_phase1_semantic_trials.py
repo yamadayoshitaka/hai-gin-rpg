@@ -6,7 +6,7 @@ import bpy
 p=argparse.ArgumentParser()
 p.add_argument('--input',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
-p.add_argument('--lane',choices=['vegetation','road','water'],required=True)
+p.add_argument('--lane',choices=['vegetation','road','water','terrain','relief','transition','detail'],required=True)
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 m=json.loads((a.input/'manifest.json').read_text())
 assert m['lane']==a.lane and m['approved'] is False
@@ -55,6 +55,32 @@ for item in m['outputs']:
                 extra+=1
             stem_between((side*1.65,-1.75,.42),(side*1.65,1.75,.42),.045,steel)
             extra+=1
+    elif a.lane=='terrain':
+        earth=material('TRIAL_SOIL',(.23,.19,.12))
+        count=max(3,int(22*density))
+        for i in range(count):
+            x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.035,.12),location=(x,y,.03))
+            ob=bpy.context.object;ob.scale.z=.45;ob.data.materials.append(earth);extra+=1
+    elif a.lane=='relief':
+        rock=material('TRIAL_EXPOSED_ROCK',(.31,.30,.27))
+        for i in range(max(3,int(12*density))):
+            x=rng.uniform(-1.5,1.5);y=rng.uniform(-1.5,1.5)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.15,.45),location=(x,y,.20))
+            ob=bpy.context.object;ob.scale=(1.2,.8,1.8);ob.data.materials.append(rock);extra+=1
+    elif a.lane=='transition':
+        earth=material('TRIAL_BOUNDARY_STONES',(.27,.25,.22))
+        for i in range(max(3,int(18*density))):
+            x=rng.uniform(-1.6,1.6);y=rng.uniform(-.25,.25)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.06,.20),location=(x,y,.06))
+            ob=bpy.context.object;ob.scale.z=.55;ob.data.materials.append(earth);extra+=1
+    elif a.lane=='detail':
+        stone=material('TRIAL_DISCRETE_PROPS',(.34,.33,.30))
+        for i in range(max(2,int(8*density))):
+            x=rng.uniform(-1.4,1.4);y=rng.uniform(-1.4,1.4)
+            bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.15))
+            ob=bpy.context.object;ob.scale=(rng.uniform(.12,.28),rng.uniform(.12,.28),rng.uniform(.15,.4))
+            ob.data.materials.append(stone);extra+=1
     else:
         foam=material('TRIAL_WATER_FOAM',(.62,.75,.74),.25)
         for i in range(max(2,int(12*density))):
