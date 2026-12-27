@@ -20,6 +20,16 @@ jobs:
             sudo apt-get install -y blender
           fi
           blender --version | head -n 2
+      - name: Ensure NumPy in Blender Python
+        run: |
+          set -euo pipefail
+          if ! blender -b --python-expr 'import numpy; print(numpy.__version__)' >/tmp/dev2-blender-numpy-check.log 2>&1; then
+            BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PY=" + sys.executable)' 2>&1 | sed -n 's/^BLENDER_PY=//p' | head -n 1)
+            if [ -z "$BLENDER_PY" ]; then echo 'Cannot locate Blender Python'; exit 1; fi
+            "$BLENDER_PY" -m ensurepip --upgrade || true
+            "$BLENDER_PY" -m pip install --user numpy
+          fi
+          blender -b --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)'
       - name: Generate both sexes and 3 LODs
         run: |
           blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-mannequins
