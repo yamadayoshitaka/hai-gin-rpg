@@ -9,5 +9,5 @@ export async function deleteTransfer(key){const db=await openDB();try{await new 
 // New generation uses a separate key; old district caches are never read.
 export function mapTransferKey(layout){
  if(!/^[A-Za-z0-9_-]+[.]json$/.test(layout))throw Error('invalid layout path');
- return 'dev2-erindor-photo-pbr-guardrail-v3-viewer:'+layout;
+ return 'dev2-erindor-photo-pbr-walk-v5-viewer:'+layout;
 }

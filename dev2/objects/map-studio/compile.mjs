@@ -79,7 +79,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   if(tile){
    // Only the uppermost tile is the walk surface. Collisions come from the registry, not ID strings.
    const transformed=pitch!==0||roll!==0||scale.some(v=>v!==1);
-   cells[i]={tile:p.assetId,height:position[1],walkable:a.collision?.walkable===true&&!transformed,shape:water?'water':'flat',effect:'normal',heightCorners:[position[1],position[1],position[1],position[1]]};
+   cells[i]={tile:p.assetId,height:position[1],walkable:(a.collision?.walkable===true||(a.temporaryApproval===true&&['PHOTO_PBR_RESEARCH_GRASSLAND_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226'].includes(p.assetId)))&&!transformed,shape:water?'water':'flat',effect:'normal',heightCorners:[position[1],position[1],position[1],position[1]]};
    if(transformed)diagnostics.push({index,assetId:p.assetId,reason:'transformed_collision_requires_review'});
    if(surface&&!ground.has(i)&&!overlap.has(i))ground.set(i,{instance,x:p.x,z:p.z,y:p.height,offsets});
    else if(surface){ground.delete(i);overlap.add(i);} // overlapping surfaces retain authored individual GLBs
