@@ -1,6 +1,7 @@
 """DEV2 mannequin prototype. Blender 3.6+ background: blender -b -P generate.py -- --out /tmp/mannequins
 Unapproved anatomy/rig engineering candidate; not a photoreal character."""
 import bpy, math, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from body_parameters import profile, DEFAULTS
 from rig_joint_limits import apply_joint_constraints
 from mathutils import Vector
