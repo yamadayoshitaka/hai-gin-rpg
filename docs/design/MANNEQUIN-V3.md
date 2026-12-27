@@ -35,5 +35,5 @@ python3 fit_reference_v3.py --reference-manifest authorized-reference.json --out
 
 ## コミット・CI
 - cage 3436d075 / generator 61296731 / QA 1f4192bf / fit 969038b1 / tests 19a4ed47 / preset 6ff6268d / hair 0302d00f / CI 61632e16
-- Workflow run 52119141151：起動確認、最終成否は別途確認。
+- Run 52119141151 completed/success。topology-contract、generate-and-roundtrip (base)、generate-and-roundtrip (original-female) の全3job成功。Artifact 17980615278（標準）、17979599946（独自女性）を確認。CI構造合格のみで、ローカル実画像の写実不合格・承認/配置/公開不可は維持。
 - V2以前の試験、候補ID、履歴と旧環境は保持。新V3試験に既存正式資産の置換をしない。
