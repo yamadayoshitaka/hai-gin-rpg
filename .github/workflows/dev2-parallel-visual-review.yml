@@ -1,0 +1,108 @@
+name: DEV2 independent photoreal visual evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/workflows/dev2-parallel-visual-review.yml']
+permissions:
+  contents: read
+jobs:
+  render-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [terrain-a, terrain-b, vegetation, trees]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Prepare Blender without reinstalling present packages
+        run: |
+          if ! command -v blender >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy; fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y python3-numpy
+          fi
+          blender --version | head -n 2
+      - name: Render registered candidates for manual visual review
+        env:
+          REVIEW_GROUP: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/visual-review"
+          cat > "$RUNNER_TEMP/render_review.py" <<'PY'
+          import bpy, json, os, math, traceback
+          from pathlib import Path
+          from mathutils import Vector
+          root=Path.cwd()/'dev2-modules/objects'
+          rows=json.loads((root/'registry.json').read_text())['items']
+          groups={
+            'terrain-a':['COBBLESTONE','SNOW','SNOWMOUNTAIN','ICE','MUD'],
+            'terrain-b':['WASTELAND','LAVA','CLIFF','SAND'],
+            'vegetation':['GRASSLAND','FLOWERMEADOW','GRASS_REVISION','FORESTFLOOR','SHRUB'],
+            'trees':['TREE_VOLUMETRIC','OAK_THICKET']
+          }
+          group=os.environ['REVIEW_GROUP']
+          selected=[]
+          for x in rows:
+              if x.get('visualReview')!='pending':continue
+              ident=x['id']
+              if group=='vegetation':
+                  match=any(s in ident for s in groups[group]) and not any(s in ident for s in ['SNOW','TREE'])
+              else:match=any(s in ident for s in groups[group])
+              if match:selected.append(x)
+          out=Path(os.environ['RUNNER_TEMP'])/'visual-review'/group
+          out.mkdir(parents=True,exist_ok=True)
+          report=[]
+          for row in selected:
+              ident=row['id']
+              try:
+                  src=root/row['candidateModel']
+                  if not src.is_file():raise FileNotFoundError(str(src))
+                  bpy.ops.wm.read_factory_settings(use_empty=True)
+                  bpy.ops.import_scene.gltf(filepath=str(src))
+                  meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
+                  if not meshes:raise ValueError('no mesh')
+                  points=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
+                  center=sum(points,Vector())/len(points)
+                  radius=max((p-center).length for p in points)
+                  radius=max(radius,.1)
+                  bpy.ops.object.camera_add(location=center+Vector((radius*2.1,-radius*2.5,radius*1.65)))
+                  cam=bpy.context.object
+                  direction=center-cam.location
+                  cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
+                  cam.data.type='ORTHO'
+                  cam.data.ortho_scale=radius*3.5
+                  bpy.context.scene.camera=cam
+                  for pos,power,size in [((2,-3,5),900,5),((-3,2,4),550,4)]:
+                      bpy.ops.object.light_add(type='AREA',location=center+Vector(pos)*radius)
+                      light=bpy.context.object
+                      light.data.energy=power
+                      light.data.shape='DISK'
+                      light.data.size=size*radius
+                  scene=bpy.context.scene
+                  scene.render.engine='CYCLES'
+                  scene.cycles.samples=24
+                  scene.render.resolution_x=512
+                  scene.render.resolution_y=512
+                  scene.render.resolution_percentage=100
+                  scene.render.image_settings.file_format='PNG'
+                  scene.render.filepath=str(out/(ident+'.png'))
+                  bpy.ops.render.render(write_still=True)
+                  report.append({'id':ident,'source':str(src),'rendered':True,'review':'human_required','approved':False,'revisionCycle':row.get('photorealRevisionCycle',0)})
+              except Exception as exc:
+                  report.append({'id':ident,'rendered':False,'error':str(exc),'approved':False})
+                  traceback.print_exc()
+          (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          print(json.dumps(report,ensure_ascii=False))
+          if any(not x['rendered'] for x in report):raise RuntimeError('Some visual evidence failed; review report and preserve unapproved state')
+          PY
+          blender -b -t 2 --python-exit-code 1 --python "$RUNNER_TEMP/render_review.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-visual-review-${{ matrix.group }}
+          path: ${{ runner.temp }}/visual-review/
+          retention-days: 14
