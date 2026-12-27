@@ -100,3 +100,11 @@ test('32-grid photo relief matches 16-grid boundary and exact walk height',()=>{
  for(let j=0;j<=16;j++){const i=(j*2*33+32)*3,k=j*17*3;assert.deepEqual(a.vertices.slice(i,i+3),b.vertices.slice(k,k+3));assert.deepEqual(a.normals.slice(i,i+3),b.normals.slice(k,k+3));}
  assert.equal(groundAt({width:2,height:1,cellSizeM:4,cells:c.walkCells},new Map(),2,2),.07);
 });
+
+test('dense terrain chunks remain 16-bit indexable without dropping geometry',()=>{
+ const hash='d'.repeat(64),a=item('dense','approved',{candidateRevision:hash,runtimeRelief:{sourceSha256:hash,steps:32,heightSamples:Array(1089).fill(.03),uvRepeatPer4m:2}});
+ const placements=Array.from({length:64},(_,i)=>placement('dense',i%8,Math.floor(i/8)));
+ const c=compilePlacements(placements,mapPreviewObjects({items:[a]}),{width:8,height:8,cellSizeM:4});
+ assert.equal(c.terrain.length,4);assert.equal(c.terrain.reduce((n,g)=>n+g.indices.length/3,0),64*2048);
+ assert(c.terrain.every(g=>g.vertices.length/3===16*1089&&g.indices.every(i=>i<65536)));
+});

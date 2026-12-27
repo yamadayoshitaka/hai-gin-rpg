@@ -119,16 +119,18 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   if(cells[i].tile!==instance.assetId||cells[i].height!==g.y)continue; // upper water/terrain or overlap controls collision
   const h=[corner(x,z),corner(x+1,z),corner(x,z+1),corner(x+1,z+1)];
   cells[i].heightCorners=h;instance.compiledSurface=true;
-  const key=instance.assetId+':'+Math.floor(x/16)+':'+Math.floor(z/16);
+  // Dense relief needs smaller spatial batches: fewer off-screen triangles
+  // and <= 65,535 local vertices so Three.js can use 16-bit indices.
+  const {heights:relief,uvRepeat}=registeredRuntimeRelief(assets.get(instance.assetId)),steps=reliefSteps(relief);
+  const chunkSize=steps>=32?4:steps>=16?8:16;
+  const key=instance.assetId+':'+Math.floor(x/chunkSize)+':'+Math.floor(z/chunkSize);
   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',assetId:instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
   const batch=groups.get(key),offset=batch.vertices.length/3;
   const normal=(cx,cz,base)=>{
    const a=corner(cx-1,cz)??base,b=corner(cx+1,cz)??base,c=corner(cx,cz-1)??base,d=corner(cx,cz+1)??base;
    const gx=(b-a)/(2*s),gz=(d-c)/(2*s),len=Math.hypot(gx,1,gz);return [-gx/len,1/len,-gz/len];
   };
-  // Four subdivisions per axis preserve authored corner heights while allowing
-  // continuous bilinear slopes and shared, interpolated normals across tiles.
-  const {heights:relief,uvRepeat}=registeredRuntimeRelief(assets.get(instance.assetId)),steps=reliefSteps(relief);
+  // Registered shared height grid preserves collision and authored UV scale.
   terrainTextureRepeat[instance.assetId]=uvRepeat;
   if(relief)cells[i].surfaceRelief=relief;
   const cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
