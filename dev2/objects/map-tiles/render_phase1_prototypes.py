@@ -16,6 +16,7 @@ scene.render.engine='BLENDER_EEVEE'
 scene.render.resolution_x=320;scene.render.resolution_y=240;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
 scene.render.film_transparent=False
+scene.world=bpy.data.worlds.new('Phase1GeometryEvidenceWorld')
 scene.world.color=(0.13,0.13,0.13)
 bpy.ops.object.light_add(type='AREA',location=(0,0,7))
 light=bpy.context.object;light.data.energy=950;light.data.shape='DISK';light.data.size=6
