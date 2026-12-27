@@ -1,3 +1,8 @@
+## 2026-12-28 — 未合格GLBの仮承認・可逆プレビュー方針（e1792239）
+- ユーザー指示により正式品質合格前の開発用プレビューを許可。仮承認は正式品質承認とは独立し、削除・全撤去・GLB差替え・配置座標維持を可能とする。
+- `dev2-modules/objects/map-tiles/temporary-approval/preview_registry.js` に隔離された仮承認状態管理を実装。品質フラグは常にfalse、正式registryへの書込みなし。未承認を正式公開に混入させない。
+- **未完了**: 実GLBのホストURL確定、既存オブジェクト一覧/2D保存/3D描画との接続、実ブラウザ表示、CI検証。現段階では仮承認状態管理のみ実装。正式承認0、配置実績0、公開実績0。198件存在は未確認。
+
 ## 2026-12-28 — CI 52128432650 completed and visually reviewed
 - All seven jobs success; 7 artifact ZIPs opened, 21 GLB SHA256 matches, 28 render PNGs reviewed. FERN r2 LOD fixed (780/420/180 triangles). PATH_FOOT r3, FOREST_GRASS r3 and RIVERBANK r3 remain visually REJECT; BOULDER r1, LEAF_LITTER r1 and SCATTERED_PEBBLES r1 HOLD. Zero formal approvals, registry/2D/published zero. Details: docs/design/DEV2-198-RUN-52128432650-REVIEW.md. Next: correct grass substrate, path geometry and water optics without quality relaxation or revision-history reset.
 
