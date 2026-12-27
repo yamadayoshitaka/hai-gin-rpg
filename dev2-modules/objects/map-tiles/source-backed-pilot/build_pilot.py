@@ -105,7 +105,7 @@ def blended_ground(lod,mode):
  # Preserve verified photographic PBR inputs while suppressing the white
  # atlas/substrate contamination through a separate soil/forest material.
  use('forest');use('road' if mode=='PATH_FOOT' else 'sparse')
- if a.revision<4:return ground(lod,mode)
+ if a.revision<4 and not IS_NEW:return ground(lod,mode)
  o=ground(lod,'forest' if mode=='FOREST_GRASS' else 'road')
  m=o.data.materials[0]
  bs=m.node_tree.nodes.get('Principled BSDF')
@@ -156,7 +156,7 @@ def grass_scatter_r1(lod,mode):
 def grass_scatter(lod,mode):
  # Revision 2: reconstruct curved, ridged individual blades, using a narrow
  # sample of an actual grass atlas (not a black-backed clump/billboard).
- if a.revision==1:return grass_scatter_r1(lod,mode)
+ if a.revision==1 and not IS_NEW:return grass_scatter_r1(lod,mode)
  use('grass')
  root=a.artifacts/f'github-actions-artifact-{IDs["grass"]}'/'scan-source'
  for f in proof['grass']['sourceEvidence']['files']:assert sha(root/f['path'])==f['sha256']
