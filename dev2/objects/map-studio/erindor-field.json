@@ -8431,7 +8431,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 30,
       "z": 22,
       "height": 0,
@@ -8444,7 +8444,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 31,
       "z": 22,
       "height": 0,
@@ -8457,7 +8457,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 32,
       "z": 22,
       "height": 0,
@@ -8470,7 +8470,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 33,
       "z": 22,
       "height": 0,
@@ -8483,7 +8483,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 34,
       "z": 22,
       "height": 0,
@@ -9471,7 +9471,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 30,
       "z": 23,
       "height": 0,
@@ -9484,7 +9484,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 31,
       "z": 23,
       "height": 0,
@@ -9497,7 +9497,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 32,
       "z": 23,
       "height": 0,
@@ -9510,7 +9510,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 33,
       "z": 23,
       "height": 0,
@@ -9523,7 +9523,7 @@
       ]
     },
     {
-      "assetId": "P1_CLIFF_SLOPE_V1",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 34,
       "z": 23,
       "height": 0,
@@ -75112,7 +75112,8 @@
         ],
         "clearRadiusCells": 5,
         "note": "入口周辺の樹木を移動。これは見通し確保のみで、実Boolean洞窟・通行保証ではない。"
-      }
+      },
+      "cliffRenderingFix": "直立する傾斜チップ10枚を地表へ戻す。ソリッド洞窟と自然な崖面のGLB完成まで直立板を再配置しない。"
     },
     "vegetationExclusions": [
       "溶岩",
