@@ -13,7 +13,7 @@ if(maps.length!==1)throw Error('唯一の2D配置原本が必要です');
 const layoutName=maps[0].layoutPath;
 const requested=new URLSearchParams(location.search).get('layout');
 if((requested&&requested!==layoutName)||!(/^[A-Za-z0-9_-]+[.]json$/.test(layoutName)))throw Error('未登録マップパス');
-const key='dev2-erindor-photo-pbr-guardrail-v3-draft:'+layoutName,transferKey=mapTransferKey(layoutName);let saveChain=Promise.resolve();
+const key='dev2-erindor-photo-pbr-walk-v5-draft:'+layoutName,transferKey=mapTransferKey(layoutName);let saveChain=Promise.resolve();
 let items=[],assets=new Map(),textures=new Map(),placements=[],history=[],selected=null,editLocked=localStorage.getItem('dev2-map-edit-locked-v1')==='1';
 function updateEditLock(){const b=$('edit-lock');b.textContent=editLocked?'🔒 ロック解除':'🔓 編集ロック';b.setAttribute('aria-pressed',String(editLocked));for(const id of ['asset','mode','height','offset-x','offset-z','yaw','pitch','roll','width-cells','depth-cells','layer','undo','clear'])$(id).disabled=editLocked;$('map').style.cursor=editLocked?'not-allowed':'crosshair'}
 $('edit-lock').onclick=()=>{editLocked=!editLocked;localStorage.setItem('dev2-map-edit-locked-v1',editLocked?'1':'0');updateEditLock();draw()};updateEditLock();
