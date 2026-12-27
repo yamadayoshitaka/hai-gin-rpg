@@ -7,6 +7,7 @@ from mathutils import Vector
 ap=argparse.ArgumentParser()
 ap.add_argument('--backlog',type=Path,required=True)
 ap.add_argument('--output',type=Path,required=True)
+ap.add_argument('--revision',type=int,default=0,choices=range(0,6))
 ap.add_argument('--lane',required=True,choices=['terrain','relief','vegetation','water','road','transition','detail'])
 args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
 data=json.loads(args.backlog.read_text())
@@ -41,7 +42,7 @@ for item in items:
  for lod in ('near','mid','far'):
   bpy.ops.wm.read_factory_settings(use_empty=True)
   cid=item['proposedCandidateId'];key=cid.replace('P1_','').replace('_V2_REDESIGN','')
-  rng=random.Random(cid+lod);level={'near':1,'mid':.5,'far':.22}[lod]
+  rng=random.Random(cid+lod+':redesign:'+str(args.revision));level={'near':1,'mid':.5,'far':.22}[lod]
   earth=mat('earth',(.30,.24,.16));rock=mat('weathered_stone',(.36,.34,.32))
   grass=mat('foliage',(.16,.31,.12));water=mat('water',(.05,.23,.35),.16)
   sand=mat('sand',(.62,.48,.27));wood=mat('wood',(.28,.17,.09))
@@ -49,7 +50,7 @@ for item in items:
   count=0
   if args.lane in ('terrain','relief','transition','water','road'):
    if args.lane=='terrain':
-    amplitude=.32 if key in ('DUNE','WETLAND') else .08
+    amplitude=(.32 if key in ('DUNE','WETLAND') else .08)*(1+.08*args.revision)
     base=sand if key=='DUNE' else grass if 'MOSS' in key else rock if 'ASH' in key or 'GRAVEL' in key else earth
     ground=surface(lambda x,y:amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y),base,33 if lod=='near' else 17);count+=1
     # Geometry + material diversity is candidate-specific, not exposure-only.
@@ -70,7 +71,7 @@ for item in items:
      v=math.sin(cx*5.4+cy*2.1)+math.sin(cx*2.6-cy*6.3)
      poly.material_index=1+(0 if v<-.35 else 1 if v<.65 else 2)
     # Surface scatter uses actual meshes, LOD-scaled and seeded deterministically.
-    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7))
+    scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7)*(1+.10*args.revision))
     if key in ('GRAVEL','VOLCANIC_ASH','LEAF_LITTER','MOSS_GROUND','WETLAND','FARMLAND'):
      for k in range(scatter_n):
       x=rng.uniform(-1.85,1.85);y=rng.uniform(-1.85,1.85)
@@ -122,7 +123,7 @@ for item in items:
      ico((x,y,.10),(.13,.12,.08),rock,1);count+=1
   elif args.lane=='vegetation':
    surface(lambda x,y:.012*math.sin(x*4+y*2),earth,13);count+=1
-   n=max(2,int(13*level))
+   n=max(2,int(13*level*(1+.10*args.revision)))
    for i in range(n):
     x=rng.uniform(-1.65,1.65);y=rng.uniform(-1.65,1.65)
     if key in ('DEAD_TREE','FALLEN_TREE','STUMP'):
@@ -157,6 +158,6 @@ for item in items:
   path=args.output/(cid+'_'+lod+'.glb')
   bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
   assert path.stat().st_size>1024
-  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True})
-(args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision})
+(args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','redesignRevision':args.revision,'outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
 print('V2_GLBS',args.lane,len(out))
