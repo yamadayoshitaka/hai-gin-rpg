@@ -1,0 +1,71 @@
+name: DEV2 mannequin V3 candidate (no placement)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/v3/**'
+      - '.github/workflows/dev2-mannequin-v3.yml'
+permissions:
+  contents: read
+jobs:
+  topology-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dev2-modules/characters/mannequin/v3/test_v3.py
+  generate-and-roundtrip:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [base, original-female]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender if available, install only when absent
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y blender
+          fi
+          blender --version | head -n 1
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY="+numpy.__version__)' 2>&1 | tee /tmp/dev2-v3-numpy.log || ! grep -q NUMPY_READY= /tmp/dev2-v3-numpy.log; then
+            sudo apt-get update && sudo apt-get install -y python3-numpy
+            blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY="+numpy.__version__)'
+          fi
+      - name: Generate three LODs and three views
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          SRC=dev2-modules/characters/mannequin/v3
+          OUT=/tmp/dev2-mannequin-v3
+          args=()
+          if [ "$CANDIDATE" = original-female ]; then
+            args=(--params "$SRC/original_female.json" --hair --hair-config "$SRC/hair_sections.json")
+          fi
+          blender -b -t 4 --python-exit-code 1 -P "$SRC/generate_v3.py" -- --out "$OUT" --render --threads 4 "${args[@]}"
+          blender -b -t 2 --python-exit-code 1 -P "$SRC/qa_v3.py" -- --out "$OUT"
+          python3 - <<'PY'
+          import json,pathlib
+          out=pathlib.Path('/tmp/dev2-mannequin-v3')
+          r=json.loads((out/'report.json').read_text())
+          q=json.loads((out/'roundtrip.json').read_text())
+          assert r['cage']['components']==1 and r['cage']['nonmanifold_edges']==0
+          assert r['cage']['vertices']-r['cage']['edges']+r['cage']['quads']==2
+          assert q['source_nonadjacent_overlap_pairs']==0
+          assert all(not d[k] for d in (r,q) for k in ('approved','placementAllowed','publicationAllowed'))
+          for i in range(3):
+              assert (out/f'mannequin_lod{i}.glb').stat().st_size>1024
+              assert q[str(i)]['roundtrip_bones']==53
+          for n in ('front','side','back'):
+              assert (out/f'{n}.png').stat().st_size>1024
+          assert r['lods'][0]['triangles']>r['lods'][1]['triangles']>r['lods'][2]['triangles']
+          print('Structural QA complete. Human visual approval and device QA remain REQUIRED.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-mannequin-v3-${{ matrix.candidate }}-unapproved
+          path: /tmp/dev2-mannequin-v3/
+          retention-days: 7
