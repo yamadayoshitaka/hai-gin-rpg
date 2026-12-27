@@ -15,6 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         lod: [0, 1, 2]
+        preset: [preset_female.json, preset_silver_reference_candidate.json]
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender 4.3+ or use pinned free Blender
@@ -39,18 +40,19 @@ jobs:
       - name: License-locked anatomy, generate and reimport candidate
         env:
           LOD: ${{ matrix.lod }}
+          PRESET: ${{ matrix.preset }}
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
-          python3 make_textures.py --assets /tmp/dev2-v4-assets --preset preset_female.json --out /tmp/dev2-v4-textures
+          python3 make_textures.py --assets /tmp/dev2-v4-assets --preset "$PRESET" --out /tmp/dev2-v4-textures
           morph=none
           opts=()
           if [ "$LOD" = 0 ]; then morph=all; opts=(--render); fi
-          blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset preset_female.json --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
+          blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out "/tmp/v4-lod$LOD" --lod "$LOD" --morph-set "$morph" "${opts[@]}"
           blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-lod$LOD/mannequin_v4_lod$LOD.glb" "/tmp/v4-lod$LOD/roundtrip.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: mannequin-v4-unapproved-lod-${{ matrix.lod }}
+          name: mannequin-v4-unapproved-${{ matrix.preset }}-lod-${{ matrix.lod }}
           path: /tmp/v4-lod${{ matrix.lod }}
           if-no-files-found: error
