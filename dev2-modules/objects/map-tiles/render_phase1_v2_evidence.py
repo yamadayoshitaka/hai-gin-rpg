@@ -8,6 +8,8 @@ from mathutils import Vector
 source = Path(os.environ["V2_INPUT"])
 target = Path(os.environ["V2_OUTPUT"])
 lane = os.environ["V2_LANE"]
+render_attempt = int(os.environ.get("V2_RENDER_ATTEMPT", "1"))
+assert 1 <= render_attempt <= 5
 manifest = json.loads((source / "manifest.json").read_text())
 assert manifest["lane"] == lane and manifest["approved"] is False
 assert manifest["placementAllowed"] is False and manifest["photorealApproved"] is False
@@ -45,6 +47,8 @@ for item in manifest["outputs"]:
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 12
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.exposure = (render_attempt - 1) * 0.25
     scene.render.resolution_x = 768
     scene.render.resolution_y = 576
     scene.render.resolution_percentage = 100
@@ -59,7 +63,8 @@ for item in manifest["outputs"]:
     assert png.stat().st_size > 1000
     results.append({"candidateId": item["candidateId"], "lod": "near", "image": png.name,
                     "bytes": png.stat().st_size, "photorealApproved": False,
-                    "humanVisualReview": "pending", "placementAllowed": False})
+                    "humanVisualReview": "pending", "placementAllowed": False,
+                    "technicalRenderAttempt": render_attempt})
 
 expected = sum(x["lod"] == "near" for x in manifest["outputs"])
 assert len(results) == expected
