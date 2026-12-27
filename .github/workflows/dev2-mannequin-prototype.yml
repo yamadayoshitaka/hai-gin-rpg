@@ -1,0 +1,41 @@
+name: DEV2 mannequin anatomical prototype
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/generate.py'
+      - '.github/workflows/dev2-mannequin-prototype.yml'
+permissions:
+  contents: read
+jobs:
+  female:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Blender
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Generate both sexes and 3 LODs
+        run: |
+          blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-mannequins
+          python3 - <<'PY'
+          import json,os,struct
+          p='/tmp/dev2-mannequins'
+          a=json.load(open(p+'/manifest.json'))['assets']
+          assert len(a)==6
+          assert all(x['bones']>=20 and not x['approved'] and not x['placementAllowed'] for x in a)
+          for x in a:
+              with open(p+'/'+x['file'],'rb') as f:
+                  assert f.read(4)==b'glTF'
+          print('GLB_STRUCTURE_SMOKE_PASS',len(a))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-mannequin-unapproved-glb
+          path: /tmp/dev2-mannequins/
+          retention-days: 7
