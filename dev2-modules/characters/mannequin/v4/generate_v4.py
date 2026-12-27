@@ -118,16 +118,20 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
     pts=np.asarray(eye_points,dtype=float)
     center=np.asarray(eye_center,dtype=float)
     # Anterior surface is negative Y in the neutral forward-facing pose.
-    front=pts[np.argmin(pts[:,1])]
-    radius=max(.003,min(.007,float(np.ptp(pts[:,0]))*.23))
-    base_y=float(front[1])+.00025
+    # Center the dome on the anterior eye axis rather than a single extreme vertex.
+    eye_width=float(np.ptp(pts[:,0]))
+    radius=max(.003,min(.007,eye_width*.23))
+    center_x=float(center[0]);center_z=float(center[2])
+    anterior=pts[(np.abs(pts[:,0]-center_x)<radius*.65)&(np.abs(pts[:,2]-center_z)<radius*.65)]
+    if len(anterior)==0:raise ValueError('cornea: no central anterior eye surface')
+    base_y=float(np.min(anterior[:,1]))+.00025
     vertices=[];faces=[];rings=9;segments=24
     for j in range(rings+1):
         rr=radius*j/rings
         depth=.0014*math.sqrt(max(0.,1.-(rr/radius)**2))
         for k in range(segments):
             ang=2*math.pi*k/segments
-            vertices.append((float(front[0])+rr*math.cos(ang),base_y-depth,float(front[2])+rr*math.sin(ang)))
+            vertices.append((center_x+rr*math.cos(ang),base_y-depth,center_z+rr*math.sin(ang)))
     for j in range(rings):
         for k in range(segments):
             a=j*segments+k;b=j*segments+(k+1)%segments
@@ -151,13 +155,26 @@ def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
     f.append(tuple(off+k for k in range(side_count-1,-1,-1)))
     f.append(tuple(off+(len(pts)-1)*side_count+k for k in range(side_count)))
 
-def lash_brow(world,groups,rig,bvh,cfg,mat):
+def lash_brow(world,groups,rig,bvh,cfg,mat,eye_meshes):
     ret=[];rnd=random.Random(715)
     def front_at(x,z):
         loc,n,_,_=bvh.ray_cast(Vector((x,-.60,z)),Vector((0,1,0)),1)
         return loc.y if loc is not None else -.10
     for side,s in [('L',1),('R',-1)]:
         ec=Vector(rig.data.bones['eye.'+side].head_local)
+        eye_obj=next((ob for ob in eye_meshes if ob.name=='Eyeball_'+side),None)
+        if eye_obj is None:raise ValueError('missing eyeball for '+side)
+        eye_vertices=[v.co.copy() for v in eye_obj.data.vertices]
+        eye_faces=[tuple(p.vertices) for p in eye_obj.data.polygons]
+        eye_bvh=BVHTree.FromPolygons(eye_vertices,eye_faces,all_triangles=False)
+        eye_front=min(v.y for v in eye_vertices)
+        def project_lid(pt,clearance,thickness):
+            # Query the actual morphed eyeball mesh, not a nominal sphere.
+            origin=Vector((pt.x,eye_front-.03,pt.z))
+            hit,normal,face,distance=eye_bvh.ray_cast(origin,Vector((0,1,0)),.10)
+            if hit is not None:
+                pt.y=min(pt.y,hit.y-clearance-thickness)
+            return pt
         for upper in (True,False):
             key=('upper_' if upper else 'lower_')+side;opt=cfg.get('lashes',{}).get(key,{})
             count=int(opt.get('count',65 if upper else 28));length=float(opt.get('length',.007 if upper else .004));curl=float(opt.get('curl',.7));fan=float(opt.get('fan',.3))
@@ -184,18 +201,14 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
             # Avoid an uncontrolled spherical projection at the fixed eye corners.
             eye_clearance=float(cfg.get('eyelid_clearance',.00035))
             if not .00015<=eye_clearance<=.0015:raise ValueError('eyelid clearance')
-            eye_front=eye_center.y-.012*eye_radius
             for j,pt in enumerate(margin_pts):
-                u=j/max(1,len(margin_pts)-1)
-                center_weight=math.sin(math.pi*u)**2
-                if center_weight>.05 and pt.y>eye_front-eye_clearance:
-                    pt.y+=(eye_front-eye_clearance-pt.y)*center_weight
+                project_lid(pt,eye_clearance,.00055 if upper else .00040)
             margin_r=[.00055 if upper else .00040 for _ in margin_pts]
             add_strand(v,f,margin_pts,margin_r,6)
             for i in range(count):
                 t=(i+.5)/count;x=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,0]));z=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,2]))
                 y=float(np.interp(t,np.linspace(0,1,len(roots)),roots[:,1]));y+=.0003
-                start=Vector((x,y,z));L=length*(.48+.55*math.sin(math.pi*t))*rnd.uniform(.8,1.15)
+                start=project_lid(Vector((x,y,z)),eye_clearance,.00018);L=length*(.48+.55*math.sin(math.pi*t))*rnd.uniform(.8,1.15)
                 d=1 if upper else -1;dx=(t-.5)*fan*L
                 pts=[start+Vector((dx*u,-L*(.72*u-.23*curl*u*u),d*L*(.30*u+.60*curl*u*u))) for u in np.linspace(0,1,6)]
                 add_strand(v,f,pts,[.00018*(1-u*.91) for u in np.linspace(0,1,6)],4)
@@ -376,7 +389,7 @@ def main():
     lash=material('Lash_Brow',(.027,.016,.010),.53)
     face_cfg=dict(cfg);face_cfg['eye_radius_L']=cfg.get('eye',{}).get('radius_L',1.)
     face_cfg['eye_radius_R']=cfg.get('eye',{}).get('radius_R',1.)
-    secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash)
+    secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash,eye_meshes)
     toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
     oral=cfg.get('oral',{});oralobjs=[]
     for name,group,mat,axes in [('UpperTeeth','helper-upper-teeth',toothmat,(oral.get('upper_teeth_width',1),1,oral.get('upper_teeth_height',1))),('LowerTeeth','helper-lower-teeth',toothmat,(oral.get('lower_teeth_width',1),1,oral.get('lower_teeth_height',1))),('Tongue','helper-tongue',tonguemat,(oral.get('tongue_width',1),oral.get('tongue_length',1),oral.get('tongue_height',1)))]:
