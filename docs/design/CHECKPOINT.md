@@ -825,3 +825,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 画像審査一覧生成 `.github/scripts/dev2_nature_review_queue.py`、CI `dev2-nature-review-queue.yml`、Run 51968113849 起動。既存近中遠画像、GLB、修正回数、審査状態をリンクする未承認レビュー用artifact。個別の実画像目視判定は未実施。
 - 樹木 Run 51966307013: didelta_spinosa 3D占有率0.3550<0.55、fir_sapling LOD2前面0.5055/0.5184/0.5290<0.55、island_tree_01 LOD1前/後0.5262/0.5164およびLOD2前/後0.5018/0.5056<0.55で不合格。fir_tree_01は実行中。基準を緩めず不合格保留。
 - 研究ブランチの占有率優先葉島セレクタは単体CI 51967242052 success。研究用最適化 commit 5ad26ebc。実Blenderで合格するまで正式導入禁止。
+
+
+### 2026-12-27 中断復旧・成果物再照合
+- Run 51968113849 queue success、artifact 17919143253。Run 51967931194 全5カテゴリ evidence success。
+- Run 51966307013 は4樹木全件completed/failure。未承認artifact fir_tree_01=17920740292、island_tree_01=17920085027、didelta_spinosa=17919511091、fir_sapling=17918543884。全件未期限切れ。
+- ガードレール Run 51967594558 success、artifact 17919387675。小物 Run 51967589040 success、artifact 17920035242。両方未期限切れ。
+- メタデータ照合のみ。ZIP内実画像・GLB未審査。承認・配置・公開なし。原本、回帰回数、品質閾値、旧環境は変更しない。
