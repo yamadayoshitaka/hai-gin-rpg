@@ -111,31 +111,102 @@ for item in m['outputs']:
         else:
             raise ValueError('Unmapped road species: '+species)
     elif a.lane=='terrain':
-        earth=material('TRIAL_SOIL',(.23,.19,.12))
-        count=max(3,int(22*density))
-        for i in range(count):
+        species=cid.replace('P1_','').replace('_V1','')
+        palette={'GRAVEL':(.35,.32,.27),'FARMLAND':(.25,.18,.10),'WETLAND':(.13,.20,.12),
+                 'MOSS_GROUND':(.11,.28,.10),'LEAF_LITTER':(.32,.21,.10),
+                 'VOLCANIC_ASH':(.15,.15,.15),'DUNE':(.67,.52,.30)}
+        if species not in palette:raise ValueError('Unmapped terrain: '+species)
+        earth=material('TRIAL_'+species,palette[species])
+        n=max(5,int((48 if species in ('GRAVEL','LEAF_LITTER','VOLCANIC_ASH') else 22)*density))
+        for i in range(n):
             x=rng.uniform(-1.7,1.7);y=rng.uniform(-1.7,1.7)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.035,.12),location=(x,y,.03))
-            ob=bpy.context.object;ob.scale.z=.45;ob.data.materials.append(earth);extra+=1
+            if species=='FARMLAND':
+                x=-1.5+(i%8)*.42+rng.uniform(-.04,.04)
+            if species=='DUNE':
+                z=.07+.18*(1+math.sin(x*2+y*.5))
+            elif species=='WETLAND':z=.035
+            else:z=.03
+            radius=rng.uniform(.025,.09) if species in ('GRAVEL','VOLCANIC_ASH') else rng.uniform(.06,.14)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=radius,location=(x,y,z))
+            ob=bpy.context.object
+            if species=='LEAF_LITTER':ob.scale=(1.4,.65,.10)
+            elif species=='DUNE':ob.scale=(2.1,1.2,.5)
+            elif species=='FARMLAND':ob.scale=(.35,2.0,.35)
+            elif species in ('WETLAND','MOSS_GROUND'):ob.scale=(1.2,1.2,.22)
+            else:ob.scale.z=.5
+            ob.data.materials.append(earth);extra+=1
     elif a.lane=='relief':
-        rock=material('TRIAL_EXPOSED_ROCK',(.31,.30,.27))
-        for i in range(max(3,int(12*density))):
+        species=cid.replace('P1_','').replace('_V1','')
+        rock=material('TRIAL_ROCK',(.32,.31,.29))
+        snow=material('TRIAL_SNOW',(.74,.77,.79))
+        n=max(3,int((5 if species in ('GIANT_BOULDER','BOULDER','SMALL_STONE') else 15)*density))
+        if species not in ('BOULDER','SMALL_STONE','ROCK_CLUSTER','GIANT_BOULDER','SNOW_MOUNTAIN','VALLEY','MOUNTAIN_PASS','NATURAL_SLOPE','CUT_SLOPE','PLATEAU','RIDGE','RAVINE'):
+            raise ValueError('Unmapped relief: '+species)
+        for i in range(n):
             x=rng.uniform(-1.5,1.5);y=rng.uniform(-1.5,1.5)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.15,.45),location=(x,y,.20))
-            ob=bpy.context.object;ob.scale=(1.2,.8,1.8);ob.data.materials.append(rock);extra+=1
+            if species in ('VALLEY','RAVINE','MOUNTAIN_PASS'):x=(-1 if i%2 else 1)*rng.uniform(.7,1.6)
+            if species in ('RIDGE','CUT_SLOPE'):y=rng.uniform(-.25,.25)
+            size=.08 if species=='SMALL_STONE' else (.72 if species=='GIANT_BOULDER' else rng.uniform(.16,.38))
+            z=.15 if species in ('SMALL_STONE','BOULDER','ROCK_CLUSTER') else .35
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=size,location=(x,y,z))
+            ob=bpy.context.object
+            if species=='SNOW_MOUNTAIN':ob.scale=(1.4,1.2,3.4)
+            elif species in ('RIDGE','RAVINE','VALLEY'):ob.scale=(1.0,1.4,2.4)
+            elif species in ('PLATEAU','NATURAL_SLOPE','CUT_SLOPE'):ob.scale=(1.8,1.5,.65)
+            elif species=='MOUNTAIN_PASS':ob.scale=(1.4,.8,2.3)
+            else:ob.scale=(1.3,.9,1.5)
+            ob.data.materials.append(snow if species=='SNOW_MOUNTAIN' else rock);extra+=1
     elif a.lane=='transition':
-        earth=material('TRIAL_BOUNDARY_STONES',(.27,.25,.22))
-        for i in range(max(3,int(18*density))):
-            x=rng.uniform(-1.6,1.6);y=rng.uniform(-.25,.25)
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.06,.20),location=(x,y,.06))
-            ob=bpy.context.object;ob.scale.z=.55;ob.data.materials.append(earth);extra+=1
+        species=cid.replace('P1_','').replace('_V1','')
+        valid={'GRASS_SOIL','GRASS_ROCK','SAND_OCEAN','SNOW_ROCK','SOIL_WATER','FOREST_GRASS','MUD_GRASS',
+               'CLIFF_SLOPE','COAST_INLAND','RIVER_TURN','RIVER_JUNCTION','RIVER_WATERFALL','ROAD_SLOPE','SHORE_REEF'}
+        if species not in valid:raise ValueError('Unmapped transition: '+species)
+        water=material('TRIAL_TRANSITION_WATER',(.07,.24,.31),.23)
+        earth=material('TRIAL_TRANSITION_EARTH',(.29,.26,.20))
+        snow=material('TRIAL_TRANSITION_SNOW',(.76,.79,.80))
+        green=material('TRIAL_TRANSITION_GRASS',(.15,.30,.10))
+        is_water=any(k in species for k in ('WATER','RIVER','OCEAN','REEF'))
+        if is_water:
+            bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-.55,.025))
+            ob=bpy.context.object;ob.scale=(3.3,1.5,.025);ob.data.materials.append(water);extra+=1
+        n=max(5,int(27*density))
+        for i in range(n):
+            x=rng.uniform(-1.6,1.6)
+            y=rng.uniform(-.2,.2)
+            if species=='RIVER_TURN':y=.45*math.sin(x*1.8)
+            elif species=='RIVER_JUNCTION':y=(.48 if i%2 else -.48)*abs(x)
+            elif species in ('CLIFF_SLOPE','ROAD_SLOPE'):y=rng.uniform(-.9,.9)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.05,.16),location=(x,y,.06))
+            ob=bpy.context.object
+            ob.scale=(1.0,.75,2.5 if species=='CLIFF_SLOPE' else .4)
+            ob.data.materials.append(snow if 'SNOW' in species else green if 'GRASS' in species or 'FOREST' in species else earth)
+            extra+=1
     elif a.lane=='detail':
-        stone=material('TRIAL_DISCRETE_PROPS',(.34,.33,.30))
-        for i in range(max(2,int(8*density))):
-            x=rng.uniform(-1.4,1.4);y=rng.uniform(-1.4,1.4)
-            bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.15))
-            ob=bpy.context.object;ob.scale=(rng.uniform(.12,.28),rng.uniform(.12,.28),rng.uniform(.15,.4))
-            ob.data.materials.append(stone);extra+=1
+        species=cid.replace('P1_','').replace('_V1','')
+        valid={'DRIFTWOOD','CAVE_ENTRANCE','NATURAL_CAVE_WALL','EROSION_RILL','SCATTERED_PEBBLES'}
+        if species not in valid:raise ValueError('Unmapped detail: '+species)
+        stone=material('TRIAL_STONE',(.34,.33,.30))
+        wood=material('TRIAL_DRIFTWOOD',(.30,.22,.15))
+        n=max(3,int((18 if species=='SCATTERED_PEBBLES' else 8)*density))
+        if species=='DRIFTWOOD':
+            for i in range(n):
+                x=rng.uniform(-1.2,1.2);y=rng.uniform(-1.2,1.2)
+                stem_between((x-.45,y,.10),(x+.45,y+.15,.10),rng.uniform(.05,.11),wood);extra+=1
+        elif species=='EROSION_RILL':
+            for i in range(n):
+                y=-1.6+i*3.2/max(1,n-1);x=.35*math.sin(y*1.7)
+                stem_between((x,y,.025),(x+.05,y+.25,.02),.018,stone);extra+=1
+        else:
+            for i in range(n):
+                x=rng.uniform(-1.4,1.4);y=rng.uniform(-1.4,1.4)
+                if species=='CAVE_ENTRANCE':
+                    theta=math.pi*i/max(1,n-1);x=1.2*math.cos(theta);y=0;z=.10+1.2*math.sin(theta)
+                elif species=='NATURAL_CAVE_WALL':
+                    x=-1.5+i*3/max(1,n-1);y=.5*math.sin(x*2);z=.4
+                else:z=.05
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rng.uniform(.10,.24),location=(x,y,z))
+                ob=bpy.context.object;ob.scale=(1.2,.7,1.7 if species!='SCATTERED_PEBBLES' else .25)
+                ob.data.materials.append(stone);extra+=1
     elif a.lane=='water':
         species=cid.replace('P1_','').replace('_V1','')
         watermat=material('TRIAL_WATER_SURFACE',(.055,.19,.27),.18)
