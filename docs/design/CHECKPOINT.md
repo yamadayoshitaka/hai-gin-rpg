@@ -1366,3 +1366,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Deleted five superseded V2/198 workflow definitions from **dev2-objects only**: `dev2-phase1-v2-glb-build.yml`, `dev2-phase1-v2-artifact-audit.yml`, `dev2-phase1-198-specialized-glb-audit.yml`, `dev2-phase1-198-lod-visual-evidence.yml`, `dev2-phase1-v2-redesign-audit.yml`. Deletions do not erase historical runs or artifacts and do not affect legacy branches.
 - Kept unrelated/independent `dev2-two-pass-photoreal.yml`, `dev2-parallel-asset-regression.yml` and other production workflows intact.
 - Critical outstanding: VLM endpoint/model deployment, license validation, truly semantic per-candidate geometry redesign, full 3-LOD AI vision review after each revision, max 5 reviewed iterations, actual CI pass. No photoreal approvals, no 2D writes, no launch claim.
+
+### 2026-12-27 vision-driven repair loop (NOT yet validated)
+- `35b9fba1`: unified pipeline now requires an actual configured VLM; processes real near/mid/far PNG evidence per candidate and iterates vision diagnosis -> geometry revision -> rerender/technical audits for at most 5 revisions. No rule-only silent fallback, no approval/2D write.
+- `82598c8a`: workflow preflight blocks expensive 7-lane jobs when V2_VISION_ENDPOINT / V2_VISION_MODEL are absent. Manual-only workflow remains on hold.
+- Still incomplete: self-hosted model provisioning and commercial license verification, real vision endpoint integration test, semantic geometry operator coverage beyond current constrained actions, candidate-by-candidate visual quality acceptance, real 198-GLB CI run. Do not claim complete or launch automatically.
