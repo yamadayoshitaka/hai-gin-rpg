@@ -25,3 +25,8 @@
 - 2候補×3LOD×3視点のPNGと `report.json` を出力する構成。`review=PENDING_MANUAL_TERRAIN_REVIEW`、`formalApproval=false`、`placementAllowed=false` は維持。レンダリングの正常終了は正式承認ではない。
 - Run `52080673718` は照会時 `terrain-qa` のレンダリングステップが `in_progress`、Artifact 0件。ジョブログ取得はGitHub側BlobNotFound (404) で不可。成功・画像合格は未確認。
 - 次工程：Run完了後にPNG 18枚とJSONの整合を目視・機械確認。元座標を変えない接地試験、複数個体配置、実勾配・曲線・接続・衝突試験を別QAとして実装し、Pixel 8a実機計測を取得する。全証跡と明示承認が揃うまで未承認を維持する。
+
+## 2026-12-27 Run完了・18枚実画像目視
+- Run `52080673718` は `success`。Artifact `17964860288`（約11.6 MB、SHA256 `76221365846b9cb831e74ed3b4ab7840096c0533a2c5facc909a94c22f04b149`）を取得・展開。PNG18枚と `report.json` 1件を確認。
+- 目視：ガードレール近中遠×正面/側面/上面は単体形状を確認。低木近中遠×3視点は葉と枝の形状を確認。ただし全体が小さく、平坦な地面と単一個体のため実地形接地・連続配置・道路勾配・曲線・接続・衝突は判定不可。低木の遠景シルエットと葉の見え方も実際のゲーム視距離での確認が必要。
+- `report.json` の6LODはすべて `PENDING_MANUAL_TERRAIN_REVIEW`、`approved=false`、`devicePerformanceVerified=false`。全体も `formalApproval=false`、`placementAllowed=false`。これは形式・単体視点のQA成功であり、**実地形/端末QAゲートは未合格（証拠不足）**。正式承認0、配置0を維持。
