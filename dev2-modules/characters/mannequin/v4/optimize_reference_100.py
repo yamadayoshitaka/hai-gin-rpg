@@ -71,11 +71,18 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     best=json.loads(a.preset.read_text());best_score=None;history=[]
     reference_points=detect(a.reference)
+    # Ten trials span independent facial regions before refining one axis twice.
+    priority=[('shape','nose-width1',.04),('shape','mouth-scale-horiz',.03),
+              ('shape','mouth-upperlip-volume',.04),('shape','chin-width',.04),
+              ('face_structure','eye_L','upper_open',.06),
+              ('face_structure','eye_R','upper_open',.06),
+              ('brows','L','height',.0005),('hair','flow','part',.035),
+              ('hair','flow','volume',.05)]
     for i in range(a.iterations):
         d=a.out/('iteration_%03d'%(i+1));d.mkdir(exist_ok=True)
         trial=copy.deepcopy(best)
         if i:
-            axis=CONTROLS[((i-1)//2)%len(CONTROLS)]
+            axis=priority[i-1] if i-1<len(priority) else CONTROLS[(i-1-len(priority))%len(CONTROLS)]
             if not mutate(trial,axis,1 if (i-1)%2==0 else -1):
                 raise ValueError(f'Optimization control unavailable: {axis}')
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
@@ -101,7 +108,7 @@ def main():
                 shutil.copy2(glb,a.out/'best.glb');shutil.copy2(front,a.out/'best_front.png')
                 shutil.copy2(d/'landmarks_overlay.png',a.out/'best_landmarks_overlay.png')
                 (a.out/'best_landmark_metrics.json').write_text(json.dumps(metrics,indent=2))
-            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(CONTROLS[((i-1)//2)%len(CONTROLS)]) if i else 'baseline','region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
+            record={'iteration':i+1,'score_proxy':value,'photometric_proxy':photometric,'landmark_error':metrics['landmark_mean'],'control':str(axis) if i else 'baseline','region_errors':metrics['groups'],'edge_geometry_proxy':geometric,'best':best_score,'improved':improved,'glb_sha256':hashlib.sha256(glb.read_bytes()).hexdigest()}
         except Exception as exc:
             record={'iteration':i+1,'failed':str(exc)}
             history.append(record);(a.out/'progress.json').write_text(json.dumps(history,indent=2))
