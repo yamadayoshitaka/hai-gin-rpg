@@ -40,8 +40,10 @@ def run(args):
     # remain unchanged. Damping and trust region prevent unverified jumps.
     D=X[:,changed]-X[0,changed]
     F=Y-Y[0]
+    if np.linalg.norm(D)<1e-8:raise ValueError("No usable measured morph perturbation")
     jac=np.linalg.solve(D.T@D+args.ridge*np.eye(len(changed)),D.T@F)
     predicted=Y[0]+(x0[changed]-X[0,changed])@jac
+    if not np.all(np.isfinite(predicted)):raise ValueError("Nonfinite regression prediction")
     residual=reference-predicted
     step=jac@np.linalg.solve(jac.T@jac+args.ridge*np.eye(len(FEATURES)),residual)
     delta=np.clip(step,-args.max_step,args.max_step)
