@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render V2 near-LOD GLBs for actual human visual review; never grant approval."""
+"""Render all three LOD GLBs for actual AI/human shape review; never grant approval."""
 import json, math, os
 from pathlib import Path
 import bpy
@@ -17,8 +17,6 @@ target.mkdir(parents=True, exist_ok=True)
 results = []
 
 for item in manifest["outputs"]:
-    if item["lod"] != "near":
-        continue
     assert not item["approved"] and not item["placementAllowed"] and not item["photorealApproved"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(source / item["file"]))
@@ -61,19 +59,19 @@ for item in manifest["outputs"]:
         scene.world = bpy.data.worlds.new('V2_review_world')
     scene.world.use_nodes = True
     scene.world.node_tree.nodes.get('Background').inputs['Color'].default_value = (0.28, 0.28, 0.28, 1.0)
-    png = target / (item["candidateId"] + "_near.png")
+    png = target / (item["candidateId"] + "_" + item["lod"] + ".png")
     scene.render.filepath = str(png)
     bpy.ops.render.render(write_still=True)
     assert png.stat().st_size > 1000
-    results.append({"candidateId": item["candidateId"], "lod": "near", "image": png.name,
+    results.append({"candidateId": item["candidateId"], "lod": item["lod"], "image": png.name,
                     "bytes": png.stat().st_size, "photorealApproved": False,
                     "humanVisualReview": "pending", "placementAllowed": False,
                     "technicalRenderAttempt": render_attempt})
 
-expected = sum(x["lod"] == "near" for x in manifest["outputs"])
+expected = len(manifest["outputs"])
 assert len(results) == expected
 (target / "render-evidence-manifest.json").write_text(
     json.dumps({"lane": lane, "count": len(results), "results": results,
                 "approved": False, "humanVisualReview": "pending"}, indent=2) + "\n"
 )
-print("V2_NEAR_VISUAL_EVIDENCE_RENDERED", lane, len(results))
+print("V2_ALL_LOD_VISUAL_EVIDENCE_RENDERED", lane, len(results))
