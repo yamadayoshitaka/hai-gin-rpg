@@ -1068,3 +1068,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Run 52089255598：PBR埋込near GLBの実レンダリングはroad/terrain/detail/water成功、relief/vegetation/transition実行中（確認時）。最終7/7は未確認。
 - commit 12555919：`dev2-phase1-pbr-image-audit.yml`新設。7独立ジョブでRun 52089255598のPNG artifactを取得し、66候補ID、PNG署名・寸法・データチャンク・未承認状態を検証、候補別の人手写実審査待ちリストを生成。Run 52089440398 queued。PNG整合性は写実合格の代替ではない。
 - P1-03の本番写実GLB、P1-04人手品質審査、P1-05正式配置/公開は未完了。198 PBR試作GLBは未承認。
+
+## 2026-12-27 PBR画像監査の並列依存競合修正
+- Run 52089255598：road/transition/relief/terrain/detail/waterの6/7実PBR画像レンダリング成功、vegetation実行中（最終照会時）。
+- 監査Run 52089440398：6/7 success、vegetationのみ`actions/download-artifact@v4`で失敗。原因は上流vegetationレンダリングが未完了でartifactが存在しない時点で下流監査を開始した競合。品質不合格ではない。
+- commit 680b550f：監査workflowにレーン別の上流artifact存在確認と最大15分の待機を追加。7レーンは互いに独立し、準備完了したレーンのみ検証へ進む。再実行結果は未確認。
+- 未承認・未配置・旧環境保護を継続。
