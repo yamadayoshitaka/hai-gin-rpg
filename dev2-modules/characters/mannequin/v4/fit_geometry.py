@@ -48,7 +48,7 @@ def fit(assets,preset_path,measurements_path,correspondence_path,out,
         if c["group"] not in FACE_GROUPS:continue
         neg=read_delta(data/"targets"/c["negative"],len(raw))[selected,:2] if c["negative"] else None
         pos=read_delta(data/"targets"/c["positive"],len(raw))[selected,:2] if c["positive"] else None
-        if not (np.any(np.abs(pos)>1e-8) or (neg is not None and np.any(np.abs(neg)>1e-8))):
+        if not ((pos is not None and np.any(np.abs(pos)>1e-8)) or (neg is not None and np.any(np.abs(neg)>1e-8))):
             continue
         names.append(name);columns.append((neg,pos));limits.append(c["limits"])
     if not names:raise ValueError("No facial controls affect verified landmarks")
