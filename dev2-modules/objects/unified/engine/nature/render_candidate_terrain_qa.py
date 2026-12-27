@@ -37,6 +37,9 @@ for ident in ids:
         scene=bpy.context.scene
         scene.render.engine="CYCLES"
         scene.cycles.samples=12
+        scene.cycles.use_denoising=False
+        for layer in scene.view_layers:
+            layer.cycles.use_denoising=False
         scene.render.resolution_x=900
         scene.render.resolution_y=600
         scene.render.resolution_percentage=100
