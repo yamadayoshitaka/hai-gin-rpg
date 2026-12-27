@@ -14,7 +14,7 @@ export async function showMap(container,map,tiles,assets){return showCompiled(co
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
  const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable,heightCorners:c.heightCorners,shells:c.shells,walkable:c.walkable===true||(['PHOTO_PBR_RESEARCH_GRASSLAND_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226'].includes(c.tile)&&c.shape==='flat')}))};
- const tiles=new Map(map.cells.flatMap(c=>[[c.tile,c]]));
+ const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,.0018);
  // Shared mobile-friendly environment presets; materials are not duplicated.
  let world=worldConditions(compiled.world||{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20});
