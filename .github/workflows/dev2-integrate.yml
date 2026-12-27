@@ -184,6 +184,7 @@ jobs:
           echo "Immediate DEV2 publication requested; deployment is verified by the publication workflow."
 
 
+# Recheck DEV2 integration after temporary 198-GLB artifact promotion.
 # Integrate persisted TABLE_001 candidate structure.
 
 # Integrate CHAIR_001 and TABLE_001 ASSY registration and navigation.
