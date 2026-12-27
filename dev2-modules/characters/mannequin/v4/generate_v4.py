@@ -113,6 +113,30 @@ def pose_eye_mesh(data,raw,world_src,ground,scale,rig,mat,cfg):
         bone.rotation_euler.x=math.radians(pitch);bone.rotation_euler.z=math.radians(yaw)
     return ret
 
+def add_cornea(rig,side,eye_points,eye_center,eye_material):
+    """Generic clear anterior corneal dome, parented to the eyeball bone."""
+    pts=np.asarray(eye_points,dtype=float)
+    center=np.asarray(eye_center,dtype=float)
+    # Anterior surface is negative Y in the neutral forward-facing pose.
+    front=pts[np.argmin(pts[:,1])]
+    radius=max(.003,min(.007,float(np.ptp(pts[:,0]))*.23))
+    base_y=float(front[1])+.00025
+    vertices=[];faces=[];rings=9;segments=24
+    for j in range(rings+1):
+        rr=radius*j/rings
+        depth=.0014*math.sqrt(max(0.,1.-(rr/radius)**2))
+        for k in range(segments):
+            ang=2*math.pi*k/segments
+            vertices.append((float(front[0])+rr*math.cos(ang),base_y-depth,float(front[2])+rr*math.sin(ang)))
+    for j in range(rings):
+        for k in range(segments):
+            a=j*segments+k;b=j*segments+(k+1)%segments
+            faces.append((a,b,b+segments,a+segments))
+    cornea=mesh('Cornea_'+side,vertices,faces,eye_material)
+    bind(cornea,rig,fixed='eye.'+side)
+    cornea['anatomy']='generic corneal dome'
+    return cornea
+
 def add_strand(v,f,pts,radii,side_count=5,aspect=.7):
     off=len(v)
     for j,pt in enumerate(pts):
@@ -337,6 +361,18 @@ def main():
     o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
     bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
     e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png',texture/'eye_normal.png',texture/'eye_roughness.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
+    cornea_mat=material('Cornea_Clear',(1.,1.,1.),.045)
+    cornea_shader=cornea_mat.node_tree.nodes.get('Principled BSDF')
+    transmission=cornea_shader.inputs.get('Transmission Weight')
+    if transmission is not None:transmission.default_value=.98
+    ior=cornea_shader.inputs.get('IOR')
+    if ior is not None:ior.default_value=1.376
+    corneas=[]
+    for side in ('L','R'):
+        eye_ob=next(ob for ob in eye_meshes if ob.name=='Eyeball_'+side)
+        eye_pts=np.array([v.co[:] for v in eye_ob.data.vertices])
+        eye_ctr=rig.data.bones['eye.'+side].head_local
+        corneas.append(add_cornea(rig,side,eye_pts,eye_ctr,cornea_mat))
     lash=material('Lash_Brow',(.027,.016,.010),.53)
     face_cfg=dict(cfg);face_cfg['eye_radius_L']=cfg.get('eye',{}).get('radius_L',1.)
     face_cfg['eye_radius_R']=cfg.get('eye',{}).get('radius_R',1.)
