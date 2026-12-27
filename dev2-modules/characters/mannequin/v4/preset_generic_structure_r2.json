@@ -1,0 +1,319 @@
+{
+  "feminine": 1,
+  "height_m": 1.68,
+  "body_build": -0.08,
+  "muscle": 0,
+  "macro_blend": [
+    0.25,
+    0.4,
+    0.35
+  ],
+  "shape": {
+    "nose-scale-horiz": -0.29,
+    "nose-point-width": -0.23,
+    "nose-hump": -0.1,
+    "mouth-upperlip-volume": -0.35,
+    "mouth-lowerlip-volume": -0.44,
+    "mouth-scale-horiz": 0.005,
+    "chin-width": -0.31,
+    "l-eye-height1": 0.02,
+    "r-eye-height1": 0.02,
+    "l-ear-lobe": 0.08,
+    "r-ear-lobe": 0.08,
+    "head-oval": 0.2,
+    "head-scale-vert": 0.04,
+    "head-scale-horiz": -0.1,
+    "head-scale-depth": -0.09,
+    "head-invertedtriangular": 0.29,
+    "chin-height": -0.12,
+    "chin-prominent": -0.1,
+    "l-cheek-bones": 0.18,
+    "r-cheek-bones": 0.18,
+    "l-cheek-volume": -0.14,
+    "r-cheek-volume": -0.14,
+    "forehead-scale-vert": 0.07,
+    "l-eye-scale": 0.1,
+    "r-eye-scale": 0.1,
+    "l-eye-corner1": 0.13,
+    "r-eye-corner1": 0.13,
+    "l-eye-corner2": 0.1,
+    "r-eye-corner2": 0.1,
+    "l-eye-eyefold": 0.12,
+    "r-eye-eyefold": 0.12,
+    "l-eye-height2": -0.08,
+    "r-eye-height2": -0.08,
+    "nose-scale-depth": 0.15,
+    "nose-point": 0.15,
+    "nose-width1": -0.1,
+    "nose-width2": -0.17,
+    "nose-width3": -0.16,
+    "mouth-scale-vert": -0.2,
+    "mouth-cupidsbow": 0.18,
+    "mouth-upperlip-height": -0.11,
+    "mouth-lowerlip-height": -0.14,
+    "mouth-trans-down-up": -0.025,
+    "nose-greek": 0.16,
+    "nose-nostrils-width": -0.18,
+    "nose-scale-vert": 0.05,
+    "mouth-scale-depth": -0.15
+  },
+  "eye": {
+    "iris_color": [
+      0.38,
+      0.4,
+      0.4
+    ],
+    "iris_scale": 1.04,
+    "pupil_scale": 0.98,
+    "radius_L": 1,
+    "radius_R": 1,
+    "yaw_L": 0,
+    "yaw_R": 0,
+    "pitch_L": 0,
+    "pitch_R": 0,
+    "iris_detail": 0.85,
+    "tint_strength": 0.94,
+    "iris_brightness": 1.43,
+    "cornea_mode": "surface"
+  },
+  "lashes": {
+    "upper_L": {
+      "count": 90,
+      "length": 0.0055,
+      "curl": 0.7,
+      "fan": 0.5,
+      "radius": 0.0001
+    },
+    "upper_R": {
+      "count": 90,
+      "length": 0.0055,
+      "curl": 0.7,
+      "fan": 0.5,
+      "radius": 0.0001
+    },
+    "lower_L": {
+      "count": 24,
+      "length": 0.0019,
+      "curl": 0.7,
+      "fan": 0.5,
+      "radius": 7.5e-05
+    },
+    "lower_R": {
+      "count": 24,
+      "length": 0.0019,
+      "curl": 0.7,
+      "fan": 0.5,
+      "radius": 7.5e-05
+    }
+  },
+  "brows": {
+    "L": {
+      "count": 235,
+      "thickness": 0.0056,
+      "height": -0.0095,
+      "arch": 0.003,
+      "length": 0.0044,
+      "width": 0.042,
+      "peak": 0.63
+    },
+    "R": {
+      "count": 235,
+      "thickness": 0.0056,
+      "height": -0.0095,
+      "arch": 0.003,
+      "length": 0.0044,
+      "width": 0.042,
+      "peak": 0.63
+    }
+  },
+  "oral": {
+    "upper_teeth_width": 1,
+    "upper_teeth_height": 1,
+    "lower_teeth_width": 1,
+    "lower_teeth_height": 1,
+    "tongue_width": 1,
+    "tongue_length": 1,
+    "tongue_height": 1
+  },
+  "hair": {
+    "enabled": true,
+    "color": [
+      0.23,
+      0.215,
+      0.2
+    ],
+    "sections": {
+      "bang_center": {
+        "length": 1.35,
+        "sweep": 0.88,
+        "density": 0.2,
+        "width": 1.45,
+        "wave": 0.2
+      },
+      "bang_left": {
+        "length": 1.8,
+        "sweep": 1,
+        "density": 0.55,
+        "width": 1.4,
+        "wave": 0.24
+      },
+      "bang_right": {
+        "length": 1.35,
+        "sweep": 1,
+        "density": 0.48,
+        "width": 1.4
+      },
+      "temple_left": {
+        "length": 1.28,
+        "density": 0.65,
+        "width": 1.3
+      },
+      "temple_right": {
+        "length": 1.28,
+        "density": 0.65,
+        "width": 1.3
+      },
+      "side_left": {
+        "length": 1.3,
+        "wave": 0.42,
+        "width": 1.4
+      },
+      "side_right": {
+        "length": 1.3,
+        "wave": 0.42,
+        "width": 1.4
+      },
+      "back_upper": {
+        "wave": 0.38,
+        "width": 1.45
+      },
+      "back_middle": {
+        "wave": 0.38,
+        "width": 1.45
+      },
+      "back_lower": {
+        "wave": 0.45,
+        "width": 1.45
+      }
+    },
+    "style": "clumps_r2",
+    "flow": {
+      "part": 0.58,
+      "density": 1.0,
+      "length": 1.12,
+      "strand_radius": 0.00039,
+      "sweep": 1.05,
+      "volume": 1.12
+    },
+    "clumps": {
+      "part_offset": 0.36,
+      "part_width": 0.013,
+      "part_curve": 0.07,
+      "part_rotation": 0.04,
+      "crown_lift": 1.04,
+      "width": 1.14,
+      "density": 1.05,
+      "length": 1.15,
+      "sweep": 0.09,
+      "wave": 0.55,
+      "roughness": 0.61,
+      "root_darkness": 0.15
+    },
+    "clump_regions": {
+      "fringe_L": {
+        "length": 0.8,
+        "width": 1.15,
+        "sweep": 0.08
+      },
+      "fringe_R": {
+        "length": 1.2,
+        "sweep": 0.04
+      },
+      "back": {
+        "length": 1.16
+      },
+      "nape": {
+        "length": 1.06
+      },
+      "crown": {
+        "lift": 1.1
+      }
+    }
+  },
+  "reference_status": "v4_r2_generic_clump_face_micro_candidate_unapproved",
+  "experiment": {
+    "method": "actual scalp clumps and localized anatomical controls",
+    "approved": false,
+    "publicationAllowed": false
+  },
+  "lips": {
+    "color": [
+      144,
+      99,
+      84
+    ],
+    "gloss": 0.55,
+    "detail": 0.8
+  },
+  "face_structure": {
+    "eye_L": {
+      "width": 1.15,
+      "upper_open": 0.88,
+      "lower_open": 0.92,
+      "outer_tilt": 0.027,
+      "crease_depth": 0.007
+    },
+    "eye_R": {
+      "width": 1.15,
+      "upper_open": 0.88,
+      "lower_open": 0.92,
+      "outer_tilt": 0.027,
+      "crease_depth": 0.007
+    },
+    "lower_face": {
+      "chin_length": 0.84,
+      "jaw_width": 0.97
+    }
+  },
+  "anatomical_lash_roots": true,
+  "face_micro": {
+    "nose_bridge_projection": 0.35,
+    "nose_tip_projection": -0.5,
+    "nose_tip_height": 0.25,
+    "nose_ala_L_width": -0.35,
+    "nose_ala_R_width": -0.35,
+    "upper_lip_projection": -0.48,
+    "lower_lip_projection": -0.3,
+    "mouth_corner_L_height": 0.35,
+    "mouth_corner_R_height": 0.35,
+    "upper_lip_peak_L": 0.4,
+    "upper_lip_peak_R": 0.4,
+    "cheek_L_volume": 0.65,
+    "cheek_R_volume": 0.65,
+    "jaw_L_width": -0.55,
+    "jaw_R_width": -0.55,
+    "chin_projection": -0.3,
+    "brow_L_ridge": -0.35,
+    "brow_R_ridge": -0.35
+  },
+  "face_finish": {
+    "skin_normal_strength": 0.5,
+    "skin_subsurface": 0.035,
+    "eye_coat": 0.13,
+    "eye_coat_roughness": 0.15,
+    "eye_specular": 0.3,
+    "eye_normal_strength": 0.18,
+    "brow_color": [
+      0.045,
+      0.038,
+      0.031
+    ],
+    "lash_color": [
+      0.02,
+      0.015,
+      0.012
+    ],
+    "brow_roughness": 0.56,
+    "lash_roughness": 0.46
+  }
+}

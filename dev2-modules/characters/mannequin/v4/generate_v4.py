@@ -8,6 +8,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).parent))
 from model_data import *
 from face_structure import deform as deform_face, rim as anatomical_rim, metrics as face_metrics, SCHEMA as FACE_SCHEMA
+from face_micro_v4 import anchors as micro_anchors, deform as micro_deform, audit as micro_audit, SCHEMA as MICRO_SCHEMA
 # textures are created with host Python before Blender; portable on system NumPy/Pillow.
 def material(n,color,rough=.48,texture=None,normal=None,rough_map=None):
     m=bpy.data.materials.new(n);m.diffuse_color=(*color,1);m.use_nodes=True;n=m.node_tree.nodes;b=n.get('Principled BSDF')
@@ -442,6 +443,23 @@ def main():
             else:shift=-lower*fall
             shift+=corner*fall*side
             world[vi,2]+=shift
+    micro_cfg=cfg.get("face_micro")
+    micro_frame=None;micro_report=None
+    if micro_cfg is not None:
+        oral_ids={i for group in ('helper-upper-teeth','helper-lower-teeth') for face,_ in groups[group] for i in face}
+        eyes=[rig.data.bones['eye.'+side].head_local[:] for side in ('L','R')]
+        micro_frame=micro_anchors(world[ids],eyes,np.mean(world[list(oral_ids)],axis=0))
+        pre_micro=world.copy()
+        world=micro_deform(world,micro_frame,micro_cfg)
+        micro_report=micro_audit(pre_micro[ids],world[ids],f)
+        # Audit every individual control in both directions and detect inert controls.
+        for key in MICRO_SCHEMA:
+            for value in (-1.,1.):
+                varied=micro_deform(pre_micro[ids],micro_frame,{key:value})
+                if np.max(np.abs(varied-pre_micro[ids]))<1e-6:raise ValueError("inactive face micro "+key)
+                micro_audit(pre_micro[ids],varied,f)
+        micro_report["all_controls_nonzero_and_both_directions_safe"]=True
+        (out/'face_micro_schema.json').write_text(json.dumps(MICRO_SCHEMA,indent=2))
     o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
     bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
     e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png',texture/'eye_normal.png',texture/'eye_roughness.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
@@ -463,13 +481,22 @@ def main():
     face_cfg=dict(cfg);face_cfg['eye_radius_L']=cfg.get('eye',{}).get('radius_L',1.)
     face_cfg['eye_radius_R']=cfg.get('eye',{}).get('radius_R',1.)
     brow_material=material('Brow_Hair',(.064,.048,.035),.56) if cfg.get('anatomical_lash_roots',False) else lash
+    if 'face_finish' in cfg and not a.clay:
+        from face_finish_v4 import apply as finish_face
+        finish_face(cfg['face_finish'],skin,e,brow_material,lash)
     secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash,eye_meshes,brow_material)
     toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
     oral=cfg.get('oral',{});oralobjs=[]
     for name,group,mat,axes in [('UpperTeeth','helper-upper-teeth',toothmat,(oral.get('upper_teeth_width',1),1,oral.get('upper_teeth_height',1))),('LowerTeeth','helper-lower-teeth',toothmat,(oral.get('lower_teeth_width',1),1,oral.get('lower_teeth_height',1))),('Tongue','helper-tongue',tonguemat,(oral.get('tongue_width',1),oral.get('tongue_length',1),oral.get('tongue_height',1)))]:
         if any(not .7<=float(x)<=1.3 for x in axes):raise ValueError('oral '+name)
         ob,i,rr=group_mesh(name,groups,[group],world,uv,mat,rig,wt,lambda v: (v-v.mean(0))*np.asarray(axes)+v.mean(0));oralobjs.append((ob,i))
-    hairs=[] if a.clay else hair(world,groups,rig,bvh,cfg.get('hair',{}),height,a.lod)
+    hair_report=None
+    if not a.clay and cfg.get('hair',{}).get('enabled') and cfg['hair'].get('style')=='clumps_r2':
+        from hair_clumps_v4 import build_clumps, SCHEMA as HAIR_SCHEMA, REGION_SCHEMA, REGIONS
+        hairs,hair_report=build_clumps(cfg['hair'],a.lod,o,rig,mesh,bind)
+        (out/'hair_r2_schema.json').write_text(json.dumps({'global':HAIR_SCHEMA,'regions':REGIONS,'regional':REGION_SCHEMA},indent=2))
+    else:
+        hairs=[] if a.clay else hair(world,groups,rig,bvh,cfg.get('hair',{}),height,a.lod)
     # Editor shape keys, one positive and negative morph per actual target.
     # Accessories with source vertex correspondence share the same delta data for oral shapes.
     maps=[(o,ids)]+oralobjs;targets=[]
@@ -483,6 +510,8 @@ def main():
                 d=delta_world(read_delta(data/'targets'/slot,len(raw)),scale);nm=k+'__'+('MIN' if dir=='negative' else 'MAX')
                 if struct_cfg is not None:
                     d=deform_face(initial_world+d,ids,struct_cfg)-deform_face(initial_world,ids,struct_cfg)
+                if micro_frame is not None:
+                    d=micro_deform(pre_micro+d,micro_frame,micro_cfg)-micro_deform(pre_micro,micro_frame,micro_cfg)
                 if not np.any(np.abs(d[ids])>1e-8):continue
                 for ob,ind in maps:
                     delta=d[ind];base=np.array([v.co[:] for v in ob.data.vertices])
@@ -535,7 +564,7 @@ def main():
     (out/'parameter_schema.json').write_text(json.dumps(controls,indent=2));(out/'rig_aliases.json').write_text(json.dumps({k:bone_name(k) for k in spec['bones']},indent=2))
     p=out/f'mannequin_v4_lod{a.lod}.glb'
     bpy.ops.export_scene.gltf(filepath=str(p),export_format='GLB',export_skins=True,export_animations=False,export_morph=bool(targets),export_morph_normal=False,export_morph_tangent=False,export_try_sparse_sk=True,export_try_omit_sparse_sk=True)
-    report['face_structure']=structural_report;report['lash_contact']=json.loads(secondary[0]['eye_clearance_qa']) if secondary else {};report['cornea_mode']=cornea_mode;report['glb']=glbinfo(p);(out/'report.json').write_text(json.dumps(report,indent=2));print('V4_REPORT',json.dumps(report),flush=True)
+    report['face_micro']=micro_report;report['hair_r2']=hair_report;report['face_structure']=structural_report;report['lash_contact']=json.loads(secondary[0]['eye_clearance_qa']) if secondary else {};report['cornea_mode']=cornea_mode;report['glb']=glbinfo(p);(out/'report.json').write_text(json.dumps(report,indent=2));print('V4_REPORT',json.dumps(report),flush=True)
     if a.render or a.save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(out/'mannequin_v4.blend'))
     if a.render:

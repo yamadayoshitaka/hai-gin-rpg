@@ -5,8 +5,8 @@ on:
       mode:
         description: Candidate build mode
         type: choice
-        options: [structure, fit-ten, fit-five, legacy-five]
-        default: structure
+        options: [structure-r2, structure, fit-ten, fit-five, legacy-five]
+        default: structure-r2
   push:
     branches: [dev2-objects]
     paths:
@@ -17,8 +17,8 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     env:
-      MODE: ${{ inputs.mode || 'structure' }}
-      PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || 'preset_silver_structure_r1.json' }}
+      MODE: ${{ inputs.mode || 'structure-r2' }}
+      PRESET: ${{ inputs.mode == 'legacy-five' && 'preset_silver_front_reference_trial_02.json' || (inputs.mode == 'structure' && 'preset_silver_structure_r1.json' || 'preset_generic_structure_r2.json') }}
     steps:
       - uses: actions/checkout@v4
       - name: Reuse Blender 4.3+ or use pinned free Blender
@@ -37,7 +37,7 @@ jobs:
             echo /tmp/dev2-v4-venv/bin >> "$GITHUB_PATH"
           fi
       - name: Prepare isolated fitting dependencies (reuse installed packages when possible)
-        if: env.MODE != 'structure'
+        if: env.MODE != 'structure' && env.MODE != 'structure-r2'
         run: |
           set -euo pipefail
           if python3 -c 'import numpy; from PIL import Image; import mediapipe as mp; assert hasattr(mp, "solutions")' 2>/dev/null; then
@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
-          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py project_face_uv_v4.py calibrate_photo_uv_v4.py audit_skin_glb_v4.py candidate_evidence_v4.py test_candidate_evidence_v4.py fetch_assets.py
+          python3 -m py_compile generate_v4.py model_data.py texture_v4.py make_textures.py qa_v4.py face_structure.py hair_flow.py hair_clumps_v4.py face_micro_v4.py face_finish_v4.py test_clump_topology_v4.py render_multiangle_glb_v4.py refit_existing_v4_r2.py test_face_structure.py render_front_glb.py optimize_reference_100.py landmarks_v4.py cheek_diagnostics_v4.py hair_diagnostics_v4.py test_landmarks_v4.py test_cheek_diagnostics_v4.py test_hair_diagnostics_v4.py test_optimizer_controls_v4.py photo_uv_bake_v4.py test_photo_uv_bake_v4.py photo_uv_mapping_v4.py test_photo_uv_mapping_v4.py extract_uv_anchors_v4.py project_face_uv_v4.py calibrate_photo_uv_v4.py audit_skin_glb_v4.py candidate_evidence_v4.py test_candidate_evidence_v4.py fetch_assets.py
           python3 test_landmarks_v4.py
           python3 test_cheek_diagnostics_v4.py
           python3 test_hair_diagnostics_v4.py
@@ -67,8 +67,8 @@ jobs:
           python3 test_candidate_evidence_v4.py
           python3 fetch_assets.py --out /tmp/dev2-v4-assets
       - name: Generate structural candidate with editable morphs and render real exported GLB
-        if: env.MODE == 'structure'
-        timeout-minutes: 25
+        if: env.MODE == 'structure' || env.MODE == 'structure-r2'
+        timeout-minutes: 40
         run: |
           set -euo pipefail
           cd dev2-modules/characters/mannequin/v4
@@ -81,6 +81,15 @@ jobs:
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_glb.png
           blender -b -t 4 --python-exit-code 1 -P render_front_glb.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/face_front_no_hair.png --hide-hair
           cp "$PRESET" /tmp/v4-structure/preset.json
+          if [ "$MODE" = structure-r2 ]; then
+            blender -b /tmp/v4-structure/mannequin_v4.blend -t 4 --python-exit-code 1 -P test_clump_topology_v4.py -- "$PRESET" /tmp/v4-structure/topology_test.json
+            blender -b -t 4 --python-exit-code 1 -P render_multiangle_glb_v4.py -- /tmp/v4-structure/mannequin_v4_lod0.glb /tmp/v4-structure/multiangle
+            for lod in 1 2; do
+              mkdir -p "/tmp/v4-structure/lod$lod"
+              blender -b -t 4 --python-exit-code 1 -P generate_v4.py -- --assets /tmp/dev2-v4-assets --preset "$PRESET" --textures /tmp/dev2-v4-textures --out "/tmp/v4-structure/lod$lod" --lod "$lod" --morph-set none
+              blender -b -t 4 --python-exit-code 1 -P qa_v4.py -- "/tmp/v4-structure/lod$lod/mannequin_v4_lod$lod.glb" "/tmp/v4-structure/lod$lod/roundtrip.json"
+            done
+          fi
       - name: Fit reference with ten GLB renders and face-region overlays
         if: env.MODE == 'fit-ten'
         timeout-minutes: 70
@@ -121,16 +130,17 @@ jobs:
           python3 optimize_reference_100.py --root . --assets /tmp/dev2-v4-assets --reference reference_silver_front.png --preset "$PRESET" --out /tmp/v4-5 --iterations 5
       - name: Publish frontal preview images as separate downloadable artifact
         uses: actions/upload-artifact@v4
-        if: always() && env.MODE == 'structure'
+        if: always() && (env.MODE == 'structure' || env.MODE == 'structure-r2')
         with:
           name: mannequin-v4-front-images-unapproved
           path: |
             /tmp/v4-structure/face_front_glb.png
             /tmp/v4-structure/face_front_no_hair.png
+            /tmp/v4-structure/multiangle/
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: always() && env.MODE == 'structure'
+        if: always() && (env.MODE == 'structure' || env.MODE == 'structure-r2')
         with:
           name: mannequin-v4-structure-unapproved
           path: /tmp/v4-structure
