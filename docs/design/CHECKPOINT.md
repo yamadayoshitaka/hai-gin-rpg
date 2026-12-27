@@ -1,3 +1,11 @@
+## 2026-12-27 V2生成CI復旧確認（Run 52097365048）
+- GitHub Actions Run `52097365048` は `completed/success`、head SHA `183c0121bac3a0fcd4f4bc61ea6561b48e01f76b`。terrain/relief/vegetation/water/road/transition/detail の7独立jobがすべてsuccess。初回失敗Run `52097098845` のnumpy不足に対する修正後の生成CI復旧を確認。
+- 未承認Artifactは7件：terrain `17971047267`、relief `17971312101`、vegetation `17970919472`、water `17970924723`、road `17971346407`、transition `17971052678`、detail `17970902773`。いずれも照会時expired=false。
+- **検証範囲**：7jobとArtifact存在の確認のみ。ZIP内部198 GLBの個別検査・near/mid/far実画像レンダリング・人手写実審査は未実施。V2正式承認0、2D配置0、3D反映0。CI成功を品質合格として扱わない。
+- 次工程：Artifact展開→66候補×3LODのGLB構造・ID・ライセンス・LOD検査→カテゴリ別レンダリング→毎回実画像の人手審査→合格品のみ承認。V1原本・旧環境・既存回帰履歴は保護する。
+
+---
+
 ## 2026-12-27 並列地形QA成功・数値診断の実測値（最新）
 - Run `52081195712`：`terrain-qa` と `terrain-geometry-qa` の両job success。Artifact `17964541951`（18画像）と `17963809075`（数値JSON）生成。
 - 数値JSONを実際に展開して確認：原本最低Zは低木 near/mid/far = -0.02519/-0.02555/-0.02473、ガードレール = -0.21427/-0.21462/-0.21427（GLB座標単位）。合成地形原点の地表Z=0.16に対する未補正差は低木約-0.185、ガードレール約-0.374。6地点では低木約-0.814〜-0.020、ガードレール約-1.003〜-0.210。
