@@ -63,6 +63,32 @@ def fractal(x,y,seed=0):
  return (.53*math.sin(2.7*x+1.8*y+seed)*math.cos(3.3*y-.8*x)
         +.23*math.sin(7.3*x-4.1*y+seed*.3)*math.cos(5.1*y+3.2*x)
         +.10*math.sin(16.4*x+11.3*y)*math.cos(13.2*y-8.7*x))
+def export_safe_material(m):
+ """GLB cannot serialize arbitrary Blender Noise/Bump graphs. Bake a stable
+ representative PBR base color and roughness instead of silently losing them.
+ This is a compatibility fallback, not a photoreal texture bake."""
+ p=m.node_tree.nodes.get('Principled BSDF')
+ if p is None:return
+ for link in list(m.node_tree.links):
+  if link.to_node==p and link.to_socket.name in ('Base Color','Roughness','Normal'):
+   m.node_tree.links.remove(link)
+ if 'water' in m.name:
+  p.inputs['Base Color'].default_value=(.055,.19,.24,1)
+  p.inputs['Roughness'].default_value=.13
+ elif 'wood' in m.name:
+  p.inputs['Base Color'].default_value=(.28,.17,.09,1)
+  p.inputs['Roughness'].default_value=.79
+ elif 'snow' in m.name:
+  p.inputs['Base Color'].default_value=(.77,.81,.84,1)
+  p.inputs['Roughness'].default_value=.78
+ elif 'stone' in m.name or 'ground_variation' in m.name:
+  p.inputs['Roughness'].default_value=.84
+def assert_lod_budget(lod):
+ # Guard against silently exporting extremely dense meshes.
+ triangles=sum(len(poly.vertices)-2 for obj in bpy.context.scene.objects if obj.type=='MESH' for poly in obj.data.polygons)
+ limit={'near':140000,'mid':65000,'far':25000}[lod]
+ if triangles>limit:raise RuntimeError(f'LOD_TRIANGLE_BUDGET_EXCEEDED {lod} {triangles}>{limit}')
+ return triangles
 def cube(loc,scale,m):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.scale=scale;o.data.materials.append(m);return o
 def ico(loc,scale,m,sub=2):
@@ -240,9 +266,12 @@ for item in items:
      x=rng.uniform(-1.6,1.6);y=rng.uniform(-1.6,1.6)
      ico((x,y,.12),(.17,.20,.16),rock);count+=1
   assert count>0
+  # Fail closed on LOD geometry, and export explicit glTF-compatible values.
+  triangles=assert_lod_budget(lod)
+  for material in bpy.data.materials:export_safe_material(material)
   path=args.output/(cid+'_'+lod+'.glb')
   bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB')
   assert path.stat().st_size>1024
-  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions)})
+  out.append({'candidateId':cid,'sourceCandidateId':item['sourceCandidateId'],'lod':lod,'file':path.name,'addedGeometry':count,'triangles':triangles,'materialExportFallback':'constant_pbr_requires_real_texture_bake','approved':False,'photorealApproved':False,'placementAllowed':False,'trial':True,'redesignRevision':args.revision,'diagnosticActions':sorted(actions)})
 (args.output/'manifest.json').write_text(json.dumps({'lane':args.lane,'version':'V2_REDESIGN','redesignRevision':args.revision,'outputs':out,'approved':False,'placementAllowed':False,'photorealApproved':False},indent=2)+'\n')
 print('V2_GLBS',args.lane,len(out))
