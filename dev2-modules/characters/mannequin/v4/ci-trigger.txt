@@ -1,1 +1,2 @@
 fit-ten reference geometry proxy trigger 2026-12-28
+structure frontal render requested 2026-12-28; preserve GLB and front/no-hair PNG artifacts
