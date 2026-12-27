@@ -26,6 +26,10 @@ def main():
         try:bake(photo,atlas,pts,[[0,1,7]],root/"bad",256)
         except ValueError:pass
         else:raise AssertionError("Invalid triangle must fail")
+        for invalid in ([[0,1,2.5]], [["0","1","2"]]):
+            try:bake(photo,atlas,pts,invalid,root/"bad",256)
+            except ValueError:pass
+            else:raise AssertionError("Noninteger triangle indices accepted")
     print("photo UV bake regression PASS")
 
 if __name__=="__main__":main()
