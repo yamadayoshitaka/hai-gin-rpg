@@ -1,0 +1,30 @@
+{
+  "character_id": "female-reference-mannequin-001",
+  "name": "女性マネキン・画像参照候補01",
+  "sex": "female",
+  "status": "candidate_unapproved",
+  "base_profile": "neutral_female",
+  "reference_status": "sample_illustration_not_actual_character_photo",
+  "image_recognition_completed": false,
+  "geometry_generated": false,
+  "quality_approved": false,
+  "rig_contract": "joint_combat_contract.py",
+  "motion_contract": "humanoid_motion_retarget.py",
+  "micro_parts_contract": "micro_part_ir.py",
+  "shared_references": [
+    "dev2-modules/characters/mannequin/generate.py",
+    "dev2-modules/characters/mannequin/facial_micro_parts.py"
+  ],
+  "owned_files": [
+    "params.json",
+    "source-manifest.json",
+    "lod0.glb",
+    "lod1.glb",
+    "lod2.glb",
+    "preview-front.png",
+    "preview-side.png",
+    "preview-back.png",
+    "fit-history.json"
+  ],
+  "deletion_mode": "dry_run_until_ui_confirmation_and_reference_scan"
+}

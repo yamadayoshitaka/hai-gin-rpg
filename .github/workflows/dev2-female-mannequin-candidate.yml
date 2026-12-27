@@ -1,0 +1,39 @@
+name: DEV2 female mannequin candidate and lifecycle
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/female_reference_candidate.json'
+      - 'dev2-modules/characters/mannequin/character_asset_lifecycle.py'
+      - 'dev2-modules/characters/mannequin/test_character_asset_lifecycle.py'
+      - '.github/workflows/dev2-female-mannequin-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  asset-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd dev2-modules/characters/mannequin
+          python3 -m unittest -v test_character_asset_lifecycle
+          python3 character_asset_lifecycle.py female_reference_candidate.json
+  female-prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender only when missing
+        run: |
+          if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
+          blender --version | head -n 1
+      - name: Generate unapproved female mannequin LODs
+        run: |
+          blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-female-prototype
+          test -f /tmp/dev2-female-prototype/female_lod0.glb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-female-mannequin-prototype-unapproved
+          path: /tmp/dev2-female-prototype/
+          retention-days: 7
