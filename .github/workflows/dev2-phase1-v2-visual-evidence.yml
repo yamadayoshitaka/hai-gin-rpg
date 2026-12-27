@@ -96,35 +96,18 @@ jobs:
           V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
           python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
           echo "REDESIGN_R1_GENERATED_AND_RETESTED; no automatic photoreal approval or 2D placement"
-      - name: Continue real redesign revisions 2 through 5 when static/image QA still fails
+      - name: Hold revisions 2-5 until each actual render receives human photoreal review
         env:
           LANE: ${{ matrix.lane }}
         run: |
           set -euo pipefail
-          previous="$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
-          if ! test -s "$previous"; then
-            echo "No revision 1 needed; stop technical redesign"
-            exit 0
+          if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
+            echo "PHOTOREAL_REVIEW_REQUIRED: $LANE revision 1 render evidence is ready."
+            echo "Do not consume revisions 2-5 without actual-image inspection and candidate-specific failure diagnosis."
+          else
+            echo "PHOTOREAL_REVIEW_REQUIRED: $LANE baseline evidence is ready."
           fi
-          for revision in 2 3 4 5; do
-            if python3 - "$previous" <<'PY'
-          import json,sys
-          d=json.load(open(sys.argv[1]))
-          sys.exit(0 if not any(x["regressionRequired"] for x in d["candidates"]) else 1)
-          PY
-            then
-              echo "All candidates passed static/image screening; awaiting human photoreal approval"
-              break
-            fi
-            model_dir="$RUNNER_TEMP/regression-r$revision"
-            evidence_dir="$RUNNER_TEMP/regression-evidence-r$revision"
-            mkdir -p "$model_dir" "$evidence_dir"
-            blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$model_dir" --lane "$LANE" --revision "$revision" --diagnostics "$previous"
-            python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$model_dir" --output "$model_dir/mobile-preflight.json" --lane "$LANE"
-            V2_INPUT="$model_dir" V2_OUTPUT="$evidence_dir" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
-            python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$evidence_dir/free-visual-qa.json" --mobile "$model_dir/mobile-preflight.json" --output "$evidence_dir/combined-regression.json"
-            previous="$evidence_dir/combined-regression.json"
-          done
+          echo "APPROVAL_AND_2D_WRITE_BLOCKED"
       - name: Upload bounded redesign revisions 2-5 and QA evidence
         if: always()
         uses: actions/upload-artifact@v4
