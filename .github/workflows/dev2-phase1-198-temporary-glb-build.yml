@@ -7,7 +7,7 @@ on:
       - '.github/workflows/dev2-phase1-198-temporary-glb-build.yml'
       - 'dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py'
 permissions:
-  contents: read
+  contents: write
 jobs:
   generate:
     if: github.ref_name == 'dev2-objects'
@@ -54,3 +54,30 @@ jobs:
           path: ${{ runner.temp }}/phase1-v2/
           if-no-files-found: warn
           retention-days: 21
+
+  connect:
+    needs: generate
+    if: github.ref_name == 'dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+          persist-credentials: true
+      - name: Download all seven GLB artifact bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dev2-phase1-198-temporary-*
+          path: ${{ runner.temp }}/phase1-artifacts
+      - name: Verify and connect exactly 198 real GLB files
+        run: |
+          python3 dev2-modules/objects/map-tiles/connect_phase1_artifacts.py --artifacts "$RUNNER_TEMP/phase1-artifacts" --run-id "${{ github.run_id }}"
+      - name: Commit connected binaries and catalog to DEV2 development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev2-modules/objects/map-tiles/temporary-glb/ dev2-modules/objects/map-tiles/phase1-temporary-catalog.json
+          git diff --cached --quiet && exit 0
+          git commit -m "DEV2: connect 198 generated GLBs as reversible temporary assets"
+          git push origin HEAD:dev2-objects
