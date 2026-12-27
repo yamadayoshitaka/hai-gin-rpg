@@ -928,3 +928,14 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 隔離WebGL CIは実GLBのSHAを照合し石畳/溶岩2×2混合と単一材質の実描画、atlas/発光、エラー、天候/季節変更時の材質更新回数、program数、破棄を検証し実PNG/JSONを保存。未合格品はメモリ上の独立QAに限り、正式mapPreviewObjectsから排除することを確認。ソフトウェアWebGLはPixel 8a性能の代替ではない。描画実画像の目視合格と端末測定は未完了。
 - ガードレール研究artifact 17919387675の実GLB SHA256 59437fb10e7cbd01197c9491d0136229a334d9b67a2f0730301f8a44b1242e16、756三角形、3方向画像を目視。湾曲形状は確認したが木材・金具の写実性/接続/勾配/登録GLB同一性が未確認。登録品とは別hashのため未合格・配置禁止。画像証跡 docs/design/evidence/20261227-guardrail-research-contact.jpg (SHA256 fdbf146c34995f2de4dbba334918fd271299ef8c3221a9b8124b84e9a003c95f)。
 - 現在正式承認0/26、120×90正式2D配置0。dev2-objects/dev2/公開/旧環境への書込みなし。研究CI結果と実画像の審査後も、品質合格した個体だけ正式経路へ進める。
+
+### 既存候補7件の追加実画像審査（回帰回数変更なし）
+- GitHub登録画像27枚（near/mid/far/near-detail、氷は3方向のみ）のGit blob一致を確認し目視。全7件は未合格、正式登録/2D配置禁止。証跡と画像blobは docs/design/evidence/20261227-held-candidates-review.json。
+- NATURE_REBUILD_SNOW： 雪の微細粒子・圧雪の密度差・光散乱が不足、黒い外周側面が目立つ。雪粒のスケールと地表接続を再設計。
+- NATURE_REBUILD_SNOWMOUNTAIN： 左右の尖峰が人工的に反復、雪の堆積分布が不足、farで基部に三角形の突出。地質層、傾斜別雪堆積、全LODの地形基部輪郭を共通化。
+- NATURE_REBUILD_ICE： 青緑色の網目模様が水面に見え、氷の厚み/亀裂/半透明感の区別が不足。実測厚み・色吸収・階層亀裂の分離が必要。
+- NATURE_REBUILD_MUD： 乾燥した茶色い一様な土に見える。湿潤粗さ、局所的な泥の盛り上がり、水溜まり/足跡密度と反射を分離。
+- NATURE_REBUILD_WASTELAND： 小粒の色ノイズが強く、構造的な乾燥地面や砂礫の粒径階層が弱い。風化岩・亀裂・裸地の分布を地形形状と一致。
+- NATURE_REBUILD_SAND_REVISION： 一様な明色、風紋/砂粒スケール・稜線が不足し黒い側面が見える。風成リップル・細粒normalと共有境界を設計。
+- NATURE_REBUILD_SHRUB_REVISION： 枝に対して葉が疎らで枝束と葉の材質が人工的、近中遠ほぼ同じ見た目。枝分岐・葉房密度・葉厚/透過・LOD輪郭を再設計。
+- r65実装コミット d5fce68515406303904db21dd16ef08fc6bf8f2e、CI 52041974126 の runtime=success、originals=success（12件36 GLBの実SHA照合成功）を確認。webglは実行中、実PNG審査・Pixel 8a測定未完了。正式承認0/26、正式配置0、旧環境/正式統合/公開は無変更。

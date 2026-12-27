@@ -1,0 +1,199 @@
+{
+  "baseline": "3999dc58185cdf78cba4637f5e19da1c0a8d6620",
+  "reviewDate": "2026-12-27",
+  "approvalAllowed": false,
+  "notes": "Registered image Git blob verified; visual-only review, not a new generation or mobile performance test.",
+  "results": [
+    {
+      "id": "NATURE_REBUILD_SNOW",
+      "candidateRevision": "142eaf24dcc4a7d3af1a75505d666004739b4d4f9cbbeac07f38685ce2151f72",
+      "verdict": "NOT_APPROVED",
+      "reason": "雪の微細粒子・圧雪の密度差・光散乱が不足、黒い外周側面が目立つ。雪粒のスケールと地表接続を再設計。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/near.jpg",
+          "gitBlob": "7f7dc503c0223c49d3d1d56fa91fd04416b7e035"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/mid.jpg",
+          "gitBlob": "8277c58c62dfdf61276b096b41d44737370e9231"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/far.jpg",
+          "gitBlob": "7b54d7fd62ce8f32ced80a72aace37e4bfe7f31c"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/near-detail.jpg",
+          "gitBlob": "5485d68da76c2e8b0bac08c6f6483b6632a06aa3"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_SNOWMOUNTAIN",
+      "candidateRevision": "af4ddaca0672b407ebafd65200d8a0955d3a1347594c4426183fab5c95b439f0",
+      "verdict": "NOT_APPROVED",
+      "reason": "左右の尖峰が人工的に反復、雪の堆積分布が不足、farで基部に三角形の突出。地質層、傾斜別雪堆積、全LODの地形基部輪郭を共通化。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.jpg",
+          "gitBlob": "08c0cd5dd52708f32293e587af5c4fbf330b3d26"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.jpg",
+          "gitBlob": "489b6e2fd0913a109e529c59cd7f86e3e5464c0e"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.jpg",
+          "gitBlob": "c9f1e55e60299d132eae4c75729bc3c08a68ad72"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near-detail.jpg",
+          "gitBlob": "bfe4705fb307f6d5615f685c895e6141206df8df"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_ICE",
+      "candidateRevision": "6e0f369a6bb9e692ba0b62a164d54bca979fd77eb9c3c7a803f72b03e3446f3d",
+      "verdict": "NOT_APPROVED",
+      "reason": "青緑色の網目模様が水面に見え、氷の厚み/亀裂/半透明感の区別が不足。実測厚み・色吸収・階層亀裂の分離が必要。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/near.jpg",
+          "gitBlob": "7f71ddb0e4c129a01b013ef718994dea0cf6536e"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/mid.jpg",
+          "gitBlob": "7463827505e528eb64a8388b64e93637e90ec91f"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/far.jpg",
+          "gitBlob": "62c266648cefbcf4b4983eacd1052a34c35f332e"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_MUD",
+      "candidateRevision": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+      "verdict": "NOT_APPROVED",
+      "reason": "乾燥した茶色い一様な土に見える。湿潤粗さ、局所的な泥の盛り上がり、水溜まり/足跡密度と反射を分離。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/near.jpg",
+          "gitBlob": "9f329495395c8c3ea085789ca4a1b534cf7520ff"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/mid.jpg",
+          "gitBlob": "86a5cd2f0631bd3b483714f2082e6bc6a195d45b"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/far.jpg",
+          "gitBlob": "492e149302327cf24581ce1f5de50e5d4bc3438d"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/near-detail.jpg",
+          "gitBlob": "b2a8a07f149492370181e2335b62f613ddbccc98"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_WASTELAND",
+      "candidateRevision": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
+      "verdict": "NOT_APPROVED",
+      "reason": "小粒の色ノイズが強く、構造的な乾燥地面や砂礫の粒径階層が弱い。風化岩・亀裂・裸地の分布を地形形状と一致。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+          "gitBlob": "4bb7865e3ec6a3b587046eb1c2b5cab0c56669b5"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+          "gitBlob": "fc7657e139b997566387c7ed806425df3fbc1713"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+          "gitBlob": "e0d0253a3a84048dd61092f29978e085ca73d2d7"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-detail.jpg",
+          "gitBlob": "a250b221b2fbc8850cb2e243cd92e43645ba43d6"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_SAND_REVISION",
+      "candidateRevision": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+      "verdict": "NOT_APPROVED",
+      "reason": "一様な明色、風紋/砂粒スケール・稜線が不足し黒い側面が見える。風成リップル・細粒normalと共有境界を設計。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.jpg",
+          "gitBlob": "5a899304ed7bb139a9a2cacee99d4e21dcd9a6ad"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/mid.jpg",
+          "gitBlob": "3d62ff1085bf50547b60c69125178fa017435dcc"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/far.jpg",
+          "gitBlob": "f2be370a5acd49ea5b98e4cf655c2737d3eaa67c"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near-detail.jpg",
+          "gitBlob": "d33ac15e44c427d8c3bd039cc2329a2282446c93"
+        }
+      ]
+    },
+    {
+      "id": "NATURE_REBUILD_SHRUB_REVISION",
+      "candidateRevision": "6cdc4c98a72f1104beb6c258526e77346b9aca9382bdb95ddf313f0f24e530cc",
+      "verdict": "NOT_APPROVED",
+      "reason": "枝に対して葉が疎らで枝束と葉の材質が人工的、近中遠ほぼ同じ見た目。枝分岐・葉房密度・葉厚/透過・LOD輪郭を再設計。",
+      "images": [
+        {
+          "kind": "near",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.jpg",
+          "gitBlob": "c6f9dd0e60c98351b5bdfb0471d8ed681411fce5"
+        },
+        {
+          "kind": "mid",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/mid.jpg",
+          "gitBlob": "5d7be0b5c09ab757015e8c5cfa0076d51f76e5cb"
+        },
+        {
+          "kind": "far",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/far.jpg",
+          "gitBlob": "614dbc71f66d85aa425b1febcaa7d6d3cd5acca8"
+        },
+        {
+          "kind": "near-detail",
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near-detail.jpg",
+          "gitBlob": "e844233771796b7e4069ee86472ea5aca7dbcd1a"
+        }
+      ]
+    }
+  ]
+}
