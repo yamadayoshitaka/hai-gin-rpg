@@ -6,8 +6,11 @@ import bpy
 from mathutils import Vector
 from mathutils.noise import noise_vector
 P=argparse.ArgumentParser();P.add_argument('--artifacts',type=Path,required=True);P.add_argument('--materials',type=Path,required=True);P.add_argument('--out',type=Path,required=True)
-P.add_argument('--candidate',choices=('LEAF_LITTER','BOULDER','FERN','RIVERBANK','PATH_FOOT','FOREST_GRASS','SCATTERED_PEBBLES'),required=True);P.add_argument('--revision',type=int,choices=range(1,6),required=True)
-a=P.parse_args(sys.argv[sys.argv.index('--')+1:]);a.artifacts=a.artifacts.resolve();a.materials=a.materials.resolve();a.out=a.out.resolve()
+P.add_argument('--candidate',choices=('LEAF_LITTER','BOULDER','FERN','RIVERBANK','PATH_FOOT','FOREST_GRASS','SCATTERED_PEBBLES','RIVERBANK_CHANNEL_V2','PATH_FOOT_CARVED_V2','FOREST_GRASS_CLUMPS_V2'),required=True);P.add_argument('--revision',type=int,choices=range(1,6),required=True)
+a=P.parse_args(sys.argv[sys.argv.index('--')+1:]);
+NEW={'RIVERBANK_CHANNEL_V2':'RIVERBANK','PATH_FOOT_CARVED_V2':'PATH_FOOT','FOREST_GRASS_CLUMPS_V2':'FOREST_GRASS'}
+IS_NEW=a.candidate in NEW
+a.artifacts=a.artifacts.resolve();a.materials=a.materials.resolve();a.out=a.out.resolve()
 out=a.out/('P1_'+a.candidate+'_V3_SOURCE_REDESIGN')/f'revision-{a.revision}'
 out.mkdir(parents=True,exist_ok=False)
 proof=json.loads((a.materials/'source-proof.json').read_text())
@@ -102,7 +105,7 @@ def blended_ground(lod,mode):
  # Preserve verified photographic PBR inputs while suppressing the white
  # atlas/substrate contamination through a separate soil/forest material.
  use('forest');use('road' if mode=='PATH_FOOT' else 'sparse')
- if a.revision<4:return ground(lod,mode)
+ if a.revision<4 and not IS_NEW:return ground(lod,mode)
  o=ground(lod,'forest' if mode=='FOREST_GRASS' else 'road')
  m=o.data.materials[0]
  bs=m.node_tree.nodes.get('Principled BSDF')
@@ -130,7 +133,7 @@ def footpath_corridor(lod):
   for i in range(n):
    t=i/(n-1);x=center+(t*2-1)*.47
    shoulder=abs(2*t-1)
-   z=height(x,y)+.013*(1-shoulder*shoulder)+.003
+   z=height(x,y)+(.055 if IS_NEW else .013)*(1-shoulder*shoulder)+.006
    v.append((x,y,z));uv.append((t*1.8,j/(n-1)*3.0))
  for j in range(n-1):
   for i in range(n-1):
@@ -153,7 +156,7 @@ def grass_scatter_r1(lod,mode):
 def grass_scatter(lod,mode):
  # Revision 2: reconstruct curved, ridged individual blades, using a narrow
  # sample of an actual grass atlas (not a black-backed clump/billboard).
- if a.revision==1:return grass_scatter_r1(lod,mode)
+ if a.revision==1 and not IS_NEW:return grass_scatter_r1(lod,mode)
  use('grass')
  root=a.artifacts/f'github-actions-artifact-{IDs["grass"]}'/'scan-source'
  for f in proof['grass']['sourceEvidence']['files']:assert sha(root/f['path'])==f['sha256']
@@ -168,7 +171,7 @@ def grass_scatter(lod,mode):
  rng=random.Random(2178);v=[];faces=[];uv=[]
  # Nested clump and blade prefixes preserve positions at LOD changes.
  # Each blade has three cross-sections and a tip, ridged across its width.
- count=({'near':600,'mid':205,'far':88} if a.revision>=5 else {'near':560,'mid':195,'far':85} if a.revision>=4 else {'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
+ count=({'near':640,'mid':215,'far':92} if IS_NEW else {'near':600,'mid':205,'far':88} if a.revision>=5 else {'near':560,'mid':195,'far':85} if a.revision>=4 else {'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
  for i in range(count):
   if i%6==0:
    for retry in range(80):
@@ -215,7 +218,11 @@ def water(lod):
  bs.inputs['Roughness'].default_value=.16
  bs.inputs['IOR'].default_value=1.333
  bs.inputs['Transmission Weight'].default_value=.90
- if a.revision>=5:
+ if IS_NEW:
+  bs.inputs['Base Color'].default_value=(.82,.91,.85,1)
+  bs.inputs['Roughness'].default_value=.045
+  bs.inputs['Transmission Weight'].default_value=1.0
+ elif a.revision>=5:
   # More physically neutral transmission: dark riverbed should be visible
   # through clear water rather than tinted uniformly dark.
   bs.inputs['Base Color'].default_value=(.65,.82,.74,1)
@@ -248,7 +255,7 @@ def water(lod):
    q=j*(n+1)+i;faces.append((q,q+1,q+n+2,q+n+1))
  return mesh('actual curved water channel',verts,faces,m,uv)
 def build(lod):
- c=a.candidate
+ c=NEW.get(a.candidate,a.candidate)
  if c=='BOULDER':
   source('boulder',extent=2.6,target=LIMIT[lod]-10)
  elif c=='FERN':
@@ -260,7 +267,7 @@ def build(lod):
   ground(lod,'road');pebbles(lod)
  elif c in ('PATH_FOOT','FOREST_GRASS'):
   blended_ground(lod,c)
-  if c=='PATH_FOOT' and a.revision>=5:footpath_corridor(lod)
+  if c=='PATH_FOOT' and (a.revision>=5 or IS_NEW):footpath_corridor(lod)
   grass_scatter(lod,c)
  elif c=='RIVERBANK':
   ground(lod,'road',river_h);water(lod)
