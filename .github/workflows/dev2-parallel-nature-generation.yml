@@ -2,6 +2,16 @@ name: DEV2 parallel nature candidate generation
 # 2026-12-27: initiate independent five-category candidate build; retain fail-closed visual approval.
 on:
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: Select all eligible recipes (false selects revisionKeys)
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      full_rebuild:
+        type: boolean
+        default: true
   push:
     branches: [dev2-objects, dev2-all-assets-parallel-20261227]
     paths:
@@ -33,6 +43,8 @@ jobs:
           persist-credentials: false
       - name: Calculate real eligible asset matrix once
         id: plan
+        env:
+          SELECT_ALL: ${{ github.event_name == 'push' || inputs.full_rebuild }}
         run: |
           python - <<'PY'
           import json,os,sys
@@ -40,7 +52,9 @@ jobs:
           root=Path('dev2-modules/objects')
           sys.path.insert(0,str(root/'unified/engine/nature'))
           from candidate_policy import from_root
-          keys=[r['key'] for r in json.loads((root/'unified/engine/nature/recipes.json').read_text())['items']]
+          definitions=json.loads((root/'unified/engine/nature/recipes.json').read_text())
+          recipes={r['key']:r for r in definitions['items']}
+          keys=list(recipes) if os.environ['SELECT_ALL']=='true' else definitions['revisionKeys']
           decisions=from_root(root,keys)
           eligible=[d['key'] for d in decisions if d['decision']=='ELIGIBLE']
           invalid=[d for d in decisions if d['decision'] in ('INVALID_REVISION_COUNT','UNKNOWN_STATUS','UNKNOWN_REVIEW_STATE')]
@@ -51,7 +65,9 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write('Eligible: '+str(len(eligible))+' / '+str(len(keys))+'; current state '+report['state']+'; visual approval: 0.\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('matrix='+json.dumps({'key':eligible or ['hold']})+'\n')
+              by_group={'vegetation':{'grassland','flowermeadow','grass','shrub','forestfloor'},'rock-mountain':{'rock','snowmountain','cliff'},'roads':{'road','cobblestone'},'water':{'river','waterfall','shallows'},'other-terrain':{'sand','snow','ice','mud','wasteland','lava'}}
+              matrix=[{'key':key,'source':recipes[key]['source'],'legacy_group':next(g for g,ks in by_group.items() if key in ks)} for key in eligible]
+              f.write('matrix='+json.dumps({'include':matrix or [{'key':'hold','source':'hold','legacy_group':'hold'}]})+'\n')
               f.write('eligible='+str(len(eligible))+'\n')
           if invalid:raise SystemExit('INVALID_REGISTRY_POLICY_STATE')
           PY
@@ -104,33 +120,50 @@ jobs:
           root=Path('regression-report');root.mkdir(exist_ok=True)
           (root/'candidate-preflight.json').write_text(json.dumps({'requested':[key],'eligible':[key],'state':'BUILD_PENDING','generatedCandidateCount':0,'visualApprovedCount':0},indent=2)+'\n')
           PY
-      - uses: ./.github/actions/setup-blender-glb
-        if: env.ALLOWED_NATURE_KEYS != ''
-      - name: Prepare missing validation dependencies only
-        if: env.ALLOWED_NATURE_KEYS != ''
-        run: |
-          set -euo pipefail
-          python3 -c 'import PIL' || python3 -m pip install --disable-pip-version-check Pillow
-          mkdir -p "$RUNNER_TEMP/validator"
-          (cd "$RUNNER_TEMP/validator" && node -e "require('gltf-validator')") || npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
-      - name: Restore previously verified CC0 PBR source cache
-        if: env.ALLOWED_NATURE_KEYS != ''
-        uses: actions/cache@v4
+      - name: Prepare image verification dependency only
+        run: python3 -c 'import PIL' || timeout 180s python3 -m pip install --disable-pip-version-check Pillow
+      - name: Restore previously verified CC0 source cache across old batch groups
+        id: source-cache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/nature-pbr
-          key: dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.key }}-${{ hashFiles('dev2-modules/objects/unified/engine/nature/recipes.json', 'dev2-modules/objects/unified/engine/nature/fetch_sources.py') }}
+          key: dev2-nature-cc0-source-v2-${{ runner.os }}-${{ matrix.source }}-${{ hashFiles('dev2-modules/objects/unified/engine/nature/recipes.json', 'dev2-modules/objects/unified/engine/nature/fetch_sources.py') }}
           restore-keys: |
+            dev2-nature-cc0-source-v2-${{ runner.os }}-${{ matrix.source }}-
             dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.key }}-
+            dev2-nature-cc0-pbr-${{ runner.os }}-${{ matrix.legacy_group }}-
+            dev2-water-structural-cc0-${{ runner.os }}-
+      - name: Download and verify CC0 input before Blender setup
+        id: sources
+        env:
+          NATURE_KEY: ${{ matrix.key }}
+        run: |
+          timeout --signal=TERM --kill-after=20s 460s python -u dev2-modules/objects/unified/engine/nature/fetch_sources.py --output "$RUNNER_TEMP/nature-pbr" --keys "$NATURE_KEY"
+      - name: Persist verified source before rendering
+        if: steps.sources.outcome == 'success' && steps.source-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/nature-pbr
+          key: ${{ steps.source-cache.outputs.cache-primary-key }}
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Prepare missing GLB validator only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/validator"
+          (cd "$RUNNER_TEMP/validator" && node -e "require('gltf-validator')") || timeout 180s npm install --prefix "$RUNNER_TEMP/validator" gltf-validator
       - name: Build and validate each eligible asset independently
         if: env.ALLOWED_NATURE_KEYS != ''
         env:
           NATURE_KEYS: ${{ env.ALLOWED_NATURE_KEYS }}
+          NATURE_SOURCE_PREPARED: '1'
           LIBGL_ALWAYS_SOFTWARE: '1'
           EGL_PLATFORM: surfaceless
         run: |
           python dev2-modules/objects/unified/engine/nature/run_candidate_batch.py
       - name: Record actual candidate counts
         if: always()
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
         run: |
           python - <<'PY'
           import json,os
@@ -140,7 +173,7 @@ jobs:
           p=json.loads(pre.read_text())
           result=Path('regression-report/candidate-result.json')
           if not result.is_file():
-              result.write_text(json.dumps({'state':'QUALITY_HOLD' if not p['eligible'] else 'BUILD_NOT_COMPLETED',
+              result.write_text(json.dumps({'state':'QUALITY_HOLD' if not p['eligible'] else ('SOURCE_FAILED' if os.environ.get('SOURCE_OUTCOME')=='failure' else 'BUILD_NOT_COMPLETED'),
                 'requested':p['requested'],'eligible':p['eligible'],'generatedCandidateCount':0,'visualApprovedCount':0,'assets':[]},indent=2)+'\n')
           r=json.loads(result.read_text())
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:

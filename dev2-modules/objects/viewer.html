@@ -99,6 +99,18 @@ if(item.reviewImages){
   const caption=document.createElement('figcaption');const isTreeAngles=id.startsWith('NATURE_TREE_VOLUMETRIC_');caption.textContent=isTreeAngles?({near:'正面 0°',mid:'側面 120°',far:'背面側 240°'})[lodName]+'（同一GLB・Cycles）':lodName+'（生成時参考画像）';caption.style.fontSize='11px';figure.append(img,caption);gallery.append(figure);
  }
 }
+if(item.reviewDetailImages){
+ const gallery=document.getElementById('review-images');
+ for(const view of ['near-opposite','near-detail']){
+  const preview=item.reviewDetailImages[view];
+  if(typeof preview!=='string'||!/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/(near-opposite|near-detail)\.jpg$/.test(preview))continue;
+  const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:112px;max-width:160px';
+  const link=document.createElement('a');link.href='./'+preview;link.target='_blank';link.rel='noopener';
+  const img=document.createElement('img');img.src=link.href;img.alt=view==='near-detail'?'近景GLBの材質詳細':'近景GLBの反対視点';img.loading='lazy';img.style.cssText='width:100%;height:92px;object-fit:contain;border:1px solid #555';
+  const caption=document.createElement('figcaption');caption.textContent=img.alt+'（実再読込）';caption.style.fontSize='11px';
+  link.append(img);figure.append(link,caption);gallery.append(figure);
+ }
+}
 let path=item.surface?.repoPath||item.activeModel||item.candidateModel;
 const level=new URLSearchParams(location.search).get('lod');
 if(level){

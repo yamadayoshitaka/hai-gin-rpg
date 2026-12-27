@@ -14,12 +14,16 @@ def validate(src,recipe):
     assert meta['recipe']==recipe and meta['approved'] is False and meta['visualApproved'] is False
     assert meta['cyclesRendered'] is True
     source=meta['source']
-    authentic=(source['license']=='CC0-1.0' and source.get('source','').startswith('https://ambientcg.com/'))
-    original=(recipe['key']=='road' and source['asset']=='Ground039' and
-              source['license']=='original-generated-by-project' and
-              source.get('source')=='generated:SilverReign/compacted-earth-road-v2' and
-              'NOT ambientCG photography' in source.get('provenance',''))
-    assert authentic or original, 'unverified source provenance/license'
+    def authentic(data,asset):
+        import re
+        return (data.get('license')=='CC0-1.0' and data.get('asset')==asset and
+                data.get('source')==f'https://ambientcg.com/get?file={asset}_1K-JPG.zip' and
+                bool(re.fullmatch(r'[0-9a-f]{64}',str(data.get('archiveSha256','')))))
+    assert authentic(source,recipe['source']), 'unverified source provenance/license; no substitute'
+    extras=meta.get('additionalSources',{})
+    assert set(extras)==set(recipe.get('additionalSources',[])), 'extra PBR source coverage'
+    for asset,data in extras.items():
+        assert authentic(data,asset), 'unverified additional PBR source'
     assert meta['source']['asset']==recipe['source']
     assert meta['validation']['errors']==meta['validation']['warnings']==0
     assert [m['level'] for m in meta['models']]==['near','mid','far']
@@ -33,6 +37,22 @@ def validate(src,recipe):
         assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and len(png)>5000
         jpg=(src/(m['level']+'.jpg')).read_bytes()
         assert jpg[:2]==bytes.fromhex('ffd8') and jpg[-2:]==bytes.fromhex('ffd9') and len(jpg)>5000
+    views=('near','mid','far','near-opposite','near-detail')
+    evidence=meta.get('reviewEvidence',{})
+    assert set(evidence)==set(views), 'complete reimport review evidence required'
+    for view in views:
+        path=src/(view+'.png');jpg=src/(view+'.jpg')
+        record=evidence[view]
+        assert record['file']==path.name and record['sha256']==sha(path) and record['bytes']==path.stat().st_size
+        with path.open('rb') as f:head=f.read(24)
+        assert head[:8]==bytes.fromhex('89504e470d0a1a0a') and head[12:16]==b'IHDR'
+        assert struct.unpack('>II',head[16:24])==(400,400), 'unexpected render dimensions'
+        data=jpg.read_bytes()
+        assert len(data)>5000 and data[:2]==bytes.fromhex('ffd8') and data[-2:]==bytes.fromhex('ffd9')
+    if recipe['key']=='snowmountain':
+        assert all(meta['materialEvidence'][lod]['exposedRockFaces']>0 for lod in ('near','mid','far'))
+    if recipe['key']=='lava':
+        assert all(meta['materialEvidence'][lod]['emission'] in ('original_cc0_emission','emission_derived_from_verified_source_color') for lod in ('near','mid','far'))
     return meta
 def target_id(by_id,canonical):
     revision=canonical+'_REVISION'
@@ -87,7 +107,7 @@ def stage(output,root=ROOT,keys=None):
         oid=target_id(by_id,canonical)
         directory=root/'unified'/'engine'/'candidates'/oid
         directory.mkdir(parents=True,exist_ok=True)
-        for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png','.jpg'))]:
+        for name in ['candidate.json',*(level+ext for level in ('near','mid','far') for ext in ('.glb','.png','.jpg')),*(view+ext for view in ('near-opposite','near-detail') for ext in ('.png','.jpg'))]:
             shutil.copyfile(output/key/name,directory/name)
         rel=directory.relative_to(root).as_posix()
         lods={m['level']:{'repoPath':'dev2-modules/objects/'+rel+'/'+m['file'],'sha256':m['sha256'],'triangles':m['triangles']} for m in meta['models']}
@@ -111,7 +131,7 @@ def stage(output,root=ROOT,keys=None):
              'placementRole':'natural_object' if prop else 'ground_surface',
              'generationRecipeKey':key,'candidateModel':rel+'/near.glb','candidateMetadata':rel+'/candidate.json',
              'candidateRevision':lods['near']['sha256'],'candidateLodModels':lods,
-             'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods},'viewerEnabled':True,
+             'reviewImages':{level:rel+'/'+level+'.jpg' for level in lods},'reviewDetailImages':{view:rel+'/'+view+'.jpg' for view in ('near-opposite','near-detail')},'viewerEnabled':True,
              'status':'candidate','approved':False,'active':False,'registrationReady':False,
              'visualReview':'pending','materialSource':meta['source']['source'],'materialLicense':meta['source']['license'],
              'collision':{'type':'none' if plant else 'static_obstacle' if prop else 'mesh','walkable':not (water or prop or key in ('lava','cliff'))},

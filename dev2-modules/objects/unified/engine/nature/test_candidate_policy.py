@@ -28,6 +28,12 @@ class CandidatePolicyTest(unittest.TestCase):
                               ({"status": "retired"}, "UNKNOWN_STATUS")]:
             self.assertEqual(candidate_decision({"NATURE_REBUILD_ROAD": row}, "road")[1], expected)
 
+    def test_design_hold_never_consumes_next_revision(self):
+        row={"status":"candidate","visualReview":"rejected","photorealRevisionCycle":3,"generationHoldReason":"source review required"}
+        self.assertEqual(candidate_decision({"NATURE_REBUILD_ICE":row},"ice")[1],"DESIGN_HOLD")
+        row["photorealRevisionCycle"]=5
+        self.assertEqual(candidate_decision({"NATURE_REBUILD_ICE":row},"ice")[1],"EXHAUSTED")
+
     def test_duplicate_ids_or_keys_fail(self):
         with self.assertRaises(ValueError):
             plan({"items": [{"id": "a"}, {"id": "a"}]}, ["road"], ["road"])
@@ -43,7 +49,7 @@ class CandidatePolicyTest(unittest.TestCase):
         keys = [r["key"] for r in recipes]
         decisions = plan(registry, keys, keys)
         self.assertEqual(len(decisions), len(keys))
-        self.assertTrue(all(d["decision"] in {"ELIGIBLE", "EXHAUSTED", "PENDING_VISUAL_REVIEW", "PROTECTED_APPROVED"} for d in decisions))
+        self.assertTrue(all(d["decision"] in {"ELIGIBLE", "EXHAUSTED", "PENDING_VISUAL_REVIEW", "PROTECTED_APPROVED", "DESIGN_HOLD"} for d in decisions))
 
 
 if __name__ == "__main__":

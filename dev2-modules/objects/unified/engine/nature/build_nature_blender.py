@@ -52,8 +52,11 @@ def sampler(folder):
     im=bpy.data.images.load(str(folder/'height.jpg'),check_existing=True);im.colorspace_settings.name='Non-Color'
     w,h=im.size; px=list(im.pixels)
     def sample(u,v):
-        x=int((u%1)*w)%w;y=int((v%1)*h)%h
-        return px[4*(y*w+x)]-.5
+        x=(u%1)*w;y=(v%1)*h
+        i,j=int(x),int(y);fx,fy=x-i,y-j
+        def at(ix,iy):return px[4*((iy%h)*w+(ix%w))]
+        return ((1-fy)*((1-fx)*at(i,j)+fx*at(i+1,j))+
+                fy*((1-fx)*at(i,j+1)+fx*at(i+1,j+1)))-.5
     return sample
 def field(p):
     return noise.fractal(Vector(p),1.0,2.0,4)
@@ -85,23 +88,25 @@ def terrain_point(recipe,sample,u,v):
     # meaningful landform relief; no generated replacement texture is used.
     broad=field((x*1.1,y*1.1,2)); fine=field((x*4.5,y*4.5,23))
     if key=='cobblestone':
-        detail=1.75*micro+.035*broad+.018*fine
+        detail=2.35*micro+.025*broad+.012*fine
     elif key=='forestfloor':
         detail=1.45*micro+.13*broad+.045*fine
     elif key=='sand':
         wind=math.sin(2.8*x+.95*y+.7*broad)
-        detail=.85*micro+.10*wind+.075*broad
+        ripples=math.sin(17.0*x+5.0*y+1.7*broad)
+        detail=1.05*micro+.077*wind+.055*broad+.018*ripples
     elif key=='snow':
         drift=math.sin(1.65*x+.8*y+.9*broad)
-        detail=.8*micro+.16*drift+.10*broad
+        sastrugi=math.sin(10*x+3.2*y+1.2*broad)
+        detail=1.20*micro+.14*drift+.08*broad+.014*sastrugi
     elif key=='ice':
         detail=.65*micro+.022*broad+.008*fine
     elif key=='mud':
         detail=1.65*micro+.085*broad+.025*fine
     elif key=='wasteland':
-        detail=1.45*micro+.17*broad+.045*fine
+        detail=1.9*micro+.15*broad+.065*fine
     elif key=='lava':
-        detail=1.5*micro+.12*broad+.045*fine
+        detail=2.0*micro+.12*broad+.05*fine
     else:
         detail=micro+.09*field((x*.9,y*.9,2))
     z=detail*edge
@@ -112,7 +117,8 @@ def terrain_point(recipe,sample,u,v):
         peak_a=max(0,1-math.hypot((x+.82)*1.0,(y+.25)*1.15))**1.15
         peak_b=max(0,1-math.hypot((x-.73)*1.1,(y-.15)*.90))**1.2
         peak_c=max(0,1-math.hypot((x-.1)*1.35,(y+.82)*1.15))**1.35
-        summit=max(3.30*peak_a,2.85*peak_b,2.15*peak_c)
+        summit=max(2.85*peak_a,2.50*peak_b,1.85*peak_c)
+        ridge+=.32*max(0.,1-abs(y+.28*x)*1.4)*max(0.,1-abs(x)*.50)
         erosion=(.28*field((x*2.1,y*2.1,5))+.13*field((x*5,y*5,7)))*ridge
         z+=edge*(1.10*ridge+summit+erosion)
     if shape=='cliff':
@@ -172,6 +178,115 @@ def terrain_point(recipe,sample,u,v):
 def surface(recipe,sample,mat,n):
     repeat=1 if recipe['key'] in ('ice','sand','snow') else 2
     return grid(name='PhotogrammetricRelief',n=n,func=lambda u,v:terrain_point(recipe,sample,u,v),mat=mat,repeat=repeat)
+def mountain_rock_faces(obj, rock):
+    """Assign snow to accumulation areas and actual rock PBR to exposed slopes."""
+    obj.data.materials.append(rock)
+    exposed=0
+    layer=obj.data.uv_layers.active
+    for poly in obj.data.polygons:
+        p=poly.center;n=poly.normal
+        steep=abs(n.z)<.76+.10*field((p.x*2,p.y*2,p.z*2))
+        if steep and p.z>.43:
+            poly.material_index=1;exposed+=1
+            for li in poly.loop_indices:
+                v=obj.data.vertices[obj.data.loops[li].vertex_index].co
+                layer.data[li].uv=(v.y*.55,v.z*.55) if abs(n.x)>abs(n.y) else (v.x*.55,v.z*.55)
+    if exposed==0 or exposed==len(obj.data.polygons):
+        raise ValueError("MOUNTAIN_SNOW_ROCK_MATERIAL_SPLIT_MISSING")
+    return exposed
+
+
+def photo_alpha_atlas(mat,folder):
+    """Pack verified original photo + its opacity into one GLB-compatible RGBA."""
+    import numpy as np
+    b=mat.node_tree.nodes.get('Principled BSDF')
+    color=b.inputs['Base Color'].links[0].from_node
+    alpha=texture(mat,folder,'opacity').image
+    w,h=color.image.size
+    if tuple(alpha.size)!=(w,h):raise ValueError("PHOTO_ATLAS_DIMENSIONS_MISMATCH")
+    c=np.empty(w*h*4,dtype=np.float32);m=np.empty(w*h*4,dtype=np.float32)
+    color.image.pixels.foreach_get(c);alpha.pixels.foreach_get(m)
+    mask=m[0::4].reshape((h,w))
+    if not (.025<float((mask>.5).mean())<.95):raise ValueError("INVALID_PHOTO_ALPHA")
+    c[3::4]=m[0::4]
+    rgba=bpy.data.images.new('VerifiedPhotographicLeafRGBA',width=w,height=h,alpha=True)
+    rgba.pixels.foreach_set(c);rgba.pack();color.image=rgba
+    mat.node_tree.links.new(color.outputs['Alpha'],b.inputs['Alpha'])
+    mat.surface_render_method='DITHERED';mat.use_backface_culling=False
+    regions=[]
+    for j in range(4):
+        for i in range(4):
+            x0,x1=round(i*w/4),round((i+1)*w/4);y0,y1=round(j*h/4),round((j+1)*h/4)
+            ys,xs=np.where(mask[y0:y1,x0:x1]>.5)
+            if len(xs)<max(4,w*h//1200):continue
+            l,r=x0+int(xs.min()),x0+int(xs.max())+1
+            bot,top=y0+int(ys.min()),y0+int(ys.max())+1
+            if r-l<3 or top-bot<3:continue
+            regions.append((l/w,bot/h,r/w,top/h,(r-l)/(top-bot)))
+    if len(regions)<8:raise ValueError("PHOTO_ATLAS_TOO_FEW_LEAF_REGIONS")
+    return regions
+
+
+def fallen_leaf_litter(terrain,folder,fraction):
+    from mathutils.bvhtree import BVHTree
+    mat=photo(folder,'CC0_LeafSet030_OrganicLitter')
+    regions=photo_alpha_atlas(mat,folder)
+    bvh=BVHTree.FromObject(terrain,bpy.context.evaluated_depsgraph_get())
+    count=260 if fraction>.9 else 125 if fraction>.2 else 48
+    rows,cols=(3,4) if fraction>.9 else (3,3) if fraction>.2 else (2,2)
+    vs=[];fs=[];uv=[]
+    rng=random.Random(986341)
+    for i in range(count):
+        u0,v0,u1,v1,aspect=regions[rng.randrange(len(regions))]
+        # Preserve the same sampled clusters across LODs, with unoccupied soil patches.
+        cluster=rng.randrange(42);crng=random.Random(67021+cluster)
+        x=crng.uniform(-1.65,1.65)+rng.gauss(0,.20)
+        y=crng.uniform(-1.65,1.65)+rng.gauss(0,.20)
+        ang=rng.random()*math.tau;dx,dy=math.cos(ang),math.sin(ang)
+        span=rng.uniform(.075,.19);width=span/max(.55,min(2.5,aspect))
+        curl=rng.uniform(.004,.018);ridge=rng.uniform(.002,.008)
+        points=[];coords=[]
+        for j in range(rows):
+            t=j/(rows-1)
+            for k in range(cols):
+                q=k/(cols-1);a=(q-.5)*span;b=(t-.5)*width
+                xx=x+dx*a-dy*b;yy=y+dy*a+dx*b
+                hit,_,_,_=bvh.ray_cast(Vector((xx,yy,5)),Vector((0,0,-1)),10)
+                if hit is None:break
+                z=hit.z+.004+curl*math.sin(math.pi*q)**2+ridge*math.sin(math.pi*t)
+                points.append((xx,yy,z));coords.append((u0+(u1-u0)*q,v0+(v1-v0)*t))
+            if len(points)!=(j+1)*cols:break
+        if len(points)!=rows*cols:continue
+        off=len(vs);vs.extend(points);uv.extend(coords)
+        for j in range(rows-1):
+            for k in range(cols-1):
+                n=off+j*cols+k;fs.append((n,n+1,n+cols+1,n+cols))
+    if not fs:raise ValueError("NO_TERRAIN_ROOTED_LEAF_LITTER")
+    return mesh('TerrainRootedRealOakLeafLitter',vs,fs,uv,mat)
+
+
+def lava_emission(mat,folder):
+    """Prefer an original emissive map. Else derive an emissive channel from real color."""
+    import numpy as np
+    b=mat.node_tree.nodes.get('Principled BSDF')
+    if (folder/'emission.jpg').is_file():
+        node=texture(mat,folder,'emission',True)
+        provenance='original_cc0_emission'
+    else:
+        color=b.inputs['Base Color'].links[0].from_node.image
+        w,h=color.size;arr=np.empty(w*h*4,dtype=np.float32);color.pixels.foreach_get(arr)
+        pixels=arr.reshape(-1,4);red=pixels[:,0];green=pixels[:,1];blue=pixels[:,2]
+        hot=np.clip((red-np.maximum(green,blue)*1.35-.035)*3.5,0,1)
+        out=np.zeros_like(pixels);out[:,0]=hot;out[:,1]=hot*.18;out[:,2]=hot*.025;out[:,3]=1
+        im=bpy.data.images.new('SourceColorDerivedLavaEmission',width=w,height=h,alpha=False)
+        im.pixels.foreach_set(out.ravel());im.pack()
+        node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=im
+        provenance='emission_derived_from_verified_source_color'
+    mat.node_tree.links.new(node.outputs['Color'],b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value=1.7
+    return provenance
+
+
 def boulder(sample,mat,n):
     # Closed stratified boulder mesh: displace a sphere using the photograph height and
     # coherent angular variation. No primitive-only final shape and no pole degeneracy.
@@ -349,16 +464,18 @@ def leafy_shrub(photo_mat,folder,fraction):
     # per-leaf seed preserves crown distribution instead of removing sectors.
     for j in range(36):
         brng=random.Random(62014+j*1777)
-        az=j*2.399963;reach=brng.uniform(.27,.68)
-        base=Vector((0,0,.035));end=Vector((reach*math.cos(az),reach*math.sin(az),brng.uniform(.38,.92)))
-        mid=base.lerp(end,.56)+Vector((0,0,.13));twig(base,mid,.012);twig(mid,end,.007)
+        az=j*2.399963+brng.uniform(-.24,.24);reach=brng.uniform(.28,.66)
+        base=Vector((brng.uniform(-.065,.065),brng.uniform(-.065,.065),.025))
+        crown=brng.uniform(.40,.83)*(1.04-.16*reach)
+        end=Vector((reach*math.cos(az),reach*math.sin(az),crown))
+        mid=base.lerp(end,.52)+Vector((0,0,.10));twig(base,mid,brng.uniform(.010,.016));twig(mid,end,.006)
         for k in subset:
             lrng=random.Random(62014+j*1777+k*101+123)
             at=.35+.65*(k+1)/14;stem=mid.lerp(end,at)
             angle=az+((-1)**k)*lrng.uniform(.65,1.65)
             direction=Vector((math.cos(angle),math.sin(angle),lrng.uniform(-.45,.55))).normalized()
             side=direction.cross(Vector((0,0,1))).normalized()
-            stem2=stem+direction*.045;twig(stem,stem2,.002)
+            stem2=stem+direction*lrng.uniform(.035,.082);twig(stem,stem2,.002)
             length=lrng.uniform(.095,.20);width=length*lrng.uniform(.39,.53)
             u0,v0,u1,v1=boxes[(j+k)%6];off=len(lv)
             for q in range(leaf_rows):
@@ -490,13 +607,13 @@ def liquid(recipe,n,folder):
         grid('ConnectedPlungePool',max(8,n//2),pool_point,pool,repeat=1)
     return ob
 
-def render(path,mesh_objects):
+def render(path,mesh_objects,extra_views=False):
     # Re-import the exact GLB before calling this function; review exported bytes, not only authoring scene.
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=a.samples
     scene.cycles.use_denoising=True;scene.render.resolution_x=a.render_size;scene.render.resolution_y=a.render_size
     scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=str(path)
     scene.world=bpy.data.worlds.new('Daylight');scene.world.use_nodes=True
-    bg=scene.world.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.65,.78,1,1);bg.inputs['Strength'].default_value=.32
+    bg=scene.world.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.65,.78,1,1);bg.inputs['Strength'].default_value=.48
     bpy.ops.object.light_add(type='SUN',location=(2,-3,5))
     sun=bpy.context.object;sun.rotation_euler=Vector((-2,3,-5)).to_track_quat('-Z','Y').to_euler()
     sun.data.energy=2.2;sun.data.angle=math.radians(4)
@@ -509,18 +626,39 @@ def render(path,mesh_objects):
     ground,b=principled('NeutralBackdrop',(.16,.18,.15),.9);bpy.context.object.data.materials.append(ground)
     bpy.ops.object.camera_add(location=center+Vector((1.2,-1.8,1.5))*size)
     cam=bpy.context.object;cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=size*1.36;cam.data.clip_end=size*250;scene.camera=cam
-    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=-.5
+    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=-.15
     bpy.ops.render.render(write_still=True)
+    if extra_views:
+        # Comparison views target the same re-imported GLB (never the authoring scene).
+        cam.location=center+Vector((-1.2,1.8,1.25))*size
+        cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
+        scene.render.filepath=str(path.with_name('near-opposite.png'))
+        bpy.ops.render.render(write_still=True)
+        cam.location=center+Vector((1.3,-1.8,.9))*size
+        cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
+        cam.data.ortho_scale=size*.58
+        scene.render.filepath=str(path.with_name('near-detail.png'))
+        bpy.ops.render.render(write_still=True)
 
 def run(recipe):
     root=a.output/recipe['key'];root.mkdir(parents=True,exist_ok=True)
     folder=a.sources/recipe['source'];source=json.loads((folder/'source.json').read_text())
     for info in [*source['images'].values(),*(i for m in source['lodImages'].values() for i in m.values())]:
         if sha(folder/info['file'])!=info['sha256']:raise ValueError('PBR digest mismatch')
-    rows=[];surface_relief=None
+    extra_sources={}
+    for extra in recipe.get('additionalSources',[]):
+        efolder=a.sources/extra
+        emeta=json.loads((efolder/'source.json').read_text())
+        for info in [*emeta['images'].values(),*(i for m in emeta['lodImages'].values() for i in m.values())]:
+            if sha(efolder/info['file'])!=info['sha256']:raise ValueError('Extra PBR digest mismatch')
+        extra_sources[extra]=emeta
+    rows=[];surface_relief=None;review_evidence={};material_evidence={}
     for level,(n,fraction) in LOD.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mat=photo(folder/'lod'/level,'CC0_'+recipe['source']);s=recipe['shape']
+        if recipe['key'] in ('cobblestone','forestfloor','wasteland','lava','sand','snow','mud'):
+            n={'near':96,'mid':40,'far':16}[level]
+        if recipe['key']=='lava':material_evidence[level]={'emission':lava_emission(mat,folder/'lod'/level)}
         shader=mat.node_tree.nodes.get('Principled BSDF')
         if recipe['key'] in ('mud','ice','lava'):
             coat={'mud':(.23,.20),'ice':(.35,.09),'lava':(.12,.32)}[recipe['key']]
@@ -534,6 +672,11 @@ def run(recipe):
         elif s=='grass':green_blades(recipe,mat,fraction)
         else:
             terrain=surface(recipe,h,mat,n)
+            if recipe['key']=='snowmountain':
+                rock=photo(a.sources/'Rock051'/'lod'/level,'CC0_Rock051_ExposedSnowMountain')
+                material_evidence[level]={'exposedRockFaces':mountain_rock_faces(terrain,rock)}
+            if recipe['key']=='forestfloor':
+                fallen_leaf_litter(terrain,a.sources/'LeafSet030'/'lod'/level,fraction)
             if s in ('river','shallows','waterfall'):liquid(recipe,n,folder)
             elif recipe.get('scatter'):green_blades(recipe,mat,fraction,flowers=recipe['scatter']=='flowers',terrain=terrain)
         objects=[o for o in bpy.context.scene.objects if o.type=='MESH']
@@ -544,8 +687,11 @@ def run(recipe):
         if not a.no_render:
             bpy.ops.wm.read_factory_settings(use_empty=True)
             bpy.ops.import_scene.gltf(filepath=str(path))
-            render(root/(level+'.png'),[o for o in bpy.context.scene.objects if o.type=='MESH'])
-    meta={'recipe':recipe,'source':source,'models':rows,'visualApproved':False,'approved':False,'registryMutation':False,'cyclesRendered':not a.no_render,'surfaceRelief':surface_relief}
+            render(root/(level+'.png'),[o for o in bpy.context.scene.objects if o.type=='MESH'],extra_views=level=='near')
+    if not a.no_render:
+        for view in ('near','mid','far','near-opposite','near-detail'):
+            path=root/(view+'.png');review_evidence[view]={'file':path.name,'sha256':sha(path),'bytes':path.stat().st_size}
+    meta={'recipe':recipe,'source':source,'additionalSources':extra_sources,'reviewEvidence':review_evidence,'materialEvidence':material_evidence,'models':rows,'visualApproved':False,'approved':False,'registryMutation':False,'cyclesRendered':not a.no_render,'surfaceRelief':surface_relief}
     (root/'candidate.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     print('DONE',recipe['key'],flush=True)
 

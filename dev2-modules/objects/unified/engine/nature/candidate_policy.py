@@ -25,6 +25,8 @@ def candidate_decision(by_id, key):
         return oid, "PENDING_VISUAL_REVIEW"
     if prior.get("visualReview") != "rejected":
         return oid, "UNKNOWN_REVIEW_STATE"
+    if prior.get("generationHoldReason"):
+        return oid, "DESIGN_HOLD"
     return oid, "ELIGIBLE"
 
 

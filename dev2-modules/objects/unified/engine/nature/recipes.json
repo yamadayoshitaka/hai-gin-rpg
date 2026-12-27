@@ -55,7 +55,10 @@
       "name": "雪山",
       "shape": "mountain",
       "source": "Snow006",
-      "relief": 0.3
+      "relief": 0.3,
+      "additionalSources": [
+        "Rock051"
+      ]
     },
     {
       "key": "ice",
@@ -97,7 +100,10 @@
       "name": "森林地面",
       "shape": "ground",
       "source": "Ground053",
-      "relief": 0.095
+      "relief": 0.095,
+      "additionalSources": [
+        "LeafSet030"
+      ]
     },
     {
       "key": "flowermeadow",

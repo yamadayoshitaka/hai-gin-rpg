@@ -10,6 +10,8 @@ on:
       - 'dev2-modules/objects/unified/engine/nature/test_candidate_policy.py'
       - 'dev2-modules/objects/unified/engine/nature/run_candidate_batch.py'
       - 'dev2-modules/objects/unified/engine/nature/test_run_candidate_batch.py'
+      - 'dev2-modules/objects/unified/engine/nature/fetch_sources.py'
+      - 'dev2-modules/objects/unified/engine/nature/test_fetch_sources.py'
       - 'dev2-modules/objects/unified/engine/nature/test_audit_asset_categories.py'
       - 'dev2-modules/objects/unified/engine/nature/recipes.json'
       - 'dev2-modules/objects/registry.json'
@@ -47,6 +49,8 @@ jobs:
         run: |
           python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_candidate_policy.py' -v
           python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_run_candidate_batch.py' -v
+          python3 -c 'import PIL' || python3 -m pip install --disable-pip-version-check Pillow
+          python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_fetch_sources.py' -v
       - name: Verify 2D release approval gate
         if: matrix.group == 'global'
         run: python -m unittest discover -s dev2-modules/objects/unified/engine/nature -p 'test_release_gate_approval.py' -v

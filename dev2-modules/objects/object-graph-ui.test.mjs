@@ -100,19 +100,18 @@ test('standalone 3D viewer checks registered GLB existence before rendering',()=
  assert(page.indexOf("method:'HEAD'")<page.indexOf('model.src=candidateURL.href'));
 });
 
-test('nature GLB workflow bounds dependency setup and retains quality validation',()=>{
- // The isolated dev2 integration payload does not include root .github workflows.
- // Check workflow wiring only in the source checkout; other checks run in both.
+test('nature GLB workflow delegates the legacy manual entry and validates sources before Blender',()=>{
  if (!existsSync(new URL('../../.github/workflows/dev2-nature-rebuild.yml',import.meta.url))) return;
- const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
- assert(workflow.includes('timeout 120s sudo apt-get'));
- assert(workflow.includes('timeout 480s sudo apt-get'));
- assert(workflow.includes('timeout 180s pip install Pillow'));
+ const legacy=read('../../.github/workflows/dev2-nature-rebuild.yml');
+ const workflow=read('../../.github/workflows/dev2-parallel-nature-generation.yml');
+ assert(legacy.includes('uses: ./.github/workflows/dev2-parallel-nature-generation.yml'));
+ assert(!/^  push:/m.test(legacy));
+ assert(workflow.includes('workflow_call:'));
+ assert(workflow.includes('actions/cache/restore@v4')&&workflow.includes('actions/cache/save@v4'));
+ assert(workflow.indexOf('Download and verify CC0 input before Blender setup')<workflow.indexOf('Prepare missing GLB validator only'));
  assert(workflow.includes('timeout 180s npm install'));
- assert(workflow.includes('Download only selected CC0 photo sources'));
- assert(workflow.includes('Khronos actual GLB validation'));
- assert(workflow.includes('Register candidate assets before 2D placement'));
  assert(workflow.includes('python dev2-modules/objects/unified/engine/nature/release_gate.py'));
+ assert(workflow.includes("needs.geometry-smoke.result == 'success'"));
 });
 
 test('nature candidates track five visual improvement cycles without automatic approval',()=>{
@@ -152,18 +151,16 @@ test('grassland flower meadow and independent grass recipes persist while eligib
  assert(source.includes('TerrainRootedFlowerStems'));
 });
 
-test('all generated nature assets export actual near mid far JPG review evidence',()=>{
- // The isolated dev2 integration payload does not include root .github workflows.
- // Check workflow wiring only in the source checkout; other checks run in both.
- if (!existsSync(new URL('../../.github/workflows/dev2-nature-rebuild.yml',import.meta.url))) return;
- const workflow=read('../../.github/workflows/dev2-nature-rebuild.yml');
- assert(workflow.includes('Export actual Cycles preview JPGs for visual quality comparison'));
- assert(workflow.includes("for key in keys:"));
- assert(workflow.includes("for lod in ('near','mid','far'):"));
- assert(workflow.includes("source=root/key/(lod+'.png')"));
- assert(workflow.includes("img.convert('RGB').save(dest,'JPEG',quality=93"));
- assert(workflow.indexOf('Generate and re-import changed Blender GLBs and Cycles renders')<workflow.indexOf('Export actual Cycles preview JPGs'));
- assert(workflow.indexOf('Export actual Cycles preview JPGs')<workflow.indexOf('Khronos actual GLB validation'));
+test('all generated nature assets export exact GLB re-imported LOD and detail review evidence',()=>{
+ const generator=read('unified/engine/nature/build_nature_blender.py');
+ const batch=read('unified/engine/nature/run_candidate_batch.py');
+ const stage=read('unified/engine/nature/stage_candidates.py');
+ assert(generator.indexOf('bpy.ops.import_scene.gltf(filepath=str(path))')<generator.indexOf("render(root/(level+'.png')"));
+ assert(generator.includes("'near-opposite.png'")&&generator.includes("'near-detail.png'"));
+ assert(batch.includes('validate_glb.cjs')&&batch.includes('("near", "mid", "far", "near-opposite", "near-detail")'));
+ assert(batch.indexOf('validate(folder, recipes[key])')<batch.indexOf('folder.replace(valid / key)'));
+ assert(stage.includes("complete reimport review evidence required"));
+ assert(stage.includes("'reviewDetailImages'"));
 });
 
 test('approved nature remains protected and existing isolated revisions use shared eligibility policy',()=>{

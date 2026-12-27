@@ -36,13 +36,14 @@
     {
       "photorealRevisionCycle": 2,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 石畳の色は自然寄りだが、目地の深さや石の縁の丸みが遠目でもほぼ平板。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_COBBLESTONE",
       "name": "石畳（再構築候補）",
@@ -81,7 +82,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=PavingStones070_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -117,6 +118,31 @@
           },
           "reason": "石の間の段差・目地の凹凸が弱く、画像貼付の平板に見える。外縁と継ぎ目は未実証。",
           "nextChange": "写真高さマップの幾何変位を強化し、微小起伏を分離。"
+        },
+        {
+          "candidateRevision": "55212eedc06b02dff9bd234396c8bc736278cf885f3c136e49119bb1d7c525b8",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/near.jpg",
+              "sha256": "20a488d4dc3d4a3529434ee1ae1b8bb869deb2edeffb145b24796f2f54340178"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/mid.jpg",
+              "sha256": "8a1a02fc16264b4b58c340ff1d3898847e76d3bc6faf491cf44ebb3fceaa2426"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_COBBLESTONE/far.jpg",
+              "sha256": "2d46c2c3230928c11c1bf9dfb42d9473e3d7610cfdebcd532fd7454eb7a22102"
+            }
+          },
+          "reason": "石畳の色は自然寄りだが、目地の深さや石の縁の丸みが遠目でもほぼ平板。",
+          "nextChange": "写真高さを双線形補間し近景96格子、細粒起伏と目地の再確認。",
+          "cycle": 2
         }
       ],
       "surfaceRelief": [
@@ -150,13 +176,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 波状の雪面は改善したが布状の大きい波に見え、細かな雪面の風紋・接地が弱い。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SNOW",
       "name": "雪原（再構築候補）",
@@ -195,7 +222,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Snow004_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -231,6 +258,31 @@
           },
           "reason": "一様な白い薄板で吹き溜まりや雪面の起伏が弱い。",
           "nextChange": "風紋・吹き溜まりの広域起伏と写真変位を分離。"
+        },
+        {
+          "candidateRevision": "12ba3bee0ed3156763993efaad93eaaa33d3e871eb97f9480d6b9da24e99ca39",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.jpg",
+              "sha256": "382b98ac69697923ff123404364c82f34e9a83549ff56804546cb4af3b6295fd"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/mid.jpg",
+              "sha256": "6532e5f16300fea73ab466dde59c5b34decee5327d5639c16cf78a8a7b2649e3"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/far.jpg",
+              "sha256": "5f80238f7c509443724d98891508898af6196e89e5057760641ed2b3d74d80cf"
+            }
+          },
+          "reason": "波状の雪面は改善したが布状の大きい波に見え、細かな雪面の風紋・接地が弱い。",
+          "nextChange": "物理スケールの細風紋と写真変位、近景詳細画像。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -264,13 +316,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 複数の峰・鞍部は改善したが均一白色の尖塔、露岩・雪の堆積境界がなく写実未達。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SNOWMOUNTAIN",
       "name": "雪山（再構築候補）",
@@ -309,7 +362,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Snow006_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -345,6 +398,31 @@
           },
           "reason": "近遠とも単一円錐状の山体で、稜線・鞍部・峰の独立性が不足。",
           "nextChange": "非対称3峰の最大包絡、稜線と侵食起伏を分離。"
+        },
+        {
+          "candidateRevision": "975091290940dcbee72b61bd8cbb37c2219acab98bf70c2d205674801be3eab0",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.jpg",
+              "sha256": "168c447773cbd3feec3f7ac6efc4051290686ea5ef68bd34c3d1efcfd513a401"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.jpg",
+              "sha256": "ca7d9153792c3a1307eb490b6ec82ff4b4b02ea1ea3f61946118263ff320a0f7"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.jpg",
+              "sha256": "3f217a8df5286bd04fcb67f9692ce7abfabf842821b9fe1c9ba2249e2e2a73fa"
+            }
+          },
+          "reason": "複数の峰・鞍部は改善したが均一白色の尖塔、露岩・雪の堆積境界がなく写実未達。",
+          "nextChange": "非対称稜線と傾斜別の実写真Rock051露岩材質。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -378,13 +456,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 均一な青緑の水面カースティクス状模様に見える。固体氷材質の候補として保留。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_ICE",
       "name": "氷（再構築候補）",
@@ -423,7 +502,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ice002_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -459,6 +538,31 @@
           },
           "reason": "均一な青緑の反復模様が強く、固体氷の質感・光沢が弱い。",
           "nextChange": "UV反復を減らし、小起伏と物理的クリアコートを適用。"
+        },
+        {
+          "candidateRevision": "6e0f369a6bb9e692ba0b62a164d54bca979fd77eb9c3c7a803f72b03e3446f3d",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/near.jpg",
+              "sha256": "ce9abc4b60cdf658ff81f3b4b9d4576046fa6556e7ec73a990270ce88b912043"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/mid.jpg",
+              "sha256": "81034c0f5c3ee3d15c3e8ecca4124cc47d39ab19d8fbfb6db507c17d33b2b970"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/far.jpg",
+              "sha256": "7fd2fb09afc076f9ccb225c55c7203b356288b2c1377d27106b50b1ae2b8ca93"
+            }
+          },
+          "reason": "均一な青緑の水面カースティクス状模様に見える。固体氷材質の候補として保留。",
+          "nextChange": "別の実CC0氷素材の出典・近接画像を確認してから再生成。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -487,7 +591,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "generationHoldReason": "Verified replacement solid-ice material needed; do not spend another revision on current Ice002."
     },
     {
       "photorealRevisionCycle": 2,
@@ -773,13 +878,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 均一な茶色い粒模様の薄い地面で粗い地殻の起伏は弱い。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_WASTELAND",
       "name": "荒地（再構築候補）",
@@ -818,7 +924,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground040_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -854,6 +960,31 @@
           },
           "reason": "粒状の均一模様に寄り、荒地としての不規則起伏が弱い。",
           "nextChange": "多尺度の地形起伏を強化。"
+        },
+        {
+          "candidateRevision": "4d2960ab101e544342b4cbd6287e38e74ff5668acea0c5fd750049d179eacda6",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "cfa3d683b902db551d5f5b739c6ccc8eaef5c6459ba29e8b82c4b079c9ede378"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "b2c65354a858af87d263a493e6b6716184a390452775d96cad96e2a54b7b736b"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "31605ea4ade02f1e7c2653270f6fcb3d7a375be33d2fded5d9be41f28a1d69b6"
+            }
+          },
+          "reason": "均一な茶色い粒模様の薄い地面で粗い地殻の起伏は弱い。",
+          "nextChange": "写真変位の双線形補間と局所細部の格子密度、詳細画像。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -887,13 +1018,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 暗い黒赤模様の板の印象、熱い裂け目の発光と地殻の起伏が弱い。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_LAVA",
       "name": "溶岩（再構築候補）",
@@ -932,7 +1064,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Lava002_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -968,6 +1100,31 @@
           },
           "reason": "暗い赤模様の平坦な板に見え、流動・冷却地殻の起伏が弱い。",
           "nextChange": "写真変位と多尺度の地殻起伏、弱い反射を追加。"
+        },
+        {
+          "candidateRevision": "daea4e8e79da3a4105dc904162d8744a0e04e2f75d8ad8e31836fec7974450f8",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/near.jpg",
+              "sha256": "b5ee2510525e4188329f0e6ec7af1b1c5e4647a4dc00d09552c71e3a51f68137"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/mid.jpg",
+              "sha256": "6232b5bab2d1bc1d00566a5cb76a9367c43386fef909f6d74e7bce912b1d9e3e"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_LAVA/far.jpg",
+              "sha256": "cff9d10c3a9b89d8d1b2043cad033d445f1bfdd0f4e11d5d961c473249438a00"
+            }
+          },
+          "reason": "暗い黒赤模様の板の印象、熱い裂け目の発光と地殻の起伏が弱い。",
+          "nextChange": "実Emissionがあれば優先、なければ実色の赤成分から発光チャンネルを派生、詳細画像。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -1116,13 +1273,14 @@
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 明るい緑の板に疎な草束が点在、遠景の被覆が低下。写実未達。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_GRASSLAND_REVISION",
       "name": "草原・芝生（再構築候補）",
@@ -1160,7 +1318,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Grass005",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1199,18 +1357,46 @@
         0,
         0
       ],
-      "revisionOfRetiredId": "NATURE_REBUILD_GRASSLAND"
+      "revisionOfRetiredId": "NATURE_REBUILD_GRASSLAND",
+      "reviewHistory": [
+        {
+          "candidateRevision": "ee528e093a383bd08afc569fda5e2bb4d58e41472872ceb78b869fb6a455ce8e",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/near.jpg",
+              "sha256": "8a79593de15d49aff0caaa9007ef6997204cdda56bcf1d094777c11faab7052c"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/mid.jpg",
+              "sha256": "371b6a7a244266941aa8123b7c6d571caa3c99498e545b1c335bae68a87a2006"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASSLAND_REVISION/far.jpg",
+              "sha256": "3c9906abf3bc2f6e7bf5d485e97d3d0a264cf484fd48e133693ab4e3320e06f6"
+            }
+          },
+          "reason": "明るい緑の板に疎な草束が点在、遠景の被覆が低下。写実未達。",
+          "nextChange": "5回到達、追加の正式生成は禁止、別設計の検討のみ。",
+          "cycle": 5
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 花の色と数が人工的で草床が暗く、遠景で被覆が消失。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_FLOWERMEADOW_REVISION",
       "name": "花畑（再構築候補）",
@@ -1248,7 +1434,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Grass003",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1287,18 +1473,46 @@
         0,
         0
       ],
-      "revisionOfRetiredId": "NATURE_REBUILD_FLOWERMEADOW"
+      "revisionOfRetiredId": "NATURE_REBUILD_FLOWERMEADOW",
+      "reviewHistory": [
+        {
+          "candidateRevision": "e521ce91668260cfe5638b6319dacd24a8f2995eaeb629ddf7ce58145519956a",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/near.jpg",
+              "sha256": "a1fa23e0a2ac49cd82faab012a87d7f27f53bd33e1511c3a7c8fecf32d5beb27"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/mid.jpg",
+              "sha256": "e772f704abf685ab41a756ac731e8ef1a23167638f2c4ed6e3054975434f7ee8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FLOWERMEADOW_REVISION/far.jpg",
+              "sha256": "f08c81102199b40dd78a720db9050c3c4c480eb416e7ba44c8d10f3327d1698f"
+            }
+          },
+          "reason": "花の色と数が人工的で草床が暗く、遠景で被覆が消失。",
+          "nextChange": "5回到達、追加の正式生成は禁止。",
+          "cycle": 5
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required_limit_reached",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 束状シルエットはあるが均一で暗い針状の草が目立ち、実写の自然な葉の広がり不足。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_GRASS_REVISION",
       "name": "草の群落（再構築候補）",
@@ -1336,7 +1550,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "Grass002",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1348,7 +1562,34 @@
         "depth": 1,
         "height": 1
       },
-      "revisionOfRetiredId": "NATURE_REBUILD_GRASS"
+      "revisionOfRetiredId": "NATURE_REBUILD_GRASS",
+      "reviewHistory": [
+        {
+          "candidateRevision": "568ecf02a45609c0bf907288ac3c21d680788821d245cd7908175be97289081d",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/near.jpg",
+              "sha256": "110c21c811ba8bb1a128da23321311362d42793e58d70fec8b152e75253df94c"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/mid.jpg",
+              "sha256": "f57d3b04d2b34cd5b07ec7032c5339e23ae8867dd08fbd66448e3d67ed4c8f4f"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_GRASS_REVISION/far.jpg",
+              "sha256": "2be3b4d4d97c8df1ed15964fb0e2d202757f1efecfb9385a62d51e58078ae984"
+            }
+          },
+          "reason": "束状シルエットはあるが均一で暗い針状の草が目立ち、実写の自然な葉の広がり不足。",
+          "nextChange": "5回到達、追加の正式生成は禁止。",
+          "cycle": 5
+        }
+      ]
     },
     {
       "photorealRevisionCycle": 5,
@@ -1505,13 +1746,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 非対称起伏は改善したが均一なベージュ板。微細な風紋と砂の粒状感が弱い。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SAND_REVISION",
       "name": "砂・砂浜（再構築候補）",
@@ -1549,7 +1791,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground060_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1585,6 +1827,31 @@
           },
           "reason": "均一な灰色の薄板で風紋・砂丘の立体性が弱い。",
           "nextChange": "UV反復を減らし、風向性のある波形と広域起伏を追加。"
+        },
+        {
+          "candidateRevision": "bd1aabc390f63e5221f9a35d31bcaaa6828e0268c47756216f3e3b44098cfa2b",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.jpg",
+              "sha256": "1e91d98e5e1994d67b9a11ec9086182811130d013cc1e242c25c5a5d820091d4"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/mid.jpg",
+              "sha256": "2d803573920041e5a40b667d9d379d1d8e7cf465c46ae50765588a1e0ec9fc44"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/far.jpg",
+              "sha256": "8c8f65bdfdb7fc286ee6dea76738bfdcd9134574898a2d1f437ca35b2b0d99d4"
+            }
+          },
+          "reason": "非対称起伏は改善したが均一なベージュ板。微細な風紋と砂の粒状感が弱い。",
+          "nextChange": "方向性細風紋と写真変位の補間、近景詳細。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -1619,13 +1886,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: まだ均一な茶色土台だけで落葉や有機的凹凸を判別できない。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_FORESTFLOOR_REVISION",
       "name": "森林地面（再構築候補）",
@@ -1663,7 +1931,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=Ground053_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1699,6 +1967,31 @@
           },
           "reason": "均一な茶色の地面で落葉や有機的な起伏が弱い。",
           "nextChange": "写真変位と多尺度の林床起伏を強化。実葉・小枝の追加は未達。"
+        },
+        {
+          "candidateRevision": "377198aca065907513e46cec9361344c807e423cd00729995acb7da2e4f17fe3",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/near.jpg",
+              "sha256": "65cc91bdaf0847d5068084072aa665b28651a8fefa1c08d8c3f83f5b021afad9"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/mid.jpg",
+              "sha256": "279cfdb6d76889f9bb4d4b54df41ebbe9cb630df820bbd14345b79f05e31a2e5"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_FORESTFLOOR_REVISION/far.jpg",
+              "sha256": "6163563eef8aa4af05d97245dcdf6414ddd8ffa95b14b22c82b7786850f68f78"
+            }
+          },
+          "reason": "まだ均一な茶色土台だけで落葉や有機的凹凸を判別できない。",
+          "nextChange": "既知のLeafSet030写真落葉を実地形に接地した曲面メッシュとして追加。",
+          "cycle": 3
         }
       ],
       "surfaceRelief": [
@@ -1733,13 +2026,14 @@
     {
       "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": null
+        "evidence": "2026-12-27 registered image review: 遠景の葉消失は大幅改善。ただ主枝が中心一点に集まり、直線的な枝・葉分布が人工的。 (reviewHistory has image SHA256)",
+        "photorealistic": false
       },
       "id": "NATURE_REBUILD_SHRUB_REVISION",
       "name": "低木（再構築候補）",
@@ -1777,7 +2071,7 @@
       "approved": false,
       "active": false,
       "registrationReady": false,
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "materialSource": "https://ambientcg.com/get?file=LeafSet001_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
@@ -1813,6 +2107,31 @@
           },
           "reason": "中景から葉と枝が減り、遠景は数本の枝しか残らず樹冠が消える。",
           "nextChange": "全LODで36主枝を維持し、葉の空間サブセットと形状簡略化へ変更。"
+        },
+        {
+          "candidateRevision": "fda8b80b79fd9fb8f3059740a8835fc576a30d90a1f33696ae817e8a306c3de9",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.jpg",
+              "sha256": "6ceb5e9d9f232089d2ee9ab7cf1fffff8538cff312217ffa12d433f9627d3eb7"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/mid.jpg",
+              "sha256": "c67d946310860a5f8730d50daba5ce544184b80f34150f0a7db891e27b3f2b46"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/far.jpg",
+              "sha256": "42b0deab53ca3a96add6fd81bc12413b3b17d750ff561d89e254ada2b45d17f2"
+            }
+          },
+          "reason": "遠景の葉消失は大幅改善。ただ主枝が中心一点に集まり、直線的な枝・葉分布が人工的。",
+          "nextChange": "主枝の根元や方向を自然に分散、枝長と葉位置を安定seedで多様化。",
+          "cycle": 3
         }
       ],
       "revisionOfRetiredId": "NATURE_REBUILD_SHRUB"
@@ -1916,7 +2235,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "CI prototype only; visual and mobile reviews pending"
+        "evidence": "2026-12-27 registered image review: 3視点で大きな四角形・菱形葉カードとまっすぐな幹が露出し、実写樹冠に見えない。 (reviewHistory has image SHA256)"
       },
       "dimensions": {
         "species": "broadleaf",
@@ -1925,13 +2244,39 @@
         "trunk_diameter_m": 0.55,
         "clear_stem_m": 3
       },
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "reviewImages": {
         "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
         "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
         "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png"
       },
-      "source": "dev2-volumetric-trees.yml"
+      "source": "dev2-volumetric-trees.yml",
+      "reviewHistory": [
+        {
+          "candidateRevision": "b8c751ff8ccbf61924c4df5515d97b1d87d2a1f66238791a5ee7c4f8bd09812f",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "same_glb_three_angles",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
+              "sha256": "6da57f34cc9d8afa3840550521ec95db80bf0aba276aa2837bbb0242cc047133"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
+              "sha256": "a54cf64d687141319fef3b8e996be0538c99ba43b19b3eed931121d76da12761"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png",
+              "sha256": "94f86f7e2dceee684ac9ae192ca5aed0edd267708613ac38debbf98d03722564"
+            }
+          },
+          "reason": "3視点で大きな四角形・菱形葉カードとまっすぐな幹が露出し、実写樹冠に見えない。",
+          "nextChange": "独立葉の写真アルファと樹冠空間分布を別研究で改善、LOD審査は別。"
+        }
+      ]
     },
     {
       "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
@@ -1952,7 +2297,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "CI prototype only; visual and mobile reviews pending"
+        "evidence": "2026-12-27 registered image review: 3視点で枝葉が非常に疎で、幹が目立つ。針葉樹の連続した樹冠がない。 (reviewHistory has image SHA256)"
       },
       "dimensions": {
         "species": "conifer",
@@ -1961,13 +2306,39 @@
         "trunk_diameter_m": 0.45,
         "clear_stem_m": 2
       },
-      "visualReview": "pending",
+      "visualReview": "rejected",
       "reviewImages": {
         "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
         "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
         "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png"
       },
-      "source": "dev2-volumetric-trees.yml"
+      "source": "dev2-volumetric-trees.yml",
+      "reviewHistory": [
+        {
+          "candidateRevision": "64dbe5bf464751be7a59f6907a012827ca600854e8321551aabc9358404ef080",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "same_glb_three_angles",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
+              "sha256": "6b923a0576c0ae76f4948e1e58282cfcf6fbc9cc08e4d0dd3d8d084b10693fb1"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
+              "sha256": "408ddb130d1ac59efb53f6a193ed3b8e01d4c53dd63444c74cbf0d2eecdfc0a8"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png",
+              "sha256": "51cf49b234d7a65625e6b3d14c4fcb9b7ac7d96aa1d7332e593bcf77db86d114"
+            }
+          },
+          "reason": "3視点で枝葉が非常に疎で、幹が目立つ。針葉樹の連続した樹冠がない。",
+          "nextChange": "樹冠の空間被覆と枝葉密度を別研究で改善、LOD審査は別。"
+        }
+      ]
     },
     {
       "id": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",

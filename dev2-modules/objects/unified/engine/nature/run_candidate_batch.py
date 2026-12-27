@@ -51,11 +51,12 @@ def main():
     def run_asset(key):
         work = temp / "nature-review-work" / key
         work.mkdir(parents=True, exist_ok=False)
-        subprocess.run(["python", "-u", str(HERE / "fetch_sources.py"), "--output", str(temp / "nature-pbr"), "--keys", key], check=True, timeout=460)
-        subprocess.run(["blender", "-b", "-t", "2", "--python-exit-code", "1", "--python", str(HERE / "build_nature_blender.py"), "--", "--sources", str(temp / "nature-pbr"), "--output", str(work), "--render-size", "400", "--samples", "48", "--keys", key], check=True, timeout=600)
+        if os.environ.get("NATURE_SOURCE_PREPARED")!="1":
+            subprocess.run(["python", "-u", str(HERE / "fetch_sources.py"), "--output", str(temp / "nature-pbr"), "--keys", key], check=True, timeout=460)
+        subprocess.run(["blender", "-b", "-t", "2", "--python-exit-code", "1", "--python", str(HERE / "build_nature_blender.py"), "--", "--sources", str(temp / "nature-pbr"), "--output", str(work), "--render-size", "400", "--samples", "48", "--keys", key], check=True, timeout=900)
         subprocess.run(["node", str(HERE / "validate_glb.cjs"), str(work), key], check=True, env=env, timeout=180)
         folder = work / key
-        for lod in ("near", "mid", "far"):
+        for lod in ("near", "mid", "far", "near-opposite", "near-detail"):
             source = folder / (lod + ".png")
             with Image.open(source) as im:
                 if im.size != (400, 400):
