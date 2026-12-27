@@ -670,13 +670,6 @@
       "label": "動作・音源論理3D試験（未承認）",
       "components": [],
       "registrationStatus": "registered-review-only"
-    },
-    {
-      "id": "objects/map-tiles/temporary-approval/preview-studio",
-      "path": "../map-tiles/temporary-approval/preview-studio.html",
-      "label": "仮承認GLB 2D/3Dプレビュー",
-      "components": [],
-      "registrationStatus": "registered-review-only"
     }
   ]
 }
