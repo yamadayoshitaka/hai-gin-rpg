@@ -38,6 +38,14 @@ jobs:
             timeout 240s sudo apt-get -o Acquire::Retries=1 install -y python3-numpy
           fi
           blender --version | head -n 2
+      - name: Install missing headless EGL runtime only when absent
+        run: |
+          set -euo pipefail
+          if ! ldconfig -p | grep -q 'libEGL.so.1'; then
+            timeout 120s sudo apt-get -o Acquire::Retries=1 update -qq
+            timeout 240s sudo apt-get -o Acquire::Retries=1 install -y libegl1 libgl1 libopengl0
+          fi
+          ldconfig -p | grep 'libEGL.so.1'
       - name: Render one preview for each geometry-only GLB
         run: |
           mkdir -p "$RUNNER_TEMP/phase1-images"
