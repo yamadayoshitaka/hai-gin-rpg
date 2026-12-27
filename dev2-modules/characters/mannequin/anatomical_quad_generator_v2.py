@@ -66,7 +66,7 @@ def generate(out):
     os.makedirs(out,exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out,'explicit_quad_research.glb'),export_format='GLB',use_selection=True)
     scene=bpy.context.scene
-    scene.render.engine='BLENDER_EEVEE'
+    scene.render.engine=('BLENDER_EEVEE_NEXT' if (4,2) <= bpy.app.version[:2] < (5,0) else 'BLENDER_EEVEE')
     scene.render.resolution_x=480;scene.render.resolution_y=640;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG'
     scene.render.film_transparent=True
