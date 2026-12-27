@@ -19,3 +19,9 @@
 ## 実行記録
 - 2026-12-27：GitHubの既存審査記録と `dev2-object-approval.yml`、`dev2-map-smoke.yml` を確認。実地形画像とPixel 8a実測値は今回未取得。品質ゲートを緩和せず、正式承認・配置は実施しない。
 - 次回：実地形レビュー用の独立テストシーンと端末計測証跡を作成・確認する。CI成功を品質合格と混同しない。
+
+## 2026-12-27 QA実装監査（Run 52080673718 実行中時点）
+- `render_candidate_terrain_qa.py` のコード監査：GLBの最小頂点Zをゼロへ移動するため、元配置での浮き・埋没は評価できない。地面は50m平面のみで、実起伏・道路曲線・勾配・継手・当たり判定は評価対象外。
+- 2候補×3LOD×3視点のPNGと `report.json` を出力する構成。`review=PENDING_MANUAL_TERRAIN_REVIEW`、`formalApproval=false`、`placementAllowed=false` は維持。レンダリングの正常終了は正式承認ではない。
+- Run `52080673718` は照会時 `terrain-qa` のレンダリングステップが `in_progress`、Artifact 0件。ジョブログ取得はGitHub側BlobNotFound (404) で不可。成功・画像合格は未確認。
+- 次工程：Run完了後にPNG 18枚とJSONの整合を目視・機械確認。元座標を変えない接地試験、複数個体配置、実勾配・曲線・接続・衝突試験を別QAとして実装し、Pixel 8a実機計測を取得する。全証跡と明示承認が揃うまで未承認を維持する。
