@@ -51,7 +51,7 @@
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "2fc4a81736465098f6946fb338cfdc5b8a10f08b4d7211df338e3bf7469530a3",
+          "sha256": "a4627fe0062e37cfe5dde270272d1967fbe55a675f86b95c7c891e4479025564",
           "dimensions": [
             1024,
             1024
@@ -59,7 +59,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "d387ed99ace4a0801292b7f514e6a8f0eb3cde03d30a52da276b216103788549",
+          "sha256": "0f674faca7c048de691a0b449741ad30825dbbde1a5429c5646101cd27e44415",
           "dimensions": [
             1024,
             1024
@@ -67,7 +67,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "eaeda0384480596f3100094437a94ad7c9e152d63314f74240e6c49338cf4a23",
+          "sha256": "d7075ce10ff229c35312fa31eab0266e26f20882121a105f567ac7f1c64fe143",
           "dimensions": [
             1024,
             1024
@@ -77,7 +77,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "cabdd0a1b9cf1bf4ee8a6f2f6068f77dfd230e1e01f5215787067de95c0a8e48",
+          "sha256": "cfde5027fc33a3fc96b7e271eaba800d0d03fe310633ccbe9067564a362b95ba",
           "dimensions": [
             512,
             512
@@ -85,7 +85,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "939659c15d0f2db90aa938768a12b3031f14153b220fdae239bd15a589716a14",
+          "sha256": "f9f7a9e87f308dab093c600b21cbee5ad9e0991aed687421adf7d3eb0af50d17",
           "dimensions": [
             512,
             512
@@ -93,7 +93,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "6bcf1ea46dfe9739785e550fcb20fbb4a9931907b4985ee896b94c69def3aaed",
+          "sha256": "a996acf8f605b18f755b5045be04569d0d56a8da6262333a74fcc23d0df055b2",
           "dimensions": [
             512,
             512
@@ -103,7 +103,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "873ceeea1e106035a0046210157d49dca317108dd6807869a176623354ae8a68",
+          "sha256": "1b66f7af35de3dc6e4ba79817e6352a8fa0489829b5f8db4649b48e75195199f",
           "dimensions": [
             256,
             256
@@ -111,7 +111,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "aedd88bd7bc0fad43ac2d7f6456e78895203015e62682a62fde3c99b01e6d986",
+          "sha256": "840affee3b8feba4a424ce0f6038fd3a003d615d4b914f843ded2c475566a445",
           "dimensions": [
             256,
             256
@@ -119,7 +119,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "677ffe6b9b09a509ab39db1a49623fd6ea3a38cbbc47a2f5438abb6254eaeda9",
+          "sha256": "f63ee29cd352c0492220c7d6ccfa83d20c22523238a86b069703565054f15d0b",
           "dimensions": [
             256,
             256
@@ -128,27 +128,56 @@
       }
     }
   },
+  "additionalSources": {},
+  "reviewEvidence": {
+    "near": {
+      "file": "near.png",
+      "sha256": "51b61ec6cdaa263c930f39bcdab16c6a0f631d6a287cc77208b53812608ddd04",
+      "bytes": 217503
+    },
+    "mid": {
+      "file": "mid.png",
+      "sha256": "520348f8828197619eb48ee50d0197ef6394c2bba2ec21269f2d1ddc422fd2e9",
+      "bytes": 216455
+    },
+    "far": {
+      "file": "far.png",
+      "sha256": "b74b327bf756b21ff2e902d891394168bc367564d4e37ea22713c4aa1438fd82",
+      "bytes": 213118
+    },
+    "near-opposite": {
+      "file": "near-opposite.png",
+      "sha256": "f399738fd220f00f2dbbfcf217ab9fbaacc39cf1cea9c298d7c54fea94251e90",
+      "bytes": 211802
+    },
+    "near-detail": {
+      "file": "near-detail.png",
+      "sha256": "6e7dc89dc4e3e44a7dd87c708fc332d2984d828900977f4e257e1f03e5eaa85a",
+      "bytes": 240826
+    }
+  },
+  "materialEvidence": {},
   "models": [
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 1318536,
-      "sha256": "bd1aabc390f63e5221f9a35d31bcaaa6828e0268c47756216f3e3b44098cfa2b",
-      "triangles": 8192
+      "bytes": 1753908,
+      "sha256": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+      "triangles": 18432
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 377108,
-      "sha256": "985f943e864e7ae7b35d77c5e998034e507fb607efb0e6a87dc76dbf946d577a",
-      "triangles": 2048
+      "bytes": 447644,
+      "sha256": "fb61ee414fae1d77c86e1dd5a30ec85286f78cb800c1af38b8c37c1834dc0d6a",
+      "triangles": 3200
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 98196,
-      "sha256": "afcad6e15697e4ee3ab05db0577d9b6c01f0d4627bab7bccaca15d2c220e1b41",
-      "triangles": 392
+      "bytes": 111476,
+      "sha256": "38f2113151b0321130c96b31857161b12dda121447a9ba3a62aeabbef60c7d4b",
+      "triangles": 512
     }
   ],
   "visualApproved": false,
@@ -162,19 +191,19 @@
     0,
     0,
     0,
-    0.043522,
-    -0.067499,
-    0.048251,
+    0.039727,
+    -0.047283,
+    0.045026,
     0,
     0,
-    -0.001598,
-    -0.006692,
-    -0.008615,
+    -0.003002,
+    -0.008266,
+    -0.005767,
     0,
     0,
-    -0.033801,
-    0.085654,
-    -0.050114,
+    -0.029808,
+    0.06634,
+    -0.045495,
     0,
     0,
     0,
