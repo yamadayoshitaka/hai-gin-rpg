@@ -47,7 +47,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const report={pinned,productionPlacementApproved:false,deviceClass:'CI software WebGL (not Pixel 8a)',cases:[]};
 let browser;
 try{
- browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ browser=await chromium.launch({headless:true,...(process.env.DEV2_CHROMIUM_EXECUTABLE?{executablePath:process.env.DEV2_CHROMIUM_EXECUTABLE}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  for(const mode of ['mixed','single']){
   const page=await browser.newPage({viewport:{width:960,height:720},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});

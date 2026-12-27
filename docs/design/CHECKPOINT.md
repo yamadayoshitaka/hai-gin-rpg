@@ -939,3 +939,5 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - NATURE_REBUILD_SAND_REVISION： 一様な明色、風紋/砂粒スケール・稜線が不足し黒い側面が見える。風成リップル・細粒normalと共有境界を設計。
 - NATURE_REBUILD_SHRUB_REVISION： 枝に対して葉が疎らで枝束と葉の材質が人工的、近中遠ほぼ同じ見た目。枝分岐・葉房密度・葉厚/透過・LOD輪郭を再設計。
 - r65実装コミット d5fce68515406303904db21dd16ef08fc6bf8f2e、CI 52041974126 の runtime=success、originals=success（12件36 GLBの実SHA照合成功）を確認。webglは実行中、実PNG審査・Pixel 8a測定未完了。正式承認0/26、正式配置0、旧環境/正式統合/公開は無変更。
+
+- CI 52041974126 の webgl は ubuntu-latest が Ubuntu 26.04 に更新され Playwright 1.56.1 が未対応のため依存導入で失敗（GLB/WebGL試験未到達）。webglジョブを Ubuntu 24.04 に固定、既存ブラウザの存在・バージョンを先に確認して再利用、不足時のみインストールに修正。再実行結果待ち。描画品質の合格扱いなし。

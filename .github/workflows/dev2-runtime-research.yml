@@ -38,7 +38,7 @@ jobs:
           retention-days: 14
   webgl:
     needs: runtime
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +56,12 @@ jobs:
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/dev2-browser" --no-audit --no-fund --no-save playwright@1.56.1
-          "$RUNNER_TEMP/dev2-browser/node_modules/.bin/playwright" install --with-deps chromium
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -n "$browser" ] && "$browser" --version; then
+            export DEV2_CHROMIUM_EXECUTABLE="$browser"
+          else
+            "$RUNNER_TEMP/dev2-browser/node_modules/.bin/playwright" install --with-deps chromium
+          fi
           DEV2_PLAYWRIGHT_PATH="$RUNNER_TEMP/dev2-browser/node_modules/playwright" node dev2-modules/objects/map-studio/runtime-webgl-research.mjs
       - uses: actions/upload-artifact@v4
         if: always()
