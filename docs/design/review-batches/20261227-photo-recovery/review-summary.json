@@ -1,0 +1,577 @@
+{
+  "status": "REJECTED_ALL",
+  "sourceHead": "ec3e644cdb60de489cae25b8ab68173295eb90ff",
+  "originalRuntimeGlbCount": 86,
+  "originalNatureGlbCount": 57,
+  "approved": 0,
+  "placed": 0,
+  "regressionPolicy": "One completed render/review per category in this batch. Ice requested final hold; repository queue recorded ice/shrub 2/5. Missing intervening history is not reset or guessed. No further run until ledger reconciled. Guardrail prior count not confirmed. Initial denoise compatibility abort had no completed renders, not a new quality review. Registry and 2D unchanged.",
+  "models": {
+    "ice": {
+      "kind": "ice",
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "manualVisualReviewRequired": true,
+      "devicePerformanceVerified": false,
+      "sources": {
+        "ice": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)"
+      },
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 1479544,
+          "sha256": "5b3a737dfe280bf9f5ca7e309b3cc890eeb66cf9beac9306e0c69a5460e91b41",
+          "triangles": 8192,
+          "images": 3,
+          "materials": 1,
+          "meshes": 1,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "f560caab0aead063aa973195da969700e6220deddabc91ade77a372c564df5bd"
+            },
+            {
+              "file": "near-seam.jpg",
+              "sha256": "390a34904a6f4b7de5f1c973e75ae71720097cf077a7865c407e49b87099b889"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 1,
+            "skins": 0,
+            "animations": 0,
+            "materials": 1,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 338728,
+          "sha256": "51099967548d393226b12b1dde9d2865889c337daf802be340a46b311aa45c26",
+          "triangles": 2048,
+          "images": 3,
+          "materials": 1,
+          "meshes": 1,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "88f54cffd24d5bb262c5474f4f2b3bca44789ce11cc2f1bfb8d92c3f57c55902"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 1,
+            "skins": 0,
+            "animations": 0,
+            "materials": 1,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 95264,
+          "sha256": "0ad727801f502d34451bbc3700f06c9d5df0dab2bda4742b5ce8ae3546875987",
+          "triangles": 512,
+          "images": 3,
+          "materials": 1,
+          "meshes": 1,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "ffee2fbf4d4c66aa1b82741a003d0f977661e3897cab76c98a94d51ed8bba465"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 1,
+            "skins": 0,
+            "animations": 0,
+            "materials": 1,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        }
+      ],
+      "verdict": "REJECTED_FINAL_HOLD",
+      "reason": "透明な青緑の水面模様が主張し、固い氷・層・曇り・亀裂の立体感が不足。タイル境界の一部は白い光沢と反射で識別できる。",
+      "next": "原本再回収と既存履歴照合なしに追加回帰しない。",
+      "manualVisualReviewPerformed": true,
+      "runtimeGate": "NOT_RUN",
+      "khronosValidator": "NOT_RUN",
+      "fourSideViews": "INCOMPLETE",
+      "contactSha256": "a12b443f6b2613b8373c27b3e935a1bc44bd690221d0354ac91e67cd649de470"
+    },
+    "vegetation": {
+      "kind": "vegetation",
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "manualVisualReviewRequired": true,
+      "devicePerformanceVerified": false,
+      "sources": {
+        "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+        "bark": "https://polyhaven.com/a/island_tree_01"
+      },
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 4355640,
+          "sha256": "4f9f1c81f2743fcbde1bc0ab17e25d6519e159c8eba8acdd68bbbf2df8511adb",
+          "triangles": 10752,
+          "images": 6,
+          "materials": 2,
+          "meshes": 2,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "c3917d2ff1e11bdf48dfddc4f4aac315482848f6657d33874aca3f8251d4aaf9"
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "c0919b7528f16995fe3cccb2e3e83db3c58b4729e6b636f4713160758f901492"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 930696,
+          "sha256": "f19578a8056a90b907264c29cf4222d371d40fcdc098b45dee281beda0963b1b",
+          "triangles": 2928,
+          "images": 6,
+          "materials": 2,
+          "meshes": 2,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "9bd8e61b1605ed7e8ef3b35931b1f13dc5d76dc48069c705ad7429e6bfbd913b"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 298072,
+          "sha256": "b034e001bb38a2827ada36a7dfcc60b16b325a3ba2d512f0814f9d4641827a67",
+          "triangles": 1248,
+          "images": 6,
+          "materials": 2,
+          "meshes": 2,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "d696f865fe2405cc34d9cad08b154de52f1719157c616c2bbc10991a0fe0d7c3"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 2,
+            "skins": 0,
+            "animations": 0,
+            "materials": 2,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        }
+      ],
+      "verdict": "REJECTED_HOLD",
+      "reason": "近景でも葉量が少なく放射状の直線的な枝が目立つ。中遠景は葉がさらに減り、自然な樹冠密度と地面接地が不足。",
+      "next": "葉群の空間密度・二次枝・基部を再設計。履歴の残余照合後のみ次回可。",
+      "manualVisualReviewPerformed": true,
+      "runtimeGate": "NOT_RUN",
+      "khronosValidator": "NOT_RUN",
+      "fourSideViews": "INCOMPLETE",
+      "contactSha256": "41d14465b6fc79e3d6fc73700b029ffcd83897e0f3cf4d47403b24710ef2327e"
+    },
+    "guardrail": {
+      "kind": "guardrail",
+      "approved": false,
+      "placementAllowed": false,
+      "publicationAllowed": false,
+      "manualVisualReviewRequired": true,
+      "devicePerformanceVerified": false,
+      "sources": {
+        "door": "https://polyhaven.com/a/large_castle_door",
+        "stone": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)"
+      },
+      "lod": [
+        {
+          "file": "near.glb",
+          "bytes": 4613944,
+          "sha256": "7d56917ae2afb42f5ba3b16920674306e7a9d64c37fcc5d31ec0a4cfcfe0159d",
+          "triangles": 2244,
+          "images": 7,
+          "materials": 3,
+          "meshes": 3,
+          "level": "near",
+          "renders": [
+            {
+              "file": "near-front.jpg",
+              "sha256": "e70d4ea9ae8e4fb78b5d1cb61809adb01ecc5b4064225c2e6df3f8ef3bc509b6"
+            },
+            {
+              "file": "near-rear.jpg",
+              "sha256": "69dcbf461a58fa3ae23592e051584b3d65ea18931ebc36583d319fd51a6a923b"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "mid.glb",
+          "bytes": 3762200,
+          "sha256": "32f43cdf9a85ee619dd2ff2dad7780dcb0e7255d9d8ede6339a67d902f5f5707",
+          "triangles": 1252,
+          "images": 7,
+          "materials": 3,
+          "meshes": 3,
+          "level": "mid",
+          "renders": [
+            {
+              "file": "mid-front.jpg",
+              "sha256": "9df3e8e61b4ad754439f2c0a4351286bbfee81e4fa515268a391a5fc3f7902f5"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              512,
+              512
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        },
+        {
+          "file": "far.glb",
+          "bytes": 3040200,
+          "sha256": "bcb8a1ffacb58fa964ac66f418fc8610ba4618f60399ee728b2406ce7a69bef7",
+          "triangles": 356,
+          "images": 7,
+          "materials": 3,
+          "meshes": 3,
+          "level": "far",
+          "renders": [
+            {
+              "file": "far-front.jpg",
+              "sha256": "2bdb6f84670a888b6982686f17e380a0948ea894b83c8d0da8a6292a85caa480"
+            }
+          ],
+          "officialHeaderMetadataCheck": {
+            "meshes": 3,
+            "skins": 0,
+            "animations": 0,
+            "materials": 3,
+            "jointCounts": [],
+            "animationChannelCounts": [],
+            "morphTargetCounts": [
+              0,
+              0,
+              0
+            ],
+            "animationTargets": [],
+            "skinJointTotals": 0
+          },
+          "embeddedImageDimensions": [
+            [
+              1024,
+              1024
+            ],
+            [
+              1024,
+              1024
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1024,
+              1024
+            ]
+          ],
+          "binaryViewBoundsAndImages": "PASS"
+        }
+      ],
+      "verdict": "REJECTED_HOLD",
+      "reason": "断面・梁・支柱の構造改善は確認。ただし石脚の一部が診断地面外で露出し、木目の反復や金具の材質が不自然。遠景に1024px画像が残り約3MB、実地形・端末未検証。",
+      "next": "UV非反復化、地形追従、元JPEGの再符号化による全テクスチャLODを修正。履歴照合後のみ次回可。",
+      "manualVisualReviewPerformed": true,
+      "runtimeGate": "NOT_RUN",
+      "khronosValidator": "NOT_RUN",
+      "fourSideViews": "INCOMPLETE",
+      "contactSha256": "5fd5ee321f51a029d23f04aee67a752ff8f4b4903787aed5eaaf028816cbf834"
+    }
+  }
+}

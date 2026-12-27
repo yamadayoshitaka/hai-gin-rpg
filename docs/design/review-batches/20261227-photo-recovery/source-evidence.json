@@ -1,0 +1,410 @@
+{
+  "ice": {
+    "source": "ambientCG Ice002 (existing near GLB derivative; not original ZIP)",
+    "originalGlbSha256": "581218ab215b3760a46b80a2623182b8b7eda97cec4d0c073f5f1b503c94b62c",
+    "maps": {
+      "normal": {
+        "file": "ice/normal.jpg",
+        "sha256": "022424430bf3ffe7cf6b8bf84b9453cea5ff3bf7dc8f9db7447855664965b4ed"
+      },
+      "color": {
+        "file": "ice/color.jpg",
+        "sha256": "f0469705d1a2d857b76ca970f0516b0da153b4772d93befbc0f1a100ee96b7d6"
+      },
+      "arm": {
+        "file": "ice/arm.png",
+        "sha256": "427c400cf969752d1e2cff3588697de15e645982f452b6a6b0f708bdec4704a2"
+      }
+    }
+  },
+  "stone": {
+    "source": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)",
+    "originalGlbSha256": "d67602b1196d78ec7c23e3946b23943af5a6e03b0ce6255131ad16e82c79232b",
+    "maps": {
+      "normal": {
+        "file": "stone/normal.jpg",
+        "sha256": "7a433513a4a6b1fd78acdcc074048d38d70046e4716fc2b17cb17145b993f291"
+      },
+      "color": {
+        "file": "stone/color.jpg",
+        "sha256": "8f4282d7a79792152c6a7de27d88a279900362780dcdcb5e21de53744acf51df"
+      },
+      "arm": {
+        "file": "stone/arm.png",
+        "sha256": "c5610b03b2170ac1809db027c9dad410f48d266733ed059060051a88f73bf916"
+      }
+    }
+  },
+  "leaf": {
+    "source": "ambientCG LeafSet030 authentic photometric stereo CC0",
+    "artifact": 17889646412,
+    "maps": {
+      "color": {
+        "file": "leaf/color.jpg",
+        "sha256": "75cbd567c7afb462f623a562795af764fb4fb06747ead1fb5db6c29edc3ced65"
+      },
+      "normal": {
+        "file": "leaf/normal.jpg",
+        "sha256": "3a7a660220e9d7dbaaa66bf54d6ad5f0d819b0a5347f64721366cf040ef3cd34"
+      },
+      "roughness": {
+        "file": "leaf/roughness.jpg",
+        "sha256": "6e97a26832db13f5de783c2f5d886cfdb0dc87c6d0f846d42f8f762952c4870a"
+      },
+      "opacity": {
+        "file": "leaf/opacity.jpg",
+        "sha256": "09693f43e466ef8ab66d709147ad41820976c740acf14b91ea7665e07e459b75"
+      },
+      "rgba": {
+        "file": "leaf/rgba.png",
+        "sha256": "b43bd3a21f92d2786614d51bfefed32cb16b986cb354aaf5e0c383734bb6d299"
+      }
+    },
+    "regions": [
+      {
+        "sourceGrid": [
+          0,
+          0
+        ],
+        "uv": [
+          0.0146484375,
+          0.8154296875,
+          0.2451171875,
+          0.9541015625
+        ],
+        "pixelBounds": [
+          15,
+          47,
+          251,
+          189
+        ],
+        "aspectRatio": 1.6619718309859155
+      },
+      {
+        "sourceGrid": [
+          0,
+          1
+        ],
+        "uv": [
+          0.2587890625,
+          0.7998046875,
+          0.4931640625,
+          0.9384765625
+        ],
+        "pixelBounds": [
+          265,
+          63,
+          505,
+          205
+        ],
+        "aspectRatio": 1.6901408450704225
+      },
+      {
+        "sourceGrid": [
+          0,
+          2
+        ],
+        "uv": [
+          0.5166015625,
+          0.7919921875,
+          0.740234375,
+          0.9404296875
+        ],
+        "pixelBounds": [
+          529,
+          61,
+          758,
+          213
+        ],
+        "aspectRatio": 1.506578947368421
+      },
+      {
+        "sourceGrid": [
+          0,
+          3
+        ],
+        "uv": [
+          0.7578125,
+          0.7978515625,
+          0.9833984375,
+          0.9453125
+        ],
+        "pixelBounds": [
+          776,
+          56,
+          1007,
+          207
+        ],
+        "aspectRatio": 1.5298013245033113
+      },
+      {
+        "sourceGrid": [
+          1,
+          0
+        ],
+        "uv": [
+          0.017578125,
+          0.5654296875,
+          0.248046875,
+          0.7021484375
+        ],
+        "pixelBounds": [
+          18,
+          305,
+          254,
+          445
+        ],
+        "aspectRatio": 1.6857142857142857
+      },
+      {
+        "sourceGrid": [
+          1,
+          1
+        ],
+        "uv": [
+          0.26171875,
+          0.564453125,
+          0.49609375,
+          0.7001953125
+        ],
+        "pixelBounds": [
+          268,
+          307,
+          508,
+          446
+        ],
+        "aspectRatio": 1.7266187050359711
+      },
+      {
+        "sourceGrid": [
+          1,
+          2
+        ],
+        "uv": [
+          0.50390625,
+          0.55859375,
+          0.748046875,
+          0.6806640625
+        ],
+        "pixelBounds": [
+          516,
+          327,
+          766,
+          452
+        ],
+        "aspectRatio": 2.0
+      },
+      {
+        "sourceGrid": [
+          1,
+          3
+        ],
+        "uv": [
+          0.751953125,
+          0.5556640625,
+          0.994140625,
+          0.673828125
+        ],
+        "pixelBounds": [
+          770,
+          334,
+          1018,
+          455
+        ],
+        "aspectRatio": 2.049586776859504
+      },
+      {
+        "sourceGrid": [
+          2,
+          0
+        ],
+        "uv": [
+          0.025390625,
+          0.3134765625,
+          0.2353515625,
+          0.431640625
+        ],
+        "pixelBounds": [
+          26,
+          582,
+          241,
+          703
+        ],
+        "aspectRatio": 1.7768595041322315
+      },
+      {
+        "sourceGrid": [
+          2,
+          1
+        ],
+        "uv": [
+          0.25390625,
+          0.3134765625,
+          0.4931640625,
+          0.4365234375
+        ],
+        "pixelBounds": [
+          260,
+          577,
+          505,
+          703
+        ],
+        "aspectRatio": 1.9444444444444444
+      },
+      {
+        "sourceGrid": [
+          2,
+          2
+        ],
+        "uv": [
+          0.5068359375,
+          0.3173828125,
+          0.74609375,
+          0.443359375
+        ],
+        "pixelBounds": [
+          519,
+          570,
+          764,
+          699
+        ],
+        "aspectRatio": 1.8992248062015504
+      },
+      {
+        "sourceGrid": [
+          2,
+          3
+        ],
+        "uv": [
+          0.7685546875,
+          0.3173828125,
+          0.9736328125,
+          0.4248046875
+        ],
+        "pixelBounds": [
+          787,
+          589,
+          997,
+          699
+        ],
+        "aspectRatio": 1.9090909090909092
+      },
+      {
+        "sourceGrid": [
+          3,
+          0
+        ],
+        "uv": [
+          0.0205078125,
+          0.068359375,
+          0.2275390625,
+          0.17578125
+        ],
+        "pixelBounds": [
+          21,
+          844,
+          233,
+          954
+        ],
+        "aspectRatio": 1.9272727272727272
+      },
+      {
+        "sourceGrid": [
+          3,
+          1
+        ],
+        "uv": [
+          0.283203125,
+          0.0712890625,
+          0.47265625,
+          0.185546875
+        ],
+        "pixelBounds": [
+          290,
+          834,
+          484,
+          951
+        ],
+        "aspectRatio": 1.6581196581196582
+      },
+      {
+        "sourceGrid": [
+          3,
+          2
+        ],
+        "uv": [
+          0.5146484375,
+          0.0712890625,
+          0.744140625,
+          0.18359375
+        ],
+        "pixelBounds": [
+          527,
+          836,
+          762,
+          951
+        ],
+        "aspectRatio": 2.0434782608695654
+      },
+      {
+        "sourceGrid": [
+          3,
+          3
+        ],
+        "uv": [
+          0.7568359375,
+          0.0634765625,
+          0.986328125,
+          0.1806640625
+        ],
+        "pixelBounds": [
+          775,
+          839,
+          1010,
+          959
+        ],
+        "aspectRatio": 1.9583333333333333
+      }
+    ]
+  },
+  "door": {
+    "source": "https://polyhaven.com/a/large_castle_door",
+    "licenseReference": "https://polyhaven.com/license",
+    "captureMethodVerified": false,
+    "artifact": 17894541079,
+    "maps": {
+      "color": {
+        "file": "door/color.jpg",
+        "sha256": "06b9640df9702ceee23cfd042e858ca03b8c68818a691c55d4ea2a65258db97a"
+      },
+      "normal": {
+        "file": "door/normal.jpg",
+        "sha256": "297929524f3a2e6634543ec1c6f0278369d3649a2eba888fa3bf9caf72ab2af1"
+      },
+      "arm": {
+        "file": "door/arm.jpg",
+        "sha256": "2b1e832840d7393ac8a4d058630f8a8378254ad56f6601da08f1135851861955"
+      }
+    }
+  },
+  "bark": {
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "licenseReference": "https://polyhaven.com/license",
+    "captureMethodVerified": false,
+    "artifact": 17893814855,
+    "maps": {
+      "color": {
+        "file": "bark/color.jpg",
+        "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+      },
+      "normal": {
+        "file": "bark/normal.jpg",
+        "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+      },
+      "arm": {
+        "file": "bark/arm.jpg",
+        "sha256": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05"
+      }
+    }
+  }
+}
