@@ -1,0 +1,18 @@
+name: DEV2 mannequin rig joint limits QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/rig_joint_limits.py'
+      - 'dev2-modules/characters/mannequin/test_rig_joint_limits.py'
+      - 'dev2-modules/characters/mannequin/generate.py'
+      - '.github/workflows/dev2-mannequin-rig-limits.yml'
+permissions:
+  contents: read
+jobs:
+  rig-limits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd dev2-modules/characters/mannequin && python3 -m unittest -v test_rig_joint_limits test_body_parameters
