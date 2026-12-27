@@ -74,6 +74,9 @@ def main():
         if not p.exists():raise FileNotFoundError(p)
     a.out.mkdir(parents=True,exist_ok=True)
     best=json.loads(a.preset.read_text());best_score=None;history=[]
+    # Keep a stable starting point: an unsuccessful direction must not consume
+    # another full GLB build when its value is already clamped.
+    visited=set()
     reference_points=detect(a.reference)
     # Ten trials span independent facial regions before refining one axis twice.
     priority=[('shape','nose-width1',.04),('shape','mouth-scale-horiz',.03),
@@ -88,7 +91,13 @@ def main():
         if i:
             axis=priority[i-1] if i-1<len(priority) else CONTROLS[(i-1-len(priority))%len(CONTROLS)]
             if not mutate(trial,axis,1 if (i-1)%2==0 else -1):
-                raise ValueError(f'Optimization control unavailable: {axis}')
+                # The control may be at a bound; attempt the opposite direction.
+                if not mutate(trial,axis,-1 if (i-1)%2==0 else 1):
+                    raise ValueError(f'Optimization control unavailable or saturated: {axis}')
+        fingerprint=json.dumps(trial,sort_keys=True)
+        if fingerprint in visited:
+            raise ValueError(f'Duplicate candidate at iteration {i+1}; refusing redundant render')
+        visited.add(fingerprint)
         preset=d/'preset.json';preset.write_text(json.dumps(trial,indent=2))
         cmds=[[sys.executable,str(a.root/'make_textures.py'),'--assets',str(a.assets),'--preset',str(preset),'--out',str(d/'textures')],
               ['blender','-b','-t','4','--python-exit-code','1','-P',str(a.root/'generate_v4.py'),'--','--assets',str(a.assets),'--preset',str(preset),'--textures',str(d/'textures'),'--out',str(d),'--lod','0','--morph-set','none','--render'],
