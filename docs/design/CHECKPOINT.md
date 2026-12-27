@@ -1307,3 +1307,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - CI `52111112489`: all seven lanes succeeded (technical workflow only).
 - `d1ef1c98`: removed blind r2-r5 regeneration loop; revisions 2-5 now blocked until actual rendered images receive human photoreal review. This intentionally prevents false claims of five genuine visual regression attempts.
 - Ledger change distinguishes generated prototypes from human-reviewed redesign attempts. No approval or 2D save inferred.
+
+### 2026-12-27 Per-candidate photoreal review evidence queue
+- `52112160081`: seven-lane V2 CI success including vegetation, with human-review hold enabled.
+- `61048b77`: `v2_photoreal_review_queue.py` generates fail-closed review queue keyed to real PNG SHA256, per-candidate image diagnostics, mobile flags and proposed repairs. No approval or 2D save.
+- `a3912daa`: workflow builds baseline and revision-1 queues for each independent lane and includes them in existing evidence artifacts. Await CI confirmation and actual image review.
