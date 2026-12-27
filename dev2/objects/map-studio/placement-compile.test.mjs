@@ -245,3 +245,11 @@ test('direct 2D compiler rejects unapproved world tiles even if a caller bypasse
  const bad={id:'unapproved',categoryId:'map_tile',status:'candidate',approved:false,placementAllowed:false,model:'candidates/unapproved/near.glb',collision:{walkable:true}};
  assert.throws(()=>compilePlacements([p('unapproved',0,0,0)],new Map([['unapproved',bad]]),{width:1,height:1}),/配置可能な地形がありません/);
 });
+
+test('map tile with missing explicit approval is rejected by both selector and direct compiler',()=>{
+ const missing={...row('missing-approval')};
+ delete missing.approved;
+ assert.equal(mapPreviewObjects({items:[missing]}).has(missing.id),false);
+ const direct={...missing,model:'candidates/missing-approval/near.glb'};
+ assert.throws(()=>compilePlacements([p(direct.id,0,0,0)],new Map([[direct.id,direct]]),{width:1,height:1}),/配置可能な地形がありません/);
+});
