@@ -30,3 +30,8 @@
 - Run `52080673718` は `success`。Artifact `17964860288`（約11.6 MB、SHA256 `76221365846b9cb831e74ed3b4ab7840096c0533a2c5facc909a94c22f04b149`）を取得・展開。PNG18枚と `report.json` 1件を確認。
 - 目視：ガードレール近中遠×正面/側面/上面は単体形状を確認。低木近中遠×3視点は葉と枝の形状を確認。ただし全体が小さく、平坦な地面と単一個体のため実地形接地・連続配置・道路勾配・曲線・接続・衝突は判定不可。低木の遠景シルエットと葉の見え方も実際のゲーム視距離での確認が必要。
 - `report.json` の6LODはすべて `PENDING_MANUAL_TERRAIN_REVIEW`、`approved=false`、`devicePerformanceVerified=false`。全体も `formalApproval=false`、`placementAllowed=false`。これは形式・単体視点のQA成功であり、**実地形/端末QAゲートは未合格（証拠不足）**。正式承認0、配置0を維持。
+
+## 2026-12-27 並列・非破壊の数値地形QA追加
+- `nature/audit_candidate_terrain_geometry.py` (`01bd8954`)：2候補×近中遠6GLBの原本座標、境界、三角形数、起伏・傾斜を持つ合成高さ関数の6地点における未補正接地差をJSON出力。元GLBやマスタ、2D正本を変更しない。
+- `.github/workflows/dev2-candidate-terrain-qa.yml` (`e225199b`) に独立 `terrain-geometry-qa` jobを追加し、従来の18画像レンダリングjobと並列化。Artifactsは分離、両方未承認。
+- これは**数値診断のみ**であり、実2D地形での接地・道路曲線/継手・当たり判定・Pixel 8a性能の合格を意味しない。新workflowのRun成功とArtifact内容は未確認。回帰回数は変更しない。
