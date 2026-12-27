@@ -11,6 +11,7 @@ on:
       - 'dev2-modules/objects/map-tiles/v2_review_gate.py'
       - 'dev2-modules/objects/map-tiles/create_v2_review_sheet.py'
       - 'dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh'
+      - 'dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py'
 permissions:
   contents: read
   actions: read
@@ -52,6 +53,11 @@ jobs:
       - name: Build current-commit isolated V2 candidate GLBs
         run: |
           blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/v2" --lane "${{ matrix.lane }}"
+      - name: Audit current GLBs for mobile capacity LOD PBR and draw calls
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$RUNNER_TEMP/v2" --output "$RUNNER_TEMP/v2/mobile-preflight.json" --lane "$LANE"
       - name: Run free five-attempt technical image screening and render correction
         env:
           V2_INPUT: ${{ runner.temp }}/v2
