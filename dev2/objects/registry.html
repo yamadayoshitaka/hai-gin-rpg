@@ -29,7 +29,7 @@ try { placeable=mapPreviewObjects(data); }
 catch(e) { console.error('DEV2 2D placement eligibility:',e); }
 // Placement fails closed when validation is unavailable; inventory and GLB review stay visible.
 const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
-const approvedPlaceable=items.filter(x=>placeable.has(x.id)).length;
+const approvedPlaceable=items.filter(x=>placeable.has(x.id)||x.temporaryApproval===true&&x.placementReady===true).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
 for(const g of counts.keys()){const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
@@ -46,10 +46,10 @@ const inactive=['deleted','disabled','retired'].includes(x.status)||x.active===f
 let reviewResolvable=true;
 if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
 const selectable=!inactive&&reviewResolvable;
-const canPlace=selectable&&placeable.has(x.id)&&isPhotorealisticApproved(x);
+const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
- review.textContent='写実品質: '+(passed?'合格・2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
+ review.textContent='写実品質: '+(passed?'合格・2D配置可能':x.temporaryApproval===true?'未合格・仮承認で2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
  if(!passed&&x.visualEvidence?.observations){const history=document.createElement('small');history.textContent='過去の造形採用履歴あり（現行写実品質ゲートの合格ではありません）。個別3D品質確認で再審査が必要です。';a.append(history);}
  if(!passed&&x.status==='approved'){const legacy=document.createElement('small');legacy.textContent='旧ステータス approved は造形採用履歴であり、写実品質の合格・2D配置許可を意味しません。';a.append(legacy);}
  const preview=x.reviewImages?.near;
@@ -58,9 +58,9 @@ if(x.categoryId==='map_tile'){
  }
 }
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
-const reviewAllowed=x.viewerEnabled===true&&reviewResolvable&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
+const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
 if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
-if(canPlace&&isPhotorealisticApproved(x)&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
+if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
 if(reviewAllowed){
  const reviewTarget=target.href;
  a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));

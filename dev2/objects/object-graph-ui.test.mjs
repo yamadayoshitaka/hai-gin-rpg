@@ -251,16 +251,16 @@ test('every inventory GLB quality link targets dedicated viewer, never physics e
  assert(page.includes("target.searchParams.set('v','20261225-review-route-2')"));
  assert(page.includes('個別GLB品質確認（物理検証とは別）'));
  assert(!page.includes("reviewTarget='./unified/engine/index.html"));
- assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
+ assert(page.includes("if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
 });
 
 test('inactive tree candidates remain in GLB review and JPG evidence gallery, not 2D',()=>{
  const page=read('registry.html');const viewer=read('viewer.html');
  assert(page.includes('graph.resolve(x.id,{allowCandidate:true}).ok'));
   assert(page.includes('let reviewResolvable=true;'));
-  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)&&isPhotorealisticApproved(x)'));
+  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x))'));
  assert(page.includes('const candidateReview=x.status===\'candidate\'&&x.viewerEnabled===true'));
- assert(page.includes('if(canPlace&&isPhotorealisticApproved(x)'));
+ assert(page.includes("if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
  assert(viewer.includes('(?:jpg|png)'));
  const registry=JSON.parse(read('registry.json'));
  for(const id of ['NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']){
@@ -298,7 +298,7 @@ test('all candidate objects are viewer-only, including furniture and guardrails'
 
 test('inventory review links use registered GLB path and graph for every category',()=>{
  const page=read('registry.html');
- assert(page.includes('const reviewAllowed=x.viewerEnabled===true&&reviewResolvable'));
+ assert(page.includes('const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)'));
  assert(page.includes("typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string'"));
  assert(page.includes('if(reviewAllowed){'));
  assert(page.includes("const reviewTarget=target.href"));

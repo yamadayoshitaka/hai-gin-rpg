@@ -2111,6 +2111,2316 @@
       "materialLicense": "CC0-1.0",
       "redesignOf": "NATURE_REBUILD_SHRUB_REVISION",
       "temporaryApproval": true
+    },
+    {
+      "id": "P1_GRAVEL_V1",
+      "name": "WORLD_TILE_GRAVEL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRAVEL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FARMLAND_V1",
+      "name": "WORLD_TILE_FARMLAND（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FARMLAND_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_WETLAND_V1",
+      "name": "WORLD_TILE_WETLAND（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_WETLAND_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_MOSS_GROUND_V1",
+      "name": "WORLD_TILE_MOSS_GROUND（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_GROUND_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_LEAF_LITTER_V1",
+      "name": "WORLD_TILE_LEAF_LITTER（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LEAF_LITTER_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_VOLCANIC_ASH_V1",
+      "name": "WORLD_TILE_VOLCANIC_ASH（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VOLCANIC_ASH_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_DUNE_V1",
+      "name": "WORLD_TILE_DUNE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DUNE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_BOULDER_V1",
+      "name": "WORLD_TILE_BOULDER（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BOULDER_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SMALL_STONE_V1",
+      "name": "WORLD_TILE_SMALL_STONE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SMALL_STONE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROCK_CLUSTER_V1",
+      "name": "WORLD_TILE_ROCK_CLUSTER（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROCK_CLUSTER_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_GIANT_BOULDER_V1",
+      "name": "WORLD_TILE_GIANT_BOULDER（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GIANT_BOULDER_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SNOW_MOUNTAIN_V1",
+      "name": "WORLD_TILE_SNOW_MOUNTAIN（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_MOUNTAIN_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_VALLEY_V1",
+      "name": "WORLD_TILE_VALLEY（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_VALLEY_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_MOUNTAIN_PASS_V1",
+      "name": "WORLD_TILE_MOUNTAIN_PASS（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_PASS_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_NATURAL_SLOPE_V1",
+      "name": "WORLD_TILE_NATURAL_SLOPE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_SLOPE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_CUT_SLOPE_V1",
+      "name": "WORLD_TILE_CUT_SLOPE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CUT_SLOPE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_PLATEAU_V1",
+      "name": "WORLD_TILE_PLATEAU（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PLATEAU_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIDGE_V1",
+      "name": "WORLD_TILE_RIDGE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIDGE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RAVINE_V1",
+      "name": "WORLD_TILE_RAVINE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RAVINE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FERN_V1",
+      "name": "WORLD_TILE_FERN（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FERN_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_DEAD_TREE_V1",
+      "name": "WORLD_TILE_DEAD_TREE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FALLEN_TREE_V1",
+      "name": "WORLD_TILE_FALLEN_TREE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_STUMP_V1",
+      "name": "WORLD_TILE_STUMP（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_REED_V1",
+      "name": "WORLD_TILE_REED（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_REED_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_MOSS_V1",
+      "name": "WORLD_TILE_MOSS（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOSS_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FALLEN_LEAVES_V1",
+      "name": "WORLD_TILE_FALLEN_LEAVES（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_LEAVES_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_OCEAN_V1",
+      "name": "WORLD_TILE_OCEAN（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_OCEAN_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_LAKE_V1",
+      "name": "WORLD_TILE_LAKE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_LAKE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_POND_V1",
+      "name": "WORLD_TILE_POND（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_POND_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_STREAM_V1",
+      "name": "WORLD_TILE_STREAM（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STREAM_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SHORELINE_V1",
+      "name": "WORLD_TILE_SHORELINE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORELINE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SURF_V1",
+      "name": "WORLD_TILE_SURF（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SURF_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_COASTAL_REEF_V1",
+      "name": "WORLD_TILE_COASTAL_REEF（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_REEF_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIVERBANK_V1",
+      "name": "WORLD_TILE_RIVERBANK（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVERBANK_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_COASTAL_CLIFF_V1",
+      "name": "WORLD_TILE_COASTAL_CLIFF（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COASTAL_CLIFF_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ISLAND_LANDFORM_V1",
+      "name": "WORLD_TILE_ISLAND_LANDFORM（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ISLAND_LANDFORM_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIVER_SOURCE_V1",
+      "name": "WORLD_TILE_RIVER_SOURCE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_SOURCE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_CURVE_V1",
+      "name": "WORLD_TILE_ROAD_CURVE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CURVE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_JUNCTION_V1",
+      "name": "WORLD_TILE_ROAD_JUNCTION（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_JUNCTION_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_MOUNTAIN_TRAIL_V1",
+      "name": "WORLD_TILE_MOUNTAIN_TRAIL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MOUNTAIN_TRAIL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_EMBANKMENT_V1",
+      "name": "WORLD_TILE_ROAD_EMBANKMENT（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_EMBANKMENT_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_CUT_V1",
+      "name": "WORLD_TILE_ROAD_CUT（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_CUT_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_BRIDGE_V1",
+      "name": "WORLD_TILE_BRIDGE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_BRIDGE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FORD_V1",
+      "name": "WORLD_TILE_FORD（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FORD_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_STEPPING_STONES_V1",
+      "name": "WORLD_TILE_STEPPING_STONES（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STEPPING_STONES_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_GRAVEL_V1",
+      "name": "WORLD_TILE_ROAD_GRAVEL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_GRAVEL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_PATH_FOOT_V1",
+      "name": "WORLD_TILE_PATH_FOOT（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_PATH_FOOT_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_GRASS_SOIL_V1",
+      "name": "WORLD_TILE_GRASS_SOIL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_GRASS_ROCK_V1",
+      "name": "WORLD_TILE_GRASS_ROCK（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_ROCK_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SAND_OCEAN_V1",
+      "name": "WORLD_TILE_SAND_OCEAN（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SAND_OCEAN_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SNOW_ROCK_V1",
+      "name": "WORLD_TILE_SNOW_ROCK（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SNOW_ROCK_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SOIL_WATER_V1",
+      "name": "WORLD_TILE_SOIL_WATER（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FOREST_GRASS_V1",
+      "name": "WORLD_TILE_FOREST_GRASS（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FOREST_GRASS_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_MUD_GRASS_V1",
+      "name": "WORLD_TILE_MUD_GRASS（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_MUD_GRASS_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_CLIFF_SLOPE_V1",
+      "name": "WORLD_TILE_CLIFF_SLOPE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CLIFF_SLOPE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_COAST_INLAND_V1",
+      "name": "WORLD_TILE_COAST_INLAND（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_COAST_INLAND_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIVER_TURN_V1",
+      "name": "WORLD_TILE_RIVER_TURN（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_TURN_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIVER_JUNCTION_V1",
+      "name": "WORLD_TILE_RIVER_JUNCTION（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_JUNCTION_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_RIVER_WATERFALL_V1",
+      "name": "WORLD_TILE_RIVER_WATERFALL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_RIVER_WATERFALL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_ROAD_SLOPE_V1",
+      "name": "WORLD_TILE_ROAD_SLOPE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_ROAD_SLOPE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SHORE_REEF_V1",
+      "name": "WORLD_TILE_SHORE_REEF（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SHORE_REEF_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_DRIFTWOOD_V1",
+      "name": "WORLD_TILE_DRIFTWOOD（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DRIFTWOOD_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_CAVE_ENTRANCE_V1",
+      "name": "WORLD_TILE_CAVE_ENTRANCE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_CAVE_ENTRANCE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_NATURAL_CAVE_WALL_V1",
+      "name": "WORLD_TILE_NATURAL_CAVE_WALL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_NATURAL_CAVE_WALL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_EROSION_RILL_V1",
+      "name": "WORLD_TILE_EROSION_RILL（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_EROSION_RILL_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_SCATTERED_PEBBLES_V1",
+      "name": "WORLD_TILE_SCATTERED_PEBBLES（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_SCATTERED_PEBBLES_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
     }
   ]
 }
