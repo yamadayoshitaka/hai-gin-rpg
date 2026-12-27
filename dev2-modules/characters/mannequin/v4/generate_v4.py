@@ -146,7 +146,16 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
             v=[];f=[]
             # Continuous eyelid margin tube: uses the morphed anatomical lash-root guide.
             # This fills visible gaps without changing the underlying face topology.
-            margin_pts=[Vector((float(r[0]),float(r[1])-.00045,float(r[2]))) for r in roots]
+            eye_radius=float(cfg.get('eye_radius_'+side,1.))
+            if not .85<=eye_radius<=1.15:raise ValueError('eye radius '+side)
+            eye_center=Vector(rig.data.bones['eye.'+side].head_local)
+            margin_pts=[]
+            for r in roots:
+                pt=Vector((float(r[0]),float(r[1])-.00045,float(r[2])))
+                # Generic eye-radius follow: preserve corner anchors, move central rim smoothly.
+                weight=math.sin(math.pi*min(1.,max(0.,len(margin_pts)/max(1,len(roots)-1))))**2
+                pt+=Vector((0.,0.,(eye_radius-1.)*(pt.z-eye_center.z)*weight))
+                margin_pts.append(pt)
             margin_r=[.00055 if upper else .00040 for _ in margin_pts]
             add_strand(v,f,margin_pts,margin_r,6)
             for i in range(count):
@@ -158,12 +167,14 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
                 add_strand(v,f,pts,[.00018*(1-u*.91) for u in np.linspace(0,1,6)],4)
             o=mesh('Lashes_'+key,v,f,mat);bind(o,rig,fixed='head');o['controls']=json.dumps(opt);ret.append(o)
         opt=cfg.get('brows',{}).get(side,{});count=int(opt.get('count',100));th=float(opt.get('thickness',.005));height=float(opt.get('height',.003));arch=float(opt.get('arch',.004));L=float(opt.get('length',.004))
+        brow_width=float(opt.get('width',.047));brow_offset=float(opt.get('offset',0.));brow_peak=float(opt.get('peak',.55))
+        if not .025<=brow_width<=.070 or not -.012<=brow_offset<=.012 or not .3<=brow_peak<=.75:raise ValueError('brow guide')
         if not 20<=count<=250 or not .001<=th<=.009 or not -.010<=height<=.012 or not -.005<=arch<=.012 or not .001<=L<=.009:raise ValueError('brow')
         v=[];f=[]
         # Anatomical brow guide: continuous, surface-projected root path.
         # Hermite interpolation avoids the sharp central peak of a fixed sine arch.
         def brow_guide(t):
-            knots=((0.,0.),(.24,.28),(.55,1.),(.79,.50),(1.,0.))
+            knots=((0.,0.),(.24,.28),(brow_peak,1.),(.79,.50),(1.,0.))
             for k in range(len(knots)-1):
                 t0,h0=knots[k];t1,h1=knots[k+1]
                 if t<=t1:
@@ -173,7 +184,7 @@ def lash_brow(world,groups,rig,bvh,cfg,mat):
             return 0.
         for i in range(count):
             t=(i+.5)/count
-            x=ec.x+s*(t-.5)*.047
+            x=ec.x+s*((t-.5)*brow_width+brow_offset)
             taper=max(.12,math.sin(math.pi*t)**.65)
             z=ec.z+.020+height+arch*brow_guide(t)
             # Two interleaved follicle rows give continuous brow coverage.
@@ -282,7 +293,10 @@ def main():
     o=mesh('ContinuousBody',world[ids],f,skin,uv,fu);wreport=bind(o,rig,ids,wt);assert wreport['fallback']==0
     bvh=BVHTree.FromPolygons([Vector(x) for x in world[ids]],f,all_triangles=False)
     e=material('Eye_PhotoTexture',(.72,.71,.64),.23,texture/'eye_albedo.png',texture/'eye_normal.png',texture/'eye_roughness.png');eye_meshes=pose_eye_mesh(data,raw,q,ground,scale,rig,e,cfg.get('eye',{}))
-    lash=material('Lash_Brow',(.027,.016,.010),.53);secondary=lash_brow(world,groups,rig,bvh,cfg,lash)
+    lash=material('Lash_Brow',(.027,.016,.010),.53)
+    face_cfg=dict(cfg);face_cfg['eye_radius_L']=cfg.get('eye',{}).get('radius_L',1.)
+    face_cfg['eye_radius_R']=cfg.get('eye',{}).get('radius_R',1.)
+    secondary=lash_brow(world,groups,rig,bvh,face_cfg,lash)
     toothmat=material('Teeth',(.82,.75,.61),.31);tonguemat=material('Tongue',(.39,.12,.14),.51)
     oral=cfg.get('oral',{});oralobjs=[]
     for name,group,mat,axes in [('UpperTeeth','helper-upper-teeth',toothmat,(oral.get('upper_teeth_width',1),1,oral.get('upper_teeth_height',1))),('LowerTeeth','helper-lower-teeth',toothmat,(oral.get('lower_teeth_width',1),1,oral.get('lower_teeth_height',1))),('Tongue','helper-tongue',tonguemat,(oral.get('tongue_width',1),oral.get('tongue_length',1),oral.get('tongue_height',1)))]:
