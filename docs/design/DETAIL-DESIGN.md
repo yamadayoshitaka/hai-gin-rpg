@@ -1,3 +1,8 @@
+## 2026-12-28 — Phase1 198枠の先行仮登録（正式品質承認と分離）
+- `dev2-modules/objects/map-tiles/phase1-temporary-catalog.json` に66種類×3 LOD=198枠を永続化（58abcec2）。候補IDは既存V1を継承し、正式registry 28件は変更しない。各LODの実GLBパスは未検証のためnull、placementReady=false。正式 photorealApproved=false。
+- 既存2Dのコンボはこの仮承認台帳を読込（a7d4be9b）、各名称に「（仮）」を付け、実GLB未接続には「［GLB未接続］」を表示。未接続候補は配置可能資産mapに含めず、偽のGLB参照を生成しない。
+- 完了：66候補の仮登録と2Dコンボの表示コード。未完了：198実GLB照合・紐付け、実ブラウザ表示、2D保存、3D公開。GLBが接続された候補から順次配置可能化する。品質改善・正式承認はその後も独立して進める。
+
 ## 2026-12-28 — 198 GLB記録と仮承認2D統合の再監査（追記）
 - 過去のV1 CIには66候補×3 LOD=198 GLBと198 PNGの生成成功記録がある。一方、現行のsource-backed実ファイルSHA照合は7候補×3 LOD=21 GLBであり、V1の198個すべての現物・出典・再読込レンダーは未再検証。198の生成記録を否定せず、21の検証数と混同しない。
 - dev2-objects registry.json は28候補（map_tile 26、その他2）。2026-12-28の開発変更 aee6cde4 で28件に temporaryApproval=true を設定、object-graph.mjs dcbc894a で仮承認候補を既存2D/3Dの選択候補に含め、map-studio/index.html b67cf3a6 で名称末尾に「（仮）」を付与。正式 approved=false と品質審査フラグは維持。専用仮承認プレビュー画面は削除済み。
