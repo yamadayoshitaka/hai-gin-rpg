@@ -125,6 +125,14 @@ def main():
         try:
             with (d/'process.log').open('w') as log:
                 for cmd in cmds:subprocess.run(cmd,cwd=a.root,stdout=log,stderr=subprocess.STDOUT,check=True)
+            if a.photo_mapping is not None:
+                bake_report=d/'textures'/'skin_photo_bake_report.json'
+                bake_mask=d/'textures'/'skin_photo_coverage.png'
+                if not bake_report.is_file() or not bake_mask.is_file():
+                    raise FileNotFoundError('Photo UV bake report or coverage mask')
+                bake_info=json.loads(bake_report.read_text())
+                if not 0 < bake_info.get('coverage_fraction',0) <= 1:
+                    raise ValueError('Empty or invalid photo UV bake coverage')
             glb=d/'mannequin_v4_lod0.glb';front=d/'face_front_glb.png'
             if not glb.is_file() or glb.stat().st_size==0 or not front.is_file() or front.stat().st_size==0:
                 raise FileNotFoundError('actual nonempty GLB or frontal render')
