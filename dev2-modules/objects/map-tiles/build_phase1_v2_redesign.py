@@ -58,7 +58,7 @@ for item in items:
      'FARMLAND':[(.18,.105,.055),(.29,.18,.085),(.13,.09,.055)],
      'WETLAND':[(.12,.16,.09),(.22,.20,.12),(.09,.12,.10)],
      'MOSS_GROUND':[(.07,.17,.055),(.16,.28,.085),(.23,.22,.12)],
-     'FALLEN_LEAVES':[(.31,.15,.055),(.48,.26,.07),(.20,.12,.055)],
+     'LEAF_LITTER':[(.31,.15,.055),(.48,.26,.07),(.20,.12,.055)],
      'VOLCANIC_ASH':[(.10,.10,.105),(.18,.18,.18),(.24,.22,.21)],
      'DUNE':[(.58,.43,.23),(.72,.59,.35),(.47,.33,.17)]}
     colors=palette.get(key,[(.22,.18,.12),(.30,.25,.17),(.18,.16,.12)])
@@ -71,14 +71,14 @@ for item in items:
      poly.material_index=1+(0 if v<-.35 else 1 if v<.65 else 2)
     # Surface scatter uses actual meshes, LOD-scaled and seeded deterministically.
     scatter_n=int((90 if lod=='near' else 28 if lod=='mid' else 7))
-    if key in ('GRAVEL','VOLCANIC_ASH','FALLEN_LEAVES','MOSS_GROUND','WETLAND','FARMLAND'):
+    if key in ('GRAVEL','VOLCANIC_ASH','LEAF_LITTER','MOSS_GROUND','WETLAND','FARMLAND'):
      for k in range(scatter_n):
       x=rng.uniform(-1.85,1.85);y=rng.uniform(-1.85,1.85)
       z=amplitude*math.sin(x*1.4+y*.35)*math.cos(y*.9)+.025*math.sin(7*x+3*y)
       if key in ('GRAVEL','VOLCANIC_ASH'):
        r=rng.uniform(.035,.095)
        ico((x,y,z+r*.3),(r,r*.7,r*.35),mats[k%3],1);count+=1
-      elif key=='FALLEN_LEAVES':
+      elif key=='LEAF_LITTER':
        r=rng.uniform(.065,.15)
        o=cube((x,y,z+.02),(r,r*.5,.009),mats[k%3]);o.rotation_euler.z=rng.random()*6.28;count+=1
       elif key in ('WETLAND','MOSS_GROUND'):
