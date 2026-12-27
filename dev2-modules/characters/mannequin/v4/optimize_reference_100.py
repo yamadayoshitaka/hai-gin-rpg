@@ -88,6 +88,7 @@ def main():
     for i in range(a.iterations):
         d=a.out/('iteration_%03d'%(i+1));d.mkdir(exist_ok=True)
         trial=copy.deepcopy(best)
+        axis=None
         if i:
             # Deterministic fallback avoids a full GLB render of an already
             # visited candidate, including when a control is saturated.
@@ -134,7 +135,7 @@ def main():
             # Landmark accuracy is primary. A failed detector aborts the iteration.
             # A common objective for ALL trials avoids giving hair candidates
             # an artificial score bonus. Image terms are coarse proxies only.
-            hair_trial = bool(i and axis[0]=='hair')
+            hair_trial = bool(axis is not None and axis[0]=='hair')
             value=-(metrics['landmark_mean'] + .2*metrics['groups']['contour'])
             value += .025*photometric + .015*geometric
             improved=best_score is None or value>best_score
