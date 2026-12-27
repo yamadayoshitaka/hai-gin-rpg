@@ -163,6 +163,8 @@ try{
   if(!transferred||!Array.isArray(transferred.sourcePlacements))throw Error('2D画面から再度3D表示してください');
   source={...transferred,placements:transferred.sourcePlacements};
  }else source=await fetch('./'+layout,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('2D正本取得失敗');return r.json()});
+ if(!Array.isArray(source.placements)||source.placements.length===0)throw Error('エリンドル配置0件。旧マップを表示せず停止します');
+ const sourceLabel=document.createElement('div');sourceLabel.id='erindor-source-proof';sourceLabel.style.cssText='padding:5px 12px;font-size:13px;color:#b7f5d4;background:#18302d';sourceLabel.textContent='エリンドル再構成（初期28件）／読み込んだ配置 '+source.placements.length+' 件／'+(params.get('editor')==='1'?'2D保存データ':'GitHub正本');document.querySelector('header')?.after(sourceLabel);
  const data=compilePlacements(source.placements,assets,{width:source.width,height:source.height,cellSizeM:source.cellSizeM,world:source.world});
  if(data.diagnostics.length)throw Error('2D・共通マスタ不整合: '+JSON.stringify(data.diagnostics.slice(0,3)));
  attachPerson(data);
