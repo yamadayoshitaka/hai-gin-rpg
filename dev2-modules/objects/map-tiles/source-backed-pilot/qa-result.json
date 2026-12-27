@@ -1,0 +1,867 @@
+{
+  "glbCount": 30,
+  "candidateCount": 7,
+  "integrityPassed": true,
+  "visualApproval": false,
+  "devicePerformanceVerified": false,
+  "records": [
+    {
+      "candidate": "P1_BOULDER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 11990,
+      "bytes": 3291288,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_BOULDER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 3990,
+      "bytes": 334456,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_BOULDER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 1490,
+      "bytes": 123112,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FERN_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 784,
+      "bytes": 1611200,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FERN_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 784,
+      "bytes": 321024,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FERN_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 784,
+      "bytes": 118212,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 6608,
+      "bytes": 4733328,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 1672,
+      "bytes": 889280,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 368,
+      "bytes": 219152,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "near",
+      "triangles": 8508,
+      "bytes": 4423204,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "mid",
+      "triangles": 2602,
+      "bytes": 934708,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_FOREST_GRASS_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "far",
+      "triangles": 958,
+      "bytes": 245108,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_LEAF_LITTER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 4608,
+      "bytes": 3537936,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_LEAF_LITTER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 1152,
+      "bytes": 881904,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_LEAF_LITTER_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 288,
+      "bytes": 213136,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 6608,
+      "bytes": 4912660,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 1672,
+      "bytes": 970316,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 368,
+      "bytes": 243044,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "near",
+      "triangles": 8508,
+      "bytes": 4602492,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "mid",
+      "triangles": 2602,
+      "bytes": 1015732,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_PATH_FOOT_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "far",
+      "triangles": 958,
+      "bytes": 269000,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 9456,
+      "bytes": 4909384,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 3624,
+      "bytes": 918372,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 1456,
+      "bytes": 235976,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "near",
+      "triangles": 9456,
+      "bytes": 4909384,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "mid",
+      "triangles": 3624,
+      "bytes": 918368,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_RIVERBANK_V3_SOURCE_REDESIGN",
+      "revision": 2,
+      "lod": "far",
+      "triangles": 1456,
+      "bytes": 235976,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_SCATTERED_PEBBLES_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "near",
+      "triangles": 10768,
+      "bytes": 4845644,
+      "textureDimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_SCATTERED_PEBBLES_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "mid",
+      "triangles": 3864,
+      "bytes": 899060,
+      "textureDimensions": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    {
+      "candidate": "P1_SCATTERED_PEBBLES_V3_SOURCE_REDESIGN",
+      "revision": 1,
+      "lod": "far",
+      "triangles": 1422,
+      "bytes": 226652,
+      "textureDimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    }
+  ]
+}

@@ -1,127 +1,103 @@
-name: DEV2 V2 refreshed seven-lane build and visual QA
+name: DEV2 198 source-backed photoreal repair and review
 on:
   workflow_dispatch:
     inputs:
       lane:
-        description: 'Run only this lane; all runs all seven lanes'
+        description: Independent evidence lane (not automatic approval)
         required: true
-        default: 'all'
         type: choice
+        default: all
         options: [all, terrain, relief, vegetation, water, road, transition, detail]
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-tiles/source-backed-pilot/**'
+      - '.github/workflows/dev2-phase1-v2-visual-evidence.yml'
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: dev2-198-source-review-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  render:
+  review:
+    if: github.ref_name == 'dev2-objects'
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 7
       matrix:
-        lane: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.lane != 'all' && format('["{0}"]', inputs.lane) || '["terrain","relief","vegetation","water","road","transition","detail"]') }}
+        include:
+          - {lane: terrain, candidate: LEAF_LITTER, revision: 1, sources: '17887156598'}
+          - {lane: relief, candidate: BOULDER, revision: 1, sources: '17892448131'}
+          - {lane: vegetation, candidate: FERN, revision: 1, sources: '17897414744'}
+          - {lane: water, candidate: RIVERBANK, revision: 2, sources: '17887276669 17896046426'}
+          - {lane: road, candidate: PATH_FOOT, revision: 2, sources: '17887156598 17887276669 17898651847'}
+          - {lane: transition, candidate: FOREST_GRASS, revision: 2, sources: '17887156598 17886963789 17898651847'}
+          - {lane: detail, candidate: SCATTERED_PEBBLES, revision: 1, sources: '17887276669 17896046426'}
     steps:
       - uses: actions/checkout@v4
-      - name: Block unverified photoreal sources before mass generation
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
+      - name: Reuse existing Python dependencies
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
+        run: python3 -c 'import PIL,numpy' || python3 -m pip install --break-system-packages pillow numpy
+      - name: Restore only candidate-specific real source artifacts with bounded technical retry
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
         env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          python3 dev2-modules/objects/map-tiles/v2_photoreal_source_gate.py \
-            --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json \
-            --sources dev2-modules/objects/map-tiles/phase1-v2-photoreal-sources.json \
-            --lane "$LANE"
-      - name: Fail closed unless actual vision model is configured
-        env:
-          V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
-          V2_VISION_MODEL: ${{ vars.V2_VISION_MODEL }}
-        run: |
-          test -n "$V2_VISION_ENDPOINT" && test -n "$V2_VISION_MODEL" || {
-            echo "::error::AI shape self-repair requires configured V2_VISION_ENDPOINT and V2_VISION_MODEL"
-            exit 1
-          }
-      - name: Reuse Blender if available (bounded apt mirror retries)
-        timeout-minutes: 35
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SOURCE_IDS: ${{ matrix.sources }}
+          CANDIDATE: ${{ matrix.candidate }}
         run: |
           set -euo pipefail
-          apt_install() {
-            local packages=("$@")
-            if timeout 540s sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends "${packages[@]}"; then
-              return 0
+          mkdir -p "$RUNNER_TEMP/artifacts" "$RUNNER_TEMP/materials"
+          for id in $SOURCE_IDS; do
+            d="$RUNNER_TEMP/artifacts/github-actions-artifact-$id"
+            mkdir -p "$d"
+            ok=0
+            for attempt in 1 2 3; do
+              if gh api "repos/$REPO/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip" && unzip -tq "$RUNNER_TEMP/$id.zip"; then
+                ok=1; break
+              fi
+              sleep "$((attempt*5))"
+            done
+            if [ "$ok" != 1 ]; then
+              echo "::error::Verified source $id unavailable; no candidate or revision generated."
+              exit 1
             fi
-            echo "::warning::APT initial attempt failed; refresh package indexes and retry with bounded network timeouts"
-            timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
-            timeout 900s sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends "${packages[@]}"
-          }
+            unzip -q "$RUNNER_TEMP/$id.zip" -d "$d"
+          done
+          python3 dev2-modules/objects/map-tiles/source-backed-pilot/prepare_sources.py \
+            --artifacts "$RUNNER_TEMP/artifacts" --output "$RUNNER_TEMP/materials" --candidate "$CANDIDATE"
+      - name: Reuse or install Blender with bounded repair
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
+        run: |
+          set -euo pipefail
           if ! command -v blender >/dev/null; then
-            apt_install blender
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends blender
           fi
-          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
-            apt_install python3-numpy
-          fi
-          if ! ldconfig -p | grep -q 'libEGL.so.1'; then
-            apt_install libegl1 libgl1 libgl1-mesa-dri
-          fi
-          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)'
           blender --version | head -n 1
-      - name: Run unified 198 GLB build, analysis, bounded repair and reinspection
+          blender -b --python-exit-code 1 --python-expr 'import bpy; assert bpy.app.version >= (4,0,0)'
+      - name: Build and reopen GLB for all LODs
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
         env:
-          LANE: ${{ matrix.lane }}
-          V2_VISION_ENDPOINT: ${{ vars.V2_VISION_ENDPOINT }}
-          V2_VISION_MODEL: ${{ vars.V2_VISION_MODEL }}
-          V2_VISION_TOKEN: ${{ secrets.V2_VISION_TOKEN }}
+          CANDIDATE: ${{ matrix.candidate }}
+          REVISION: ${{ matrix.revision }}
         run: |
-          if ! python3 -c 'import PIL' >/dev/null 2>&1; then
-            python3 -m pip install --user --break-system-packages Pillow
-          fi
-          python3 dev2-modules/objects/map-tiles/v2_unified_pipeline.py --lane "$LANE" --work "$RUNNER_TEMP"
-      - name: Enforce no automatic photoreal approval
+          blender -b -t 4 --python-exit-code 1 \
+            --python dev2-modules/objects/map-tiles/source-backed-pilot/build_pilot.py -- \
+            --artifacts "$RUNNER_TEMP/artifacts" --materials "$RUNNER_TEMP/materials" \
+            --out "$RUNNER_TEMP/review" --candidate "$CANDIDATE" --revision "$REVISION"
+      - name: Independently verify embedded PBR, triangle budget, PNG and GLB hashes
+        if: github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane
         run: |
-          echo "AI_IMAGE_JUDGMENT_NOT_AUTOMATED; PHOTOREAL_APPROVAL_AND_2D_WRITE_BLOCKED"
-      - name: Upload bounded redesign revisions 2-5 and QA evidence
-        if: always()
-        uses: actions/upload-artifact@v4
+          python3 dev2-modules/objects/map-tiles/source-backed-pilot/qa_validate.py "$RUNNER_TEMP/review" > "$RUNNER_TEMP/review/qa-result.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name == 'push' || inputs.lane == 'all' || inputs.lane == matrix.lane)
         with:
-          name: dev2-v2-regression-r2-r5-${{ matrix.lane }}
-          path: |
-            ${{ runner.temp }}/regression-r2/
-            ${{ runner.temp }}/regression-r3/
-            ${{ runner.temp }}/regression-r4/
-            ${{ runner.temp }}/regression-r5/
-            ${{ runner.temp }}/regression-evidence-r2/
-            ${{ runner.temp }}/regression-evidence-r3/
-            ${{ runner.temp }}/regression-evidence-r4/
-            ${{ runner.temp }}/regression-evidence-r5/
-          if-no-files-found: ignore
-          retention-days: 21
-      - name: Upload unapproved redesign revision 1 GLBs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dev2-v2-regression-r1-glb-${{ matrix.lane }}
-          path: ${{ runner.temp }}/regression-r1/
-          if-no-files-found: ignore
-          retention-days: 21
-      - name: Upload redesign revision 1 image and QA evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dev2-v2-regression-r1-evidence-${{ matrix.lane }}
-          path: ${{ runner.temp }}/regression-evidence-r1/
-          if-no-files-found: ignore
-          retention-days: 21
-      - name: Upload current-commit unapproved GLBs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dev2-v2-current-glb-${{ matrix.lane }}
-          path: ${{ runner.temp }}/v2/
-          if-no-files-found: warn
-          retention-days: 21
-      - name: Upload PNG evidence for human visual review (not approval)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dev2-v2-unapproved-visual-evidence-${{ matrix.lane }}
-          path: ${{ runner.temp }}/evidence/
+          name: dev2-198-source-review-${{ matrix.lane }}-r${{ matrix.revision }}
+          path: ${{ runner.temp }}/review/
           if-no-files-found: warn
           retention-days: 21

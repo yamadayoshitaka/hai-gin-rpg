@@ -1,3 +1,9 @@
+## 2026-12-27 DEV2 198 実ソース再設計・ローカル実GLB/画像審査
+- 旧V1/V2候補・5回履歴は保護。真の写真PBR/実モデルを使う別設計V3_SOURCE_REDESIGNとして7独立系統代表（66枠のうち7枠）を実生成。Blender 4.3.2で近中遠21 GLB、道/草境界/川の修正9 GLB、計30ファイル・40再読込Cycles画像を生成し、全SHA・埋込素材寸法・三角形予算・画像デコード検査を通過。
+- 外観のみ大型岩1枠合格水準、6枠保留/不合格。正式承認0、2D配置0、公開0、Pixel 8a実測未確認。残59枠は源素材と固有造形待ち。木原本回収済、旧LODは樹冠欠落のため不可。198全体/歩行フィールドの完成ではない。
+- 新規重複workflowを作らず、既存 dev2-phase1-v2-visual-evidence.yml を限定7独立laneの源素材復元・技術リトライ・GLB再読込/レンダー・ハッシュ検証専用へ置換。dev2-objectsの限定path pushで起動、公開/registry書込み禁止、主観品質の自動合格禁止。素材Artifact期限切れ時は該当lane停止（再取得/永続原本が必要）。
+- 実作業/目視根拠/LOD集計: `dev2-modules/objects/map-tiles/source-backed-pilot/REVIEW.md`, `qa-result.json`, `scope.json`。詳細: [DEV2-198-PHOTOREAL-REDESIGN.md](DEV2-198-PHOTOREAL-REDESIGN.md)。旧環境変更なし。CIは別途確認。
+
 ## 2026-12-27 DEV2 汎用人体マネキン V3 初回実装・ローカル実画像審査
 - 詳細は [MANNEQUIN-V3.md](MANNEQUIN-V3.md)。独立実装 `dev2-modules/characters/mannequin/v3/`。索引クアッド3342面・3344頂点の単一連結閉曲面。骨盤・首・左右腕脚・五指・眼窩・口・耳を連続分岐し、楕円体結合、Skin、voxel remeshは採用しない。
 - 標準素体・独自女性（装備なし、独自髪）の近中遠6 GLBを実生成。53骨・近中31モーフ・遠モーフなし、全再インポート成功（4ウェイト、正規化誤差1.5e-7以下）。源メッシュ非隣接面交差候補0。正面・側面・背面と顔拡大の実画像を目視。顔・髪・人体ディテールは写実未達なので不合格、承認/配置/公開すべて不可。
