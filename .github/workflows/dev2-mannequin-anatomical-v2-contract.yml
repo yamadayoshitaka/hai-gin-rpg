@@ -1,0 +1,18 @@
+name: DEV2 anatomical mannequin V2 contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/anatomical_v2_contract.py'
+      - 'dev2-modules/characters/mannequin/test_anatomical_v2_contract.py'
+      - '.github/workflows/dev2-mannequin-anatomical-v2-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fail-closed topology acceptance tests
+        run: python3 -m unittest discover -s dev2-modules/characters/mannequin -p 'test_anatomical_v2_contract.py' -v
