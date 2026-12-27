@@ -1,0 +1,32 @@
+name: DEV2 image-driven mannequin parts smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/**'
+      - '.github/workflows/dev2-image-mesh-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shared IR and hair parameter contracts
+        run: |
+          cd dev2-modules/characters/mannequin
+          python3 -m unittest -v test_image_mesh_contract test_hair_customization
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Blender when installed, install only if missing
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Real mesh generation smoke
+        run: blender -b -P dev2-modules/characters/mannequin/smoke_image_mesh.py
