@@ -17,6 +17,13 @@ jobs:
         run: |
           if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
           blender --version | head -n 1
+      - name: Ensure headless rendering EGL libraries
+        run: |
+          if ! ldconfig -p | grep -q 'libEGL.so.1'; then
+            sudo apt-get update
+            sudo apt-get install -y libegl1 libgl1 libopengl0 libx11-6 libxext6 libxrender1
+          fi
+          ldconfig -p | grep 'libEGL.so.1'
       - name: Verify Blender exporter dependency with positive marker
         run: |
           set -euo pipefail
