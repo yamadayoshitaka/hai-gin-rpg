@@ -52,43 +52,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/v2"
           gh api "repos/${{ github.repository }}/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/v2.zip"
           unzip -q "$RUNNER_TEMP/v2.zip" -d "$RUNNER_TEMP/v2"
-      - name: Render each near-LOD candidate with neutral studio lighting
+      - name: Run free five-attempt technical image screening and render correction
         env:
           V2_INPUT: ${{ runner.temp }}/v2
           V2_OUTPUT: ${{ runner.temp }}/evidence
           V2_LANE: ${{ matrix.lane }}
         run: |
-          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/render_phase1_v2_evidence.py
-      - name: Prepare fail-closed candidate review queue
-        if: success()
-        env:
-          V2_LANE: ${{ matrix.lane }}
-        run: |
-          python3 dev2-modules/objects/map-tiles/v2_review_gate.py \
-            --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json \
-            --evidence-dir "$RUNNER_TEMP/evidence" \
-            --lane "$V2_LANE" \
-            --output "$RUNNER_TEMP/evidence/review-queue.json"
-      - name: Assemble labeled contact sheet for each independent lane
-        if: success()
-        env:
-          V2_LANE: ${{ matrix.lane }}
-        run: |
           if ! python3 -c 'import PIL' >/dev/null 2>&1; then
             python3 -m pip install --user --break-system-packages Pillow
           fi
-          python3 dev2-modules/objects/map-tiles/create_v2_review_sheet.py \
-            --evidence-dir "$RUNNER_TEMP/evidence" \
-            --lane "$V2_LANE"
-      - name: Free offline image diagnostics and regression feedback
-        if: success()
-        env:
-          V2_LANE: ${{ matrix.lane }}
-        run: |
-          python3 dev2-modules/objects/map-tiles/v2_free_visual_qa.py \
-            --evidence-dir "$RUNNER_TEMP/evidence" \
-            --lane "$V2_LANE" \
-            --output "$RUNNER_TEMP/evidence/free-visual-qa.json"
+          bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
       - name: Upload PNG evidence for human visual review (not approval)
         if: always()
         uses: actions/upload-artifact@v4
