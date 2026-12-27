@@ -26,17 +26,25 @@ for ident in ids:
         # Original GLB coordinates are measured before any test-instance transform.
         ground_at_origin=height(0,0)
         clearance=bounds["min"][2]-ground_at_origin
+        # Place each original mesh with its pivot on terrain, without editing GLB vertices.
+        # Sample every vertex against local terrain; unlike minZ, this accounts for footprint slope.
+        # A pivot-on-ground assumption is explicitly only a test hypothesis.
         # Multiple non-destructive placement probes on a sloped/undulating test surface.
         probes=[]
         for x,y in ((0,0),(2,0),(4,0),(0,2),(2,2),(4,2)):
             local_z=height(x,y)
+            clearances=[v.z+local_z-height(v.x+x,v.y+y) for v in coords]
             probes.append({"xy":[x,y],"groundZ":round(local_z,5),
                            "rawMinZ":round(bounds["min"][2],5),
-                           "unadjustedClearance":round(bounds["min"][2]-local_z,5)})
+                           "unadjustedClearance":round(bounds["min"][2]-local_z,5),
+                           "pivotOnGroundMinVertexClearance":round(min(clearances),5),
+                           "pivotOnGroundMaxVertexClearance":round(max(clearances),5),
+                           "penetratingVertexFraction":round(sum(z < -0.005 for z in clearances)/len(clearances),5)})
         records.append({"id":ident,"lod":lod,"source":str(src.relative_to(root)),
                         "bounds":bounds,"triangles":triangles,
                         "originGroundClearance":clearance,"placementProbes":probes,
                         "fixture":"synthetic sloped undulating heightfield; no canonical map",
+                        "placementAssumption":"GLB pivot placed on local heightfield; no rotation; diagnostic only",
                         "curveConnectionVerified":False,"collisionVerified":False,
                         "visualReview":"PENDING","deviceVerified":False,"approved":False})
 report={"results":records,"formalApproval":False,"placementAllowed":False,
