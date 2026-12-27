@@ -18,10 +18,13 @@ for revision,path in enumerate(a.reports):
   cid=row["candidateId"]
   if cid not in ids or cid in seen:raise ValueError("unknown/duplicate candidate "+cid)
   seen.add(cid)
+  if history[cid] and not history[cid][-1]["regressionRequired"]:
+   continue
   history[cid].append({"revision":revision,"technicalImagePass":row["technicalImagePass"],
    "mobileStaticScreenPass":row["mobileStaticScreenPass"],"regressionRequired":row["regressionRequired"],
    "actions":row["regressionActions"],"photorealApproved":False,"placementAllowed":False})
  if not seen:raise ValueError("empty regression report")
+ if len(seen)!=len([x for x in backlog["candidates"] if x["lane"]==report["lane"]]):raise ValueError("incomplete lane report")
 out=[]
 for cid in sorted(ids):
  h=history[cid]
@@ -30,7 +33,8 @@ for cid in sorted(ids):
  out.append({"candidateId":cid,"attempts":len(h)-1,"maxRedesignAttempts":5,
   "history":h,"technicalScreenPass":last["technicalImagePass"] and last["mobileStaticScreenPass"],
   "awaitsHumanPhotorealReview":True,"photorealApproved":False,"placementAllowed":False,
-  "regressionExhausted":last["revision"]>=5 and last["regressionRequired"]})
+  "regressionExhausted":last["revision"]>=5 and last["regressionRequired"],
+  "nextAction":("redesign_exhausted_manual_review" if last["revision"]>=5 and last["regressionRequired"] else "manual_photoreal_review" if not last["regressionRequired"] else "further_causal_redesign_required")})
 result={"schemaVersion":1,"candidateCount":len(out),"candidates":out,
  "photorealApproved":False,"placementAllowed":False,"registryWriteAllowed":False,
  "twoDWriteAllowed":False,"note":"Static/image screening is not photoreal approval; no automatic 2D mutation."}
