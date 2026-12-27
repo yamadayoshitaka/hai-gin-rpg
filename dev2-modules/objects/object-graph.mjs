@@ -86,11 +86,12 @@ export function mapPreviewObjects(registry) {
   return /^[A-Za-z0-9_./-]+$/.test(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&extensions.some(ext=>path.endsWith(ext))?path:null;
  };
  return new Map((registry.items||[]).flatMap(row=>{
-  if(!row?.id||blocked.has(row.status)||row.active===false||row.status==='candidate'||((row.categoryId==='map_tile'||row.categoryId==='map_assembly')&&row.approved!==true)||row.approved===false||!graph.resolve(row.id,{allowCandidate:false}).ok)return [];
+  const temporary=row.temporaryApproval===true && row.status==='candidate';
+  if(!row?.id||blocked.has(row.status)||(!temporary&&(row.active===false||row.status==='candidate'||((row.categoryId==='map_tile'||row.categoryId==='map_assembly')&&row.approved!==true)||row.approved===false))||(!temporary&&!graph.resolve(row.id,{allowCandidate:false}).ok))return [];
   // Fail closed: only individually reviewed photorealistic map tiles may enter 2D or 3D placement.
   // Registry entries remain visible in the object list and standalone GLB viewer for review.
-  if(row.categoryId==='map_tile'&&!isPhotorealisticApproved(row))return [];
-  if(row.categoryId==='map_assembly'&&!(row.mapAssembly?.parts||[]).every(p=>registry.items.some(child=>child.id===p.assetId&&isPhotorealisticApproved(child))))return [];
+  if(row.categoryId==='map_tile'&&!temporary&&!isPhotorealisticApproved(row))return [];
+  if(row.categoryId==='map_assembly'&&!temporary&&!(row.mapAssembly?.parts||[]).every(p=>registry.items.some(child=>child.id===p.assetId&&isPhotorealisticApproved(child))))return [];
   const model=clean(row.categoryId==='map_tile'?(row.surface?.repoPath||row.candidateModel):(row.surface?.repoPath||row.activeModel||row.candidateModel),['.glb']);
   if(!model){
    if(row.categoryId!=='map_assembly'||!Array.isArray(row.mapAssembly?.parts)||!row.mapAssembly.parts.length)return [];
@@ -98,6 +99,6 @@ export function mapPreviewObjects(registry) {
    return valid?[[row.id,{...row,model:null,previewTexture:null}]]:[];
   }
   if(row.categoryId==='map_tile'&&!model)return [];
-  return [[row.id,{...row,model,previewTexture:clean(row.texture?.repoPath,['.webp','.png','.jpg','.jpeg'])}]];
+  return [[row.id,{...row,temporaryApproval:temporary,model,previewTexture:clean(row.texture?.repoPath,['.webp','.png','.jpg','.jpeg'])}]];
  }));
 }
