@@ -1,0 +1,18 @@
+{
+  "schema": "dev2.mannequin.baseline.v1",
+  "id": "dev2-anatomical-mannequin-v4-baseline",
+  "branch": "dev2-objects",
+  "generator": "dev2-modules/characters/mannequin/v4/generate_v4.py",
+  "version": "V4",
+  "geometry_source": "MakeHuman CC0",
+  "role": "immutable_reference_template",
+  "status": "engineering_candidate",
+  "approved": false,
+  "placementAllowed": false,
+  "publicationAllowed": false,
+  "controls": 179,
+  "rig_bones": 163,
+  "morph_targets": 339,
+  "policy": "Preserve baseline; create distinct candidate IDs per reference; never overwrite baseline or approve on CI alone.",
+  "image_matching": "not_automatically_verified"
+}
