@@ -1,0 +1,89 @@
+name: DEV2 phase one 198 LOD visual evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-198-lod-visual-evidence.yml'
+      - 'dev2-modules/objects/map-tiles/render_phase1_pbr_trials.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 21
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+        lod: [near, mid, far]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for independent upstream category artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if gh api "repos/${{ github.repository }}/actions/runs/52092141436/artifacts?per_page=100" --jq '.artifacts[].name' | grep -Fxq "phase1-unapproved-specialized-geometry-$LANE"; then
+              echo "Specialized GLB ready for $LANE"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "Timed out waiting for specialized GLB: $LANE" >&2
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52092141436
+          github-token: ${{ github.token }}
+          name: phase1-unapproved-specialized-geometry-${{ matrix.lane }}
+          path: ${{ runner.temp }}/pbr-glb
+      - name: Reuse Blender and install missing headless dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v blender >/dev/null; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+          fi
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
+          fi
+          if ! ldconfig -p | grep -F 'libEGL.so.1' >/dev/null; then
+            timeout 120s sudo apt-get update -qq
+            timeout 180s sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libgl1 libopengl0
+          fi
+      - name: Render PBR textures and geometry together
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/render_phase1_pbr_trials.py -- --input "$RUNNER_TEMP/pbr-glb" --output "$RUNNER_TEMP/pbr-images" --lod "${{ matrix.lod }}"
+      - name: Verify images correspond to all candidate IDs
+        env:
+          LANE: ${{ matrix.lane }}
+          LOD: ${{ matrix.lod }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'pbr-images'
+          m=json.loads((root/'manifest.json').read_text())
+          backlog=json.loads(Path('dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json').read_text())
+          expected={x['proposedCandidateId'] for x in backlog['tasks'] if x['lane']==os.environ['LANE']}
+          assert all(x['lod']==os.environ['LOD'] for x in m['items'])
+          assert m['approved'] is False and m['placementAllowed'] is False and m['photorealApproved'] is False
+          assert {x['candidateId'] for x in m['items']}==expected
+          for x in m['items']:
+              assert x['approved'] is False and x['placementAllowed'] is False
+              assert (root/x['file']).stat().st_size>1000
+          print('SPECIALIZED_VISUAL_EVIDENCE',os.environ['LANE'],len(expected))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-unapproved-198-lod-visual-${{ matrix.lane }}-${{ matrix.lod }}
+          path: ${{ runner.temp }}/pbr-images/
+          if-no-files-found: warn
+          retention-days: 21
