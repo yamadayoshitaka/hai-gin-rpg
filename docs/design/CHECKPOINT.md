@@ -1212,3 +1212,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - Budget thresholds are provisional engineering screens; no claim of measured Pixel 8a FPS/GPU RAM. Missing image-based PBR is flagged, never silently approved. Screen pass != photoreal or device acceptance.
 - Device-only tests still required: real Pixel 8a FPS/frame-time, GPU/CPU memory, thermal throttling, concurrent actors, shader/texture decode, load time and 200-sector scene-wide draw calls. No mobile test is fabricated by Ubuntu CI.
 - New CI run 52101351795 pending at checkpoint; previous run 52100948478 succeeded for seven lanes before mobile preflight integration.
+
+
+### 2026-12-27 Combined regression policy (quality + mobile)
+- 208269e5 / a7cdcc4f: integrated `v2_combined_regression_gate.py` after visual QA and mobile preflight in each of seven lanes; generates per-candidate `combined-regression.json` with geometry/PBR, LOD, compression and device-validation remediation categories.
+- Both visual and mobile static screens must pass before human photoreal review and physical Pixel 8a/whole-map acceptance. A CI pass never implies asset approval. Five real candidate redesign revisions max; technical rerender exposure attempts are not redesign revisions.
+- Current combined batch classifies/queues remediation; it does not yet automatically regenerate geometry/PBR or run physical-device FPS/thermal checks. Both remain mandatory and unverified; never mark placementAllowed true automatically.
