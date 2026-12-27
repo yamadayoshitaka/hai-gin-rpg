@@ -1437,9 +1437,9 @@
       "generationHoldReason": "第5回生成・個別/連結実画像確認完了。共通32格子で石の角の尖り・起伏の反復が残る。第6回生成禁止。残差法線または適応的な距離別メッシュ表現への設計見直しが必要。"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1456,21 +1456,21 @@
       "generationRecipeKey": "snow",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SNOW/candidate.json",
-      "candidateRevision": "142eaf24dcc4a7d3af1a75505d666004739b4d4f9cbbeac07f38685ce2151f72",
+      "candidateRevision": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/near.glb",
-          "sha256": "142eaf24dcc4a7d3af1a75505d666004739b4d4f9cbbeac07f38685ce2151f72",
+          "sha256": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
           "triangles": 18432
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/mid.glb",
-          "sha256": "304bfeb328b280bf7fb9417c0c56034250d9135634a256418ed7eb61bd879986",
+          "sha256": "cadb9d02b224032c40745e9af2c7b1bc5c22f71d61d9961b7f02a44431e46222",
           "triangles": 3200
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOW/far.glb",
-          "sha256": "1aeb9141b1aff82c573100e82907ce23313d8d3edc4bf0e3faddb081302253f1",
+          "sha256": "a2ddc0409be27a767be0122012d54b8576226a34739530ef2204bb90d07f2fff",
           "triangles": 512
         }
       },
@@ -1489,7 +1489,7 @@
       "active": false,
       "registrationReady": false,
       "visualReview": "rejected",
-      "materialSource": "https://ambientcg.com/get?file=Snow004_1K-JPG.zip",
+      "materialSource": "https://ambientcg.com/get?file=Snow006_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
         "type": "mesh",
@@ -1582,6 +1582,40 @@
           },
           "reason": "布地のような滑らかな起伏、粒状の雪質不足、角欠落。",
           "nextChange": "雪粒/圧雪/風紋に適した出典を確認し最後の回帰を無駄にしない。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "正方形と微細凹凸は改善したが、雪粒の密度差、圧雪の立体感、地面との境界が不足し遠景が平板。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/near.jpg",
+              "sha256": "9cc0e7cbbd9d7c0683a073f90d6b958ec550f4859ba15bf660f1a6e29ffb9c7e"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/mid.jpg",
+              "sha256": "e629dc38f735411033dbdca64d7d03b80921924f2a1f720d9bd1316c0ae04202"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/far.jpg",
+              "sha256": "8acdde485c27685207725ada11d0e112f05781430299250902a8b4e7c65a94b8"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/near-opposite.jpg",
+              "sha256": "c08c239ad09562bcb80d820393c11e081b5a422ac533a1aa0c5aadee79b67ce8"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOW/near-detail.jpg",
+              "sha256": "4db2a53cd8b0894b0e8168544c78e5b84e864e805fcdf322de38cf8ee268eb45"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -1591,19 +1625,19 @@
         0,
         0,
         0,
-        -0.03185,
-        -0.06311,
-        0.097787,
+        -0.004596,
+        -0.032483,
+        0.049073,
         0,
         0,
-        -0.063101,
-        0.012529,
-        0.091643,
+        -0.019654,
+        0.018627,
+        0.041071,
         0,
         0,
-        -0.03248,
-        0.090926,
-        0.032533,
+        -0.053559,
+        0.00449,
+        -0.006016,
         0,
         0,
         0,
@@ -1611,12 +1645,12 @@
         0,
         0
       ],
-      "generationHoldReason": "雪粒/圧雪/風紋に適した出典を確認し最後の回帰を無駄にしない。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1633,21 +1667,21 @@
       "generationRecipeKey": "snowmountain",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/candidate.json",
-      "candidateRevision": "af4ddaca0672b407ebafd65200d8a0955d3a1347594c4426183fab5c95b439f0",
+      "candidateRevision": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.glb",
-          "sha256": "af4ddaca0672b407ebafd65200d8a0955d3a1347594c4426183fab5c95b439f0",
+          "sha256": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
           "triangles": 8192
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.glb",
-          "sha256": "898c7d334983be7e486d6c8595e48ed9b642c03fc7a048128bee738ebf191268",
+          "sha256": "6c61251990d77af18b66af556b6b6712b8175edbfef94815ab80cd9f2318e42b",
           "triangles": 2048
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.glb",
-          "sha256": "5fd053113c0238523c2c55cde31dba8a5304c6e27fcc3a53c90379e18667b5d3",
+          "sha256": "fa19e7dcbbaa131428d71fdc01386d017c29195a50de9f95de6489a01c6faf42",
           "triangles": 392
         }
       },
@@ -1759,6 +1793,40 @@
           },
           "reason": "岩肌追加は確認したが雪が麓だけ・二本の円錐、岩雪境界が三角形状にギザギザ。",
           "nextChange": "標高・勾配による連続的雪岩マスクと稜線再設計まで保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "雪岩の連続境界は改善したが山体に大きな尖峰と引き伸ばされた岩肌が残り、自然な地質層が不足。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near.jpg",
+              "sha256": "403c92dbbd6a6bdd8bd05a6291f92b217da382ef8874432e8ca9adb0eb301e9b"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/mid.jpg",
+              "sha256": "163a30fe6370cb9b5ec1ee48703c1fbee35d420ca738e065b6cc30ec99f114d6"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/far.jpg",
+              "sha256": "40b552ac90fd53db1f9b998445f9b540a2a8b67cbe5afbc798012e9f43ef7c98"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near-opposite.jpg",
+              "sha256": "fd3c5f865d958facc509e254659ec60c93ad62f98a9850840c54d65a48466630"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SNOWMOUNTAIN/near-detail.jpg",
+              "sha256": "879bb8add7d2687a12d30c2102b03c1ab43bec0f75b71fe51aa36d495a082d6e"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -1768,19 +1836,19 @@
         0,
         0,
         0,
-        0.343247,
-        1.364817,
-        0.218233,
+        0.088647,
+        0.530693,
+        0.634923,
         0,
         0,
-        1.842149,
-        1.78128,
-        1.622162,
+        0.034486,
+        2.110413,
+        0.311419,
         0,
         0,
-        0.201336,
-        0.374122,
-        0.347249,
+        0.794569,
+        1.22635,
+        0.071499,
         0,
         0,
         0,
@@ -1788,10 +1856,10 @@
         0,
         0
       ],
-      "generationHoldReason": "標高・勾配による連続的雪岩マスクと稜線再設計まで保留。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "rejected_reviewed",
       "qualityReview": {
@@ -1799,8 +1867,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "2026-12-27 registered image review: 均一な青緑の水面カースティクス状模様に見える。固体氷材質の候補として保留。 (reviewHistory has image SHA256)",
-        "photorealistic": false
+        "evidence": null
       },
       "id": "NATURE_REBUILD_ICE",
       "name": "氷（再構築候補）",
@@ -1811,21 +1878,21 @@
       "generationRecipeKey": "ice",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_ICE/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_ICE/candidate.json",
-      "candidateRevision": "6e0f369a6bb9e692ba0b62a164d54bca979fd77eb9c3c7a803f72b03e3446f3d",
+      "candidateRevision": "13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/near.glb",
-          "sha256": "6e0f369a6bb9e692ba0b62a164d54bca979fd77eb9c3c7a803f72b03e3446f3d",
+          "sha256": "13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1",
           "triangles": 8192
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/mid.glb",
-          "sha256": "11135522a163177aebe490da64e8a7ff8a2b633170798e22b46ccd04334a2cec",
+          "sha256": "1a0a765fd57b2f5c35d5e003b18bc7d4e29bf3c69234b7922e80572d08456e33",
           "triangles": 2048
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_ICE/far.glb",
-          "sha256": "4b08bf9c7a1c20e9cc84cd1564454c4df9d98f5422a36bb8f0e9fbcff5d156ed",
+          "sha256": "a2575bbad2898e0d2996034efc5df661a5bdfffbb87e4d63ab59e0d9a12d3ed6",
           "triangles": 392
         }
       },
@@ -1834,13 +1901,17 @@
         "mid": "unified/engine/candidates/NATURE_REBUILD_ICE/mid.jpg",
         "far": "unified/engine/candidates/NATURE_REBUILD_ICE/far.jpg"
       },
+      "reviewDetailImages": {
+        "near-opposite": "unified/engine/candidates/NATURE_REBUILD_ICE/near-opposite.jpg",
+        "near-detail": "unified/engine/candidates/NATURE_REBUILD_ICE/near-detail.jpg"
+      },
       "viewerEnabled": true,
       "status": "candidate",
       "approved": false,
       "active": false,
       "registrationReady": false,
       "visualReview": "rejected",
-      "materialSource": "https://ambientcg.com/get?file=Ice002_1K-JPG.zip",
+      "materialSource": "https://ambientcg.com/get?file=Snow006_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
         "type": "mesh",
@@ -1900,6 +1971,40 @@
           "reason": "均一な青緑の水面カースティクス状模様に見える。固体氷材質の候補として保留。",
           "nextChange": "別の実CC0氷素材の出典・近接画像を確認してから再生成。",
           "cycle": 3
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "13ec7d5c6470922bd28a81cac144d2683dacf5938f704994a3abafb80ca0a4a1",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "水面状の旧柄は消えたが一様な青い平板で固体氷の厚み・階層亀裂・透明感不足。純固体氷出典未確認。",
+          "nextChange": "固体氷の適切な写真測量出典と厚み・亀裂の再設計まで保留",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/near.jpg",
+              "sha256": "af412d75837da0e1347b19aef6bbba85df88da893da1d9f2d36be4adab5fedbb"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/mid.jpg",
+              "sha256": "438fc1c310e8a0d92dc345d1301b09732e291fd622aeae0a584a0dcb701d2eaa"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/far.jpg",
+              "sha256": "df9f9a99312bd38e36f26ff34e59d623ae5f81b4e63ba07ba3e29bcb5e0fa514"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/near-opposite.jpg",
+              "sha256": "b88b206e471a4a6fab7604d273af87efb79addd99f21bcc670f7776e615342ed"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_ICE/near-detail.jpg",
+              "sha256": "8a6f08b5315f93ab3b331642a7b00c6b7fb830faf713e55aa2b04f81b88691a3"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -1909,19 +2014,19 @@
         0,
         0,
         0,
-        0.003225,
-        0.001526,
-        0.002031,
+        0.002001,
+        0.001535,
+        0.000774,
         0,
         0,
-        0.007031,
-        0.005817,
-        -0.00033,
+        -0.002349,
+        0.003167,
+        0.00679,
         0,
         0,
-        0.007072,
-        0.008498,
-        0.000085,
+        -0.000726,
+        -0.002356,
+        0.01856,
         0,
         0,
         0,
@@ -1929,12 +2034,12 @@
         0,
         0
       ],
-      "generationHoldReason": "Verified replacement solid-ice material needed; do not spend another revision on current Ice002."
+      "generationHoldReason": "固体氷の適切な写真測量出典と厚み・亀裂の再設計まで保留"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -1951,21 +2056,21 @@
       "generationRecipeKey": "mud",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_MUD/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_MUD/candidate.json",
-      "candidateRevision": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+      "candidateRevision": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/near.glb",
-          "sha256": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+          "sha256": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
           "triangles": 18432
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/mid.glb",
-          "sha256": "bdb00e86a2a6c92e9d82290a9fa5e4963f5f1a35ac945cef413e06fd573173eb",
+          "sha256": "2df1144c14da318b8ce14f65b5949db32d8611b63e3fbb0eeba6438efa92c552",
           "triangles": 3200
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_MUD/far.glb",
-          "sha256": "3d8268e45cf8c02f4928dc149cc9dd16f3c04f3cd1f5fbaf6f6f54e6454dee33",
+          "sha256": "b513273a4ecf01370ff30441054aabc16d9d87a869c789d4f72a7bc3a050586e",
           "triangles": 512
         }
       },
@@ -1984,7 +2089,7 @@
       "active": false,
       "registrationReady": false,
       "visualReview": "rejected",
-      "materialSource": "https://ambientcg.com/get?file=Ground025_1K-JPG.zip",
+      "materialSource": "https://ambientcg.com/get?file=Ground083_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
         "type": "mesh",
@@ -2085,6 +2190,40 @@
           },
           "reason": "明るい乾燥土の色が強く、背面の白い強反射のみで湿潤泥に見えない。",
           "nextChange": "実湿潤泥の適切なCC0資料選定まで最後の第5回を保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "湿潤色は改善したが反対方向から白い過剰反射が目立ち、深さ・水溜まりと泥の形状差が未成立。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near.jpg",
+              "sha256": "85551bd0fff12cf1df3cb416b8554049b0d4935f01f914c40a2092a64cbff363"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/mid.jpg",
+              "sha256": "01508879a53d5af015b15d81f7b0f224f1c6c08587ed8fd09c7115a4ee4bb8c3"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/far.jpg",
+              "sha256": "2c7cdb88aeef84cb74b5ff5d81f62415803eae12a69116eb1e5cd83aee525c4f"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near-opposite.jpg",
+              "sha256": "63a1ce5b564f563f413eb8b25e84b7079def2c2352e29b32bb3fd0e85b0ded60"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_MUD/near-detail.jpg",
+              "sha256": "fa9ffc5c6d60ea84a37cd88cb4b239453c0fd389f0389d750fdccbb4d0fcf031"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -2094,19 +2233,19 @@
         0,
         0,
         0,
-        0.042595,
-        0.017522,
-        0.052905,
+        0.0515,
+        0.008017,
+        0.036569,
         0,
         0,
-        -0.013018,
-        0.012353,
-        -0.038225,
+        -0.03094,
+        -0.045,
+        0.044121,
         0,
         0,
-        -0.007933,
-        0.034449,
-        0.005537,
+        0.0162,
+        -0.007787,
+        0.052072,
         0,
         0,
         0,
@@ -2114,7 +2253,7 @@
         0,
         0
       ],
-      "generationHoldReason": "実湿潤泥の適切なCC0資料選定まで最後の第5回を保留。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
       "photorealRevisionCycle": 5,
@@ -2750,7 +2889,7 @@
           0.015599,
           -0.083269,
           -0.059462,
-          -0.000052,
+          -5.2e-05,
           -0.086513,
           -0.024174,
           0,
@@ -3688,9 +3827,9 @@
       "revisionOfRetiredId": "NATURE_REBUILD_ROCK"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -3706,21 +3845,21 @@
       "placementRole": "ground_surface",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/candidate.json",
-      "candidateRevision": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+      "candidateRevision": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.glb",
-          "sha256": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+          "sha256": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
           "triangles": 18432
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/mid.glb",
-          "sha256": "fb61ee414fae1d77c86e1dd5a30ec85286f78cb800c1af38b8c37c1834dc0d6a",
+          "sha256": "ef127d9b8ba13a1c1441f310c8c43102cd783b371578905bf2c311186952a7fa",
           "triangles": 3200
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/far.glb",
-          "sha256": "38f2113151b0321130c96b31857161b12dda121447a9ba3a62aeabbef60c7d4b",
+          "sha256": "3cdd333a867d2432efac0cdbe94410141b226ad0ef2576917ec3cb0c153dc85f",
           "triangles": 512
         }
       },
@@ -3832,6 +3971,40 @@
           },
           "reason": "背面で風紋は見えるが近景が単色平板、角欠落。",
           "nextChange": "正方形基盤の修正済み。細かな砂粒の実資料と面内反復問題を設計するまで最終回保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "近景の風紋は改善したが同方向の縞が反復し、mid/farで風紋が消失。細粒形状不足。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near.jpg",
+              "sha256": "168c73a96a71f0bb6e90581d01e75c20761ab36daa11b07e89db3e90e087aeaf"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/mid.jpg",
+              "sha256": "0a61a4fb62ccd89046281e3e8fd89f92adc2cc32678884fc4d05559780fe57f6"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/far.jpg",
+              "sha256": "88a540b55b527564039be8a43fd9bc5fcb50cee3008f98e83bbaa19ee09ee587"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near-opposite.jpg",
+              "sha256": "0277ad4d0fee51b7e986b39ce281542f680aa849cd4bce9d20a6ba0dda894259"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SAND_REVISION/near-detail.jpg",
+              "sha256": "55946c7db88b8137bcbb21995eada9178bfbc534bef8350169d6fdde9c2461ca"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -3841,19 +4014,19 @@
         0,
         0,
         0,
-        0.039727,
-        -0.047283,
-        0.045026,
+        0.00803,
+        -0.042842,
+        0.034567,
         0,
         0,
-        -0.003002,
-        -0.008266,
-        -0.005767,
+        -0.028697,
+        0.002858,
+        0.013841,
         0,
         0,
-        -0.029808,
-        0.06634,
-        -0.045495,
+        -0.01832,
+        -0.001413,
+        0.026431,
         0,
         0,
         0,
@@ -3862,7 +4035,7 @@
         0
       ],
       "revisionOfRetiredId": "NATURE_REBUILD_SAND",
-      "generationHoldReason": "正方形基盤の修正済み。細かな砂粒の実資料と面内反復問題を設計するまで最終回保留。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
       "photorealRevisionCycle": 5,
@@ -4074,9 +4247,9 @@
       "revisionOfRetiredId": "NATURE_REBUILD_FORESTFLOOR"
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -4092,22 +4265,22 @@
       "placementRole": "natural_object",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/candidate.json",
-      "candidateRevision": "6cdc4c98a72f1104beb6c258526e77346b9aca9382bdb95ddf313f0f24e530cc",
+      "candidateRevision": "f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.glb",
-          "sha256": "6cdc4c98a72f1104beb6c258526e77346b9aca9382bdb95ddf313f0f24e530cc",
-          "triangles": 10944
+          "sha256": "f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9",
+          "triangles": 8176
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/mid.glb",
-          "sha256": "75c817a2fc42cc4269758dc3e7bec6719817586b1f9cd494ef670940d42f1a72",
-          "triangles": 5256
+          "sha256": "d0347dfb161a7f5ac7ce19f8b317626b9118671f43ce5733852ea78c69df8a2b",
+          "triangles": 3640
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/far.glb",
-          "sha256": "90c4a606bdbdb9f602934ce87be6961b0d1b3537200bb1d02a3261e7a477c792",
-          "triangles": 2736
+          "sha256": "4a72c4607e3b35a6beceee2bfe22e01a1c3217a68944144f0619cefac402cf57",
+          "triangles": 1904
         }
       },
       "reviewImages": {
@@ -4218,10 +4391,44 @@
           },
           "reason": "LOD輪郭は維持するが直線的な太い枝が束になり、葉の向きと密度が人工的。",
           "nextChange": "枝分岐・樹皮質感・枝葉階層の再設計まで最後の回帰を保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "f1e355694c19e9563734107eece691fac008e9d7785164a53bd56af7dc356ff9",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4e054574742c0694b45137d4d7564d21da287486",
+          "runId": 52044258627,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "枝葉房の密度と近中遠の輪郭は改善したが幹の束と葉の人工的な角張り、枝先の自然な分岐・質感不足。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near.jpg",
+              "sha256": "ca947ce84d4bf4d1e1aadc2af4cc675803fe01459a189eb42e404e9184dd4a31"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/mid.jpg",
+              "sha256": "a7fab500423e1e74d0e26a3a9af20f52b072853ec4e8c1a5309a919367db3d5b"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/far.jpg",
+              "sha256": "ff06434093ae9d10d1cb50efdf4cbb056de40f2822c3f6474ca62bfe3a479694"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near-opposite.jpg",
+              "sha256": "e698256950d273c4c8535ff3f5a7cb17a9afeb5237a6863ee5455f84f4126062"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_SHRUB_REVISION/near-detail.jpg",
+              "sha256": "8b542f385bda8f520a381267969e63690b675af7fd3544a4edab1773cf19c7fe"
+            }
+          }
         }
       ],
       "revisionOfRetiredId": "NATURE_REBUILD_SHRUB",
-      "generationHoldReason": "枝分岐・樹皮質感・枝葉階層の再設計まで最後の回帰を保留。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
       "photorealRevisionCycle": 5,

@@ -3,20 +3,22 @@
     "key": "snow",
     "name": "雪原",
     "shape": "ground",
-    "source": "Snow004",
-    "relief": 0.075
+    "source": "Snow006",
+    "relief": 0.1,
+    "repeat": 2,
+    "redesign": "held-v1"
   },
   "source": {
-    "asset": "Snow004",
-    "source": "https://ambientcg.com/get?file=Snow004_1K-JPG.zip",
-    "assetPage": "https://ambientcg.com/a/Snow004",
+    "asset": "Snow006",
+    "source": "https://ambientcg.com/get?file=Snow006_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Snow006",
     "license": "CC0-1.0",
     "licenseUrl": "https://docs.ambientcg.com/license/",
-    "archiveSha256": "8d954173843674de72662459d79dbaa145e8562ede541f457c8460724a8d67e3",
+    "archiveSha256": "442ff74e547014523aaa7a4579ba6bf3e61992644e44a8cb539dd430cda1a321",
     "images": {
       "color": {
         "file": "color.jpg",
-        "sha256": "b60fcabb3f85a85235ed6b9dbea96f4ec4af6ede8ff5db8c3dff9c2a58102217",
+        "sha256": "bf29965ab1e05abf3fdc7f103a2338a1ad454ac49d8ba2b766023bd1b91a64ec",
         "dimensions": [
           1024,
           1024
@@ -24,7 +26,7 @@
       },
       "normal": {
         "file": "normal.jpg",
-        "sha256": "e2c74adaf4449634eb9d02b2dc12769465711c6d0c1e1e64d1221779d3e3ee3e",
+        "sha256": "6fe9ba49ce22b243a9c26d1aa7efe73455c782a75a18cdf2cc1be435a505b018",
         "dimensions": [
           1024,
           1024
@@ -32,7 +34,7 @@
       },
       "roughness": {
         "file": "roughness.jpg",
-        "sha256": "15c01157eab42dc870ca2bb2bbd0777676fba7e7b6b3e050b3c68a7beeb02ea0",
+        "sha256": "dc51a768a2fe83f4c52aed680edc79000bcd51c847e3c887d2a64354013388a4",
         "dimensions": [
           1024,
           1024
@@ -40,7 +42,7 @@
       },
       "height": {
         "file": "height.jpg",
-        "sha256": "1666422316dad7ac658aafe95c24be9f5da6fe81b9048c23aee114324f338f36",
+        "sha256": "400747f78a1ccd3e5e78d2348a7c4124b3cc398cedb6322bae4cc070b39b5c40",
         "dimensions": [
           1024,
           1024
@@ -51,7 +53,7 @@
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "183d716bc4658bc2cd24995d70d5991f39a72db3e1dea9e3797774e601aaedb1",
+          "sha256": "aa57656a6976ddfcaf07cf0f4d2d3a83173c4b58471cb8d4df942d73b35dc09c",
           "dimensions": [
             1024,
             1024
@@ -59,7 +61,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "0682958f44a48e08b672b4246e3af07d105800f7cc1ae9b8e7cdb490690984e6",
+          "sha256": "59aff9649678537e46bf705bbe69358e078c9f20efc9c5c366ff2f1bc1e7c6c7",
           "dimensions": [
             1024,
             1024
@@ -67,7 +69,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "5935ec7b1c7a2a68053bbe9c6fe354cf4a5491bb613bf78adde5df67457f9afb",
+          "sha256": "8a60c25a397e837b58d2044919080cc50324bf4cccb3e9be81a961177d0144a3",
           "dimensions": [
             1024,
             1024
@@ -77,7 +79,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "a4602768438d2516e6d8393cc9a9f24401408521f13f0dd07ced256ede14b3b5",
+          "sha256": "40037e2c1652b84b5e668d31dd5a7d04e3291ef0850f8a6cee5b27f11ecfd19f",
           "dimensions": [
             512,
             512
@@ -85,7 +87,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "bc4b8acd460b3fcafc51bdce1c467e874883082703ba25e865f8eaba13e4116f",
+          "sha256": "f9ad051059ea962a4db57c40e84b4e25197cf30355e111430bacb0626a385baa",
           "dimensions": [
             512,
             512
@@ -93,7 +95,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "e9969e37aab0fbcd4b1f21a2d9eb08a354be471a9b1c7cd15258503679fd2f7b",
+          "sha256": "17da29f54ea258e6d715b639392eeea576cd602c89c8218a13af95daf9cee56c",
           "dimensions": [
             512,
             512
@@ -103,7 +105,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "0370cd527b9466a721eedf35e96aa91ff63ee7d1fac43638f67199a6c1e2e1b1",
+          "sha256": "58678c4d6ff90423543c212f14322c8d28e23586b9f2807ca1890a946e1ec282",
           "dimensions": [
             256,
             256
@@ -111,7 +113,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "a3934abfdfd8aa5fbf57ce55039fa801dd746c39821f94e68c44849a970d1623",
+          "sha256": "4f7ac8eeb952740cde77632bf80ac0623b407d95ee6a6857fc2cec10f09170c1",
           "dimensions": [
             256,
             256
@@ -119,7 +121,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "64251e9bcc6d9bec25cb4cda61033354d82738c1fd90720781e8869663f9b1c6",
+          "sha256": "f8762b68a2c5a13083530f7e00c189d11dfa10368756cae0c1d95c6d29e478c0",
           "dimensions": [
             256,
             256
@@ -132,28 +134,28 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "9b0a868e329b27c516651fc0e494bb265424e82761076bae373336b1bb317a31",
-      "bytes": 204270
+      "sha256": "148ef0a3768e6b79e28658d3516928c67b8481464e711062903e77aab334d9cb",
+      "bytes": 213533
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "2f666557b3a97437c9124d3ede78eb6d86019a9820580674f8554e5150e1b693",
-      "bytes": 202532
+      "sha256": "40e07279e341e35cfb75f6a8b0511def41bedc0fd359b7f63f79df1c68a9742c",
+      "bytes": 210288
     },
     "far": {
       "file": "far.png",
-      "sha256": "2c66c103f8384f6ee893780d8617adb7615bc024b688f65f9936f1f225805c61",
-      "bytes": 200587
+      "sha256": "47cac014e250eefa99926195e8e263cf5b7fed805c7d9598b72315572a57cc75",
+      "bytes": 208726
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "079aaad97f294ec642e0f8c0f8a32fffc55daa8450980a3d6910269978799aae",
-      "bytes": 199836
+      "sha256": "f53ffbed0d5c4dd1da72ede86529cdb6915b67e0e1e09ccd8acbbd578d29d0ae",
+      "bytes": 209543
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "73ec5e4dfcafbeb4ac5c87529d32d4a9d0e26f4115affc571f8449cfed7717cc",
-      "bytes": 208814
+      "sha256": "b165db0d42282e0a5cd80a8d40fe208e5efd7ef11fc0fa79ad6b7609eb0befbc",
+      "bytes": 227497
     }
   },
   "materialEvidence": {},
@@ -161,22 +163,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 2400780,
-      "sha256": "142eaf24dcc4a7d3af1a75505d666004739b4d4f9cbbeac07f38685ce2151f72",
+      "bytes": 2512936,
+      "sha256": "ec7f062c40d8bddc12314e3355dc7ba8387084f817e6d1806d472c2df27d349b",
       "triangles": 18432
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 506588,
-      "sha256": "304bfeb328b280bf7fb9417c0c56034250d9135634a256418ed7eb61bd879986",
+      "bytes": 465652,
+      "sha256": "cadb9d02b224032c40745e9af2c7b1bc5c22f71d61d9961b7f02a44431e46222",
       "triangles": 3200
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 112168,
-      "sha256": "1aeb9141b1aff82c573100e82907ce23313d8d3edc4bf0e3faddb081302253f1",
+      "bytes": 105544,
+      "sha256": "a2ddc0409be27a767be0122012d54b8576226a34739530ef2204bb90d07f2fff",
       "triangles": 512
     }
   ],
@@ -191,19 +193,19 @@
     0,
     0,
     0,
-    -0.03185,
-    -0.06311,
-    0.097787,
+    -0.004596,
+    -0.032483,
+    0.049073,
     0,
     0,
-    -0.063101,
-    0.012529,
-    0.091643,
+    -0.019654,
+    0.018627,
+    0.041071,
     0,
     0,
-    -0.03248,
-    0.090926,
-    0.032533,
+    -0.053559,
+    0.00449,
+    -0.006016,
     0,
     0,
     0,

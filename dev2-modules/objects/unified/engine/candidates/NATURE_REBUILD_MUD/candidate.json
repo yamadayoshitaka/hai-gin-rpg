@@ -3,20 +3,22 @@
     "key": "mud",
     "name": "泥",
     "shape": "ground",
-    "source": "Ground025",
-    "relief": 0.07
+    "source": "Ground083",
+    "relief": 0.085,
+    "repeat": 2,
+    "redesign": "held-v1"
   },
   "source": {
-    "asset": "Ground025",
-    "source": "https://ambientcg.com/get?file=Ground025_1K-JPG.zip",
-    "assetPage": "https://ambientcg.com/a/Ground025",
+    "asset": "Ground083",
+    "source": "https://ambientcg.com/get?file=Ground083_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Ground083",
     "license": "CC0-1.0",
     "licenseUrl": "https://docs.ambientcg.com/license/",
-    "archiveSha256": "67dd86ad8372dd53b7378c4895ca7e44cb63dd9811a47353b951dcb14f715f71",
+    "archiveSha256": "229ca99b1463a97d6fb884bfa7e04dd9261469edc944dd2265a912a1ddd31adf",
     "images": {
       "color": {
         "file": "color.jpg",
-        "sha256": "0ddf28883b8e833045950a3497267d76aabd9432426e0df2a7814efbe035fe10",
+        "sha256": "903492720166100e9c67bf973ccc9de5485f280329003563e21a1288e7b7a7da",
         "dimensions": [
           1024,
           1024
@@ -24,7 +26,7 @@
       },
       "normal": {
         "file": "normal.jpg",
-        "sha256": "ce8e69b9f9fd0e02c42a7d941922b8410bcf06fb0537e2366c5f022cc7d0c9c6",
+        "sha256": "7be856c33fc4b5f142a5307f8554f846eb1893001d33eba45348f548fc04ed38",
         "dimensions": [
           1024,
           1024
@@ -32,7 +34,7 @@
       },
       "roughness": {
         "file": "roughness.jpg",
-        "sha256": "3454f1f7cc8684890789223ff5f024765fc0bdcba48cc6a866b5ca19bd2d41bb",
+        "sha256": "f79c62409916e074d364d962fb8e312fb60fbc154192955be33449b91b48eeaa",
         "dimensions": [
           1024,
           1024
@@ -40,7 +42,7 @@
       },
       "height": {
         "file": "height.jpg",
-        "sha256": "737676c0ef44736f89421250fc9e2b7d5190fe4c4b01b81f09be428d47c5ba54",
+        "sha256": "f11abec1d874f0e00c233ef2d9865f7708d3f17fc87ba935a9467964140dfae4",
         "dimensions": [
           1024,
           1024
@@ -51,7 +53,7 @@
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "a5ceed451c4995655e66cc7aff5de35673bb48d678c9a3e801b0c0fc1a5667b7",
+          "sha256": "ab9329a589f75537ed0849871d218fd6d0a019be485d0a70005afc16362b3b33",
           "dimensions": [
             1024,
             1024
@@ -59,7 +61,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "d97a95e3692eb279f37089f0aaf1e976e85fbbef34b23ae28a3d799f6a3fab92",
+          "sha256": "2a7f558d36411d8aa9db6496afdceb51c1b1f8573e1d9785c14c2283c13625b3",
           "dimensions": [
             1024,
             1024
@@ -67,7 +69,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "af48feb7bf5b0c04000547ef3db73fba2dba6e44237e42cfaf291b247c7b22bb",
+          "sha256": "753a0fbc64f9125dfe5a2d1551fe1ac6aee80a4815dd0e9122320f9e5b4f0ff7",
           "dimensions": [
             1024,
             1024
@@ -77,7 +79,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "1dda9eac9e347f998da37e00e50d988f73d4e5e4927d841863f5c94b36311966",
+          "sha256": "afaab8b6150c2cb98cf1b92aa0091090124fa60bd6b84f0140c082464fae893a",
           "dimensions": [
             512,
             512
@@ -85,7 +87,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "b63b0e8f143d01bccd4c866ba0b713e824b23c118f9b339307dcee5c4d715466",
+          "sha256": "2e5a82b15b32207a777f11bb6a4210b87305074e3c4ecf6988d17b4d03f277e4",
           "dimensions": [
             512,
             512
@@ -93,7 +95,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "b2dd993198f3405ba29f3bff5e8dfcd1f500c8b4214570e2ffb6893c8c9f5a6f",
+          "sha256": "f4cf243e59072bd6a4e7d1fd535f303dfdf9cfb771d104c66545ad74e8d960b2",
           "dimensions": [
             512,
             512
@@ -103,7 +105,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "729b17c8cc95fc9ef1a01155e7a565f6b5e78afb338d8ded44796e1ca191ddb9",
+          "sha256": "e4773dc412d11f73374a27d6cb939e25f2b86f3b73702fada2fbc9c37f9fc9d9",
           "dimensions": [
             256,
             256
@@ -111,7 +113,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "60dd3a86a2570c412b13ee35926fda7da7202db5c6912ecb779d0d6eaf62342e",
+          "sha256": "d1dac6bb8e462d4a4ad4b809fa7a49bf9ff3d5918cb291b0f126d269ce519acf",
           "dimensions": [
             256,
             256
@@ -119,7 +121,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "170c959beb553b1b5b6df068a21f99d602d1a8b635731c9bbbdc514c8bde7c43",
+          "sha256": "a4cbddf1e3605fb2dc7f8494dade86b12fc76fb4396a6d19a71590ee58365f2c",
           "dimensions": [
             256,
             256
@@ -132,28 +134,28 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "5029ba080f3a157b55042b987c5be51558ac96c52c3a260d2b546e20c7bf585b",
-      "bytes": 247977
+      "sha256": "c1f9355a6e75e18f24d9444189b61c76ae68e77a3ee5267251f994628b3ddd35",
+      "bytes": 240139
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "fdd892a59c017d241b35a49b4bb55863a6c631a9c1da7a4a0a52933d9e074fbc",
-      "bytes": 245714
+      "sha256": "c833bfe740de818ff4cd1be69990052831ff7fe6707cdb1ba3ec1cab46175259",
+      "bytes": 237042
     },
     "far": {
       "file": "far.png",
-      "sha256": "242965074e8984a439c16a761bf9a61a1678ff1c9ed6cbbae41b1dfbd6dad9f1",
-      "bytes": 245672
+      "sha256": "28aaf335ac3d6ec95b22e8747f871ccfa19464b865979325852d4b120ac52bc5",
+      "bytes": 236640
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "ede721ff8383c601d43a05cf37419739f6504c95e3fd04f8df3b5cf76cf0bbc3",
-      "bytes": 247461
+      "sha256": "f630291c2ee55c162a2188f4a9a13436cda51f7e680953663f81f7d7a79e3133",
+      "bytes": 241414
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "144f003b297a9f6e9b8958d2eed3d2d70fd7b655ff0667558ba8555ce20c9fad",
-      "bytes": 307311
+      "sha256": "24b219bfee3ca1bbd7c6649b86824118943e82ffa13478790f8b60b86474bc2c",
+      "bytes": 292602
     }
   },
   "materialEvidence": {},
@@ -161,22 +163,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 3181156,
-      "sha256": "340e903cbf6357fed87ba1d793c21054f109cea78b2f38a005bd305cb847a41f",
+      "bytes": 4303980,
+      "sha256": "46e531feaa08e04244adac7d25906694a5ba80115ce3ad1fa9926328e411820f",
       "triangles": 18432
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 795060,
-      "sha256": "bdb00e86a2a6c92e9d82290a9fa5e4963f5f1a35ac945cef413e06fd573173eb",
+      "bytes": 1098884,
+      "sha256": "2df1144c14da318b8ce14f65b5949db32d8611b63e3fbb0eeba6438efa92c552",
       "triangles": 3200
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 193836,
-      "sha256": "3d8268e45cf8c02f4928dc149cc9dd16f3c04f3cd1f5fbaf6f6f54e6454dee33",
+      "bytes": 265088,
+      "sha256": "b513273a4ecf01370ff30441054aabc16d9d87a869c789d4f72a7bc3a050586e",
       "triangles": 512
     }
   ],
@@ -191,19 +193,19 @@
     0,
     0,
     0,
-    0.042595,
-    0.017522,
-    0.052905,
+    0.0515,
+    0.008017,
+    0.036569,
     0,
     0,
-    -0.013018,
-    0.012353,
-    -0.038225,
+    -0.03094,
+    -0.045,
+    0.044121,
     0,
     0,
-    -0.007933,
-    0.034449,
-    0.005537,
+    0.0162,
+    -0.007787,
+    0.052072,
     0,
     0,
     0,

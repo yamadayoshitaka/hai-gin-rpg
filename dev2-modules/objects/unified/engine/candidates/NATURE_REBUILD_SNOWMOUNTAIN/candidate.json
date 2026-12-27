@@ -4,10 +4,12 @@
     "name": "雪山",
     "shape": "mountain",
     "source": "Snow006",
-    "relief": 0.3,
+    "relief": 0.2,
     "additionalSources": [
       "Rock051"
-    ]
+    ],
+    "repeat": 1,
+    "redesign": "held-v1"
   },
   "source": {
     "asset": "Snow006",
@@ -258,61 +260,61 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "3e890cd5be05262bac7e22058f89f7410cb5fa0d8a3bb1bd76be62bffe16cd58",
-      "bytes": 246343
+      "sha256": "7246c201001caab75e2af4b1e50bf6f5f3367fdbc83a0bdd9d29b4b64b030915",
+      "bytes": 245362
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "1295ad7dd3899179f9e7b3275f77107f94d5ac6ba12d9c27f491ebb1ac240e8a",
-      "bytes": 245831
+      "sha256": "8e507adf5327ac57e79c94c73a69325d6584940a8145311b61828acc813f3537",
+      "bytes": 244640
     },
     "far": {
       "file": "far.png",
-      "sha256": "0d71c785c2067fe5c2c96d6a0bd3c0aaa606012bdb8f1b3103b904d26d86d25a",
-      "bytes": 244885
+      "sha256": "e21fce2589604c28f7e8934ce131713a2ddade09e4b0e85338a48b068cd1787f",
+      "bytes": 242368
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "4e830b1b03593944937c0e64aeaeefca9b96f5be4cff555a623a2158a4290ffb",
-      "bytes": 236926
+      "sha256": "768713e0368206c1b64ee64d84d8ded8a55ffb46511cf2e1f644988720a0ccf6",
+      "bytes": 239139
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "3b47c5f254208626444a865c3b2dea6614f94d633477626b221ea797434c9981",
-      "bytes": 330435
+      "sha256": "be6846746da41a9dd3e27853b149dbe08db08d0e42c66ce41233c8bd6a8c78d7",
+      "bytes": 268616
     }
   },
   "materialEvidence": {
     "near": {
-      "exposedRockFaces": 1320
+      "exposedRockFaces": 9925
     },
     "mid": {
-      "exposedRockFaces": 335
+      "exposedRockFaces": 9925
     },
     "far": {
-      "exposedRockFaces": 68
+      "exposedRockFaces": 9925
     }
   },
   "models": [
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 4627920,
-      "sha256": "af4ddaca0672b407ebafd65200d8a0955d3a1347594c4426183fab5c95b439f0",
+      "bytes": 5720304,
+      "sha256": "bfb2cb36467a0b8e82bd65821c291da90f3dad0e8f24aee0c766c6930228b3ce",
       "triangles": 8192
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 1076436,
-      "sha256": "898c7d334983be7e486d6c8595e48ed9b642c03fc7a048128bee738ebf191268",
+      "bytes": 1450076,
+      "sha256": "6c61251990d77af18b66af556b6b6712b8175edbfef94815ab80cd9f2318e42b",
       "triangles": 2048
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 268552,
-      "sha256": "5fd053113c0238523c2c55cde31dba8a5304c6e27fcc3a53c90379e18667b5d3",
+      "bytes": 365232,
+      "sha256": "fa19e7dcbbaa131428d71fdc01386d017c29195a50de9f95de6489a01c6faf42",
       "triangles": 392
     }
   ],
@@ -327,19 +329,19 @@
     0,
     0,
     0,
-    0.343247,
-    1.364817,
-    0.218233,
+    0.088647,
+    0.530693,
+    0.634923,
     0,
     0,
-    1.842149,
-    1.78128,
-    1.622162,
+    0.034486,
+    2.110413,
+    0.311419,
     0,
     0,
-    0.201336,
-    0.374122,
-    0.347249,
+    0.794569,
+    1.22635,
+    0.071499,
     0,
     0,
     0,

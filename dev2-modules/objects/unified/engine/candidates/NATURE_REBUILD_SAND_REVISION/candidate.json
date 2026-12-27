@@ -4,7 +4,9 @@
     "name": "砂・砂浜",
     "shape": "ground",
     "source": "Ground060",
-    "relief": 0.055
+    "relief": 0.065,
+    "repeat": 3,
+    "redesign": "held-v1"
   },
   "source": {
     "asset": "Ground060",
@@ -132,28 +134,28 @@
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "51b61ec6cdaa263c930f39bcdab16c6a0f631d6a287cc77208b53812608ddd04",
-      "bytes": 217503
+      "sha256": "0d77b0af74b8ffdb82e6cbbb6b4cd4336f245864ed211c953f7b00ba503f578a",
+      "bytes": 221927
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "520348f8828197619eb48ee50d0197ef6394c2bba2ec21269f2d1ddc422fd2e9",
-      "bytes": 216455
+      "sha256": "010c96c93295f73cc9a987aa485f5a4c8ab980b17f7af63d23e73a4c44941644",
+      "bytes": 219013
     },
     "far": {
       "file": "far.png",
-      "sha256": "b74b327bf756b21ff2e902d891394168bc367564d4e37ea22713c4aa1438fd82",
-      "bytes": 213118
+      "sha256": "94610c7e02068f8f7ff9c9a512ab7a7298f0c0b8410391cadac9d32bfb6dff19",
+      "bytes": 216303
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "f399738fd220f00f2dbbfcf217ab9fbaacc39cf1cea9c298d7c54fea94251e90",
-      "bytes": 211802
+      "sha256": "c42147c36150b02b63feaeae20a7f558fcb2f8a950389d8f0922a0b74a7b65c0",
+      "bytes": 219532
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "6e7dc89dc4e3e44a7dd87c708fc332d2984d828900977f4e257e1f03e5eaa85a",
-      "bytes": 240826
+      "sha256": "8a2a529e73cde3c1ed563eb26c2717104b6ab2b02cc574e545dc32cf729d607f",
+      "bytes": 251482
     }
   },
   "materialEvidence": {},
@@ -161,22 +163,22 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 1753908,
-      "sha256": "ca5882683c4d4203206631748bb461dda3cf9c2890e30cafbd619d7c7ac31846",
+      "bytes": 1753840,
+      "sha256": "37c32d191e886647cf1367339fc2f29318b21516496884b4208ca1933c0504fe",
       "triangles": 18432
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 447644,
-      "sha256": "fb61ee414fae1d77c86e1dd5a30ec85286f78cb800c1af38b8c37c1834dc0d6a",
+      "bytes": 447576,
+      "sha256": "ef127d9b8ba13a1c1441f310c8c43102cd783b371578905bf2c311186952a7fa",
       "triangles": 3200
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 111476,
-      "sha256": "38f2113151b0321130c96b31857161b12dda121447a9ba3a62aeabbef60c7d4b",
+      "bytes": 111412,
+      "sha256": "3cdd333a867d2432efac0cdbe94410141b226ad0ef2576917ec3cb0c153dc85f",
       "triangles": 512
     }
   ],
@@ -191,19 +193,19 @@
     0,
     0,
     0,
-    0.039727,
-    -0.047283,
-    0.045026,
+    0.00803,
+    -0.042842,
+    0.034567,
     0,
     0,
-    -0.003002,
-    -0.008266,
-    -0.005767,
+    -0.028697,
+    0.002858,
+    0.013841,
     0,
     0,
-    -0.029808,
-    0.06634,
-    -0.045495,
+    -0.01832,
+    -0.001413,
+    0.026431,
     0,
     0,
     0,
