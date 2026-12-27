@@ -1,3 +1,9 @@
+## 2026-12-28 — 仮承認GLBの独立2D/3Dプレビュー画面追加
+- `dev2-modules/objects/map-tiles/temporary-approval/preview-studio.html` を追加（409afe52、import map修正04a07e77）。ブラウザでユーザー選択GLBを読み込み、2Dドラッグ配置、Three.js 3D表示、個別/一括撤去、JSON座標保存/復元、同名GLB差替え時の座標保持を実装。
+- 正式registryや本番マップへの書込みは行わない。開発専用・品質未合格扱い。既存オブジェクト一覧・正式2D保存・既存3Dビューアへの統合は未完了。
+- ブラウザ実行・CDN到達性・GitHub Pages公開・GLB実ファイル読み込みは未検証。198件の実在/全配置を主張しない。品質正式合格0のまま。
+- 仮承認state契約テスト4ff4a9d8、CI workflow 5d2a9cefを追加済みだがCI完了未確認。
+
 ## 2026-12-28 — 未合格GLBの仮承認・可逆プレビュー方針（e1792239）
 - ユーザー指示により正式品質合格前の開発用プレビューを許可。仮承認は正式品質承認とは独立し、削除・全撤去・GLB差替え・配置座標維持を可能とする。
 - `dev2-modules/objects/map-tiles/temporary-approval/preview_registry.js` に隔離された仮承認状態管理を実装。品質フラグは常にfalse、正式registryへの書込みなし。未承認を正式公開に混入させない。
