@@ -1018,3 +1018,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `.github/workflows/dev2-phase1-prototype-artifact-qa.yml`（commit fc1a6173）を追加。成功Runのimmutable artifactを7レーン並列で再取得し、66候補IDとの完全一致、3LODのGLB実体・JSON構造・頂点数 near>mid>far、承認/配置/写実falseを独立再検証する。新監査Run結果は未確認。
 - Object graph audit 52087155345、isolated integration 52087155313、parallel regression 52087155371、REG04/05/07 52087290279/318/307はsuccess。承認未定義回帰テストcommit 4e1fd3f4後の独立CI結果は要追跡。
 - 本番制作はカテゴリ別専用メッシュ・検証済みCC0写真PBR・複数方向の実レンダリング・人手承認・Pixel 8a負荷監査が必要。試作メッシュの写実合格への格上げは禁止。
+
+## 2026-12-27 198 GLB独立監査成功・66件レンダリング証跡並列化
+- 独立GLB artifact監査Run 52087403466は7/7 success。元のBlender生成Run 52087138715も7/7 success、66種×near/mid/farの198 GLB幾何試作品を確認。写真PBR・写実合格とは別物。
+- `dev2-modules/objects/map-tiles/render_phase1_prototypes.py`（commit d5ec7a9f）を追加。各候補のnear GLBをBlenderで読み込み、灰色の幾何検証用PNGを生成。正式レジストリ/2D/3Dには一切反映しない。
+- `.github/workflows/dev2-phase1-geometry-render-evidence.yml`（commit 477709be）を追加。元の生成Run 52087138715の7 artifactを7独立レーンで再取得し、66件のPNG/evidence.jsonと候補ID整合性を検査。新Run 52087527403 queued、成功未確認。レンダリング画像は幾何検証専用で写真PBR/写実審査証拠には流用不可。
+- 承認0件、2D正式配置0件、P1-03本番写実GLB制作は未完了。各レーン独立実行を維持。
