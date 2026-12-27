@@ -22,6 +22,7 @@ on:
       - 'dev2-modules/objects/map-tiles/v2_combined_regression_gate.py'
       - 'dev2-modules/objects/map-tiles/v2_regression_ledger.py'
       - 'dev2-modules/objects/map-tiles/v2_photoreal_review_queue.py'
+      - 'dev2-modules/objects/map-tiles/v2_unified_pipeline.py'
 permissions:
   contents: read
   actions: read
@@ -60,73 +61,17 @@ jobs:
           fi
           blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)'
           blender --version | head -n 1
-      - name: Build current-commit isolated V2 candidate GLBs
-        run: |
-          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/v2" --lane "${{ matrix.lane }}"
-      - name: Audit current GLBs for mobile capacity LOD PBR and draw calls
+      - name: Run unified 198 GLB build, analysis, bounded repair and reinspection
         env:
           LANE: ${{ matrix.lane }}
-        run: |
-          python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$RUNNER_TEMP/v2" --output "$RUNNER_TEMP/v2/mobile-preflight.json" --lane "$LANE"
-      - name: Run free five-attempt technical image screening and render correction
-        env:
-          V2_INPUT: ${{ runner.temp }}/v2
-          V2_OUTPUT: ${{ runner.temp }}/evidence
-          V2_LANE: ${{ matrix.lane }}
         run: |
           if ! python3 -c 'import PIL' >/dev/null 2>&1; then
             python3 -m pip install --user --break-system-packages Pillow
           fi
-          bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
-      - name: Combine visual and mobile diagnostics into candidate regression plan
-        env:
-          LANE: ${{ matrix.lane }}
+          python3 dev2-modules/objects/map-tiles/v2_unified_pipeline.py --lane "$LANE" --work "$RUNNER_TEMP"
+      - name: Enforce no automatic photoreal approval
         run: |
-          python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/evidence/free-visual-qa.json" --mobile "$RUNNER_TEMP/v2/mobile-preflight.json" --output "$RUNNER_TEMP/evidence/combined-regression.json"
-      - name: Assemble baseline candidate-by-candidate real-image review queue
-        env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          python3 dev2-modules/objects/map-tiles/v2_photoreal_review_queue.py --evidence-dir "$RUNNER_TEMP/evidence" --combined "$RUNNER_TEMP/evidence/combined-regression.json" --output "$RUNNER_TEMP/evidence/photoreal-review-queue.json"
-      - name: Run bounded first genuine geometry redesign and rerun quality/mobile QA
-        env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          set -euo pipefail
-          if ! python3 - "$RUNNER_TEMP/evidence/combined-regression.json" <<'PY'
-          import json,sys
-          d=json.load(open(sys.argv[1]))
-          sys.exit(0 if any(x["regressionRequired"] for x in d["candidates"]) else 1)
-          PY
-          then
-            echo "NO_TECHNICAL_REGRESSION_REQUIRED; photoreal and physical device approval still pending"
-            exit 0
-          fi
-          mkdir -p "$RUNNER_TEMP/regression-r1" "$RUNNER_TEMP/regression-evidence-r1"
-          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/regression-r1" --lane "$LANE" --revision 1 --diagnostics "$RUNNER_TEMP/evidence/combined-regression.json"
-          python3 dev2-modules/objects/map-tiles/v2_mobile_budget_audit.py --input "$RUNNER_TEMP/regression-r1" --output "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --lane "$LANE"
-          V2_INPUT="$RUNNER_TEMP/regression-r1" V2_OUTPUT="$RUNNER_TEMP/regression-evidence-r1" V2_LANE="$LANE" bash dev2-modules/objects/map-tiles/run_v2_free_review_batch.sh
-          python3 dev2-modules/objects/map-tiles/v2_combined_regression_gate.py --visual "$RUNNER_TEMP/regression-evidence-r1/free-visual-qa.json" --mobile "$RUNNER_TEMP/regression-r1/mobile-preflight.json" --output "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"
-          echo "REDESIGN_R1_GENERATED_AND_RETESTED; no automatic photoreal approval or 2D placement"
-      - name: Assemble revision 1 real-image review queue if available
-        env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
-            python3 dev2-modules/objects/map-tiles/v2_photoreal_review_queue.py --evidence-dir "$RUNNER_TEMP/regression-evidence-r1" --combined "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json" --output "$RUNNER_TEMP/regression-evidence-r1/photoreal-review-queue.json"
-          fi
-      - name: Hold revisions 2-5 until each actual render receives human photoreal review
-        env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          set -euo pipefail
-          if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
-            echo "PHOTOREAL_REVIEW_REQUIRED: $LANE revision 1 render evidence is ready."
-            echo "Do not consume revisions 2-5 without actual-image inspection and candidate-specific failure diagnosis."
-          else
-            echo "PHOTOREAL_REVIEW_REQUIRED: $LANE baseline evidence is ready."
-          fi
-          echo "APPROVAL_AND_2D_WRITE_BLOCKED"
+          echo "AI_IMAGE_JUDGMENT_NOT_AUTOMATED; PHOTOREAL_APPROVAL_AND_2D_WRITE_BLOCKED"
       - name: Upload bounded redesign revisions 2-5 and QA evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -143,20 +88,6 @@ jobs:
             ${{ runner.temp }}/regression-evidence-r5/
           if-no-files-found: ignore
           retention-days: 21
-      - name: Write candidate-specific revision ledger (no automatic 2D writes)
-        env:
-          LANE: ${{ matrix.lane }}
-        run: |
-          set -euo pipefail
-          reports=("$RUNNER_TEMP/evidence/combined-regression.json")
-          if test -s "$RUNNER_TEMP/regression-evidence-r1/combined-regression.json"; then
-            reports+=("$RUNNER_TEMP/regression-evidence-r1/combined-regression.json")
-          fi
-          for revision in 2 3 4 5; do
-            report="$RUNNER_TEMP/regression-evidence-r$revision/combined-regression.json"
-            if test -s "$report"; then reports+=("$report"); fi
-          done
-          python3 dev2-modules/objects/map-tiles/v2_regression_ledger.py --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --reports "${reports[@]}" --output "$RUNNER_TEMP/evidence/regression-ledger.json"
       - name: Upload unapproved redesign revision 1 GLBs
         if: always()
         uses: actions/upload-artifact@v4
