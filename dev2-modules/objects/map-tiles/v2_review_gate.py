@@ -15,12 +15,13 @@ from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument("--backlog",type=Path,required=True)
 p.add_argument("--evidence-dir",type=Path,required=True)
+p.add_argument("--lane",choices=["terrain","relief","vegetation","water","road","transition","detail"])
 p.add_argument("--reviews",type=Path)
 p.add_argument("--output",type=Path,required=True)
 a=p.parse_args()
 backlog=json.loads(a.backlog.read_text())
-candidates={c["proposedCandidateId"]:c for c in backlog["candidates"]}
-assert len(candidates)==66
+candidates={c["proposedCandidateId"]:c for c in backlog["candidates"] if not a.lane or c["lane"]==a.lane}
+assert len(candidates)>0
 assert backlog["approved"] is False and backlog["placementAllowed"] is False
 review_data=json.loads(a.reviews.read_text()) if a.reviews else {"reviews":[]}
 reviews=review_data["reviews"]
