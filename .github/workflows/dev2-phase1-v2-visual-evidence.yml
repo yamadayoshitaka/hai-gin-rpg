@@ -32,9 +32,9 @@ jobs:
           - {lane: terrain, candidate: LEAF_LITTER, revision: 1, sources: '17887156598'}
           - {lane: relief, candidate: BOULDER, revision: 1, sources: '17892448131'}
           - {lane: vegetation, candidate: FERN, revision: 2, sources: '17897414744'}
-          - {lane: water, candidate: RIVERBANK, revision: 5, sources: '17887276669 17896046426'}
-          - {lane: road, candidate: PATH_FOOT, revision: 5, sources: '17887156598 17887276669 17898651847'}
-          - {lane: transition, candidate: FOREST_GRASS, revision: 5, sources: '17887156598 17886963789 17898651847'}
+          - {lane: water, candidate: RIVERBANK_CHANNEL_V2, revision: 1, sources: '17887276669 17896046426'}
+          - {lane: road, candidate: PATH_FOOT_CARVED_V2, revision: 1, sources: '17887156598 17887276669 17898651847'}
+          - {lane: transition, candidate: FOREST_GRASS_CLUMPS_V2, revision: 1, sources: '17887156598 17886963789 17898651847'}
           - {lane: detail, candidate: SCATTERED_PEBBLES, revision: 1, sources: '17887276669 17896046426'}
     steps:
       - uses: actions/checkout@v4
