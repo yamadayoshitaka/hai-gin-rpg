@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "DEV2 original registry: PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226 / PHOTO_PBR_RESEARCH_ROCK_20261226 / NATURE_REBUILD_SHRUB_REVISION / FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-  "title": "エリンドル — 森林・草原歩道・岩・樹木・低木・ガードレール（仮）",
+  "title": "エリンドル — 連続した草原道路と両側の林・木製ガードレール（仮）",
   "width": 120,
   "height": 90,
   "cellSizeM": 4,
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 36,
       "height": 0,
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 36,
       "height": 0,
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 37,
       "height": 0,
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 37,
       "height": 0,
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 38,
       "height": 0,
@@ -800,7 +800,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 38,
       "height": 0,
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 48,
       "z": 39,
       "height": 0,
@@ -956,7 +956,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 49,
       "z": 39,
       "height": 0,
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 50,
       "z": 39,
       "height": 0,
@@ -982,7 +982,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 51,
       "z": 39,
       "height": 0,
@@ -995,7 +995,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 52,
       "z": 39,
       "height": 0,
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 39,
       "height": 0,
@@ -1112,7 +1112,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 39,
       "height": 0,
@@ -1255,7 +1255,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 48,
       "z": 40,
       "height": 0,
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 49,
       "z": 40,
       "height": 0,
@@ -1281,7 +1281,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 50,
       "z": 40,
       "height": 0,
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 51,
       "z": 40,
       "height": 0,
@@ -1307,7 +1307,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 52,
       "z": 40,
       "height": 0,
@@ -1385,7 +1385,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 40,
       "height": 0,
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 40,
       "height": 0,
@@ -1697,7 +1697,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 41,
       "height": 0,
@@ -1736,7 +1736,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 41,
       "height": 0,
@@ -2009,7 +2009,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 42,
       "height": 0,
@@ -2048,7 +2048,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 42,
       "height": 0,
@@ -2321,7 +2321,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 43,
       "height": 0,
@@ -2360,7 +2360,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 43,
       "height": 0,
@@ -2633,7 +2633,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 44,
       "height": 0,
@@ -2672,7 +2672,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 44,
       "height": 0,
@@ -2945,7 +2945,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 45,
       "height": 0,
@@ -2984,7 +2984,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 45,
       "height": 0,
@@ -3257,7 +3257,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 46,
       "height": 0,
@@ -3296,7 +3296,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 46,
       "height": 0,
@@ -3569,7 +3569,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 47,
       "height": 0,
@@ -3608,7 +3608,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 47,
       "height": 0,
@@ -3881,7 +3881,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 48,
       "height": 0,
@@ -3920,7 +3920,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 48,
       "height": 0,
@@ -4193,7 +4193,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 49,
       "height": 0,
@@ -4232,7 +4232,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 49,
       "height": 0,
@@ -4505,7 +4505,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 50,
       "height": 0,
@@ -4544,7 +4544,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 50,
       "height": 0,
@@ -4635,7 +4635,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 68,
       "z": 50,
       "height": 0,
@@ -4648,7 +4648,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 69,
       "z": 50,
       "height": 0,
@@ -4661,7 +4661,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 70,
       "z": 50,
       "height": 0,
@@ -4674,7 +4674,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 71,
       "z": 50,
       "height": 0,
@@ -4817,7 +4817,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 51,
       "height": 0,
@@ -4856,7 +4856,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 51,
       "height": 0,
@@ -4947,7 +4947,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 68,
       "z": 51,
       "height": 0,
@@ -4960,7 +4960,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 69,
       "z": 51,
       "height": 0,
@@ -4973,7 +4973,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 70,
       "z": 51,
       "height": 0,
@@ -4986,7 +4986,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_ROCK_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
       "x": 71,
       "z": 51,
       "height": 0,
@@ -5129,7 +5129,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 52,
       "height": 0,
@@ -5168,7 +5168,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 52,
       "height": 0,
@@ -5441,7 +5441,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 58,
       "z": 53,
       "height": 0,
@@ -5480,7 +5480,7 @@
       ]
     },
     {
-      "assetId": "PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226",
+      "assetId": "PHOTO_PBR_RESEARCH_GRASSLAND_20261226",
       "x": 61,
       "z": 53,
       "height": 0,
@@ -5623,193 +5623,11 @@
       ]
     },
     {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 54,
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 37,
       "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 49,
-      "z": 39,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 66,
-      "z": 39,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 55,
-      "z": 40,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 50,
-      "z": 42,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 67,
-      "z": 42,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 56,
-      "z": 43,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 51,
-      "z": 45,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 68,
-      "z": 45,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 63,
-      "z": 47,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 52,
-      "z": 48,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 69,
-      "z": 48,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 64,
-      "z": 50,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 53,
-      "z": 51,
-      "height": 0,
-      "rotation": 0,
-      "layer": 1,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
-      "x": 70,
-      "z": 51,
-      "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5819,10 +5637,23 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 62,
+      "z": 37,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 38,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5832,10 +5663,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 38,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5845,10 +5676,36 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 39,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 39,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 40,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5858,10 +5715,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 40,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5871,10 +5728,36 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 41,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 41,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 42,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5884,10 +5767,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 42,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5897,10 +5780,36 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 44,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5910,10 +5819,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 44,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5923,10 +5832,36 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 46,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5936,10 +5871,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 46,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5949,10 +5884,36 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 47,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 47,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 48,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5962,10 +5923,10 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
+      "x": 62,
       "z": 48,
       "height": 0,
-      "rotation": 0,
+      "rotation": 90,
       "layer": 1,
       "scale": [
         1,
@@ -5975,8 +5936,125 @@
     },
     {
       "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 58,
+      "x": 57,
+      "z": 49,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 49,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
       "z": 50,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 50,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
+      "z": 51,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 51,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 57,
+      "z": 52,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "x": 62,
+      "z": 52,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 52,
+      "z": 37,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 53,
+      "z": 37,
       "height": 0,
       "rotation": 0,
       "layer": 1,
@@ -5987,11 +6065,11 @@
       ]
     },
     {
-      "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
-      "x": 61,
-      "z": 50,
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 67,
+      "z": 37,
       "height": 0,
-      "rotation": 0,
+      "rotation": 180,
       "layer": 1,
       "scale": [
         1,
@@ -6004,7 +6082,7 @@
       "x": 51,
       "z": 38,
       "height": 0,
-      "rotation": 0,
+      "rotation": 270,
       "layer": 1,
       "scale": [
         1,
@@ -6013,10 +6091,36 @@
       ]
     },
     {
-      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
-      "x": 68,
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 56,
       "z": 38,
       "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 69,
+      "z": 38,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 51,
+      "z": 39,
+      "height": 0,
       "rotation": 0,
       "layer": 1,
       "scale": [
@@ -6026,9 +6130,9 @@
       ]
     },
     {
-      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
-      "x": 51,
-      "z": 42,
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 63,
+      "z": 39,
       "height": 0,
       "rotation": 0,
       "layer": 1,
@@ -6040,7 +6144,98 @@
     },
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
-      "x": 68,
+      "x": 54,
+      "z": 40,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 64,
+      "z": 40,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 65,
+      "z": 40,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 66,
+      "z": 40,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 49,
+      "z": 41,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 66,
+      "z": 41,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 52,
+      "z": 42,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 66,
       "z": 42,
       "height": 0,
       "rotation": 0,
@@ -6053,8 +6248,73 @@
     },
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
-      "x": 51,
-      "z": 46,
+      "x": 50,
+      "z": 43,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 53,
+      "z": 43,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 56,
+      "z": 43,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 63,
+      "z": 43,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 66,
+      "z": 44,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 68,
+      "z": 44,
       "height": 0,
       "rotation": 0,
       "layer": 1,
@@ -6066,7 +6326,124 @@
     },
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
-      "x": 68,
+      "x": 69,
+      "z": 44,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 70,
+      "z": 44,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 52,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 56,
+      "z": 45,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 65,
+      "z": 45,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 70,
+      "z": 45,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 51,
+      "z": 46,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 53,
+      "z": 46,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 55,
+      "z": 46,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 70,
       "z": 46,
       "height": 0,
       "rotation": 0,
@@ -6079,7 +6456,72 @@
     },
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
-      "x": 51,
+      "x": 55,
+      "z": 47,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 63,
+      "z": 47,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 67,
+      "z": 47,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 53,
+      "z": 49,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 69,
+      "z": 49,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 50,
       "z": 50,
       "height": 0,
       "rotation": 0,
@@ -6092,8 +6534,99 @@
     },
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
-      "x": 68,
+      "x": 54,
       "z": 50,
+      "height": 0,
+      "rotation": 0,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 69,
+      "z": 50,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 49,
+      "z": 51,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 54,
+      "z": 51,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "x": 68,
+      "z": 51,
+      "height": 0,
+      "rotation": 270,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 54,
+      "z": 52,
+      "height": 0,
+      "rotation": 180,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_REBUILD_SHRUB_REVISION",
+      "x": 55,
+      "z": 52,
+      "height": 0,
+      "rotation": 90,
+      "layer": 1,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "x": 56,
+      "z": 52,
       "height": 0,
       "rotation": 0,
       "layer": 1,
@@ -6105,6 +6638,6 @@
     }
   ],
   "constructionStatus": "photo-pbr-shrub-guardrail-temporary-demo-v3",
-  "description": "指定画像の写真PBR岩・草原・森林地面、広葉樹・針葉樹、低木、木製ガードレールで構成。歩行通路は草原地面、周囲は森林地面。川GLBは歩行領域を分断するため今回配置しない。",
-  "layoutRevision": "erindor-photo-pbr-walk-v5"
+  "description": "道路は中央4セル幅×18セル長の連続草原PBR地面。ガードレールは左右の道路沿いに90度回転して連続配置。林は広葉樹・針葉樹・低木を両側に分散配置。すべて登録済み仮承認GLB。",
+  "layoutRevision": "erindor-road-forest-guardrail-v6"
 }

@@ -76,8 +76,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    (cells[i].shells??=[]).push(h);instance.compiledSurface=true;
    shellSurfaces.push({assetId:p.assetId,x:p.x,z:p.z,h});continue;
   }
-  if(tile){
-   // Only the uppermost tile is the walk surface. Collisions come from the registry, not ID strings.
+  if(tile&&layer===0){
+   // Decorative trees and other layer-1 map_tile assets must never overwrite the walk surface. Collisions come from the registry, not ID strings.
    const transformed=pitch!==0||roll!==0||scale.some(v=>v!==1);
    cells[i]={tile:p.assetId,height:position[1],walkable:(a.collision?.walkable===true||(a.temporaryApproval===true&&['PHOTO_PBR_RESEARCH_GRASSLAND_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226'].includes(p.assetId)))&&!transformed,shape:water?'water':'flat',effect:'normal',heightCorners:[position[1],position[1],position[1],position[1]]};
    if(transformed)diagnostics.push({index,assetId:p.assetId,reason:'transformed_collision_requires_review'});
