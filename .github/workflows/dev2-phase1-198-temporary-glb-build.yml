@@ -80,4 +80,12 @@ jobs:
           git add dev2-modules/objects/map-tiles/temporary-glb/ dev2-modules/objects/map-tiles/phase1-temporary-catalog.json
           git diff --cached --quiet && exit 0
           git commit -m "DEV2: connect 198 generated GLBs as reversible temporary assets"
-          git push origin HEAD:dev2-objects
+          for attempt in 1 2 3 4 5; do
+            git fetch origin dev2-objects
+            git rebase origin/dev2-objects
+            if git push origin HEAD:dev2-objects; then exit 0; fi
+            echo "Concurrent DEV2 update; retrying push ($attempt/5)"
+            sleep 3
+          done
+          echo "Unable to push after five safe rebase attempts" >&2
+          exit 1
