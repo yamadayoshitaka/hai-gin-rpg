@@ -20,6 +20,8 @@ button{cursor:pointer}button:focus{outline:2px solid #80b8ff}
 <small>ファイルはブラウザ内だけで保持。再読込時はGLBを再選択してください。JSONにGLBバイナリは含まれません。</small>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
+import {requireRegisteredScreen} from '../../map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-tiles/temporary-approval/preview-studio','../../map-studio/screen-object-master.json');
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
