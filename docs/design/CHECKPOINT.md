@@ -1196,3 +1196,11 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - commit 183c0121：Blender内部numpyの存在を検査し、不足時のみpython3-numpyを導入するようV2 workflow修正。再実行Run 52097365048は確認時in_progress。成功未確認。
 - commit 10098974：`DETAIL-DESIGN.md`冒頭に現行正本インデックスを追加。旧設計・履歴は削除せず、最新実績・失敗原因・V2の7カテゴリ並列レーン・承認ゲートを明確化。
 - 次の担当：Run 52097365048の全7ジョブ結果とログ確認→失敗時の環境診断→成功後の198 GLB構造検査→near/mid/far実画像生成・人手審査。66候補V2は未承認・未配置、旧資産/旧履歴保護。
+
+
+### 2026-12-27 V2無料画像診断・実レンダリング検証
+- CI Run 52100247162: 7/7 lanes success; 66 near PNGs and contact sheets uploaded as unapproved artifacts.
+- Final free technical QA: terrain 7/7 flagged, relief 12/12, vegetation 5/7, water 11/11, road 7/10, transition 14/14, detail 0/5. Total flagged 59/66; only 7 technical checks without flags. This is NOT photoreal approval.
+- Terrain contact sheet downloaded and visually inspected: gravel/volcanic ash are near-white surfaces; farmland/wetland/leaf litter are largely identical flat-colored relief; terrain is NOT photoreal. Root concern: inadequate category-specific geometry/material detail, not simply exposure.
+- Existing 5-attempt batch adjusts render exposure only. It does NOT modify GLB geometry/PBR and does NOT count as candidate design regression. No candidates approved or placed; old branches untouched.
+- Next: modify candidate geometry/material generation per category, rerender, inspect actual images before any photoreal approval; preserve original files and 5-round review cap.
