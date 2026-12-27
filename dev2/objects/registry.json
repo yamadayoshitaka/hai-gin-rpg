@@ -1952,6 +1952,67 @@
         "type": "mesh",
         "walkable": false
       }
+    },
+    {
+      "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "name": "街道ガードレール（新設計・木製連結型）",
+      "categoryId": "building",
+      "domain": "object",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "behaviorVerification": "review_required",
+      "candidateModel": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+      "candidateMetadata": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+      "candidateRevision": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+      "activeRevision": null,
+      "photorealRevisionCycle": 2,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "photorealistic": true,
+        "geometry": true,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "docs/design/review-batches/20261227-redesign/guardrail-attempt2-contact.jpg"
+      },
+      "dimensions": {
+        "widthM": 2.424,
+        "depthM": 0.575,
+        "heightM": 1.504
+      },
+      "placementRole": "road_guardrail",
+      "collision": {
+        "type": "mesh",
+        "walkable": false
+      },
+      "sourceMode": "structured_prototype",
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+          "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+          "triangles": 784
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+          "sha256": "3d02dec825cb61f0db3171f4388d2bac26a38287b90a2cb9c2b864107e5944f3",
+          "triangles": 608
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
+          "sha256": "0d647de1be6740e24b79e38f10a8936c88aedfbb2ab726427c447a44c3806452",
+          "triangles": 352
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.jpg",
+        "mid": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.jpg",
+        "far": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.jpg"
+      },
+      "redesignOf": "FIELD_GUARDRAIL_001"
     }
   ]
 }
