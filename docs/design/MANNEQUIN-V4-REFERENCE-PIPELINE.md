@@ -16,3 +16,9 @@
 - `extract_face_landmarks.py`：任意導入のMediaPipe FaceMesh + OpenCVで単一人物の2D顔ランドマークを抽出。目間隔・鼻幅/長さ・口幅・唇厚・顎長などの比率を出力。複数顔/検出失敗は停止。耳・髪・3D奥行きは推定しない。外部依存がない環境では明示的に停止。
 - `test_extract_face_landmarks.py` と独立CI `dev2-mannequin-v4-face-measurements.yml`：正規化の計算と欠落点拒否を検証。実画像での顔検出精度、MediaPipe環境の実動作、V4モーフ対応、参照女性の一致度は未検証。
 - `fit_landmarks.py` はモーフ名の一意解決に失敗した項目を警告してスキップする。自動推定成功を保証しない。元画像の人物GLB生成、PBR投影、髪形状、目視QA、実機測定は未完了。基準素体の品質承認は不可。
+
+## 2026-12-27 画像→人物候補プリセット統合
+- `prepare_character_candidate.py` を追加。登録済み画像のSHA256検証→MediaPipeによる2D寸法抽出（または手動測定値）→実V4スキーマに存在するモーフのみ初期フィット→ `v4_candidate_preset.json` と `fit_audit.json` を出力。候補は未承認、髪は画像由来の値がない限り無効。既存出力上書き禁止。
+- `test_prepare_character_candidate.py` と独立CI `dev2-mannequin-v4-character-pipeline.yml` を追加。コード・CI追加コミット `590262ab`。
+- **重要**: このラインは元画像が実際に存在し、V4の実 `parameter_schema.json` を与えた場合にのみ稼働する。画像から髪形状、肌/目PBR、全身形状の自動復元はまだない。参照女性の画像ファイルを現在の候補として確定・入力できていないため、特定女性GLBと実レンダリングは未生成。
+- 現在の線形フィッティングは近似初期値であり、顔向き・遠近法・表情の誤差を解決しない。実写品質は未合格。旧系統保護、5回上限、人手画像審査、未合格配置禁止は継続。
