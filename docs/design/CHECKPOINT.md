@@ -957,3 +957,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 第一フェーズ7並列計画QA Run 52085860214 success。大陸階層QA Run 52085615664 success、統合Run 52085842882 success、承認データ契約Run 52085843075 success。
 - `dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json`（commit 831ce36b）を追加。既存レシピに対応しない66種をID別の制作タスクへ分解（地表7、起伏12、植生7、水11、道路10、境界14、装飾5）。全件新規候補ID、生成器種別、商用ライセンスの出典、近中遠LOD、実画像の目視品質審査、Pixel 8a性能、回帰5回上限を必須化。
 - 本タスクは制作仕様の定義であり、素材ライセンス確認・Blender実GLB生成・品質承認は未実施。sourceLicenseVerified=false / approved=false / placementAllowed=false を維持。7独立レーンは原本と履歴を保護し、共通registry/2D保存の段階のみ同期する。
+
+## 2026-12-27 第一フェーズ66件GLB生成前の独立7レーン監査
+- 最新CI：Phase1計画Run 52085860214 success、世界6大陸Run 52085615664 success、統合Run 52085842882 success、承認ゲートRun 52085843075 success。後続Run 52086033731/33724/33773/33738/33726は照会時in_progress。
+- `.github/workflows/dev2-phase1-glb-readiness.yml`（commit d87347ed）を追加。66件を地表/起伏/植生/水系/道路/境界/装飾の7並列レーンで監査し、候補ID重複、登録済みID衝突、近中遠LOD必須、回帰5回上限、未承認配置禁止、商用ライセンス未確認状態を検証。各レーンの制作阻害要因をartifactとして出力。
+- 本監査はGLBを生成せず、未確認ライセンスを確認済みと偽装しない。既存19レシピと25対応チップは品質承認済みではなく、66件は商用利用可能な写真PBR原本・形状別レシピが整うまで制作未着手。CI成功は制作可能性・品質合格の証明ではない。
