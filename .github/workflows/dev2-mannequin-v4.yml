@@ -35,7 +35,7 @@ jobs:
       - name: Validate V4 fitting code and candidate presets before rendering
         run: |
           set -euo pipefail
-          python3 -m py_compile dev2-modules/characters/mannequin/v4/fit_geometry.py dev2-modules/characters/mannequin/v4/fit_landmarks.py dev2-modules/characters/mannequin/v4/extract_face_landmarks.py dev2-modules/characters/mannequin/v4/model_data.py dev2-modules/characters/mannequin/v4/parameter_sensitivity.py dev2-modules/characters/mannequin/v4/overlay_face_qa.py dev2-modules/characters/mannequin/v4/regress_render_ratios.py
+          python3 -m py_compile dev2-modules/characters/mannequin/v4/generate_v4.py dev2-modules/characters/mannequin/v4/texture_v4.py dev2-modules/characters/mannequin/v4/make_textures.py dev2-modules/characters/mannequin/v4/qa_v4.py dev2-modules/characters/mannequin/v4/fit_geometry.py dev2-modules/characters/mannequin/v4/fit_landmarks.py dev2-modules/characters/mannequin/v4/extract_face_landmarks.py dev2-modules/characters/mannequin/v4/model_data.py dev2-modules/characters/mannequin/v4/parameter_sensitivity.py dev2-modules/characters/mannequin/v4/overlay_face_qa.py dev2-modules/characters/mannequin/v4/regress_render_ratios.py
           python3 - <<'PY'
           import json
           from pathlib import Path

@@ -137,7 +137,7 @@ def add_cornea(rig,side,eye_points,eye_center,eye_material):
             ang=2*math.pi*k/segments
             vertices.append((center_x+rr*math.cos(ang),base_y-depth,center_z+rr*math.sin(ang)))
     for k in range(segments):
-        faces.append((0,1+k,1+(k+1)%segments))
+        faces.append((0,1+(k+1)%segments,1+k))
     for j in range(rings-1):
         for k in range(segments):
             a=1+j*segments+k;b=1+j*segments+(k+1)%segments
@@ -448,6 +448,10 @@ def main():
         ob.data.update()
         bad_faces=sum(1 for poly in ob.data.polygons if poly.area<=1e-12)
         if bad_faces:raise ValueError('degenerate polygons '+ob.name+': '+str(bad_faces))
+        # Detect duplicate polygon indices and non-manifold faces on auxiliary parts.
+        for poly in ob.data.polygons:
+            if len(set(poly.vertices))!=len(poly.vertices):
+                raise ValueError('repeated vertex in polygon '+ob.name)
     # Audit source body topology and stable IDs (before simplification).
     from collections import Counter
     edges=Counter(tuple(sorted((face[j],face[(j+1)%len(face)]))) for face in f for j in range(len(face)))
