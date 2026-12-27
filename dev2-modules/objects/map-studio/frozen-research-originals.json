@@ -1678,6 +1678,147 @@
         }
       ],
       "seamReviewHistory": []
+    },
+    {
+      "id": "NATURE_REBUILD_WASTELAND",
+      "cycle": 5,
+      "revision": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+      "lods": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.glb",
+          "sha256": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+          "triangles": 19762
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.glb",
+          "sha256": "4454c03f78c41d07b5ec08dbb7962774e77d180af7f397174e6ea890a2a70437",
+          "triangles": 3600
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.glb",
+          "sha256": "0be543e7de6b50826e83d7c886ecb9a0eb809d4f7a90a34d08062e466d6aa38b",
+          "triangles": 632
+        }
+      },
+      "reviewHistory": [
+        {
+          "cycle": 2,
+          "candidateRevision": "1f27b6b3b86d6a3068b4163c5284713a96860c9c2f31c76f432f276356b00a9f",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "8d6f2348f191d4e467205ae91d8b8707d907ef79",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "3dfc0ef613e3fcd9b9ff4ffe235168702c17a65ba9b0f9a327ed5034451a9a7a"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "e178579a18e4bc7f01261089f9db701dae36b934f7a8523982366fbc8d5fedef"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "ebbbf68e3c6f2d44389f38a22dfb75e1de982f93874bf24134828b4e31a84f23"
+            }
+          },
+          "reason": "粒状の均一模様に寄り、荒地としての不規則起伏が弱い。",
+          "nextChange": "多尺度の地形起伏を強化。"
+        },
+        {
+          "candidateRevision": "4d2960ab101e544342b4cbd6287e38e74ff5668acea0c5fd750049d179eacda6",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "4c9c6a1e8272844df74d1a436944cd0e81a03543",
+          "viewKind": "near_mid_far_lod",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "cfa3d683b902db551d5f5b739c6ccc8eaef5c6459ba29e8b82c4b079c9ede378"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "b2c65354a858af87d263a493e6b6716184a390452775d96cad96e2a54b7b736b"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "31605ea4ade02f1e7c2653270f6fcb3d7a375be33d2fded5d9be41f28a1d69b6"
+            }
+          },
+          "reason": "均一な茶色い粒模様の薄い地面で粗い地殻の起伏は弱い。",
+          "nextChange": "写真変位の双線形補間と局所細部の格子密度、詳細画像。",
+          "cycle": 3
+        },
+        {
+          "cycle": 4,
+          "candidateRevision": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "ffdb169e0563c4b2c333c6fe90b0f9df412a0239",
+          "viewKind": "three_lod_plus_opposite_detail",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "94a002be07884249007dc5e288d79befa399eff10dc9acde88f07a83736ac163"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "056e81318d7f8aae01a92f0e95522fd0299558d5b257a088d8c17682207ce1f2"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "4eca3a9938260a9706ab4d7b1be6f36f28123a0c2cefdc5934272ad61ad56881"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-opposite.jpg",
+              "sha256": "1dd98f34c0952141b8f24fd4bf7189810390ad458bbdf76e6d130ac00e20e2bc"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-detail.jpg",
+              "sha256": "b38bb0969dc5541b66fedffd00fd34df21c2b770d14557b27d06e34bfee7962d"
+            }
+          },
+          "reason": "写真材質が枯葉の混じる林床のようで荒地として不適切、角欠落。",
+          "nextChange": "露出土・礫・侵食痕の出典と形状を設計するまで保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "71a09bcdbde8a134eb01bc09cddc99239d80505b",
+          "runId": 52045048944,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "写真由来の地表・礫の凹凸は改善したが、近景の礫の立体密度と地形の起伏が弱く、近中遠LODで礫の立体差が消える。平板な外周も残る。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "8f91ac25ea42074717170ee59b4ced9c32ea55cdee387a3de0a7e5ba1f1d8c71"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "eb4704be6758b64b94a28a92992ddc941bc66251f4ef5319c48eedcdf4bf37bb"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "44e6152e41e87f3329193168d4a8109924ba1d7671f8c7868efd3d400939ee59"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-opposite.jpg",
+              "sha256": "9daa4ba3718855b10dc78111e295cd1687a99b7996a427474a7bacb2bd6d7866"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-detail.jpg",
+              "sha256": "ce1f89d161b60e0d7d433daf7d065e9db3509d86636910798feb4552b7c4dec9"
+            }
+          }
+        }
+      ],
+      "seamReviewHistory": []
     }
   ]
 }

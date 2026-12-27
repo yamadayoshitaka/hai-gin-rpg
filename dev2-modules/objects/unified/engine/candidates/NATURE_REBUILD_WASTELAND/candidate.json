@@ -3,20 +3,25 @@
     "key": "wasteland",
     "name": "荒地",
     "shape": "ground",
-    "source": "Ground040",
-    "relief": 0.14
+    "source": "Ground109",
+    "relief": 0.13,
+    "repeat": 2,
+    "additionalSources": [
+      "Rock051"
+    ],
+    "redesign": "held-v1"
   },
   "source": {
-    "asset": "Ground040",
-    "source": "https://ambientcg.com/get?file=Ground040_1K-JPG.zip",
-    "assetPage": "https://ambientcg.com/a/Ground040",
+    "asset": "Ground109",
+    "source": "https://ambientcg.com/get?file=Ground109_1K-JPG.zip",
+    "assetPage": "https://ambientcg.com/a/Ground109",
     "license": "CC0-1.0",
     "licenseUrl": "https://docs.ambientcg.com/license/",
-    "archiveSha256": "8f9e0d64e8ba21dc14bce31fd941e8daf85ffd1e391533958ed37b77e8504c54",
+    "archiveSha256": "be2cdb97845d895bddcf75f3d7a307301e1cb22dee2c41c47b9af0b64ee0db3d",
     "images": {
       "color": {
         "file": "color.jpg",
-        "sha256": "93326253aae66d60c1002d9a044a628d764a8154c307a997296073781b52c26b",
+        "sha256": "b4449b688a772f033383b049b2be69fda9b4eede0cd9cde823c1be8cdc73ce05",
         "dimensions": [
           1024,
           1024
@@ -24,7 +29,7 @@
       },
       "normal": {
         "file": "normal.jpg",
-        "sha256": "37d415e8d32d1c80c689a04036eb401c4b68606f92260d7c7fe7f9ec11e07119",
+        "sha256": "ec7977ca1296b0767ed9883f2819e3f3880aebff098f7401a230f8b3c73b1c82",
         "dimensions": [
           1024,
           1024
@@ -32,7 +37,7 @@
       },
       "roughness": {
         "file": "roughness.jpg",
-        "sha256": "37e4898166dcca1b2fe9068d3c6f1d212032d42402bda7ab627f37e69d129429",
+        "sha256": "a5e99cf99751817b832e39223277d18aa4b147d92304ee24d827eda13be0d1d2",
         "dimensions": [
           1024,
           1024
@@ -40,7 +45,7 @@
       },
       "height": {
         "file": "height.jpg",
-        "sha256": "b734d333678ad6ebdba9771490733f2cdc6fd05724cd676ca24db2a0efabf06a",
+        "sha256": "943b3f0eb36856b63d2b63418b1386e832983401142d5759b8d8bec376caadfe",
         "dimensions": [
           1024,
           1024
@@ -51,7 +56,7 @@
       "near": {
         "color": {
           "file": "lod/near/color.jpg",
-          "sha256": "7e3661d99f3343eb8a0bf99a0a9c73d22ac2b289a023bf605721f94df6eefb67",
+          "sha256": "2eacf911a7fb07ca9140a3d7e5dbeb6a57af8f03cf9c3c2d72bcf9546088b855",
           "dimensions": [
             1024,
             1024
@@ -59,7 +64,7 @@
         },
         "normal": {
           "file": "lod/near/normal.jpg",
-          "sha256": "1a9767416f453a76ef018d74069f4578c249e3b18f626a0d752abf69181f281d",
+          "sha256": "0f3e6c8084b4bdf940ceb11ae125b9de2202c880ef801e9727e1e8c1ebd9387a",
           "dimensions": [
             1024,
             1024
@@ -67,7 +72,7 @@
         },
         "roughness": {
           "file": "lod/near/roughness.jpg",
-          "sha256": "daa99c889a20ee149846d020c6e7eb156e5dde0901dab3875d6bdc27fa6a0ed2",
+          "sha256": "ddbeb95e0f167da6093e87c70e70725a268646ea1a459d51c6ee84261c887cf5",
           "dimensions": [
             1024,
             1024
@@ -77,7 +82,7 @@
       "mid": {
         "color": {
           "file": "lod/mid/color.jpg",
-          "sha256": "e8b6e5b466436cfed5b69ad98ee401fc1d6e72496d68c42a0fdbc8341300b5e5",
+          "sha256": "08f7ad1f5fb6d445fe66dfa6a2dec158f099193fd8b5c8edfc6ca3316efca6eb",
           "dimensions": [
             512,
             512
@@ -85,7 +90,7 @@
         },
         "normal": {
           "file": "lod/mid/normal.jpg",
-          "sha256": "deaa367a49ce85d78a4dc17656c7cc0ed8add46252732fe849ff2e4adde8b1f1",
+          "sha256": "acc903eaaac5c943c53b6acfea6a2d3567bd19a26106a5eeae41b734486d40c9",
           "dimensions": [
             512,
             512
@@ -93,7 +98,7 @@
         },
         "roughness": {
           "file": "lod/mid/roughness.jpg",
-          "sha256": "185f8972265cc2c07d4dc7864dcbae01093abc1f1b8ae2c809cd5d1edca2bf05",
+          "sha256": "9a093478676765ea2d0f25591da69a4349670319bf4dae2d17e4a7a3bfc79575",
           "dimensions": [
             512,
             512
@@ -103,7 +108,7 @@
       "far": {
         "color": {
           "file": "lod/far/color.jpg",
-          "sha256": "b375608e5a3ae281f783a53ade672ab3ee2d7bd6ad7ec1b7eab9928e292ff083",
+          "sha256": "2c464f02eee961dcf18827cbe036e73eb45fd2278ed699b51da19ffdad70b307",
           "dimensions": [
             256,
             256
@@ -111,7 +116,7 @@
         },
         "normal": {
           "file": "lod/far/normal.jpg",
-          "sha256": "6067eb1d0bd9017d7b064115a7d0098610a6ec28271cae0ca05a506057058d7b",
+          "sha256": "a22a1f0a1e1b94d75cd54262fc55eb6993d4aca13ce025315f1c184f5dfd780b",
           "dimensions": [
             256,
             256
@@ -119,7 +124,7 @@
         },
         "roughness": {
           "file": "lod/far/roughness.jpg",
-          "sha256": "e8d9f1a41d2ba6dee4c3329bb75e02f9f2fc4201569f76f5af19b5ea58672adb",
+          "sha256": "02abd8cb5b58829ec645ef200d46fdc5d559bb5ff766ef9c8bf520aa27aeb9b8",
           "dimensions": [
             256,
             256
@@ -128,32 +133,155 @@
       }
     }
   },
-  "additionalSources": {},
+  "additionalSources": {
+    "Rock051": {
+      "asset": "Rock051",
+      "source": "https://ambientcg.com/get?file=Rock051_1K-JPG.zip",
+      "assetPage": "https://ambientcg.com/a/Rock051",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "archiveSha256": "036c5c18beb3c63cca9411c898d3a42a6a0dd923b5672ee35b021cd81b888aa9",
+      "images": {
+        "color": {
+          "file": "color.jpg",
+          "sha256": "92bdd9212a6d5c6dcc7a143130e51f8b2eceeb1410825714e1565b1bc1102445",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "sha256": "b1b205a519b6fd139a8bcc8e78bbe55ea5c7cf4e5151924b270372b827a653fb",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "sha256": "6b1c6ea866c845836b1eaccf9c6a36111043ecc085c9de648a17854fb7b57d32",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        "height": {
+          "file": "height.jpg",
+          "sha256": "16d86a2165a5cc8d181da07222fabf90c8054b41c1fd1c740ea2a7e06a273dd7",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      },
+      "lodImages": {
+        "near": {
+          "color": {
+            "file": "lod/near/color.jpg",
+            "sha256": "8592c256e4722d7f6649aa937ecfc48939aacde9c8af399afc001a1f56620a5c",
+            "dimensions": [
+              1024,
+              1024
+            ]
+          },
+          "normal": {
+            "file": "lod/near/normal.jpg",
+            "sha256": "e8c5e385e20171727c1ce1150df049d6445dd8bb6a0f0c1d7d186df8b9d75cc0",
+            "dimensions": [
+              1024,
+              1024
+            ]
+          },
+          "roughness": {
+            "file": "lod/near/roughness.jpg",
+            "sha256": "4b273268c51e219e82ea58300683ce89f37678215319a1ffed180de13f993ba3",
+            "dimensions": [
+              1024,
+              1024
+            ]
+          }
+        },
+        "mid": {
+          "color": {
+            "file": "lod/mid/color.jpg",
+            "sha256": "52409769215e355142d9e12b70e8439b735d1ed53d8b367b561cfd3747d11eb2",
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          "normal": {
+            "file": "lod/mid/normal.jpg",
+            "sha256": "4992c9587eb6152c8fac5534c264c687367ae37bc4e8364fe96c6d664ef68500",
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          "roughness": {
+            "file": "lod/mid/roughness.jpg",
+            "sha256": "b5e4d3867a53b6b0ac3e3ab232dd40a72057a2fbce407007558f5974e6f73b16",
+            "dimensions": [
+              512,
+              512
+            ]
+          }
+        },
+        "far": {
+          "color": {
+            "file": "lod/far/color.jpg",
+            "sha256": "52972f52b92231fc7c5c077ba93e3e0f8382de88b1442f22d7e8d877647cbc71",
+            "dimensions": [
+              256,
+              256
+            ]
+          },
+          "normal": {
+            "file": "lod/far/normal.jpg",
+            "sha256": "4c6a8a0ad2a2ad6c573a4279e6057d92dbf06b90d8df02d8fef8ba3634399cad",
+            "dimensions": [
+              256,
+              256
+            ]
+          },
+          "roughness": {
+            "file": "lod/far/roughness.jpg",
+            "sha256": "bf30064322d3e8cb7ce6b82dce79d8024ee5c9ea8acdd896a4c4b2b550a96a0f",
+            "dimensions": [
+              256,
+              256
+            ]
+          }
+        }
+      }
+    }
+  },
   "reviewEvidence": {
     "near": {
       "file": "near.png",
-      "sha256": "a40ff6748205625fc91ffe5d391127603d7466356518b890ead7fdac1072f3cf",
-      "bytes": 260712
+      "sha256": "63ec9452e5206daf72419d3df38da6f95aeab4ce2bd9b0918cf6d9642036656e",
+      "bytes": 253755
     },
     "mid": {
       "file": "mid.png",
-      "sha256": "4dc6925659123d7aba32722cba24902c839ce4a2d41a9b0e2f06d59724bf5c49",
-      "bytes": 258918
+      "sha256": "299b406e3ecb9f122e725b0277c4fcfa9b07dd53f5dc6be26708f6c4b3b1e2fb",
+      "bytes": 252802
     },
     "far": {
       "file": "far.png",
-      "sha256": "3f606c45d7b67077d40099c461e287501ee753c2894ac6ac1c7bff9b465d9d39",
-      "bytes": 258281
+      "sha256": "12a01441ad628e907ec806c0a917fae673565f060ff8061dc6c5b55be42b8804",
+      "bytes": 250951
     },
     "near-opposite": {
       "file": "near-opposite.png",
-      "sha256": "f0d5dd43f809bdb00015cc8134e2fc1860fcb8ad713b943cfb6774a8d5aa6610",
-      "bytes": 246229
+      "sha256": "3c88af9220762d88a16d9a56774f02fb219fe5d51e5ed6b627de60a21a3494a5",
+      "bytes": 242942
     },
     "near-detail": {
       "file": "near-detail.png",
-      "sha256": "45712ee37baf02b889060149df840d00160d6275da833d5cdb0a2ce24d3b239b",
-      "bytes": 334797
+      "sha256": "e39ff3f0bcf9f0d60402fe642745d4bc9710da6abed48f335154a9a7200b962b",
+      "bytes": 311785
     }
   },
   "materialEvidence": {},
@@ -161,23 +289,23 @@
     {
       "level": "near",
       "file": "near.glb",
-      "bytes": 3778660,
-      "sha256": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
-      "triangles": 18432
+      "bytes": 5380024,
+      "sha256": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+      "triangles": 19762
     },
     {
       "level": "mid",
       "file": "mid.glb",
-      "bytes": 885216,
-      "sha256": "12788a39760447e668b9ff21013a32b1b33a127f1b7f24c4bd47abdc7f5403fd",
-      "triangles": 3200
+      "bytes": 1351912,
+      "sha256": "4454c03f78c41d07b5ec08dbb7962774e77d180af7f397174e6ea890a2a70437",
+      "triangles": 3600
     },
     {
       "level": "far",
       "file": "far.glb",
-      "bytes": 201020,
-      "sha256": "da9093cdc9ee71e16d0677087d47b4bce82c54d093ba86c77523bdb73cd8f107",
-      "triangles": 512
+      "bytes": 329640,
+      "sha256": "0be543e7de6b50826e83d7c886ecb9a0eb809d4f7a90a34d08062e466d6aa38b",
+      "triangles": 632
     }
   ],
   "visualApproved": false,
@@ -191,19 +319,19 @@
     0,
     0,
     0,
-    0.000433,
-    -0.017986,
-    0.01091,
+    0.015684,
+    -0.023265,
+    -0.006767,
     0,
     0,
-    0.025092,
-    0.002608,
-    -0.024917,
+    -0.092116,
+    -0.11,
+    0.02048,
     0,
     0,
-    0.026325,
-    0.023206,
-    -0.024966,
+    -0.038712,
+    -0.046188,
+    0.015277,
     0,
     0,
     0,

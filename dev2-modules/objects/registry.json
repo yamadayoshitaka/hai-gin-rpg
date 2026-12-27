@@ -2422,9 +2422,9 @@
       }
     },
     {
-      "photorealRevisionCycle": 4,
+      "photorealRevisionCycle": 5,
       "photorealRevisionLimit": 5,
-      "photorealRevisionState": "review_required",
+      "photorealRevisionState": "rejected_limit_reached",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -2441,22 +2441,22 @@
       "generationRecipeKey": "wasteland",
       "candidateModel": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.glb",
       "candidateMetadata": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/candidate.json",
-      "candidateRevision": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
+      "candidateRevision": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
       "candidateLodModels": {
         "near": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.glb",
-          "sha256": "792cc7d21cb4482175dddad40232368206842b8273c346c8e962e8adde6191c9",
-          "triangles": 18432
+          "sha256": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+          "triangles": 19762
         },
         "mid": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.glb",
-          "sha256": "12788a39760447e668b9ff21013a32b1b33a127f1b7f24c4bd47abdc7f5403fd",
-          "triangles": 3200
+          "sha256": "4454c03f78c41d07b5ec08dbb7962774e77d180af7f397174e6ea890a2a70437",
+          "triangles": 3600
         },
         "far": {
           "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.glb",
-          "sha256": "da9093cdc9ee71e16d0677087d47b4bce82c54d093ba86c77523bdb73cd8f107",
-          "triangles": 512
+          "sha256": "0be543e7de6b50826e83d7c886ecb9a0eb809d4f7a90a34d08062e466d6aa38b",
+          "triangles": 632
         }
       },
       "reviewImages": {
@@ -2474,7 +2474,7 @@
       "active": false,
       "registrationReady": false,
       "visualReview": "rejected",
-      "materialSource": "https://ambientcg.com/get?file=Ground040_1K-JPG.zip",
+      "materialSource": "https://ambientcg.com/get?file=Ground109_1K-JPG.zip",
       "materialLicense": "CC0-1.0",
       "collision": {
         "type": "mesh",
@@ -2567,6 +2567,40 @@
           },
           "reason": "写真材質が枯葉の混じる林床のようで荒地として不適切、角欠落。",
           "nextChange": "露出土・礫・侵食痕の出典と形状を設計するまで保留。"
+        },
+        {
+          "cycle": 5,
+          "candidateRevision": "5b5c3ab7938a820386fea5f03371f22d6dd3a5b62c2392cbdefc23b69692d439",
+          "result": "rejected",
+          "date": "2026-12-27",
+          "reviewer": "ChatGPT",
+          "sourceCommit": "71a09bcdbde8a134eb01bc09cddc99239d80505b",
+          "runId": 52045048944,
+          "viewKind": "three_lod_plus_opposite_detail",
+          "reason": "写真由来の地表・礫の凹凸は改善したが、近景の礫の立体密度と地形の起伏が弱く、近中遠LODで礫の立体差が消える。平板な外周も残る。",
+          "nextChange": "回帰上限到達・再生成禁止",
+          "images": {
+            "near": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near.jpg",
+              "sha256": "8f91ac25ea42074717170ee59b4ced9c32ea55cdee387a3de0a7e5ba1f1d8c71"
+            },
+            "mid": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/mid.jpg",
+              "sha256": "eb4704be6758b64b94a28a92992ddc941bc66251f4ef5319c48eedcdf4bf37bb"
+            },
+            "far": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/far.jpg",
+              "sha256": "44e6152e41e87f3329193168d4a8109924ba1d7671f8c7868efd3d400939ee59"
+            },
+            "near-opposite": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-opposite.jpg",
+              "sha256": "9daa4ba3718855b10dc78111e295cd1687a99b7996a427474a7bacb2bd6d7866"
+            },
+            "near-detail": {
+              "path": "unified/engine/candidates/NATURE_REBUILD_WASTELAND/near-detail.jpg",
+              "sha256": "ce1f89d161b60e0d7d433daf7d065e9db3509d86636910798feb4552b7c4dec9"
+            }
+          }
         }
       ],
       "surfaceRelief": [
@@ -2576,19 +2610,19 @@
         0,
         0,
         0,
-        0.000433,
-        -0.017986,
-        0.01091,
+        0.015684,
+        -0.023265,
+        -0.006767,
         0,
         0,
-        0.025092,
-        0.002608,
-        -0.024917,
+        -0.092116,
+        -0.11,
+        0.02048,
         0,
         0,
-        0.026325,
-        0.023206,
-        -0.024966,
+        -0.038712,
+        -0.046188,
+        0.015277,
         0,
         0,
         0,
@@ -2596,7 +2630,7 @@
         0,
         0
       ],
-      "generationHoldReason": "露出土・礫・侵食痕の出典と形状を設計するまで保留。"
+      "generationHoldReason": "回帰上限到達・再生成禁止"
     },
     {
       "photorealRevisionCycle": 5,
