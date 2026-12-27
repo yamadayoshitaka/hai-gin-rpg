@@ -8,7 +8,7 @@ const layout=JSON.parse(readFileSync(new URL('./erindor-field.json',import.meta.
 const registry=JSON.parse(readFileSync(new URL('../registry.json',import.meta.url),'utf8'));
 test('Erindor 2D source uses screenshot GLBs plus trees and walkable grassland',()=>{
  assert.equal(layout.constructionPlan,undefined);
- assert.equal(layout.placements.length,510);
+ assert.equal(layout.placements.length,580);
  const ids=new Set(['PHOTO_PBR_RESEARCH_ROCK_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226','NATURE_REBUILD_SHRUB_REVISION','FIELD_GUARDRAIL_HEWN_MODULAR_V2','PHOTO_PBR_RESEARCH_GRASSLAND_20261226','NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']);
  const byId=new Map(registry.items.map(x=>[x.id,x]));
  const occupied=new Set();
