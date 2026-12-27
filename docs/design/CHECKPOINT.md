@@ -1,3 +1,9 @@
+## 2026-12-27 共通アクション→汎用リグ対応（04263d30）
+- `action_rig_adapter.py` を追加。共通アクションの shoulder/elbow/wrist/hip/knee/ankle/toe と既存Blenderリグの upper_arm/forearm/hand/thigh/shin/foot/toe を対応付ける。既存 `humanoid_motion_retarget.py` の歩行等のサンプルを変換する `adapt_action` を提供。
+- 既存リグに独立前腕回旋ボーンがないため、forearm（回内回外）の非ゼロ角度は上書きせず未対応と記録。IK・接地・GLBランタイム制約は未実装、アクションの実再生・写実審査は未合格。
+- `test_action_rig_adapter.py` と独立 `dev2-mannequin-action-adapter.yml` を追加。CIは実行結果の確認が必要。
+- 以前の生成失敗 Run 52110766712/52110766767 は Blender の ModuleNotFoundError: body_parameters。修正 c47ce0bb はスクリプトディレクトリを sys.path に追加。修正後のGLB生成ジョブの成否は別途確認。
+
 ## 2026-12-27 人体関節可動域のBlenderリグ適用（6ce41c93）
 - `rig_joint_limits.py` を追加。既存 `joint_combat_contract.py` の近似可動域（肩・肘・手首・股・膝・足首・足指・首・脊椎）を、生成GLBのBlenderポーズボーンにローカルXYZ Limit Rotation制約として適用。リグ骨名の対応表と制約数を検査する。
 - `test_rig_joint_limits.py` と独立CI `dev2-mannequin-rig-limits.yml` を追加。生成器の身長・体重・体格可変機能は維持。共通アクションのリターゲット、IK接地、臨床的な人体可動域、連続人体メッシュ、写実品質は未達。GLBのアニメーション再生側でBlender制約が自動的に強制される保証はないため、アクション出力前に姿勢をクランプする実装が別途必要。
