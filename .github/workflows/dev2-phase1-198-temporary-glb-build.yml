@@ -1,0 +1,43 @@
+name: DEV2 Phase1 198 temporary GLB build
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-198-temporary-glb-build.yml'
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref_name == 'dev2-objects'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse Blender or install if missing
+        run: |
+          if ! command -v blender >/dev/null; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+          fi
+          blender --version | head -2
+      - name: Generate all Phase1 V2 GLB LODs in this lane
+        run: |
+          mkdir -p "$RUNNER_TEMP/phase1-v2"
+          blender -b -t 2 --python-exit-code 1 --python dev2-modules/objects/map-tiles/build_phase1_v2_redesign.py -- --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --output "$RUNNER_TEMP/phase1-v2" --lane "${{ matrix.lane }}"
+      - name: Validate generated GLB structure and candidate counts
+        run: |
+          python3 dev2-modules/objects/map-tiles/v2_glb_structure_gate.py --input "$RUNNER_TEMP/phase1-v2" --backlog dev2-modules/objects/map-tiles/phase1-v2-redesign-backlog.json --lane "${{ matrix.lane }}" --output "$RUNNER_TEMP/phase1-v2/structure-audit.json"
+      - name: Preserve GLB binaries and evidence for later temporary placement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-phase1-198-temporary-${{ matrix.lane }}
+          path: ${{ runner.temp }}/phase1-v2/
+          if-no-files-found: warn
+          retention-days: 21
