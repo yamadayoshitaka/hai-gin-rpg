@@ -1,0 +1,51 @@
+name: DEV2 parallel character contracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-character-assets.html'
+      - 'character-studio-p621/registry.json'
+      - 'dev2-modules/characters/mannequin/character_asset_lifecycle.py'
+      - 'dev2-modules/characters/mannequin/test_character_asset_lifecycle.py'
+      - 'dev2-modules/characters/mannequin/joint_combat_contract.py'
+      - 'dev2-modules/characters/mannequin/image_regression_batch.py'
+      - 'dev2-modules/characters/mannequin/test_image_regression_batch.py'
+      - '.github/workflows/dev2-parallel-character-contracts.yml'
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd dev2-modules/characters/mannequin && python3 -m unittest -v test_character_asset_lifecycle
+  image-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c 'import PIL' || python3 -m pip install Pillow
+      - run: cd dev2-modules/characters/mannequin && python3 -m unittest -v test_image_regression_batch
+  skeleton-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dev2-modules/characters/mannequin/joint_combat_contract.py
+  registry-ui-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib
+          registry=json.loads(pathlib.Path('character-studio-p621/registry.json').read_text())
+          items=[x for x in registry['characters'] if x['id']=='female-reference-mannequin-001']
+          assert len(items)==1 and items[0]['placementAllowed'] is False
+          manifest=json.loads(pathlib.Path(items[0]['assetManifest']).read_text())
+          assert manifest['character_id']==items[0]['id']
+          assert manifest['quality_approved'] is False
+          ui=pathlib.Path('dev2-character-assets.html').read_text()
+          for token in ('deletePaths','protectedFiles','confirmation','force:false','manifestPath','registryPath'):
+              assert token in ui,token
+          print('Registry/UI static contract OK; browser E2E and deletion NOT tested')
+          PY

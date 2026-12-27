@@ -1,3 +1,10 @@
+## 2026-12-27 DEV2 人物候補・並列契約QA監査（コミット準備）
+- 開発ブランチ dev2-objects。女性マネキン生成 Run 52108678467 は female-prototype / asset-lifecycle とも success。Artifact 17975916968（未承認、2027-01-03期限）を確認。GLB/正面・側面・背面PNGの存在チェックはCI通過したが、画質・画像一致・可動・スマホ実機は未承認。
+- 人物レジストリに female-reference-mannequin-001 を未承認・配置不可で登録。専用資産管理画面 dev2-character-assets.html と人物スタジオ導線を追加。削除対象は専用生成フォルダのマニフェスト列挙ファイルに限定、共有参照・他人物参照は保護、事前表示と人物ID再入力と競合検出。削除は未実施、Git履歴は保持される。現UIの参照走査は他人物JSON中心で、全形式・外部リポジトリ参照までの完全保証ではないため、実運用前に追加監査が必要。
+- 独立4系統 lifecycle / image-regression / skeleton-contract / registry-ui-contract の並列CIを追加。静的契約検証はブラウザE2E・写実審査・削除実行の代替ではない。
+- 地形V2 Run 52108646537 は監査時 in_progress。独立実行として継続、未承認候補を2D/3Dへ配置しない。人物と地形の工程は互いの待ち合わせ不要。
+- 今後：新CI結果確認、3方向PNGの実画像審査と参照画像照合、骨格実機動作検証、人物一覧のブラウザE2E、地形7系統のGLB実検査・人手品質審査。旧ブランチ・V1原本は変更しない。
+
 ## 2026-12-27 V2生成CI復旧確認（Run 52097365048）
 - GitHub Actions Run `52097365048` は `completed/success`、head SHA `183c0121bac3a0fcd4f4bc61ea6561b48e01f76b`。terrain/relief/vegetation/water/road/transition/detail の7独立jobがすべてsuccess。初回失敗Run `52097098845` のnumpy不足に対する修正後の生成CI復旧を確認。
 - 未承認Artifactは7件：terrain `17971047267`、relief `17971312101`、vegetation `17970919472`、water `17970924723`、road `17971346407`、transition `17971052678`、detail `17970902773`。いずれも照会時expired=false。
