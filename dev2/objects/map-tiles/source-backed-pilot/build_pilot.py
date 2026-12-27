@@ -121,6 +121,22 @@ def blended_ground(lod,mode):
   m.node_tree.links.new(rgb.outputs['Val'],ramp.inputs['Fac'])
   m.node_tree.links.new(ramp.outputs['Color'],bs.inputs['Base Color'])
  return o
+def footpath_corridor(lod):
+ # Distinct meandering compacted footpath with photographic gravel PBR.
+ # Slightly raised above the soil to prevent z-fighting and ensure readable edge.
+ n={'near':33,'mid':17,'far':9}[lod];v=[];f=[];uv=[]
+ for j in range(n):
+  y=-2+4*j/(n-1);center=.30*math.sin(y*1.45)
+  for i in range(n):
+   t=i/(n-1);x=center+(t*2-1)*.47
+   shoulder=abs(2*t-1)
+   z=height(x,y)+.013*(1-shoulder*shoulder)+.003
+   v.append((x,y,z));uv.append((t*1.8,j/(n-1)*3.0))
+ for j in range(n-1):
+  for i in range(n-1):
+   k=j*n+i;f.append((k,k+1,k+n+1,k+n))
+ return mesh('Distinct compacted gravel footpath',v,f,mat_photo('road',lod),uv)
+
 def grass_scatter_r1(lod,mode):
  rng=random.Random(2178)
  # Use entire photographed/textured model elements. Never random card removal.
@@ -152,7 +168,7 @@ def grass_scatter(lod,mode):
  rng=random.Random(2178);v=[];faces=[];uv=[]
  # Nested clump and blade prefixes preserve positions at LOD changes.
  # Each blade has three cross-sections and a tip, ridged across its width.
- count=({'near':560,'mid':195,'far':85} if a.revision>=4 else {'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
+ count=({'near':600,'mid':205,'far':88} if a.revision>=5 else {'near':560,'mid':195,'far':85} if a.revision>=4 else {'near':540,'mid':190,'far':82} if a.revision>=3 else {'near':390,'mid':145,'far':67})[lod]
  for i in range(count):
   if i%6==0:
    for retry in range(80):
@@ -199,7 +215,13 @@ def water(lod):
  bs.inputs['Roughness'].default_value=.16
  bs.inputs['IOR'].default_value=1.333
  bs.inputs['Transmission Weight'].default_value=.90
- if a.revision>=4:
+ if a.revision>=5:
+  # More physically neutral transmission: dark riverbed should be visible
+  # through clear water rather than tinted uniformly dark.
+  bs.inputs['Base Color'].default_value=(.65,.82,.74,1)
+  bs.inputs['Roughness'].default_value=.065
+  bs.inputs['Transmission Weight'].default_value=.98
+ elif a.revision>=4:
   bs.inputs['Base Color'].default_value=(.045,.095,.075,1)
   bs.inputs['Roughness'].default_value=.11
   bs.inputs['Transmission Weight'].default_value=.97
@@ -237,7 +259,9 @@ def build(lod):
  elif c=='SCATTERED_PEBBLES':
   ground(lod,'road');pebbles(lod)
  elif c in ('PATH_FOOT','FOREST_GRASS'):
-  blended_ground(lod,c);grass_scatter(lod,c)
+  blended_ground(lod,c)
+  if c=='PATH_FOOT' and a.revision>=5:footpath_corridor(lod)
+  grass_scatter(lod,c)
  elif c=='RIVERBANK':
   ground(lod,'road',river_h);water(lod)
   # bank dressing, not floating stones
