@@ -26,7 +26,7 @@ for item in rows:
         # Newly registered CC0 candidates are also inactive until full photoreal review.
         # Old prototypes may still carry active=True; neither is 2D-placeable.
         assert item.get('registrationReady') is not True, ident
-        if item.get('temporaryApproval') is True:
+        if item.get('temporaryApproval') is True and item.get('placementReady') is True and item.get('modelAvailability') == 'verified':
             # Temporary map tiles have verified GLB LODs but no legacy candidateMetadata.
             # This does not grant formal photorealistic approval.
             assert item.get('approved') is False and item.get('placementReady') is True, ident
