@@ -23,6 +23,7 @@ on:
       - 'dev2-modules/objects/map-tiles/v2_regression_ledger.py'
       - 'dev2-modules/objects/map-tiles/v2_photoreal_review_queue.py'
       - 'dev2-modules/objects/map-tiles/v2_unified_pipeline.py'
+      - 'dev2-modules/objects/map-tiles/v2_shape_diagnosis.py'
 permissions:
   contents: read
   actions: read
