@@ -1359,3 +1359,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - `a5ee063d`: new `v2_unified_pipeline.py` runs per-lane 3LOD GLB build, manifest count assertions, mobile audit, real PNG rendering, technical QA, combined diagnosis, candidate review queue, conditional technical revision 1, re-render and regression ledger.
 - `43aeb638`: seven-lane visual workflow now invokes the unified pipeline in a parallel matrix. Artifacts remain segregated by lane. No registry, 2D or approval writes.
 - LIMITATION: AI semantic image inspection and semantic model rewriting are NOT implemented in GitHub Actions. Automated revision 1 is technical only; human/AI real-image visual review is mandatory before further quality-driven revisions. Never claim unattended photoreal remediation is complete.
+
+### 2026-12-27 V2 workflow consolidation / launch hold
+- Unified V2 198-GLB pipeline remains `.github/workflows/dev2-phase1-v2-visual-evidence.yml`, now **workflow_dispatch only**. Do NOT launch until image-model runtime, genuine shape remediation and five-iteration visual gate are implemented and tested.
+- Live GLB binary/gltf structural validation merged into `v2_glb_structure_gate.py` (`3e053654`) and invoked from `v2_unified_pipeline.py` (`589bd14b`).
+- Deleted five superseded V2/198 workflow definitions from **dev2-objects only**: `dev2-phase1-v2-glb-build.yml`, `dev2-phase1-v2-artifact-audit.yml`, `dev2-phase1-198-specialized-glb-audit.yml`, `dev2-phase1-198-lod-visual-evidence.yml`, `dev2-phase1-v2-redesign-audit.yml`. Deletions do not erase historical runs or artifacts and do not affect legacy branches.
+- Kept unrelated/independent `dev2-two-pass-photoreal.yml`, `dev2-parallel-asset-regression.yml` and other production workflows intact.
+- Critical outstanding: VLM endpoint/model deployment, license validation, truly semantic per-candidate geometry redesign, full 3-LOD AI vision review after each revision, max 5 reviewed iterations, actual CI pass. No photoreal approvals, no 2D writes, no launch claim.
