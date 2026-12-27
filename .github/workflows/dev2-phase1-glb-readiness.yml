@@ -1,0 +1,55 @@
+name: DEV2 phase one GLB source readiness
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-phase1-glb-readiness.yml'
+      - 'dev2-modules/objects/map-tiles/phase1-glb-production-backlog.json'
+      - 'dev2-modules/objects/unified/engine/nature/recipes.json'
+      - 'dev2-modules/objects/registry.json'
+permissions:
+  contents: read
+jobs:
+  source-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        lane: [terrain, relief, vegetation, water, road, transition, detail]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build honest readiness manifest without approving or generating assets
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path('dev2-modules/objects')
+          backlog=json.loads((root/'map-tiles/phase1-glb-production-backlog.json').read_text())
+          recipes=json.loads((root/'unified/engine/nature/recipes.json').read_text())
+          registry=json.loads((root/'registry.json').read_text())
+          known={x['key'] for x in recipes['items']}
+          existing={x['id'] for x in registry['items']}
+          lane=os.environ['LANE']
+          tasks=[x for x in backlog['tasks'] if x['lane']==lane]
+          assert tasks and len({x['taskId'] for x in tasks})==len(tasks)
+          assert len({x['proposedCandidateId'] for x in backlog['tasks']})==66
+          assert all(x['proposedCandidateId'] not in existing for x in tasks)
+          assert all(not x['approved'] and not x['placementAllowed'] for x in tasks)
+          assert all(x['requiredLOD']==['near','mid','far'] and x['maxRegressions']==5 for x in tasks)
+          for x in tasks:
+              assert not x['sourceLicenseVerified'] and x['sourceAssetPath'] is None
+          result={'lane':lane,'taskCount':len(tasks),'generatorReady':0,'sourceVerified':0,'glbGenerated':0,'qualityApproved':0,'tasks':[{'taskId':x['taskId'],'tileId':x['tileId'],'blocker':'verified commercial-use photo PBR source and geometry recipe required'} for x in tasks]}
+          out=Path('readiness');out.mkdir(exist_ok=True)
+          (out/(lane+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print('PASS',lane,len(tasks),'tasks safely blocked pending genuine source verification')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-source-readiness-${{ matrix.lane }}
+          path: readiness/*.json
+          retention-days: 14
