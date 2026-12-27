@@ -126,7 +126,7 @@ def export_safe_material(m):
  # Project each polygon on its dominant axis so vertical rocks and trunks
  # receive a texture as well as horizontal ground.
  for obj in bpy.context.scene.objects:
-  if obj.type!='MESH' or m not in obj.data.materials:continue
+  if obj.type!='MESH' or not any(slot==m for slot in obj.data.materials):continue
   mesh=obj.data
   uv=mesh.uv_layers.active or mesh.uv_layers.new(name='PBR_UV')
   slot=next((i for i,mat in enumerate(mesh.materials) if mat==m),None)
