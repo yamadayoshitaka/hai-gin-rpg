@@ -1,3 +1,11 @@
+## 2026-12-27 地形接地診断の実装更新（最新）
+- `dev2-modules/objects/unified/engine/nature/audit_candidate_terrain_geometry.py` は、原本GLBの座標・境界・三角形数を維持し、起伏のある合成高さ関数上の6地点で接地を検査する。コミット `01bd8954`。
+- `6e7d8ddf` でGLBピボットを各地点の地表に置く**仮定**を明示し、各頂点の地表との高低差、最小/最大クリアランス、5mm相当閾値を使った潜り込み頂点比率を追加。GLB座標単位の実寸・実2D配置ルールを未照合のため、5mm相当は暫定数値閾値であり合否判定に使用しない。
+- 並列CI `dev2-candidate-terrain-qa.yml` の旧Run `52081195712` は2jobともsuccess、未承認Artifact2件生成。改善後Run `52081541992` は確認時点queued。実地形・曲線接続・当たり判定・Pixel 8a性能の承認を意味しない。
+- 正式合格0、2D配置0、3D反映0を維持。実際の2D高さ基準・配置変換と比較してから画像審査、実機性能検証、正式承認へ進む。旧DEV/STAGE/PROD/MAIN/OWおよび旧GLB原本には変更しない。
+
+---
+
 ## 2026-12-27 現行最優先：新設計候補の実地形QA（引き継ぎ用）
 - 参照正本：[TERRAIN-DEVICE-QA-GATE.md](review-batches/20261227-redesign/TERRAIN-DEVICE-QA-GATE.md)、[審査README](review-batches/20261227-redesign/README.md)。本節は現在の状況を要約し、過去の研究履歴を置換しない。
 - 低木 `NATURE_OAK_THICKET_BRANCHING_V2` 4/5、ガードレール `FIELD_GUARDRAIL_HEWN_MODULAR_V2` 3/5。単体写実画像は合格水準、最新6 GLBのKhronos検証はエラー0・警告0。ただし正式承認・2D配置・ゲーム内3D反映はすべて0。マスタの `approved=false`、`registrationReady=false` を維持。
