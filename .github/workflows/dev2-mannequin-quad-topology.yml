@@ -1,0 +1,38 @@
+name: DEV2 continuous quad topology prototype
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/characters/mannequin/topology_base.py'
+      - 'dev2-modules/characters/mannequin/test_topology_graph.py'
+      - '.github/workflows/dev2-mannequin-quad-topology.yml'
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender availability
+        run: |
+          if ! command -v blender >/dev/null; then sudo apt-get update && sudo apt-get install -y blender; fi
+          blender --version | head -n 1
+      - name: Generate connected topology and 3-view previews
+        run: |
+          blender -b -P dev2-modules/characters/mannequin/topology_base.py -- --out /tmp/dev2-quad-topology
+          python3 - <<'PY'
+          import json,os
+          p='/tmp/dev2-quad-topology'
+          r=json.load(open(p+'/topology_report.json'))
+          assert r['surface_connected'] and r['components']==1 and not r['approved']
+          assert os.path.getsize(p+'/canonical_connected_female.glb')>1024
+          for v in ('front','side','back'):
+              assert os.path.getsize(p+'/topology_female_'+v+'.png')>1024
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-connected-quad-topology-unapproved
+          path: /tmp/dev2-quad-topology/
+          retention-days: 7
