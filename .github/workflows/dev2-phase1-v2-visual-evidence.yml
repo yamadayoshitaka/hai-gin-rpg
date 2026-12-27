@@ -36,23 +36,29 @@ jobs:
           - {lane: detail}
     steps:
       - uses: actions/checkout@v4
-      - name: Reuse Blender if available
-        timeout-minutes: 25
+      - name: Reuse Blender if available (bounded apt mirror retries)
+        timeout-minutes: 35
         run: |
           set -euo pipefail
+          apt_install() {
+            local packages=("$@")
+            if timeout 540s sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends "${packages[@]}"; then
+              return 0
+            fi
+            echo "::warning::APT initial attempt failed; refresh package indexes and retry with bounded network timeouts"
+            timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            timeout 900s sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends "${packages[@]}"
+          }
           if ! command -v blender >/dev/null; then
-            timeout 180s sudo apt-get update -qq
-            timeout 1200s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+            apt_install blender
           fi
           if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
-            timeout 180s sudo apt-get update -qq
-            timeout 1200s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-numpy
+            apt_install python3-numpy
           fi
-          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
           if ! ldconfig -p | grep -q 'libEGL.so.1'; then
-            timeout 180s sudo apt-get update -qq
-            timeout 1200s sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libgl1 libgl1-mesa-dri
+            apt_install libegl1 libgl1 libgl1-mesa-dri
           fi
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_READY",numpy.__version__)'
           blender --version | head -n 1
       - name: Build current-commit isolated V2 candidate GLBs
         run: |
