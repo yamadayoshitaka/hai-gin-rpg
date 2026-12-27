@@ -1,0 +1,45 @@
+name: DEV2 phase one 200 sector placement draft QA
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-tiles/phase1-200-sector-placement-draft.json'
+      - '.github/workflows/dev2-phase1-200-sector-placement-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        kind: [ocean, coast, island, mainland]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify isolated planning overlay and catalog references
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          base=Path('dev2-modules/objects/map-tiles')
+          draft=json.loads((base/'phase1-200-sector-placement-draft.json').read_text())
+          original=json.loads((base/'world-200-sector-plan.json').read_text())
+          catalog=json.loads((base/'world-tile-catalog.json').read_text())
+          valid={x['id'] for x in catalog['items']}
+          assert draft['status']=='planning_only' and draft['placementAllowed'] is False
+          assert draft['authoritative2DModified'] is False and draft['registryModified'] is False
+          assert len(draft['sectorDrafts'])==200 and len({x['sectorId'] for x in draft['sectorDrafts']})==200
+          src={x['id']:x for x in original['sectors']}
+          for row in draft['sectorDrafts']:
+              old=src[row['sectorId']]
+              assert (row['col'],row['row'],row['kind'])==(old['col'],old['row'],old['kind'])
+              assert row['planningOnly'] is True and row['approvedObjectIds']==[]
+              assert row['plannedTileIds'] and set(row['plannedTileIds'])<=valid
+          lane=[x for x in draft['sectorDrafts'] if x['kind']==os.environ['KIND']]
+          assert len(lane)==original['counts'][os.environ['KIND']]
+          print('PLANNING_ONLY_SECTOR_QA',os.environ['KIND'],len(lane))
+          PY
