@@ -1964,11 +1964,11 @@
       "viewerEnabled": true,
       "registrationReady": false,
       "behaviorVerification": "review_required",
-      "candidateModel": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
-      "candidateMetadata": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
-      "candidateRevision": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+      "candidateModel": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/near.glb",
+      "candidateMetadata": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/candidate.json",
+      "candidateRevision": "3b8d35a2620e2c3b8293bc2834f0f755da9154fff5b898f158da668c819fc7ea",
       "activeRevision": null,
-      "photorealRevisionCycle": 2,
+      "photorealRevisionCycle": 3,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -1977,7 +1977,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "docs/design/review-batches/20261227-redesign/guardrail-attempt2-contact.jpg"
+        "evidence": "docs/design/review-batches/20261227-redesign/guardrail-attempt3-tangent-contact.jpg"
       },
       "dimensions": {
         "widthM": 2.424,
@@ -1992,25 +1992,28 @@
       "sourceMode": "structured_prototype",
       "candidateLodModels": {
         "near": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
-          "sha256": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
-          "triangles": 784
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/near.glb",
+          "sha256": "3b8d35a2620e2c3b8293bc2834f0f755da9154fff5b898f158da668c819fc7ea",
+          "triangles": 784,
+          "bytes": 4593380
         },
         "mid": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
-          "sha256": "3d02dec825cb61f0db3171f4388d2bac26a38287b90a2cb9c2b864107e5944f3",
-          "triangles": 608
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/mid.glb",
+          "sha256": "a73e12783d3dc7ea2c45ef52a4044bc04159c6705ab4335a9ad3e9699f2c6785",
+          "triangles": 608,
+          "bytes": 1568040
         },
         "far": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb",
-          "sha256": "0d647de1be6740e24b79e38f10a8936c88aedfbb2ab726427c447a44c3806452",
-          "triangles": 352
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/far.glb",
+          "sha256": "511cc09985fe2582cc9eba0e67b5bd703026c76af1a22e4b2759b5f83951ca93",
+          "triangles": 352,
+          "bytes": 425760
         }
       },
       "reviewImages": {
-        "near": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.jpg",
-        "mid": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.jpg",
-        "far": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.jpg"
+        "near": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/near-front.jpg",
+        "mid": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/mid-front.jpg",
+        "far": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/attempt3-tangent/far-front.jpg"
       },
       "redesignOf": "FIELD_GUARDRAIL_001"
     },
@@ -2028,11 +2031,11 @@
       "registrationReady": false,
       "visualReview": "pending",
       "behaviorVerification": "review_required",
-      "candidateModel": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.glb",
-      "candidateMetadata": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/candidate.json",
-      "candidateRevision": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+      "candidateModel": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/candidate.json",
+      "candidateRevision": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
       "activeRevision": null,
-      "photorealRevisionCycle": 3,
+      "photorealRevisionCycle": 4,
       "photorealRevisionLimit": 5,
       "photorealRevisionState": "review_required",
       "qualityReview": {
@@ -2041,7 +2044,7 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "docs/design/review-batches/20261227-redesign/vegetation-attempt3-contact.jpg"
+        "evidence": "docs/design/review-batches/20261227-redesign/vegetation-attempt4-tangent-contact.jpg"
       },
       "dimensions": {
         "width": 1.201,
@@ -2054,25 +2057,28 @@
       },
       "candidateLodModels": {
         "near": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.glb",
-          "sha256": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
-          "triangles": 10800
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+          "sha256": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+          "triangles": 10800,
+          "bytes": 3573032
         },
         "mid": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/mid.glb",
-          "sha256": "b8178b374fba4152732674b987baeebfc3b33a59ef97159b7ecf3fa0281718bb",
-          "triangles": 3160
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid.glb",
+          "sha256": "6cbf4ca0ab564c79ef722be84af52f43d4f0292e26c86ee91e1ca6fa3e2494e5",
+          "triangles": 3160,
+          "bytes": 1104792
         },
         "far": {
-          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/far.glb",
-          "sha256": "ae8a0faa06e070198b5ea45727957660746d121d34443120cb5e3b2cd8c3d09b",
-          "triangles": 1360
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far.glb",
+          "sha256": "5bc64930c5bf2096272e6ddc3c82b03f0216cf0df040f9ce196782df9280e1d1",
+          "triangles": 1360,
+          "bytes": 371908
         }
       },
       "reviewImages": {
-        "near": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/near.jpg",
-        "mid": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/mid.jpg",
-        "far": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/far.jpg"
+        "near": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near-front.jpg",
+        "mid": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid-front.jpg",
+        "far": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far-front.jpg"
       },
       "materialSource": "https://ambientcg.com/view?id=LeafSet030",
       "materialLicense": "CC0-1.0",

@@ -1,0 +1,190 @@
+{
+  "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+  "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+  "attempt": 4,
+  "limit": 5,
+  "oldCandidateUnchanged": true,
+  "approved": false,
+  "placementAllowed": false,
+  "publicationAllowed": false,
+  "devicePerformanceVerified": false,
+  "manualReviewRequired": true,
+  "sources": {
+    "leaf": "ambientCG LeafSet030 authentic photometric stereo CC0",
+    "bark": "https://polyhaven.com/a/island_tree_01"
+  },
+  "triangleBudgetPassed": true,
+  "lod": [
+    {
+      "file": "near.glb",
+      "bytes": 3573032,
+      "sha256": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+      "triangles": 10800,
+      "images": 6,
+      "materials": 2,
+      "level": "near",
+      "renders": [
+        {
+          "file": "near-front.jpg",
+          "sha256": "0a2cb09fde900b18f2a8f13a326a6bc3dc065eb88f5d739c83c751116c4b773d"
+        },
+        {
+          "file": "near-rear.jpg",
+          "sha256": "4a250f8f5af08233b0996ce169564311356ecb7e4dcc3ec2553ae6913f1390d5"
+        },
+        {
+          "file": "near-left.jpg",
+          "sha256": "9b99d5932ca198f284507e78f719b7837bb52c3885725757c3874415a0096d31"
+        },
+        {
+          "file": "near-right.jpg",
+          "sha256": "668f66f721837be1ab7b085a8a7ba5664aae1b2b62cce47308ae446b875817dd"
+        },
+        {
+          "file": "near-detail.jpg",
+          "sha256": "0abec5a32f20a0fbaa2238ebd9b2ada4013e992b1eb4d570b7bd4080af612c32"
+        }
+      ]
+    },
+    {
+      "file": "mid.glb",
+      "bytes": 1104792,
+      "sha256": "6cbf4ca0ab564c79ef722be84af52f43d4f0292e26c86ee91e1ca6fa3e2494e5",
+      "triangles": 3160,
+      "images": 6,
+      "materials": 2,
+      "level": "mid",
+      "renders": [
+        {
+          "file": "mid-front.jpg",
+          "sha256": "1beab3ad4583c54c16a0c15f23bc757bb46bfc7ebdd08c427565a4fe9f5d554b"
+        },
+        {
+          "file": "mid-rear.jpg",
+          "sha256": "b3448190a3084ec1d56f5697232b7e0149f5a3c19a4f9af644ab163a6f513296"
+        }
+      ]
+    },
+    {
+      "file": "far.glb",
+      "bytes": 371908,
+      "sha256": "5bc64930c5bf2096272e6ddc3c82b03f0216cf0df040f9ce196782df9280e1d1",
+      "triangles": 1360,
+      "images": 6,
+      "materials": 2,
+      "level": "far",
+      "renders": [
+        {
+          "file": "far-front.jpg",
+          "sha256": "213677dd2020581c4730062116a9109a27ed18f9aedf363d0f8989db1c4da281"
+        },
+        {
+          "file": "far-rear.jpg",
+          "sha256": "338c74c558fa3069ee68a1a6111ecf25a340fd167ccbcf794fe1966423675070"
+        }
+      ]
+    }
+  ],
+  "assetId": "NATURE_OAK_THICKET_BRANCHING_V2",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "glbSha256": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+  "isolatedVisualResult": "pass-level for autumn shrub; not full approval",
+  "silhouetteMetrics": {
+    "maskPixels": {
+      "near": {
+        "front": 25944,
+        "rear": 26314
+      },
+      "mid": {
+        "front": 25217,
+        "rear": 25535
+      },
+      "far": {
+        "front": 24110,
+        "rear": 25239
+      }
+    },
+    "ratios": {
+      "mid": {
+        "front": 0.972,
+        "rear": 0.9704
+      },
+      "far": {
+        "front": 0.9293,
+        "rear": 0.9591
+      }
+    },
+    "alphaThreshold": 0.15,
+    "threshold": [
+      0.55,
+      1.45
+    ],
+    "passed": true
+  },
+  "occupancyMetrics": {
+    "method": "existing DEV2 canopy_occupancy 8^3 formula on reimported world-space foliage, near as source",
+    "counts": {
+      "near": 236,
+      "mid": 244,
+      "far": 235
+    },
+    "ratios": {
+      "mid": 0.9364406779661016,
+      "far": 0.8601694915254238
+    },
+    "threshold": 0.55,
+    "passed": true,
+    "bounds": {
+      "min": [
+        -0.6767972707748413,
+        -0.6809188723564148,
+        -0.02518954686820507
+      ],
+      "max": [
+        0.524387001991272,
+        0.5954334735870361,
+        1.2400842905044556
+      ],
+      "span": [
+        1.2011842727661133,
+        1.2763524055480957,
+        1.2652738094329834
+      ]
+    }
+  },
+  "actualMapSeamVerified": false,
+  "materialCapturePerAssetVerified": false,
+  "priorCandidateMetadata": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/candidate.json",
+  "priorRevision": "c47eb8f0539f0ceb2c0e30c881da4c2864f86d3cc2e99bbbd2b9361a5fabd60a",
+  "technicalCorrection": "Blender GLB re-import/export with export_tangents=True; no source material or triangle-count change; manually reviewed all new real renders.",
+  "validation": {
+    "validator": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "lod": {
+      "near": {
+        "sha256": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "mid": {
+        "sha256": "6cbf4ca0ab564c79ef722be84af52f43d4f0292e26c86ee91e1ca6fa3e2494e5",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "far": {
+        "sha256": "5bc64930c5bf2096272e6ddc3c82b03f0216cf0df040f9ce196782df9280e1d1",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "design": "new geometry, separate ID; separately authorized maximum five manual reviews",
+  "attempt": 3,
+  "limit": 5,
+  "oldCandidateUnchanged": true,
+  "approved": false,
+  "placementAllowed": false,
+  "publicationAllowed": false,
+  "devicePerformanceVerified": false,
+  "manualReviewRequired": true,
+  "sources": {
+    "door": "https://polyhaven.com/a/large_castle_door",
+    "stone": "ambientCG Rock051 (existing mid GLB derivative; not original ZIP)"
+  },
+  "triangleBudgetPassed": true,
+  "lod": [
+    {
+      "file": "near.glb",
+      "bytes": 4593380,
+      "sha256": "3b8d35a2620e2c3b8293bc2834f0f755da9154fff5b898f158da668c819fc7ea",
+      "triangles": 784,
+      "images": 7,
+      "materials": 3,
+      "level": "near",
+      "renders": [
+        {
+          "file": "near-front.jpg",
+          "sha256": "1322ead665c2c172b607bf9108fd86cc93608064078f8803b61d6970c258649e"
+        },
+        {
+          "file": "near-rear.jpg",
+          "sha256": "a6e05d8934c037688516ae0d3018d15cac79b56c10fabcd6a8bbe705315d2727"
+        },
+        {
+          "file": "near-left.jpg",
+          "sha256": "c510c42521cd87b49f67a4a2a0ab1732158d8c80cf0bdc0e12e6a7bd0abc4628"
+        },
+        {
+          "file": "near-right.jpg",
+          "sha256": "25c7d7e3c7683d7a5023bf5dc6da33528725937abe90cfcb85585de3a45cf871"
+        },
+        {
+          "file": "near-detail.jpg",
+          "sha256": "9b7d33e04d30d82e34d54436f5d278354d35c0d3e39e240ca2c482de37180cd5"
+        },
+        {
+          "file": "near-seam.jpg",
+          "sha256": "e64e60c238958952120aad51bf2a8b22b7820ba2385d6af91438291171ba9757"
+        }
+      ]
+    },
+    {
+      "file": "mid.glb",
+      "bytes": 1568040,
+      "sha256": "a73e12783d3dc7ea2c45ef52a4044bc04159c6705ab4335a9ad3e9699f2c6785",
+      "triangles": 608,
+      "images": 7,
+      "materials": 3,
+      "level": "mid",
+      "renders": [
+        {
+          "file": "mid-front.jpg",
+          "sha256": "682e82602d0487ad3abeae29ab4f799632bcd0b3e66d7356f83fdd7756a2ff17"
+        },
+        {
+          "file": "mid-rear.jpg",
+          "sha256": "ac03e0504b47118c2b09eab2825ad8042aa93241869a8fb3e3e8fe586b696084"
+        }
+      ]
+    },
+    {
+      "file": "far.glb",
+      "bytes": 425760,
+      "sha256": "511cc09985fe2582cc9eba0e67b5bd703026c76af1a22e4b2759b5f83951ca93",
+      "triangles": 352,
+      "images": 7,
+      "materials": 3,
+      "level": "far",
+      "renders": [
+        {
+          "file": "far-front.jpg",
+          "sha256": "2bf90c9139a787abbbcd77de96c5e47090f6bf1010411dbb650e2f8a8c5ef747"
+        },
+        {
+          "file": "far-rear.jpg",
+          "sha256": "fcae4fb79e47d89567cc399c10dbe274922f885a927fa8ace566b3ae64bac749"
+        }
+      ]
+    }
+  ],
+  "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "domain": "object",
+  "status": "review_required",
+  "approvalRequired": true,
+  "registrationReady": false,
+  "sourceMode": "structured_prototype",
+  "glbSha256": "3b8d35a2620e2c3b8293bc2834f0f755da9154fff5b898f158da668c819fc7ea",
+  "visualInspection": "PASS isolated front/rear/side/closeup and diagnostic double section; not full authorization",
+  "actualMapSeamVerified": false,
+  "materialCapturePerAssetVerified": false,
+  "meshCount": 3,
+  "skinCount": 0,
+  "actions": [],
+  "animations": [],
+  "measuredBoundsM": {
+    "x": [
+      -1.2095656394958496,
+      1.214032530784607
+    ],
+    "y": [
+      -0.2118237167596817,
+      0.3629067838191986
+    ],
+    "z": [
+      -0.2142658531665802,
+      1.2899999618530273
+    ]
+  },
+  "designPitchM": 2.4,
+  "priorCandidateMetadata": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+  "priorRevision": "e123d4c9db6728c1e0ff2efdf33175c9235790553f24a2f9b0f501bc76a5b525",
+  "technicalCorrection": "Blender GLB re-import/export with export_tangents=True; no source material or triangle-count change; manually reviewed all new real renders.",
+  "validation": {
+    "validator": "Khronos glTF Validator 2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "lod": {
+      "near": {
+        "sha256": "3b8d35a2620e2c3b8293bc2834f0f755da9154fff5b898f158da668c819fc7ea",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "mid": {
+        "sha256": "a73e12783d3dc7ea2c45ef52a4044bc04159c6705ab4335a9ad3e9699f2c6785",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "far": {
+        "sha256": "511cc09985fe2582cc9eba0e67b5bd703026c76af1a22e4b2759b5f83951ca93",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      }
+    }
+  }
+}

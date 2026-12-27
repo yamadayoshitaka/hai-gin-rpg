@@ -848,3 +848,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - ユーザー許可別枠: 5/5氷（最終不合格停止）、3/5低木（個別目視合格水準）、2/5ガードレール（個別目視合格水準）。実GLB30/画像95、構造/画像SHA・三角形予算検査全件通過、正式承認0、2D配置0。新2 IDのみ候補登録（active=false, approved=false, viewerEnabled=true）。旧26行・旧86 GLB固定、唯一の2D正本未変更。旧上限回数矛盾をリセットしない。氷は追加審査禁止。
 - ガードレール先行 commit ff251e6d、統合 52077373443、公開検証 52077594716/52077467433 success。DEV2候補閲覧のみ、自動統合後も approved 0 / 2D placements 0。低木も同じ候補ルート。Khronos完全検証、実地形、端末実測、素材撮影方式未確定の正式品質ゲートは未合格。
 - [全回審査証跡](review-batches/20261227-redesign/README.md)、[数値とSHA](review-batches/20261227-redesign/review-audit.json)。チェックポイントZIP SHA256 89ddad4bb53052bfcf79b005e2de84997e0fef01a680cbf4c93c2381d5437fe8。次は新2 IDの個別ビューア/実地形とPixel 8aの確認。氷の新設計5/5で停止。
+
+## 2026-12-27 新設計候補のKhronos厳格検査と接線修正
+- fa1f2ea1 の統合Run 52078262716 と全エンジンRun 52078262779 は、低木候補の candidate.json に validation がないため verify_artifacts.py で KeyError。実測し直すため Khronos glTF Validator 2.0.0-dev.3.10 を使用、旧候補の最終GLBを読み取り専用検査：氷は各LOD警告1、低木は2、ガードレールは3、エラー0。すべて MESH_PRIMITIVE_GENERATED_TANGENT_SPACE。検証コード/ゲートは変更しない。
+- 氷5/5は上限のため新規生成せず、最終不合格のまま固定。低木第4回/ガードレール第3回は既存候補をBlender再読込みし接線を明示して新しいパスへGLB再出力。旧版全6 GLB・履歴は保持。埋込み画像バイト列・triangle数は全6一致。Khronosエラー0/警告0全6 LOD。実画像19枚再レンダリング/目視。最大旧新レンダリング平均画素差0.00182/255。低木の透明シルエット6枚再計測・樹冠占有率は前回と同一、合格基準不変。個別目視で合格水準、正式承認なし。
+- 新2候補のみ最新GLBと実画像・検証結果の参照に切替。旧26行、原本86 GLB、旧候補6 GLB、2D正本は保護。承認0、正式配置0、端末/実地形ゲート未実施。ガードレールの公開候補ビューアはページ/LOD参照/未承認警告の表示を確認したが、クラウドChromeのWebGL自体が無効のため実画面のGLB描画は未確認。再統合/公開CIは別途確認。
+- [Khronos検証証跡](review-batches/20261227-redesign/khronos-tangent-validation.json) と [候補審査一覧](review-batches/20261227-redesign/README.md)。
