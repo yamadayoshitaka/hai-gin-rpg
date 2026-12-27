@@ -931,3 +931,10 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - 世界200区画QA Run 52084718052：4ジョブ中3成功、coastline-connectivityのみ失敗。対象はEL-046/EL-086/EL-126/EL-146の4区画。非正本試案を修正（commit be4b8e98）、再計算上の海岸接続警告0件、内訳：本土46・海岸18・島6・海130。再実行Run 52084892223は本記録時点でqueued。既存2D正本には未反映。
 - 唯一の導線を守るデータ契約CI `.github/workflows/dev2-object-approval-gate.yml`（commit 8a9c9e6e）を追加。registryの未承認候補にregistrationReady/activeRevisionが付かないこと、世界91種が全件approved=false/placementAllowed=false、200区画が非正本で配置0件であることを検証。実際の2Dエディタ/UI・保存APIの迂回防止までは未監査で、今後の必須工程。
 - 91種の制作タスク7/7成功、既存28候補、17件実画像目視待ち、LOD登録25/28、正式承認0/28、2D正式配置0。先行写実画像Run 52083957126は前回照会時点で3/4ジョブ成功・残り実行中。未承認品は配置禁止、共通registry・2D保存・統合公開で同期。
+
+## 2026-12-27 2Dコンパイラの未承認品迂回防止・実装
+- 世界200区画QA再実行Run 52084892223は全4ジョブsuccess。非正本の設計試案のみで、2D正本には反映していない。
+- 承認ゲートCI Run 52084914105 success。これはデータ整合性検査であり2D実装の完全な保証ではない。
+- `dev2-modules/objects/map-studio/compile.mjs` へ直接渡されたregistry型マップチップ/アセンブリについて、approved=false、status=candidate、placementAllowed=falseのいずれかなら拒否するfail-closed条件を追加（commit dfd557cb）。`placement-compile.test.mjs` に直接迂回ケースを追加（commit 0bd8fdbc）。既存UIの `mapPreviewObjects` 品質ゲートと二重化した。既存のメタデータを持たない古いコンパイラ入力への全面適用は未実施。
+- 回帰テストのCI結果は本記録時点で未確定。Run 52085284423（統合）/52085284424（マッププレビューバンドル）などが進行中。成功確認まで正式同期禁止。
+- 91種の制作タスク7/7成功、世界200区画QA4/4成功、既存候補28、LOD登録25/28、写実品質承認0/28、2D正式配置0。次は実画像の目視判定、66種の新規GLB生成実装、2D保存APIの承認迂回監査。
