@@ -24,9 +24,19 @@ def fit(measurements, schema):
         if key not in MAPPING:report["unmapped"].append(key);continue
         if not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0 or value>=2:raise ValueError("Invalid ratio "+key)
         group,token,neutral,span=MAPPING[key]
-        matches=[(name,c) for name,c in schema.items() if c.get("group")==group and token in name.lower()]
+        # Prefer exact anatomical control families. The previous substring lookup
+        # rejected many legitimate MakeHuman controls as ambiguous.
+        candidates=[(name,c) for name,c in schema.items()
+                    if c.get("group")==group and token in name.lower()]
+        if not candidates:
+            candidates=[(name,c) for name,c in schema.items()
+                        if c.get("group")==group and token.split("-")[-1] in name.lower()]
+        # No guessing when multiple distinct anatomical controls match.
+        exact=[(name,c) for name,c in candidates if name.lower()==token]
+        matches=exact if len(exact)==1 else candidates
         if len(matches)!=1:
-            report["warnings"].append("No unambiguous V4 morph for "+key)
+            report["warnings"].append("Ambiguous/missing V4 morph for "+key+": "+
+                                      ", ".join(n for n,_ in matches[:8]))
             continue
         name,c=matches[0];lo,hi=c["limits"]
         estimate=(value-neutral)/span
