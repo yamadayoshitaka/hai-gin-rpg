@@ -1,0 +1,188 @@
+{
+  "pinned": {
+    "NATURE_REBUILD_COBBLESTONE": "42f974aa051456b09322c1850d14e808a318eaff1156143930fc577abac5b4ec",
+    "NATURE_REBUILD_LAVA": "9ffe44cc2f67a98c4dd7b2c153b368520d69d908d2780f341c39c3ed4f57b92d"
+  },
+  "productionPlacementApproved": false,
+  "deviceClass": "CI software WebGL (not Pixel 8a)",
+  "cases": [
+    {
+      "mode": "mixed",
+      "initial": {
+        "seasonMaterialWrites": 2,
+        "render": {
+          "calls": 3,
+          "triangles": 5312,
+          "geometries": 3,
+          "textures": 5,
+          "programs": 2
+        },
+        "groundMeshes": 2,
+        "blendedGroundMeshes": 2,
+        "compiled": {
+          "version": "v20-registered-emission",
+          "hasWarp": true,
+          "hasAtlas": true,
+          "hasTerrainIndex": true
+        },
+        "cacheKey": "dev2-registered-pbr-v20-registered-emission-ground-uv-0,1-ids-2-glow-true",
+        "materialCount": 2,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE",
+          "NATURE_REBUILD_LAVA"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 2,
+        "atlasRejectionReasons": [],
+        "atlasMissingIds": []
+      },
+      "weather": {
+        "seasonMaterialWrites": 2,
+        "render": {
+          "calls": 3,
+          "triangles": 5312,
+          "geometries": 3,
+          "textures": 5,
+          "programs": 2
+        },
+        "groundMeshes": 2,
+        "blendedGroundMeshes": 2,
+        "compiled": {
+          "version": "v20-registered-emission",
+          "hasWarp": true,
+          "hasAtlas": true,
+          "hasTerrainIndex": true
+        },
+        "cacheKey": "dev2-registered-pbr-v20-registered-emission-ground-uv-0,1-ids-2-glow-true",
+        "materialCount": 2,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE",
+          "NATURE_REBUILD_LAVA"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 2,
+        "atlasRejectionReasons": [],
+        "atlasMissingIds": []
+      },
+      "season": {
+        "seasonMaterialWrites": 4,
+        "render": {
+          "calls": 3,
+          "triangles": 5312,
+          "geometries": 3,
+          "textures": 5,
+          "programs": 2
+        },
+        "groundMeshes": 2,
+        "blendedGroundMeshes": 2,
+        "compiled": {
+          "version": "v20-registered-emission",
+          "hasWarp": true,
+          "hasAtlas": true,
+          "hasTerrainIndex": true
+        },
+        "cacheKey": "dev2-registered-pbr-v20-registered-emission-ground-uv-0,1-ids-2-glow-true",
+        "materialCount": 2,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE",
+          "NATURE_REBUILD_LAVA"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 2,
+        "atlasRejectionReasons": [],
+        "atlasMissingIds": []
+      },
+      "viewerErrors": [],
+      "errors": []
+    },
+    {
+      "mode": "single",
+      "initial": {
+        "seasonMaterialWrites": 1,
+        "render": {
+          "calls": 1,
+          "triangles": 8192,
+          "geometries": 1,
+          "textures": 3,
+          "programs": 1
+        },
+        "groundMeshes": 1,
+        "blendedGroundMeshes": 0,
+        "compiled": null,
+        "cacheKey": null,
+        "materialCount": 1,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 1,
+        "atlasRejectionReasons": [
+          "insufficient_registered_materials"
+        ],
+        "atlasMissingIds": []
+      },
+      "weather": {
+        "seasonMaterialWrites": 1,
+        "render": {
+          "calls": 1,
+          "triangles": 8192,
+          "geometries": 1,
+          "textures": 3,
+          "programs": 1
+        },
+        "groundMeshes": 1,
+        "blendedGroundMeshes": 0,
+        "compiled": null,
+        "cacheKey": null,
+        "materialCount": 1,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 1,
+        "atlasRejectionReasons": [
+          "insufficient_registered_materials"
+        ],
+        "atlasMissingIds": []
+      },
+      "season": {
+        "seasonMaterialWrites": 2,
+        "render": {
+          "calls": 1,
+          "triangles": 8192,
+          "geometries": 1,
+          "textures": 3,
+          "programs": 1
+        },
+        "groundMeshes": 1,
+        "blendedGroundMeshes": 0,
+        "compiled": null,
+        "cacheKey": null,
+        "materialCount": 1,
+        "registeredMaterialIds": [
+          "NATURE_REBUILD_COBBLESTONE"
+        ],
+        "walkCellCount": 4,
+        "gridCellCount": 4,
+        "missingWalkCellIds": [],
+        "atlasGridSide": 1,
+        "atlasRejectionReasons": [
+          "insufficient_registered_materials"
+        ],
+        "atlasMissingIds": []
+      },
+      "viewerErrors": [],
+      "errors": []
+    }
+  ]
+}

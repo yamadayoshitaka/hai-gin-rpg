@@ -941,3 +941,8 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 - r65実装コミット d5fce68515406303904db21dd16ef08fc6bf8f2e、CI 52041974126 の runtime=success、originals=success（12件36 GLBの実SHA照合成功）を確認。webglは実行中、実PNG審査・Pixel 8a測定未完了。正式承認0/26、正式配置0、旧環境/正式統合/公開は無変更。
 
 - CI 52041974126 の webgl は ubuntu-latest が Ubuntu 26.04 に更新され Playwright 1.56.1 が未対応のため依存導入で失敗（GLB/WebGL試験未到達）。webglジョブを Ubuntu 24.04 に固定、既存ブラウザの存在・バージョンを先に確認して再利用、不足時のみインストールに修正。再実行結果待ち。描画品質の合格扱いなし。
+
+### r65再実行確定・実画像審査
+- CI 52042209830 の originals/runtime/webgl 全3ジョブ completed/success。実PNG+JSON artifact 17948876919 を回収、ZIP SHA256 6b42a14bec060e78d59ddea07d680fc397d2923bd596aa2d6c2b5ef0e62f4921 一致。画像証跡 docs/design/evidence/20261227-webgl-r65-contact.jpg SHA256 6c92c3d49a8a10cbafd36cb30810f4c9a8394417a3f1c854208924affad71e9c、実測値 docs/design/evidence/20261227-webgl-r65-report.json。実原本SHA一致・混合atlasと発光shader実コンパイル・エラー0・単一材質正常を確認。
+- 2×2隔離マップ実描画：混合3 draw calls/5312三角形/5 texture/2 programs、単一1 draw call/8192三角形/3 texture/1 program。天候変更で季節材質更新回数は混合2→2、単一1→1、季節変更で2→4/1→2。program数不変。ソフトウェアWebGLの小規模描画指標であり、Pixel 8a実機FPS・全マップの性能証明ではない。
+- 実PNG2枚を目視。混合発光・曲線境界は描画できたが、石畳の規則的反復と目地接合線、溶岩の反復と人工的な境界が残る。写実合格0、配置不可。改善方式の実装は共通描画側のみであり、全カテゴリの新GLB生成は未実行。成果物bundleはCI artifact 17948432576（研究用）、正式統合・公開・旧環境は変更しない。正式2D配置0を維持。
