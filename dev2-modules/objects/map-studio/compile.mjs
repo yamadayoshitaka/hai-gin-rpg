@@ -137,7 +137,7 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   const cornerNormals=[[0,0],[1,0],[0,1],[1,1]].map(([dx,dz],k)=>normal(x+dx,z+dz,h[k]));
   for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
    const u=ix/steps,v=iz/steps,mix=(a,b,t)=>a*(1-t)+b*t;
-   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v)+(cells[i].surfaceRelief?.[iz*5+ix]||0);
+   const y=mix(mix(h[0],h[1],u),mix(h[2],h[3],u),v)+((ix===0||ix===steps||iz===0||iz===steps)?0:(cells[i].surfaceRelief?.[iz*5+ix]||0));
    batch.vertices.push((x+u)*s,y,(z+v)*s);
    const nx=mix(mix(cornerNormals[0][0],cornerNormals[1][0],u),mix(cornerNormals[2][0],cornerNormals[3][0],u),v);
    const ny=mix(mix(cornerNormals[0][1],cornerNormals[1][1],u),mix(cornerNormals[2][1],cornerNormals[3][1],u),v);
