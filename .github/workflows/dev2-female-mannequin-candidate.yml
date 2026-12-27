@@ -5,6 +5,7 @@ on:
     branches: [dev2-objects]
     paths:
       - 'dev2-modules/characters/mannequin/female_reference_candidate.json'
+      - 'dev2-modules/characters/mannequin/generate.py'
       - 'dev2-modules/characters/mannequin/character_asset_lifecycle.py'
       - 'dev2-modules/characters/mannequin/test_character_asset_lifecycle.py'
       - '.github/workflows/dev2-female-mannequin-candidate.yml'
@@ -42,6 +43,9 @@ jobs:
         run: |
           blender -b -P dev2-modules/characters/mannequin/generate.py -- --out /tmp/dev2-female-prototype
           test -f /tmp/dev2-female-prototype/female_lod0.glb
+          test -s /tmp/dev2-female-prototype/female_lod0_preview_front.png
+          test -s /tmp/dev2-female-prototype/female_lod0_preview_side.png
+          test -s /tmp/dev2-female-prototype/female_lod0_preview_back.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
