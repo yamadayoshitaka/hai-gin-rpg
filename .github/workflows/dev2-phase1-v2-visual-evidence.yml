@@ -24,6 +24,7 @@ on:
       - 'dev2-modules/objects/map-tiles/v2_photoreal_review_queue.py'
       - 'dev2-modules/objects/map-tiles/v2_unified_pipeline.py'
       - 'dev2-modules/objects/map-tiles/v2_shape_diagnosis.py'
+      - 'dev2-modules/objects/map-tiles/v2_vision_shape_review.py'
 permissions:
   contents: read
   actions: read
