@@ -150,6 +150,20 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    batch.indices.push(a,d,e,a,e,b);
   }
  }
+ const baseBottom=[...ground.keys()].reduce((low,i)=>{const h=cells[i].heightCorners;return Array.isArray(h)?Math.min(low,...h):low;},Infinity)-4;
+ // A horizontal underside closes each occupied base cell. This is a
+ // separate non-walkable surface, not a replacement for the PBR top.
+ // Chunk by material and 16x16 cells to keep buffer sizes bounded.
+ for(const [i,g] of ground){
+  const {x,z,instance}=g;
+  if(cells[i].tile!==instance.assetId||!Array.isArray(cells[i].heightCorners))continue;
+  const key='base-bottom:'+instance.assetId+':'+Math.floor(x/16)+':'+Math.floor(z/16);
+  if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'base-bottom',assetId:instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
+  const batch=groups.get(key),o=batch.vertices.length/3,y=baseBottom;
+  batch.vertices.push(x*s,y,z*s,(x+1)*s,y,z*s,(x+1)*s,y,(z+1)*s,x*s,y,(z+1)*s);
+  for(let k=0;k<4;k++){batch.normals.push(0,-1,0);batch.uvs.push(k===1||k===2?1:0,k>=2?1:0);}
+  batch.indices.push(o,o+1,o+2,o,o+2,o+3);
+ }
  // The shared terrain base is closed only at exposed sector boundaries.
  // Interior tile walls are intentionally omitted to avoid millions of hidden
  // faces. All heights come from the same shared corners used by walkCells.
@@ -166,7 +180,8 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
   for(const [dx,dz,a,b] of edges){
    const nx=x+dx,nz=z+dz;
    if(nx>=0&&nx<width&&nz>=0&&nz<height&&ground.has(nz*width+nx)&&Array.isArray(cells[nz*width+nx].heightCorners))continue;
-   const bottom=Math.min(h[0],h[1],h[2],h[3])-4;
+   // Use one sector-wide underside datum so adjoining exposed walls cannot leave vertical cracks.
+   const bottom=baseBottom;
    const key='base-wall:'+instance.assetId+':'+Math.floor(x/16)+':'+Math.floor(z/16);
    if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'base-wall',assetId:instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
    const batch=groups.get(key),o=batch.vertices.length/3;

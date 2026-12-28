@@ -267,6 +267,8 @@ test('terrain base walls appear only at exposed borders and match shared walking
   assert(g.indices.every(i=>i>=0&&i<g.vertices.length/3));
   assert(g.vertices.every(Number.isFinite));
  }
+ const bottoms=walls.flatMap(g=>Array.from({length:g.vertices.length/12},(_,i)=>[g.vertices[i*12+7],g.vertices[i*12+10]]).flat());
+ assert.equal(new Set(bottoms).size,1,'all exposed walls must reach one common underside datum');
  const top=c.walkCells.flatMap(cell=>cell.heightCorners);
  assert(top.every(Number.isFinite));
 });
