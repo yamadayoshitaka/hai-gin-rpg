@@ -20,7 +20,12 @@ EYE_SCHEMA = {"width": (.85,1.18,1.),"upper_open": (.55,1.25,1.),
               "inner_tip": (-.35,.35,0.),"outer_tip": (-.35,.35,0.),
               "upper_curve": (-.30,.30,0.),"lower_curve": (-.30,.30,0.)}
 LOWER_SCHEMA = {"chin_length": (.72,1.20,1.),"jaw_width": (.82,1.14,1.)}
-SCHEMA = {"eye_L": EYE_SCHEMA,"eye_R": EYE_SCHEMA,"lower_face": LOWER_SCHEMA}
+MOUTH_SCHEMA = {"corner_L":(-.25,.25,0.),"corner_R":(-.25,.25,0.),
+                "upper_curve":(-.25,.25,0.),"lower_curve":(-.25,.25,0.)}
+NOSE_SCHEMA = {"bridge_width":(-.25,.25,0.),"tip_height":(-.15,.15,0.),
+               "ala_width":(-.25,.25,0.)}
+SCHEMA = {"eye_L": EYE_SCHEMA,"eye_R": EYE_SCHEMA,"lower_face": LOWER_SCHEMA,
+          "mouth":MOUTH_SCHEMA,"nose":NOSE_SCHEMA}
 
 def validate(config):
     if set(config)-set(SCHEMA):
@@ -106,6 +111,25 @@ def deform(world,body_ids,config):
     effect=neck_fade*front
     result[:,2]+=distance*(1-p["chin_length"])*effect
     result[:,0]+=x*(p["jaw_width"]-1)*smooth(distance/(.42*ipd))*effect*fade(abs(x),.85*ipd,1.5*ipd)
+    # Conservative compact anatomical supports. These are provisional cage
+    # controls, not calibrated lip/nose landmarks; real mesh QA is mandatory.
+    mouth_center=ez-1.12*ipd
+    u=x/(.40*ipd); v=(z-mouth_center)/ipd
+    mouth_support=fade(abs(u),.95,1.35)*fade(abs(v),.12,.25)*front
+    m=cfg["mouth"]
+    left=np.maximum(0.,1.-abs(u-1.)/.55)**2
+    right=np.maximum(0.,1.-abs(u+1.)/.55)**2
+    result[:,2]+=(z-mouth_center)*(m["corner_L"]*left+m["corner_R"]*right)*mouth_support
+    result[:,2]+=(z-mouth_center)*np.where(v>=0,m["upper_curve"],m["lower_curve"])*np.maximum(0.,1-u*u)**2*mouth_support
+    n=cfg["nose"]
+    nz=(z-ez)/ipd
+    nose_support=fade(abs(x),.13*ipd,.23*ipd)*fade(abs(nz+.38),.25,.48)*front
+    # No nose displacement inside the mouth support or eyelid rim region.
+    nose_support*=1.-fade(abs(v),.25,.35)
+    bridge=fade(abs(nz+.12),.10,.28)
+    ala=fade(abs(nz+.65),.08,.22)
+    result[:,0]+=x*(n["bridge_width"]*bridge+n["ala_width"]*ala)*nose_support
+    result[:,2]+=ipd*n["tip_height"]*.15*ala*nose_support
     if not np.isfinite(result).all():raise ValueError("Nonfinite face cage")
     return result
 
