@@ -170,6 +170,7 @@ try{
  const sourceLabel=document.createElement('div');sourceLabel.id='erindor-source-proof';sourceLabel.style.cssText='padding:5px 12px;font-size:13px;color:#b7f5d4;background:#18302d';sourceLabel.textContent='エリンドル再構成（初期28件）／読み込んだ配置 '+source.placements.length+' 件／'+(params.get('editor')==='1'?'2D保存データ':'GitHub正本');document.querySelector('header')?.after(sourceLabel);
  const data=compilePlacements(source.placements,assets,{width:source.width,height:source.height,cellSizeM:source.cellSizeM,world:source.world});
  if(data.diagnostics.length)throw Error('2D・共通マスタ不整合: '+JSON.stringify(data.diagnostics.slice(0,3)));
+ if(sector&&params.get('editor')==='1'){const scenery=await readTransfer('dev2-erindor-908-v1-scenery:'+layout+':'+sector);if(scenery?.manifest?.centerId===sector)data.scenery=scenery;}
  attachPerson(data);
  const result=await showCompiled(scene,data);await showWeather(data.world);
  loadingStep(95,'操作とカメラを準備中…');
