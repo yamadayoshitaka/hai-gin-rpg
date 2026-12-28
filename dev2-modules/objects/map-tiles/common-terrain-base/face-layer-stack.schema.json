@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "objectId": "COMMON_TERRAIN_BASE_V2",
+  "objectId": "COMMON_TERRAIN_LAYERED_V1",
   "baseDimensionsM": {
     "width": 4,
     "depth": 4,
-    "thickness": 1
+    "height": 1
   },
   "dimensionMode": "variable",
   "faces": {
@@ -26,6 +26,27 @@
       "axes": [
         "z",
         "y"
+      ],
+      "layers": []
+    },
+    "back": {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "layers": []
+    },
+    "left": {
+      "axes": [
+        "z",
+        "y"
+      ],
+      "layers": []
+    },
+    "bottom": {
+      "axes": [
+        "x",
+        "z"
       ],
       "layers": []
     }
@@ -87,9 +108,9 @@
     "mergePbrLayers": true
   },
   "implementation": {
-    "faceLayerRuntime": "not_implemented",
+    "faceLayerRuntime": "data_evaluator_implemented_not_renderer_integrated",
     "environmentShader": "not_implemented",
     "collisionDestructionBinding": "not_implemented"
   },
-  "notes": "800 map sectors are unrelated to face-local material placement. Definition only, not a runtime implementation."
+  "notes": "Six independently UV-addressable faces. This is a configuration contract, not the actual render/physics integration; 800 world sectors are separate."
 }
