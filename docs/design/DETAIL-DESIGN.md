@@ -825,3 +825,8 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 原因: GitHub保存済み`erindor-field.json`はplacements=[]であり、直接3D表示すると配置0件で停止。2D→3D転送が正規導線。`erindor-mainland-800.json`はsector-definition-onlyで、908区画の全配置をGitHub保存済みとはみなさない。
 - `dev2-modules/objects/map-studio/index.html`を変更（fe8e2c2f）：本土800・離島108を区分した選択、区画ID検索、`?sector=EL-08-06`直接選択、旧30区画の誤表示を修正。既存`erindor-908-editor.mjs`の10800セル地形生成→2D端末保存→3D転送キーを維持。地形の座標・高さ・既存草原マスタの仮承認は変更しない。
 - 未完了: 全908区画の永続GitHub正本保存、全区画の写実QA、スマホ実機での2D→3D転送、地形斜面問題、公開成功確認。区画定義と全区画制作完了を混同しない。
+
+## 2026-12-28 本土800区画詳細設計インデックス確定
+- 既存`erindor-mainland-800.json`の800区画（ID・座標・代表標高・基本tileId）と`erindor-network-908.json`の道路34・河川12経路、既存35拠点を正本として読み取り、`dev2-modules/objects/map-studio/erindor-mainland-800-detail-index.json`を追加（commit `5c6f8f49`）。
+- 800区画すべてに東西南北隣接区画ID・代表標高差・道路/河川経路インデックス・拠点ID・基本tileId・`detailStatus=design-only`を定義。道路該当160区画、河川66区画、拠点83区画（重複あり）。既存マップ配置・高さ・GLBは未変更。
+- **未完了**: 道路・河川のセル単位経路、共有辺の頂点標高整合、全区画の2D永続保存、3D歩行・写実審査。詳細定義と完成配置を混同しない。マップチップ改修はオブジェクトマスタの別ラインで実施し、区画IDと地形設計を維持する。
