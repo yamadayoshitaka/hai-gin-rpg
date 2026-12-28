@@ -23,16 +23,16 @@ for(let z=0;z<=90;z++)for(let x=0;x<=120;x++){const k=z*121+x;pos[k*3]=(x-60)*4;
 for(let z=0;z<90;z++)for(let x=0;x<120;x++){const a=z*121+x,b=a+1,c=a+121,d=c+1;idx.push(a,c,b,b,c,d)}
 const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x7e9d6d,roughness:1,side:THREE.DoubleSide})));
 scene.add(new THREE.HemisphereLight(0xffffff,0x52634d,2));const sun=new THREE.DirectionalLight(0xffebc2,2);sun.position.set(40,100,60);scene.add(sun);
-// DEV origin: assets/characters/Knight.glb (copied into DEV2 publication at build time).
+// DEV origin: assets/game/characters/test/commander-female/master.glb (copied into DEV2 publication at build time).
 const avatar=new THREE.Group();scene.add(avatar);
 let avatarState='読込中',mixer=null,walkAction=null;
-new GLTFLoader().load('./models/Knight.glb',gltf=>{
+new GLTFLoader().load('./models/commander-female.glb',gltf=>{
  const model=gltf.scene;model.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
  if(!(size.y>0&&Number.isFinite(size.y)))throw Error('人物GLBの寸法不正');
  const scale=1.8/size.y;model.scale.setScalar(scale);model.position.set(-(bounds.min.x+bounds.max.x)*scale/2,-bounds.min.y*scale,-(bounds.min.z+bounds.max.z)*scale/2);
- avatar.add(model);avatarState='DEV騎士GLB';
- if(gltf.animations?.length){mixer=new THREE.AnimationMixer(model);walkAction=mixer.clipAction(gltf.animations.find(a=>/walk|run/i.test(a.name))||gltf.animations[0]);}
+ avatar.add(model);avatarState='DEV女主人公GLB';
+ if(gltf.animations?.length){mixer=new THREE.AnimationMixer(model);const walk=gltf.animations.find(a=>/^(walk|walking)$/i.test(a.name))||gltf.animations.find(a=>/walk/i.test(a.name));if(walk)walkAction=mixer.clipAction(walk);}
 },undefined,e=>{avatarState='人物GLB読込失敗';console.error(e)});
 function height(x,z){const gx=Math.max(0,Math.min(119.999,x/4+60)),gz=Math.max(0,Math.min(89.999,z/4+45)),ix=Math.floor(gx),iz=Math.floor(gz),u=gx-ix,v=gz-iz,k=iz*121+ix;return h[k]*(1-u)*(1-v)+h[k+1]*u*(1-v)+h[k+121]*(1-u)*v+h[k+122]*u*v}
 let x=0,z=0,yaw=0,pitch=0,axisX=0,axisZ=0,prev=performance.now();const stick=document.getElementById('stick'),dot=document.getElementById('dot');let sid=null;
