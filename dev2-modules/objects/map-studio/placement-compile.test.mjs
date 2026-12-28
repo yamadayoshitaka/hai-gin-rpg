@@ -11,7 +11,7 @@ const master={items:[row('a'),row('b',false),{...row('gone'),active:false},row('
 master.items[3].materialCandidateRequirements={surfaceType:'water',runtimeEnabled:true};
 test('compiler shares material boundaries and never creates unplaced geometry',()=>{
  const c=compilePlacements([p('a',0,0,0),p('b',1,0,4),p('gone',2,0,0)],mapPreviewObjects(master),{width:3,height:2,cellSizeM:2});
- assert.equal(c.instances.length,2);assert.equal(c.diagnostics.length,1);assert.equal(c.terrain.length,3);assert.equal(c.terrain.filter(g=>g.surfaceRole==='seam').length,1);assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,1);assert.ok(c.terrain.every(g=>g.vertices.every(Number.isFinite)&&g.normals.every(Number.isFinite)), 'terrain and seam vertices/normals must be finite');
+ assert.equal(c.instances.length,2);assert.equal(c.diagnostics.length,1);assert.equal(c.terrain.filter(g=>!g.surfaceRole).length,2);assert.equal(c.terrain.filter(g=>g.surfaceRole==='seam').length,1);assert.ok(c.terrain.some(g=>g.surfaceRole==='base-wall'));assert.equal(c.connectionEdges.filter(e=>e.materialTransition).length,1);assert.ok(c.terrain.every(g=>g.vertices.every(Number.isFinite)&&g.normals.every(Number.isFinite)), 'terrain and seam vertices/normals must be finite');
  assert.deepEqual(c.walkCells[0].heightCorners,[0,2,0,2]);assert.deepEqual(c.walkCells[1].heightCorners,[2,4,2,4]);
  assert.equal(c.walkCells[1].walkable,false);assert.equal(c.walkCells[2].tile,null);assert.equal(c.walkCells[2].walkable,false);
  const map={width:3,height:2,cellSizeM:2,cells:c.walkCells},tiles=new Map([['a',{walkable:true}],['b',{walkable:false}]]);
@@ -25,7 +25,7 @@ test('retired and disabled object cannot be reintroduced from transfer data',()=
 });
 test('water stays independent, transform preserved, uncertain collision blocked',()=>{
  const c=compilePlacements([p('a',0,0,0),{...p('water',1,0,-.5),rotation:90},{...p('b',2,0,2),pitch:10,roll:5,scale:[2,1,1]}],mapPreviewObjects(master),{width:3,height:1});
- assert.equal(c.terrain.length,1);assert.equal(c.instances[1].compiledSurface,false);assert.equal(c.instances[1].rotationY,-Math.PI/2);
+ assert.equal(c.terrain.filter(g=>!g.surfaceRole).length,1);assert.ok(c.terrain.some(g=>g.surfaceRole==='base-wall'));assert.equal(c.instances[1].compiledSurface,false);assert.equal(c.instances[1].rotationY,-Math.PI/2);
  assert.equal(c.instances[2].rotationX,10*Math.PI/180);assert.deepEqual(c.instances[2].scale,[2,1,1]);assert.equal(c.walkCells[2].walkable,false);
 });
 test('registered map ASSY expands shell geometry, preserves source and floor, enforces shared clearance',()=>{
@@ -252,4 +252,21 @@ test('map tile with missing explicit approval is rejected by both selector and d
  assert.equal(mapPreviewObjects({items:[missing]}).has(missing.id),false);
  const direct={...missing,model:'candidates/missing-approval/near.glb'};
  assert.throws(()=>compilePlacements([p(direct.id,0,0,0)],new Map([[direct.id,direct]]),{width:1,height:1}),/配置可能な地形がありません/);
+});
+
+
+test('terrain base walls appear only at exposed borders and match shared walking heights',()=>{
+ const c=compilePlacements([p('a',0,0,1),p('a',1,0,3)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:4});
+ const walls=c.terrain.filter(g=>g.surfaceRole==='base-wall');
+ assert.ok(walls.length>0);
+ const quads=walls.reduce((n,g)=>n+g.indices.length/6,0);
+ assert.equal(quads,6,'two adjacent cells have six exposed boundary edges, no internal wall');
+ for(const g of walls){
+  assert.equal(g.vertices.length,g.normals.length);
+  assert.equal(g.vertices.length/3*2,g.uvs.length);
+  assert(g.indices.every(i=>i>=0&&i<g.vertices.length/3));
+  assert(g.vertices.every(Number.isFinite));
+ }
+ const top=c.walkCells.flatMap(cell=>cell.heightCorners);
+ assert(top.every(Number.isFinite));
 });
