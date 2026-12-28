@@ -95,8 +95,8 @@ export async function showCompiled(container,compiled){
 const correctedTileMaterials=new Map();
  const loadRegistered=async (id)=>{
   const model=compiled.models[id];if(typeof model!=='string'||!model.endsWith('.glb')||model.includes('..')||model.startsWith('/'))throw Error('invalid registered GLB '+id);
-  if(!cache.has(id))cache.set(id,loader.loadAsync(new URL('../'+model,location.href).href));
-  return cache.get(id);
+  if(!cache.has(model))cache.set(model,loader.loadAsync(new URL('../'+model,location.href).href));
+  return cache.get(model);
  };
  const terrainMaterialCache=new Map();
  await Promise.all((compiled.terrain||[]).filter(g=>g.geometryType==='registered-placement-surface').map(async g=>{
@@ -190,7 +190,7 @@ const correctedTileMaterials=new Map();
  obj.updateMatrixWorld(true);
  // Existing ASSY child GLBs are rendered as independent parts at local offsets.
  if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
-  const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);sectorGroup.add(assembly);
+  const assembly=new THREE.Group();const parent=obj.parent===sectorGroup?obj:obj.parent;assembly.position.copy(parent.position);assembly.rotation.copy(parent.rotation);assembly.scale.copy(parent.scale);sectorGroup.add(assembly);
   await Promise.all(p.assemblyParts.map(async part=>{try{
    if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
    if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
@@ -205,7 +205,7 @@ const correctedTileMaterials=new Map();
    assembly.add(child);
   }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
  }
-if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
+if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}}catch(e){errors.push(p.assetId+': '+e.message)}}));
  
  }
  await populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors});
