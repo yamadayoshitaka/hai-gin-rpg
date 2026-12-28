@@ -10,11 +10,11 @@ const key='dev2-erindor-908-v1-viewer:'+layout+':'+sector;
 const data=await readTransfer(key),placements=data?.sourcePlacements??data?.placements;
 if(!Array.isArray(placements))throw Error('2D保存データなし。2D編集画面から区画008を保存してください');
 const cells=placements.filter(p=>p.layer===0),map=new Map();
-for(const p of cells){if(!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.x>=120||p.z<0||p.z>=90||!Number.isFinite(p.height)||!Array.isArray(p.cornerOffsetsM)||p.cornerOffsetsM.length!==4)throw Error('不正な地形セル');const k=p.z*120+p.x;if(map.has(k))throw Error('重複セル '+k);map.set(k,p)}
+for(const p of cells){if(!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.x>=120||p.z<0||p.z>=90||!Number.isFinite(p.height))throw Error('不正な地形セル');const k=p.z*120+p.x;if(map.has(k))throw Error('重複セル '+k);map.set(k,p)}
 if(map.size!==10800)throw Error('地形不足 '+map.size+'/10800');
 const h=new Float64Array(121*91),n=new Uint8Array(121*91);
-for(const p of cells)for(const [dx,dz,i] of [[0,0,0],[1,0,1],[0,1,2],[1,1,3]]){const k=(p.z+dz)*121+p.x+dx,v=p.height+Number(p.cornerOffsetsM[i]);if(!Number.isFinite(v))throw Error('標高不正');if(n[k]&&Math.abs(h[k]-v)>0.05)throw Error('共有頂点不整合 '+k);h[k]=v;n[k]=1}
-if(n.some(v=>!v))throw Error('頂点欠損');
+for(const p of cells)for(const [dx,dz,i] of [[0,0,0],[1,0,1],[0,1,2],[1,1,3]]){const k=(p.z+dz)*121+p.x+dx,offsets=Array.isArray(p.cornerOffsetsM)&&p.cornerOffsetsM.length===4?p.cornerOffsetsM:null,original=Array.isArray(p.cornerHeightsM)&&p.cornerHeightsM.length===4?p.cornerHeightsM:null,v=offsets?p.height+Number(offsets[i]):original?Number(original[[0,1,3,2][i]]):p.height;if(!Number.isFinite(v))throw Error('標高不正');h[k]+=v;n[k]++}
+if(n.some(v=>!v))throw Error('頂点欠損');for(let k=0;k<h.length;k++)h[k]/=n[k];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9c9e5);
 const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,1200),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 const pos=new Float32Array(h.length*3),idx=[];
