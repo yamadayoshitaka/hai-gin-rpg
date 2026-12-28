@@ -68,7 +68,16 @@ async function loadLandSector(id){
  const nextKey=sectorDraftKey(layoutName,id),nextTransfer=sectorTransferKey(layoutName,id);
  let next=await readTransfer(nextKey);
  if(next===null||(Array.isArray(next)&&next.length===0)){if(Array.isArray(next))await writeTransfer(nextKey+':backup-empty-before-regeneration',next);next=createLandSector(id,assets);assertLand30(next,assets);await writeTransfer(nextKey,next)}
- if(Array.isArray(next)&&next.filter(p=>p?.layer===0).length!==10800){const base=createLandSector(id,assets);const cells=new Set(next.filter(p=>p?.layer===0&&Number.isInteger(p.x)&&Number.isInteger(p.z)).map(p=>p.x+','+p.z));const missing=base.filter(p=>p.layer===0&&!cells.has(p.x+','+p.z));await writeTransfer(nextKey+':backup-before-cell-repair',next);next=[...missing,...next];await writeTransfer(nextKey,next)}
+ if(Array.isArray(next)){
+  const valid=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.z)&&p.x>=0&&p.x<120&&p.z>=0&&p.z<90;
+  const terrain=new Map(),extras=[];let changed=false;
+  for(const p of next){if(!p||!assets.has(p.assetId)){changed=true;continue}
+   if(p.layer===0){if(!valid(p)){changed=true;continue}const pos=p.x+','+p.z;if(terrain.has(pos))changed=true;terrain.set(pos,p)}
+   else extras.push(p);
+  }
+  if(terrain.size!==10800){const base=createLandSector(id,assets);for(const p of base){if(p.layer===0){const pos=p.x+','+p.z;if(!terrain.has(pos)){terrain.set(pos,p);changed=true}}}}
+  if(changed){await writeTransfer(nextKey+':backup-before-cell-repair',next);next=[...terrain.values(),...extras];await writeTransfer(nextKey,next)}
+ }
  assertLand30(next,assets);
  key=nextKey;transferKey=nextTransfer;selectedSector=id;sectorSelect.value=id;
  placements=structuredClone(next);history=[];selected=null;draw();
