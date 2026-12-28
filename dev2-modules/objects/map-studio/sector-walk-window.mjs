@@ -9,7 +9,7 @@ export function createSectorWalkWindow(sectors,centerId,getData){
  for(const s of sectors){
   const dx=s.x-center.x,dz=s.z-center.z;
   if(Math.abs(dx)>1||Math.abs(dz)>1)continue;
-  const data=getData(s.id);if(!data)continue;
+  const data=getData(s.id);if(!data||data.collisionReady===false)continue;
   const m=data.map;
   if(m.width!==width||m.height!==height||m.cellSizeM!==cellSizeM||m.cells.length!==width*height)throw Error('invalid sector map');
   for(let z=0;z<height;z++)for(let x=0;x<width;x++)
