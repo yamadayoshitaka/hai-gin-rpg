@@ -1,7 +1,8 @@
 import {readTransfer} from './map-transfer.mjs';
+import {prepareSectorCollision} from './sector-collision.mjs';
 import {compilePlacements} from './compile.mjs';
 // Only saved 2D data may become authoritative collision data.
-export function createSavedSectorLoader(layout,assets){
+export function createSavedSectorLoader(layout,assets,{loadRegistered}={}){
  if(!/^[\w-]+\.json$/.test(layout))throw Error('invalid layout');
  return async function load(sector,{signal}={}){
   signal?.throwIfAborted();
@@ -13,6 +14,7 @@ export function createSavedSectorLoader(layout,assets){
   const map={width:120,height:90,cellSizeM:4,cells:compiled.walkCells.map(c=>({...c,tile:c.tile||c.shape+':'+c.walkable}))};
   const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
   signal?.throwIfAborted();
-  return {compiled,map,tiles,source,obstacles:null,collisionReady:false};
+  const data={compiled,map,tiles,source,obstacles:null,collisionReady:false};
+  return loadRegistered?prepareSectorCollision(data,loadRegistered,{signal}):data;
  };
 }
