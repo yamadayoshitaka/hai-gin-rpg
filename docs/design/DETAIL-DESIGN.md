@@ -764,3 +764,9 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 初期化TDZ、境界時の世界座標差分、隣接描画同期、カメラ衝突対象、歩行再開、地形relief境界の計算を修正。固定景観は独立グループ保持・原点補正（移動に伴う中遠景自動再構築は未完）。
 - Node.jsローカル: 15テスト通過（GPU所有権5、歩行統合5、既存テストファイル5）。908区画の共有境界176,970箇所、平坦セル961,200検査通過。WebGL実描画、Pixel 8aのGPUメモリ計測、人物実モーション、実保存データ連続歩行は未検証。esbuild/threeキャッシュ不足のためscene.bundle.js未再生成、旧ビューア公開資産は変更なし。
 - レジストリ・過去品質審査・旧DEV/STAGE/PROD/MAIN/OW不変。Actions明示許可待ち、[skip ci]でソース登録。統合・公開未実施。
+
+
+## 2026-12-28 共通地形 PBR入力登録・候補生成専用CI
+- 草・土のユーザー提供PBRアーカイブ terrain_pbr.zip から albedo/normal/roughness の6 PNG (各1024×1024、合計8,292,828 bytes) を元バイトのまま `dev2-modules/objects/map-tiles/terrain-pbr/` に登録。全6枚のPNGデコード・SHA256・Git blob SHAを照合。
+- Blender 4.3.2の既存 build_common_terrain_blender.py を草・土でローカル並列実行し、各13本、計26 GLBのヘッダ・SHA256・未承認状態、地表2本の埋込3 PBRテクスチャを検査成功。傾斜チップは既存コード上PBR未適用、視覚品質・LOD実機・正式承認・2D配置は未検証。
+- 既存280 workflowのpush条件調査で map-tiles/** と objects/** が統合/承認/REG系を同時起動することを確認。素材は [skip ci] で登録し、専用 `.github/dev2-common-terrain-request.json` 変更だけで候補バッチを起動する。起動時に6入力のサイズ・SHA256を検証し、不整合時は生成停止。正式マスタ、2D正本、他ブランチ・公開環境は変更しない。CI実行結果は未確認。

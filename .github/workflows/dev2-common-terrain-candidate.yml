@@ -4,7 +4,7 @@ on:
   push:
     branches: [dev2-objects]
     paths:
-      - 'dev2-modules/objects/map-tiles/terrain-pbr/**'
+      - '.github/dev2-common-terrain-request.json'
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-blender-glb
+      - name: Verify registered PBR sources
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          request=json.loads(pathlib.Path('.github/dev2-common-terrain-request.json').read_text())
+          assert request['schemaVersion']==1
+          root=pathlib.Path('dev2-modules/objects/map-tiles/terrain-pbr')
+          expected={f'{s}_{c}.png' for s in ('grass','soil') for c in ('albedo','normal','roughness')}
+          assert set(request['inputs'])==expected
+          for name, row in request['inputs'].items():
+              data=(root/name).read_bytes()
+              assert len(data)==row['sizeBytes'] and data.startswith(b'\x89PNG\r\n\x1a\n')
+              assert hashlib.sha256(data).hexdigest()==row['sha256'], name
+          PY
       - name: Generate candidate GLBs
         run: |
           set -euo pipefail
