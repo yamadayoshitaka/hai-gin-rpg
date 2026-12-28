@@ -32,6 +32,7 @@ export async function showCompiled(container,compiled){
   for(const mesh of terrainMeshes){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
  };
  const terrainMeshes=[];
+ const sectorGroup=new THREE.Group();sectorGroup.name='authoritative-sector-render';scene.add(sectorGroup);
  // Derived scenery is visual only; never enters walk collision.
  const scenery=compiled.scenery;
  if(scenery?.manifest?.centerId&&Array.isArray(scenery.meshes)){
@@ -43,7 +44,7 @@ export async function showCompiled(container,compiled){
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(m.positions,3));geometry.setIndex(m.indices);geometry.computeVertexNormals();
     const colors=[];for(let i=1;i<m.positions.length;i+=3){const h=m.positions[i],c=new THREE.Color(h>=1800?0xffffff:h>=1000?0xaaa9a0:h<20?0xd4c7a1:h>=300?0x71845b:0x80965f);colors.push(c.r,c.g,c.b)}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-    const mesh=new THREE.Mesh(geometry,material);mesh.position.set(m.origin[0]-center[0],m.origin[1]-center[1],m.origin[2]-center[2]);scene.add(mesh);
+    const mesh=new THREE.Mesh(geometry,material);mesh.position.set(m.origin[0]-center[0],m.origin[1]-center[1],m.origin[2]-center[2]);sectorGroup.add(mesh);
    }
   }
  }
@@ -108,7 +109,7 @@ export async function showCompiled(container,compiled){
     if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;if(g.surfaceRole==='seam'){material.side=THREE.DoubleSide;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-2;material.depthWrite=true;}terrainMaterialCache.set(materialKey,material);
    }
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
-   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';mesh.userData.registeredAssetId=g.assetId;if(g.surfaceRole==='seam'){mesh.renderOrder=100+Math.max(0,Number(g.seamOverlayPriority)||0);mesh.material.depthWrite=false;}terrainMeshes.push(mesh);scene.add(mesh);
+   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';mesh.userData.registeredAssetId=g.assetId;if(g.surfaceRole==='seam'){mesh.renderOrder=100+Math.max(0,Number(g.seamOverlayPriority)||0);mesh.material.depthWrite=false;}terrainMeshes.push(mesh);sectorGroup.add(mesh);
   }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
  }));
  const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
@@ -174,7 +175,7 @@ export async function showCompiled(container,compiled){
   group.position.copy(obj.position);group.rotation.copy(obj.rotation);group.scale.copy(obj.scale);
   const variants={near:obj,mid:null,far:null};
   obj.position.set(0,0,0);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);
-  group.add(obj);scene.add(group);
+  group.add(obj);sectorGroup.add(group);
   for(const level of ['mid','far']){
    try{
     const path=levels[level];
@@ -184,11 +185,11 @@ export async function showCompiled(container,compiled){
    }catch(error){errors.push('LOD '+p.assetId+' '+level+': '+error.message);}
   }
   distanceLod.push({group,variants,level:'near'});
- }else scene.add(obj);
+ }else sectorGroup.add(obj);
  obj.updateMatrixWorld(true);
  // Existing ASSY child GLBs are rendered as independent parts at local offsets.
  if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
-  const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);scene.add(assembly);
+  const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);sectorGroup.add(assembly);
   await Promise.all(p.assemblyParts.map(async part=>{try{
    if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
    if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
