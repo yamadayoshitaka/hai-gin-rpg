@@ -1,9 +1,11 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 区画008 新3D試験</title><style>body{margin:0;background:#18232b;color:#fff;font:14px sans-serif}#status{position:fixed;top:0;left:0;right:0;padding:12px;background:#10212eea;z-index:2}#stick{position:fixed;left:20px;bottom:20px;width:112px;height:112px;border:2px solid white;border-radius:100%;touch-action:none;z-index:2}#dot{position:absolute;left:38px;top:38px;width:36px;height:36px;border-radius:100%;background:#d5e5ee}canvas{display:block;touch-action:none}</style><div id="status">区画008の2D保存データを確認中</div><div id="stick"><div id="dot"></div></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script><script type="module">
 import * as THREE from 'three';
 import {readTransfer} from './map-transfer.mjs';
+import {requireRegisteredScreen} from './screen-root-guard.mjs';
 const q=new URLSearchParams(location.search),sector=q.get('sector')||'EL-00-08',layout=q.get('layout')||'erindor-map.json',status=document.getElementById('status');
 if(!/^(?:EL-\d{2}-\d{2}|IS-[a-z]+-\d{1,2})$/.test(sector)||!/^[\w-]+\.json$/.test(layout))throw Error('invalid sector/layout');
 try{
+await requireRegisteredScreen('objects/map-studio/rebuild-sector-008','./screen-object-master.json');
 const key='dev2-erindor-908-v1-viewer:'+layout+':'+sector;
 const data=await readTransfer(key),placements=data?.sourcePlacements??data?.placements;
 if(!Array.isArray(placements))throw Error('2D保存データなし。2D編集画面から区画008を保存してください');
