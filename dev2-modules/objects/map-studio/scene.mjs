@@ -33,7 +33,7 @@ export async function showCompiled(container,compiled){
   const intensity=environment.time==='night'?.35:environment.weather==='storm'?.55:environment.weather==='rain'?.75:1;
   sun.intensity=2*intensity;
   ambient.intensity=2*(environment.time==='night'?.35:1);
-  for(const mesh of terrainMeshes){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
+  for(const mesh of (sectorRuntime?visibleRender.flatMap(r=>r.terrainMeshes):terrainMeshes)){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
  };
  const terrainMeshes=[];
  const sectorGroup=new THREE.Group();sectorGroup.name='authoritative-sector-render';scene.add(sectorGroup);
@@ -171,9 +171,9 @@ export async function showCompiled(container,compiled){
  };
  let dtFollow=.016;
  const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{
- if(sectorRuntime){const state=sectorRuntime.getState();const ready=sectorRuntime.getReadyNeighbors();const center=ready.find(e=>e.sector.id===state?.sectorId)?.sector;const next=new Set();visibleRender=[];if(center)for(const {sector,data} of ready){const group=data.renderGroup;if(!group)continue;next.add(group);group.position.set((sector.x-center.x)*480,0,(sector.z-center.z)*360);if(!visibleSectors.has(group)){scene.add(group);dirty=true;}if(group.userData.sectorRender)visibleRender.push(group.userData.sectorRender);}for(const group of visibleSectors)if(!next.has(group)){scene.remove(group);dirty=true;}visibleSectors.clear();for(const group of next)visibleSectors.add(group);}
+ if(sectorRuntime){const state=sectorRuntime.getState();const ready=sectorRuntime.getReadyNeighbors();const center=ready.find(e=>e.sector.id===state?.sectorId)?.sector;const next=new Set();visibleRender=[];if(center)for(const {sector,data} of ready){const group=data.renderGroup;if(!group)continue;next.add(group);group.position.set((sector.x-center.x)*480,0,(sector.z-center.z)*360);if(!visibleSectors.has(group)){scene.add(group);const tint=new THREE.Color((environmentPresets[environment.season]||environmentPresets.summer).ground);for(const mesh of group.userData.sectorRender?.terrainMeshes||[])mesh.material.color.copy(mesh.userData.baseColor).multiply(tint);dirty=true;}if(group.userData.sectorRender)visibleRender.push(group.userData.sectorRender);}for(const group of visibleSectors)if(!next.has(group)){scene.remove(group);dirty=true;}visibleSectors.clear();for(const group of next)visibleSectors.add(group);}
  for(const entry of sectorRuntime?visibleRender.flatMap(r=>r.distanceLod):distanceLod){
-  const distance=camera.position.distanceTo(entry.group.position);
+  const distance=camera.position.distanceTo(entry.group.getWorldPosition(new THREE.Vector3()));
   const level=distance>85?'far':distance>35?'mid':'near';
   if(level!==entry.level&&entry.variants[level]){
    for(const [name,variant] of Object.entries(entry.variants))if(variant)variant.visible=name===level;
@@ -290,7 +290,7 @@ const correctedTileMaterials=new Map();
    const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
    child.material=mats.map(source=>{
     if(!source)return source;
-    if(correctedTileMaterials.has(source))return correctedTileMaterials.get(source);
+    let byAsset=correctedTileMaterials.get(source);if(!byAsset){byAsset=new Map();correctedTileMaterials.set(source,byAsset);}if(byAsset.has(t.assetId))return byAsset.get(t.assetId);
     const mat=own(source.clone());
 
     const water=compiled.surfaceRequirements?.[t.assetId];
@@ -300,7 +300,7 @@ const correctedTileMaterials=new Map();
      mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
      // Color texture is not a valid height map; r51 bump caused false relief.
     }
-    correctedTileMaterials.set(source,mat);
+    byAsset.set(t.assetId,mat);
     return mat;
    });
    if(!Array.isArray(matsOriginal))child.material=child.material[0];
