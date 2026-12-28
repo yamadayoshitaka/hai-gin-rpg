@@ -43,7 +43,7 @@ export function createField(mainland,islands,network={roads:[],rivers:[]}){
   const road=!s.stageId&&paths.some(p=>p.kind==='road'&&distance(x+.5,z+.5,p)<=1.5);
   const river=!s.stageId&&paths.some(p=>p.kind==='river'&&distance(x+.5,z+.5,p)<=1);
   if(road&&river)tileId='P1_BRIDGE_V1';else if(river)tileId='P1_STREAM_V1';else if(road)tileId='P1_ROAD_GRAVEL_V1';
-  return {road,river,tileId,x,z,cornerHeightsM:h,baseHeightM:Math.min(...h),slopeAngleDeg:angle,slopeGrade:angle<.001?0:angle<=15?1:angle<=30?2:3,slopeDirectionDeg:(Math.atan2(dx,-dz)*180/Math.PI+360)%360,sideAngleDeg:90,stageId:s.stageId,season:'spring',burnProgress:0,damageProgress:0};
+  return {road,river,roadWidthM:road?12:0,riverWidthM:river?8:0,riverDepthM:river?1.2:0,bridgeDeckHeightM:road&&river?Math.max(...h)+0.5:null,roadGradeWarning:road&&angle>15,tileId,x,z,cornerHeightsM:h,baseHeightM:Math.min(...h),slopeAngleDeg:angle,slopeGrade:angle<.001?0:angle<=15?1:angle<=30?2:3,slopeDirectionDeg:(Math.atan2(dx,-dz)*180/Math.PI+360)%360,sideAngleDeg:90,stageId:s.stageId,season:'spring',burnProgress:0,damageProgress:0};
  }
  return {sectors,vertex,cell};
 }
