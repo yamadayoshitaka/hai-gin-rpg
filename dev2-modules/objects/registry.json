@@ -307,6 +307,42 @@
       "modelAvailability": "verified",
       "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
       "layerImplementationStatus": "schema_only"
+    },
+    {
+      "id": "COMMON_TERRAIN_LAYERED_V1",
+      "name": "面別UV共通地形ベース（可変サイズ・試作）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_base",
+      "placementRole": "terrain_foundation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "temporaryApproval": false,
+      "placementReady": false,
+      "registrationReady": false,
+      "viewerEnabled": false,
+      "photorealApproved": false,
+      "modelAvailability": "not_uploaded",
+      "candidateModel": null,
+      "generator": "map-tiles/common-terrain-base/build-face-uv-glb.py",
+      "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
+      "faceLayerRuntime": "map-tiles/common-terrain-base/face-layer-runtime.mjs",
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 1,
+        "unit": "m",
+        "variable": true
+      },
+      "qualityReview": {
+        "geometry": true,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "Local GLB roundtrip: six UV-addressable faces; runtime rendering not tested."
+      },
+      "notes": "Local prototype exists; GLB binary is not yet uploaded to GitHub. Do not offer placement until real repo GLB, visual review and runtime integration are verified."
     }
   ]
 }
