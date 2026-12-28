@@ -288,8 +288,14 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             im=ImageOps.contain(Image.open(path).convert("RGB"),(590,600))
             canvas.paste(im,(i*600+(600-im.width)//2,32+(600-im.height)//2));draw.text((i*600+10,8),label,fill="white")
         canvas.save(out/"reference_vs_bald.png")
+        canvas=Image.new("RGB",(1200,640),"#20262d");draw=ImageDraw.Draw(canvas)
+        for i,(path,label) in enumerate(((ref,"REFERENCE"),(out/"front_actual_glb.png","ACTUAL GLB / WITH HAIR"))):
+            with Image.open(path) as src:
+                im=ImageOps.contain(src.convert("RGB"),(590,600))
+            canvas.paste(im,(i*600+(600-im.width)//2,32+(600-im.height)//2));draw.text((i*600+10,8),label,fill="white")
+        canvas.save(out/"reference_vs_actual_glb.png")
         result["candidate_sha256"]=digest(out/"best.glb")
-        result["evidence_manifest"]={name:{"sha256":digest(out/name),"bytes":(out/name).stat().st_size} for name in ("best.glb","front_actual_glb.png","front_no_hair.png","reference_vs_bald.png","aligned_overlay.png","final_metrics.json","structural.json") if (out/name).is_file()}
+        result["evidence_manifest"]={name:{"sha256":digest(out/name),"bytes":(out/name).stat().st_size} for name in ("best.glb","front_actual_glb.png","front_no_hair.png","reference_vs_bald.png","reference_vs_actual_glb.png","aligned_overlay.png","final_metrics.json","structural.json") if (out/name).is_file()}
         write(out/"evidence_manifest.json",{"candidate_sha256":result["candidate_sha256"],"source_sha256":source_hash,"base_sha256":orig_hash,"files":result["evidence_manifest"],"approved":False})
         return result
     except Exception as e:
