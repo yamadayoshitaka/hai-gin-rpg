@@ -1,3 +1,4 @@
+import {buildSceneryPackage} from './sector-scenery-package.mjs';
 import {createField} from './erindor-field-908.mjs';
 const read=async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
 const [mainland,islands,network]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json','erindor-network-908.json'].map(read));
@@ -29,3 +30,6 @@ export function assertLand30(p,assets){
  if(!Array.isArray(p)||p.filter(q=>q.layer===0).length!==10800||p.some(q=>!assets.has(q.assetId)))throw Error('invalid 908 sector');
  return true;
 }
+
+export function createSectorScenery(id){return buildSceneryPackage(field,id)}
+export const sectorSceneryKey=(layout,id)=>'dev2-erindor-908-v1-scenery:'+key(layout,id);
