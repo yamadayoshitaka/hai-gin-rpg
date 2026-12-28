@@ -1,4 +1,12 @@
 import {rockTerrainRise} from './terrain.mjs';
+// Only the 7x7 neighborhood can affect rock relief. Scanning every map
+// cell per height query caused O(sector area) work on each mobile frame.
+function rockNearby(map,i,j){
+ for(let z=Math.max(0,j-3);z<=Math.min(map.height-1,j+3);z++)
+  for(let x=Math.max(0,i-3);x<=Math.min(map.width-1,i+3);x++)
+   if(map.cells[z*map.width+x]?.tile==='rock')return true;
+ return false;
+}
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
@@ -21,7 +29,7 @@ export function groundAt(map,tiles,x,z){
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
  // Match the two rendered triangles [a,d,e] and [a,e,b], split at u=f.
  const base=u<=f ? a*(1-f)+d*(f-u)+e*u : a*(1-u)+e*f+b*(u-f);
- if(c.tile!=='rock'&&!map.cells.some((v,k)=>v.tile==='rock'&&Math.abs(k%map.width-i)<=3&&Math.abs(Math.floor(k/map.width)-j)<=3))return base;
+ if(c.tile!=='rock'&&!rockNearby(map,i,j))return base;
  // Rock geometry uses bilinear corner interpolation plus the same sampled rise.
  const bilinear=a*(1-u)*(1-f)+b*u*(1-f)+d*(1-u)*f+e*u*f;
  return bilinear+rockTerrainRise(map,x/s,z/s);
