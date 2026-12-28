@@ -70,10 +70,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Stabilize Git transport before checkout
+        run: |
+          git config --global http.version HTTP/1.1
+          git config --global http.lowSpeedLimit 1000
+          git config --global http.lowSpeedTime 120
       - uses: actions/checkout@v4
         with:
           ref: dev2
           fetch-depth: 1
+          fetch-tags: false
       - name: Import isolated module payloads
         shell: bash
         run: |
