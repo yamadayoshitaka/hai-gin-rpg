@@ -3,6 +3,10 @@ import {terrainBlendMaterial} from './terrain-blend.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
+import {createSectorRuntime} from './sector-runtime.mjs';
+import {createSectorWalker} from './sector-walker.mjs';
+import {createSavedSectorLoader} from './sector-saved-loader.mjs';
+import {disposeSectorRender} from './sector-render-resources.mjs';
 import {compileMap} from './compile.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
@@ -103,7 +107,7 @@ export async function showCompiled(container,compiled){
  };
  // Unplaced cells remain unplaced; missing registered models are explicit errors.
  applyEnvironment();
-  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
+  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let sectorRuntime=null,sectorWalker=null;let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
  for(const [select,values] of [[seasonSelect,[['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬']]],[weatherSelect,[['clear','晴れ'],['rain','雨'],['storm','嵐']]],[timeSelect,[['day','昼'],['night','夜']]]]){
   for(const [value,label] of values)select.add(new Option(label,value));
@@ -181,8 +185,8 @@ export async function showCompiled(container,compiled){
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
  const routedAxes=window.DEV2_MAP_SHARED_WALK?window.DEV2_MAP_ACTION_AXES:null;const movementAxes=window.DEV2_MAP_SHARED_WALK?(routedAxes&&Number.isFinite(routedAxes.x)&&Number.isFinite(routedAxes.z)&&Math.hypot(routedAxes.x,routedAxes.z)<=1.001&&Math.hypot(routedAxes.x,routedAxes.z)>0?[routedAxes.x,routedAxes.z]:null):held;
- if(movementAxes){const [x,z]=movementAxes;stickMoveYaw=followYaw;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=moveWalker(map,tiles,obstacles,walker,(x*Math.cos(stickMoveYaw)+z*Math.sin(stickMoveYaw))*dt*speedLimit,(z*Math.cos(stickMoveYaw)-x*Math.sin(stickMoveYaw))*dt*speedLimit);}
- const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
+ if(movementAxes){const [x,z]=movementAxes;stickMoveYaw=followYaw;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=(sectorWalker?sectorWalker.move.bind(sectorWalker):moveWalker.bind(null,map,tiles,obstacles))(walker,(x*Math.cos(stickMoveYaw)+z*Math.sin(stickMoveYaw))*dt*speedLimit,(z*Math.cos(stickMoveYaw)-x*Math.sin(stickMoveYaw))*dt*speedLimit);}
+ const floor=sectorWalker?sectorWalker.floor(walker):groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
  window.DEV2_MAP_WALK_POSITION={x:walker.x,z:walker.z};
  const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
@@ -197,7 +201,19 @@ export async function showCompiled(container,compiled){
   avatarMixer.update(dt);
  }
  swordsman.position.y=walker.y;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
- return {errors,buildSectorGroup,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
+ return {errors,buildSectorGroup,async connectSectors({sectors,layout,assets,sectorId}){
+ if(sectorRuntime||!walker)throw Error('sector connection requires active walker');
+ const loadRegistered=async(id,c)=>{const path=c.models[id];if(!path)throw Error('unregistered asset '+id);if(!cache.has(path)){const pending=loader.loadAsync(new URL('../'+path,location.href).href);cache.set(path,pending);pending.catch(()=>{if(cache.get(path)===pending)cache.delete(path);});}return cache.get(path);};
+ const load=createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup:buildSectorGroup});
+ let active=sectorGroup;
+ const runtime=createSectorRuntime(sectors,{load,dispose:disposeSectorRender,activate({next,data,previous}){
+  if(!data.renderGroup||data.collisionReady!==true)throw Error('sector not ready');
+  scene.add(data.renderGroup);if(active!==data.renderGroup)scene.remove(active);active=data.renderGroup;
+  if(previous){const dx=next.worldX-next.x-(previous.worldX-previous.x),dz=next.worldZ-next.z-(previous.worldZ-previous.z);camera.position.x-=dx;camera.position.z-=dz;controls.target.x-=dx;controls.target.z-=dz;}
+  swordsman.position.x=next.x;swordsman.position.z=next.z;
+ }});
+ try{await runtime.start(sectorId,walker.x,walker.z);sectorRuntime=runtime;sectorWalker=createSectorWalker(sectors,{runtime,getData:runtime.getData,tiles});}catch(e){runtime.close();throw e;}
+ },dispose(){sectorRuntime?.close();renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
 }
 
 export async function populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors,cache,loader,renderer,waterSky,resources,signal}){
