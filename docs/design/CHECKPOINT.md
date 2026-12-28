@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 6面GLB植生の向き補正
+- face-instance-orientation.mjs（12164a06）を追加。上・前・右・後・左・底の面外法線と、ローカル+Yを法線方向に向けるクォータニオンを定義。
+- approved-instance-preview.html（c4d40af4）でGLB植生の配置時に面別クォータニオンを適用。古い地形GLBロード完了時の世代不一致も防止、成功件数の集計条件を補正。
+- face-instance-orientation.test.mjs（4f4fe8ef）で全6面の法線一致・上面恒等姿勢・不正面拒否の3件を定義し、package.json（6222ded7）へ統合。
+- 現在の台帳には正式承認済み植生0件。実ブラウザでのGLB植生表示・PBR・スマホ負荷実測・統合テスト実行は未完了。Actions・統合・公開は起動していない。
+
 ## 2026-12-29 — DEV2 実GLB検査ビューアの負荷・再読込制御
 - approved-instance-preview.html（30484fae）に植生GLBの最大3件同時読み込みとgeneration世代管理を追加。古い世代の結果が新シーンへ混入するのを防止し、再読込ボタンを読込中は無効化。
 - approved-instance-preview.test.mjs（f6071b7b）にバッチ上限・世代管理・未承認候補の隔離を検査する2件を追加。
