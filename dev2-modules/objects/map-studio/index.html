@@ -109,7 +109,7 @@ try{const response=await fetch('../registry.json?v='+Date.now(),{cache:'no-store
  const layout=await layoutResponse.json();if(!Number.isInteger(layout.width)||!Number.isInteger(layout.height)||layout.width<1||layout.height<1||layout.width*layout.height>100000||!Number.isFinite(layout.cellSizeM)||layout.cellSizeM<=0||!Array.isArray(layout.placements))throw Error('不正な2D正本');
  W=layout.width;H=layout.height;cellSizeM=layout.cellSizeM;$('map').width=W*S;$('map').height=H*S;
  const stored=await readTransfer(key);
- let saved=[]; // The authorized 5,770 legacy placements are superseded by land30.
+ let saved=Array.isArray(stored)?stored:layout.placements; // Preserve an existing 2D draft; otherwise load the canonical map.
  // Never silently replace a nonempty local draft. Empty drafts may be stale from
  // the pre-Erindor reset; restore the authored map after retaining a backup.
  if(false && Array.isArray(stored)&&stored.length===0&&layout.placements.length>0){
