@@ -209,10 +209,10 @@ test('PBR boundary diagnosis: fixed surface batches bypass curved material selec
 
 test('viewer uses curved atlas for ground and fixed atlas only for seam overlays',()=>{
  const viewer=readFileSync(new URL('./scene.mjs',import.meta.url),'utf8');
- assert.match(viewer,/const blendedMaterial=terrainBlendMaterial\(compiled,landMaterials\)/);
+ assert.match(viewer,/const blendedMaterial=terrainBlendMaterial\(compiled,landMaterials,null,null,own\)/);
  assert.match(viewer,/mesh\.userData\.surfaceRole==='ground'\)\{mesh\.material=blendedMaterial/);
  assert.match(viewer,/mesh\.userData\.surfaceRole==='seam'/);
- assert.match(viewer,/terrainBlendMaterial\(compiled,landMaterials,id,blendedMaterial\)/);
+ assert.match(viewer,/terrainBlendMaterial\(compiled,landMaterials,id,blendedMaterial,own\)/);
 });
 
 test('four-way seam overlays have stable priority draw order and do not write depth',()=>{
