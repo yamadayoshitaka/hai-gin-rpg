@@ -351,3 +351,5 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateM
 // Integration retry after sector regression repair.
 
 // Retry integration after isolated approval fixture correction.
+
+// Retry integration after release inventory gate correction.
