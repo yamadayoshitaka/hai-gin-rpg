@@ -570,6 +570,34 @@ def main():
                         targets.append(nm);pair.append(nm)
                     native[name]={'targets':pair,'node':o.name,'min':lo,'max':hi,'baseline':center,
                                   'attachment_validation':False}
+            # Eye size and translation are independent of the skin cage.
+            # Cornea and eyeball share each endpoint to preserve contact.
+            for side in ('L','R'):
+                eye_obj=next(ob for ob in eye_meshes if ob.name=='Eyeball_'+side)
+                members=[eye_obj]+[ob for ob in corneas if ob.name=='Cornea_'+side]
+                center=np.asarray(rig.data.bones['eye.'+side].head_local)
+                radius=float(eye_obj['radius_scale'])
+                for control,lo,hi,baseval in (('radius',.85,1.15,radius),
+                    ('offset_x',-.0015,.0015,0.),('offset_y',-.0015,.0015,0.),
+                    ('offset_z',-.0015,.0015,0.)):
+                    if not lo<baseval<hi:continue
+                    name='globe_'+side+'_'+control
+                    pair=[]
+                    for suffix,value in (('MIN',lo),('MAX',hi)):
+                        nm=name+'__'+suffix
+                        for ob in members:
+                            if ob.data.shape_keys is None:ob.shape_key_add(name='Basis')
+                            base=np.asarray([v.co[:] for v in ob.data.vertices])
+                            if control=='radius':moved=center+(base-center)*(value/radius)
+                            else:
+                                moved=base.copy();moved[:,'xyz'.index(control[-1])]+=value
+                            key=ob.shape_key_add(name=nm)
+                            key.data.foreach_set('co',moved.astype(np.float32).ravel())
+                            key.slider_min=0;key.slider_max=1
+                        targets.append(nm);pair.append(nm)
+                    native[name]={'targets':pair,'nodes':[ob.name for ob in members],
+                                  'min':lo,'max':hi,'baseline':baseval,
+                                  'attachment_validation':False}
             (out/'cage_morph_schema.json').write_text(json.dumps(native,indent=2))
     # Distant LOD geometry simplification after binding, baked parameter preset.
     if a.lod>0:
