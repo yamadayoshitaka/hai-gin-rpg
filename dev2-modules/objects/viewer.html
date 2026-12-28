@@ -129,8 +129,9 @@ setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描
 setTimeout(()=>{if(status.textContent.includes('3D読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
 })();
-</script><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（GLB仮色プレビュー・PBR素材未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><p id="terrain-face-render-state" role="status">GLB材質読み込み待ち</p><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
+</script><a id="terrain-approved-instance-viewer-link" href="./map-tiles/common-terrain-base/approved-instance-preview.html" style="display:none;margin:8px 12px">6面地形＋正式承認済み植生の実GLB配置検査を開く</a><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（GLB仮色プレビュー・PBR素材未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><p id="terrain-face-render-state" role="status">GLB材質読み込み待ち</p><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
 if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERED_V1'){
+ document.getElementById('terrain-approved-instance-viewer-link').style.display='block';
  try{
   const {evaluateFaceLayers,FACES}=await import('./map-tiles/common-terrain-base/face-layer-runtime.mjs');
   const response=await fetch('./map-tiles/common-terrain-base/face-layer-preview.example.json',{cache:'no-store'});
