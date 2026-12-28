@@ -9,7 +9,7 @@ export function excavatedInterior(stage,placements){
  quad([a,ceiling,b],[a+s,ceiling,b],[a+s,ceiling,b+s],[a,ceiling,b+s]);
  const edges=[[0,-1,[a,b],[a+s,b]],[1,0,[a+s,b],[a+s,b+s]],[0,1,[a+s,b+s],[a,b+s]],[-1,0,[a,b+s],[a,b]]];
  for(const [dx,dz,p,q] of edges){if(cells.has((x+dx)+','+(z+dz)))continue;
- if(x===stage.entrance.x&&z===stage.entrance.z&&dz===1)continue;
+ if(Math.abs(x-stage.entrance.x)<=1&&z===stage.entrance.z+1&&dz===1)continue;
  quad([p[0],floor,p[1]],[q[0],floor,q[1]],[q[0],ceiling,q[1]],[p[0],ceiling,p[1]]);
  }
  }
