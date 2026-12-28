@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 面内植生GLB承認ゲート修正・即時ローカル検証
+- 最新台帳のモデル参照キーは activeModel / candidateModel。face-instance-gate.mjs を activeModel 優先へ修正、candidateModel 自動採用を禁止、status=approved・temporaryApproval!==true・approved・photorealApproved・active・placementReady・modelAvailability=verified と安全パスを要求（9c09cde9）。
+- face-instance-gate.test.mjs を activeModel 形式・仮承認拒否・candidateModel フォールバック拒否へ修正（e3faf75c）。
+- Node v22.16.0 でローカル再構成の承認ゲート6件と既存ローカル face-layer-runtime 9件を実行し、15/15成功、失敗0。GitHub直接チェックアウトではなく、現行コードを手元に再構成した限定検証である。GitHub最新版の npm run test:dev2-terrain-face 全件実行とは区別。
+- 登録済み正式承認植生は0件。立体植生の実描画は未実装・未検証。ブラウザ実描画、PBRテクスチャ、2D→3D反映、統合公開は未完了。Actions起動なし。
+
 ## 2026-12-29 — DEV2 面別植生GLB登録・承認ゲート
 - face-instance-gate.mjs（4b7ffbd1）を追加。台帳ID・approved・photorealApproved・active・placementReady・modelAvailability=verified・非candidate・安全なGLBパスで、面内配置候補の描画可否を判定。
 - face-instance-gate.test.mjs（b858d654）に未登録、未承認・仮承認、不正パス、承認済みの4ケースを追加。package.json（5a151457）で test:dev2-terrain-face に統合。テスト実行は未実施。
