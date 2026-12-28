@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-tiles/common-terrain-base/provisional-placement.html">エリンドル面別2D配置検査</a></p><a href="../../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
@@ -22,7 +22,7 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 // Erindor 200-sector inventory: show P1 world map chips and tree-related assets only.
 // Keep other registry entries intact for dependencies, QA history and rollback.
-const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id);
+const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id)||x.assetType==='terrain_base';
 const items=data.items.filter(x=>valid(x)&&erindor200Visible(x));
 const hiddenCount=data.items.filter(x=>valid(x)&&!erindor200Visible(x)).length;
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
@@ -39,7 +39,7 @@ for(const g of counts.keys()){const o=document.createElement('option');o.value=g
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent=rows.length+' / '+items.length+' 件（エリンドル200区画用＋木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
+status.textContent=rows.length+' / '+items.length+' 件（エリンドル用・共通地形・木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
 for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
@@ -85,9 +85,9 @@ if(x.temporaryApproval===true&&x.placementReady===true&&x.lodModels?.near?.repoP
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
 const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
 if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
-if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
+if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-tiles/common-terrain-base/provisional-placement.html?assetId='+encodeURIComponent(x.id)));
 if(x.id==='COMMON_TERRAIN_LAYERED_V1'&&x.viewerEnabled===true){
- a.append(link('6面地形・実GLBシーン検査（未承認・配置不可）','./map-tiles/common-terrain-base/approved-instance-preview.html'));
+ a.append(link('6面地形・実GLB品質検査（正式未承認）','./map-tiles/common-terrain-base/approved-instance-preview.html'));
 }
 if(reviewAllowed){
  const reviewTarget=target.href;

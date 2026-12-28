@@ -17,7 +17,7 @@ test('face-specific materials are cloned before changing',()=>{
  assert.notEqual(nodes[0].material,nodes[1].material);
 });
 test('missing face fails rather than silently hiding broken GLB',()=>{
- const scene={traverse(fn){fn({isMesh:true,name:'face_top',material:{clone(){return {color:{setRGB(){} }}};}});}};
+ const scene={traverse(fn){fn({isMesh:true,name:'face_top',material:{clone(){return {color:{setRGB(){}}};}}});}};
  assert.throws(()=>applyTerrainScenePlan(scene,terrainScenePlan(evaluated)),/missing terrain face/);
 });
 test('2D dimensions must match loaded GLB bounds',()=>{
@@ -25,3 +25,4 @@ test('2D dimensions must match loaded GLB bounds',()=>{
  assert.equal(assertTerrainDimensions(bounds,dimensionsM),true);
  assert.throws(()=>assertTerrainDimensions(bounds,{...dimensionsM,width:5}),/dimensions differ/);
 });
+

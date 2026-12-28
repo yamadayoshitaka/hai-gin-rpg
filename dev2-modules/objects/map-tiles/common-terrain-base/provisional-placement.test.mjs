@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const file=n=>readFileSync(new URL(n,import.meta.url),'utf8');
+test('2D source is saved explicitly and 3D reads only saved sector source',()=>{const e=file('./provisional-placement.html'),v=file('./approved-instance-preview.html');assert.match(e,/localStorage\.setItem\(key\(\)/);assert.match(e,/view\.hidden=true/);assert.ok(v.includes("localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)"));assert.match(v,/2D保存済み配置なし/);assert.match(v,/provisional\?resolveProvisionalFaceInstances\(candidates,registry\):resolveApprovedFaceInstances\(candidates,registry\)/);});
+test('registry exposes common terrain and real placement route',()=>{const e=file('../../registry.html');assert.match(e,/x\.assetType==='terrain_base'/);assert.match(e,/provisional-placement\.html\?assetId=/);assert.doesNotMatch(e,/map-studio\/index\.html/);});

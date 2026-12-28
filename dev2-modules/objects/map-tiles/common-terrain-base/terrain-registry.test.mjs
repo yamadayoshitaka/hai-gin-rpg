@@ -6,12 +6,14 @@ import {resolve,dirname} from 'node:path';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../');
 const registry=JSON.parse(readFileSync(resolve(root,'registry.json'),'utf8'));
 const candidate=registry.items.find(x=>x.id==='COMMON_TERRAIN_LAYERED_V1');
-test('real layered terrain candidate registered and viewable, never placeable',()=>{
+test('real layered terrain candidate is explicitly provisional, not formally approved',()=>{
  assert.ok(candidate);
  assert.equal(candidate.status,'candidate');
  assert.equal(candidate.viewerEnabled,true);
  assert.equal(candidate.approved,false);
- assert.equal(candidate.placementReady,false);
+ assert.equal(candidate.placementReady,true);
+ assert.equal(candidate.temporaryApproval,true);
+ assert.equal(candidate.photorealApproved,false);
  assert.equal(candidate.modelAvailability,'verified');
  assert.match(candidate.candidateModel,/^map-tiles\/common-terrain-base\/[A-Za-z0-9_-]+\.glb$/);
 });
