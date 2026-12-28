@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 6面UV→立体配置候補座標
+- dev2-objects に face-uv-placement.mjs を新規登録（cef751fd）。6面UV・可変寸法・面外オフセットからローカル3D座標を計算。faceInstancePreview は active の instanced_object だけを返し renderable=false を明示する。
+- face-uv-placement.test.mjs に6面中央・端点・オフセット・不正値・非アクティブ除外の5テストを追加（1eda69aa）。実行は未実施。
+- 個別ビューアの面別レイヤー検査に3D座標候補表示を追加（0e65a801）。これは立体植生メッシュの実描画ではない。未登録・未承認アセットは引き続き描画禁止。
+- 次：実行テスト、登録済み立体植生GLBの品質審査とインスタンス描画接続、PBRテクスチャ生成と面別マッピング、ブラウザ実描画確認。Actions起動なし。
+
 ## 2026-12-29 — DEV2 面別レイヤー Node.js 実行確認
 - 既存ローカル /mnt/data/dev2-terrain-check/face-layer-runtime.test.mjs を Node.js v22.16.0 で `node --test face-layer-runtime.test.mjs` 実行。9件成功、0件失敗、約150ms。
 - 6面別UV、親子破壊、循環参照、面別状態分離、環境範囲等のデータ評価テスト。GitHub最新ソースの直接チェックアウトではなく、既存ローカルコピーの実行。
