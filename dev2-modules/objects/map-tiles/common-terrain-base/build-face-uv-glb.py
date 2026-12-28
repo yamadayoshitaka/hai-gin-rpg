@@ -16,7 +16,7 @@ def build(w=4,d=4,h=1):
       "bottom":[[-x,-h,z],[x,-h,z],[x,-h,-z],[-x,-h,-z]]}
     scene=trimesh.Scene()
     for name,points in faces.items():
-        winding=[[0,2,1],[0,3,2]] if name in ('top','front','back','bottom') else [[0,1,2],[0,2,3]]
+        winding=[[0,2,1],[0,3,2]] if name in ('top','bottom') else [[0,1,2],[0,2,3]]
         mesh=trimesh.Trimesh(vertices=points,faces=winding,process=False)
         mesh.visual=trimesh.visual.TextureVisuals(uv=np.array([[0,0],[1,0],[1,1],[0,1]],float))
         scene.add_geometry(mesh,geom_name="face_"+name,node_name="face_"+name)
