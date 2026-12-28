@@ -101,12 +101,13 @@ def flowers(count,seed,heights):
     for poly,idx in zip(o.data.polygons,colors): poly.material_index=idx
     return o
 
-def composite_lod(surface, vegetation, output):
+def composite_lod(surface, vegetation, wildflowers, output):
     # Combine both objects in one GLB so the existing single-model registry
     # retains the PBR terrain and the independent volumetric vegetation.
     bpy.ops.object.select_all(action='DESELECT')
     surface.select_set(True)
     vegetation.select_set(True)
+    wildflowers.select_set(True)
     bpy.context.view_layer.objects.active=surface
     bpy.ops.export_scene.gltf(filepath=str(output), export_format='GLB', use_selection=True)
     return {'file':output.name,'sha256':hashlib.sha256(output.read_bytes()).hexdigest()}
@@ -140,8 +141,12 @@ def main():
     for lod,count in [('near',2400),('mid',600),('far',100)]:
         plant=grass(count,42,args.corners)
         results['assets']['GRASS_VEGETATION_V1_'+lod]=export(plant,out/f'grass-{lod}.glb')
-        results['assets']['COMMON_TERRAIN_COMPOSITE_'+lod]=composite_lod(ground,plant,out/f'composite-{lod}.glb')
+
     for lod,count in [('near',96),('mid',24),('far',6)]:
-        results['assets']['FLOWER_VEGETATION_V1_'+lod]=export(flowers(count,43,args.corners),out/f'flowers-{lod}.glb')
+        flower=flowers(count,43,args.corners)
+        results['assets']['FLOWER_VEGETATION_V1_'+lod]=export(flower,out/f'flowers-{lod}.glb')
+        grass_obj=bpy.data.objects.get('grass_geometry')
+        assert grass_obj is not None
+        results['assets']['COMMON_TERRAIN_COMPOSITE_'+lod]=composite_lod(ground,grass_obj,flower,out/f'composite-{lod}.glb')
     (out/'candidate-manifest.json').write_text(json.dumps(results,indent=2))
 if __name__=='__main__': main()
