@@ -64,7 +64,7 @@ test('DEV2 provisional grass composite GLBs are committed and never escalate for
  for(const lod of ['near','mid','far']){
   const path=grass.lodModels[lod].repoPath;
   assert.equal(path,'dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-'+lod+'.glb');
-  const bytes=fs('../../../'+path);
+  const bytes=fs('../map-tiles/common-terrain-candidates/20261228/grass/composite-'+lod+'.glb');
   assert.equal(bytes.toString('ascii',0,4),'glTF');
   assert.equal(bytes.readUInt32LE(4),2);
   assert.equal(bytes.readUInt32LE(8),bytes.length);
