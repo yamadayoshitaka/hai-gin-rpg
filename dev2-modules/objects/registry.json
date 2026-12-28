@@ -323,8 +323,8 @@
       "registrationReady": false,
       "viewerEnabled": false,
       "photorealApproved": false,
-      "modelAvailability": "not_uploaded",
-      "candidateModel": null,
+      "modelAvailability": "verified",
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb",
       "generator": "map-tiles/common-terrain-base/build-face-uv-glb.py",
       "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
       "faceLayerRuntime": "map-tiles/common-terrain-base/face-layer-runtime.mjs",
@@ -340,9 +340,9 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "Local GLB roundtrip: six UV-addressable faces; runtime rendering not tested."
+        "evidence": "GitHub blob 7c26fb8a57ef072cdcba5fcf32539e488353f58e; 6 faces x 2 triangles, each with independent UV; no full runtime validation."
       },
-      "notes": "Local prototype exists; GLB binary is not yet uploaded to GitHub. Do not offer placement until real repo GLB, visual review and runtime integration are verified."
+      "notes": "Real 4004-byte six-face UV GLB committed; candidate only. PBR realism, 2D/3D runtime and collision/destruction integration not approved."
     }
   ]
 }
