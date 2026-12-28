@@ -163,8 +163,9 @@
         "EL-09-04"
       ],
       "elevationM": 900,
-      "flat": true,
-      "implementation": "first-dungeon-target"
+      "flat": false,
+      "implementation": "first-dungeon-target",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "norvein-dungeon",
@@ -208,8 +209,9 @@
         "EL-18-12"
       ],
       "elevationM": 220,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "celestia-dungeon",
@@ -253,8 +255,9 @@
         "EL-10-24"
       ],
       "elevationM": 950,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "valgras-dungeon",
@@ -298,8 +301,9 @@
         "EL-19-02"
       ],
       "elevationM": 280,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "leandor-dungeon",
@@ -343,8 +347,9 @@
         "EL-06-18"
       ],
       "elevationM": 650,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "iris-dungeon",
@@ -388,8 +393,9 @@
         "EL-29-07"
       ],
       "elevationM": 180,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "almarest-dungeon",
@@ -433,8 +439,9 @@
         "EL-29-21"
       ],
       "elevationM": 115,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "estria-dungeon",
@@ -1073,8 +1080,9 @@
       "x": 17,
       "z": 5,
       "elevationM": 650,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "iris-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "iris-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-06-19",
@@ -1513,8 +1521,9 @@
       "x": 3,
       "z": 8,
       "elevationM": 900,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "norvein-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "norvein-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-09-05",
@@ -1865,8 +1874,9 @@
       "x": 23,
       "z": 9,
       "elevationM": 950,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "valgras-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "valgras-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-10-25",
@@ -3473,8 +3483,9 @@
       "x": 11,
       "z": 17,
       "elevationM": 220,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "celestia-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "celestia-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-18-13",
@@ -3625,8 +3636,9 @@
       "x": 1,
       "z": 18,
       "elevationM": 280,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "leandor-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "leandor-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-19-03",
@@ -5937,8 +5949,9 @@
       "x": 6,
       "z": 28,
       "elevationM": 180,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "almarest-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "almarest-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-29-08",
@@ -6049,8 +6062,9 @@
       "x": 20,
       "z": 28,
       "elevationM": 115,
-      "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "estria-cave"
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "estria-cave",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "EL-29-22",
