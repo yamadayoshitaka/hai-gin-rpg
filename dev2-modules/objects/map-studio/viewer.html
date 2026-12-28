@@ -129,7 +129,7 @@ try{
  const layout=maps[0].layoutPath;
  if(!/^[A-Za-z0-9_-]+[.]json$/.test(layout)||(params.has('layout')&&params.get('layout')!==layout))throw Error('未登録マップパス');
  const sector=params.get('sector')||'';
- if(sector&&!/^EL-\\d{2}-\\d{2}$/.test(sector))throw Error('不正な陸地区画');
+ if(sector&&!/^EL-\d{2}-\d{2}$/.test(sector))throw Error('不正な陸地区画');
  const transferKey=sector?'dev2-erindor-land30-v2-viewer:'+layout+':'+sector:mapTransferKey(layout);
  const transferred=params.get('editor')==='1'?await readTransfer(transferKey):null;
  loadingStep(18,'マップ素材と人物を読み込み中…');
