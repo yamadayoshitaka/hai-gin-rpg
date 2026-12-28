@@ -164,6 +164,7 @@ try{
  loadingStep(68,'地形とオブジェクトを構築中…');
  let source;
  const editorTransferReady=params.get('editor')==='1'&&Array.isArray(transferred?.sourcePlacements)&&transferred.sourcePlacements.length>0;
+ if(sector&&params.get('editor')==='1'&&!editorTransferReady)throw Error('区画 '+sector+' の2D保存データがありません。別区画や全体マップへの代替表示を禁止しました。2D編集画面で区画を保存してから再試行してください。');
  if(editorTransferReady){source={...transferred,placements:transferred.sourcePlacements};}
  else{source=await fetch('./'+layout,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('2D正本取得失敗');return r.json()});if(params.get('editor')==='1')status.textContent='2D一時データがないためGitHub保存済み正本を表示しています（未保存編集は反映されません）';}
  if(!Array.isArray(source.placements)||source.placements.length===0)throw Error('エリンドル配置0件。旧マップを表示せず停止します');
