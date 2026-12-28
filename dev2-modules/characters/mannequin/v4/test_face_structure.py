@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 import numpy as np
 from model_data import obj,subset,preset,get_cfg,load_controls,to_world
-from face_structure import deform,metrics,RIM_IDS
+from face_structure import deform,metrics,RIM_IDS,SCHEMA,transfer_attachment_delta
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--assets',type=Path,required=True);ap.add_argument('--preset',type=Path,required=True);ap.add_argument('--out',type=Path);a=ap.parse_args()
@@ -27,6 +27,20 @@ def main():
     else:raise AssertionError('out-of-range value accepted')
     non_head=world[:,2]<height*.8
     assert np.array_equal(world[non_head],final[non_head]),'face deform altered body'
+    # Exercise every new eye control at both extrema on pinned topology.
+    for side,other_side in (("L","R"),("R","L")):
+        other=RIM_IDS[other_side]["upper"]+RIM_IDS[other_side]["lower"]
+        for key in ("inner_tip","outer_tip","upper_curve","lower_curve"):
+            lo,hi,_=SCHEMA["eye_"+side][key]
+            for value in (lo,hi):
+                q=deform(world,ids,{"eye_"+side:{key:value}})
+                assert np.max(np.abs(q[other]-world[other]))<1e-12, (side,key,value)
+                assert np.array_equal(q[non_head],world[non_head])
+                assert np.max(np.abs(q-world))>1e-9, ("inactive control",side,key)
+    # Fixed binding interpolation test: unrelated skin vertex must not move attachment.
+    n=np.zeros((3,3));d=n.copy();d[0,2]=.002;d[1,2]=.004;d[2,0]=100.
+    a0=np.array([[1.,2.,3.]])
+    assert np.allclose(transfer_attachment_delta(n,d,a0,[[0,1]],[[.25,.75]]),[[1.,2.,3.0035]])
     # Compare triangle normals on same original cage, using identical topology.
     tris=np.asarray([t for face in faces for t in [(face[0],face[i],face[i+1]) for i in range(1,len(face)-1)]])
     def cross(positions):
