@@ -112,3 +112,12 @@ test('natural steep slope blocks traversal but shallow incline permits it',()=>{
 });
 
 
+
+
+test('explicit 90-degree cliff is never a walk surface even with contradictory walkable flags',()=>{
+ const m=map(3,1);m.cells[1]={tile:'cliff',height:0,walkable:true,heightCorners:[0,0,0,0]};
+ const permissive=new Map(tiles);permissive.set('cliff',{id:'cliff',shape:'cliff',walkable:true});
+ assert.equal(groundAt(m,permissive,3,1),null);
+ const q=moveWalker(m,permissive,[],{x:1,y:0,z:1},4,0);
+ assert(q.x<2,'walker must stop before explicit cliff');
+});
