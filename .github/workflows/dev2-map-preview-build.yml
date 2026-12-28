@@ -30,6 +30,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify scenery and world runtime
+        run: |
+          set -euo pipefail
+          cd dev2-modules/objects/map-studio
+          node sector-scenery.test.mjs
+          node world-runtime.test.mjs
+          node erindor-908.test.mjs
       - name: Bundle 3D preview (pinned OSS dependencies)
         run: |
           set -euo pipefail
