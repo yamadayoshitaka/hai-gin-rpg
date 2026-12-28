@@ -1,0 +1,36 @@
+name: DEV2 verified terrain artifact registration
+on:
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/dev2-common-terrain-register-request.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  register:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download successful source run artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52291527915 --repo ${{ github.repository }} --json conclusion --jq '.conclusion' | grep -qx success
+          mkdir -p /tmp/terrain-registration
+          gh run download 52291527915 --repo ${{ github.repository }} --name common-terrain-candidates --dir /tmp/terrain-registration
+      - name: Validate and stage 32 GLBs and provisional grass reference
+        run: |
+          python3 dev2-modules/objects/map-tiles/register-common-terrain-artifact.py /tmp/terrain-registration
+          git add dev2-modules/objects/registry.json dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/
+          test "$(git diff --cached --name-only | grep -c '\.glb$')" -eq 32
+          git diff --cached --name-only | grep -vE '^dev2-modules/objects/(registry.json|map-tiles/common-terrain-candidates/20261228/)' && exit 1 || true
+      - name: Commit verified assets to dev2-objects only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Register verified DEV2 32 terrain GLBs and provisional grass composite [skip ci]'
+          git push origin HEAD:dev2-objects
