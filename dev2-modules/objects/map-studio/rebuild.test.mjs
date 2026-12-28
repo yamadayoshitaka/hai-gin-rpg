@@ -60,7 +60,7 @@ test('DEV2 provisional grass composite GLBs are committed and never escalate for
  assert.equal(grass.approved,false);
  assert.equal(grass.photorealApproved,false);
  assert.equal(grass.collision.walkable,true);
- assert.match(water.activeModel,/temporary-glb\\/P1_SOIL_WATER_V2_REDESIGN_near\\.glb$/);
+ assert.equal(water.activeModel,'dev2-modules/objects/map-tiles/temporary-glb/P1_SOIL_WATER_V2_REDESIGN_near.glb');
  for(const lod of ['near','mid','far']){
   const path=grass.lodModels[lod].repoPath;
   assert.equal(path,'dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-'+lod+'.glb');
