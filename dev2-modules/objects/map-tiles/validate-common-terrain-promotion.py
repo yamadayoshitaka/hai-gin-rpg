@@ -25,7 +25,7 @@ def validate(root, registry_path):
         manifest = json.loads((folder / "candidate-manifest.json").read_text())
         assert manifest["approved"] is False and manifest["placementReady"] is False
         assert all(manifest["surfaceInputs"].values()), surface
-        assert len(manifest["assets"]) == 13, (surface, len(manifest["assets"]))
+        assert len(manifest["assets"]) == 16, (surface, len(manifest["assets"]))
         for key, asset in manifest["assets"].items():
             file = folder / asset["file"]
             payload = file.read_bytes()
@@ -34,10 +34,11 @@ def validate(root, registry_path):
             assert hashlib.sha256(payload).hexdigest() == asset["sha256"], key
         for lod in ("near", "mid", "far"):
             assert "GRASS_VEGETATION_V1_" + lod in manifest["assets"]
+            assert "COMMON_TERRAIN_COMPOSITE_" + lod in manifest["assets"]
         assert "COMMON_TERRAIN_BASE_V1" in manifest["assets"]
     # A terrain surface and vegetation are distinct GLBs: publishing only the base would drop vegetation.
-    print("PASS: 26 GLBs, hashes, provisional registry and separate vegetation verified")
-    print("BLOCK: assemble surface+vegetation per LOD and verify geometry before changing activeModel")
+    print("PASS: 32 GLBs, hashes, provisional registry and composite LOD assets verified")
+    print("BLOCK: verify rendered composite geometry and registration references before changing activeModel")
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
