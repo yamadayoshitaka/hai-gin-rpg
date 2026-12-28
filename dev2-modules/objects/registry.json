@@ -295,7 +295,7 @@
         "surface": "separate PBR material",
         "objects": "separate 3D assets"
       },
-      "candidateModel": null,
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_BASE_V2.glb",
       "qualityReview": {
         "geometry": false,
         "pbrMaterials": false,
@@ -303,7 +303,8 @@
         "mobilePerformance": false,
         "evidence": null
       },
-      "notes": "土台生成コードのみ実装。GLB未生成・未審査。マスタ上は候補登録のみで配置不可。既存木は保護。"
+      "notes": "4m平坦ベースの実GLBを登録済み。角度可変は別途生成コードによる。実機検証未実施。",
+      "modelAvailability": "verified"
     }
   ]
 }
