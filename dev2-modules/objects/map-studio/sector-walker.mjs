@@ -15,7 +15,7 @@ export function createSectorWalker(sectors,{runtime,getData,tiles}){
  function move(p,dx,dz){
   const state=runtime.getState();if(!state)throw Error('runtime not started');
   const w=getWindow(state.sectorId);
-  const candidate=w.fromWindow(moveWalker(w.map,tiles,w.obstacles,w.toWindow(p),dx,dz));
+  const candidate=w.fromWindow(moveWalker(w.map,w.tiles.size?w.tiles:tiles,w.obstacles,w.toWindow(p),dx,dz));
   const next=runtime.move(candidate.x,candidate.z);
   if(!next.allowed)return {...p};
   return {...p,...candidate,x:next.x,z:next.z,sectorId:next.sectorId};
@@ -23,7 +23,8 @@ export function createSectorWalker(sectors,{runtime,getData,tiles}){
  function floor(p){
   const state=runtime.getState();if(!state)return null;
   const w=getWindow(state.sectorId),q=w.toWindow(p);
-  return groundAt(w.map,tiles,q.x,q.z);
+  return groundAt(w.map,w.tiles.size?w.tiles:tiles,q.x,q.z);
  }
  return {move,floor,invalidate(){window=null;refs=[];center=null;}};
 }
+

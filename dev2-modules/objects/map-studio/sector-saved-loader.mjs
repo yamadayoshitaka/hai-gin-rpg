@@ -3,7 +3,7 @@ import {readTransfer} from './map-transfer.mjs';
 import {prepareSectorCollision} from './sector-collision.mjs';
 import {compilePlacements} from './compile.mjs';
 // Only saved 2D data may become authoritative collision data.
-export function createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup}={}){
+export function createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup,createResources}={}){
  if(!/^[\w-]+\.json$/.test(layout))throw Error('invalid layout');
  return async function load(sector,{signal}={}){
   signal?.throwIfAborted();
@@ -18,7 +18,11 @@ export function createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup
   const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
   signal?.throwIfAborted();
   const data={compiled,map,tiles,source,obstacles:null,collisionReady:false};
-  const ready=loadRegistered?await prepareSectorCollision(data,loadRegistered,{signal}):data;
-  return buildGroup?prepareSectorRender(ready,{buildGroup,signal}):ready;
+  const resources=createResources?.();
+  try{
+   const ready=loadRegistered?await prepareSectorCollision(data,(id,c)=>loadRegistered(id,c,resources,signal),{signal}):data;
+   return buildGroup?await prepareSectorRender(ready,{buildGroup,signal,resources}):{...ready,renderResources:resources};
+  }catch(error){resources?.dispose();throw error;}
  };
 }
+

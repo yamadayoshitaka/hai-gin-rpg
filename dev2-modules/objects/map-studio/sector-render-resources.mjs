@@ -7,9 +7,8 @@ export function createSectorRenderResources(){
   size:()=>owned.size
  };
 }
-export async function prepareSectorRender(data,{buildGroup,signal}){
+export async function prepareSectorRender(data,{buildGroup,signal,resources=createSectorRenderResources()}){
  if(data.collisionReady!==true)throw Error('collision not ready');
- const resources=createSectorRenderResources();
  let group;
  try{
   signal?.throwIfAborted();
@@ -23,3 +22,4 @@ export function disposeSectorRender(data){
  data?.renderGroup?.removeFromParent?.();
  data?.renderResources?.dispose();
 }
+
