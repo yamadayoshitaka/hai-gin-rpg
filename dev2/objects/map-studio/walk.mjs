@@ -10,7 +10,7 @@ function rockNearby(map,i,j){
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
- const c=map.cells[j*map.width+i],t=tiles.get(c?.tile);if(!c||c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
+ const c=map.cells[j*map.width+i],t=tiles.get(c?.tile);if(!c||c.shape==='cliff'||t?.shape==='cliff'||c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
  const f=z/s-j;
  if(Array.isArray(c.heightCorners)&&c.heightCorners.length===4){
   const [a,b,d,e]=c.heightCorners,u=x/s-i;
