@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "requestId": "20261228-grass-soil-pbr-01",
+  "baseCommit": "b10cad75b5449efd490a3b357b9003fd0b3cfb45",
+  "inputs": {
+    "grass_albedo.png": {
+      "sizeBytes": 2340117,
+      "sha256": "c14b63b5784aef6aeec09fc0d6d1573dfba6eb1e8e8eade5298305ca99b66b79",
+      "gitBlob": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99"
+    },
+    "grass_normal.png": {
+      "sizeBytes": 1414805,
+      "sha256": "23bf783ca359576146e24cc9d4dc386038ec5f660d7bf3a4cd89d2be5d86b03a",
+      "gitBlob": "72f56b66da033e83ef3abe51611d84281a8cce66"
+    },
+    "grass_roughness.png": {
+      "sizeBytes": 260233,
+      "sha256": "ebd7f4f3d160e8ffaac90c09f2ca934bbebf4ca3d219207b0a2048808defcf98",
+      "gitBlob": "1767ced37915fe22602b07d8780c48b62298ae51"
+    },
+    "soil_albedo.png": {
+      "sizeBytes": 2435104,
+      "sha256": "5c82ef83627b7f59462942871c979c760647a62c941d19628787e02641ef4f25",
+      "gitBlob": "1db960645546b87a81b904fcb33de13ea6e1d6e7"
+    },
+    "soil_normal.png": {
+      "sizeBytes": 1552904,
+      "sha256": "b41f1bf9f7776977680298d41e9f03b12be733c795ddd2bd669f08a7197be403",
+      "gitBlob": "3898ef7c8d1e4a0958e3d20f645d21410d4933bf"
+    },
+    "soil_roughness.png": {
+      "sizeBytes": 289665,
+      "sha256": "a30d0c7791e3602a1c9dd40211ed505d4b3ef0f48c53f1e128425b29e0e3f5e8",
+      "gitBlob": "968fb037d4cc321e408af7f974aafc7e76c87332"
+    }
+  },
+  "sourceCommit": "e0216e8f79c71663db8951027f468028a12d9a05"
+}
