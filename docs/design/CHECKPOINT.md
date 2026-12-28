@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 面別レイヤー Node.js 実行確認
+- 既存ローカル /mnt/data/dev2-terrain-check/face-layer-runtime.test.mjs を Node.js v22.16.0 で `node --test face-layer-runtime.test.mjs` 実行。9件成功、0件失敗、約150ms。
+- 6面別UV、親子破壊、循環参照、面別状態分離、環境範囲等のデータ評価テスト。GitHub最新ソースの直接チェックアウトではなく、既存ローカルコピーの実行。
+- ローカル /mnt/data/terrain_release/COMMON_TERRAIN_LAYERED_V1.glb は 2972 bytes で、GitHub現行 4004 bytes のものとは異なる旧ファイル。ローカル旧ファイルをGitHub現行の検証に流用しない。
+- GitHub実GLBのバイナリ6面法線は別工程で直接検査済み。統合テスト `npm run test:dev2-terrain-face` とブラウザ描画確認は未完了。Actions起動なし。
+
 ## 2026-12-29 — DEV2 実GLB GitHub取得・バイナリ法線検証
 - dev2-objects の COMMON_TERRAIN_LAYERED_V1.glb を GitHub connector で base64 取得し、glTFヘッダーと実ファイル長（4,004 bytes）一致を検証。
 - 実GLBの6メッシュについて、頂点・三角形インデックスから外向き法線との内積を直接計算。top=16, front=4, right=4, back=4, left=4, bottom=16。6/6面合格。
