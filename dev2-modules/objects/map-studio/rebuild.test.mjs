@@ -50,3 +50,23 @@ test('all old 2D transfers rejected; viewer compiles only the new registered sou
  assert.match(html,/params\.has\('compiled'\)/);assert.match(html,/compilePlacements\(source\.placements,assets/);
  assert.match(html,/if\(data\.diagnostics\.length\)throw Error/);assert.doesNotMatch(html,/createSectorStreamer|erindor-layout/);
 });
+
+test('DEV2 provisional grass composite GLBs are committed and never escalate formal approval',()=>{
+ const fs=requireFile=>readFileSync(new URL(requireFile,import.meta.url));
+ const grass=registry.items.find(x=>x.id==='P1_GRASS_SOIL_V1');
+ const water=registry.items.find(x=>x.id==='P1_SOIL_WATER_V1');
+ assert(grass&&water);
+ assert.equal(grass.temporaryApproval,true);
+ assert.equal(grass.approved,false);
+ assert.equal(grass.photorealApproved,false);
+ assert.equal(grass.collision.walkable,true);
+ assert.match(water.activeModel,/temporary-glb\\/P1_SOIL_WATER_V2_REDESIGN_near\\.glb$/);
+ for(const lod of ['near','mid','far']){
+  const path=grass.lodModels[lod].repoPath;
+  assert.equal(path,'dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-'+lod+'.glb');
+  const bytes=fs('../../../'+path);
+  assert.equal(bytes.toString('ascii',0,4),'glTF');
+  assert.equal(bytes.readUInt32LE(4),2);
+  assert.equal(bytes.readUInt32LE(8),bytes.length);
+ }
+});
