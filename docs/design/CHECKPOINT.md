@@ -1549,3 +1549,10 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 原因: `.github/workflows/dev2-common-terrain-candidate.yml` の検証呼出に余分なバックスラッシュがあり、usageエラー。`0e15c05f75885bb7ce71ab75447f9b4b1299fea4` で1行呼出へ修正。[skip ci]。
 - `2a687543889529646f704f49324c74f118b5f864` で専用requestIdを更新し、dev2-objects pushによる再生成を要求。直後のActions一覧では新run未表示。**再生成成功・32実GLB artifact・実体GitHub登録・P1_GRASS_SOIL_V1仮承認上書き・2D保存・3D反映・回帰・dev2統合・公開は未確認/未完了。**
 - P1_SOIL_WATER_V1、正式承認資産、2D配置座標・標高・衝突、旧DEV/STAGE/PROD/MAIN/OWは変更していない。次は新run完了・artifactの32実GLB/結合形状/LOD/ハッシュ確認後、対象IDのみ可逆上書きする。
+
+## 2026-12-28 DEV2 新32本結合GLB生成・Artifact実体監査
+- Run 52291527915（head 2a687543）generate job 161716004362 completed/success。第7工程 provisional composite promotion contract success、第8工程 artifact upload success。
+- Artifact 18046494613 `common-terrain-candidates`（約36.45MB圧縮、期限2027-03-28 UTC）を取得し、ZIP内34エントリを確認。草16 GLB・土16 GLBの全32本についてglTF v2ヘッダ、宣言長、manifest SHA256一致をローカル実バイトで検証し32/32 PASS。
+- 草/土それぞれのcomposite near/mid/far計6 GLBはJSONチャンク解析でterrain_surface、grass_geometry、wildflowersの3ノード/3メッシュ/5材質を確認。LODの写実目視、傾斜継ぎ目、Pixel 8a描画負荷は未確認。
+- **未完了**: 32 GLBをGitHubリポジトリに実体登録する工程（Actions ArtifactはGit追跡ファイルではない）、P1_GRASS_SOIL_V1の参照上書き、2D正本保存、3D描画回帰、dev2統合、Pages公開。GLB未登録のためregistry参照を先行変更しない。
+- 保護: P1_SOIL_WATER_V1、既存正式承認、2D座標/標高/衝突、旧DEV/STAGE/PROD/MAIN/OW不変更。仮承認は正式品質承認ではない。
