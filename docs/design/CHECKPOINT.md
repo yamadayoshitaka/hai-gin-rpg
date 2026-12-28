@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 面別植生GLB登録・承認ゲート
+- face-instance-gate.mjs（4b7ffbd1）を追加。台帳ID・approved・photorealApproved・active・placementReady・modelAvailability=verified・非candidate・安全なGLBパスで、面内配置候補の描画可否を判定。
+- face-instance-gate.test.mjs（b858d654）に未登録、未承認・仮承認、不正パス、承認済みの4ケースを追加。package.json（5a151457）で test:dev2-terrain-face に統合。テスト実行は未実施。
+- 個別ビューア（32308285）に実台帳参照と配置可否・拒否理由を表示。台帳現状8件、正式承認0件のため描画許可対象はなし。
+- 実GLBの立体植生インスタンス描画・PBRテクスチャ・ブラウザ実描画は未実装または未検証。GitHub Actions・統合・公開は起動しない。
+
 ## 2026-12-29 — DEV2 面内植生UV入力検証・テスト統合
 - face-uv-placement.mjs に regionUV 省略時の [0,0,1,1] デフォルトと不正範囲検証を追加（9c9044e7）。従来の未指定時 spread 例外を修正。
 - face-uv-placement.test.mjs に省略・逆転範囲の回帰ケース追加（76542602）。6件の node:test ケースを定義。
