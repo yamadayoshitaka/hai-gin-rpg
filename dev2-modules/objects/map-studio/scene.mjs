@@ -107,7 +107,7 @@ export async function showCompiled(container,compiled){
  };
  // Unplaced cells remain unplaced; missing registered models are explicit errors.
  applyEnvironment();
-  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let sectorRuntime=null,sectorWalker=null;let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
+  const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let sectorRuntime=null,sectorWalker=null;const visibleSectors=new Set();let visibleRender=[];let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
  const seasonSelect=document.createElement('select'),weatherSelect=document.createElement('select'),timeSelect=document.createElement('select');
  for(const [select,values] of [[seasonSelect,[['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬']]],[weatherSelect,[['clear','晴れ'],['rain','雨'],['storm','嵐']]],[timeSelect,[['day','昼'],['night','夜']]]]){
   for(const [value,label] of values)select.add(new Option(label,value));
@@ -170,7 +170,9 @@ export async function showCompiled(container,compiled){
   camera.lookAt(focus);
  };
  let dtFollow=.016;
- const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{for(const entry of distanceLod){
+ const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{
+ if(sectorRuntime){const state=sectorRuntime.getState();const ready=sectorRuntime.getReadyNeighbors();const center=ready.find(e=>e.sector.id===state?.sectorId)?.sector;const next=new Set();visibleRender=[];if(center)for(const {sector,data} of ready){const group=data.renderGroup;if(!group)continue;next.add(group);group.position.set((sector.x-center.x)*480,0,(sector.z-center.z)*360);if(!visibleSectors.has(group)){scene.add(group);dirty=true;}if(group.userData.sectorRender)visibleRender.push(group.userData.sectorRender);}for(const group of visibleSectors)if(!next.has(group)){scene.remove(group);dirty=true;}visibleSectors.clear();for(const group of next)visibleSectors.add(group);}
+ for(const entry of sectorRuntime?visibleRender.flatMap(r=>r.distanceLod):distanceLod){
   const distance=camera.position.distanceTo(entry.group.position);
   const level=distance>85?'far':distance>35?'mid':'near';
   if(level!==entry.level&&entry.variants[level]){
@@ -180,7 +182,7 @@ export async function showCompiled(container,compiled){
  }
  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
- if(waterFrameAccumulator>=1/24){for(const [texture,water] of placedWaterTextures){texture.offset.y=(texture.offset.y+waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size)dirty=true;waterFrameAccumulator=0;}
+ if(waterFrameAccumulator>=1/24){for(const [texture,water] of (sectorRuntime?visibleRender.flatMap(r=>[...r.placedWaterTextures]):placedWaterTextures)){texture.offset.y=(texture.offset.y+waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size||visibleRender.some(r=>r.placedWaterTextures.size))dirty=true;waterFrameAccumulator=0;}
 
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
  if(walker){const beforeX=walker.x,beforeZ=walker.z;
@@ -208,7 +210,7 @@ export async function showCompiled(container,compiled){
  let active=sectorGroup;
  const runtime=createSectorRuntime(sectors,{load,dispose:disposeSectorRender,activate({next,data,previous}){
   if(!data.renderGroup||data.collisionReady!==true)throw Error('sector not ready');
-  scene.add(data.renderGroup);if(active!==data.renderGroup)scene.remove(active);active=data.renderGroup;
+  scene.add(data.renderGroup);if(active===sectorGroup)scene.remove(active);active=data.renderGroup;data.renderGroup.position.set(0,0,0);dirty=true;
   if(previous){const dx=next.worldX-next.x-(previous.worldX-previous.x),dz=next.worldZ-next.z-(previous.worldZ-previous.z);camera.position.x-=dx;camera.position.z-=dz;controls.target.x-=dx;controls.target.z-=dz;}
   swordsman.position.x=next.x;swordsman.position.z=next.z;
  }});
