@@ -138,15 +138,15 @@ def main():
     results['assets']['TERRAIN_GRADE_90']=export(cliff,out/'grade-90.glb')
     results['surfaceInputs']={'albedo':bool(args.albedo),'normal':bool(args.normal),'roughness':bool(args.roughness)}
     results['boundaryPolicy']='outer boundaries only; omit shared internal faces'
+    grasses={}
     for lod,count in [('near',2400),('mid',600),('far',100)]:
         plant=grass(count,42,args.corners)
+        grasses[lod]=plant
         results['assets']['GRASS_VEGETATION_V1_'+lod]=export(plant,out/f'grass-{lod}.glb')
 
     for lod,count in [('near',96),('mid',24),('far',6)]:
         flower=flowers(count,43,args.corners)
         results['assets']['FLOWER_VEGETATION_V1_'+lod]=export(flower,out/f'flowers-{lod}.glb')
-        grass_obj=bpy.data.objects.get('grass_geometry')
-        assert grass_obj is not None
-        results['assets']['COMMON_TERRAIN_COMPOSITE_'+lod]=composite_lod(ground,grass_obj,flower,out/f'composite-{lod}.glb')
+        results['assets']['COMMON_TERRAIN_COMPOSITE_'+lod]=composite_lod(ground,grasses[lod],flower,out/f'composite-{lod}.glb')
     (out/'candidate-manifest.json').write_text(json.dumps(results,indent=2))
 if __name__=='__main__': main()
