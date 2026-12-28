@@ -340,9 +340,9 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "GitHub blob 7c26fb8a57ef072cdcba5fcf32539e488353f58e; 6 faces x 2 triangles, each with independent UV; no full runtime validation."
+        "evidence": "GitHub blob 9788139a965b7d6bae1e5d0602eff0becfbbebda; 6 UV faces x 2 triangles, outward winding checked during GLB build; node/browser test pending."
       },
-      "notes": "Real 4004-byte six-face UV GLB committed; candidate only. PBR realism, 2D/3D runtime and collision/destruction integration not approved. Read-only individual 3D quality viewer enabled; placement and formal approval remain disabled."
+      "notes": "Actual 4004-byte GLB with corrected outward face winding. Read-only candidate, not approved for placement. PBR/3D runtime/collision integration pending."
     }
   ]
 }
