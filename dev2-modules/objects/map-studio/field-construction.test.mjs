@@ -52,10 +52,12 @@ test('retired originals are absent; photoreal replacements stay blocked pending 
  }
 });
 test('photoreal quality evidence is necessary but not sufficient for unapproved candidates',()=>{
- const candidate=registry.items.find(x=>x.categoryId==='map_tile'&&x.status==='candidate'&&!x.temporaryApproval&&!x.approved);
- assert(candidate);
+ const source=registry.items.find(x=>x.categoryId==='map_tile'&&x.status==='candidate');
+ assert(source);
+ // Exercise approval states in an isolated fixture, never mutate the real registry.
+ const candidate={...source,temporaryApproval:false,approved:false};
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{photorealistic:true}}),false);
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,evidence:''}}),false);
  assert.equal(isPhotorealisticApproved({...candidate,qualityReview:{...reviewedQuality,seams:false}}),false);
- assert.equal(mapPreviewObjects({...registry,items:registry.items.map(x=>x.id===candidate.id?{...x,qualityReview:reviewedQuality}:x)}).has(candidate.id),candidate.temporaryApproval===true);
+ assert.equal(mapPreviewObjects({...registry,items:registry.items.map(x=>x.id===candidate.id?{...candidate,qualityReview:reviewedQuality}:x)}).has(candidate.id),false);
 });
