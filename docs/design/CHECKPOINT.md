@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 実GLB GitHub取得・バイナリ法線検証
+- dev2-objects の COMMON_TERRAIN_LAYERED_V1.glb を GitHub connector で base64 取得し、glTFヘッダーと実ファイル長（4,004 bytes）一致を検証。
+- 実GLBの6メッシュについて、頂点・三角形インデックスから外向き法線との内積を直接計算。top=16, front=4, right=4, back=4, left=4, bottom=16。6/6面合格。
+- 本検証は GitHub 登録済みバイナリの静的検査。ブラウザ実描画・PBR品質・衝突・2D→3D連携の検証ではない。GitHub Actionsは起動していない。
+- 次: npm run test:dev2-terrain-face のリポジトリ実行、実描画、レイヤー実装・登録・審査。旧DEV/STAGE/PROD/MAIN/OW変更なし。
+
 ## 2026-12-29 — DEV2 共通地形GLB・面別レイヤー回帰チェック
 - dev2-objects の COMMON_TERRAIN_LAYERED_V1.glb を外向き6面UVメッシュに差し替え（3c992a44）。registry の候補参照・検証記録を更新（78bb67e4）。未承認・2D配置不可を維持。
 - 3D個別ビューアの共通地形パス許可（b2141684）、候補閲覧フラグ有効化（a741e3b0）。公開サイトでの実描画は未確認。
