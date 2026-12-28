@@ -20,3 +20,15 @@ test('quality viewer links to scene without changing placement state',()=>{
  assert.match(parent,/approved-instance-preview\.html/);
  assert.doesNotMatch(page,/placementReady\s*=|approved\s*=/);
 });
+
+test('mobile GLB loads are concurrency-bounded and reload-safe',()=>{
+ assert.match(page,/start\+=3/);
+ assert.match(page,/accepted\.slice\(start,start\+3\)/);
+ assert.match(page,/run!==generation/);
+ assert.match(page,/document\.querySelector\('#reload'\)\.disabled=false/);
+});
+test('terrain inspection does not turn candidates into approved placement',()=>{
+ assert.match(page,/terrain\?\.candidateModel/);
+ assert.match(page,/正式配置・品質承認ではありません/);
+ assert.match(page,/gated\.filter\(x=>!x\.renderable\)/);
+});
