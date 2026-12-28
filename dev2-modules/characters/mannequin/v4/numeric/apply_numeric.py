@@ -112,7 +112,13 @@ def run(src,profile,dst,report):
  actual=dict(values)
  for k,a in defs.items():
   if a['type']!='morph':continue
-  m=meshes[a['nodes'][0]];names=m['extras']['targetNames'];neg,pos=a['targets'];actual[k]=float(m['weights'][names.index(pos)]-m['weights'][names.index(neg)])
+  neg,pos=a['targets'];node_values={}
+  for n in a['nodes']:
+   m=meshes[n];names=m['extras']['targetNames']
+   node_values[n]=float(m['weights'][names.index(pos)]-m['weights'][names.index(neg)])
+  if max(node_values.values())-min(node_values.values())>1e-6:
+   raise ValueError('Inconsistent anatomical morph weights '+k+': '+str(node_values))
+  actual[k]=next(iter(node_values.values()))
  ir=eye_atlas(d,b,buf,values) if any(k in provided and defs[k]['type']=='iris_texture' for k in defs) else None
  if 'hair_color_light' in provided:
   hp=next(m for m in d['materials'] if m['name']=='Hair_R9_FiberPBR')['pbrMetallicRoughness'];v=values['hair_color_light'];hp['baseColorFactor']=[min(1.,v),min(1.,v),min(1.,v),1.]
