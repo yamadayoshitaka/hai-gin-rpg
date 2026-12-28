@@ -670,6 +670,11 @@
       "label": "動作・音源論理3D試験（未承認）",
       "components": [],
       "registrationStatus": "registered-review-only"
+    },
+    {
+      "id": "objects/map-studio/rebuild-sector-008",
+      "components": [],
+      "path": "map-studio/rebuild-sector-008.html"
     }
   ]
 }
