@@ -252,6 +252,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                 result["hairline"]["error"]=str(exc)
                         record["best_score"]=best_metric["score"]
                         if best_metric["target_met"] and (not hair_enabled or r==rounds-1):break
+            result["search_best_boundary_proxy_score"]=best_metric["score"]
             result["search_best_score"]=best_metric["score"]
             result.update(score=best_metric["score"],target_met=best_metric["target_met"],
                           state="target_met_review_only" if best_metric["target_met"] else "bounded_target_not_met")
@@ -272,6 +273,8 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             result["landmark_target_met"]=bool(final["landmark_only_score"]>=TARGET and final["worst_point_error"]<=.10)
             result["landmark_score"]=final["landmark_only_score"]
             result["boundary_proxy_score"]=final["score"]
+            result["boundary_proxy_target_met"]=bool(final["target_met"])
+            result["search_final_proxy_delta"]=final["score"]-result["search_best_boundary_proxy_score"]
             result["score"]=None
             result["appearance_score"]=None
             result["appearance_gate"]="not_validated"
@@ -286,6 +289,8 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             canvas.paste(im,(i*600+(600-im.width)//2,32+(600-im.height)//2));draw.text((i*600+10,8),label,fill="white")
         canvas.save(out/"reference_vs_bald.png")
         result["candidate_sha256"]=digest(out/"best.glb")
+        result["evidence_manifest"]={name:{"sha256":digest(out/name),"bytes":(out/name).stat().st_size} for name in ("best.glb","front_actual_glb.png","front_no_hair.png","reference_vs_bald.png","aligned_overlay.png","final_metrics.json","structural.json") if (out/name).is_file()}
+        write(out/"evidence_manifest.json",{"candidate_sha256":result["candidate_sha256"],"source_sha256":source_hash,"base_sha256":orig_hash,"files":result["evidence_manifest"],"approved":False})
         return result
     except Exception as e:
         result["state"]="failed";result["error"]=str(e);result["target_met"]=False;raise
