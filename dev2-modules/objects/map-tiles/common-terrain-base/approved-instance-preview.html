@@ -13,8 +13,9 @@ import {evaluateFaceLayers} from './face-layer-runtime.mjs';
 import {faceInstancePreview} from './face-uv-placement.mjs';
 import {resolveApprovedFaceInstances} from './face-instance-gate.mjs';
 import {resolveProvisionalFaceInstances,PROVISIONAL_SAVE_KEY} from './provisional-face-placement.mjs';
-const params=new URLSearchParams(location.search),provisional=params.get('mode')==='provisional',sector=params.get('sector');
-if(provisional){document.querySelector('header strong').textContent='エリンドル面別・仮承認配置検査';document.querySelector('header a').href='./provisional-placement.html?sector='+encodeURIComponent(sector||'');document.querySelector('header a').textContent='2D編集へ戻る';}
+import {deriveProvisionalSectorMesh} from '../../map-studio/provisional-sector-source.mjs';
+const params=new URLSearchParams(location.search),sectorMode=params.get('mode')==='provisional-sector',provisional=sectorMode||params.get('mode')==='provisional',sector=params.get('sector');
+if(provisional){document.querySelector('header strong').textContent=sectorMode?'エリンドル区画地形・仮承認検査':'エリンドル面別・仮承認配置検査';document.querySelector('header a').href='./provisional-placement.html?sector='+encodeURIComponent(sector||'');document.querySelector('header a').textContent='2D編集へ戻る';}
 import {faceQuaternion} from './face-instance-orientation.mjs';
 import {terrainScenePlan,applyTerrainScenePlan,assertTerrainDimensions} from './terrain-scene-binding.mjs';
 import {resolveTerrainPBR} from './terrain-pbr-gate.mjs';
@@ -38,8 +39,8 @@ async function refresh(){
  status.textContent='台帳・面別設定・GLB読込中';details.textContent='';clear();
  try{
   const registry=await getJSON('../../registry.json');
-  let config;
-  if(provisional){if(!/^EL-\d+-\d+$/.test(sector||''))throw Error('区画ID不正');const saved=JSON.parse(localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)||'null');if(saved?.version!==1||saved.sectorId!==sector)throw Error('2D保存済み配置なし');config=saved.config;const base=resolveProvisionalFaceInstances([{assetId:config.objectId}],registry)[0];if(!base.placeable2D||base.modelPath!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('地形仮承認が撤回されています');}else config=await getJSON('./face-layer-preview.example.json');
+  let config,savedSector=null,sectorMesh=null;
+  if(provisional){if(!/^EL-\d+-\d+$/.test(sector||''))throw Error('区画ID不正');const saved=JSON.parse(localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)||'null');if(saved?.version!==1||saved.sectorId!==sector)throw Error('2D保存済み配置なし');config=saved.config;savedSector=saved.sectorSource;if(sectorMode){if(savedSector?.sectorId!==sector)throw Error('区画2D正本なし');sectorMesh=deriveProvisionalSectorMesh(savedSector,registry);}const base=resolveProvisionalFaceInstances([{assetId:config.objectId}],registry)[0];if(!base.placeable2D||base.modelPath!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('地形仮承認が撤回されています');}else config=await getJSON('./face-layer-preview.example.json');
   const evaluated=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
   const candidates=faceInstancePreview(evaluated);
   const gated=provisional?resolveProvisionalFaceInstances(candidates,registry):resolveApprovedFaceInstances(candidates,registry);
@@ -53,7 +54,9 @@ async function refresh(){
   const terrainBounds=new THREE.Box3().setFromObject(terrainGltf.scene);
   assertTerrainDimensions(terrainBounds,evaluated.dimensionsM);
   const appliedFaces=applyTerrainScenePlan(terrainGltf.scene,terrainScenePlan(evaluated));
-  root.add(terrainGltf.scene);
+  if(sectorMode){
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sectorMesh.positions,3));g.setIndex(sectorMesh.indices);g.computeVertexNormals();const m=new THREE.MeshStandardMaterial({color:0x648b55,roughness:1});const mesh=new THREE.Mesh(g,m);root.add(mesh);terrainGltf.scene.traverse(n=>{n.geometry?.dispose();n.material?.dispose?.();});
+  }else root.add(terrainGltf.scene);
   const accepted=provisional?gated.filter(x=>x.placeable2D&&x.modelPath):gated.filter(x=>x.renderable),denied=provisional?gated.filter(x=>!x.placeable2D||!x.modelPath):gated.filter(x=>!x.renderable);
   // Bound parallel GLB requests to avoid mobile memory/network spikes.
   const results=[];
@@ -65,6 +68,7 @@ async function refresh(){
    if(url.origin!==location.origin||!url.pathname.startsWith(new URL('../../',location.href).pathname))throw Error('unsafe GLB URL');
    const gltf=await load(url.href);
    gltf.scene.position.set(...item.position);
+   if(sectorMode){const h=savedSector.heightsM[45][60]-sectorMesh.origin[1];gltf.scene.position.add(new THREE.Vector3(242,h,182));}
    gltf.scene.quaternion.fromArray(faceQuaternion(item.face));
    gltf.scene.userData={assetId:item.assetId,face:item.face,layerId:item.layerId};
    if(run!==generation){gltf.scene.traverse(n=>{n.geometry?.dispose();});return null;}
@@ -73,10 +77,10 @@ async function refresh(){
   }
   if(run!==generation)return;
   const ok=results.filter(x=>x.status==='fulfilled'&&x.value!==null).length,failed=results.length-ok;
-  status.textContent='地形GLB検査表示 / '+(provisional?'仮承認':'正式承認ゲート')+' / 実GLB読込成功 '+ok+'件、読込失敗 '+failed+'件、3D未描画 '+denied.length+'件。正式配置・品質承認ではありません。';
+  status.textContent=(sectorMode?'保存済み2Dから10800セル共有頂点地形生成（仮材質・PBR未接続） / ':'地形GLB検査表示 / ')+(provisional?'仮承認':'正式承認ゲート')+' / 実GLB読込成功 '+ok+'件、読込失敗 '+failed+'件、3D未描画 '+denied.length+'件。正式配置・品質承認ではありません。';
   details.textContent='地形GLB面別仮材質: '+appliedFaces.join(', ')+'（PBRテクスチャ未実装）\n'+Object.entries(pbr).map(([face,entry])=>'PBR '+face+': '+(entry.ready?'承認済み素材あり（貼付未実装）':'未接続 '+entry.reason)).join('\n')+'\n'+gated.map(x=>x.face+'/'+x.layerId+' : '+(provisional?(x.modelPath?'GLB読込候補 '+x.modelPath:'2Dのみ/除外 '+x.reason):(x.renderable?'承認済み '+x.modelPath:'描画禁止 '+x.reason))).join('\n')||'配置候補なし';
   const distance=Math.max(config.dimensionsM.width,config.dimensionsM.depth,config.dimensionsM.height)*2;
-  camera.position.set(distance,distance*.8,distance);controls.target.set(0,-config.dimensionsM.height/2,0);controls.update();
+  if(sectorMode){camera.far=3000;camera.updateProjectionMatrix();const h=savedSector.heightsM[45][60]-sectorMesh.origin[1];controls.target.set(240,h,180);camera.position.set(660,h+420,610);controls.maxPolarAngle=Math.PI/2-.02;}else{camera.position.set(distance,distance*.8,distance);controls.target.set(0,-config.dimensionsM.height/2,0);}controls.update();
  }catch(error){if(run===generation){status.textContent='検査失敗: '+error.message;console.error(error);}}
  finally{if(run===generation)document.querySelector('#reload').disabled=false;}
 }
