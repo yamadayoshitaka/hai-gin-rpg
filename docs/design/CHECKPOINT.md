@@ -1,3 +1,8 @@
+## 2026-12-29 — DEV2 実GLB検査ビューアの負荷・再読込制御
+- approved-instance-preview.html（30484fae）に植生GLBの最大3件同時読み込みとgeneration世代管理を追加。古い世代の結果が新シーンへ混入するのを防止し、再読込ボタンを読込中は無効化。
+- approved-instance-preview.test.mjs（f6071b7b）にバッチ上限・世代管理・未承認候補の隔離を検査する2件を追加。
+- これはブラウザ描画やPixel 8a実測、GitHub最新版Nodeテスト完走を証明しない。正式承認植生0件のため植生実描画は未検証。PBR・植生品質審査は未完了。Actions・統合・公開は起動していない。
+
 ## 2026-12-29 — DEV2 6面地形＋正式承認済み植生の実GLB検査ビューア
 - dev2-modules/objects/map-tiles/common-terrain-base/approved-instance-preview.html を追加（7fd56391）。Three.js GLTFLoader/OrbitControlsで登録済み地形GLBを読み込み、face-layer-runtime→face-uv-placement→face-instance-gate で選別した正式承認済み植生GLBを3D座標に読み込み配置する読取専用シーンを実装。
 - 個別 viewer.html に専用ビューアへの導線を追加（b5c0743f）。approved-instance-preview.test.mjs を追加（529ed4ce）、package.json の test:dev2-terrain-face に接続（ccebafc2）。
