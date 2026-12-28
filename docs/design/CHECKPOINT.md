@@ -1531,3 +1531,15 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 既存280 workflowのpush条件調査で map-tiles/** と objects/** が統合/承認/REG系を同時起動することを確認。素材は [skip ci] で登録し、専用 `.github/dev2-common-terrain-request.json` 変更だけで候補バッチを起動する。起動時に6入力のサイズ・SHA256を検証し、不整合時は生成停止。正式マスタ、2D正本、他ブランチ・公開環境は変更しない。CI実行結果は未確認。
 
 - 実素材登録SHA e0216e8f79c71663db8951027f468028a12d9a05、候補起動SHA be66af73fa81cd9a908e12186b917439e781ad69。専用Actions 52289436440 は全ステップ成功、artifact common-terrain-candidates（ID 18047033715、9,431,527 bytes）。当該pushは専用workflow 1本のみ。ローカルのCycles実レンダーで草・土のPBR反映を確認、草の単調な葉形/傾き/密度、土の立体感不足、傾斜材質未反映を確認したため正式承認しない。実画像・検証記録: docs/design/reviews/DEV2-COMMON-TERRAIN-PBR-20261228.png / .json。既存正式/仮承認、回帰履歴、2D原本、統合/公開・旧ライン不変。次工程：傾斜/崖へのPBR適用、植生形状多様化、LOD/継ぎ目QA、候補個別審査。
+
+
+## 2026-12-28 DEV2 共通地形・仮承認上書き公開引き継ぎ（2026-12-28最終確認）
+- 目的: 既存エリンドルの草原マップチップを、ユーザー提供の草・土PBR入力から生成した新候補で仮承認上書きし、2D正本保存→3D描画→統合→Pages公開まで進める。現時点では公開未達。実施済みと未実施を混同しない。
+- 保護: dev2-objectsのみ開発。旧DEV/STAGE/PROD/MAIN/OW、既存正式承認・品質履歴・2D配置座標・標高・傾斜・当たり判定は変更禁止。仮承認は正式承認と分離し、取消可能にする。品質基準緩和・GLB存在偽装禁止。
+- 対象既存ID: P1_GRASS_SOIL_V1（temporaryApproval=true、approved=false、photorealApproved=false）。既存ID上書き・重複ID禁止。P1_SOIL_WATER_V1は水辺であり今回上書き対象外。現行マスタ参照はtemporary-glbのV2_REDESIGN近中遠。GLB新実体を登録する前に参照だけ変えない。
+- 入力: dev2-modules/objects/map-tiles/terrain-pbr/{grass,soil}_{albedo,normal,roughness}.png の計6枚、元バイト/ハッシュ照合済み。生成器: dev2-modules/objects/unified/engine/nature/build_common_terrain_blender.py。専用workflow: .github/workflows/dev2-common-terrain-candidate.yml、トリガー .github/dev2-common-terrain-request.json。旧候補26 GLBの成功実績: run 52289436440、artifact 18047033715。これは旧13本×2の成果物であり新結合LODの成功証拠ではない。
+- 実装履歴: 9b12d45d はGLB構造・SHA・マスタ仮承認のfail-closed検証を追加。d0babe45 は地表+草の結合LOD生成、dc6021e5 は花を追加、590d2b96 はLOD別草オブジェクトを正しく選択。778384a9 は新16本×2=32本のマニフェスト検証、15c8b821 は専用workflowに検証ステップを追加。57e637f7 は専用requestIdを更新して新生成を要求。旧候補26本から新候補32本への変更は実生成・テスト成功未確認。
+- 実行状況: commit 57e637f7d6459ee9795464cf87efd2b0c1a1beeb のpush Actions照会で workflow_runs=[]。新結合GLBの生成成功・artifact回収・GitHub実体登録・registry.json上書き・2D保存・3D描画・dev2統合・Pages公開はすべて未確認/未実施。過去の公開成功を今回の公開成功として扱わない。
+- P01〜P07: 既存PBR登録、旧候補生成・ヘッダ/SHA・Cycles実画像検査まで完了。P08: 旧artifact回収済み。P09〜P25: 新GLB実体登録、マスタ仮承認上書き、最新エリンドル配置影響検査、2D正本置換・保存、境界/衝突・LOD最適化、3D実描画/歩行/Pixel8a負荷、回帰、dev2統合、Pages公開実体・SHA照合、CHECKPOINT確定が残る。旧候補と新候補の本数を混同しない。
+- 次担当の実作業順: (1) 最新HEAD/registry/設計書/CHECKPOINT/Actions実行を再取得し並行変更を保護。(2) 57e637f7の専用run有無とログを確認し、未起動なら専用候補生成のみ再トリガー。(3) Blender結合GLB 32本の実生成・GLB構造・PBR埋込・草花LOD実体・レンダー/傾斜/継ぎ目を検証。(4) 検証済みGLBをdev2-objectsに実体登録。(5) P1_GRASS_SOIL_V1既存IDのnear/mid/far/activeModelを上書き、仮承認維持、別ID不変を自動検査。(6) 最新エリンドル2D正本の既存配置を保持して差替え、保存→最適化→3D反映。(7) 回帰・WebGL・歩行・実機負荷検証後、許可範囲内でdev2統合/Pages公開し、公開SHA・表示実体確認。(8) 設計書/CHECKPOINTに各commit・run・結果・残課題を記録。
+- 既知品質課題: 草の葉形/角度/密度が単調、土の凹凸不足、傾斜チップPBR未適用、実機描画未確認。仮承認での先行配置は可能だが正式写実合格を宣言しない。CIは意図せぬ自動起動を避ける。引き継ぎ文書のみの更新は[skip ci]。
