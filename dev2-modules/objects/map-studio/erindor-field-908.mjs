@@ -8,7 +8,7 @@ export function createField(mainland,islands,network={roads:[],rivers:[]}){
   const sx=Math.floor(x/120),sz=Math.floor(z/90);
   const candidates=[];
   for(let a=sx-1;a<=sx;a++)for(let b=sz-1;b<=sz;b++){
-   const s=get(a,b);if(s&&x>=a*120&&x<=(a+1)*120&&z>=b*90&&z<=(b+1)*90&&s.stageId)candidates.push(s);
+   const s=get(a,b);if(s&&x>=a*120&&x<=(a+1)*120&&z>=b*90&&z<=(b+1)*90&&s.stageId&&s.terrainMode!=='highland-excavation')candidates.push(s);
   }
   if(candidates.length)return candidates[0].elevationM;
   const u=x/120-.5,v=z/90-.5,i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j;
@@ -16,7 +16,7 @@ export function createField(mainland,islands,network={roads:[],rivers:[]}){
   let base=(1-f)*(1-g)*h(i,j)+f*(1-g)*h(i+1,j)+(1-f)*g*h(i,j+1)+f*g*h(i+1,j+1);
   let nearest=Infinity,target=base;
   for(let a=sx-1;a<=sx+1;a++)for(let b=sz-1;b<=sz+1;b++){
-   const s=get(a,b);if(!s?.stageId)continue;
+   const s=get(a,b);if(!s?.stageId||s.terrainMode==='highland-excavation')continue;
    const dist=Math.hypot(x-clamp(x,a*120,(a+1)*120),z-clamp(z,b*90,(b+1)*90));
    if(dist<nearest){nearest=dist;target=s.elevationM}
   }
@@ -38,7 +38,7 @@ export function createField(mainland,islands,network={roads:[],rivers:[]}){
   const angle=Math.atan(Math.hypot(dx,dz))*180/Math.PI;
   const elevation=h.reduce((a,b)=>a+b,0)/4;
   const noise=((Math.imul(X,73856093)^Math.imul(Z,19349663))>>>0)%100;
-  let tileId=s.stageId?'P1_GRASS_SOIL_V1':elevation>=1800?'P1_SNOW_ROCK_V1':angle>=45?'P1_CLIFF_SLOPE_V1':elevation>=1000?(noise<25?'P1_GRASS_ROCK_V1':'P1_MOUNTAIN_PASS_V1'):elevation>=300?(noise<35?'P1_FOREST_GRASS_V1':'P1_PLATEAU_V1'):elevation<20?'P1_COAST_INLAND_V1':noise<20?'P1_FOREST_GRASS_V1':'P1_GRASS_SOIL_V1';
+  let tileId=s.terrainMode==='highland-excavation'?'P1_PLATEAU_V1':s.stageId?'P1_GRASS_SOIL_V1':elevation>=1800?'P1_SNOW_ROCK_V1':angle>=45?'P1_CLIFF_SLOPE_V1':elevation>=1000?(noise<25?'P1_GRASS_ROCK_V1':'P1_MOUNTAIN_PASS_V1'):elevation>=300?(noise<35?'P1_FOREST_GRASS_V1':'P1_PLATEAU_V1'):elevation<20?'P1_COAST_INLAND_V1':noise<20?'P1_FOREST_GRASS_V1':'P1_GRASS_SOIL_V1';
   const paths=links.get(s.id)??[];
   const road=!s.stageId&&paths.some(p=>p.kind==='road'&&distance(x+.5,z+.5,p)<=1.5);
   const river=!s.stageId&&paths.some(p=>p.kind==='river'&&distance(x+.5,z+.5,p)<=1);
