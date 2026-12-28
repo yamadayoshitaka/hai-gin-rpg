@@ -24,7 +24,18 @@ export async function prepareSectorCollision(data,loadRegistered,{signal}={}){
   }
   if(Array.isArray(p.scale))obj.scale.multiply(new THREE.Vector3(...p.scale));
   obj.rotation.set(p.rotationX||0,p.rotationY||0,p.rotationZ||0);
-  if(p.assemblyParts?.length)throw Error('assembly collision requires registered child resolver: '+p.assetId);
+  if(p.assemblyParts?.length){
+   const names=[];obj.traverse(n=>{if(n.isMesh)names.push((n.name||'').toLowerCase());});
+   for(const part of p.assemblyParts){
+    signal?.throwIfAborted();
+    const id=(part.assetId||'').toLowerCase();
+    if(id&&names.some(n=>n.includes(id)||n.includes(id.replace(/_\d+$/,''))))continue;
+    if(!part.assetId||data.compiled.models[part.assetId]!==part.model)throw Error('unverified assembly model: '+part.assetId);
+    const child=(await loadRegistered(part.assetId,data.compiled)).scene.clone(true);
+    child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
+    obj.add(child);
+   }
+  }
   obstacles.push(...collectMeshObstacles(obj));
  }
  signal?.throwIfAborted();
