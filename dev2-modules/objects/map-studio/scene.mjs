@@ -353,3 +353,5 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateM
 // Retry integration after isolated approval fixture correction.
 
 // Retry integration after release inventory gate correction.
+
+// Retry integration after atlas regression signature update.
