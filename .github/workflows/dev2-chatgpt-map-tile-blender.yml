@@ -1,0 +1,52 @@
+name: DEV2 ChatGPT image to Blender map tiles
+on:
+  workflow_dispatch:
+    inputs:
+      asset_id:
+        description: 'Existing P1 map tile ID; blank processes all available images'
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+      - name: Check Blender before installing
+        shell: bash
+        run: |
+          if command -v blender >/dev/null 2>&1; then
+            blender --version | head -n 2
+          else
+            sudo apt-get update
+            sudo apt-get install -y blender
+          fi
+      - name: Build candidate GLBs from committed reference images
+        shell: bash
+        env:
+          ASSET_ID: ${{ inputs.asset_id }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$ASSET_ID" ]; then
+            [[ "$ASSET_ID" =~ ^P1_[A-Z0-9_]+$ ]] || exit 2
+            args=(--only "$ASSET_ID")
+          fi
+          python3 dev2-modules/objects/map-tiles/chatgpt-tile-batch.py \
+            --registry dev2-modules/objects/registry.json \
+            --designs dev2-modules/objects/map-tiles/chatgpt-tile-designs.json \
+            --images dev2-modules/objects/map-tiles/chatgpt-images \
+            --out "$RUNNER_TEMP/map-tile-candidates" "${args[@]}"
+      - name: Upload QA and GLB candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-chatgpt-map-tile-candidates
+          path: ${{ runner.temp }}/map-tile-candidates/
+          if-no-files-found: warn
+          retention-days: 7
