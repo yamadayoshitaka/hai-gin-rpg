@@ -303,8 +303,10 @@
         "mobilePerformance": false,
         "evidence": null
       },
-      "notes": "4m平坦ベースの実GLBを登録済み。角度可変は別途生成コードによる。実機検証未実施。",
-      "modelAvailability": "verified"
+      "notes": "4m共通GLB登録済み。面別2D多層スタックJSON仕様追加。実GLBの面UV対応・ランタイム合成・環境/物理/破壊接続は未実装、公開未検証。",
+      "modelAvailability": "verified",
+      "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
+      "layerImplementationStatus": "schema_only"
     }
   ]
 }
