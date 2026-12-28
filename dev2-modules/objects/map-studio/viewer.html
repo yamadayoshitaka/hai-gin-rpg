@@ -162,22 +162,21 @@ try{
  if(MAP_VIEWER_BUILD_ID!=='erindor-walk-camera-r65'){console.warn('3D描画コードの版不一致。表示は継続します:',MAP_VIEWER_BUILD_ID);status.textContent='3D描画コードの版不一致（'+String(MAP_VIEWER_BUILD_ID)+'）。操作に問題があれば再読み込みしてください。'}
  loadingStep(68,'地形とオブジェクトを構築中…');
  let source;
- if(params.get('editor')==='1'){
-  if(!transferred||!Array.isArray(transferred.sourcePlacements))throw Error('2D画面から再度3D表示してください');
-  source={...transferred,placements:transferred.sourcePlacements};
- }else source=await fetch('./'+layout,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('2D正本取得失敗');return r.json()});
+ const editorTransferReady=params.get('editor')==='1'&&Array.isArray(transferred?.sourcePlacements)&&transferred.sourcePlacements.length>0;
+ if(editorTransferReady){source={...transferred,placements:transferred.sourcePlacements};}
+ else{source=await fetch('./'+layout,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('2D正本取得失敗');return r.json()});if(params.get('editor')==='1')status.textContent='2D一時データがないためGitHub保存済み正本を表示しています（未保存編集は反映されません）';}
  if(!Array.isArray(source.placements)||source.placements.length===0)throw Error('エリンドル配置0件。旧マップを表示せず停止します');
- const sourceLabel=document.createElement('div');sourceLabel.id='erindor-source-proof';sourceLabel.style.cssText='padding:5px 12px;font-size:13px;color:#b7f5d4;background:#18302d';sourceLabel.textContent='エリンドル再構成（初期28件）／読み込んだ配置 '+source.placements.length+' 件／'+(params.get('editor')==='1'?'2D保存データ':'GitHub正本');document.querySelector('header')?.after(sourceLabel);
+ const sourceLabel=document.createElement('div');sourceLabel.id='erindor-source-proof';sourceLabel.style.cssText='padding:5px 12px;font-size:13px;color:#b7f5d4;background:#18302d';sourceLabel.textContent='エリンドル再構成（初期28件）／読み込んだ配置 '+source.placements.length+' 件／'+(editorTransferReady?'2D保存データ':'GitHub正本');document.querySelector('header')?.after(sourceLabel);
  const data=compilePlacements(source.placements,assets,{width:source.width,height:source.height,cellSizeM:source.cellSizeM,world:source.world});
  if(data.diagnostics.length)throw Error('2D・共通マスタ不整合: '+JSON.stringify(data.diagnostics.slice(0,3)));
- if(sector&&params.get('editor')==='1'){const scenery=await readTransfer('dev2-erindor-908-v1-scenery:'+layout+':'+sector);if(scenery?.manifest?.centerId===sector)data.scenery=scenery;}
+ if(sector&&editorTransferReady){const scenery=await readTransfer('dev2-erindor-908-v1-scenery:'+layout+':'+sector);if(scenery?.manifest?.centerId===sector)data.scenery=scenery;}
  attachPerson(data);
  const result=await showCompiled(scene,data);await showWeather(data.world);
  loadingStep(95,'操作とカメラを準備中…');
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
  if(walkButton){const walkResult=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-test-button',eventId:'press'});const started=walkResult.ok&&walkResult.started;status.textContent=(started?'移動試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
  else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
-if(sector&&params.get('editor')==='1'&&walkButton){
+if(sector&&editorTransferReady&&walkButton){
  const [mainland,islands]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json'].map(path=>fetch('./'+path).then(r=>{if(!r.ok)throw Error('sector master unavailable');return r.json()})));
  const sectors=[...mainland.sectors,...islands.islands.flatMap(i=>i.sectors)];
  if(typeof result.connectSectors!=='function')console.warn('sector runtime bundle not rebuilt');
