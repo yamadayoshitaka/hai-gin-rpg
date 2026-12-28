@@ -1529,3 +1529,5 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 草・土のユーザー提供PBRアーカイブ terrain_pbr.zip から albedo/normal/roughness の6 PNG (各1024×1024、合計8,292,828 bytes) を元バイトのまま `dev2-modules/objects/map-tiles/terrain-pbr/` に登録。全6枚のPNGデコード・SHA256・Git blob SHAを照合。
 - Blender 4.3.2の既存 build_common_terrain_blender.py を草・土でローカル並列実行し、各13本、計26 GLBのヘッダ・SHA256・未承認状態、地表2本の埋込3 PBRテクスチャを検査成功。傾斜チップは既存コード上PBR未適用、視覚品質・LOD実機・正式承認・2D配置は未検証。
 - 既存280 workflowのpush条件調査で map-tiles/** と objects/** が統合/承認/REG系を同時起動することを確認。素材は [skip ci] で登録し、専用 `.github/dev2-common-terrain-request.json` 変更だけで候補バッチを起動する。起動時に6入力のサイズ・SHA256を検証し、不整合時は生成停止。正式マスタ、2D正本、他ブランチ・公開環境は変更しない。CI実行結果は未確認。
+
+- 実素材登録SHA e0216e8f79c71663db8951027f468028a12d9a05、候補起動SHA be66af73fa81cd9a908e12186b917439e781ad69。専用Actions 52289436440 は全ステップ成功、artifact common-terrain-candidates（ID 18047033715、9,431,527 bytes）。当該pushは専用workflow 1本のみ。ローカルのCycles実レンダーで草・土のPBR反映を確認、草の単調な葉形/傾き/密度、土の立体感不足、傾斜材質未反映を確認したため正式承認しない。実画像・検証記録: docs/design/reviews/DEV2-COMMON-TERRAIN-PBR-20261228.png / .json。既存正式/仮承認、回帰履歴、2D原本、統合/公開・旧ライン不変。次工程：傾斜/崖へのPBR適用、植生形状多様化、LOD/継ぎ目QA、候補個別審査。

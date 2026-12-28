@@ -1,0 +1,194 @@
+{
+  "status": "candidate_unapproved",
+  "qualityDecision": "not_approved",
+  "scope": "初回共通地形候補のローカル実画像確認。過去候補の回帰履歴・上限は変更しない。",
+  "sourceCommit": "e0216e8f79c71663db8951027f468028a12d9a05",
+  "requestCommit": "be66af73fa81cd9a908e12186b917439e781ad69",
+  "workflowRun": 52289436440,
+  "workflowConclusion": "success",
+  "artifact": {
+    "id": 18047033715,
+    "name": "common-terrain-candidates",
+    "sizeBytes": 9431527
+  },
+  "input": {
+    "grass_albedo.png": {
+      "sizeBytes": 2340117,
+      "sha256": "c14b63b5784aef6aeec09fc0d6d1573dfba6eb1e8e8eade5298305ca99b66b79",
+      "gitBlob": "9cac76e5cf4567de6f0efc6f2c39cb07f371dc99"
+    },
+    "grass_normal.png": {
+      "sizeBytes": 1414805,
+      "sha256": "23bf783ca359576146e24cc9d4dc386038ec5f660d7bf3a4cd89d2be5d86b03a",
+      "gitBlob": "72f56b66da033e83ef3abe51611d84281a8cce66"
+    },
+    "grass_roughness.png": {
+      "sizeBytes": 260233,
+      "sha256": "ebd7f4f3d160e8ffaac90c09f2ca934bbebf4ca3d219207b0a2048808defcf98",
+      "gitBlob": "1767ced37915fe22602b07d8780c48b62298ae51"
+    },
+    "soil_albedo.png": {
+      "sizeBytes": 2435104,
+      "sha256": "5c82ef83627b7f59462942871c979c760647a62c941d19628787e02641ef4f25",
+      "gitBlob": "1db960645546b87a81b904fcb33de13ea6e1d6e7"
+    },
+    "soil_normal.png": {
+      "sizeBytes": 1552904,
+      "sha256": "b41f1bf9f7776977680298d41e9f03b12be733c795ddd2bd669f08a7197be403",
+      "gitBlob": "3898ef7c8d1e4a0958e3d20f645d21410d4933bf"
+    },
+    "soil_roughness.png": {
+      "sizeBytes": 289665,
+      "sha256": "a30d0c7791e3602a1c9dd40211ed505d4b3ef0f48c53f1e128425b29e0e3f5e8",
+      "gitBlob": "968fb037d4cc321e408af7f974aafc7e76c87332"
+    }
+  },
+  "localBlender": "4.3.2",
+  "localValidatedGlbs": 26,
+  "render": {
+    "path": "docs/design/reviews/DEV2-COMMON-TERRAIN-PBR-20261228.png",
+    "sha256": "a6877283d0fd31d4da3447efad01279a49938383aef87d7257129c514a5fccc5",
+    "engine": "Cycles CPU 32 samples (denoising unavailable)",
+    "observations": [
+      "色・法線・粗さの埋込3テクスチャは草・土の平坦地表で確認",
+      "草は形状・向き・密度の単調さが残る",
+      "土は写真材質の奥行き表現は限定的",
+      "傾斜0/15/30/60/90度に既存生成器はPBRを設定していない",
+      "Pixel 8a実機、LOD切替、境界連続性、2D配置は未確認"
+    ]
+  },
+  "localManifests": {
+    "grass": {
+      "status": "candidate",
+      "approved": false,
+      "placementReady": false,
+      "assets": {
+        "COMMON_TERRAIN_BASE_V1": {
+          "file": "terrain-base.glb",
+          "sha256": "9ec477c4c5e4c41d137e2026b8c4fcc06ea017ee5079a7e24fc37c4a143e7f96"
+        },
+        "COMMON_TERRAIN_BOUNDARY_V1": {
+          "file": "terrain-boundary.glb",
+          "sha256": "44bdcdb9267a5e74f7ec710b4b7bb2b62ae27cdc28af28c92b6e50bd8831a30a"
+        },
+        "TERRAIN_GRADE_0": {
+          "file": "grade-0.glb",
+          "sha256": "2c7ab09b21e352167c628c4e053e8759ee6b60ee863f1cc35d947a6a2fec4b17"
+        },
+        "TERRAIN_GRADE_15": {
+          "file": "grade-15.glb",
+          "sha256": "44c57d0d1b9769a7f06ea32c2af59555d44bea51b3159d554962bea9c949c8c7"
+        },
+        "TERRAIN_GRADE_30": {
+          "file": "grade-30.glb",
+          "sha256": "76fa7b86602e980b32e992ed6ee97a7c824532197d6c6008f0ec78899a037806"
+        },
+        "TERRAIN_GRADE_60": {
+          "file": "grade-60.glb",
+          "sha256": "5bd1d6c33254943d980b924ebe8c993c78eb888c2582f95fdfc31031a8245691"
+        },
+        "TERRAIN_GRADE_90": {
+          "file": "grade-90.glb",
+          "sha256": "5acb7bee68c0726868df70d2bbe9cc8fb0c705c56aae6cbc5029e018f1bcd614"
+        },
+        "GRASS_VEGETATION_V1_near": {
+          "file": "grass-near.glb",
+          "sha256": "ac106976bbeb34177fd85bb7f6e9380c692d6ab72b8cecc5b0876637637f10a2"
+        },
+        "GRASS_VEGETATION_V1_mid": {
+          "file": "grass-mid.glb",
+          "sha256": "f61825c783270ff131362842fd3a0317725c354a1266fa3770e428b60d387d88"
+        },
+        "GRASS_VEGETATION_V1_far": {
+          "file": "grass-far.glb",
+          "sha256": "b83e09bc5cd4edd0984deed27c0f5169272cc27dd87692216d6643284740c1ba"
+        },
+        "FLOWER_VEGETATION_V1_near": {
+          "file": "flowers-near.glb",
+          "sha256": "686ec96c86366e0cd80ea8181de841fcf1f8af8a034574b48118e4591976283e"
+        },
+        "FLOWER_VEGETATION_V1_mid": {
+          "file": "flowers-mid.glb",
+          "sha256": "7609f3960ea4345738dfd5e2fb1ff3a1397ecc35d884786604466a4e273ec74c"
+        },
+        "FLOWER_VEGETATION_V1_far": {
+          "file": "flowers-far.glb",
+          "sha256": "5db21d8e2cb6e4f7f7d60bd80c61fc087c4681d7c53bc24959f6bc1ae1a35795"
+        }
+      },
+      "surfaceInputs": {
+        "albedo": true,
+        "normal": true,
+        "roughness": true
+      },
+      "boundaryPolicy": "outer boundaries only; omit shared internal faces"
+    },
+    "soil": {
+      "status": "candidate",
+      "approved": false,
+      "placementReady": false,
+      "assets": {
+        "COMMON_TERRAIN_BASE_V1": {
+          "file": "terrain-base.glb",
+          "sha256": "dc432c1cbf25e36a0090c7fea084fc50f5e3d4f6087bd9b49a77761ab49b9f4e"
+        },
+        "COMMON_TERRAIN_BOUNDARY_V1": {
+          "file": "terrain-boundary.glb",
+          "sha256": "44bdcdb9267a5e74f7ec710b4b7bb2b62ae27cdc28af28c92b6e50bd8831a30a"
+        },
+        "TERRAIN_GRADE_0": {
+          "file": "grade-0.glb",
+          "sha256": "2c7ab09b21e352167c628c4e053e8759ee6b60ee863f1cc35d947a6a2fec4b17"
+        },
+        "TERRAIN_GRADE_15": {
+          "file": "grade-15.glb",
+          "sha256": "44c57d0d1b9769a7f06ea32c2af59555d44bea51b3159d554962bea9c949c8c7"
+        },
+        "TERRAIN_GRADE_30": {
+          "file": "grade-30.glb",
+          "sha256": "76fa7b86602e980b32e992ed6ee97a7c824532197d6c6008f0ec78899a037806"
+        },
+        "TERRAIN_GRADE_60": {
+          "file": "grade-60.glb",
+          "sha256": "5bd1d6c33254943d980b924ebe8c993c78eb888c2582f95fdfc31031a8245691"
+        },
+        "TERRAIN_GRADE_90": {
+          "file": "grade-90.glb",
+          "sha256": "5acb7bee68c0726868df70d2bbe9cc8fb0c705c56aae6cbc5029e018f1bcd614"
+        },
+        "GRASS_VEGETATION_V1_near": {
+          "file": "grass-near.glb",
+          "sha256": "ac106976bbeb34177fd85bb7f6e9380c692d6ab72b8cecc5b0876637637f10a2"
+        },
+        "GRASS_VEGETATION_V1_mid": {
+          "file": "grass-mid.glb",
+          "sha256": "f61825c783270ff131362842fd3a0317725c354a1266fa3770e428b60d387d88"
+        },
+        "GRASS_VEGETATION_V1_far": {
+          "file": "grass-far.glb",
+          "sha256": "b83e09bc5cd4edd0984deed27c0f5169272cc27dd87692216d6643284740c1ba"
+        },
+        "FLOWER_VEGETATION_V1_near": {
+          "file": "flowers-near.glb",
+          "sha256": "686ec96c86366e0cd80ea8181de841fcf1f8af8a034574b48118e4591976283e"
+        },
+        "FLOWER_VEGETATION_V1_mid": {
+          "file": "flowers-mid.glb",
+          "sha256": "7609f3960ea4345738dfd5e2fb1ff3a1397ecc35d884786604466a4e273ec74c"
+        },
+        "FLOWER_VEGETATION_V1_far": {
+          "file": "flowers-far.glb",
+          "sha256": "5db21d8e2cb6e4f7f7d60bd80c61fc087c4681d7c53bc24959f6bc1ae1a35795"
+        }
+      },
+      "surfaceInputs": {
+        "albedo": true,
+        "normal": true,
+        "roughness": true
+      },
+      "boundaryPolicy": "outer boundaries only; omit shared internal faces"
+    }
+  },
+  "approved": false,
+  "placementReady": false
+}
