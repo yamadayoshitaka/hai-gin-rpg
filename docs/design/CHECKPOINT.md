@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 6面地形GLB実材質バインディング・2D寸法検査
+- terrain-scene-binding.mjs（bd1da747）を追加。評価済み面別レイヤーの仮色を6面別Three.jsメッシュ材質へ反映し、材質共有による面間干渉を避けるためcloneを実施。欠損面は例外とする。
+- approved-instance-preview.html（c7e2cb92）で地形GLBロード後にBox3寸法を2D正本 dimensionsM と照合。不一致の場合、植生GLBを配置せず検査を停止。仮色適用面を検査表示。
+- terrain-scene-binding.test.mjs（bcb6afc0）に6面計画・材質独立・欠損面・寸法不一致の4件を追加。package.json（a6f87e69）で統合テストコマンドへ接続。
+- ブラウザでのThree.js実描画・新規Nodeテスト実行・実機性能・PBRテクスチャ・正式承認植生GLB実表示は未検証。GitHub Actions・統合・公開は起動しない。
+
 ## 2026-12-29 — DEV2 6面GLB植生の向き補正
 - face-instance-orientation.mjs（12164a06）を追加。上・前・右・後・左・底の面外法線と、ローカル+Yを法線方向に向けるクォータニオンを定義。
 - approved-instance-preview.html（c4d40af4）でGLB植生の配置時に面別クォータニオンを適用。古い地形GLBロード完了時の世代不一致も防止、成功件数の集計条件を補正。
