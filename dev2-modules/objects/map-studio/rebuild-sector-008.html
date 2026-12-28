@@ -1,5 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 区画008 新3D試験</title><style>body{margin:0;background:#18232b;color:#fff;font:14px sans-serif}#status{position:fixed;top:0;left:0;right:0;padding:12px;background:#10212eea;z-index:2}#stick{position:fixed;left:20px;bottom:20px;width:112px;height:112px;border:2px solid white;border-radius:100%;touch-action:none;z-index:2}#dot{position:absolute;left:38px;top:38px;width:36px;height:36px;border-radius:100%;background:#d5e5ee}canvas{display:block;touch-action:none}</style><div id="status">区画008の2D保存データを確認中</div><div id="stick"><div id="dot"></div></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script><script type="module">
 import * as THREE from 'three';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
 import {readTransfer} from './map-transfer.mjs';
 import {requireRegisteredScreen} from './screen-root-guard.mjs';
 const q=new URLSearchParams(location.search),sector=q.get('sector')||'EL-00-08',layout=q.get('layout')||'erindor-map.json',status=document.getElementById('status');
@@ -22,12 +23,39 @@ for(let z=0;z<=90;z++)for(let x=0;x<=120;x++){const k=z*121+x;pos[k*3]=(x-60)*4;
 for(let z=0;z<90;z++)for(let x=0;x<120;x++){const a=z*121+x,b=a+1,c=a+121,d=c+1;idx.push(a,c,b,b,c,d)}
 const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x7e9d6d,roughness:1,side:THREE.DoubleSide})));
 scene.add(new THREE.HemisphereLight(0xffffff,0x52634d,2));const sun=new THREE.DirectionalLight(0xffebc2,2);sun.position.set(40,100,60);scene.add(sun);
+// DEV origin: assets/characters/Knight.glb (copied into DEV2 publication at build time).
+const avatar=new THREE.Group();scene.add(avatar);
+let avatarState='読込中',mixer=null,walkAction=null;
+new GLTFLoader().load('./models/Knight.glb',gltf=>{
+ const model=gltf.scene;model.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
+ if(!(size.y>0&&Number.isFinite(size.y)))throw Error('人物GLBの寸法不正');
+ const scale=1.8/size.y;model.scale.setScalar(scale);model.position.set(-(bounds.min.x+bounds.max.x)*scale/2,-bounds.min.y*scale,-(bounds.min.z+bounds.max.z)*scale/2);
+ avatar.add(model);avatarState='DEV騎士GLB';
+ if(gltf.animations?.length){mixer=new THREE.AnimationMixer(model);walkAction=mixer.clipAction(gltf.animations.find(a=>/walk|run/i.test(a.name))||gltf.animations[0]);}
+},undefined,e=>{avatarState='人物GLB読込失敗';console.error(e)});
 function height(x,z){const gx=Math.max(0,Math.min(119.999,x/4+60)),gz=Math.max(0,Math.min(89.999,z/4+45)),ix=Math.floor(gx),iz=Math.floor(gz),u=gx-ix,v=gz-iz,k=iz*121+ix;return h[k]*(1-u)*(1-v)+h[k+1]*u*(1-v)+h[k+121]*(1-u)*v+h[k+122]*u*v}
 let x=0,z=0,yaw=0,pitch=0,axisX=0,axisZ=0,prev=performance.now();const stick=document.getElementById('stick'),dot=document.getElementById('dot');let sid=null;
 function stickMove(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dz=e.clientY-r.top-r.height/2,d=Math.max(1,Math.hypot(dx,dz));axisX=dx/d*Math.min(1,d/45);axisZ=dz/d*Math.min(1,d/45);dot.style.transform='translate('+axisX*35+'px,'+axisZ*35+'px)'}
 stick.onpointerdown=e=>{sid=e.pointerId;stick.setPointerCapture(sid);stickMove(e)};stick.onpointermove=e=>{if(e.pointerId===sid)stickMove(e)};stick.onpointerup=stick.onpointercancel=()=>{sid=null;axisX=axisZ=0;dot.style.transform=''};
 let lid=null,lx=0,ly=0;renderer.domElement.onpointerdown=e=>{lid=e.pointerId;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture(lid)};renderer.domElement.onpointermove=e=>{if(lid!==e.pointerId)return;yaw-=(e.clientX-lx)*.004;pitch=Math.max(-1.1,Math.min(1.1,pitch-(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY};renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>lid=null;
 window.onresize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};
-function frame(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;const forward=-axisZ,right=axisX,dx=(Math.sin(yaw)*forward+Math.cos(yaw)*right)*4*dt,dz=(-Math.cos(yaw)*forward+Math.sin(yaw)*right)*4*dt,nx=Math.max(-239,Math.min(239,x+dx)),nz=Math.max(-179,Math.min(179,z+dz));if(Math.abs(height(nx,nz)-height(x,z))<.8){x=nx;z=nz}camera.position.set(x,height(x,z)+1.7,z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);renderer.render(scene,camera);status.textContent='新3D実データ '+sector+' | 10800セル | 景観 '+(placements.length-cells.length)+'件（表示未接続） | 地上高度 '+camera.position.y.toFixed(1)+'m';requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
+ const forward=-axisZ,right=axisX,dx=(Math.sin(yaw)*forward+Math.cos(yaw)*right)*4*dt,dz=(-Math.cos(yaw)*forward+Math.sin(yaw)*right)*4*dt;
+ const nx=Math.max(-239,Math.min(239,x+dx)),nz=Math.max(-179,Math.min(179,z+dz));
+ if(Math.abs(height(nx,nz)-height(x,z))<.8){x=nx;z=nz}
+ const ground=height(x,z);avatar.position.set(x,ground,z);
+ const moving=Math.hypot(axisX,axisZ)>.08;
+ if(moving){avatar.rotation.y=Math.atan2(dx,dz);if(walkAction&&!walkAction.isRunning())walkAction.play();}
+ else if(walkAction?.isRunning())walkAction.stop();
+ if(mixer&&moving)mixer.update(dt);
+ const distance=5.5,eye=1.55,tilt=Math.max(-.55,Math.min(.75,pitch));
+ const tx=x-Math.sin(yaw)*distance*Math.cos(tilt),tz=z+Math.cos(yaw)*distance*Math.cos(tilt);
+ camera.position.set(tx,Math.max(height(tx,tz)+.45,ground+eye+2.2+Math.sin(tilt)*distance),tz);
+ camera.lookAt(x,ground+eye,z);
+ renderer.render(scene,camera);
+ status.textContent='新3D三人称 '+sector+' | '+avatarState+' | 足元 '+ground.toFixed(1)+'m | 視点 '+camera.position.y.toFixed(1)+'m';
+ requestAnimationFrame(frame)
+}requestAnimationFrame(frame);
 }catch(e){status.textContent='新3D停止：'+e.message;console.error(e)}
 </script></html>
