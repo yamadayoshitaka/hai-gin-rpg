@@ -347,3 +347,5 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateM
 
 
 // DEV2 preview publication checkpoint: 2026-12-28.
+
+// Integration retry after sector regression repair.
