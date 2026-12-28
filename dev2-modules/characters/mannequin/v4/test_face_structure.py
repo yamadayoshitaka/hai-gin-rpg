@@ -47,6 +47,16 @@ def main():
     n=np.zeros((3,3));d=n.copy();d[0,2]=.002;d[1,2]=.004;d[2,0]=100.
     a0=np.array([[1.,2.,3.]])
     assert np.allclose(transfer_attachment_delta(n,d,a0,[[0,1]],[[.25,.75]]),[[1.,2.,3.0035]])
+    # Local mouth/nose controls must be effective without moving eyelid rims
+    # or unrelated auxiliary source geometry.
+    all_rims=np.asarray([i for side in RIM_IDS.values() for ring in side.values() for i in ring],dtype=int)
+    for region in ('mouth','nose'):
+        for key,(lo,hi,default) in SCHEMA[region].items():
+            for value in (lo,hi):
+                q=deform(world,ids,{region:{key:value}})
+                assert np.max(np.abs(q[all_rims]-world[all_rims]))<1e-12, (region,key,'eye leakage')
+                assert np.array_equal(q[helper],world[helper]), (region,key,'helper leakage')
+                assert np.max(np.abs(q-world))>1e-9, (region,key,'inactive control')
     # Compare triangle normals on same original cage, using identical topology.
     tris=np.asarray([t for face in faces for t in [(face[0],face[i],face[i+1]) for i in range(1,len(face)-1)]])
     def cross(positions):
