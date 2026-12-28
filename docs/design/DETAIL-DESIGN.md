@@ -1,4 +1,4 @@
-## 2026-12-29 — エリンドル仮承認・面別2D保存検査（DEV2限定）
+- 2026-12-29 V4追記: c778549で口角高さ制御が口中心線付近で不活性になる式を局所絶対変位へ修正。043faabで口/鼻の各極値が非ゼロ変形を生み、眼瞼リムと補助OBJ頂点を変形させないことを検査する回帰コードを追加。テスト未実行、実GLB/Blender/95%回帰未検証、Actions未起動。\n## 2026-12-29 — エリンドル仮承認・面別2D保存検査（DEV2限定）
 - 監査起点 78ecd27d4421e9bf728abfa5e151f9cbab92c2f3、統合 dev2 f121b739258bf3ca7843875a73808881ecdcbc1a。統合Run 52394997718 failure（未登録 P1_FOREST_GRASS_V1 等）、object graph 52394997699 failure（旧map-studio/index.html欠落ほか）、parallel audit 52394997719 failure（guardrail登録0件）。前回公開Run 52382639855 successは新HEADの公開証拠ではない。
 - 現行台帳は木6件＋共通ベース2件。f793a467で木以外の地形台帳を明示撤去し原本素材を保護、15b14a15で旧2D/3D画面を明示撤去。旧UI・旧資産を無断復元せず、800区画定義の維持と新規面別配置接続を優先。全800区画の保存済み2D正本ではない。
 - コードコミット 4c05b87d0d52b963d631139384bd54a392c3fd5f。COMMON_TERRAIN_LAYERED_V1のみ temporaryApproval=true/placementReady=true、approved=false/photorealApproved=false/active=false、正式品質フラグ不変。GitHub GLB blob 26246ada1d1126d47a7df919fd8afa5ad28b43bf を実取得、実体5028 bytes、glTF v2長一致、六面名確認、SHA256 e63c195a8ddfa1161888b2b1648a77c70852a41e4be55bd90adaa41634ac0cbf。旧CHECKPOINT記載4004 bytesとは異なる現行実測。
