@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 地形6面PBRテクスチャ使用可否ゲート
+- terrain-pbr-gate.mjs（4565636c）追加。6面の有効PBRレイヤーごとに台帳照合、正式承認・写実承認・仮承認除外、baseColor/normal/roughness の3マップ存在と安全な相対パスを検査。複数有効PBRレイヤーは未実装のレイヤー合成が必要として拒否。
+- approved-instance-preview.html（e8819383）に6面別PBR使用可否と未接続理由を表示。仮色GLBは継続し、未承認素材を貼付しない。
+- terrain-pbr-gate.test.mjs（27344664）4件を追加し、package.json（1cd38cb3）へ統合。テスト実行は未実施。
+- 実PBRテクスチャ貼付、画像生成、シームレス/品質審査、実ブラウザ描画、Pixel実測、正式承認は未完了。GitHub Actions・統合・公開は起動していない。
+
 ## 2026-12-29 — DEV2 6面地形GLB実材質バインディング・2D寸法検査
 - terrain-scene-binding.mjs（bd1da747）を追加。評価済み面別レイヤーの仮色を6面別Three.jsメッシュ材質へ反映し、材質共有による面間干渉を避けるためcloneを実施。欠損面は例外とする。
 - approved-instance-preview.html（c7e2cb92）で地形GLBロード後にBox3寸法を2D正本 dimensionsM と照合。不一致の場合、植生GLBを配置せず検査を停止。仮色適用面を検査表示。
