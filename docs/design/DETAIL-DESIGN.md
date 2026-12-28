@@ -815,3 +815,8 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - `dev2-modules/objects/map-studio/rebuild.test.mjs` に草GLB near/mid/far実体ヘッダ・長さ、仮承認/正式未承認、walkable維持、P1_SOIL_WATER_V1参照保護を確認する回帰を追加（416d194e）。
 - `.github/workflows/dev2-integrate.yml` のpush監視対象に`rebuild.test.mjs`を追加（29784d6d）。統合Run 52292653142 起動を確認。統合成功時のみdev2へ同期し、DEV2_PUBLISH_TOKEN存在時のみ公開dispatchする既存fail-closed契約を維持。
 - **未確認**: Run 52292653142 の最終結果、dev2統合コミット、Pages公開実画面、端末描画/歩行。エリンドル2D正本は今回未保存（配置変更なし）。統合成功と公開成功は別判定。
+
+## 2026-12-28 DEV2 統合成功・公開ジョブ起動確認
+- 統合Run 52293275560 completed/success。Import isolated module payloads と Request immediate DEV2 Pages publication の両ステップ成功。
+- 統合ブランチdev2 HEAD 6d1723d73ebf7d2a175eccecfb01ad8bb4ac0edb。草・土32 GLBはdev2-objects登録済み、草P1_GRASS_SOIL_V1仮承認上書き済み。テスト修正SHA 06305575。
+- 公開先`yamadayoshitaka/hai-gin-rpg-dev2`のPublish DEV2 Run 52293427603 が起動（確認時in_progress）。**公開成功・実3D画面/歩行・Pixel 8a QAは未確認**。2D正本の配置座標・標高・衝突は今回変更せず。
