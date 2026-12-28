@@ -14,6 +14,7 @@ import {faceInstancePreview} from './face-uv-placement.mjs';
 import {resolveApprovedFaceInstances} from './face-instance-gate.mjs';
 import {faceQuaternion} from './face-instance-orientation.mjs';
 import {terrainScenePlan,applyTerrainScenePlan,assertTerrainDimensions} from './terrain-scene-binding.mjs';
+import {resolveTerrainPBR} from './terrain-pbr-gate.mjs';
 const status=document.querySelector('#status'),details=document.querySelector('#details'),container=document.querySelector('#viewport');
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));container.append(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#303740');scene.add(new THREE.HemisphereLight(0xffffff,0x657080,2));
@@ -37,6 +38,7 @@ async function refresh(){
   const evaluated=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
   const candidates=faceInstancePreview(evaluated);
   const gated=resolveApprovedFaceInstances(candidates,registry);
+  const pbr=resolveTerrainPBR(evaluated,registry);
   // The terrain itself is a read-only candidate for quality inspection, never world placement.
   const terrain=registry.items.find(x=>x.id==='COMMON_TERRAIN_LAYERED_V1');
   if(terrain?.candidateModel!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('terrain candidate GLB registry mismatch');
@@ -67,7 +69,7 @@ async function refresh(){
   if(run!==generation)return;
   const ok=results.filter(x=>x.status==='fulfilled'&&x.value!==null).length,failed=results.length-ok;
   status.textContent='地形GLB検査表示 / 植生: 承認済み配置 '+ok+'件、読込失敗 '+failed+'件、未承認等で除外 '+denied.length+'件。正式配置・品質承認ではありません。';
-  details.textContent='地形GLB面別仮材質: '+appliedFaces.join(', ')+'（PBRテクスチャ未実装）\n'+gated.map(x=>x.face+'/'+x.layerId+' : '+(x.renderable?'承認済み '+x.modelPath:'描画禁止 '+x.reason)).join('\n')||'配置候補なし';
+  details.textContent='地形GLB面別仮材質: '+appliedFaces.join(', ')+'（PBRテクスチャ未実装）\n'+Object.entries(pbr).map(([face,entry])=>'PBR '+face+': '+(entry.ready?'承認済み素材あり（貼付未実装）':'未接続 '+entry.reason)).join('\n')+'\n'+gated.map(x=>x.face+'/'+x.layerId+' : '+(x.renderable?'承認済み '+x.modelPath:'描画禁止 '+x.reason)).join('\n')||'配置候補なし';
   const distance=Math.max(config.dimensionsM.width,config.dimensionsM.depth,config.dimensionsM.height)*2;
   camera.position.set(distance,distance*.8,distance);controls.target.set(0,-config.dimensionsM.height/2,0);controls.update();
  }catch(error){if(run===generation){status.textContent='検査失敗: '+error.message;console.error(error);}}
