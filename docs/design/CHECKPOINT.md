@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 6面地形＋正式承認済み植生の実GLB検査ビューア
+- dev2-modules/objects/map-tiles/common-terrain-base/approved-instance-preview.html を追加（7fd56391）。Three.js GLTFLoader/OrbitControlsで登録済み地形GLBを読み込み、face-layer-runtime→face-uv-placement→face-instance-gate で選別した正式承認済み植生GLBを3D座標に読み込み配置する読取専用シーンを実装。
+- 個別 viewer.html に専用ビューアへの導線を追加（b5c0743f）。approved-instance-preview.test.mjs を追加（529ed4ce）、package.json の test:dev2-terrain-face に接続（ccebafc2）。
+- 既存台帳に正式承認済み植生は0件。実GLB植生配置の動作実証は未達。新ビューアのブラウザ起動、CDN接続、GLBレンダリング、4件の新規テスト実行は未検証。Actions・統合・公開は未実行。
+- 次：ブラウザで地形GLBを表示確認、正式承認済み植生GLBが存在する時だけ配置・LOD・負荷を実測、PBR表面・3D植生の写実審査。未承認候補の配置は禁止。
+
 ## 2026-12-29 — DEV2 面内植生GLB承認ゲート修正・即時ローカル検証
 - 最新台帳のモデル参照キーは activeModel / candidateModel。face-instance-gate.mjs を activeModel 優先へ修正、candidateModel 自動採用を禁止、status=approved・temporaryApproval!==true・approved・photorealApproved・active・placementReady・modelAvailability=verified と安全パスを要求（9c09cde9）。
 - face-instance-gate.test.mjs を activeModel 形式・仮承認拒否・candidateModel フォールバック拒否へ修正（e3faf75c）。
