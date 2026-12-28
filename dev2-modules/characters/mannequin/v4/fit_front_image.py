@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from PIL import Image, ImageOps, ImageDraw
 from intake_front_image import intake
-from front_metric_v4 import read_front, compare_front, overlay, TARGET
+from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics
 from landmarks_v4 import LandmarkFailure
 import hairline_v4
 
@@ -48,6 +48,23 @@ def proposals(best,defs,axis,step,seen):
         p=dict(best);p[axis]=val;key=fingerprint(p)
         if key not in seen:
             seen.add(key);yield p
+
+def shape_diagnostics(reference, rendered, metric):
+    dense=dense_boundary_metrics(reference,rendered,metric["alignment"])
+    groups={"eyes":("left_eye","right_eye"),"nose":("nose",),"mouth":("outer_lip","inner_lip"),"contour":("jaw",)}
+    for group,names in groups.items():
+        for name in names:
+            d=dense["regions"][name]
+            parts=[max(0.,1.-d["boundary_mean_error_ipd"]),max(0.,1.-d["turn_angle_error"])]
+            if "area_agreement" in d:
+                parts.append(d["area_agreement"] if d["area_agreement"] is not None else 0.)
+            metric["region_scores"][group]=min(metric["region_scores"][group],*parts)
+    metric["landmark_only_score"]=metric["score"]
+    metric["score"]=min(metric["region_scores"].values())
+    metric["target_met"]=bool(metric["target_met"] and metric["score"]>=TARGET)
+    metric["dense_boundary"]=dense
+    metric["method"]="landmark and dense boundary proxy; not appearance approval"
+    return metric
 
 def rank(metric):
     return (bool(metric["target_met"]),metric["score"],-metric["worst_point_error"],-metric["landmark_mean"])
@@ -137,7 +154,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                   ROOT/"render_front_glb.py","--",folder/"candidate.glb",folder/"bald.png",
                   "--hide-hair","--samples","64","--threads",str(max(1,4//jobs))],folder/"render.log")
             report=json.loads((folder/"numeric.json").read_text())
-            metrics=compare_front(ref_pts,read_front(folder/"bald.png")) if score else None
+            metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png"))) if score else None
             if metrics:write(folder/"metrics.json",metrics)
             return {"values":values,"actual":{k:report["applied_values"][k] for k in values},
                     "metric":metrics,"folder":folder}
@@ -239,14 +256,15 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         call(["blender","-b","-t","4","--python-exit-code","1","-P",ROOT/"render_front_glb.py",
               "--",out/"best.glb",out/"front_no_hair.png","--hide-hair","--samples","64","--weight-report",out/"blender_weights.json"],out/"final_render.log")
         if ref_pts is not None:
-            final=compare_front(ref_pts,read_front(out/"front_no_hair.png"))
+            final=shape_diagnostics(ref,out/"front_no_hair.png",compare_front(ref_pts,read_front(out/"front_no_hair.png")))
             write(out/"final_metrics.json",final)
             result.update(score=final["score"],target_met=final["target_met"],
                           state="target_met_review_only" if final["target_met"] else "bounded_target_not_met")
             # Landmark agreement is not an appearance approval. Fail closed until independent
             # contour, material and exported-artifact visual checks are implemented and validated.
-            result["landmark_target_met"]=bool(final["target_met"])
-            result["landmark_score"]=final["score"]
+            result["landmark_target_met"]=bool(final["landmark_only_score"]>=TARGET and final["worst_point_error"]<=.10)
+            result["landmark_score"]=final["landmark_only_score"]
+            result["boundary_proxy_score"]=final["score"]
             result["appearance_score"]=None
             result["appearance_gate"]="not_validated"
             result["target_met"]=False
