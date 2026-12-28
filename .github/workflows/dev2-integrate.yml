@@ -52,6 +52,8 @@ on:
       - 'dev2-modules/objects/map-studio/erindor-908.test.mjs'
       - 'dev2-modules/objects/unified/engine/nature/**'
       - 'dev2-modules/objects/map-studio/rebuild.test.mjs'
+      - 'dev2-modules/objects/map-studio/rebuild-sector-008.html'
+      - 'dev2-modules/objects/map-studio/rebuild-sector-008.test.mjs'
       - 'dev2-modules/objects/map-studio/field-construction.test.mjs'
       - 'dev2-modules/objects/map-studio/terrain.mjs'
       - 'dev2-modules/objects/map-studio/terrain.test.mjs'
@@ -149,6 +151,7 @@ jobs:
           PY
           node dev2/objects/verify-object-glbs.mjs
           node --test dev2/objects/map-studio/field-construction.test.mjs
+          node --test dev2/objects/map-studio/rebuild-sector-008.test.mjs
           node dev2/objects/map-studio/erindor-908.test.mjs
           # Fail closed on all registered GLB references before integration/publication.
           # Run candidate-review and 2D approval isolation tests even when the release gate correctly blocks publication.
