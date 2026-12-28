@@ -13,7 +13,8 @@ export function createLandSector(id,assets){
  for(let z=0;z<90;z++)for(let x=0;x<120;x++){
   const c=field.cell(s,x,z);
   if(!assets.has(c.tileId))throw Error('unregistered asset '+c.tileId);
-  placements.push({...c,assetId:c.tileId,height:c.cornerHeightsM.reduce((a,b)=>a+b,0)/4,rotation:0,layer:0,scale:[1,1,1]});
+  const height=c.cornerHeightsM.reduce((a,b)=>a+b,0)/4;const h=c.cornerHeightsM;
+  placements.push({...c,assetId:c.tileId,height,cornerOffsetsM:[h[0]-height,h[1]-height,h[3]-height,h[2]-height],rotation:0,layer:0,scale:[1,1,1]});
  }
  return placements;
 }
