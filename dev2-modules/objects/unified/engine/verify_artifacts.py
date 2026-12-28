@@ -43,6 +43,9 @@ for item in rows:
                 assert len(raw)>=12 and raw[:4]==b'glTF', (ident,level)
                 assert struct.unpack('<II',raw[4:12])==(2,len(raw)), (ident,level)
             continue
+        if item.get('assetType')=='terrain_base' and not item.get('candidateModel'):
+            assert item.get('placementReady') is False and item.get('approved') is False, ident
+            continue
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
         assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident
