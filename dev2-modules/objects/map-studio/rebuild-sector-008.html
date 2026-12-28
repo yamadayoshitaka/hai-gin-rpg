@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {readTransfer} from './map-transfer.mjs';
 const q=new URLSearchParams(location.search),sector=q.get('sector')||'EL-00-08',layout=q.get('layout')||'erindor-map.json',status=document.getElementById('status');
-if(!/^(?:EL-\\d{2}-\\d{2}|IS-[a-z]+-\\d{1,2})$/.test(sector)||!/^[\\w-]+\\.json$/.test(layout))throw Error('invalid sector/layout');
+if(!/^(?:EL-\d{2}-\d{2}|IS-[a-z]+-\d{1,2})$/.test(sector)||!/^[\w-]+\.json$/.test(layout))throw Error('invalid sector/layout');
 try{
 const key='dev2-erindor-908-v1-viewer:'+layout+':'+sector;
 const data=await readTransfer(key),placements=data?.sourcePlacements??data?.placements;
