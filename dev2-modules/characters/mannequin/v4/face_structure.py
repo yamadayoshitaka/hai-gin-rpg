@@ -130,6 +130,13 @@ def deform(world,body_ids,config):
     ala=fade(abs(nz+.65),.08,.22)
     result[:,0]+=x*(n["bridge_width"]*bridge+n["ala_width"]*ala)*nose_support
     result[:,2]+=ipd*n["tip_height"]*.15*ala*nose_support
+    # The pinned OBJ includes helper/eyelash/oral vertices. Never deform
+    # non-skin source vertices implicitly: accessories need explicit binding.
+    skin_mask=np.zeros(len(old),dtype=bool)
+    if body_ids.ndim!=1 or np.any(body_ids<0) or np.any(body_ids>=len(old)):
+        raise ValueError("Invalid body vertex indices")
+    skin_mask[body_ids]=True
+    result[~skin_mask]=old[~skin_mask]
     if not np.isfinite(result).all():raise ValueError("Nonfinite face cage")
     return result
 
