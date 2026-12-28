@@ -160,6 +160,29 @@ def audit_local_controls(world, body_ids, protected_regions, tolerance=1e-8):
             report[region+"."+key]=trials
     return {"controls":report,"pass":all(t["pass"] for ts in report.values() for t in ts)}
 
+def transfer_attachment_delta(neutral, deformed, attachment, anchor_ids, weights):
+    """Transfer skin displacement to independently bound lash/brow roots.
+    Anchor IDs and normalized interpolation weights are fixed at bind time.
+    Never rebind to nearest vertices after deformation.
+    """
+    neutral=np.asarray(neutral,dtype=float)
+    deformed=np.asarray(deformed,dtype=float)
+    attachment=np.asarray(attachment,dtype=float)
+    ids=np.asarray(anchor_ids)
+    w=np.asarray(weights,dtype=float)
+    if neutral.shape!=deformed.shape or neutral.ndim!=2 or neutral.shape[1]!=3:
+        raise ValueError("Invalid skin topology")
+    if attachment.ndim!=2 or attachment.shape[1]!=3 or ids.ndim!=2 or ids.shape!=w.shape or ids.shape[0]!=len(attachment) or ids.shape[1]==0:
+        raise ValueError("Invalid attachment binding")
+    if not np.issubdtype(ids.dtype,np.integer) or np.any(ids<0) or np.any(ids>=len(neutral)):
+        raise ValueError("Invalid anchor indices")
+    if not np.isfinite(w).all() or np.any(w<0) or not np.allclose(w.sum(axis=1),1.,atol=1e-7,rtol=0):
+        raise ValueError("Invalid attachment weights")
+    result=attachment+np.sum((deformed-neutral)[ids]*w[:,:,None],axis=1)
+    if not np.isfinite(result).all():
+        raise ValueError("Invalid attachment displacement")
+    return result
+
 def metrics(world):
     out={}
     for side in RIM_IDS:
