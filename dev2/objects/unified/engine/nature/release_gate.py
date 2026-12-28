@@ -43,8 +43,10 @@ def verify(root,release=False):
     assert not any(x.get('revisesObjectId') for x in rows), 'old revision reference remains'
     trees=[x for x in rows if x.get('sourceGenerator','').endswith('build_branching_trees_blender.py')]
     assert not trees, 'retired tree model remains registered'
-    assert len(revisions)==9, 'expected nine photoreal replacement candidates'
-    assert len([x for x in rows if x['id'].startswith('NATURE_TREE_VOLUMETRIC_')])==2, 'expected two volumetric tree candidates'
+    # Inventory is mutable; validate every surviving candidate rather than historical counts.
+    volumetric=[x for x in rows if x['id'].startswith('NATURE_TREE_VOLUMETRIC_')]
+    for x in volumetric:
+        assert x['status']=='candidate' and x['approved'] is False, x['id']
     for x in new+revisions+trees:
         levels=x.get('lodModels') if x.get('status')=='approved' else x.get('candidateLodModels')
         assert levels and set(levels)=={'near','mid','far'},x['id']

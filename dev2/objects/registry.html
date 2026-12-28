@@ -20,7 +20,11 @@ try { graph=buildObjectGraph(data,{files:[]}); }
 catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
-const items=data.items.filter(valid);
+// Erindor 200-sector inventory: show P1 world map chips and tree-related assets only.
+// Keep other registry entries intact for dependencies, QA history and rollback.
+const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id);
+const items=data.items.filter(x=>valid(x)&&erindor200Visible(x));
+const hiddenCount=data.items.filter(x=>valid(x)&&!erindor200Visible(x)).length;
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
@@ -35,7 +39,7 @@ for(const g of counts.keys()){const o=document.createElement('option');o.value=g
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent=rows.length+' / '+items.length+' 件（未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
+status.textContent=rows.length+' / '+items.length+' 件（エリンドル200区画用＋木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
 for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;

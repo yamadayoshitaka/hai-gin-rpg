@@ -1,7 +1,7 @@
 // Shared registered PBR texture atlas. The index grid is derived from the compiled 2D source.
 // No generated albedo, per-object IDs, or fallback geometry.
 import * as THREE from 'three';
-export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sharedAtlas=null){
+export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sharedAtlas=null,own=null){
  const ids=[...materials.keys()].sort(),n=Math.ceil(Math.sqrt(ids.length));if(ids.length<2||n>4||!compiled?.walkCells||!compiled.width||!compiled.height||!(compiled.cellSizeM>0))return null;
  // Reject stale ground IDs. Registered water cells have independent water geometry and intentionally map to index 0, never a substituted ground material.
  const lookup=new Map(ids.map((id,i)=>[id,i+1]));
@@ -16,12 +16,12 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
    ctx.fillStyle=fill(mat);ctx.fillRect(x,y,size,size);
    if(image){ctx.save();ctx.beginPath();ctx.rect(x,y,size,size);ctx.clip();for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)ctx.drawImage(image,x+gutter+dx*inner,y+gutter+dz*inner,inner,inner);ctx.restore();}
   }
-  const t=new THREE.CanvasTexture(canvas);t.flipY=false;t.colorSpace=space;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;canvases[key]=t;return t;
+  const t=new THREE.CanvasTexture(canvas);if(own)own(t);t.flipY=false;t.colorSpace=space;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;canvases[key]=t;return t;
  };
  const map=sharedAtlas?.map??make('map',m=>'#'+m.color.getHexString(),THREE.SRGBColorSpace),normal=sharedAtlas?.normalMap??make('normalMap',()=> '#8080ff',THREE.NoColorSpace),rough=sharedAtlas?.roughnessMap??make('roughnessMap',m=>'rgb(255,'+Math.round((m.roughness??1)*255)+',0)',THREE.NoColorSpace);
  const data=sharedAtlas?null:new Uint8Array(compiled.width*compiled.height*4);
  if(data)for(const [i,cell] of compiled.walkCells.entries()){data[i*4]=lookup.get(cell?.tile)||0;data[i*4+3]=255;}
- const index=sharedAtlas?.userData.terrainIndex??new THREE.DataTexture(data,compiled.width,compiled.height);if(!sharedAtlas){index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;}
+ const index=sharedAtlas?.userData.terrainIndex??new THREE.DataTexture(data,compiled.width,compiled.height);if(!sharedAtlas){if(own)own(index);index.minFilter=index.magFilter=THREE.NearestFilter;index.generateMipmaps=false;index.needsUpdate=true;}
  const mat=new THREE.MeshStandardMaterial({map,normalMap:normal,roughnessMap:rough,roughness:1,metalness:0,normalScale:new THREE.Vector2(.8,.8)});
  mat.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{terrainIndex:{value:index},terrainGrid:{value:new THREE.Vector2(compiled.width,compiled.height)},terrainCell:{value:compiled.cellSizeM},terrainAtlas:{value:n},overlayTerrainId:{value:overlayIndex},straightTerrainIds:{value:new THREE.Vector4(...straightIndices)}});
@@ -77,6 +77,7 @@ export function terrainBlendMaterial(compiled, materials, fixedAssetId=null, sha
  };
  mat.customProgramCacheKey=()=> 'dev2-registered-pbr-v19-continuous-warp-'+(fixedIndex??'ground');
  mat.userData.terrainIndex=index;
- if(!sharedAtlas)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
+ if(!sharedAtlas&&!own)mat.addEventListener('dispose',()=>{index.dispose();map.dispose();normal.dispose();rough.dispose();});
  return mat;
 }
+

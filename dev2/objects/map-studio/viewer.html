@@ -128,7 +128,10 @@ try{
  if(maps.length!==1)throw Error('唯一の2D配置原本が必要です');
  const layout=maps[0].layoutPath;
  if(!/^[A-Za-z0-9_-]+[.]json$/.test(layout)||(params.has('layout')&&params.get('layout')!==layout))throw Error('未登録マップパス');
- const transferred=params.get('editor')==='1'?await readTransfer(mapTransferKey(layout)):null;
+ const sector=params.get('sector')||'';
+ if(sector&&!/^(?:EL-\d{2}-\d{2}|IS-(?:ice|star|dragon|wind|jade|azure|lamp|lost)-\d{1,2})$/.test(sector))throw Error('不正な陸地区画');
+ const transferKey=sector?'dev2-erindor-908-v1-viewer:'+layout+':'+sector:mapTransferKey(layout);
+ const transferred=params.get('editor')==='1'?await readTransfer(transferKey):null;
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const registry=await fetch('../registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('共通マスタ HTTP '+r.status);return r.json()});
  const assets=mapPreviewObjects(registry);const persons=registry.items.filter(a=>a.domain==='person'&&a.viewerEnabled===true&&a.active!==false&&!['retired','deleted','disabled'].includes(a.status)).flatMap(a=>{
@@ -167,12 +170,19 @@ try{
  const sourceLabel=document.createElement('div');sourceLabel.id='erindor-source-proof';sourceLabel.style.cssText='padding:5px 12px;font-size:13px;color:#b7f5d4;background:#18302d';sourceLabel.textContent='エリンドル再構成（初期28件）／読み込んだ配置 '+source.placements.length+' 件／'+(params.get('editor')==='1'?'2D保存データ':'GitHub正本');document.querySelector('header')?.after(sourceLabel);
  const data=compilePlacements(source.placements,assets,{width:source.width,height:source.height,cellSizeM:source.cellSizeM,world:source.world});
  if(data.diagnostics.length)throw Error('2D・共通マスタ不整合: '+JSON.stringify(data.diagnostics.slice(0,3)));
+ if(sector&&params.get('editor')==='1'){const scenery=await readTransfer('dev2-erindor-908-v1-scenery:'+layout+':'+sector);if(scenery?.manifest?.centerId===sector)data.scenery=scenery;}
  attachPerson(data);
  const result=await showCompiled(scene,data);await showWeather(data.world);
  loadingStep(95,'操作とカメラを準備中…');
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
  if(walkButton){const walkResult=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-test-button',eventId:'press'});const started=walkResult.ok&&walkResult.started;status.textContent=(started?'移動試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
  else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
+if(sector&&params.get('editor')==='1'&&walkButton){
+ const [mainland,islands]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json'].map(path=>fetch('./'+path).then(r=>{if(!r.ok)throw Error('sector master unavailable');return r.json()})));
+ const sectors=[...mainland.sectors,...islands.islands.flatMap(i=>i.sectors)];
+ if(typeof result.connectSectors!=='function')console.warn('sector runtime bundle not rebuilt');
+ else await result.connectSectors({sectors,layout,assets,sectorId:sector});
+}
 loadingStep(100,'読み込み完了');await finishLoading();
 }catch(e){loadingStep(0,'読み込み失敗: '+e.message);loadingOverlay.hidden=false;loadingOverlay.querySelector('#loading-panel').insertAdjacentHTML('beforeend','<button id="loading-retry" type="button">再試行</button>');document.getElementById('loading-retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>

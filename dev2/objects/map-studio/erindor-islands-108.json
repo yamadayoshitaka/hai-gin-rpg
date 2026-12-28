@@ -1,0 +1,1054 @@
+{
+  "version": 1,
+  "sectorCount": 108,
+  "islands": [
+    {
+      "id": "ice",
+      "name": "氷霧島",
+      "peakM": 850,
+      "sectors": [
+        {
+          "id": "IS-ice-1",
+          "x": -5,
+          "z": -3,
+          "elevationM": 850,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-2",
+          "x": -5,
+          "z": -4,
+          "elevationM": 680,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-3",
+          "x": -6,
+          "z": -3,
+          "elevationM": 680,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-4",
+          "x": -4,
+          "z": -3,
+          "elevationM": 680,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-5",
+          "x": -5,
+          "z": -2,
+          "elevationM": 680,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-6",
+          "x": -6,
+          "z": -4,
+          "elevationM": 610,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-7",
+          "x": -4,
+          "z": -4,
+          "elevationM": 610,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-8",
+          "x": -6,
+          "z": -2,
+          "elevationM": 610,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-9",
+          "x": -4,
+          "z": -2,
+          "elevationM": 610,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-10",
+          "x": -5,
+          "z": -5,
+          "elevationM": 510,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-11",
+          "x": -7,
+          "z": -3,
+          "elevationM": 510,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-ice-12",
+          "x": -3,
+          "z": -3,
+          "elevationM": 128,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "ice-tower"
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "name": "天星島",
+      "peakM": 600,
+      "sectors": [
+        {
+          "id": "IS-star-1",
+          "x": 32,
+          "z": -4,
+          "elevationM": 600,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-2",
+          "x": 32,
+          "z": -5,
+          "elevationM": 480,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-3",
+          "x": 31,
+          "z": -4,
+          "elevationM": 480,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-4",
+          "x": 33,
+          "z": -4,
+          "elevationM": 480,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-5",
+          "x": 32,
+          "z": -3,
+          "elevationM": 480,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-6",
+          "x": 31,
+          "z": -5,
+          "elevationM": 430,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-7",
+          "x": 33,
+          "z": -5,
+          "elevationM": 430,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-star-8",
+          "x": 31,
+          "z": -3,
+          "elevationM": 90,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "star-tower"
+        }
+      ]
+    },
+    {
+      "id": "dragon",
+      "name": "黒竜島",
+      "peakM": 1200,
+      "sectors": [
+        {
+          "id": "IS-dragon-1",
+          "x": 36,
+          "z": 15,
+          "elevationM": 1200,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-2",
+          "x": 36,
+          "z": 14,
+          "elevationM": 960,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-3",
+          "x": 35,
+          "z": 15,
+          "elevationM": 960,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-4",
+          "x": 37,
+          "z": 15,
+          "elevationM": 960,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-5",
+          "x": 36,
+          "z": 16,
+          "elevationM": 960,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-6",
+          "x": 35,
+          "z": 14,
+          "elevationM": 861,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-7",
+          "x": 37,
+          "z": 14,
+          "elevationM": 861,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-8",
+          "x": 35,
+          "z": 16,
+          "elevationM": 861,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-9",
+          "x": 37,
+          "z": 16,
+          "elevationM": 861,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-10",
+          "x": 36,
+          "z": 13,
+          "elevationM": 720,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-11",
+          "x": 34,
+          "z": 15,
+          "elevationM": 720,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-12",
+          "x": 38,
+          "z": 15,
+          "elevationM": 720,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-13",
+          "x": 36,
+          "z": 17,
+          "elevationM": 720,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-14",
+          "x": 35,
+          "z": 13,
+          "elevationM": 663,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-15",
+          "x": 37,
+          "z": 13,
+          "elevationM": 663,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-dragon-16",
+          "x": 34,
+          "z": 14,
+          "elevationM": 180,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "dragon-dungeon"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "name": "風待島",
+      "peakM": 150,
+      "sectors": [
+        {
+          "id": "IS-wind-1",
+          "x": -7,
+          "z": 18,
+          "elevationM": 150,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-2",
+          "x": -7,
+          "z": 17,
+          "elevationM": 120,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-3",
+          "x": -8,
+          "z": 18,
+          "elevationM": 120,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-4",
+          "x": -6,
+          "z": 18,
+          "elevationM": 120,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-5",
+          "x": -7,
+          "z": 19,
+          "elevationM": 120,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-6",
+          "x": -8,
+          "z": 17,
+          "elevationM": 108,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-wind-7",
+          "x": -6,
+          "z": 17,
+          "elevationM": 23,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "wind-town"
+        },
+        {
+          "id": "IS-wind-8",
+          "x": -8,
+          "z": 19,
+          "elevationM": 23,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "wind-town"
+        }
+      ]
+    },
+    {
+      "id": "jade",
+      "name": "翡翠島",
+      "peakM": 450,
+      "sectors": [
+        {
+          "id": "IS-jade-1",
+          "x": -5,
+          "z": 37,
+          "elevationM": 450,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-2",
+          "x": -5,
+          "z": 36,
+          "elevationM": 68,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": "jade-cave",
+          "terrainMode": "highland-excavation"
+        },
+        {
+          "id": "IS-jade-3",
+          "x": -6,
+          "z": 37,
+          "elevationM": 360,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-4",
+          "x": -4,
+          "z": 37,
+          "elevationM": 360,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-5",
+          "x": -5,
+          "z": 38,
+          "elevationM": 360,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-6",
+          "x": -6,
+          "z": 36,
+          "elevationM": 323,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-7",
+          "x": -4,
+          "z": 36,
+          "elevationM": 323,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-8",
+          "x": -6,
+          "z": 38,
+          "elevationM": 323,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-9",
+          "x": -4,
+          "z": 38,
+          "elevationM": 323,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-10",
+          "x": -5,
+          "z": 35,
+          "elevationM": 270,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-11",
+          "x": -7,
+          "z": 37,
+          "elevationM": 270,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-12",
+          "x": -3,
+          "z": 37,
+          "elevationM": 270,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-13",
+          "x": -5,
+          "z": 39,
+          "elevationM": 270,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-14",
+          "x": -6,
+          "z": 35,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-15",
+          "x": -4,
+          "z": 35,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-16",
+          "x": -7,
+          "z": 36,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-17",
+          "x": -3,
+          "z": 36,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-18",
+          "x": -7,
+          "z": 38,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-19",
+          "x": -3,
+          "z": 38,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-20",
+          "x": -6,
+          "z": 39,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-21",
+          "x": -4,
+          "z": 39,
+          "elevationM": 249,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-22",
+          "x": -7,
+          "z": 35,
+          "elevationM": 195,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-jade-23",
+          "x": -3,
+          "z": 35,
+          "elevationM": 68,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "jade-town"
+        },
+        {
+          "id": "IS-jade-24",
+          "x": -7,
+          "z": 39,
+          "elevationM": 68,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "jade-town"
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "蒼海島",
+      "peakM": 700,
+      "sectors": [
+        {
+          "id": "IS-azure-1",
+          "x": 31,
+          "z": 37,
+          "elevationM": 700,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-2",
+          "x": 31,
+          "z": 36,
+          "elevationM": 105,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "azure-fort"
+        },
+        {
+          "id": "IS-azure-3",
+          "x": 30,
+          "z": 37,
+          "elevationM": 105,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "azure-tower"
+        },
+        {
+          "id": "IS-azure-4",
+          "x": 32,
+          "z": 37,
+          "elevationM": 560,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-5",
+          "x": 31,
+          "z": 38,
+          "elevationM": 560,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-6",
+          "x": 30,
+          "z": 36,
+          "elevationM": 502,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-7",
+          "x": 32,
+          "z": 36,
+          "elevationM": 502,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-8",
+          "x": 30,
+          "z": 38,
+          "elevationM": 502,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-9",
+          "x": 32,
+          "z": 38,
+          "elevationM": 502,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-10",
+          "x": 31,
+          "z": 35,
+          "elevationM": 420,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-11",
+          "x": 29,
+          "z": 37,
+          "elevationM": 420,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-12",
+          "x": 33,
+          "z": 37,
+          "elevationM": 420,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-13",
+          "x": 31,
+          "z": 39,
+          "elevationM": 420,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-14",
+          "x": 30,
+          "z": 35,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-15",
+          "x": 32,
+          "z": 35,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-16",
+          "x": 29,
+          "z": 36,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-17",
+          "x": 33,
+          "z": 36,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-18",
+          "x": 29,
+          "z": 38,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-19",
+          "x": 33,
+          "z": 38,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-20",
+          "x": 30,
+          "z": 39,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-21",
+          "x": 32,
+          "z": 39,
+          "elevationM": 387,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-22",
+          "x": 29,
+          "z": 35,
+          "elevationM": 304,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-23",
+          "x": 33,
+          "z": 35,
+          "elevationM": 304,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-24",
+          "x": 29,
+          "z": 39,
+          "elevationM": 304,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-25",
+          "x": 33,
+          "z": 39,
+          "elevationM": 304,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-26",
+          "x": 31,
+          "z": 34,
+          "elevationM": 280,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-27",
+          "x": 28,
+          "z": 37,
+          "elevationM": 280,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-28",
+          "x": 34,
+          "z": 37,
+          "elevationM": 280,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-29",
+          "x": 31,
+          "z": 40,
+          "elevationM": 280,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-30",
+          "x": 30,
+          "z": 34,
+          "elevationM": 257,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-azure-31",
+          "x": 32,
+          "z": 34,
+          "elevationM": 105,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "azure-town"
+        },
+        {
+          "id": "IS-azure-32",
+          "x": 28,
+          "z": 36,
+          "elevationM": 105,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "azure-town"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "灯火島",
+      "peakM": 100,
+      "sectors": [
+        {
+          "id": "IS-lamp-1",
+          "x": 39,
+          "z": 45,
+          "elevationM": 100,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lamp-2",
+          "x": 39,
+          "z": 44,
+          "elevationM": 80,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lamp-3",
+          "x": 38,
+          "z": 45,
+          "elevationM": 80,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lamp-4",
+          "x": 40,
+          "z": 45,
+          "elevationM": 15,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "lamp-tower"
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "name": "忘却島",
+      "peakM": 80,
+      "sectors": [
+        {
+          "id": "IS-lost-1",
+          "x": 13,
+          "z": 43,
+          "elevationM": 80,
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lost-2",
+          "x": 13,
+          "z": 42,
+          "elevationM": 64,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lost-3",
+          "x": 12,
+          "z": 43,
+          "elevationM": 64,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": null
+        },
+        {
+          "id": "IS-lost-4",
+          "x": 14,
+          "z": 43,
+          "elevationM": 12,
+          "tileId": "P1_GRASS_SOIL_V1",
+          "stageId": "lost-dungeon"
+        }
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "id": "ice-tower",
+      "name": "氷霧の塔",
+      "type": "tower",
+      "sectorIds": [
+        "IS-ice-12"
+      ],
+      "elevationM": 128,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "star-tower",
+      "name": "天星の観測塔",
+      "type": "tower",
+      "sectorIds": [
+        "IS-star-8"
+      ],
+      "elevationM": 90,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "dragon-dungeon",
+      "name": "黒竜の地下神殿",
+      "type": "dungeon",
+      "sectorIds": [
+        "IS-dragon-16"
+      ],
+      "elevationM": 180,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "wind-town",
+      "name": "風待島の漁村",
+      "type": "town",
+      "sectorIds": [
+        "IS-wind-7",
+        "IS-wind-8"
+      ],
+      "elevationM": 23,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "jade-town",
+      "name": "翡翠の街",
+      "type": "town",
+      "sectorIds": [
+        "IS-jade-23",
+        "IS-jade-24"
+      ],
+      "elevationM": 68,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "azure-town",
+      "name": "蒼海港町",
+      "type": "town",
+      "sectorIds": [
+        "IS-azure-31",
+        "IS-azure-32"
+      ],
+      "elevationM": 105,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "lamp-tower",
+      "name": "海上灯台の塔",
+      "type": "tower",
+      "sectorIds": [
+        "IS-lamp-4"
+      ],
+      "elevationM": 15,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "lost-dungeon",
+      "name": "古代地下遺跡",
+      "type": "dungeon",
+      "sectorIds": [
+        "IS-lost-4"
+      ],
+      "elevationM": 12,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "jade-cave",
+      "name": "翡翠の洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "IS-jade-2"
+      ],
+      "elevationM": 68,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "azure-fort",
+      "name": "蒼海城塞",
+      "type": "fort",
+      "sectorIds": [
+        "IS-azure-2"
+      ],
+      "elevationM": 105,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "azure-tower",
+      "name": "蒼海の塔",
+      "type": "tower",
+      "sectorIds": [
+        "IS-azure-3"
+      ],
+      "elevationM": 105,
+      "flat": true,
+      "implementation": "reserved"
+    }
+  ]
+}

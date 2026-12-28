@@ -1,0 +1,6882 @@
+{
+  "version": 1,
+  "status": "sector-definition-only",
+  "grid": {
+    "columns": 30,
+    "rows": 36,
+    "sectorWidthM": 480,
+    "sectorDepthM": 360,
+    "cellSizeM": 4,
+    "seaExcluded": true
+  },
+  "mainlandSectorCount": 800,
+  "islandSectorCountPlanned": 108,
+  "base": {
+    "gradesDeg": [
+      0,
+      15,
+      30,
+      60,
+      90
+    ],
+    "sideDeg": 90,
+    "bottomDeg": 0,
+    "sharedBoundary": true,
+    "verticalCliffSeparate": true
+  },
+  "sites": [
+    {
+      "id": "norvein-capital",
+      "name": "王都ノルヴェイン",
+      "type": "capital",
+      "sectorIds": [
+        "EL-08-06",
+        "EL-08-07",
+        "EL-08-08",
+        "EL-08-09",
+        "EL-09-06",
+        "EL-09-07",
+        "EL-09-08",
+        "EL-09-09"
+      ],
+      "elevationM": 650,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "celestia-capital",
+      "name": "王都セレスティア",
+      "type": "capital",
+      "sectorIds": [
+        "EL-18-14",
+        "EL-18-15",
+        "EL-18-16",
+        "EL-18-17",
+        "EL-19-14",
+        "EL-19-15",
+        "EL-19-16",
+        "EL-19-17"
+      ],
+      "elevationM": 120,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "valgras-capital",
+      "name": "帝都ヴァルグラス",
+      "type": "capital",
+      "sectorIds": [
+        "EL-12-23",
+        "EL-12-24",
+        "EL-12-25",
+        "EL-12-26",
+        "EL-13-23",
+        "EL-13-24",
+        "EL-13-25",
+        "EL-13-26"
+      ],
+      "elevationM": 850,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "leandor-capital",
+      "name": "公都レアンドル",
+      "type": "capital",
+      "sectorIds": [
+        "EL-19-04",
+        "EL-19-05",
+        "EL-19-06",
+        "EL-20-04",
+        "EL-20-05",
+        "EL-20-06"
+      ],
+      "elevationM": 180,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "iris-capital",
+      "name": "聖都イリス",
+      "type": "capital",
+      "sectorIds": [
+        "EL-08-17",
+        "EL-08-18",
+        "EL-08-19",
+        "EL-09-17",
+        "EL-09-18",
+        "EL-09-19"
+      ],
+      "elevationM": 550,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "almarest-capital",
+      "name": "商都アルマレスト",
+      "type": "capital",
+      "sectorIds": [
+        "EL-29-09",
+        "EL-29-10",
+        "EL-29-11",
+        "EL-30-09",
+        "EL-30-10",
+        "EL-30-11"
+      ],
+      "elevationM": 80,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "estria-capital",
+      "name": "港都エストリア",
+      "type": "capital",
+      "sectorIds": [
+        "EL-29-23",
+        "EL-29-24",
+        "EL-29-25",
+        "EL-30-23",
+        "EL-30-24",
+        "EL-30-25"
+      ],
+      "elevationM": 15,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "norvein-town",
+      "name": "霜麦の村",
+      "type": "town",
+      "sectorIds": [
+        "EL-07-06",
+        "EL-06-06"
+      ],
+      "elevationM": 650,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "norvein-cave",
+      "name": "凍風洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-09-04"
+      ],
+      "elevationM": 900,
+      "flat": false,
+      "implementation": "first-dungeon-target",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "norvein-dungeon",
+      "name": "北境砦地下牢",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-11-05"
+      ],
+      "elevationM": 700,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "norvein-tower",
+      "name": "白狼の監視塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-04-06"
+      ],
+      "elevationM": 800,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "celestia-town",
+      "name": "白銀の宿場町",
+      "type": "town",
+      "sectorIds": [
+        "EL-17-14",
+        "EL-16-14"
+      ],
+      "elevationM": 120,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "celestia-cave",
+      "name": "星見の洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-18-12"
+      ],
+      "elevationM": 220,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "celestia-dungeon",
+      "name": "旧王国地下遺構",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-20-12"
+      ],
+      "elevationM": 170,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "celestia-tower",
+      "name": "黎明の塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-16-12"
+      ],
+      "elevationM": 270,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "valgras-town",
+      "name": "黒鉄の鉱山町",
+      "type": "town",
+      "sectorIds": [
+        "EL-12-22",
+        "EL-11-22"
+      ],
+      "elevationM": 850,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "valgras-cave",
+      "name": "赤鉄坑道",
+      "type": "cave",
+      "sectorIds": [
+        "EL-10-24"
+      ],
+      "elevationM": 950,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "valgras-dungeon",
+      "name": "帝国旧兵器庫",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-09-22"
+      ],
+      "elevationM": 900,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "valgras-tower",
+      "name": "黒鷲の塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-10-26"
+      ],
+      "elevationM": 1000,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "leandor-town",
+      "name": "風車の町",
+      "type": "town",
+      "sectorIds": [
+        "EL-18-04",
+        "EL-17-04"
+      ],
+      "elevationM": 180,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "leandor-cave",
+      "name": "風鳴りの洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-19-02"
+      ],
+      "elevationM": 280,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "leandor-dungeon",
+      "name": "自由騎士の廃砦",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-21-02"
+      ],
+      "elevationM": 230,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "leandor-tower",
+      "name": "西境の灯塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-17-02"
+      ],
+      "elevationM": 330,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "iris-town",
+      "name": "巡礼宿場",
+      "type": "town",
+      "sectorIds": [
+        "EL-08-16",
+        "EL-07-16"
+      ],
+      "elevationM": 550,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "iris-cave",
+      "name": "聖泉洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-06-18"
+      ],
+      "elevationM": 650,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "iris-dungeon",
+      "name": "封印の地下聖堂",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-06-20"
+      ],
+      "elevationM": 600,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "iris-tower",
+      "name": "月祈りの塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-05-16"
+      ],
+      "elevationM": 700,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "almarest-town",
+      "name": "黄金市の町",
+      "type": "town",
+      "sectorIds": [
+        "EL-28-09",
+        "EL-27-09"
+      ],
+      "elevationM": 80,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "almarest-cave",
+      "name": "琥珀の洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-29-07"
+      ],
+      "elevationM": 180,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "almarest-dungeon",
+      "name": "没落貴族の地下宮殿",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-27-07"
+      ],
+      "elevationM": 130,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "almarest-tower",
+      "name": "黄金の塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-31-07"
+      ],
+      "elevationM": 230,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "estria-town",
+      "name": "潮風の町",
+      "type": "town",
+      "sectorIds": [
+        "EL-28-23",
+        "EL-27-23"
+      ],
+      "elevationM": 15,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "estria-cave",
+      "name": "海蝕洞窟",
+      "type": "cave",
+      "sectorIds": [
+        "EL-29-21"
+      ],
+      "elevationM": 115,
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "estria-dungeon",
+      "name": "密輸団の地下水路",
+      "type": "dungeon",
+      "sectorIds": [
+        "EL-27-25"
+      ],
+      "elevationM": 65,
+      "flat": true,
+      "implementation": "reserved"
+    },
+    {
+      "id": "estria-tower",
+      "name": "海峡の灯塔",
+      "type": "tower",
+      "sectorIds": [
+        "EL-31-21"
+      ],
+      "elevationM": 165,
+      "flat": true,
+      "implementation": "reserved"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "EL-02-08",
+      "x": 7,
+      "z": 1,
+      "elevationM": 929,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-09",
+      "x": 8,
+      "z": 1,
+      "elevationM": 1223,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-10",
+      "x": 9,
+      "z": 1,
+      "elevationM": 1518,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-16",
+      "x": 15,
+      "z": 1,
+      "elevationM": 1445,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-17",
+      "x": 16,
+      "z": 1,
+      "elevationM": 1139,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-18",
+      "x": 17,
+      "z": 1,
+      "elevationM": 856,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-19",
+      "x": 18,
+      "z": 1,
+      "elevationM": 628,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-02-20",
+      "x": 19,
+      "z": 1,
+      "elevationM": 464,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-07",
+      "x": 6,
+      "z": 2,
+      "elevationM": 779,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-08",
+      "x": 7,
+      "z": 2,
+      "elevationM": 1096,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-09",
+      "x": 8,
+      "z": 2,
+      "elevationM": 1458,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-10",
+      "x": 9,
+      "z": 2,
+      "elevationM": 1815,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-11",
+      "x": 10,
+      "z": 2,
+      "elevationM": 2120,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-12",
+      "x": 11,
+      "z": 2,
+      "elevationM": 2327,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-13",
+      "x": 12,
+      "z": 2,
+      "elevationM": 2393,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-14",
+      "x": 13,
+      "z": 2,
+      "elevationM": 2296,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-15",
+      "x": 14,
+      "z": 2,
+      "elevationM": 2051,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-16",
+      "x": 15,
+      "z": 2,
+      "elevationM": 1708,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-17",
+      "x": 16,
+      "z": 2,
+      "elevationM": 1333,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-18",
+      "x": 17,
+      "z": 2,
+      "elevationM": 988,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-19",
+      "x": 18,
+      "z": 2,
+      "elevationM": 710,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-20",
+      "x": 19,
+      "z": 2,
+      "elevationM": 511,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-21",
+      "x": 20,
+      "z": 2,
+      "elevationM": 384,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-03-22",
+      "x": 21,
+      "z": 2,
+      "elevationM": 311,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-06",
+      "x": 5,
+      "z": 3,
+      "elevationM": 800,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-tower"
+    },
+    {
+      "id": "EL-04-07",
+      "x": 6,
+      "z": 3,
+      "elevationM": 837,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-08",
+      "x": 7,
+      "z": 3,
+      "elevationM": 1189,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-09",
+      "x": 8,
+      "z": 3,
+      "elevationM": 1582,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-10",
+      "x": 9,
+      "z": 3,
+      "elevationM": 1958,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-11",
+      "x": 10,
+      "z": 3,
+      "elevationM": 2271,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-12",
+      "x": 11,
+      "z": 3,
+      "elevationM": 2400,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-13",
+      "x": 12,
+      "z": 3,
+      "elevationM": 2400,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-14",
+      "x": 13,
+      "z": 3,
+      "elevationM": 2400,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-15",
+      "x": 14,
+      "z": 3,
+      "elevationM": 2171,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-16",
+      "x": 15,
+      "z": 3,
+      "elevationM": 1804,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-17",
+      "x": 16,
+      "z": 3,
+      "elevationM": 1404,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-18",
+      "x": 17,
+      "z": 3,
+      "elevationM": 1035,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-19",
+      "x": 18,
+      "z": 3,
+      "elevationM": 738,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-20",
+      "x": 19,
+      "z": 3,
+      "elevationM": 527,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-21",
+      "x": 20,
+      "z": 3,
+      "elevationM": 393,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-22",
+      "x": 21,
+      "z": 3,
+      "elevationM": 318,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-23",
+      "x": 22,
+      "z": 3,
+      "elevationM": 282,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-04-24",
+      "x": 23,
+      "z": 3,
+      "elevationM": 267,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-06",
+      "x": 5,
+      "z": 4,
+      "elevationM": 565,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-07",
+      "x": 6,
+      "z": 4,
+      "elevationM": 838,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-08",
+      "x": 7,
+      "z": 4,
+      "elevationM": 1192,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-09",
+      "x": 8,
+      "z": 4,
+      "elevationM": 1571,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-10",
+      "x": 9,
+      "z": 4,
+      "elevationM": 1912,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-11",
+      "x": 10,
+      "z": 4,
+      "elevationM": 2179,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-12",
+      "x": 11,
+      "z": 4,
+      "elevationM": 2350,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-13",
+      "x": 12,
+      "z": 4,
+      "elevationM": 2394,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-14",
+      "x": 13,
+      "z": 4,
+      "elevationM": 2288,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-15",
+      "x": 14,
+      "z": 4,
+      "elevationM": 2040,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-16",
+      "x": 15,
+      "z": 4,
+      "elevationM": 700,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-tower"
+    },
+    {
+      "id": "EL-05-17",
+      "x": 16,
+      "z": 4,
+      "elevationM": 1322,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-18",
+      "x": 17,
+      "z": 4,
+      "elevationM": 978,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-19",
+      "x": 18,
+      "z": 4,
+      "elevationM": 701,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-20",
+      "x": 19,
+      "z": 4,
+      "elevationM": 506,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-21",
+      "x": 20,
+      "z": 4,
+      "elevationM": 384,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-22",
+      "x": 21,
+      "z": 4,
+      "elevationM": 320,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-23",
+      "x": 22,
+      "z": 4,
+      "elevationM": 292,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-24",
+      "x": 23,
+      "z": 4,
+      "elevationM": 282,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-25",
+      "x": 24,
+      "z": 4,
+      "elevationM": 278,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-05-26",
+      "x": 25,
+      "z": 4,
+      "elevationM": 270,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-06",
+      "x": 5,
+      "z": 5,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-town"
+    },
+    {
+      "id": "EL-06-07",
+      "x": 6,
+      "z": 5,
+      "elevationM": 796,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-08",
+      "x": 7,
+      "z": 5,
+      "elevationM": 1127,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-09",
+      "x": 8,
+      "z": 5,
+      "elevationM": 1455,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-10",
+      "x": 9,
+      "z": 5,
+      "elevationM": 1716,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-11",
+      "x": 10,
+      "z": 5,
+      "elevationM": 1894,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-12",
+      "x": 11,
+      "z": 5,
+      "elevationM": 1995,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-13",
+      "x": 12,
+      "z": 5,
+      "elevationM": 2008,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-14",
+      "x": 13,
+      "z": 5,
+      "elevationM": 1911,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-15",
+      "x": 14,
+      "z": 5,
+      "elevationM": 1705,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-16",
+      "x": 15,
+      "z": 5,
+      "elevationM": 1423,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-17",
+      "x": 16,
+      "z": 5,
+      "elevationM": 1117,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-18",
+      "x": 17,
+      "z": 5,
+      "elevationM": 650,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "iris-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-06-19",
+      "x": 18,
+      "z": 5,
+      "elevationM": 612,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-20",
+      "x": 19,
+      "z": 5,
+      "elevationM": 600,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-dungeon"
+    },
+    {
+      "id": "EL-06-21",
+      "x": 20,
+      "z": 5,
+      "elevationM": 363,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-22",
+      "x": 21,
+      "z": 5,
+      "elevationM": 320,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-23",
+      "x": 22,
+      "z": 5,
+      "elevationM": 308,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-24",
+      "x": 23,
+      "z": 5,
+      "elevationM": 308,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-25",
+      "x": 24,
+      "z": 5,
+      "elevationM": 308,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-06-26",
+      "x": 25,
+      "z": 5,
+      "elevationM": 298,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-05",
+      "x": 4,
+      "z": 6,
+      "elevationM": 800,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-06",
+      "x": 5,
+      "z": 6,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-town"
+    },
+    {
+      "id": "EL-07-07",
+      "x": 6,
+      "z": 6,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-08",
+      "x": 7,
+      "z": 6,
+      "elevationM": 1040,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-09",
+      "x": 8,
+      "z": 6,
+      "elevationM": 1302,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-10",
+      "x": 9,
+      "z": 6,
+      "elevationM": 1462,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-11",
+      "x": 10,
+      "z": 6,
+      "elevationM": 1527,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-12",
+      "x": 11,
+      "z": 6,
+      "elevationM": 1540,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-13",
+      "x": 12,
+      "z": 6,
+      "elevationM": 1514,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-14",
+      "x": 13,
+      "z": 6,
+      "elevationM": 1429,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-15",
+      "x": 14,
+      "z": 6,
+      "elevationM": 1277,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-16",
+      "x": 15,
+      "z": 6,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-town"
+    },
+    {
+      "id": "EL-07-17",
+      "x": 16,
+      "z": 6,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-18",
+      "x": 17,
+      "z": 6,
+      "elevationM": 600,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-19",
+      "x": 18,
+      "z": 6,
+      "elevationM": 499,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-20",
+      "x": 19,
+      "z": 6,
+      "elevationM": 394,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-21",
+      "x": 20,
+      "z": 6,
+      "elevationM": 340,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-22",
+      "x": 21,
+      "z": 6,
+      "elevationM": 326,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-23",
+      "x": 22,
+      "z": 6,
+      "elevationM": 335,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-24",
+      "x": 23,
+      "z": 6,
+      "elevationM": 350,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-25",
+      "x": 24,
+      "z": 6,
+      "elevationM": 355,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-26",
+      "x": 25,
+      "z": 6,
+      "elevationM": 343,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-07-27",
+      "x": 26,
+      "z": 6,
+      "elevationM": 316,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-05",
+      "x": 4,
+      "z": 7,
+      "elevationM": 900,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-06",
+      "x": 5,
+      "z": 7,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-08-07",
+      "x": 6,
+      "z": 7,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-08-08",
+      "x": 7,
+      "z": 7,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-08-09",
+      "x": 8,
+      "z": 7,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-08-10",
+      "x": 9,
+      "z": 7,
+      "elevationM": 1244,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-11",
+      "x": 10,
+      "z": 7,
+      "elevationM": 1196,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-12",
+      "x": 11,
+      "z": 7,
+      "elevationM": 1119,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-13",
+      "x": 12,
+      "z": 7,
+      "elevationM": 1050,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-14",
+      "x": 13,
+      "z": 7,
+      "elevationM": 976,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-15",
+      "x": 14,
+      "z": 7,
+      "elevationM": 874,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-16",
+      "x": 15,
+      "z": 7,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-town"
+    },
+    {
+      "id": "EL-08-17",
+      "x": 16,
+      "z": 7,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-08-18",
+      "x": 17,
+      "z": 7,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-08-19",
+      "x": 18,
+      "z": 7,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-08-20",
+      "x": 19,
+      "z": 7,
+      "elevationM": 340,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-21",
+      "x": 20,
+      "z": 7,
+      "elevationM": 326,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-22",
+      "x": 21,
+      "z": 7,
+      "elevationM": 344,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-23",
+      "x": 22,
+      "z": 7,
+      "elevationM": 380,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-24",
+      "x": 23,
+      "z": 7,
+      "elevationM": 413,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-25",
+      "x": 24,
+      "z": 7,
+      "elevationM": 425,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-26",
+      "x": 25,
+      "z": 7,
+      "elevationM": 408,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-08-27",
+      "x": 26,
+      "z": 7,
+      "elevationM": 368,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-04",
+      "x": 3,
+      "z": 8,
+      "elevationM": 900,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "norvein-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-09-05",
+      "x": 4,
+      "z": 8,
+      "elevationM": 700,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-06",
+      "x": 5,
+      "z": 8,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-09-07",
+      "x": 6,
+      "z": 8,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-09-08",
+      "x": 7,
+      "z": 8,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-09-09",
+      "x": 8,
+      "z": 8,
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-capital"
+    },
+    {
+      "id": "EL-09-10",
+      "x": 9,
+      "z": 8,
+      "elevationM": 1121,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-11",
+      "x": 10,
+      "z": 8,
+      "elevationM": 971,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-12",
+      "x": 11,
+      "z": 8,
+      "elevationM": 811,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-13",
+      "x": 12,
+      "z": 8,
+      "elevationM": 702,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-14",
+      "x": 13,
+      "z": 8,
+      "elevationM": 631,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-15",
+      "x": 14,
+      "z": 8,
+      "elevationM": 566,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-16",
+      "x": 15,
+      "z": 8,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-17",
+      "x": 16,
+      "z": 8,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-09-18",
+      "x": 17,
+      "z": 8,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-09-19",
+      "x": 18,
+      "z": 8,
+      "elevationM": 550,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-capital"
+    },
+    {
+      "id": "EL-09-20",
+      "x": 19,
+      "z": 8,
+      "elevationM": 305,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-21",
+      "x": 20,
+      "z": 8,
+      "elevationM": 328,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-22",
+      "x": 21,
+      "z": 8,
+      "elevationM": 900,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-dungeon"
+    },
+    {
+      "id": "EL-09-23",
+      "x": 22,
+      "z": 8,
+      "elevationM": 446,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-24",
+      "x": 23,
+      "z": 8,
+      "elevationM": 500,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-25",
+      "x": 24,
+      "z": 8,
+      "elevationM": 521,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-26",
+      "x": 25,
+      "z": 8,
+      "elevationM": 498,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-09-27",
+      "x": 26,
+      "z": 8,
+      "elevationM": 439,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-04",
+      "x": 3,
+      "z": 9,
+      "elevationM": 221,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-05",
+      "x": 4,
+      "z": 9,
+      "elevationM": 293,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-06",
+      "x": 5,
+      "z": 9,
+      "elevationM": 460,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-07",
+      "x": 6,
+      "z": 9,
+      "elevationM": 735,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-08",
+      "x": 7,
+      "z": 9,
+      "elevationM": 1029,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-09",
+      "x": 8,
+      "z": 9,
+      "elevationM": 1180,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-10",
+      "x": 9,
+      "z": 9,
+      "elevationM": 1099,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-11",
+      "x": 10,
+      "z": 9,
+      "elevationM": 865,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-12",
+      "x": 11,
+      "z": 9,
+      "elevationM": 633,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-13",
+      "x": 12,
+      "z": 9,
+      "elevationM": 487,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-14",
+      "x": 13,
+      "z": 9,
+      "elevationM": 414,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-15",
+      "x": 14,
+      "z": 9,
+      "elevationM": 371,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-16",
+      "x": 15,
+      "z": 9,
+      "elevationM": 334,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-17",
+      "x": 16,
+      "z": 9,
+      "elevationM": 300,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-18",
+      "x": 17,
+      "z": 9,
+      "elevationM": 276,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-19",
+      "x": 18,
+      "z": 9,
+      "elevationM": 270,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-20",
+      "x": 19,
+      "z": 9,
+      "elevationM": 292,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-21",
+      "x": 20,
+      "z": 9,
+      "elevationM": 348,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-22",
+      "x": 21,
+      "z": 9,
+      "elevationM": 435,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-23",
+      "x": 22,
+      "z": 9,
+      "elevationM": 533,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-24",
+      "x": 23,
+      "z": 9,
+      "elevationM": 950,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "valgras-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-10-25",
+      "x": 24,
+      "z": 9,
+      "elevationM": 643,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-10-26",
+      "x": 25,
+      "z": 9,
+      "elevationM": 1000,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-tower"
+    },
+    {
+      "id": "EL-10-27",
+      "x": 26,
+      "z": 9,
+      "elevationM": 530,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-03",
+      "x": 2,
+      "z": 10,
+      "elevationM": 190,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-04",
+      "x": 3,
+      "z": 10,
+      "elevationM": 215,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-05",
+      "x": 4,
+      "z": 10,
+      "elevationM": 700,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-dungeon"
+    },
+    {
+      "id": "EL-11-06",
+      "x": 5,
+      "z": 10,
+      "elevationM": 485,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-07",
+      "x": 6,
+      "z": 10,
+      "elevationM": 796,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-08",
+      "x": 7,
+      "z": 10,
+      "elevationM": 1126,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-09",
+      "x": 8,
+      "z": 10,
+      "elevationM": 1280,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-10",
+      "x": 9,
+      "z": 10,
+      "elevationM": 1155,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-11",
+      "x": 10,
+      "z": 10,
+      "elevationM": 851,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-12",
+      "x": 11,
+      "z": 10,
+      "elevationM": 558,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-13",
+      "x": 12,
+      "z": 10,
+      "elevationM": 378,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-14",
+      "x": 13,
+      "z": 10,
+      "elevationM": 297,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-15",
+      "x": 14,
+      "z": 10,
+      "elevationM": 264,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-16",
+      "x": 15,
+      "z": 10,
+      "elevationM": 246,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-17",
+      "x": 16,
+      "z": 10,
+      "elevationM": 234,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-18",
+      "x": 17,
+      "z": 10,
+      "elevationM": 232,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-19",
+      "x": 18,
+      "z": 10,
+      "elevationM": 249,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-20",
+      "x": 19,
+      "z": 10,
+      "elevationM": 296,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-21",
+      "x": 20,
+      "z": 10,
+      "elevationM": 382,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-22",
+      "x": 21,
+      "z": 10,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-town"
+    },
+    {
+      "id": "EL-11-23",
+      "x": 22,
+      "z": 10,
+      "elevationM": 950,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-24",
+      "x": 23,
+      "z": 10,
+      "elevationM": 1000,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-25",
+      "x": 24,
+      "z": 10,
+      "elevationM": 790,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-26",
+      "x": 25,
+      "z": 10,
+      "elevationM": 748,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-11-27",
+      "x": 26,
+      "z": 10,
+      "elevationM": 639,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-03",
+      "x": 2,
+      "z": 11,
+      "elevationM": 185,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-04",
+      "x": 3,
+      "z": 11,
+      "elevationM": 212,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-05",
+      "x": 4,
+      "z": 11,
+      "elevationM": 303,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-06",
+      "x": 5,
+      "z": 11,
+      "elevationM": 518,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-07",
+      "x": 6,
+      "z": 11,
+      "elevationM": 872,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-08",
+      "x": 7,
+      "z": 11,
+      "elevationM": 1244,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-09",
+      "x": 8,
+      "z": 11,
+      "elevationM": 1412,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-10",
+      "x": 9,
+      "z": 11,
+      "elevationM": 1255,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-11",
+      "x": 10,
+      "z": 11,
+      "elevationM": 892,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-12",
+      "x": 11,
+      "z": 11,
+      "elevationM": 545,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-13",
+      "x": 12,
+      "z": 11,
+      "elevationM": 333,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-14",
+      "x": 13,
+      "z": 11,
+      "elevationM": 242,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-15",
+      "x": 14,
+      "z": 11,
+      "elevationM": 212,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-16",
+      "x": 15,
+      "z": 11,
+      "elevationM": 203,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-17",
+      "x": 16,
+      "z": 11,
+      "elevationM": 202,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-18",
+      "x": 17,
+      "z": 11,
+      "elevationM": 212,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-19",
+      "x": 18,
+      "z": 11,
+      "elevationM": 244,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-20",
+      "x": 19,
+      "z": 11,
+      "elevationM": 311,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-21",
+      "x": 20,
+      "z": 11,
+      "elevationM": 426,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-12-22",
+      "x": 21,
+      "z": 11,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-town"
+    },
+    {
+      "id": "EL-12-23",
+      "x": 22,
+      "z": 11,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-12-24",
+      "x": 23,
+      "z": 11,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-12-25",
+      "x": 24,
+      "z": 11,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-12-26",
+      "x": 25,
+      "z": 11,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-12-27",
+      "x": 26,
+      "z": 11,
+      "elevationM": 759,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-02",
+      "x": 1,
+      "z": 12,
+      "elevationM": 173,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-03",
+      "x": 2,
+      "z": 12,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-04",
+      "x": 3,
+      "z": 12,
+      "elevationM": 210,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-05",
+      "x": 4,
+      "z": 12,
+      "elevationM": 312,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-06",
+      "x": 5,
+      "z": 12,
+      "elevationM": 552,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-07",
+      "x": 6,
+      "z": 12,
+      "elevationM": 949,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-08",
+      "x": 7,
+      "z": 12,
+      "elevationM": 1366,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-09",
+      "x": 8,
+      "z": 12,
+      "elevationM": 1550,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-10",
+      "x": 9,
+      "z": 12,
+      "elevationM": 1369,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-11",
+      "x": 10,
+      "z": 12,
+      "elevationM": 956,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-12",
+      "x": 11,
+      "z": 12,
+      "elevationM": 561,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-13",
+      "x": 12,
+      "z": 12,
+      "elevationM": 322,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-14",
+      "x": 13,
+      "z": 12,
+      "elevationM": 220,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-15",
+      "x": 14,
+      "z": 12,
+      "elevationM": 189,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-16",
+      "x": 15,
+      "z": 12,
+      "elevationM": 183,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-17",
+      "x": 16,
+      "z": 12,
+      "elevationM": 187,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-18",
+      "x": 17,
+      "z": 12,
+      "elevationM": 204,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-19",
+      "x": 18,
+      "z": 12,
+      "elevationM": 246,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-20",
+      "x": 19,
+      "z": 12,
+      "elevationM": 331,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-21",
+      "x": 20,
+      "z": 12,
+      "elevationM": 474,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-22",
+      "x": 21,
+      "z": 12,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-13-23",
+      "x": 22,
+      "z": 12,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-13-24",
+      "x": 23,
+      "z": 12,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-13-25",
+      "x": 24,
+      "z": 12,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-13-26",
+      "x": 25,
+      "z": 12,
+      "elevationM": 850,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-capital"
+    },
+    {
+      "id": "EL-13-27",
+      "x": 26,
+      "z": 12,
+      "elevationM": 882,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-02",
+      "x": 1,
+      "z": 13,
+      "elevationM": 167,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-03",
+      "x": 2,
+      "z": 13,
+      "elevationM": 175,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-04",
+      "x": 3,
+      "z": 13,
+      "elevationM": 208,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-05",
+      "x": 4,
+      "z": 13,
+      "elevationM": 319,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-06",
+      "x": 5,
+      "z": 13,
+      "elevationM": 583,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-07",
+      "x": 6,
+      "z": 13,
+      "elevationM": 1018,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-08",
+      "x": 7,
+      "z": 13,
+      "elevationM": 1474,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-09",
+      "x": 8,
+      "z": 13,
+      "elevationM": 1675,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-10",
+      "x": 9,
+      "z": 13,
+      "elevationM": 1475,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-11",
+      "x": 10,
+      "z": 13,
+      "elevationM": 1020,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-12",
+      "x": 11,
+      "z": 13,
+      "elevationM": 585,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-13",
+      "x": 12,
+      "z": 13,
+      "elevationM": 322,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-14",
+      "x": 13,
+      "z": 13,
+      "elevationM": 211,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-15",
+      "x": 14,
+      "z": 13,
+      "elevationM": 178,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-16",
+      "x": 15,
+      "z": 13,
+      "elevationM": 172,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-17",
+      "x": 16,
+      "z": 13,
+      "elevationM": 179,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-18",
+      "x": 17,
+      "z": 13,
+      "elevationM": 200,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-19",
+      "x": 18,
+      "z": 13,
+      "elevationM": 251,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-20",
+      "x": 19,
+      "z": 13,
+      "elevationM": 351,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-21",
+      "x": 20,
+      "z": 13,
+      "elevationM": 518,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-22",
+      "x": 21,
+      "z": 13,
+      "elevationM": 747,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-23",
+      "x": 22,
+      "z": 13,
+      "elevationM": 996,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-24",
+      "x": 23,
+      "z": 13,
+      "elevationM": 1195,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-25",
+      "x": 24,
+      "z": 13,
+      "elevationM": 1271,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-26",
+      "x": 25,
+      "z": 13,
+      "elevationM": 1195,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-27",
+      "x": 26,
+      "z": 13,
+      "elevationM": 996,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-14-28",
+      "x": 27,
+      "z": 13,
+      "elevationM": 747,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-02",
+      "x": 1,
+      "z": 14,
+      "elevationM": 161,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-03",
+      "x": 2,
+      "z": 14,
+      "elevationM": 169,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-04",
+      "x": 3,
+      "z": 14,
+      "elevationM": 205,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-05",
+      "x": 4,
+      "z": 14,
+      "elevationM": 324,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-06",
+      "x": 5,
+      "z": 14,
+      "elevationM": 606,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-07",
+      "x": 6,
+      "z": 14,
+      "elevationM": 1070,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-08",
+      "x": 7,
+      "z": 14,
+      "elevationM": 1557,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-09",
+      "x": 8,
+      "z": 14,
+      "elevationM": 1772,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-10",
+      "x": 9,
+      "z": 14,
+      "elevationM": 1558,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-11",
+      "x": 10,
+      "z": 14,
+      "elevationM": 1071,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-12",
+      "x": 11,
+      "z": 14,
+      "elevationM": 606,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-13",
+      "x": 12,
+      "z": 14,
+      "elevationM": 325,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-14",
+      "x": 13,
+      "z": 14,
+      "elevationM": 206,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-15",
+      "x": 14,
+      "z": 14,
+      "elevationM": 171,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-16",
+      "x": 15,
+      "z": 14,
+      "elevationM": 166,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-17",
+      "x": 16,
+      "z": 14,
+      "elevationM": 173,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-18",
+      "x": 17,
+      "z": 14,
+      "elevationM": 198,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-19",
+      "x": 18,
+      "z": 14,
+      "elevationM": 255,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-20",
+      "x": 19,
+      "z": 14,
+      "elevationM": 367,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-21",
+      "x": 20,
+      "z": 14,
+      "elevationM": 554,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-22",
+      "x": 21,
+      "z": 14,
+      "elevationM": 809,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-23",
+      "x": 22,
+      "z": 14,
+      "elevationM": 1088,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-24",
+      "x": 23,
+      "z": 14,
+      "elevationM": 1310,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-25",
+      "x": 24,
+      "z": 14,
+      "elevationM": 1395,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-26",
+      "x": 25,
+      "z": 14,
+      "elevationM": 1310,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-27",
+      "x": 26,
+      "z": 14,
+      "elevationM": 1088,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-15-28",
+      "x": 27,
+      "z": 14,
+      "elevationM": 809,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-02",
+      "x": 1,
+      "z": 15,
+      "elevationM": 156,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-03",
+      "x": 2,
+      "z": 15,
+      "elevationM": 164,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-04",
+      "x": 3,
+      "z": 15,
+      "elevationM": 201,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-05",
+      "x": 4,
+      "z": 15,
+      "elevationM": 325,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-06",
+      "x": 5,
+      "z": 15,
+      "elevationM": 618,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-07",
+      "x": 6,
+      "z": 15,
+      "elevationM": 1102,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-08",
+      "x": 7,
+      "z": 15,
+      "elevationM": 1609,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-09",
+      "x": 8,
+      "z": 15,
+      "elevationM": 1832,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-10",
+      "x": 9,
+      "z": 15,
+      "elevationM": 1609,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-11",
+      "x": 10,
+      "z": 15,
+      "elevationM": 1102,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-12",
+      "x": 11,
+      "z": 15,
+      "elevationM": 270,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-tower"
+    },
+    {
+      "id": "EL-16-13",
+      "x": 12,
+      "z": 15,
+      "elevationM": 325,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-14",
+      "x": 13,
+      "z": 15,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-town"
+    },
+    {
+      "id": "EL-16-15",
+      "x": 14,
+      "z": 15,
+      "elevationM": 165,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-16",
+      "x": 15,
+      "z": 15,
+      "elevationM": 160,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-17",
+      "x": 16,
+      "z": 15,
+      "elevationM": 168,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-18",
+      "x": 17,
+      "z": 15,
+      "elevationM": 194,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-19",
+      "x": 18,
+      "z": 15,
+      "elevationM": 255,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-20",
+      "x": 19,
+      "z": 15,
+      "elevationM": 376,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-21",
+      "x": 20,
+      "z": 15,
+      "elevationM": 575,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-22",
+      "x": 21,
+      "z": 15,
+      "elevationM": 849,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-23",
+      "x": 22,
+      "z": 15,
+      "elevationM": 1146,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-24",
+      "x": 23,
+      "z": 15,
+      "elevationM": 1384,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-25",
+      "x": 24,
+      "z": 15,
+      "elevationM": 1475,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-26",
+      "x": 25,
+      "z": 15,
+      "elevationM": 1384,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-27",
+      "x": 26,
+      "z": 15,
+      "elevationM": 1146,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-28",
+      "x": 27,
+      "z": 15,
+      "elevationM": 848,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-16-29",
+      "x": 28,
+      "z": 15,
+      "elevationM": 575,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-02",
+      "x": 1,
+      "z": 16,
+      "elevationM": 330,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-tower"
+    },
+    {
+      "id": "EL-17-03",
+      "x": 2,
+      "z": 16,
+      "elevationM": 159,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-04",
+      "x": 3,
+      "z": 16,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-town"
+    },
+    {
+      "id": "EL-17-05",
+      "x": 4,
+      "z": 16,
+      "elevationM": 321,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-06",
+      "x": 5,
+      "z": 16,
+      "elevationM": 619,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-07",
+      "x": 6,
+      "z": 16,
+      "elevationM": 1109,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-08",
+      "x": 7,
+      "z": 16,
+      "elevationM": 1622,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-09",
+      "x": 8,
+      "z": 16,
+      "elevationM": 1849,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-10",
+      "x": 9,
+      "z": 16,
+      "elevationM": 1622,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-11",
+      "x": 10,
+      "z": 16,
+      "elevationM": 1109,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-12",
+      "x": 11,
+      "z": 16,
+      "elevationM": 619,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-13",
+      "x": 12,
+      "z": 16,
+      "elevationM": 270,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-14",
+      "x": 13,
+      "z": 16,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-town"
+    },
+    {
+      "id": "EL-17-15",
+      "x": 14,
+      "z": 16,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-16",
+      "x": 15,
+      "z": 16,
+      "elevationM": 154,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-17",
+      "x": 16,
+      "z": 16,
+      "elevationM": 163,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-18",
+      "x": 17,
+      "z": 16,
+      "elevationM": 189,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-19",
+      "x": 18,
+      "z": 16,
+      "elevationM": 252,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-20",
+      "x": 19,
+      "z": 16,
+      "elevationM": 375,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-21",
+      "x": 20,
+      "z": 16,
+      "elevationM": 579,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-22",
+      "x": 21,
+      "z": 16,
+      "elevationM": 858,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-23",
+      "x": 22,
+      "z": 16,
+      "elevationM": 1163,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-24",
+      "x": 23,
+      "z": 16,
+      "elevationM": 1406,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-25",
+      "x": 24,
+      "z": 16,
+      "elevationM": 1499,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-26",
+      "x": 25,
+      "z": 16,
+      "elevationM": 1406,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-27",
+      "x": 26,
+      "z": 16,
+      "elevationM": 1163,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-28",
+      "x": 27,
+      "z": 16,
+      "elevationM": 858,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-29",
+      "x": 28,
+      "z": 16,
+      "elevationM": 579,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-17-30",
+      "x": 29,
+      "z": 16,
+      "elevationM": 375,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-02",
+      "x": 1,
+      "z": 17,
+      "elevationM": 144,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-03",
+      "x": 2,
+      "z": 17,
+      "elevationM": 330,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-04",
+      "x": 3,
+      "z": 17,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-town"
+    },
+    {
+      "id": "EL-18-05",
+      "x": 4,
+      "z": 17,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-06",
+      "x": 5,
+      "z": 17,
+      "elevationM": 607,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-07",
+      "x": 6,
+      "z": 17,
+      "elevationM": 1090,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-08",
+      "x": 7,
+      "z": 17,
+      "elevationM": 1597,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-09",
+      "x": 8,
+      "z": 17,
+      "elevationM": 1820,
+      "tileId": "P1_SNOW_ROCK_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-10",
+      "x": 9,
+      "z": 17,
+      "elevationM": 1597,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-11",
+      "x": 10,
+      "z": 17,
+      "elevationM": 1090,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-12",
+      "x": 11,
+      "z": 17,
+      "elevationM": 220,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "celestia-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-18-13",
+      "x": 12,
+      "z": 17,
+      "elevationM": 220,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-14",
+      "x": 13,
+      "z": 17,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-18-15",
+      "x": 14,
+      "z": 17,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-18-16",
+      "x": 15,
+      "z": 17,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-18-17",
+      "x": 16,
+      "z": 17,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-18-18",
+      "x": 17,
+      "z": 17,
+      "elevationM": 183,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-19",
+      "x": 18,
+      "z": 17,
+      "elevationM": 244,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-20",
+      "x": 19,
+      "z": 17,
+      "elevationM": 364,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-21",
+      "x": 20,
+      "z": 17,
+      "elevationM": 564,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-22",
+      "x": 21,
+      "z": 17,
+      "elevationM": 837,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-23",
+      "x": 22,
+      "z": 17,
+      "elevationM": 1135,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-24",
+      "x": 23,
+      "z": 17,
+      "elevationM": 1372,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-25",
+      "x": 24,
+      "z": 17,
+      "elevationM": 1463,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-26",
+      "x": 25,
+      "z": 17,
+      "elevationM": 1372,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-27",
+      "x": 26,
+      "z": 17,
+      "elevationM": 1135,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-28",
+      "x": 27,
+      "z": 17,
+      "elevationM": 837,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-29",
+      "x": 28,
+      "z": 17,
+      "elevationM": 564,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-18-30",
+      "x": 29,
+      "z": 17,
+      "elevationM": 364,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-02",
+      "x": 1,
+      "z": 18,
+      "elevationM": 280,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "leandor-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-19-03",
+      "x": 2,
+      "z": 18,
+      "elevationM": 280,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-04",
+      "x": 3,
+      "z": 18,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-19-05",
+      "x": 4,
+      "z": 18,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-19-06",
+      "x": 5,
+      "z": 18,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-19-07",
+      "x": 6,
+      "z": 18,
+      "elevationM": 1047,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-08",
+      "x": 7,
+      "z": 18,
+      "elevationM": 1534,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-09",
+      "x": 8,
+      "z": 18,
+      "elevationM": 1749,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-10",
+      "x": 9,
+      "z": 18,
+      "elevationM": 1534,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-11",
+      "x": 10,
+      "z": 18,
+      "elevationM": 1047,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-12",
+      "x": 11,
+      "z": 18,
+      "elevationM": 583,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-13",
+      "x": 12,
+      "z": 18,
+      "elevationM": 170,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-14",
+      "x": 13,
+      "z": 18,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-19-15",
+      "x": 14,
+      "z": 18,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-19-16",
+      "x": 15,
+      "z": 18,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-19-17",
+      "x": 16,
+      "z": 18,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-capital"
+    },
+    {
+      "id": "EL-19-18",
+      "x": 17,
+      "z": 18,
+      "elevationM": 174,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-19",
+      "x": 18,
+      "z": 18,
+      "elevationM": 232,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-20",
+      "x": 19,
+      "z": 18,
+      "elevationM": 344,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-21",
+      "x": 20,
+      "z": 18,
+      "elevationM": 531,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-22",
+      "x": 21,
+      "z": 18,
+      "elevationM": 787,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-23",
+      "x": 22,
+      "z": 18,
+      "elevationM": 1065,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-24",
+      "x": 23,
+      "z": 18,
+      "elevationM": 1287,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-25",
+      "x": 24,
+      "z": 18,
+      "elevationM": 1372,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-26",
+      "x": 25,
+      "z": 18,
+      "elevationM": 1287,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-27",
+      "x": 26,
+      "z": 18,
+      "elevationM": 1065,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-28",
+      "x": 27,
+      "z": 18,
+      "elevationM": 787,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-29",
+      "x": 28,
+      "z": 18,
+      "elevationM": 531,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-19-30",
+      "x": 29,
+      "z": 18,
+      "elevationM": 344,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-01",
+      "x": 0,
+      "z": 19,
+      "elevationM": 132,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-02",
+      "x": 1,
+      "z": 19,
+      "elevationM": 133,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-03",
+      "x": 2,
+      "z": 19,
+      "elevationM": 230,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-04",
+      "x": 3,
+      "z": 19,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-20-05",
+      "x": 4,
+      "z": 19,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-20-06",
+      "x": 5,
+      "z": 19,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-capital"
+    },
+    {
+      "id": "EL-20-07",
+      "x": 6,
+      "z": 19,
+      "elevationM": 983,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-08",
+      "x": 7,
+      "z": 19,
+      "elevationM": 1438,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-09",
+      "x": 8,
+      "z": 19,
+      "elevationM": 1639,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-10",
+      "x": 9,
+      "z": 19,
+      "elevationM": 1438,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-11",
+      "x": 10,
+      "z": 19,
+      "elevationM": 983,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-12",
+      "x": 11,
+      "z": 19,
+      "elevationM": 170,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-dungeon"
+    },
+    {
+      "id": "EL-20-13",
+      "x": 12,
+      "z": 19,
+      "elevationM": 285,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-14",
+      "x": 13,
+      "z": 19,
+      "elevationM": 174,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-15",
+      "x": 14,
+      "z": 19,
+      "elevationM": 141,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-16",
+      "x": 15,
+      "z": 19,
+      "elevationM": 136,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-17",
+      "x": 16,
+      "z": 19,
+      "elevationM": 143,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-18",
+      "x": 17,
+      "z": 19,
+      "elevationM": 165,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-19",
+      "x": 18,
+      "z": 19,
+      "elevationM": 216,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-20",
+      "x": 19,
+      "z": 19,
+      "elevationM": 317,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-21",
+      "x": 20,
+      "z": 19,
+      "elevationM": 484,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-22",
+      "x": 21,
+      "z": 19,
+      "elevationM": 713,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-23",
+      "x": 22,
+      "z": 19,
+      "elevationM": 962,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-24",
+      "x": 23,
+      "z": 19,
+      "elevationM": 1161,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-25",
+      "x": 24,
+      "z": 19,
+      "elevationM": 1237,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-26",
+      "x": 25,
+      "z": 19,
+      "elevationM": 1161,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-27",
+      "x": 26,
+      "z": 19,
+      "elevationM": 962,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-28",
+      "x": 27,
+      "z": 19,
+      "elevationM": 713,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-29",
+      "x": 28,
+      "z": 19,
+      "elevationM": 484,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-20-30",
+      "x": 29,
+      "z": 19,
+      "elevationM": 317,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-01",
+      "x": 0,
+      "z": 20,
+      "elevationM": 126,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-02",
+      "x": 1,
+      "z": 20,
+      "elevationM": 230,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-dungeon"
+    },
+    {
+      "id": "EL-21-03",
+      "x": 2,
+      "z": 20,
+      "elevationM": 134,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-04",
+      "x": 3,
+      "z": 20,
+      "elevationM": 164,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-05",
+      "x": 4,
+      "z": 20,
+      "elevationM": 265,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-06",
+      "x": 5,
+      "z": 20,
+      "elevationM": 505,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-07",
+      "x": 6,
+      "z": 20,
+      "elevationM": 901,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-08",
+      "x": 7,
+      "z": 20,
+      "elevationM": 1316,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-09",
+      "x": 8,
+      "z": 20,
+      "elevationM": 1499,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-10",
+      "x": 9,
+      "z": 20,
+      "elevationM": 1316,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-11",
+      "x": 10,
+      "z": 20,
+      "elevationM": 901,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-12",
+      "x": 11,
+      "z": 20,
+      "elevationM": 505,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-13",
+      "x": 12,
+      "z": 20,
+      "elevationM": 265,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-14",
+      "x": 13,
+      "z": 20,
+      "elevationM": 164,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-15",
+      "x": 14,
+      "z": 20,
+      "elevationM": 134,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-16",
+      "x": 15,
+      "z": 20,
+      "elevationM": 130,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-17",
+      "x": 16,
+      "z": 20,
+      "elevationM": 136,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-18",
+      "x": 17,
+      "z": 20,
+      "elevationM": 154,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-19",
+      "x": 18,
+      "z": 20,
+      "elevationM": 198,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-20",
+      "x": 19,
+      "z": 20,
+      "elevationM": 284,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-21",
+      "x": 20,
+      "z": 20,
+      "elevationM": 427,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-22",
+      "x": 21,
+      "z": 20,
+      "elevationM": 623,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-23",
+      "x": 22,
+      "z": 20,
+      "elevationM": 837,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-24",
+      "x": 23,
+      "z": 20,
+      "elevationM": 1007,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-25",
+      "x": 24,
+      "z": 20,
+      "elevationM": 1072,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-26",
+      "x": 25,
+      "z": 20,
+      "elevationM": 1007,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-27",
+      "x": 26,
+      "z": 20,
+      "elevationM": 837,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-28",
+      "x": 27,
+      "z": 20,
+      "elevationM": 623,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-29",
+      "x": 28,
+      "z": 20,
+      "elevationM": 427,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-21-30",
+      "x": 29,
+      "z": 20,
+      "elevationM": 284,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-01",
+      "x": 0,
+      "z": 21,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-02",
+      "x": 1,
+      "z": 21,
+      "elevationM": 121,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-03",
+      "x": 2,
+      "z": 21,
+      "elevationM": 127,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-04",
+      "x": 3,
+      "z": 21,
+      "elevationM": 154,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-05",
+      "x": 4,
+      "z": 21,
+      "elevationM": 244,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-06",
+      "x": 5,
+      "z": 21,
+      "elevationM": 457,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-07",
+      "x": 6,
+      "z": 21,
+      "elevationM": 808,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-08",
+      "x": 7,
+      "z": 21,
+      "elevationM": 1176,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-09",
+      "x": 8,
+      "z": 21,
+      "elevationM": 1338,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-10",
+      "x": 9,
+      "z": 21,
+      "elevationM": 1176,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-11",
+      "x": 10,
+      "z": 21,
+      "elevationM": 808,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-12",
+      "x": 11,
+      "z": 21,
+      "elevationM": 457,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-13",
+      "x": 12,
+      "z": 21,
+      "elevationM": 244,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-14",
+      "x": 13,
+      "z": 21,
+      "elevationM": 154,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-15",
+      "x": 14,
+      "z": 21,
+      "elevationM": 128,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-16",
+      "x": 15,
+      "z": 21,
+      "elevationM": 123,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-17",
+      "x": 16,
+      "z": 21,
+      "elevationM": 128,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-18",
+      "x": 17,
+      "z": 21,
+      "elevationM": 143,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-19",
+      "x": 18,
+      "z": 21,
+      "elevationM": 179,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-20",
+      "x": 19,
+      "z": 21,
+      "elevationM": 250,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-21",
+      "x": 20,
+      "z": 21,
+      "elevationM": 367,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-22",
+      "x": 21,
+      "z": 21,
+      "elevationM": 527,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-23",
+      "x": 22,
+      "z": 21,
+      "elevationM": 702,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-24",
+      "x": 23,
+      "z": 21,
+      "elevationM": 841,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-25",
+      "x": 24,
+      "z": 21,
+      "elevationM": 895,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-26",
+      "x": 25,
+      "z": 21,
+      "elevationM": 841,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-27",
+      "x": 26,
+      "z": 21,
+      "elevationM": 702,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-28",
+      "x": 27,
+      "z": 21,
+      "elevationM": 527,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-29",
+      "x": 28,
+      "z": 21,
+      "elevationM": 367,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-22-30",
+      "x": 29,
+      "z": 21,
+      "elevationM": 250,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-01",
+      "x": 0,
+      "z": 22,
+      "elevationM": 114,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-02",
+      "x": 1,
+      "z": 22,
+      "elevationM": 115,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-03",
+      "x": 2,
+      "z": 22,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-04",
+      "x": 3,
+      "z": 22,
+      "elevationM": 144,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-05",
+      "x": 4,
+      "z": 22,
+      "elevationM": 221,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-06",
+      "x": 5,
+      "z": 22,
+      "elevationM": 405,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-07",
+      "x": 6,
+      "z": 22,
+      "elevationM": 708,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-08",
+      "x": 7,
+      "z": 22,
+      "elevationM": 1026,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-09",
+      "x": 8,
+      "z": 22,
+      "elevationM": 1166,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-10",
+      "x": 9,
+      "z": 22,
+      "elevationM": 1026,
+      "tileId": "P1_MOUNTAIN_PASS_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-11",
+      "x": 10,
+      "z": 22,
+      "elevationM": 708,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-12",
+      "x": 11,
+      "z": 22,
+      "elevationM": 405,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-13",
+      "x": 12,
+      "z": 22,
+      "elevationM": 221,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-14",
+      "x": 13,
+      "z": 22,
+      "elevationM": 144,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-15",
+      "x": 14,
+      "z": 22,
+      "elevationM": 121,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-16",
+      "x": 15,
+      "z": 22,
+      "elevationM": 117,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-17",
+      "x": 16,
+      "z": 22,
+      "elevationM": 121,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-18",
+      "x": 17,
+      "z": 22,
+      "elevationM": 133,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-19",
+      "x": 18,
+      "z": 22,
+      "elevationM": 161,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-20",
+      "x": 19,
+      "z": 22,
+      "elevationM": 216,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-21",
+      "x": 20,
+      "z": 22,
+      "elevationM": 308,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-22",
+      "x": 21,
+      "z": 22,
+      "elevationM": 433,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-23",
+      "x": 22,
+      "z": 22,
+      "elevationM": 570,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-24",
+      "x": 23,
+      "z": 22,
+      "elevationM": 679,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-25",
+      "x": 24,
+      "z": 22,
+      "elevationM": 721,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-26",
+      "x": 25,
+      "z": 22,
+      "elevationM": 679,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-27",
+      "x": 26,
+      "z": 22,
+      "elevationM": 570,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-28",
+      "x": 27,
+      "z": 22,
+      "elevationM": 433,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-29",
+      "x": 28,
+      "z": 22,
+      "elevationM": 308,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-23-30",
+      "x": 29,
+      "z": 22,
+      "elevationM": 216,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-01",
+      "x": 0,
+      "z": 23,
+      "elevationM": 109,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-02",
+      "x": 1,
+      "z": 23,
+      "elevationM": 109,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-03",
+      "x": 2,
+      "z": 23,
+      "elevationM": 114,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-04",
+      "x": 3,
+      "z": 23,
+      "elevationM": 133,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-05",
+      "x": 4,
+      "z": 23,
+      "elevationM": 199,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-06",
+      "x": 5,
+      "z": 23,
+      "elevationM": 353,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-07",
+      "x": 6,
+      "z": 23,
+      "elevationM": 608,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-08",
+      "x": 7,
+      "z": 23,
+      "elevationM": 875,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-09",
+      "x": 8,
+      "z": 23,
+      "elevationM": 993,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-10",
+      "x": 9,
+      "z": 23,
+      "elevationM": 875,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-11",
+      "x": 10,
+      "z": 23,
+      "elevationM": 608,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-12",
+      "x": 11,
+      "z": 23,
+      "elevationM": 353,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-13",
+      "x": 12,
+      "z": 23,
+      "elevationM": 199,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-14",
+      "x": 13,
+      "z": 23,
+      "elevationM": 134,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-15",
+      "x": 14,
+      "z": 23,
+      "elevationM": 114,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-16",
+      "x": 15,
+      "z": 23,
+      "elevationM": 111,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-17",
+      "x": 16,
+      "z": 23,
+      "elevationM": 113,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-18",
+      "x": 17,
+      "z": 23,
+      "elevationM": 122,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-19",
+      "x": 18,
+      "z": 23,
+      "elevationM": 143,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-20",
+      "x": 19,
+      "z": 23,
+      "elevationM": 185,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-21",
+      "x": 20,
+      "z": 23,
+      "elevationM": 253,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-22",
+      "x": 21,
+      "z": 23,
+      "elevationM": 347,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-23",
+      "x": 22,
+      "z": 23,
+      "elevationM": 450,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-24",
+      "x": 23,
+      "z": 23,
+      "elevationM": 532,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-25",
+      "x": 24,
+      "z": 23,
+      "elevationM": 563,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-26",
+      "x": 25,
+      "z": 23,
+      "elevationM": 532,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-27",
+      "x": 26,
+      "z": 23,
+      "elevationM": 450,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-28",
+      "x": 27,
+      "z": 23,
+      "elevationM": 347,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-24-29",
+      "x": 28,
+      "z": 23,
+      "elevationM": 253,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-01",
+      "x": 0,
+      "z": 24,
+      "elevationM": 103,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-02",
+      "x": 1,
+      "z": 24,
+      "elevationM": 104,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-03",
+      "x": 2,
+      "z": 24,
+      "elevationM": 107,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-04",
+      "x": 3,
+      "z": 24,
+      "elevationM": 123,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-05",
+      "x": 4,
+      "z": 24,
+      "elevationM": 177,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-06",
+      "x": 5,
+      "z": 24,
+      "elevationM": 303,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-07",
+      "x": 6,
+      "z": 24,
+      "elevationM": 512,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-08",
+      "x": 7,
+      "z": 24,
+      "elevationM": 731,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-09",
+      "x": 8,
+      "z": 24,
+      "elevationM": 827,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-10",
+      "x": 9,
+      "z": 24,
+      "elevationM": 731,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-11",
+      "x": 10,
+      "z": 24,
+      "elevationM": 512,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-12",
+      "x": 11,
+      "z": 24,
+      "elevationM": 303,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-13",
+      "x": 12,
+      "z": 24,
+      "elevationM": 177,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-14",
+      "x": 13,
+      "z": 24,
+      "elevationM": 123,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-15",
+      "x": 14,
+      "z": 24,
+      "elevationM": 107,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-16",
+      "x": 15,
+      "z": 24,
+      "elevationM": 105,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-17",
+      "x": 16,
+      "z": 24,
+      "elevationM": 106,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-18",
+      "x": 17,
+      "z": 24,
+      "elevationM": 113,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-19",
+      "x": 18,
+      "z": 24,
+      "elevationM": 128,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-20",
+      "x": 19,
+      "z": 24,
+      "elevationM": 157,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-21",
+      "x": 20,
+      "z": 24,
+      "elevationM": 207,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-22",
+      "x": 21,
+      "z": 24,
+      "elevationM": 274,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-23",
+      "x": 22,
+      "z": 24,
+      "elevationM": 348,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-24",
+      "x": 23,
+      "z": 24,
+      "elevationM": 406,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-25",
+      "x": 24,
+      "z": 24,
+      "elevationM": 428,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-26",
+      "x": 25,
+      "z": 24,
+      "elevationM": 406,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-27",
+      "x": 26,
+      "z": 24,
+      "elevationM": 348,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-28",
+      "x": 27,
+      "z": 24,
+      "elevationM": 274,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-25-29",
+      "x": 28,
+      "z": 24,
+      "elevationM": 207,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-02",
+      "x": 1,
+      "z": 25,
+      "elevationM": 98,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-03",
+      "x": 2,
+      "z": 25,
+      "elevationM": 101,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-04",
+      "x": 3,
+      "z": 25,
+      "elevationM": 113,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-05",
+      "x": 4,
+      "z": 25,
+      "elevationM": 156,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-06",
+      "x": 5,
+      "z": 25,
+      "elevationM": 257,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-07",
+      "x": 6,
+      "z": 25,
+      "elevationM": 423,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-08",
+      "x": 7,
+      "z": 25,
+      "elevationM": 598,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-09",
+      "x": 8,
+      "z": 25,
+      "elevationM": 674,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-10",
+      "x": 9,
+      "z": 25,
+      "elevationM": 598,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-11",
+      "x": 10,
+      "z": 25,
+      "elevationM": 423,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-12",
+      "x": 11,
+      "z": 25,
+      "elevationM": 257,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-13",
+      "x": 12,
+      "z": 25,
+      "elevationM": 156,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-14",
+      "x": 13,
+      "z": 25,
+      "elevationM": 113,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-15",
+      "x": 14,
+      "z": 25,
+      "elevationM": 101,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-16",
+      "x": 15,
+      "z": 25,
+      "elevationM": 98,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-17",
+      "x": 16,
+      "z": 25,
+      "elevationM": 100,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-18",
+      "x": 17,
+      "z": 25,
+      "elevationM": 104,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-19",
+      "x": 18,
+      "z": 25,
+      "elevationM": 114,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-20",
+      "x": 19,
+      "z": 25,
+      "elevationM": 135,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-21",
+      "x": 20,
+      "z": 25,
+      "elevationM": 168,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-22",
+      "x": 21,
+      "z": 25,
+      "elevationM": 214,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-23",
+      "x": 22,
+      "z": 25,
+      "elevationM": 265,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-24",
+      "x": 23,
+      "z": 25,
+      "elevationM": 305,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-25",
+      "x": 24,
+      "z": 25,
+      "elevationM": 320,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-26",
+      "x": 25,
+      "z": 25,
+      "elevationM": 305,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-27",
+      "x": 26,
+      "z": 25,
+      "elevationM": 265,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-28",
+      "x": 27,
+      "z": 25,
+      "elevationM": 214,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-26-29",
+      "x": 28,
+      "z": 25,
+      "elevationM": 168,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-02",
+      "x": 1,
+      "z": 26,
+      "elevationM": 92,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-03",
+      "x": 2,
+      "z": 26,
+      "elevationM": 94,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-04",
+      "x": 3,
+      "z": 26,
+      "elevationM": 104,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-05",
+      "x": 4,
+      "z": 26,
+      "elevationM": 137,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-06",
+      "x": 5,
+      "z": 26,
+      "elevationM": 215,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-07",
+      "x": 6,
+      "z": 26,
+      "elevationM": 130,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-dungeon"
+    },
+    {
+      "id": "EL-27-08",
+      "x": 7,
+      "z": 26,
+      "elevationM": 480,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-09",
+      "x": 8,
+      "z": 26,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-town"
+    },
+    {
+      "id": "EL-27-10",
+      "x": 9,
+      "z": 26,
+      "elevationM": 480,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-11",
+      "x": 10,
+      "z": 26,
+      "elevationM": 344,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-12",
+      "x": 11,
+      "z": 26,
+      "elevationM": 215,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-13",
+      "x": 12,
+      "z": 26,
+      "elevationM": 137,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-14",
+      "x": 13,
+      "z": 26,
+      "elevationM": 104,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-15",
+      "x": 14,
+      "z": 26,
+      "elevationM": 94,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-16",
+      "x": 15,
+      "z": 26,
+      "elevationM": 92,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-17",
+      "x": 16,
+      "z": 26,
+      "elevationM": 93,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-18",
+      "x": 17,
+      "z": 26,
+      "elevationM": 96,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-19",
+      "x": 18,
+      "z": 26,
+      "elevationM": 103,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-20",
+      "x": 19,
+      "z": 26,
+      "elevationM": 116,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-21",
+      "x": 20,
+      "z": 26,
+      "elevationM": 138,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-22",
+      "x": 21,
+      "z": 26,
+      "elevationM": 168,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-23",
+      "x": 22,
+      "z": 26,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-town"
+    },
+    {
+      "id": "EL-27-24",
+      "x": 23,
+      "z": 26,
+      "elevationM": 228,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-25",
+      "x": 24,
+      "z": 26,
+      "elevationM": 65,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-dungeon"
+    },
+    {
+      "id": "EL-27-26",
+      "x": 25,
+      "z": 26,
+      "elevationM": 228,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-27",
+      "x": 26,
+      "z": 26,
+      "elevationM": 201,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-27-28",
+      "x": 27,
+      "z": 26,
+      "elevationM": 168,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-04",
+      "x": 3,
+      "z": 27,
+      "elevationM": 95,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-05",
+      "x": 4,
+      "z": 27,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-06",
+      "x": 5,
+      "z": 27,
+      "elevationM": 179,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-07",
+      "x": 6,
+      "z": 27,
+      "elevationM": 277,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-08",
+      "x": 7,
+      "z": 27,
+      "elevationM": 130,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-09",
+      "x": 8,
+      "z": 27,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-town"
+    },
+    {
+      "id": "EL-28-10",
+      "x": 9,
+      "z": 27,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-11",
+      "x": 10,
+      "z": 27,
+      "elevationM": 277,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-12",
+      "x": 11,
+      "z": 27,
+      "elevationM": 179,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-13",
+      "x": 12,
+      "z": 27,
+      "elevationM": 120,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-14",
+      "x": 13,
+      "z": 27,
+      "elevationM": 95,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-15",
+      "x": 14,
+      "z": 27,
+      "elevationM": 88,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-16",
+      "x": 15,
+      "z": 27,
+      "elevationM": 86,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-17",
+      "x": 16,
+      "z": 27,
+      "elevationM": 87,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-18",
+      "x": 17,
+      "z": 27,
+      "elevationM": 88,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-19",
+      "x": 18,
+      "z": 27,
+      "elevationM": 93,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-20",
+      "x": 19,
+      "z": 27,
+      "elevationM": 101,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-21",
+      "x": 20,
+      "z": 27,
+      "elevationM": 115,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-22",
+      "x": 21,
+      "z": 27,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-23",
+      "x": 22,
+      "z": 27,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-town"
+    },
+    {
+      "id": "EL-28-24",
+      "x": 23,
+      "z": 27,
+      "elevationM": 65,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-25",
+      "x": 24,
+      "z": 27,
+      "elevationM": 177,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-26",
+      "x": 25,
+      "z": 27,
+      "elevationM": 171,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-27",
+      "x": 26,
+      "z": 27,
+      "elevationM": 155,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-28-28",
+      "x": 27,
+      "z": 27,
+      "elevationM": 134,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-05",
+      "x": 4,
+      "z": 28,
+      "elevationM": 105,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-06",
+      "x": 5,
+      "z": 28,
+      "elevationM": 149,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-07",
+      "x": 6,
+      "z": 28,
+      "elevationM": 180,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "almarest-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-29-08",
+      "x": 7,
+      "z": 28,
+      "elevationM": 180,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-09",
+      "x": 8,
+      "z": 28,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-29-10",
+      "x": 9,
+      "z": 28,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-29-11",
+      "x": 10,
+      "z": 28,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-29-12",
+      "x": 11,
+      "z": 28,
+      "elevationM": 149,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-13",
+      "x": 12,
+      "z": 28,
+      "elevationM": 105,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-14",
+      "x": 13,
+      "z": 28,
+      "elevationM": 87,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-15",
+      "x": 14,
+      "z": 28,
+      "elevationM": 81,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-16",
+      "x": 15,
+      "z": 28,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-17",
+      "x": 16,
+      "z": 28,
+      "elevationM": 81,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-18",
+      "x": 17,
+      "z": 28,
+      "elevationM": 82,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-19",
+      "x": 18,
+      "z": 28,
+      "elevationM": 84,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-20",
+      "x": 19,
+      "z": 28,
+      "elevationM": 89,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-21",
+      "x": 20,
+      "z": 28,
+      "elevationM": 115,
+      "tileId": "P1_PLATEAU_V1",
+      "stageId": "estria-cave",
+      "terrainMode": "highland-excavation"
+    },
+    {
+      "id": "EL-29-22",
+      "x": 21,
+      "z": 28,
+      "elevationM": 115,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-23",
+      "x": 22,
+      "z": 28,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-29-24",
+      "x": 23,
+      "z": 28,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-29-25",
+      "x": 24,
+      "z": 28,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-29-26",
+      "x": 25,
+      "z": 28,
+      "elevationM": 131,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-29-27",
+      "x": 26,
+      "z": 28,
+      "elevationM": 121,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-06",
+      "x": 5,
+      "z": 29,
+      "elevationM": 124,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-07",
+      "x": 6,
+      "z": 29,
+      "elevationM": 175,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-08",
+      "x": 7,
+      "z": 29,
+      "elevationM": 230,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-09",
+      "x": 8,
+      "z": 29,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-30-10",
+      "x": 9,
+      "z": 29,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-30-11",
+      "x": 10,
+      "z": 29,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-capital"
+    },
+    {
+      "id": "EL-30-12",
+      "x": 11,
+      "z": 29,
+      "elevationM": 124,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-13",
+      "x": 12,
+      "z": 29,
+      "elevationM": 92,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-14",
+      "x": 13,
+      "z": 29,
+      "elevationM": 79,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-15",
+      "x": 14,
+      "z": 29,
+      "elevationM": 75,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-16",
+      "x": 15,
+      "z": 29,
+      "elevationM": 75,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-17",
+      "x": 16,
+      "z": 29,
+      "elevationM": 75,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-18",
+      "x": 17,
+      "z": 29,
+      "elevationM": 75,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-19",
+      "x": 18,
+      "z": 29,
+      "elevationM": 77,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-20",
+      "x": 19,
+      "z": 29,
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-21",
+      "x": 20,
+      "z": 29,
+      "elevationM": 84,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-22",
+      "x": 21,
+      "z": 29,
+      "elevationM": 165,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-30-23",
+      "x": 22,
+      "z": 29,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-30-24",
+      "x": 23,
+      "z": 29,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-30-25",
+      "x": 24,
+      "z": 29,
+      "elevationM": 15,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-capital"
+    },
+    {
+      "id": "EL-30-26",
+      "x": 25,
+      "z": 29,
+      "elevationM": 104,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-07",
+      "x": 6,
+      "z": 30,
+      "elevationM": 230,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-tower"
+    },
+    {
+      "id": "EL-31-08",
+      "x": 7,
+      "z": 30,
+      "elevationM": 177,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-09",
+      "x": 8,
+      "z": 30,
+      "elevationM": 193,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-10",
+      "x": 9,
+      "z": 30,
+      "elevationM": 177,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-11",
+      "x": 10,
+      "z": 30,
+      "elevationM": 139,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-12",
+      "x": 11,
+      "z": 30,
+      "elevationM": 103,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-13",
+      "x": 12,
+      "z": 30,
+      "elevationM": 81,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-14",
+      "x": 13,
+      "z": 30,
+      "elevationM": 72,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-15",
+      "x": 14,
+      "z": 30,
+      "elevationM": 69,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-16",
+      "x": 15,
+      "z": 30,
+      "elevationM": 69,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-17",
+      "x": 16,
+      "z": 30,
+      "elevationM": 69,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-18",
+      "x": 17,
+      "z": 30,
+      "elevationM": 69,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-19",
+      "x": 18,
+      "z": 30,
+      "elevationM": 70,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-20",
+      "x": 19,
+      "z": 30,
+      "elevationM": 71,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-21",
+      "x": 20,
+      "z": 30,
+      "elevationM": 165,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "estria-tower"
+    },
+    {
+      "id": "EL-31-22",
+      "x": 21,
+      "z": 30,
+      "elevationM": 78,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-23",
+      "x": 22,
+      "z": 30,
+      "elevationM": 82,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-31-24",
+      "x": 23,
+      "z": 30,
+      "elevationM": 85,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-08",
+      "x": 7,
+      "z": 31,
+      "elevationM": 136,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-09",
+      "x": 8,
+      "z": 31,
+      "elevationM": 147,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-10",
+      "x": 9,
+      "z": 31,
+      "elevationM": 136,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-11",
+      "x": 10,
+      "z": 31,
+      "elevationM": 111,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-12",
+      "x": 11,
+      "z": 31,
+      "elevationM": 86,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-13",
+      "x": 12,
+      "z": 31,
+      "elevationM": 71,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-14",
+      "x": 13,
+      "z": 31,
+      "elevationM": 65,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-15",
+      "x": 14,
+      "z": 31,
+      "elevationM": 63,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-16",
+      "x": 15,
+      "z": 31,
+      "elevationM": 63,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-17",
+      "x": 16,
+      "z": 31,
+      "elevationM": 63,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-18",
+      "x": 17,
+      "z": 31,
+      "elevationM": 63,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-19",
+      "x": 18,
+      "z": 31,
+      "elevationM": 64,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-20",
+      "x": 19,
+      "z": 31,
+      "elevationM": 64,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-21",
+      "x": 20,
+      "z": 31,
+      "elevationM": 66,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-32-22",
+      "x": 21,
+      "z": 31,
+      "elevationM": 68,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-08",
+      "x": 7,
+      "z": 32,
+      "elevationM": 106,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-09",
+      "x": 8,
+      "z": 32,
+      "elevationM": 113,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-10",
+      "x": 9,
+      "z": 32,
+      "elevationM": 106,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-11",
+      "x": 10,
+      "z": 32,
+      "elevationM": 89,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-12",
+      "x": 11,
+      "z": 32,
+      "elevationM": 73,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-13",
+      "x": 12,
+      "z": 32,
+      "elevationM": 63,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-14",
+      "x": 13,
+      "z": 32,
+      "elevationM": 59,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-15",
+      "x": 14,
+      "z": 32,
+      "elevationM": 57,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-16",
+      "x": 15,
+      "z": 32,
+      "elevationM": 57,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-17",
+      "x": 16,
+      "z": 32,
+      "elevationM": 57,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-18",
+      "x": 17,
+      "z": 32,
+      "elevationM": 57,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-19",
+      "x": 18,
+      "z": 32,
+      "elevationM": 57,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-20",
+      "x": 19,
+      "z": 32,
+      "elevationM": 58,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-33-21",
+      "x": 20,
+      "z": 32,
+      "elevationM": 59,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-09",
+      "x": 8,
+      "z": 33,
+      "elevationM": 87,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-10",
+      "x": 9,
+      "z": 33,
+      "elevationM": 83,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-11",
+      "x": 10,
+      "z": 33,
+      "elevationM": 72,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-12",
+      "x": 11,
+      "z": 33,
+      "elevationM": 61,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-13",
+      "x": 12,
+      "z": 33,
+      "elevationM": 55,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-14",
+      "x": 13,
+      "z": 33,
+      "elevationM": 52,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-15",
+      "x": 14,
+      "z": 33,
+      "elevationM": 52,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-16",
+      "x": 15,
+      "z": 33,
+      "elevationM": 51,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-17",
+      "x": 16,
+      "z": 33,
+      "elevationM": 51,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-18",
+      "x": 17,
+      "z": 33,
+      "elevationM": 51,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-19",
+      "x": 18,
+      "z": 33,
+      "elevationM": 52,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-34-20",
+      "x": 19,
+      "z": 33,
+      "elevationM": 52,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-12",
+      "x": 11,
+      "z": 34,
+      "elevationM": 52,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-13",
+      "x": 12,
+      "z": 34,
+      "elevationM": 48,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-14",
+      "x": 13,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-15",
+      "x": 14,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-16",
+      "x": 15,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-17",
+      "x": 16,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-18",
+      "x": 17,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-19",
+      "x": 18,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-35-20",
+      "x": 19,
+      "z": 34,
+      "elevationM": 46,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-14",
+      "x": 13,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-15",
+      "x": 14,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-16",
+      "x": 15,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-17",
+      "x": 16,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-18",
+      "x": 17,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": null
+    },
+    {
+      "id": "EL-36-19",
+      "x": 18,
+      "z": 35,
+      "elevationM": 40,
+      "tileId": "P1_COAST_INLAND_V1",
+      "stageId": null
+    }
+  ],
+  "limitations": [
+    "sector representative elevation only; shared vertex interpolation and road/river routing pending",
+    "no runtime integration or GLB generation"
+  ]
+}

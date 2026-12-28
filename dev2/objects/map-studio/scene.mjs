@@ -3,19 +3,24 @@ import {terrainBlendMaterial} from './terrain-blend.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundAt,moveWalker} from './walk.mjs';
+import {createSectorRuntime} from './sector-runtime.mjs';
+import {createSectorWalker} from './sector-walker.mjs';
+import {createSavedSectorLoader} from './sector-saved-loader.mjs';
+import {createViewerGpuOwnership} from './sector-gpu-ownership.mjs';
+import {disposeSectorRender} from './sector-render-resources.mjs';
 import {compileMap} from './compile.mjs';
 import {advanceWorld,worldConditions,formatWorldTime} from './environment.mjs';
 import {stepTerrainEffects} from './terrain-physics.mjs';
 import {movementHeading,locomotionAction,resolvedLocomotion,bindLocomotionClips,transitionLocomotion} from './avatar-motion.mjs';
 
 import {advanceVertical} from './gravity.mjs';
-export const MAP_VIEWER_BUILD_ID='erindor-walk-camera-r64';
+export const MAP_VIEWER_BUILD_ID='erindor-walk-camera-r65';
 export async function showMap(container,map,tiles,assets){return showCompiled(container,{...compileMap(map,tiles,assets),testAvatarModel:map.testAvatarModel,testAvatarId:map.testAvatarId,surfaceRequirements:map.surfaceRequirements,actionMaster:map.actionMaster,avatarMotionBindings:map.avatarMotionBindings});}
 export async function showCompiled(container,compiled){
  const actionMaster=compiled.actionMaster;if(!actionMaster?.policy?.locomotion)throw Error("共通アクションマスタ未取得");
- const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable,heightCorners:c.heightCorners,shells:c.shells,walkable:c.walkable===true||(['PHOTO_PBR_RESEARCH_GRASSLAND_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226'].includes(c.tile)&&c.shape==='flat')}))};
+ const map={width:compiled.width,height:compiled.height,cellSizeM:compiled.cellSizeM,cells:compiled.walkCells.map(c=>({height:c.height,effect:c.effect||'normal',tile:c.tile||c.shape+':'+c.walkable,heightCorners:c.heightCorners,surfaceRelief:c.surfaceRelief,shape:c.shape,shells:c.shells,walkable:c.walkable===true||(['PHOTO_PBR_RESEARCH_GRASSLAND_20261226','PHOTO_PBR_RESEARCH_FORESTFLOOR_20261226'].includes(c.tile)&&c.shape==='flat')}))};
  const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,.0018);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b4d1);scene.fog=new THREE.FogExp2(0x91b4d1,compiled.scenery?.meshes?.length?0.00035:0.0018);
  // Shared mobile-friendly environment presets; materials are not duplicated.
  let world=worldConditions(compiled.world||{minutes:720,season:'summer',weather:'clear',baseTemperatureC:20});
  const environment={season:world.season,weather:world.weather,time:world.isNight?'night':'day'};
@@ -25,15 +30,36 @@ export async function showCompiled(container,compiled){
  const applyEnvironment=()=>{
   const season=environmentPresets[environment.season]||environmentPresets.summer;
   scene.background=new THREE.Color(environment.weather==='rain'?0x657c90:environment.weather==='storm'?0x3b4b60:environment.time==='night'?0x18283e:0x91b4d1);
+  scene.fog.color.copy(scene.background);
   const intensity=environment.time==='night'?.35:environment.weather==='storm'?.55:environment.weather==='rain'?.75:1;
   sun.intensity=2*intensity;
   ambient.intensity=2*(environment.time==='night'?.35:1);
-  for(const mesh of terrainMeshes){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
+  for(const mesh of (sectorRuntime?visibleRender.flatMap(r=>r.terrainMeshes):terrainMeshes)){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
  };
  const terrainMeshes=[];
+ let sectorRuntime=null,sectorWalker=null,connecting=false,closed=false,pendingRuntime=null,suspendedWalker=null;const visibleSectors=new Set();let visibleRender=[];
+ const loader=new GLTFLoader(),gpu=createViewerGpuOwnership(path=>loader.loadAsync(new URL('../'+path,location.href).href));
+ const viewerResources=gpu.createScope(),initialResources=gpu.createScope();
+ const sectorGroup=new THREE.Group();sectorGroup.name='authoritative-sector-render';scene.add(sectorGroup);
+ // Derived scenery is visual only; never enters walk collision.
+ const scenery=compiled.scenery,sceneryGroup=new THREE.Group();scene.add(sceneryGroup);
+ if(scenery?.manifest?.centerId&&Array.isArray(scenery.meshes)){
+  const center=scenery.centerOrigin;
+  if(Array.isArray(center)&&center.length===3&&center.every(Number.isFinite)){
+   const material=viewerResources.own(new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true}));
+   for(const m of scenery.meshes){
+    if(!Array.isArray(m.positions)||!Array.isArray(m.indices)||!Array.isArray(m.origin)||m.origin.length!==3||!m.origin.every(Number.isFinite)||m.positions.length%3||m.positions.some(v=>!Number.isFinite(v))||m.indices.some(i=>!Number.isInteger(i)||i<0||i>=m.positions.length/3))continue;
+    const geometry=viewerResources.own(new THREE.BufferGeometry());
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(m.positions,3));geometry.setIndex(m.indices);geometry.computeVertexNormals();
+    const colors=[];for(let i=1;i<m.positions.length;i+=3){const h=m.positions[i],c=new THREE.Color(h>=1800?0xffffff:h>=1000?0xaaa9a0:h<20?0xd4c7a1:h>=300?0x71845b:0x80965f);colors.push(c.r,c.g,c.b)}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    const mesh=new THREE.Mesh(geometry,material);mesh.position.set(m.origin[0]-center[0],m.origin[1]-center[1],m.origin[2]-center[2]);sceneryGroup.add(mesh);
+   }
+  }
+ }
+
 
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.dataset.dev2Renderer='webgl';container.replaceChildren(renderer.domElement);
- const camera=new THREE.PerspectiveCamera(55,1,.1,500),controls=new OrbitControls(camera,renderer.domElement);
+ const camera=new THREE.PerspectiveCamera(55,1,.1,compiled.scenery?8000:500),controls=new OrbitControls(camera,renderer.domElement);
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
   let waterFrameAccumulator=0;
@@ -41,16 +67,16 @@ export async function showCompiled(container,compiled){
  // Shared low-resolution sky reflection, no per-frame reflection render pass.
  const waterSkyPixels=new Uint8Array(64*32*4);
  for(let y=0;y<32;y++)for(let x=0;x<64;x++){const h=Math.sin(Math.PI*y/31),i=(y*64+x)*4;waterSkyPixels[i]=Math.round(65+110*h);waterSkyPixels[i+1]=Math.round(100+100*h);waterSkyPixels[i+2]=Math.round(145+85*h);waterSkyPixels[i+3]=255;}
- const waterSky=new THREE.DataTexture(waterSkyPixels,64,32,THREE.RGBAFormat);
+ const waterSky=viewerResources.own(new THREE.DataTexture(waterSkyPixels,64,32,THREE.RGBAFormat));
  waterSky.mapping=THREE.EquirectangularReflectionMapping;waterSky.colorSpace=THREE.SRGBColorSpace;waterSky.needsUpdate=true;
 
  // No procedural texture or unregistered primitive avatar fallback.
  const swordsman=new THREE.Group();swordsman.visible=false;scene.add(swordsman);
- const loader=new GLTFLoader(),cache=new Map(),errors=[],obstacles=[],distanceLod=[];
+ const errors=[],obstacles=[],distanceLod=[];
  let selectedAvatar=null,avatarMixer=null,avatarActions={},avatarCurrentAction=null,avatarBindingMissing=[];
  if(typeof compiled.testAvatarModel==='string'&&/^[A-Za-z0-9_./-]+\.glb$/.test(compiled.testAvatarModel)&&!compiled.testAvatarModel.includes('..')){
   try{
-   const gltf=await loader.loadAsync(new URL('../'+compiled.testAvatarModel,location.href).href);
+   const gltf=await viewerResources.loadModel(compiled.testAvatarModel);
    const avatar=gltf.scene;
    const bounds=new THREE.Box3().setFromObject(avatar);
    const height=bounds.max.y-bounds.min.y;
@@ -73,120 +99,16 @@ export async function showCompiled(container,compiled){
  }
 
  // The shared compiler emits bounded material chunks derived exclusively from actual 2D placements.
- const correctedTileMaterials=new Map();
- const loadRegistered=async (id)=>{
-  const model=compiled.models[id];if(typeof model!=='string'||!model.endsWith('.glb')||model.includes('..')||model.startsWith('/'))throw Error('invalid registered GLB '+id);
-  if(!cache.has(id))cache.set(id,loader.loadAsync(new URL('../'+model,location.href).href));
-  return cache.get(id);
+ const initialRender=await populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors,renderer,waterSky,resources:initialResources});
+ window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=initialRender.terrainDiagnostics;
+ // Prepare detached groups using the same registered-asset renderer as the initial sector.
+ const buildSectorGroup=async(data,{resources,signal}={})=>{
+  const group=new THREE.Group();group.name='prepared-sector-render';
+  const result=await populateSectorGeometry({compiled:{...data.compiled,surfaceRequirements:compiled.surfaceRequirements},map:data.map,sectorGroup:group,terrainMeshes:[],obstacles:[],distanceLod:[],placedWaterTextures:new Map(),errors:[],renderer,waterSky,resources,signal});
+  if(result.errors.length)throw Error('sector render incomplete: '+result.errors.join('; '));
+  group.userData.sectorRender=result;
+  return group;
  };
- const terrainMaterialCache=new Map();
- await Promise.all((compiled.terrain||[]).filter(g=>g.geometryType==='registered-placement-surface').map(async g=>{
-  try{
-   const gltf=await loadRegistered(g.assetId);
-   const materialKey=g.assetId+':'+(g.surfaceRole||'ground');let material=terrainMaterialCache.get(materialKey);
-   if(!material){
-    let original=null;gltf.scene.traverse(o=>{if(o.isMesh&&!original){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m?.map)original=m}});
-    if(!original)throw Error('登録GLBのPBR材質がありません');
-    material=original.clone();if(material.map)material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-    if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;if(g.surfaceRole==='seam'){material.side=THREE.DoubleSide;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-2;material.depthWrite=true;}terrainMaterialCache.set(materialKey,material);
-   }
-   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
-   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';mesh.userData.registeredAssetId=g.assetId;if(g.surfaceRole==='seam'){mesh.renderOrder=100+Math.max(0,Number(g.seamOverlayPriority)||0);mesh.material.depthWrite=false;}terrainMeshes.push(mesh);scene.add(mesh);
-  }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
- }));
- const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
- const atlasMissingIds=[...new Set((compiled.walkCells||[]).filter(c=>c?.shape!=='water').map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))];
- const atlasGridValid=Array.isArray(compiled.walkCells)&&compiled.walkCells.length===compiled.width*compiled.height;
- const atlasRejectionReasons=[
-  ...(landMaterials.size<2?['insufficient_registered_materials']:[]),
-  ...(Math.ceil(Math.sqrt(landMaterials.size))>4?['atlas_capacity_exceeded']:[]),
-  ...(!atlasGridValid?['walk_grid_size_mismatch']:[]),
-  ...(atlasMissingIds.length?['walk_cell_material_not_loaded']:[]),
-  ...(!(compiled.cellSizeM>0)?['invalid_cell_size']:[])
- ];
- const blendedMaterial=terrainBlendMaterial(compiled,landMaterials);
- if(!blendedMaterial)errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
- if(blendedMaterial){const seamAtlases=new Map();for(const mesh of terrainMeshes){if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}else if(mesh.userData.surfaceRole==='seam'){const id=mesh.userData.registeredAssetId;if(!seamAtlases.has(id)){const atlas=terrainBlendMaterial(compiled,landMaterials,id,blendedMaterial);if(atlas){atlas.side=THREE.DoubleSide;atlas.polygonOffset=true;atlas.polygonOffsetFactor=-1;atlas.polygonOffsetUnits=-2;atlas.depthWrite=false;}seamAtlases.set(id,atlas);}const atlas=seamAtlases.get(id);if(atlas){mesh.material=atlas;mesh.userData.baseColor=atlas.color.clone();}}}}
- // Read-only diagnostics for CI: proves the actual registered terrain shader compiled on GPU.
- window.DEV2_TERRAIN_SHADER_DIAGNOSTICS=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});
- await Promise.all(compiled.instances.filter(p=>!p.compiledSurface).map(async p=>{try{const gltf=await loadRegistered(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.set(0,0,0);
- if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
-  obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
-  const targetW=(t.placementType==='map_tile'?1:t.widthCells)*map.cellSizeM,targetD=(t.placementType==='map_tile'?1:t.depthCells)*map.cellSizeM;
-  if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
-  if(t.placementType==='map_tile'){
-   // GLB origins are not guaranteed to be the surface centre. Anchor the
-   // scaled geometry to the actual 2D cell centre and to its authored height.
-   obj.updateMatrixWorld(true);
-   const fitted=new THREE.Box3().setFromObject(obj);
-   const centre=fitted.getCenter(new THREE.Vector3());
-   obj.position.x+=t.position[0]-centre.x;
-   obj.position.z+=t.position[2]-centre.z;
-   obj.position.y+=t.position[1]-fitted.min.y;
-  }
- }
- if(Array.isArray(t.scale))obj.scale.multiply(new THREE.Vector3(...t.scale));
- obj.rotation.set(t.rotationX||0,t.rotationY||0,t.rotationZ||0);
- if(t.placementType==='map_tile'){
-  // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
-  obj.traverse(child=>{
-   if(!child.isMesh)return;
-   // Preserve the approved GLB's original UVs.
-   const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
-   child.material=mats.map(source=>{
-    if(!source)return source;
-    if(correctedTileMaterials.has(source))return correctedTileMaterials.get(source);
-    const mat=source.clone();
-
-    const water=compiled.surfaceRequirements?.[t.assetId];
-    if(water?.surfaceType==='water'&&water.runtimeEnabled===true&&(!water.materialName||mat.name===water.materialName)){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.metalness=0;mat.envMap=waterSky;mat.envMapIntensity=.7;mat.side=THREE.DoubleSide;if(mat.normalMap){mat.normalMap=mat.normalMap.clone();mat.normalMap.wrapS=mat.normalMap.wrapT=THREE.RepeatWrapping;mat.normalMap.needsUpdate=true;placedWaterTextures.set(mat.normalMap,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
-    if(mat.map){
-     mat.map.colorSpace=THREE.SRGBColorSpace;
-     mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-     // Color texture is not a valid height map; r51 bump caused false relief.
-    }
-    correctedTileMaterials.set(source,mat);
-    return mat;
-   });
-   if(!Array.isArray(matsOriginal))child.material=child.material[0];
-  });
- }
- if(compiled.lodModels?.[p.assetId]&&p.placementType!=='map_tile'){
-  const levels=compiled.lodModels[p.assetId];
-  const group=new THREE.Group();
-  group.position.copy(obj.position);group.rotation.copy(obj.rotation);group.scale.copy(obj.scale);
-  const variants={near:obj,mid:null,far:null};
-  obj.position.set(0,0,0);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);
-  group.add(obj);scene.add(group);
-  for(const level of ['mid','far']){
-   try{
-    const path=levels[level];
-    if(!cache.has(path))cache.set(path,loader.loadAsync(new URL('../'+path,location.href).href));
-    const variant=(await cache.get(path)).scene.clone(true);
-    variant.visible=false;group.add(variant);variants[level]=variant;
-   }catch(error){errors.push('LOD '+p.assetId+' '+level+': '+error.message);}
-  }
-  distanceLod.push({group,variants,level:'near'});
- }else scene.add(obj);
- obj.updateMatrixWorld(true);
- // Existing ASSY child GLBs are rendered as independent parts at local offsets.
- if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
-  const assembly=new THREE.Group();assembly.position.copy(obj.position);assembly.rotation.y=obj.rotation.y;assembly.scale.copy(obj.scale);scene.add(assembly);
-  await Promise.all(p.assemblyParts.map(async part=>{try{
-   if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
-   if(!cache.has(part.model))cache.set(part.model,loader.loadAsync(new URL('../'+part.model,location.href).href));
-   // Prevent duplicated furniture when the parent GLB already contains a named instance.
-   // A merged parent mesh cannot be safely decomposed: keep the parent as authoritative.
-   const names=[];obj.traverse(node=>{if(node.isMesh)names.push((node.name||'').toLowerCase())});
-   const id=(part.assetId||'').toLowerCase();
-   const alreadyIncluded=id&&names.some(name=>name.includes(id)||name.includes(id.replace(/_\d+$/,'')));
-   if(alreadyIncluded)return;
-   const child=(await cache.get(part.model)).scene.clone(true);
-   child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
-   assembly.add(child);
-  }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
- }
-if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
  // Unplaced cells remain unplaced; missing registered models are explicit errors.
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
@@ -207,7 +129,7 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
 
  const stick=document.createElement('div');stick.setAttribute('aria-label','360度移動スティック');stick.style.cssText='position:absolute;left:16px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:20;width:112px;height:112px;border-radius:50%;border:2px solid #8198aa;background:radial-gradient(circle,#384c5f,#18232b);touch-action:none;user-select:none;flex:none';const knob=document.createElement('div');knob.style.cssText='position:absolute;width:44px;height:44px;left:34px;top:34px;border-radius:50%;background:linear-gradient(135deg,#d5e5f2,#6688a6);box-shadow:0 2px 8px #0009;pointer-events:none';stick.append(knob);container.style.position='relative';container.append(stick);let stickPointer=null,stickMoveYaw=0;const resetStick=()=>{held=null;if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};stickPointer=null;knob.style.transform='translate(0px,0px)'};stick.onpointerdown=e=>{if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)};function updateStick(e){if(e.pointerId!==stickPointer)return;const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),length=Math.hypot(dx,dy),scale=Math.min(1,42/(length||1));const deadzone=7;const magnitude=Math.min(1,Math.max(0,(length-deadzone)/(32-deadzone)));const x=length>deadzone?dx/length*magnitude:0,z=length>deadzone?dy/length*magnitude:0;held=magnitude>0?[x,z]:null;knob.style.transform='translate('+(dx*scale)+'px,'+(dy*scale)+'px)'}stick.onpointermove=updateStick;stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(e.pointerId===stickPointer)resetStick()};const onWindowBlur=()=>resetStick();const onVisibilityChange=()=>{if(document.hidden)resetStick()};window.addEventListener('blur',onWindowBlur);document.addEventListener('visibilitychange',onVisibilityChange);
 
- toggle.onclick=()=>{if(walker){walker=null;eyeMode=false;eyeButton.textContent='目線視点へ';swordsman.visible=false;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}const entrance=compiled.sourcePlacements?.find(p=>p.assetId==='P1_CAVE_ENTRANCE_V1');const approach=entrance?{i:entrance.x,j:entrance.z+3}: {i:map.width/2,j:map.height/2};const spawnOrder=Array.from({length:map.width*map.height},(_,index)=>({i:index%map.width,j:Math.floor(index/map.width)})).sort((a,b)=>Math.hypot(a.i-approach.i,a.j-approach.j)-Math.hypot(b.i-approach.i,b.j-approach.j));for(const {i,j} of spawnOrder){if(walker)break;const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){walker.vy=0;walker.grounded=true;swordsman.visible=!eyeMode;swordsman.position.set(walker.x,walker.y,walker.z);heading=entrance?Math.PI:0;swordsman.rotation.y=heading;followYaw=heading+Math.PI;followPitch=0;followCamera(true);controls.enabled=false;toggle.textContent='俯瞰に戻る';dirty=true;}else{toggle.textContent='歩行可能な地形なし ('+map.cells.filter(c=>c.walkable).length+'/'+map.cells.length+')';}};
+ toggle.onclick=()=>{if(connecting)return;if(walker){suspendedWalker=walker;walker=null;eyeMode=false;eyeButton.textContent='目線視点へ';swordsman.visible=false;controls.enabled=true;toggle.textContent='歩行試験';camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;return;}if(sectorRuntime&&suspendedWalker){walker={...suspendedWalker};swordsman.visible=true;controls.enabled=false;toggle.textContent='俯瞰に戻る';followCamera(true);dirty=true;return;}const entrance=compiled.sourcePlacements?.find(p=>p.assetId==='P1_CAVE_ENTRANCE_V1');const approach=entrance?{i:entrance.x,j:entrance.z+3}: {i:map.width/2,j:map.height/2};const spawnOrder=Array.from({length:map.width*map.height},(_,index)=>({i:index%map.width,j:Math.floor(index/map.width)})).sort((a,b)=>Math.hypot(a.i-approach.i,a.j-approach.j)-Math.hypot(b.i-approach.i,b.j-approach.j));for(const {i,j} of spawnOrder){if(walker)break;const x=(i+.5)*map.cellSizeM,z=(j+.5)*map.cellSizeM,y=groundAt(map,tiles,x,z);if(y!==null&&!obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25))walker={x,y,z}}if(walker){walker.vy=0;walker.grounded=true;swordsman.visible=!eyeMode;swordsman.position.set(walker.x,walker.y,walker.z);heading=entrance?Math.PI:0;swordsman.rotation.y=heading;followYaw=heading+Math.PI;followPitch=0;followCamera(true);controls.enabled=false;toggle.textContent='俯瞰に戻る';dirty=true;}else{toggle.textContent='歩行可能な地形なし ('+map.cells.filter(c=>c.walkable).length+'/'+map.cells.length+')';}};
  // Right-side touch drag rotates the follow camera without stealing the left joystick.
  let followYaw=0,followPitch=0,followDistance=3.8,dragPointer=null,dragX=0,dragY=0;
  const cameraPointers=new Map();let pinchDistance=null;
@@ -236,8 +158,7 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
  cameraReset.onclick=()=>{if(walker){followYaw=heading+Math.PI;followPitch=0;followDistance=3.8;dirty=true;}else{camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();dirty=true;}};
  container.append(cameraReset);
  const avatarEyeHeight=()=>selectedAvatar?1.56:1.65;
- const cameraRay=new THREE.Raycaster(),cameraMeshes=[];
- scene.traverse(o=>{if(o.isMesh&&o!==swordsman&&!swordsman.getObjectById(o.id)&&o.geometry?.attributes?.position)cameraMeshes.push(o);});
+ const cameraRay=new THREE.Raycaster();
  const followCamera=(instant=false)=>{
   if(!walker)return;
   const eye=avatarEyeHeight(),focus=new THREE.Vector3(walker.x,walker.y+eye,walker.z);
@@ -246,14 +167,18 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
   const offset=new THREE.Vector3(-forward.x*followDistance,Math.max(.18,-forward.y*followDistance+.35),-forward.z*followDistance);
   let target=focus.clone().add(offset);
   const ray=target.clone().sub(focus),length=ray.length();cameraRay.set(focus,ray.normalize());cameraRay.far=length;
+  scene.updateMatrixWorld(true);const cameraMeshes=[];for(const group of sectorRuntime?visibleSectors:[sectorGroup])group.traverseVisible(o=>{if(o.isMesh&&o.geometry?.attributes?.position)cameraMeshes.push(o);});
   const hits=cameraRay.intersectObjects(cameraMeshes,false).filter(hit=>hit.distance>.15);
   if(hits.length)target=focus.clone().addScaledVector(ray,Math.max(.25,hits[0].distance-.22));
   if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-12*dtFollow));
   camera.lookAt(focus);
  };
+ const syncVisible=()=>{ if(sectorRuntime){const state=sectorRuntime.getState();const ready=sectorRuntime.getReadyNeighbors();const center=ready.find(e=>e.sector.id===state?.sectorId)?.sector;const next=new Set();visibleRender=[];if(center)for(const {sector,data} of ready){const group=data.renderGroup;if(!group)continue;next.add(group);group.position.set((sector.x-center.x)*480,0,(sector.z-center.z)*360);if(!visibleSectors.has(group)){scene.add(group);const tint=new THREE.Color((environmentPresets[environment.season]||environmentPresets.summer).ground);for(const mesh of group.userData.sectorRender?.terrainMeshes||[])mesh.material.color.copy(mesh.userData.baseColor).multiply(tint);dirty=true;}if(group.userData.sectorRender)visibleRender.push(group.userData.sectorRender);}for(const group of visibleSectors)if(!next.has(group)){scene.remove(group);dirty=true;}visibleSectors.clear();for(const group of next)visibleSectors.add(group);}};
  let dtFollow=.016;
- const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{for(const entry of distanceLod){
-  const distance=camera.position.distanceTo(entry.group.position);
+ const resize=()=>{const w=Math.max(1,container.clientWidth),h=Math.max(1,container.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(container);resize();let dirty=true;controls.addEventListener('change',()=>{dirty=true});observer.disconnect();const resizeObserver=new ResizeObserver(()=>{resize();dirty=true});resizeObserver.observe(container);renderer.setAnimationLoop(()=>{
+ syncVisible();
+ for(const entry of sectorRuntime?visibleRender.flatMap(r=>r.distanceLod):distanceLod){
+  const distance=camera.position.distanceTo(entry.group.getWorldPosition(new THREE.Vector3()));
   const level=distance>85?'far':distance>35?'mid':'near';
   if(level!==entry.level&&entry.variants[level]){
    for(const [name,variant] of Object.entries(entry.variants))if(variant)variant.visible=name===level;
@@ -262,15 +187,16 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
  }
  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
  waterFrameAccumulator+=dt;
- if(waterFrameAccumulator>=1/24){for(const [texture,water] of placedWaterTextures){texture.offset.y=(texture.offset.y+waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size)dirty=true;waterFrameAccumulator=0;}
+ if(waterFrameAccumulator>=1/24){for(const [texture,water] of (sectorRuntime?visibleRender.flatMap(r=>[...r.placedWaterTextures]):placedWaterTextures)){texture.offset.y=(texture.offset.y+waterFrameAccumulator*water.speed/4)%1;}if(placedWaterTextures.size||visibleRender.some(r=>r.placedWaterTextures.size))dirty=true;waterFrameAccumulator=0;}
 
  if(clockRunning){clockAccumulator+=dt;if(clockAccumulator>=1){world=worldConditions(advanceWorld(world,clockAccumulator));stepTerrainEffects(map,{temperatureC:world.temperatureC,rain:world.isRaining,seconds:clockAccumulator});clockAccumulator=0;environment.time=world.isNight?'night':'day';environment.season=world.season;environment.weather=world.weather;timeSelect.value=environment.time;applyEnvironment();syncClock();dirty=true;}}
- if(walker){const beforeX=walker.x,beforeZ=walker.z;
+ if(walker&&!connecting){const beforeState=sectorRuntime?.getState(),beforeX=beforeState?.worldX??walker.x,beforeZ=beforeState?.worldZ??walker.z;
  const routedAxes=window.DEV2_MAP_SHARED_WALK?window.DEV2_MAP_ACTION_AXES:null;const movementAxes=window.DEV2_MAP_SHARED_WALK?(routedAxes&&Number.isFinite(routedAxes.x)&&Number.isFinite(routedAxes.z)&&Math.hypot(routedAxes.x,routedAxes.z)<=1.001&&Math.hypot(routedAxes.x,routedAxes.z)>0?[routedAxes.x,routedAxes.z]:null):held;
- if(movementAxes){const [x,z]=movementAxes;stickMoveYaw=followYaw;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=moveWalker(map,tiles,obstacles,walker,(x*Math.cos(stickMoveYaw)+z*Math.sin(stickMoveYaw))*dt*speedLimit,(z*Math.cos(stickMoveYaw)-x*Math.sin(stickMoveYaw))*dt*speedLimit);}
- const floor=groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
- window.DEV2_MAP_WALK_POSITION={x:walker.x,z:walker.z};
- const dx=walker.x-beforeX,dz=walker.z-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
+ if(movementAxes){const [x,z]=movementAxes;stickMoveYaw=followYaw;const configured=Number(window.DEV2_MAP_WALK_SPEED);const speedLimit=Number.isFinite(configured)?Math.max(3,Math.min(12,configured)):7;walker=(sectorWalker?sectorWalker.move.bind(sectorWalker):moveWalker.bind(null,map,tiles,obstacles))(walker,(x*Math.cos(stickMoveYaw)+z*Math.sin(stickMoveYaw))*dt*speedLimit,(z*Math.cos(stickMoveYaw)-x*Math.sin(stickMoveYaw))*dt*speedLimit);}
+ const floor=sectorWalker?sectorWalker.floor(walker):groundAt(map,tiles,walker.x,walker.z);if(floor!==null&&floor<walker.y-.01){walker=advanceVertical(walker,floor,dt);}else if(floor!==null){walker.y=floor;walker.vy=0;walker.grounded=true;}
+ syncVisible();const afterState=sectorRuntime?.getState();
+ window.DEV2_MAP_WALK_POSITION={x:walker.x,z:walker.z,sectorId:afterState?.sectorId,worldX:afterState?.worldX,worldZ:afterState?.worldZ};
+ const dx=(afterState?.worldX??walker.x)-beforeX,dz=(afterState?.worldZ??walker.z)-beforeZ,speed=Math.hypot(dx,dz)/Math.max(.001,dt);
  heading=movementHeading(dx,dz,heading);
  // Keep the camera behind the character when its movement heading changes.
  // Manual orbit remains available; movement gradually returns to follow mode.
@@ -283,5 +209,149 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{
   avatarMixer.update(dt);
  }
  swordsman.position.y=walker.y;swordsman.position.x=walker.x;swordsman.position.z=walker.z;swordsman.rotation.y=heading;dtFollow=dt;followCamera();}else controls.update();if(walker||dirty){renderer.render(scene,camera);dirty=false}});
- return {errors,dispose(){renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}});textures.forEach(t=>t.dispose());materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());waterSky.dispose();renderer.dispose();container.replaceChildren();}};
+ return {errors,buildSectorGroup,async connectSectors({sectors,layout,assets,sectorId}){
+ if(closed||connecting||sectorRuntime||!walker)throw Error('sector connection requires active walker');
+ const loadRegistered=async(id,c,resources,signal)=>{const path=c.models[id];if(!path)throw Error('unregistered asset '+id);return resources.loadModel(path,signal);};
+ const load=createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup:buildSectorGroup,createResources:gpu.createScope});
+ let active=sectorGroup;
+ const runtime=createSectorRuntime(sectors,{load,dispose:disposeSectorRender,activate({next,data,previous}){
+  if(!data.renderGroup||data.collisionReady!==true)throw Error('sector not ready');
+  scene.add(data.renderGroup);if(active===sectorGroup){scene.remove(active);initialResources.dispose();}active=data.renderGroup;data.renderGroup.position.set(0,0,0);dirty=true;
+  if(previous){const dx=next.worldX-next.x-(previous.worldX-previous.x),dz=next.worldZ-next.z-(previous.worldZ-previous.z);sceneryGroup.position.x-=dx;sceneryGroup.position.z-=dz;camera.position.x-=dx;camera.position.z-=dz;controls.target.x-=dx;controls.target.z-=dz;}
+  swordsman.position.x=next.x;swordsman.position.z=next.z;
+ }});
+ connecting=true;pendingRuntime=runtime;try{await runtime.start(sectorId,walker.x,walker.z);if(closed)throw Error('viewer closed');sectorRuntime=runtime;sectorWalker=createSectorWalker(sectors,{runtime,getData:runtime.getData,tiles});syncVisible();}catch(e){runtime.close();throw e;}finally{connecting=false;pendingRuntime=null;}
+ },gpuStats:gpu.stats,dispose(){if(closed)return;closed=true;pendingRuntime?.close();sectorRuntime?.close();renderer.setAnimationLoop(null);resizeObserver.disconnect();window.removeEventListener('blur',onWindowBlur);document.removeEventListener('visibilitychange',onVisibilityChange);if(window.DEV2_MAP_SHARED_WALK)window.DEV2_MAP_ACTION_AXES={x:0,z:0};delete window.DEV2_MAP_WALK_POSITION;panel.remove();stick.remove();controls.dispose();avatarMixer?.stopAllAction();gpu.close();renderer.dispose();container.replaceChildren();}};
 }
+
+export async function populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors,renderer,waterSky,resources,signal}){
+ if(!resources)throw Error('GPU scope required');
+ const own=resource=>resources.own(resource);
+ const loadModel=path=>resources.loadModel(path,signal);
+const correctedTileMaterials=new Map();
+ const loadRegistered=async (id)=>{
+  const model=compiled.models[id];if(typeof model!=='string'||!model.endsWith('.glb')||model.includes('..')||model.startsWith('/'))throw Error('invalid registered GLB '+id);
+  return loadModel(model);
+ };
+ const terrainMaterialCache=new Map();
+ await Promise.all((compiled.terrain||[]).filter(g=>g.geometryType==='registered-placement-surface').map(async g=>{
+  try{
+   const gltf=await loadRegistered(g.assetId);
+   const materialKey=g.assetId+':'+(g.surfaceRole||'ground');let material=terrainMaterialCache.get(materialKey);
+   if(!material){
+    let original=null;gltf.scene.traverse(o=>{if(o.isMesh&&!original){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m?.map)original=m}});
+    if(!original)throw Error('登録GLBのPBR材質がありません');
+    material=own(original.clone());
+    if(g.surfaceRole==='shell')material.side=THREE.DoubleSide;if(g.surfaceRole==='seam'){material.side=THREE.DoubleSide;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-2;material.depthWrite=true;}terrainMaterialCache.set(materialKey,material);
+   }
+   const geo=own(new THREE.BufferGeometry());geo.setAttribute('position',new THREE.Float32BufferAttribute(g.vertices,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.normals,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(g.uvs,2));geo.setIndex(g.indices);
+   const mesh=new THREE.Mesh(geo,material);mesh.userData.baseColor=material.color.clone();mesh.userData.surfaceRole=g.surfaceRole||'ground';mesh.userData.registeredAssetId=g.assetId;if(g.surfaceRole==='seam'){mesh.renderOrder=100+Math.max(0,Number(g.seamOverlayPriority)||0);mesh.material.depthWrite=false;}terrainMeshes.push(mesh);sectorGroup.add(mesh);
+  }catch(e){errors.push('地形 '+g.assetId+'（代替なし）: '+e.message);}
+ }));
+ const landMaterials=new Map([...terrainMaterialCache].filter(([k])=>k.endsWith(':ground')).map(([k,m])=>[k.slice(0,-7),m]));
+ const atlasMissingIds=[...new Set((compiled.walkCells||[]).filter(c=>c?.shape!=='water').map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))];
+ const atlasGridValid=Array.isArray(compiled.walkCells)&&compiled.walkCells.length===compiled.width*compiled.height;
+ const atlasRejectionReasons=[
+  ...(landMaterials.size<2?['insufficient_registered_materials']:[]),
+  ...(Math.ceil(Math.sqrt(landMaterials.size))>4?['atlas_capacity_exceeded']:[]),
+  ...(!atlasGridValid?['walk_grid_size_mismatch']:[]),
+  ...(atlasMissingIds.length?['walk_cell_material_not_loaded']:[]),
+  ...(!(compiled.cellSizeM>0)?['invalid_cell_size']:[])
+ ];
+ const blendedMaterial=terrainBlendMaterial(compiled,landMaterials,null,null,own);if(blendedMaterial)own(blendedMaterial);
+ if(!blendedMaterial&&landMaterials.size>1)errors.push('登録PBR Atlas未適用: '+(atlasRejectionReasons.join(', ')||'unknown_rejection')+'; missing='+atlasMissingIds.join(','));
+ if(blendedMaterial){const seamAtlases=new Map();for(const mesh of terrainMeshes){if(mesh.userData.surfaceRole==='ground'){mesh.material=blendedMaterial;mesh.userData.baseColor=blendedMaterial.color.clone();}else if(mesh.userData.surfaceRole==='seam'){const id=mesh.userData.registeredAssetId;if(!seamAtlases.has(id)){const atlas=terrainBlendMaterial(compiled,landMaterials,id,blendedMaterial,own);if(atlas){own(atlas);atlas.side=THREE.DoubleSide;atlas.polygonOffset=true;atlas.polygonOffsetFactor=-1;atlas.polygonOffsetUnits=-2;atlas.depthWrite=false;}seamAtlases.set(id,atlas);}const atlas=seamAtlases.get(id);if(atlas){mesh.material=atlas;mesh.userData.baseColor=atlas.color.clone();}}}}
+ // Read-only diagnostics for CI: proves the actual registered terrain shader compiled on GPU.
+ const terrainDiagnostics=()=>({groundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground').length,blendedGroundMeshes:terrainMeshes.filter(m=>m.userData.surfaceRole==='ground'&&m.material===blendedMaterial).length,compiled:blendedMaterial?.userData.terrainShaderCompiled??null,cacheKey:blendedMaterial?.customProgramCacheKey?.()??null,materialCount:landMaterials.size,registeredMaterialIds:[...landMaterials.keys()],walkCellCount:compiled.walkCells?.length,gridCellCount:compiled.width*compiled.height,missingWalkCellIds:[...new Set((compiled.walkCells||[]).map(c=>c?.tile).filter(id=>id!=null&&!landMaterials.has(id)))],atlasGridSide:Math.ceil(Math.sqrt(landMaterials.size)),atlasRejectionReasons,atlasMissingIds});
+ await Promise.all(compiled.instances.filter(p=>!p.compiledSurface).map(async p=>{try{const gltf=await loadRegistered(p.assetId),obj=gltf.scene.clone(true),t=p;obj.position.set(...t.position);obj.rotation.set(0,0,0);
+ if(t.placementType==='map_tile'||(Number.isInteger(t.widthCells)&&Number.isInteger(t.depthCells)&&(t.widthCells>1||t.depthCells>1))){
+  obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();box.getSize(size);
+  const targetW=(t.placementType==='map_tile'?1:t.widthCells)*map.cellSizeM,targetD=(t.placementType==='map_tile'?1:t.depthCells)*map.cellSizeM;
+  if(size.x>.001&&size.z>.001){obj.scale.x*=targetW/size.x;obj.scale.z*=targetD/size.z;}
+  if(t.placementType==='map_tile'){
+   // GLB origins are not guaranteed to be the surface centre. Anchor the
+   // scaled geometry to the actual 2D cell centre and to its authored height.
+   obj.updateMatrixWorld(true);
+   const fitted=new THREE.Box3().setFromObject(obj);
+   const centre=fitted.getCenter(new THREE.Vector3());
+   obj.position.x+=t.position[0]-centre.x;
+   obj.position.z+=t.position[2]-centre.z;
+   obj.position.y+=t.position[1]-fitted.min.y;
+  }
+ }
+ if(Array.isArray(t.scale))obj.scale.multiply(new THREE.Vector3(...t.scale));
+ obj.rotation.set(t.rotationX||0,t.rotationY||0,t.rotationZ||0);
+ if(t.placementType==='map_tile'){
+  // Preserve approved GLB artwork; correct excessive darkening without replacing texture assets.
+  obj.traverse(child=>{
+   if(!child.isMesh)return;
+   // Preserve the approved GLB's original UVs.
+   const matsOriginal=child.material;const mats=Array.isArray(matsOriginal)?matsOriginal:[matsOriginal];
+   child.material=mats.map(source=>{
+    if(!source)return source;
+    let byAsset=correctedTileMaterials.get(source);if(!byAsset){byAsset=new Map();correctedTileMaterials.set(source,byAsset);}if(byAsset.has(t.assetId))return byAsset.get(t.assetId);
+    const mat=own(source.clone());
+
+    const water=compiled.surfaceRequirements?.[t.assetId];
+    if(water?.surfaceType==='water'&&water.runtimeEnabled===true&&(!water.materialName||mat.name===water.materialName)){mat.transparent=water.transparent===true;mat.opacity=water.geometry==='vertical'?.82:.65;mat.depthWrite=false;mat.roughness=.18;mat.metalness=0;mat.envMap=waterSky;mat.envMapIntensity=.7;mat.side=THREE.DoubleSide;if(mat.normalMap){mat.normalMap=own(mat.normalMap.clone());mat.normalMap.wrapS=mat.normalMap.wrapT=THREE.RepeatWrapping;mat.normalMap.needsUpdate=true;placedWaterTextures.set(mat.normalMap,{speed:Number(water.flowSpeedMps)||0,vertical:water.geometry==='vertical'});}}
+    if(mat.map){
+     mat.map=own(mat.map.clone());mat.map.colorSpace=THREE.SRGBColorSpace;mat.map.needsUpdate=true;
+     mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     // Color texture is not a valid height map; r51 bump caused false relief.
+    }
+    byAsset.set(t.assetId,mat);
+    return mat;
+   });
+   if(!Array.isArray(matsOriginal))child.material=child.material[0];
+  });
+ }
+ if(compiled.lodModels?.[p.assetId]&&p.placementType!=='map_tile'){
+  const levels=compiled.lodModels[p.assetId];
+  const group=new THREE.Group();
+  group.position.copy(obj.position);group.rotation.copy(obj.rotation);group.scale.copy(obj.scale);
+  const variants={near:obj,mid:null,far:null};
+  obj.position.set(0,0,0);obj.rotation.set(0,0,0);obj.scale.set(1,1,1);
+  group.add(obj);sectorGroup.add(group);
+  for(const level of ['mid','far']){
+   try{
+    const path=levels[level];
+    const variant=(await loadModel(path)).scene.clone(true);
+    variant.visible=false;group.add(variant);variants[level]=variant;
+   }catch(error){errors.push('LOD '+p.assetId+' '+level+': '+error.message);}
+  }
+  distanceLod.push({group,variants,level:'near'});
+ }else sectorGroup.add(obj);
+ obj.updateMatrixWorld(true);
+ // Existing ASSY child GLBs are rendered as independent parts at local offsets.
+ if(Array.isArray(p.assemblyParts)&&p.assemblyParts.length){
+  const assembly=new THREE.Group();const parent=obj.parent===sectorGroup?obj:obj.parent;assembly.position.copy(parent.position);assembly.rotation.copy(parent.rotation);assembly.scale.copy(parent.scale);sectorGroup.add(assembly);
+  await Promise.all(p.assemblyParts.map(async part=>{try{
+   if(!/^[A-Za-z0-9_./-]+\.glb$/.test(part.model)||part.model.includes('..'))throw Error('invalid assembly model');
+   
+   // Prevent duplicated furniture when the parent GLB already contains a named instance.
+   // A merged parent mesh cannot be safely decomposed: keep the parent as authoritative.
+   const names=[];obj.traverse(node=>{if(node.isMesh)names.push((node.name||'').toLowerCase())});
+   const id=(part.assetId||'').toLowerCase();
+   const alreadyIncluded=id&&names.some(name=>name.includes(id)||name.includes(id.replace(/_\d+$/,'')));
+   if(alreadyIncluded)return;
+   const child=(await loadModel(part.model)).scene.clone(true);
+   child.position.fromArray(part.position);child.rotation.set(...part.rotation);child.scale.fromArray(part.scale);
+   assembly.add(child);
+  }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
+ }
+if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateMatrixWorld(true);obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}}catch(e){errors.push(p.assetId+': '+e.message)}}));
+ 
+ signal?.throwIfAborted();
+ return {sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors,terrainDiagnostics,resources};
+ }
+
+
+// DEV2 preview publication checkpoint: 2026-12-28.
+
+// Integration retry after sector regression repair.
+
+// Retry integration after isolated approval fixture correction.
+
+// Retry integration after release inventory gate correction.
+
+// Retry integration after atlas regression signature update.

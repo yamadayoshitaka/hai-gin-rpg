@@ -2,7 +2,7 @@ import {rockTerrainRise} from './terrain.mjs';
 export function groundAt(map,tiles,x,z){
  const s=map.cellSizeM,i=Math.floor(x/s),j=Math.floor(z/s);
  if(i<0||j<0||i>=map.width||j>=map.height)return null;
- const c=map.cells[j*map.width+i],t=tiles.get(c.tile);if(c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
+ const c=map.cells[j*map.width+i],t=tiles.get(c?.tile);if(!c||c.walkable===false||c.walkable!==true&&!t?.walkable)return null;
  const f=z/s-j;
  if(Array.isArray(c.heightCorners)&&c.heightCorners.length===4){
   const [a,b,d,e]=c.heightCorners,u=x/s-i;
@@ -10,14 +10,14 @@ export function groundAt(map,tiles,x,z){
   // Exactly the same 4x4 subdivided triangles emitted by compilePlacements.
   if(Array.isArray(relief)&&relief.length===25){
    const ix=Math.min(3,Math.floor(u*4)),iz=Math.min(3,Math.floor(f*4)),U=u*4-ix,V=f*4-iz;
-   const sample=(X,Z)=>{const q=X/4,r=Z/4;return a*(1-q)*(1-r)+b*q*(1-r)+d*(1-q)*r+e*q*r+relief[Z*5+X];};
+   const sample=(X,Z)=>{const q=X/4,r=Z/4;return a*(1-q)*(1-r)+b*q*(1-r)+d*(1-q)*r+e*q*r+((X===0||X===4||Z===0||Z===4)?0:relief[Z*5+X]);};
    const A=sample(ix,iz),B=sample(ix+1,iz),D=sample(ix,iz+1),E=sample(ix+1,iz+1);
    return U<=V?A*(1-V)+D*(V-U)+E*U:A*(1-U)+E*V+B*(U-V);
   }
   return u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);
  }
- if(t.shape==='steps'||t.shape==='cliff'||t.shape==='water')return c.height+(t.shape==='steps'?Math.floor(f*4)*.25:t.shape==='cliff'?2:0);
- const corner=(cx,cz)=>{let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){let ax=cx+dx,az=cz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const q=map.cells[az*map.width+ax],shape=tiles.get(q.tile)?.shape;if(['cliff','steps','water'].includes(shape))continue;sum+=q.height+(shape==='slope'?.5:0);n++}return n?sum/n:0};
+ const shape=c.shape??t?.shape;if(shape==='steps'||shape==='cliff'||shape==='water')return c.height+(shape==='steps'?Math.floor(f*4)*.25:shape==='cliff'?2:0);
+ const corner=(cx,cz)=>{let sum=0,n=0;for(let dz=-1;dz<=0;dz++)for(let dx=-1;dx<=0;dx++){let ax=cx+dx,az=cz+dz;if(ax<0||az<0||ax>=map.width||az>=map.height)continue;const q=map.cells[az*map.width+ax],shape=q.shape??tiles.get(q.tile)?.shape;if(['cliff','steps','water'].includes(shape))continue;if(q.walkable===false)continue;sum+=q.height+(shape==='slope'?.5:0);n++}return n?sum/n:0};
  const u=x/s-i,a=corner(i,j),b=corner(i+1,j),d=corner(i,j+1),e=corner(i+1,j+1);
  // Match the two rendered triangles [a,d,e] and [a,e,b], split at u=f.
  const base=u<=f ? a*(1-f)+d*(f-u)+e*u : a*(1-u)+e*f+b*(u-f);
@@ -52,8 +52,9 @@ export function moveWalker(map,tiles,obstacles,p,dx,dz){
    // Shared shell clearance, independent of object ID. Check a body-radius footprint.
    const obstructed=[[0,0],[.25,0],[-.25,0],[0,.25],[0,-.25]].some(([dx,dz])=>{const X=(x+dx)/map.cellSizeM,Z=(z+dz)/map.cellSizeM,i=Math.floor(X),j=Math.floor(Z);if(i<0||i>=map.width||j<0||j>=map.height)return true;return (map.cells[j*map.width+i].shells||[]).some(([a,b,d,e])=>{const u=X-i,f=Z-j,h=u<=f?a*(1-f)+d*(f-u)+e*u:a*(1-u)+e*f+b*(u-f);return h>=y-.15&&h<y+1.8;});});if(obstructed)continue;
    if(obstacles.some(o=>x>o.minX-.25&&x<o.maxX+.25&&z>o.minZ-.25&&z<o.maxZ+.25&&y<o.maxY-1e-5&&y+1.7>o.minY))continue;
-   q={x,y,z};
+   q={...q,x,y,z};
   }
  }
  return q;
 }
+
