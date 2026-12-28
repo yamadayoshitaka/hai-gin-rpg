@@ -37,12 +37,12 @@ export async function showCompiled(container,compiled){
  if(scenery?.manifest?.centerId&&Array.isArray(scenery.meshes)){
   const center=scenery.centerOrigin;
   if(Array.isArray(center)&&center.length===3&&center.every(Number.isFinite)){
-   const material=new THREE.MeshStandardMaterial({color:0x71845b,roughness:1,vertexColors:true});
+   const material=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true});
    for(const m of scenery.meshes){
     if(!Array.isArray(m.positions)||!Array.isArray(m.indices)||!Array.isArray(m.origin)||m.origin.length!==3||!m.origin.every(Number.isFinite)||m.positions.length%3||m.positions.some(v=>!Number.isFinite(v))||m.indices.some(i=>!Number.isInteger(i)||i<0||i>=m.positions.length/3))continue;
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(m.positions,3));geometry.setIndex(m.indices);geometry.computeVertexNormals();
-    const colors=[];for(let i=1;i<m.positions.length;i+=3){const h=m.positions[i],c=new THREE.Color(h>=1800?0xffffff:h>=1000?0xaaa9a0:h<20?0xd4c7a1:0xffffff);colors.push(c.r,c.g,c.b)}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    const colors=[];for(let i=1;i<m.positions.length;i+=3){const h=m.positions[i],c=new THREE.Color(h>=1800?0xffffff:h>=1000?0xaaa9a0:h<20?0xd4c7a1:h>=300?0x71845b:0x80965f);colors.push(c.r,c.g,c.b)}geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
     const mesh=new THREE.Mesh(geometry,material);mesh.position.set(m.origin[0]-center[0],m.origin[1]-center[1],m.origin[2]-center[2]);scene.add(mesh);
    }
   }
