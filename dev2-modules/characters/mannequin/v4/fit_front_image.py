@@ -243,7 +243,17 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             write(out/"final_metrics.json",final)
             result.update(score=final["score"],target_met=final["target_met"],
                           state="target_met_review_only" if final["target_met"] else "bounded_target_not_met")
+            # Landmark agreement is not an appearance approval. Fail closed until independent
+            # contour, material and exported-artifact visual checks are implemented and validated.
+            result["landmark_target_met"]=bool(final["target_met"])
+            result["landmark_score"]=final["score"]
+            result["appearance_score"]=None
+            result["appearance_gate"]="not_validated"
+            result["target_met"]=False
+            result["state"]="appearance_validation_required"
             overlay(ref,out/"front_no_hair.png",ref_pts,final,out/"aligned_overlay.png")
+        # Independent, unblended evidence from the exact output GLB with hair visible.
+        call(["blender","-b","-t","4","--python-exit-code","1","-P",ROOT/"render_front_glb.py","--",out/"best.glb",out/"front_actual_glb.png","--samples","64","--threads","4"],out/"actual_render.log")
         canvas=Image.new("RGB",(1200,640),"#20262d");draw=ImageDraw.Draw(canvas)
         for i,(path,label) in enumerate(((ref,"REFERENCE"),(out/"front_no_hair.png","ACTUAL GLB / BALD"))):
             im=ImageOps.contain(Image.open(path).convert("RGB"),(590,600))
