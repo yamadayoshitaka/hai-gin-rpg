@@ -3,12 +3,14 @@
 No textures are transferred during the geometric fit. Never approves or overwrites a master.
 """
 import argparse, concurrent.futures, hashlib, json, os, shutil, subprocess, sys
+import numpy as np
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from PIL import Image, ImageOps, ImageDraw
 from intake_front_image import intake
 from front_metric_v4 import read_front, compare_front, overlay, TARGET
 from landmarks_v4 import LandmarkFailure
+import hairline_v4
 
 ROOT=Path(__file__).resolve().parent
 NUMERIC=ROOT/"numeric"
@@ -48,11 +50,13 @@ def proposals(best,defs,axis,step,seen):
             seen.add(key);yield p
 
 def rank(metric):
-    return (metric["score"],-metric["worst_point_error"],-metric["landmark_mean"])
+    return (bool(metric["target_met"]),metric["score"],-metric["worst_point_error"],-metric["landmark_mean"])
 
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
     groups=sorted(AXES,key=lambda k:metric["region_scores"][k])
+    weak=[g for g in groups if metric["region_scores"][g]<TARGET]
+    if weak:groups=weak
     # Interleave regions instead of starving an otherwise-good part.
     axes=[AXES[g][i] for i in range(max(map(len,AXES.values()))) for g in groups if i<len(AXES[g]) and AXES[g][i] in defs]
     if not axes:return []
@@ -63,6 +67,26 @@ def choose_batch(best,defs,metric,step,seen,offset,limit):
             for unused in p[limit:]:seen.discard(fingerprint(unused))
             return [(axis,x) for x in p[:limit]]
     return []
+
+
+def geometric_seed(ref,metric,defs):
+    """Coarse bounded width/height correction from actual aligned baseline landmarks.
+    Candidate is always independently rendered and scored; the sensitivity is an
+    initial proposal only, not an assumed measured improvement.
+    """
+    a={k:np.asarray(v) for k,v in ref.items()}
+    b={k:np.asarray(v) for k,v in metric["aligned_render"].items()}
+    left=(a["left_eye_inner"]+a["left_eye_outer"])/2
+    right=(a["right_eye_inner"]+a["right_eye_outer"])/2
+    ipd=float(np.linalg.norm(right-left));x=(right-left)/ipd;y=np.array([-x[1],x[0]])
+    def span(p,l,r):return float((p[r]-p[l])@x)/ipd
+    vals={}
+    for k,l,r in (("face_cheek_width","cheek_left","cheek_right"),("face_jaw_width","jaw_left","jaw_right"),("face_chin_width","chin_left","chin_right"),("mouth_width","mouth_left","mouth_right"),("nose_ala_width","nose_left","nose_right")):
+        change=span(a,l,r)-span(b,l,r)
+        if abs(change)>.025:vals[k]=float(np.clip(change/.20,-.95,.95))
+    change=float((b["chin"]-a["chin"])@y)/ipd
+    if abs(change)>.025:vals["face_chin_height"]=float(np.clip(change/.15,-.8,.8))
+    return {k:round(float(np.clip(v,defs[k]["min"],defs[k]["max"])),6) for k,v in vals.items() if k in defs}
 
 def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
     if not 1<=rounds<=5 or not 1<=per_round<=100 or not 1<=jobs<=2:
@@ -95,6 +119,13 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             ref_pts=None;result["detector_error"]=str(e)
             if not diagnostic or "mediapipe is required" not in str(e).lower():
                 result["state"]="blocked_reference_detection";return result
+        hair_ref=hairline_v4.observe(ref,ref_pts) if ref_pts is not None else {"state":"unobservable","reason":"No valid precise face landmarks"}
+        result["hairline"].update(reference=hair_ref,state=hair_ref["state"],reason=hair_ref.get("reason"))
+        hair_enabled=hair_ref["state"]=="visible_boundary_measured" and len(result["hairline"]["available_controls"])==3
+        def hair_render(glb,folder,tag):
+            path=folder/(tag+".png")
+            call(["blender","-b","-t","2","--python-exit-code","1","-P", ROOT/"render_front_glb.py","--",glb,path,"--samples","16","--threads","2"],folder/(tag+".log"))
+            return hairline_v4.compare(hair_ref,hairline_v4.observe(path))
         def evaluate(values,folder,score=True):
             folder.mkdir()
             write(folder/"params.internal.json",{"values":values})
@@ -104,7 +135,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                   folder/"candidate.glb",folder/"numeric.json"],folder/"apply.log")
             call(["blender","-b","-t",str(max(1,4//jobs)),"--python-exit-code","1","-P",
                   ROOT/"render_front_glb.py","--",folder/"candidate.glb",folder/"bald.png",
-                  "--hide-hair","--samples","16","--threads",str(max(1,4//jobs))],folder/"render.log")
+                  "--hide-hair","--samples","64","--threads",str(max(1,4//jobs))],folder/"render.log")
             report=json.loads((folder/"numeric.json").read_text())
             metrics=compare_front(ref_pts,read_front(folder/"bald.png")) if score else None
             if metrics:write(folder/"metrics.json",metrics)
@@ -145,7 +176,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 initial=safe(task({}))
                 if "error" in initial:
                     result["state"]="blocked_baseline_detection";result["baseline_error"]=initial["error"];return result
-                best_metric=keep(initial);shutil.copy2(out/"best_bald.png",out/"baseline_bald.png")
+                best_metric=keep(initial);geometry_seed=geometric_seed(ref_pts,best_metric,allowed);shutil.copy2(out/"best_bald.png",out/"baseline_bald.png")
                 shutil.rmtree(initial["folder"])
                 result["baseline_score"]=best_metric["score"]
                 with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -153,12 +184,15 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                         record={"round":r+1,"trials":[]};result["rounds"].append(record)
                         used=1 if r==0 else 0
                         if r==0:record["trials"].append({"kind":"baseline","score":best_metric["score"]})
-                        step=.30*(.60**r);offset=r*8
-                        while used<per_round and not best_metric["target_met"]:
-                            if r==0 and used==1 and seed and fingerprint(seed) not in seen:
+                        step=.60*(.65**r);offset=r*2
+                        face_limit=per_round-2 if hair_enabled and r==rounds-1 and per_round>=4 else per_round
+                        while used<face_limit and not best_metric["target_met"]:
+                            if r==0 and used==1 and geometry_seed and fingerprint(geometry_seed) not in seen:
+                                seen.add(fingerprint(geometry_seed));batch=[("geometry_seed",geometry_seed)]
+                            elif r==0 and used==2 and seed and fingerprint(seed) not in seen:
                                 seen.add(fingerprint(seed));batch=[("image_seed",seed)]
                             else:
-                                batch=choose_batch(best_values,allowed,best_metric,step,seen,offset,min(jobs,per_round-used));offset+=1
+                                batch=choose_batch(best_values,allowed,best_metric,step,seen,offset,min(jobs,face_limit-used));offset+=1
                             if not batch:break
                             candidates=list(pool.map(safe,[task(p) for _,p in batch]));used+=len(candidates)
                             for (axis,_),c in zip(batch,candidates):
@@ -170,8 +204,31 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                         best_metric=keep(c);best_values=c["values"];entry["improved"]=True
                                 record["trials"].append(entry);shutil.rmtree(c["folder"],ignore_errors=True)
                             write(out/"progress.json",result)
+                        if hair_enabled and used<per_round and (r==rounds-1 or best_metric["target_met"]):
+                            try:
+                                hair_best=hair_render(out/"best.glb",out,"hairline_best")
+                                result["hairline"]["measurement"]=hair_best
+                                result["hairline"]["state"]=hair_best["state"]
+                                if hair_best["state"]=="measured_visible_boundary":
+                                    hp=hairline_v4.candidate_proposals(best_values,defs,step,seen,hair_best)
+                                    for _,unused in hp[per_round-used:]:seen.discard(fingerprint(unused))
+                                    for axis,p in hp[:per_round-used]:
+                                        c=safe(task(p));used+=1
+                                        e={"axis":axis,"requested":p,"kind":"hairline"}
+                                        if "error" in c:e["error"]=c["error"]
+                                        else:
+                                            hm=hair_render(c["folder"]/"candidate.glb",c["folder"],"hairline")
+                                            e.update(score=c["metric"]["score"],hairline=hm,actual=c["actual"])
+                                            if (hm["state"]=="measured_visible_boundary" and hm["error_ipd"]<hair_best["error_ipd"] and c["metric"]["score"]>=best_metric["score"] and c["metric"]["worst_point_error"]<=best_metric["worst_point_error"] and (not best_metric["target_met"] or c["metric"]["target_met"])):
+                                                best_metric=keep(c);best_values=p;hair_best=hm;e["improved"]=True
+                                                shutil.copy2(c["folder"]/"hairline.png",out/"hairline_best.png")
+                                        record["trials"].append(e);shutil.rmtree(c["folder"],ignore_errors=True)
+                                    result["hairline"]["measurement"]=hair_best
+                            except (LandmarkFailure,ValueError,OSError,subprocess.SubprocessError) as exc:
+                                result["hairline"]["error"]=str(exc)
                         record["best_score"]=best_metric["score"]
-                        if best_metric["target_met"]:break
+                        if best_metric["target_met"] and (not hair_enabled or r==rounds-1):break
+            result["search_best_score"]=best_metric["score"]
             result.update(score=best_metric["score"],target_met=best_metric["target_met"],
                           state="target_met_review_only" if best_metric["target_met"] else "bounded_target_not_met")
             overlay(ref,out/"best_bald.png",ref_pts,best_metric,out/"aligned_overlay.png")

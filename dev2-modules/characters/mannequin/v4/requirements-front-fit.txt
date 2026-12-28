@@ -1,5 +1,10 @@
 # Use existing compatible packages; install only in an isolated env if missing.
 numpy>=1.24,<2
-Pillow>=10,<12
+Pillow>=10,<14
 scipy>=1.10,<2
 mediapipe==0.10.21
+
+# Prevent long incompatible resolver backtracking with numpy<2.
+opencv-contrib-python==4.11.0.86
+jax==0.7.1
+jaxlib==0.7.1

@@ -83,3 +83,38 @@ Blender reimport check on this actual output: 3,328 shape-key slots verified,
 39 active slots, maximum absolute weight difference 2.2545e-8, none missing.
 The R12/13 source is reused, not regenerated. Unit tests 12/12 plus the existing
 landmark geometry contract passed locally. No GitHub Actions requested.
+
+## 2026-12-29 precision regression extension
+
+MediaPipe FaceMesh 0.10.21 installed in an isolated Python target; NumPy
+1.26.4. Real input and actual Blender 4.3.2 render both detect successfully.
+Ranking now prioritizes the weakest failing region. A bounded geometric proposal
+uses the aligned baseline contour width/height, then actual signed morph trials
+and real renders. The proposal is not itself evidence. Target hit takes priority
+over a higher score that violates the worst-point gate. Retain all trial outcomes.
+ 
+Hairline uses an independent 13-column forehead boundary observation with
+bilateral coverage, contrast, continuity and symmetry checks. It measures only
+visible skin/hair transitions. When reference and render are measurable, the
+remaining candidate budget may be used for three existing hairline morphs;
+a candidate must improve measured boundary without degrading bald score or
+worst point. Long fringe, hidden skin or ambiguous observations abstain.
+Actual supplied 12842.webp: 0/13 visible columns, unobservable. The detected
+face shape is still evaluated; no covered hair roots are reconstructed.
+
+GitHub Actions integration: see ACTIONS-FRONT-FIT.md. Common asset installation
+variables and exact input digests are operational setup, not character profile
+JSON. Public repository: no private raw reference or model uploaded by this
+change. No Actions launch until authorized assets are available.
+
+Real precision trial: 5 rounds, six candidates per round (30 total, two workers).
+Search preview 91.7216% → 94.7022% at 16 samples; final 64-sample score
+92.8190% (baseline 64 sample 90.3632%). Final eyes 98.5865%, nose 96.7025%,
+mouth 95.8617%, contour 92.8190%; worst point 0.11705 IPD; target not met.
+The search/final sampling difference affected detector output; future candidate
+scoring uses 64 samples, same as final. That correction is unit-tested but
+not re-run beyond this five-round trial. No automatic approval. See
+front-fit-precision-evidence.json for actual per-round records and audit.
+A compact review copy retains exact active geometry, all base attributes,
+indices, textures, bones and active morphs, but omits unused directional
+morphs; use full numeric GLB/immutable common base for further fitting.

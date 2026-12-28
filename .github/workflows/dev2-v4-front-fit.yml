@@ -1,0 +1,133 @@
+name: DEV2 V4 image-only front fit (review only)
+on:
+  workflow_dispatch:
+    inputs:
+      image_path:
+        description: 'Authorized reference image (repo:relative/path or artifact:relative/path)'
+        type: string
+        required: true
+      image_sha256:
+        description: 'Exact SHA256 of reference image'
+        type: string
+        required: true
+      base_path:
+        description: 'Optional common GLB override; otherwise use configured repository variable'
+        type: string
+        required: false
+      base_sha256:
+        description: 'Optional common GLB SHA override; otherwise use configured repository variable'
+        type: string
+        required: false
+      artifact_run_id:
+        description: 'Existing same-repository Actions run ID (artifact: inputs only)'
+        type: string
+        required: false
+      artifact_name:
+        description: 'Existing artifact name (artifact: inputs only)'
+        type: string
+        required: false
+      rounds:
+        description: 'Maximum rounds (1–5)'
+        type: number
+        default: 5
+      per_round:
+        description: 'Maximum candidates per round (1–100)'
+        type: number
+        default: 16
+      jobs:
+        description: 'Parallel candidates (1–2)'
+        type: number
+        default: 2
+  # Branch-only workflow fallback: an explicit request commit is necessary.
+  # Code/documentation commits alone never launch this workflow.
+  push:
+    branches: [dev2-objects]
+    paths: ['.github/dev2-v4-front-fit-request.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dev2-v4-front-fit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fit:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      FIT_SRC: dev2-modules/characters/mannequin/v4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate the explicit input request
+        id: config
+        env:
+          FRONT_FIT_DISPATCH: ${{ toJSON(inputs) }}
+          V4_COMMON_GLB_PATH: ${{ vars.V4_COMMON_GLB_PATH }}
+          V4_COMMON_GLB_SHA256: ${{ vars.V4_COMMON_GLB_SHA256 }}
+        run: |
+          set -euo pipefail
+          python "$FIT_SRC/prepare_front_fit_ci.py" config --workspace "$GITHUB_WORKSPACE" --artifact-dir "$RUNNER_TEMP/front-fit-input-artifact" --config "$RUNNER_TEMP/front-fit-config.json" --output "$RUNNER_TEMP/front-fit-output"
+      - name: Download existing authorized artifact from this repository
+        if: steps.config.outputs.artifact_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.config.outputs.artifact_name }}
+          run-id: ${{ steps.config.outputs.artifact_run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: ${{ runner.temp }}/front-fit-input-artifact
+      - name: Reuse compatible Blender, otherwise use existing pinned V4 version
+        run: |
+          set -euo pipefail
+          if command -v blender >/dev/null && blender --version | head -1 | grep -Eq 'Blender (4\.[3-9]|[5-9]\.)'; then
+            blender --version
+          else
+            curl --fail --retry 3 --location https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/blender-v4.tar.xz"
+            tar -xJf "$RUNNER_TEMP/blender-v4.tar.xz" -C "$RUNNER_TEMP"
+            echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          fi
+      - name: Reuse compatible Python or install missing fit dependencies in isolation
+        run: |
+          set -euo pipefail
+          if ! python -c 'import numpy, scipy, PIL, mediapipe as mp; assert hasattr(mp.solutions,"face_mesh"); assert int(numpy.__version__.split(".")[0])<2; assert mp.__version__=="0.10.21"' 2>/dev/null; then
+            python -m venv "$RUNNER_TEMP/v4-front-fit-venv"
+            "$RUNNER_TEMP/v4-front-fit-venv/bin/python" -m pip install -r "$FIT_SRC/requirements-front-fit.txt"
+            echo "$RUNNER_TEMP/v4-front-fit-venv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Check regression contract and real landmark API
+        run: |
+          set -euo pipefail
+          blender --version
+          cd "$FIT_SRC"
+          python -c 'import mediapipe as mp; print(mp.__version__); assert hasattr(mp.solutions,"face_mesh")'
+          python -m unittest test_front_fit_gate test_fit_front_image test_intake_front_image test_prepare_front_fit_ci
+          python test_landmarks_v4.py
+      - name: Execute bounded actual Blender/landmark regression
+        timeout-minutes: 315
+        run: |
+          set -euo pipefail
+          python "$FIT_SRC/prepare_front_fit_ci.py" run --workspace "$GITHUB_WORKSPACE" --artifact-dir "$RUNNER_TEMP/front-fit-input-artifact" --config "$RUNNER_TEMP/front-fit-config.json" --output "$RUNNER_TEMP/front-fit-output"
+      - name: Preserve actual GLB and regression evidence including non-target results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-v4-front-fit-unapproved-${{ github.run_id }}-${{ github.run_attempt }}
+          # No raw installed base asset or temporary trial directory.
+          path: |
+            ${{ runner.temp }}/front-fit-output/transport.json
+            ${{ runner.temp }}/front-fit-output/fit/*.json
+            ${{ runner.temp }}/front-fit-output/fit/*.png
+            ${{ runner.temp }}/front-fit-output/fit/*.log
+            ${{ runner.temp }}/front-fit-output/fit/best.glb
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

@@ -5,7 +5,7 @@ from PIL import Image
 from unittest.mock import patch
 from front_metric_v4 import POINT_IDS,compare_front,read_front
 from landmarks_v4 import LandmarkFailure
-from fit_front_image import proposals,choose_batch,rank,run
+from fit_front_image import proposals,choose_batch,rank,run,geometric_seed
 
 class Tests(unittest.TestCase):
     def setUp(self):
@@ -44,6 +44,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(list(proposals({},defs,"nose_root_height",.3,seen))),2)
         self.assertEqual(len(list(proposals({},defs,"nose_root_height",.3,seen))),0)
         self.assertEqual(len(list(proposals({"nose_root_height":1},defs,"nose_root_height",.3,set()))),1)
+    def test_geometric_seed_width_sign_and_bound(self):
+        r={k:np.asarray(v,dtype=float) for k,v in self.ref.items()}
+        m=compare_front(r,r)
+        m["aligned_render"]["jaw_left"]=(r["jaw_left"]-np.array([30,0])).tolist()
+        m["aligned_render"]["jaw_right"]=(r["jaw_right"]+np.array([30,0])).tolist()
+        defs={"face_jaw_width":{"min":-0.5,"max":0.5}}
+        self.assertEqual(geometric_seed(r,m,defs)["face_jaw_width"],-0.5)
+    def test_rank_target_first(self):
+        bad={"target_met":False,"score":.97,"worst_point_error":.11,"landmark_mean":.02}
+        good={"target_met":True,"score":.95,"worst_point_error":.09,"landmark_mean":.03}
+        self.assertGreater(rank(good),rank(bad))
     def test_caps(self):
         for rounds,budget,jobs in [(6,100,2),(5,101,2),(5,100,3),(0,1,1)]:
             with self.assertRaises(ValueError):run("x","y","z",rounds,budget,jobs)
