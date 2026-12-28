@@ -400,8 +400,9 @@
           "x": -5,
           "z": 36,
           "elevationM": 68,
-          "tileId": "P1_GRASS_SOIL_V1",
-          "stageId": "jade-cave"
+          "tileId": "P1_PLATEAU_V1",
+          "stageId": "jade-cave",
+          "terrainMode": "highland-excavation"
         },
         {
           "id": "IS-jade-3",
@@ -1023,8 +1024,9 @@
         "IS-jade-2"
       ],
       "elevationM": 68,
-      "flat": true,
-      "implementation": "reserved"
+      "flat": false,
+      "implementation": "reserved",
+      "terrainMode": "highland-excavation"
     },
     {
       "id": "azure-fort",
