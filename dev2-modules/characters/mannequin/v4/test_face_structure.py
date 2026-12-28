@@ -11,6 +11,12 @@ def main():
     cfg=get_cfg(a.preset);source,height=preset(data,raw,cfg,load_controls(data,len(raw)))
     world=to_world(source,source[ids,1].min(),height/np.ptp(source[ids,1]))
     assert np.array_equal(world,deform(world,ids,{})), 'neutral cage changed'
+    # Helper geometry must remain byte-for-byte stationary even for extreme
+    # facial controls; attachments are driven separately via fixed anchors.
+    helper=np.ones(len(world),dtype=bool);helper[ids]=False
+    extremes={region:{key:hi for key,(lo,hi,default) in schema.items()} for region,schema in SCHEMA.items()}
+    all_max=deform(world,ids,extremes)
+    assert np.array_equal(world[helper],all_max[helper]), 'face cage moved non-skin vertices'
     final=deform(world,ids,cfg['face_structure'])
     base_metrics,new_metrics=metrics(world),metrics(final)
     for side in ('L','R'):
