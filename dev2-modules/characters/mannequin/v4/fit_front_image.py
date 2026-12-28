@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from PIL import Image, ImageOps, ImageDraw
 from intake_front_image import intake
-from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics, pixel_edge_diagnostics
+from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics, pixel_edge_diagnostics, read_dense
 from landmarks_v4 import LandmarkFailure
 import hairline_v4
 
@@ -49,8 +49,8 @@ def proposals(best,defs,axis,step,seen):
         if key not in seen:
             seen.add(key);yield p
 
-def shape_diagnostics(reference, rendered, metric):
-    dense=dense_boundary_metrics(reference,rendered,metric["alignment"])
+def shape_diagnostics(reference, rendered, metric, reference_points=None, reference_dense=None):
+    dense=dense_boundary_metrics(reference,rendered,metric["alignment"],reference_dense)
     groups={"eyes":("left_eye","right_eye"),"nose":("nose",),"mouth":("outer_lip","inner_lip"),"contour":("jaw",)}
     for group,names in groups.items():
         for name in names:
@@ -63,7 +63,7 @@ def shape_diagnostics(reference, rendered, metric):
     metric["score"]=min(metric["region_scores"].values())
     metric["target_met"]=bool(metric["target_met"] and metric["score"]>=TARGET)
     metric["dense_boundary"]=dense
-    reference_points=read_front(reference)
+    reference_points=read_front(reference) if reference_points is None else reference_points
     metric["pixel_edges"]=pixel_edge_diagnostics(reference,rendered,reference_points,metric)
     metric["method"]="landmark and dense boundary proxy; not appearance approval"
     return metric
@@ -136,9 +136,11 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
         result["hairline"]["reason"]="Bald scoring cannot validate the hairline. Separate observed-hairline detector/calibration required."
         del doc,_
-        try:ref_pts=read_front(ref)
+        try:
+            ref_pts=read_front(ref)
+            ref_dense=read_dense(ref)
         except LandmarkFailure as e:
-            ref_pts=None;result["detector_error"]=str(e)
+            ref_pts=None;ref_dense=None;result["detector_error"]=str(e)
             if not diagnostic or "mediapipe is required" not in str(e).lower():
                 result["state"]="blocked_reference_detection";return result
         hair_ref=hairline_v4.observe(ref,ref_pts) if ref_pts is not None else {"state":"unobservable","reason":"No valid precise face landmarks"}
@@ -159,7 +161,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                   ROOT/"render_front_glb.py","--",folder/"candidate.glb",folder/"bald.png",
                   "--hide-hair","--samples","64","--threads",str(max(1,4//jobs))],folder/"render.log")
             report=json.loads((folder/"numeric.json").read_text())
-            metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png"))) if score else None
+            metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png")),ref_pts,ref_dense) if score else None
             if metrics:write(folder/"metrics.json",metrics)
             return {"values":values,"actual":{k:report["applied_values"][k] for k in values},
                     "metric":metrics,"folder":folder}
@@ -221,9 +223,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                 entry={"axis":axis,"requested":c["values"]}
                                 if "error" in c:entry["error"]=c["error"]
                                 else:
-                                    entry.update(score=c["metric"]["score"],actual=c["actual"])
+                                    entry.update(score=c["metric"]["score"],actual=c["actual"],region_scores=c["metric"]["region_scores"],pixel_edges=c["metric"]["pixel_edges"])
                                     if rank(c["metric"])>rank(best_metric):
-                                        best_metric=keep(c);best_values=c["values"];entry["improved"]=True
+                                        best_metric=keep(c);best_values=c["actual"];entry["improved"]=True
                                 record["trials"].append(entry);shutil.rmtree(c["folder"],ignore_errors=True)
                             write(out/"progress.json",result)
                         if hair_enabled and used<per_round and (r==rounds-1 or best_metric["target_met"]):
@@ -242,7 +244,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                             hm=hair_render(c["folder"]/"candidate.glb",c["folder"],"hairline")
                                             e.update(score=c["metric"]["score"],hairline=hm,actual=c["actual"])
                                             if (hm["state"]=="measured_visible_boundary" and hm["error_ipd"]<hair_best["error_ipd"] and c["metric"]["score"]>=best_metric["score"] and c["metric"]["worst_point_error"]<=best_metric["worst_point_error"] and (not best_metric["target_met"] or c["metric"]["target_met"])):
-                                                best_metric=keep(c);best_values=p;hair_best=hm;e["improved"]=True
+                                                best_metric=keep(c);best_values=c["actual"];hair_best=hm;e["improved"]=True
                                                 shutil.copy2(c["folder"]/"hairline.png",out/"hairline_best.png")
                                         record["trials"].append(e);shutil.rmtree(c["folder"],ignore_errors=True)
                                     result["hairline"]["measurement"]=hair_best
@@ -261,7 +263,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         call(["blender","-b","-t","4","--python-exit-code","1","-P",ROOT/"render_front_glb.py",
               "--",out/"best.glb",out/"front_no_hair.png","--hide-hair","--samples","64","--weight-report",out/"blender_weights.json"],out/"final_render.log")
         if ref_pts is not None:
-            final=shape_diagnostics(ref,out/"front_no_hair.png",compare_front(ref_pts,read_front(out/"front_no_hair.png")))
+            final=shape_diagnostics(ref,out/"front_no_hair.png",compare_front(ref_pts,read_front(out/"front_no_hair.png")),ref_pts,ref_dense)
             write(out/"final_metrics.json",final)
             result.update(score=final["score"],target_met=final["target_met"],
                           state="target_met_review_only" if final["target_met"] else "bounded_target_not_met")
@@ -270,6 +272,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             result["landmark_target_met"]=bool(final["landmark_only_score"]>=TARGET and final["worst_point_error"]<=.10)
             result["landmark_score"]=final["landmark_only_score"]
             result["boundary_proxy_score"]=final["score"]
+            result["score"]=None
             result["appearance_score"]=None
             result["appearance_gate"]="not_validated"
             result["target_met"]=False
@@ -307,3 +310,4 @@ def main():
     print(json.dumps(r,ensure_ascii=False,indent=2))
     return 0 if r["target_met"] else 3
 if __name__=="__main__":raise SystemExit(main())
+

@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from unittest.mock import patch
-from front_metric_v4 import POINT_IDS,compare_front,read_front
+from front_metric_v4 import POINT_IDS,compare_front,read_front,pixel_edge_diagnostics,overlay
 from landmarks_v4 import LandmarkFailure
 from fit_front_image import proposals,choose_batch,rank,run,geometric_seed
 
@@ -67,4 +67,32 @@ class Tests(unittest.TestCase):
         self.assertLess(a["score"],.95)
         self.assertFalse(a["target_met"])
 
+
+    def test_pixel_edges_identical_and_shifted(self):
+        from PIL import ImageDraw
+        with tempfile.TemporaryDirectory() as td:
+            a=Path(td)/"a.png"; b=Path(td)/"b.png"
+            image=Image.new("L",(320,320),40)
+            draw=ImageDraw.Draw(image)
+            for y in range(100,190,10): draw.line((70,y,280,y),fill=230,width=2)
+            image.save(a)
+            image.transform(image.size,Image.Transform.AFFINE,(1,0,0,0,1,4)).save(b)
+            m=compare_front(self.ref,self.ref)
+            same=pixel_edge_diagnostics(a,a,self.ref,m)["regions"]
+            moved=pixel_edge_diagnostics(a,b,self.ref,m)["regions"]
+            self.assertEqual(same["eyes"]["state"],"measured")
+            self.assertAlmostEqual(same["eyes"]["symmetric_edge_error_ipd"],0)
+            self.assertGreater(moved["eyes"]["symmetric_edge_error_ipd"],0)
+
+    def test_overlay_has_unblended_render_panel(self):
+        with tempfile.TemporaryDirectory() as td:
+            a=Path(td)/"a.png";b=Path(td)/"b.png";out=Path(td)/"overlay.png"
+            Image.new("RGB",(320,320),"red").save(a)
+            Image.new("RGB",(320,320),"blue").save(b)
+            overlay(a,b,self.ref,compare_front(self.ref,self.ref),out)
+            with Image.open(out) as im:
+                self.assertEqual(im.size,(1280,344))
+                self.assertEqual(im.getpixel((330,50)),(0,0,255))
+
 if __name__=="__main__":unittest.main()
+

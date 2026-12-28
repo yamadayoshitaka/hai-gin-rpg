@@ -69,7 +69,7 @@ def compare_front(ref,render,target=TARGET):
             "alignment":{"scale":scale,"rotation":Q.tolist(),"source_center":um.tolist(),"target_center":vm.tolist()}}
 
 def overlay(reference,render,ref,metrics,destination):
-    """Three panels: actual reference, similarity-aligned actual render overlay, point errors."""
+    """Separate unblended render, overlay and error evidence, with explicit labels."""
     im=Image.open(reference).convert("RGB"); other=Image.open(render).convert("RGB")
     m=metrics["alignment"]; U=np.asarray(m["rotation"]); scale=m["scale"]
     # PIL transform maps output reference pixels back into the input render.
@@ -84,8 +84,11 @@ def overlay(reference,render,ref,metrics,destination):
         d.ellipse((x-3,y-3,x+3,y+3),fill="lime")
         d.ellipse((xx-3,yy-3,xx+3,yy+3),fill="red")
     # Output preserves full native proportions; no stretching/cropping.
-    panel=Image.new("RGB",(im.width*3,im.height))
-    for i,img in enumerate((im,blended,annotated)):panel.paste(img,(i*im.width,0))
+    panel=Image.new("RGB",(im.width*4,im.height+24),"#20262d")
+    label=ImageDraw.Draw(panel)
+    for i,(img,name) in enumerate(zip((im,warped,blended,annotated),("REFERENCE","ACTUAL GLB - ALIGNED","50% OVERLAY - NOT GLB","LANDMARK ERRORS"))):
+        panel.paste(img,(i*im.width,24))
+        label.text((i*im.width+4,5),name,fill="white")
     panel.save(destination)
 
 
@@ -99,12 +102,14 @@ DENSE_PATHS = {
  "nose": (168,6,197,195,5,4,1,2,98,97,326,327),
  "jaw": (234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454),
 }
-def dense_boundary_metrics(reference, render, alignment):
+def read_dense(path):
     ids = {str(i): i for path in DENSE_PATHS.values() for i in path}
-    def load(path):
-        with Image.open(path) as im: w,h=im.size
-        return {k:np.asarray(v,float)*[w,h] for k,v in detect(path,ids).items()}
-    a,b=load(reference),load(render)
+    with Image.open(path) as im: w,h=im.size
+    return {k:np.asarray(v,float)*[w,h] for k,v in detect(path,ids).items()}
+
+def dense_boundary_metrics(reference, render, alignment, reference_dense=None):
+    a=read_dense(reference) if reference_dense is None else reference_dense
+    b=read_dense(render)
     Q=np.asarray(alignment["rotation"]); scale=alignment["scale"]
     u=np.asarray(alignment["source_center"]); v=np.asarray(alignment["target_center"])
     ipd=np.linalg.norm((a["33"]+a["133"]-a["362"]-a["263"])/2)
@@ -144,7 +149,8 @@ def pixel_edge_diagnostics(reference, render, ref_points, metric):
     valid=Image.new("L",other.size,255).transform(im.size,Image.Transform.AFFINE,coeff,Image.Resampling.NEAREST)
     a,b=np.asarray(im,float),np.asarray(warped,float)
     valid=np.asarray(valid)>0
-    ipd=float(np.linalg.norm((ref_points["left_eye_inner"]+ref_points["left_eye_outer"]-ref_points["right_eye_inner"]-ref_points["right_eye_outer"])/2))
+    a1,a2,b1,b2=(np.asarray(ref_points[k],float) for k in ANCHORS)
+    ipd=float(np.linalg.norm((a1+a2-b1-b2)/2))
     if ipd<24: raise LandmarkFailure("Invalid edge scale")
     def edges(x):
         x=gaussian_filter(x,max(.8,ipd*.005))
@@ -159,11 +165,12 @@ def pixel_edge_diagnostics(reference, render, ref_points, metric):
         aa,bb=ga[sl],gb[sl]
         if aa.size<64 or not valid[sl].all():
             regions[group]={"state":"unobservable"};continue
-        ea=aa>max(12.,float(np.quantile(aa,.85)))
-        eb=bb>max(12.,float(np.quantile(bb,.85)))
+        ea=aa>=max(12.,float(np.quantile(aa,.85)))
+        eb=bb>=max(12.,float(np.quantile(bb,.85)))
         if ea.sum()<8 or eb.sum()<8:
             regions[group]={"state":"insufficient_edges"};continue
         d1=distance_transform_edt(~eb)[ea];d2=distance_transform_edt(~ea)[eb]
         regions[group]={"state":"measured","symmetric_edge_error_ipd":float((d1.mean()+d2.mean())/(2*ipd)),
                         "edge_count_ratio":float(min(ea.sum(),eb.sum())/max(ea.sum(),eb.sum()))}
     return {"method":"aligned_pixel_gradient_diagnostic","regions":regions,"appearance_approved":False}
+
