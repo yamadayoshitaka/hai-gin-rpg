@@ -569,7 +569,9 @@ def main():
                         delta=deform_face(initial_world,ids,varied)-baseline
                         if micro_frame is not None:
                             delta=micro_deform(pre_micro+delta,micro_frame,micro_cfg)-micro_deform(pre_micro,micro_frame,micro_cfg)
-                        if not np.isfinite(delta).all() or not np.any(np.abs(delta[ids])>1e-8):
+                        if not np.isfinite(delta).all():
+                            raise ValueError('Nonfinite cage morph '+name)
+                        if not np.any(np.abs(delta[ids])>1e-8) and abs(value-center)>1e-12:
                             raise ValueError('Inactive cage morph '+name)
                         nm=name+'__'+suffix
                         base=np.array([v.co[:] for v in o.data.vertices])
