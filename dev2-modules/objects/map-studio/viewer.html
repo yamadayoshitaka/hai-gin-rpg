@@ -128,7 +128,10 @@ try{
  if(maps.length!==1)throw Error('唯一の2D配置原本が必要です');
  const layout=maps[0].layoutPath;
  if(!/^[A-Za-z0-9_-]+[.]json$/.test(layout)||(params.has('layout')&&params.get('layout')!==layout))throw Error('未登録マップパス');
- const transferred=params.get('editor')==='1'?await readTransfer(mapTransferKey(layout)):null;
+ const sector=params.get('sector')||'';
+ if(sector&&!/^EL-\\d{2}-\\d{2}$/.test(sector))throw Error('不正な陸地区画');
+ const transferKey=sector?'dev2-erindor-land30-v2-viewer:'+layout+':'+sector:mapTransferKey(layout);
+ const transferred=params.get('editor')==='1'?await readTransfer(transferKey):null;
  loadingStep(18,'マップ素材と人物を読み込み中…');
  const registry=await fetch('../registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('共通マスタ HTTP '+r.status);return r.json()});
  const assets=mapPreviewObjects(registry);const persons=registry.items.filter(a=>a.domain==='person'&&a.viewerEnabled===true&&a.active!==false&&!['retired','deleted','disabled'].includes(a.status)).flatMap(a=>{
