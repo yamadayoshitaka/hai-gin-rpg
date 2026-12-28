@@ -1,0 +1,99 @@
+{
+  "objectId": "COMMON_TERRAIN_LAYERED_V1",
+  "dimensionsM": {
+    "width": 4,
+    "depth": 4,
+    "height": 1
+  },
+  "faces": {
+    "top": {
+      "layers": [
+        {
+          "id": "grass-pbr",
+          "type": "pbr_surface",
+          "order": 0,
+          "regionUV": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "terrain_grass_candidate",
+          "blendMode": "normal",
+          "opacity": 1
+        },
+        {
+          "id": "grass-clumps",
+          "type": "instanced_object",
+          "order": 10,
+          "regionUV": [
+            0.1,
+            0.1,
+            0.9,
+            0.9
+          ],
+          "parentLayerId": "grass-pbr",
+          "assetId": "grass_mesh_pending",
+          "destructible": true
+        },
+        {
+          "id": "grass-collision",
+          "type": "collision",
+          "order": 20,
+          "regionUV": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "parentLayerId": "grass-pbr",
+          "collision": {
+            "enabled": true
+          },
+          "walkable": true
+        }
+      ]
+    },
+    "front": {
+      "layers": [
+        {
+          "id": "front-rock",
+          "type": "pbr_surface",
+          "order": 0,
+          "regionUV": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "rock_pbr_pending"
+        }
+      ]
+    },
+    "right": {
+      "layers": [
+        {
+          "id": "right-rock",
+          "type": "pbr_surface",
+          "order": 0,
+          "regionUV": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "rock_pbr_pending"
+        }
+      ]
+    },
+    "back": {
+      "layers": []
+    },
+    "left": {
+      "layers": []
+    },
+    "bottom": {
+      "layers": []
+    }
+  }
+}
