@@ -1,0 +1,23 @@
+import {createField} from './erindor-field-908.mjs';
+const read=async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
+const [mainland,islands,network]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json','erindor-network-908.json'].map(read));
+const field=createField(mainland,islands,network);
+const by=new Map(field.sectors.map(s=>[s.id,s]));
+export const sectorIds=Object.freeze([...by.keys()]);
+function key(layout,id){if(!/^[\w-]+\.json$/.test(layout)||!by.has(id))throw Error('invalid sector');return layout+':'+id}
+export const sectorDraftKey=(layout,id)=>'dev2-erindor-908-v1-draft:'+key(layout,id);
+export const sectorTransferKey=(layout,id)=>'dev2-erindor-908-v1-viewer:'+key(layout,id);
+export function createLandSector(id,assets){
+ const s=by.get(id);if(!s)throw Error('unknown sector '+id);
+ const placements=[];
+ for(let z=0;z<90;z++)for(let x=0;x<120;x++){
+  const c=field.cell(s,x,z);
+  if(!assets.has(c.tileId))throw Error('unregistered asset '+c.tileId);
+  placements.push({...c,assetId:c.tileId,height:c.cornerHeightsM.reduce((a,b)=>a+b,0)/4,rotation:0,layer:0,scale:[1,1,1]});
+ }
+ return placements;
+}
+export function assertLand30(p,assets){
+ if(!Array.isArray(p)||p.filter(q=>q.layer===0).length!==10800||p.some(q=>!assets.has(q.assetId)))throw Error('invalid 908 sector');
+ return true;
+}
