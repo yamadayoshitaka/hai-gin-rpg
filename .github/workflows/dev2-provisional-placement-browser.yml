@@ -1,0 +1,46 @@
+name: DEV2 provisional placement browser QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-provisional-placement-browser.yml'
+      - 'qa/dev2-provisional-placement-browser.mjs'
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dev2-modules/objects
+            qa/dev2-provisional-placement-browser.mjs
+          sparse-checkout-cone-mode: false
+      - name: Unit regression
+        run: node --test dev2-modules/objects/map-tiles/common-terrain-base/*.test.mjs dev2-modules/objects/map-studio/provisional-sector-source.test.mjs
+      - name: Prepare pinned browser dependencies
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/dev2-provisional-browser"
+          mkdir -p "$qa"
+          npm install --prefix "$qa" --no-audit --no-fund playwright@1.51.1 three@0.170.0
+          test -x "$(node -e "console.log(require('$qa/node_modules/playwright').chromium.executablePath())")" || "$qa/node_modules/.bin/playwright" install --with-deps chromium
+          echo "QA_DEPS=$qa" >> "$GITHUB_ENV"
+      - name: Actual browser save and real GLB display
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/dev2-provisional-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/dev2-modules/objects/registry.json >/dev/null && break; sleep 1; done
+          node qa/dev2-provisional-placement-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: provisional-placement-browser-evidence
+          path: qa-artifacts/provisional-placement
+          if-no-files-found: warn
