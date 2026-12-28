@@ -129,4 +129,20 @@ setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描
 setTimeout(()=>{if(status.textContent.includes('3D読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
 })();
+</script><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（データのみ・実描画未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
+if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERED_V1'){
+ try{
+  const {evaluateFaceLayers,FACES}=await import('./map-tiles/common-terrain-base/face-layer-runtime.mjs');
+  const response=await fetch('./map-tiles/common-terrain-base/face-layer-preview.example.json',{cache:'no-store'});
+  if(!response.ok)throw Error('レイヤー設定 HTTP '+response.status);
+  const config=await response.json();
+  const result=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
+  const section=document.getElementById('terrain-face-inspector');
+  const select=document.getElementById('terrain-face-select');
+  const output=document.getElementById('terrain-face-output');
+  for(const face of FACES)select.add(new Option(face,face));
+  const update=()=>{const layers=result.faces[select.value];output.textContent=layers.length?layers.map(x=>x.id+' / '+x.type+' / UV '+x.regionUV.join(',')+' / active='+x.active).join('\n'):'レイヤー未設定';};
+  select.onchange=update;update();section.hidden=false;
+ }catch(error){console.warn('地形レイヤー検査',error);}
+}
 </script></body></html>
