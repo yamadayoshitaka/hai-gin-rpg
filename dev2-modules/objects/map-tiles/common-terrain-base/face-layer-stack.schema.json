@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "objectId": "COMMON_TERRAIN_BASE_V2",
+  "baseDimensionsM": {
+    "width": 4,
+    "depth": 4,
+    "thickness": 1
+  },
+  "dimensionMode": "variable",
+  "faces": {
+    "top": {
+      "axes": [
+        "x",
+        "z"
+      ],
+      "layers": []
+    },
+    "front": {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "layers": []
+    },
+    "right": {
+      "axes": [
+        "z",
+        "y"
+      ],
+      "layers": []
+    }
+  },
+  "faceCoordinateSystem": {
+    "type": "normalized-uv",
+    "range": [
+      0,
+      1
+    ],
+    "mapping": "scales-with-base-dimensions"
+  },
+  "layerTypes": [
+    "pbr_surface",
+    "instanced_object",
+    "environment",
+    "collision",
+    "walkability",
+    "destruction"
+  ],
+  "layerFields": [
+    "id",
+    "order",
+    "regionUV",
+    "assetId",
+    "blendMode",
+    "opacity",
+    "parentLayerId",
+    "environmentResponse",
+    "collision",
+    "walkable",
+    "destructible"
+  ],
+  "environmentInputs": [
+    "season",
+    "weather",
+    "temperatureC",
+    "timeOfDay",
+    "wetness",
+    "snowCoverage"
+  ],
+  "instanceState": {
+    "persistent": [
+      "damaged",
+      "destroyed",
+      "harvested",
+      "repaired"
+    ],
+    "collisionRefreshOnChange": true
+  },
+  "optimization": {
+    "target": "Pixel 8a",
+    "instancing": true,
+    "lod": [
+      "near",
+      "mid",
+      "far"
+    ],
+    "mergePbrLayers": true
+  },
+  "implementation": {
+    "faceLayerRuntime": "not_implemented",
+    "environmentShader": "not_implemented",
+    "collisionDestructionBinding": "not_implemented"
+  },
+  "notes": "800 map sectors are unrelated to face-local material placement. Definition only, not a runtime implementation."
+}
