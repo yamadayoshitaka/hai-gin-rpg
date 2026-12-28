@@ -177,6 +177,12 @@ try{
  const walkButton=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='歩行試験');
  if(walkButton){const walkResult=await screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'walk-test-button',eventId:'press'});const started=walkResult.ok&&walkResult.started;status.textContent=(started?'移動試験を開始しました。左下スティックで移動してください。':'歩行試験を開始できません。地形の歩行可能判定を確認してください。')+(result.errors?.length?' / '+result.errors.join(' / '):'');}
  else{status.textContent='3D描画は開始しましたが歩行試験ボタンが見つかりません。'+(result.errors?.length?' / '+result.errors.join(' / '):'');}
+if(sector&&params.get('editor')==='1'&&walkButton){
+ const [mainland,islands]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json'].map(path=>fetch('./'+path).then(r=>{if(!r.ok)throw Error('sector master unavailable');return r.json()})));
+ const sectors=[...mainland.sectors,...islands.islands.flatMap(i=>i.sectors)];
+ if(typeof result.connectSectors!=='function')console.warn('sector runtime bundle not rebuilt');
+ else await result.connectSectors({sectors,layout,assets,sectorId:sector});
+}
 loadingStep(100,'読み込み完了');await finishLoading();
 }catch(e){loadingStep(0,'読み込み失敗: '+e.message);loadingOverlay.hidden=false;loadingOverlay.querySelector('#loading-panel').insertAdjacentHTML('beforeend','<button id="loading-retry" type="button">再試行</button>');document.getElementById('loading-retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
 </script></body></html>
