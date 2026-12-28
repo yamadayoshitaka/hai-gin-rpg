@@ -38,7 +38,7 @@ function draw(){
   const img=textures.get(a.id),sx=(p.widthCells||p.scale?.[0]||1)*S,sz=(p.depthCells||p.scale?.[2]||1)*S;
   ctx.save();ctx.translate((p.x+(p.widthCells||1)/2)*S,(p.z+(p.depthCells||1)/2)*S);ctx.rotate((p.rotation||0)*Math.PI/180);
   if(img?.complete&&img.naturalWidth){ctx.drawImage(img,-sx/2,-sz/2,sx,sz);}
-  else {ctx.fillStyle='#536674';ctx.fillRect(-sx/2,-sz/2,sx,sz);ctx.strokeStyle='#c4d1d8';ctx.beginPath();ctx.moveTo(-sx/2,-sz/2);ctx.lineTo(sx/2,sz/2);ctx.stroke();}
+  else {const id=String(p.assetId||'').toUpperCase();ctx.fillStyle=/STREAM|RIVER|WATER|LAKE/.test(id)?'#397caa':/FOREST|GRASS/.test(id)?'#497d49':/PLATEAU|SOIL|FIELD/.test(id)?'#97866a':/CLIFF|ROCK|MOUNTAIN|STONE/.test(id)?'#76736b':/ROAD|PATH|BRIDGE/.test(id)?'#a99570':'#536674';ctx.fillRect(-sx/2,-sz/2,sx,sz);if(sx>=8&&sz>=8){ctx.strokeStyle='#ffffff22';ctx.strokeRect(-sx/2,-sz/2,sx,sz)}}
   const height=Math.max(-.45,Math.min(.45,(p.height||0)*.075));
   if(height){ctx.fillStyle=height>0?'rgba(255,255,255,'+height+')':'rgba(0,0,0,'+(-height)+')';ctx.fillRect(-sx/2,-sz/2,sx,sz)}
   if(i===selected){ctx.strokeStyle='#ffea4a';ctx.lineWidth=2;ctx.strokeRect(-sx/2,-sz/2,sx,sz);}
