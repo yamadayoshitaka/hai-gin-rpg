@@ -545,7 +545,7 @@ def main():
             for region, schema in FACE_SCHEMA.items():
                 for control,(lo,hi,default) in schema.items():
                     center=current[region][control]
-                    if not lo<center<hi:continue
+                    if not lo<=center<=hi:raise ValueError('Cage control out of range')
                     name='cage_'+region+'_'+control
                     pair=[]
                     for suffix,value in (('MIN',lo),('MAX',hi)):
@@ -580,7 +580,7 @@ def main():
                 for control,lo,hi,baseval in (('radius',.85,1.15,radius),
                     ('offset_x',-.0015,.0015,0.),('offset_y',-.0015,.0015,0.),
                     ('offset_z',-.0015,.0015,0.)):
-                    if not lo<baseval<hi:continue
+                    if not lo<=baseval<=hi:raise ValueError('Eye control out of range')
                     name='globe_'+side+'_'+control
                     pair=[]
                     for suffix,value in (('MIN',lo),('MAX',hi)):
