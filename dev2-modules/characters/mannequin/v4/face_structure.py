@@ -119,7 +119,9 @@ def deform(world,body_ids,config):
     m=cfg["mouth"]
     left=np.maximum(0.,1.-abs(u-1.)/.55)**2
     right=np.maximum(0.,1.-abs(u+1.)/.55)**2
-    result[:,2]+=(z-mouth_center)*(m["corner_L"]*left+m["corner_R"]*right)*mouth_support
+    # Corner elevation is an absolute local displacement: multiplying by
+    # (z-mouth_center) would make the actual mouth corner nearly inert.
+    result[:,2]+=ipd*.035*(m["corner_L"]*left+m["corner_R"]*right)*mouth_support
     result[:,2]+=(z-mouth_center)*np.where(v>=0,m["upper_curve"],m["lower_curve"])*np.maximum(0.,1-u*u)**2*mouth_support
     n=cfg["nose"]
     nz=(z-ez)/ipd
