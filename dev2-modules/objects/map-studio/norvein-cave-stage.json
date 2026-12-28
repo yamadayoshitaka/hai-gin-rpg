@@ -86,9 +86,22 @@
     "interiorOriginElevationM": 900,
     "roofMinThicknessM": 8,
     "wallHeightM": 8,
-    "portalDirection": "pending-terrain-face-analysis",
+    "portalDirection": "south",
     "surfaceHeightfieldOnly": false,
     "requiresPortalMesh": true,
-    "requiresCeiling": true
+    "requiresCeiling": true,
+    "hostInteriorOffsetCells": [
+      30,
+      20
+    ],
+    "hostCoreSurfaceElevationM": 924,
+    "portalHostCell": [
+      60,
+      66
+    ],
+    "portalWidthM": 12,
+    "portalHeightM": 8,
+    "approachMode": "cut-trench-to-surface",
+    "status": "provisional-geometry-contract"
   }
 }
