@@ -2,6 +2,7 @@
 export function createField(mainland,islands,network={roads:[],rivers:[]}){
  const sectors=[...mainland.sectors,...islands.islands.flatMap(i=>i.sectors)];
  const by=new Map(sectors.map(s=>[s.x+','+s.z,s]));
+ const byId=new Map(sectors.map(s=>[s.id,s]));
  const get=(x,z)=>by.get(x+','+z);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function vertex(x,z){
@@ -21,13 +22,21 @@ export function createField(mainland,islands,network={roads:[],rivers:[]}){
    if(dist<nearest){nearest=dist;target=s.elevationM}
   }
   const t=clamp(nearest/60,0,1),blend=t*t*(3-2*t);
-  return Math.round(clamp(target+(base-target)*blend,0,2400)*1000)/1000;
+  let result=target+(base-target)*blend;
+  const host=get(sx,sz);
+  if(host?.terrainMode==='highland-excavation'){
+   const lx=x-sx*120,lz=z-sz*90;
+   const weight=clamp(Math.min(lx,120-lx,lz,90-lz)/12,0,1);
+   const w=weight*weight*(3-2*weight);
+   result=result*(1-w)+(host.elevationM+24)*w;
+  }
+  return Math.round(clamp(result,0,2400)*1000)/1000;
  }
  const links=new Map();
  for(const [kind,routes] of [['road',network.roads??[]],['river',network.rivers??[]]])for(const route of routes)for(let k=0;k<route.sectors.length;k++){
-  const id=route.sectors[k],s=sectors.find(q=>q.id===id);if(!s)continue;
+  const id=route.sectors[k],s=byId.get(id);if(!s)continue;
   const list=links.get(id)??[];links.set(id,list);
-  for(const n of [route.sectors[k-1],route.sectors[k+1]]){const q=sectors.find(q=>q.id===n);if(q)list.push({kind,x:60+(q.x-s.x)*60,z:45+(q.z-s.z)*45});}
+  for(const n of [route.sectors[k-1],route.sectors[k+1]]){const q=byId.get(n);if(q)list.push({kind,x:60+(q.x-s.x)*60,z:45+(q.z-s.z)*45});}
  }
  function distance(x,z,p){const dx=p.x-60,dz=p.z-45,t=clamp(((x-60)*dx+(z-45)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-60-t*dx,z-45-t*dz)}
  function cell(s,x,z){
