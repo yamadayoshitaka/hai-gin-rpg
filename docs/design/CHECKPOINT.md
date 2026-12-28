@@ -1499,3 +1499,9 @@ run 51903798794 全16生成成功。run 51904555707 の最新状態は [{"name":
 
 ## 2026-12-28 DEV2 V4 R3 localized facial anatomy, local candidate
 User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, nasal base/philtrum, nasolabial and facial outline topology. R2 original preserved, generic quality goal not image identity. Deterministic local refinement: continuous body 13,380→22,190 vertices, 21,500 quads + 1,376 triangles, connected, boundary/nonmanifold 0; tongue 226→898. Original IDs/339 directional morphs retained; 97 new local controls, 507 body morphs, 163 bones, 230 verified new direction/node pairs, 194 signed extremes + 12 limited combinations zero triangle reversals. Actual GLB 311,732 triangles, 21 meshes, 35,560,148 bytes, SHA256 f842409de5c139ba02cb66907121479aaed96e7c34ca401cc7f88c2852c77a4a. GLB reimport, weight, UV, normals, area QA pass; actual front/three-quarter/bald front/side/sample render. Region mapping and mm apply CLI in dev2-modules/characters/mannequin/v4/FACE-ANATOMY-R3.md. Saved GLB and review bundle for human evaluation. Still below photoreal reference (hair unchanged, skin/eyes, facial proportion/detail), existing proxy dental arch, no full contact/motion/all extremes/LOD/mobile/slider UI/full locked-source CI. G5 unapproved, no Actions dispatch, registry/2D/integration/publication/legacy changes. Next: anatomical edge-loop density/eyelid contour, per-tooth geometry, material fit, calibrated photo fit and coupled collision/LOD QA.
+
+
+## 2026-12-28 908区画ビューア統合進捗
+- f219b22b: scene.mjs の描画生成関数を外部公開し、依存引数・描画結果・区画別診断を明示化。
+- b3e5372f: 区画固有の材質・地形ジオメトリ・流水normalMapを任意の所有権管理へ登録。GLB読み込み共通化、失敗キャッシュ除去、キャンセル確認追加。
+- B09実装途中、B10/B11/B13部分実装。共有GLB参照数管理、隣接描画接続、実行テスト、バンドル再生成、実機、統合公開は未完。Actions手動起動なし、コミットは [skip ci]。旧環境・2D正本・承認素材は変更なし。
