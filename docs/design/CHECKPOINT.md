@@ -1562,3 +1562,9 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 登録用fail-closed Python `dev2-modules/objects/map-tiles/register-common-terrain-artifact.py` 追加 SHA f76da654。32本のGLBヘッダ・SHA再検証、草composite near/mid/farのみP1_GRASS_SOIL_V1へ仮承認上書き、P1_SOIL_WATER_V1不変検査。候補32本はcommon-terrain-candidates/20261228に保存する設計。
 - 専用登録Actions `.github/workflows/dev2-common-terrain-register.yml` 追加 SHA 6a576432。成功済みRun 52291527915のArtifactを取得してGit追跡32 GLBを検査、dev2-objectsのみにcommit/push。要求ファイル `.github/dev2-common-terrain-register-request.json` SHA ad5bcbf0。
 - **現時点で登録ActionsのRun・結果未確認。GitHub実体登録とregistry上書きは成功未確認。2D保存/3D反映/回帰/dev2統合/公開は未実施。** 旧ライン・正式承認・2D配置座標・標高・衝突は変更対象外。新規ジョブ失敗時はログを確認して修正する。
+
+## 2026-12-28 DEV2 32本GitHub実体登録・草仮承認上書き確定
+- 登録Run 52292007129 はArtifact取得/32GLB検証/commitまでは成功したが、同時ドキュメントpushによるnon-fast-forwardで失敗。workflowを`git fetch`→`git rebase`→`git push`へ修正 cf7fe6ad、requestId再発行 712e1d7b。
+- 再実行Run 52292193409 のregister job 161718217268 completed/success。HEAD b8d41430a5fae50befcb5660c92ac646b4cbcc92 をGitHubから再取得。
+- `dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/{grass,soil}/` に草16+土16=32 GLBとmanifest2件をGit追跡登録。`P1_GRASS_SOIL_V1` のsurface/candidateModel/activeModel/lodModels near,mid,far は草composite実体へ更新。`temporaryApproval=true`、`approved=false`、`photorealApproved=false`、衝突walkable=true維持。`P1_SOIL_WATER_V1` は旧参照維持。
+- **未完了**: エリンドル2D正本の保存コミット、3D実描画/歩行/LOD・Pixel 8a回帰、dev2統合、Pages公開。Git追跡登録を公開成功と混同しない。2D配置座標・標高・衝突と旧ラインは不変更。次は2D正本の保存経路・依存参照と公開導線を監査し、保存/3D描画の実証を行う。
