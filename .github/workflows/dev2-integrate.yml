@@ -117,13 +117,13 @@ jobs:
           p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           PY
           done
-          # Copy the exact DEV character asset into the isolated DEV2 output.
+          # Copy the exact DEV commander-female character asset into the isolated DEV2 output.
           # DEV is a build-time source only; the published viewer has no DEV runtime dependency.
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             git fetch --depth=1 origin refs/heads/dev
             mkdir -p dev2/objects/map-studio/models
-            git show FETCH_HEAD:assets/characters/Knight.glb > dev2/objects/map-studio/models/Knight.glb
-            test -s dev2/objects/map-studio/models/Knight.glb
+            git show FETCH_HEAD:assets/game/characters/test/commander-female/master.glb > dev2/objects/map-studio/models/commander-female.glb
+            test -s dev2/objects/map-studio/models/commander-female.glb
           fi
           # Never ship retired map tiles or old GLBs after isolated module sync.
           if find dev2/objects/map-tiles/glb dev2/objects/map-tiles/photo-candidates -type f 2>/dev/null | grep -q .; then
