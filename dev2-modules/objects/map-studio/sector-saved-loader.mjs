@@ -10,8 +10,10 @@ export function createSavedSectorLoader(layout,assets,{loadRegistered,buildGroup
   const source=await readTransfer('dev2-erindor-908-v1-viewer:'+layout+':'+sector.id);
   signal?.throwIfAborted();
   if(!source)throw Error('saved sector unavailable: '+sector.id);
-  if(source.width!==120||source.height!==90||source.cellSizeM!==4||!Array.isArray(source.placements))throw Error('invalid saved sector');
-  const compiled=compilePlacements(source.placements,assets,{width:120,height:90,cellSizeM:4,world:source.world});
+  const placements=source.sourcePlacements??source.placements;
+  if(source.width!==120||source.height!==90||source.cellSizeM!==4||!Array.isArray(placements))throw Error('invalid saved sector');
+  const compiled=compilePlacements(placements,assets,{width:120,height:90,cellSizeM:4,world:source.world});
+  if(compiled.diagnostics?.length)throw Error('saved sector registry mismatch: '+sector.id);
   const map={width:120,height:90,cellSizeM:4,cells:compiled.walkCells.map(c=>({...c,tile:c.tile||c.shape+':'+c.walkable}))};
   const tiles=new Map(compiled.walkCells.flatMap(c=>[[c.shape+':'+c.walkable,c],...(c.tile?[[c.tile,c]]:[])]));
   signal?.throwIfAborted();
