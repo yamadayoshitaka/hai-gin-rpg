@@ -6,6 +6,10 @@ args=sys.argv[sys.argv.index('--')+1:]
 p,out=Path(args[0]).resolve(),Path(args[1]).resolve()
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=str(p))
+if '--weight-report' in args[2:]:
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from verify_blender_morphs import verify
+    verify(p,args[args.index('--weight-report')+1])
 if '--hide-hair' in args[2:]:
     for o in bpy.data.objects:
         if o.type=='MESH' and o.name.startswith('Hair_'):o.hide_render=True
@@ -13,8 +17,9 @@ rig=next(o for o in bpy.data.objects if o.type=='ARMATURE')
 eyes=[rig.matrix_world@rig.data.bones['eye.'+s].head_local for s in ('L','R')]
 center=(eyes[0]+eyes[1])/2;ipd=(eyes[0]-eyes[1]).length
 assert .035<ipd<.085
-scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=64;scene.cycles.use_denoising=False
-scene.render.threads_mode='FIXED';scene.render.threads=4
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=int(args[args.index('--samples')+1]) if '--samples' in args else 64;
+assert 8<=scene.cycles.samples<=64;scene.cycles.use_denoising=False
+scene.render.threads_mode='FIXED';scene.render.threads=int(args[args.index('--threads')+1]) if '--threads' in args else 4
 scene.world.use_nodes=True
 nodes=scene.world.node_tree.nodes;links=scene.world.node_tree.links
 ambient=nodes['Background'];ambient.inputs[0].default_value=(.10,.10,.10,1);ambient.inputs[1].default_value=.35

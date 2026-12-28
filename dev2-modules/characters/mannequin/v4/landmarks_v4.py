@@ -29,7 +29,8 @@ GROUPS = {
 class LandmarkFailure(RuntimeError):
     pass
 
-def detect(path):
+def detect(path, point_ids=None):
+    point_ids = POINTS if point_ids is None else point_ids
     try:
         import mediapipe as mp
     except ImportError as exc:
@@ -47,10 +48,10 @@ def detect(path):
     if len(faces) != 1:
         raise LandmarkFailure(f"Expected exactly one face, detected {len(faces)}")
     lm = faces[0].landmark
-    if len(lm) <= max(POINTS.values()):
+    if len(lm) <= max(point_ids.values()):
         raise LandmarkFailure("Refined iris landmarks missing")
     points = {name: [float(lm[idx].x), float(lm[idx].y)]
-              for name, idx in POINTS.items()}
+              for name, idx in point_ids.items()}
     if not all(np.isfinite(p).all() for p in points.values()):
         raise LandmarkFailure("Nonfinite landmark")
     if any(v < -0.02 or v > 1.02 for p in points.values() for v in p):

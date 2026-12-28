@@ -1,0 +1,5 @@
+# Use existing compatible packages; install only in an isolated env if missing.
+numpy>=1.24,<2
+Pillow>=10,<12
+scipy>=1.10,<2
+mediapipe==0.10.21

@@ -1,0 +1,59 @@
+import unittest,tempfile
+from pathlib import Path
+import numpy as np
+from PIL import Image
+from unittest.mock import patch
+from front_metric_v4 import POINT_IDS,compare_front,read_front
+from landmarks_v4 import LandmarkFailure
+from fit_front_image import proposals,choose_batch,rank,run
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.ref={k:np.array([100+12*(i%8),100+10*(i//8)],float) for i,k in enumerate(POINT_IDS)}
+        self.ref.update(left_eye_inner=[140,130],left_eye_outer=[100,130],
+            right_eye_inner=[210,130],right_eye_outer=[250,130],nose_tip=[175,175])
+    def test_similarity(self):
+        a=compare_front(self.ref,{k:np.asarray(v)*2.7+[37,-10] for k,v in self.ref.items()})
+        self.assertAlmostEqual(a["score"],1)
+        self.assertTrue(a["target_met"])
+        self.assertFalse(a["approved"])
+    def test_regional_and_single_outlier(self):
+        p={k:np.asarray(v,dtype=float).copy() for k,v in self.ref.items()}
+        p["nose_tip"]+=np.array([50,0])
+        a=compare_front(self.ref,p)
+        self.assertFalse(a["target_met"])
+        self.assertGreater(a["worst_point_error"],.1)
+    def test_pixel_aspect(self):
+        with tempfile.TemporaryDirectory() as td:
+            a=Path(td)/"a.png";b=Path(td)/"b.png"
+            Image.new("RGB",(320,640)).save(a);Image.new("RGB",(640,320)).save(b)
+            def points(path,ids):
+                scale=[320,640] if Path(path)==a else [640,320]
+                return {k:np.asarray(v)/scale for k,v in self.ref.items()}
+            with patch("front_metric_v4.detect",side_effect=points):
+                self.assertAlmostEqual(compare_front(read_front(a),read_front(b))["score"],1)
+    def test_nonfrontal(self):
+        with tempfile.TemporaryDirectory() as td:
+            a=Path(td)/"a.png";Image.new("RGB",(320,640)).save(a)
+            p=dict(self.ref,nose_tip=[280,175])
+            with patch("front_metric_v4.detect",return_value={k:np.asarray(v)/[320,640] for k,v in p.items()}):
+                with self.assertRaises(LandmarkFailure):read_front(a)
+    def test_bounded_distinct(self):
+        defs={"nose_root_height":{"default":0,"min":-1,"max":1}}
+        seen=set()
+        self.assertEqual(len(list(proposals({},defs,"nose_root_height",.3,seen))),2)
+        self.assertEqual(len(list(proposals({},defs,"nose_root_height",.3,seen))),0)
+        self.assertEqual(len(list(proposals({"nose_root_height":1},defs,"nose_root_height",.3,set()))),1)
+    def test_caps(self):
+        for rounds,budget,jobs in [(6,100,2),(5,101,2),(5,100,3),(0,1,1)]:
+            with self.assertRaises(ValueError):run("x","y","z",rounds,budget,jobs)
+    def test_min_region_gate(self):
+        p={k:np.asarray(v,dtype=float).copy() for k,v in self.ref.items()}
+        for k in p:
+            if k.startswith("lip"):p[k]+=np.array([8,0])
+        a=compare_front(self.ref,p)
+        self.assertEqual(min(a["region_scores"].values()),a["score"])
+        self.assertLess(a["score"],.95)
+        self.assertFalse(a["target_met"])
+
+if __name__=="__main__":unittest.main()

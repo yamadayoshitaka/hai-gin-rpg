@@ -1,0 +1,76 @@
+{
+  "schema": "dev2.v4.front-fit-local-evidence.v1",
+  "date_jst": "2026-12-29",
+  "baseline": "R12 numeric common (not R14)",
+  "original_reference": "12842.webp",
+  "result": {
+    "state": "diagnostic_only_no_landmark_score",
+    "approved": false,
+    "target": 0.95,
+    "target_met": false,
+    "score": null,
+    "round_limit": 5,
+    "candidate_limit_per_round": 16,
+    "base_sha256": "9c611f92a6f386d16de7307eb252b749ff630bc5f1149da4dbb51bb6f2f58e66",
+    "source_sha256": "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082",
+    "rounds": [],
+    "hairline": {
+      "state": "not_measured",
+      "available_controls": [
+        "hairline_height",
+        "hairline_temple_L",
+        "hairline_temple_R"
+      ],
+      "reason": "Bald scoring cannot validate the hairline. Separate observed-hairline detector/calibration required."
+    },
+    "scope": "frontal 2D projection only; hidden depth/texture/hair not approved",
+    "detector_error": "mediapipe is required; edge proxy is not a fallback",
+    "structural_audit": "passed_internal",
+    "candidate_sha256": "3e493460161c7950e9efbe1af916ca7c325935a449641f09f9cff6df25983ef0",
+    "base_unchanged": true,
+    "source_unchanged": true
+  },
+  "structure": {
+    "sha256": "3e493460161c7950e9efbe1af916ca7c325935a449641f09f9cff6df25983ef0",
+    "accessors": 3809,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 3328,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "blender_import_weight_verification": {
+    "checked_shape_keys": 3328,
+    "active_shape_keys": 39,
+    "max_weight_error": 2.2544860867057537e-08,
+    "missing": [],
+    "passed": true
+  },
+  "numeric_guard": {
+    "combined_morph_scale": 1.0,
+    "lower_face_safety_scale": 1.0,
+    "minimum_triangle_area_ratio": 0.8513236935039068,
+    "reversed_triangles": 0,
+    "tooth_exterior_probe": {}
+  },
+  "seed_proxy": {
+    "before_rms_px": 49.46380152419875,
+    "after_rms_px": 23.568881977514334,
+    "not_a_landmark_score": true
+  },
+  "native_image_size": [
+    1536,
+    1536
+  ],
+  "test_status": {
+    "unit_tests_passed": 12,
+    "landmark_geometry_contract_passed": true,
+    "real_render": "Blender 4.3.2",
+    "precise_detection": "unavailable: mediapipe",
+    "regression_not_executed": true
+  },
+  "approved": false
+}
