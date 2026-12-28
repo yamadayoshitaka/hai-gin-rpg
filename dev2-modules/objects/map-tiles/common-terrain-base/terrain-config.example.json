@@ -1,0 +1,48 @@
+{
+  "objectId": "COMMON_TERRAIN_BASE_V2",
+  "parameters": {
+    "widthM": 10,
+    "depthM": 8,
+    "thicknessM": 2,
+    "elevationM": 5,
+    "heightOffsetM": 0,
+    "slopeAngleDeg": 12,
+    "slopeDirectionDeg": 90,
+    "rotationDeg": 0
+  },
+  "geometry": {
+    "subdivisionsX": 8,
+    "subdivisionsZ": 8,
+    "corners": {
+      "northWestHeightM": 0,
+      "northEastHeightM": 0,
+      "southWestHeightM": 0,
+      "southEastHeightM": 0,
+      "roundingRadiusM": 0,
+      "smoothing": true
+    },
+    "connections": {
+      "north": "auto",
+      "east": "auto",
+      "south": "auto",
+      "west": "auto",
+      "heightToleranceM": 0.001,
+      "seamCorrection": true
+    },
+    "exposedFaces": {
+      "mode": "auto",
+      "generateSideWalls": true,
+      "closeBottom": true,
+      "sideMaterialId": "terrain_side",
+      "cornerFill": true
+    }
+  },
+  "environment": {
+    "season": "winter",
+    "weather": "snow",
+    "temperatureC": -3,
+    "timeOfDay": "night",
+    "wetness": 0.2,
+    "snowCoverage": 0.8
+  }
+}
