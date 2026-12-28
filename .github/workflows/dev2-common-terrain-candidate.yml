@@ -1,0 +1,31 @@
+name: DEV2 common terrain candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-blender-glb
+      - name: Generate candidate GLBs
+        run: |
+          blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_common_terrain_blender.py -- --out /tmp/terrain-candidate
+      - name: Verify GLB headers and manifest hashes
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,struct,hashlib
+          root=pathlib.Path('/tmp/terrain-candidate')
+          m=json.loads((root/'candidate-manifest.json').read_text())
+          assert not m['approved'] and not m['placementReady']
+          for row in m['assets'].values():
+              data=(root/row['file']).read_bytes()
+              assert struct.unpack('<4sII',data[:12])==(b'glTF',2,len(data))
+              assert hashlib.sha256(data).hexdigest()==row['sha256']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: common-terrain-candidates
+          path: /tmp/terrain-candidate
