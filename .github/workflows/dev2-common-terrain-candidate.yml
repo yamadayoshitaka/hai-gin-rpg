@@ -1,6 +1,10 @@
 name: DEV2 common terrain candidate
 on:
   workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2-modules/objects/map-tiles/terrain-pbr/**'
 permissions:
   contents: read
 jobs:
