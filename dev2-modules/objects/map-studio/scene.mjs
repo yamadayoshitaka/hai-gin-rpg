@@ -31,9 +31,24 @@ export async function showCompiled(container,compiled){
   for(const mesh of terrainMeshes){mesh.material.color.copy(mesh.userData.baseColor).multiply(new THREE.Color(season.ground));mesh.material.needsUpdate=true;}
  };
  const terrainMeshes=[];
+ // Derived scenery is visual only; never enters walk collision.
+ const scenery=compiled.scenery;
+ if(scenery?.manifest?.centerId&&Array.isArray(scenery.meshes)){
+  const center=scenery.centerOrigin;
+  if(Array.isArray(center)&&center.length===3&&center.every(Number.isFinite)){
+   const material=new THREE.MeshStandardMaterial({color:0x71845b,roughness:1});
+   for(const m of scenery.meshes){
+    if(!Array.isArray(m.positions)||!Array.isArray(m.indices)||!Array.isArray(m.origin)||m.origin.length!==3||!m.origin.every(Number.isFinite)||m.positions.length%3||m.positions.some(v=>!Number.isFinite(v))||m.indices.some(i=>!Number.isInteger(i)||i<0||i>=m.positions.length/3))continue;
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(m.positions,3));geometry.setIndex(m.indices);geometry.computeVertexNormals();
+    const mesh=new THREE.Mesh(geometry,material);mesh.position.set(m.origin[0]-center[0],m.origin[1]-center[1],m.origin[2]-center[2]);scene.add(mesh);
+   }
+  }
+ }
+
 
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.dataset.dev2Renderer='webgl';container.replaceChildren(renderer.domElement);
- const camera=new THREE.PerspectiveCamera(55,1,.1,500),controls=new OrbitControls(camera,renderer.domElement);
+ const camera=new THREE.PerspectiveCamera(55,1,.1,compiled.scenery?8000:500),controls=new OrbitControls(camera,renderer.domElement);
  const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
   let waterFrameAccumulator=0;
