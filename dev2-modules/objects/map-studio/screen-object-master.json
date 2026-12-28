@@ -673,7 +673,8 @@
     },
     {
       "id": "objects/map-studio/rebuild-sector-008",
-      "components": []
+      "components": [],
+      "path": "map-studio/rebuild-sector-008.html"
     }
   ]
 }
