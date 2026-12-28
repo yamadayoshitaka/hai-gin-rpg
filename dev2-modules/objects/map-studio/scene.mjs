@@ -91,7 +91,8 @@ export async function showCompiled(container,compiled){
  }
 
  // The shared compiler emits bounded material chunks derived exclusively from actual 2D placements.
- const correctedTileMaterials=new Map();
+ async function populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors}){
+const correctedTileMaterials=new Map();
  const loadRegistered=async (id)=>{
   const model=compiled.models[id];if(typeof model!=='string'||!model.endsWith('.glb')||model.includes('..')||model.startsWith('/'))throw Error('invalid registered GLB '+id);
   if(!cache.has(id))cache.set(id,loader.loadAsync(new URL('../'+model,location.href).href));
@@ -205,6 +206,9 @@ export async function showCompiled(container,compiled){
   }catch(error){errors.push('ASSY '+p.assetId+'/'+part.assetId+': '+error.message)}}));
  }
 if(p.placementType!=='map_tile'&&p.collision?.type!=='none')obj.traverse(mesh=>{if(!mesh.isMesh)return;const b=new THREE.Box3().setFromObject(mesh);if(!b.isEmpty())obstacles.push({minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z,walkSurface:/floor|tread|step|landing|床|踏板|踊り場/i.test(mesh.name)&&b.max.y-b.min.y<=.4});});}catch(e){errors.push(p.assetId+': '+e.message)}}));
+ 
+ }
+ await populateSectorGeometry({compiled,map,sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors});
  // Unplaced cells remain unplaced; missing registered models are explicit errors.
  applyEnvironment();
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;background:#1d3040';container.before(panel);let walker=null,heading=0,held=null,last=performance.now();const toggle=document.createElement('button');toggle.textContent='歩行試験';panel.append(toggle);const versionTag=document.createElement('small');versionTag.textContent='3D操作 '+MAP_VIEWER_BUILD_ID+(selectedAvatar?' / 登録人物GLB '+compiled.testAvatarId:compiled.testAvatarModel?' / 人物GLB失敗（代替なし）':' / 人物未選択（代替なし）');if(avatarBindingMissing.length)versionTag.textContent+=' / 未接続動作: '+avatarBindingMissing.join(', ');versionTag.setAttribute('role','status');panel.append(versionTag);
