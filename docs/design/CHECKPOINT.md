@@ -1,3 +1,9 @@
+## 2026-12-29 — DEV2 面内植生UV入力検証・テスト統合
+- face-uv-placement.mjs に regionUV 省略時の [0,0,1,1] デフォルトと不正範囲検証を追加（9c9044e7）。従来の未指定時 spread 例外を修正。
+- face-uv-placement.test.mjs に省略・逆転範囲の回帰ケース追加（76542602）。6件の node:test ケースを定義。
+- package.json の test:dev2-terrain-face に face-uv-placement.test.mjs を追加（87227710）。
+- 本ターンではGitHub最新版のNode実行テストを行っていない。コンテナからGitHubへ直接接続できず、コード変更・テスト追加のみ確認。ブラウザ描画・PBR・植生GLB描画・Actions・統合公開は未実施。
+
 ## 2026-12-29 — DEV2 6面UV→立体配置候補座標
 - dev2-objects に face-uv-placement.mjs を新規登録（cef751fd）。6面UV・可変寸法・面外オフセットからローカル3D座標を計算。faceInstancePreview は active の instanced_object だけを返し renderable=false を明示する。
 - face-uv-placement.test.mjs に6面中央・端点・オフセット・不正値・非アクティブ除外の5テストを追加（1eda69aa）。実行は未実施。
