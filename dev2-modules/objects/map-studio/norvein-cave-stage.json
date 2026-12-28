@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "norvein-cave",
+  "name": "凍風洞窟",
+  "status": "2d-draft",
+  "independentStage": true,
+  "width": 60,
+  "height": 48,
+  "cellSizeM": 4,
+  "entrance": {
+    "x": 30,
+    "z": 46
+  },
+  "exit": {
+    "x": 30,
+    "z": 46
+  },
+  "rooms": [
+    {
+      "x": 23,
+      "z": 34,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "x": 12,
+      "z": 17,
+      "w": 18,
+      "h": 12
+    },
+    {
+      "x": 35,
+      "z": 6,
+      "w": 18,
+      "h": 15
+    }
+  ],
+  "corridors": [
+    {
+      "from": [
+        30,
+        46
+      ],
+      "to": [
+        30,
+        39
+      ]
+    },
+    {
+      "from": [
+        30,
+        39
+      ],
+      "to": [
+        21,
+        23
+      ]
+    },
+    {
+      "from": [
+        21,
+        23
+      ],
+      "to": [
+        44,
+        13
+      ]
+    }
+  ],
+  "floorTileId": "P1_GRASS_ROCK_V1",
+  "wallTileId": "P1_NATURAL_CAVE_WALL_V1",
+  "entranceTileId": "P1_CAVE_ENTRANCE_V1",
+  "floorElevationM": 0,
+  "wallHeightM": 8,
+  "notes": "Provisional internal layout; not yet integrated or rendered."
+}
