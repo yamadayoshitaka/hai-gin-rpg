@@ -15,6 +15,8 @@ def convert(source, schema_path, output):
         raise ValueError("Original GLB must be preserved")
     doc, binary = glb(source)
     specs = json.loads(schema_path.read_text())
+    if not isinstance(specs, dict) or not specs:
+        raise ValueError("Missing cage morph specifications")
     existing_schema = doc.get("extras", {}).get("v4_numeric_schema", {})
     controls = dict(existing_schema.get("controls", {}))
     meshes = {node["name"]: doc["meshes"][node["mesh"]]
@@ -23,8 +25,10 @@ def convert(source, schema_path, output):
         if name in controls:
             raise ValueError("Duplicate numeric control " + name)
         targets = spec["targets"]
+        if targets != [name + "__MIN", name + "__MAX"]:
+            raise ValueError("Incorrect endpoint naming " + name)
         nodes = spec.get("nodes", [spec["node"]] if "node" in spec else [])
-        if len(targets) != 2 or len(set(targets)) != 2 or not nodes:
+        if len(targets) != 2 or len(set(targets)) != 2 or not nodes or len(set(nodes)) != len(nodes):
             raise ValueError("Invalid cage binding " + name)
         for node in nodes:
             if node not in meshes:
@@ -44,6 +48,8 @@ def convert(source, schema_path, output):
                 morph = doc["accessors"][prim["targets"][index]["POSITION"]]
                 if morph["count"] != pos["count"] or morph["type"] != "VEC3":
                     raise ValueError("Cage topology mismatch " + target)
+        if not (spec["min"] <= spec["baseline"] <= spec["max"]) or spec["min"] == spec["max"]:
+            raise ValueError("Invalid physical range " + name)
         group = ("目" if name.startswith(("cage_eye_", "globe_")) else
                  "鼻" if name.startswith("cage_nose_") else
                  "口" if name.startswith("cage_mouth_") else "輪郭")
