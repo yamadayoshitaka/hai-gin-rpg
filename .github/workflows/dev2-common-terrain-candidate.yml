@@ -12,18 +12,28 @@ jobs:
       - uses: ./.github/actions/setup-blender-glb
       - name: Generate candidate GLBs
         run: |
-          blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_common_terrain_blender.py -- --out /tmp/terrain-candidate
+          set -euo pipefail
+          textures=dev2-modules/objects/map-tiles/terrain-pbr
+          for surface in grass soil; do
+            for channel in albedo normal roughness; do
+              test -s "$textures/${surface}_${channel}.png"
+            done
+            blender -b -t 4 --python-exit-code 1 --python dev2-modules/objects/unified/engine/nature/build_common_terrain_blender.py -- --out "/tmp/terrain-candidate/$surface" --albedo "$textures/${surface}_albedo.png" --normal "$textures/${surface}_normal.png" --roughness "$textures/${surface}_roughness.png"
+          done
       - name: Verify GLB headers and manifest hashes
         run: |
           python3 - <<'PY'
           import pathlib,json,struct,hashlib
           root=pathlib.Path('/tmp/terrain-candidate')
-          m=json.loads((root/'candidate-manifest.json').read_text())
-          assert not m['approved'] and not m['placementReady']
-          for row in m['assets'].values():
-              data=(root/row['file']).read_bytes()
-              assert struct.unpack('<4sII',data[:12])==(b'glTF',2,len(data))
-              assert hashlib.sha256(data).hexdigest()==row['sha256']
+          for surface in ('grass','soil'):
+              folder=root/surface
+              m=json.loads((folder/'candidate-manifest.json').read_text())
+              assert not m['approved'] and not m['placementReady']
+              assert all(m['surfaceInputs'].values())
+              for row in m['assets'].values():
+                  data=(folder/row['file']).read_bytes()
+                  assert struct.unpack('<4sII',data[:12])==(b'glTF',2,len(data))
+                  assert hashlib.sha256(data).hexdigest()==row['sha256']
           PY
       - uses: actions/upload-artifact@v4
         with:
