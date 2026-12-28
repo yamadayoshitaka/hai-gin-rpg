@@ -1,3 +1,12 @@
+## 2026-12-29 — エリンドル仮承認・面別2D保存検査（DEV2限定）
+- 監査起点 78ecd27d4421e9bf728abfa5e151f9cbab92c2f3、統合 dev2 f121b739258bf3ca7843875a73808881ecdcbc1a。統合Run 52394997718 failure（未登録 P1_FOREST_GRASS_V1 等）、object graph 52394997699 failure（旧map-studio/index.html欠落ほか）、parallel audit 52394997719 failure（guardrail登録0件）。前回公開Run 52382639855 successは新HEADの公開証拠ではない。
+- 現行台帳は木6件＋共通ベース2件。f793a467で木以外の地形台帳を明示撤去し原本素材を保護、15b14a15で旧2D/3D画面を明示撤去。旧UI・旧資産を無断復元せず、800区画定義の維持と新規面別配置接続を優先。全800区画の保存済み2D正本ではない。
+- コードコミット 4c05b87d0d52b963d631139384bd54a392c3fd5f。COMMON_TERRAIN_LAYERED_V1のみ temporaryApproval=true/placementReady=true、approved=false/photorealApproved=false/active=false、正式品質フラグ不変。GitHub GLB blob 26246ada1d1126d47a7df919fd8afa5ad28b43bf を実取得、実体5028 bytes、glTF v2長一致、六面名確認、SHA256 e63c195a8ddfa1161888b2b1648a77c70852a41e4be55bd90adaa41634ac0cbf。旧CHECKPOINT記載4004 bytesとは異なる現行実測。
+- provisional-face-placement.mjs は正式ゲート face-instance-gate.mjs を変更せず独立。仮承認/配置可の両フラグと候補状態を要求、撤回・未登録・重複を拒否。安全なGLB候補パスは読込要求に限る。GLB欠損時は2Dのみ、実読込成功前に3D表示済みと扱わない。
+- registry.html の共通地形除外フィルタを修正。旧廃止画面リンクを面別配置検査に差替。provisional-placement.html は既存本土800区画IDを選び、各区画の1つの4mセルを対象に6面内素材追加・個別撤去・面/全撤去、明示保存（端末localStorage）を提供。approved-instance-preview.html の明示mode=provisionalは保存済み設定のみ読込、現行台帳で再判定し、正式審査の既定モードは引続き厳格。3GLB同時読込上限維持。全区画配置、GitHub上の2D正本保存、共有頂点地形ASSY、寸法可変UI、PBR貼付、衝突・LOD・実機は未完。
+- ローカル六面回帰48/48 PASS、HTMLモジュール構文3件PASS。既存terrain-scene-binding.test.mjsの構文誤りを修正。ローカルブラウザ試験はChromium実行ファイル欠損で起動不能、実描画未確認。統合・公開は既存の撤去後不整合解消まで未完、正式審査・旧DEV/STAGE/PROD/MAIN/OW不変更。既知の失敗を繰り返さず[skip ci]、今回の新Actions未起動。
+- 次: 実ブラウザで一覧→保存→実GLB描画、欠損素材の正直な2D表示、既存800定義を使った新2D正本/共有地形構築、削除済みIDを共通地形＋登録済みレイヤー仕様へ移行、旧テスト・統合契約の新仕様整合、既存検証ゲートを通してdev2→Pages公開。旧画面復元や未登録素材の偽装・品質ゲートの緩和をしない。
+
 ## 2026-12-29 — V4顔パーツ独立モーフ追加（実GLB未検証）
 - 対象: dev2-objects のみ。共通マネキン・原画・旧ラインは保護。
 - face_structure.py: 左右目頭/目尻/上下まぶた曲率、口角左右/上下唇曲率、鼻筋幅/鼻先高さ/小鼻幅の局所ケージ変形を追加。固定アンカーによる独立アタッチメント追従と、保護頂点マスクを入力する独立性監査を追加。保護マスクの実データは未確定。
