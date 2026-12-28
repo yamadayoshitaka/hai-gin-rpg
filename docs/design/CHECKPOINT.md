@@ -1589,3 +1589,8 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 既存`erindor-mainland-800.json`の800区画（ID・座標・代表標高・基本tileId）と`erindor-network-908.json`の道路34・河川12経路、既存35拠点を正本として読み取り、`dev2-modules/objects/map-studio/erindor-mainland-800-detail-index.json`を追加（commit `5c6f8f49`）。
 - 800区画すべてに東西南北隣接区画ID・代表標高差・道路/河川経路インデックス・拠点ID・基本tileId・`detailStatus=design-only`を定義。道路該当160区画、河川66区画、拠点83区画（重複あり）。既存マップ配置・高さ・GLBは未変更。
 - **未完了**: 道路・河川のセル単位経路、共有辺の頂点標高整合、全区画の2D永続保存、3D歩行・写実審査。詳細定義と完成配置を混同しない。マップチップ改修はオブジェクトマスタの別ラインで実施し、区画IDと地形設計を維持する。
+
+## 2026-12-28 800区画確定後の未使用マップチップ削除準備
+- `dev2-modules/objects/map-studio/audit-unused-map-tiles.mjs` 追加・改善（f9850c69, cff31b93）。本土800・離島108・GitHub保存済み2D配置・registry・世界タイル計画を読み取り、素材ごとの区画参照件数、植生免除、仮承認/正式承認保護、削除候補、未確認の外部2D/ステージ参照を分類する。
+- **自動削除対象は0件に固定**。800区画の保存済み2D正本・他ステージ・将来利用の参照網羅が確認できるまで実削除しない。木・草・花・低木などは未使用でも保護。
+- 800区画詳細設計インデックスと境界回帰を追加済み（5c6f8f49, b9ce3fe5）。統合ゲート設定42647e98、Run 52300817547 は直近確認時pending。成功・公開完了と断定しない。
