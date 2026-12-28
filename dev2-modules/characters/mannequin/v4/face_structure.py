@@ -16,7 +16,9 @@ RIM_IDS = {
 }
 EYE_SCHEMA = {"width": (.85,1.18,1.),"upper_open": (.55,1.25,1.),
               "lower_open": (.55,1.25,1.),"outer_tilt": (-.10,.10,0.),
-              "crease_depth": (-.02,.02,0.)}
+              "crease_depth": (-.02,.02,0.),
+              "inner_tip": (-.35,.35,0.),"outer_tip": (-.35,.35,0.),
+              "upper_curve": (-.30,.30,0.),"lower_curve": (-.30,.30,0.)}
 LOWER_SCHEMA = {"chin_length": (.72,1.20,1.),"jaw_width": (.82,1.14,1.)}
 SCHEMA = {"eye_L": EYE_SCHEMA,"eye_R": EYE_SCHEMA,"lower_face": LOWER_SCHEMA}
 
@@ -78,6 +80,15 @@ def deform(world,body_ids,config):
         height_factor=np.where(dz>=0,p["upper_open"],p["lower_open"])
         result[:,0]+=(x-cx)*(p["width"]-1)*support
         result[:,2]+=(dz*(height_factor-1)+p["outer_tilt"]*ipd*.5*u)*support
+        # Independent canthus taper and lid curvature; compact support prevents
+        # displacement outside the local orbit and preserves the opposite eye.
+        local=fade(abs(u),1.0,1.28)*fade(abs(dz),half*.38,half*.95)*fade(depth,.002,.018)
+        local*=smooth(sign*x/(half*.75))
+        inner_tip=np.maximum(0.,1.-abs(u+1.)/.55)**2
+        outer_tip=np.maximum(0.,1.-abs(u-1.)/.55)**2
+        result[:,2]+=dz*(p["inner_tip"]*inner_tip+p["outer_tip"]*outer_tip)*local
+        arch=np.maximum(0.,1.-u*u)**2
+        result[:,2]+=dz*np.where(dz>=0,p["upper_curve"],p["lower_curve"])*arch*local
         # Shape the fold above the upper lid without moving the iris or lid line.
         crease=np.exp(-((dz-half*.72)/(half*.25))**2)*np.maximum(0.,1-u*u)
         result[:,1]+=p["crease_depth"]*ipd*crease*support
