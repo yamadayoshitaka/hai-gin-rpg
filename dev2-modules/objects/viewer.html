@@ -137,6 +137,8 @@ if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERE
   if(!response.ok)throw Error('レイヤー設定 HTTP '+response.status);
   const config=await response.json();
   const result=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
+  const {faceInstancePreview}=await import('./map-tiles/common-terrain-base/face-uv-placement.mjs');
+  const instanceCandidates=faceInstancePreview(result);
   const {applyFaceMaterialPreview}=await import('./map-tiles/common-terrain-base/face-material-preview.mjs');
   const model=document.getElementById('model');
   const apply=()=>{try{const faces=applyFaceMaterialPreview(model,result);document.getElementById('terrain-face-render-state').textContent='GLB面別プレビュー材質適用: '+faces.join(', ')+'（仮色・PBRテクスチャ未接続）';}catch(error){document.getElementById('terrain-face-render-state').textContent='材質プレビュー未適用: '+error.message;}};
@@ -146,7 +148,7 @@ if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERE
   const select=document.getElementById('terrain-face-select');
   const output=document.getElementById('terrain-face-output');
   for(const face of FACES)select.add(new Option(face,face));
-  const update=()=>{const layers=result.faces[select.value];output.textContent=layers.length?layers.map(x=>x.id+' / '+x.type+' / UV '+x.regionUV.join(',')+' / active='+x.active).join('\n'):'レイヤー未設定';};
+  const update=()=>{const layers=result.faces[select.value];const instances=instanceCandidates.filter(x=>x.face===select.value);output.textContent=(layers.length?layers.map(x=>x.id+' / '+x.type+' / UV '+x.regionUV.join(',')+' / active='+x.active).join('\n'):'レイヤー未設定')+(instances.length?'\n3D配置候補（未表示・未承認）:\n'+instances.map(x=>x.layerId+' : '+x.position.map(n=>n.toFixed(3)).join(', ')+' m').join('\n'):'');};
   select.onchange=update;update();section.hidden=false;
  }catch(error){console.warn('地形レイヤー検査',error);}
 }
