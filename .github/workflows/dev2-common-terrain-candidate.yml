@@ -55,8 +55,7 @@ jobs:
           PY
       - name: Verify provisional composite promotion contract
         run: |
-          python3 dev2-modules/objects/map-tiles/validate-common-terrain-promotion.py \\
-            /tmp/terrain-candidate dev2-modules/objects/registry.json
+          python3 dev2-modules/objects/map-tiles/validate-common-terrain-promotion.py /tmp/terrain-candidate dev2-modules/objects/registry.json
       - uses: actions/upload-artifact@v4
         with:
           name: common-terrain-candidates
