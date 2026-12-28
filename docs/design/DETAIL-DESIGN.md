@@ -820,3 +820,8 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 統合Run 52293275560 completed/success。Import isolated module payloads と Request immediate DEV2 Pages publication の両ステップ成功。
 - 統合ブランチdev2 HEAD 6d1723d73ebf7d2a175eccecfb01ad8bb4ac0edb。草・土32 GLBはdev2-objects登録済み、草P1_GRASS_SOIL_V1仮承認上書き済み。テスト修正SHA 06305575。
 - 公開先`yamadayoshitaka/hai-gin-rpg-dev2`のPublish DEV2 Run 52293427603 が起動（確認時in_progress）。**公開成功・実3D画面/歩行・Pixel 8a QAは未確認**。2D正本の配置座標・標高・衝突は今回変更せず。
+
+## 2026-12-28 エリンドル800本土+108離島 2D選択導線
+- 原因: GitHub保存済み`erindor-field.json`はplacements=[]であり、直接3D表示すると配置0件で停止。2D→3D転送が正規導線。`erindor-mainland-800.json`はsector-definition-onlyで、908区画の全配置をGitHub保存済みとはみなさない。
+- `dev2-modules/objects/map-studio/index.html`を変更（fe8e2c2f）：本土800・離島108を区分した選択、区画ID検索、`?sector=EL-08-06`直接選択、旧30区画の誤表示を修正。既存`erindor-908-editor.mjs`の10800セル地形生成→2D端末保存→3D転送キーを維持。地形の座標・高さ・既存草原マスタの仮承認は変更しない。
+- 未完了: 全908区画の永続GitHub正本保存、全区画の写実QA、スマホ実機での2D→3D転送、地形斜面問題、公開成功確認。区画定義と全区画制作完了を混同しない。
