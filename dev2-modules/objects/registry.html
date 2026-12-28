@@ -86,6 +86,9 @@ const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.c
 const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
 if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
 if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
+if(x.id==='COMMON_TERRAIN_LAYERED_V1'&&x.viewerEnabled===true){
+ a.append(link('6面地形・実GLBシーン検査（未承認・配置不可）','./map-tiles/common-terrain-base/approved-instance-preview.html'));
+}
 if(reviewAllowed){
  const reviewTarget=target.href;
  a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));
