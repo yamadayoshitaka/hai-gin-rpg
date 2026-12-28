@@ -21,10 +21,12 @@ export function faceInstancePreview(evaluated){
  const result=[];
  for(const face of FACES)for(const layer of evaluated.faces?.[face]??[]){
   if(layer.type!=='instanced_object'||!layer.active)continue;
-  const [u0,v0,u1,v1]=layer.regionUV;
+  const region=layer.regionUV??[0,0,1,1];
+  if(!Array.isArray(region)||region.length!==4||region.some(v=>!Number.isFinite(v)||v<0||v>1)||region[0]>=region[2]||region[1]>=region[3])throw Error('invalid regionUV');
+  const [u0,v0,u1,v1]=region;
   result.push({face,layerId:layer.id,assetId:layer.assetId??null,
    position:faceUVToLocal(face,[(u0+u1)/2,(v0+v1)/2],evaluated.dimensionsM,.02),
-   regionUV:[...layer.regionUV],renderable:false,
+   regionUV:[...region],renderable:false,
    reason:'asset GLB must be registered and approved before rendering'});
  }
  return result;
