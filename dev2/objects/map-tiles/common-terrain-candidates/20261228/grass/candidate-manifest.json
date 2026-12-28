@@ -1,0 +1,77 @@
+{
+  "status": "candidate",
+  "approved": false,
+  "placementReady": false,
+  "assets": {
+    "COMMON_TERRAIN_BASE_V1": {
+      "file": "terrain-base.glb",
+      "sha256": "a4ce57f6f9fcec90921daf31b2f5b7499251f7499e3173bf9e2c54f5b3915cdc"
+    },
+    "COMMON_TERRAIN_BOUNDARY_V1": {
+      "file": "terrain-boundary.glb",
+      "sha256": "017900d217924c367bd0e3bc712473fb726bc27fc847b55d0899e8735a44d73b"
+    },
+    "TERRAIN_GRADE_0": {
+      "file": "grade-0.glb",
+      "sha256": "7c3774d294298de1bb47f3b61d87f3a9f26be3b17d8a02dabec4d2800da7b825"
+    },
+    "TERRAIN_GRADE_15": {
+      "file": "grade-15.glb",
+      "sha256": "b1f96761c587381c58eae391275b3165f927ab77028fc92ef75b604199902eb3"
+    },
+    "TERRAIN_GRADE_30": {
+      "file": "grade-30.glb",
+      "sha256": "d243445a6934ce1c52f6bae90eb7a2e95730212c87fd0d1a2906008e24d46201"
+    },
+    "TERRAIN_GRADE_60": {
+      "file": "grade-60.glb",
+      "sha256": "689a63880ebd494b3952816eaab5ceff10124cdb487563c0ecb2a8697caea547"
+    },
+    "TERRAIN_GRADE_90": {
+      "file": "grade-90.glb",
+      "sha256": "e095f64e7e95ba4779b00d1d7115b116163cc0560e6045e5cd9af05b85213a30"
+    },
+    "GRASS_VEGETATION_V1_near": {
+      "file": "grass-near.glb",
+      "sha256": "fe3fecdfbfda5b4e15b56d5a84353438f85365c04f18188758046ab2d755d4c2"
+    },
+    "GRASS_VEGETATION_V1_mid": {
+      "file": "grass-mid.glb",
+      "sha256": "00e714607adcdb47e21b7733f5b891786f0ad9301cd0fd239158092ade6ccbf1"
+    },
+    "GRASS_VEGETATION_V1_far": {
+      "file": "grass-far.glb",
+      "sha256": "b0eedde8b20c75221690994a0dcf33c3be62419092ba69473bdb695871c1be0c"
+    },
+    "FLOWER_VEGETATION_V1_near": {
+      "file": "flowers-near.glb",
+      "sha256": "2cc7cc0f45ebef1b19ca341f903d65bd1305b7cb200d95513419e1d7c370846a"
+    },
+    "COMMON_TERRAIN_COMPOSITE_near": {
+      "file": "composite-near.glb",
+      "sha256": "fffcce14556702cf44f5c05d3b7e7b27ec5636ba8f6f9369760825d6eb91c534"
+    },
+    "FLOWER_VEGETATION_V1_mid": {
+      "file": "flowers-mid.glb",
+      "sha256": "e8abc6b14d33f65257664b2f2c7fa02e7f45e42ea961ae1722e96ed7391dfb1a"
+    },
+    "COMMON_TERRAIN_COMPOSITE_mid": {
+      "file": "composite-mid.glb",
+      "sha256": "e0641c7ee8ee74e8bca2d0e7aaaf75d58eae100607b5673bcb2174349650978c"
+    },
+    "FLOWER_VEGETATION_V1_far": {
+      "file": "flowers-far.glb",
+      "sha256": "3a2893889b22e2806def6997ac345d2ddeb920c78193e7f6cee3a66c7815c0d7"
+    },
+    "COMMON_TERRAIN_COMPOSITE_far": {
+      "file": "composite-far.glb",
+      "sha256": "20d94df8573437999a6f6f3c302725d783a096a9dd51617af9d6a720cbbbfb9d"
+    }
+  },
+  "surfaceInputs": {
+    "albedo": true,
+    "normal": true,
+    "roughness": true
+  },
+  "boundaryPolicy": "outer boundaries only; omit shared internal faces"
+}

@@ -101,6 +101,17 @@ def flowers(count,seed,heights):
     for poly,idx in zip(o.data.polygons,colors): poly.material_index=idx
     return o
 
+def composite_lod(surface, vegetation, wildflowers, output):
+    # Combine both objects in one GLB so the existing single-model registry
+    # retains the PBR terrain and the independent volumetric vegetation.
+    bpy.ops.object.select_all(action='DESELECT')
+    surface.select_set(True)
+    vegetation.select_set(True)
+    wildflowers.select_set(True)
+    bpy.context.view_layer.objects.active=surface
+    bpy.ops.export_scene.gltf(filepath=str(output), export_format='GLB', use_selection=True)
+    return {'file':output.name,'sha256':hashlib.sha256(output.read_bytes()).hexdigest()}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--out',required=True)
@@ -127,9 +138,15 @@ def main():
     results['assets']['TERRAIN_GRADE_90']=export(cliff,out/'grade-90.glb')
     results['surfaceInputs']={'albedo':bool(args.albedo),'normal':bool(args.normal),'roughness':bool(args.roughness)}
     results['boundaryPolicy']='outer boundaries only; omit shared internal faces'
+    grasses={}
     for lod,count in [('near',2400),('mid',600),('far',100)]:
-        results['assets']['GRASS_VEGETATION_V1_'+lod]=export(grass(count,42,args.corners),out/f'grass-{lod}.glb')
+        plant=grass(count,42,args.corners)
+        grasses[lod]=plant
+        results['assets']['GRASS_VEGETATION_V1_'+lod]=export(plant,out/f'grass-{lod}.glb')
+
     for lod,count in [('near',96),('mid',24),('far',6)]:
-        results['assets']['FLOWER_VEGETATION_V1_'+lod]=export(flowers(count,43,args.corners),out/f'flowers-{lod}.glb')
+        flower=flowers(count,43,args.corners)
+        results['assets']['FLOWER_VEGETATION_V1_'+lod]=export(flower,out/f'flowers-{lod}.glb')
+        results['assets']['COMMON_TERRAIN_COMPOSITE_'+lod]=composite_lod(ground,grasses[lod],flower,out/f'composite-{lod}.glb')
     (out/'candidate-manifest.json').write_text(json.dumps(results,indent=2))
 if __name__=='__main__': main()
