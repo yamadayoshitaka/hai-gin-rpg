@@ -15,7 +15,8 @@ def convert(source, schema_path, output):
         raise ValueError("Original GLB must be preserved")
     doc, binary = glb(source)
     specs = json.loads(schema_path.read_text())
-    controls = dict(doc.get("extras", {}).get("v4_numeric_schema", {}).get("controls", {}))
+    existing_schema = doc.get("extras", {}).get("v4_numeric_schema", {})
+    controls = dict(existing_schema.get("controls", {}))
     meshes = {node["name"]: doc["meshes"][node["mesh"]]
               for node in doc["nodes"] if "mesh" in node and "name" in node}
     for name, spec in specs.items():
@@ -52,7 +53,7 @@ def convert(source, schema_path, output):
                           "physical_min": spec["min"],
                           "physical_max": spec["max"],
                           "physical_baseline": spec["baseline"]}
-    doc.setdefault("extras", {})["v4_numeric_schema"] = {"controls": controls}
+    doc.setdefault("extras", {})["v4_numeric_schema"] = {**existing_schema, "controls": controls}
     pack(doc, bytearray(binary), output)
     return len(specs)
 
