@@ -11,8 +11,8 @@ export function createSectorSceneAdapter({scene,camera,avatar,controls,onLod=()=
   if(previous){
    camera.position.x-=dx;camera.position.z-=dz;
    if(controls?.target){controls.target.x-=dx;controls.target.z-=dz;}
-   avatar.position.x=next.x;avatar.position.z=next.z;
   }
+  avatar.position.x=next.x;avatar.position.z=next.z;
   onLod(lod,next);
  }
  return {activate,detach(){if(active)scene.remove(active);active=null;}};
