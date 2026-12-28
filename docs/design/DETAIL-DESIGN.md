@@ -784,3 +784,9 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - P01〜P07: 既存PBR登録、旧候補生成・ヘッダ/SHA・Cycles実画像検査まで完了。P08: 旧artifact回収済み。P09〜P25: 新GLB実体登録、マスタ仮承認上書き、最新エリンドル配置影響検査、2D正本置換・保存、境界/衝突・LOD最適化、3D実描画/歩行/Pixel8a負荷、回帰、dev2統合、Pages公開実体・SHA照合、CHECKPOINT確定が残る。旧候補と新候補の本数を混同しない。
 - 次担当の実作業順: (1) 最新HEAD/registry/設計書/CHECKPOINT/Actions実行を再取得し並行変更を保護。(2) 57e637f7の専用run有無とログを確認し、未起動なら専用候補生成のみ再トリガー。(3) Blender結合GLB 32本の実生成・GLB構造・PBR埋込・草花LOD実体・レンダー/傾斜/継ぎ目を検証。(4) 検証済みGLBをdev2-objectsに実体登録。(5) P1_GRASS_SOIL_V1既存IDのnear/mid/far/activeModelを上書き、仮承認維持、別ID不変を自動検査。(6) 最新エリンドル2D正本の既存配置を保持して差替え、保存→最適化→3D反映。(7) 回帰・WebGL・歩行・実機負荷検証後、許可範囲内でdev2統合/Pages公開し、公開SHA・表示実体確認。(8) 設計書/CHECKPOINTに各commit・run・結果・残課題を記録。
 - 既知品質課題: 草の葉形/角度/密度が単調、土の凹凸不足、傾斜チップPBR未適用、実機描画未確認。仮承認での先行配置は可能だが正式写実合格を宣言しない。CIは意図せぬ自動起動を避ける。引き継ぎ文書のみの更新は[skip ci]。
+
+## 2026-12-28 DEV2 共通地形32本生成CI失敗の原因修正・再要求
+- 監査HEAD d15be8dc。Run 52291147472 は failure、generate job 161714773388 の第7工程で検証スクリプトの引数不足。ログでは草・土のBlender生成とGLBヘッダ/SHA工程は通過したが、Artifactアップロード未到達。
+- 原因: `.github/workflows/dev2-common-terrain-candidate.yml` の検証呼出に余分なバックスラッシュがあり、usageエラー。`0e15c05f75885bb7ce71ab75447f9b4b1299fea4` で1行呼出へ修正。[skip ci]。
+- `2a687543889529646f704f49324c74f118b5f864` で専用requestIdを更新し、dev2-objects pushによる再生成を要求。直後のActions一覧では新run未表示。**再生成成功・32実GLB artifact・実体GitHub登録・P1_GRASS_SOIL_V1仮承認上書き・2D保存・3D反映・回帰・dev2統合・公開は未確認/未完了。**
+- P1_SOIL_WATER_V1、正式承認資産、2D配置座標・標高・衝突、旧DEV/STAGE/PROD/MAIN/OWは変更していない。次は新run完了・artifactの32実GLB/結合形状/LOD/ハッシュ確認後、対象IDのみ可逆上書きする。
