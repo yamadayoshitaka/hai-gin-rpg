@@ -39,7 +39,7 @@ function draw(){
   ctx.save();ctx.translate((p.x+(p.widthCells||1)/2)*S,(p.z+(p.depthCells||1)/2)*S);ctx.rotate((p.rotation||0)*Math.PI/180);
   if(img?.complete&&img.naturalWidth){ctx.drawImage(img,-sx/2,-sz/2,sx,sz);}
   else {const id=String(p.assetId||'').toUpperCase();ctx.fillStyle=/STREAM|RIVER|WATER|LAKE/.test(id)?'#397caa':/FOREST|GRASS/.test(id)?'#497d49':/PLATEAU|SOIL|FIELD/.test(id)?'#97866a':/CLIFF|ROCK|MOUNTAIN|STONE/.test(id)?'#76736b':/ROAD|PATH|BRIDGE/.test(id)?'#a99570':'#536674';ctx.fillRect(-sx/2,-sz/2,sx,sz);if(sx>=8&&sz>=8){ctx.strokeStyle='#ffffff22';ctx.strokeRect(-sx/2,-sz/2,sx,sz)}}
-  const height=Math.max(-.45,Math.min(.45,(p.height||0)*.075));
+  const height=Math.max(-.16,Math.min(.16,((p.cornerOffsetsM||[]).reduce((sum,v)=>sum+Math.abs(v),0)/4)*.012));
   if(height){ctx.fillStyle=height>0?'rgba(255,255,255,'+height+')':'rgba(0,0,0,'+(-height)+')';ctx.fillRect(-sx/2,-sz/2,sx,sz)}
   if(i===selected){ctx.strokeStyle='#ffea4a';ctx.lineWidth=2;ctx.strokeRect(-sx/2,-sz/2,sx,sz);}
   ctx.restore();
@@ -60,7 +60,7 @@ $('map').onpointerdown=e=>{if(editLocked)return;const b=e.currentTarget.getBound
 $('undo').onclick=()=>{if(editLocked||!history.length)return;placements=JSON.parse(history.pop());selected=null;persist();draw()};
 
 const sectorSelect=document.createElement('select');sectorSelect.id='land30-sector';sectorSelect.setAttribute('aria-label','エリンドル陸地区画');
-const mainlandGroup=document.createElement('optgroup');mainlandGroup.label='エリンドル本土 800区画';const islandsGroup=document.createElement('optgroup');islandsGroup.label='離島 108区画';for(const id of sectorIds){const o=document.createElement('option');o.value=id;o.textContent=id;(id.startsWith('EL-')?mainlandGroup:islandsGroup).append(o)}sectorSelect.append(mainlandGroup,islandsGroup);const sectorSearch=document.createElement('input');sectorSearch.type='search';sectorSearch.placeholder='区画ID検索（例 EL-08-06）';sectorSearch.setAttribute('aria-label','908区画検索');sectorSearch.style.cssText='max-width:190px';sectorSelect.before(sectorSearch);sectorSearch.onchange=()=>{const id=sectorSearch.value.trim().toUpperCase();if(sectorIds.includes(id))sectorSelect.value=id,sectorSelect.dispatchEvent(new Event('change'));else $('status').textContent='該当区画なし: '+id};
+const mainlandGroup=document.createElement('optgroup');mainlandGroup.label='エリンドル本土 800区画';const islandsGroup=document.createElement('optgroup');islandsGroup.label='離島 108区画';for(const id of [...sectorIds].sort((a,b)=>a.localeCompare(b,'ja',{numeric:true}))){const o=document.createElement('option');o.value=id;o.textContent=id;(id.startsWith('EL-')?mainlandGroup:islandsGroup).append(o)}sectorSelect.append(mainlandGroup,islandsGroup);const sectorSearch=document.createElement('input');sectorSearch.type='search';sectorSearch.placeholder='区画ID検索（例 EL-08-06）';sectorSearch.setAttribute('aria-label','908区画検索');sectorSearch.style.cssText='max-width:190px';sectorSelect.before(sectorSearch);sectorSearch.onchange=()=>{const id=sectorSearch.value.trim().toUpperCase();if(sectorIds.includes(id))sectorSelect.value=id,sectorSelect.dispatchEvent(new Event('change'));else $('status').textContent='該当区画なし: '+id};
 $('save').parentElement.insertBefore(sectorSelect,$('save'));
 async function loadLandSector(id){
  if(!sectorIds.includes(id))throw Error('区画IDが不正');
@@ -109,7 +109,7 @@ try{const response=await fetch('../registry.json?v='+Date.now(),{cache:'no-store
  const layout=await layoutResponse.json();if(!Number.isInteger(layout.width)||!Number.isInteger(layout.height)||layout.width<1||layout.height<1||layout.width*layout.height>100000||!Number.isFinite(layout.cellSizeM)||layout.cellSizeM<=0||!Array.isArray(layout.placements))throw Error('不正な2D正本');
  W=layout.width;H=layout.height;cellSizeM=layout.cellSizeM;$('map').width=W*S;$('map').height=H*S;
  const stored=await readTransfer(key);
- let saved=[]; // The authorized 5,770 legacy placements are superseded by land30.
+ let saved=Array.isArray(stored)?stored:layout.placements; // Preserve an existing 2D draft; otherwise load the canonical map.
  // Never silently replace a nonempty local draft. Empty drafts may be stale from
  // the pre-Erindor reset; restore the authored map after retaining a backup.
  if(false && Array.isArray(stored)&&stored.length===0&&layout.placements.length>0){
