@@ -16,6 +16,13 @@ export function createLandSector(id,assets){
   const height=c.cornerHeightsM.reduce((a,b)=>a+b,0)/4;const h=c.cornerHeightsM;
   placements.push({...c,assetId:c.tileId,height,cornerOffsetsM:[h[0]-height,h[1]-height,h[3]-height,h[2]-height],rotation:0,layer:0,scale:[1,1,1]});
  }
+ for(let z=3;z<90;z+=7)for(let x=3;x<120;x+=7){
+  const c=field.cell(s,x,z);if(s.stageId||c.road||c.river||c.slopeAngleDeg>30)continue;
+  const h=c.cornerHeightsM.reduce((a,b)=>a+b,0)/4;
+  const hash=((Math.imul(s.x*120+x,73856093)^Math.imul(s.z*90+z,19349663))>>>0);
+  const assetId=h>1800?'P1_SMALL_STONE_V1':c.tileId==='P1_FOREST_GRASS_V1'?(hash%2?'NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE':'NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE'):hash%3===0?'P1_SMALL_STONE_V1':'P1_FERN_V1';
+  if(assets.has(assetId))placements.push({assetId,x,z,height:h,rotation:hash%360,layer:1,scale:[1,1,1]});
+ }
  return placements;
 }
 export function assertLand30(p,assets){
