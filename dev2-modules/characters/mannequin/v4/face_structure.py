@@ -133,6 +133,33 @@ def deform(world,body_ids,config):
     if not np.isfinite(result).all():raise ValueError("Nonfinite face cage")
     return result
 
+def audit_local_controls(world, body_ids, protected_regions, tolerance=1e-8):
+    """Measure single-control displacement against explicitly supplied vertex masks.
+    Masks must be authored from the pinned topology, not inferred from the
+    deformation itself. Missing masks cannot establish independence.
+    """
+    neutral=deform(world,body_ids,{})
+    report={}
+    for region, controls in SCHEMA.items():
+        if region not in protected_regions or not protected_regions[region]:
+            raise ValueError("Missing protected vertex regions for "+region)
+        for key,(lo,hi,default) in controls.items():
+            trials=[]
+            for value in (lo,hi):
+                changed=deform(world,body_ids,{region:{key:value}})
+                displacement=np.linalg.norm(changed-neutral,axis=1)
+                leaks={}
+                for name,ids in protected_regions[region].items():
+                    ids=np.asarray(ids,dtype=int)
+                    if not len(ids) or ids.min()<0 or ids.max()>=len(neutral):
+                        raise ValueError("Invalid protected mask "+name)
+                    leaks[name]=float(displacement[ids].max())
+                peak=float(displacement.max())
+                trials.append({"value":value,"peak_m":peak,"protected_peak_m":leaks,
+                               "pass":peak>tolerance and all(v<=tolerance for v in leaks.values())})
+            report[region+"."+key]=trials
+    return {"controls":report,"pass":all(t["pass"] for ts in report.values() for t in ts)}
+
 def metrics(world):
     out={}
     for side in RIM_IDS:
