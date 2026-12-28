@@ -340,9 +340,9 @@
         "pbrMaterials": false,
         "seams": false,
         "mobilePerformance": false,
-        "evidence": "GitHub blob 9788139a965b7d6bae1e5d0602eff0becfbbebda; 6 UV faces x 2 triangles, outward winding checked during GLB build; node/browser test pending."
+        "evidence": "GitHub GLB blob 26246ada1d1126d47a7df919fd8afa5ad28b43bf; 6 outward UV meshes + six independent preview materials; browser rendering not verified."
       },
-      "notes": "Actual 4004-byte GLB with corrected outward face winding. Read-only candidate, not approved for placement. PBR/3D runtime/collision integration pending."
+      "notes": "Six-face UV GLB with independent preview-color materials and read-only viewer binding. PBR texture maps, 3D vegetation, collision and browser validation pending; formal approval and placement disabled."
     }
   ]
 }
