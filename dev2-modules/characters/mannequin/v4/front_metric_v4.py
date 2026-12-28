@@ -128,3 +128,42 @@ def dense_boundary_metrics(reference, render, alignment):
             item["area_agreement"]=min(aa,bb)/max(aa,bb) if max(aa,bb)>1e-6 else None
         result[name]=item
     return {"method":"dense_detector_boundary_proxy","regions":result,"appearance_approved":False}
+
+
+def pixel_edge_diagnostics(reference, render, ref_points, metric):
+    """Compare actual image gradients in aligned facial ROIs, without blending.
+    Diagnostic only: illumination, makeup and occlusion can change these edges.
+    """
+    from scipy.ndimage import gaussian_filter, sobel, distance_transform_edt
+    im=Image.open(reference).convert("L")
+    other=Image.open(render).convert("L")
+    m=metric["alignment"]; inv=np.asarray(m["rotation"])/m["scale"]
+    t=np.asarray(m["source_center"])-inv@np.asarray(m["target_center"])
+    coeff=(inv[0,0],inv[0,1],t[0],inv[1,0],inv[1,1],t[1])
+    warped=other.transform(im.size,Image.Transform.AFFINE,coeff,Image.Resampling.BICUBIC)
+    valid=Image.new("L",other.size,255).transform(im.size,Image.Transform.AFFINE,coeff,Image.Resampling.NEAREST)
+    a,b=np.asarray(im,float),np.asarray(warped,float)
+    valid=np.asarray(valid)>0
+    ipd=float(np.linalg.norm((ref_points["left_eye_inner"]+ref_points["left_eye_outer"]-ref_points["right_eye_inner"]-ref_points["right_eye_outer"])/2))
+    if ipd<24: raise LandmarkFailure("Invalid edge scale")
+    def edges(x):
+        x=gaussian_filter(x,max(.8,ipd*.005))
+        return np.hypot(sobel(x,axis=0),sobel(x,axis=1))
+    ga,gb=edges(a),edges(b)
+    regions={}
+    for group,names in GROUPS.items():
+        pts=np.array([ref_points[n] for n in names]); pad=ipd*.06
+        x0,y0=np.maximum(0,np.floor(pts.min(0)-pad)).astype(int)
+        x1,y1=np.minimum([im.width,im.height],np.ceil(pts.max(0)+pad)).astype(int)
+        sl=np.s_[y0:y1,x0:x1]
+        aa,bb=ga[sl],gb[sl]
+        if aa.size<64 or not valid[sl].all():
+            regions[group]={"state":"unobservable"};continue
+        ea=aa>max(12.,float(np.quantile(aa,.85)))
+        eb=bb>max(12.,float(np.quantile(bb,.85)))
+        if ea.sum()<8 or eb.sum()<8:
+            regions[group]={"state":"insufficient_edges"};continue
+        d1=distance_transform_edt(~eb)[ea];d2=distance_transform_edt(~ea)[eb]
+        regions[group]={"state":"measured","symmetric_edge_error_ipd":float((d1.mean()+d2.mean())/(2*ipd)),
+                        "edge_count_ratio":float(min(ea.sum(),eb.sum())/max(ea.sum(),eb.sum()))}
+    return {"method":"aligned_pixel_gradient_diagnostic","regions":regions,"appearance_approved":False}
