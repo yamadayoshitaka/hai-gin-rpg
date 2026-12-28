@@ -33,6 +33,30 @@ def base(heights):
         uv.data[loop.index].uv=(x/4,y/4)
     return o
 
+def surface_material(albedo,normal,roughness):
+    mat=bpy.data.materials.new('terrain_pbr')
+    mat.use_nodes=True
+    nodes=mat.node_tree.nodes
+    links=mat.node_tree.links
+    shader=nodes.get('Principled BSDF')
+    for path,channel in [(albedo,'Base Color'),(normal,'Normal'),(roughness,'Roughness')]:
+        if not path: continue
+        tex=nodes.new('ShaderNodeTexImage')
+        tex.image=bpy.data.images.load(str(Path(path).resolve()),check_existing=True)
+        if channel!='Base Color': tex.image.colorspace_settings.name='Non-Color'
+        if channel=='Normal':
+            node=nodes.new('ShaderNodeNormalMap')
+            links.new(tex.outputs['Color'],node.inputs['Color'])
+            links.new(node.outputs['Normal'],shader.inputs[channel])
+        else: links.new(tex.outputs['Color'],shader.inputs[channel])
+    return mat
+
+def foundation(heights):
+    v=[(0,0,heights[0]),(4,0,heights[1]),(4,4,heights[2]),(0,4,heights[3])]
+    bottom=min(heights)-1
+    v += [(x,y,bottom) for x,y,z in v]
+    return mesh('foundation_boundary_only',v,[(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0),(7,6,5,4)])
+
 def grass(count,seed):
     rng=random.Random(seed)
     verts=[]; faces=[]
@@ -54,12 +78,21 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--out',required=True)
     p.add_argument('--corners',nargs=4,type=float,default=[0,0,0,0])
+    p.add_argument('--albedo')
+    p.add_argument('--normal')
+    p.add_argument('--roughness')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
     if not all(math.isfinite(h) for h in args.corners): raise ValueError('nonfinite heights')
     out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     results={'status':'candidate','approved':False,'placementReady':False,'assets':{}}
-    results['assets']['COMMON_TERRAIN_BASE_V1']=export(base(args.corners),out/'terrain-base.glb')
+    ground=base(args.corners)
+    if args.albedo:
+        ground.data.materials.append(surface_material(args.albedo,args.normal,args.roughness))
+    results['assets']['COMMON_TERRAIN_BASE_V1']=export(ground,out/'terrain-base.glb')
+    results['assets']['COMMON_TERRAIN_BOUNDARY_V1']=export(foundation(args.corners),out/'terrain-boundary.glb')
+    results['surfaceInputs']={'albedo':bool(args.albedo),'normal':bool(args.normal),'roughness':bool(args.roughness)}
+    results['boundaryPolicy']='outer boundaries only; omit shared internal faces'
     for lod,count in [('near',2400),('mid',600),('far',100)]:
         results['assets']['GRASS_VEGETATION_V1_'+lod]=export(grass(count,42),out/f'grass-{lod}.glb')
     (out/'candidate-manifest.json').write_text(json.dumps(results,indent=2))
