@@ -345,3 +345,5 @@ if(p.placementType!=='map_tile'&&p.collision?.type!=='none'){sectorGroup.updateM
  return {sectorGroup,terrainMeshes,obstacles,distanceLod,placedWaterTextures,errors,terrainDiagnostics,resources};
  }
 
+
+// DEV2 preview publication checkpoint: 2026-12-28.
