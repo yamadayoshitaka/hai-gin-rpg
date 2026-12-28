@@ -20,3 +20,38 @@ for(const s of f.sectors){
 assert.equal(terrainBase({cornerHeightsM:[1,2,3,2]}).indices.length,6);
 assert.equal(cliffWall([0,0],[4,0],[5,5],[0,0]).angleDeg,90);
 console.log({edges,flat});
+
+const mainland=read('erindor-mainland-800.json'),network=read('erindor-network-908.json'),detail=read('erindor-mainland-800-detail-index.json');
+assert.equal(mainland.sectors.length,800);
+assert.equal(detail.sectorCount,800);
+assert.equal(detail.sectors.length,800);
+const sectorById=new Map(f.sectors.map(s=>[s.id,s]));
+for(const d of detail.sectors){
+ const s=sectorById.get(d.id);assert(s,'unknown detail sector '+d.id);
+ assert.deepEqual(d.grid,{x:s.x,z:s.z});
+ assert.equal(d.baseTileId,s.tileId);
+ assert.equal(d.representativeElevationM,s.elevationM);
+ for(const [dir,dx,dz] of [['north',0,-1],['east',1,0],['south',0,1],['west',-1,0]]){
+  const neighbor=map.get((s.x+dx)+','+(s.z+dz));
+  assert.equal(d.neighbors[dir]?.sectorId??null,neighbor?.id??null,'neighbor '+d.id+' '+dir);
+  if(neighbor)assert.equal(d.neighbors[dir].elevationDeltaM,neighbor.elevationM-s.elevationM);
+ }
+}
+let checkedCorridorBorders=0;
+for(const [kind,routes] of [['road',network.roads],['river',network.rivers]]){
+ for(const route of routes)for(let i=1;i<route.sectors.length;i++){
+  const a=sectorById.get(route.sectors[i-1]),b=sectorById.get(route.sectors[i]);if(!a||!b)continue;
+  const dx=b.x-a.x,dz=b.z-a.z;
+  assert.equal(Math.abs(dx)+Math.abs(dz),1,'nonadjacent '+kind+' '+a.id+' -> '+b.id);
+  const ax=dx===1?119:dx===-1?0:60,az=dz===1?89:dz===-1?0:45;
+  const bx=dx===1?0:dx===-1?119:60,bz=dz===1?0:dz===-1?89:45;
+  for(const offset of [-1,0,1]){
+   const ca=f.cell(a,Math.max(0,Math.min(119,ax+(dz?offset:0))),Math.max(0,Math.min(89,az+(dx?offset:0))));
+   const cb=f.cell(b,Math.max(0,Math.min(119,bx+(dz?offset:0))),Math.max(0,Math.min(89,bz+(dx?offset:0))));
+   assert(ca[kind],kind+' missing at '+a.id+' boundary');
+   assert(cb[kind],kind+' missing at '+b.id+' boundary');
+  }
+  checkedCorridorBorders++;
+ }
+}
+console.log({definedMainlandSectors:detail.sectors.length,checkedCorridorBorders});
