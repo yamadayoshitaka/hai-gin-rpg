@@ -37,12 +37,15 @@ for(const d of detail.sectors){
   if(neighbor)assert.equal(d.neighbors[dir].elevationDeltaM,neighbor.elevationM-s.elevationM);
  }
 }
-let checkedCorridorBorders=0;
+let checkedCorridorBorders=0, reservedStageBorders=0;
 for(const [kind,routes] of [['road',network.roads],['river',network.rivers]]){
  for(const route of routes)for(let i=1;i<route.sectors.length;i++){
   const a=sectorById.get(route.sectors[i-1]),b=sectorById.get(route.sectors[i]);if(!a||!b)continue;
   const dx=b.x-a.x,dz=b.z-a.z;
   assert.equal(Math.abs(dx)+Math.abs(dz),1,'nonadjacent '+kind+' '+a.id+' -> '+b.id);
+  // Capital/town stage reservations deliberately suppress procedural roads and rivers.
+  // Their entrances must be authored in the separate stage connection layer.
+  if(a.stageId||b.stageId){reservedStageBorders++;continue;}
   const ax=dx===1?119:dx===-1?0:60,az=dz===1?89:dz===-1?0:45;
   const bx=dx===1?0:dx===-1?119:60,bz=dz===1?0:dz===-1?89:45;
   for(const offset of [-1,0,1]){
@@ -54,4 +57,4 @@ for(const [kind,routes] of [['road',network.roads],['river',network.rivers]]){
   checkedCorridorBorders++;
  }
 }
-console.log({definedMainlandSectors:detail.sectors.length,checkedCorridorBorders});
+console.log({definedMainlandSectors:detail.sectors.length,checkedCorridorBorders,reservedStageBorders});
