@@ -797,3 +797,9 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - 草/土それぞれのcomposite near/mid/far計6 GLBはJSONチャンク解析でterrain_surface、grass_geometry、wildflowersの3ノード/3メッシュ/5材質を確認。LODの写実目視、傾斜継ぎ目、Pixel 8a描画負荷は未確認。
 - **未完了**: 32 GLBをGitHubリポジトリに実体登録する工程（Actions ArtifactはGit追跡ファイルではない）、P1_GRASS_SOIL_V1の参照上書き、2D正本保存、3D描画回帰、dev2統合、Pages公開。GLB未登録のためregistry参照を先行変更しない。
 - 保護: P1_SOIL_WATER_V1、既存正式承認、2D座標/標高/衝突、旧DEV/STAGE/PROD/MAIN/OW不変更。仮承認は正式品質承認ではない。
+
+## 2026-12-28 DEV2 32本GitHub登録ジョブ追加・起動要求
+- Run 52291527915 completed/success、Artifact 18046494613 32 GLB / manifest 2件。既存検証は全32 SHA一致。
+- 登録用fail-closed Python `dev2-modules/objects/map-tiles/register-common-terrain-artifact.py` 追加 SHA f76da654。32本のGLBヘッダ・SHA再検証、草composite near/mid/farのみP1_GRASS_SOIL_V1へ仮承認上書き、P1_SOIL_WATER_V1不変検査。候補32本はcommon-terrain-candidates/20261228に保存する設計。
+- 専用登録Actions `.github/workflows/dev2-common-terrain-register.yml` 追加 SHA 6a576432。成功済みRun 52291527915のArtifactを取得してGit追跡32 GLBを検査、dev2-objectsのみにcommit/push。要求ファイル `.github/dev2-common-terrain-register-request.json` SHA ad5bcbf0。
+- **現時点で登録ActionsのRun・結果未確認。GitHub実体登録とregistry上書きは成功未確認。2D保存/3D反映/回帰/dev2統合/公開は未実施。** 旧ライン・正式承認・2D配置座標・標高・衝突は変更対象外。新規ジョブ失敗時はログを確認して修正する。
