@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "requestId": "20261228-grass-soil-composite-lod-02",
+  "requestId": "20261228-grass-soil-composite-lod-03-validator-fix",
   "baseCommit": "b10cad75b5449efd490a3b357b9003fd0b3cfb45",
   "inputs": {
     "grass_albedo.png": {
