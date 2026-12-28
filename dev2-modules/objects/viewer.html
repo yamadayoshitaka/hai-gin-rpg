@@ -129,7 +129,7 @@ setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描
 setTimeout(()=>{if(status.textContent.includes('3D読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
 })();
-</script><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（データのみ・実描画未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
+</script><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（GLB仮色プレビュー・PBR素材未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><p id="terrain-face-render-state" role="status">GLB材質読み込み待ち</p><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
 if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERED_V1'){
  try{
   const {evaluateFaceLayers,FACES}=await import('./map-tiles/common-terrain-base/face-layer-runtime.mjs');
@@ -137,6 +137,11 @@ if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERE
   if(!response.ok)throw Error('レイヤー設定 HTTP '+response.status);
   const config=await response.json();
   const result=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
+  const {applyFaceMaterialPreview}=await import('./map-tiles/common-terrain-base/face-material-preview.mjs');
+  const model=document.getElementById('model');
+  const apply=()=>{try{const faces=applyFaceMaterialPreview(model,result);document.getElementById('terrain-face-render-state').textContent='GLB面別プレビュー材質適用: '+faces.join(', ')+'（仮色・PBRテクスチャ未接続）';}catch(error){document.getElementById('terrain-face-render-state').textContent='材質プレビュー未適用: '+error.message;}};
+  model.addEventListener('load',apply);
+  if(model.model?.materials?.length)apply();
   const section=document.getElementById('terrain-face-inspector');
   const select=document.getElementById('terrain-face-select');
   const output=document.getElementById('terrain-face-output');
