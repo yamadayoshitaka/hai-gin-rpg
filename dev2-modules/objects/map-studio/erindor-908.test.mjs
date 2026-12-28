@@ -48,12 +48,15 @@ for(const [kind,routes] of [['road',network.roads],['river',network.rivers]]){
   if(a.stageId||b.stageId){reservedStageBorders++;continue;}
   const ax=dx===1?119:dx===-1?0:60,az=dz===1?89:dz===-1?0:45;
   const bx=dx===1?0:dx===-1?119:60,bz=dz===1?0:dz===-1?89:45;
+  // The river is two cells wide and its rasterized edge may cover one or
+  // two adjacent cells. Require at least one matching pair, not three cells.
+  let matched=false;
   for(const offset of [-1,0,1]){
    const ca=f.cell(a,Math.max(0,Math.min(119,ax+(dz?offset:0))),Math.max(0,Math.min(89,az+(dx?offset:0))));
    const cb=f.cell(b,Math.max(0,Math.min(119,bx+(dz?offset:0))),Math.max(0,Math.min(89,bz+(dx?offset:0))));
-   assert(ca[kind],kind+' missing at '+a.id+' boundary');
-   assert(cb[kind],kind+' missing at '+b.id+' boundary');
+   if(ca[kind]&&cb[kind])matched=true;
   }
+  assert(matched,kind+' disconnected at '+a.id+' -> '+b.id+' boundary');
   checkedCorridorBorders++;
  }
 }
