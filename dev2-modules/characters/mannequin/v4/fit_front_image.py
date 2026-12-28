@@ -131,8 +131,17 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         if not defs:raise ValueError("Missing embedded numeric morph schema")
         face_keys={k for keys in AXES.values() for k in keys}
         allowed={k:d for k,d in defs.items() if k in face_keys and d.get("type")=="morph"}
+        result["control_coverage"]={group:{"supported":[k for k in keys if k in allowed],"missing":[k for k in keys if k not in allowed]} for group,keys in AXES.items()}
         for group,keys in AXES.items():
-            if not all(k in allowed for k in keys):raise ValueError(f"Missing supported {group} controls")
+            for k in keys:
+                if k not in allowed:continue
+                d=allowed[k]
+                bounds=[float(d[x]) for x in ("min","default","max")]
+                if not np.isfinite(bounds).all() or not bounds[0]<=bounds[1]<=bounds[2] or bounds[0]==bounds[2]:
+                    raise ValueError(f"Invalid numeric control range: {k}")
+            if result["control_coverage"][group]["missing"]:
+                result["state"]="blocked_missing_morph_controls"
+                return result
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
         result["hairline"]["reason"]="Bald scoring cannot validate the hairline. Separate observed-hairline detector/calibration required."
         del doc,_
