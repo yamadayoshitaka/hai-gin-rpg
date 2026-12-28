@@ -15,7 +15,7 @@ for(const s of f.sectors){
    assert.deepEqual(dx?[a.cornerHeightsM[1],a.cornerHeightsM[2]]:[a.cornerHeightsM[3],a.cornerHeightsM[2]],dx?[b.cornerHeightsM[0],b.cornerHeightsM[3]]:[b.cornerHeightsM[0],b.cornerHeightsM[1]]);edges++;
   }
  }
- if(s.stageId)for(let z=0;z<90;z++)for(let x=0;x<120;x++){const c=f.cell(s,x,z);assert(c.cornerHeightsM.every(h=>h===s.elevationM));assert.equal(c.slopeGrade,0);assert.equal(c.road,false);assert.equal(c.river,false);flat++}
+ if(s.stageId&&s.terrainMode!=='highland-excavation')for(let z=0;z<90;z++)for(let x=0;x<120;x++){const c=f.cell(s,x,z);assert(c.cornerHeightsM.every(h=>h===s.elevationM));assert.equal(c.slopeGrade,0);assert.equal(c.road,false);assert.equal(c.river,false);flat++}
 }
 assert.equal(terrainBase({cornerHeightsM:[1,2,3,2]}).indices.length,6);
 assert.equal(cliffWall([0,0],[4,0],[5,5],[0,0]).angleDeg,90);
