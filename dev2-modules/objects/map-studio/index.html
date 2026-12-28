@@ -67,7 +67,7 @@ async function loadLandSector(id){
  await saveChain;
  const nextKey=sectorDraftKey(layoutName,id),nextTransfer=sectorTransferKey(layoutName,id);
  let next=await readTransfer(nextKey);
- if(next===null){next=createLandSector(id,assets);assertLand30(next,assets);await writeTransfer(nextKey,next)}
+ if(next===null||(Array.isArray(next)&&next.length===0)){if(Array.isArray(next))await writeTransfer(nextKey+':backup-empty-before-regeneration',next);next=createLandSector(id,assets);assertLand30(next,assets);await writeTransfer(nextKey,next)}
  assertLand30(next,assets);
  key=nextKey;transferKey=nextTransfer;selectedSector=id;sectorSelect.value=id;
  placements=structuredClone(next);history=[];selected=null;draw();
