@@ -518,6 +518,36 @@ def main():
                     if ob==o or np.any(np.abs(delta)>1e-8):
                         key=ob.shape_key_add(name=nm);key.data.foreach_set('co',(base+delta).astype(np.float32).ravel());key.slider_min=0;key.slider_max=1
                 targets.append(nm)
+        # Export local cage controls as editable endpoint morphs, not just
+        # baked preset changes. Keep independent eyeballs/corneas unchanged.
+        if a.morph_set=='all' and struct_cfg is not None:
+            from face_structure import validate as validate_face
+            current=validate_face(struct_cfg)
+            native={}
+            baseline=deform_face(initial_world,ids,current)
+            for region, schema in FACE_SCHEMA.items():
+                for control,(lo,hi,default) in schema.items():
+                    center=current[region][control]
+                    if not lo<center<hi:continue
+                    name='cage_'+region+'_'+control
+                    pair=[]
+                    for suffix,value in (('MIN',lo),('MAX',hi)):
+                        varied={k:dict(v) for k,v in current.items()}
+                        varied[region][control]=value
+                        delta=deform_face(initial_world,ids,varied)-baseline
+                        if micro_frame is not None:
+                            delta=micro_deform(pre_micro+delta,micro_frame,micro_cfg)-micro_deform(pre_micro,micro_frame,micro_cfg)
+                        if not np.isfinite(delta).all() or not np.any(np.abs(delta[ids])>1e-8):
+                            raise ValueError('Inactive cage morph '+name)
+                        nm=name+'__'+suffix
+                        base=np.array([v.co[:] for v in o.data.vertices])
+                        key=o.shape_key_add(name=nm)
+                        key.data.foreach_set('co',(base+delta[ids]).astype(np.float32).ravel())
+                        key.slider_min=0;key.slider_max=1
+                        targets.append(nm);pair.append(nm)
+                    native[name]={'targets':pair,'node':o.name,'min':lo,'max':hi,'baseline':center,
+                                  'attachment_validation':False}
+            (out/'cage_morph_schema.json').write_text(json.dumps(native,indent=2))
     # Distant LOD geometry simplification after binding, baked parameter preset.
     if a.lod>0:
         bpy.context.view_layer.objects.active=o;o.select_set(True)
