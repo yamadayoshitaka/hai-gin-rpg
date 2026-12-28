@@ -180,7 +180,7 @@ if(sector&&editorTransferReady&&walkButton){
  const [mainland,islands]=await Promise.all(['erindor-mainland-800.json','erindor-islands-108.json'].map(path=>fetch('./'+path).then(r=>{if(!r.ok)throw Error('sector master unavailable');return r.json()})));
  const sectors=[...mainland.sectors,...islands.islands.flatMap(i=>i.sectors)];
  if(typeof result.connectSectors!=='function')console.warn('sector runtime bundle not rebuilt');
- else await result.connectSectors({sectors,layout,assets,sectorId:sector});
+ else if(walkButton.textContent.trim()==='俯瞰に戻る')await result.connectSectors({sectors,layout,assets,sectorId:sector});else status.textContent='この区画は歩行開始位置を確保できません。2Dの地形・標高を確認してください（3D描画は継続）。';
 }
 loadingStep(100,'読み込み完了');await finishLoading();
 }catch(e){loadingStep(0,'読み込み失敗: '+e.message);loadingOverlay.hidden=false;loadingOverlay.querySelector('#loading-panel').insertAdjacentHTML('beforeend','<button id="loading-retry" type="button">再試行</button>');document.getElementById('loading-retry').onclick=()=>screenRouter.invoke({screenId:'objects/map-studio/viewer',componentId:'map-retry-button',eventId:'press'});status.textContent='表示できません: '+e.message;document.getElementById('retry').hidden=false;console.error('DEV2 map viewer initialization failed',e)}
