@@ -272,3 +272,19 @@ test('terrain base walls appear only at exposed borders and match shared walking
  const top=c.walkCells.flatMap(cell=>cell.heightCorners);
  assert(top.every(Number.isFinite));
 });
+
+
+test('horizontal terrain underside is closed and never changes walking height',()=>{
+ const c=compilePlacements([p('a',0,0,1),p('a',1,0,3)],mapPreviewObjects(master),{width:2,height:1,cellSizeM:4});
+ const bottoms=c.terrain.filter(g=>g.surfaceRole==='base-bottom');
+ assert.ok(bottoms.length>0);
+ assert.equal(bottoms.reduce((n,g)=>n+g.indices.length/6,0),2);
+ const underside=new Set(bottoms.flatMap(g=>g.vertices.filter((_,i)=>i%3===1)));
+ assert.equal(underside.size,1,'all bottom vertices share the sector datum');
+ for(const g of bottoms){
+  assert.equal(g.vertices.length,g.normals.length);
+  assert(g.normals.every((v,i)=>i%3===1?v===-1:v===0));
+  assert(g.indices.every(i=>i>=0&&i<g.vertices.length/3));
+ }
+ assert.deepEqual(c.walkCells.map(v=>v.heightCorners),[[1,2,1,2],[2,3,2,3]]);
+});
