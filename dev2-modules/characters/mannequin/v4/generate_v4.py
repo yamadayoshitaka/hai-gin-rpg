@@ -524,6 +524,23 @@ def main():
             from face_structure import validate as validate_face
             current=validate_face(struct_cfg)
             native={}
+            from face_structure import transfer_attachment_delta, RIM_IDS
+            # Bind lash vertices to their own anatomical lid only, once.
+            # This provisional nearest-rim interpolation must pass contact QA.
+            lash_bindings=[]
+            for lash_obj in secondary:
+                if not lash_obj.name.startswith('Lashes_'):continue
+                parts=lash_obj.name.split('_')
+                if len(parts)!=3 or parts[1] not in ('upper','lower') or parts[2] not in RIM_IDS:
+                    raise ValueError('Unknown lash attachment '+lash_obj.name)
+                anchors=np.asarray(RIM_IDS[parts[2]][parts[1]],dtype=int)
+                verts=np.asarray([v.co[:] for v in lash_obj.data.vertices],dtype=float)
+                dist=np.linalg.norm(verts[:,None,:]-world[anchors][None,:,:],axis=2)
+                nearest=np.argsort(dist,axis=1)[:,:2]
+                w=1./np.maximum(np.take_along_axis(dist,nearest,axis=1),1e-6)
+                w/=w.sum(axis=1,keepdims=True)
+                if lash_obj.data.shape_keys is None:lash_obj.shape_key_add(name='Basis')
+                lash_bindings.append((lash_obj,verts,anchors[nearest],w,parts[2]))
             baseline=deform_face(initial_world,ids,current)
             for region, schema in FACE_SCHEMA.items():
                 for control,(lo,hi,default) in schema.items():
@@ -544,6 +561,12 @@ def main():
                         key=o.shape_key_add(name=nm)
                         key.data.foreach_set('co',(base+delta[ids]).astype(np.float32).ravel())
                         key.slider_min=0;key.slider_max=1
+                        for lash_obj,verts,anchor_ids,w,side in lash_bindings:
+                            if region!='eye_'+side:continue
+                            moved=transfer_attachment_delta(world,world+delta,verts,anchor_ids,w)
+                            lash_key=lash_obj.shape_key_add(name=nm)
+                            lash_key.data.foreach_set('co',moved.astype(np.float32).ravel())
+                            lash_key.slider_min=0;lash_key.slider_max=1
                         targets.append(nm);pair.append(nm)
                     native[name]={'targets':pair,'node':o.name,'min':lo,'max':hi,'baseline':center,
                                   'attachment_validation':False}
