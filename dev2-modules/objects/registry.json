@@ -257,6 +257,53 @@
         "type": "mesh",
         "walkable": true
       }
+    },
+    {
+      "id": "COMMON_TERRAIN_BASE_V2",
+      "name": "マップチップ共通ベース（4m・共有頂点）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_base",
+      "placementRole": "terrain_foundation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "temporaryApproval": false,
+      "placementReady": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "photorealApproved": false,
+      "visualReview": "pending",
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "unit": "m",
+        "height": "variable"
+      },
+      "geometry": {
+        "generator": "dev2-modules/objects/map-studio/erindor-terrain-base.mjs",
+        "export": "terrainPatchBase",
+        "cellSizeM": 4,
+        "sharedVertices": true,
+        "variableCornerHeights": true,
+        "boundaryFaces": true,
+        "bottomFace": true,
+        "collision": true
+      },
+      "layers": {
+        "base": "shared terrain mesh",
+        "surface": "separate PBR material",
+        "objects": "separate 3D assets"
+      },
+      "candidateModel": null,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "notes": "土台生成コードのみ実装。GLB未生成・未審査。マスタ上は候補登録のみで配置不可。既存木は保護。"
     }
   ]
 }
