@@ -4,6 +4,10 @@ No network, no AI image generation, no registry writes. A reference image is req
 """
 import argparse, json, math, os, sys
 from pathlib import Path
+import importlib.util
+_contract=importlib.util.spec_from_file_location('tile_seam_contract',Path(__file__).with_name('tile-seam-contract.py'))
+seam=importlib.util.module_from_spec(_contract)
+_contract.loader.exec_module(seam)
 
 def fail(msg):
     raise SystemExit(msg)
@@ -20,7 +24,10 @@ def main():
     asset_id=spec.get('assetId')
     if not isinstance(asset_id,str) or not asset_id.startswith('P1_') or not all(c.isalnum() or c=='_' for c in asset_id):
         fail('invalid P1 map tile ID')
-    size=spec.get('sizeMeters',[4,4])
+    layout=Path(__file__).resolve().parent.parent/'map-studio'/'erindor-field.json'
+    cell_size=json.loads(layout.read_text(encoding='utf-8'))['cellSizeM']
+    resolution,corners=seam.validate_spec(spec,cell_size)
+    size=spec['sizeMeters']
     if not isinstance(size,list) or len(size)!=2 or any(not isinstance(v,(int,float)) or not math.isfinite(v) or v<=0 or v>32 for v in size):
         fail('invalid tile size')
     resolution=spec.get('meshResolution',24)
@@ -47,7 +54,7 @@ def main():
             u=x/nx;v=z/nz
             # Exact shared boundary height ensures seamless neighboring tiles.
             edge=x in (0,nx) or z in (0,nz)
-            h=0 if edge else relief*(0.5*math.sin(u*math.pi*4)*math.sin(v*math.pi*3)+0.25*math.sin(u*math.pi*9+v*math.pi*7))
+            h=seam.height(u,v,corners,relief)
             verts.append(((u-.5)*size[0],(v-.5)*size[1],h))
     for z in range(nz):
         for x in range(nx):
@@ -56,6 +63,8 @@ def main():
     mesh=bpy.data.meshes.new(asset_id+'_mesh')
     mesh.from_pydata(verts,[],faces)
     mesh.update()
+    for polygon in mesh.polygons:
+        polygon.use_smooth=True
     obj=bpy.data.objects.new(asset_id,mesh)
     bpy.context.collection.objects.link(obj)
     uv_layer=mesh.uv_layers.new(name='UVMap')
@@ -86,7 +95,7 @@ def main():
         fail('GLB roundtrip validation failed')
     report={'assetId':asset_id,'glb':str(out),'bytes':out.stat().st_size,'sourceImage':str(image),
             'imagePixels':list(img.size),'sizeMeters':size,'meshResolution':resolution,
-            'roundtrip':True,'photorealApproved':False,'temporaryApproval':True,
+            'roundtrip':True,'cornerOffsetsM':corners,'cellSizeM':cell_size,'edgeBevelPolicy':'no external bevel; interior relief only','photorealApproved':False,'temporaryApproval':True,
             'qualityStatus':'render_review_required'}
     report_path=Path(args.report);report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
