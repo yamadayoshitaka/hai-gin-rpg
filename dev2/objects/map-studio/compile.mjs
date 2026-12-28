@@ -150,6 +150,32 @@ export function compilePlacements(placements, assets, {width=96,height=72,cellSi
    batch.indices.push(a,d,e,a,e,b);
   }
  }
+ // The shared terrain base is closed only at exposed sector boundaries.
+ // Interior tile walls are intentionally omitted to avoid millions of hidden
+ // faces. All heights come from the same shared corners used by walkCells.
+ for(const [i,g] of ground){
+  const {x,z,instance}=g;
+  if(cells[i].tile!==instance.assetId||!Array.isArray(cells[i].heightCorners))continue;
+  const h=cells[i].heightCorners;
+  const edges=[
+   [0,-1,[x*s,h[0],z*s],[(x+1)*s,h[1],z*s]],
+   [1,0,[(x+1)*s,h[1],z*s],[(x+1)*s,h[3],(z+1)*s]],
+   [0,1,[(x+1)*s,h[3],(z+1)*s],[x*s,h[2],(z+1)*s]],
+   [-1,0,[x*s,h[2],(z+1)*s],[x*s,h[0],z*s]]
+  ];
+  for(const [dx,dz,a,b] of edges){
+   const nx=x+dx,nz=z+dz;
+   if(nx>=0&&nx<width&&nz>=0&&nz<height&&ground.has(nz*width+nx)&&Array.isArray(cells[nz*width+nx].heightCorners))continue;
+   const bottom=Math.min(h[0],h[1],h[2],h[3])-4;
+   const key='base-wall:'+instance.assetId+':'+Math.floor(x/16)+':'+Math.floor(z/16);
+   if(!groups.has(key))groups.set(key,{geometryType:'registered-placement-surface',surfaceRole:'base-wall',assetId:instance.assetId,vertices:[],normals:[],uvs:[],indices:[]});
+   const batch=groups.get(key),o=batch.vertices.length/3;
+   batch.vertices.push(...a,...b,b[0],bottom,b[2],a[0],bottom,a[2]);
+   const ux=b[0]-a[0],uz=b[2]-a[2],len=Math.hypot(ux,uz)||1;
+   for(let k=0;k<4;k++){batch.normals.push(uz/len,0,-ux/len);batch.uvs.push(k===1||k===2?1:0,k>=2?1:0);}
+   batch.indices.push(o,o+1,o+2,o,o+2,o+3);
+  }
+ }
  // Seam overlay chips: extend the registered source surface over its unlike
  // neighbor. Their irregular outer contour is real geometry; absent portions
  // have no triangles (fully transparent), without alpha sorting or overdraw.
