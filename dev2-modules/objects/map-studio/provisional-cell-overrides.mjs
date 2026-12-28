@@ -12,9 +12,9 @@ export function readCellOverride(source,x,z){
 }
 export function writeCellOverride(source,x,z,config,registry){
  const i=index(source,x,z);
- validateFaceStack(config);
+ const validated=validateFaceStack(config);
  if(config.objectId!==source.baseAssetId)throw Error('base mismatch');
- const entries=FACES.flatMap(f=>config.faces[f].layers);
+ const entries=FACES.flatMap(f=>validated.faces[f]);
  if(resolveProvisionalFaceInstances(entries,registry).some(e=>!e.placeable2D))throw Error('unregistered or withdrawn asset');
  const next=source.faceOverrides.filter(e=>e.cellIndex!==i);
  if(entries.length)next.push({cellIndex:i,config:structuredClone(config)});
