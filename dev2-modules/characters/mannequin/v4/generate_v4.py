@@ -542,6 +542,21 @@ def main():
                 if lash_obj.data.shape_keys is None:lash_obj.shape_key_add(name='Basis')
                 lash_bindings.append((lash_obj,verts,anchors[nearest],w,parts[2]))
             baseline=deform_face(initial_world,ids,current)
+            helper_mask=np.ones(len(initial_world),dtype=bool)
+            helper_mask[ids]=False
+            if not np.array_equal(baseline[helper_mask],initial_world[helper_mask]):
+                raise ValueError('Face structure changed helper geometry')
+            for side,other in (('L','R'),('R','L')):
+                other_rim=np.asarray(RIM_IDS[other]['upper']+RIM_IDS[other]['lower'],dtype=int)
+                for control,(lo,hi,_) in FACE_SCHEMA['eye_'+side].items():
+                    for endpoint in (lo,hi):
+                        varied={k:dict(v) for k,v in current.items()}
+                        varied['eye_'+side][control]=endpoint
+                        candidate=deform_face(initial_world,ids,varied)
+                        if np.max(np.abs(candidate[other_rim]-baseline[other_rim]))>1e-9:
+                            raise ValueError('Cross-eye morph leakage '+side+'.'+control)
+                        if not np.array_equal(candidate[helper_mask],initial_world[helper_mask]):
+                            raise ValueError('Helper morph leakage '+side+'.'+control)
             for region, schema in FACE_SCHEMA.items():
                 for control,(lo,hi,default) in schema.items():
                     center=current[region][control]
