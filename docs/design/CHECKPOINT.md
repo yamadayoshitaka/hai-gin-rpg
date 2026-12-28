@@ -1568,3 +1568,9 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 - 再実行Run 52292193409 のregister job 161718217268 completed/success。HEAD b8d41430a5fae50befcb5660c92ac646b4cbcc92 をGitHubから再取得。
 - `dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/{grass,soil}/` に草16+土16=32 GLBとmanifest2件をGit追跡登録。`P1_GRASS_SOIL_V1` のsurface/candidateModel/activeModel/lodModels near,mid,far は草composite実体へ更新。`temporaryApproval=true`、`approved=false`、`photorealApproved=false`、衝突walkable=true維持。`P1_SOIL_WATER_V1` は旧参照維持。
 - **未完了**: エリンドル2D正本の保存コミット、3D実描画/歩行/LOD・Pixel 8a回帰、dev2統合、Pages公開。Git追跡登録を公開成功と混同しない。2D配置座標・標高・衝突と旧ラインは不変更。次は2D正本の保存経路・依存参照と公開導線を監査し、保存/3D描画の実証を行う。
+
+## 2026-12-28 DEV2 エリンドル3D統合回帰の起動
+- 登録成功 Run 52292193409、Git追跡GLB32本と`P1_GRASS_SOIL_V1` near/mid/far参照上書き済み。
+- `dev2-modules/objects/map-studio/rebuild.test.mjs` に草GLB near/mid/far実体ヘッダ・長さ、仮承認/正式未承認、walkable維持、P1_SOIL_WATER_V1参照保護を確認する回帰を追加（416d194e）。
+- `.github/workflows/dev2-integrate.yml` のpush監視対象に`rebuild.test.mjs`を追加（29784d6d）。統合Run 52292653142 起動を確認。統合成功時のみdev2へ同期し、DEV2_PUBLISH_TOKEN存在時のみ公開dispatchする既存fail-closed契約を維持。
+- **未確認**: Run 52292653142 の最終結果、dev2統合コミット、Pages公開実画面、端末描画/歩行。エリンドル2D正本は今回未保存（配置変更なし）。統合成功と公開成功は別判定。
