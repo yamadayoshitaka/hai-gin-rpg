@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "requestId": "20261228-grass-soil-pbr-01",
+  "requestId": "20261228-grass-soil-composite-lod-02",
   "baseCommit": "b10cad75b5449efd490a3b357b9003fd0b3cfb45",
   "inputs": {
     "grass_albedo.png": {
@@ -34,5 +34,6 @@
       "gitBlob": "968fb037d4cc321e408af7f974aafc7e76c87332"
     }
   },
-  "sourceCommit": "e0216e8f79c71663db8951027f468028a12d9a05"
+  "sourceCommit": "e0216e8f79c71663db8951027f468028a12d9a05",
+  "purpose": "Generate and validate composite near/mid/far GLBs with ground, grass and flowers; candidate only; no registry overwrite or publication"
 }
