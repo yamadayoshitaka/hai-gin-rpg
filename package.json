@@ -90,6 +90,6 @@
     "test:monster-summon-catalog": "node qa/monster-summon-bestiary-regression.test.mjs",
     "test:battle-lods": "node qa/battle-lod-pipeline.test.mjs",
     "test:monster-concept-trio": "node --test qa/monster-concept-trio.test.mjs",
-    "test:dev2-terrain-face": "node --test dev2-modules/objects/map-tiles/common-terrain-base/face-layer-runtime.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/terrain-registry.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/face-uv-placement.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/face-instance-gate.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/approved-instance-preview.test.mjs"
+    "test:dev2-terrain-face": "node --test dev2-modules/objects/map-tiles/common-terrain-base/face-layer-runtime.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/terrain-registry.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/face-uv-placement.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/face-instance-gate.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/approved-instance-preview.test.mjs dev2-modules/objects/map-tiles/common-terrain-base/face-instance-orientation.test.mjs"
   }
 }
