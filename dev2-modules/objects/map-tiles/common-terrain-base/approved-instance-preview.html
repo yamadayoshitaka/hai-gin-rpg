@@ -43,7 +43,8 @@ async function refresh(){
   if(provisional){if(!/^EL-\d+-\d+$/.test(sector||''))throw Error('区画ID不正');const saved=JSON.parse(localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)||'null');if(saved?.version!==1||saved.sectorId!==sector)throw Error('2D保存済み配置なし');config=saved.config;savedSector=saved.sectorSource;if(sectorMode){if(savedSector?.sectorId!==sector)throw Error('区画2D正本なし');sectorMesh=deriveProvisionalSectorMesh(savedSector,registry);}const base=resolveProvisionalFaceInstances([{assetId:config.objectId}],registry)[0];if(!base.placeable2D||base.modelPath!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('地形仮承認が撤回されています');}else config=await getJSON('./face-layer-preview.example.json');
   const evaluated=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
   const candidates=faceInstancePreview(evaluated);
-  const gated=provisional?resolveProvisionalFaceInstances(candidates,registry):resolveApprovedFaceInstances(candidates,registry);
+  const sectorGated=sectorMode?(savedSector.faceOverrides??[]).flatMap(entry=>{const i=entry.cellIndex;if(!Number.isInteger(i)||i<0||i>=savedSector.width*savedSector.height)throw Error('invalid cell override');const x=i%savedSector.width,z=Math.floor(i/savedSector.width);return resolveProvisionalFaceInstances(faceInstancePreview(evaluateFaceLayers(entry.config,{wetness:0,snowCoverage:0},{})),registry).map(item=>({...item,cellX:x,cellZ:z}));}):null;
+  const gated=sectorMode?sectorGated:provisional?resolveProvisionalFaceInstances(candidates,registry):resolveApprovedFaceInstances(candidates,registry);
   const pbr=resolveTerrainPBR(evaluated,registry);
   // The terrain itself is a read-only candidate for quality inspection, never world placement.
   const terrain=registry.items.find(x=>x.id==='COMMON_TERRAIN_LAYERED_V1');
@@ -68,7 +69,7 @@ async function refresh(){
    if(url.origin!==location.origin||!url.pathname.startsWith(new URL('../../',location.href).pathname))throw Error('unsafe GLB URL');
    const gltf=await load(url.href);
    gltf.scene.position.set(...item.position);
-   if(sectorMode){const h=savedSector.heightsM[45][60]-sectorMesh.origin[1];gltf.scene.position.add(new THREE.Vector3(242,h,182));}
+   if(sectorMode){const x=item.cellX,z=item.cellZ;const h=(savedSector.heightsM[z][x]+savedSector.heightsM[z+1][x]+savedSector.heightsM[z][x+1]+savedSector.heightsM[z+1][x+1])/4-sectorMesh.origin[1];gltf.scene.position.add(new THREE.Vector3((x+.5)*savedSector.cellSizeM,h,(z+.5)*savedSector.cellSizeM));}
    gltf.scene.quaternion.fromArray(faceQuaternion(item.face));
    gltf.scene.userData={assetId:item.assetId,face:item.face,layerId:item.layerId};
    if(run!==generation){gltf.scene.traverse(n=>{n.geometry?.dispose();});return null;}
