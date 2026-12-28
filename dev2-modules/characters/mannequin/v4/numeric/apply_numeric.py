@@ -46,6 +46,24 @@ def run(src,profile,dst,report):
   if not isinstance(v,(float,int)) or not math.isfinite(v) or not a['min']<=v<=a['max']:raise ValueError('Out of range '+k)
   values[k]=float(v)
  meshes={n['name']:d['meshes'][n['mesh']] for n in d['nodes'] if 'mesh' in n}
+ # Validate real target bindings, including finite POSITION deltas.
+ for k,a in defs.items():
+  if a["type"]!="morph":continue
+  if not a.get("nodes") or len(a.get("targets",[]))!=2 or len(set(a["targets"]))!=2:raise ValueError("Invalid morph binding "+k)
+  for n in a["nodes"]:
+   if n not in meshes:raise ValueError("Missing morph mesh "+k+":"+n)
+   m=meshes[n];names=m.get("extras",{}).get("targetNames",[])
+   if len(m["primitives"])!=1:raise ValueError("Unsupported multi-primitive morph mesh "+n)
+   p=m["primitives"][0]
+   for target in a["targets"]:
+    if names.count(target)!=1:raise ValueError("Missing or duplicate morph target "+k+":"+n+":"+target)
+    j=names.index(target)
+    if j>=len(p.get("targets",[])) or "POSITION" not in p["targets"][j]:raise ValueError("Missing POSITION morph "+target)
+    acc=d["accessors"][p["targets"][j]["POSITION"]];baseacc=d["accessors"][p["attributes"]["POSITION"]]
+    if acc["count"]!=baseacc["count"] or acc["type"]!="VEC3":raise ValueError("Morph topology mismatch "+target)
+    if k in provided:
+     delta=read(d,b,p["targets"][j]["POSITION"])
+     if not np.isfinite(delta).all():raise ValueError("Nonfinite morph "+target)
  allnames=set(k for m in meshes.values() for k in m.get('extras',{}).get('targetNames',[]))
  if set(base)-allnames:raise ValueError('Unknown base identity weights')
  if any(not isinstance(q,(float,int)) or not math.isfinite(q) or not 0<=q<=1 for q in base.values()):raise ValueError('Invalid base weights')
