@@ -87,3 +87,44 @@ def overlay(reference,render,ref,metrics,destination):
     panel=Image.new("RGB",(im.width*3,im.height))
     for i,img in enumerate((im,blended,annotated)):panel.paste(img,(i*im.width,0))
     panel.save(destination)
+
+
+# Dense anatomical boundary estimates from the actual rendered image.
+# These remain detector-derived proxies, not pixel segmentation or material approval.
+DENSE_PATHS = {
+ "left_eye": (33,160,158,133,153,144),
+ "right_eye": (362,385,387,263,373,380),
+ "outer_lip": (61,40,37,0,267,270,291,321,314,17,84,91),
+ "inner_lip": (78,82,13,312,308,317,14,87),
+ "nose": (168,6,197,195,5,4,1,2,98,97,326,327),
+ "jaw": (234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454),
+}
+def dense_boundary_metrics(reference, render, alignment):
+    ids = {str(i): i for path in DENSE_PATHS.values() for i in path}
+    def load(path):
+        with Image.open(path) as im: w,h=im.size
+        return {k:np.asarray(v,float)*[w,h] for k,v in detect(path,ids).items()}
+    a,b=load(reference),load(render)
+    Q=np.asarray(alignment["rotation"]); scale=alignment["scale"]
+    u=np.asarray(alignment["source_center"]); v=np.asarray(alignment["target_center"])
+    ipd=np.linalg.norm((a["33"]+a["133"]-a["362"]-a["263"])/2)
+    if not np.isfinite(ipd) or ipd<24: raise LandmarkFailure("Invalid dense boundary scale")
+    def area(x):
+        return abs(float(np.sum(x[:,0]*np.roll(x[:,1],-1)-x[:,1]*np.roll(x[:,0],-1))))/2
+    def turns(x,closed):
+        d=np.diff(np.vstack([x[-1:],x,x[:1]]) if closed else x,axis=0)
+        if np.any(np.linalg.norm(d,axis=1)<1e-6): raise LandmarkFailure("Degenerate boundary")
+        t=np.arctan2(d[:,1],d[:,0]); return np.diff(t)
+    result={}
+    for name,path in DENSE_PATHS.items():
+        x=np.array([a[str(i)] for i in path]); y=(np.array([b[str(i)] for i in path])-u)@Q*scale+v
+        closed=name not in ("nose","jaw")
+        e=np.linalg.norm(x-y,axis=1)/ipd
+        t=turns(x,closed)-turns(y,closed)
+        curvature=float(np.mean(np.abs(np.arctan2(np.sin(t),np.cos(t))))/np.pi)
+        item={"boundary_mean_error_ipd":float(e.mean()),"boundary_max_error_ipd":float(e.max()),"turn_angle_error":curvature}
+        if closed:
+            aa,bb=area(x),area(y)
+            item["area_agreement"]=min(aa,bb)/max(aa,bb) if max(aa,bb)>1e-6 else None
+        result[name]=item
+    return {"method":"dense_detector_boundary_proxy","regions":result,"appearance_approved":False}
