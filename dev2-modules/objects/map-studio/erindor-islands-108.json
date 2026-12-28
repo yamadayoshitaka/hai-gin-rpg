@@ -399,7 +399,7 @@
           "id": "IS-jade-2",
           "x": -5,
           "z": 36,
-          "elevationM": 113,
+          "elevationM": 68,
           "tileId": "P1_GRASS_SOIL_V1",
           "stageId": "jade-cave"
         },
@@ -598,7 +598,7 @@
           "id": "IS-azure-2",
           "x": 31,
           "z": 36,
-          "elevationM": 175,
+          "elevationM": 105,
           "tileId": "P1_GRASS_SOIL_V1",
           "stageId": "azure-fort"
         },
@@ -606,7 +606,7 @@
           "id": "IS-azure-3",
           "x": 30,
           "z": 37,
-          "elevationM": 175,
+          "elevationM": 105,
           "tileId": "P1_GRASS_SOIL_V1",
           "stageId": "azure-tower"
         },
@@ -1022,7 +1022,7 @@
       "sectorIds": [
         "IS-jade-2"
       ],
-      "elevationM": 113,
+      "elevationM": 68,
       "flat": true,
       "implementation": "reserved"
     },
@@ -1033,7 +1033,7 @@
       "sectorIds": [
         "IS-azure-2"
       ],
-      "elevationM": 175,
+      "elevationM": 105,
       "flat": true,
       "implementation": "reserved"
     },
@@ -1044,7 +1044,7 @@
       "sectorIds": [
         "IS-azure-3"
       ],
-      "elevationM": 175,
+      "elevationM": 105,
       "flat": true,
       "implementation": "reserved"
     }
