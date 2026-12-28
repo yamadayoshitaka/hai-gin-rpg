@@ -43,7 +43,8 @@ def fingerprint(v):
 def proposals(best,defs,axis,step,seen):
     spec=defs[axis]; value=best.get(axis,float(spec["default"]))
     for s in (-1,1):
-        val=round(max(spec["min"],min(spec["max"],value+s*step)),6)
+        scaled_step=step*(float(spec["max"])-float(spec["min"]))/2.0
+        val=round(max(spec["min"],min(spec["max"],value+s*scaled_step)),6)
         if val==value:continue
         p=dict(best);p[axis]=val;key=fingerprint(p)
         if key not in seen:
@@ -72,7 +73,8 @@ def rank(metric):
     edges=metric.get("pixel_edges",{}).get("regions",{})
     measured=[v["symmetric_edge_error_ipd"] for v in edges.values() if v["state"]=="measured"]
     edge_rank=-max(measured) if len(measured)==4 else -float("inf")
-    return (bool(metric["target_met"]),metric["score"],edge_rank,-metric["worst_point_error"],-metric["landmark_mean"])
+    regional=tuple(sorted(float(v) for v in metric["region_scores"].values())) if "region_scores" in metric else (float(metric["score"]),)
+    return (bool(metric["target_met"]),metric["score"],regional,edge_rank,-metric["worst_point_error"],-metric["landmark_mean"])
 
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
