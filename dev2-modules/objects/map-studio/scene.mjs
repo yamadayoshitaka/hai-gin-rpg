@@ -60,7 +60,7 @@ export async function showCompiled(container,compiled){
 
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.dataset.dev2Renderer='webgl';container.replaceChildren(renderer.domElement);
  const camera=new THREE.PerspectiveCamera(55,1,.1,compiled.scenery?8000:500),controls=new OrbitControls(camera,renderer.domElement);
- const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,0,d/2);controls.update();
+ const w=map.width*map.cellSizeM,d=map.height*map.cellSizeM;camera.position.set(w*.9,Math.max(w,d)*.8,d*1.1);controls.target.set(w/2,Math.max(0,groundAt(map,tiles,w/2,d/2)||0),d/2);controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI/2-.12;controls.minDistance=12;controls.update();
  const ambient=new THREE.HemisphereLight(0xffffff,0x62634a,1.35);scene.add(ambient);const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(30,60,20);scene.add(sun);
   let waterFrameAccumulator=0;
  const placedWaterTextures=new Map();
@@ -134,8 +134,8 @@ export async function showCompiled(container,compiled){
  let followYaw=0,followPitch=0,followDistance=3.8,dragPointer=null,dragX=0,dragY=0;
  const cameraSliders=document.createElement('div');cameraSliders.setAttribute('aria-label','カメラ視点と拡大縮小');cameraSliders.style.cssText='position:absolute;right:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:22;background:#142c39e8;color:#fff;padding:8px;border:1px solid #839baa;border-radius:10px;font:12px system-ui;display:grid;grid-template-columns:auto 112px;gap:5px;align-items:center';cameraSliders.style.display='none';container.append(cameraSliders);
  const addCameraSlider=(label,min,max,value,step,action)=>{const title=document.createElement('label');title.textContent=label;const slider=document.createElement('input');slider.type='range';slider.min=String(min);slider.max=String(max);slider.step=String(step);slider.value=String(value);slider.setAttribute('aria-label',label);slider.style.width='112px';slider.oninput=()=>{action(Number(slider.value));dirty=true;};title.append();cameraSliders.append(title,slider);return slider;};
- const cameraOrbit={yaw:0,pitch:.65,distance:Math.max(30,Math.hypot(w,d)*.6)};
- const applyCameraSliders=()=>{if(walker){followCamera(true);return;}const target=controls.target;camera.position.set(target.x+Math.sin(cameraOrbit.yaw)*Math.cos(cameraOrbit.pitch)*cameraOrbit.distance,target.y+Math.sin(cameraOrbit.pitch)*cameraOrbit.distance,target.z+Math.cos(cameraOrbit.yaw)*Math.cos(cameraOrbit.pitch)*cameraOrbit.distance);camera.lookAt(target);controls.update();};
+ const cameraOrbit={yaw:0,pitch:.9,distance:Math.max(45,Math.hypot(w,d)*.9)};
+ const applyCameraSliders=()=>{if(walker){followCamera(true);return;}const target=controls.target;camera.position.set(target.x+Math.sin(cameraOrbit.yaw)*Math.cos(cameraOrbit.pitch)*cameraOrbit.distance,target.y+Math.sin(cameraOrbit.pitch)*cameraOrbit.distance,target.z+Math.cos(cameraOrbit.yaw)*Math.cos(cameraOrbit.pitch)*cameraOrbit.distance);camera.position.y=Math.max(camera.position.y,(groundAt(map,tiles,camera.position.x,camera.position.z)||0)+3);camera.lookAt(target);controls.update();};
  const yawSlider=addCameraSlider('左右回転',-180,180,0,1,v=>{if(walker)followYaw=v*Math.PI/180;else cameraOrbit.yaw=v*Math.PI/180;applyCameraSliders();});
  const pitchSlider=addCameraSlider('上下視点',-35,75,15,1,v=>{if(walker)followPitch=v*Math.PI/180;else cameraOrbit.pitch=Math.max(.08,(v+35)*Math.PI/180);applyCameraSliders();});
  const zoomSlider=addCameraSlider('拡大・縮小',0,100,50,1,v=>{if(walker)followDistance=2.8+(100-v)/100*18;else cameraOrbit.distance=Math.max(8,Math.hypot(w,d)*(.15+(100-v)/100*1.4));applyCameraSliders();});
@@ -148,7 +148,7 @@ export async function showCompiled(container,compiled){
  const onCameraMove=e=>{if(!cameraPointers.has(e.pointerId))return;
  cameraPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(cameraPointers.size===2){const [a,b]=[...cameraPointers.values()],next=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance!==null&&next>1){if(walker)followDistance=Math.max(2.8,Math.min(30,followDistance*pinchDistance/next));else{cameraOrbit.distance=Math.max(8,Math.min(Math.hypot(w,d)*4,cameraOrbit.distance*pinchDistance/next));applyCameraSliders();}dirty=true;}pinchDistance=next;return;}
- if(e.pointerId!==dragPointer)return;if(walker){followYaw-=(e.clientX-dragX)*.009;followPitch=Math.max(-.35,Math.min(.85,followPitch+(e.clientY-dragY)*.006));}else{cameraOrbit.yaw-=(e.clientX-dragX)*.009;cameraOrbit.pitch=Math.max(.2,Math.min(1.45,cameraOrbit.pitch+(e.clientY-dragY)*.006));applyCameraSliders();}dragX=e.clientX;dragY=e.clientY;dirty=true;};
+ if(e.pointerId!==dragPointer)return;if(walker){followYaw-=(e.clientX-dragX)*.009;followPitch=Math.max(-.15,Math.min(.65,followPitch+(e.clientY-dragY)*.006));}else{cameraOrbit.yaw-=(e.clientX-dragX)*.009;cameraOrbit.pitch=Math.max(.3,Math.min(1.35,cameraOrbit.pitch+(e.clientY-dragY)*.006));applyCameraSliders();}dragX=e.clientX;dragY=e.clientY;dirty=true;};
  const onCameraUp=e=>{cameraPointers.delete(e.pointerId);pinchDistance=null;dragPointer=null;if(cameraPointers.size===1){const [id,p]=cameraPointers.entries().next().value;dragPointer=id;dragX=p.x;dragY=p.y;}};
  renderer.domElement.style.touchAction='none';
  renderer.domElement.addEventListener('pointerdown',onCameraDown);
@@ -156,7 +156,7 @@ export async function showCompiled(container,compiled){
  renderer.domElement.addEventListener('pointerup',onCameraUp);
  renderer.domElement.addEventListener('pointercancel',onCameraUp);
  renderer.domElement.addEventListener('lostpointercapture',onCameraUp);
- const onCameraWheel=e=>{if(!walker)return;e.preventDefault();followDistance=Math.max(2.8,Math.min(11,followDistance+Math.sign(e.deltaY)*.65));dirty=true;};
+ const onCameraWheel=e=>{e.preventDefault();if(walker)followDistance=Math.max(2.8,Math.min(30,followDistance+Math.sign(e.deltaY)*.65));else{cameraOrbit.distance=Math.max(12,Math.min(Math.hypot(w,d)*4,cameraOrbit.distance+Math.sign(e.deltaY)*10));applyCameraSliders();}dirty=true;};
  renderer.domElement.addEventListener('wheel',onCameraWheel,{passive:false});
  let eyeMode=false;
  const eyeButton=document.createElement('button');eyeButton.textContent='目線視点へ';eyeButton.setAttribute('aria-label','目線視点と三人称を切り替え');eyeButton.style.cssText='position:absolute;right:12px;bottom:70px;z-index:21;padding:9px 12px;border-radius:9px;background:#243746ee;color:white;border:1px solid #90a7b8;font:14px system-ui';
@@ -181,6 +181,9 @@ export async function showCompiled(container,compiled){
   const hits=cameraRay.intersectObjects(cameraMeshes,false).filter(hit=>hit.distance>.15);
   if(hits.length)target=focus.clone().addScaledVector(ray,Math.max(.25,hits[0].distance-.22));
   if(instant)camera.position.copy(target);else camera.position.lerp(target,1-Math.exp(-12*dtFollow));
+  // Keep the camera above the sampled terrain even when collision rays miss a steep slope.
+  const ground=groundAt(map,tiles,camera.position.x,camera.position.z);
+  camera.position.y=Math.max(camera.position.y,Number.isFinite(ground)?ground+.6:walker.y+.6);
   camera.lookAt(focus);
  };
  const syncVisible=()=>{ if(sectorRuntime){const state=sectorRuntime.getState();const ready=sectorRuntime.getReadyNeighbors();const center=ready.find(e=>e.sector.id===state?.sectorId)?.sector;const next=new Set();visibleRender=[];if(center)for(const {sector,data} of ready){const group=data.renderGroup;if(!group)continue;next.add(group);group.position.set((sector.x-center.x)*480,0,(sector.z-center.z)*360);if(!visibleSectors.has(group)){scene.add(group);const tint=new THREE.Color((environmentPresets[environment.season]||environmentPresets.summer).ground);for(const mesh of group.userData.sectorRender?.terrainMeshes||[])mesh.material.color.copy(mesh.userData.baseColor).multiply(tint);dirty=true;}if(group.userData.sectorRender)visibleRender.push(group.userData.sectorRender);}for(const group of visibleSectors)if(!next.has(group)){scene.remove(group);dirty=true;}visibleSectors.clear();for(const group of next)visibleSectors.add(group);}};
