@@ -17,7 +17,7 @@ for(const s of f.sectors){
  }
  if(s.stageId&&s.terrainMode!=='highland-excavation')for(let z=0;z<90;z++)for(let x=0;x<120;x++){const c=f.cell(s,x,z);assert(c.cornerHeightsM.every(h=>h===s.elevationM));assert.equal(c.slopeGrade,0);assert.equal(c.road,false);assert.equal(c.river,false);flat++}
 }
-assert.equal(terrainBase({cornerHeightsM:[1,2,3,2]}).indices.length,6);
+assert.equal(terrainBase({cornerHeightsM:[1,2,3,2]}).indices.length,12);
 assert.equal(cliffWall([0,0],[4,0],[5,5],[0,0]).angleDeg,90);
 console.log({edges,flat});
 
@@ -61,3 +61,30 @@ for(const [kind,routes] of [['road',network.roads],['river',network.rivers]]){
  }
 }
 console.log({definedMainlandSectors:detail.sectors.length,checkedCorridorBorders,reservedStageBorders});
+
+// Full mainland geometry contract: validate all 800 x 120 x 90 cells, not
+// merely representative sector elevations. Never mutate the 2D master.
+let checkedMainlandCells=0,checkedSharedVertices=0;
+for(const sector of mainland.sectors){
+ const prevRow=new Array(121);
+ for(let z=0;z<90;z++){
+  let left=null;
+  for(let x=0;x<120;x++){
+   const c=f.cell(sector,x,z),h=c.cornerHeightsM;
+   assert.equal(h.length,4,sector.id+' corner count');
+   assert(h.every(Number.isFinite),sector.id+' invalid height '+x+','+z);
+   assert(h.every(v=>v>=0&&v<=2400),sector.id+' elevation out of range '+x+','+z);
+   if(left){assert.equal(left[1],h[0],sector.id+' west seam');assert.equal(left[2],h[3],sector.id+' southwest seam');checkedSharedVertices+=2}
+   if(z>0){const above=prevRow[x];assert.equal(above[3],h[0],sector.id+' north seam');assert.equal(above[2],h[1],sector.id+' northeast seam');checkedSharedVertices+=2}
+   prevRow[x]=h;left=h;checkedMainlandCells++;
+  }
+ }
+ // Geometry is authored once from the shared base, with an underside and
+ // exposed sides only where the outer boundary needs them.
+ const first=f.cell(sector,0,0);
+ const mesh=terrainBase(first,{exposedEdges:[true,false,false,true]});
+ assert.equal(mesh.indices.length,24,sector.id+' top/bottom/exposed walls');
+ assert.equal(mesh.collision.indices.length,mesh.indices.length);
+}
+assert.equal(checkedMainlandCells,800*120*90);
+console.log({checkedMainlandCells,checkedSharedVertices});

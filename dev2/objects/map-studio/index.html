@@ -84,7 +84,7 @@ async function loadLandSector(id){
  $('status').textContent=id+'：2D陸地 '+placements.length+' 配置。保存→既存3D表示';
 }
 sectorSelect.onchange=async()=>{try{await loadLandSector(sectorSelect.value)}catch(e){sectorSelect.value=selectedSector;$('status').textContent='区画読込失敗: '+e.message}};
-$('save').onclick=async()=>{try{await persist();if(selectedSector){const id=selectedSector;await writeTransfer(sectorSceneryKey(layoutName,id),createSectorScenery(id));}$('status').textContent='2D配置・基準地形景観を端末に保存しました'}catch(e){$('status').textContent='保存失敗: '+e.message}};
+$('save').onclick=async()=>{try{await persist();if(selectedSector){const id=selectedSector;await writeTransfer(sectorSceneryKey(layoutName,id),createSectorScenery(id,placements));}$('status').textContent='2D配置・編集標高を含む景観データを端末に保存しました'}catch(e){$('status').textContent='保存失敗: '+e.message}};
 $('load-master').onclick=async()=>{if(selectedSector){$('status').textContent='旧配置は置換済みです';return;}
  if(editLocked){$('status').textContent='編集ロックを解除してから読み込んでください';return;}
  if(!confirm('GitHubのエリンドル配置を読み込みます。現在の端末配置はバックアップとして保持しますが、編集中の配置を置き換えます。続行しますか？'))return;

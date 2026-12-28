@@ -31,5 +31,23 @@ export function assertLand30(p,assets){
  return true;
 }
 
-export function createSectorScenery(id){return buildSceneryPackage(field,id)}
+// Edited 2D placements override the canonical field's corner elevations for the
+// selected sector. The 3D near surface and its saved scenery must share vertices.
+export function createSectorScenery(id,placements=null){
+ if(!by.has(id))throw Error('unknown sector '+id);
+ const corners=new Map();
+ if(Array.isArray(placements))for(const p of placements){
+  if(p?.layer!==0||!Number.isInteger(p.x)||!Number.isInteger(p.z)||p.x<0||p.x>=120||p.z<0||p.z>=90||!Number.isFinite(p.height)||!Array.isArray(p.cornerOffsetsM)||p.cornerOffsetsM.length!==4)continue;
+  for(const [dx,dz,k] of [[0,0,0],[1,0,1],[0,1,2],[1,1,3]]){
+   const v=p.height+Number(p.cornerOffsetsM[k]);if(!Number.isFinite(v))continue;
+   const key=(p.z+dz)*121+p.x+dx;const prev=corners.get(key)||[0,0];corners.set(key,[prev[0]+v,prev[1]+1]);
+  }
+ }
+ const vertexHeight=(sector,x,z)=>{
+  if(sector.id!==id)return null;
+  const sample=corners.get(Math.round(z)*121+Math.round(x));
+  return sample&&Number.isInteger(x)&&Number.isInteger(z)?sample[0]/sample[1]:null;
+ };
+ return buildSceneryPackage(field,id,undefined,vertexHeight);
+}
 export const sectorSceneryKey=(layout,id)=>'dev2-erindor-908-v1-scenery:'+key(layout,id);
