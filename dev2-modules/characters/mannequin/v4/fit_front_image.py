@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from PIL import Image, ImageOps, ImageDraw
 from intake_front_image import intake
-from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics
+from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics, pixel_edge_diagnostics
 from landmarks_v4 import LandmarkFailure
 import hairline_v4
 
@@ -63,11 +63,16 @@ def shape_diagnostics(reference, rendered, metric):
     metric["score"]=min(metric["region_scores"].values())
     metric["target_met"]=bool(metric["target_met"] and metric["score"]>=TARGET)
     metric["dense_boundary"]=dense
+    reference_points=read_front(reference)
+    metric["pixel_edges"]=pixel_edge_diagnostics(reference,rendered,reference_points,metric)
     metric["method"]="landmark and dense boundary proxy; not appearance approval"
     return metric
 
 def rank(metric):
-    return (bool(metric["target_met"]),metric["score"],-metric["worst_point_error"],-metric["landmark_mean"])
+    edges=metric.get("pixel_edges",{}).get("regions",{})
+    measured=[v["symmetric_edge_error_ipd"] for v in edges.values() if v["state"]=="measured"]
+    edge_rank=-max(measured) if len(measured)==4 else -float("inf")
+    return (bool(metric["target_met"]),metric["score"],edge_rank,-metric["worst_point_error"],-metric["landmark_mean"])
 
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
