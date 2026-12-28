@@ -1877,19 +1877,19 @@
       "sourceReviewStatus": "rejected_after_revision",
       "photorealApproved": false,
       "surface": {
-        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb"
+        "repoPath": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-near.glb"
       },
-      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
-      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb",
+      "candidateModel": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-near.glb",
       "lodModels": {
         "near": {
-          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_near.glb"
+          "repoPath": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-near.glb"
         },
         "mid": {
-          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_mid.glb"
+          "repoPath": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-mid.glb"
         },
         "far": {
-          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_GRASS_SOIL_V2_REDESIGN_far.glb"
+          "repoPath": "dev2-modules/objects/map-tiles/common-terrain-candidates/20261228/grass/composite-far.glb"
         }
       },
       "collision": {
