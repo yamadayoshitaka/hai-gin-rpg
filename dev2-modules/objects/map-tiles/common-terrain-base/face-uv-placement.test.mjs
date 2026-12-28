@@ -27,3 +27,12 @@ test('only active instanced layers become preview candidates',()=>{
  assert.deepEqual(result[0].position,[0,.02,0]);
  assert.equal(result[0].renderable,false);
 });
+
+test('missing region defaults to full face, malformed regions fail',()=>{
+ const base={dimensionsM:d,faces:{top:[{id:'default',type:'instanced_object',active:true}]}};
+ const result=faceInstancePreview(base);
+ assert.deepEqual(result[0].regionUV,[0,0,1,1]);
+ assert.deepEqual(result[0].position,[0,.02,0]);
+ base.faces.top[0].regionUV=[.9,.1,.1,.9];
+ assert.throws(()=>faceInstancePreview(base),/invalid regionUV/);
+});
