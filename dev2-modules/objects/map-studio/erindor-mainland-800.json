@@ -149,7 +149,7 @@
       "type": "town",
       "sectorIds": [
         "EL-07-06",
-        "EL-07-07"
+        "EL-06-06"
       ],
       "elevationM": 650,
       "flat": true,
@@ -160,7 +160,7 @@
       "name": "凍風洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-08-05"
+        "EL-09-04"
       ],
       "elevationM": 900,
       "flat": true,
@@ -171,7 +171,7 @@
       "name": "北境砦地下牢",
       "type": "dungeon",
       "sectorIds": [
-        "EL-09-05"
+        "EL-11-05"
       ],
       "elevationM": 700,
       "flat": true,
@@ -182,7 +182,7 @@
       "name": "白狼の監視塔",
       "type": "tower",
       "sectorIds": [
-        "EL-07-05"
+        "EL-04-06"
       ],
       "elevationM": 800,
       "flat": true,
@@ -194,7 +194,7 @@
       "type": "town",
       "sectorIds": [
         "EL-17-14",
-        "EL-17-15"
+        "EL-16-14"
       ],
       "elevationM": 120,
       "flat": true,
@@ -205,7 +205,7 @@
       "name": "星見の洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-18-13"
+        "EL-18-12"
       ],
       "elevationM": 220,
       "flat": true,
@@ -216,7 +216,7 @@
       "name": "旧王国地下遺構",
       "type": "dungeon",
       "sectorIds": [
-        "EL-19-13"
+        "EL-20-12"
       ],
       "elevationM": 170,
       "flat": true,
@@ -227,7 +227,7 @@
       "name": "黎明の塔",
       "type": "tower",
       "sectorIds": [
-        "EL-17-13"
+        "EL-16-12"
       ],
       "elevationM": 270,
       "flat": true,
@@ -239,7 +239,7 @@
       "type": "town",
       "sectorIds": [
         "EL-12-22",
-        "EL-13-22"
+        "EL-11-22"
       ],
       "elevationM": 850,
       "flat": true,
@@ -250,7 +250,7 @@
       "name": "赤鉄坑道",
       "type": "cave",
       "sectorIds": [
-        "EL-11-23"
+        "EL-10-24"
       ],
       "elevationM": 950,
       "flat": true,
@@ -261,7 +261,7 @@
       "name": "帝国旧兵器庫",
       "type": "dungeon",
       "sectorIds": [
-        "EL-11-22"
+        "EL-09-22"
       ],
       "elevationM": 900,
       "flat": true,
@@ -272,7 +272,7 @@
       "name": "黒鷲の塔",
       "type": "tower",
       "sectorIds": [
-        "EL-11-24"
+        "EL-10-26"
       ],
       "elevationM": 1000,
       "flat": true,
@@ -284,7 +284,7 @@
       "type": "town",
       "sectorIds": [
         "EL-18-04",
-        "EL-18-05"
+        "EL-17-04"
       ],
       "elevationM": 180,
       "flat": true,
@@ -295,7 +295,7 @@
       "name": "風鳴りの洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-19-03"
+        "EL-19-02"
       ],
       "elevationM": 280,
       "flat": true,
@@ -306,7 +306,7 @@
       "name": "自由騎士の廃砦",
       "type": "dungeon",
       "sectorIds": [
-        "EL-20-03"
+        "EL-21-02"
       ],
       "elevationM": 230,
       "flat": true,
@@ -317,7 +317,7 @@
       "name": "西境の灯塔",
       "type": "tower",
       "sectorIds": [
-        "EL-18-03"
+        "EL-17-02"
       ],
       "elevationM": 330,
       "flat": true,
@@ -329,7 +329,7 @@
       "type": "town",
       "sectorIds": [
         "EL-08-16",
-        "EL-09-16"
+        "EL-07-16"
       ],
       "elevationM": 550,
       "flat": true,
@@ -340,7 +340,7 @@
       "name": "聖泉洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-07-17"
+        "EL-06-18"
       ],
       "elevationM": 650,
       "flat": true,
@@ -351,7 +351,7 @@
       "name": "封印の地下聖堂",
       "type": "dungeon",
       "sectorIds": [
-        "EL-07-18"
+        "EL-06-20"
       ],
       "elevationM": 600,
       "flat": true,
@@ -362,7 +362,7 @@
       "name": "月祈りの塔",
       "type": "tower",
       "sectorIds": [
-        "EL-07-16"
+        "EL-05-16"
       ],
       "elevationM": 700,
       "flat": true,
@@ -374,7 +374,7 @@
       "type": "town",
       "sectorIds": [
         "EL-28-09",
-        "EL-28-10"
+        "EL-27-09"
       ],
       "elevationM": 80,
       "flat": true,
@@ -385,7 +385,7 @@
       "name": "琥珀の洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-29-08"
+        "EL-29-07"
       ],
       "elevationM": 180,
       "flat": true,
@@ -396,7 +396,7 @@
       "name": "没落貴族の地下宮殿",
       "type": "dungeon",
       "sectorIds": [
-        "EL-28-08"
+        "EL-27-07"
       ],
       "elevationM": 130,
       "flat": true,
@@ -407,7 +407,7 @@
       "name": "黄金の塔",
       "type": "tower",
       "sectorIds": [
-        "EL-30-08"
+        "EL-31-07"
       ],
       "elevationM": 230,
       "flat": true,
@@ -419,7 +419,7 @@
       "type": "town",
       "sectorIds": [
         "EL-28-23",
-        "EL-28-22"
+        "EL-27-23"
       ],
       "elevationM": 15,
       "flat": true,
@@ -430,7 +430,7 @@
       "name": "海蝕洞窟",
       "type": "cave",
       "sectorIds": [
-        "EL-29-22"
+        "EL-29-21"
       ],
       "elevationM": 115,
       "flat": true,
@@ -441,7 +441,7 @@
       "name": "密輸団の地下水路",
       "type": "dungeon",
       "sectorIds": [
-        "EL-28-24"
+        "EL-27-25"
       ],
       "elevationM": 65,
       "flat": true,
@@ -452,7 +452,7 @@
       "name": "海峡の灯塔",
       "type": "tower",
       "sectorIds": [
-        "EL-30-22"
+        "EL-31-21"
       ],
       "elevationM": 165,
       "flat": true,
@@ -656,9 +656,9 @@
       "id": "EL-04-06",
       "x": 5,
       "z": 3,
-      "elevationM": 571,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 800,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-tower"
     },
     {
       "id": "EL-04-07",
@@ -888,9 +888,9 @@
       "id": "EL-05-16",
       "x": 15,
       "z": 4,
-      "elevationM": 1696,
-      "tileId": "P1_MOUNTAIN_PASS_V1",
-      "stageId": null
+      "elevationM": 700,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-tower"
     },
     {
       "id": "EL-05-17",
@@ -976,9 +976,9 @@
       "id": "EL-06-06",
       "x": 5,
       "z": 5,
-      "elevationM": 534,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-town"
     },
     {
       "id": "EL-06-07",
@@ -1072,9 +1072,9 @@
       "id": "EL-06-18",
       "x": 17,
       "z": 5,
-      "elevationM": 836,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 650,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-cave"
     },
     {
       "id": "EL-06-19",
@@ -1088,9 +1088,9 @@
       "id": "EL-06-20",
       "x": 19,
       "z": 5,
-      "elevationM": 455,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 600,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "iris-dungeon"
     },
     {
       "id": "EL-06-21",
@@ -1146,7 +1146,7 @@
       "z": 6,
       "elevationM": 800,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "norvein-tower"
+      "stageId": null
     },
     {
       "id": "EL-07-06",
@@ -1162,7 +1162,7 @@
       "z": 6,
       "elevationM": 650,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "norvein-town"
+      "stageId": null
     },
     {
       "id": "EL-07-08",
@@ -1232,9 +1232,9 @@
       "id": "EL-07-16",
       "x": 15,
       "z": 6,
-      "elevationM": 700,
+      "elevationM": 550,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "iris-tower"
+      "stageId": "iris-town"
     },
     {
       "id": "EL-07-17",
@@ -1242,7 +1242,7 @@
       "z": 6,
       "elevationM": 650,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "iris-cave"
+      "stageId": null
     },
     {
       "id": "EL-07-18",
@@ -1250,7 +1250,7 @@
       "z": 6,
       "elevationM": 600,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "iris-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-07-19",
@@ -1330,7 +1330,7 @@
       "z": 7,
       "elevationM": 900,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "norvein-cave"
+      "stageId": null
     },
     {
       "id": "EL-08-06",
@@ -1512,9 +1512,9 @@
       "id": "EL-09-04",
       "x": 3,
       "z": 8,
-      "elevationM": 230,
-      "tileId": "P1_COAST_INLAND_V1",
-      "stageId": null
+      "elevationM": 900,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "norvein-cave"
     },
     {
       "id": "EL-09-05",
@@ -1522,7 +1522,7 @@
       "z": 8,
       "elevationM": 700,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "norvein-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-09-06",
@@ -1610,7 +1610,7 @@
       "z": 8,
       "elevationM": 550,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "iris-town"
+      "stageId": null
     },
     {
       "id": "EL-09-17",
@@ -1656,9 +1656,9 @@
       "id": "EL-09-22",
       "x": 21,
       "z": 8,
-      "elevationM": 380,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 900,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-dungeon"
     },
     {
       "id": "EL-09-23",
@@ -1864,9 +1864,9 @@
       "id": "EL-10-24",
       "x": 23,
       "z": 9,
-      "elevationM": 613,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 950,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-cave"
     },
     {
       "id": "EL-10-25",
@@ -1880,9 +1880,9 @@
       "id": "EL-10-26",
       "x": 25,
       "z": 9,
-      "elevationM": 612,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 1000,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "valgras-tower"
     },
     {
       "id": "EL-10-27",
@@ -1912,9 +1912,9 @@
       "id": "EL-11-05",
       "x": 4,
       "z": 10,
-      "elevationM": 296,
+      "elevationM": 700,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "norvein-dungeon"
     },
     {
       "id": "EL-11-06",
@@ -2048,9 +2048,9 @@
       "id": "EL-11-22",
       "x": 21,
       "z": 10,
-      "elevationM": 900,
+      "elevationM": 850,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "valgras-dungeon"
+      "stageId": "valgras-town"
     },
     {
       "id": "EL-11-23",
@@ -2058,7 +2058,7 @@
       "z": 10,
       "elevationM": 950,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "valgras-cave"
+      "stageId": null
     },
     {
       "id": "EL-11-24",
@@ -2066,7 +2066,7 @@
       "z": 10,
       "elevationM": 1000,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "valgras-tower"
+      "stageId": null
     },
     {
       "id": "EL-11-25",
@@ -2458,7 +2458,7 @@
       "z": 12,
       "elevationM": 850,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "valgras-town"
+      "stageId": null
     },
     {
       "id": "EL-13-23",
@@ -3016,9 +3016,9 @@
       "id": "EL-16-12",
       "x": 11,
       "z": 15,
-      "elevationM": 618,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 270,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-tower"
     },
     {
       "id": "EL-16-13",
@@ -3032,9 +3032,9 @@
       "id": "EL-16-14",
       "x": 13,
       "z": 15,
-      "elevationM": 202,
+      "elevationM": 120,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "celestia-town"
     },
     {
       "id": "EL-16-15",
@@ -3160,9 +3160,9 @@
       "id": "EL-17-02",
       "x": 1,
       "z": 16,
-      "elevationM": 150,
-      "tileId": "P1_COAST_INLAND_V1",
-      "stageId": null
+      "elevationM": 330,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "leandor-tower"
     },
     {
       "id": "EL-17-03",
@@ -3176,9 +3176,9 @@
       "id": "EL-17-04",
       "x": 3,
       "z": 16,
-      "elevationM": 196,
+      "elevationM": 180,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "leandor-town"
     },
     {
       "id": "EL-17-05",
@@ -3250,7 +3250,7 @@
       "z": 16,
       "elevationM": 270,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "celestia-tower"
+      "stageId": null
     },
     {
       "id": "EL-17-14",
@@ -3266,7 +3266,7 @@
       "z": 16,
       "elevationM": 120,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "celestia-town"
+      "stageId": null
     },
     {
       "id": "EL-17-16",
@@ -3402,7 +3402,7 @@
       "z": 17,
       "elevationM": 330,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "leandor-tower"
+      "stageId": null
     },
     {
       "id": "EL-18-04",
@@ -3418,7 +3418,7 @@
       "z": 17,
       "elevationM": 180,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "leandor-town"
+      "stageId": null
     },
     {
       "id": "EL-18-06",
@@ -3472,9 +3472,9 @@
       "id": "EL-18-12",
       "x": 11,
       "z": 17,
-      "elevationM": 607,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 220,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-cave"
     },
     {
       "id": "EL-18-13",
@@ -3482,7 +3482,7 @@
       "z": 17,
       "elevationM": 220,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "celestia-cave"
+      "stageId": null
     },
     {
       "id": "EL-18-14",
@@ -3624,9 +3624,9 @@
       "id": "EL-19-02",
       "x": 1,
       "z": 18,
-      "elevationM": 139,
+      "elevationM": 280,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "leandor-cave"
     },
     {
       "id": "EL-19-03",
@@ -3634,7 +3634,7 @@
       "z": 18,
       "elevationM": 280,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "leandor-cave"
+      "stageId": null
     },
     {
       "id": "EL-19-04",
@@ -3714,7 +3714,7 @@
       "z": 18,
       "elevationM": 170,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "celestia-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-19-14",
@@ -3874,7 +3874,7 @@
       "z": 19,
       "elevationM": 230,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "leandor-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-20-04",
@@ -3944,9 +3944,9 @@
       "id": "EL-20-12",
       "x": 11,
       "z": 19,
-      "elevationM": 548,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 170,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "celestia-dungeon"
     },
     {
       "id": "EL-20-13",
@@ -4104,9 +4104,9 @@
       "id": "EL-21-02",
       "x": 1,
       "z": 20,
-      "elevationM": 127,
+      "elevationM": 230,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "leandor-dungeon"
     },
     {
       "id": "EL-21-03",
@@ -5544,9 +5544,9 @@
       "id": "EL-27-07",
       "x": 6,
       "z": 26,
-      "elevationM": 344,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 130,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-dungeon"
     },
     {
       "id": "EL-27-08",
@@ -5560,9 +5560,9 @@
       "id": "EL-27-09",
       "x": 8,
       "z": 26,
-      "elevationM": 540,
-      "tileId": "P1_PLATEAU_V1",
-      "stageId": null
+      "elevationM": 80,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-town"
     },
     {
       "id": "EL-27-10",
@@ -5672,9 +5672,9 @@
       "id": "EL-27-23",
       "x": 22,
       "z": 26,
-      "elevationM": 201,
+      "elevationM": 15,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "estria-town"
     },
     {
       "id": "EL-27-24",
@@ -5688,9 +5688,9 @@
       "id": "EL-27-25",
       "x": 24,
       "z": 26,
-      "elevationM": 238,
+      "elevationM": 65,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "estria-dungeon"
     },
     {
       "id": "EL-27-26",
@@ -5754,7 +5754,7 @@
       "z": 27,
       "elevationM": 130,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "almarest-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-28-09",
@@ -5770,7 +5770,7 @@
       "z": 27,
       "elevationM": 80,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "almarest-town"
+      "stageId": null
     },
     {
       "id": "EL-28-11",
@@ -5866,7 +5866,7 @@
       "z": 27,
       "elevationM": 15,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "estria-town"
+      "stageId": null
     },
     {
       "id": "EL-28-23",
@@ -5882,7 +5882,7 @@
       "z": 27,
       "elevationM": 65,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "estria-dungeon"
+      "stageId": null
     },
     {
       "id": "EL-28-25",
@@ -5936,9 +5936,9 @@
       "id": "EL-29-07",
       "x": 6,
       "z": 28,
-      "elevationM": 221,
+      "elevationM": 180,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "almarest-cave"
     },
     {
       "id": "EL-29-08",
@@ -5946,7 +5946,7 @@
       "z": 28,
       "elevationM": 180,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "almarest-cave"
+      "stageId": null
     },
     {
       "id": "EL-29-09",
@@ -6048,9 +6048,9 @@
       "id": "EL-29-21",
       "x": 20,
       "z": 28,
-      "elevationM": 98,
+      "elevationM": 115,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "estria-cave"
     },
     {
       "id": "EL-29-22",
@@ -6058,7 +6058,7 @@
       "z": 28,
       "elevationM": 115,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "estria-cave"
+      "stageId": null
     },
     {
       "id": "EL-29-23",
@@ -6122,7 +6122,7 @@
       "z": 29,
       "elevationM": 230,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "almarest-tower"
+      "stageId": null
     },
     {
       "id": "EL-30-09",
@@ -6234,7 +6234,7 @@
       "z": 29,
       "elevationM": 165,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": "estria-tower"
+      "stageId": null
     },
     {
       "id": "EL-30-23",
@@ -6272,9 +6272,9 @@
       "id": "EL-31-07",
       "x": 6,
       "z": 30,
-      "elevationM": 139,
-      "tileId": "P1_COAST_INLAND_V1",
-      "stageId": null
+      "elevationM": 230,
+      "tileId": "P1_GRASS_SOIL_V1",
+      "stageId": "almarest-tower"
     },
     {
       "id": "EL-31-08",
@@ -6384,9 +6384,9 @@
       "id": "EL-31-21",
       "x": 20,
       "z": 30,
-      "elevationM": 74,
+      "elevationM": 165,
       "tileId": "P1_GRASS_SOIL_V1",
-      "stageId": null
+      "stageId": "estria-tower"
     },
     {
       "id": "EL-31-22",
