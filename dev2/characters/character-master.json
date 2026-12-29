@@ -16,12 +16,33 @@
       "actionMaster": "./objects/action-master.json",
       "requestedActions": [
         "idle",
-        "walk"
+        "walk",
+        "run",
+        "combat_idle",
+        "combat_walk",
+        "slash_down",
+        "slash_diag",
+        "thrust",
+        "sword_guard",
+        "parry",
+        "arena_evade",
+        "hit_react",
+        "down",
+        "recover",
+        "draw_sword",
+        "sheathe_sword",
+        "jump_slash"
       ],
       "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
       "controller": "third_person_joystick",
       "camera": "follow_behind",
-      "notes": "Existing test commander asset. Action master entries are definitions; clip existence must be verified at runtime."
+      "notes": "Existing test GLB is fallback, NOT verified identical to screenshot P245 face. Action list is candidates, actual playback gated by GLB clip names.",
+      "faceSource": {
+        "preferredFile": "commander-female_P245_ACTION_REVIEW.glb",
+        "origin": "face-regression-viewer v1.8 (browser-local registration)",
+        "status": "pending_binary_import",
+        "rule": "Do not assert current published GLB has same face; replace only after exact P245 GLB supplied and checked"
+      }
     }
   ]
 }
