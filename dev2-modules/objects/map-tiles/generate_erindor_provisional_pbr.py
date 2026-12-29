@@ -11,7 +11,7 @@ import random
 from pathlib import Path
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[1]
 REGISTRY=ROOT/'registry.json'
 PALETTES={
  'cliff_slope':(99,91,81),'coast_inland':(170,151,115),
