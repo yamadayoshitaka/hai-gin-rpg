@@ -129,6 +129,19 @@
       "restorePitch": 0.15,
       "restoreYawToCharacterFacing": true,
       "allowDragWhileStopped": true
+    },
+    "terrainRendering": {
+      "dataLoad": "all_800_sectors_at_startup",
+      "meshCreation": "all_chunks_at_startup",
+      "nearRadiusM": 1200,
+      "farRadiusM": 3200,
+      "preloadRadiusM": 3200,
+      "farLodImplemented": false,
+      "asyncStreamingImplemented": false,
+      "visibilityCulling": "chunk_center_distance",
+      "heightInterpolation": "clamped_bicubic",
+      "meshSegmentsPerSector": 32,
+      "pbrStatus": "enhanced_procedural_prototype_not_photoreal_approved"
     }
   },
   "routes": {
