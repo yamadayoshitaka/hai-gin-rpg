@@ -406,7 +406,7 @@ else motion.moving=false;
    const fast=input.magnitude>control.fastMovementThreshold;
    const findClip=(pattern)=>Object.keys(actionClips).find(id=>pattern.test(id));
    const fallClip=findClip(/fall|drop|air|jump|落下/i),landClip=findClip(/land|着地/i),downClip=findClip(/down|knock|death|die|倒|ダウン|死亡/i),riseClip=findClip(/get.?up|recover|stand|起き|復帰/i);
-   avatarActionState=!playerVitals.alive?'down':avatarAirborne?'fall':avatarDownTimer>.35?'down':avatarDownTimer>0?'rise':avatarFallImpact>.12?'land':isMoving?'move':'idle';
+   avatarActionState=!playerVitals.alive?'down':avatarAirborne?'fall':avatarDownTimer>.35?'down':avatarDownTimer>0&&avatarDownTimer<=.35&&avatarFallImpact>.12?'rise':avatarFallImpact>.12?'land':isMoving?'move':'idle';
    const autoId=avatarActionState==='fall'?(fallClip||bindings.idle):avatarActionState==='down'?(downClip||bindings.idle):avatarActionState==='rise'?(riseClip||bindings.idle):avatarActionState==='land'?(landClip||bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
    if(avatarActionState!=='idle'&&avatarActionState!=='move'||!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
