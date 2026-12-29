@@ -2526,6 +2526,153 @@
         "type": "mesh",
         "walkable": true
       }
+    },
+    {
+      "id": "ROAD_BASE_GRADED_V1",
+      "name": "整地路盤",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_base",
+      "placementRole": "modular_base_instance",
+      "materialId": "STONE_GREY_DRAFT",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "ROAD_SURFACE_GRAVEL_V1",
+      "name": "砂利道PBR表面",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "surface_pbr",
+      "placementRole": "modular_base_instance",
+      "materialId": "STONE_GREY_DRAFT",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "ROAD_EDGE_VEGETATION_V1",
+      "name": "路肩植生",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "modular_base_instance",
+      "materialId": "GRASS_DRAFT",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "GUARDRAIL_POST_ROUNDED_V1",
+      "name": "面取りガードレール支柱",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "structure",
+      "placementRole": "modular_base_instance",
+      "materialId": "WOOD_DARK_OAK",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "GUARDRAIL_RAIL_ROUNDED_V1",
+      "name": "面取りガードレール横桟",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "structure",
+      "placementRole": "modular_base_instance",
+      "materialId": "WOOD_DARK_OAK",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "GUARDRAIL_JOINT_BOLTED_V1",
+      "name": "ガードレール接合金具",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "connector",
+      "placementRole": "modular_base_instance",
+      "materialId": "METAL_DARK_IRON",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
+    },
+    {
+      "id": "GUARDRAIL_END_CAP_V1",
+      "name": "ガードレール端部キャップ",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "connector",
+      "placementRole": "modular_base_instance",
+      "materialId": "METAL_DARK_IRON",
+      "status": "candidate",
+      "approved": false,
+      "placementAllowed": false,
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "source": "dev2/objects/map-tiles/road-three-layer-assembly.json",
+      "geometryStatus": "definition_only_no_verified_GLB"
     }
   ]
 }

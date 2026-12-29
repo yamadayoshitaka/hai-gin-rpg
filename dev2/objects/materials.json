@@ -207,7 +207,7 @@
         "mode": "material-local",
         "tileSizeM": [
           1.5,
-          1.0
+          1
         ]
       },
       "inheritance": {
@@ -602,7 +602,7 @@
         "mode": "material-local",
         "tileSizeM": [
           1.3,
-          2.0
+          2
         ]
       },
       "inheritance": {
@@ -1013,6 +1013,102 @@
       },
       "inheritance": {
         "parts": "materialId",
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "WOOD_STRUCTURAL_BREAKABLE_V1",
+      "name": "構造用木材・破断",
+      "categoryId": "WOOD",
+      "status": "draft",
+      "destruction": {
+        "breakable": true,
+        "mode": "splinter",
+        "damageThreshold": "per_object_override_required",
+        "fractureAsset": "pending",
+        "debrisPhysics": "pending",
+        "collisionUpdateRequired": true,
+        "audioAction": "material_break",
+        "runtimeVerified": false
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "damageThreshold",
+          "breakable"
+        ],
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "METAL_JOINT_BREAKABLE_V1",
+      "name": "接合金具・変形破断",
+      "categoryId": "METAL",
+      "status": "draft",
+      "destruction": {
+        "breakable": true,
+        "mode": "bend_then_detach",
+        "damageThreshold": "per_object_override_required",
+        "fractureAsset": "pending",
+        "debrisPhysics": "pending",
+        "collisionUpdateRequired": true,
+        "audioAction": "material_break",
+        "runtimeVerified": false
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "damageThreshold",
+          "breakable"
+        ],
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "STONE_MASONRY_BREAKABLE_V1",
+      "name": "石材・破砕",
+      "categoryId": "STONE",
+      "status": "draft",
+      "destruction": {
+        "breakable": true,
+        "mode": "fracture",
+        "damageThreshold": "per_object_override_required",
+        "fractureAsset": "pending",
+        "debrisPhysics": "pending",
+        "collisionUpdateRequired": true,
+        "audioAction": "material_break",
+        "runtimeVerified": false
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "damageThreshold",
+          "breakable"
+        ],
+        "shareTextures": true
+      }
+    },
+    {
+      "id": "GLASS_BREAKABLE_V1",
+      "name": "ガラス・破片",
+      "categoryId": "GLASS",
+      "status": "draft",
+      "destruction": {
+        "breakable": true,
+        "mode": "shatter",
+        "damageThreshold": "per_object_override_required",
+        "fractureAsset": "pending",
+        "debrisPhysics": "pending",
+        "collisionUpdateRequired": true,
+        "audioAction": "material_break",
+        "runtimeVerified": false
+      },
+      "inheritance": {
+        "parts": "materialId",
+        "instanceOverrides": [
+          "damageThreshold",
+          "breakable"
+        ],
         "shareTextures": true
       }
     }
