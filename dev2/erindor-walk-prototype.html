@@ -50,9 +50,28 @@ function updatePrecipitation(dt){
   rainGeometry.attributes.position.needsUpdate=true;
 }
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.2,4000);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});window.__walkBootReady=true;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xd6efff,0x465b35,2*weatherDef.light*(isNight?.32:1)));// Deterministic solar path: sunrise east (+X), noon south (-Z), sunset west (-X).
-const solarPhase=Math.PI*(gameHour()-6)/12;
-const solarElevation=Math.sin(solarPhase);
-const daylight=THREE.MathUtils.smoothstep(solarElevation,-.10,.20);
+// Seasonal solar schedule (northern hemisphere). All transitions are evaluated
+// on five-minute game-time boundaries; the 1 hour / real minute clock remains.
+function solarSchedule(){
+ const date=calendarDay(),start=Date.UTC(date.getUTCFullYear(),0,1);
+ const day=(date.getTime()-start)/86400000;
+ const declination=Math.sin((day-80)*Math.PI*2/365.2425);
+ const daylightHours=12+4.2*declination;
+ return {sunrise:12-daylightHours/2,sunset:12+daylightHours/2};
+}
+function skyState(hour){
+ const {sunrise,sunset}=solarSchedule();
+ const quantized=Math.floor(hour*12)/12; // five game minutes
+ const arc=(quantized-sunrise)/(sunset-sunrise);
+ const elevation=Math.sin(Math.PI*arc);
+ const daylight=THREE.MathUtils.smoothstep(elevation,-.13,.22);
+ const twilight=Math.max(0,1-Math.min(Math.abs(quantized-sunrise),Math.abs(quantized-sunset))/1.35);
+ const angle=Math.PI*arc;
+ return {sunrise,sunset,elevation,daylight,twilight,angle};
+}
+const solarPhase=skyState(gameHour()).angle;
+const solarElevation=skyState(gameHour()).elevation;
+const daylight=skyState(gameHour()).daylight;
 const sunDirection=new THREE.Vector3(Math.cos(solarPhase)*.85,solarElevation,Math.sin(solarPhase)*-.55).normalize();
 const sun=new THREE.DirectionalLight(0xffefc6,2*weatherDef.light*daylight);
 sun.position.copy(sunDirection).multiplyScalar(1100);scene.add(sun);
@@ -153,16 +172,22 @@ const control=bindingMaster.profiles.test;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.06);
-  const currentGameHour=gameHour(),phase=Math.PI*(currentGameHour-6)/12;
-  const elevation=Math.sin(phase),light=THREE.MathUtils.smoothstep(elevation,-.10,.20);
+  const currentGameHour=gameHour(),sky=skyState(currentGameHour),phase=sky.angle;
+  const elevation=sky.elevation,light=sky.daylight;
   const solarDir=new THREE.Vector3(Math.cos(phase)*.85,elevation,-Math.sin(phase)*.55).normalize();
   sun.position.copy(solarDir).multiplyScalar(1100);sun.intensity=2*weatherDef.light*light;
   sunDisc.visible=elevation>-.06&&environment.weather!=='storm';
   sunDisc.position.set(x+solarDir.x*1400,height(x,z)+solarDir.y*1400,z+solarDir.z*1400);
   stars.material.opacity=(1-light)*(environment.weather==='clear'?1:.25);
   stars.visible=stars.material.opacity>.03;
-  if(ambient)ambient.intensity=2*weatherDef.light*(.55+.45*light);
-  const newSky=new THREE.Color(elevation<-.1?0x25334d:elevation<.2?0xd5a18b:0x9bc9e5);
+  if(ambient)ambient.intensity=2*weatherDef.light*(.72+.28*light);
+  const newSky=new THREE.Color(0x34445f).lerp(new THREE.Color(0x87bde1),light);
+  newSky.lerp(new THREE.Color(0xd69a7f),sky.twilight*.76);
+  sun.color.set(0xffedcb).lerp(new THREE.Color(0xffa45e),sky.twilight*.72);
+  sunDisc.material.color.set(0xffe7ac).lerp(new THREE.Color(0xffb05f),sky.twilight*.8);
+  cloudMaterial.color.set(environment.weather==='storm'?0x626976:0xe4eaf1).lerp(new THREE.Color(0xd7a18d),sky.twilight*.6);
+  cloudMaterial.opacity=(environment.weather==='clear'?.25:.43)*(.7+.3*light);
+  cloudGroup.rotation.y+=dt*.0009;
   if(environment.weather==='storm'||environment.background==='overcast')newSky.lerp(new THREE.Color(0x677784),.7);
   scene.background.copy(newSky);scene.fog.color.copy(newSky);
   if(Math.floor(currentGameHour)!==lastTerrainEnvironmentHour){updateTerrainEnvironment();lastTerrainEnvironmentHour=Math.floor(currentGameHour)}
