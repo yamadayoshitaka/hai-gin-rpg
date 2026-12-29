@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import {planPolylineGuardrails} from './road-guardrail-polyline.mjs';
+const html=readFileSync(new URL('../../../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+test('provisional viewer loads real guardrail GLB and uses curved placement planner',()=>{
+ assert.match(html,/planPolylineGuardrails\(/);assert.match(html,/railTemplate\.clone\(true\)/);assert.match(html,/instance\.rotation\.y=p\.headingRad/);
+ assert.match(html,/road-guardrail-polyline\.mjs/);
+ assert.match(html,/FIELD_GUARDRAIL_HEWN_MODULAR_V2\/near\.glb/);
+ assert.ok(existsSync(new URL('../unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb',import.meta.url)));
+});
+test('provisional curve viewer cannot promote unapproved asset',()=>{
+ const r=planPolylineGuardrails({centerline:[{x:0,z:0},{x:0,z:9},{x:9,z:9}],roadWidthM:4.8,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false}});
+ assert.ok(r.placements.length>4);assert.equal(r.productionReady,false);
+ assert.ok(r.placements.every(p=>p.status==='provisional_only'));
+});
