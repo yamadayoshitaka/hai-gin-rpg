@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><p><a href="./map-studio/index.html">2Dマップ配置スタジオ（試作）</a></p><a href="../../index.html">DEV2メニュー</a><a href="./map-studio/hierarchy.html">世界・大陸地図</a><h1>オブジェクト一覧</h1><p><a href="./unified/index.html">共通3D生成スタジオ（4分類）</a></p><p><a href="./index.html">＋ オブジェクト生成スタジオ</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>地形ベースと配置オブジェクトを分離して管理します。個別GLBの確認は近距離のみ。中・遠距離LODと最適化は区画単位の生成工程で扱います。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
@@ -7,8 +7,8 @@ let screenRoot=null;try { screenRoot=(await requireRegisteredScreen('objects/reg
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
 const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
-const group=x=>x.categoryId==='map_tile'?'map_tile':x.categoryId||'other';
-const labels={map_tile:'マップチップ（樹木・地形）',map_assembly:'マップASSY',person:'人物',building:'建物',furniture:'家具'};
+const group=x=>x.assetType==='terrain_base'||/^COMMON_TERRAIN_(?:BASE|LAYERED)/.test(x.id)?'terrain_base':'object';
+const labels={terrain_base:'地形ベース',object:'オブジェクト（樹木・岩・建物・人物・PBR等）'};
 const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
 const fetchTimeout=async(url,ms=12000)=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}};
 async function start(){
@@ -35,12 +35,12 @@ catch(e) { console.error('DEV2 2D placement eligibility:',e); }
 const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
 const approvedPlaceable=items.filter(x=>placeable.has(x.id)||x.temporaryApproval===true&&x.placementReady===true).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
-for(const g of counts.keys()){const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
+for(const g of ['terrain_base','object']){if(!counts.has(g))continue;const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
 status.textContent=rows.length+' / '+items.length+' 件（エリンドル200区画用＋木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
-for(const g of counts.keys()){
+for(const g of ['terrain_base','object']){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
 const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
@@ -91,7 +91,7 @@ if(reviewAllowed){
  a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));
  
  if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
-  for(const level of ['near','mid','far']){const lod=(x.temporaryApproval===true&&x.lodModels?x.lodModels:x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level];if(lod?.repoPath)a.append(link({'near':'近距離','mid':'中距離','far':'遠距離'}[level]+' LOD',reviewTarget+'&lod='+level));}
+  for(const level of ['near']){const lod=(x.temporaryApproval===true&&x.lodModels?x.lodModels:x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level];if(lod?.repoPath)a.append(link('近距離GLB',reviewTarget+'&lod='+level));}
  }
 }
 const state=document.createElement('div');state.textContent='状態: '+(canPlace?'2D配置可能':reviewAllowed?'個別3D確認のみ・2D配置不可':'3D確認不可・2D配置不可')+' / '+(x.status||'登録済み');a.append(state);
