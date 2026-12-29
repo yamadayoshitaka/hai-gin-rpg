@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: dev2-tree-polygon-lods
   cancel-in-progress: false
+# Re-run requested after previous queued jobs were cancelled.
 jobs:
   build:
     runs-on: ubuntu-latest
