@@ -7,6 +7,18 @@ const root=dirname(fileURLToPath(import.meta.url));
 const registry=JSON.parse(readFileSync(resolve(root,'registry.json'),'utf8'));
 if(!Array.isArray(registry.items))throw Error('INVALID_REGISTRY_ITEMS');
 const ids=new Set(), errors=[];
+function verifyPbrSurface(x){
+  if(x.status!=='candidate'||x.temporaryApproval!==true||x.placementReady!==true||x.photorealApproved!==false)errors.push([x.id,'approval','INVALID_PROVISIONAL_SURFACE_STATE']);
+  for(const channel of ['baseColor','normal','roughness']){
+    const reference=x.pbrMaps?.[channel];
+    if(typeof reference!=='string'||!/^map-tiles\/terrain-pbr\/[A-Za-z0-9_./-]+\.webp$/.test(reference)||reference.includes('..')){errors.push([x.id,channel,'INVALID_PBR_REFERENCE',reference]);continue;}
+    const absolute=resolve(root,reference),rel=relative(root,absolute);
+    if(rel==='..'||rel.startsWith('..'+sep)||!existsSync(absolute)||!statSync(absolute).isFile()){errors.push([x.id,channel,'PBR_FILE_MISSING',reference]);continue;}
+    const bytes=readFileSync(absolute);
+    if(bytes.length<32||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')errors.push([x.id,channel,'INVALID_WEBP_HEADER',reference]);
+  }
+}
+
 function check(id,label,reference,expectedSha) {
   if(reference==null)return;
   if(typeof reference!=='string'||!reference.endsWith('.glb')) {
@@ -39,9 +51,13 @@ for(const x of registry.items){
     ...Object.entries(x.lodModels??{}).map(([k,v])=>['lodModels.'+k,v?.repoPath,v?.sha256]),
     ...Object.entries(x.candidateLodModels??{}).map(([k,v])=>['candidateLodModels.'+k,v?.repoPath,v?.sha256])
   ];
-  if(!refs.some(([,p])=>typeof p==='string'&&p.endsWith('.glb')))errors.push([x.id,'model','NO_GLB_REFERENCE']);
+  const hasGlb=refs.some(([,p])=>typeof p==='string'&&p.endsWith('.glb'));
+  if(x.assetType==='pbr_surface'){
+    if(hasGlb)errors.push([x.id,'model','PBR_SURFACE_MUST_NOT_DECLARE_GLB']);
+    verifyPbrSurface(x);
+  } else if(!hasGlb)errors.push([x.id,'model','NO_GLB_REFERENCE']);
   for(const [label,path,sha] of refs)check(x.id,label,path,sha);
 }
 for(const e of errors)console.error(...e);
 if(errors.length){console.error('FAIL:',errors.length,'GLB integrity violations');process.exitCode=1;}
-else console.log('PASS:',registry.items.length,'objects; all referenced GLBs exist, have valid GLB v2 headers and matching declared SHA-256');
+else console.log('PASS:',registry.items.length,'registry entries; GLBs verified and PBR-only surfaces verified independently');
