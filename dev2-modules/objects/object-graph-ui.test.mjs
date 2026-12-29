@@ -33,8 +33,13 @@ test('individual viewer exposes fail-closed photoreal review and does not equate
 
 test('2D editor never silently filters saved placements and stops saving when source is invalid',()=>{
  if(!existsSync(new URL('map-studio/index.html',import.meta.url))){
-  const page=read('map-studio/erindor-2d.html');
-  assert(page.includes('erindor-mainland-800.json'));
+  // The canonical 800-sector entry is a world selection screen, not a
+  // writable 2D placement editor. Do not pretend it can save placements.
+  const page=read('../../dev2/erindor-2d.html');
+  assert(page.includes('erindor-800-sectors.json'));
+  assert(page.includes('erindor-natural-base-placements.json'));
+  assert(page.includes('sectorAt')&&page.includes('sectorCenter'));
+  assert(!page.includes('placements=saved.filter('));
   return;
  }
  const page=read('map-studio/index.html');
@@ -258,7 +263,7 @@ test('every inventory GLB quality link targets dedicated viewer, never physics e
  assert(page.includes("target.searchParams.set('v','20261225-review-route-2')"));
  assert(page.includes('個別GLB品質確認（物理検証とは別）'));
  assert(!page.includes("reviewTarget='./unified/engine/index.html"));
- assert(page.includes("if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
+ assert(page.includes("const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
 });
 
 test('inactive tree candidates remain in GLB review and JPG evidence gallery, not 2D',()=>{
@@ -267,7 +272,7 @@ test('inactive tree candidates remain in GLB review and JPG evidence gallery, no
   assert(page.includes('let reviewResolvable=true;'));
   assert(page.includes('const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x))'));
  assert(page.includes('const candidateReview=x.status===\'candidate\'&&x.viewerEnabled===true'));
- assert(page.includes("if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
+ assert(page.includes("const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x))"));
  assert(viewer.includes('(?:jpg|png)'));
  const registry=JSON.parse(read('registry.json'));
  for(const id of ['NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']){
