@@ -122,10 +122,10 @@ const ambient=scene.children.find(o=>o.isHemisphereLight);if(ambient)ambient.int
 
 $('performance').textContent='地形素材を準備中';const materialIds=['ERD_SURFACE_GRASSLAND','ERD_SURFACE_ROCK','ERD_SURFACE_FOREST_FLOOR','ERD_SURFACE_SAND'];const materialIndex={A:1,B:1,C:2,D:0,E:0,F:0,G:3,H:3};// Surface colors are resolved from the base's layer-2 material placements.
 const surfacePaletteByAsset={'ERD_SURFACE_GRASSLAND':[.33,.41,.20],'ERD_SURFACE_ROCK':[.43,.42,.39],'ERD_SURFACE_FOREST_FLOOR':[.28,.31,.19],'ERD_SURFACE_SAND':[.69,.59,.40]};
-const baseSurfaceColors=bases.basePlacements.map(base=>{
+let localSurfaceEdits={};try{localSurfaceEdits=JSON.parse(localStorage.getItem('sr-erindor-layer2-overrides-v1')||'{}')}catch{}const baseSurfaceColors=bases.basePlacements.map(base=>{
  const layer=base.layerStack?.find(v=>v.type==='base_surface_texture');
  const placement=base.faces?.top?.materials?.find(m=>layer?.materialPlacements?.includes(m.materialPlacementId));
- return surfacePaletteByAsset[placement?.assetId]||surfacePaletteByAsset.ERD_SURFACE_GRASSLAND;
+ return surfacePaletteByAsset[localSurfaceEdits[base.sectorId]||placement?.assetId]||surfacePaletteByAsset.ERD_SURFACE_GRASSLAND;
 });
 const surfaceColorAt=(sx,sz)=>baseSurfaceColors[Math.max(0,Math.min(rows-1,sz))*cols+Math.max(0,Math.min(cols-1,sx))];
 const mats=materialIds.map(id=>{const maps=createTerrainMaps(id,256),texture=(canvas,srgb=false)=>{const t=new THREE.CanvasTexture(canvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(24,24);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};return new THREE.MeshStandardMaterial({map:texture(maps.color,true),normalMap:texture(maps.normal),roughnessMap:texture(maps.roughness),roughness:maps.definition.roughness,metalness:0,side:THREE.DoubleSide})});const blendedTerrainMaterial=new THREE.MeshStandardMaterial({map:mats[0].map,normalMap:mats[0].normalMap,roughness:.95,vertexColors:true,side:THREE.DoubleSide});
