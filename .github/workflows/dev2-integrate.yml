@@ -116,13 +116,7 @@ jobs:
           # Do not copy unrelated DEV2 UI, mannequin, or character changes.
           git fetch --depth=1 origin refs/heads/dev2-objects
           map_revision=$(git rev-parse FETCH_HEAD)
-          for path in \\
-            dev2/road-natural-diagnostic.html \\
-            dev2/road-draft-editor.html \\
-            dev2/erindor-2d.html \\
-            dev2/ui/road-draft.mjs \\
-            dev2/ui/terrain-height-sampler.mjs \\
-            dev2/ui/road-glb-fit.mjs; do
+          for path in dev2/road-natural-diagnostic.html dev2/road-draft-editor.html dev2/erindor-2d.html dev2/ui/road-draft.mjs dev2/ui/terrain-height-sampler.mjs dev2/ui/road-glb-fit.mjs; do
             git cat-file -e "$map_revision:$path" || { echo "Missing map preview source: $path"; exit 1; }
             mkdir -p "$(dirname "$path")"
             git show "$map_revision:$path" > "$path"
