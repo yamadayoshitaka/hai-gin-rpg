@@ -30,7 +30,7 @@ jobs:
           assert len(paths)==30, f'Unexpected registry paths: {len(paths)}'
           with zipfile.ZipFile('pbr-originals-before-registration.zip','w',zipfile.ZIP_DEFLATED) as z:
               for p in sorted(paths):
-                  target=Path('dev2')/p
+                  target=Path('dev2/objects')/p
                   assert target.is_file(), target
                   z.write(target,p)
           PY
