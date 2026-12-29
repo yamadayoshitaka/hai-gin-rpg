@@ -1,3 +1,8 @@
+## 2026-12-29 統合80工程・安全ガードのfail-closed化（e5c70afe）
+- `dev2-modules/characters/mannequin/v4/numeric/apply_numeric.py` の既存挙動を調査。従来は三角面/歯の干渉ガードにより `f` と `lf` を縮小した後、その縮小値をGLBへ出力していた。今回、`f<1` または `lf<1` の場合はGLB出力前に明示エラーとして拒否する処理を追加。無断縮小を合格とみなさない。変形を安全に成立させるトポロジー改修は別工程で未実施。
+- ローカル資産 `mannequin-v4-structure-unapproved.zip` の中身を確認: `parameter_schema.json` と `report.json` は179制御、GLB `mannequin_v4_lod0.glb` は20メッシュ/184ノード/1スキン。これはR12+180制御の共通GLBと同一である根拠はなく、全180制御の検証済みとは扱わない。
+- 既存レビュー用GLBの4モーフ・6共有組の部分監査結果は維持。GitHub Actions未起動、旧ライン変更なし。新しいfail-closed処理の実行テストは未実施。80工程の正式完了0/80。
+
 ## 2026-12-29 統合80工程・実GLB部分監査（ローカル）
 - 現行統合工程正本は全80チェック未完了。A03/A04/H04は着手、正式合格未達。
 - 手元の `V4_precision_fit_review_compact.glb`（26,059,504 bytes）をローカルPython+NumPyで解析。GLBの通常/スパースアクセサを復号し、`v4_numeric_schema` 21制御のうち形状モーフ4制御について端点POSITION差分を検査。欠損/非有限エラー0、同一`ContinuousBody`上で6組の共有頂点を検出。例：face_cheek_width×face_chin_height=2776、×face_chin_width=3704、×face_jaw_width=9782。共有頂点は許容連動の可能性があり独立性合格ではない。
