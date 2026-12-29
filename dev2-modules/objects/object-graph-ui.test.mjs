@@ -201,7 +201,7 @@ test('nature release integrity gate verifies protected revision candidate GLBs a
 
 test('inactive unapproved GLB candidates remain visible for 3D review but cannot be placed',()=>{
  const page=read('registry.html');
- assert(page.includes("x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')"));
+ assert(page.includes("x.active!==false||(x.assetType==='pbr_surface'&&x.temporaryApproval===true&&x.placementReady===true)||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')"));
  assert(page.includes("graph.resolve(x.id,{allowCandidate:true})"));
  assert(page.includes('const canPlace=selectable&&placeable.has(x.id)'));
  assert(page.includes('個別3D確認のみ・2D配置不可'));
