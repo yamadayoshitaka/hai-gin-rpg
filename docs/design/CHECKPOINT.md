@@ -1,3 +1,8 @@
+## 2026-12-29 未承認179制御GLB・高優先度841組の実座標/局所変位検査
+- 実GLB SHA256 `d981e9cbd3d5d262d0d3ec176a01169baca1b7d84784a5e569c8fffd4962e881` の共有頂点841組について、メッシュPOSITIONから共有頂点座標のbounding box/重心を抽出。ローカル成果 `mannequin_v4_179_cross_region_geometry.json`。例 `r-eye-trans`×`torso-scale-vert` はmesh0で1,587頂点共有、高さ1.3942〜1.59935m。
+- 上記の左右眼各1,587頂点に対し `torso-scale-vert` の正負端点変位を実測。正側は平均Y+0.109125m、共通平行移動からの最大残差約0.000001125m（ほぼ一様移動）。負側は平均Y-0.045749m、最大残差約0.001484m、RMS約0.0000527m。共有頂点は必ずしも誤連動ではない。正側は頭部追従の可能性が高いが、負側の局所残差は追加調査対象。ローカル成果 `mannequin_v4_eye_torso_deformation.json`。
+- この検査は未承認179制御GLBに限る。180制御原本未取得、解剖学的マスク審査/品質合格未達。正式80工程0完了。Actions未起動、旧ライン不変。
+
 ## 2026-12-29 未承認V4・179制御の共有頂点9,718件を調査優先度分類
 - 前回実測 `mannequin_v4_179_full_morph_audit.json` の `overlap_pairs_by_group` を集計。顔（目・鼻・口・眉・耳・顎・頬・額）×胴体等（torso/hip/stomach/buttocks）の遠隔部位共有841件、顔内の異なる部位間2,466件、同一部位・その他6,411件。合計9,718件で整合。
 - `numeric/classify_morph_overlap.py`（a6dd3960）をGitHub登録。入力監査JSONを解剖学的グループで振り分けるだけで、共有の不正・正常は確定しない。実際のメッシュ位置/部位マスクの意味審査は未実施。
