@@ -26,6 +26,7 @@ on:
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
+      - 'dev2-modules/objects/verify-object-glbs.mjs'
       - 'dev2-modules/objects/map-studio/erindor-2d.html'
       - 'dev2-modules/objects/map-studio/erindor-3d.html'
       - 'dev2-modules/objects/viewer.html'
@@ -239,3 +240,5 @@ jobs:
 # Retry integration after straight-seam regression corrections (7d0628ea); verify 5770-cell-map publication.
 
 # DEV2 new Erindor 2D/3D inspection publication requested 2026-12-29; retain all existing release gates.
+
+# Retry guarded integration after PBR surface validation fix; 2026-12-29.
