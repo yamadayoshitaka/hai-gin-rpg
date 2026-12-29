@@ -99,7 +99,7 @@ def build(output):
         contract_actions.append({"actionId":clip,"clipName":clip,"fps":30,"frames":frames,
                                  "animatedJoints":["root"]+list(pose),"events":[]})
         rig.animation_data.action=None
-    contract={
+        # The GLTF exporter discovers all bpy.data.actions, not only the active\n        # rig action. Remove exported diagnostic actions before the next clip.\n        bpy.data.actions.remove(action,do_unlink=True)\n    contract={
         "schema":"dev2-character-action-audio-v1","objectId":"PERSON_MOTION_DIAGNOSTIC_UNREGISTERED",
         "approvalState":"candidate","approved":False,"placementAllowed":False,
         "skeleton":{"jointNames":[b[0] for b in bones]},
