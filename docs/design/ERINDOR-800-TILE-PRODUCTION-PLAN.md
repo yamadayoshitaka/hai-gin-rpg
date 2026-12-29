@@ -63,3 +63,62 @@ P1とP2、P3とP4、P5の独立GLB群は依存が満たされれば並列実行�
 - **完了**: 78項目の日本語定義、用途分類、10工程の依存関係、機械可読台帳の登録。
 - **未完了**: 既存GLBとIDの突合、78項目の生成/修正、共通ベースへのランタイム接続、800区画配置、区画LOD、実機QA、公開。
 - **進捗**: 工程管理の設計登録は完了。制作工程P0〜P9の完了数は **0/10**。78件の制作完了数 **0/78（台帳上・未監査）**。
+
+
+## 8. ベースを最上位とする材料階層（確定・2026-12-29）
+ユーザー確定方針: 河床・湖底・滝の落差・道路の形状/幅/勾配/接続は共通ベースのパラメータで制御し、水面・流水・泡・飛沫などの表示要素のみを独立オブジェクトとして参照する。地形専用GLBの量産を行わない。
+
+階層は **世界 → 大陸 → 区画 → ベース配置ID → 6面 → 材料レイヤー**。ベース配置を地形・材料の所有単位とし、各面の材料は `materialPlacementId` で識別する。原本PBR/GLBは共有マスタ参照とし、配置ごとの複製原本を作らない。
+
+材料の区分（`materialCategory`）:
+1. **テクスチャ**: `pbr_surface`。草原・土・砂・岩・雪等のPBR材質、UV、混合率、季節別差分。
+2. **植生**: `instanced_object`。花、草、低木、樹木等。植生の種類 `vegetationType`（flower/grass/shrub/tree等）と原本 `assetId` を参照し、密度・配置・成長状態を個別管理。
+3. **水・環境演出**: 水面・流水・飛沫などのオブジェクト参照、および `environment` レイヤー。
+4. **衝突・歩行・破壊**: 既存 `collision`/`walkability`/`destruction` レイヤーを配置材料と関連付ける。
+
+**季節は材料区分と同じ階層の別オブジェクトではなく、各材料に適用する条件階層**とする。例: `ベース → 上面 → テクスチャ（草原）→ 花（野花）→ 季節（春/夏/秋/冬）` というUI上の絞り込み・編集導線を提供し、データは `materialPlacementId` と `seasonalVariants` で管理する。春の開花/夏の密度/秋の枯れ色/冬の非表示等を設定。季節を切り替えても配置IDは不変。
+
+推奨配置データ例（**新しいエリンドル側の配置スキーマ案**。既存 `face-layer-stack.schema.json` にこの構造が実装済みという意味ではない）:
+```json
+{
+  "basePlacementId": "ERD-BP-000001",
+  "sectorId": "ERD-L-0001",
+  "baseDefinitionId": "COMMON_TERRAIN_BASE_V2",
+  "faces": {
+    "top": {
+      "materials": [
+        {
+          "materialPlacementId": "ERD-MAT-000001",
+          "materialCategory": "texture",
+          "layerType": "pbr_surface",
+          "assetId": "ERD_SURFACE_GRASSLAND",
+          "regionUV": [0, 0, 1, 1],
+          "seasonalVariants": {
+            "spring": {"colorVariant": "fresh_green"},
+            "summer": {"colorVariant": "deep_green"},
+            "autumn": {"colorVariant": "dry_green"},
+            "winter": {"snowCoverage": 0.7}
+          }
+        },
+        {
+          "materialPlacementId": "ERD-MAT-000002",
+          "materialCategory": "vegetation",
+          "vegetationType": "flower",
+          "layerType": "instanced_object",
+          "assetId": "ERD_VEGETATION_WILDFLOWER",
+          "parentMaterialPlacementId": "ERD-MAT-000001",
+          "seasonalVariants": {
+            "spring": {"visible": true, "density": 0.8},
+            "summer": {"visible": true, "density": 0.5},
+            "autumn": {"visible": true, "density": 0.1},
+            "winter": {"visible": false, "density": 0}
+          }
+        }
+      ]
+    }
+  }
+}
+```
+ID管理: `basePlacementId` 削除時に所有材料 `materialPlacementId` と植生等の配置子レコードを連鎖削除。材料更新は配置IDとrevisionを維持。共通テクスチャ原本、GLB、他のベース配置を削除しない。隣接面は境界/UV/法線を再評価する。
+
+工程修正: P1は共通ベースの地形形状パラメータ検証、P2は6面の材料区分・PBR・季節条件、P3はベース形状上の水演出、P4はベース形状上の路面と独立橋/ガードレール、P5は花/草/木等の原本と季節別配置、P7は800区画での材料階層配置、P8は区画単位のLOD・最適化。実装時は既存の面レイヤースキーマとエリンドル側の配置拡張を接続し、UI/レンダラー/保存/QAを別途実装・検証する。
