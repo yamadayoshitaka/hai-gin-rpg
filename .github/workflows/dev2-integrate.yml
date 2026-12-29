@@ -251,3 +251,5 @@ jobs:
 # Retry after current-registry object inventory regression alignment, 2026-12-29.
 
 # Revalidate provisional PBR inventory inclusion assertion, 2026-12-29.
+
+# Revalidate current Erindor 800-sector and PBR regression contracts, 2026-12-29.
