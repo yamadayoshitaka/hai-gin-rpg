@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from register_cage_morphs import convert
 from audit_anatomy_glb_v4 import glb, read
 import numpy as np
@@ -23,8 +24,10 @@ def run(source, schema, output, report):
     if len({p.resolve() for p in (source, output, report)}) != 3:
         raise ValueError("Source, output and report paths must differ")
     source_hash = sha(source)
-    count = convert(source, schema, output)
-    doc, buffer = glb(output)
+    with TemporaryDirectory(prefix='r14_numeric_') as tmp:
+        candidate = Path(tmp) / 'registered.glb'
+        count = convert(source, schema, candidate)
+        doc, buffer = glb(candidate)
     controls = doc["extras"]["v4_numeric_schema"]["controls"]
     specs = json.loads(schema.read_text())
     validated = 0
@@ -43,6 +46,8 @@ def run(source, schema, output, report):
                 validated += 1
     if sha(source) != source_hash:
         raise ValueError("Source GLB changed during registration")
+    # Publish the candidate only after the full binary audit succeeds.
+    candidate.replace(output)
     evidence = {"source_sha256": source_hash, "registered_sha256": sha(output),
                 "registered_controls": count, "validated_mesh_target_pairs": validated,
                 "quality_approved": False, "image_fit_verified": False,
