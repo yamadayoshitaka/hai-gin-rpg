@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {swimTick,SWIM_RULES} from '../ui/swim-survival.mjs';
 const init=()=>({hp:100,stamina:100,alive:true});
 test('swimming drains stamina; shallow water recovers',()=>{
- let s=init();for(let i=0;i<10;i++)s=swimTick(s,{depthM:2,dt:1/2});
+ let s=init();for(let i=0;i<20;i++)s=swimTick(s,{depthM:2,dt:.25});
  assert.equal(s.stamina,80);assert.equal(s.hp,100);
  for(let i=0;i<10;i++)s=swimTick(s,{depthM:0,dt:.25});
  assert.equal(s.stamina,100);
