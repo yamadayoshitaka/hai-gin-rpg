@@ -1,3 +1,9 @@
+## 2026-12-29 — 街道2D→3Dのr26正規ワールド座標接続
+- 前回の2D下書き→GLB検査契約CI run 52528149579 成功、統合 run 52528149590 成功。
+- r26座標定義 dev2/ui/walk-coordinates.mjs の WORLD={columns:40,rows:20,sectorSize:256} を参照。街道2D下書きを実256m/区画へ変換する roadDraftToCanonicalWorld（ba4b6e8a）、GLB検査への接続（3796d8f9）、テスト（c4b0da3f,6fa631fd）。旧2.4m/区画の仮換算は廃止。
+- Pixel端末を保護するためGLB複製は検査用2400本上限。GLB寸法合わせ、地形標高サンプリング、正式2D正本保存、最適化済みInstancedMesh/LOD、公開3D反映は未完了。
+- マネキンの並行開発には変更なし。CI結果は最新版を別途確認する。
+
 ## 2026-12-29 JST — V5 汎用人体マネキン局所制御・位置角度拡張（初期実装／未承認）
 
 - 保護R12 SHA256 9c611f92a6f386d16de7307eb252b749ff630bc5f1149da4dbb51bb6f2f58e66 から v3→precision→Dense を最新コードで再生成し、既知SHA 22ccfd5fdf6435b445beb1263f32b5f8ec3e1539f707382228d81bebf861683f と一致。既存336数値＋21外観制御・12842旧7/10停止履歴は維持。原画SHA bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082。
