@@ -192,8 +192,8 @@ def visible_detail_trial(best,defs,m,extra_ref,trust=.12,sign=1):
     if ap.get("tearbag_anatomical_"+side,{}).get("state")=="measured":
         add(f"detail_tearbag_{side}_center_volume",sign*trust)
         add(f"detail_tearbag_{side}_center_crease",sign*trust)
-    # Use the better observed brow side as a bounded height/outline proposal,
-    # rather than force the less visible silhouette behind the fringe.
+    # Use the higher current brow ROI similarity for a bounded outline trial.
+    # Similarity is not an occlusion confidence; this is only a hypothesis.
     side=max("LR",key=lambda s:ap.get("brow_anatomical_"+s,{}).get("score",0.))
     if ap.get("brow_anatomical_"+side,{}).get("state")=="measured":
         add(f"detail_brow_{side}_arch_thickness",sign*trust)

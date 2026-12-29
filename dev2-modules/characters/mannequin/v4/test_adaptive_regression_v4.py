@@ -31,6 +31,14 @@ class AdaptiveRegressionTests(unittest.TestCase):
         m={"dense_boundary":{"local_residual_ipd":{"1":[.2,0.],"2":[-10,0.]}}}
         v=a.surface_proposal({},definitions,m,response,.35);self.assertGreater(v['lip'],0);self.assertLessEqual(v['lip'],.35)
         self.assertIsNone(a.surface_proposal({},definitions,m,response,.35,"nose"))
+    def test_under_eye_brow_visible_hypothesis_bounded(self):
+        defs={k:{"default":0.,"min":-1.,"max":1.} for k in ("detail_tearbag_R_center_volume","detail_tearbag_R_center_crease","detail_brow_L_arch_thickness","detail_brow_L_tail_thickness")}
+        metric={"appearance":{"regions":{"tearbag_anatomical_R":{"state":"measured","score":.3},"tearbag_anatomical_L":{"state":"measured","score":.6},"brow_anatomical_L":{"state":"measured","score":.7},"brow_anatomical_R":{"state":"unobservable"}}}}
+        out=a.visible_detail_trial({},defs,metric,None,.12,1)
+        self.assertEqual(set(out),set(defs));self.assertTrue(all(0<x<=.12 for x in out.values()))
+        metric["appearance"]["regions"]["tearbag_anatomical_R"]["state"]="unobservable"
+        out=a.visible_detail_trial({},defs,metric,None,.12,-1)
+        self.assertTrue(all(k.startswith("detail_brow") for k in out))
     def test_exact_routing_does_not_reset_other_history(self):
         import image_to_glb as entry
         auth={"base_sha256":"dense_sha"}
