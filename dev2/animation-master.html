@@ -28,16 +28,16 @@ const camera=new THREE.PerspectiveCamera(40,1,0.01,100);camera.position.set(2,1.
 import {PHYSICS_MOTIONS as MOTIONS,motionFactor,missingMotionBones} from './ui/animation-master-physics.mjs';
 let model=null,bones=new Map(),original=new Map(),playing=true,elapsed=0,allowed=new Set();
 const loader=new GLTFLoader();
-function reset(){for(const [name,q] of original)bones.get(name).quaternion.copy(q)}
+function reset(){for(const [bone,q] of original)bone.quaternion.copy(q)}
 function apply(){
  if(!model)return;
  reset();
  const motion=MOTIONS[$('action').value];if(!allowed.has($('action').value))return;
  const factor=motionFactor($('action').value,elapsed);
  for(const [name,angles] of Object.entries(motion.bones)){
-  const bone=bones.get(name);if(!bone)return;
+  const targets=bones.get(name);if(!targets?.length)return;
   const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(...angles.map(v=>v*factor*Number($('amplitude').value))));
-  bone.quaternion.copy(original.get(name)).multiply(delta);
+  for(const bone of targets)bone.quaternion.copy(original.get(bone)).multiply(delta);
  }
 }
 async function init(){
@@ -53,15 +53,14 @@ async function init(){
   try{gltf=await loader.loadAsync('../assets/game/characters/test/commander-female/master.glb')}
   catch(sourceError){throw Error('指揮官の正本GLBを読み込めません: '+sourceError.message)}
   model=gltf.scene;scene.add(model);
-  model.traverse(obj=>{if(obj.isBone){if(bones.has(obj.name))throw Error('同名ボーンが重複: '+obj.name);bones.set(obj.name,obj);original.set(obj.name,obj.quaternion.clone())}});
-  const required=new Set(Object.values(MOTIONS).flatMap(x=>Object.keys(x.bones)));
+  model.traverse(obj=>{if(obj.isBone){if(!bones.has(obj.name))bones.set(obj.name,[]);bones.get(obj.name).push(obj);original.set(obj,obj.quaternion.clone())}});
   const missing=[...new Set([...allowed].flatMap(id=>missingMotionBones(id,new Set(bones.keys()))))];
   if(missing.length)throw Error('必須ボーン不足: '+missing.join(', '));
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   if(size.length()===0)throw Error('モデルの形状が空です');
   const height=Math.max(size.y,1);camera.position.set(center.x+height*.8,center.y+height*.15,center.z+height*1.9);camera.lookAt(center);
   camera.near=.01;camera.far=Math.max(100,height*30);camera.updateProjectionMatrix();
-  status.textContent='モデル読込成功／ボーン '+bones.size+' 本／候補4種類。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
+  status.textContent='モデル読込成功／ボーン名 '+bones.size+' 種／実ボーン '+original.size+' 本／候補4種類。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
  }catch(error){playing=false;status.textContent='検査停止: '+error.message;console.error(error)}
 }
 $('action').onchange=()=>{elapsed=0;apply()};
