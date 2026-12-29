@@ -9,7 +9,7 @@ body{margin:0;background:#0b1421;color:#e9f2ff;font:14px system-ui}header{paddin
 <label>検査アクション<select id="action"><option value="fall">落下</option><option value="land">着地</option><option value="swim">泳ぎ</option><option value="drown">溺死</option></select></label>
 <label>再生速度 <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"><output id="speedValue">1.0</output>倍</label>
 <label>動作振幅 <input id="amplitude" type="range" min="0" max="1.5" step="0.05" value="1"><output id="ampValue">1.00</output></label>
-<button id="play">停止</button><button id="reset">姿勢リセット</button><button id="prev">前フレーム</button><button id="next">次フレーム</button><label>タイムライン <input id="timeline" type="range" min="0" max="1000" step="1" value="0"><output id="timeValue">0.00</output>秒</label><p id="bone-report"></p>
+<button id="play">再生</button><button id="reset">姿勢リセット</button><button id="prev">前フレーム</button><button id="next">次フレーム</button><label>タイムライン <input id="timeline" type="range" min="0" max="1000" step="1" value="0"><output id="timeValue">0.00</output>秒</label><p id="bone-report"></p>
 <p id="status">モデル読込待機</p>
 <p><small>既存GLBの骨格を直接操作してプレビューします。元GLBは変更しません。アクションマスタの候補定義と照合し、骨が欠けていれば再生しません。承認・保存・実運用への自動割当は行いません。</small></p>
 </aside><canvas id="view"></canvas></main>
@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const $=id=>document.getElementById(id),status=$('status');
 const canvas=$('view'),renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x152335);
 scene.add(new THREE.HemisphereLight(0xffffff,0x536079,2));
 const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,6,5);scene.add(light);
@@ -74,20 +74,20 @@ async function init(){
   if(size.length()===0)throw Error('モデルの形状が空です');
   const height=Math.max(size.y,1);camera.position.set(center.x+height*.8,center.y+height*.15,center.z+height*1.9);camera.lookAt(center);
   camera.near=.01;camera.far=Math.max(100,height*30);camera.updateProjectionMatrix();
-  loadReady=true;playing=true;apply();$('play').textContent='停止';
+  loadReady=true;playing=false;elapsed=0;apply();$('play').textContent='再生';
   status.textContent='モデル読込成功／ボーン名 '+bones.size+' 種／実ボーン '+original.size+' 本／スキン '+skins.length+' 個／生成クリップ4種類（未承認）。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
  }catch(error){loadReady=false;playing=false;$('play').textContent='再生';status.textContent='検査停止: '+error.message;console.error(error)}
 }
 $('action').onchange=()=>{elapsed=0;if(loadReady)apply()};
 $('speed').oninput=()=>{$('speedValue').textContent=Number($('speed').value).toFixed(1)};
 $('amplitude').oninput=()=>{$('ampValue').textContent=Number($('amplitude').value).toFixed(2);apply()};
-$('play').onclick=()=>{if(!loadReady)return;playing=!playing;if(playing&&elapsed>=MOTIONS[$('action').value].duration)elapsed=0;$('play').textContent=playing?'停止':'再生'};
+$('play').onclick=()=>{if(!loadReady){status.textContent='再生できません: モデルとボーンの読み込みが完了していません';return}playing=!playing;if(playing&&elapsed>=MOTIONS[$('action').value].duration)elapsed=0;$('play').textContent=playing?'停止':'再生'};
 $('reset').onclick=()=>{playing=false;elapsed=0;reset();$('timeline').value='0';$('timeValue').textContent='0.00';$('play').textContent='再生'};
 $('timeline').oninput=()=>{playing=false;elapsed=MOTIONS[$('action').value].duration*Number($('timeline').value)/1000;$('play').textContent='再生';apply()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{playing=false;elapsed=Math.max(0,Math.min(MOTIONS[$('action').value].duration,elapsed+delta/30));$('play').textContent='再生';apply()};
 let last=performance.now();function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
- const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h&&(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio()))){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  if(playing&&loadReady){elapsed+=dt*Number($('speed').value);const motion=MOTIONS[$('action').value];if(elapsed>=motion.duration){if(motion.loop)elapsed%=motion.duration;else{elapsed=motion.duration;playing=false;$('play').textContent='再生'}}apply()}
  renderer.render(scene,camera)
 }requestAnimationFrame(frame);init();
