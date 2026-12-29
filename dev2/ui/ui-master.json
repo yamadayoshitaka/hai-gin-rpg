@@ -26,7 +26,12 @@
           "radiusM": 2400
         }
       },
-      "defaultMode": "near"
+      "defaultMode": "near",
+      "layout": {
+        "position": "top-right-below-toggle",
+        "avoidOverlap": true,
+        "compact": true
+      }
     },
     "warp": {
       "class": "sr-warp",
@@ -71,8 +76,6 @@
         "alwaysVisible": true
       },
       "hideTargets": [
-        "hud",
-        "help",
         "radar-panel",
         "warp"
       ],
@@ -99,8 +102,20 @@
         "label": "⚔",
         "ariaLabel": "割当アクションを実行",
         "source": "../characters/commander-control-bindings.json",
-        "bindingKey": "actionButton"
+        "bindingKey": "actionButton",
+        "position": "bottom-left-above-joystick"
       }
+    },
+    "performanceOverlay": {
+      "id": "performance",
+      "enabled": true,
+      "metrics": [
+        "fps",
+        "drawCalls",
+        "triangles"
+      ],
+      "position": "top-left",
+      "minimal": true
     }
   },
   "routes": {
