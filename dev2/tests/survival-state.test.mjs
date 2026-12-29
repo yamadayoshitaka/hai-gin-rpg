@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {survivalTick} from '../ui/survival-state.mjs';
+const initial=()=>({hp:100,stamina:100,alive:true});
+test('swimming drains stamina and land recovers',()=>{let s=survivalTick(initial(),{depthM:2,dt:5});assert.equal(s.stamina,80);assert.equal(s.hp,100);s=survivalTick(s,{depthM:0,dt:2});assert.equal(s.stamina,100);});
+test('fractional exhaustion damages only time after exhaustion',()=>{let s=survivalTick({...initial(),stamina:.5},{depthM:2,dt:.25});assert.equal(s.stamina,0);assert.equal(s.hp,98.75);assert.equal(s.motion,'swim');});
+test('long frame accounts for full elapsed time',()=>{let s=survivalTick({...initial(),stamina:1},{depthM:2,dt:2});assert.equal(s.hp,82.5);});
+test('drowning reaches death and remains terminal',()=>{let s=survivalTick(initial(),{depthM:2,dt:40});assert.equal(s.hp,0);assert.equal(s.motion,'death');s=survivalTick(s,{depthM:0,dt:10});assert.equal(s.hp,0);assert.equal(s.alive,false);assert.equal(s.motion,'death');});
+test('boundary and zero drain are deterministic',()=>{let s=survivalTick(initial(),{depthM:1.05,dt:1,rules:{maxStamina:100,drainPerSecond:0,recoverPerSecond:12,drownDamagePerSecond:10,swimDepthM:1.05}});assert.equal(s.hp,100);assert.equal(s.stamina,100);assert.equal(s.swimming,true);});
+test('invalid time is rejected',()=>{assert.throws(()=>survivalTick(initial(),{depthM:2,dt:-1}),RangeError);assert.throws(()=>survivalTick(initial(),{depthM:2,dt:NaN}),RangeError);});
