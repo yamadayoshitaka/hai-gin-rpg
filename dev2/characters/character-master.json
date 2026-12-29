@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "ERD_COMMANDER_FEMALE_001",
+      "name": "女司令官（検査用）",
+      "category": "person",
+      "role": "commander",
+      "status": "prototype_registered_not_quality_approved",
+      "model": {
+        "source": "assets/game/characters/test/commander-female/master.glb",
+        "published": "./characters/commander-female.glb",
+        "format": "glb",
+        "clipInspection": "runtime"
+      },
+      "actionMaster": "./objects/action-master.json",
+      "requestedActions": [
+        "idle",
+        "walk"
+      ],
+      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
+      "controller": "third_person_joystick",
+      "camera": "follow_behind",
+      "notes": "Existing test commander asset. Action master entries are definitions; clip existence must be verified at runtime."
+    }
+  ]
+}
