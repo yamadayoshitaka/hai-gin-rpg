@@ -3,6 +3,7 @@ import {planPolylineGuardrails} from '../dev2-modules/objects/map-tiles/road-gua
 import {validateRoadDraft,roadDraftToCanonicalWorld} from './ui/road-draft.mjs';
 import {WORLD} from './ui/walk-coordinates.mjs';
 import {createTerrainHeightSampler} from './ui/terrain-height-sampler.mjs';
+import {fitGuardrailTemplate} from './ui/road-glb-fit.mjs';
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id),canvas=$('canvas'),renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));const scene=new THREE.Scene();scene.background=new THREE.Color(0x26394b);scene.add(new THREE.HemisphereLight(0xffffff,0x657d95,2.6));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(6,12,5);scene.add(sun);const camera=new THREE.PerspectiveCamera(48,1,.05,1000);camera.position.set(9,7,11);const controls=new OrbitControls(camera,canvas);controls.target.set(0,0,0);controls.update();const loader=new GLTFLoader(),root=new THREE.Group();scene.add(root);let request=0;
 const prefix='../dev2-modules/objects/unified/engine/candidates/';
@@ -15,12 +16,12 @@ async function show(mode){const token=++request;root.clear();$('status').textCon
 if(mode!=='detail'){
  await add(road,o=>{o.position.set(0,0,0)});
  try{
-  const railTemplate=await loadAsset(rail);
+  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const railTemplate=railFit.template;
   if(token!==request)return;
   const plan=planPolylineGuardrails({centerline:[{x:-9,z:-9},{x:-9,z:0},{x:0,z:8},{x:9,z:8}],roadWidthM:4.8,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false}});
   for(const p of plan.placements){
    const instance=railTemplate.clone(true);
-   instance.position.set(p.x,p.y,p.z);instance.rotation.y=p.headingRad;
+   instance.position.set(p.x,p.y,p.z);instance.rotation.y=p.headingRad+(railFit.localSpanAxis==='x'?Math.PI/2:0);
    root.add(instance);loaded++;
   }
   $('status').dataset.guardrailInstances=String(plan.placements.length);
@@ -33,7 +34,7 @@ async function showDraft(){
  let draft;try{const raw=localStorage.getItem('silver-reign-dev2-road-draft-v1');if(!raw)throw Error('街道下書きがありません');draft=validateRoadDraft(JSON.parse(raw));if(!draft.roads.length)throw Error('街道下書きが空です')}catch(e){$('status').textContent='下書き読込不可: '+e.message;return}
  $('status').textContent='2D下書きの仮3D検査: '+draft.roads.length+'本';
  try{
-  const template=await loadAsset(rail);if(token!==request)return;
+  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template;if(token!==request)return;
   let count=0;const origin={x:20*WORLD.sectorSize,z:10*WORLD.sectorSize};
   const worldRoads=roadDraftToCanonicalWorld(draft,WORLD);
   const terrain=await fetch('./erindor-natural-base-placements.json').then(r=>{if(!r.ok)throw Error('地形標高データHTTP '+r.status);return r.json()});
@@ -42,9 +43,9 @@ async function showDraft(){
    const centerline=road.centerline.map(p=>({x:p.x-origin.x,z:p.z-origin.z}));
    const plan=planPolylineGuardrails({centerline,roadWidthM:road.widthM,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false},terrainHeightAt:(x,z)=>sampleHeight(x+origin.x,z+origin.z)});
    if(count+plan.placements.length>2400)throw Error('検査用GLB表示上限2400本を超えます。街道を短くしてください');
-   for(const p of plan.placements){const obj=template.clone(true);obj.position.set(p.x,p.y,p.z);obj.rotation.y=p.headingRad;root.add(obj);count++}
+   for(const p of plan.placements){const obj=template.clone(true);obj.position.set(p.x,p.y,p.z);obj.rotation.y=p.headingRad+(railFit.localSpanAxis==='x'?Math.PI/2:0);root.add(obj);count++}
   }
-  fit(root);$('status').textContent='2D下書き '+draft.roads.length+'道路 / GLB '+count+'本（仮検査のみ・正本保存なし。区画256mのr26正規座標。共有頂点地形の標高に追従。GLBの形状寸法・地面との接触は要検証）';
+  fit(root);$('status').textContent='2D下書き '+draft.roads.length+'道路 / GLB '+count+'本（仮検査のみ・正本保存なし。区画256mのr26正規座標。共有頂点地形の標高に追従。GLB底面を標高へ整列、全体寸法は検査用補正。衝突・接地品質は要検証）';
  }catch(e){$('status').textContent='3D下書き表示失敗: '+e.message}
 }
 $('draft').onclick=showDraft;
