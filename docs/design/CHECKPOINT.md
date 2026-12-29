@@ -1,3 +1,13 @@
+## 2026-12-29 16:37 JST / 高思考引き継ぎCHECKPOINT（V4独立制御）
+- **今回の実装**: `dev2-modules/characters/mannequin/v4/numeric/classify_morph_overlap.py` を fail-closed 化（コミット `f2a54d08`）。入力 `per_control`・group集計・top pairsの制御名・共有頂点数を検証し、グループ別合計が総数と異なる場合は明示拒否。分類は優先度のみで、独立性の承認は常にfalse。
+- **今回のテスト追加**: `numeric/test_classify_morph_overlap.py`（`b2b26dce`）、6件（分類の左右対称性、3カテゴリ集計、件数不一致拒否、未知制御拒否、頂点数不正拒否、グループ名不正拒否）。
+- **ローカル実データ再検証**: `/mnt/data/mannequin_v4_179_full_morph_audit.json` をPythonで再集計。179制御、共有9,718件 = 高優先841 + 顔内2,466 + その他6,411、無効/非有限変位リストは空。PASS。**GitHub版Pythonユニットテストの実行は未確認**（GitHub Actionsは明示許可まで禁止）。
+- **監査対象の限定**: 未承認ZIP `mannequin-v4-structure-unapproved.zip` の179制御モデル。SHA256 `d981e9cbd3d5d262d0d3ec176a01169baca1b7d84784a5e569c8fffd4962e881`。180制御の共通原本とは別。19件の片方向制御は仕様照合済みで、必須端点339件の欠損0。
+- **重要な未解決**: 841件は顔制御と胴体制御が同一頂点を共有する*組合せ数*であり、不正件数ではない。眼付近1587頂点における胴体縦スケール正方向はほぼ一様な頭部追従、負方向は最大残差約1.48mm。顔の部位マスクと局所変形ヤコビアンに基づく意味判定が必要。目・鼻・口の形状パラメータとトポロジーの改修は未完。
+- **次回作業順**: (1) GitHub版単体テストのオフライン実行環境整備と6テスト実行 (2) 841件の実座標×変位方向の局所マスク検証と誤連動候補の抽出 (3) 目鼻口の左右・XYZ・輪郭制御の不足差分を棚卸し (4) 原本180制御GLBを特定しSHA固定 (5) fail-closed複合変形と画像投影回帰 (6) 合格後のみCI統合公開。独立ジョブは並列化し、実装・テスト・結果をCHECKPOINTとDETAIL-DESIGNに毎回追記。
+- **受入状況**: 統合80工程の正式完了0/80。A03/A04/H04の検査基盤のみ部分着手。正式品質基準は緩和しない。旧DEV/STAGE/PROD/MAIN/OW変更禁止。GitHub Actions未起動。コミットはすべて `dev2-objects` の `[skip ci]`。
+- **ローカル成果物**: `mannequin_v4_179_full_morph_audit.json`, `mannequin_v4_179_overlap_triage.json`, `mannequin_v4_179_cross_region_geometry.json`, `mannequin_v4_eye_torso_deformation.json`。新しいチャットでファイルが見えない場合はGitHubのこのCHECKPOINTを正本とし、存在しないローカルファイルを検証済み扱いしない。
+
 ## 2026-12-29 エリンドル800区画・全78素材の制作定義と10工程台帳
 - 設計書 `docs/design/ERINDOR-800-TILE-PRODUCTION-PLAN.md` を新規登録（コミット `9b2d2cdd`）。既存78定義を用途別に分離し、地表16はPBR、地形13は共通ベース、流水11・道路10はASSY、植生10・自然物8・人工構造物10は独立オブジェクトとする。
 - 台帳 `dev2-modules/objects/erindor-800-tile-production-tracker-v1.json` を新規登録（コミット `141a18bb`）。78件にID、日本語名、工程依存、QA、承認状態を設定。工程P0〜P9の10段階を定義。
