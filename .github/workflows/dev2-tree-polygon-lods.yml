@@ -38,7 +38,14 @@ jobs:
             "$BLENDER_PY" -m pip install --break-system-packages numpy
           fi
           # Blender ignores user/site Python paths unless system environment is enabled.
+          # Debian/Ubuntu Blender overrides sys.path even with system-env enabled.
+          # Point Blender explicitly at the installed NumPy site-packages directory.
+          NUMPY_SITE=$("$BLENDER_PY" -c 'import numpy,pathlib; print(pathlib.Path(numpy.__file__).resolve().parent.parent)')
+          test -d "$NUMPY_SITE/numpy"
+          echo "NumPy package directory: $NUMPY_SITE"
+          export PYTHONPATH="$NUMPY_SITE:${PYTHONPATH:-}"
           blender -b --python-use-system-env --python-exit-code 1 --python-expr 'import numpy; print("NumPy:",numpy.__version__)'
+          echo "PYTHONPATH=$PYTHONPATH" >> "$GITHUB_ENV"
           blender --version | head -n 2
       - name: Generate mid and far GLBs from registered source meshes
         run: |
