@@ -677,20 +677,6 @@
       "path": "map-studio/rebuild-sector-008.html"
     },
     {
-      "id": "objects/map-studio/erindor-2d",
-      "path": "map-studio/erindor-2d.html",
-      "label": "erindor-2d.html",
-      "components": [],
-      "registrationStatus": "registered-inspection-only"
-    },
-    {
-      "id": "objects/map-studio/erindor-3d",
-      "path": "map-studio/erindor-3d.html",
-      "label": "erindor-3d.html",
-      "components": [],
-      "registrationStatus": "registered-inspection-only"
-    },
-    {
       "id": "objects/map-tiles/common-terrain-base/approved-instance-preview",
       "path": "map-tiles/common-terrain-base/approved-instance-preview.html",
       "label": "共通地形ベース検査",
