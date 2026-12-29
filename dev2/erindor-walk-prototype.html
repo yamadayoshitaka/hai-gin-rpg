@@ -244,6 +244,15 @@ const worldBounds={minX:2,maxX:cols*size-2,minZ:2,maxZ:rows*size-2};
 const control=bindingMaster.profiles.test;
 // HP is a gameplay definition only; combat/damage and fall damage remain disabled.
 const playerVitals={hp:100,maxHp:100,alive:true};
+const testAvatarProfile={
+ id:'SR_TEST_COMMANDER_001',role:'test-avatar',name:'試験用女司令官',
+ level:1,stats:{maxHp:100,hp:100},physics:{
+ gravityMps2:9.81,terminalVelocityMps:52,walkableSlopeDeg:40,
+ slideSlopeDeg:48,fallDamageEnabled:false,collisionRadiusM:.48
+ },controls:{movementProfile:'test',camera:'third-person'}
+};
+let avatarGroundY=null,avatarVerticalVelocity=0,avatarAirborne=false;
+
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.06);
@@ -295,7 +304,7 @@ function animate(){
  // Uphill resistance; downhill acceleration; slopes steeper than 48 degrees cause sliding.
  const uphillFactor=slopeDeg>0?THREE.MathUtils.lerp(1,.22,THREE.MathUtils.smoothstep(slopeDeg,0,40)):1;
  const downhillFactor=slopeDeg<0?THREE.MathUtils.lerp(1,1.5,THREE.MathUtils.smoothstep(-slopeDeg,0,38)):1;
- const steepDescent=slopeDeg < -48;
+ const steepDescent=slopeDeg < -testAvatarProfile.physics.slideSlopeDeg;
  const multiplier=uphillFactor*downhillFactor;
  const motion={...candidate,x:THREE.MathUtils.clamp(x+(candidate.x-x)*multiplier,worldBounds.minX,worldBounds.maxX),z:THREE.MathUtils.clamp(z+(candidate.z-z)*multiplier,worldBounds.minZ,worldBounds.maxZ)};
  if(steepDescent){motion.x=candidate.x;motion.z=candidate.z;motion.falling=true;}
@@ -321,7 +330,19 @@ function animate(){
    // Terrain height under the entire footprint, not just the avatar center.
     const footprint=.48;
     const groundY=Math.max(h,height(x-footprint,z-footprint),height(x+footprint,z-footprint),height(x-footprint,z+footprint),height(x+footprint,z+footprint));
-    avatarRoot.position.set(x,groundY+.025,z);
+    // Integrate gravity separately from horizontal movement. Ground contact
+    // uses the same footprint as the avatar to avoid sinking into slopes.
+    if(avatarGroundY===null)avatarGroundY=groundY;
+    if(groundY>avatarGroundY){
+      avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;
+    }else{
+      avatarVerticalVelocity=Math.max(-testAvatarProfile.physics.terminalVelocityMps,
+        avatarVerticalVelocity-testAvatarProfile.physics.gravityMps2*dt);
+      avatarGroundY=Math.max(groundY,avatarGroundY+avatarVerticalVelocity*dt);
+      avatarAirborne=avatarGroundY>groundY+.04;
+      if(!avatarAirborne)avatarVerticalVelocity=0;
+    }
+    avatarRoot.position.set(x,avatarGroundY+.025,z);
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
@@ -329,7 +350,7 @@ function animate(){
    if(mixer)mixer.update(dt);
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
- const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
+ const pose=cameraPose(x,z,avatarGroundY??h,viewHeading,cameraDistance,pitch);
  // Sun position is updated from the accelerated game clock above.
   stars.position.set(x,h,z);cloudGroup.position.set(x,0,z);
   camera.position.set(pose.position.x,pose.position.y,pose.position.z);
