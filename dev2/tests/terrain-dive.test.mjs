@@ -17,3 +17,8 @@ test('seabed blocks diving through the registered terrain',()=>{
  for(let i=0;i<100;i++){r=stepDive({...state,y,dt:0.1,diving:true});y=r.y}
  assert.equal(y,-17.85);
 });
+
+test('death underwater preserves depth rather than teleporting to surface',()=>{
+ const r=stepDive({...state,y:-11,dt:0.1,diving:false,alive:false});
+ assert.equal(r.y,-11);assert.equal(r.submerged,true);
+});
