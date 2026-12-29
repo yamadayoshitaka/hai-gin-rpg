@@ -43,6 +43,22 @@ for item in rows:
                 assert len(raw)>=12 and raw[:4]==b'glTF', (ident,level)
                 assert struct.unpack('<II',raw[4:12])==(2,len(raw)), (ident,level)
             continue
+        if item.get('assetType') == 'pbr_surface':
+            # PBR-only candidates intentionally have no GLB or candidateMetadata.
+            # Keep provisional status separate from formal visual approval.
+            assert item.get('temporaryApproval') is True and item.get('placementReady') is True, ident
+            assert item.get('approved') is False and item.get('photorealApproved') is False, ident
+            maps=item.get('pbrMaps',{})
+            assert set(maps)=={'baseColor','normal','roughness'}, ident
+            for channel,ref in maps.items():
+                assert isinstance(ref,str) and ref.startswith('map-tiles/terrain-pbr/'), (ident,channel)
+                assert '..' not in ref and ref.endswith(('.png','.webp')), (ident,channel)
+                physical=(root/ref).resolve()
+                assert physical.is_relative_to(root) and physical.is_file(), (ident,channel)
+                raw=physical.read_bytes()
+                valid=(len(raw)>=24 and raw[:8]==bytes.fromhex('89504e470d0a1a0a')) if ref.endswith('.png') else (len(raw)>=32 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP')
+                assert valid, (ident,channel)
+            continue
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
         assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident
