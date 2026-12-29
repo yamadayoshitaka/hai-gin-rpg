@@ -26,6 +26,10 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y blender
           fi
+          if ! blender -b --python-expr 'import numpy; print(numpy.__version__)' >/dev/null 2>&1; then
+            sudo apt-get install -y python3-numpy
+          fi
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
           blender --version | head -n 2
       - name: Generate mid and far GLBs from registered source meshes
         run: |
