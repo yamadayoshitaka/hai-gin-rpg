@@ -17,9 +17,10 @@ def installed_base(source,cache):
     sys.path.insert(0,str(ROOT/"numeric"))
     from audit_anatomy_glb_v4 import glb
     doc,b=glb(source)
-    extended=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")=="face-controls-v1"
+    extension=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")
     del doc,b
-    if extended:return source
+    if extension=="face-controls-v2":return source
+    if extension=="face-controls-v1":raise ValueError("Unsafe legacy face-controls-v1; install the original protected common GLB")
     version=digest(ROOT/"numeric"/"complete_face_controls.py")[:12]
     fingerprint=digest(source)
     root=Path(cache)/f"{fingerprint}-{version}";root.mkdir(parents=True,exist_ok=True)
@@ -60,3 +61,4 @@ def main():
 if __name__=="__main__":
     # The existing numeric modules use standalone imports; set path before they load.
     raise SystemExit(main())
+

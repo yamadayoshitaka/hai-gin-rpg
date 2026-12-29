@@ -26,16 +26,40 @@ def append_delta(doc, buf, mesh, name, delta):
     names=mesh.setdefault("extras",{}).setdefault("targetNames",[])
     mesh.setdefault("weights",[0.]*len(names)).append(0.);names.append(name)
 
+# Hair strands are narrow ribbons; nearest-vertex blend changes the gradient
+# abruptly on adjacent vertices and can reverse faces. Global head-width
+# changes require one continuous horizontal affine transform on every strand.
+# Derive it from the actual upper scalp, never hard-code a character identity.
+def scalp_width_follow(body, delta, vertices):
+    scalp=body[:,1] >= float(body[:,1].max())-.08
+    x=body[scalp,0].astype(float)
+    if len(x)<40 or np.ptp(x)<.03:
+        raise ValueError("Insufficient scalp samples for head-width attachment")
+    fit=np.column_stack((x,np.ones_like(x)))
+    a,c=np.linalg.lstsq(fit,delta[scalp,0],rcond=None)[0]
+    residual=delta[scalp].astype(float).copy()
+    residual[:,0]-=fit@np.array([a,c])
+    error=float(np.linalg.norm(residual,axis=1).max())
+    if not np.isfinite([a,c,error]).all() or abs(a)>.5 or error>.001:
+        raise ValueError("Scalp width is not a supported affine field")
+    out=np.zeros_like(vertices,dtype=float)
+    out[:,0]=a*vertices[:,0]+c
+    return out,{"scalp_samples":int(scalp.sum()),"slope":float(a),
+                "offset_m":float(c),"maximum_scalp_residual_m":error}
+
 def complete(source,output,report):
     source,output,report=map(Path,(source,output,report))
     if len({p.resolve() for p in (source,output,report)})!=3 or output.exists() or report.exists():
         raise ValueError("Use new, separate output and report paths")
     original=digest(source);doc,b=glb(source);buf=bytearray(b)
-    defs=doc["extras"]["v4_numeric_schema"]["controls"]
+    schema=doc["extras"]["v4_numeric_schema"]
+    if schema.get("compatibility_extension") in ("face-controls-v1","face-controls-v2"):
+        raise ValueError("Use the original protected pre-extension numeric common GLB")
+    defs=schema["controls"]
     meshes={n["name"]:doc["meshes"][n["mesh"]] for n in doc["nodes"] if "mesh" in n}
     pos={n:read(doc,b,m["primitives"][0]["attributes"]["POSITION"]).astype(float) for n,m in meshes.items()}
     body=pos["ContinuousBody"];tree=cKDTree(body)
-    registered={};skipped={}
+    registered={};skipped={};transfer_evidence={}
     used={(n,t) for a in defs.values() if a["type"]=="morph" for n in a["nodes"] for t in a["targets"]}
     def register(key,nodes,targets,group,method):
         if key in defs:return
@@ -72,26 +96,33 @@ def complete(source,output,report):
                 if n in nodes or n=="ContinuousBody":continue
                 if not n.startswith(("Eyeball_","Eyebrow_","Lashes_","Hair_","Lower_Tooth_","Upper_Tooth_","Tongue")):continue
                 if any(t in m.get("extras",{}).get("targetNames",[]) for t in targets):continue
-                dist,idx=tree.query(pos[n],k=4)
-                w=1/np.maximum(dist,1e-5)**2;w/=w.sum(1,keepdims=True)
-                follow=[np.einsum("ij,ijk->ik",w,x[idx]) for x in deltas]
+                if key=="head_width" and n.startswith("Hair_"):
+                    pairs=[scalp_width_follow(body,x,pos[n]) for x in deltas]
+                    follow=[a for a,_ in pairs]
+                    transfer_evidence[n]={"control":key,"method":"scalp_affine_width",
+                                          "endpoints":[r for _,r in pairs]}
+                else:
+                    dist,idx=tree.query(pos[n],k=4)
+                    w=1/np.maximum(dist,1e-5)**2;w/=w.sum(1,keepdims=True)
+                    follow=[np.einsum("ij,ijk->ik",w,x[idx]) for x in deltas]
                 if min(np.max(np.abs(x)) for x in follow)<=1e-7:continue
                 for t,x in zip(targets,follow):append_delta(doc,buf,m,t,x)
                 nodes.append(n)
         register(key,nodes,targets,group,"native_target_and_attachment_transfer" if attach else "native_target")
-    def generated(key, group, deltas):
+    def generated_pair(key, group, delta_pairs):
         if key in defs:return
         targets=[key+"__MIN",key+"__MAX"]
-        for n,a in deltas.items():
+        for n,pair in delta_pairs.items():
             m=meshes[n];p=m["primitives"][0];tri=read(doc,b,p["indices"]).reshape(-1,3);cr,ar=directions(tri,pos[n]);ok=ar>5e-11
-            # Local endpoint guard: no flips or area collapse on either side.
-            for sign in (-1,1):
-                cr2,ar2=directions(tri,pos[n]+sign*a)
+            for a in pair:
+                cr2,ar2=directions(tri,pos[n]+a)
                 if np.any(np.sum(cr[ok]*cr2[ok],axis=1)<0) or np.any(ar2[ok]<.32*ar[ok]):
                     skipped[key]="endpoint geometry guard";return
-        for n,a in deltas.items():
-            for t,sign in zip(targets,(-1,1)):append_delta(doc,buf,meshes[n],t,sign*a)
-        register(key,list(deltas),targets,group,"local_geometry")
+        for n,pair in delta_pairs.items():
+            for t,a in zip(targets,pair):append_delta(doc,buf,meshes[n],t,a)
+        register(key,list(delta_pairs),targets,group,"local_geometry")
+    def generated(key, group, deltas):
+        generated_pair(key,group,{n:(-a,a) for n,a in deltas.items()})
     for key,stem in {"head_width":"head-scale-horiz","head_height":"head-scale-vert","head_depth":"head-scale-depth","forehead_height":"forehead-scale-vert","forehead_projection":"forehead-trans","temple_width":"forehead-temple"}.items():
         native(key,stem,"頭部",attach=True)
     for key,stem in {"neck_width":"neck-scale-horiz","neck_depth":"neck-scale-depth","neck_length":"neck-scale-vert","neck_offset_x":"neck-trans","neck_offset_z":"neck-trans-down-up","neck_offset_depth":"neck-trans-backward-forward","neck_back_depth":"neck-back-scale-depth"}.items():
@@ -104,8 +135,28 @@ def complete(source,output,report):
         for k in ("height","width","arch","tilt","horizontal"):
             native("brow_"+s+"_"+k,"browfit_"+s+"_"+k,"眉")
         native("brow_"+s+"_ridge","eye_"+s+"_brow_ridge_volume","眉")
-        native("globe_"+s+"_offset_x",s.lower()+"-eye-trans","目")
-        native("globe_"+s+"_offset_z",s.lower()+"-eye-trans-down-up","目")
+        # Legacy globe translations contain nonzero teeth, tongue and lower
+        # body displacements. Preserve those raw targets, but never bind
+        # them as an independent eye position control.
+        eye="Eyeball_"+s;center=(pos[eye].min(0)+pos[eye].max(0))/2
+        em=meshes[eye];ep=em["primitives"][0];en=em["extras"]["targetNames"]
+        for key,stem,axis in (("offset_x",s.lower()+"-eye-trans",0),
+                              ("offset_z",s.lower()+"-eye-trans-down-up",1)):
+            vectors=[]
+            for tag in ("__MIN","__MAX"):
+                delta=read(doc,b,ep["targets"][en.index(stem+tag)]["POSITION"])
+                # Exact native globe translation along the intended axis;
+                # remove legacy off-axis leakage, preserve directional extent.
+                vector=np.zeros(3);vector[axis]=float(np.median(delta[:,axis]))
+                if abs(vector[axis])<1e-7:raise ValueError("Empty eye translation "+stem+tag)
+                vectors.append(vector)
+            pairs={}
+            for n in ("ContinuousBody",eye,"Lashes_upper_"+s,"Lashes_lower_"+s):
+                r=np.linalg.norm(pos[n]-center,axis=1)
+                fall=np.clip((.030-r)/.014,0,1);fall=fall*fall*(3-2*fall)
+                if n==eye:fall[:]=1
+                pairs[n]=tuple(fall[:,None]*v for v in vectors)
+            generated_pair("globe_"+s+"_"+key,"目",pairs)
         brow="Eyebrow_"+s;v=pos[brow]
         # Thickness across each hair strand, not a global translation.
         center=np.median(v[:,1]);delta=np.zeros_like(v);delta[:,1]=(v[:,1]-center)*.12
@@ -124,7 +175,7 @@ def complete(source,output,report):
                 else:a=np.zeros_like(q);a[:,axis]=.0005*fall
                 if np.max(np.abs(a))>1e-7:ds[n]=a
             if eye in ds and "ContinuousBody" in ds:generated("globe_"+s+"_"+key,"目",ds)
-    doc["extras"]["v4_numeric_schema"]["compatibility_extension"]="face-controls-v1"
+    doc["extras"]["v4_numeric_schema"]["compatibility_extension"]="face-controls-v2"
     if digest(source)!=original:raise ValueError("Original changed")
     output.parent.mkdir(parents=True,exist_ok=True)
     tmp=output.with_suffix(".tmp.glb")
@@ -139,7 +190,7 @@ def complete(source,output,report):
     finally:
         tmp.unlink(missing_ok=True)
     evidence={"source_sha256":original,"output_sha256":digest(output),"original_unchanged":True,
-              "control_count":len(defs),"new_control_count":len(registered),"registered":registered,"skipped":skipped,
+              "control_count":len(defs),"new_control_count":len(registered),"registered":registered,"skipped":skipped,"attachment_transfer":transfer_evidence,
               "mesh_count":a["meshes"],"bone_count":a["bones"],"triangle_count":a["triangles"],"structural_errors":a["errors"],
               "fit_verified":False,"approved":False}
     report.write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
@@ -149,3 +200,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("source","output","report"):p.add_argument(k,type=Path)
     a=p.parse_args();r=complete(a.source,a.output,a.report);print({k:v for k,v in r.items() if k not in ("registered",)})
+

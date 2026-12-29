@@ -1,3 +1,12 @@
+## 2026-12-29 16:52 JST V4 180制御実GLB修正・再監査（第1チェックポイント）
+- 開始HEAD `2d007966e274f4583cfb07011e54bdcd1d37bc7d`。R12保護原本 Library ID `libfile_90b6d50acbac8191bde5944a91ad16f4`、SHA256 `9c611f92a6f386d16de7307eb252b749ff630bc5f1149da4dbb51bb6f2f58e66` を再取得し、180制御v1 SHA `c518e4aab07775064e5f63d712f617389fa353eb79a9bc6efef91917fd06e8a4` を再現。179制御別候補の履歴と混同しない。R14原本は未回収。
+- 旧8形状軸＋虹彩2軸の実試験で縮小32.768%となった原因は head_width の Hair_R9_crown 3三角反転。9髪メッシュへの頭幅追従を近傍4点補間から頭皮220頂点由来の連続横幅アフィン変形に改修。頭皮最大近似残差0.655mm。元の8軸/虹彩2軸 test を同値で再実行し、指定変位100%、面積比0.914125以上・反転0・歯外部露出0。旧安全基準0.32変更なし。
+- 4眼球XY位置（schema名offset_x/offset_z）旧ネイティブ形状に歯・舌最大0.827mm、眼球中心30mm外の皮膚最大2.153mmの変位漏れを確認。ネイティブ眼球の軸方向移動量を保持し、眼球・局所皮膚・同側上下まつ毛だけに連続局所モーフを新設。4軸の口腔・30mm外皮膚・反対側体表の端点変位実測0mm。旧生モーフ／原本は保護。
+- 修正後の派生共通180制御（163形状、16虹彩、1材質）SHA256 `f5910a2854f10b3d72cc503ba7af460f1744eaa811aa296e3cff7b3266b6a8d8`。47 meshes/163 bones/383236 triangles、構造エラー0。複合GLB実体Blender 4.3.2再読込3578 shape keys/欠落0/最大weight誤差2.683e-9。旧v1キャッシュは再利用禁止、保護原本からv2を再生成。
+- `numeric/audit_numeric_ranges.py`：163形状×4値＝652単独状態を検査。144軸は全4値の三角検査通過、19軸は端点等で不合格（頭幅/高さ/奥行き/額高さ/額突出/こめかみの6軸は±0.12付近にも不合格あり）。全範囲・複合・接触・写実合格を主張しない。眼球分離証拠を含む `numeric-control-repair-evidence.json` を保存。単体29件PASS。
+- MediaPipe 0.10.21隔離環境で導入・実API確認。画像12967.webpの画像のみ入力回帰（1回×最大3候補、64 samples）をローカル実行中。12842の過去5回履歴をリセットしない。未承認結果／Actions未起動、旧枝・原本不変。
+- 正式工程A01/A02/A05の3/80を証拠確定（現在対象はR12由来180候補、R14原本の別系統は未回収）。次: 19軸の部位別トポロジー及び追従を修正し、画像処理結果・生え際可視性・目鼻口輪郭のスコアを追記。次回再生成は protected R12 common + numeric/complete_face_controls.py、形状検査は numeric/audit_numeric_ranges.py、眼球分離は numeric/audit_eye_isolation.py。原画・GLBはGitHubへ追加しない。正式承認・公開は未実施。
+
 ## 2026-12-29 16:37 JST / 高思考引き継ぎCHECKPOINT（V4独立制御）
 - **今回の実装**: `dev2-modules/characters/mannequin/v4/numeric/classify_morph_overlap.py` を fail-closed 化（コミット `f2a54d08`）。入力 `per_control`・group集計・top pairsの制御名・共有頂点数を検証し、グループ別合計が総数と異なる場合は明示拒否。分類は優先度のみで、独立性の承認は常にfalse。
 - **今回のテスト追加**: `numeric/test_classify_morph_overlap.py`（`b2b26dce`）、6件（分類の左右対称性、3カテゴリ集計、件数不一致拒否、未知制御拒否、頂点数不正拒否、グループ名不正拒否）。
