@@ -155,8 +155,52 @@ oceanMesh.position.set(cols*size/2,coastBase.seaLevelM,rows*size/2);oceanMesh.re
 // region C and lower mountain B; avoid steep cliffs and snowy summit ridges.
 // Forest instances are generated exclusively from layer 3 of each terrain-base
 // placement, never from a parallel region-based object placement system.
-// Layer-3 vegetation is rendered only from verified registry GLB assets.
-// No procedural tree fallback: missing/unregistered models remain absent.
+// Registry is the sole authority: no synthetic fallback or unregistered asset.
+const treeRegistry=await fetch('./objects/registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('registry unavailable');return r.json()});
+const treeAssetIds=[...new Set(bases.basePlacements.flatMap(b=>(b.surfaceObjectPlacements||[]).map(p=>p.assetId)))];
+const verifiedTreeAssets=new Map();
+for(const assetId of treeAssetIds){
+ const entry=treeRegistry.items.find(i=>i.id===assetId);
+ if(!entry||!entry.temporaryApproval||!entry.placementReady||!entry.candidateModel){console.warn('Tree placement skipped: invalid registry asset',assetId);continue}
+ const modelPath='./objects/'+entry.candidateModel;
+ try{
+  const response=await fetch(modelPath,{method:'HEAD',cache:'no-store'});
+  if(!response.ok)throw Error('GLB missing '+response.status);
+  const model=await new GLTFLoader().loadAsync(modelPath);
+  verifiedTreeAssets.set(assetId,model.scene);
+ }catch(error){console.warn('Tree placement skipped: missing GLB',assetId,error)}
+}
+for(const [assetId,template] of verifiedTreeAssets){
+ const sites=[];
+ for(const base of bases.basePlacements){
+  const layer=base.layerStack?.find(l=>l.type==='base_surface_objects'&&l.enabled);
+  if(!layer)continue;
+  for(const placement of base.surfaceObjectPlacements||[]){
+   if(placement.assetId!==assetId||placement.approval!=='provisional')continue;
+   let seed=placement.seed>>>0;
+   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+   const [sx,sz]=base.geometry.gridIndex,uv=placement.placementRegionUV||[.1,.1,.9,.9];
+   for(let k=0;k<placement.countCandidates;k++){
+    const x=(sx+uv[0]+rand()*(uv[2]-uv[0]))*size,z=(sz+uv[1]+rand()*(uv[3]-uv[1]))*size,y=baseHeightAt(x,z);
+    const slope=Math.atan(Math.hypot(baseHeightAt(x+3,z)-baseHeightAt(x-3,z),baseHeightAt(x,z+3)-baseHeightAt(x,z-3))/6)*180/Math.PI;
+    if(y<=coastBase.seaLevelM+2||slope>placement.slopeLimitDeg)continue;
+    sites.push({x,y,z,scale:.8+rand()*.5,angle:rand()*Math.PI*2});
+   }
+  }
+ }
+ template.updateMatrixWorld(true);
+ template.traverse(node=>{
+  if(!node.isMesh||!node.geometry||!node.material)return;
+  const instanced=new THREE.InstancedMesh(node.geometry,node.material,sites.length);
+  const m=new THREE.Matrix4(),root=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3();
+  for(let i=0;i<sites.length;i++){
+   const p=sites[i];pos.set(p.x,p.y,p.z);rot.setFromAxisAngle(new THREE.Vector3(0,1,0),p.angle);scale.setScalar(p.scale);
+   root.compose(pos,rot,scale);m.multiplyMatrices(root,node.matrixWorld);instanced.setMatrixAt(i,m);
+  }
+  instanced.instanceMatrix.needsUpdate=true;instanced.frustumCulled=false;scene.add(instanced);
+ });
+}
+
 // Shallow puddles: only wet weather, low-slope local depressions, conforming to terrain surface.
 const puddleGeometry=new THREE.BufferGeometry(),puddleVertices=[];const puddleRadius=4;
 for(let sz=0;sz<rows;sz++)for(let sx=0;sx<cols;sx++){
