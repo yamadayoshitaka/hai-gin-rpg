@@ -27,6 +27,9 @@ REQUIRED = {"spine03","spine04","upperarm01L","upperarm01R",
             "upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"}
 
 def build(source, output):
+    # Validate the real source GLB before launching an expensive Blender import.
+    from preflight_commander_physics import inspect
+    inspect(source)
     import bpy
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
