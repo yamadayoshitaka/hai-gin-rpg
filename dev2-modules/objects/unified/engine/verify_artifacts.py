@@ -7,7 +7,12 @@ assert rows and len(rows)==len({x['id'] for x in rows}), 'empty/duplicate regist
 for item in rows:
     ident=item['id']
     if item.get('categoryId')=='map_tile' and item.get('status')=='candidate':
-        assert item.get('approved') is False and item.get('viewerEnabled') is True, ident
+        assert item.get('approved') is False, ident
+        if item.get('assetType') != 'pbr_surface':
+            assert item.get('viewerEnabled') is True, ident
+        else:
+            # Surface-only candidates have no standalone GLB viewer.
+            assert item.get('viewerEnabled') is False, ident
         # Inactive revision candidates are review-only; never activate them for 2D placement.
         if ident.endswith('_REVISION'):
             assert item.get('active') is False, ident
