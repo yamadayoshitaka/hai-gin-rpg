@@ -62,7 +62,9 @@ def audit(path, epsilon=1e-8):
                 supports[key][node] = set(np.flatnonzero(mask).tolist())
                 if not supports[key][node]:
                     errors.append(f"{key}: zero-effect control {node}")
-    per_control = {key: {node: len(vertices) for node, vertices in sorted(node_map.items())}\n                   for key, node_map in sorted(supports.items())}\n    overlaps = []
+    per_control = {key: {node: len(vertices) for node, vertices in sorted(node_map.items())}
+                   for key, node_map in sorted(supports.items())}
+    overlaps = []
     keys = sorted(supports)
     for i, left in enumerate(keys):
         for right in keys[i + 1:]:
@@ -74,7 +76,8 @@ def audit(path, epsilon=1e-8):
                                      "shared_vertices": shared})
     return {"glb": str(path), "morph_controls": len(keys),
             "errors": errors, "overlap_pairs": len(overlaps),
-            "overlaps": overlaps, "per_control_changed_vertices": per_control,\n            "pass_structural": not errors,
+            "overlaps": overlaps, "per_control_changed_vertices": per_control,
+            "pass_structural": not errors,
             "independence_approved": False,
             "note": "Overlap requires semantic review; no automatic independence approval."}
 
