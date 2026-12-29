@@ -12,8 +12,9 @@ export function stepWaterVitals(state,{dt,swimming,submerged,exerting=false}){
   stamina=clamp(stamina-(exerting?8:3)*dt,maxStamina);
  }else stamina=clamp(stamina+12*dt,maxStamina);
  if(submerged){
+  const noAirSeconds=Math.max(0,dt-air);
   air=clamp(air-dt,maxAir);
-  if(air===0)hp=clamp(hp-15*dt,maxHP);
+  if(noAirSeconds>0)hp=clamp(hp-15*noAirSeconds,maxHP);
  }else air=clamp(air+10*dt,maxAir);
  return {stamina,air,hp,drowned:hp===0,exhausted:stamina===0};
 }
