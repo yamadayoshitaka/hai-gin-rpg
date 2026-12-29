@@ -26,7 +26,8 @@ const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,6,5);sce
 const grid=new THREE.GridHelper(8,16,0x5e7792,0x35465a);scene.add(grid);
 const camera=new THREE.PerspectiveCamera(40,1,0.01,100);camera.position.set(2,1.7,4);
 import {PHYSICS_MOTIONS as MOTIONS,motionFactor,missingMotionBones} from './ui/animation-master-physics.mjs';
-let model=null,bones=new Map(),original=new Map(),playing=false,elapsed=0,allowed=new Set(),loadReady=false;
+import {buildCandidateClips} from './ui/animation-master-clip-builder.mjs';
+let model=null,bones=new Map(),original=new Map(),playing=false,elapsed=0,allowed=new Set(),loadReady=false,clipReport=null;
 const loader=new GLTFLoader();
 function reset(){for(const [bone,q] of original)bone.quaternion.copy(q)}
 function apply(){
@@ -64,12 +65,17 @@ async function init(){
   if(!skins.length)throw Error('スキニングメッシュが存在しません');
   const invalid=skins.map((mesh,i)=>({i,missing:[...new Set(Object.values(MOTIONS).flatMap(m=>Object.keys(m.bones)))].filter(name=>!mesh.skeleton.bones.some(b=>b.name===name))})).filter(x=>x.missing.length);
   if(invalid.length)throw Error('スキン別ボーン不足: '+JSON.stringify(invalid));
+  clipReport=buildCandidateClips(THREE,model);
+  if(Object.keys(clipReport.clips).length!==4)throw Error('クリップ生成失敗: '+JSON.stringify(clipReport.missing));
+  for(const [id,clip] of Object.entries(clipReport.clips)){
+   if(clip.tracks.length<4||clip.validate()===false)throw Error('生成クリップが不正: '+id);
+  }
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   if(size.length()===0)throw Error('モデルの形状が空です');
   const height=Math.max(size.y,1);camera.position.set(center.x+height*.8,center.y+height*.15,center.z+height*1.9);camera.lookAt(center);
   camera.near=.01;camera.far=Math.max(100,height*30);camera.updateProjectionMatrix();
   loadReady=true;playing=true;apply();$('play').textContent='停止';
-  status.textContent='モデル読込成功／ボーン名 '+bones.size+' 種／実ボーン '+original.size+' 本／スキン '+skins.length+' 個／候補4種類。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
+  status.textContent='モデル読込成功／ボーン名 '+bones.size+' 種／実ボーン '+original.size+' 本／スキン '+skins.length+' 個／生成クリップ4種類（未承認）。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
  }catch(error){loadReady=false;playing=false;$('play').textContent='再生';status.textContent='検査停止: '+error.message;console.error(error)}
 }
 $('action').onchange=()=>{elapsed=0;if(loadReady)apply()};
