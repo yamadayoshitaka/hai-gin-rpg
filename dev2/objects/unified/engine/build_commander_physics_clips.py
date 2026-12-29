@@ -86,6 +86,20 @@ def build(source, output):
         bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",
                                   use_selection=True,export_animations=True,
                                   export_nla_strips=False,export_force_sampling=True)
+        # Validate the actual exported binary, not just Blender's in-memory action.
+        import struct
+        raw=path.read_bytes()
+        if len(raw)<20 or raw[:4]!=b"glTF":
+            raise RuntimeError(f"{motion}: exported file is not GLB")
+        json_size,chunk_type=struct.unpack_from("<II",raw,12)
+        if chunk_type!=0x4e4f534a or 20+json_size>len(raw):
+            raise RuntimeError(f"{motion}: invalid GLB JSON chunk")
+        document=json.loads(raw[20:20+json_size])
+        exported_names={item.get("name") for item in document.get("animations",[])}
+        if motion not in exported_names:
+            raise RuntimeError(f"{motion}: required animation missing from exported GLB: {exported_names}")
+        if not document.get("skins"):
+            raise RuntimeError(f"{motion}: exported GLB has no skinned mesh")
         report["clips"].append({"motion":motion,"file":path.name,
                                 "frames":frames,"fps":30,
                                 "approval":"unapproved_candidate"})
