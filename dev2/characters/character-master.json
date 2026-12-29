@@ -37,9 +37,10 @@
         "fall",
         "land",
         "swim",
+        "dive",
         "drown"
       ],
-      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF_and_registered_action_definition; candidate_only_never_auto_bound",
+      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
       "controller": "third_person_joystick",
       "camera": "follow_behind",
       "notes": "DEV2 is separate: copy P245 mesh/face/hair/skeleton/embedded animation only. Ignore all equipment and legacy runtime. Existing test GLB is fallback, not P245.",
@@ -75,6 +76,23 @@
         "fallbackModelIsNotP245": true,
         "actionSource": "existing_dev2_action_master",
         "playback": "clip_presence_required"
+      },
+      "temporaryMotionInspection": {
+        "sourceModel": "assets/game/characters/test/commander-female/master.glb",
+        "generatedModel": "./characters/commander-female.glb",
+        "report": "./characters/commander-motion-report.json",
+        "actionIds": [
+          "fall",
+          "land",
+          "down",
+          "recover",
+          "swim",
+          "dive",
+          "drown"
+        ],
+        "status": "candidate_only_requires_generated_GLB_and_runtime_clip",
+        "sourceSHA256": "59e40394d82d5dfba2526889e0c25379af1114f42a31348ea1e6129c1363deb9",
+        "generatedGLBSHA256": "fdc25aafaa1bd794a764a5ee9f84ed0d507e413749de3c9403ce81b9ef7790b7"
       }
     }
   ]

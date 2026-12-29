@@ -78,7 +78,8 @@ try {
  await page.goto(base+'/erindor-walk-prototype.html?qa=1&x=5248&z=2688',{waitUntil:'domcontentloaded',timeout:120000});
  await page.waitForFunction(()=>document.querySelector('#direction-status')?.dataset.modelReady==='true'&&Number(document.querySelector('#direction-status').dataset.renderCalls)>0,null,{timeout:120000});
  await page.waitForFunction(()=>document.querySelector('#performance')?.textContent.includes('地形 15/15'),null,{timeout:120000});
- const start=await snapshot();verifyOrientation(start);near(start.viewHeading,0);near(start.bodyHeading,0);near(start.x,5248);near(start.z,2688);
+ await page.waitForFunction(()=>document.documentElement.dataset.vegetationReady==='true',null,{timeout:120000});
+ const start=await snapshot();verifyOrientation(start);assert.ok(start.renderCalls<1500,'draw call regression '+start.renderCalls);near(start.viewHeading,0);near(start.bodyHeading,0);near(start.x,5248);near(start.z,2688);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-test')),null);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-schema')),'4');
  await captureEvidence('00-north-initial.png');

@@ -1,28 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {stepWaterVitals} from '../ui/water-vitals.mjs';
-const initial={stamina:100,air:30,hp:100};
-test('surface swimming consumes stamina but not breath',()=>{
- const r=stepWaterVitals(initial,{dt:1,swimming:true,submerged:false,exerting:true});
- assert.deepEqual(r,{stamina:92,air:30,hp:100,drowned:false,exhausted:false});
-});
-test('underwater drains air and then HP',()=>{
- const r=stepWaterVitals({stamina:10,air:0.5,hp:20},{dt:1,swimming:true,submerged:true});
- assert.equal(r.air,0);assert.equal(r.hp,12.5);
-});
-test('recovery on land and no negative stats',()=>{
- const r=stepWaterVitals({stamina:0,air:0,hp:5},{dt:1,swimming:false,submerged:false});
- assert.equal(r.stamina,12);assert.equal(r.air,10);
-});
-test('reject invalid time step',()=>{
- assert.throws(()=>stepWaterVitals(initial,{dt:-1,swimming:false,submerged:false}));
-});
-
-test('drowning damage is consistent across frame sizes',()=>{
- const initial={stamina:100,air:0.5,hp:100};
- const once=stepWaterVitals(initial,{dt:1,swimming:true,submerged:true});
- let repeated=initial;
- for(let i=0;i<10;i++)repeated=stepWaterVitals(repeated,{dt:0.1,swimming:true,submerged:true});
- assert.ok(Math.abs(once.hp-repeated.hp)<1e-8);
- assert.ok(Math.abs(once.air-repeated.air)<1e-8);
-});
+const initial={stamina:100,air:30,underwaterSeconds:0,hp:100};
+const tick=(state,dt,submerged=true,swimming=true)=>stepWaterVitals(state,{dt,swimming,submerged});
+test('surface swimming consumes stamina but never breath',()=>{const r=tick(initial,1,false);assert.equal(r.stamina,96);assert.equal(r.air,30);assert.equal(r.hp,100)});
+test('25/30 seconds exact boundaries',()=>{let s=initial;for(let i=0;i<25;i++)s=tick(s,1);assert.equal(s.hp,100);s=tick(s,.25);assert.equal(s.hp,95);for(let i=0;i<19;i++)s=tick(s,.25);assert.equal(s.hp,0);assert.equal(s.underwaterSeconds,30);assert.equal(s.drowned,true)});
+test('surface resets immediately and land recovers separately',()=>{const r=tick({stamina:0,air:0.5,hp:5},1,false,false);assert.equal(r.stamina,12);assert.equal(r.air,30);assert.equal(r.underwaterSeconds,0)});
+test('invalid time rejected',()=>assert.throws(()=>tick(initial,-1)));
+test('subdividing elapsed time preserves damage',()=>{const s={...initial,underwaterSeconds:24.5,air:5.5};const a=tick(s,1);let b=s;for(let i=0;i<10;i++)b=tick(b,.1);assert.ok(Math.abs(a.hp-b.hp)<1e-8);assert.ok(Math.abs(a.underwaterSeconds-b.underwaterSeconds)<1e-8)});

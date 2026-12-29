@@ -394,7 +394,10 @@
       "loop": false,
       "contactVerified": false,
       "candidateOnly": true,
-      "registrationStatus": "unapproved_motion_candidate"
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": true,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
     },
     {
       "id": "land",
@@ -405,7 +408,10 @@
       "loop": false,
       "contactVerified": false,
       "candidateOnly": true,
-      "registrationStatus": "unapproved_motion_candidate"
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": true,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
     },
     {
       "id": "swim",
@@ -416,7 +422,10 @@
       "loop": true,
       "contactVerified": false,
       "candidateOnly": true,
-      "registrationStatus": "unapproved_motion_candidate"
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": true,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
     },
     {
       "id": "drown",
@@ -427,7 +436,24 @@
       "loop": false,
       "contactVerified": false,
       "candidateOnly": true,
-      "registrationStatus": "unapproved_motion_candidate"
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": true,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
+    },
+    {
+      "id": "dive",
+      "label": "潜水",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "dive",
+      "loop": true,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": true,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
     }
   ],
   "policy": {
