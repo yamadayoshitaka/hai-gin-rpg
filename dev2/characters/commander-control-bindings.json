@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "id": "ERD_COMMANDER_CONTROL_BINDINGS",
   "characterId": "ERD_COMMANDER_FEMALE_001",
   "profiles": {
@@ -16,7 +16,7 @@
       "movement": {
         "horizontalSign": 1,
         "verticalSign": 1,
-        "modelForwardOffsetDeg": 0,
+        "modelForwardOffsetDeg": 180,
         "cameraRelative": true,
         "turnSpeed": 11
       },
@@ -35,7 +35,7 @@
       "movement": {
         "horizontalSign": 1,
         "verticalSign": 1,
-        "modelForwardOffsetDeg": 0,
+        "modelForwardOffsetDeg": 180,
         "cameraRelative": true,
         "turnSpeed": 11
       },
@@ -43,5 +43,5 @@
     }
   },
   "defaultProfile": "test",
-  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON. Movement direction, model orientation, avatar selection are controlled via profile and browser-local test overrides. Joystick horizontal right must map to positive camera-right; v1 inverted default is retired."
+  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON. Movement direction, model orientation, avatar selection are controlled via profile and browser-local test overrides. Joystick horizontal right must map to positive camera-right; v1 inverted default is retired. Test GLB visual forward is 180 degrees opposite Three.js assumed forward; use modelForwardOffsetDeg=180 and migrate old test overrides."
 }
