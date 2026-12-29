@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build unapproved fall/land/swim clips on the EXISTING commander skeleton.
+"""Build unapproved fall/land/swim/drown clips on the EXISTING commander skeleton.
 Blender: blender -b --python build_commander_physics_clips.py -- --input master.glb --output out/
 Does not alter the source GLB, master registry, approvals or published assets.
 """
@@ -19,6 +19,9 @@ MOTIONS = {
     "swim": (36, {"spine03": (0.12,0,0), "upperarm01L": (-0.6,0,0),
                   "upperarm01R": (0.6,0,0), "upperleg01L": (0.25,0,0),
                   "upperleg01R": (-0.25,0,0)}),
+    "drown": (45, {"spine03": (0.34,0,0.10), "spine04": (0.18,0,0),
+                   "upperarm01L": (-0.70,0,0.28), "upperarm01R": (-0.70,0,-0.28),
+                   "upperleg01L": (0.12,0,0), "upperleg01R": (-0.12,0,0)}),
 }
 REQUIRED = {"spine03","spine04","upperarm01L","upperarm01R",
             "upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"}
@@ -63,6 +66,8 @@ def build(source, output):
                     factor=math.sin(t*math.pi)*0.65+0.35
                 elif motion=="land":
                     factor=math.sin(t*math.pi)
+                elif motion=="drown":
+                    factor=min(1.0,t*2.5)*(0.75+0.25*math.sin(t*5*math.pi))
                 else:
                     factor=math.sin(t*2*math.pi)
                 for bone_name,rotation in targets.items():
