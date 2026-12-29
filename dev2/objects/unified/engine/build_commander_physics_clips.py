@@ -31,9 +31,7 @@ def build(source, output):
     rigs=[obj for obj in bpy.data.objects if obj.type=="ARMATURE"]
     if not rigs:
         raise RuntimeError("source GLB contains no armature")
-    # Multiple imported armatures are allowed only if they expose identical
-    # joint names. Animate each; never replace the source rig with a proxy.
-    names=[set(b.name for b in rig.pose.bones) for rig in rigs]
+    # A single source armature is required for exact clip names and deterministic\n    # binding. Multi-armature GLBs need a dedicated mapping before export.\n    if len(rigs)!=1:\n        raise RuntimeError(f"expected exactly one armature, found {len(rigs)}; retarget mapping required")\n    names=[set(b.name for b in rig.pose.bones) for rig in rigs]
     if any(not REQUIRED.issubset(n) for n in names):
         raise RuntimeError("commander rig is missing required motion bones")
     scene=bpy.context.scene
