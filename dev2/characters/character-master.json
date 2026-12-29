@@ -36,12 +36,39 @@
       "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
       "controller": "third_person_joystick",
       "camera": "follow_behind",
-      "notes": "Existing test GLB is fallback, NOT verified identical to screenshot P245 face. Action list is candidates, actual playback gated by GLB clip names.",
+      "notes": "DEV2 is separate: copy P245 mesh/face/hair/skeleton/embedded animation only. Ignore all equipment and legacy runtime. Existing test GLB is fallback, not P245.",
       "faceSource": {
         "preferredFile": "commander-female_P245_ACTION_REVIEW.glb",
         "origin": "face-regression-viewer v1.8 (browser-local registration)",
-        "status": "pending_binary_import",
+        "status": "pending_exact_P245_GLB_binary",
         "rule": "Do not assert current published GLB has same face; replace only after exact P245 GLB supplied and checked"
+      },
+      "importPolicy": {
+        "mode": "copy_only",
+        "sourceProject": "legacy_face_regression_P245",
+        "targetProject": "DEV2",
+        "preserveSource": true,
+        "include": [
+          "character_mesh",
+          "face",
+          "hair",
+          "skeleton",
+          "skinning",
+          "embedded_animation_clips"
+        ],
+        "exclude": [
+          "equipment",
+          "weapons",
+          "armor_equipment_definitions",
+          "equipment_ui",
+          "equipment_inventory",
+          "legacy_runtime",
+          "legacy_viewer_code"
+        ],
+        "status": "pending_exact_P245_GLB_binary",
+        "fallbackModelIsNotP245": true,
+        "actionSource": "existing_dev2_action_master",
+        "playback": "clip_presence_required"
       }
     }
   ]
