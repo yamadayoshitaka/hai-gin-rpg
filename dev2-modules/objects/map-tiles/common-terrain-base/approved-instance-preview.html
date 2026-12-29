@@ -6,6 +6,8 @@
 <body><header><a href="../../viewer.html?objectId=COMMON_TERRAIN_LAYERED_V1">地形GLB個別ビューアへ</a><strong>承認済み植生GLB配置検査</strong><button id="reload" type="button">再読込</button></header>
 <div id="viewport"></div><p id="status" role="status">初期化中</p><pre id="details"></pre>
 <script type="module">
+import {requireRegisteredScreen} from '../../map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-tiles/common-terrain-base/approved-instance-preview','../../map-studio/screen-object-master.json');
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
