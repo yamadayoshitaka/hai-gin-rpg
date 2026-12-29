@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "source": "DEV3 standalone registry; imported metadata only; no 2D/3D migration",
+  "items": [
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "name": "広葉樹（新形状・未合格）",
+      "assetType": "unknown",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "name": "針葉樹（新形状・未合格）",
+      "assetType": "unknown",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "name": "低木（新設計・秋色の多幹広葉樹）",
+      "assetType": "vegetation",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "P1_DEAD_TREE_V1",
+      "name": "WORLD_TILE_DEAD_TREE（仮）",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "P1_FALLEN_TREE_V1",
+      "name": "WORLD_TILE_FALLEN_TREE（仮）",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "P1_STUMP_V1",
+      "name": "WORLD_TILE_STUMP（仮）",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_far.glb"
+        }
+      },
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "COMMON_TERRAIN_BASE_V2",
+      "name": "マップチップ共通ベース（4m・共有頂点）",
+      "assetType": "terrain_base",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": false,
+      "placementReady": false,
+      "modelAvailability": "verified",
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_BASE_V2.glb",
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "COMMON_TERRAIN_LAYERED_V1",
+      "name": "面別UV共通地形ベース（可変サイズ・試作）",
+      "assetType": "terrain_base",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb",
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "name": "崖・岩盤",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_COAST_INLAND_V1",
+      "name": "海岸砂礫",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "name": "森林床",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_ROCK_V1",
+      "name": "草地・露岩",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+      "name": "山岳礫地",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_PLATEAU_V1",
+      "name": "高原土草",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_ROAD_GRAVEL_V1",
+      "name": "砂利道",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_SNOW_ROCK_V1",
+      "name": "雪・露岩",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_RIVERBED_V1",
+      "name": "濡れた河床",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "name": "草原・土",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "unknown",
+      "candidateModel": null,
+      "lodModels": null,
+      "origin": "DEV2 metadata (not verified in DEV3)"
+    }
+  ]
+}
