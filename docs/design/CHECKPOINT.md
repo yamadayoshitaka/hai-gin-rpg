@@ -1,3 +1,12 @@
+## 2026-12-29 — DEV2統合成功・公開検証待ち
+- ガードレールFIELD_GUARDRAIL_001を未承認・正式配置不可・個別ビューア確認可能として登録（8965c16e）。並列素材回帰監査 run 52525787126 成功。
+- 世界管理の欠損マスタ world-hierarchy.json（e443664a）、continent-profiles.json（8639c0a3）、erindor-field.json（aa0d8f0b）を旧統合dev2からdev2-objectsへコピー移植。旧ブランチへの書き込みなし。erindor-field.jsonは旧30区画の互換データであり、800区画の正本への置換は禁止。
+- map-studioマスタ変更時に統合を起動するようworkflow修正（14e5dbb0）。
+- preflightがPBR専用候補に架空GLBを要求する不具合を修正（309d3cdd）。run 52526210888 成功。phase1候補の既登録3件を未生成と誤認しない修正（c97a1900）。
+- DEV2 isolated module integration run 52526155814 成功（Import isolated module payloadsとRequest immediate DEV2 Pages publication成功）。**統合成功と公開成功は別**。公開repo Publish DEV2 run 52526288395 は検証中であり、実公開・モバイルブラウザ検査成功は未確認。
+- 残件: 公開runの実機相当ブラウザテストとページ反映、full engine run 52526210954、落下・着地・泳ぎGLBのアクション管理再生接続、泳ぎ体力・溺水の実ランタイム接続、街道・ガードレール・第3層の2D保存→3D実表示、Pixel 8a負荷、正式写実品質承認。
+- 割り込みバグ: 公開run 52523793555 はwalk-browser-smokeのTimeoutErrorで失敗。今回の新runで再検証し、失敗したら原因を調査する。
+
 ## 2026-12-29 — 割り込みアクション・街道・第3層・PBR復旧（暫定公開前）
 - 割り込みアクション: fall/land/swimを共通アクションマスタに追加（d06cee9a）、既存down/recoverと合わせ5種類を定義。安全なモーション実行ルールを追加（cc72b180）。DEV2 Action Testはcc72b180で成功。GLBの実再生接続・実画面検証は未完了。
 - 街道・ガードレール: 暫定ASSY定義・配置プラン・3D検査画面を作成。正式写実承認と2D保存→3D反映の接続は未完了。
