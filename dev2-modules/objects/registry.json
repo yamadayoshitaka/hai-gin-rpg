@@ -563,6 +563,33 @@
       "source": "existing registered grass/soil PBR paths",
       "textureResolution": 1024,
       "materialOnly": true
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001",
+      "name": "街道ガードレール（構造試作・未承認）",
+      "categoryId": "object",
+      "domain": "object",
+      "placementRole": "road_guardrail",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "photorealApproved": false,
+      "registrationReady": false,
+      "placementReady": false,
+      "publicationAllowed": false,
+      "viewerEnabled": true,
+      "candidateModel": "generated/FIELD_GUARDRAIL_001/candidate.glb",
+      "candidateMetadata": "generated/FIELD_GUARDRAIL_001/candidate.json",
+      "visualReview": "pending",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "Generated structural prototype; no real-world visual, device or placement approval"
+      },
+      "source": "generated/FIELD_GUARDRAIL_001/request.json"
     }
   ]
 }
