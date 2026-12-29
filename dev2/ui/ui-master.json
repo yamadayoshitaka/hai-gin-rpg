@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "SILVER_REIGN_UI_MASTER_V1",
+  "components": {
+    "button": {
+      "class": "sr-button",
+      "minTouchPx": 44
+    },
+    "window": {
+      "class": "sr-window"
+    },
+    "joystick": {
+      "class": "sr-joystick",
+      "knobClass": "sr-knob",
+      "diameterPx": 142,
+      "knobPx": 62,
+      "travelPx": 49
+    },
+    "radar": {
+      "class": "sr-radar",
+      "modes": {
+        "near": {
+          "radiusM": 500
+        },
+        "far": {
+          "radiusM": 2400
+        }
+      },
+      "defaultMode": "near"
+    },
+    "warp": {
+      "class": "sr-warp",
+      "requiresSectorSelection": true
+    }
+  },
+  "routes": {
+    "map2d": "./erindor-2d.html",
+    "walk3d": "./erindor-walk-prototype.html"
+  },
+  "note": "Shared UI tokens and control definitions; map selection is transient URL navigation, no 2D save mutation."
+}
