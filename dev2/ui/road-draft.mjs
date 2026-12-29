@@ -24,3 +24,9 @@ export function roadDraftToWorld(draft,sectorWidthM,sectorHeightM){
  if(!Number.isFinite(sectorWidthM)||sectorWidthM<=0||!Number.isFinite(sectorHeightM)||sectorHeightM<=0)throw Error('invalid sector dimensions');
  return draft.roads.map(r=>({...r,centerline:r.centerline.map(p=>({x:p.x*sectorWidthM,z:p.z*sectorHeightM})),status:'provisional_only'}));
 }
+
+export function roadDraftToCanonicalWorld(draft,world){
+ validateRoadDraft(draft);
+ if(!world||world.columns!==40||world.rows!==20||!Number.isFinite(world.sectorSize)||world.sectorSize<=0)throw Error('invalid canonical world');
+ return roadDraftToWorld(draft,world.sectorSize,world.sectorSize);
+}
