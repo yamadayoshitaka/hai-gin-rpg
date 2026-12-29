@@ -7,6 +7,7 @@ on:
       - 'dev2/objects/unified/engine/build_character_motion_candidate_blender.py'
       - 'dev2/objects/unified/engine/verify_humanoid_motion_glbs.py'
       - '.github/workflows/dev2-humanoid-motion-candidates.yml'
+      - 'dev2/objects/unified/engine/audit_commander_motion_compatibility.py'
 permissions:
   contents: read
 jobs:
@@ -46,6 +47,12 @@ jobs:
         run: |
           python3 dev2/objects/unified/engine/verify_humanoid_motion_glbs.py --output /tmp/dev2-humanoid-motion
           python3 dev2/objects/unified/engine/validate_character_action_audio.py --input /tmp/dev2-humanoid-motion/motion_contract.json
+      - name: Audit existing commander skeleton and clip compatibility (read-only)
+        run: |
+          python3 dev2/objects/unified/engine/audit_commander_motion_compatibility.py \
+            --commander assets/game/characters/test/commander-female/master.glb \
+            --candidates /tmp/dev2-humanoid-motion \
+            --report /tmp/dev2-humanoid-motion/commander-compatibility.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
