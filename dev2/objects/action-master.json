@@ -417,6 +417,17 @@
       "contactVerified": false,
       "candidateOnly": true,
       "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "drown",
+      "label": "溺死",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "drown",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
     }
   ],
   "policy": {
