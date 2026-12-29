@@ -1,0 +1,64 @@
+{
+  "reference_points": [
+    [
+      579,
+      629
+    ],
+    [
+      983,
+      628
+    ],
+    [
+      780,
+      869
+    ]
+  ],
+  "candidate_points": [
+    [
+      253,
+      312
+    ],
+    [
+      390,
+      310
+    ],
+    [
+      320,
+      380
+    ]
+  ],
+  "mapped_candidate": [
+    [
+      584.888829702232,
+      666.1151653971127
+    ],
+    [
+      988.888829702232,
+      665.1151653971127
+    ],
+    [
+      780.0,
+      868.9999999999998
+    ]
+  ],
+  "matrix": [
+    [
+      2.9483833164651356,
+      -0.03574282213817717
+    ],
+    [
+      0.03574282213817717,
+      2.9483833164651356
+    ]
+  ],
+  "translation": [
+    -149.90038885633612,
+    -262.8233633409684
+  ],
+  "scale": 2.948599961022918,
+  "reference_nose_alignment_error_px": 2.2737367544323206e-13,
+  "point_origin": "approximate manually inspected pupils and nose-tip pixels on original and 64-sample V7 render; not OpenCV/MediaPipe automated detection",
+  "formal_similarity_score": null,
+  "regression_started": false,
+  "method": "2D nose anchor / eye-axis scale and rotation; no stretch, no part warp"
+}
