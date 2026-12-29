@@ -103,8 +103,16 @@ try {
  const rx=radar.x+radar.width/2,ry=radar.y+radar.height/2;
  const radarHit=await page.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return {tag:e?.tagName,id:e?.id,closestPanel:Boolean(e?.closest('#radar-panel'))}},[rx,ry]);
   report.radarHit=radarHit;assert.ok(radarHit.closestPanel,'Radar center is obscured by '+JSON.stringify(radarHit));
-  await page.touchscreen.tap(rx,ry);await page.waitForTimeout(120);await page.touchscreen.tap(rx,ry);
+  // Dispatch the physical touch timestamps explicitly. Software rendering can
+  // delay each CDP response by >1 second; that is not a physical tap interval.
+  // The production event handler still uses the original 900ms threshold.
+  const tapStart=Date.now()/1000;
+  for(const [type,offset] of [['touchStart',0],['touchEnd',.04],['touchStart',.16],['touchEnd',.20]]){
+   await session.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchStart'?[{x:rx,y:ry,id:1}]:[],timestamp:tapStart+offset});
+  }
  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#direction-status').dataset.radarHeading))<1e-8,null,{timeout:8000});
+ const tapTiming=await page.locator('#radar-panel').evaluate(e=>({...e.dataset}));report.radarTouchTiming=tapTiming;
+ assert.ok(Number(tapTiming.lastTouchInterval)>=0&&Number(tapTiming.lastTouchInterval)<900,'actual touch timestamp interval not respected');
  const far=await snapshot();near(far.radarHeading,0);await captureEvidence('07-far-north-up.png');
  report.checks.push({name:'07-far-north-up',far});
  // Keyboard right arrow follows same bearing convention and idle body stays unchanged.

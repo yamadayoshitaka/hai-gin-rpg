@@ -16,7 +16,7 @@ try{
   const button=p.locator('button[data-action-id="'+id+'"]');
   await button.waitFor({timeout:120000});assert.ok(await button.isEnabled(),id+' missing actual assigned clip');
   await button.click();
-  await p.waitForFunction(id=>{const d=document.querySelector('#canvas')?.dataset;return d?.clipName.toLowerCase()===id&&Number(d.clipTime)>.03},id,{timeout:30000});
+  await p.waitForFunction(id=>{const d=document.querySelector('#canvas')?.dataset;return (d?.clipName||'').toLowerCase()===id&&Number(d.clipTime)>.03},id,{timeout:30000});
   report.checks.push('existing pawn actual clip '+id);
  }
  await p.locator('#stop-action').click();

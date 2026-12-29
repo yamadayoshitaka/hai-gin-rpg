@@ -68,6 +68,7 @@ const vegetationChunks=[];
 async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
  const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
+ const placementStats={candidates:0,accepted:0,rejectedWater:0,rejectedSlope:0};
  for(const base of bases.basePlacements)for(const site of base.surfaceObjectPlacements||[]){
   const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
@@ -82,10 +83,14 @@ async function buildRegisteredVegetation(){
    const u=region?region[0]+(region[2]-region[0])*random():.5,v=region?region[1]+(region[3]-region[1])*random():.5;
    const px=Number(site.x??site.position?.x??(sx+u)*size),pz=Number(site.z??site.position?.z??(sz+v)*size);
    const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
-   if(profile.underwater||!profile.walkable)continue; // saved slope/sea feasibility, not invented placements
+   placementStats.candidates++;
+   if(profile.underwater){placementStats.rejectedWater++;continue;}
+   if(!profile.walkable){placementStats.rejectedSlope++;continue;}
+   placementStats.accepted++;
    groups.get(key).sites.push({x:px,z:pz,scale:Number(site.scale??1),rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
   }
  }
+ for(const [name,count] of Object.entries(placementStats))document.documentElement.dataset['vegetation'+name[0].toUpperCase()+name.slice(1)]=String(count);
  const transform=new THREE.Object3D();
  // Only registered models; cached source meshes, sector-sized batches.
  for(const {id,sx,sz,sites:batch} of groups.values()){
@@ -118,11 +123,12 @@ const params=new URLSearchParams(location.search);const initial=(key,defaultValu
 // remains responsible for mouse/pen and multi-pointer pinch gestures.
 let lastRadarTouchTap=0;
 radarPanel.addEventListener('touchstart',e=>{
- if(e.target.closest('button')||e.touches.length!==1)return;
+ if(e.target.closest('button'))return;
+ if(e.touches.length!==1){lastRadarTouchTap=0;return;}
  const now=e.timeStamp;
  radarPanel.dataset.touchStartCount=String(Number(radarPanel.dataset.touchStartCount||0)+1);
  radarPanel.dataset.lastTouchInterval=String(lastRadarTouchTap>0?now-lastRadarTouchTap:-1);
- if(lastRadarTouchTap>0&&now-lastRadarTouchTap<900){
+ if(lastRadarTouchTap>0&&now-lastRadarTouchTap>=0&&now-lastRadarTouchTap<900){
   setRadarMode(radarMode==='near'?'far':'near');lastRadarTouchTap=0;
  }else lastRadarTouchTap=now;
 },{passive:true,capture:true});
