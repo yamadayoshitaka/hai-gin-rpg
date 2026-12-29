@@ -4,7 +4,7 @@
 <style>
 body{background:#141b22;color:#eef3f5;font:15px system-ui;margin:0}header{padding:12px;background:#243240;display:flex;gap:12px;flex-wrap:wrap;align-items:center}a{color:#a8dcff}main{display:grid;grid-template-columns:minmax(250px,40%) 1fr;gap:12px;padding:12px}section{min-width:0}canvas{display:block;width:100%;height:auto;background:#143b55;touch-action:manipulation;border:1px solid #576775}iframe{display:block;width:100%;height:72vh;border:1px solid #576775;background:#1e262d}button,select{font:inherit;padding:8px}#status{white-space:pre-wrap}small{color:#b8c6d0}@media(max-width:760px){main{display:block}iframe{height:80vh}section{margin-bottom:12px}}
 </style></head><body>
-<header><strong>新エリンドル2D（DEV2・接続検査版）</strong><a href="../registry.html">オブジェクト一覧</a><a href="erindor-3d.html" id="three">新エリンドル3D</a><a href="../../index.html">生成スタジオ</a></header>
+<header><strong>新エリンドル2D（DEV2・接続検査版）</strong><a href="../registry.html">オブジェクト一覧</a><a href="erindor-3d.html" id="three">新エリンドル3D</a><a href="../index.html">生成スタジオ</a></header>
 <main><section><h2>本土800区画 全体俯瞰</h2><p><small>マップをタップすると選択区画の2D編集画面を読み込みます。青色は海域（800区画に含まない）。</small></p><canvas id="world" width="600" height="720" aria-label="エリンドル本土の800区画俯瞰"></canvas><p><label>選択区画 <select id="sector"></select></label></p><p id="status" role="status">区画定義を確認中</p><p><small>現在の保存は従来の検査エディターによる端末内localStorageです。GitHubや別端末に反映される正式保存ではありません。</small></p></section>
 <section><h2>選択区画の面別2D編集</h2><p><a id="openEditor" target="_blank" rel="noopener">編集画面を別ウィンドウで開く</a> ｜ <a id="open3D">この区画の3Dを見る</a></p><iframe id="editor" title="選択区画の面別2D編集" loading="eager"></iframe></section></main>
 <script type="module">
