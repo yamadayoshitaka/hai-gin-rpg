@@ -58,6 +58,40 @@
       "defaultProfile": "test",
       "source": "../objects/action-master.json",
       "onlyRealGLBClips": true
+    },
+    "testOverlay": {
+      "toggle": {
+        "component": "button",
+        "class": "sr-button",
+        "labelHide": "検査UIを隠す",
+        "labelShow": "検査UIを表示",
+        "position": "top-right",
+        "alwaysVisible": true
+      },
+      "hideTargets": [
+        "hud",
+        "help",
+        "radar-panel",
+        "warp",
+        "walk-action-panel"
+      ],
+      "keepTargets": [
+        "stick",
+        "knob",
+        "test-ui-toggle"
+      ],
+      "defaultVisible": true
+    },
+    "walkActionControl": {
+      "profile": "test",
+      "panelId": "walk-action-panel",
+      "categorySelector": true,
+      "actionSelector": true,
+      "playButton": true,
+      "stopButton": true,
+      "masterSource": "../objects/action-master.json",
+      "bindingSource": "../characters/commander-control-bindings.json",
+      "onlyAvailableClips": true
     }
   },
   "routes": {
