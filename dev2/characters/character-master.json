@@ -33,9 +33,13 @@
         "recover",
         "draw_sword",
         "sheathe_sword",
-        "jump_slash"
+        "jump_slash",
+        "fall",
+        "land",
+        "swim",
+        "drown"
       ],
-      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
+      "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF_and_registered_action_definition; candidate_only_never_auto_bound",
       "controller": "third_person_joystick",
       "camera": "follow_behind",
       "notes": "DEV2 is separate: copy P245 mesh/face/hair/skeleton/embedded animation only. Ignore all equipment and legacy runtime. Existing test GLB is fallback, not P245.",
