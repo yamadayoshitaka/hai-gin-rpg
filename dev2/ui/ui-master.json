@@ -36,9 +36,26 @@
         "doubleTap": "toggle_near_far",
         "pinch": "continuous_radius",
         "minRadiusM": 500,
-        "maxRadiusM": 12000
+        "maxRadiusM": 12000,
+        "buttons": {
+          "zoomInFactor": 0.65,
+          "zoomOutFactor": 1.55
+        }
       },
-      "orientation": "north_up_heading_arrow_clockwise"
+      "orientation": "north_up_heading_arrow_clockwise",
+      "production": {
+        "enabled": true,
+        "alwaysAvailable": true,
+        "controls": [
+          "near",
+          "far",
+          "zoomIn",
+          "zoomOut"
+        ],
+        "pinch": true,
+        "doubleTap": true,
+        "persistZoomLocally": true
+      }
     },
     "warp": {
       "class": "sr-warp",
