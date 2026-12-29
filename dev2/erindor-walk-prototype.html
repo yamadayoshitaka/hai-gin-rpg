@@ -77,7 +77,19 @@ function animate(){
  const input=inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
  x=motion.x;z=motion.z;bodyHeading=motion.heading;
- const h=height(x,z),isMoving=motion.moving;
+ // Terrain is rendered as 8 planar triangles per sector side. The cubic
+  // source height is only sampled at mesh vertices; contact must interpolate
+  // those exact triangles (including corners), not sample the cubic again.
+  const terrainStep=size/8;
+  const cellX=clamp(x/terrainStep,0,cols*8-1e-8),cellZ=clamp(z/terrainStep,0,rows*8-1e-8);
+  const ix=Math.floor(cellX),iz=Math.floor(cellZ),fx=cellX-ix,fz=cellZ-iz;
+  const wx=ix*terrainStep,wz=iz*terrainStep;
+  const nw=height(wx,wz),ne=height(wx+terrainStep,wz);
+  const sw=height(wx,wz+terrainStep),se=height(wx+terrainStep,wz+terrainStep);
+  // PlaneGeometry indices: NW-SW-NE and SW-SE-NE.
+  const h=fx+fz<=1?nw+(ne-nw)*fx+(sw-nw)*fz:
+    se+(sw-se)*(1-fx)+(ne-se)*(1-fz);
+  const isMoving=motion.moving;
  if(isMoving&&!wasMoving&&ui.components.cameraControl.restoreBehindCharacterOnMoveStart){
    pitch=ui.components.cameraControl.restorePitch;
  }
