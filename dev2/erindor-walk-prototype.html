@@ -155,47 +155,8 @@ oceanMesh.position.set(cols*size/2,coastBase.seaLevelM,rows*size/2);oceanMesh.re
 // region C and lower mountain B; avoid steep cliffs and snowy summit ridges.
 // Forest instances are generated exclusively from layer 3 of each terrain-base
 // placement, never from a parallel region-based object placement system.
-const forestSites=[];
-function placementRandom(seed){let state=seed>>>0;return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}}
-for(const base of bases.basePlacements){
- const vegetationLayer=base.layerStack?.find(layer=>layer.type==='base_surface_objects'&&layer.enabled);
- const surfaceLayer=base.layerStack?.find(layer=>layer.type==='base_surface_texture');
- if(!vegetationLayer||!surfaceLayer)continue;
- const forestPlacement=(base.surfaceObjectPlacements||[]).find(v=>v.type==='forest'&&v.approval==='provisional');
- if(!forestPlacement)continue;
- const [sx,sz]=base.geometry.gridIndex;
- const region=regions[sz]?.[sx];
- const rand=placementRandom(forestPlacement.seed);
- const uv=forestPlacement.placementRegionUV||[.04,.04,.96,.96];
- const baseElevation=base.geometry.cornerHeightsM.reduce((a,b)=>a+b,0)/4;
- for(let n=0;n<forestPlacement.countCandidates;n++){
-  const px=(sx+uv[0]+rand()*(uv[2]-uv[0]))*size;
-  const pz=(sz+uv[1]+rand()*(uv[3]-uv[1]))*size;
-  const py=baseHeightAt(px,pz);
-  const dx=baseHeightAt(px+3,pz)-baseHeightAt(px-3,pz),dz=baseHeightAt(px,pz+3)-baseHeightAt(px,pz-3);
-  const slope=Math.atan(Math.hypot(dx,dz)/6)*180/Math.PI;
-  if(slope>forestPlacement.slopeLimitDeg||py<=coastBase.seaLevelM+2)continue;
-  // Tree line is relative to the mountain's local elevation, not absolute
-  // world Y (many Erindor mountain sectors are already above 800m).
-  const relief=Math.max(0,py-baseElevation);
-  const treeline=THREE.MathUtils.smoothstep(relief,90,190);
-  if(rand()<treeline*.85)continue;
-  const treeHeight=(region==='A'?7:9)+rand()*8;
-  forestSites.push([px,py,pz,treeHeight]);
- }
-}
-const treeTrunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.55,.8,1,6),new THREE.MeshStandardMaterial({color:0x574334,roughness:1}),forestSites.length);
-const treeCanopy=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),new THREE.MeshStandardMaterial({color:0x284f35,roughness:.96,flatShading:true}),forestSites.length);
-const forestMatrix=new THREE.Matrix4(),forestScale=new THREE.Vector3(),forestPosition=new THREE.Vector3(),forestRotation=new THREE.Quaternion();
-forestSites.forEach(([px,py,pz,h],i)=>{
- forestPosition.set(px,py+h*.25,pz);forestScale.set(h*.09,h*.5,h*.09);
- forestMatrix.compose(forestPosition,forestRotation,forestScale);treeTrunk.setMatrixAt(i,forestMatrix);
- forestPosition.set(px,py+h*.68,pz);forestScale.set(h*.43,h*.76,h*.43);
- forestMatrix.compose(forestPosition,forestRotation,forestScale);treeCanopy.setMatrixAt(i,forestMatrix);
-});
-treeTrunk.instanceMatrix.needsUpdate=true;treeCanopy.instanceMatrix.needsUpdate=true;
-treeTrunk.frustumCulled=false;treeCanopy.frustumCulled=false;
-scene.add(treeTrunk,treeCanopy);
+// Layer-3 vegetation is rendered only from verified registry GLB assets.
+// No procedural tree fallback: missing/unregistered models remain absent.
 // Shallow puddles: only wet weather, low-slope local depressions, conforming to terrain surface.
 const puddleGeometry=new THREE.BufferGeometry(),puddleVertices=[];const puddleRadius=4;
 for(let sz=0;sz<rows;sz++)for(let sx=0;sx<cols;sx++){
