@@ -15,7 +15,7 @@ for name,_ in targets:
  assert meshes,name
  original=sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)
  assert original>0,(name,original)
- for level,ratio in (("mid",.2),("far",.05)):
+ for level,ratio in (("mid",.02),("far",.005)):
   bpy.ops.wm.read_factory_settings(use_empty=True)
   bpy.ops.import_scene.gltf(filepath=str(source))
   objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -27,7 +27,7 @@ for name,_ in targets:
    bpy.ops.object.modifier_apply(modifier=mod.name)
   tris=sum(len(p.vertices)-2 for o in objects for p in o.data.polygons)
   # Preserve a strict upper bound; report failures instead of falsely approving.
-  assert tris<=original*(ratio+.025),(name,level,original,tris)
+  assert tris<=max(100,original*(ratio+.01)),(name,level,original,tris)
   output=folder/(f"lod-{level}.glb")
   bpy.ops.export_scene.gltf(filepath=str(output),export_format="GLB")
   assert output.stat().st_size>1000,output
