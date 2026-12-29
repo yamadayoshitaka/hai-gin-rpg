@@ -1,0 +1,45 @@
+name: DEV2 road and guardrail candidate GLBs
+on:
+  push:
+    branches: [dev2]
+    paths:
+      - dev2/objects/unified/engine/build_road_guardrail_candidates_blender.py
+      - .github/workflows/dev2-road-guardrail-candidates.yml
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse installed Blender
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Build candidate GLBs
+        run: blender -b --python dev2/objects/unified/engine/build_road_guardrail_candidates_blender.py -- --output /tmp/dev2-road
+      - name: Verify candidate GLBs and safety flags
+        run: |
+          python3 - <<'PY'
+          import json,struct
+          from pathlib import Path
+          d=Path('/tmp/dev2-road')
+          m=json.loads((d/'candidate-manifest.json').read_text())
+          assert not m['approved'] and not m['placementAllowed']
+          for name in m['glbs']:
+              raw=(d/name).read_bytes()
+              assert raw[:4]==b'glTF' and struct.unpack_from('<I',raw,8)[0]==len(raw),name
+              length,kind=struct.unpack_from('<II',raw,12)
+              assert kind==0x4e4f534a
+              gltf=json.loads(raw[20:20+length])
+              assert len(gltf.get('meshes',[]))>0,name
+              print('GLB_OK',name,len(raw),len(gltf['meshes']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-road-guardrail-unapproved-candidates
+          path: /tmp/dev2-road/
+          retention-days: 14
