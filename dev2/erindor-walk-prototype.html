@@ -145,23 +145,34 @@ const cliffMaterial=new THREE.MeshStandardMaterial({color:0x77756b,roughness:.97
 scene.add(new THREE.Mesh(cliffGeometry,cliffMaterial));
 // Prototype forest planting, batched as two instanced meshes. Restrict to forest
 // region C and lower mountain B; avoid steep cliffs and snowy summit ridges.
+// Forest instances are generated exclusively from layer 3 of each terrain-base
+// placement, never from a parallel region-based object placement system.
 const forestSites=[];
-let forestSeed=38141;function forestRandom(){forestSeed=(Math.imul(forestSeed,1664525)+1013904223)>>>0;return forestSeed/4294967296}
-for(let sz=0;sz<rows;sz++)for(let sx=0;sx<cols;sx++){
- const region=regions[sz][sx];if(region!=='A'&&region!=='B'&&region!=='C')continue;
- // Mountain forest is the default; sparse treeline and exposed ridges remain natural.
- const basePlacement=bases.basePlacements[sz*cols+sx];const forestPlacement=basePlacement?.surfaceObjectPlacements?.find(v=>v.type==='forest');if(!forestPlacement)continue;
- const density=forestPlacement.countCandidates;
- for(let n=0;n<density;n++){
-  const px=(sx+.04+forestRandom()*.92)*size,pz=(sz+.04+forestRandom()*.92)*size;
+function placementRandom(seed){let state=seed>>>0;return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}}
+for(const base of bases.basePlacements){
+ const vegetationLayer=base.layerStack?.find(layer=>layer.type==='base_surface_objects'&&layer.enabled);
+ const surfaceLayer=base.layerStack?.find(layer=>layer.type==='base_surface_texture');
+ if(!vegetationLayer||!surfaceLayer)continue;
+ const forestPlacement=(base.surfaceObjectPlacements||[]).find(v=>v.type==='forest'&&v.approval==='provisional');
+ if(!forestPlacement)continue;
+ const [sx,sz]=base.geometry.gridIndex;
+ const region=regions[sz]?.[sx];
+ const rand=placementRandom(forestPlacement.seed);
+ const uv=forestPlacement.placementRegionUV||[.04,.04,.96,.96];
+ const baseElevation=base.geometry.cornerHeightsM.reduce((a,b)=>a+b,0)/4;
+ for(let n=0;n<forestPlacement.countCandidates;n++){
+  const px=(sx+uv[0]+rand()*(uv[2]-uv[0]))*size;
+  const pz=(sz+uv[1]+rand()*(uv[3]-uv[1]))*size;
   const py=height(px,pz);
-  const nx=height(px+3,pz)-height(px-3,pz),nz=height(px,pz+3)-height(px,pz-3);
-  const slope=Math.atan(Math.hypot(nx,nz)/6)*180/Math.PI;
-  if(slope>37||py>245)continue;
-  const treeline=THREE.MathUtils.smoothstep(py,145,245);
-  if(forestRandom()<treeline*.92)continue;
-  // Do not place trees on steep rock faces or above the upper treeline.
-  const treeHeight=(region==='A'?7:9)+forestRandom()*8;
+  const dx=height(px+3,pz)-height(px-3,pz),dz=height(px,pz+3)-height(px,pz-3);
+  const slope=Math.atan(Math.hypot(dx,dz)/6)*180/Math.PI;
+  if(slope>forestPlacement.slopeLimitDeg)continue;
+  // Tree line is relative to the mountain's local elevation, not absolute
+  // world Y (many Erindor mountain sectors are already above 800m).
+  const relief=Math.max(0,py-baseElevation);
+  const treeline=THREE.MathUtils.smoothstep(relief,90,190);
+  if(rand()<treeline*.85)continue;
+  const treeHeight=(region==='A'?7:9)+rand()*8;
   forestSites.push([px,py,pz,treeHeight]);
  }
 }
