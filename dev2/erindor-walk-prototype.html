@@ -1,6 +1,5 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>エリンドル原型・歩行検査</title><meta name="sr-walk-build" content="third-person-coordinate-r26"><link rel="stylesheet" href="./ui/ui-master.css"><style>body{margin:0;background:#09121d;color:#fff;font:14px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#hud{position:fixed;top:8px;left:8px;background:#09121dd9;padding:8px;border-radius:8px;max-width:55vw;font-size:12px;z-index:6}#hud a{color:#bce7ff}#stick{position:fixed;bottom:24px;left:22px;width:142px;height:142px;border-radius:50%;border:2px solid #a2c4dc99;background:#25425b88;touch-action:none;user-select:none;display:grid;place-items:center;z-index:5}#knob{width:62px;height:62px;border-radius:50%;border:2px solid #d6ebff;background:#6e9ec5cc;box-shadow:0 3px 12px #0009;transform:translate(0px,0px);pointer-events:none}#help{display:none}#status{color:#ffdba2}#test-ui-toggle{position:fixed;top:8px;right:8px;z-index:20}#walk-action-bound{position:fixed;bottom:175px;left:52px;z-index:7;width:64px;height:56px;border-radius:14px;font-size:24px}#walk-action-panel[hidden],.sr-radar[hidden],[hidden]{display:none!important}#hud{padding-right:8px;max-width:52vw}#character-status,#status,#position{display:none}#radar-panel{position:fixed;top:74px;right:8px;bottom:auto;left:auto;width:clamp(118px,29vw,175px);padding:5px;z-index:6}#radar-panel canvas{width:100%;height:110px}#radar-panel .sr-radar-actions{display:flex;gap:4px}#radar-panel button{flex:1;min-width:0;padding:6px 2px;font-size:13px}#test-ui-toggle{top:8px;left:8px;right:auto;max-width:120px;font-size:12px}#hud{top:64px;left:8px}#warp{right:8px;bottom:15px;max-width:40vw}#walk-action-bound{bottom:190px;left:24px;width:58px;height:52px}#position{font-size:12px} #world-environment-hud{position:fixed;top:8px;left:145px;z-index:8;background:#10283ddd;color:#eef7ff;border:1px solid #7896aa;border-radius:9px;padding:7px 9px;font-size:12px;line-height:1.4;max-width:calc(100vw - 155px);pointer-events:none;font-variant-numeric:tabular-nums}#environment-panel{position:fixed;top:220px;right:8px;z-index:7;background:#10283ddd;border:1px solid #7896aa;border-radius:10px;padding:7px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:210px;font-size:12px}#environment-panel select{background:#19364b;color:white;border:1px solid #8eafc3;border-radius:5px;padding:5px;max-width:95px}#environment-panel label{display:flex;gap:4px;align-items:center}  #test-ui-toggle{top:64px;left:8px}#hud{top:112px}#player-vitals{position:fixed;top:8px;left:8px;z-index:25;background:#0c1b2de8;border:1px solid #7794a9;border-radius:9px;padding:7px 10px;width:128px;color:#fff;font:12px system-ui;pointer-events:none}#hp-track{height:10px;background:#45252b;border-radius:5px;overflow:hidden;margin-top:4px}#hp-fill{height:100%;width:100%;background:#42b66a;transition:width .15s}#hp-value{float:right;font-variant-numeric:tabular-nums} </style><div id="player-vitals" aria-label="プレイヤーHP"><strong>HP</strong><span id="hp-value">100 / 100</span><div id="hp-track" role="progressbar" aria-label="HP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="hp-fill"></div></div></div><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="world-environment-hud" aria-label="現在の日時と天候" aria-live="off">暦・天候を読込中</div><div id="environment-panel" aria-label="天気と時間"><label>天気 <select id="weather-select"><option value="clear">晴れ</option><option value="cloudy">曇り</option><option value="rain">雨</option><option value="snow">雪</option><option value="storm">雷雨</option></select></label><label>時間 <select id="hour-select"></select></label><div id="calendar-status" aria-live="off" style="width:100%;font-variant-numeric:tabular-nums">暦を読込中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button" id="walk-action-bound" type="button" aria-label="割当アクションを実行">⚔</button><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>エリンドル原型・歩行検査</title><meta name="sr-walk-build" content="third-person-coordinate-r26"><link rel="stylesheet" href="./ui/ui-master.css"><style>body{margin:0;background:#09121d;color:#fff;font:14px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#hud{position:fixed;top:8px;left:8px;background:#09121dd9;padding:8px;border-radius:8px;max-width:55vw;font-size:12px;z-index:6}#hud a{color:#bce7ff}#stick{position:fixed;bottom:24px;left:22px;width:142px;height:142px;border-radius:50%;border:2px solid #a2c4dc99;background:#25425b88;touch-action:none;user-select:none;display:grid;place-items:center;z-index:5}#knob{width:62px;height:62px;border-radius:50%;border:2px solid #d6ebff;background:#6e9ec5cc;box-shadow:0 3px 12px #0009;transform:translate(0px,0px);pointer-events:none}#help{display:none}#status{color:#ffdba2}#test-ui-toggle{position:fixed;top:8px;right:8px;z-index:20}#walk-action-bound{position:fixed;bottom:175px;left:52px;z-index:7;width:64px;height:56px;border-radius:14px;font-size:24px}#walk-action-panel[hidden],.sr-radar[hidden],[hidden]{display:none!important}#hud{padding-right:8px;max-width:52vw}#character-status,#status,#position{display:none}#radar-panel{position:fixed;top:74px;right:8px;bottom:auto;left:auto;width:clamp(118px,29vw,175px);padding:5px;z-index:6}#radar-panel canvas{width:100%;height:110px}#radar-panel .sr-radar-actions{display:flex;gap:4px}#radar-panel button{flex:1;min-width:0;padding:6px 2px;font-size:13px}#test-ui-toggle{top:8px;left:8px;right:auto;max-width:120px;font-size:12px}#hud{top:64px;left:8px}#warp{right:8px;bottom:15px;max-width:40vw}#walk-action-bound{bottom:190px;left:24px;width:58px;height:52px}#position{font-size:12px}</style><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button" id="walk-action-bound" type="button" aria-label="割当アクションを実行">⚔</button><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
 import * as THREE from 'three';
-import {swimTick,SWIM_RULES} from './ui/swim-survival.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createTerrainMaps} from './objects/terrain-pbr-prototype.mjs';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
@@ -8,234 +7,26 @@ import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,s
 modelRotationY,cameraPose,radarHeading,radarPoint,radarArrowAngle,sectorAt,sectorCenter,
 retireLegacyMovementOverrides} from './ui/walk-coordinates.mjs';
 const ui=await loadUIMaster();window.__walkBootReady=true;const bindingResponse=await fetch('./characters/commander-control-bindings.json',{cache:'no-store'});if(!bindingResponse.ok)throw Error('操作アクション割当マスタ取得失敗');const bindingMaster=await bindingResponse.json();let savedBindings=null;try{savedBindings=JSON.parse(localStorage.getItem('sr-commander-control-test')||'null')}catch(e){localStorage.removeItem('sr-commander-control-test')}const bindings={...bindingMaster.profiles.test.controls,...(savedBindings||{})};retireLegacyMovementOverrides(localStorage);const avatarId=localStorage.getItem('sr-commander-avatar-test')||bindingMaster.profiles.test.avatarId;
-const $=id=>document.getElementById(id);document.documentElement.dataset.walkBuild=WALK_BUILD;let testUIVisible=ui.components.testOverlay.defaultVisible;const toggleTestUI=()=>{testUIVisible=!testUIVisible;for(const id of [...ui.components.testOverlay.hideTargets,'environment-panel']){const element=$(id);if(element)element.hidden=!testUIVisible;}$('test-ui-toggle').textContent=testUIVisible?ui.components.testOverlay.toggle.labelHide:ui.components.testOverlay.toggle.labelShow};$('test-ui-toggle').textContent=ui.components.testOverlay.toggle.labelHide;$('test-ui-toggle').onclick=toggleTestUI;$('environment-panel').hidden=!testUIVisible;let sectors=[],bases;try{const [sr,br]=await Promise.all([fetch('./erindor-800-sectors.json',{cache:'no-store'}),fetch('./erindor-natural-base-placements.json',{cache:'no-store'})]);if(!sr.ok||!br.ok)throw Error('JSON取得失敗');sectors=(await sr.json()).sectors;bases=await br.json();if(sectors.length!==800||bases.basePlacements.length!==800)throw Error('800区画不一致')}catch(e){$('status').textContent='地形読込失敗: '+e.message;throw e}
+const $=id=>document.getElementById(id);document.documentElement.dataset.walkBuild=WALK_BUILD;let testUIVisible=ui.components.testOverlay.defaultVisible;const toggleTestUI=()=>{testUIVisible=!testUIVisible;for(const id of ui.components.testOverlay.hideTargets){const element=$(id);if(element)element.hidden=!testUIVisible;}$('test-ui-toggle').textContent=testUIVisible?ui.components.testOverlay.toggle.labelHide:ui.components.testOverlay.toggle.labelShow};$('test-ui-toggle').textContent=ui.components.testOverlay.toggle.labelHide;$('test-ui-toggle').onclick=toggleTestUI;let sectors=[],bases;try{const [sr,br]=await Promise.all([fetch('./erindor-800-sectors.json',{cache:'no-store'}),fetch('./erindor-natural-base-placements.json',{cache:'no-store'})]);if(!sr.ok||!br.ok)throw Error('JSON取得失敗');sectors=(await sr.json()).sectors;bases=await br.json();if(sectors.length!==800||bases.basePlacements.length!==800)throw Error('800区画不一致')}catch(e){$('status').textContent='地形読込失敗: '+e.message;throw e}
 const {sectorSize:size,columns:cols,rows}=WORLD,grid=bases.sharedVertexGrid.heightsM,regions=Array.from({length:rows},()=>Array(cols).fill('F'));for(const s of sectors){const [x,z]=s.index;regions[z][x]=s.region}
 const rawHeights=grid.map(row=>row.slice());for(let z=1;z<rows;z++)for(let x=1;x<cols;x++){const center=rawHeights[z][x],north=rawHeights[z-1][x],south=rawHeights[z+1][x],west=rawHeights[z][x-1],east=rawHeights[z][x+1];grid[z][x]=center*.50+(north+south+west+east)*.125}const cubic=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));const height=(x,z)=>{const gx=clamp(x/size,0,cols),gz=clamp(z/size,0,rows),ix=Math.min(cols-1,Math.floor(gx)),iz=Math.min(rows-1,Math.floor(gz)),tx=gx-ix,tz=gz-iz;const r0=grid[Math.max(0,iz-1)],r1=grid[iz],r2=grid[Math.min(rows,iz+1)],r3=grid[Math.min(rows,iz+2)],i0=Math.max(0,ix-1),i1=ix,i2=ix+1,i3=Math.min(cols,ix+2);const h=cubic(cubic(r0[i0],r0[i1],r0[i2],r0[i3],tx),cubic(r1[i0],r1[i1],r1[i2],r1[i3],tx),cubic(r2[i0],r2[i1],r2[i2],r2[i3],tx),cubic(r3[i0],r3[i1],r3[i2],r3[i3],tx),tz);return clamp(h,Math.min(r1[i1],r1[i2],r2[i1],r2[i2]),Math.max(r1[i1],r1[i2],r2[i1],r2[i2]))};
-// Rounded irregular coastline is a height modifier of the shared terrain base.
-const rawBaseHeight=height;
-const coastBase=bases.continentBaseShape;
-const continentRadius=(x,z)=>{const u=(x/(cols*size)-coastBase.centerUV[0])/coastBase.radiusUV[0],v=(z/(rows*size)-coastBase.centerUV[1])/coastBase.radiusUV[1],a=Math.atan2(v,u);const radial=1+coastBase.harmonics.reduce((sum,h)=>sum+h.amplitude*Math[h.kind](h.frequency*a+h.phase),0);return Math.hypot(u,v)/radial};
-const baseHeightAt=(x,z)=>{
- const fade=THREE.MathUtils.smoothstep(continentRadius(x,z),coastBase.coastFadeStart,coastBase.coastFadeEnd);
- let y=rawBaseHeight(x,z)*(1-fade)+coastBase.oceanFloorHeightM*fade;
- for(const island of coastBase.islands||[]){
-  const u=(x/(cols*size)-island.centerUV[0])/island.radiusUV[0],v=(z/(rows*size)-island.centerUV[1])/island.radiusUV[1];
-  const r=Math.hypot(u,v),land=Math.pow(Math.max(0,1-r*r),1.5);
-  y=Math.max(y,coastBase.oceanFloorHeightM+(island.peakHeightM-coastBase.oceanFloorHeightM)*land);
- }
- return y;
-};
-const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};const weatherSelect=$('weather-select'),hourSelect=$('hour-select');const gameHourStart=Number.isFinite(+environmentOverrides.hour)?Number(environmentOverrides.hour):environmentMaster.hour;const gameTimeEpoch=Number.isFinite(+environmentOverrides.gameTimeEpoch)?Number(environmentOverrides.gameTimeEpoch):Date.now();const elapsedGameHours=()=>gameHourStart+(Date.now()-gameTimeEpoch)/60000;const gameHour=()=>((elapsedGameHours()%24)+24)%24;// Shared Star-Ring calendar: 360 days/year, 12 months of 30 days, six-day weeks.
-const calendarMonthNames=['芽月','花月','緑月','光月','炎月','風月','穂月','紅月','霧月','霜月','雪月','氷月'];
-const calendarWeekNames=['星の日','月の日','陽の日','風の日','土の日','環の日'];
-const calendarOriginDay=Number.isFinite(+environmentOverrides.starRingOriginDay)?Number(environmentOverrides.starRingOriginDay):((742-1)*360+11*30+28);
-const starRingDayIndex=()=>Math.max(0,calendarOriginDay+Math.floor(elapsedGameHours()/24));
-const calendarDay=()=>{
- const index=starRingDayIndex(),year=Math.floor(index/360)+1,dayOfYear=index%360,month=Math.floor(dayOfYear/30)+1,day=dayOfYear%30+1;
- return {year,month,day,dayOfYear,weekDay:index%6,getUTCFullYear:()=>year,getUTCMonth:()=>month-1,getUTCDate:()=>day,getUTCDay:()=>index%6};
-};
-const calendarText=()=>{const d=calendarDay();return '星環暦'+d.year+'年 '+calendarMonthNames[d.month-1]+d.day+'日 '+calendarWeekNames[d.weekDay]+' '+String(Math.floor(gameHour())).padStart(2,'0')+':'+String(Math.floor(gameHour()%1*60)).padStart(2,'0')};weatherSelect.value=environment.weather;for(let hour=0;hour<24;hour++){const option=document.createElement('option');option.value=String(hour);option.textContent=String(hour).padStart(2,'0')+':00';hourSelect.append(option)}hourSelect.value=String(Math.floor(gameHour()));function persistEnvironment(){const next={...environmentOverrides,weather:weatherSelect.value,hour:weatherSelect.value===environment.weather?Number(hourSelect.value):gameHour(),gameTimeEpoch:Date.now(),starRingOriginDay:calendarOriginDay,background:'dynamic_sky'};localStorage.setItem('sr-environment-test',JSON.stringify(next));location.reload()}weatherSelect.addEventListener('change',persistEnvironment);hourSelect.addEventListener('change',persistEnvironment);const weatherDef=environmentMaster.weathers[environment.weather];const seasonDef=environmentMaster.seasons[environment.season];const isNight=environment.hour<6||environment.hour>=19||environment.background==='night';const isEvening=environment.hour>=17||environment.hour<8;const skyColor=new THREE.Color(isNight?0x101c38:isEvening?0xd5a18b:0x9bc9e5);if(environment.weather==='storm'||environment.background==='overcast')skyColor.lerp(new THREE.Color(0x677784),.7);const seasonTint=new THREE.Color(seasonDef.terrainTint);const weatherParticles=document.createElement('canvas');weatherParticles.id='weather-particles';weatherParticles.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:2';document.body.append(weatherParticles);const weatherCtx=weatherParticles.getContext('2d');const precipitation=Array.from({length:environment.weather==='snow'?70:environment.weather==='rain'||environment.weather==='storm'?110:0},(_,i)=>({x:(i*73%997)/997,y:(i*149%991)/991,s:(i%7+2)/9}));function drawWeather(dt){if(!precipitation.length)return;const w=innerWidth,h=innerHeight;if(weatherParticles.width!==w||weatherParticles.height!==h){weatherParticles.width=w;weatherParticles.height=h}else weatherCtx.clearRect(0,0,w,h);weatherCtx.strokeStyle=environment.weather==='snow'?'#eaf4ffbb':'#b8d4e9aa';weatherCtx.fillStyle='#f4faffcc';weatherCtx.lineWidth=1.2;for(const p of precipitation){p.y=(p.y+dt*(environment.weather==='snow'?.07:.75)*(1+p.s))%1;p.x=(p.x+dt*(environment.weather==='snow'?.025:.12))%1;if(environment.weather==='snow'){weatherCtx.beginPath();weatherCtx.arc(p.x*w,p.y*h,1.4+p.s*1.5,0,Math.PI*2);weatherCtx.fill()}else{weatherCtx.beginPath();weatherCtx.moveTo(p.x*w,p.y*h);weatherCtx.lineTo(p.x*w-4,p.y*h+10+p.s*10);weatherCtx.stroke()}}} const scene=new THREE.Scene();scene.background=skyColor;scene.fog=new THREE.Fog(skyColor,1100*(1-weatherDef.fog*.6),3200*(1-weatherDef.fog*.65));// Local 3D precipitation: world-space streaks/snowflakes around the camera.
-weatherParticles.style.display='none';
-const precipitationCount=520; // Reserve a reusable pool for regional snowfall and blizzards.
-const precipitationPositions=new Float32Array(precipitationCount*6);
-const rainGeometry=new THREE.BufferGeometry();
-rainGeometry.setAttribute('position',new THREE.BufferAttribute(precipitationPositions,3));
-const precipitationVelocity=new Float32Array(precipitationCount);
-for(let i=0;i<precipitationCount;i++)precipitationVelocity[i]=3+i%5;
-const rainMaterial=new THREE.LineBasicMaterial({color:environment.weather==='snow'?0xf1f7ff:0xa8cde6,transparent:true,opacity:environment.weather==='snow'?.8:.52,depthWrite:false,fog:false});
-const rainLines=new THREE.LineSegments(rainGeometry,rainMaterial);rainLines.frustumCulled=false;scene.add(rainLines);
-let precipitationPhase=0;
-function updatePrecipitation(dt){
-  const [sectorX,sectorZ]=sectorAt(x,z);const region=regions[sectorZ]?.[sectorX];
-  const altitude=baseHeightAt(x,z);
-  // Snow cover is a terrain material property; precipitation is controlled by weather.
-  // Clear/cloudy weather must NEVER create falling snow, even on snowy mountains.
-  const mountain=region==='A'||region==='B';
-  const precipitationWeather=environment.weather==='snow'||environment.weather==='rain'||environment.weather==='storm';
-  const coldMountain=mountain&&altitude>=65;
-  const snowing=environment.weather==='snow'||(coldMountain&&(environment.weather==='rain'||environment.weather==='storm'));
-  const blizzard=snowing&&mountain&&altitude>=180;
-  const activeCount=!precipitationWeather?0:blizzard?520:snowing?220:environment.weather==='storm'?520:340;
-  rainLines.visible=activeCount>0;
-  rainMaterial.color.setHex(snowing?0xf1f7ff:0xa8cde6);
-  rainMaterial.opacity=snowing?.78:.52;
-  if(!activeCount)return;
-  precipitationPhase+=dt;
-  for(let i=0;i<precipitationCount;i++){
-    const seed=(i*73.37)%1,angle=i*2.399963,rad=4+Math.sqrt((i*.61803398875)%1)*27;
-    const px=x+Math.cos(angle)*rad,pz=z+Math.sin(angle)*rad;
-    const py=baseHeightAt(px,pz),span=snowing?19:24;
-    const y=py+1+((seed*span-precipitationPhase*(snowing?(blizzard?11:5)+(i%5):(24+i%17)))%span+span)%span;
-    const index=i*6;
-    precipitationPositions[index]=px;precipitationPositions[index+1]=y;precipitationPositions[index+2]=pz;
-    precipitationPositions[index+3]=px+(snowing?(blizzard?1.1:.10):.55);
-    precipitationPositions[index+4]=y-(snowing?.15:1.65);
-    precipitationPositions[index+5]=pz+.2;
-    if(i>=activeCount)precipitationPositions[index+1]=precipitationPositions[index+4]=-99999;
-  }
-  rainGeometry.attributes.position.needsUpdate=true;
-}
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.2,4000);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});window.__walkBootReady=true;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xd6efff,0x465b35,2*weatherDef.light*(isNight?.32:1)));// Deterministic solar path: sunrise east (+X), noon south (-Z), sunset west (-X).
-// Seasonal solar schedule (northern hemisphere). All transitions are evaluated
-// on five-minute game-time boundaries; the 1 hour / real minute clock remains.
-function solarSchedule(){
- const day=calendarDay().dayOfYear;
- const declination=Math.sin((day-80)*Math.PI*2/360);
- const daylightHours=12+4.2*declination;
- return {sunrise:12-daylightHours/2,sunset:12+daylightHours/2};
-}
-function skyState(hour){
- const {sunrise,sunset}=solarSchedule();
- const quantized=Math.floor(hour*12)/12; // five game minutes
- const arc=(quantized-sunrise)/(sunset-sunrise);
- const elevation=Math.sin(Math.PI*arc);
- const daylight=THREE.MathUtils.smoothstep(elevation,-.13,.22);
- const twilight=Math.max(0,1-Math.min(Math.abs(quantized-sunrise),Math.abs(quantized-sunset))/1.35);
- const angle=Math.PI*arc;
- return {sunrise,sunset,elevation,daylight,twilight,angle};
-}
-const solarPhase=skyState(gameHour()).angle;
-const solarElevation=skyState(gameHour()).elevation;
-const daylight=skyState(gameHour()).daylight;
-const sunDirection=new THREE.Vector3(Math.cos(solarPhase)*.85,solarElevation,Math.sin(solarPhase)*-.55).normalize();
-const sun=new THREE.DirectionalLight(0xffefc6,2*weatherDef.light*daylight);
-sun.position.copy(sunDirection).multiplyScalar(1100);scene.add(sun);
-const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(32,20,12),new THREE.MeshBasicMaterial({color:0xffe4a0,depthWrite:false,fog:false}));
-sunDisc.visible=solarElevation>-.06&&environment.weather!=='storm';scene.add(sunDisc);
-// Lightweight volumetric-looking cloud banks; follow the player so sky coverage is stable.
-const cloudCover=environment.weather==='clear'?.22:environment.weather==='cloudy'?.65:environment.weather==='storm'?.94:.82;
-const cloudGroup=new THREE.Group();scene.add(cloudGroup);
-const cloudGeometry=new THREE.SphereGeometry(1,10,6);
-const cloudMaterial=new THREE.MeshBasicMaterial({color:environment.weather==='storm'?0x586572:0xe2e7eb,transparent:true,opacity:environment.weather==='clear'?.27:.48,depthWrite:false,fog:false});
-for(let i=0;i<Math.round(cloudCover*35);i++){
- const cloud=new THREE.Mesh(cloudGeometry,cloudMaterial);
- const angle=i*2.39996,rad=380+((i*71)%480);
- cloud.position.set(Math.cos(angle)*rad,270+(i%7)*22,Math.sin(angle)*rad);
- cloud.scale.set(90+(i%5)*38,16+(i%3)*9,48+(i%4)*24);
- cloudGroup.add(cloud);
-}
-const starPositions=[];let starSeed=19073;function starRandom(){starSeed=(1664525*starSeed+1013904223)>>>0;return starSeed/4294967296}
-for(let i=0;i<850;i++){const theta=starRandom()*Math.PI*2,alt=.08+starRandom()*1.46,r=1500;starPositions.push(Math.cos(alt)*Math.cos(theta)*r,Math.sin(alt)*r,Math.cos(alt)*Math.sin(theta)*r)}
-const starGeometry=new THREE.BufferGeometry();starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
-const stars=new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xe8f1ff,size:3,sizeAttenuation:false,transparent:true,opacity:(1-daylight)*(environment.weather==='clear'?1:.25),depthWrite:false,fog:false}));
-stars.visible=stars.material.opacity>.03;scene.add(stars);
-const ambient=scene.children.find(o=>o.isHemisphereLight);if(ambient)ambient.intensity=2*weatherDef.light*(.55+.45*daylight);
-
-$('performance').textContent='地形素材を準備中';const materialIds=['ERD_SURFACE_GRASSLAND','ERD_SURFACE_ROCK','ERD_SURFACE_FOREST_FLOOR','ERD_SURFACE_SAND'];const materialIndex={A:1,B:1,C:2,D:0,E:0,F:0,G:3,H:3};// Surface colors are resolved from the base's layer-2 material placements.
-const surfacePaletteByAsset={'ERD_SURFACE_GRASSLAND':[.33,.41,.20],'ERD_SURFACE_ROCK':[.43,.42,.39],'ERD_SURFACE_FOREST_FLOOR':[.28,.31,.19],'ERD_SURFACE_SAND':[.69,.59,.40]};
-let localSurfaceEdits={};try{localSurfaceEdits=JSON.parse(localStorage.getItem('sr-erindor-layer2-overrides-v1')||'{}')}catch{}const baseSurfaceColors=bases.basePlacements.map(base=>{
- const layer=base.layerStack?.find(v=>v.type==='base_surface_texture');
- const placement=base.faces?.top?.materials?.find(m=>layer?.materialPlacements?.includes(m.materialPlacementId));
- return surfacePaletteByAsset[localSurfaceEdits[base.sectorId]||placement?.assetId]||surfacePaletteByAsset.ERD_SURFACE_GRASSLAND;
-});
-const surfaceColorAt=(sx,sz)=>baseSurfaceColors[Math.max(0,Math.min(rows-1,sz))*cols+Math.max(0,Math.min(cols-1,sx))];
-const mats=materialIds.map(id=>{const maps=createTerrainMaps(id,256),texture=(canvas,srgb=false)=>{const t=new THREE.CanvasTexture(canvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(24,24);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};return new THREE.MeshStandardMaterial({map:texture(maps.color,true),normalMap:texture(maps.normal),roughnessMap:texture(maps.roughness),roughness:maps.definition.roughness,metalness:0,side:THREE.DoubleSide})});const blendedTerrainMaterial=new THREE.MeshStandardMaterial({map:mats[0].map,normalMap:mats[0].normalMap,roughness:.95,vertexColors:true,side:THREE.DoubleSide});
-const seasonalTerrainTint=new THREE.Color(),winterWhite=new THREE.Color(0xe1e8ed);let terrainSeason='winter',terrainWet=false;
-function updateTerrainEnvironment(){
-  const month=calendarDay().getUTCMonth()+1;
-  const seasonKey=month>=3&&month<=5?'spring':month>=6&&month<=8?'summer':month>=9&&month<=11?'autumn':'winter';
-  seasonalTerrainTint.set(environmentMaster.seasons[seasonKey].terrainTint);
-  const snowSeason=seasonKey==='winter',snowWeather=environment.weather==='snow';
-  const snowAmount=snowSeason?.28:snowWeather?.16:0;
-  seasonalTerrainTint.lerp(winterWhite,snowAmount);
-  const wet=environment.weather==='rain'||environment.weather==='storm';terrainSeason=seasonKey;terrainWet=wet;
-  blendedTerrainMaterial.color.copy(seasonalTerrainTint);
-  blendedTerrainMaterial.roughness=wet?.65:snowSeason?.88:.95;
-  for(const material of mats){material.color.copy(seasonalTerrainTint);material.roughness=wet?.62:material.userData.baseRoughness??material.roughness;}
-}
-for(const material of mats)material.userData.baseRoughness=material.roughness;
-const terrainSurfaceNormal=(px,pz)=>{const d=2;return new THREE.Vector3(baseHeightAt(px-d,pz)-baseHeightAt(px+d,pz),2*d,baseHeightAt(px,pz-d)-baseHeightAt(px,pz+d)).normalize()};
-const snowCoverage=(px,pz,normal)=>{const sx=Math.min(cols-1,Math.floor(clamp(px/size,0,cols-.001))),sz=Math.min(rows-1,Math.floor(clamp(pz/size,0,rows-.001)));const region=regions[sz]?.[sx];const mountain=region==='A'||region==='B';const permanent=mountain?THREE.MathUtils.smoothstep(baseHeightAt(px,pz),110,220):0;const winter=terrainSeason==='winter'?.58:0;const snowfall=environment.weather==='snow'?.3:0;return clamp(Math.max(permanent,winter+snowfall)*THREE.MathUtils.smoothstep(normal.y,.45,.95),0,1)};
-updateTerrainEnvironment();const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;p.setY(i,baseHeightAt(x,z))}geo.computeVertexNormals();const colors=new Float32Array(p.count*3),baseColors=new Float32Array(p.count*3),palette=baseSurfaceColors;for(let i=0;i<p.count;i++){const wx=cx*size+w*size/2+p.getX(i),wz=cz*size+d*size/2+p.getZ(i),gx=clamp(wx/size-.5,0,cols-1.001),gz=clamp(wz/size-.5,0,rows-1.001),ix=Math.floor(gx),iz=Math.floor(gz),tx=gx-ix,tz=gz-iz;const colorNW=surfaceColorAt(ix,iz),colorNE=surfaceColorAt(ix+1,iz),colorSW=surfaceColorAt(ix,iz+1),colorSE=surfaceColorAt(ix+1,iz+1);const surfaceNormal=terrainSurfaceNormal(wx,wz),snow=snowCoverage(wx,wz,surfaceNormal);for(let k=0;k<3;k++){const base=(colorNW[k]*(1-tx)+colorNE[k]*tx)*(1-tz)+(colorSW[k]*(1-tx)+colorSE[k]*tx)*tz;baseColors[i*3+k]=base;colors[i*3+k]=base*(1-snow)+[.91,.94,.98][k]*snow}}geo.setAttribute('color',new THREE.BufferAttribute(colors,3));const mesh=new THREE.Mesh(geo,blendedTerrainMaterial);mesh.userData.environmentVertexColors=baseColors;mesh.position.set(cx*size+w*size/2,0,cz*size+d*size/2);scene.add(mesh);chunks.push({mesh,cx,cz});$('status').textContent='地形チャンク '+chunks.length+'/15 読込済み'}await new Promise(resolve=>setTimeout(resolve,0));} }
-// Rectangular cliffs removed: terrain now slopes into surrounding ocean.
-const oceanGeometry=new THREE.PlaneGeometry(cols*size+size*3,rows*size+size*3);
-oceanGeometry.rotateX(-Math.PI/2);
-const oceanMesh=new THREE.Mesh(oceanGeometry,new THREE.MeshStandardMaterial({color:0x276a83,roughness:.36,metalness:.08,transparent:true,opacity:.86,depthWrite:false,side:THREE.DoubleSide}));
-oceanMesh.position.set(cols*size/2,coastBase.seaLevelM,rows*size/2);oceanMesh.renderOrder=2;scene.add(oceanMesh);
-// Prototype forest planting, batched as two instanced meshes. Restrict to forest
-// region C and lower mountain B; avoid steep cliffs and snowy summit ridges.
-// Forest instances are generated exclusively from layer 3 of each terrain-base
-// placement, never from a parallel region-based object placement system.
-// Registry is the sole authority: no synthetic fallback or unregistered asset.
-const treeRegistry=await fetch('./objects/registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('registry unavailable');return r.json()});
-const treeAssetIds=[...new Set(bases.basePlacements.flatMap(b=>(b.surfaceObjectPlacements||[]).map(p=>p.assetId)))];
-const verifiedTreeAssets=new Map();
-for(const assetId of treeAssetIds){
- const entry=treeRegistry.items.find(i=>i.id===assetId);
- if(!entry||!entry.temporaryApproval||!entry.placementReady||!entry.candidateModel){console.warn('Tree placement skipped: invalid registry asset',assetId);continue}
- const modelPath='./objects/'+entry.candidateModel;
- try{
-  const response=await fetch(modelPath,{method:'HEAD',cache:'no-store'});
-  if(!response.ok)throw Error('GLB missing '+response.status);
-  const model=await new GLTFLoader().loadAsync(modelPath);
-  verifiedTreeAssets.set(assetId,model.scene);
- }catch(error){console.warn('Tree placement skipped: missing GLB',assetId,error)}
-}
-for(const [assetId,template] of verifiedTreeAssets){
- const sites=[];
- for(const base of bases.basePlacements){
-  const layer=base.layerStack?.find(l=>l.type==='base_surface_objects'&&l.enabled);
-  if(!layer)continue;
-  for(const placement of base.surfaceObjectPlacements||[]){
-   if(placement.assetId!==assetId||placement.approval!=='provisional')continue;
-   let seed=placement.seed>>>0;
-   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-   const [sx,sz]=base.geometry.gridIndex,uv=placement.placementRegionUV||[.1,.1,.9,.9];
-   for(let k=0;k<placement.countCandidates;k++){
-    const x=(sx+uv[0]+rand()*(uv[2]-uv[0]))*size,z=(sz+uv[1]+rand()*(uv[3]-uv[1]))*size,y=baseHeightAt(x,z);
-    const slope=Math.atan(Math.hypot(baseHeightAt(x+3,z)-baseHeightAt(x-3,z),baseHeightAt(x,z+3)-baseHeightAt(x,z-3))/6)*180/Math.PI;
-    if(y<=coastBase.seaLevelM+2||slope>placement.slopeLimitDeg)continue;
-    sites.push({x,y,z,scale:.8+rand()*.5,angle:rand()*Math.PI*2});
-   }
-  }
- }
- if(!sites.length){console.info('Tree GLB placement skipped: no valid terrain sites',assetId);continue}
- // Keep every canonical placement, but use one spatial batch per 256m sector.
- // Whole-continent instancing with frustumCulled=false rendered all trees every frame.
- const batches=new Map();
- for(const site of sites){
-  const key=Math.floor(site.x/size)+','+Math.floor(site.z/size);
-  if(!batches.has(key))batches.set(key,[]);
-  batches.get(key).push(site);
- }
- template.updateMatrixWorld(true);
- template.traverse(node=>{
-  if(!node.isMesh||!node.geometry||!node.material)return;
-  if(node.isSkinnedMesh){console.warn('Skinned tree mesh cannot be instanced safely',assetId,node.name);return}
-  const m=new THREE.Matrix4(),root=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
-  for(const [sector,batch] of batches){
-   const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
-   instanced.name=assetId+' sector '+sector;
-   for(let i=0;i<batch.length;i++){
-    const p=batch[i];pos.set(p.x,p.y,p.z);rot.setFromAxisAngle(axis,p.angle);scale.setScalar(p.scale);
-    root.compose(pos,rot,scale);m.multiplyMatrices(root,node.matrixWorld);instanced.setMatrixAt(i,m);
-   }
-   instanced.instanceMatrix.needsUpdate=true;
-   instanced.computeBoundingSphere();
-   instanced.frustumCulled=true;
-   scene.add(instanced);
-  }
- });
-}
-
-// Shallow puddles: only wet weather, low-slope local depressions, conforming to terrain surface.
-const puddleGeometry=new THREE.BufferGeometry(),puddleVertices=[];const puddleRadius=4;
-for(let sz=0;sz<rows;sz++)for(let sx=0;sx<cols;sx++){
- const region=regions[sz][sx];if(region==='A'||region==='B'||region==='H')continue;
- for(let j=0;j<3;j++){
-  const px=(sx+.2+((j*37+sx*13+sz*7)%57)/100)*size,pz=(sz+.2+((j*19+sx*11+sz*17)%57)/100)*size;
-  const y=baseHeightAt(px,pz),n=terrainSurfaceNormal(px,pz);if(n.y<.985)continue;
-  const nearby=[baseHeightAt(px+8,pz),baseHeightAt(px-8,pz),baseHeightAt(px,pz+8),baseHeightAt(px,pz-8)];
-  if(nearby.filter(v=>v>y+.08).length<3)continue;
-  for(let k=0;k<8;k++){const a=k*Math.PI/4,b=(k+1)*Math.PI/4;const ax=px+Math.cos(a)*puddleRadius,az=pz+Math.sin(a)*puddleRadius,bx=px+Math.cos(b)*puddleRadius,bz=pz+Math.sin(b)*puddleRadius;
-   puddleVertices.push(px,y+.045,pz,ax,baseHeightAt(ax,az)+.045,az,bx,baseHeightAt(bx,bz)+.045,bz);
-  }
- }
-}
-puddleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(puddleVertices,3));puddleGeometry.computeVertexNormals();
-const puddleMesh=new THREE.Mesh(puddleGeometry,new THREE.MeshStandardMaterial({color:0x415d67,metalness:.18,roughness:.12,transparent:true,opacity:.62,side:THREE.DoubleSide,depthWrite:false}));puddleMesh.visible=terrainWet;scene.add(puddleMesh);
+const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};const weatherDef=environmentMaster.weathers[environment.weather];const seasonDef=environmentMaster.seasons[environment.season];const isNight=environment.hour<6||environment.hour>=19||environment.background==='night';const isEvening=environment.hour>=17||environment.hour<8;const skyColor=new THREE.Color(isNight?0x101c38:isEvening?0xd5a18b:0x9bc9e5);if(environment.weather==='storm'||environment.background==='overcast')skyColor.lerp(new THREE.Color(0x677784),.7);const seasonTint=new THREE.Color(seasonDef.terrainTint);const weatherParticles=document.createElement('canvas');weatherParticles.id='weather-particles';weatherParticles.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:2';document.body.append(weatherParticles);const weatherCtx=weatherParticles.getContext('2d');const precipitation=Array.from({length:environment.weather==='snow'?70:environment.weather==='rain'||environment.weather==='storm'?110:0},(_,i)=>({x:(i*73%997)/997,y:(i*149%991)/991,s:(i%7+2)/9}));function drawWeather(dt){if(!precipitation.length)return;const w=innerWidth,h=innerHeight;if(weatherParticles.width!==w||weatherParticles.height!==h){weatherParticles.width=w;weatherParticles.height=h}else weatherCtx.clearRect(0,0,w,h);weatherCtx.strokeStyle=environment.weather==='snow'?'#eaf4ffbb':'#b8d4e9aa';weatherCtx.fillStyle='#f4faffcc';weatherCtx.lineWidth=1.2;for(const p of precipitation){p.y=(p.y+dt*(environment.weather==='snow'?.07:.75)*(1+p.s))%1;p.x=(p.x+dt*(environment.weather==='snow'?.025:.12))%1;if(environment.weather==='snow'){weatherCtx.beginPath();weatherCtx.arc(p.x*w,p.y*h,1.4+p.s*1.5,0,Math.PI*2);weatherCtx.fill()}else{weatherCtx.beginPath();weatherCtx.moveTo(p.x*w,p.y*h);weatherCtx.lineTo(p.x*w-4,p.y*h+10+p.s*10);weatherCtx.stroke()}}} const scene=new THREE.Scene();scene.background=skyColor;scene.fog=new THREE.Fog(skyColor,1100*(1-weatherDef.fog*.6),3200*(1-weatherDef.fog*.65));const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.2,4000);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});window.__walkBootReady=true;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xd6efff,0x465b35,2*weatherDef.light*(isNight?.32:1)));const sun=new THREE.DirectionalLight(0xfff2d3,2*weatherDef.light*(isNight?.18:1));sun.position.set(400,1100,200);scene.add(sun);
+$('performance').textContent='地形素材を準備中';const materialIds=['ERD_SURFACE_GRASSLAND','ERD_SURFACE_ROCK','ERD_SURFACE_FOREST_FLOOR','ERD_SURFACE_SAND'];const materialIndex={A:1,B:1,C:2,D:0,E:0,F:0,G:3,H:3};const mats=materialIds.map(id=>{const maps=createTerrainMaps(id,256),texture=(canvas,srgb=false)=>{const t=new THREE.CanvasTexture(canvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(24,24);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};return new THREE.MeshStandardMaterial({map:texture(maps.color,true),normalMap:texture(maps.normal),roughnessMap:texture(maps.roughness),roughness:maps.definition.roughness,metalness:0,side:THREE.DoubleSide})});const blendedTerrainMaterial=new THREE.MeshStandardMaterial({map:mats[0].map,normalMap:mats[0].normalMap,roughness:.95,vertexColors:true,side:THREE.DoubleSide});for(const m of mats)m.color.copy(seasonTint);blendedTerrainMaterial.color.copy(seasonTint);const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;p.setY(i,height(x,z))}geo.computeVertexNormals();const colors=new Float32Array(p.count*3),palette=[[.33,.41,.20],[.43,.42,.39],[.28,.31,.19],[.69,.59,.40]];for(let i=0;i<p.count;i++){const wx=cx*size+w*size/2+p.getX(i),wz=cz*size+d*size/2+p.getZ(i),gx=clamp(wx/size-.5,0,cols-1.001),gz=clamp(wz/size-.5,0,rows-1.001),ix=Math.floor(gx),iz=Math.floor(gz),tx=gx-ix,tz=gz-iz;const colorNW=palette[materialIndex[regions[iz][ix]]??0],colorNE=palette[materialIndex[regions[iz][Math.min(cols-1,ix+1)]]??0],colorSW=palette[materialIndex[regions[Math.min(rows-1,iz+1)][ix]]??0],colorSE=palette[materialIndex[regions[Math.min(rows-1,iz+1)][Math.min(cols-1,ix+1)]]??0];for(let k=0;k<3;k++)colors[i*3+k]=(colorNW[k]*(1-tx)+colorNE[k]*tx)*(1-tz)+(colorSW[k]*(1-tx)+colorSE[k]*tx)*tz}geo.setAttribute('color',new THREE.BufferAttribute(colors,3));const mesh=new THREE.Mesh(geo,blendedTerrainMaterial);mesh.position.set(cx*size+w*size/2,0,cz*size+d*size/2);scene.add(mesh);chunks.push({mesh,cx,cz});$('status').textContent='地形チャンク '+chunks.length+'/15 読込済み'}await new Promise(resolve=>setTimeout(resolve,0));} }
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(15000,12000),new THREE.MeshPhongMaterial({color:0x287f9c,transparent:true,opacity:.72,shininess:80}));sea.rotation.x=-Math.PI/2;sea.position.set(5000,-8,2500);scene.add(sea);
-const params=new URLSearchParams(location.search);const initial=(key,defaultValue,max)=>{const v=Number(params.get(key));return params.has(key)&&Number.isFinite(v)?Math.max(2,Math.min(max-2,v)):defaultValue};let x=initial('x',20*size,cols*size),z=initial('z',10*size,rows*size),viewHeading=0,bodyHeading=0,pitch=.15;let radarMode='near',radarRadius=600;try{const saved=Number(localStorage.getItem('sr-radar-radius-v2'));if(Number.isFinite(saved)&&saved>=300&&saved<=2400)radarRadius=saved}catch(e){}function setRadarMode(mode){radarMode=mode;localStorage.setItem('sr-radar-mode',mode);}try{radarMode=localStorage.getItem('sr-radar-mode')==='far'?'far':'near'}catch(e){}document.querySelector('#warp').onclick=()=>location.href=mapURL(x,z);const radar=document.querySelector('#radar'),radarCtx=radar.getContext('2d');let lastRadarTap=0,pinchStart=null;const radarPointers=new Map();radar.style.touchAction='none';const radarPanel=document.querySelector('#radar-panel');radarPanel.style.touchAction='none';radarPanel.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();if(e.pointerType!=='touch'&&e.pointerType!=='pen'&&e.pointerType!=='mouse')return;radarPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{radarPanel.setPointerCapture(e.pointerId)}catch{}if(radarPointers.size===2){const p=[...radarPointers.values()];pinchStart={distance:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),radius:radarRadius};lastRadarTap=0}else if(radarPointers.size===1){const now=e.timeStamp;const elapsed=now-lastRadarTap;if(lastRadarTap>0&&elapsed>=0&&elapsed<650){setRadarMode(radarMode==='near'?'far':'near');lastRadarTap=0;drawRadar();const status=document.querySelector('#direction-status');if(status)status.dataset.radarHeading=String(radarHeading(radarMode,viewHeading))}else lastRadarTap=now}});radarPanel.addEventListener('pointermove',e=>{if(!radarPointers.has(e.pointerId))return;radarPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(radarPointers.size===2&&pinchStart&&radarMode==='near'){const p=[...radarPointers.values()],distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);radarRadius=clamp(pinchStart.radius*pinchStart.distance/Math.max(1,distance),300,2400);localStorage.setItem('sr-radar-radius-v2',String(Math.round(radarRadius)))}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])radarPanel.addEventListener(ev,e=>{radarPointers.delete(e.pointerId);if(radarPointers.size<2)pinchStart=null});function drawRadar(){
+const params=new URLSearchParams(location.search);const initial=(key,defaultValue,max)=>{const v=Number(params.get(key));return params.has(key)&&Number.isFinite(v)?Math.max(2,Math.min(max-2,v)):defaultValue};let x=initial('x',20*size,cols*size),z=initial('z',10*size,rows*size),viewHeading=0,bodyHeading=0,pitch=.15;let radarMode='near',radarRadius=600;try{const saved=Number(localStorage.getItem('sr-radar-radius-v2'));if(Number.isFinite(saved)&&saved>=300&&saved<=2400)radarRadius=saved}catch(e){}function setRadarMode(mode){radarMode=mode;localStorage.setItem('sr-radar-mode',mode);document.querySelector('#radar-panel')?.setAttribute('data-radar-mode',mode);}try{radarMode=localStorage.getItem('sr-radar-mode')==='far'?'far':'near'}catch(e){}document.querySelector('#warp').onclick=()=>location.href=mapURL(x,z);const radar=document.querySelector('#radar'),radarCtx=radar.getContext('2d');let lastRadarTap=0,pinchStart=null;const radarPointers=new Map();radar.style.touchAction='none';const radarPanel=document.querySelector('#radar-panel');radarPanel.style.touchAction='none';radarPanel.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(e.pointerType==='touch')radarPanel.dataset.touchPointerCount=String(Number(radarPanel.dataset.touchPointerCount||0)+1);e.preventDefault();radarPanel.setPointerCapture(e.pointerId);radarPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(radarPointers.size===2){const p=[...radarPointers.values()];pinchStart={distance:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),radius:radarRadius};lastRadarTap=0}else if(radarPointers.size===1&&e.pointerType!=='touch'){const now=performance.now();radarPanel.dataset.lastTapInterval=String(lastRadarTap>0?now-lastRadarTap:-1);radarPanel.dataset.pointerCount=String(radarPointers.size);if(lastRadarTap>0&&now-lastRadarTap<900){setRadarMode(radarMode==='near'?'far':'near');lastRadarTap=0}else lastRadarTap=now}});// Mobile touch fallback: some Chromium/WebGL combinations deliver touchstart
+// without a corresponding pointerdown. Handle touch taps independently; pointerdown
+// remains responsible for mouse/pen and multi-pointer pinch gestures.
+let lastRadarTouchTap=0;
+radarPanel.addEventListener('touchstart',e=>{
+ if(e.target.closest('button')||e.touches.length!==1)return;
+ const now=performance.now();
+ radarPanel.dataset.touchStartCount=String(Number(radarPanel.dataset.touchStartCount||0)+1);
+ radarPanel.dataset.lastTouchInterval=String(lastRadarTouchTap>0?now-lastRadarTouchTap:-1);
+ if(lastRadarTouchTap>0&&now-lastRadarTouchTap<900){
+  setRadarMode(radarMode==='near'?'far':'near');lastRadarTouchTap=0;
+ }else lastRadarTouchTap=now;
+},{passive:true,capture:true});
+radarPanel.addEventListener('pointermove',e=>{if(!radarPointers.has(e.pointerId))return;radarPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(radarPointers.size===2&&pinchStart&&radarMode==='near'){const p=[...radarPointers.values()],distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);radarRadius=clamp(pinchStart.radius*pinchStart.distance/Math.max(1,distance),300,2400);localStorage.setItem('sr-radar-radius-v2',String(Math.round(radarRadius)))}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])radarPanel.addEventListener(ev,e=>{radarPointers.delete(e.pointerId);if(radarPointers.size<2)pinchStart=null});function drawRadar(){
  const w=radar.width,h=radar.height,fullMap=radarMode==='far',circle=Math.min(w,h)*.46;
  const scale=fullMap?Math.min(w*.92/(cols*size),h*.82/(rows*size)):circle/radarRadius;
  const centerX=fullMap?cols*size/2:x,centerZ=fullMap?rows*size/2:z;
@@ -283,163 +74,38 @@ addEventListener('blur',()=>keys.clear());
 let stickX=0,stickY=0,stickPointer=null;
 const stick=$('stick'),knob=$('knob');function updateStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=49,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;stickX=dx*scale/max;stickY=dy*scale/max;knob.style.transform='translate('+(stickX*max)+'px,'+(stickY*max)+'px)'}function resetStick(){stickPointer=null;stickX=0;stickY=0;knob.style.transform='translate(0px,0px)'}stick.addEventListener('pointerdown',e=>{e.preventDefault();if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer){e.preventDefault();updateStick(e)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(ev,e=>{if(e.pointerId===stickPointer)resetStick()});addEventListener('blur',resetStick);
 let dragging=false,lastX=0,lastY=0,cameraDistance=7,cameraZoomStart=null;const scenePointers=new Map();const sceneCanvas=renderer.domElement;sceneCanvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.clientX<innerWidth*.45)return;e.preventDefault();sceneCanvas.setPointerCapture(e.pointerId);scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2){const pts=[...scenePointers.values()];cameraZoomStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:cameraDistance};dragging=false}else if(e.clientX>=innerWidth*.45){dragging=true;lastX=e.clientX;lastY=e.clientY}});sceneCanvas.addEventListener('pointermove',e=>{if(!scenePointers.has(e.pointerId))return;scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2&&cameraZoomStart){const pts=[...scenePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);cameraDistance=clamp(cameraZoomStart.zoom*cameraZoomStart.distance/Math.max(1,dist),3,35);return}if(!dragging||scenePointers.size!==1)return;const swipeDelta=(e.clientX-lastX)*.005;viewHeading=normalizeBearing(viewHeading+swipeDelta);pitch=clamp(pitch+(e.clientY-lastY)*.004,-.65,.95);lastX=e.clientX;lastY=e.clientY});for(const eventName of ['pointerup','pointercancel','lostpointercapture'])sceneCanvas.addEventListener(eventName,e=>{scenePointers.delete(e.pointerId);if(scenePointers.size<2)cameraZoomStart=null;dragging=false});
-let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};let avatarNeckHeightM=1.45;
-const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);
-const commanderBounds=new THREE.Box3().setFromObject(commander);
-const feetOffset=Number.isFinite(commanderBounds.min.y)?-commanderBounds.min.y:0;avatarNeckHeightM=Math.max(.6,commanderBounds.getSize(new THREE.Vector3()).y*.83);
-commander.position.y+=feetOffset;
-avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding)continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip)actionClips[a.id]=mixer.clipAction(clip)}characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
-let lastTerrainEnvironmentHour=-1;const clock=new THREE.Clock();let perfFrames=0,perfElapsed=0,wasMoving=false;
+let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding)continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip)actionClips[a.id]=mixer.clipAction(clip)}characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
+const clock=new THREE.Clock();let perfFrames=0,perfElapsed=0,wasMoving=false;
 const worldBounds={minX:2,maxX:cols*size-2,minZ:2,maxZ:rows*size-2};
 const control=bindingMaster.profiles.test;
-// HP is a gameplay definition only; combat/damage and fall damage remain disabled.
-const playerVitals={hp:100,maxHp:100,alive:true,stamina:100,swimming:false,drowning:false};
-const testAvatarProfile={
- id:'SR_TEST_COMMANDER_001',role:'test-avatar',name:'試験用女司令官',
- level:1,stats:{maxHp:100,hp:100},physics:{
- gravityMps2:9.81,terminalVelocityMps:52,walkableSlopeDeg:40,
- slideSlopeDeg:48,fallDamageEnabled:true,fallSafeDistanceM:3,fallDamagePerMeter:12,collisionRadiusM:.48
- },controls:{movementProfile:'test',camera:'third-person'}
-};
-let avatarGroundY=null,avatarVerticalVelocity=0,avatarAirborne=false,avatarFallDuration=0,avatarFallImpact=0,avatarFallStartY=null,avatarDownTimer=0,avatarActionState='idle';const fallGravity=testAvatarProfile.physics.gravityMps2;
-
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.06);
-  const currentGameHour=gameHour(),sky=skyState(currentGameHour),phase=sky.angle;
-  const elevation=sky.elevation,light=sky.daylight;
-  const solarDir=new THREE.Vector3(Math.cos(phase)*.85,elevation,-Math.sin(phase)*.55).normalize();
-  sun.position.copy(solarDir).multiplyScalar(1100);sun.intensity=2*weatherDef.light*light;
-  sunDisc.visible=elevation>-.06&&environment.weather!=='storm';
-  sunDisc.position.set(x+solarDir.x*1400,baseHeightAt(x,z)+solarDir.y*1400,z+solarDir.z*1400);
-  stars.material.opacity=(1-light)*(environment.weather==='clear'?1:.25);
-  stars.visible=stars.material.opacity>.03;
-  if(ambient)ambient.intensity=2*weatherDef.light*(.72+.28*light);
-  const newSky=new THREE.Color(0x34445f).lerp(new THREE.Color(0x87bde1),light);
-  newSky.lerp(new THREE.Color(0xd69a7f),sky.twilight*.76);
-  sun.color.set(0xffedcb).lerp(new THREE.Color(0xffa45e),sky.twilight*.72);
-  sunDisc.material.color.set(0xffe7ac).lerp(new THREE.Color(0xffb05f),sky.twilight*.8);
-  cloudMaterial.color.set(environment.weather==='storm'?0x626976:0xe4eaf1).lerp(new THREE.Color(0xd7a18d),sky.twilight*.6);
-  cloudMaterial.opacity=(environment.weather==='clear'?.25:.43)*(.7+.3*light);
-  cloudGroup.rotation.y+=dt*.0009;
-  if(environment.weather==='storm'||environment.background==='overcast')newSky.lerp(new THREE.Color(0x677784),.7);
-  scene.background.copy(newSky);scene.fog.color.copy(newSky);
-  if(Math.floor(currentGameHour)!==lastTerrainEnvironmentHour){
-    const oldSeason=terrainSeason;updateTerrainEnvironment();
-    if(oldSeason!==terrainSeason){
-      for(const entry of chunks){
-        const mesh=entry.mesh,p=mesh.geometry.attributes.position,attr=mesh.geometry.attributes.color,base=mesh.userData.environmentVertexColors;
-        for(let i=0;i<p.count;i++){
-          const px=mesh.position.x+p.getX(i),pz=mesh.position.z+p.getZ(i);
-          const snow=snowCoverage(px,pz,terrainSurfaceNormal(px,pz));
-          for(let k=0;k<3;k++)attr.array[i*3+k]=base[i*3+k]*(1-snow)+[.91,.94,.98][k]*snow;
-        }
-        attr.needsUpdate=true;
-      }
-    }
-    lastTerrainEnvironmentHour=Math.floor(currentGameHour)
-  }
-  $('hp-value').textContent=Math.ceil(playerVitals.hp)+' / '+playerVitals.maxHp+(playerVitals.swimming?' | 体力 '+Math.ceil(playerVitals.stamina)+(playerVitals.drowning?' 溺水中':' 泳ぎ中'):'');$('hp-fill').style.width=(100*playerVitals.hp/playerVitals.maxHp)+'%';$('hp-fill').style.background=playerVitals.hp<=playerVitals.maxHp*.25?'#e24b4b':'#42b66a';$('hp-track').setAttribute('aria-valuenow',String(playerVitals.hp));
- const currentHourInt=Math.floor(currentGameHour);if(hourSelect.value!==String(currentHourInt))hourSelect.value=String(currentHourInt);const calendarLabel=calendarText();if($('calendar-status').textContent!==calendarLabel)$('calendar-status').textContent=calendarLabel;const weatherNames={clear:'晴れ',cloudy:'曇り',rain:'雨',snow:'雪',storm:'雷雨'};const currentWeather=weatherNames[environment.weather]||environment.weather;const publicLabel=calendarLabel+' / '+currentWeather;if($('world-environment-hud').textContent!==publicLabel)$('world-environment-hud').textContent=publicLabel;
  const keyForward=Number(keys.has('w'))-Number(keys.has('s')),keyRight=Number(keys.has('d'))-Number(keys.has('a'));
  if(keys.has('arrowleft'))viewHeading=normalizeBearing(viewHeading-dt*1.5);
  if(keys.has('arrowright'))viewHeading=normalizeBearing(viewHeading+dt*1.5);
  if(keys.has('arrowup'))pitch=clamp(pitch+dt*.8,-.65,.95);
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
- updatePrecipitation(dt);
- const input=inputVector(avatarDownTimer>0||!playerVitals.alive?0:stickX,avatarDownTimer>0||!playerVitals.alive?0:stickY,avatarDownTimer>0||!playerVitals.alive?0:keyForward,avatarDownTimer>0||!playerVitals.alive?0:keyRight,control.movementThreshold);
- const candidate=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
- const travel=Math.hypot(candidate.x-x,candidate.z-z);
- const deltaHeight=baseHeightAt(candidate.x,candidate.z)-baseHeightAt(x,z);
- const slopeDeg=travel>.0001?Math.atan2(deltaHeight,travel)*180/Math.PI:0;
- // Uphill resistance; downhill acceleration; slopes steeper than 48 degrees cause sliding.
- const uphillFactor=slopeDeg>0?THREE.MathUtils.lerp(1,.22,THREE.MathUtils.smoothstep(slopeDeg,0,40)):1;
- const downhillFactor=slopeDeg<0?THREE.MathUtils.lerp(1,1.5,THREE.MathUtils.smoothstep(-slopeDeg,0,38)):1;
- const steepDescent=slopeDeg < -testAvatarProfile.physics.slideSlopeDeg;
- const multiplier=uphillFactor*downhillFactor;
- const motion={...candidate,x:THREE.MathUtils.clamp(x+(candidate.x-x)*multiplier,worldBounds.minX,worldBounds.maxX),z:THREE.MathUtils.clamp(z+(candidate.z-z)*multiplier,worldBounds.minZ,worldBounds.maxZ)};
- if(steepDescent){motion.x=candidate.x;motion.z=candidate.z;motion.falling=true;}
- // Water collision: the water surface may reach the neck, never exceed it.
-// Evaluate before committing world coordinates so radar, camera and avatar
-// share the same accepted x/z even when the step is rejected.
-const waterSurfaceY=sea.position.y;
-const candidateFloor=baseHeightAt(motion.x,motion.z);
-const candidateDepth=Math.max(0,waterSurfaceY-candidateFloor);
-const inDeepWater=candidateDepth>SWIM_RULES.swimDepthM;
-// Swimming permits traversal through deep water; stamina and drowning are time-based.
-if(playerVitals.alive){x=motion.x;z=motion.z;bodyHeading=motion.heading;}
-const swimState=swimTick(playerVitals,{depthM:Math.max(0,waterSurfaceY-baseHeightAt(x,z)),dt});
-Object.assign(playerVitals,swimState);
-if(!playerVitals.alive)motion.moving=false;
- // Terrain is rendered as 8 planar triangles per sector side. The cubic
-  // source height is only sampled at mesh vertices; contact must interpolate
-  // those exact triangles (including corners), not sample the cubic again.
-  const terrainStep=size/8;
-  const cellX=clamp(x/terrainStep,0,cols*8-1e-8),cellZ=clamp(z/terrainStep,0,rows*8-1e-8);
-  const ix=Math.floor(cellX),iz=Math.floor(cellZ),fx=cellX-ix,fz=cellZ-iz;
-  const wx=ix*terrainStep,wz=iz*terrainStep;
-  const nw=baseHeightAt(wx,wz),ne=baseHeightAt(wx+terrainStep,wz);
-  const sw=baseHeightAt(wx,wz+terrainStep),se=baseHeightAt(wx+terrainStep,wz+terrainStep);
-  // PlaneGeometry indices: NW-SW-NE and SW-SE-NE.
-  const h=fx+fz<=1?nw+(ne-nw)*fx+(sw-nw)*fz:
-    se+(sw-se)*(1-fx)+(ne-se)*(1-fz);
-  const isMoving=motion.moving;
+ drawWeather(dt);
+ const input=inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
+ const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
+ x=motion.x;z=motion.z;bodyHeading=motion.heading;
+ const h=height(x,z),isMoving=motion.moving;
  if(isMoving&&!wasMoving&&ui.components.cameraControl.restoreBehindCharacterOnMoveStart){
    pitch=ui.components.cameraControl.restorePitch;
  }
  wasMoving=isMoving;
  if(avatarRoot){
-   // Terrain height under the entire footprint, not just the avatar center.
-    const footprint=.48;
-    const groundY=Math.max(h,baseHeightAt(x-footprint,z-footprint),baseHeightAt(x+footprint,z-footprint),baseHeightAt(x-footprint,z+footprint),baseHeightAt(x+footprint,z+footprint));
-    // Integrate gravity separately from horizontal movement. Ground contact
-    // uses the same footprint as the avatar to avoid sinking into slopes.
-    if(avatarGroundY===null)avatarGroundY=groundY;
-    const gap=avatarGroundY-groundY;
-    if(avatarAirborne&&avatarFallStartY===null)avatarFallStartY=avatarGroundY;
-    if(groundY>avatarGroundY+.04){
-      avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;avatarFallStartY=null;
-    }else if(gap>.04||avatarAirborne){
-      // Start falling immediately when support disappears: no walking in midair.
-      avatarAirborne=true;if(avatarFallStartY===null)avatarFallStartY=avatarGroundY;avatarFallDuration+=dt;
-      avatarVerticalVelocity=Math.max(-testAvatarProfile.physics.terminalVelocityMps,avatarVerticalVelocity-fallGravity*dt);
-      const nextY=avatarGroundY+avatarVerticalVelocity*dt;
-      if(nextY<=groundY){
-        const drop=Math.max(0,(avatarFallStartY??avatarGroundY)-groundY);
-        avatarFallImpact=Math.min(1,Math.abs(avatarVerticalVelocity)/15);
-        if(testAvatarProfile.physics.fallDamageEnabled&&drop>testAvatarProfile.physics.fallSafeDistanceM&&playerVitals.alive){
-          const damage=Math.min(playerVitals.maxHp,Math.ceil((drop-testAvatarProfile.physics.fallSafeDistanceM)*testAvatarProfile.physics.fallDamagePerMeter));
-          playerVitals.hp=Math.max(0,playerVitals.hp-damage);playerVitals.alive=playerVitals.hp>0;
-        }
-        avatarDownTimer=playerVitals.alive?(drop>testAvatarProfile.physics.fallSafeDistanceM?1.1:.3):Infinity;
-        avatarFallStartY=null;
-        avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;
-      }else avatarGroundY=nextY;
-    }else{
-      avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;
-    }
-    avatarFallImpact=Math.max(0,avatarFallImpact-dt*2.5);
-    if(Number.isFinite(avatarDownTimer))avatarDownTimer=Math.max(0,avatarDownTimer-dt);
-    if(playerVitals.swimming){avatarGroundY=waterSurfaceY-.85;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;avatarDownTimer=0;}
-    avatarRoot.position.set(x,avatarGroundY+.025,z);
+   avatarRoot.position.set(x,h,z);
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
-   const findClip=(pattern)=>Object.keys(actionClips).find(id=>pattern.test(id));
-   const swimClip=findClip(/swim|泳/i),fallClip=findClip(/fall|drop|air|jump|落下/i),landClip=findClip(/land|着地/i),downClip=findClip(/down|knock|death|die|倒|ダウン|死亡/i),riseClip=findClip(/get.?up|recover|stand|起き|復帰/i);
-   avatarActionState=!playerVitals.alive?'down':playerVitals.swimming?'swim':avatarAirborne?'fall':avatarDownTimer>.35?'down':avatarDownTimer>0&&avatarDownTimer<=.35&&avatarFallImpact>.12?'rise':avatarFallImpact>.12?'land':isMoving?'move':'idle';
-   const autoId=avatarActionState==='swim'?(swimClip||bindings.idle):avatarActionState==='fall'?(fallClip||bindings.idle):avatarActionState==='down'?(downClip||bindings.idle):avatarActionState==='rise'?(riseClip||bindings.idle):avatarActionState==='land'?(landClip||bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
-   if(avatarActionState!=='idle'&&avatarActionState!=='move'||!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
+   const autoId=isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
+   if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
-   // Procedural airborne posture when the character has no registered falling clip.
-   const fallbackLean=avatarActionState==='fall'&&!fallClip?-.24:avatarActionState==='down'&&!downClip?-1.05:avatarActionState==='rise'&&!riseClip?-.35:avatarFallImpact*.16;
-   avatarRoot.rotation.z=THREE.MathUtils.lerp(avatarRoot.rotation.z,fallbackLean,Math.min(1,dt*8));
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
- // Camera follows the actual vertical body position; horizontal world coordinates remain authoritative.
- const pose=cameraPose(x,z,avatarGroundY??h,viewHeading,cameraDistance,pitch);
- // Sun position is updated from the accelerated game clock above.
-  stars.position.set(x,h,z);cloudGroup.position.set(x,0,z);
-  camera.position.set(pose.position.x,pose.position.y,pose.position.z);
+ const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
+ camera.position.set(pose.position.x,pose.position.y,pose.position.z);
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius}
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
