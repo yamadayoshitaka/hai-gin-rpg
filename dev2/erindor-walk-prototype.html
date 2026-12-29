@@ -237,7 +237,7 @@ function animate(){
  const terrainY=coastProfile.heightM,isMoving=motion.moving;
  $('hp-label').textContent='HP '+Math.round(currentHP)+' / '+maxHP;
  $('hp-fill').style.width=(100*currentHP/maxHP)+'%';
- $('water-vitals').textContent='泳ぎ体力 '+Math.round(waterVitals.stamina)+' / 100 ・ 呼吸 '+Math.round(waterVitals.air)+' / 30';
+ $('water-vitals').textContent='泳ぎ体力 '+Math.round(waterVitals.stamina)+' / 100 ・ 呼吸 '+Math.round(waterVitals.air)+' / 30'+(currentHP<=0?' ・ 行動不能':'');
  const gameMinutes=Math.floor((performance.now()-gameStartTime)/1000*2);
  const gameHour=Math.floor(gameMinutes/60)%24;
  $('game-calendar').textContent='暦：第1日 '+String(gameHour).padStart(2,'0')+':'+String(gameMinutes%60).padStart(2,'0');
@@ -277,7 +277,13 @@ function animate(){
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=downTimer>0?(actionClips.down?'down':bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
-   if(swimming){
+   if(currentHP<=0){
+    // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
+    manualAction=null;manualUntil=0;diveHeld=false;
+    const deathClip=actionClips.drown?'drown':actionClips.death?'death':actionClips.down?'down':null;
+    if(deathClip)playCommanderAction(deathClip);
+    else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
+   }else if(swimming){
     // Swimming physics may run, but motion is allowed only with a real
     // character-assigned swim clip. Never substitute walk or procedural pose.
     manualAction=null;manualUntil=0;
@@ -289,7 +295,7 @@ function animate(){
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
-   updateSwimPose(dt,swimming,isMoving);
+   updateSwimPose(dt,swimming&&currentHP>0,isMoving);
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
  const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
