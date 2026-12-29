@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "actionCategories": [
+    {
+      "id": "locomotion",
+      "label": "移動・待機"
+    },
+    {
+      "id": "combat_motion",
+      "label": "戦闘移動"
+    },
+    {
+      "id": "combat",
+      "label": "戦闘"
+    },
+    {
+      "id": "interaction",
+      "label": "操作・姿勢"
+    },
+    {
+      "id": "manipulation",
+      "label": "物体操作"
+    },
+    {
+      "id": "inspection",
+      "label": "調査"
+    },
+    {
+      "id": "facial",
+      "label": "表情・口形状"
+    },
+    {
+      "id": "other",
+      "label": "その他"
+    }
+  ],
+  "faceClipRules": [
+    {
+      "pattern": "eye|blink|brow|lid|gaze",
+      "category": "facial",
+      "label": "目・眉"
+    },
+    {
+      "pattern": "mouth|lip|jaw|viseme|phoneme",
+      "category": "facial",
+      "label": "口・発話"
+    },
+    {
+      "pattern": ".*",
+      "category": "facial",
+      "label": "表情・その他"
+    }
+  ],
+  "headCut": {
+    "meshNamePatterns": [
+      "head",
+      "face",
+      "hair",
+      "scalp",
+      "neck",
+      "ear",
+      "eye",
+      "brow",
+      "lash",
+      "mouth",
+      "teeth",
+      "tongue"
+    ],
+    "boneNamePatterns": [
+      "head",
+      "neck"
+    ],
+    "weightThreshold": 0.55,
+    "triangleRule": "any_vertex_weighted_to_head_or_neck",
+    "keepBoneHierarchy": true,
+    "keepUnskinnedBody": true,
+    "mode": "preview_only"
+  },
+  "headAttach": {
+    "preferredBoneNames": [
+      "Head",
+      "head",
+      "mixamorigHead",
+      "Bip001 Head"
+    ],
+    "targetHeadHeightRatio": 0.17
+  }
+}
