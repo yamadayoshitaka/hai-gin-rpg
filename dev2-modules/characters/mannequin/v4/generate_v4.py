@@ -585,7 +585,9 @@ def main():
                             lash_key.data.foreach_set('co',moved.astype(np.float32).ravel())
                             lash_key.slider_min=0;lash_key.slider_max=1
                         targets.append(nm);pair.append(nm)
-                    native[name]={'targets':pair,'node':o.name,'min':lo,'max':hi,'baseline':center,
+                    bound_nodes=[o.name]+[lash_obj.name for lash_obj,verts,anchor_ids,w,side in lash_bindings
+                                          if region=='eye_'+side]
+                    native[name]={'targets':pair,'nodes':bound_nodes,'min':lo,'max':hi,'baseline':center,
                                   'attachment_validation':False}
             # Eye size and translation are independent of the skin cage.
             # Cornea and eyeball share each endpoint to preserve contact.
