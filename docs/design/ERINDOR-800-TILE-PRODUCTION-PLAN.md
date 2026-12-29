@@ -65,20 +65,22 @@ P1とP2、P3とP4、P5の独立GLB群は依存が満たされれば並列実行�
 - **進捗**: 工程管理の設計登録は完了。制作工程P0〜P9の完了数は **0/10**。78件の制作完了数 **0/78（台帳上・未監査）**。
 
 
-## 8. ベースを最上位とする材料階層（確定・2026-12-29）
-ユーザー確定方針: 河床・湖底・滝の落差・道路の形状/幅/勾配/接続は共通ベースのパラメータで制御し、水面・流水・泡・飛沫などの表示要素のみを独立オブジェクトとして参照する。地形専用GLBの量産を行わない。
+## 8. ベース配置と共通環境制御の分離（確定・2026-12-29）
+### 8.1 配置データの境界
+世界 → エリンドル → 800区画 → ベース配置ID → 6面 → 材料レイヤー、までが2Dエディタの永続配置対象。
+材料は `pbr_surface`（テクスチャ）、`instanced_object`（花・草・樹木・岩・構造物）、水面・流水・飛沫などの独立した表示オブジェクト。河床・湖底・滝の落差・道路の幅/傾斜/曲線/接続はベースの形状パラメータで制御する。季節別GLBの重複登録はしない。
+`basePlacementId`、`materialPlacementId`、`assetId`、`regionUV`、密度の基準値、衝突/歩行/破壊設定は配置データとして保持。共通原本GLB/PBRは参照のみ。
 
-階層は **世界 → 大陸 → 区画 → ベース配置ID → 6面 → 材料レイヤー**。ベース配置を地形・材料の所有単位とし、各面の材料は `materialPlacementId` で識別する。原本PBR/GLBは共有マスタ参照とし、配置ごとの複製原本を作らない。
+### 8.2 共通環境制御（配置対象外）
+季節、天候、時間帯、気温、積雪、濡れ、開花・落葉などはベースの子配置として登録しない。世界/大陸/区画に適用される共通環境状態と、素材種別ごとの共通応答プロファイルで管理する。
+- `environmentState`: season, weather, timeOfDay, temperatureC, wetness, snowCoverage 等の共通状態。必要なら世界→大陸→区画の適用範囲を持ち、ベース配置を複製しない。
+- `environmentResponseProfileId`: 材料マスタ側に定義する共通応答規則の参照。配置データはこの参照を持てるが、季節ごとの個別配置/季節別 `seasonalVariants` は持たない。
+- `UV/material`: 共通制御がUVオフセット/スケール、テクスチャアトラス、シェーダーの色・濡れ・積雪量等を変更。UVは各面の `regionUV` と組み合わせる。
+- `instanced object`: 花・草・木の開花/枯れ/落葉/密度/表示は共通応答規則から制御。UVだけで実現できない形状変化はモーフ/アニメーション/インスタンス表示切替を使用。
+- `water`: 流速・反射・泡・飛沫等は共通水系制御。河床や流路のベース形状・配置IDは変更しない。
+- `collision/destruction`: 既存の配置状態管理に残し、環境演出と混同しない。
 
-材料の区分（`materialCategory`）:
-1. **テクスチャ**: `pbr_surface`。草原・土・砂・岩・雪等のPBR材質、UV、混合率、季節別差分。
-2. **植生**: `instanced_object`。花、草、低木、樹木等。植生の種類 `vegetationType`（flower/grass/shrub/tree等）と原本 `assetId` を参照し、密度・配置・成長状態を個別管理。
-3. **水・環境演出**: 水面・流水・飛沫などのオブジェクト参照、および `environment` レイヤー。
-4. **衝突・歩行・破壊**: 既存 `collision`/`walkability`/`destruction` レイヤーを配置材料と関連付ける。
-
-**季節は材料区分と同じ階層の別オブジェクトではなく、各材料に適用する条件階層**とする。例: `ベース → 上面 → テクスチャ（草原）→ 花（野花）→ 季節（春/夏/秋/冬）` というUI上の絞り込み・編集導線を提供し、データは `materialPlacementId` と `seasonalVariants` で管理する。春の開花/夏の密度/秋の枯れ色/冬の非表示等を設定。季節を切り替えても配置IDは不変。
-
-推奨配置データ例（**新しいエリンドル側の配置スキーマ案**。既存 `face-layer-stack.schema.json` にこの構造が実装済みという意味ではない）:
+### 8.3 配置JSON例（新規設計案・既存スキーマ実装済みを意味しない）
 ```json
 {
   "basePlacementId": "ERD-BP-000001",
@@ -87,38 +89,15 @@ P1とP2、P3とP4、P5の独立GLB群は依存が満たされれば並列実行�
   "faces": {
     "top": {
       "materials": [
-        {
-          "materialPlacementId": "ERD-MAT-000001",
-          "materialCategory": "texture",
-          "layerType": "pbr_surface",
-          "assetId": "ERD_SURFACE_GRASSLAND",
-          "regionUV": [0, 0, 1, 1],
-          "seasonalVariants": {
-            "spring": {"colorVariant": "fresh_green"},
-            "summer": {"colorVariant": "deep_green"},
-            "autumn": {"colorVariant": "dry_green"},
-            "winter": {"snowCoverage": 0.7}
-          }
-        },
-        {
-          "materialPlacementId": "ERD-MAT-000002",
-          "materialCategory": "vegetation",
-          "vegetationType": "flower",
-          "layerType": "instanced_object",
-          "assetId": "ERD_VEGETATION_WILDFLOWER",
-          "parentMaterialPlacementId": "ERD-MAT-000001",
-          "seasonalVariants": {
-            "spring": {"visible": true, "density": 0.8},
-            "summer": {"visible": true, "density": 0.5},
-            "autumn": {"visible": true, "density": 0.1},
-            "winter": {"visible": false, "density": 0}
-          }
-        }
+        {"materialPlacementId":"ERD-MAT-000001","materialCategory":"texture","layerType":"pbr_surface","assetId":"ERD_SURFACE_GRASSLAND","regionUV":[0,0,1,1],"environmentResponseProfileId":"GRASSLAND_COMMON"},
+        {"materialPlacementId":"ERD-MAT-000002","materialCategory":"vegetation","vegetationType":"flower","layerType":"instanced_object","assetId":"ERD_VEGETATION_WILDFLOWER","parentMaterialPlacementId":"ERD-MAT-000001","environmentResponseProfileId":"FLOWER_COMMON"}
       ]
     }
   }
 }
 ```
-ID管理: `basePlacementId` 削除時に所有材料 `materialPlacementId` と植生等の配置子レコードを連鎖削除。材料更新は配置IDとrevisionを維持。共通テクスチャ原本、GLB、他のベース配置を削除しない。隣接面は境界/UV/法線を再評価する。
+共通環境状態・応答プロファイルの実体はベース配置JSONとは別管理。配置ID削除時は所有材料・子配置のみ連鎖削除し、共通環境設定、応答プロファイル、GLB/PBR原本、他のベースは削除しない。
 
-工程修正: P1は共通ベースの地形形状パラメータ検証、P2は6面の材料区分・PBR・季節条件、P3はベース形状上の水演出、P4はベース形状上の路面と独立橋/ガードレール、P5は花/草/木等の原本と季節別配置、P7は800区画での材料階層配置、P8は区画単位のLOD・最適化。実装時は既存の面レイヤースキーマとエリンドル側の配置拡張を接続し、UI/レンダラー/保存/QAを別途実装・検証する。
+### 8.4 工程への反映
+P1: ベース形状。P2: 面別材料・PBR/UVと共通環境応答の参照契約。P3: 水の配置＋共通流水制御。P4: ベース道路形状＋独立構造物。P5: 植生原本＋共通環境応答。P7: 区画内の配置データ保存（環境は配置しない）。P8: 区画LOD最適化＋共通環境制御の描画連携。P9: 季節/天候/時間の切替・UV・インスタンス変化を実機QA。
+現在は設計のみ。環境応答ランタイム、描画接続、UI、実機QAは未実装・未検証。
