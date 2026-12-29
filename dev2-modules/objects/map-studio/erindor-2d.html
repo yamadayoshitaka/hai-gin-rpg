@@ -8,6 +8,8 @@ body{background:#141b22;color:#eef3f5;font:15px system-ui;margin:0}header{paddin
 <main><section><h2>本土800区画 全体俯瞰</h2><p><small>マップをタップすると選択区画の2D編集画面を読み込みます。青色は海域（800区画に含まない）。</small></p><canvas id="world" width="600" height="720" aria-label="エリンドル本土の800区画俯瞰"></canvas><p><label>選択区画 <select id="sector"></select></label></p><p id="status" role="status">区画定義を確認中</p><p><small>現在の保存は従来の検査エディターによる端末内localStorageです。GitHubや別端末に反映される正式保存ではありません。</small></p></section>
 <section><h2>選択区画の面別2D編集</h2><p><a id="openEditor" target="_blank" rel="noopener">編集画面を別ウィンドウで開く</a> ｜ <a id="open3D">この区画の3Dを見る</a></p><iframe id="editor" title="選択区画の面別2D編集" loading="eager"></iframe></section></main>
 <script type="module">
+import {requireRegisteredScreen} from './screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-studio/erindor-2d');
 const root='../map-tiles/common-terrain-base/';
 const sector=document.getElementById('sector'),canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),editor=document.getElementById('editor');
 let byGrid=new Map(),sectors=[];
