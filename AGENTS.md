@@ -38,3 +38,7 @@ For RPGゲーム①, including 「つ」「次」「引き継いで」, read thi
 
 ## RPG DEV2 マップ・アクション・物理の設計遵守（2026-12-30、必須）
 DEV2の短い継続指示（「つ」「次」「なるべく一気に」等）も対象。開発dev2-objects→統合dev2→既存公開repoのみ。最初に該当ブランチの [現行詳細設計](docs/design/DETAIL-DESIGN.md) 先頭D2-01〜07、[CHECKPOINT](docs/design/CHECKPOINT.md)、[引継ぎ](docs/design/DEV2-CURRENT-HANDOFF.md) を直接取得し、最新GitHub実装・CIと突合する。実装前に変更がどの設計ID・データ正本・既存画面・受入検査に対応するかを記録する。2D保存正本・共通三層・既存アクション管理の再生導線・実GLB/人物割当を無断変更しない。別画面・別公開・独立正本による回避禁止。T01–T05優先受入まで道路/植林の本線復帰禁止、並行人物造形・旧環境は保護。CI成功だけで完了扱いせず、設計準拠QA/公開SHA/実画面/正式承認を明示し、失敗原因をCHECKPOINTへ反映。未確認は未確認と報告する。
+
+
+## DEV2次期フェーズ：デイン／設計確認と差分CI（必須）
+作業開始時に `docs/design/DETAIL-DESIGN.md` → `docs/design/CHECKPOINT.md` → `docs/design/DEV2-CURRENT-HANDOFF.md` →基本設計・正本・既存コードを直接取得。変更対象の設計ID・依存・既存マスタを確認するまで実装禁止。次期デインは既存マネキン/顔回帰/アクション管理を再利用し、共通基盤と個体差分を分離。CIは差分＋依存範囲を優先し、独立した重い検査のみ省略する。設計整合性と公開時の最小実ブラウザ検査・SHA照合は省略しない。詳細は [現行引継ぎ](docs/design/DEV2-CURRENT-HANDOFF.md)。
