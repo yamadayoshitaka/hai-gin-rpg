@@ -121,6 +121,9 @@ jobs:
             mkdir -p "$(dirname "$path")"
             git show "$map_revision:$path" > "$path"
           done
+          test -s dev2/objects/map-tiles/road-guardrail-polyline.mjs || { echo 'Missing integrated road planner'; exit 1; }
+          test -s dev2/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb || { echo 'Missing integrated guardrail GLB'; exit 1; }
+          if grep -q '../dev2-modules/' dev2/road-natural-diagnostic.html; then echo 'Unpublished source module URL in road viewer'; exit 1; fi
           node --check dev2/ui/road-draft.mjs
           node --check dev2/ui/terrain-height-sampler.mjs
           node --check dev2/ui/road-glb-fit.mjs
