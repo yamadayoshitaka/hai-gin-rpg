@@ -12,6 +12,8 @@ from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_bo
 from landmarks_v4 import LandmarkFailure
 import hairline_v4
 import precise_face_features
+from appearance_metric_v4 import appearance_metric, color_proposal
+from regression_history import load_prior
 
 ROOT=Path(__file__).resolve().parent
 NUMERIC=ROOT/"numeric"
@@ -34,6 +36,23 @@ AXES={**AXES,
                             "cage_mouth_upper_curve","cage_mouth_lower_curve"),
       "contour":AXES["contour"]+("cage_lower_face_chin_length","cage_lower_face_jaw_width")}
 HAIRLINE=("hairline_height","hairline_temple_L","hairline_temple_R")
+PIXEL_AXES={
+ "eyes":tuple(f"iris_{x}_{side}" for side in "LR" for x in ("scale","light","red","green","blue"))+tuple(f"lash_{a}_{side}_{b}" for side in "LR" for a in ("upper","lower") for b in ("length","thickness","curl","fan"))+tuple("appearance_lash_"+x for x in ("red","green","blue","roughness")),
+ "mouth":tuple("appearance_lip_"+x for x in ("red","green","blue")),
+ "skin":tuple("appearance_skin_"+x for x in ("red","green","blue","roughness","contrast")),
+ "brows":tuple(f"brow_{side}_{x}" for side in "LR" for x in ("height","width","arch","tilt","horizontal","thickness"))+tuple("appearance_brow_"+x for x in ("red","green","blue","roughness")),
+ "hair":("hair_part_offset","hair_crown_volume","hair_crown_length","hair_crown_sweep","hair_back_length","hair_back_sweep","hair_fringe_L_length","hair_fringe_R_length","hair_fringe_L_sweep","hair_fringe_R_sweep","hair_side_L_length","hair_side_R_length","hair_side_L_sweep","hair_side_R_sweep","hair_temple_L_length","hair_temple_R_length","hair_color_light")+tuple("appearance_hair_"+x for x in ("red","green","blue","roughness","contrast"))}
+def joint_score(metric):
+    if "appearance" not in metric:return metric["score"]
+    return .5*metric["score"]+.5*metric["appearance"]["score"]
+def search_goal(metric):
+    ap=metric.get("appearance")
+    return bool(metric["target_met"] and ap is not None and not ap["unobservable_groups"] and ap["score"]>=TARGET)
+def accept(candidate,current):
+    # Do not buy pixel agreement by destroying the currently fitted face.
+    return (rank(candidate)>rank(current) and candidate["score"]>=current["score"]-.005
+            and candidate["worst_point_error"]<=max(.10,current["worst_point_error"]+.005))
+
 
 def digest(path):
     h=hashlib.sha256()
@@ -87,15 +106,20 @@ def rank(metric):
     measured=[v["symmetric_edge_error_ipd"] for v in edges.values() if v["state"]=="measured"]
     edge_rank=-max(measured) if len(measured)==4 else -float("inf")
     regional=tuple(sorted(float(v) for v in metric["region_scores"].values())) if "region_scores" in metric else (float(metric["score"]),)
+    if "appearance" in metric:return (search_goal(metric),joint_score(metric),min(metric["score"],metric["appearance"]["score"]),metric["score"],-metric["worst_point_error"])
     return (bool(metric["target_met"]),metric["score"],regional,edge_rank,-metric["worst_point_error"],-metric["landmark_mean"],-metric.get("supplemental_features",{}).get("mean_error_ipd",float("inf")))
 
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
-    groups=sorted(AXES,key=lambda k:metric["region_scores"][k])
-    weak=[g for g in groups if metric["region_scores"][g]<TARGET]
+    pixel=metric.get("appearance",{}).get("group_scores",{})
+    available={k:tuple(AXES.get(k,()))+tuple(PIXEL_AXES.get(k,()) if k in pixel else ()) for k in set(AXES)|set(pixel)}
+    costs={k:min(metric["region_scores"].get(k,1.),pixel.get(k,1.)) for k in available}
+    groups=sorted(available,key=lambda k:(costs[k],k))
+
+    weak=[g for g in groups if costs[g]<TARGET]
     if weak:groups=weak
     # Interleave regions instead of starving an otherwise-good part.
-    axes=[AXES[g][i] for i in range(max(map(len,AXES.values()))) for g in groups if i<len(AXES[g]) and AXES[g][i] in defs]
+    axes=[available[g][i] for i in range(max(map(len,available.values()))) for g in groups if i<len(available[g]) and available[g][i] in defs]
     if not axes:return []
     for i in range(len(axes)):
         axis=axes[(offset+i)%len(axes)]
@@ -131,18 +155,22 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
     source,base,out=map(lambda p:Path(p).resolve(),(source,base,out))
     if not base.is_file() or base.suffix.lower()!=".glb":raise ValueError("Install numeric common GLB first")
     # Each batch gets an isolated output directory; do not overwrite prior evidence.
-    out.mkdir(parents=True,exist_ok=False)
     orig_hash=digest(base);source_hash=digest(source)
+    prior=load_prior(source_hash,orig_hash)
+    prior_count=prior["cumulative_rounds"] if prior else 0
+    rounds=min(rounds,5-prior_count)
+    if rounds<1:raise ValueError("No cumulative scored rounds remaining")
+    out.mkdir(parents=True,exist_ok=False)
     result={"state":"running","approved":False,"target":TARGET,"target_met":False,
             "score":None,"round_limit":rounds,"candidate_limit_per_round":per_round,
-            "base_sha256":orig_hash,"source_sha256":source_hash,"rounds":[],
+            "base_sha256":orig_hash,"source_sha256":source_hash,"prior_rounds":prior_count,"rounds":prior["rounds"] if prior else [],
             "hairline":{"state":"not_measured","available_controls":[]},
             "scope":"frontal 2D projection only; hidden depth/texture/hair not approved"}
     try:
         info=intake(source,out/"input");ref=Path(info["reference_image"])
         sys.path.insert(0,str(NUMERIC))
         from audit_anatomy_glb_v4 import glb
-        doc,_=glb(base);defs=doc.get("extras",{}).get("v4_numeric_schema",{}).get("controls",{})
+        doc,_=glb(base);defs=dict(doc.get("extras",{}).get("v4_numeric_schema",{}).get("controls",{}))
         if not defs:raise ValueError("Missing embedded numeric morph schema")
         face_keys={k for keys in AXES.values() for k in keys}
         allowed={k:d for k,d in defs.items() if k in face_keys and d.get("type")=="morph"}
@@ -159,6 +187,11 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 return result
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
         result["numeric_control_count"]=len(defs)
+        from appearance_materials import specs
+        added=specs(doc);defs.update(added)
+        result["appearance_parameter_count"]=len(added)
+        allowed.update({k:d for k,d in defs.items() if k in {a for g in PIXEL_AXES.values() for a in g}})
+
         result["supplemental_controls"]={g:[k for k,d in defs.items() if d.get("group")==g] for g in ("頭部","眉","耳","首","瞳","まつ毛","髪")}
         result["unobserved_controls_policy"]="Occluded ears/neck, hidden depth, pupil diameter and exact hair/lash density remain at installed defaults unless independently observable."
         result["hairline"]["reason"]="Bald scoring cannot validate the hairline. Separate observed-hairline detector/calibration required."
@@ -195,6 +228,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             report=json.loads((folder/"numeric.json").read_text())
             metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png")),ref_pts,ref_dense) if score else None
             if metrics:
+                call(["blender","-b","-t",str(max(1,4//jobs)),"--python-exit-code","1","-P",ROOT/"render_front_glb.py","--",folder/"candidate.glb",folder/"actual.png","--samples","64","--threads",str(max(1,4//jobs))],folder/"actual.log")
+                metrics["appearance"]=appearance_metric(ref,folder/"actual.png",ref_pts,metrics["alignment"],ref_dense)
+                metrics["joint_search_score"]=joint_score(metrics)
                 if extra_ref is not None:
                     try:
                         extra=precise_face_features.observe(folder/"bald.png")
@@ -207,7 +243,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                     "metric":metrics,"folder":folder}
         def keep(candidate):
             folder=candidate["folder"]
-            for name,dest in (("candidate.glb","best.glb"),("bald.png","best_bald.png"),("numeric.json","best_numeric.json"),("params.internal.json","best_params.internal.json"),("metrics.json","best_metrics.json")):
+            for name,dest in (("candidate.glb","best.glb"),("bald.png","best_bald.png"),("actual.png","best_actual.png"),("numeric.json","best_numeric.json"),("params.internal.json","best_params.internal.json"),("metrics.json","best_metrics.json")):
                 if (folder/name).is_file():shutil.copy2(folder/name,out/dest)
             return candidate["metric"]
         # Recovered classical estimates are merely starting values, never accepted as evidence.
@@ -237,25 +273,37 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                     except (LandmarkFailure,ValueError,OSError,subprocess.SubprocessError) as e:
                         return {"values":values,"folder":folder,"error":str(e)}
                 # Baseline consumes one slot in round 1.
-                initial=safe(task({}))
+                initial=safe(task(prior["best_values"] if prior else {}))
                 if "error" in initial:
                     result["state"]="blocked_baseline_detection";result["baseline_error"]=initial["error"];return result
-                best_metric=keep(initial);geometry_seed=geometric_seed(ref_pts,best_metric,allowed)
+                best_metric=keep(initial);best_values=initial["actual"];geometry_seed=geometric_seed(ref_pts,best_metric,allowed)
                 supplemental_seed=precise_face_features.propose(extra_ref,best_metric["supplemental_observations"],defs) if extra_ref is not None and "supplemental_observations" in best_metric else {}
                 result["supplemental_seed_controls"]=list(supplemental_seed)
                 shutil.copy2(out/"best_bald.png",out/"baseline_bald.png")
                 shutil.rmtree(initial["folder"])
                 result["baseline_score"]=best_metric["score"]
+                result["baseline_appearance_score"]=best_metric["appearance"]["score"]
+                result["baseline_joint_search_score"]=joint_score(best_metric)
+                for completed in result["rounds"]:
+                    for t in completed["trials"]:
+                        if isinstance(t.get("requested"),dict):seen.add(fingerprint(t["requested"]))
+                seen.add(fingerprint(best_values))
                 with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-                    for r in range(rounds):
+                    for local_r in range(rounds):
+                        r=prior_count+local_r
                         record={"round":r+1,"trials":[]};result["rounds"].append(record)
-                        used=1 if r==0 else 0
-                        if r==0:record["trials"].append({"kind":"baseline","score":best_metric["score"]})
+                        used=1 if local_r==0 else 0
+                        if local_r==0:record["trials"].append({"kind":"resume_baseline" if prior else "baseline","score":best_metric["score"],"appearance":best_metric["appearance"]["score"],"joint_search_score":joint_score(best_metric),"actual":best_values})
                         step=.60*(.65**r);offset=r*2
-                        face_limit=per_round-2 if hair_enabled and r==rounds-1 and per_round>=4 else per_round
-                        while used<face_limit and not best_metric["target_met"]:
-                            if r==0 and used==1 and geometry_seed and fingerprint(geometry_seed) not in seen:
+                        face_limit=per_round-2 if hair_enabled and local_r==rounds-1 and per_round>=4 else per_round
+                        while used<face_limit and not search_goal(best_metric):
+                            proposal=color_proposal(best_metric,best_values,allowed) if used==1 and local_r==0 else None
+                            if proposal and fingerprint(proposal) not in seen and prior:
+                                seen.add(fingerprint(proposal));batch=[("pixel_color_seed",proposal)]
+                            elif r==0 and used==1 and geometry_seed and fingerprint(geometry_seed) not in seen:
                                 seen.add(fingerprint(geometry_seed));batch=[("geometry_seed",geometry_seed)]
+                            elif r==0 and used==2 and (proposal:=color_proposal(best_metric,best_values,allowed)) and fingerprint(proposal) not in seen:
+                                seen.add(fingerprint(proposal));batch=[("pixel_color_seed",proposal)]
                             elif r==0 and used==2 and supplemental_seed and fingerprint(supplemental_seed) not in seen:
                                 seen.add(fingerprint(supplemental_seed));batch=[("supplemental_image_seed",supplemental_seed)]
                             elif r==0 and used in (2,3) and seed and fingerprint(seed) not in seen:
@@ -268,12 +316,12 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                 entry={"axis":axis,"requested":c["values"]}
                                 if "error" in c:entry["error"]=c["error"]
                                 else:
-                                    entry.update(score=c["metric"]["score"],actual=c["actual"],region_scores=c["metric"]["region_scores"],pixel_edges=c["metric"]["pixel_edges"])
-                                    if rank(c["metric"])>rank(best_metric):
+                                    entry.update(score=c["metric"]["score"],actual=c["actual"],region_scores=c["metric"]["region_scores"],pixel_edges=c["metric"]["pixel_edges"],appearance=c["metric"]["appearance"],joint_search_score=joint_score(c["metric"]))
+                                    if accept(c["metric"],best_metric):
                                         best_metric=keep(c);best_values=c["actual"];entry["improved"]=True
                                 record["trials"].append(entry);shutil.rmtree(c["folder"],ignore_errors=True)
                             write(out/"progress.json",result)
-                        if hair_enabled and used<per_round and (r==rounds-1 or best_metric["target_met"]):
+                        if hair_enabled and used<per_round and (local_r==rounds-1 or search_goal(best_metric)):
                             try:
                                 hair_best=hair_render(out/"best.glb",out,"hairline_best")
                                 result["hairline"]["measurement"]=hair_best
@@ -288,17 +336,18 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                                         else:
                                             hm=hair_render(c["folder"]/"candidate.glb",c["folder"],"hairline")
                                             e.update(score=c["metric"]["score"],hairline=hm,actual=c["actual"])
-                                            if (hm["state"]=="measured_visible_boundary" and hm["error_ipd"]<hair_best["error_ipd"] and c["metric"]["score"]>=best_metric["score"] and c["metric"]["worst_point_error"]<=best_metric["worst_point_error"] and (not best_metric["target_met"] or c["metric"]["target_met"])):
+                                            if (hm["state"]=="measured_visible_boundary" and hm["error_ipd"]<hair_best["error_ipd"] and c["metric"]["score"]>=best_metric["score"] and c["metric"]["worst_point_error"]<=best_metric["worst_point_error"] and accept(c["metric"],best_metric)):
                                                 best_metric=keep(c);best_values=c["actual"];hair_best=hm;e["improved"]=True
                                                 shutil.copy2(c["folder"]/"hairline.png",out/"hairline_best.png")
                                         record["trials"].append(e);shutil.rmtree(c["folder"],ignore_errors=True)
                                     result["hairline"]["measurement"]=hair_best
                             except (LandmarkFailure,ValueError,OSError,subprocess.SubprocessError) as exc:
                                 result["hairline"]["error"]=str(exc)
-                        record["best_score"]=best_metric["score"]
-                        if best_metric["target_met"] and (not hair_enabled or r==rounds-1):break
+                        record["best_score"]=best_metric["score"];record["best_appearance_score"]=best_metric["appearance"]["score"];record["best_joint_search_score"]=joint_score(best_metric)
+                        result["best_params_internal"]={"values":best_values};result["cumulative_rounds"]=len(result["rounds"]);write(out/"progress.json",result)
+                        if search_goal(best_metric) and (not hair_enabled or local_r==rounds-1):break
             result["search_best_boundary_proxy_score"]=best_metric["score"]
-            result["search_best_score"]=best_metric["score"]
+            result["search_best_score"]=best_metric["score"];result["search_best_appearance_score"]=best_metric["appearance"]["score"];result["search_best_joint_score"]=joint_score(best_metric)
             result.update(score=best_metric["score"],target_met=best_metric["target_met"],
                           state="target_met_review_only" if best_metric["target_met"] else "bounded_target_not_met")
             overlay(ref,out/"best_bald.png",ref_pts,best_metric,out/"aligned_overlay.png")
@@ -331,6 +380,15 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             overlay(ref,out/"front_no_hair.png",ref_pts,final,out/"aligned_overlay.png")
         # Independent, unblended evidence from the exact output GLB with hair visible.
         call(["blender","-b","-t","4","--python-exit-code","1","-P",ROOT/"render_front_glb.py","--",out/"best.glb",out/"front_actual_glb.png","--samples","64","--threads","4"],out/"actual_render.log")
+        if ref_pts is not None:
+            final["appearance"]=appearance_metric(ref,out/"front_actual_glb.png",ref_pts,final["alignment"],ref_dense)
+            final["joint_search_score"]=joint_score(final)
+            result["appearance_proxy_score"]=final["appearance"]["score"]
+            result["appearance_proxy_regions"]=final["appearance"]["group_scores"]
+            result["appearance_gate"]="pixel_proxy_measured_not_calibrated"
+            result["appearance_search_target_met"]=search_goal(final)
+            result["state"]="appearance_review_required"
+            write(out/"final_metrics.json",final)
         canvas=Image.new("RGB",(1200,640),"#20262d");draw=ImageDraw.Draw(canvas)
         for i,(path,label) in enumerate(((ref,"REFERENCE"),(out/"front_no_hair.png","ACTUAL GLB / BALD"))):
             im=ImageOps.contain(Image.open(path).convert("RGB"),(590,600))
@@ -369,4 +427,5 @@ def main():
     print(json.dumps(r,ensure_ascii=False,indent=2))
     return 0 if r["target_met"] else 3
 if __name__=="__main__":raise SystemExit(main())
+
 

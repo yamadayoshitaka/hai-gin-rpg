@@ -1,0 +1,317 @@
+{
+  "source_sha256": "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082",
+  "candidate_sha256": "ee09517a0338ed6bbe0e9f1b6b65ad37c4b6efa292c2bbfc19a827cf0cb7fb90",
+  "rounds_consumed": 5,
+  "new_candidates": 0,
+  "purpose": "Measurement of exact reproduced historical GLB; not a new fit or approval.",
+  "landmark_only_score": 0.9327549588716264,
+  "boundary_proxy_score": 0.5468128592088242,
+  "appearance": {
+    "method": "unaltered RGB, Gaussian SSIM and gradient, fixed IPD; translucent overlay prohibited",
+    "score": 0.31386692732176796,
+    "group_scores": {
+      "eyes": 0.31386692732176796,
+      "nose": 0.6373463926854062,
+      "mouth": 0.5997493881206348,
+      "contour": 0.5034829451231168,
+      "skin": 0.8176401163140933,
+      "brows": 0.3941267265484091,
+      "hair": 0.46170833603494577
+    },
+    "regions": {
+      "eye_L": {
+        "state": "measured",
+        "pixels": 2310,
+        "coverage": 1.0,
+        "rgb_mae": 0.33924850821495056,
+        "ssim": 0.2666974365711212,
+        "gradient_error": 0.04921216517686844,
+        "gradient_agreement": 0.2688417988820001,
+        "score": 0.38544974371301943,
+        "reference_rgb_median": [
+          0.45490196347236633,
+          0.364705890417099,
+          0.32549020648002625
+        ],
+        "render_rgb_median": [
+          0.8313725590705872,
+          0.7254902124404907,
+          0.6823529601097107
+        ]
+      },
+      "lash_L": {
+        "state": "measured",
+        "pixels": 769,
+        "coverage": 1.0,
+        "rgb_mae": 0.38953739404678345,
+        "ssim": 0.2250024974346161,
+        "gradient_error": 0.06586230546236038,
+        "gradient_agreement": 0.3162955499639929,
+        "score": 0.3634637931225404,
+        "reference_rgb_median": [
+          0.364705890417099,
+          0.3019607961177826,
+          0.27843138575553894
+        ],
+        "render_rgb_median": [
+          0.8156862854957581,
+          0.7333333492279053,
+          0.7058823704719543
+        ]
+      },
+      "iris_L": {
+        "state": "measured",
+        "pixels": 326,
+        "coverage": 1.0,
+        "rgb_mae": 0.30174827575683594,
+        "ssim": 0.0953950360417366,
+        "gradient_error": 0.09828270226716995,
+        "gradient_agreement": 0.2458545753201491,
+        "score": 0.31386692732176796,
+        "reference_rgb_median": [
+          0.27843138575553894,
+          0.2549019753932953,
+          0.2450980395078659
+        ],
+        "render_rgb_median": [
+          0.6039215922355652,
+          0.5960784554481506,
+          0.5960784554481506
+        ]
+      },
+      "brow_L": {
+        "state": "measured",
+        "pixels": 2442,
+        "coverage": 1.0,
+        "rgb_mae": 0.2974059581756592,
+        "ssim": 0.2586899995803833,
+        "gradient_error": 0.04584016278386116,
+        "gradient_agreement": 0.26775205675973723,
+        "score": 0.3941267265484091,
+        "reference_rgb_median": [
+          0.4901960790157318,
+          0.4000000059604645,
+          0.364705890417099
+        ],
+        "render_rgb_median": [
+          0.8274509906768799,
+          0.7137255072593689,
+          0.6627451181411743
+        ]
+      },
+      "eye_R": {
+        "state": "measured",
+        "pixels": 2176,
+        "coverage": 1.0,
+        "rgb_mae": 0.3502889573574066,
+        "ssim": 0.27571967244148254,
+        "gradient_error": 0.04733153060078621,
+        "gradient_agreement": 0.26696483566646023,
+        "score": 0.38572837430806023,
+        "reference_rgb_median": [
+          0.48627451062202454,
+          0.3803921639919281,
+          0.34117648005485535
+        ],
+        "render_rgb_median": [
+          0.8470588326454163,
+          0.7450980544090271,
+          0.7098039388656616
+        ]
+      },
+      "lash_R": {
+        "state": "measured",
+        "pixels": 765,
+        "coverage": 1.0,
+        "rgb_mae": 0.3898261487483978,
+        "ssim": 0.2151694893836975,
+        "gradient_error": 0.06489052623510361,
+        "gradient_agreement": 0.30595505241918775,
+        "score": 0.3563671887029415,
+        "reference_rgb_median": [
+          0.3607843220233917,
+          0.3019607961177826,
+          0.27843138575553894
+        ],
+        "render_rgb_median": [
+          0.8078431487083435,
+          0.7333333492279053,
+          0.7058823704719543
+        ]
+      },
+      "iris_R": {
+        "state": "measured",
+        "pixels": 305,
+        "coverage": 1.0,
+        "rgb_mae": 0.32460305094718933,
+        "ssim": 0.1605207920074463,
+        "gradient_error": 0.08789294958114624,
+        "gradient_agreement": 0.29037136002122244,
+        "score": 0.3474462811244996,
+        "reference_rgb_median": [
+          0.2862745225429535,
+          0.26274511218070984,
+          0.2549019753932953
+        ],
+        "render_rgb_median": [
+          0.6352941393852234,
+          0.6274510025978088,
+          0.6196078658103943
+        ]
+      },
+      "brow_R": {
+        "state": "measured",
+        "pixels": 2240,
+        "coverage": 1.0,
+        "rgb_mae": 0.2592903971672058,
+        "ssim": 0.33776992559432983,
+        "gradient_error": 0.040710654109716415,
+        "gradient_agreement": 0.2900547944048575,
+        "score": 0.4467230459685011,
+        "reference_rgb_median": [
+          0.545098066329956,
+          0.4431372582912445,
+          0.4000000059604645
+        ],
+        "render_rgb_median": [
+          0.8313725590705872,
+          0.7176470756530762,
+          0.6705882549285889
+        ]
+      },
+      "nose": {
+        "state": "measured",
+        "pixels": 7704,
+        "coverage": 1.0,
+        "rgb_mae": 0.1986760050058365,
+        "ssim": 0.7103844285011292,
+        "gradient_error": 0.013882553204894066,
+        "gradient_agreement": 0.30910480544659613,
+        "score": 0.6373463926854062,
+        "reference_rgb_median": [
+          0.7176470756530762,
+          0.6039215922355652,
+          0.5490196347236633
+        ],
+        "render_rgb_median": [
+          0.8784313797950745,
+          0.7882353067398071,
+          0.7490196228027344
+        ]
+      },
+      "mouth": {
+        "state": "measured",
+        "pixels": 4560,
+        "coverage": 1.0,
+        "rgb_mae": 0.1831710785627365,
+        "ssim": 0.6728031635284424,
+        "gradient_error": 0.020885294303297997,
+        "gradient_agreement": 0.4154904753683242,
+        "score": 0.6516827188610592,
+        "reference_rgb_median": [
+          0.6627451181411743,
+          0.5411764979362488,
+          0.47843137383461
+        ],
+        "render_rgb_median": [
+          0.8352941274642944,
+          0.7176470756530762,
+          0.6745098233222961
+        ]
+      },
+      "lip": {
+        "state": "measured",
+        "pixels": 1612,
+        "coverage": 1.0,
+        "rgb_mae": 0.23859697580337524,
+        "ssim": 0.5723828673362732,
+        "gradient_error": 0.034012459218502045,
+        "gradient_agreement": 0.45502476224129773,
+        "score": 0.5997493881206348,
+        "reference_rgb_median": [
+          0.5882353186607361,
+          0.4313725531101227,
+          0.3921568691730499
+        ],
+        "render_rgb_median": [
+          0.8156862854957581,
+          0.686274528503418,
+          0.6431372761726379
+        ]
+      },
+      "contour": {
+        "state": "measured",
+        "pixels": 6667,
+        "coverage": 1.0,
+        "rgb_mae": 0.173175647854805,
+        "ssim": 0.40164196491241455,
+        "gradient_error": 0.03474164754152298,
+        "gradient_agreement": 0.2987870210758866,
+        "score": 0.5034829451231168,
+        "reference_rgb_median": [
+          0.5647059082984924,
+          0.46666666865348816,
+          0.4156862795352936
+        ],
+        "render_rgb_median": [
+          0.7529411911964417,
+          0.5960784554481506,
+          0.5333333611488342
+        ]
+      },
+      "skin": {
+        "state": "measured",
+        "pixels": 5278,
+        "coverage": 1.0,
+        "rgb_mae": 0.1710481494665146,
+        "ssim": 0.9013749361038208,
+        "gradient_error": 0.005199849605560303,
+        "gradient_agreement": 0.6533433596293131,
+        "score": 0.8176401163140933,
+        "reference_rgb_median": [
+          0.7529411911964417,
+          0.6313725709915161,
+          0.5803921818733215
+        ],
+        "render_rgb_median": [
+          0.886274516582489,
+          0.8117647171020508,
+          0.7803921699523926
+        ]
+      },
+      "hair": {
+        "state": "measured",
+        "pixels": 75714,
+        "coverage": 1.0,
+        "rgb_mae": 0.24654819071292877,
+        "ssim": 0.21200889348983765,
+        "gradient_error": 0.05357168987393379,
+        "gradient_agreement": 0.24832963488489057,
+        "score": 0.46170833603494577,
+        "reference_rgb_median": [
+          0.5647059082984924,
+          0.5058823823928833,
+          0.47843137383461
+        ],
+        "render_rgb_median": [
+          0.6196078658103943,
+          0.5882353186607361,
+          0.5607843399047852
+        ],
+        "silhouette_iou_proxy": 0.7744538658636447
+      }
+    },
+    "unobservable_groups": [],
+    "hair_heuristic_scope": "visible light neutral hair only",
+    "lpips": {
+      "state": "not_available",
+      "reason": "no validated local perceptual weights"
+    },
+    "calibrated": false,
+    "approved": false
+  },
+  "joint_search_score": 0.4303398932652961,
+  "bald_render_sha256": "f69d1cf091d8773b7161ea3ea40f01e32c8a726f0cfb4adbeca9bd69ae7cbdc7",
+  "actual_render_sha256": "c15cab2275297e269a3bdd3fc21b1253cd23ae6dfc448d39c3ef1762dc8092b6",
+  "approved": false
+}

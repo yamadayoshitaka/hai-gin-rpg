@@ -1,0 +1,12 @@
+{
+  "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082": {
+    "case": "12842 original portrait",
+    "completed_rounds": 5,
+    "note": "Historical scored shape fit exhausted. Measurement only; no restarted candidate search."
+  },
+  "0f6be734c94544f91907ee9f7e8930fc1d8cccad668ffe04d490c73283ae2516": {
+    "case": "12967 diagnostic screenshot",
+    "completed_rounds": 2,
+    "note": "Diagnostic continuation round 2 consumed 3 candidate slots; synchronized receipt image12967-pixel-round2-fit-evidence.json. Resume exact V3 base, no restart."
+  }
+}

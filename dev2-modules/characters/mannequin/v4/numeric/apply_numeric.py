@@ -6,6 +6,7 @@ from PIL import Image
 from scipy.ndimage import label,gaussian_filter1d,map_coordinates
 from audit_anatomy_glb_v4 import glb,read
 from numeric_core import pack,directions
+import appearance_materials
 from check_oral_r10 import inspect_meshes
 def image_from(d,b,index):
  v=d['bufferViews'][d['images'][index]['bufferView']];o=v.get('byteOffset',0);return Image.open(io.BytesIO(bytes(b[o:o+v['byteLength']]))).convert('RGB')
@@ -38,7 +39,7 @@ def eye_atlas(d,b,buf,values):
   a[mask]=np.clip(pix,0,255);report[side]={'center_px':[cx,cy],'iris_radius_px':ri,'pupil_radius_px':rp,'applied_iris_radius_px':rs,'applied_pupil_radius_px':ps,'center_offset_uv':[values['iris_x_'+side],values['iris_y_'+side]]}
  add_image(d,buf,i,Image.fromarray(a.astype(np.uint8)));return report
 def run(src,profile,dst,report):
- d,b=glb(src);buf=bytearray(b);schema=d['extras']['v4_numeric_schema'];defs=schema['controls'];pp=json.loads(Path(profile).read_text());provided=pp.get('values',pp);base=pp.get('identity_weights',{}) if 'values' in pp else {}
+ d,b=glb(src);buf=bytearray(b);schema=d['extras']['v4_numeric_schema'];defs=dict(schema['controls']);appearance_defs=appearance_materials.specs(d);defs.update(appearance_defs);pp=json.loads(Path(profile).read_text());provided=pp.get('values',pp);base=pp.get('identity_weights',{}) if 'values' in pp else {}
  if set(provided)-set(defs):raise ValueError('Unknown control '+str(set(provided)-set(defs)))
  values={k:a['default'] for k,a in defs.items()}
  for k,v in provided.items():
@@ -133,10 +134,13 @@ def run(src,profile,dst,report):
   # Increase actual embedded hair texture brightness instead.
   if v>1:
    idx=d['textures'][hp['baseColorTexture']['index']]['source'];im=image_from(d,b,idx);add_image(d,buf,idx,Image.fromarray(np.clip(np.asarray(im,float)*v,0,255).astype(np.uint8)),'R12_numeric_hair_atlas')
+ material_report=appearance_materials.apply(d,b,buf,values,provided,add_image)
+ d['extras']['v4_appearance_parameter_controls']=appearance_defs
  d['extras']['v4_numeric_values']=actual
  d['extras']['v4_numeric_requested']=values
  d['extras']['v4_numeric_identity_weights']=base
  pack(d,buf,dst)
- r={'requested_values':values,'applied_values':actual,'combined_morph_scale':f,'lower_face_safety_scale':lf,'tooth_exterior_probe':oral,'tooth_guard_trials':trials,'minimum_triangle_area_ratio':mi,'reversed_triangles':0,'iris_texture':ir,'identity_weights_retained':bool(base),'candidate_sha256':hashlib.sha256(Path(dst).read_bytes()).hexdigest(),'visual_approval':False}
+ r={'requested_values':values,'applied_values':actual,'combined_morph_scale':f,'lower_face_safety_scale':lf,'tooth_exterior_probe':oral,'tooth_guard_trials':trials,'minimum_triangle_area_ratio':mi,'reversed_triangles':0,'iris_texture':ir,'appearance_materials':material_report,'identity_weights_retained':bool(base),'candidate_sha256':hashlib.sha256(Path(dst).read_bytes()).hexdigest(),'visual_approval':False}
  Path(report).write_text(json.dumps(r,indent=2,ensure_ascii=False));print('applied scale=',f,'lower face=',lf,'area=',mi,'iris=',ir,flush=True)
 if __name__=='__main__':run(*sys.argv[1:])
+

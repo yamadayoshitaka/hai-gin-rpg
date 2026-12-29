@@ -1,0 +1,734 @@
+{
+  "state": "appearance_review_required",
+  "approved": false,
+  "target": 0.95,
+  "target_met": false,
+  "score": null,
+  "round_limit": 1,
+  "candidate_limit_per_round": 3,
+  "base_sha256": "275eec0feb19d825b0e3c5e23653c3aa3b23cf33a551c0ee9b8be14770a101d2",
+  "source_sha256": "0f6be734c94544f91907ee9f7e8930fc1d8cccad668ffe04d490c73283ae2516",
+  "prior_rounds": 1,
+  "rounds": [
+    {
+      "round": 1,
+      "trials": [
+        {
+          "kind": "baseline",
+          "score": 0.18738676948512895
+        },
+        {
+          "axis": "geometry_seed",
+          "requested": {
+            "face_cheek_width": -0.540374,
+            "face_jaw_width": -0.168714,
+            "face_chin_width": 0.233405,
+            "mouth_width": 0.285879,
+            "nose_ala_width": 0.223805,
+            "face_chin_height": -0.528922
+          },
+          "score": 0.47199081927869374,
+          "actual": {
+            "face_cheek_width": -0.540374,
+            "face_jaw_width": -0.168714,
+            "face_chin_width": 0.233405,
+            "mouth_width": 0.285879,
+            "nose_ala_width": 0.223805,
+            "face_chin_height": -0.528922
+          },
+          "region_scores": {
+            "eyes": 0.7934259834826867,
+            "nose": 0.970065464669018,
+            "mouth": 0.47199081927869374,
+            "contour": 0.9619695570769211
+          },
+          "pixel_edges": {
+            "method": "aligned_pixel_gradient_diagnostic",
+            "regions": {
+              "eyes": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.0042708791564055534,
+                "edge_count_ratio": 1.0
+              },
+              "nose": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.00316084019839252,
+                "edge_count_ratio": 1.0
+              },
+              "mouth": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.013089765502518166,
+                "edge_count_ratio": 1.0
+              },
+              "contour": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.06847174158349364,
+                "edge_count_ratio": 1.0
+              }
+            },
+            "appearance_approved": false
+          },
+          "improved": true
+        },
+        {
+          "axis": "supplemental_image_seed",
+          "requested": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624
+          },
+          "score": 0.7388237351073201,
+          "actual": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624
+          },
+          "region_scores": {
+            "eyes": 0.7388237351073201,
+            "nose": 0.9478765687115238,
+            "mouth": 0.9354838283160986,
+            "contour": 0.939593018890691
+          },
+          "pixel_edges": {
+            "method": "aligned_pixel_gradient_diagnostic",
+            "regions": {
+              "eyes": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.005139527559146919,
+                "edge_count_ratio": 1.0
+              },
+              "nose": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.0046698273722771255,
+                "edge_count_ratio": 1.0
+              },
+              "mouth": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.026958287161148387,
+                "edge_count_ratio": 1.0
+              },
+              "contour": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.08014150269085166,
+                "edge_count_ratio": 1.0
+              }
+            },
+            "appearance_approved": false
+          },
+          "improved": true
+        }
+      ],
+      "best_score": 0.7388237351073201
+    },
+    {
+      "round": 2,
+      "trials": [
+        {
+          "kind": "resume_baseline",
+          "score": 0.7388237351073201,
+          "appearance": 0.3971716972667979,
+          "joint_search_score": 0.5679977161870591,
+          "actual": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624
+          }
+        },
+        {
+          "axis": "pixel_color_seed",
+          "requested": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624,
+            "appearance_hair_red": 1.10083,
+            "appearance_hair_green": 1.11095,
+            "appearance_hair_blue": 1.13806,
+            "appearance_brow_red": 0.9402,
+            "appearance_brow_green": 0.94116,
+            "appearance_brow_blue": 0.93697,
+            "appearance_lash_red": 0.94242,
+            "appearance_lash_green": 0.96552
+          },
+          "score": 0.737551412107408,
+          "actual": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624,
+            "appearance_hair_red": 1.10083,
+            "appearance_hair_green": 1.11095,
+            "appearance_hair_blue": 1.13806,
+            "appearance_brow_red": 0.9402,
+            "appearance_brow_green": 0.94116,
+            "appearance_brow_blue": 0.93697,
+            "appearance_lash_red": 0.94242,
+            "appearance_lash_green": 0.96552
+          },
+          "region_scores": {
+            "eyes": 0.737551412107408,
+            "nose": 0.9475297151718564,
+            "mouth": 0.9325407011275644,
+            "contour": 0.9399215757742374
+          },
+          "pixel_edges": {
+            "method": "aligned_pixel_gradient_diagnostic",
+            "regions": {
+              "eyes": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.005261116796827847,
+                "edge_count_ratio": 1.0
+              },
+              "nose": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.004713890397170357,
+                "edge_count_ratio": 1.0
+              },
+              "mouth": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.026928708683289036,
+                "edge_count_ratio": 1.0
+              },
+              "contour": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.08017131983182346,
+                "edge_count_ratio": 1.0
+              }
+            },
+            "appearance_approved": false
+          },
+          "appearance": {
+            "method": "unaltered RGB, Gaussian SSIM and gradient, fixed IPD; translucent overlay prohibited",
+            "score": 0.39778958667555875,
+            "group_scores": {
+              "eyes": 0.49908057775501385,
+              "nose": 0.8345684181898833,
+              "mouth": 0.39778958667555875,
+              "contour": 0.44217787049750457,
+              "skin": 0.9161453807416061,
+              "brows": 0.6570107628451863,
+              "hair": 0.47033205401666967
+            },
+            "unobservable_groups": [],
+            "hair_heuristic_scope": "visible light neutral hair only",
+            "lpips": {
+              "state": "not_available",
+              "reason": "no validated local perceptual weights"
+            },
+            "calibrated": false,
+            "approved": false
+          },
+          "joint_search_score": 0.5676704993914834
+        },
+        {
+          "axis": "hair_part_offset",
+          "requested": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624,
+            "hair_part_offset": -0.39
+          },
+          "score": 0.7388237351073201,
+          "actual": {
+            "brow_R_height": 0.09336427080613996,
+            "brow_R_horizontal": -0.3857698008919505,
+            "brow_L_height": 0.2533778857289277,
+            "brow_L_width": -0.21771954174477762,
+            "brow_L_arch": 0.19290643059253682,
+            "brow_L_horizontal": 0.5043636007506699,
+            "iris_scale_L": 1.1476282319789624,
+            "hair_part_offset": -0.39
+          },
+          "region_scores": {
+            "eyes": 0.7388237351073201,
+            "nose": 0.9478765687115238,
+            "mouth": 0.9354838283160986,
+            "contour": 0.939593018890691
+          },
+          "pixel_edges": {
+            "method": "aligned_pixel_gradient_diagnostic",
+            "regions": {
+              "eyes": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.005139527559146919,
+                "edge_count_ratio": 1.0
+              },
+              "nose": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.0046698273722771255,
+                "edge_count_ratio": 1.0
+              },
+              "mouth": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.026958287161148387,
+                "edge_count_ratio": 1.0
+              },
+              "contour": {
+                "state": "measured",
+                "symmetric_edge_error_ipd": 0.08014150269085166,
+                "edge_count_ratio": 1.0
+              }
+            },
+            "appearance_approved": false
+          },
+          "appearance": {
+            "method": "unaltered RGB, Gaussian SSIM and gradient, fixed IPD; translucent overlay prohibited",
+            "score": 0.3973043907980324,
+            "group_scores": {
+              "eyes": 0.502615236506539,
+              "nose": 0.8343061209345857,
+              "mouth": 0.3973043907980324,
+              "contour": 0.4281174225412622,
+              "skin": 0.9207045198728641,
+              "brows": 0.6415815146789472,
+              "hair": 0.464869085012769
+            },
+            "unobservable_groups": [],
+            "hair_heuristic_scope": "visible light neutral hair only",
+            "lpips": {
+              "state": "not_available",
+              "reason": "no validated local perceptual weights"
+            },
+            "calibrated": false,
+            "approved": false
+          },
+          "joint_search_score": 0.5680640629526763,
+          "improved": true
+        }
+      ],
+      "best_score": 0.7388237351073201,
+      "best_appearance_score": 0.3973043907980324,
+      "best_joint_search_score": 0.5680640629526763
+    }
+  ],
+  "hairline": {
+    "state": "unobservable",
+    "available_controls": [
+      "hairline_height",
+      "hairline_temple_L",
+      "hairline_temple_R"
+    ],
+    "reason": "Insufficient bilateral visible forehead; possible fringe/occlusion",
+    "reference": {
+      "state": "unobservable",
+      "reason": "Insufficient bilateral visible forehead; possible fringe/occlusion",
+      "boundary": [
+        {
+          "x_ipd": -0.6,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": -0.5,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": -0.4,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": -0.3,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": -0.2,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": -0.10000000000000003,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.0,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.09999999999999998,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.19999999999999996,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.29999999999999993,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.3999999999999999,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.4999999999999999,
+          "y_ipd": null
+        },
+        {
+          "x_ipd": 0.6,
+          "y_ipd": null
+        }
+      ],
+      "visible_columns": 0,
+      "columns_total": 13,
+      "region_valid_columns": {
+        "center": 0,
+        "image_left": 0,
+        "image_right": 0
+      },
+      "rejected_columns": [
+        "column 0: forehead obscured",
+        "column 1: forehead obscured",
+        "column 2: no clear skin-hair transition",
+        "column 3: no clear skin-hair transition",
+        "column 4: no clear skin-hair transition",
+        "column 5: no clear skin-hair transition",
+        "column 6: no clear skin-hair transition",
+        "column 7: no clear skin-hair transition",
+        "column 8: no clear skin-hair transition",
+        "column 9: no clear skin-hair transition",
+        "column 10: no clear skin-hair transition",
+        "column 11: no clear skin-hair transition",
+        "column 12: forehead obscured"
+      ],
+      "anatomical_hairline_verified": false
+    }
+  },
+  "scope": "frontal 2D projection only; hidden depth/texture/hair not approved",
+  "control_coverage": {
+    "eyes": {
+      "supported": [
+        "eye_upper_open_L",
+        "eye_upper_open_R",
+        "eye_lower_open_L",
+        "eye_lower_open_R",
+        "eye_inner_width_L",
+        "eye_inner_width_R",
+        "eye_outer_width_L",
+        "eye_outer_width_R",
+        "eye_outer_tilt_L",
+        "eye_outer_tilt_R",
+        "globe_L_radius",
+        "globe_L_offset_x",
+        "globe_L_offset_z",
+        "globe_R_radius",
+        "globe_R_offset_x",
+        "globe_R_offset_z"
+      ],
+      "missing": [
+        "cage_eye_L_inner_tip",
+        "cage_eye_L_outer_tip",
+        "cage_eye_L_upper_curve",
+        "cage_eye_L_lower_curve",
+        "cage_eye_R_inner_tip",
+        "cage_eye_R_outer_tip",
+        "cage_eye_R_upper_curve",
+        "cage_eye_R_lower_curve"
+      ]
+    },
+    "nose": {
+      "supported": [
+        "nose_root_height",
+        "nose_root_width",
+        "nose_mid_height",
+        "nose_mid_width",
+        "nose_lower_height",
+        "nose_lower_width",
+        "nose_ala_width",
+        "nose_nostril_L",
+        "nose_nostril_R",
+        "nose_columella"
+      ],
+      "missing": [
+        "cage_nose_bridge_width",
+        "cage_nose_tip_height",
+        "cage_nose_ala_width"
+      ]
+    },
+    "mouth": {
+      "supported": [
+        "mouth_width",
+        "mouth_upper_shape",
+        "mouth_lower_shape",
+        "mouth_cupids_bow",
+        "mouth_corner_height",
+        "mouth_philtrum_height",
+        "mouth_seam_height",
+        "mouth_seal_upper",
+        "mouth_seal_lower",
+        "mouth_corner_L",
+        "mouth_corner_R",
+        "mouth_upper_peak_L",
+        "mouth_upper_peak_R"
+      ],
+      "missing": [
+        "cage_mouth_corner_L",
+        "cage_mouth_corner_R",
+        "cage_mouth_upper_curve",
+        "cage_mouth_lower_curve"
+      ]
+    },
+    "contour": {
+      "supported": [
+        "face_cheek_width",
+        "face_jaw_width",
+        "face_chin_width",
+        "face_jaw_curve",
+        "face_chin_height",
+        "face_chin_roundness"
+      ],
+      "missing": [
+        "cage_lower_face_chin_length",
+        "cage_lower_face_jaw_width"
+      ]
+    }
+  },
+  "numeric_control_count": 180,
+  "appearance_parameter_count": 21,
+  "supplemental_controls": {
+    "頭部": [
+      "head_width",
+      "head_height",
+      "head_depth",
+      "forehead_height",
+      "forehead_projection",
+      "temple_width"
+    ],
+    "眉": [
+      "brow_L_height",
+      "brow_L_width",
+      "brow_L_arch",
+      "brow_L_tilt",
+      "brow_L_horizontal",
+      "brow_L_ridge",
+      "brow_L_thickness",
+      "brow_R_height",
+      "brow_R_width",
+      "brow_R_arch",
+      "brow_R_tilt",
+      "brow_R_horizontal",
+      "brow_R_ridge",
+      "brow_R_thickness"
+    ],
+    "耳": [
+      "ear_L_width",
+      "ear_L_height",
+      "ear_L_depth",
+      "ear_L_offset_x",
+      "ear_L_offset_z",
+      "ear_L_rotation",
+      "ear_L_lobe",
+      "ear_L_shape",
+      "ear_L_roundness",
+      "ear_L_wing",
+      "ear_L_flap",
+      "ear_L_helix_rim",
+      "ear_L_antihelix",
+      "ear_L_concha_depth",
+      "ear_L_tragus",
+      "ear_L_lobule_size",
+      "ear_L_upper_height",
+      "ear_L_protrusion",
+      "ear_R_width",
+      "ear_R_height",
+      "ear_R_depth",
+      "ear_R_offset_x",
+      "ear_R_offset_z",
+      "ear_R_rotation",
+      "ear_R_lobe",
+      "ear_R_shape",
+      "ear_R_roundness",
+      "ear_R_wing",
+      "ear_R_flap",
+      "ear_R_helix_rim",
+      "ear_R_antihelix",
+      "ear_R_concha_depth",
+      "ear_R_tragus",
+      "ear_R_lobule_size",
+      "ear_R_upper_height",
+      "ear_R_protrusion"
+    ],
+    "首": [
+      "neck_width",
+      "neck_depth",
+      "neck_length",
+      "neck_offset_x",
+      "neck_offset_z",
+      "neck_offset_depth",
+      "neck_back_depth"
+    ],
+    "瞳": [
+      "iris_scale_L",
+      "pupil_scale_L",
+      "iris_x_L",
+      "iris_y_L",
+      "iris_light_L",
+      "iris_red_L",
+      "iris_green_L",
+      "iris_blue_L",
+      "iris_scale_R",
+      "pupil_scale_R",
+      "iris_x_R",
+      "iris_y_R",
+      "iris_light_R",
+      "iris_red_R",
+      "iris_green_R",
+      "iris_blue_R"
+    ],
+    "まつ毛": [
+      "lash_lower_L_length",
+      "lash_lower_L_thickness",
+      "lash_lower_L_curl",
+      "lash_lower_L_fan",
+      "lash_lower_R_length",
+      "lash_lower_R_thickness",
+      "lash_lower_R_curl",
+      "lash_lower_R_fan",
+      "lash_upper_L_length",
+      "lash_upper_L_thickness",
+      "lash_upper_L_curl",
+      "lash_upper_L_fan",
+      "lash_upper_R_length",
+      "lash_upper_R_thickness",
+      "lash_upper_R_curl",
+      "lash_upper_R_fan"
+    ],
+    "髪": [
+      "hair_part_offset",
+      "hair_crown_volume",
+      "hair_back_length",
+      "hair_back_sweep",
+      "hairline_height",
+      "hair_crown_length",
+      "hair_crown_sweep",
+      "hairline_temple_L",
+      "hair_fringe_L_length",
+      "hair_fringe_L_sweep",
+      "hairline_temple_R",
+      "hair_fringe_R_length",
+      "hair_fringe_R_sweep",
+      "hair_nape_length",
+      "hair_nape_sweep",
+      "hair_side_L_length",
+      "hair_side_L_sweep",
+      "hair_side_R_length",
+      "hair_side_R_sweep",
+      "hair_temple_L_length",
+      "hair_temple_L_sweep",
+      "hair_temple_R_length",
+      "hair_temple_R_sweep",
+      "hair_color_light"
+    ]
+  },
+  "unobserved_controls_policy": "Occluded ears/neck, hidden depth, pupil diameter and exact hair/lash density remain at installed defaults unless independently observable.",
+  "supplemental_seed_controls": [
+    "brow_R_height",
+    "brow_R_horizontal",
+    "brow_L_height",
+    "brow_L_width",
+    "brow_L_arch",
+    "brow_L_horizontal",
+    "iris_scale_L"
+  ],
+  "baseline_score": 0.7388237351073201,
+  "baseline_appearance_score": 0.3971716972667979,
+  "baseline_joint_search_score": 0.5679977161870591,
+  "best_params_internal": {
+    "values": {
+      "brow_R_height": 0.09336427080613996,
+      "brow_R_horizontal": -0.3857698008919505,
+      "brow_L_height": 0.2533778857289277,
+      "brow_L_width": -0.21771954174477762,
+      "brow_L_arch": 0.19290643059253682,
+      "brow_L_horizontal": 0.5043636007506699,
+      "iris_scale_L": 1.1476282319789624,
+      "hair_part_offset": -0.39
+    }
+  },
+  "cumulative_rounds": 2,
+  "search_best_boundary_proxy_score": 0.7388237351073201,
+  "search_best_score": 0.7388237351073201,
+  "search_best_appearance_score": 0.3973043907980324,
+  "search_best_joint_score": 0.5680640629526763,
+  "structural_audit": "passed_internal",
+  "landmark_target_met": false,
+  "landmark_score": 0.939593018890691,
+  "boundary_proxy_score": 0.7388237351073201,
+  "boundary_proxy_target_met": false,
+  "search_final_proxy_delta": 0.0,
+  "appearance_score": null,
+  "appearance_gate": "pixel_proxy_measured_not_calibrated",
+  "appearance_proxy_score": 0.3973043907980324,
+  "appearance_proxy_regions": {
+    "eyes": 0.502615236506539,
+    "nose": 0.8343061209345857,
+    "mouth": 0.3973043907980324,
+    "contour": 0.4281174225412622,
+    "skin": 0.9207045198728641,
+    "brows": 0.6415815146789472,
+    "hair": 0.464869085012769
+  },
+  "appearance_search_target_met": false,
+  "candidate_sha256": "b4d791c60a1a9eab3afcba21bda16eedaae6e5aa3d608df39d0ed343b06f9e2a",
+  "evidence_manifest": {
+    "best.glb": {
+      "sha256": "b4d791c60a1a9eab3afcba21bda16eedaae6e5aa3d608df39d0ed343b06f9e2a",
+      "bytes": 134273868
+    },
+    "front_actual_glb.png": {
+      "sha256": "f835ac91a07b3a552251aede87a5e3afd0fa041956b3912c9611c671a82ba903",
+      "bytes": 578813
+    },
+    "front_no_hair.png": {
+      "sha256": "c1520945226672dd256906e12b4573307a06b6005d9ca6370643af268bbfc002",
+      "bytes": 423292
+    },
+    "reference_vs_bald.png": {
+      "sha256": "cac2193d65c002b7a8662c31b43fca37b34a11aba038641358d2eea17afbdfa9",
+      "bytes": 388686
+    },
+    "reference_vs_actual_glb.png": {
+      "sha256": "73967d1b510b6ab36f162048ebfd35bc115acfd0b8f1389530d7988c40ee6f6f",
+      "bytes": 520543
+    },
+    "aligned_overlay.png": {
+      "sha256": "fafd780f95404a893c2d80a4d8b3ff568f976a99e0160f996d41a61ad4168efd",
+      "bytes": 1549594
+    },
+    "final_metrics.json": {
+      "sha256": "a3d00c0e86d06f6c1ff9efe9d364a1665f56c15765525558cef81d9b69dabeb4",
+      "bytes": 18468
+    },
+    "structural.json": {
+      "sha256": "470e5ca49bbd4ce47d2cd81c2ac1321b118822a6d240fde3c91ee42dda82b696",
+      "bytes": 416
+    }
+  },
+  "base_unchanged": true,
+  "source_unchanged": true,
+  "evidence_note": "12967 diagnostic image, not original portrait. Actual GLB renders; uncalibrated proxies, no approval.",
+  "render_sha256": {
+    "front_actual_glb.png": "f835ac91a07b3a552251aede87a5e3afd0fa041956b3912c9611c671a82ba903",
+    "front_no_hair.png": "c1520945226672dd256906e12b4573307a06b6005d9ca6370643af268bbfc002",
+    "reference_vs_actual_glb.png": "73967d1b510b6ab36f162048ebfd35bc115acfd0b8f1389530d7988c40ee6f6f"
+  }
+}
