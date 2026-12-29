@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Build unapproved fall/land/swim clips on the EXISTING commander skeleton.
+Blender: blender -b --python build_commander_physics_clips.py -- --input master.glb --output out/
+Does not alter the source GLB, master registry, approvals or published assets.
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+MOTIONS = {
+    "fall": (24, {"spine03": (0.16,0,0), "spine04": (0.12,0,0),
+                  "upperarm01L": (-0.35,0,0.20), "upperarm01R": (-0.35,0,-0.20),
+                  "upperleg01L": (0.10,0,0), "upperleg01R": (-0.08,0,0)}),
+    "land": (18, {"spine03": (0.26,0,0), "spine04": (0.12,0,0),
+                  "upperleg01L": (-0.30,0,0), "upperleg01R": (-0.30,0,0),
+                  "lowerleg01L": (0.45,0,0), "lowerleg01R": (0.45,0,0)}),
+    "swim": (36, {"spine03": (0.12,0,0), "upperarm01L": (-0.6,0,0),
+                  "upperarm01R": (0.6,0,0), "upperleg01L": (0.25,0,0),
+                  "upperleg01R": (-0.25,0,0)}),
+}
+REQUIRED = {"spine03","spine04","upperarm01L","upperarm01R",
+            "upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"}
+
+def build(source, output):
+    import bpy
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    bpy.ops.import_scene.gltf(filepath=str(source))
+    rigs=[obj for obj in bpy.data.objects if obj.type=="ARMATURE"]
+    if not rigs:
+        raise RuntimeError("source GLB contains no armature")
+    # Multiple imported armatures are allowed only if they expose identical
+    # joint names. Animate each; never replace the source rig with a proxy.
+    names=[set(b.name for b in rig.pose.bones) for rig in rigs]
+    if any(not REQUIRED.issubset(n) for n in names):
+        raise RuntimeError("commander rig is missing required motion bones")
+    scene=bpy.context.scene
+    scene.render.fps=30
+    output.mkdir(parents=True,exist_ok=True)
+    report={"approved":False,"source":str(source),"sourceArmatures":len(rigs),
+            "candidateOnly":True,"clips":[],"review":"visual_and_skinning_pending"}
+    for motion,(frames,targets) in MOTIONS.items():
+        for rig in rigs:
+            rig.animation_data_create()
+            for bone in rig.pose.bones:
+                bone.rotation_mode="QUATERNION"
+                bone.rotation_quaternion=(1,0,0,0)
+            action=bpy.data.actions.new("DEV2_"+motion.upper()+"_UNAPPROVED")
+            rig.animation_data.action=action
+            for frame in (1,frames//4,frames//2,3*frames//4,frames):
+                t=(frame-1)/max(1,frames-1)
+                if motion=="fall":
+                    factor=math.sin(t*math.pi)*0.65+0.35
+                elif motion=="land":
+                    factor=math.sin(t*math.pi)
+                else:
+                    factor=math.sin(t*2*math.pi)
+                for bone_name,rotation in targets.items():
+                    bone=rig.pose.bones[bone_name]
+                    from mathutils import Euler
+                    bone.rotation_quaternion=Euler(tuple(v*factor for v in rotation),"XYZ").to_quaternion()
+                    bone.keyframe_insert(data_path="rotation_quaternion",frame=frame,group=bone_name)
+        scene.frame_start=1
+        scene.frame_end=frames
+        # Export a separate candidate per clip to avoid silently mixing
+        # unrelated imported source animations into the approval path.
+        for rig in rigs:
+            for track in list(rig.animation_data.nla_tracks):
+                rig.animation_data.nla_tracks.remove(track)
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in bpy.data.objects:
+            if obj.type in {"MESH","ARMATURE"}:
+                obj.select_set(True)
+        bpy.context.view_layer.objects.active=rigs[0]
+        path=output/(motion+"_commander_rig_unapproved.glb")
+        bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",
+                                  use_selection=True,export_animations=True,
+                                  export_nla_strips=False,export_force_sampling=True)
+        report["clips"].append({"motion":motion,"file":path.name,
+                                "frames":frames,"fps":30,
+                                "approval":"unapproved_candidate"})
+    (output/"commander_physics_clip_report.json").write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("DEV2_COMMANDER_RIG_CANDIDATES_BUILT",len(report["clips"]))
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--input",type=Path,required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+    build(args.input,args.output)
