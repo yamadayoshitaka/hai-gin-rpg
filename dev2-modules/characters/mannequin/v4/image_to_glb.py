@@ -13,6 +13,7 @@ from complete_face_controls import complete, digest
 from anatomical_precision_v4 import complete_precision
 from dense_face_controls_v4 import complete_dense, ANCHORS
 from regression_history import load_prior
+from adaptive_regression_v4 import authorization, run as run_authorized
 
 def installed_base(source,cache):
     source=Path(source).resolve()
@@ -88,7 +89,13 @@ def dense_base(source,cache):
 def select_common(source_image,installed,cache):
     # Previously scored inputs must resume their exact historical base and
     # keep cumulative counts. Exhausted images reject BEFORE new installation.
-    prior=load_prior(digest(source_image),digest(installed))
+    source_hash=digest(source_image)
+    auth=authorization(source_hash)
+    if auth is not None:
+        chosen=dense_base(precision_base(installed,cache),cache)
+        if digest(chosen)!=auth["base_sha256"]:raise ValueError("Authorized dense base hash mismatch; preserve prior evidence")
+        return chosen
+    prior=load_prior(source_hash,digest(installed))
     if prior is not None:return installed
     return dense_base(precision_base(installed,cache),cache)
 
@@ -98,15 +105,21 @@ def main():
     p.add_argument("--base",default=os.environ.get("V4_COMMON_GLB",str(ROOT/"common.glb")))
     p.add_argument("--cache",default=os.environ.get("V4_COMMON_CACHE",str(ROOT/".cache"/"face-controls")))
     p.add_argument("--output",default=None)
-    p.add_argument("--rounds",type=int,default=5);p.add_argument("--per-round",type=int,default=16);p.add_argument("--jobs",type=int,default=2)
+    p.add_argument("--rounds",type=int,default=None);p.add_argument("--per-round",type=int,default=None);p.add_argument("--jobs",type=int,default=2)
     p.add_argument("--diagnostic-preview",action="store_true",help="Explicitly permit unscored classical preview if detector unavailable")
     a=p.parse_args()
-    if not (1<=a.rounds<=5 and 1<=a.per_round<=100 and 1<=a.jobs<=2):p.error("rounds 1..5, candidates 1..100, jobs 1..2")
+    if not (1<=a.jobs<=2 and (a.rounds is None or 1<=a.rounds<=10) and (a.per_round is None or 1<=a.per_round<=100)):p.error("rounds 1..10 (6..10 explicit authorization only), candidates 1..100, jobs 1..2")
     if not a.image.is_file():p.error("Image file missing")
     source=Path(a.base).resolve();source_sha=digest(source)
     base=select_common(a.image,installed_base(source,a.cache),a.cache)
     output=a.output or ("front-fit-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-    r=run(a.image,base,output,a.rounds,a.per_round,a.jobs,a.diagnostic_preview)
+    auth=authorization(digest(a.image),digest(base))
+    if auth:
+        if a.diagnostic_preview:p.error("Authorized regression requires measured real GLBs")
+        r=run_authorized(a.image,base,output,a.rounds or auth["max_rounds"],a.per_round or 3,a.jobs)
+    else:
+        if a.rounds is not None and a.rounds>5:p.error("Unapproved generation retains the five-round limit")
+        r=run(a.image,base,output,a.rounds or 5,a.per_round or 16,a.jobs,a.diagnostic_preview)
     if digest(source)!=source_sha:raise RuntimeError("Original installed GLB changed")
     (Path(output)/"installation.json").write_text(json.dumps({"original_sha256":source_sha,"installed_sha256":digest(base),"original_unchanged":True,"approved":False},indent=2))
     print(json.dumps(r,ensure_ascii=False,indent=2))

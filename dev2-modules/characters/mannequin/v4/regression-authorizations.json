@@ -1,0 +1,15 @@
+{
+  "authorization_version": 1,
+  "generations": [
+    {
+      "id": "12842-dense-v4-20261229",
+      "source_sha256": "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082",
+      "base_sha256": "22ccfd5fdf6435b445beb1263f32b5f8ec3e1539f707382228d81bebf861683f",
+      "max_rounds": 10,
+      "max_candidates_per_round": 100,
+      "prior_generation_rounds_preserved": 5,
+      "authorization": "2026-12-29 JST user authorized up to 10 rounds for the new dense mannequin; stop early without effect",
+      "initial_values": {"face_jaw_width": -0.6, "face_chin_width": -0.39, "face_chin_height": -0.497104, "face_cheek_width": 0.2535}
+    }
+  ]
+}
