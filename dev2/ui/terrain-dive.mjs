@@ -2,7 +2,8 @@
 export function stepDive({y,terrainY,waterY,neckHeightM,dt,diving,swimming,alive=true}){
  if(![terrainY,waterY,neckHeightM,dt].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0)throw Error('invalid dive state');
  const surfaceY=waterY-neckHeightM+0.12;
- if(!swimming||!alive)return {y:surfaceY,submerged:false};
+ if(!swimming)return {y:Number.isFinite(y)?y:surfaceY,submerged:false};
+ if(!alive){const stoppedY=Number.isFinite(y)?y:surfaceY;return {y:stoppedY,submerged:stoppedY+neckHeightM<waterY-0.20};}
  const floorY=terrainY+0.15;
  const initialY=Number.isFinite(y)?y:surfaceY;
  // Downward propulsion while diving; passive buoyancy returns to surface.
