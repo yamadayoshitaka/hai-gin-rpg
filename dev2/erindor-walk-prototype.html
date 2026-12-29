@@ -96,7 +96,7 @@ function buildRegisteredVegetation(){
 async function createVegetationChunk(key,group){
  const item=vegetationEligible.get(group.id),path=item.activeModel||item.candidateModel;
  if(!path)throw Error('第3層の登録GLB不足: '+group.id);
- const url='./objects/'+path.replace(/^dev2-modules\\/objects\\//,'');
+ const url='./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path);
  if(!vegetationModels.has(url))vegetationModels.set(url,vegetationLoader.loadAsync(url));
  const gltf=await vegetationModels.get(url);
  gltf.scene.updateMatrixWorld(true);
