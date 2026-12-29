@@ -5,13 +5,23 @@ from PIL import Image
 from unittest.mock import patch
 from front_metric_v4 import POINT_IDS,compare_front,read_front,pixel_edge_diagnostics,overlay
 from landmarks_v4 import LandmarkFailure
-from fit_front_image import proposals,choose_batch,rank,run,geometric_seed
+from fit_front_image import proposals,choose_batch,rank,run,geometric_seed,AXES,REQUIRED_AXES
 
 class Tests(unittest.TestCase):
     def setUp(self):
         self.ref={k:np.array([100+12*(i%8),100+10*(i//8)],float) for i,k in enumerate(POINT_IDS)}
         self.ref.update(left_eye_inner=[140,130],left_eye_outer=[100,130],
             right_eye_inner=[210,130],right_eye_outer=[250,130],nose_tip=[175,175])
+    def test_r14_optional_axes_keep_legacy_contract(self):
+        self.assertTrue(set(REQUIRED_AXES).issubset(AXES))
+        for group in REQUIRED_AXES:
+            self.assertTrue(set(REQUIRED_AXES[group]).issubset(AXES[group]))
+        self.assertIn("cage_eye_L_inner_tip", AXES["eyes"])
+        self.assertIn("globe_R_radius", AXES["eyes"])
+        self.assertIn("cage_nose_tip_height", AXES["nose"])
+        self.assertIn("cage_mouth_corner_L", AXES["mouth"])
+        self.assertIn("cage_lower_face_jaw_width", AXES["contour"])
+        self.assertNotIn("globe_L_offset_y", AXES["eyes"])  # depth-only, not frontal
     def test_similarity(self):
         a=compare_front(self.ref,{k:np.asarray(v)*2.7+[37,-10] for k,v in self.ref.items()})
         self.assertAlmostEqual(a["score"],1)
