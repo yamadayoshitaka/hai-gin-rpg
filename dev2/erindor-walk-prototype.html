@@ -280,7 +280,7 @@ function animate(){
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
-    const deathClip=actionClips.drown?'drown':actionClips.death?'death':actionClips.down?'down':null;
+    const deathClip=actionClips.drown?'drown':actionClips.death?'death':null;
     if(deathClip)playCommanderAction(deathClip);
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(swimming){
