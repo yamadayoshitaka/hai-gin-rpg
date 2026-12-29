@@ -100,6 +100,17 @@ def build(source, output):
             raise RuntimeError(f"{motion}: required animation missing from exported GLB: {exported_names}")
         if not document.get("skins"):
             raise RuntimeError(f"{motion}: exported GLB has no skinned mesh")
+        if exported_names!={motion}:
+            raise RuntimeError(f"{motion}: source animations leaked into candidate: {exported_names}")
+        exported_nodes=document.get("nodes",[])
+        exported_skins=document.get("skins",[])
+        exported_joint_sets=[
+            {exported_nodes[i].get("name") for i in skin.get("joints",[])}
+            for skin in exported_skins
+        ]
+        if not any(names[0]==joint_set for joint_set in exported_joint_sets):
+            raise RuntimeError(f"{motion}: exported skin joints differ from source armature")
+
         report["clips"].append({"motion":motion,"file":path.name,
                                 "frames":frames,"fps":30,
                                 "approval":"unapproved_candidate"})
