@@ -30,11 +30,12 @@ AXES={**AXES,
       "eyes":AXES["eyes"]+tuple("cage_eye_"+side+"_"+part
           for side in ("L","R") for part in ("inner_tip","outer_tip","upper_curve","lower_curve"))
           +tuple("globe_"+side+"_"+part for side in ("L","R")
-                 for part in ("radius","offset_x","offset_z")),
-      "nose":AXES["nose"]+("cage_nose_bridge_width","cage_nose_tip_height","cage_nose_ala_width"),
+                 for part in ("radius","offset_x","offset_z"))
+          +tuple("lid_"+side+"_"+part for side in "LR" for part in ("upper_arch","lower_arch","inner_corner","outer_corner","upper_rim_depth")),
+      "nose":AXES["nose"]+("cage_nose_bridge_width","cage_nose_tip_height","cage_nose_ala_width","precision_nose_bridge_width","precision_nose_tip_width","precision_nose_ala_L_splay","precision_nose_ala_R_splay"),
       "mouth":AXES["mouth"]+("cage_mouth_corner_L","cage_mouth_corner_R",
-                            "cage_mouth_upper_curve","cage_mouth_lower_curve"),
-      "contour":AXES["contour"]+("cage_lower_face_chin_length","cage_lower_face_jaw_width")}
+                            "cage_mouth_upper_curve","cage_mouth_lower_curve","precision_lip_upper_L_border","precision_lip_upper_R_border","precision_lip_lower_L_border","precision_lip_lower_R_border"),
+      "contour":AXES["contour"]+("cage_lower_face_chin_length","cage_lower_face_jaw_width","precision_jaw_L_angle","precision_jaw_R_angle","precision_chin_center_round")}
 HAIRLINE=("hairline_height","hairline_temple_L","hairline_temple_R")
 PIXEL_AXES={
  "eyes":tuple(f"iris_{x}_{side}" for side in "LR" for x in ("scale","light","red","green","blue"))+tuple(f"lash_{a}_{side}_{b}" for side in "LR" for a in ("upper","lower") for b in ("length","thickness","curl","fan"))+tuple("appearance_lash_"+x for x in ("red","green","blue","roughness")),
@@ -113,6 +114,7 @@ def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
     pixel=metric.get("appearance",{}).get("group_scores",{})
     available={k:tuple(AXES.get(k,()))+tuple(PIXEL_AXES.get(k,()) if k in pixel else ()) for k in set(AXES)|set(pixel)}
+    available={k:tuple(sorted(v,key=lambda a:not a.startswith(("lid_","precision_")))) for k,v in available.items()}
     costs={k:min(metric["region_scores"].get(k,1.),pixel.get(k,1.)) for k in available}
     groups=sorted(available,key=lambda k:(costs[k],k))
 

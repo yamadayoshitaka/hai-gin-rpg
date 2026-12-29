@@ -65,6 +65,19 @@ class Tests(unittest.TestCase):
         bad={"target_met":False,"score":.97,"worst_point_error":.11,"landmark_mean":.02}
         good={"target_met":True,"score":.95,"worst_point_error":.09,"landmark_mean":.03}
         self.assertGreater(rank(good),rank(bad))
+    def test_precision_common_history_routing(self):
+        import image_to_glb as entry
+        from unittest.mock import patch
+        with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",return_value={"cumulative_rounds":2}),patch.object(entry,"precision_base") as build:
+            self.assertEqual(entry.select_common("image","v3","cache"),"v3")
+            build.assert_not_called()
+        with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",return_value=None),patch.object(entry,"precision_base",return_value="v4"):
+            self.assertEqual(entry.select_common("image","v3","cache"),"v4")
+        with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",side_effect=ValueError("five scored rounds")),patch.object(entry,"precision_base") as build:
+            with self.assertRaises(ValueError):entry.select_common("image","v3","cache")
+            build.assert_not_called()
+        self.assertIn("lid_L_upper_arch",AXES["eyes"])
+        self.assertIn("precision_lip_upper_R_border",AXES["mouth"])
     def test_caps(self):
         for rounds,budget,jobs in [(6,100,2),(5,101,2),(5,100,3),(0,1,1)]:
             with self.assertRaises(ValueError):run("x","y","z",rounds,budget,jobs)
@@ -105,4 +118,5 @@ class Tests(unittest.TestCase):
                 self.assertEqual(im.getpixel((330,50)),(0,0,255))
 
 if __name__=="__main__":unittest.main()
+
 

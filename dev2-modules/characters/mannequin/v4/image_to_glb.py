@@ -10,6 +10,8 @@ from fit_front_image import run
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/"numeric"))
 from complete_face_controls import complete, digest
+from anatomical_precision_v4 import complete_precision
+from regression_history import load_prior
 
 def installed_base(source,cache):
     source=Path(source).resolve()
@@ -19,7 +21,7 @@ def installed_base(source,cache):
     doc,b=glb(source)
     extension=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")
     del doc,b
-    if extension=="face-controls-v3":return source
+    if extension in ("face-controls-v3","face-controls-v4-precision"):return source
     if extension in ("face-controls-v1","face-controls-v2"):raise ValueError("Legacy attachment transfer; install the original protected common GLB")
     version=digest(ROOT/"numeric"/"complete_face_controls.py")[:12]
     fingerprint=digest(source)
@@ -38,6 +40,36 @@ def installed_base(source,cache):
         else:complete(source,base,receipt)
         return base
 
+def precision_base(source,cache):
+    """Generate/cache the derived common without modifying the v3 parent."""
+    from audit_anatomy_glb_v4 import glb
+    source=Path(source).resolve();doc,b=glb(source)
+    extension=doc["extras"]["v4_numeric_schema"].get("compatibility_extension")
+    del doc,b
+    if extension=="face-controls-v4-precision":return source
+    if extension!="face-controls-v3":raise ValueError("Unexpected base for precision install")
+    fingerprint=digest(source)
+    version=digest(ROOT/"numeric"/"anatomical_precision_v4.py")[:12]
+    root=Path(cache)/f"{fingerprint}-precision-{version}";root.mkdir(parents=True,exist_ok=True)
+    import fcntl
+    with (root/"install.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        base=root/"common.glb";receipt=root/"controls.json"
+        if base.exists() or receipt.exists():
+            if not base.is_file() or not receipt.is_file():raise ValueError("Incomplete precision common cache")
+            r=json.loads(receipt.read_text())
+            if r["source_sha256"]!=fingerprint or r["output_sha256"]!=digest(base):
+                raise ValueError("Precision common cache hash mismatch")
+        else:complete_precision(source,base,receipt)
+        return base
+
+def select_common(source_image,installed,cache):
+    # Previously scored inputs must resume their exact historical base and
+    # keep cumulative counts. Exhausted images reject BEFORE new installation.
+    prior=load_prior(digest(source_image),digest(installed))
+    if prior is not None:return installed
+    return precision_base(installed,cache)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("image",type=Path,help="PNG/JPG/WEBP/BMP/TIFF; no user JSON")
@@ -50,7 +82,7 @@ def main():
     if not (1<=a.rounds<=5 and 1<=a.per_round<=100 and 1<=a.jobs<=2):p.error("rounds 1..5, candidates 1..100, jobs 1..2")
     if not a.image.is_file():p.error("Image file missing")
     source=Path(a.base).resolve();source_sha=digest(source)
-    base=installed_base(source,a.cache)
+    base=select_common(a.image,installed_base(source,a.cache),a.cache)
     output=a.output or ("front-fit-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     r=run(a.image,base,output,a.rounds,a.per_round,a.jobs,a.diagnostic_preview)
     if digest(source)!=source_sha:raise RuntimeError("Original installed GLB changed")
