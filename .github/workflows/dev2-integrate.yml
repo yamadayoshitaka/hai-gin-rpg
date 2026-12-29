@@ -28,8 +28,6 @@ on:
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/verify-object-glbs.mjs'
-      - 'dev2-modules/objects/map-studio/erindor-2d.html'
-      - 'dev2-modules/objects/map-studio/erindor-3d.html'
       - 'dev2-modules/objects/viewer.html'
       - 'dev2-modules/objects/registry.json'
       - 'dev2-modules/objects/actions.html'
@@ -52,9 +50,6 @@ on:
       - 'dev2-modules/objects/map-studio/screen-layouts.json'
       - 'dev2-modules/objects/map-studio/tiles.json'
       - 'dev2-modules/objects/map-studio/materials.json'
-      - 'dev2-modules/objects/map-studio/erindor-field.json'
-      - 'dev2-modules/objects/map-studio/erindor-mainland-800-detail-index.json'
-      - 'dev2-modules/objects/map-studio/erindor-908.test.mjs'
       - 'dev2-modules/objects/unified/engine/nature/**'
       - 'dev2-modules/objects/map-studio/rebuild.test.mjs'
       - 'dev2-modules/objects/map-studio/rebuild-sector-008.html'
@@ -248,16 +243,13 @@ jobs:
 
 # Retry integration after straight-seam regression corrections (7d0628ea); verify 5770-cell-map publication.
 
-# DEV2 new Erindor 2D/3D inspection publication requested 2026-12-29; retain all existing release gates.
 
 # Retry guarded integration after PBR surface validation fix; 2026-12-29.
 
 # Retry after PNG/WebP PBR verification compatibility fix 2026-12-29.
 
-# Recheck current 800-sector regression instead of removed 30-sector fixtures, 2026-12-29.
 
 # Retry after current-registry object inventory regression alignment, 2026-12-29.
 
 # Revalidate provisional PBR inventory inclusion assertion, 2026-12-29.
 
-# Revalidate current Erindor 800-sector and PBR regression contracts, 2026-12-29.
