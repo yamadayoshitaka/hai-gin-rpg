@@ -130,3 +130,10 @@ test('avatar camera height is initialized before model bounds calibration',()=>{
  assert.ok(declaration>=0&&calibration>declaration,'model loading must not hit a temporal dead zone');
  assert.equal((walk.match(/let avatarNeckHeightM=/g)||[]).length,1);
 });
+
+test('radar double tap uses event timestamps and captures pointer releases',()=>{
+ const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.ok(walk.includes('const now=e.timeStamp;const elapsed=now-lastRadarTap'));
+ assert.ok(walk.includes('elapsed>=0&&elapsed<650'));
+ assert.ok(walk.includes('radarPanel.setPointerCapture(e.pointerId)'));
+});
