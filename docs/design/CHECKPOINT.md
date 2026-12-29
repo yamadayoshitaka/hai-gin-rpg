@@ -1,3 +1,8 @@
+## 2026-12-29 統合80工程・実GLB部分監査（ローカル）
+- 現行統合工程正本は全80チェック未完了。A03/A04/H04は着手、正式合格未達。
+- 手元の `V4_precision_fit_review_compact.glb`（26,059,504 bytes）をローカルPython+NumPyで解析。GLBの通常/スパースアクセサを復号し、`v4_numeric_schema` 21制御のうち形状モーフ4制御について端点POSITION差分を検査。欠損/非有限エラー0、同一`ContinuousBody`上で6組の共有頂点を検出。例：face_cheek_width×face_chin_height=2776、×face_chin_width=3704、×face_jaw_width=9782。共有頂点は許容連動の可能性があり独立性合格ではない。
+- このレビュー用GLBは180制御の共通原本ではないため全件監査不可。監査結果はチャット作業環境の `mannequin_independence_partial_audit.json` に記録。GitHub Actionsは起動していない。次: 180制御原本確保→全件実測→部位意味分類→局所変形修正。
+
 ## 2026-12-29 マネキン独立性監査コード構文修復（abe12611）
 - 原因: numeric/audit_control_independence.py の条件式にリテラル \\n が混入し、Python構文が成立しない状態だった。
 - 対象: dev2-modules/characters/mannequin/v4/numeric/audit_control_independence.py。混入したエスケープのみ実改行へ修復し、監査ロジック・品質閾値は変更しない。
