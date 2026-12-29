@@ -113,7 +113,7 @@ async function buildRegisteredVegetation(){
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
   const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
   const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
-  const count=isForestTree?registeredCount*3:registeredCount;
+  const count=isForestTree?Math.round(registeredCount*4.5):registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -209,17 +209,24 @@ async function buildRegisteredVegetation(){
     lodScenes.push(lod.scene);
    }
   }
+  // Compute shared placement matrices once, then reuse across all LODs.
+  // Avoid repeating height sampling, trigonometry and transform updates 3x.
+  const placements=batch.map(site=>{
+   const scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
+   transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
+   transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
+   return transform.matrix.clone();
+  });
   const lodMeshes=[];
   for(const lodScene of lodScenes){
    const meshes=[];
    lodScene.traverse(node=>{
     if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
     const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
+    const matrix=new THREE.Matrix4();
     for(let i=0;i<batch.length;i++){
-     const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
-     transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
-     transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
-     instanced.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
+     matrix.multiplyMatrices(placements[i],node.matrixWorld);
+     instanced.setMatrixAt(i,matrix);
     }
     instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;
     instanced.visible=false;scene.add(instanced);meshes.push(instanced);
