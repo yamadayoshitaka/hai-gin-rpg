@@ -37,11 +37,12 @@ jobs:
             "$BLENDER_PY" -m pip --version || "$BLENDER_PY" -m ensurepip --upgrade
             "$BLENDER_PY" -m pip install --break-system-packages numpy
           fi
-          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NumPy:",numpy.__version__)'
+          # Blender ignores user/site Python paths unless system environment is enabled.
+          blender -b --python-use-system-env --python-exit-code 1 --python-expr 'import numpy; print("NumPy:",numpy.__version__)'
           blender --version | head -n 2
       - name: Generate mid and far GLBs from registered source meshes
         run: |
-          blender -b --python-exit-code 1 --python scripts/dev2-build-tree-lods.py -- "$PWD/dev2/objects/unified/engine/candidates"
+          blender -b --python-use-system-env --python-exit-code 1 --python scripts/dev2-build-tree-lods.py -- "$PWD/dev2/objects/unified/engine/candidates"
           python3 - <<'PY'
           from pathlib import Path
           root=Path('dev2/objects/unified/engine/candidates')
