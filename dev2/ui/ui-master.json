@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "SILVER_REIGN_UI_MASTER_V1",
+  "components": {
+    "button": {
+      "class": "sr-button",
+      "minTouchPx": 44
+    },
+    "window": {
+      "class": "sr-window"
+    },
+    "joystick": {
+      "class": "sr-joystick",
+      "knobClass": "sr-knob",
+      "diameterPx": 142,
+      "knobPx": 62,
+      "travelPx": 49
+    },
+    "radar": {
+      "class": "sr-radar",
+      "modes": {
+        "near": {
+          "radiusM": 2400
+        },
+        "far": {
+          "radiusM": 8000
+        }
+      },
+      "defaultMode": "near",
+      "layout": {
+        "position": "top-right-below-toggle",
+        "avoidOverlap": true,
+        "compact": true
+      },
+      "gestures": {
+        "doubleTap": "toggle_near_far",
+        "pinch": "continuous_radius",
+        "minRadiusM": 500,
+        "maxRadiusM": 12000,
+        "buttons": {
+          "zoomInFactor": 0.65,
+          "zoomOutFactor": 1.55
+        }
+      },
+      "orientation": "near_camera_up_far_north_up",
+      "production": {
+        "enabled": true,
+        "alwaysAvailable": true,
+        "controls": [
+          "near",
+          "far",
+          "zoomIn",
+          "zoomOut"
+        ],
+        "pinch": true,
+        "doubleTap": true,
+        "persistZoomLocally": true
+      }
+    },
+    "warp": {
+      "class": "sr-warp",
+      "requiresSectorSelection": true
+    },
+    "actionControl": {
+      "profiles": {
+        "test": {
+          "enabled": true,
+          "placement": "sticky_preview_with_scrollable_action_list",
+          "categorySelector": false,
+          "actionSelector": false,
+          "play": true,
+          "stop": true,
+          "showClipStatus": true,
+          "showUnassigned": false,
+          "actionButtonsBelowPreview": true,
+          "autoScrollOnPlay": false
+        },
+        "production": {
+          "enabled": true,
+          "placement": "game_hud",
+          "categorySelector": false,
+          "actionSelector": false,
+          "play": false,
+          "stop": false,
+          "showClipStatus": false,
+          "showUnassigned": false
+        }
+      },
+      "defaultProfile": "test",
+      "source": "../objects/action-master.json",
+      "onlyRealGLBClips": true
+    },
+    "testOverlay": {
+      "toggle": {
+        "component": "button",
+        "class": "sr-button",
+        "labelHide": "検査UIを隠す",
+        "labelShow": "検査UIを表示",
+        "position": "top-left",
+        "alwaysVisible": true
+      },
+      "hideTargets": [
+        "hud",
+        "warp",
+        "walk-action-bound"
+      ],
+      "keepTargets": [
+        "radar-panel",
+        "stick",
+        "knob",
+        "test-ui-toggle"
+      ],
+      "defaultVisible": true
+    },
+    "walkActionControl": {
+      "profile": "test",
+      "panelId": null,
+      "categorySelector": false,
+      "actionSelector": false,
+      "playButton": false,
+      "stopButton": false,
+      "masterSource": "../objects/action-master.json",
+      "bindingSource": "../characters/commander-control-bindings.json",
+      "onlyAvailableClips": true,
+      "boundActionButton": {
+        "id": "walk-action-bound",
+        "component": "button",
+        "label": "⚔",
+        "ariaLabel": "割当アクションを実行",
+        "source": "../characters/commander-control-bindings.json",
+        "bindingKey": "actionButton",
+        "position": "bottom-left-above-joystick"
+      }
+    },
+    "performanceOverlay": {
+      "id": "performance",
+      "enabled": true,
+      "metrics": [
+        "fps",
+        "drawCalls",
+        "triangles"
+      ],
+      "position": "top-left",
+      "minimal": true
+    },
+    "cameraControl": {
+      "restoreBehindCharacterOnMoveStart": true,
+      "restorePitch": 0.15,
+      "restoreYawToCharacterFacing": false,
+      "allowDragWhileStopped": true,
+      "headingContract": "third-person-coordinate-r26"
+    },
+    "terrainRendering": {
+      "dataLoad": "all_800_sectors_at_startup",
+      "meshCreation": "all_chunks_at_startup",
+      "nearRadiusM": 1200,
+      "farRadiusM": 3200,
+      "preloadRadiusM": 3200,
+      "farLodImplemented": false,
+      "asyncStreamingImplemented": false,
+      "visibilityCulling": "chunk_center_distance",
+      "heightInterpolation": "clamped_bicubic",
+      "meshSegmentsPerSector": 32,
+      "pbrStatus": "enhanced_procedural_prototype_not_photoreal_approved"
+    }
+  },
+  "routes": {
+    "map2d": "./erindor-2d.html",
+    "walk3d": "./erindor-walk-prototype.html"
+  },
+  "note": "Shared UI tokens and control definitions; map selection is transient URL navigation, no 2D save mutation."
+}

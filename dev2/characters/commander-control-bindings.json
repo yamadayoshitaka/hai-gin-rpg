@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 4,
+  "id": "ERD_COMMANDER_CONTROL_BINDINGS",
+  "characterId": "ERD_COMMANDER_FEMALE_001",
+  "profiles": {
+    "test": {
+      "controls": {
+        "idle": "idle",
+        "move": "walk",
+        "fastMove": "run",
+        "actionButton": "slash_down"
+      },
+      "movementThreshold": 0.08,
+      "fastMovementThreshold": 0.8,
+      "allowActionSelection": true,
+      "movement": {
+        "coordinateContract": "third-person-coordinate-r26",
+        "cameraRelative": true,
+        "facing": "actual_world_displacement",
+        "cameraFacing": "independent_view_heading"
+      },
+      "avatarId": "ERD_COMMANDER_FEMALE_001"
+    },
+    "production": {
+      "controls": {
+        "idle": "idle",
+        "move": "walk",
+        "fastMove": "run",
+        "actionButton": "slash_down"
+      },
+      "movementThreshold": 0.08,
+      "fastMovementThreshold": 0.8,
+      "allowActionSelection": false,
+      "movement": {
+        "coordinateContract": "third-person-coordinate-r26",
+        "cameraRelative": true,
+        "facing": "actual_world_displacement",
+        "cameraFacing": "independent_view_heading"
+      },
+      "avatarId": "ERD_COMMANDER_FEMALE_001"
+    }
+  },
+  "defaultProfile": "test",
+  "note": "Data-driven action bindings. Logical axes are fixed by walk-coordinates.mjs; per-model localForwardHeadingDeg is registered in character-master.json. Browser-local action/avatar overrides do not alter world coordinates."
+}
