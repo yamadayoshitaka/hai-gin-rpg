@@ -56,7 +56,11 @@ async function init(){
   const registry=await response.json();
   allowed=new Set((registry.actions||[]).filter(a=>MOTIONS[a.id]&&a.clipBinding===a.id).map(a=>a.id));
   if(allowed.size!==4)throw Error('4種類のアクション定義が揃っていません');
-  const gltf=await loader.loadAsync('./characters/commander-female.glb');
+  // DEV2 source is the authoritative available model on this branch.
+  // The published copy is optional; do not fail when it is absent.
+  let gltf;
+  try{gltf=await loader.loadAsync('../assets/game/characters/test/commander-female/master.glb')}
+  catch(sourceError){throw Error('指揮官の正本GLBを読み込めません: '+sourceError.message)}
   model=gltf.scene;scene.add(model);
   model.traverse(obj=>{if(obj.isBone){if(bones.has(obj.name))throw Error('同名ボーンが重複: '+obj.name);bones.set(obj.name,obj);original.set(obj.name,obj.quaternion.clone())}});
   const required=new Set(Object.values(MOTIONS).flatMap(x=>Object.keys(x.bones)));
