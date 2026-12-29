@@ -20,7 +20,7 @@ import {sweepCapsule,stepGroundVertical,capsuleSupport} from './ui/terrain-capsu
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
-import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,stepPosition,
+import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,worldFromInput,stepPosition,
 bearingOf,modelRotationY,cameraPose,radarHeading,radarPoint,radarArrowAngle,sectorAt,sectorCenter,
 retireLegacyMovementOverrides} from './ui/walk-coordinates.mjs';
 const ui=await loadUIMaster();window.__walkBootReady=true;const bindingResponse=await fetch('./characters/commander-control-bindings.json',{cache:'no-store'});if(!bindingResponse.ok)throw Error('操作アクション割当マスタ取得失敗');const bindingMaster=await bindingResponse.json();let savedBindings=null;try{savedBindings=JSON.parse(localStorage.getItem('sr-commander-control-test')||'null')}catch(e){localStorage.removeItem('sr-commander-control-test')}const bindings={...bindingMaster.profiles.test.controls,...(savedBindings||{})};retireLegacyMovementOverrides(localStorage);const avatarId=localStorage.getItem('sr-commander-avatar-test')||bindingMaster.profiles.test.avatarId;
