@@ -23,7 +23,12 @@ const coastDistance=(x,z)=>{
 const coastalHeight=(x,z,inland)=>{
  const d=coastDistance(x,z);
  const land=smooth(coast.coastFadeEnd,coast.coastFadeStart,d);
- let result=oceanFloor+(Math.max(inland,seaLevel+1.8)-oceanFloor)*land;
+ // Coastal ramp is bounded independently of the inland elevation: a high
+ // inland vertex must never turn the shoreline into an impassable cliff.
+ const shoreline=smooth(.76,.98,d);
+ const beachElevation=seaLevel-1.2+3.6*(1-shoreline);
+ const inlandBlend=1-smooth(.55,.78,d);
+ let result=oceanFloor+(beachElevation-oceanFloor)*land+Math.max(0,inland-beachElevation)*inlandBlend;
  for(const island of coast.islands){
   const u=x/(cols*size),v=z/(rows*size);
   const r=Math.hypot((u-island.centerUV[0])/island.radiusUV[0],(v-island.centerUV[1])/island.radiusUV[1]);
@@ -226,6 +231,7 @@ function animate(){
  $('game-calendar').textContent='暦：第1日 '+String(gameHour).padStart(2,'0')+':'+String(gameMinutes%60).padStart(2,'0');
  // Face-height entry: begin flutter-kick swimming only where the water is deep enough.
  const faceHeight=Math.max(.8,avatarNeckHeightM);
+ // Swimming is based on the actual sea surface and corrected shared terrain.
  const swimming=Boolean(avatarRoot)&&waterSurfaceY>=terrainY+faceHeight;
  // Step onto gentle slopes, but free-fall over a real downward ledge.
  const targetY=swimming?waterSurfaceY-faceHeight+.12:terrainY;
