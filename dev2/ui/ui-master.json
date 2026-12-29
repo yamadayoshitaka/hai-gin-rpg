@@ -96,14 +96,16 @@
         "class": "sr-button",
         "labelHide": "検査UIを隠す",
         "labelShow": "検査UIを表示",
-        "position": "top-right",
+        "position": "top-left",
         "alwaysVisible": true
       },
       "hideTargets": [
-        "radar-panel",
-        "warp"
+        "hud",
+        "warp",
+        "walk-action-bound"
       ],
       "keepTargets": [
+        "radar-panel",
         "stick",
         "knob",
         "test-ui-toggle"
