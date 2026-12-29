@@ -91,21 +91,27 @@ def run(src,profile,dst,report):
    new=q0+(d0+ld*(lf-1))*f;nc,nar=directions(t,new);rev=int(((cr[ok]*nc[ok]).sum(1)<0).sum());ratio=float((nar[ok]/ar[ok]).min()) if ok.any() else 1.;mi=min(mi,ratio)
    if rev or ratio<.32:bad[n]={'reversals':rev,'minimum_area_ratio':ratio}
   return bad,mi
+ def effective_mesh(f,lf,n):
+  if n in data:
+   m,names,w,r,q0,d0,t,cr,ar,ok,ld,li=data[n];return q0+(d0+ld*(lf-1))*f,t
+  m=meshes[n];p=m['primitives'][0];return read(d,b,p['attributes']['POSITION']).astype(float),read(d,b,p['indices']).reshape(-1,3)
  def exterior(f,lf):
-  def mesh(n):
-   if n in data:
-    m,names,w,r,q0,d0,t,cr,ar,ok,ld,li=data[n];return q0+(d0+ld*(lf-1))*f,t
-   m=meshes[n];p=m['primitives'][0];return read(d,b,p['attributes']['POSITION']).astype(float),read(d,b,p['indices']).reshape(-1,3)
-  return inspect_meshes(mesh,meshes)
+  return inspect_meshes(lambda n:effective_mesh(f,lf,n),meshes)
  f=1.;lf=1.;bad,mi=assess(f,lf)
  while bad and f>.05:f*=.8;bad,mi=assess(f,lf)
  if bad:raise RuntimeError('Combined morphs violate guard: '+str(bad))
- oral=exterior(f,lf);trials=[{'lower_face_scale':lf,'external_teeth':oral}]
- while oral and lf>.025:
-  lf*=.75;oral=exterior(f,lf);trials.append({'lower_face_scale':lf,'external_teeth':oral})
- if oral:
-  lf=0.;oral=exterior(f,lf);trials.append({'lower_face_scale':lf,'external_teeth':oral})
- if oral:raise RuntimeError('Tooth exterior guard failed; cannot safely export')
+ dental_report=None
+ if schema.get("compatibility_extension")=="face-controls-v4-dense":
+  from dental_surface_v4 import place
+  dental_report=place(lambda n:effective_mesh(f,lf,n),meshes)
+  oral=dental_report["after"];trials=[{"lower_face_scale":lf,"external_teeth":oral,"method":"exact_sampled_front_rays_and_rigid_row_attachment"}]
+ else:
+  oral=exterior(f,lf);trials=[{'lower_face_scale':lf,'external_teeth':oral}]
+  while oral and lf>.025:
+   lf*=.75;oral=exterior(f,lf);trials.append({'lower_face_scale':lf,'external_teeth':oral})
+  if oral:
+   lf=0.;oral=exterior(f,lf);trials.append({'lower_face_scale':lf,'external_teeth':oral})
+  if oral:raise RuntimeError('Tooth exterior guard failed; cannot safely export')
  bad,mi=assess(f,lf)
  if bad:raise RuntimeError('Combined guard after dental correction failed')
  # DEV2 independent-shape contract: never silently export a model whose
@@ -116,6 +122,14 @@ def run(src,profile,dst,report):
                      'combined_scale='+str(f)+', lower_face_scale='+str(lf)+
                      '; repair topology/control bounds instead of silently shrinking')
  for n,(m,names,w,r,q0,d0,t,cr,ar,ok,ld,li) in data.items():m['weights']=(w+(r-w)*f*np.where(li,lf,1.)).tolist()
+ if dental_report:
+  from anatomical_precision_v4 import append_accessor
+  shifts=dental_report["row_translation_posterior_m"]
+  for n,m in meshes.items():
+   if n.startswith(("Lower_Tooth_","Upper_Tooth_")) and n.split("_",1)[0] in shifts:
+    p=m["primitives"][0];q=read(d,b,p["attributes"]["POSITION"]).astype(float)
+    q[:,2]-=shifts[n.split("_",1)[0]]
+    p["attributes"]["POSITION"]=append_accessor(d,buf,q)
  # Construct settings actually represented by the final GLB, not merely requested.
  actual=dict(values)
  for k,a in defs.items():
@@ -140,7 +154,7 @@ def run(src,profile,dst,report):
  d['extras']['v4_numeric_requested']=values
  d['extras']['v4_numeric_identity_weights']=base
  pack(d,buf,dst)
- r={'requested_values':values,'applied_values':actual,'combined_morph_scale':f,'lower_face_safety_scale':lf,'tooth_exterior_probe':oral,'tooth_guard_trials':trials,'minimum_triangle_area_ratio':mi,'reversed_triangles':0,'iris_texture':ir,'appearance_materials':material_report,'identity_weights_retained':bool(base),'candidate_sha256':hashlib.sha256(Path(dst).read_bytes()).hexdigest(),'visual_approval':False}
+ r={'requested_values':values,'applied_values':actual,'combined_morph_scale':f,'lower_face_safety_scale':lf,'tooth_exterior_probe':oral,'tooth_guard_trials':trials,'dependent_dental_attachment':dental_report,'minimum_triangle_area_ratio':mi,'reversed_triangles':0,'iris_texture':ir,'appearance_materials':material_report,'identity_weights_retained':bool(base),'candidate_sha256':hashlib.sha256(Path(dst).read_bytes()).hexdigest(),'visual_approval':False}
  Path(report).write_text(json.dumps(r,indent=2,ensure_ascii=False));print('applied scale=',f,'lower face=',lf,'area=',mi,'iris=',ir,flush=True)
 if __name__=='__main__':run(*sys.argv[1:])
 

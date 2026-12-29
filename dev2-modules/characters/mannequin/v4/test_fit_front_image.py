@@ -71,13 +71,28 @@ class Tests(unittest.TestCase):
         with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",return_value={"cumulative_rounds":2}),patch.object(entry,"precision_base") as build:
             self.assertEqual(entry.select_common("image","v3","cache"),"v3")
             build.assert_not_called()
-        with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",return_value=None),patch.object(entry,"precision_base",return_value="v4"):
-            self.assertEqual(entry.select_common("image","v3","cache"),"v4")
+        with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",return_value=None),patch.object(entry,"precision_base",return_value="v4"),patch.object(entry,"dense_base",return_value="dense") as install:
+            self.assertEqual(entry.select_common("image","v3","cache"),"dense")
+            install.assert_called_once_with("v4","cache")
         with patch.object(entry,"digest",side_effect=["source","base"]),patch.object(entry,"load_prior",side_effect=ValueError("five scored rounds")),patch.object(entry,"precision_base") as build:
             with self.assertRaises(ValueError):entry.select_common("image","v3","cache")
             build.assert_not_called()
         self.assertIn("lid_L_upper_arch",AXES["eyes"])
         self.assertIn("precision_lip_upper_R_border",AXES["mouth"])
+    def test_local_residual_proposal_only_observed(self):
+        from fit_front_image import detail_proposal
+        defs={
+            "detail_eye_L_upper_inner_height":{"default":0.,"min":-1.,"max":1.,"group":"目","dense_observation":{"ids":[10],"axis":1,"signed_effect_ipd":-.03}},
+            "detail_nose_middle_projection":{"default":0.,"min":-1.,"max":1.,"group":"鼻"},
+            "detail_brow_L_arch_height":{"default":0.,"min":-1.,"max":1.,"group":"眉","dense_observation":{"ids":[11],"axis":1,"signed_effect_ipd":-.03}}}
+        m={"dense_boundary":{"local_residual_ipd":{"10":[0.,-.03],"11":[0.,-.1]}}}
+        p=detail_proposal({},defs,m)
+        self.assertEqual(p,{"detail_eye_L_upper_inner_height":.6})
+    def test_local_residual_proposal_bounds(self):
+        from fit_front_image import detail_proposal
+        d={"detail_lip_upper_center_border_height":{"default":0.,"min":-1.,"max":1.,"group":"口","dense_observation":{"ids":[1],"axis":1,"signed_effect_ipd":-.01}}}
+        p=detail_proposal({"detail_lip_upper_center_border_height":.9},d,{"dense_boundary":{"local_residual_ipd":{"1":[0.,-1.]}}})
+        self.assertEqual(p["detail_lip_upper_center_border_height"],1.)
     def test_caps(self):
         for rounds,budget,jobs in [(6,100,2),(5,101,2),(5,100,3),(0,1,1)]:
             with self.assertRaises(ValueError):run("x","y","z",rounds,budget,jobs)

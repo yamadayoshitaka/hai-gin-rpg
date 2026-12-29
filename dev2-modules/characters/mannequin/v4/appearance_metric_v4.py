@@ -65,7 +65,7 @@ def measure(a,b,m,ssim,ga,gb,valid,colors=None):
             "gradient_error":grad,"gradient_agreement":edge,"score":score,
             "reference_rgb_median":med(a,ma),"render_rgb_median":med(b,mb)}
 
-def appearance_metric(reference,render,ref,alignment,dense):
+def appearance_metric(reference,render,ref,alignment,dense,detailed=False):
     a,b,va,vb,p=canonical(reference,render,ref,alignment);valid=va&vb
     ap=rgb_luma(a);bp=rgb_luma(b);ss=local_ssim(ap,bp);ga,gb=gradient(ap),gradient(bp)
     d={int(k):p(v) for k,v in dense.items()};rp={k:p(v) for k,v in ref.items()}
@@ -81,6 +81,28 @@ def appearance_metric(reference,render,ref,alignment,dense):
     nose=pts((168,6,197,195,5,4,1,2,98,97,326,327));masks["nose"]=rect(nose,(.09,.08))
     lip=pts((61,40,37,0,267,270,291,321,314,17,84,91));masks["mouth"]=rect(lip,(.09,.065))
     masks["lip"]=polygon(lip)
+    detail_groups={}
+    if detailed:
+        # Anatomical sides here are explicit; legacy eye_L/eye_R retain
+        # their historical image-side convention for comparable receipts.
+        groups={
+          "tearbag_anatomical_R":(145,153,154,155,144,163),
+          "tearbag_anatomical_L":(374,380,381,382,373,390),
+          "nose_bridge":(168,6,197,195,5,4),
+          "nose_ala_R":(98,97,2),"nose_ala_L":(327,326,2),
+          "lip_upper":(61,185,40,39,37,0,267,269,270,409,291,308,415,310,311,312,13,82,81,80,191,78),
+          "lip_lower":(61,146,91,181,84,17,314,405,321,375,291,308,324,318,402,317,14,87,178,88,95,78),
+          "brow_anatomical_R":(70,63,105,66,107,55,65,52,53,46),
+          "brow_anatomical_L":(300,293,334,296,336,285,295,282,283,276)}
+        for key,indices in groups.items():
+            if not all(i in d for i in indices):continue
+            q=np.asarray(pts(indices))
+            if key.startswith("tearbag"):masks[key]=line_mask(q[np.argsort(q[:,0])]+[0,.043*IPD],7)
+            elif key=="nose_bridge":masks[key]=line_mask(q,11)
+            elif key.startswith("nose_ala"):masks[key]=rect(q,(.045,.035))
+            elif key.startswith("lip_"):masks[key]=polygon(q)
+            else:masks[key]=polygon(q)
+        detail_groups={"eyes":("tearbag_anatomical_R","tearbag_anatomical_L"),"nose":("nose_bridge","nose_ala_R","nose_ala_L"),"mouth":("lip_upper","lip_lower"),"brows":("brow_anatomical_R","brow_anatomical_L")}
     jaw=pts((234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454))
     masks["contour"]=line_mask(jaw,15)
     # Cheek patches lie between the reference eyes, nose and outer jaw.
@@ -114,17 +136,27 @@ def appearance_metric(reference,render,ref,alignment,dense):
             "mouth":("mouth","lip"),"contour":("contour",),"skin":("skin",),
             "brows":("brow_L","brow_R"),"hair":("hair",)}
     scores={};missing=[]
+    legacy_scores={}
     for k,parts in groups.items():
-        measured=[regions[n]["score"] for n in parts if regions[n]["state"]=="measured"]
+        values=[regions[n]["score"] for n in parts if regions[n]["state"]=="measured"]
+        if len(values)==len(parts):legacy_scores[k]=min(values)
+    if detailed:
+        for k,v in detail_groups.items():groups[k]=groups[k]+tuple(v)
+    for k,parts in groups.items():
+        measured=[regions[n]["score"] for n in parts if n in regions and regions[n]["state"]=="measured"]
         if measured and len(measured)==len(parts):scores[k]=min(measured)
         else:missing.append(k)
     mandatory=("eyes","nose","mouth","contour","skin","brows")
-    if not all(k in scores for k in mandatory):raise ValueError("Required pixel region unobservable: "+str(missing))
+    # Missing local masks in a detailed mode block approval; they must not
+    # crash an otherwise measurable baseline. Preserve legacy proxy for comparison.
+    if not all(k in legacy_scores for k in mandatory):raise ValueError("Required pixel region unobservable: "+str(missing))
+    for k in mandatory:
+        if k not in scores:scores[k]=0. if detailed else legacy_scores[k]
     return {"method":"unaltered RGB, Gaussian SSIM and gradient, fixed IPD; translucent overlay prohibited",
             "score":float(min(scores.values())),"group_scores":scores,"regions":regions,
             "unobservable_groups":missing,"hair_heuristic_scope":"visible light neutral hair only",
             "lpips":{"state":"not_available","reason":"no validated local perceptual weights"},
-            "calibrated":False,"approved":False}
+            "calibrated":False,"approved":False,"detailed_mode":bool(detailed),"legacy_proxy_score":float(min(legacy_scores.values()))}
 
 def color_proposal(metric,best,defs):
     regions=metric["appearance"]["regions"]

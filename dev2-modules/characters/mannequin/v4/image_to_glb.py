@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/"numeric"))
 from complete_face_controls import complete, digest
 from anatomical_precision_v4 import complete_precision
+from dense_face_controls_v4 import complete_dense, ANCHORS
 from regression_history import load_prior
 
 def installed_base(source,cache):
@@ -21,7 +22,7 @@ def installed_base(source,cache):
     doc,b=glb(source)
     extension=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")
     del doc,b
-    if extension in ("face-controls-v3","face-controls-v4-precision"):return source
+    if extension in ("face-controls-v3","face-controls-v4-precision","face-controls-v4-dense"):return source
     if extension in ("face-controls-v1","face-controls-v2"):raise ValueError("Legacy attachment transfer; install the original protected common GLB")
     version=digest(ROOT/"numeric"/"complete_face_controls.py")[:12]
     fingerprint=digest(source)
@@ -46,7 +47,7 @@ def precision_base(source,cache):
     source=Path(source).resolve();doc,b=glb(source)
     extension=doc["extras"]["v4_numeric_schema"].get("compatibility_extension")
     del doc,b
-    if extension=="face-controls-v4-precision":return source
+    if extension in ("face-controls-v4-precision","face-controls-v4-dense"):return source
     if extension!="face-controls-v3":raise ValueError("Unexpected base for precision install")
     fingerprint=digest(source)
     version=digest(ROOT/"numeric"/"anatomical_precision_v4.py")[:12]
@@ -63,12 +64,33 @@ def precision_base(source,cache):
         else:complete_precision(source,base,receipt)
         return base
 
+def dense_base(source,cache):
+    from audit_anatomy_glb_v4 import glb
+    source=Path(source).resolve();doc,b=glb(source)
+    extension=doc["extras"]["v4_numeric_schema"].get("compatibility_extension")
+    del doc,b
+    if extension=="face-controls-v4-dense":return source
+    if extension!="face-controls-v4-precision":raise ValueError("Requires audited precision common")
+    fingerprint=digest(source)
+    version=digest(ROOT/"numeric"/"dense_face_controls_v4.py")[:12]+"-"+digest(ANCHORS)[:12]
+    root=Path(cache)/f"{fingerprint}-dense-{version}";root.mkdir(parents=True,exist_ok=True)
+    import fcntl
+    with (root/"install.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        base=root/"common.glb";receipt=root/"controls.json"
+        if base.exists() or receipt.exists():
+            if not base.is_file() or not receipt.is_file():raise ValueError("Incomplete dense common cache")
+            r=json.loads(receipt.read_text())
+            if r["source_sha256"]!=fingerprint or r["output_sha256"]!=digest(base):raise ValueError("Dense cache hash mismatch")
+        else:complete_dense(source,base,receipt)
+        return base
+
 def select_common(source_image,installed,cache):
     # Previously scored inputs must resume their exact historical base and
     # keep cumulative counts. Exhausted images reject BEFORE new installation.
     prior=load_prior(digest(source_image),digest(installed))
     if prior is not None:return installed
-    return precision_base(installed,cache)
+    return dense_base(precision_base(installed,cache),cache)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

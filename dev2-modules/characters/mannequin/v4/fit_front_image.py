@@ -110,11 +110,44 @@ def rank(metric):
     if "appearance" in metric:return (search_goal(metric),joint_score(metric),min(metric["score"],metric["appearance"]["score"]),metric["score"],-metric["worst_point_error"])
     return (bool(metric["target_met"]),metric["score"],regional,edge_rank,-metric["worst_point_error"],-metric["landmark_mean"],-metric.get("supplemental_features",{}).get("mean_error_ipd",float("inf")))
 
+DETAIL_GROUP={"目":"eyes","鼻":"nose","口":"mouth","眉":"brows"}
+def detail_proposal(best,defs,metric,limit=6):
+    """Observed 2D landmark residual -> bounded local proposal, not a fit.
+    Hidden-depth axes have no signed observation and are never inferred here.
+    Every hypothesis still requires full actual GLB rendering and ranking.
+    """
+    local=metric.get("dense_boundary",{}).get("local_residual_ipd",{})
+    proposals=[]
+    for key,spec in defs.items():
+        o=spec.get("dense_observation")
+        if not o or not key.startswith("detail_"):continue
+        # Brow landmarks can be inferred under hair; avoid treating them as
+        # measured skin. Pixel-search remains available with actual renders.
+        if spec.get("group")=="眉":continue
+        if not all(str(i) in local for i in o["ids"]):continue
+        effect=float(o["signed_effect_ipd"])
+        if abs(effect)<1e-5:continue
+        residual=float(np.mean([local[str(i)][o["axis"]] for i in o["ids"]]))
+        if abs(residual)<.004:continue
+        old=best.get(key,float(spec["default"]))
+        val=round(float(np.clip(old+np.clip(.60*residual/effect,-.70,.70),spec["min"],spec["max"])),6)
+        if abs(val-old)<.08:continue
+        proposals.append((abs(residual),key,val,set(o["ids"])))
+    out=dict(best);used=set();count=0
+    for _,key,val,ids in sorted(proposals,key=lambda x:(-x[0],x[1])):
+        if ids&used:continue
+        out[key]=val;used.update(ids);count+=1
+        if count>=limit:break
+    return out if count else None
+
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
     pixel=metric.get("appearance",{}).get("group_scores",{})
     available={k:tuple(AXES.get(k,()))+tuple(PIXEL_AXES.get(k,()) if k in pixel else ()) for k in set(AXES)|set(pixel)}
-    available={k:tuple(sorted(v,key=lambda a:not a.startswith(("lid_","precision_")))) for k,v in available.items()}
+    for key,spec in defs.items():
+        if key.startswith("detail_") and spec.get("group") in DETAIL_GROUP:
+            g=DETAIL_GROUP[spec["group"]];available[g]=available.get(g,())+(key,)
+    available={k:tuple(sorted(v,key=lambda a:0 if a.startswith("detail_") else 1 if a.startswith(("lid_","precision_")) else 2)) for k,v in available.items()}
     costs={k:min(metric["region_scores"].get(k,1.),pixel.get(k,1.)) for k in available}
     groups=sorted(available,key=lambda k:(costs[k],k))
 
@@ -174,6 +207,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         from audit_anatomy_glb_v4 import glb
         doc,_=glb(base);defs=dict(doc.get("extras",{}).get("v4_numeric_schema",{}).get("controls",{}))
         if not defs:raise ValueError("Missing embedded numeric morph schema")
+        detailed=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")=="face-controls-v4-dense"
         face_keys={k for keys in AXES.values() for k in keys}
         allowed={k:d for k,d in defs.items() if k in face_keys and d.get("type")=="morph"}
         result["control_coverage"]={group:{"supported":[k for k in keys if k in allowed],"missing":[k for k in keys if k not in allowed]} for group,keys in AXES.items()}
@@ -188,7 +222,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 result["state"]="blocked_missing_morph_controls"
                 return result
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
+        allowed.update({k:v for k,v in defs.items() if k.startswith("detail_") and v.get("type")=="morph" and v.get("group") in DETAIL_GROUP})
         result["numeric_control_count"]=len(defs)
+        result["detail_control_count"]=sum(k.startswith("detail_") for k in allowed)
         from appearance_materials import specs
         added=specs(doc);defs.update(added)
         result["appearance_parameter_count"]=len(added)
@@ -231,7 +267,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png")),ref_pts,ref_dense) if score else None
             if metrics:
                 call(["blender","-b","-t",str(max(1,4//jobs)),"--python-exit-code","1","-P",ROOT/"render_front_glb.py","--",folder/"candidate.glb",folder/"actual.png","--samples","64","--threads",str(max(1,4//jobs))],folder/"actual.log")
-                metrics["appearance"]=appearance_metric(ref,folder/"actual.png",ref_pts,metrics["alignment"],ref_dense)
+                metrics["appearance"]=appearance_metric(ref,folder/"actual.png",ref_pts,metrics["alignment"],ref_dense,detailed=detailed)
                 metrics["joint_search_score"]=joint_score(metrics)
                 if extra_ref is not None:
                     try:
@@ -300,7 +336,10 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                         face_limit=per_round-2 if hair_enabled and local_r==rounds-1 and per_round>=4 else per_round
                         while used<face_limit and not search_goal(best_metric):
                             proposal=color_proposal(best_metric,best_values,allowed) if used==1 and local_r==0 else None
-                            if proposal and fingerprint(proposal) not in seen and prior:
+                            local_proposal=detail_proposal(best_values,allowed,best_metric) if used==(1 if local_r==0 else 0) else None
+                            if local_proposal and fingerprint(local_proposal) not in seen:
+                                seen.add(fingerprint(local_proposal));batch=[("segmented_surface_residual_seed",local_proposal)]
+                            elif proposal and fingerprint(proposal) not in seen and prior:
                                 seen.add(fingerprint(proposal));batch=[("pixel_color_seed",proposal)]
                             elif r==0 and used==1 and geometry_seed and fingerprint(geometry_seed) not in seen:
                                 seen.add(fingerprint(geometry_seed));batch=[("geometry_seed",geometry_seed)]
@@ -383,7 +422,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
         # Independent, unblended evidence from the exact output GLB with hair visible.
         call(["blender","-b","-t","4","--python-exit-code","1","-P",ROOT/"render_front_glb.py","--",out/"best.glb",out/"front_actual_glb.png","--samples","64","--threads","4"],out/"actual_render.log")
         if ref_pts is not None:
-            final["appearance"]=appearance_metric(ref,out/"front_actual_glb.png",ref_pts,final["alignment"],ref_dense)
+            final["appearance"]=appearance_metric(ref,out/"front_actual_glb.png",ref_pts,final["alignment"],ref_dense,detailed=detailed)
             final["joint_search_score"]=joint_score(final)
             result["appearance_proxy_score"]=final["appearance"]["score"]
             result["appearance_proxy_regions"]=final["appearance"]["group_scores"]

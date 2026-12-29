@@ -104,6 +104,12 @@ DENSE_PATHS = {
 }
 def read_dense(path):
     ids = {str(i): i for path in DENSE_PATHS.values() for i in path}
+    # Additional local points from audited neutral anatomy, not a user JSON.
+    from pathlib import Path
+    import json
+    anchor=Path(__file__).resolve().parent/"numeric"/"dense_surface_anchors_v4.json"
+    if anchor.is_file():
+        for i in json.loads(anchor.read_text())["xy_m"]:ids[i]=int(i)
     with Image.open(path) as im: w,h=im.size
     return {k:np.asarray(v,float)*[w,h] for k,v in detect(path,ids).items()}
 
@@ -132,7 +138,11 @@ def dense_boundary_metrics(reference, render, alignment, reference_dense=None):
             aa,bb=area(x),area(y)
             item["area_agreement"]=min(aa,bb)/max(aa,bb) if max(aa,bb)>1e-6 else None
         result[name]=item
-    return {"method":"dense_detector_boundary_proxy","regions":result,"appearance_approved":False}
+    axis=((a["362"]+a["263"])-(a["33"]+a["133"]))/2
+    axis=axis/ipd;basis=np.array([axis,[-axis[1],axis[0]]]).T
+    residual={k:((np.asarray(a[k])-((np.asarray(b[k])-u)@Q*scale+v))@basis/ipd).tolist()
+              for k in a.keys() & b.keys()}
+    return {"method":"dense_detector_boundary_proxy","regions":result,"local_residual_ipd":residual,"appearance_approved":False}
 
 
 def pixel_edge_diagnostics(reference, render, ref_points, metric):
@@ -173,4 +183,5 @@ def pixel_edge_diagnostics(reference, render, ref_points, metric):
         regions[group]={"state":"measured","symmetric_edge_error_ipd":float((d1.mean()+d2.mean())/(2*ipd)),
                         "edge_count_ratio":float(min(ea.sum(),eb.sum())/max(ea.sum(),eb.sum()))}
     return {"method":"aligned_pixel_gradient_diagnostic","regions":regions,"appearance_approved":False}
+
 
