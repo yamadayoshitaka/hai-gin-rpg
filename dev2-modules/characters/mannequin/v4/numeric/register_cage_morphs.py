@@ -48,7 +48,11 @@ def convert(source, schema_path, output):
                 morph = doc["accessors"][prim["targets"][index]["POSITION"]]
                 if morph["count"] != pos["count"] or morph["type"] != "VEC3":
                     raise ValueError("Cage topology mismatch " + target)
-        if not (spec["min"] <= spec["baseline"] <= spec["max"]) or spec["min"] == spec["max"]:
+        import math
+        bounds = (spec["min"], spec["baseline"], spec["max"])
+        if any(not isinstance(x, (int, float)) or not math.isfinite(x) for x in bounds):
+            raise ValueError("Nonfinite physical range " + name)
+        if not (bounds[0] <= bounds[1] <= bounds[2]) or bounds[0] == bounds[2]:
             raise ValueError("Invalid physical range " + name)
         group = ("目" if name.startswith(("cage_eye_", "globe_")) else
                  "鼻" if name.startswith("cage_nose_") else
