@@ -15,7 +15,9 @@ from audit_anatomy_glb_v4 import glb, read
 
 
 def audit(path, epsilon=1e-8):
-    if not np.isfinite(epsilon) or epsilon < 0:\n        raise ValueError("epsilon must be finite and nonnegative")\n    doc, binary = glb(Path(path))
+    if not np.isfinite(epsilon) or epsilon < 0:
+        raise ValueError("epsilon must be finite and nonnegative")
+    doc, binary = glb(Path(path))
     controls = doc["extras"]["v4_numeric_schema"]["controls"]
     nodes = {n["name"]: doc["meshes"][n["mesh"]] for n in doc["nodes"]
              if "mesh" in n and "name" in n}
@@ -25,7 +27,9 @@ def audit(path, epsilon=1e-8):
         if spec.get("type") != "morph":
             continue
         bound = spec.get("nodes", [])
-        if (not bound or len(set(bound)) != len(bound)\n                or len(spec.get("targets", [])) != 2\n                or len(set(spec["targets"])) != 2):
+        if (not bound or len(set(bound)) != len(bound)
+                or len(spec.get("targets", [])) != 2
+                or len(set(spec["targets"])) != 2):
             errors.append(f"{key}: invalid node binding")
             continue
         supports[key] = {}
