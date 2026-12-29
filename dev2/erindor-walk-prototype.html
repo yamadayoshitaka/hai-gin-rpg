@@ -30,6 +30,7 @@ async function buildRegisteredVegetation(){
   const sz=Number(site.z??site.position?.z??((site.sectorIndex[1]+.5)*WORLD.sectorSize));
   if(!Number.isFinite(sx)||!Number.isFinite(sz))continue;
   const worldSite={...site,x:sx,z:sz};
+  // Bucket on normalized world coordinates; keep the placement source immutable.
   const key=id+':'+Math.floor(worldSite.x/size)+':'+Math.floor(worldSite.z/size);
   if(!groups.has(key))groups.set(key,{id,sites:[]});
   groups.get(key).sites.push(worldSite);
