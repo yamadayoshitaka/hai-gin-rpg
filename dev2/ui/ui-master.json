@@ -31,6 +31,33 @@
     "warp": {
       "class": "sr-warp",
       "requiresSectorSelection": true
+    },
+    "actionControl": {
+      "profiles": {
+        "test": {
+          "enabled": true,
+          "placement": "viewer_overlay",
+          "categorySelector": true,
+          "actionSelector": true,
+          "play": true,
+          "stop": true,
+          "showClipStatus": true,
+          "showUnassigned": false
+        },
+        "production": {
+          "enabled": true,
+          "placement": "game_hud",
+          "categorySelector": false,
+          "actionSelector": false,
+          "play": false,
+          "stop": false,
+          "showClipStatus": false,
+          "showUnassigned": false
+        }
+      },
+      "defaultProfile": "test",
+      "source": "../objects/action-master.json",
+      "onlyRealGLBClips": true
     }
   },
   "routes": {
