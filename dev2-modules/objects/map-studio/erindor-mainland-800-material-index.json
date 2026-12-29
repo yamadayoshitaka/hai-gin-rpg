@@ -1,0 +1,10323 @@
+{
+ "status": "generated-definition-palette-not-persisted-cell-edits",
+ "sectorsExamined": 800,
+ "topSurfaceMappedCells": 8640000,
+ "completeSurfaceAndOverlaySectors": 734,
+ "partialSectors": 66,
+ "missing": [
+  "DEV2_SURFACE_BRIDGE_V1",
+  "DEV2_SURFACE_STREAM_V1"
+ ],
+ "sectors": [
+  {
+   "id": "EL-02-08",
+   "grid": {
+    "x": 7,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-02-09",
+   "grid": {
+    "x": 8,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-02-10",
+   "grid": {
+    "x": 9,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-02-16",
+   "grid": {
+    "x": 15,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-02-17",
+   "grid": {
+    "x": 16,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-02-18",
+   "grid": {
+    "x": 17,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-02-19",
+   "grid": {
+    "x": 18,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-02-20",
+   "grid": {
+    "x": 19,
+    "z": 1
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-03-07",
+   "grid": {
+    "x": 6,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-08",
+   "grid": {
+    "x": 7,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-09",
+   "grid": {
+    "x": 8,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-10",
+   "grid": {
+    "x": 9,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-11",
+   "grid": {
+    "x": 10,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-12",
+   "grid": {
+    "x": 11,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-13",
+   "grid": {
+    "x": 12,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-14",
+   "grid": {
+    "x": 13,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-15",
+   "grid": {
+    "x": 14,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-16",
+   "grid": {
+    "x": 15,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-03-17",
+   "grid": {
+    "x": 16,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-18",
+   "grid": {
+    "x": 17,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-19",
+   "grid": {
+    "x": 18,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-20",
+   "grid": {
+    "x": 19,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-21",
+   "grid": {
+    "x": 20,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-03-22",
+   "grid": {
+    "x": 21,
+    "z": 2
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-06",
+   "grid": {
+    "x": 5,
+    "z": 3
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-04-07",
+   "grid": {
+    "x": 6,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_BRIDGE_V1",
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-04-08",
+   "grid": {
+    "x": 7,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-09",
+   "grid": {
+    "x": 8,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-10",
+   "grid": {
+    "x": 9,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-11",
+   "grid": {
+    "x": 10,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-12",
+   "grid": {
+    "x": 11,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-13",
+   "grid": {
+    "x": 12,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-14",
+   "grid": {
+    "x": 13,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-15",
+   "grid": {
+    "x": 14,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-16",
+   "grid": {
+    "x": 15,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-04-17",
+   "grid": {
+    "x": 16,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-18",
+   "grid": {
+    "x": 17,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-19",
+   "grid": {
+    "x": 18,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-20",
+   "grid": {
+    "x": 19,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-21",
+   "grid": {
+    "x": 20,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-22",
+   "grid": {
+    "x": 21,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-23",
+   "grid": {
+    "x": 22,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-04-24",
+   "grid": {
+    "x": 23,
+    "z": 3
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-05-06",
+   "grid": {
+    "x": 5,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-07",
+   "grid": {
+    "x": 6,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-05-08",
+   "grid": {
+    "x": 7,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-09",
+   "grid": {
+    "x": 8,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-05-10",
+   "grid": {
+    "x": 9,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-11",
+   "grid": {
+    "x": 10,
+    "z": 4
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-12",
+   "grid": {
+    "x": 11,
+    "z": 4
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-13",
+   "grid": {
+    "x": 12,
+    "z": 4
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-14",
+   "grid": {
+    "x": 13,
+    "z": 4
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-15",
+   "grid": {
+    "x": 14,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-05-16",
+   "grid": {
+    "x": 15,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-05-17",
+   "grid": {
+    "x": 16,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-05-18",
+   "grid": {
+    "x": 17,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-19",
+   "grid": {
+    "x": 18,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-20",
+   "grid": {
+    "x": 19,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-21",
+   "grid": {
+    "x": 20,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-22",
+   "grid": {
+    "x": 21,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-23",
+   "grid": {
+    "x": 22,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-05-24",
+   "grid": {
+    "x": 23,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-05-25",
+   "grid": {
+    "x": 24,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-05-26",
+   "grid": {
+    "x": 25,
+    "z": 4
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-06",
+   "grid": {
+    "x": 5,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-07",
+   "grid": {
+    "x": 6,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-08",
+   "grid": {
+    "x": 7,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-09",
+   "grid": {
+    "x": 8,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-06-10",
+   "grid": {
+    "x": 9,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-11",
+   "grid": {
+    "x": 10,
+    "z": 5
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-12",
+   "grid": {
+    "x": 11,
+    "z": 5
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-13",
+   "grid": {
+    "x": 12,
+    "z": 5
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-14",
+   "grid": {
+    "x": 13,
+    "z": 5
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-15",
+   "grid": {
+    "x": 14,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-06-16",
+   "grid": {
+    "x": 15,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-17",
+   "grid": {
+    "x": 16,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-18",
+   "grid": {
+    "x": 17,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-19",
+   "grid": {
+    "x": 18,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-20",
+   "grid": {
+    "x": 19,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-06-21",
+   "grid": {
+    "x": 20,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-22",
+   "grid": {
+    "x": 21,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-23",
+   "grid": {
+    "x": 22,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-24",
+   "grid": {
+    "x": 23,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-25",
+   "grid": {
+    "x": 24,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-06-26",
+   "grid": {
+    "x": 25,
+    "z": 5
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-05",
+   "grid": {
+    "x": 4,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-06",
+   "grid": {
+    "x": 5,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-07",
+   "grid": {
+    "x": 6,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-08",
+   "grid": {
+    "x": 7,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-09",
+   "grid": {
+    "x": 8,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-10",
+   "grid": {
+    "x": 9,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-11",
+   "grid": {
+    "x": 10,
+    "z": 6
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-07-12",
+   "grid": {
+    "x": 11,
+    "z": 6
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-07-13",
+   "grid": {
+    "x": 12,
+    "z": 6
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-07-14",
+   "grid": {
+    "x": 13,
+    "z": 6
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-07-15",
+   "grid": {
+    "x": 14,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-16",
+   "grid": {
+    "x": 15,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-17",
+   "grid": {
+    "x": 16,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-18",
+   "grid": {
+    "x": 17,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-19",
+   "grid": {
+    "x": 18,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-07-20",
+   "grid": {
+    "x": 19,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-21",
+   "grid": {
+    "x": 20,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-22",
+   "grid": {
+    "x": 21,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-23",
+   "grid": {
+    "x": 22,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-24",
+   "grid": {
+    "x": 23,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-25",
+   "grid": {
+    "x": 24,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-26",
+   "grid": {
+    "x": 25,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-07-27",
+   "grid": {
+    "x": 26,
+    "z": 6
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-05",
+   "grid": {
+    "x": 4,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-06",
+   "grid": {
+    "x": 5,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-07",
+   "grid": {
+    "x": 6,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-08",
+   "grid": {
+    "x": 7,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-09",
+   "grid": {
+    "x": 8,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-10",
+   "grid": {
+    "x": 9,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-11",
+   "grid": {
+    "x": 10,
+    "z": 7
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-08-12",
+   "grid": {
+    "x": 11,
+    "z": 7
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-08-13",
+   "grid": {
+    "x": 12,
+    "z": 7
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-08-14",
+   "grid": {
+    "x": 13,
+    "z": 7
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-08-15",
+   "grid": {
+    "x": 14,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-16",
+   "grid": {
+    "x": 15,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-17",
+   "grid": {
+    "x": 16,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-18",
+   "grid": {
+    "x": 17,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-19",
+   "grid": {
+    "x": 18,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-08-20",
+   "grid": {
+    "x": 19,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-21",
+   "grid": {
+    "x": 20,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-22",
+   "grid": {
+    "x": 21,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-23",
+   "grid": {
+    "x": 22,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-24",
+   "grid": {
+    "x": 23,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-25",
+   "grid": {
+    "x": 24,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-26",
+   "grid": {
+    "x": 25,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-08-27",
+   "grid": {
+    "x": 26,
+    "z": 7
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-04",
+   "grid": {
+    "x": 3,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-05",
+   "grid": {
+    "x": 4,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-06",
+   "grid": {
+    "x": 5,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-07",
+   "grid": {
+    "x": 6,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-08",
+   "grid": {
+    "x": 7,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-09",
+   "grid": {
+    "x": 8,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-10",
+   "grid": {
+    "x": 9,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-11",
+   "grid": {
+    "x": 10,
+    "z": 8
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_BRIDGE_V1",
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-12",
+   "grid": {
+    "x": 11,
+    "z": 8
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-09-13",
+   "grid": {
+    "x": 12,
+    "z": 8
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-09-14",
+   "grid": {
+    "x": 13,
+    "z": 8
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-09-15",
+   "grid": {
+    "x": 14,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-16",
+   "grid": {
+    "x": 15,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-17",
+   "grid": {
+    "x": 16,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-18",
+   "grid": {
+    "x": 17,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-19",
+   "grid": {
+    "x": 18,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-20",
+   "grid": {
+    "x": 19,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-21",
+   "grid": {
+    "x": 20,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-22",
+   "grid": {
+    "x": 21,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-23",
+   "grid": {
+    "x": 22,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-09-24",
+   "grid": {
+    "x": 23,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-25",
+   "grid": {
+    "x": 24,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-26",
+   "grid": {
+    "x": 25,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-09-27",
+   "grid": {
+    "x": 26,
+    "z": 8
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-04",
+   "grid": {
+    "x": 3,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-05",
+   "grid": {
+    "x": 4,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-06",
+   "grid": {
+    "x": 5,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-07",
+   "grid": {
+    "x": 6,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-08",
+   "grid": {
+    "x": 7,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-09",
+   "grid": {
+    "x": 8,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-10",
+   "grid": {
+    "x": 9,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-11",
+   "grid": {
+    "x": 10,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-12",
+   "grid": {
+    "x": 11,
+    "z": 9
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_BRIDGE_V1",
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-13",
+   "grid": {
+    "x": 12,
+    "z": 9
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_BRIDGE_V1",
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-14",
+   "grid": {
+    "x": 13,
+    "z": 9
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-10-15",
+   "grid": {
+    "x": 14,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-16",
+   "grid": {
+    "x": 15,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-17",
+   "grid": {
+    "x": 16,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-18",
+   "grid": {
+    "x": 17,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-19",
+   "grid": {
+    "x": 18,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-20",
+   "grid": {
+    "x": 19,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-21",
+   "grid": {
+    "x": 20,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-22",
+   "grid": {
+    "x": 21,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-23",
+   "grid": {
+    "x": 22,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-24",
+   "grid": {
+    "x": 23,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-25",
+   "grid": {
+    "x": 24,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-10-26",
+   "grid": {
+    "x": 25,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-10-27",
+   "grid": {
+    "x": 26,
+    "z": 9
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-03",
+   "grid": {
+    "x": 2,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-04",
+   "grid": {
+    "x": 3,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-05",
+   "grid": {
+    "x": 4,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-06",
+   "grid": {
+    "x": 5,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-07",
+   "grid": {
+    "x": 6,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-08",
+   "grid": {
+    "x": 7,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-09",
+   "grid": {
+    "x": 8,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-11-10",
+   "grid": {
+    "x": 9,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-11",
+   "grid": {
+    "x": 10,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-12",
+   "grid": {
+    "x": 11,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-13",
+   "grid": {
+    "x": 12,
+    "z": 10
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_BRIDGE_V1",
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-14",
+   "grid": {
+    "x": 13,
+    "z": 10
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-11-15",
+   "grid": {
+    "x": 14,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-16",
+   "grid": {
+    "x": 15,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-17",
+   "grid": {
+    "x": 16,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-18",
+   "grid": {
+    "x": 17,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-19",
+   "grid": {
+    "x": 18,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-20",
+   "grid": {
+    "x": 19,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-21",
+   "grid": {
+    "x": 20,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-22",
+   "grid": {
+    "x": 21,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-23",
+   "grid": {
+    "x": 22,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-24",
+   "grid": {
+    "x": 23,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-25",
+   "grid": {
+    "x": 24,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-11-26",
+   "grid": {
+    "x": 25,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-11-27",
+   "grid": {
+    "x": 26,
+    "z": 10
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-03",
+   "grid": {
+    "x": 2,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-04",
+   "grid": {
+    "x": 3,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-05",
+   "grid": {
+    "x": 4,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-06",
+   "grid": {
+    "x": 5,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-07",
+   "grid": {
+    "x": 6,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-08",
+   "grid": {
+    "x": 7,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-12-09",
+   "grid": {
+    "x": 8,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-12-10",
+   "grid": {
+    "x": 9,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-12-11",
+   "grid": {
+    "x": 10,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-12",
+   "grid": {
+    "x": 11,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-13",
+   "grid": {
+    "x": 12,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-14",
+   "grid": {
+    "x": 13,
+    "z": 11
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-12-15",
+   "grid": {
+    "x": 14,
+    "z": 11
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-12-16",
+   "grid": {
+    "x": 15,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-17",
+   "grid": {
+    "x": 16,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-18",
+   "grid": {
+    "x": 17,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-19",
+   "grid": {
+    "x": 18,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-20",
+   "grid": {
+    "x": 19,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-21",
+   "grid": {
+    "x": 20,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-12-22",
+   "grid": {
+    "x": 21,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-23",
+   "grid": {
+    "x": 22,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-24",
+   "grid": {
+    "x": 23,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-25",
+   "grid": {
+    "x": 24,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-26",
+   "grid": {
+    "x": 25,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-12-27",
+   "grid": {
+    "x": 26,
+    "z": 11
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-02",
+   "grid": {
+    "x": 1,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-03",
+   "grid": {
+    "x": 2,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-04",
+   "grid": {
+    "x": 3,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-05",
+   "grid": {
+    "x": 4,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-06",
+   "grid": {
+    "x": 5,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-07",
+   "grid": {
+    "x": 6,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-08",
+   "grid": {
+    "x": 7,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-13-09",
+   "grid": {
+    "x": 8,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-13-10",
+   "grid": {
+    "x": 9,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-13-11",
+   "grid": {
+    "x": 10,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-12",
+   "grid": {
+    "x": 11,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-13-13",
+   "grid": {
+    "x": 12,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-14",
+   "grid": {
+    "x": 13,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-15",
+   "grid": {
+    "x": 14,
+    "z": 12
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-13-16",
+   "grid": {
+    "x": 15,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-17",
+   "grid": {
+    "x": 16,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-18",
+   "grid": {
+    "x": 17,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-19",
+   "grid": {
+    "x": 18,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-20",
+   "grid": {
+    "x": 19,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-21",
+   "grid": {
+    "x": 20,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-22",
+   "grid": {
+    "x": 21,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-23",
+   "grid": {
+    "x": 22,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-24",
+   "grid": {
+    "x": 23,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-25",
+   "grid": {
+    "x": 24,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-26",
+   "grid": {
+    "x": 25,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-13-27",
+   "grid": {
+    "x": 26,
+    "z": 12
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-02",
+   "grid": {
+    "x": 1,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-03",
+   "grid": {
+    "x": 2,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-04",
+   "grid": {
+    "x": 3,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-05",
+   "grid": {
+    "x": 4,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-06",
+   "grid": {
+    "x": 5,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-07",
+   "grid": {
+    "x": 6,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-08",
+   "grid": {
+    "x": 7,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-14-09",
+   "grid": {
+    "x": 8,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-14-10",
+   "grid": {
+    "x": 9,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-14-11",
+   "grid": {
+    "x": 10,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-12",
+   "grid": {
+    "x": 11,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-13",
+   "grid": {
+    "x": 12,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-14",
+   "grid": {
+    "x": 13,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-15",
+   "grid": {
+    "x": 14,
+    "z": 13
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-14-16",
+   "grid": {
+    "x": 15,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-17",
+   "grid": {
+    "x": 16,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-18",
+   "grid": {
+    "x": 17,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-14-19",
+   "grid": {
+    "x": 18,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-20",
+   "grid": {
+    "x": 19,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-21",
+   "grid": {
+    "x": 20,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-22",
+   "grid": {
+    "x": 21,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-23",
+   "grid": {
+    "x": 22,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-24",
+   "grid": {
+    "x": 23,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-25",
+   "grid": {
+    "x": 24,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-26",
+   "grid": {
+    "x": 25,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-27",
+   "grid": {
+    "x": 26,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-14-28",
+   "grid": {
+    "x": 27,
+    "z": 13
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-02",
+   "grid": {
+    "x": 1,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-03",
+   "grid": {
+    "x": 2,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-04",
+   "grid": {
+    "x": 3,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-05",
+   "grid": {
+    "x": 4,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-06",
+   "grid": {
+    "x": 5,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-07",
+   "grid": {
+    "x": 6,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-08",
+   "grid": {
+    "x": 7,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-15-09",
+   "grid": {
+    "x": 8,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-15-10",
+   "grid": {
+    "x": 9,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-15-11",
+   "grid": {
+    "x": 10,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-12",
+   "grid": {
+    "x": 11,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-13",
+   "grid": {
+    "x": 12,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-14",
+   "grid": {
+    "x": 13,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-15",
+   "grid": {
+    "x": 14,
+    "z": 14
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-15-16",
+   "grid": {
+    "x": 15,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-17",
+   "grid": {
+    "x": 16,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-18",
+   "grid": {
+    "x": 17,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-15-19",
+   "grid": {
+    "x": 18,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-20",
+   "grid": {
+    "x": 19,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-21",
+   "grid": {
+    "x": 20,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-22",
+   "grid": {
+    "x": 21,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-23",
+   "grid": {
+    "x": 22,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-24",
+   "grid": {
+    "x": 23,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-15-25",
+   "grid": {
+    "x": 24,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-15-26",
+   "grid": {
+    "x": 25,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-15-27",
+   "grid": {
+    "x": 26,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-15-28",
+   "grid": {
+    "x": 27,
+    "z": 14
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-02",
+   "grid": {
+    "x": 1,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-03",
+   "grid": {
+    "x": 2,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-04",
+   "grid": {
+    "x": 3,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-05",
+   "grid": {
+    "x": 4,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-06",
+   "grid": {
+    "x": 5,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-07",
+   "grid": {
+    "x": 6,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-08",
+   "grid": {
+    "x": 7,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-16-09",
+   "grid": {
+    "x": 8,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-16-10",
+   "grid": {
+    "x": 9,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-16-11",
+   "grid": {
+    "x": 10,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-12",
+   "grid": {
+    "x": 11,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-13",
+   "grid": {
+    "x": 12,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-14",
+   "grid": {
+    "x": 13,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-15",
+   "grid": {
+    "x": 14,
+    "z": 15
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-16-16",
+   "grid": {
+    "x": 15,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-17",
+   "grid": {
+    "x": 16,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-18",
+   "grid": {
+    "x": 17,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-16-19",
+   "grid": {
+    "x": 18,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-20",
+   "grid": {
+    "x": 19,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-21",
+   "grid": {
+    "x": 20,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-22",
+   "grid": {
+    "x": 21,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-23",
+   "grid": {
+    "x": 22,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-24",
+   "grid": {
+    "x": 23,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-16-25",
+   "grid": {
+    "x": 24,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-16-26",
+   "grid": {
+    "x": 25,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-16-27",
+   "grid": {
+    "x": 26,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-28",
+   "grid": {
+    "x": 27,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-16-29",
+   "grid": {
+    "x": 28,
+    "z": 15
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-02",
+   "grid": {
+    "x": 1,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-03",
+   "grid": {
+    "x": 2,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-04",
+   "grid": {
+    "x": 3,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-05",
+   "grid": {
+    "x": 4,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-06",
+   "grid": {
+    "x": 5,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-07",
+   "grid": {
+    "x": 6,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1"
+   ]
+  },
+  {
+   "id": "EL-17-08",
+   "grid": {
+    "x": 7,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-17-09",
+   "grid": {
+    "x": 8,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-17-10",
+   "grid": {
+    "x": 9,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-17-11",
+   "grid": {
+    "x": 10,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-12",
+   "grid": {
+    "x": 11,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-13",
+   "grid": {
+    "x": 12,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-14",
+   "grid": {
+    "x": 13,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-15",
+   "grid": {
+    "x": 14,
+    "z": 16
+   },
+   "missingMaterials": [
+    "DEV2_SURFACE_STREAM_V1"
+   ],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_RIVERBED_V1"
+   ]
+  },
+  {
+   "id": "EL-17-16",
+   "grid": {
+    "x": 15,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-17",
+   "grid": {
+    "x": 16,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-18",
+   "grid": {
+    "x": 17,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-17-19",
+   "grid": {
+    "x": 18,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-20",
+   "grid": {
+    "x": 19,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-21",
+   "grid": {
+    "x": 20,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-22",
+   "grid": {
+    "x": 21,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-23",
+   "grid": {
+    "x": 22,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-24",
+   "grid": {
+    "x": 23,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-17-25",
+   "grid": {
+    "x": 24,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-17-26",
+   "grid": {
+    "x": 25,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-17-27",
+   "grid": {
+    "x": 26,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-28",
+   "grid": {
+    "x": 27,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-29",
+   "grid": {
+    "x": 28,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-17-30",
+   "grid": {
+    "x": 29,
+    "z": 16
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-02",
+   "grid": {
+    "x": 1,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-03",
+   "grid": {
+    "x": 2,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-04",
+   "grid": {
+    "x": 3,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-05",
+   "grid": {
+    "x": 4,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-06",
+   "grid": {
+    "x": 5,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-07",
+   "grid": {
+    "x": 6,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-08",
+   "grid": {
+    "x": 7,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-18-09",
+   "grid": {
+    "x": 8,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_SNOW_ROCK_V1"
+   ]
+  },
+  {
+   "id": "EL-18-10",
+   "grid": {
+    "x": 9,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-18-11",
+   "grid": {
+    "x": 10,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1"
+   ]
+  },
+  {
+   "id": "EL-18-12",
+   "grid": {
+    "x": 11,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-13",
+   "grid": {
+    "x": 12,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-14",
+   "grid": {
+    "x": 13,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-15",
+   "grid": {
+    "x": 14,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-16",
+   "grid": {
+    "x": 15,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-17",
+   "grid": {
+    "x": 16,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-18",
+   "grid": {
+    "x": 17,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-18-19",
+   "grid": {
+    "x": 18,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-20",
+   "grid": {
+    "x": 19,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-21",
+   "grid": {
+    "x": 20,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-22",
+   "grid": {
+    "x": 21,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-23",
+   "grid": {
+    "x": 22,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-24",
+   "grid": {
+    "x": 23,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-18-25",
+   "grid": {
+    "x": 24,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-18-26",
+   "grid": {
+    "x": 25,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-18-27",
+   "grid": {
+    "x": 26,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-28",
+   "grid": {
+    "x": 27,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-29",
+   "grid": {
+    "x": 28,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-18-30",
+   "grid": {
+    "x": 29,
+    "z": 17
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-02",
+   "grid": {
+    "x": 1,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-03",
+   "grid": {
+    "x": 2,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-04",
+   "grid": {
+    "x": 3,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-05",
+   "grid": {
+    "x": 4,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-06",
+   "grid": {
+    "x": 5,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-07",
+   "grid": {
+    "x": 6,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-08",
+   "grid": {
+    "x": 7,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-09",
+   "grid": {
+    "x": 8,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-10",
+   "grid": {
+    "x": 9,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-11",
+   "grid": {
+    "x": 10,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-12",
+   "grid": {
+    "x": 11,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-13",
+   "grid": {
+    "x": 12,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-14",
+   "grid": {
+    "x": 13,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-15",
+   "grid": {
+    "x": 14,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-16",
+   "grid": {
+    "x": 15,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-17",
+   "grid": {
+    "x": 16,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-18",
+   "grid": {
+    "x": 17,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-19",
+   "grid": {
+    "x": 18,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-19-20",
+   "grid": {
+    "x": 19,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-21",
+   "grid": {
+    "x": 20,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-22",
+   "grid": {
+    "x": 21,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-23",
+   "grid": {
+    "x": 22,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-24",
+   "grid": {
+    "x": 23,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-25",
+   "grid": {
+    "x": 24,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-26",
+   "grid": {
+    "x": 25,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-19-27",
+   "grid": {
+    "x": 26,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-28",
+   "grid": {
+    "x": 27,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-29",
+   "grid": {
+    "x": 28,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-19-30",
+   "grid": {
+    "x": 29,
+    "z": 18
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-01",
+   "grid": {
+    "x": 0,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-02",
+   "grid": {
+    "x": 1,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-03",
+   "grid": {
+    "x": 2,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-04",
+   "grid": {
+    "x": 3,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-05",
+   "grid": {
+    "x": 4,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-06",
+   "grid": {
+    "x": 5,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-07",
+   "grid": {
+    "x": 6,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-08",
+   "grid": {
+    "x": 7,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-20-09",
+   "grid": {
+    "x": 8,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-20-10",
+   "grid": {
+    "x": 9,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-20-11",
+   "grid": {
+    "x": 10,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-12",
+   "grid": {
+    "x": 11,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-13",
+   "grid": {
+    "x": 12,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-14",
+   "grid": {
+    "x": 13,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-15",
+   "grid": {
+    "x": 14,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-16",
+   "grid": {
+    "x": 15,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-17",
+   "grid": {
+    "x": 16,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-18",
+   "grid": {
+    "x": 17,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-19",
+   "grid": {
+    "x": 18,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-20-20",
+   "grid": {
+    "x": 19,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-21",
+   "grid": {
+    "x": 20,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-22",
+   "grid": {
+    "x": 21,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-23",
+   "grid": {
+    "x": 22,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-24",
+   "grid": {
+    "x": 23,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-25",
+   "grid": {
+    "x": 24,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-20-26",
+   "grid": {
+    "x": 25,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-27",
+   "grid": {
+    "x": 26,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-28",
+   "grid": {
+    "x": 27,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-29",
+   "grid": {
+    "x": 28,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-20-30",
+   "grid": {
+    "x": 29,
+    "z": 19
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-01",
+   "grid": {
+    "x": 0,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-02",
+   "grid": {
+    "x": 1,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-03",
+   "grid": {
+    "x": 2,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-04",
+   "grid": {
+    "x": 3,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-05",
+   "grid": {
+    "x": 4,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-06",
+   "grid": {
+    "x": 5,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-07",
+   "grid": {
+    "x": 6,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-08",
+   "grid": {
+    "x": 7,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-21-09",
+   "grid": {
+    "x": 8,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-21-10",
+   "grid": {
+    "x": 9,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-21-11",
+   "grid": {
+    "x": 10,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-12",
+   "grid": {
+    "x": 11,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-13",
+   "grid": {
+    "x": 12,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-14",
+   "grid": {
+    "x": 13,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-15",
+   "grid": {
+    "x": 14,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-16",
+   "grid": {
+    "x": 15,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-17",
+   "grid": {
+    "x": 16,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-18",
+   "grid": {
+    "x": 17,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-19",
+   "grid": {
+    "x": 18,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-21-20",
+   "grid": {
+    "x": 19,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-21",
+   "grid": {
+    "x": 20,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-22",
+   "grid": {
+    "x": 21,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-23",
+   "grid": {
+    "x": 22,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-24",
+   "grid": {
+    "x": 23,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-25",
+   "grid": {
+    "x": 24,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-26",
+   "grid": {
+    "x": 25,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-27",
+   "grid": {
+    "x": 26,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-28",
+   "grid": {
+    "x": 27,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-29",
+   "grid": {
+    "x": 28,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-21-30",
+   "grid": {
+    "x": 29,
+    "z": 20
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-01",
+   "grid": {
+    "x": 0,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-02",
+   "grid": {
+    "x": 1,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-03",
+   "grid": {
+    "x": 2,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-04",
+   "grid": {
+    "x": 3,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-05",
+   "grid": {
+    "x": 4,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-06",
+   "grid": {
+    "x": 5,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-07",
+   "grid": {
+    "x": 6,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-08",
+   "grid": {
+    "x": 7,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-09",
+   "grid": {
+    "x": 8,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-22-10",
+   "grid": {
+    "x": 9,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-11",
+   "grid": {
+    "x": 10,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-12",
+   "grid": {
+    "x": 11,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-13",
+   "grid": {
+    "x": 12,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-14",
+   "grid": {
+    "x": 13,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-15",
+   "grid": {
+    "x": 14,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-16",
+   "grid": {
+    "x": 15,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-17",
+   "grid": {
+    "x": 16,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-18",
+   "grid": {
+    "x": 17,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-19",
+   "grid": {
+    "x": 18,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-22-20",
+   "grid": {
+    "x": 19,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-21",
+   "grid": {
+    "x": 20,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-22",
+   "grid": {
+    "x": 21,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-23",
+   "grid": {
+    "x": 22,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-24",
+   "grid": {
+    "x": 23,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-25",
+   "grid": {
+    "x": 24,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-26",
+   "grid": {
+    "x": 25,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-27",
+   "grid": {
+    "x": 26,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-28",
+   "grid": {
+    "x": 27,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-29",
+   "grid": {
+    "x": 28,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-22-30",
+   "grid": {
+    "x": 29,
+    "z": 21
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-01",
+   "grid": {
+    "x": 0,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-02",
+   "grid": {
+    "x": 1,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-03",
+   "grid": {
+    "x": 2,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-04",
+   "grid": {
+    "x": 3,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-05",
+   "grid": {
+    "x": 4,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-06",
+   "grid": {
+    "x": 5,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-07",
+   "grid": {
+    "x": 6,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-08",
+   "grid": {
+    "x": 7,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-09",
+   "grid": {
+    "x": 8,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1"
+   ]
+  },
+  {
+   "id": "EL-23-10",
+   "grid": {
+    "x": 9,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-11",
+   "grid": {
+    "x": 10,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-12",
+   "grid": {
+    "x": 11,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-13",
+   "grid": {
+    "x": 12,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-14",
+   "grid": {
+    "x": 13,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-15",
+   "grid": {
+    "x": 14,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-16",
+   "grid": {
+    "x": 15,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-17",
+   "grid": {
+    "x": 16,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-18",
+   "grid": {
+    "x": 17,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-19",
+   "grid": {
+    "x": 18,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-20",
+   "grid": {
+    "x": 19,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-23-21",
+   "grid": {
+    "x": 20,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-22",
+   "grid": {
+    "x": 21,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-23",
+   "grid": {
+    "x": 22,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-24",
+   "grid": {
+    "x": 23,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-25",
+   "grid": {
+    "x": 24,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-26",
+   "grid": {
+    "x": 25,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-27",
+   "grid": {
+    "x": 26,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-28",
+   "grid": {
+    "x": 27,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-29",
+   "grid": {
+    "x": 28,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-23-30",
+   "grid": {
+    "x": 29,
+    "z": 22
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-01",
+   "grid": {
+    "x": 0,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-02",
+   "grid": {
+    "x": 1,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-03",
+   "grid": {
+    "x": 2,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-04",
+   "grid": {
+    "x": 3,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-05",
+   "grid": {
+    "x": 4,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-06",
+   "grid": {
+    "x": 5,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-07",
+   "grid": {
+    "x": 6,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-08",
+   "grid": {
+    "x": 7,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-09",
+   "grid": {
+    "x": 8,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-10",
+   "grid": {
+    "x": 9,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_ROCK_V1",
+    "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-11",
+   "grid": {
+    "x": 10,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-12",
+   "grid": {
+    "x": 11,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-13",
+   "grid": {
+    "x": 12,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-14",
+   "grid": {
+    "x": 13,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-15",
+   "grid": {
+    "x": 14,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-16",
+   "grid": {
+    "x": 15,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-17",
+   "grid": {
+    "x": 16,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-18",
+   "grid": {
+    "x": 17,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-19",
+   "grid": {
+    "x": 18,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-20",
+   "grid": {
+    "x": 19,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-24-21",
+   "grid": {
+    "x": 20,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-22",
+   "grid": {
+    "x": 21,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-23",
+   "grid": {
+    "x": 22,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-24",
+   "grid": {
+    "x": 23,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-25",
+   "grid": {
+    "x": 24,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-26",
+   "grid": {
+    "x": 25,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-27",
+   "grid": {
+    "x": 26,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-28",
+   "grid": {
+    "x": 27,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-24-29",
+   "grid": {
+    "x": 28,
+    "z": 23
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-01",
+   "grid": {
+    "x": 0,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-02",
+   "grid": {
+    "x": 1,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-03",
+   "grid": {
+    "x": 2,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-04",
+   "grid": {
+    "x": 3,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-05",
+   "grid": {
+    "x": 4,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-06",
+   "grid": {
+    "x": 5,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-07",
+   "grid": {
+    "x": 6,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-08",
+   "grid": {
+    "x": 7,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-09",
+   "grid": {
+    "x": 8,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-10",
+   "grid": {
+    "x": 9,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-11",
+   "grid": {
+    "x": 10,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-12",
+   "grid": {
+    "x": 11,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-13",
+   "grid": {
+    "x": 12,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-14",
+   "grid": {
+    "x": 13,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-15",
+   "grid": {
+    "x": 14,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-16",
+   "grid": {
+    "x": 15,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-17",
+   "grid": {
+    "x": 16,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-18",
+   "grid": {
+    "x": 17,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-19",
+   "grid": {
+    "x": 18,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-20",
+   "grid": {
+    "x": 19,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-21",
+   "grid": {
+    "x": 20,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-25-22",
+   "grid": {
+    "x": 21,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-23",
+   "grid": {
+    "x": 22,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-24",
+   "grid": {
+    "x": 23,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-25",
+   "grid": {
+    "x": 24,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-26",
+   "grid": {
+    "x": 25,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-27",
+   "grid": {
+    "x": 26,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-28",
+   "grid": {
+    "x": 27,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-25-29",
+   "grid": {
+    "x": 28,
+    "z": 24
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-02",
+   "grid": {
+    "x": 1,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-03",
+   "grid": {
+    "x": 2,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-04",
+   "grid": {
+    "x": 3,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-05",
+   "grid": {
+    "x": 4,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-06",
+   "grid": {
+    "x": 5,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-07",
+   "grid": {
+    "x": 6,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-08",
+   "grid": {
+    "x": 7,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-09",
+   "grid": {
+    "x": 8,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-10",
+   "grid": {
+    "x": 9,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-11",
+   "grid": {
+    "x": 10,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-12",
+   "grid": {
+    "x": 11,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-13",
+   "grid": {
+    "x": 12,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-14",
+   "grid": {
+    "x": 13,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-15",
+   "grid": {
+    "x": 14,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-16",
+   "grid": {
+    "x": 15,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-17",
+   "grid": {
+    "x": 16,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-18",
+   "grid": {
+    "x": 17,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-19",
+   "grid": {
+    "x": 18,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-20",
+   "grid": {
+    "x": 19,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-21",
+   "grid": {
+    "x": 20,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-22",
+   "grid": {
+    "x": 21,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-23",
+   "grid": {
+    "x": 22,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-26-24",
+   "grid": {
+    "x": 23,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-26-25",
+   "grid": {
+    "x": 24,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-26-26",
+   "grid": {
+    "x": 25,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-26-27",
+   "grid": {
+    "x": 26,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-26-28",
+   "grid": {
+    "x": 27,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-26-29",
+   "grid": {
+    "x": 28,
+    "z": 25
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-02",
+   "grid": {
+    "x": 1,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-03",
+   "grid": {
+    "x": 2,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-04",
+   "grid": {
+    "x": 3,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-05",
+   "grid": {
+    "x": 4,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-06",
+   "grid": {
+    "x": 5,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-07",
+   "grid": {
+    "x": 6,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-08",
+   "grid": {
+    "x": 7,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-27-09",
+   "grid": {
+    "x": 8,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-10",
+   "grid": {
+    "x": 9,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-27-11",
+   "grid": {
+    "x": 10,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-27-12",
+   "grid": {
+    "x": 11,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-27-13",
+   "grid": {
+    "x": 12,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-14",
+   "grid": {
+    "x": 13,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-15",
+   "grid": {
+    "x": 14,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-16",
+   "grid": {
+    "x": 15,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-17",
+   "grid": {
+    "x": 16,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-18",
+   "grid": {
+    "x": 17,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-19",
+   "grid": {
+    "x": 18,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-20",
+   "grid": {
+    "x": 19,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-21",
+   "grid": {
+    "x": 20,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-22",
+   "grid": {
+    "x": 21,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-23",
+   "grid": {
+    "x": 22,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-24",
+   "grid": {
+    "x": 23,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-25",
+   "grid": {
+    "x": 24,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-26",
+   "grid": {
+    "x": 25,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-27",
+   "grid": {
+    "x": 26,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-27-28",
+   "grid": {
+    "x": 27,
+    "z": 26
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-04",
+   "grid": {
+    "x": 3,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-05",
+   "grid": {
+    "x": 4,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-06",
+   "grid": {
+    "x": 5,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-07",
+   "grid": {
+    "x": 6,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-08",
+   "grid": {
+    "x": 7,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-09",
+   "grid": {
+    "x": 8,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-10",
+   "grid": {
+    "x": 9,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-11",
+   "grid": {
+    "x": 10,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-28-12",
+   "grid": {
+    "x": 11,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-13",
+   "grid": {
+    "x": 12,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-14",
+   "grid": {
+    "x": 13,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-15",
+   "grid": {
+    "x": 14,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-16",
+   "grid": {
+    "x": 15,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-17",
+   "grid": {
+    "x": 16,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-18",
+   "grid": {
+    "x": 17,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-19",
+   "grid": {
+    "x": 18,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-20",
+   "grid": {
+    "x": 19,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-21",
+   "grid": {
+    "x": 20,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-22",
+   "grid": {
+    "x": 21,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-23",
+   "grid": {
+    "x": 22,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-24",
+   "grid": {
+    "x": 23,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-25",
+   "grid": {
+    "x": 24,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-26",
+   "grid": {
+    "x": 25,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-27",
+   "grid": {
+    "x": 26,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-28-28",
+   "grid": {
+    "x": 27,
+    "z": 27
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-05",
+   "grid": {
+    "x": 4,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-06",
+   "grid": {
+    "x": 5,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-07",
+   "grid": {
+    "x": 6,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-29-08",
+   "grid": {
+    "x": 7,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-09",
+   "grid": {
+    "x": 8,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-10",
+   "grid": {
+    "x": 9,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-11",
+   "grid": {
+    "x": 10,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-12",
+   "grid": {
+    "x": 11,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-13",
+   "grid": {
+    "x": 12,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-14",
+   "grid": {
+    "x": 13,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-15",
+   "grid": {
+    "x": 14,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-16",
+   "grid": {
+    "x": 15,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-17",
+   "grid": {
+    "x": 16,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-18",
+   "grid": {
+    "x": 17,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-19",
+   "grid": {
+    "x": 18,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-20",
+   "grid": {
+    "x": 19,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-21",
+   "grid": {
+    "x": 20,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_PLATEAU_V1"
+   ]
+  },
+  {
+   "id": "EL-29-22",
+   "grid": {
+    "x": 21,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-23",
+   "grid": {
+    "x": 22,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-24",
+   "grid": {
+    "x": 23,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-25",
+   "grid": {
+    "x": 24,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-26",
+   "grid": {
+    "x": 25,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-29-27",
+   "grid": {
+    "x": 26,
+    "z": 28
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-06",
+   "grid": {
+    "x": 5,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-07",
+   "grid": {
+    "x": 6,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-08",
+   "grid": {
+    "x": 7,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-09",
+   "grid": {
+    "x": 8,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-10",
+   "grid": {
+    "x": 9,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-11",
+   "grid": {
+    "x": 10,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-12",
+   "grid": {
+    "x": 11,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-13",
+   "grid": {
+    "x": 12,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-14",
+   "grid": {
+    "x": 13,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-15",
+   "grid": {
+    "x": 14,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-16",
+   "grid": {
+    "x": 15,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-17",
+   "grid": {
+    "x": 16,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-18",
+   "grid": {
+    "x": 17,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-19",
+   "grid": {
+    "x": 18,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-20",
+   "grid": {
+    "x": 19,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-21",
+   "grid": {
+    "x": 20,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-22",
+   "grid": {
+    "x": 21,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-23",
+   "grid": {
+    "x": 22,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-24",
+   "grid": {
+    "x": 23,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-25",
+   "grid": {
+    "x": 24,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-30-26",
+   "grid": {
+    "x": 25,
+    "z": 29
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-07",
+   "grid": {
+    "x": 6,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-08",
+   "grid": {
+    "x": 7,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-09",
+   "grid": {
+    "x": 8,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-10",
+   "grid": {
+    "x": 9,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-11",
+   "grid": {
+    "x": 10,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-12",
+   "grid": {
+    "x": 11,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-13",
+   "grid": {
+    "x": 12,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-14",
+   "grid": {
+    "x": 13,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-15",
+   "grid": {
+    "x": 14,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-16",
+   "grid": {
+    "x": 15,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-17",
+   "grid": {
+    "x": 16,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-18",
+   "grid": {
+    "x": 17,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-19",
+   "grid": {
+    "x": 18,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-20",
+   "grid": {
+    "x": 19,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-21",
+   "grid": {
+    "x": 20,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-22",
+   "grid": {
+    "x": 21,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-23",
+   "grid": {
+    "x": 22,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1",
+    "DEV2_SURFACE_ROAD_GRAVEL_V1"
+   ]
+  },
+  {
+   "id": "EL-31-24",
+   "grid": {
+    "x": 23,
+    "z": 30
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-08",
+   "grid": {
+    "x": 7,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_CLIFF_SLOPE_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-09",
+   "grid": {
+    "x": 8,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-10",
+   "grid": {
+    "x": 9,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-11",
+   "grid": {
+    "x": 10,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-12",
+   "grid": {
+    "x": 11,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-13",
+   "grid": {
+    "x": 12,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-14",
+   "grid": {
+    "x": 13,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-15",
+   "grid": {
+    "x": 14,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-16",
+   "grid": {
+    "x": 15,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-17",
+   "grid": {
+    "x": 16,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-18",
+   "grid": {
+    "x": 17,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-19",
+   "grid": {
+    "x": 18,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-20",
+   "grid": {
+    "x": 19,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-21",
+   "grid": {
+    "x": 20,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-32-22",
+   "grid": {
+    "x": 21,
+    "z": 31
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-08",
+   "grid": {
+    "x": 7,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-09",
+   "grid": {
+    "x": 8,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-10",
+   "grid": {
+    "x": 9,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-11",
+   "grid": {
+    "x": 10,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-12",
+   "grid": {
+    "x": 11,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-13",
+   "grid": {
+    "x": 12,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-14",
+   "grid": {
+    "x": 13,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-15",
+   "grid": {
+    "x": 14,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-16",
+   "grid": {
+    "x": 15,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-17",
+   "grid": {
+    "x": 16,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-18",
+   "grid": {
+    "x": 17,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-19",
+   "grid": {
+    "x": 18,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-20",
+   "grid": {
+    "x": 19,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-33-21",
+   "grid": {
+    "x": 20,
+    "z": 32
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-09",
+   "grid": {
+    "x": 8,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-10",
+   "grid": {
+    "x": 9,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-11",
+   "grid": {
+    "x": 10,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-12",
+   "grid": {
+    "x": 11,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-13",
+   "grid": {
+    "x": 12,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-14",
+   "grid": {
+    "x": 13,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-15",
+   "grid": {
+    "x": 14,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-16",
+   "grid": {
+    "x": 15,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-17",
+   "grid": {
+    "x": 16,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-18",
+   "grid": {
+    "x": 17,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-19",
+   "grid": {
+    "x": 18,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-34-20",
+   "grid": {
+    "x": 19,
+    "z": 33
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-12",
+   "grid": {
+    "x": 11,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-13",
+   "grid": {
+    "x": 12,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-14",
+   "grid": {
+    "x": 13,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-15",
+   "grid": {
+    "x": 14,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-16",
+   "grid": {
+    "x": 15,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-17",
+   "grid": {
+    "x": 16,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-18",
+   "grid": {
+    "x": 17,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-19",
+   "grid": {
+    "x": 18,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-35-20",
+   "grid": {
+    "x": 19,
+    "z": 34
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-14",
+   "grid": {
+    "x": 13,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-15",
+   "grid": {
+    "x": 14,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-16",
+   "grid": {
+    "x": 15,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-17",
+   "grid": {
+    "x": 16,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-18",
+   "grid": {
+    "x": 17,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  },
+  {
+   "id": "EL-36-19",
+   "grid": {
+    "x": 18,
+    "z": 35
+   },
+   "missingMaterials": [],
+   "topSurfaceIds": [
+    "DEV2_SURFACE_COAST_INLAND_V1",
+    "DEV2_SURFACE_FOREST_GRASS_V1",
+    "DEV2_SURFACE_GRASS_SOIL_V1"
+   ]
+  }
+ ]
+}

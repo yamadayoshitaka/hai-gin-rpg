@@ -12,13 +12,13 @@ export function createProvisionalSectorSource(field,sectorId,registry){
  assertBase(registry);
  const sector=field.sectors.find(s=>s.id===sectorId);if(!sector)throw Error('unknown sector '+sectorId);
  const heights=Array.from({length:H+1},(_,z)=>Array.from({length:W+1},(_,x)=>field.vertex(sector.x*W+x,sector.z*H+z)));
- const semantics=[],roadCells=[],riverCells=[];
+ const semantics=[],baseSemanticTerrain=[],roadCells=[],riverCells=[];
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){
-  const c=field.cell(sector,x,z),i=z*W+x;
+  const c=field.cell(sector,x,z,[heights[z][x],heights[z][x+1],heights[z+1][x+1],heights[z+1][x]]),i=z*W+x;
   // Do not resolve retired P1 terrain IDs as assets. Materials are not yet mapped.
-  semantics.push(c.tileId);if(c.road)roadCells.push(i);if(c.river)riverCells.push(i);
+  semantics.push(c.tileId);baseSemanticTerrain.push(c.baseTileId??c.tileId);if(c.road)roadCells.push(i);if(c.river)riverCells.push(i);
  }
- return {version:1,sectorId,grid:{x:sector.x,z:sector.z},width:W,height:H,cellSizeM:S,baseAssetId:COMMON_BASE,heightsM:heights,semanticTerrain:semantics,roadCells,riverCells,materialStatus:'unmapped',faceOverrides:[]};
+ return {version:1,sectorId,grid:{x:sector.x,z:sector.z},width:W,height:H,cellSizeM:S,baseAssetId:COMMON_BASE,heightsM:heights,semanticTerrain:semantics,baseSemanticTerrain,roadCells,riverCells,materialStatus:'unmapped',faceOverrides:[]};
 }
 export function deriveProvisionalSectorMesh(source,registry){
  const base=assertBase(registry);
@@ -27,3 +27,4 @@ export function deriveProvisionalSectorMesh(source,registry){
  const mesh=terrainPatchBase(source.heightsM,{cellSizeM:S,includeBottom:false});
  return {sectorId:source.sectorId,baseAssetId:COMMON_BASE,baseModelPath:base.modelPath,origin:[source.grid.x*W*S,mesh.originHeightM,source.grid.z*H*S],positions:mesh.positions,indices:mesh.indices,materialStatus:'unmapped',semanticTerrain:source.semanticTerrain,provisional:true};
 }
+

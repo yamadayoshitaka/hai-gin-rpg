@@ -13,6 +13,8 @@ import {evaluateFaceLayers} from './face-layer-runtime.mjs';
 import {faceInstancePreview} from './face-uv-placement.mjs';
 import {resolveApprovedFaceInstances} from './face-instance-gate.mjs';
 import {resolveProvisionalFaceInstances,PROVISIONAL_SAVE_KEY} from './provisional-face-placement.mjs';
+import {migrateSectorSource} from '../../map-studio/terrain-sector-migration.mjs';
+import {buildSectorMaterialGroups} from '../../map-studio/terrain-material-groups.mjs';
 import {deriveProvisionalSectorMesh} from '../../map-studio/provisional-sector-source.mjs';
 const params=new URLSearchParams(location.search),sectorMode=params.get('mode')==='provisional-sector',provisional=sectorMode||params.get('mode')==='provisional',sector=params.get('sector');
 if(provisional){document.querySelector('header strong').textContent=sectorMode?'エリンドル区画地形・仮承認検査':'エリンドル面別・仮承認配置検査';document.querySelector('header a').href='./provisional-placement.html?sector='+encodeURIComponent(sector||'');document.querySelector('header a').textContent='2D編集へ戻る';}
@@ -31,7 +33,7 @@ new ResizeObserver(resize).observe(container);resize();
 function frame(){controls.update();renderer.render(scene,camera);}renderer.setAnimationLoop(frame);
 const load=url=>new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
 const getJSON=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(url+': HTTP '+r.status);return r.json();};
-function clear(){while(root.children.length){const object=root.children[0];root.remove(object);object.traverse(n=>{n.geometry?.dispose();if(n.material){const m=Array.isArray(n.material)?n.material:[n.material];m.forEach(x=>x.dispose());}});}}
+function clear(){while(root.children.length){const object=root.children[0];root.remove(object);object.traverse(n=>{n.geometry?.dispose();if(n.material){const m=Array.isArray(n.material)?n.material:[n.material];m.forEach(x=>{for(const t of ['map','normalMap','roughnessMap'])x[t]?.dispose();x.dispose();});}});}}
 let generation=0;
 async function refresh(){
  const run=++generation;
@@ -39,8 +41,8 @@ async function refresh(){
  status.textContent='台帳・面別設定・GLB読込中';details.textContent='';clear();
  try{
   const registry=await getJSON('../../registry.json');
-  let config,savedSector=null,sectorMesh=null;
-  if(provisional){if(!/^EL-\d+-\d+$/.test(sector||''))throw Error('区画ID不正');const saved=JSON.parse(localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)||'null');if(saved?.version!==1||saved.sectorId!==sector)throw Error('2D保存済み配置なし');config=saved.config;savedSector=saved.sectorSource;if(sectorMode){if(savedSector?.sectorId!==sector)throw Error('区画2D正本なし');sectorMesh=deriveProvisionalSectorMesh(savedSector,registry);}const base=resolveProvisionalFaceInstances([{assetId:config.objectId}],registry)[0];if(!base.placeable2D||base.modelPath!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('地形仮承認が撤回されています');}else config=await getJSON('./face-layer-preview.example.json');
+  let config,savedSector=null,sectorMesh=null,materialInfo=null;
+  if(provisional){if(!/^EL-\d+-\d+$/.test(sector||''))throw Error('区画ID不正');const saved=JSON.parse(localStorage.getItem(PROVISIONAL_SAVE_KEY+':'+sector)||'null');if(saved?.version!==1||saved.sectorId!==sector)throw Error('2D保存済み配置なし');config=saved.config;savedSector=saved.sectorSource;if(sectorMode){if(savedSector?.sectorId!==sector)throw Error('区画2D正本なし');const req=await getJSON('../../map-studio/terrain-material-requirements.json');savedSector=migrateSectorSource(savedSector,req,registry);sectorMesh=deriveProvisionalSectorMesh(savedSector,registry);}const base=resolveProvisionalFaceInstances([{assetId:config.objectId}],registry)[0];if(!base.placeable2D||base.modelPath!=='map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb')throw Error('地形仮承認が撤回されています');}else config=await getJSON('./face-layer-preview.example.json');
   const evaluated=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
   const candidates=faceInstancePreview(evaluated);
   const sectorGated=sectorMode?(savedSector.faceOverrides??[]).flatMap(entry=>{const i=entry.cellIndex;if(!Number.isInteger(i)||i<0||i>=savedSector.width*savedSector.height)throw Error('invalid cell override');const x=i%savedSector.width,z=Math.floor(i/savedSector.width);return resolveProvisionalFaceInstances(faceInstancePreview(evaluateFaceLayers(entry.config,{wetness:0,snowCoverage:0},{})),registry).map(item=>({...item,cellX:x,cellZ:z}));}):null;
@@ -56,7 +58,10 @@ async function refresh(){
   assertTerrainDimensions(terrainBounds,evaluated.dimensionsM);
   const appliedFaces=applyTerrainScenePlan(terrainGltf.scene,terrainScenePlan(evaluated));
   if(sectorMode){
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sectorMesh.positions,3));g.setIndex(sectorMesh.indices);g.computeVertexNormals();const m=new THREE.MeshStandardMaterial({color:0x648b55,roughness:1});const mesh=new THREE.Mesh(g,m);root.add(mesh);terrainGltf.scene.traverse(n=>{n.geometry?.dispose();n.material?.dispose?.();});
+   const grouped=buildSectorMaterialGroups(savedSector,sectorMesh);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sectorMesh.positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(grouped.uv,2));g.setIndex(grouped.indices);g.computeVertexNormals();for(const v of grouped.groups)g.addGroup(v.start,v.count,v.materialIndex);
+   const tl=new THREE.TextureLoader();const loadMap=async(path,color)=>{const t=await tl.loadAsync(new URL('../../'+path,location.href).href);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t;};
+   const mats=await Promise.all(grouped.materials.map(async item=>{if(!item)return new THREE.MeshStandardMaterial({color:0xd957a9,roughness:1});const [map,normalMap,roughnessMap]=await Promise.all([loadMap(item.maps.baseColor,true),loadMap(item.maps.normal,false),loadMap(item.maps.roughness,false)]);return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0});}));
+   materialInfo={count:grouped.materials.filter(Boolean).length,missing:savedSector.missingMaterials};const mesh=new THREE.Mesh(g,mats);root.add(mesh);terrainGltf.scene.traverse(n=>{n.geometry?.dispose();n.material?.dispose?.();});
   }else root.add(terrainGltf.scene);
   const accepted=provisional?gated.filter(x=>x.placeable2D&&x.modelPath):gated.filter(x=>x.renderable),denied=provisional?gated.filter(x=>!x.placeable2D||!x.modelPath):gated.filter(x=>!x.renderable);
   // Bound parallel GLB requests to avoid mobile memory/network spikes.
@@ -78,7 +83,7 @@ async function refresh(){
   }
   if(run!==generation)return;
   const ok=results.filter(x=>x.status==='fulfilled'&&x.value!==null).length,failed=results.length-ok;
-  status.textContent=(sectorMode?'保存済み2Dから10800セル共有頂点地形生成（仮材質・PBR未接続） / ':'地形GLB検査表示 / ')+(provisional?'仮承認':'正式承認ゲート')+' / 実GLB読込成功 '+ok+'件、読込失敗 '+failed+'件、3D未描画 '+denied.length+'件。正式配置・品質承認ではありません。';
+  status.textContent=(sectorMode?'保存済み2Dから10800セル共有頂点地形生成（仮承認PBR '+materialInfo.count+'種／不足 '+materialInfo.missing.length+'種） / ':'地形GLB検査表示 / ')+(provisional?'仮承認':'正式承認ゲート')+' / 実GLB読込成功 '+ok+'件、読込失敗 '+failed+'件、3D未描画 '+denied.length+'件。正式配置・品質承認ではありません。';
   details.textContent='地形GLB面別仮材質: '+appliedFaces.join(', ')+'（PBRテクスチャ未実装）\n'+Object.entries(pbr).map(([face,entry])=>'PBR '+face+': '+(entry.ready?'承認済み素材あり（貼付未実装）':'未接続 '+entry.reason)).join('\n')+'\n'+gated.map(x=>x.face+'/'+x.layerId+' : '+(provisional?(x.modelPath?'GLB読込候補 '+x.modelPath:'2Dのみ/除外 '+x.reason):(x.renderable?'承認済み '+x.modelPath:'描画禁止 '+x.reason))).join('\n')||'配置候補なし';
   const distance=Math.max(config.dimensionsM.width,config.dimensionsM.depth,config.dimensionsM.height)*2;
   if(sectorMode){camera.far=3000;camera.updateProjectionMatrix();const h=savedSector.heightsM[45][60]-sectorMesh.origin[1];controls.target.set(240,h,180);camera.position.set(660,h+420,610);controls.maxPolarAngle=Math.PI/2-.02;}else{camera.position.set(distance,distance*.8,distance);controls.target.set(0,-config.dimensionsM.height/2,0);}controls.update();

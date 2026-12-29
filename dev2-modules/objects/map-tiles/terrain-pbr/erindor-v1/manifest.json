@@ -1,0 +1,314 @@
+{
+  "source": "ChatGPT ImageGen 3x3 generated terrain texture atlas",
+  "sourceSha256": "e1e737e608fe687acee8630bfdc759b29a567def5f1cae3172b0d3af51475fee",
+  "resolution": 512,
+  "normalRoughness": "approximate derived, not measured",
+  "materials": [
+    {
+      "id": "cliff_slope",
+      "maps": {
+        "albedo": {
+          "file": "cliff_slope_albedo.webp",
+          "sha256": "a0f8d2e541980438ba43fe670ca891bf3fb5df759f0c0c5fe45898d9c1832c47",
+          "bytes": 102292
+        },
+        "normal": {
+          "file": "cliff_slope_normal.webp",
+          "sha256": "2a48a22c600fa93cce9f50fdec305b8ad603129deedfb88cded4c8629f0e39f2",
+          "bytes": 75022
+        },
+        "roughness": {
+          "file": "cliff_slope_roughness.webp",
+          "sha256": "d5bc1c95192af5fb2e6c3509545850cca0053bbc664dbe926da5962b0a778ae2",
+          "bytes": 18802
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 9,
+          "mean": 1.9964192708333333
+        },
+        "normal": {
+          "max": 12,
+          "mean": 1.8193359375
+        },
+        "roughness": {
+          "max": 7,
+          "mean": 1.361328125
+        }
+      }
+    },
+    {
+      "id": "coast_inland",
+      "maps": {
+        "albedo": {
+          "file": "coast_inland_albedo.webp",
+          "sha256": "f106ea8c6a72ee505c05e5f10634afa96ce28d1d6243c5ff3ee38f04b9e442d7",
+          "bytes": 121040
+        },
+        "normal": {
+          "file": "coast_inland_normal.webp",
+          "sha256": "ee0ef645b979bd03a3b553e3b76b08628f5bbd5be2d52b839e9545ff9a8bdfe5",
+          "bytes": 54082
+        },
+        "roughness": {
+          "file": "coast_inland_roughness.webp",
+          "sha256": "91fe94cac3913f5359e720fbaccb73cd675ded6823ca4bc2d9945e8cc282b34a",
+          "bytes": 26222
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 11,
+          "mean": 2.2438151041666665
+        },
+        "normal": {
+          "max": 10,
+          "mean": 1.4850260416666667
+        },
+        "roughness": {
+          "max": 8,
+          "mean": 1.5966796875
+        }
+      }
+    },
+    {
+      "id": "forest_grass",
+      "maps": {
+        "albedo": {
+          "file": "forest_grass_albedo.webp",
+          "sha256": "e6457c0e26ade3467d05909f50f05cb23d28861c690a685280309a4dde615026",
+          "bytes": 110144
+        },
+        "normal": {
+          "file": "forest_grass_normal.webp",
+          "sha256": "a41027a376122bccc39431db024ad032a8781944c6cbeb671e8cbdf53d266d64",
+          "bytes": 49862
+        },
+        "roughness": {
+          "file": "forest_grass_roughness.webp",
+          "sha256": "4540044443d76fbe96cde883b9ce1bf72b48777bc4f9e64af75fbef2c8f9757b",
+          "bytes": 22042
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 13,
+          "mean": 2.30859375
+        },
+        "normal": {
+          "max": 12,
+          "mean": 1.6070963541666667
+        },
+        "roughness": {
+          "max": 10,
+          "mean": 1.5322265625
+        }
+      }
+    },
+    {
+      "id": "grass_rock",
+      "maps": {
+        "albedo": {
+          "file": "grass_rock_albedo.webp",
+          "sha256": "ca590b43d2f066bb230c96c0c9fb85e9b4049798cc4eec6b19ff47c2b8b5eb6b",
+          "bytes": 108126
+        },
+        "normal": {
+          "file": "grass_rock_normal.webp",
+          "sha256": "9e706fd586a9cdf377b94cce2e838406e5fae8f9e63035431dfc665ebf2ff05d",
+          "bytes": 45254
+        },
+        "roughness": {
+          "file": "grass_rock_roughness.webp",
+          "sha256": "340c18962f9768b842cf2321fdc46ba17cbe50386cb8c49a50eb6ae86b8e3757",
+          "bytes": 20892
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 14,
+          "mean": 2.2890625
+        },
+        "normal": {
+          "max": 15,
+          "mean": 1.3294270833333333
+        },
+        "roughness": {
+          "max": 7,
+          "mean": 1.5029296875
+        }
+      }
+    },
+    {
+      "id": "mountain_pass",
+      "maps": {
+        "albedo": {
+          "file": "mountain_pass_albedo.webp",
+          "sha256": "130a4662677aab2ebe39e436fa430a38126159565dc3d667892291ceb1d4b6a8",
+          "bytes": 103856
+        },
+        "normal": {
+          "file": "mountain_pass_normal.webp",
+          "sha256": "a85c0bdfa8c463defe6fb9d48b26559dfe0f2bb020305cfd372b2616124b4de9",
+          "bytes": 70340
+        },
+        "roughness": {
+          "file": "mountain_pass_roughness.webp",
+          "sha256": "2a1a3badca7f07dd1334d7ee1669953202e6128ddbd2874553d4fb87c937b4f4",
+          "bytes": 22692
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 10,
+          "mean": 1.8974609375
+        },
+        "normal": {
+          "max": 16,
+          "mean": 1.9407552083333333
+        },
+        "roughness": {
+          "max": 7,
+          "mean": 1.4208984375
+        }
+      }
+    },
+    {
+      "id": "plateau",
+      "maps": {
+        "albedo": {
+          "file": "plateau_albedo.webp",
+          "sha256": "9e6c511c1991ba4ce01e8e81e0b8b2973eb35ab5c6d1e744e083cd64c5be8ec2",
+          "bytes": 108346
+        },
+        "normal": {
+          "file": "plateau_normal.webp",
+          "sha256": "0fd3d0436b0bbab2acbaf2cfa8e2ac9ba2883b35d5ea397236dd2758ce9df9ac",
+          "bytes": 48200
+        },
+        "roughness": {
+          "file": "plateau_roughness.webp",
+          "sha256": "99d9a50e20045c1734fae53028f98265b117f51937cd79ea931a2a27b51d0a8c",
+          "bytes": 21802
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 12,
+          "mean": 2.2001953125
+        },
+        "normal": {
+          "max": 10,
+          "mean": 1.4505208333333333
+        },
+        "roughness": {
+          "max": 7,
+          "mean": 1.3427734375
+        }
+      }
+    },
+    {
+      "id": "road_gravel",
+      "maps": {
+        "albedo": {
+          "file": "road_gravel_albedo.webp",
+          "sha256": "a5e1a0d4b6da234702071f9e6b47eb09405e105565fa7b7aa7f4d9c233ef588b",
+          "bytes": 109796
+        },
+        "normal": {
+          "file": "road_gravel_normal.webp",
+          "sha256": "cdc14e36ab01ee674e2fca3c65143b52523437be9579938ec924a150e2fe3e25",
+          "bytes": 54556
+        },
+        "roughness": {
+          "file": "road_gravel_roughness.webp",
+          "sha256": "faf90f2634b2ba04474f09aa888c524dfff4f4ee8d53b4cf9b0f77ef2030db9b",
+          "bytes": 22600
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 12,
+          "mean": 2.1569010416666665
+        },
+        "normal": {
+          "max": 12,
+          "mean": 1.6500651041666667
+        },
+        "roughness": {
+          "max": 9,
+          "mean": 1.443359375
+        }
+      }
+    },
+    {
+      "id": "snow_rock",
+      "maps": {
+        "albedo": {
+          "file": "snow_rock_albedo.webp",
+          "sha256": "96070fd756d4e7134a34e90db05f081a0545e15a89a87f1bd9b8a783747cd91a",
+          "bytes": 42668
+        },
+        "normal": {
+          "file": "snow_rock_normal.webp",
+          "sha256": "01b116aec1b6235454184e47f68db65e6c6df8da8785bf56b0129a25d88d796d",
+          "bytes": 5544
+        },
+        "roughness": {
+          "file": "snow_rock_roughness.webp",
+          "sha256": "c20f88996dea05f89405c7074a8efb116ad65820a4c2b5ac89114ac16cdd1edc",
+          "bytes": 5028
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 9,
+          "mean": 1.5358072916666667
+        },
+        "normal": {
+          "max": 5,
+          "mean": 0.23372395833333334
+        },
+        "roughness": {
+          "max": 3,
+          "mean": 0.3193359375
+        }
+      }
+    },
+    {
+      "id": "riverbed",
+      "maps": {
+        "albedo": {
+          "file": "riverbed_albedo.webp",
+          "sha256": "f9c6f36d504f9b4f926b40789ce46977a79b8899d78741b939cb0536dbad636d",
+          "bytes": 81906
+        },
+        "normal": {
+          "file": "riverbed_normal.webp",
+          "sha256": "1242e9409fedd5fdaa65d237fa6bbc935f813f6992e323ccd225ec4a7b971d0e",
+          "bytes": 45234
+        },
+        "roughness": {
+          "file": "riverbed_roughness.webp",
+          "sha256": "fdca443c519d37372e4d2e834510f1ebcb9d235d4332e3663046e4b5a7cfd0cf",
+          "bytes": 14536
+        }
+      },
+      "qa": {
+        "albedo": {
+          "max": 11,
+          "mean": 2.0084635416666665
+        },
+        "normal": {
+          "max": 11,
+          "mean": 1.41796875
+        },
+        "roughness": {
+          "max": 7,
+          "mean": 1.1142578125
+        }
+      }
+    }
+  ]
+}

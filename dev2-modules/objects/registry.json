@@ -343,6 +343,226 @@
         "evidence": "GitHub GLB blob 26246ada1d1126d47a7df919fd8afa5ad28b43bf; 6 outward UV meshes + six independent preview materials; browser rendering not verified."
       },
       "notes": "Six-face UV GLB; provisional DEV2 inspection placement only. Formal approval remains false; PBR, collision, mobile and world integration pending."
+    },
+    {
+      "id": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "name": "崖・岩盤",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_COAST_INLAND_V1",
+      "name": "海岸砂礫",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "name": "森林床",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_ROCK_V1",
+      "name": "草地・露岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+      "name": "山岳礫地",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_PLATEAU_V1",
+      "name": "高原土草",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_ROAD_GRAVEL_V1",
+      "name": "砂利道",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_SNOW_ROCK_V1",
+      "name": "雪・露岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_RIVERBED_V1",
+      "name": "濡れた河床",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "name": "草原・土",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/grass_albedo.png",
+        "normal": "map-tiles/terrain-pbr/grass_normal.png",
+        "roughness": "map-tiles/terrain-pbr/grass_roughness.png"
+      },
+      "source": "existing registered grass/soil PBR paths",
+      "textureResolution": 1024,
+      "materialOnly": true
     }
   ]
 }

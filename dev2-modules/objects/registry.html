@@ -6,7 +6,7 @@ let screenRoot=null;try { screenRoot=(await requireRegisteredScreen('objects/reg
 
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
-const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
+const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.assetType==='pbr_surface'&&x.temporaryApproval===true&&x.placementReady===true)||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
 const group=x=>x.categoryId==='map_tile'?'map_tile':x.categoryId||'other';
 const labels={map_tile:'マップチップ（樹木・地形）',map_assembly:'マップASSY',person:'人物',building:'建物',furniture:'家具'};
 const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
@@ -22,7 +22,7 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 // Erindor 200-sector inventory: show P1 world map chips and tree-related assets only.
 // Keep other registry entries intact for dependencies, QA history and rollback.
-const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id)||x.assetType==='terrain_base';
+const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id)||x.assetType==='terrain_base'||x.assetType==='pbr_surface';
 const items=data.items.filter(x=>valid(x)&&erindor200Visible(x));
 const hiddenCount=data.items.filter(x=>valid(x)&&!erindor200Visible(x)).length;
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
@@ -51,6 +51,7 @@ let reviewResolvable=true;
 if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
 const selectable=!inactive&&(reviewResolvable||x.temporaryApproval===true);
 const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
+if(x.assetType==='pbr_surface'){const name=document.createElement('strong');name.textContent=x.name+' ('+x.id+')';a.append(name);const image=document.createElement('img');image.src='./'+x.pbrMaps.baseColor;image.alt=x.name+' 地表テクスチャ';image.loading='lazy';image.style.cssText='display:block;width:min(100%,256px);height:auto;margin:8px 0';a.append(image);const note=document.createElement('div');note.textContent='共通地形ベース用PBR素材・仮承認／正式写実未審査・独立GLBではない';a.append(note);for(const [k,path] of Object.entries(x.pbrMaps))a.append(link(k,'./'+path));d.append(a);continue;}
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
  review.textContent='写実品質: '+(passed?'合格・2D配置可能':x.temporaryApproval===true?'未合格・仮承認で2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
@@ -109,3 +110,4 @@ q.addEventListener('input',render);category.addEventListener('change',render);re
 start();
 })();
 </script></body></html>
+
