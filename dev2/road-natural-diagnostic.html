@@ -1,4 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 街道・ガードレール・第3層 検査</title><style>body{margin:0;background:#101b2a;color:#f2f6ff;font:15px system-ui}main{max-width:960px;margin:auto;padding:12px}a{color:#b4e9ff}canvas{width:100%;height:60dvh;min-height:300px;display:block;background:#26394b;touch-action:none}button{font:inherit;padding:10px;margin:4px}#status{white-space:pre-wrap}</style></head><body><main><a href="./erindor-walk-prototype.html">エリンドル歩行検査へ</a><h1>街道・ガードレール・自然第3層 検査</h1><p>仮承認候補を直接読み込みます。正式登録・800区画への保存は行いません。</p><button id="road">街道＋ガードレール</button><button id="detail">第3層・立体樹木</button><button id="both">両方</button><p id="status" role="status">読込待ち</p><canvas id="canvas"></canvas><p>指ドラッグで回転、ピンチで拡大。GLBが欠けている場合は失敗として表示します。</p></main><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script type="module">
+import {planPolylineGuardrails} from '../dev2-modules/objects/map-tiles/road-guardrail-polyline.mjs';
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id),canvas=$('canvas'),renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));const scene=new THREE.Scene();scene.background=new THREE.Color(0x26394b);scene.add(new THREE.HemisphereLight(0xffffff,0x657d95,2.6));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(6,12,5);scene.add(sun);const camera=new THREE.PerspectiveCamera(48,1,.05,1000);camera.position.set(9,7,11);const controls=new OrbitControls(camera,canvas);controls.target.set(0,0,0);controls.update();const loader=new GLTFLoader(),root=new THREE.Group();scene.add(root);let request=0;
 const prefix='../dev2-modules/objects/unified/engine/candidates/';
@@ -8,8 +9,21 @@ const tree=prefix+'NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb';
 async function loadAsset(url){const g=await loader.loadAsync(url);if(!g.scene)throw Error('GLB scene missing: '+url);return g.scene}
 function fit(group){const box=new THREE.Box3().setFromObject(group);if(box.isEmpty())return;const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),d=Math.max(size.length(),2);controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(d*.8,d*.55,d));camera.near=Math.max(.01,d/1000);camera.far=d*100;camera.updateProjectionMatrix();controls.update()}
 async function show(mode){const token=++request;root.clear();$('status').textContent='GLB読込中: '+mode;const errors=[];let loaded=0;async function add(url,configure){try{const object=await loadAsset(url);if(token!==request)return;configure(object);root.add(object);loaded++}catch(e){errors.push(url.split('/').slice(-2).join('/')+': '+e.message)}}
-if(mode!=='detail'){await add(road,o=>{o.position.set(0,0,0)});await add(rail,o=>{o.position.set(-2.4,0,0)});await add(rail,o=>{o.position.set(2.4,0,0)})}
+if(mode!=='detail'){
+ await add(road,o=>{o.position.set(0,0,0)});
+ try{
+  const railTemplate=await loadAsset(rail);
+  if(token!==request)return;
+  const plan=planPolylineGuardrails({centerline:[{x:-9,z:-9},{x:-9,z:0},{x:0,z:8},{x:9,z:8}],roadWidthM:4.8,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false}});
+  for(const p of plan.placements){
+   const instance=railTemplate.clone(true);
+   instance.position.set(p.x,p.y,p.z);instance.rotation.y=p.headingRad;
+   root.add(instance);loaded++;
+  }
+  $('status').dataset.guardrailInstances=String(plan.placements.length);
+ }catch(e){errors.push('曲線ガードレールGLB: '+e.message)}
+}
 if(mode!=='road'){await add(tree,o=>{o.position.set(mode==='both'?6:0,0,0)})}
-if(token!==request)return;fit(root);$('status').textContent='表示GLB: '+loaded+'件 / 仮承認検査のみ'+(errors.length?'\n読込エラー: '+errors.join('\n'):'\nGLB読込成功（外観・継ぎ目・負荷の品質合格ではありません）')}
+if(token!==request)return;fit(root);$('status').textContent='表示GLBインスタンス: '+loaded+'件（曲線ガードレール '+($('status').dataset.guardrailInstances||'0')+'本） / 仮承認検査のみ'+(errors.length?'\n読込エラー: '+errors.join('\n'):'\nGLB読込成功（外観・継ぎ目・負荷の品質合格ではありません）')}
 $('road').onclick=()=>show('road');$('detail').onclick=()=>show('detail');$('both').onclick=()=>show('both');function frame(){requestAnimationFrame(frame);const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}controls.update();renderer.render(scene,camera)}frame();show('both');
 </script></body></html>
