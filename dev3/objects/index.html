@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV3 オブジェクト一覧</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif}body{background:#101720;color:#e8eef6;margin:0;padding:18px;max-width:1100px;margin-inline:auto}
+h1{font-size:1.5rem}p{color:#b6c5d5}nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}input,select{background:#1b2939;color:#fff;border:1px solid #60758a;border-radius:8px;padding:12px;min-width:180px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.item{background:#1b2939;border:1px solid #38495a;border-radius:12px;padding:14px;overflow-wrap:anywhere}.item h2{font-size:1rem;margin:0 0 8px}.meta{font-size:.85rem;color:#c3d2e2;margin:6px 0}.tag{display:inline-block;border:1px solid #71859b;border-radius:6px;padding:3px 7px;margin:4px 4px 4px 0;font-size:.8rem}.notice{border-left:3px solid #e2ac65;padding:10px 12px;background:#29313b}
+</style></head><body>
+<h1>DEV3 オブジェクト一覧</h1>
+<p class="notice">DEV3独立管理。旧DEV2の2D編集・3Dマップ・旧ビューアは接続していません。既存定義はメタデータのみ移入し、実GLB・LOD・品質は未検証です。</p>
+<nav><input id="search" type="search" placeholder="名前・IDで検索" aria-label="検索"><select id="type" aria-label="種類"><option value="">全種類</option></select><select id="approval" aria-label="承認"><option value="">全承認状態</option><option value="approved">正式承認</option><option value="temporary">仮承認</option><option value="none">未承認</option></select></nav>
+<p id="status" role="status">読み込み中…</p><main id="list"></main>
+<script type="module">
+const q=document.querySelector('#search'),type=document.querySelector('#type'),approval=document.querySelector('#approval'),status=document.querySelector('#status'),list=document.querySelector('#list');
+const label=x=>x.approved?'正式承認':x.temporaryApproval?'仮承認':'未承認';
+let items=[];
+function render(){
+ const term=q.value.trim().toLocaleLowerCase();
+ const rows=items.filter(x=>(!term||[x.name,x.id].some(v=>String(v||'').toLocaleLowerCase().includes(term)))&&(!type.value||x.assetType===type.value)&&(!approval.value||(approval.value==='approved'?x.approved:approval.value==='temporary'?x.temporaryApproval&&!x.approved:!x.approved&&!x.temporaryApproval)));
+ status.textContent=rows.length+' / '+items.length+' 件。実GLB・LOD検証は未実施。';
+ list.replaceChildren();
+ for(const x of rows){
+ const card=document.createElement('article');card.className='item';
+ const title=document.createElement('h2');title.textContent=x.name||x.id;card.append(title);
+ for(const [name,value] of [['ID',x.id],['種類',x.assetType],['状態',label(x)],['モデル候補',x.candidateModel||'未登録'],['LOD',x.lodModels&&['near','mid','far'].every(k=>Boolean(x.lodModels[k]))?'3段階の定義あり（実体未検証）':'3段階未確認']]){
+ const line=document.createElement('div');line.className='meta';line.textContent=name+'：'+value;card.append(line);}
+ list.append(card);
+ }
+}
+for(const el of [q,type,approval])el.addEventListener('input',render);
+try{const response=await fetch('./registry.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.items))throw Error('registry.items が不正');items=data.items;for(const value of [...new Set(items.map(x=>x.assetType||'unknown'))].sort()){const opt=document.createElement('option');opt.value=value;opt.textContent=value;type.append(opt)}render();}
+catch(e){status.textContent='登録情報の読み込みに失敗：'+e.message;}
+</script></body></html>
