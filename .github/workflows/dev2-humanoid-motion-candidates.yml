@@ -15,17 +15,31 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Reuse installed Blender or install only if absent
+      - name: Reuse Blender and install NumPy into Blender Python if needed
         run: |
+          set -euo pipefail
           if ! command -v blender >/dev/null 2>&1; then
             sudo apt-get update -qq
             sudo apt-get install -y blender
           fi
-          # Ubuntu Blender GLTF exporter imports NumPy from its Python environment.\n          if ! /usr/bin/python3 -c "import numpy" >/dev/null 2>&1; then\n            sudo apt-get update -qq\n            sudo apt-get install -y python3-numpy\n          fi\n          # Blender's embedded Python may not search Ubuntu's dist-packages.
-          echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-expr "import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)"
           blender --version | head -n 2
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy
+          # Blender's Python can differ from /usr/bin/python3; verify with a
+          # real process exit code, not Blender's always-zero --python-expr.
+          cat >/tmp/dev2-blender-numpy.py <<'PY'
+          import sys
+          try:
+              import numpy
+              print("BLENDER_NUMPY_OK", numpy.__version__)
+          except ImportError as exc:
+              print("BLENDER_NUMPY_MISSING", exc)
+              sys.exit(19)
+          PY
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python /tmp/dev2-blender-numpy.py
       - name: Build four unapproved candidate GLBs
+        env:
+          PYTHONPATH: /usr/lib/python3/dist-packages
         run: |
           blender -b --python dev2/objects/unified/engine/build_character_motion_candidate_blender.py -- --output /tmp/dev2-humanoid-motion
       - name: Validate GLB animation names and candidate safety
