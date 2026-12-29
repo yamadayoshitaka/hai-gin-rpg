@@ -24,3 +24,5 @@ test('diagnostic uses canonical 256m r26 coordinates and limits GLB count',()=>{
 test('3D road preview follows actual shared-vertex terrain height data',()=>{assert.match(html,/createTerrainHeightSampler\(terrain,WORLD\)/);assert.match(html,/erindor-natural-base-placements\.json/);assert.match(html,/terrainHeightAt:\(x,z\)=>sampleHeight\(x\+origin\.x,z\+origin\.z\)/)});
 
 test('guardrail GLB template fits bottom and authored span before curved placement',()=>{assert.match(html,/fitGuardrailTemplate\(await loadAsset\(rail\),THREE\)/);assert.match(html,/railFit\.localSpanAxis/);assert.match(html,/road-glb-fit\.mjs/)});
+
+test('published road viewer uses integrated DEV2 asset URLs',()=>{assert.match(html,/from '\.\/objects\/map-tiles\/road-guardrail-polyline\.mjs'/);assert.match(html,/const prefix='\.\/objects\/unified\/engine\/candidates\/'/);assert.doesNotMatch(html,/\.\.\/dev2-modules\//)});
