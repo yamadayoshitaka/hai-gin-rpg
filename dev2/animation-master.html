@@ -8,7 +8,7 @@ body{margin:0;background:#0b1421;color:#e9f2ff;font:14px system-ui}header{paddin
 <main><aside>
 <label>検査アクション<select id="action"><option value="fall">落下</option><option value="land">着地</option><option value="swim">泳ぎ</option><option value="drown">溺死</option></select></label>
 <label>再生速度 <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"><output id="speedValue">1.0</output>倍</label>
-<label>動作振幅（候補クリップは固定） <input id="amplitude" type="range" min="0" max="1.5" step="0.05" value="1"><output id="ampValue">1.00</output></label>
+
 <button id="play">再生</button><button id="reset">姿勢リセット</button><button id="prev">前フレーム</button><button id="next">次フレーム</button><label>タイムライン <input id="timeline" type="range" min="0" max="1000" step="1" value="0"><output id="timeValue">0.00</output>秒</label><p id="bone-report"></p>
 <p id="status">モデル読込待機</p>
 <p><small>既存GLBの骨格を直接操作してプレビューします。元GLBは変更しません。アクションマスタの候補定義と照合し、骨が欠けていれば再生しません。承認・保存・実運用への自動割当は行いません。</small></p>
@@ -86,7 +86,6 @@ async function init(){
 }
 $('action').onchange=()=>{elapsed=0;activeClip=null;if(loadReady)apply()};
 $('speed').oninput=()=>{$('speedValue').textContent=Number($('speed').value).toFixed(1)};
-$('amplitude').oninput=()=>{$('ampValue').textContent=Number($('amplitude').value).toFixed(2);apply()};
 $('play').onclick=()=>{if(!loadReady){status.textContent='再生できません: モデルとボーンの読み込みが完了していません';return}playing=!playing;if(playing&&elapsed>=MOTIONS[$('action').value].duration)elapsed=0;$('play').textContent=playing?'停止':'再生'};
 $('reset').onclick=()=>{playing=false;elapsed=0;reset();$('timeline').value='0';$('timeValue').textContent='0.00';$('play').textContent='再生'};
 $('timeline').oninput=()=>{playing=false;elapsed=MOTIONS[$('action').value].duration*Number($('timeline').value)/1000;$('play').textContent='再生';apply()};
