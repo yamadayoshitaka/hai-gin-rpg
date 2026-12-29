@@ -36,38 +36,37 @@ const surfaceIds=bases.basePlacements.reduce((acc,base)=>{const [sx,sz]=base.geo
 const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};const weatherDef=environmentMaster.weathers[environment.weather];const seasonDef=environmentMaster.seasons[environment.season];const isNight=environment.hour<6||environment.hour>=19||environment.background==='night';const isEvening=environment.hour>=17||environment.hour<8;const skyColor=new THREE.Color(isNight?0x101c38:isEvening?0xd5a18b:0x9bc9e5);if(environment.weather==='storm'||environment.background==='overcast')skyColor.lerp(new THREE.Color(0x677784),.7);const seasonTint=new THREE.Color(seasonDef.terrainTint);const weatherParticles=document.createElement('canvas');weatherParticles.id='weather-particles';weatherParticles.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:2';document.body.append(weatherParticles);const weatherCtx=weatherParticles.getContext('2d');const precipitation=Array.from({length:environment.weather==='snow'?70:environment.weather==='rain'||environment.weather==='storm'?110:0},(_,i)=>({x:(i*73%997)/997,y:(i*149%991)/991,s:(i%7+2)/9}));function drawWeather(dt){if(!precipitation.length)return;const w=innerWidth,h=innerHeight;if(weatherParticles.width!==w||weatherParticles.height!==h){weatherParticles.width=w;weatherParticles.height=h}else weatherCtx.clearRect(0,0,w,h);weatherCtx.strokeStyle=environment.weather==='snow'?'#eaf4ffbb':'#b8d4e9aa';weatherCtx.fillStyle='#f4faffcc';weatherCtx.lineWidth=1.2;for(const p of precipitation){p.y=(p.y+dt*(environment.weather==='snow'?.07:.75)*(1+p.s))%1;p.x=(p.x+dt*(environment.weather==='snow'?.025:.12))%1;if(environment.weather==='snow'){weatherCtx.beginPath();weatherCtx.arc(p.x*w,p.y*h,1.4+p.s*1.5,0,Math.PI*2);weatherCtx.fill()}else{weatherCtx.beginPath();weatherCtx.moveTo(p.x*w,p.y*h);weatherCtx.lineTo(p.x*w-4,p.y*h+10+p.s*10);weatherCtx.stroke()}}} const scene=new THREE.Scene();scene.background=skyColor;scene.fog=new THREE.Fog(skyColor,1100*(1-weatherDef.fog*.6),3200*(1-weatherDef.fog*.65));const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.2,4000);const isSoftwareQA=new URLSearchParams(location.search).get('qa')==='1';const renderer=new THREE.WebGLRenderer({antialias:!isSoftwareQA,powerPreference:'high-performance'});window.__walkBootReady=true;renderer.setPixelRatio(isSoftwareQA?0.5:Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xd6efff,0x465b35,2*weatherDef.light*(isNight?.32:1)));const sun=new THREE.DirectionalLight(0xfff2d3,2*weatherDef.light*(isNight?.18:1));sun.position.set(400,1100,200);scene.add(sun);
 $('performance').textContent='地形素材を準備中';const materialIds=[...new Set(surfaceIds.flat())];
 const textureLoader=new THREE.TextureLoader(),textureCache=new Map();
+// Seamless display-only terrain pattern: world-space UVs share one origin across all bases.
+// The original registry paths remain the material identity; no source images are downloaded.
+function terrainPattern(path,kind){
+ const size=128,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+ const ctx=canvas.getContext('2d',{alpha:false}),frame=ctx.createImageData(size,size);
+ const id=path.toLowerCase();
+ const palette=id.includes('snow')?[195,204,203]:id.includes('sand')||id.includes('coast')?[155,143,111]:id.includes('road')||id.includes('gravel')?[112,107,93]:id.includes('rock')||id.includes('cliff')||id.includes('mountain')?[111,112,104]:id.includes('river')?[109,113,103]:id.includes('forest')?[75,102,68]:[94,119,70];
+ let seed=2166136261;for(let i=0;i<path.length;i++)seed=Math.imul(seed^path.charCodeAt(i),16777619)>>>0;
+ const phase=(seed%6283)/1000,TAU=Math.PI*2;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=x/size,v=y/size;
+  // Integer-frequency harmonics wrap perfectly on all four texture boundaries.
+  const fine=Math.sin(TAU*(7*u+3*v)+phase)*Math.sin(TAU*(5*v-2*u)+phase*.7);
+  const grain=Math.sin(TAU*(23*u+11*v)+phase)*Math.cos(TAU*(13*u-19*v));
+  const micro=Math.sin(TAU*37*u+phase)*Math.cos(TAU*41*v+phase);
+  const n=7*fine+3*grain+1.5*micro,k=(y*size+x)*4;
+  if(kind==='normal'){frame.data[k]=128;frame.data[k+1]=128;frame.data[k+2]=255;}
+  else if(kind==='roughness'){const r=Math.max(0,Math.min(255,Math.round(210+n)));frame.data[k]=frame.data[k+1]=frame.data[k+2]=r;}
+  else {for(let c=0;c<3;c++)frame.data[k+c]=Math.max(0,Math.min(255,Math.round(palette[c]+n)));}
+  frame.data[k+3]=255;
+ }
+ ctx.putImageData(frame,0,0);
+ const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+ tex.anisotropy=1;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;
+ if(kind==='color')tex.colorSpace=THREE.SRGBColorSpace;
+ return tex;
+}
 async function texture(path,color=false){
- const key=path+':'+color;
- if(!textureCache.has(key))textureCache.set(key,textureLoader.loadAsync('./objects/'+path).then(t=>{
-  // Mobile terrain budget: uniform, low-frequency surface maps rather than high-resolution motifs.
-  // Downscale all three PBR channels before first GPU upload; preserve registered source assets.
-  const cap=color?128:64;
-  if(t.image?.width>cap||t.image?.height>cap){
-   const c=document.createElement('canvas');c.width=cap;c.height=cap;
-   const context=c.getContext('2d',{alpha:false});context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
-   context.drawImage(t.image,0,0,cap,cap);
-   // The displayed terrain is deliberately fine-grained and nearly uniform,
-   // avoiding enlarged photographic motifs on large shared base faces.
-   if(color){
-    const tiny=document.createElement('canvas');tiny.width=8;tiny.height=8;
-    const tc=tiny.getContext('2d',{willReadFrequently:true});tc.drawImage(c,0,0,8,8);
-    const pixels=tc.getImageData(0,0,8,8).data;
-    let rr=0,gg=0,bb=0;
-    for(let k=0;k<pixels.length;k+=4){rr+=pixels[k];gg+=pixels[k+1];bb+=pixels[k+2];}
-    const count=pixels.length/4;rr=Math.round(rr/count);gg=Math.round(gg/count);bb=Math.round(bb/count);
-    const raw=context.getImageData(0,0,cap,cap);
-    for(let k=0;k<raw.data.length;k+=4){
-     raw.data[k]=Math.round(rr*.90+raw.data[k]*.10);
-     raw.data[k+1]=Math.round(gg*.90+raw.data[k+1]*.10);
-     raw.data[k+2]=Math.round(bb*.90+raw.data[k+2]*.10);
-    }
-    context.putImageData(raw,0,0);
-   }
-   t.image=c;t.needsUpdate=true;
-  }
-  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=1;
-  if(color)t.colorSpace=THREE.SRGBColorSpace;return t;
- }));
+ const kind=color?'color':/normal/i.test(path)?'normal':'roughness';
+ const key=path+':'+kind;
+ if(!textureCache.has(key))textureCache.set(key,Promise.resolve(terrainPattern(path,kind)));
  return textureCache.get(key);
 }
 const surfaceMaps=registeredSurfaceMaps(registryItems,[...materialIds,cliffAssetId]);
