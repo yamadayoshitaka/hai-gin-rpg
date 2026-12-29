@@ -190,17 +190,31 @@ for(const [assetId,template] of verifiedTreeAssets){
   }
  }
  if(!sites.length){console.info('Tree GLB placement skipped: no valid terrain sites',assetId);continue}
+ // Keep every canonical placement, but use one spatial batch per 256m sector.
+ // Whole-continent instancing with frustumCulled=false rendered all trees every frame.
+ const batches=new Map();
+ for(const site of sites){
+  const key=Math.floor(site.x/size)+','+Math.floor(site.z/size);
+  if(!batches.has(key))batches.set(key,[]);
+  batches.get(key).push(site);
+ }
  template.updateMatrixWorld(true);
  template.traverse(node=>{
   if(!node.isMesh||!node.geometry||!node.material)return;
   if(node.isSkinnedMesh){console.warn('Skinned tree mesh cannot be instanced safely',assetId,node.name);return}
-  const instanced=new THREE.InstancedMesh(node.geometry,node.material,sites.length);
-  const m=new THREE.Matrix4(),root=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3();
-  for(let i=0;i<sites.length;i++){
-   const p=sites[i];pos.set(p.x,p.y,p.z);rot.setFromAxisAngle(new THREE.Vector3(0,1,0),p.angle);scale.setScalar(p.scale);
-   root.compose(pos,rot,scale);m.multiplyMatrices(root,node.matrixWorld);instanced.setMatrixAt(i,m);
+  const m=new THREE.Matrix4(),root=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
+  for(const [sector,batch] of batches){
+   const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
+   instanced.name=assetId+' sector '+sector;
+   for(let i=0;i<batch.length;i++){
+    const p=batch[i];pos.set(p.x,p.y,p.z);rot.setFromAxisAngle(axis,p.angle);scale.setScalar(p.scale);
+    root.compose(pos,rot,scale);m.multiplyMatrices(root,node.matrixWorld);instanced.setMatrixAt(i,m);
+   }
+   instanced.instanceMatrix.needsUpdate=true;
+   instanced.computeBoundingSphere();
+   instanced.frustumCulled=true;
+   scene.add(instanced);
   }
-  instanced.instanceMatrix.needsUpdate=true;instanced.frustumCulled=false;scene.add(instanced);
  });
 }
 
