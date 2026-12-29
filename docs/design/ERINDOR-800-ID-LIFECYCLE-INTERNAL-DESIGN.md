@@ -1,186 +1,130 @@
-# SILVER REIGN DEV2 — エリンドル完全ID管理・登録/更新/削除 内部詳細設計 v1
-日付: 2026-12-29 / 対象: dev2-objects / 状態: **設計・未実装**
-関連: ERINDOR-800-BASE-CONNECTION-INTERNAL-DESIGN.md, ERINDOR-800-BASE-JSON-COMPATIBILITY.md
-既存 `COMMON_TERRAIN_BASE_V2` / `COMMON_TERRAIN_LAYERED_V1` の正本JSONを破壊しない。旧DEV/STAGE/PROD/MAIN/OWと削除済み旧マップビューアは変更しない。
+# SILVER REIGN DEV2 — マップ上のベース配置ID管理・登録／更新／削除 内部詳細設計 v2
+日付: 2026-12-29 / ブランチ: dev2-objects / **設計のみ、未実装**
 
-## 1. 設計原則
-- すべての永続エンティティに不変の `id`、`type`、`revision`、`lifecycleStatus` を付与する。名称・パス・配列順・座標を識別子として使わない。
-- IDは再利用禁止。更新でIDは変えずrevisionを増やす。複製時は新ID。削除後は墓標（tombstone）で再利用防止。
-- `owns` は排他的な所有関係、`references` は共有参照、`derives` は再生成可能な成果物の派生関係として区別。
-- 削除時は対象が**所有する全子孫**と、対象に**依存する専有派生物**を再帰削除。共有資産は他の生存参照がある限り残す。
-- 対象を参照する他の配置・接続があれば、参照を無効化するのではなく、関係レコードを削除・再計算・更新する。削除後のダングリング参照0を必須とする。
-- 共有マスタ自体を明示削除する場合は、そのマスタに依存する全配置・派生物を削除計画へ含める。ただし他の保護マスタへの影響や禁止スコープがあれば実行をブロックする。
-- 「全て消す」は**削除対象の依存閉包**を意味する。リポジトリ全体の共通資産や他の無関係な区画を無条件に消すことではない。
+## 0. v1からの重要な訂正
+本機能は**マップへの共通地形ベース配置のCRUD**である。操作単位は常に**配置ベース1個**。世界区画の削除、共通マスタ削除、GLB原本削除、素材ファイル削除は本機能の対象外。v1のマスタ削除・共通GLB削除の連鎖処理案は本機能には適用しない。
 
-## 2. IDの対象
-| エンティティ | ID例 | 主な依存 |
-|---|---|---|
-| 世界/大陸 | `WORLD-ERD` | sector |
-| 世界区画 | `ERD-L-0001` | base instance, road/water segment membership |
-| 共通ベース定義 | `COMMON_TERRAIN_BASE_V2` | base instanceから参照 |
-| ベース実体 | `ERD-L-0001-B-0001` | face stack, mesh build, edge membership |
-| 面レイヤースタック | `ERD-L-0001-B-0001-F-TOP` | layer |
-| 面レイヤー | `...-L-0001` | PBR/GLB参照 |
-| マップチップ定義 | `ERD_SURFACE_GRASSLAND` | 配置/材質参照 |
-| GLB/LOD/テクスチャ | `ASSET-...`, `LOD-...` | 派生関係/ファイル実体 |
-| 立体物配置 | `ERD-L-0001-I-0001` | 共通GLB参照 |
-| 共有境界 | `EDGE-...` | 両端ベースとの関係 |
-| 共有角 | `CORNER-...` | 参加ベースとの関係 |
-| 河川/道路 | `WATER-...`, `ROAD-...` | 複数区画のsegment |
-| 接続ポート | `PORT-...` | 接続対象 |
-| ビルド成果物 | `BUILD-...` | input revision/hash |
+- CREATE: 共通ベースをマップへ配置して `basePlacementId` を発行。
+- UPDATE: `basePlacementId` を維持し、位置・寸法・高さ・傾斜・面取り・6面レイヤー・配置物等を更新。
+- DELETE: `basePlacementId` を指定し、その配置に**所有従属**する全データを削除。共有定義や原本は維持。
+- 800区画は配置先の論理コンテナ。区画IDは所有者・空間検索用であり、CRUDの最小単位ではない。
 
-ID例の文字列形式は人間可読の表示ID。内部主キーは衝突しないUUIDv7等の安定IDを推奨。現存の `ERD-L-0001` 等はexternalIdとして維持し、別のcanonicalIdと一意対応させる。
+## 1. ID設計
+- `basePlacementId`: UUIDv7等の不変ID。削除後再利用不可。
+- `baseDefinitionId`: `COMMON_TERRAIN_BASE_V2` 等の共通定義参照。削除不可。
+- `sectorId`: `ERD-L-0001` 等。配置位置から求める所属区画。
+- `facePlacementId`: `basePlacementId + faceKey` から安定導出。6面 `top/front/right/back/left/bottom`。
+- `layerPlacementId`, `objectPlacementId`, `connectionId`, `portId`, `collisionInstanceId`, `derivedArtifactId`: 各配置に属する固有ID。
+- 共有エッジ/角の接続レコードは両端 `basePlacementId` を持つ。片側削除時は接続レコードを除去して相手を再計算する。
+- `assetId`, `objectMasterId`, `glbMasterId`, `pbrMasterId`: 参照専用。CRUDによる物理削除禁止。
+- 表示IDを付ける場合もcanonical IDとは別に管理。座標・ファイルパス・配列番号を主キーにしない。
 
-## 3. レコード構造
+## 2. 配置レコード
 ```json
 {
-  "id": "uuid-or-stable-id",
-  "externalId": "ERD-L-0001-B-0001",
-  "type": "terrain_base_instance",
+  "basePlacementId": "uuid-v7",
+  "baseDefinitionId": "COMMON_TERRAIN_BASE_V2",
+  "sectorId": "ERD-L-0001",
   "revision": 1,
-  "lifecycleStatus": "active",
-  "ownerId": "sector-canonical-id",
-  "schemaVersion": 1,
-  "payloadRef": "content-addressed-json",
-  "createdAt": "ISO-8601",
-  "updatedAt": "ISO-8601",
-  "deletedAt": null
+  "status": "active",
+  "transform": {"positionM":[0,0,0],"rotationDeg":0},
+  "parameters": {"widthM":10,"depthM":8,"thicknessM":2,"elevationM":5,"heightOffsetM":0,"slopeAngleDeg":12,"slopeDirectionDeg":90},
+  "geometry": {"subdivisionsX":8,"subdivisionsZ":8,"corners":{"northWestHeightM":0,"northEastHeightM":0,"southWestHeightM":0,"southEastHeightM":0,"roundingRadiusM":0,"smoothing":true},"connections":{"north":"auto","east":"auto","south":"auto","west":"auto","heightToleranceM":0.001,"seamCorrection":true},"exposedFaces":{"mode":"auto","generateSideWalls":true,"closeBottom":true,"sideMaterialId":"terrain_side","cornerFill":true}},
+  "faceLayerPlacementIds": [],
+  "objectPlacementIds": [],
+  "connectionIds": [],
+  "derivedArtifactIds": []
 }
 ```
-依存エッジ:
-```json
-{
-  "id": "relation-id",
-  "fromId": "dependent-id",
-  "toId": "dependency-id",
-  "kind": "owns|references|derives|connects",
-  "onDelete": "cascade|detach|rebuild|restrict",
-  "required": true
-}
-```
-- `owns`: owner→child、`cascade`。子はownerを1つだけ持つ。
-- `references`: dependent→shared dependency、原則`detach`/必要参照なら`restrict`。マスタを削除する場合はdependent側を削除/再配置して整合させる。
-- `derives`: derived→source、`rebuild`。source更新で成果物を無効化、source削除で専有派生成物を削除。
-- `connects`: 両端IDを持つ接続関係。端点削除時は接続レコードを削除して相手側の接続ポート/境界キャッシュを再生成。
-- `required=true` の参照を切断したままactiveに残すことは禁止。
+これは**配置レコード案**であり、既存の共通ベースJSON本体の変更ではない。共通レイヤー `COMMON_TERRAIN_LAYERED_V1` は面別 `regionUV`、`pbr_surface/instanced_object/environment/collision/walkability/destruction` を維持。
 
-## 4. 登録 (CREATE)
-1. ID採番と外部IDの一意性を検査。IDが墓標に存在したら拒否。
-2. 既存の共通ベース/素材スキーマと型・寸法・面レイヤーを検証。
-3. ownerId存在、共有参照の存在と承認状態、循環所有なし、禁止ブランチ参照なしを検査。
-4. トランザクションでエンティティ・依存エッジ・監査ログを一括書込。
-5. 接続グラフ/地形/LOD/レンダラ成果物を非同期再生成キューへ追加（登録そのものと公開を分離）。
-6. 重複リクエストは `idempotencyKey` で同一結果を返す。
-
-## 5. 更新 (UPDATE)
-- `PATCH /entities/{id}` は `expectedRevision` 必須。競合は409相当として拒否。
-- ID、canonicalId、既存外部IDは変更不可。名前、配置、寸法、四隅標高、面別レイヤー、参照関係はrevision増分で更新。
-- 依存エッジの変更も同一トランザクション。共有ベース定義更新時は逆参照を辿り全依存ベース・接続・LOD・衝突を再生成対象へ。
-- 更新による削除・追加は差分計算し、不要な専有派生物だけ失効/回収。元のGLB等の共有マスタを上書き削除しない。
-- `geometryHash` と `contentHash` で差分ビルド。更新が失敗したら旧revisionを維持。
-
-## 6. 削除 (DELETE) — 完全依存削除
-### 6.1 2段階
-1. `POST /deletion-plans`: 対象IDから依存閉包を計算し、削除/切断/再構築/ブロックの一覧と影響件数を出力。
-2. `POST /deletion-plans/{planId}/commit`: 対象revision、グラフrevision、権限、保護資産、実行許可を再検証して一括適用。
-- 画面でのプレビューと確定操作を分離する。自動バッチは許可済みスコープ内のみ実行。
-- 削除計画には `planHash` と有効期限を持たせ、途中で依存が変われば再計画。
-
-### 6.2 依存閉包
+## 3. 所有依存グラフ
 ```text
-planDelete(rootId):
-  assertExistsAndAuthorized(rootId)
-  deleteSet = {rootId}
-  repeat:
-    for each entity in deleteSet:
-      add all children reachable via owns
-      add exclusively-owned derived artifacts via derives
-      inspect reverse required references
-      for every reverse reference:
-        if dependent is inside deleteSet: continue
-        if dependent is deletable in same authorized scope:
-          add dependent if its mandatory dependency is being removed
-        else if relationship permits safe detach/rebuild:
-          schedule detach/rebuild
-        else: mark BLOCKED
-      schedule removal of connects edges touching deleteSet
-  until fixed point
-  for each shared asset:
-    if active external references remain: retain
-    else if exclusively owned by deleteSet and not protected: garbage-collect
-  detect protected roots, cross-branch, cycles, live builds
-  return orderedPlan(deleteSet,detachSet,rebuildSet,retainSet,blockedSet)
+Map
+ └─ Sector（配置先）
+     └─ BasePlacement ID = B（CRUDルート）
+         ├─ FacePlacement(B,top/front/right/back/left/bottom)
+         │   └─ LayerPlacement / face-bound object instances
+         ├─ ObjectPlacement / vegetation placement
+         ├─ CollisionInstance / walkability / destruction state
+         ├─ LocalPort / local road/river segment
+         └─ DerivedMesh / LOD / PBR bake / local cache
+B ── references ──> COMMON_TERRAIN_BASE_V2 (維持)
+B ── references ──> GLB / PBR / object registry (維持)
+B ── connects ────> adjacent BasePlacement C (Cは維持)
 ```
-- `owns` の閉包は全件削除。参照先が別のオーナーに所有される共有GLB等は**参照を解除して保持**。
-- マスタ削除で必須参照を持つ他区画が影響を受ける場合、削除範囲を明示して依存配置を連鎖削除するか、権限外ならブロック。黙って欠損状態を作らない。
-- `EDGE`/`CORNER` は複数ベースの共有関係。片側ベース削除時は接続関係を消し、残る側の露出面/角埋めを再構築する。共有エンティティそのものは残存参照に応じ再利用/回収。
-- `WATER`/`ROAD` のグローバル路線マスタは保持し、削除区画に属するsegment/portのみ削除。全路線削除の明示要求なら全依存segmentを削除。
-- 永続状態 `damaged/destroyed/harvested/repaired` は削除されるインスタンスに従属して削除するが、独立した監査履歴は保持。
+- `ownedByBasePlacementId=B` の全レコードが削除閉包に入る。依存の深さに上限を設けない。
+- 配置Bを参照する**配置専用**接続・派生物は無効化・削除・再構築する。共有GLB原本等は絶対に削除閉包へ入れない。
+- `BasePlacement C` はBの子ではない。Cの接続・露出面・法線・衝突・LODだけを更新する。
+- B上のオブジェクト配置は削除するが、オブジェクトマスタは維持。
+- Bにまたがる河川・道路はBに属する局所セグメント/ポートを除去し、グローバルな河川・道路定義は維持。接続断のQAを行う。
 
-### 6.3 物理ファイル回収
-- DB/JSONの論理削除を先に確定し、GLB/LOD/PBR/テクスチャ/キャッシュ/Actions成果物は `artifactId` と参照カウントで回収候補を作る。
-- `contentHash` で共有する物理ファイルは**生存参照数0かつ保護対象外**のときのみ削除。
-- Gitの履歴は書き換えない。Git管理ファイルの削除は新コミットとして記録。公開成果物の削除は次回正常ビルド/公開で反映。
-- 実ファイル回収失敗時は `pending_gc` を記録し再試行。メタデータとの不整合を隠さない。
+## 4. 登録
+1. `baseDefinitionId` が共通レジストリに存在することを検証。
+2. 配置位置/寸法/回転/標高/面レイヤー/参照素材を検証。
+3. 新しい `basePlacementId` を発行し、所有子レコードに同IDを付与。
+4. 空間索引から隣接ベースを検出し、共有エッジ/角と接続ポートを生成。
+5. 接合・面取り・法線・UV・衝突・LODを検証し、マップの保存スナップショットを更新。
+6. `idempotencyKey` による二重登録防止。
 
-## 7. 一貫性・障害対応
-- 実行前に影響範囲ロック/楽観的revision照合。メタデータの登録/更新/論理削除は原子的。
-- JSON/GitHubはDBトランザクションを直接持たないため、**manifestスナップショットを一度に更新**するか、staging→検証→commit→reconcileのジャーナル方式を使う。複数ファイル更新が完全原子的であると偽らない。
-- 削除の論理commit後に派生成果物再構築・GCを実行。失敗したら `pending_reconcile` にして再実行可能にする。
-- 削除済みIDへの参照は即座に拒否。undoは新revisionによる復元操作で、同一IDの墓標再利用とは区別。
-- 全操作にactor, timestamp, requestId, planHash, before/after revision, changedIds, outcomeを監査記録。
+## 5. 更新
+- `basePlacementId` をキーに `expectedRevision` と一致する場合のみ更新。IDは不変。
+- 位置/サイズ変更により所属区画が変わっても同一配置IDを維持し、sectorIdと空間索引を更新。
+- 面レイヤーの追加・削除は当該ベースの所有子に限定。隣接する接続は差分再構築。
+- 共通GLB/PBR/ベース定義を更新するのではなく、**配置側の参照・パラメータを更新**。
+- 検証失敗時は変更を確定せず旧revisionを保持。
 
-## 8. API案
+## 6. 削除 — 配置ベース1個に限定
 ```text
-POST   /entities                     register
-PATCH  /entities/{id}                update(expectedRevision)
-GET    /entities/{id}/dependencies   forward/reverse graph
-POST   /deletion-plans               dry-run + impact
-POST   /deletion-plans/{id}/commit   commit approved plan
-GET    /operations/{id}              status/reconciliation
-POST   /integrity-check             orphan/dangling/ownership audit
+deleteBasePlacement(basePlacementId, expectedRevision):
+  B = lookupActivePlacement(basePlacementId)
+  assertRevisionAndAuthorization(B)
+  owned = recursiveDescendants(ownerBasePlacementId=B.id)
+  touching = connectionsAndPortsTouching(B.id)
+  adjacent = survivingNeighborPlacementIds(touching)
+  plan = {delete: [B, ...owned, ...touching],
+          rebuild: adjacent,
+          preserve: [allSharedMasters, allOtherBasePlacements]}
+  validatePlanNoMasterOrNeighborDeletion(plan)
+  stageNewMapSnapshot(plan)
+  validateNoDanglingPlacementReferences()
+  validateNeighborSeamsAndPorts()
+  commitMapSnapshotAtomically()
+  enqueueGarbageCollection(placementOwnedDerivedArtifactsOnly)
+  recordAuditAndTombstone(B.id)
 ```
-これは**内部API契約案**であり、現在稼働するHTTP APIではない。
+- `owned` には6面レイヤー、植生/建物等の配置、専有メッシュ、LOD、衝突、破壊状態、局所キャッシュを含める。
+- 接続先のCは**削除しない**。CのB向きの接続情報を取り消し、露出面/角埋めを再計算する。
+- 他ベースも参照する物理キャッシュは生存参照があれば保持。GLB原本・共通テクスチャは常に保持。
+- 削除対象の局所キャッシュ回収が未完了なら `pending_gc` として追跡。完了を偽装しない。
 
-## 9. QA・受入条件
-| ケース | 必須結果 |
-|---|---|
-| ベース1件削除 | 6面レイヤー・専有LOD/衝突・配置は削除、共有GLBは保持 |
-| 区画1件削除 | 配下の全ベース/パッチ/配置/専有派生物削除、隣接境界再構築 |
-| 共通GLB削除 | 全逆参照を検出、許可範囲内なら依存配置も削除、保護範囲ならブロック |
-| 河川segment削除 | 両端ポート/接続を更新、残存水路の欠落をQA |
-| 共有素材更新 | 依存成果物のみ再生成、ID不変 |
-| 重複登録 | 拒否または同一idempotencyKeyの結果再利用 |
-| revision競合 | 更新・削除を拒否し再計画 |
-| 所有循環 | 登録拒否 |
-| 処理途中障害 | ジャーナルから再開しダングリング参照0 |
-| 旧ブランチ/保護資産 | 変更・削除をブロック |
-| 800区画全体 | 孤立所有0、ダングリング参照0、重複ID0 |
-- 自動回帰は最大5回。品質ゲートの緩和禁止。
-- 削除完了条件は `metadataCommitted && graphValid && dependentRebuildPassed && gcStatusRecorded`。物理GCが未完了なら完了と表示しない。
+## 7. トランザクション・安全性
+- `planDeleteBasePlacement` で対象B、所有子数、接続数、隣接再構築数をdry-run表示。
+- `commitDeleteBasePlacement` でID、revision、graphRevision、planHashを再検証。
+- GitHub上の複数ファイル更新は原子的でないため、単一マップmanifestの新revisionをstaging→検証→commitで切替え、派生物はジャーナルに基づいて後追い再構築する設計。
+- 旧DEV等への書込を禁止。監査ログと削除ID墓標を保持。復元は明示操作のみ。
+- UIの削除確認は**ベース1個**を対象にし、関連配置データの削除件数と隣接再構築件数を表示。
 
-## 10. 実装モジュール案
+## 8. 内部API契約（新規案、未実装）
 ```text
-dev2-modules/objects/erindor-lifecycle/
-  schemas/entity.schema.json
-  schemas/relation.schema.json
-  id-registry.mjs
-  dependency-graph.mjs
-  create-update.mjs
-  delete-planner.mjs
-  delete-committer.mjs
-  artifact-gc.mjs
-  integrity-gate.mjs
-  operation-journal.mjs
-  tests/*.test.mjs
+POST   /map/base-placements
+PATCH  /map/base-placements/{basePlacementId}
+POST   /map/base-placements/{basePlacementId}/delete-plan
+DELETE /map/base-placements/{basePlacementId}?expectedRevision=N&planHash=...
+GET    /map/base-placements/{basePlacementId}/dependencies
+POST   /map/base-placements/integrity-check
 ```
-- 既存オブジェクト一覧・共通ベース・GLBレジストリと統合する際は、先に現行registryのID/ファイル構造を監査し、既存IDを変更しない移行表を作る。
-- 本設計は実装・CI・公開を行ったという意味ではない。
 
-## 11. 次の工程
-1. 現行registry/ベース/面レイヤー/GLB成果物の実IDを監査しIDマッピングを作る。
-2. 正規化されたentity/relationスキーマと依存グラフ検証器を実装。
-3. 登録・更新・削除計画dry-runと保護資産ゲートを実装。
-4. 依存閉包削除・ジャーナル・参照カウントGCを実装。
-5. 800区画データに適用し、削除/復元/障害/競合の回帰テストを実施。
+## 9. 必須テスト
+- Bを登録→6面子レコードがBに所有され、共通GLBは参照のみ。
+- Bを移動/回転/寸法変更→ID不変、revision増加、旧接続を消し新接続を生成。
+- B削除→全所有子が消える、Bを参照する配置レコード0、共有GLB/マスタは残る。
+- B削除→隣接Cは残り、接続・側面・LODが再計算される。
+- B削除→B上の樹木配置は消えるが、樹木の共通マスタは残る。
+- B削除→道路/河川のB側局所ポートが消え、残存側の切断を検出。
+- 競合revision、処理中断、二重削除、所有循環、共有キャッシュを検証。
+- 800区画全体で配置ID重複0、参照切れ0、誤マスタ削除0、未修復接合0。
+- 自動回帰最大5回、品質基準を緩和しない。
+
+## 10. 実装状況
+設計書の訂正のみ完了。配置CRUDエンジン、依存削除実装、800区画への適用、CI、公開は未実施。既存マスタ・GLB・配置データは今回削除していない。
