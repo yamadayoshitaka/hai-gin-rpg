@@ -26,6 +26,17 @@ for item in rows:
         # Newly registered CC0 candidates are also inactive until full photoreal review.
         # Old prototypes may still carry active=True; neither is 2D-placeable.
         assert item.get('registrationReady') is not True, ident
+        if item.get('assetType')=='terrain_base':
+            # Terrain bases are single candidate GLBs, not three-LOD map tile sets.
+            # Temporary inspection placement is not formal photoreal approval.
+            assert item.get('approved') is False and item.get('photorealApproved') is False, ident
+            model=item.get('candidateModel')
+            assert isinstance(model,str) and model.endswith('.glb'), ident
+            asset=(root/model).resolve()
+            assert asset.is_relative_to(root) and asset.is_file(), ident
+            raw=asset.read_bytes()
+            assert len(raw)>=12 and raw[:4]==b'glTF' and struct.unpack('<II',raw[4:12])==(2,len(raw)), ident
+            continue
         if item.get('temporaryApproval') is True and item.get('placementReady') is True and item.get('modelAvailability') == 'verified':
             # Temporary map tiles have verified GLB LODs but no legacy candidateMetadata.
             # This does not grant formal photorealistic approval.
@@ -42,15 +53,6 @@ for item in rows:
                 raw=physical.read_bytes()
                 assert len(raw)>=12 and raw[:4]==b'glTF', (ident,level)
                 assert struct.unpack('<II',raw[4:12])==(2,len(raw)), (ident,level)
-            continue
-        if item.get('assetType')=='terrain_base':
-            assert item.get('placementReady') is False and item.get('approved') is False, ident
-            model=item.get('candidateModel')
-            assert isinstance(model,str) and model.endswith('.glb'), ident
-            asset=(root/model).resolve()
-            assert asset.is_relative_to(root) and asset.is_file(), ident
-            raw=asset.read_bytes()
-            assert len(raw)>=12 and raw[:4]==b'glTF' and struct.unpack('<II',raw[4:12])==(2,len(raw)), ident
             continue
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
