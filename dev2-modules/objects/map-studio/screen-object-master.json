@@ -696,6 +696,13 @@
       "label": "共通地形ベース検査",
       "components": [],
       "registrationStatus": "registered-inspection-only"
+    },
+    {
+      "id": "objects/map-tiles/common-terrain-base/provisional-placement",
+      "path": "map-tiles/common-terrain-base/provisional-placement.html",
+      "label": "面別2D配置検査",
+      "components": [],
+      "registrationStatus": "registered-inspection-only"
     }
   ]
 }
