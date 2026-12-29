@@ -208,7 +208,7 @@ function initialiseSwimRig(){
   swimRig.active=swimming&&canSwim;
  }
  const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
-let currentHP=100;const maxHP=100;let waterVitals={stamina:100,air:30,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
+let currentHP=100;const maxHP=100;let deathCause=null;let waterVitals={stamina:100,air:30,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
 const diveControl=$('dive-control');
 diveControl.addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;diveControl.setPointerCapture(e.pointerId)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl.addEventListener(type,()=>{diveHeld=false});
@@ -259,7 +259,7 @@ function animate(){
   if(avatarY===targetY&&verticalSpeed<0){
    const drop=(fallStartY??priorY)-targetY;
    if(drop>0.8&&currentHP>0)landingTimer=Math.max(landingTimer,0.6);
-   if(drop>2){currentHP=Math.max(0,currentHP-Math.ceil((drop-2)*9));downTimer=Math.max(downTimer,1.4);}
+   if(drop>2){currentHP=Math.max(0,currentHP-Math.ceil((drop-2)*9));if(currentHP===0)deathCause='fall';downTimer=Math.max(downTimer,1.4);}
    verticalSpeed=0;fallStartY=null;
   }
  }else{avatarY=targetY;verticalSpeed=0;fallStartY=null;}
@@ -267,6 +267,7 @@ function animate(){
  const submerged=Boolean(avatarRoot)&&swimming&&avatarY+faceHeight<waterSurfaceY-.20;
  waterVitals=stepWaterVitals({...waterVitals,hp:currentHP},{dt:Math.min(dt,1),swimming,submerged,exerting:isMoving});
  currentHP=waterVitals.hp;
+ if(currentHP===0&&deathCause===null)deathCause=submerged?'drown':'other';
  downTimer=Math.max(0,downTimer-dt);
  landingTimer=Math.max(0,landingTimer-dt);
  const h=avatarY;
@@ -282,7 +283,7 @@ function animate(){
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
-    const deathClip=actionClips.drown?'drown':actionClips.death?'death':null;
+    const deathClip=deathCause==='drown'&&actionClips.drown?'drown':actionClips.death?'death':null;
     if(deathClip)playCommanderAction(deathClip);
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(swimming){
