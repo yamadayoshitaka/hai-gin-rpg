@@ -22,3 +22,10 @@ test('death underwater preserves depth rather than teleporting to surface',()=>{
  const r=stepDive({...state,y:-11,dt:0.1,diving:false,alive:false});
  assert.equal(r.y,-11);assert.equal(r.submerged,true);
 });
+
+test('exhausted swimmer sinks even without dive input and remains above seabed',()=>{
+ let y=-6.38,r;
+ for(let i=0;i<1000;i++){r=stepDive({...state,y,dt:0.1,diving:false,exhausted:true});y=r.y}
+ assert.equal(r.y,-17.85);
+ assert.equal(r.submerged,true);
+});
