@@ -207,22 +207,11 @@ test('PBR boundary diagnosis: fixed surface batches bypass curved material selec
  assert.ok(c.terrain.some(g=>g.assetId==='b'&&!g.surfaceRole));
 });
 
-test('viewer uses curved atlas for ground and fixed atlas only for seam overlays',()=>{
- const viewer=readFileSync(new URL('./scene.mjs',import.meta.url),'utf8');
- assert.match(viewer,/const blendedMaterial=terrainBlendMaterial\(compiled,landMaterials,null,null,own\)/);
- assert.match(viewer,/mesh\.userData\.surfaceRole==='ground'\)\{mesh\.material=blendedMaterial/);
- assert.match(viewer,/mesh\.userData\.surfaceRole==='seam'/);
- assert.match(viewer,/terrainBlendMaterial\(compiled,landMaterials,id,blendedMaterial,own\)/);
-});
-
-test('four-way seam overlays have stable priority draw order and do not write depth',()=>{
+test('terrain seam overlay priority is preserved without requiring retired scene.mjs',()=>{
  const assets=mapPreviewObjects({items:[row('grass'),{...row('meadow'),seamOverlayPriority:10},row('stone')]});
  const compiled=compilePlacements([p('grass',0,0,0),p('meadow',1,0,0),p('stone',0,1,0),p('grass',1,1,0)],assets,{width:2,height:2,cellSizeM:2});
  const meadow=compiled.terrain.find(g=>g.surfaceRole==='seam'&&g.assetId==='meadow');
  assert.equal(meadow?.seamOverlayPriority,10);
- const viewer=readFileSync(new URL('./scene.mjs',import.meta.url),'utf8');
- assert.match(viewer,/mesh\.renderOrder=100\+Math\.max\(0,Number\(g\.seamOverlayPriority\)\|\|0\)/);
- assert.match(viewer,/atlas\.depthWrite=false/);
 });
 
 test('registered road edge feather preserves road core and limits blending to 8cm',()=>{
