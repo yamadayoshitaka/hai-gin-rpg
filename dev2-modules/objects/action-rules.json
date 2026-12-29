@@ -434,6 +434,39 @@
       "guards": [],
       "transition": {},
       "uiAction": true
+    },
+    "fall": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "land": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "swim": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
     }
   }
 }
