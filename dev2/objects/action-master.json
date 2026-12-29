@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "actions": [
+    {
+      "id": "sit",
+      "label": "座る",
+      "category": "interaction",
+      "requestedState": "occupied"
+    },
+    {
+      "id": "stand",
+      "label": "立つ",
+      "category": "interaction",
+      "requestedState": "unoccupied"
+    },
+    {
+      "id": "lift",
+      "label": "持ち上げる",
+      "category": "manipulation",
+      "requestedState": "held"
+    },
+    {
+      "id": "place",
+      "label": "置く",
+      "category": "manipulation",
+      "requestedState": "released"
+    },
+    {
+      "id": "drag",
+      "label": "引きずる",
+      "category": "manipulation",
+      "requestedState": "dragging"
+    },
+    {
+      "id": "push",
+      "label": "押す",
+      "category": "manipulation",
+      "requestedState": "moving"
+    },
+    {
+      "id": "throw",
+      "label": "投げる",
+      "category": "manipulation",
+      "requestedState": "released"
+    },
+    {
+      "id": "strike",
+      "label": "攻撃する",
+      "category": "combat",
+      "requestedState": null
+    },
+    {
+      "id": "open",
+      "label": "開ける",
+      "category": "interaction",
+      "requestedState": "open"
+    },
+    {
+      "id": "close",
+      "label": "閉める",
+      "category": "interaction",
+      "requestedState": "closed"
+    },
+    {
+      "id": "inspect",
+      "label": "調べる",
+      "category": "inspection",
+      "requestedState": null
+    },
+    {
+      "id": "select_floor",
+      "label": "階数選択",
+      "category": "interaction",
+      "requestedState": null
+    },
+    {
+      "id": "combat_idle",
+      "label": "戦闘待機",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "combat_idle",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "combat_walk",
+      "label": "戦闘移動",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "combat_walk",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "idle",
+      "label": "待機",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "idle",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "walk",
+      "label": "歩行",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "walk",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "run",
+      "label": "走る",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "run",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "slash_down",
+      "label": "縦斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "slash_down",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "slash_diag",
+      "label": "斜め斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "slash_diag",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "thrust",
+      "label": "突き",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "thrust",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "sword_guard",
+      "label": "防御",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "sword_guard",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "parry",
+      "label": "パリィ",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "parry",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "arena_evade",
+      "label": "回避",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "arena_evade",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "hit_react",
+      "label": "被弾",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "hit_react",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "down",
+      "label": "ダウン",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "down",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "recover",
+      "label": "起き上がり",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "recover",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "draw_sword",
+      "label": "抜刀",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "draw_sword",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "sheathe_sword",
+      "label": "納刀",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "sheathe_sword",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "jump_slash",
+      "label": "ジャンプ斬り",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "jump_slash",
+      "loop": false,
+      "contactVerified": false
+    },
+    {
+      "id": "toggle_water_audio",
+      "label": "流水音の再生・停止",
+      "category": "audio",
+      "requestedState": null
+    },
+    {
+      "id": "set_walk_speed",
+      "label": "歩行速度設定",
+      "category": "locomotion",
+      "requestedState": null
+    },
+    {
+      "id": "reload_map_viewer",
+      "label": "3Dマップ再試行",
+      "category": "navigation",
+      "requestedState": null
+    },
+    {
+      "id": "start_walk_test",
+      "label": "歩行試験開始",
+      "category": "locomotion",
+      "requestedState": null
+    },
+    {
+      "id": "select_test_avatar",
+      "label": "テスト人物モデル選択",
+      "category": "inspection",
+      "requestedState": null
+    },
+    {
+      "id": "open_map_editor",
+      "label": "2Dマップ編集に戻る",
+      "category": "navigation",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_add",
+      "label": "世界階層追加",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_save",
+      "label": "世界階層保存",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_export",
+      "label": "世界階層JSON出力",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "hierarchy_import",
+      "label": "世界階層JSON読込",
+      "category": "world_hierarchy",
+      "requestedState": null
+    },
+    {
+      "id": "open_compiled_map",
+      "label": "登録マップを3D表示",
+      "category": "navigation",
+      "requestedState": null
+    },
+    {
+      "id": "map_editor_toggle_edit_lock",
+      "label": "2D編集ロック切替",
+      "category": "map_editor",
+      "requestedState": "toggle_edit_locked",
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_category",
+      "label": "分類",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_asset",
+      "label": "配置オブジェクト",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_mode",
+      "label": "操作",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_transform",
+      "label": "高さ",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_cell",
+      "label": "配置セル",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_undo",
+      "label": "元に戻す",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_save",
+      "label": "保存",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_preview",
+      "label": "3D表示",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_clear",
+      "label": "全配置削除",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index"
+    },
+    {
+      "id": "map_editor_export_map",
+      "label": "区画2DをJSON出力",
+      "category": "map_editor",
+      "requestedState": null,
+      "screenId": "objects/map-studio/index",
+      "name": "2D配置原本出力"
+    },
+    {
+      "id": "open_nature_review",
+      "label": "自然物品質承認へ",
+      "category": "navigation",
+      "access": "candidate-review",
+      "screenId": "objects/registry"
+    },
+    {
+      "id": "export_nature_review",
+      "label": "自然物品質確認要求のJSON出力",
+      "category": "object_review",
+      "access": "candidate-review",
+      "screenId": "objects/review"
+    },
+    {
+      "id": "fall",
+      "label": "落下",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "fall",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "land",
+      "label": "着地",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "land",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "swim",
+      "label": "泳ぎ",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "swim",
+      "loop": true,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "drown",
+      "label": "溺死",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "drown",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    }
+  ],
+  "policy": {
+    "objectBindingsSeparate": true,
+    "conditionsSeparate": true,
+    "physicalEventsDerivedFromSimulation": true,
+    "recursiveExecution": false,
+    "locomotion": {
+      "idleAction": "idle",
+      "walkAction": "walk",
+      "runAction": "run",
+      "walkThresholdMps": 0.08,
+      "runThresholdMps": 5.5,
+      "runEnabled": false,
+      "animationBindingsSeparate": true,
+      "physicsAuthoritative": true
+    },
+    "personPreview": {
+      "defaultAction": "combat_idle",
+      "returnToAction": "combat_idle",
+      "motionIdSource": "common_action_master",
+      "unregisteredClip": "reject",
+      "previewOnly": true
+    }
+  }
+}
