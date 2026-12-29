@@ -6,6 +6,7 @@ import argparse, hashlib, json
 from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
+from scipy.interpolate import RBFInterpolator
 from audit_anatomy_glb_v4 import glb, read
 from numeric_core import pack, directions
 
@@ -47,19 +48,47 @@ def scalp_width_follow(body, delta, vertices):
     return out,{"scalp_samples":int(scalp.sum()),"slope":float(a),
                 "offset_m":float(c),"maximum_scalp_residual_m":error}
 
+def smooth_attachment_field(body, deltas, global_field):
+    """One continuous field across independent parts; fit actual head targets.
+    Local forehead fields decay outside the sampled region. The old nonzero
+    attachment eligibility test is retained so unrelated parts stay unbound.
+    """
+    mask=body[:,1]>float(body[:,1].max())-.27
+    v=body[mask].astype(float);center=v.mean(0);scale=.035
+    if len(v)<100:raise ValueError("Insufficient head surface samples")
+    idx=np.floor((v-v.min(0))/.012).astype(int)
+    _,inv=np.unique(idx,axis=0,return_inverse=True);counts=np.bincount(inv)
+    def avg(a):
+        return np.stack([np.bincount(inv,weights=a[:,i])/counts for i in range(a.shape[1])],axis=-1)
+    centers=avg(v)
+    e=np.column_stack([x[mask] for x in deltas])
+    field=RBFInterpolator((centers-center)/scale,avg(e),kernel="gaussian",
+                          epsilon=1.,degree=1 if global_field else -1,smoothing=.03)
+    err=np.linalg.norm((field((v-center)/scale)-e).reshape(-1,2,3),axis=2)
+    rms=float(np.sqrt(np.mean(err**2)));mx=float(err.max())
+    if not np.isfinite([rms,mx]).all() or rms>.001 or mx>.006:
+        raise ValueError("Smooth attachment approximation exceeds source-fit tolerance")
+    def follow(vertices):
+        pred=np.concatenate([field((vertices[i:i+4096]-center)/scale)
+                             for i in range(0,len(vertices),4096)],axis=0)
+        return [pred[:,:3],pred[:,3:]]
+    return follow,{"source_samples":int(len(v)),"voxel_samples":int(len(centers)),
+                   "rms_source_fit_m":rms,"maximum_source_fit_m":mx,
+                   "global_affine_tail":bool(global_field)}
+
 def complete(source,output,report):
     source,output,report=map(Path,(source,output,report))
     if len({p.resolve() for p in (source,output,report)})!=3 or output.exists() or report.exists():
         raise ValueError("Use new, separate output and report paths")
     original=digest(source);doc,b=glb(source);buf=bytearray(b)
     schema=doc["extras"]["v4_numeric_schema"]
-    if schema.get("compatibility_extension") in ("face-controls-v1","face-controls-v2"):
+    if schema.get("compatibility_extension") in ("face-controls-v1","face-controls-v2","face-controls-v3"):
         raise ValueError("Use the original protected pre-extension numeric common GLB")
     defs=schema["controls"]
     meshes={n["name"]:doc["meshes"][n["mesh"]] for n in doc["nodes"] if "mesh" in n}
     pos={n:read(doc,b,m["primitives"][0]["attributes"]["POSITION"]).astype(float) for n,m in meshes.items()}
     body=pos["ContinuousBody"];tree=cKDTree(body)
-    registered={};skipped={};transfer_evidence={}
+    registered={};skipped={};transfer_evidence={};smooth_evidence={}
     used={(n,t) for a in defs.values() if a["type"]=="morph" for n in a["nodes"] for t in a["targets"]}
     def register(key,nodes,targets,group,method):
         if key in defs:return
@@ -92,20 +121,39 @@ def complete(source,output,report):
             if any(abs(bm.get("weights",[0.]*len(names))[names.index(t)])>1e-8 for t in targets):
                 skipped[key]="nonneutral master identity";return
             deltas=[read(doc,b,bm["primitives"][0]["targets"][names.index(t)]["POSITION"]) for t in targets]
+            field,field_receipt=smooth_attachment_field(body,deltas,key in ("head_width","head_height","head_depth","neck_length"))
+            smooth_evidence[key]={**field_receipt,"nodes":[]}
             for n,m in meshes.items():
                 if n in nodes or n=="ContinuousBody":continue
                 if not n.startswith(("Eyeball_","Eyebrow_","Lashes_","Hair_","Lower_Tooth_","Upper_Tooth_","Tongue")):continue
                 if any(t in m.get("extras",{}).get("targetNames",[]) for t in targets):continue
+                # Preserve the prior eligibility only; no discontinuous
+                # nearest-neighbor interpolation enters the new target.
+                dist,idx=tree.query(pos[n],k=4)
+                w=1/np.maximum(dist,1e-5)**2;w/=w.sum(1,keepdims=True)
+                eligibility=[np.einsum("ij,ijk->ik",w,x[idx]) for x in deltas]
+                if min(np.max(np.abs(x)) for x in eligibility)<=1e-7:continue
                 if key=="head_width" and n.startswith("Hair_"):
                     pairs=[scalp_width_follow(body,x,pos[n]) for x in deltas]
                     follow=[a for a,_ in pairs]
                     transfer_evidence[n]={"control":key,"method":"scalp_affine_width",
                                           "endpoints":[r for _,r in pairs]}
                 else:
-                    dist,idx=tree.query(pos[n],k=4)
-                    w=1/np.maximum(dist,1e-5)**2;w/=w.sum(1,keepdims=True)
-                    follow=[np.einsum("ij,ijk->ik",w,x[idx]) for x in deltas]
-                if min(np.max(np.abs(x)) for x in follow)<=1e-7:continue
+                    follow=field(pos[n])
+                    smooth_evidence[key]["nodes"].append(n)
+                if min(np.max(np.abs(x)) for x in follow)<=1e-7:
+                    raise ValueError("Empty replacement attachment "+key+":"+n)
+                p=m["primitives"][0];tri=read(doc,b,p["indices"]).reshape(-1,3)
+                cr,ar=directions(tri,pos[n]);ok=ar>5e-11
+                # Guard the full represented endpoint geometry, including all
+                # pre-existing neutral weights as the numeric applier does.
+                q0=pos[n].copy()
+                for j,w in enumerate(m.get("weights",[])):
+                    if w:q0+=w*read(doc,b,p["targets"][j]["POSITION"])
+                for x in follow:
+                    nc,na=directions(tri,q0+x)
+                    if np.any(np.sum(cr[ok]*nc[ok],axis=1)<0) or np.any(na[ok]<.32*ar[ok]):
+                        raise ValueError("Unsafe replacement attachment "+key+":"+n)
                 for t,x in zip(targets,follow):append_delta(doc,buf,m,t,x)
                 nodes.append(n)
         register(key,nodes,targets,group,"native_target_and_attachment_transfer" if attach else "native_target")
@@ -175,7 +223,7 @@ def complete(source,output,report):
                 else:a=np.zeros_like(q);a[:,axis]=.0005*fall
                 if np.max(np.abs(a))>1e-7:ds[n]=a
             if eye in ds and "ContinuousBody" in ds:generated("globe_"+s+"_"+key,"目",ds)
-    doc["extras"]["v4_numeric_schema"]["compatibility_extension"]="face-controls-v2"
+    doc["extras"]["v4_numeric_schema"]["compatibility_extension"]="face-controls-v3"
     if digest(source)!=original:raise ValueError("Original changed")
     output.parent.mkdir(parents=True,exist_ok=True)
     tmp=output.with_suffix(".tmp.glb")
@@ -190,7 +238,7 @@ def complete(source,output,report):
     finally:
         tmp.unlink(missing_ok=True)
     evidence={"source_sha256":original,"output_sha256":digest(output),"original_unchanged":True,
-              "control_count":len(defs),"new_control_count":len(registered),"registered":registered,"skipped":skipped,"attachment_transfer":transfer_evidence,
+              "control_count":len(defs),"new_control_count":len(registered),"registered":registered,"skipped":skipped,"attachment_transfer":transfer_evidence,"smooth_transfer":smooth_evidence,
               "mesh_count":a["meshes"],"bone_count":a["bones"],"triangle_count":a["triangles"],"structural_errors":a["errors"],
               "fit_verified":False,"approved":False}
     report.write_text(json.dumps(evidence,ensure_ascii=False,indent=2))

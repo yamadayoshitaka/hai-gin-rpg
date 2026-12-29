@@ -19,8 +19,8 @@ def installed_base(source,cache):
     doc,b=glb(source)
     extension=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")
     del doc,b
-    if extension=="face-controls-v2":return source
-    if extension=="face-controls-v1":raise ValueError("Unsafe legacy face-controls-v1; install the original protected common GLB")
+    if extension=="face-controls-v3":return source
+    if extension in ("face-controls-v1","face-controls-v2"):raise ValueError("Legacy attachment transfer; install the original protected common GLB")
     version=digest(ROOT/"numeric"/"complete_face_controls.py")[:12]
     fingerprint=digest(source)
     root=Path(cache)/f"{fingerprint}-{version}";root.mkdir(parents=True,exist_ok=True)
