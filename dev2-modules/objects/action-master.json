@@ -384,6 +384,39 @@
       "category": "object_review",
       "access": "candidate-review",
       "screenId": "objects/review"
+    },
+    {
+      "id": "fall",
+      "label": "落下",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "fall",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "land",
+      "label": "着地",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "land",
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
+    },
+    {
+      "id": "swim",
+      "label": "泳ぎ",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "swim",
+      "loop": true,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
     }
   ],
   "policy": {
