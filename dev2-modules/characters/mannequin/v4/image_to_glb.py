@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Chat/CLI image-only entry point. Install V4_COMMON_GLB once; submit images only.
+Internal profiles, derived common mesh, GLB exports and reports are batch-owned.
+"""
+import argparse, json, os
+from pathlib import Path
+import sys
+from datetime import datetime, timezone
+from fit_front_image import run
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/"numeric"))
+from complete_face_controls import complete, digest
+
+def installed_base(source,cache):
+    source=Path(source).resolve()
+    if not source.is_file():raise FileNotFoundError("Install the protected numeric common GLB once (V4_COMMON_GLB)")
+    sys.path.insert(0,str(ROOT/"numeric"))
+    from audit_anatomy_glb_v4 import glb
+    doc,b=glb(source)
+    extended=doc.get("extras",{}).get("v4_numeric_schema",{}).get("compatibility_extension")=="face-controls-v1"
+    del doc,b
+    if extended:return source
+    version=digest(ROOT/"numeric"/"complete_face_controls.py")[:12]
+    fingerprint=digest(source)
+    root=Path(cache)/f"{fingerprint}-{version}";root.mkdir(parents=True,exist_ok=True)
+    # CI runs on Linux. Separate job directories and an exclusive cache lock.
+    import fcntl
+    with (root/"install.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        base=root/"common.glb";receipt=root/"controls.json"
+        if base.exists() or receipt.exists():
+            if not base.is_file() or not receipt.is_file():
+                raise ValueError("Incomplete cached model; preserve evidence and use a new cache directory")
+            r=json.loads(receipt.read_text())
+            if r["source_sha256"]!=fingerprint or r["output_sha256"]!=digest(base):
+                raise ValueError("Cached common hash mismatch")
+        else:complete(source,base,receipt)
+        return base
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("image",type=Path,help="PNG/JPG/WEBP/BMP/TIFF; no user JSON")
+    p.add_argument("--base",default=os.environ.get("V4_COMMON_GLB",str(ROOT/"common.glb")))
+    p.add_argument("--cache",default=os.environ.get("V4_COMMON_CACHE",str(ROOT/".cache"/"face-controls")))
+    p.add_argument("--output",default=None)
+    p.add_argument("--rounds",type=int,default=5);p.add_argument("--per-round",type=int,default=16);p.add_argument("--jobs",type=int,default=2)
+    p.add_argument("--diagnostic-preview",action="store_true",help="Explicitly permit unscored classical preview if detector unavailable")
+    a=p.parse_args()
+    if not (1<=a.rounds<=5 and 1<=a.per_round<=100 and 1<=a.jobs<=2):p.error("rounds 1..5, candidates 1..100, jobs 1..2")
+    if not a.image.is_file():p.error("Image file missing")
+    source=Path(a.base).resolve();source_sha=digest(source)
+    base=installed_base(source,a.cache)
+    output=a.output or ("front-fit-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    r=run(a.image,base,output,a.rounds,a.per_round,a.jobs,a.diagnostic_preview)
+    if digest(source)!=source_sha:raise RuntimeError("Original installed GLB changed")
+    (Path(output)/"installation.json").write_text(json.dumps({"original_sha256":source_sha,"installed_sha256":digest(base),"original_unchanged":True,"approved":False},indent=2))
+    print(json.dumps(r,ensure_ascii=False,indent=2))
+    return 0 if r["target_met"] else 3
+
+if __name__=="__main__":
+    # The existing numeric modules use standalone imports; set path before they load.
+    raise SystemExit(main())

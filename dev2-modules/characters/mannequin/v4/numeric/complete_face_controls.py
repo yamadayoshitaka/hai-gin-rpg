@@ -1,0 +1,151 @@
+"""Install missing numeric facial bindings in an existing R12+ common GLB.
+Reuses native morphs and creates local brow/globe targets; original immutable.
+This is a compatibility extension, not a claim of R14 source identity or fit quality.
+"""
+import argparse, hashlib, json
+from pathlib import Path
+import numpy as np
+from scipy.spatial import cKDTree
+from audit_anatomy_glb_v4 import glb, read
+from numeric_core import pack, directions
+
+def digest(p):
+    h=hashlib.sha256()
+    with Path(p).open("rb") as f:
+        for block in iter(lambda:f.read(1<<20),b""):h.update(block)
+    return h.hexdigest()
+
+def append_delta(doc, buf, mesh, name, delta):
+    arr=np.asarray(delta,dtype="<f4")
+    if not np.isfinite(arr).all() or np.max(np.linalg.norm(arr,axis=1))<1e-7:
+        raise ValueError("empty or invalid morph "+name)
+    buf.extend(b"\0"*(-len(buf)%4));offset=len(buf);buf.extend(arr.tobytes())
+    vi=len(doc["bufferViews"]);doc["bufferViews"].append({"buffer":0,"byteOffset":offset,"byteLength":arr.nbytes})
+    ai=len(doc["accessors"]);doc["accessors"].append({"bufferView":vi,"componentType":5126,"count":len(arr),"type":"VEC3","min":arr.min(0).tolist(),"max":arr.max(0).tolist()})
+    mesh["primitives"][0].setdefault("targets",[]).append({"POSITION":ai})
+    names=mesh.setdefault("extras",{}).setdefault("targetNames",[])
+    mesh.setdefault("weights",[0.]*len(names)).append(0.);names.append(name)
+
+def complete(source,output,report):
+    source,output,report=map(Path,(source,output,report))
+    if len({p.resolve() for p in (source,output,report)})!=3 or output.exists() or report.exists():
+        raise ValueError("Use new, separate output and report paths")
+    original=digest(source);doc,b=glb(source);buf=bytearray(b)
+    defs=doc["extras"]["v4_numeric_schema"]["controls"]
+    meshes={n["name"]:doc["meshes"][n["mesh"]] for n in doc["nodes"] if "mesh" in n}
+    pos={n:read(doc,b,m["primitives"][0]["attributes"]["POSITION"]).astype(float) for n,m in meshes.items()}
+    body=pos["ContinuousBody"];tree=cKDTree(body)
+    registered={};skipped={}
+    used={(n,t) for a in defs.values() if a["type"]=="morph" for n in a["nodes"] for t in a["targets"]}
+    def register(key,nodes,targets,group,method):
+        if key in defs:return
+        if not nodes or any((n,t) in used for n in nodes for t in targets):
+            skipped[key]="missing or overlapping binding";return
+        vals=[]
+        for n in nodes:
+            m=meshes[n];names=m["extras"]["targetNames"]
+            w=m.get("weights",[0.]*len(names));vals.append(float(w[names.index(targets[1])]-w[names.index(targets[0])]))
+        if max(vals)-min(vals)>1e-6:
+            skipped[key]="inconsistent neutral weights";return
+        defs[key]={"type":"morph","min":-1.,"max":1.,"default":vals[0],"nodes":nodes,"targets":targets,"group":group,"binding_method":method}
+        registered[key]=defs[key]
+        used.update((n,t) for n in nodes for t in targets)
+    def native(key,stem,group,attach=False):
+        if key in defs:return
+        targets=[stem+"__MIN",stem+"__MAX"]
+        if not any(targets[0] in m.get("extras",{}).get("targetNames",[]) for m in meshes.values()):
+            targets=[stem+"__NEG",stem+"__POS"]
+        nodes=[]
+        for n,m in meshes.items():
+            names=m.get("extras",{}).get("targetNames",[])
+            if not all(t in names for t in targets):continue
+            if all(np.max(np.abs(read(doc,b,m["primitives"][0]["targets"][names.index(t)]["POSITION"])))>1e-7 for t in targets):
+                nodes.append(n)
+        if attach and "ContinuousBody" in nodes:
+            # Follow the existing head/neck morph on independent components.
+            # Existing nonzero native weights must not be changed.
+            bm=meshes["ContinuousBody"];names=bm["extras"]["targetNames"]
+            if any(abs(bm.get("weights",[0.]*len(names))[names.index(t)])>1e-8 for t in targets):
+                skipped[key]="nonneutral master identity";return
+            deltas=[read(doc,b,bm["primitives"][0]["targets"][names.index(t)]["POSITION"]) for t in targets]
+            for n,m in meshes.items():
+                if n in nodes or n=="ContinuousBody":continue
+                if not n.startswith(("Eyeball_","Eyebrow_","Lashes_","Hair_","Lower_Tooth_","Upper_Tooth_","Tongue")):continue
+                if any(t in m.get("extras",{}).get("targetNames",[]) for t in targets):continue
+                dist,idx=tree.query(pos[n],k=4)
+                w=1/np.maximum(dist,1e-5)**2;w/=w.sum(1,keepdims=True)
+                follow=[np.einsum("ij,ijk->ik",w,x[idx]) for x in deltas]
+                if min(np.max(np.abs(x)) for x in follow)<=1e-7:continue
+                for t,x in zip(targets,follow):append_delta(doc,buf,m,t,x)
+                nodes.append(n)
+        register(key,nodes,targets,group,"native_target_and_attachment_transfer" if attach else "native_target")
+    def generated(key, group, deltas):
+        if key in defs:return
+        targets=[key+"__MIN",key+"__MAX"]
+        for n,a in deltas.items():
+            m=meshes[n];p=m["primitives"][0];tri=read(doc,b,p["indices"]).reshape(-1,3);cr,ar=directions(tri,pos[n]);ok=ar>5e-11
+            # Local endpoint guard: no flips or area collapse on either side.
+            for sign in (-1,1):
+                cr2,ar2=directions(tri,pos[n]+sign*a)
+                if np.any(np.sum(cr[ok]*cr2[ok],axis=1)<0) or np.any(ar2[ok]<.32*ar[ok]):
+                    skipped[key]="endpoint geometry guard";return
+        for n,a in deltas.items():
+            for t,sign in zip(targets,(-1,1)):append_delta(doc,buf,meshes[n],t,sign*a)
+        register(key,list(deltas),targets,group,"local_geometry")
+    for key,stem in {"head_width":"head-scale-horiz","head_height":"head-scale-vert","head_depth":"head-scale-depth","forehead_height":"forehead-scale-vert","forehead_projection":"forehead-trans","temple_width":"forehead-temple"}.items():
+        native(key,stem,"頭部",attach=True)
+    for key,stem in {"neck_width":"neck-scale-horiz","neck_depth":"neck-scale-depth","neck_length":"neck-scale-vert","neck_offset_x":"neck-trans","neck_offset_z":"neck-trans-down-up","neck_offset_depth":"neck-trans-backward-forward","neck_back_depth":"neck-back-scale-depth"}.items():
+        native(key,stem,"首",attach=key=="neck_length")
+    for s in "LR":
+        for k,stem in {"width":"scale","height":"scale-vert","depth":"scale-depth","offset_x":"trans","offset_z":"trans-down-up","rotation":"rot","lobe":"lobe","shape":"shape","roundness":"shape-square-round","wing":"wing","flap":"flap"}.items():
+            native("ear_"+s+"_"+k,s.lower()+"-ear-"+stem,"耳")
+        for k in ("helix_rim","antihelix","concha_depth","tragus","lobule_size","upper_height","protrusion"):
+            native("ear_"+s+"_"+k,"ear_"+s+"_"+k,"耳")
+        for k in ("height","width","arch","tilt","horizontal"):
+            native("brow_"+s+"_"+k,"browfit_"+s+"_"+k,"眉")
+        native("brow_"+s+"_ridge","eye_"+s+"_brow_ridge_volume","眉")
+        native("globe_"+s+"_offset_x",s.lower()+"-eye-trans","目")
+        native("globe_"+s+"_offset_z",s.lower()+"-eye-trans-down-up","目")
+        brow="Eyebrow_"+s;v=pos[brow]
+        # Thickness across each hair strand, not a global translation.
+        center=np.median(v[:,1]);delta=np.zeros_like(v);delta[:,1]=(v[:,1]-center)*.12
+        generated("brow_"+s+"_thickness","眉",{brow:delta})
+        eye="Eyeball_"+s;center=(pos[eye].min(0)+pos[eye].max(0))/2
+        # Coupled local envelope: same radial motion at the lash bases and lid.
+        # A small smooth skin falloff avoids moving the brow or adjacent nose.
+        for key,axis in (("radius",None),("offset_depth",2)):
+            ds={}
+            for n in ("ContinuousBody",eye,"Lashes_upper_"+s,"Lashes_lower_"+s):
+                v=pos[n];q=v-center
+                r=np.linalg.norm(q,axis=1)
+                fall=np.clip((.026-r)/.012,0,1);fall=fall*fall*(3-2*fall)
+                if n==eye:fall[:]=1
+                if axis is None:a=q*.045*fall[:,None]
+                else:a=np.zeros_like(q);a[:,axis]=.0005*fall
+                if np.max(np.abs(a))>1e-7:ds[n]=a
+            if eye in ds and "ContinuousBody" in ds:generated("globe_"+s+"_"+key,"目",ds)
+    doc["extras"]["v4_numeric_schema"]["compatibility_extension"]="face-controls-v1"
+    if digest(source)!=original:raise ValueError("Original changed")
+    output.parent.mkdir(parents=True,exist_ok=True)
+    tmp=output.with_suffix(".tmp.glb")
+    if tmp.exists():raise ValueError("Temporary output already exists")
+    try:
+        pack(doc,buf,tmp)
+        from audit_glb import audit
+        a=audit(tmp)
+        if a["errors"]:raise ValueError("GLB structural errors: "+str(a["errors"][:5]))
+        if digest(source)!=original:raise ValueError("Original changed")
+        tmp.replace(output)
+    finally:
+        tmp.unlink(missing_ok=True)
+    evidence={"source_sha256":original,"output_sha256":digest(output),"original_unchanged":True,
+              "control_count":len(defs),"new_control_count":len(registered),"registered":registered,"skipped":skipped,
+              "mesh_count":a["meshes"],"bone_count":a["bones"],"triangle_count":a["triangles"],"structural_errors":a["errors"],
+              "fit_verified":False,"approved":False}
+    report.write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
+    return evidence
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("source","output","report"):p.add_argument(k,type=Path)
+    a=p.parse_args();r=complete(a.source,a.output,a.report);print({k:v for k,v in r.items() if k not in ("registered",)})

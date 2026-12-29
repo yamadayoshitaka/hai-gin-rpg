@@ -58,3 +58,11 @@ that comparison images can still contain the reference. No artifact constitutes
 formal visual approval or registry placement.
 
 The common GLB can be configured once using repository variables `V4_COMMON_GLB_PATH` and `V4_COMMON_GLB_SHA256` (an exact protected repository asset path and digest). In that case the dispatch base override fields are optional, and the orchestration layer supplies only the authorized image path and its automatically calculated SHA256 plus optional job budget. These variables are not configured by this change; no private asset is transferred.
+
+### 2026-12-29 entry-point update
+The CI transport now uses `image_to_glb.py` after source/base hash verification.
+The original common GLB remains installation data; a derived extended common
+model is cached in a separate path, and the image remains the only per-job
+creative input. No manual user profile is required. Existing dispatch/request
+metadata (paths and SHA256 for transport) is not facial parameter JSON.
+Actions execution remains gated; no workflow was started for this change.

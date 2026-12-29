@@ -33,8 +33,8 @@ for name,off,power,size in [('key',(-.40,-.56,.36),17,.45),('fill',(.40,-.35,.15
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.size=size
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=center+Vector(off);o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 camdata=bpy.data.cameras.new('ReferenceFront');cam=bpy.data.objects.new('ReferenceFront',camdata);scene.collection.objects.link(cam);scene.camera=cam
-camdata.type='ORTHO';camdata.ortho_scale=ipd*640/164
-target=center-Vector((0,0,camdata.ortho_scale*57/640))
+camdata.type='ORTHO';camdata.ortho_scale=ipd*640/138
+target=center-Vector((0,0,camdata.ortho_scale*12/640))
 cam.location=(target.x,target.y-2.0,target.z);cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
 scene.render.resolution_x=640;scene.render.resolution_y=640;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=str(out)
 bpy.ops.render.render(write_still=True)

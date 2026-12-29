@@ -118,3 +118,32 @@ front-fit-precision-evidence.json for actual per-round records and audit.
 A compact review copy retains exact active geometry, all base attributes,
 indices, textures, bones and active morphs, but omits unused directional
 morphs; use full numeric GLB/immutable common base for further fitting.
+
+## 2026-12-29: image-only installed entry point and facial control coverage
+Install the protected numeric common GLB once (set `V4_COMMON_GLB` or put it at
+`common.glb` beside the script); thereafter the only per-job input is the image:
+```sh
+python image_to_glb.py portrait.webp
+```
+No user landmark JSON or profile is accepted. The entry point builds and caches
+a hash-pinned derived common model, never edits the installed original, and
+creates all job-internal JSON and actual GLB outputs in separate directories.
+The CI entry point invokes the same script. PNG/JPG/WEBP/BMP/TIFF are supported;
+invalid, ambiguous, occluded, or nonfrontal images may fail the precise gate.
+`--diagnostic-preview` explicitly permits a **non-scored** classical feature
+preview if MediaPipe is unavailable. It is not a pass or a fallback score.
+Default search 5 x 16 (configurable to at most 5 x 100, two workers).
+The compatibility extension reuses real native targets and appends local brow /
+globe targets; it adds 71 controls on the known protected R12 asset (180 total).
+New forehead / head / ear / neck / brow / globe parameters are available, with
+anatomical attachments preserved or coupled where supported. The native targets
+and local envelope remain subject to the existing combined triangle/oral guard.
+Brow and iris landmark hypotheses are separately measured when the detector is
+available; unobservable ears, neck, depth, lash density and obscured hair remain
+at their neutral settings. The reference and final GLB are always distinct files.
+The new camera also includes the top of the bald head.
+See `face-input-ready-evidence.json` for real offline evidence: two distinct
+inputs produced separate verified GLBs and independent Blender renders, without
+consuming any scored regression round. MediaPipe was unavailable in this
+execution environment; precise comparison (including hairline) and 95% appearance
+remain unverified. No Actions were dispatched, no publication or approval.

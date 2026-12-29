@@ -126,7 +126,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     checked=stage(cfg,args.workspace,args.artifact_dir,args.output/"staged")
     # Only the copied image is positional input. The asset is installed runtime data.
-    fitter=Path(__file__).with_name("fit_front_image.py")
+    fitter=Path(__file__).with_name("image_to_glb.py")
     command=["timeout","--signal=INT","--kill-after=90s","300m",
              sys.executable,str(fitter),checked["image"]["staged"],
              "--base",checked["base"]["staged"],"--output",str(args.output/"fit"),

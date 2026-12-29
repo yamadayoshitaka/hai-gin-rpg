@@ -11,6 +11,7 @@ from intake_front_image import intake
 from front_metric_v4 import read_front, compare_front, overlay, TARGET, dense_boundary_metrics, pixel_edge_diagnostics, read_dense
 from landmarks_v4 import LandmarkFailure
 import hairline_v4
+import precise_face_features
 
 ROOT=Path(__file__).resolve().parent
 NUMERIC=ROOT/"numeric"
@@ -86,7 +87,7 @@ def rank(metric):
     measured=[v["symmetric_edge_error_ipd"] for v in edges.values() if v["state"]=="measured"]
     edge_rank=-max(measured) if len(measured)==4 else -float("inf")
     regional=tuple(sorted(float(v) for v in metric["region_scores"].values())) if "region_scores" in metric else (float(metric["score"]),)
-    return (bool(metric["target_met"]),metric["score"],regional,edge_rank,-metric["worst_point_error"],-metric["landmark_mean"])
+    return (bool(metric["target_met"]),metric["score"],regional,edge_rank,-metric["worst_point_error"],-metric["landmark_mean"],-metric.get("supplemental_features",{}).get("mean_error_ipd",float("inf")))
 
 def choose_batch(best,defs,metric,step,seen,offset,limit):
     """Round-robin within each region; put the weakest region first."""
@@ -157,6 +158,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 result["state"]="blocked_missing_morph_controls"
                 return result
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
+        result["numeric_control_count"]=len(defs)
+        result["supplemental_controls"]={g:[k for k,d in defs.items() if d.get("group")==g] for g in ("頭部","眉","耳","首","瞳","まつ毛","髪")}
+        result["unobserved_controls_policy"]="Occluded ears/neck, hidden depth, pupil diameter and exact hair/lash density remain at installed defaults unless independently observable."
         result["hairline"]["reason"]="Bald scoring cannot validate the hairline. Separate observed-hairline detector/calibration required."
         del doc,_
         try:
@@ -166,6 +170,11 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
             ref_pts=None;ref_dense=None;result["detector_error"]=str(e)
             if not diagnostic or "mediapipe is required" not in str(e).lower():
                 result["state"]="blocked_reference_detection";return result
+        try:
+            extra_ref=precise_face_features.observe(ref) if ref_pts is not None else None
+        except LandmarkFailure as exc:
+            extra_ref=None
+            result["supplemental_feature_detection"]=str(exc)
         hair_ref=hairline_v4.observe(ref,ref_pts) if ref_pts is not None else {"state":"unobservable","reason":"No valid precise face landmarks"}
         result["hairline"].update(reference=hair_ref,state=hair_ref["state"],reason=hair_ref.get("reason"))
         hair_enabled=hair_ref["state"]=="visible_boundary_measured" and len(result["hairline"]["available_controls"])==3
@@ -185,7 +194,15 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                   "--hide-hair","--samples","64","--threads",str(max(1,4//jobs))],folder/"render.log")
             report=json.loads((folder/"numeric.json").read_text())
             metrics=shape_diagnostics(ref,folder/"bald.png",compare_front(ref_pts,read_front(folder/"bald.png")),ref_pts,ref_dense) if score else None
-            if metrics:write(folder/"metrics.json",metrics)
+            if metrics:
+                if extra_ref is not None:
+                    try:
+                        extra=precise_face_features.observe(folder/"bald.png")
+                        metrics["supplemental_features"]=precise_face_features.compare(extra_ref,extra)
+                        metrics["supplemental_observations"]=extra
+                    except LandmarkFailure as e:
+                        metrics["supplemental_features"]={"state":"unobservable","reason":str(e)}
+                write(folder/"metrics.json",metrics)
             return {"values":values,"actual":{k:report["applied_values"][k] for k in values},
                     "metric":metrics,"folder":folder}
         def keep(candidate):
@@ -223,7 +240,10 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 initial=safe(task({}))
                 if "error" in initial:
                     result["state"]="blocked_baseline_detection";result["baseline_error"]=initial["error"];return result
-                best_metric=keep(initial);geometry_seed=geometric_seed(ref_pts,best_metric,allowed);shutil.copy2(out/"best_bald.png",out/"baseline_bald.png")
+                best_metric=keep(initial);geometry_seed=geometric_seed(ref_pts,best_metric,allowed)
+                supplemental_seed=precise_face_features.propose(extra_ref,best_metric["supplemental_observations"],defs) if extra_ref is not None and "supplemental_observations" in best_metric else {}
+                result["supplemental_seed_controls"]=list(supplemental_seed)
+                shutil.copy2(out/"best_bald.png",out/"baseline_bald.png")
                 shutil.rmtree(initial["folder"])
                 result["baseline_score"]=best_metric["score"]
                 with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -236,7 +256,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                         while used<face_limit and not best_metric["target_met"]:
                             if r==0 and used==1 and geometry_seed and fingerprint(geometry_seed) not in seen:
                                 seen.add(fingerprint(geometry_seed));batch=[("geometry_seed",geometry_seed)]
-                            elif r==0 and used==2 and seed and fingerprint(seed) not in seen:
+                            elif r==0 and used==2 and supplemental_seed and fingerprint(supplemental_seed) not in seen:
+                                seen.add(fingerprint(supplemental_seed));batch=[("supplemental_image_seed",supplemental_seed)]
+                            elif r==0 and used in (2,3) and seed and fingerprint(seed) not in seen:
                                 seen.add(fingerprint(seed));batch=[("image_seed",seed)]
                             else:
                                 batch=choose_batch(best_values,allowed,best_metric,step,seen,offset,min(jobs,face_limit-used));offset+=1
@@ -288,6 +310,9 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
               "--",out/"best.glb",out/"front_no_hair.png","--hide-hair","--samples","64","--weight-report",out/"blender_weights.json"],out/"final_render.log")
         if ref_pts is not None:
             final=shape_diagnostics(ref,out/"front_no_hair.png",compare_front(ref_pts,read_front(out/"front_no_hair.png")),ref_pts,ref_dense)
+            if extra_ref is not None:
+                try:final["supplemental_features"]=precise_face_features.compare(extra_ref,precise_face_features.observe(out/"front_no_hair.png"))
+                except LandmarkFailure as e:final["supplemental_features"]={"state":"unobservable","reason":str(e)}
             write(out/"final_metrics.json",final)
             result.update(score=final["score"],target_met=final["target_met"],
                           state="target_met_review_only" if final["target_met"] else "bounded_target_not_met")

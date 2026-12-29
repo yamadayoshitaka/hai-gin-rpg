@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-29",
+  "basis": "protected R12 numeric common GLB, not recovered R14 common",
+  "installation": {
+    "source_sha256": "9c611f92a6f386d16de7307eb252b749ff630bc5f1149da4dbb51bb6f2f58e66",
+    "output_sha256": "c518e4aab07775064e5f63d712f617389fa353eb79a9bc6efef91917fd06e8a4",
+    "original_unchanged": true,
+    "control_count": 180,
+    "new_control_count": 71,
+    "skipped": {},
+    "mesh_count": 47,
+    "bone_count": 163,
+    "triangle_count": 383236,
+    "structural_errors": [],
+    "fit_verified": false,
+    "approved": false
+  },
+  "new_control_names": [
+    "head_width",
+    "head_height",
+    "head_depth",
+    "forehead_height",
+    "forehead_projection",
+    "temple_width",
+    "neck_width",
+    "neck_depth",
+    "neck_length",
+    "neck_offset_x",
+    "neck_offset_z",
+    "neck_offset_depth",
+    "neck_back_depth",
+    "ear_L_width",
+    "ear_L_height",
+    "ear_L_depth",
+    "ear_L_offset_x",
+    "ear_L_offset_z",
+    "ear_L_rotation",
+    "ear_L_lobe",
+    "ear_L_shape",
+    "ear_L_roundness",
+    "ear_L_wing",
+    "ear_L_flap",
+    "ear_L_helix_rim",
+    "ear_L_antihelix",
+    "ear_L_concha_depth",
+    "ear_L_tragus",
+    "ear_L_lobule_size",
+    "ear_L_upper_height",
+    "ear_L_protrusion",
+    "brow_L_height",
+    "brow_L_width",
+    "brow_L_arch",
+    "brow_L_tilt",
+    "brow_L_horizontal",
+    "brow_L_ridge",
+    "globe_L_offset_x",
+    "globe_L_offset_z",
+    "brow_L_thickness",
+    "globe_L_radius",
+    "globe_L_offset_depth",
+    "ear_R_width",
+    "ear_R_height",
+    "ear_R_depth",
+    "ear_R_offset_x",
+    "ear_R_offset_z",
+    "ear_R_rotation",
+    "ear_R_lobe",
+    "ear_R_shape",
+    "ear_R_roundness",
+    "ear_R_wing",
+    "ear_R_flap",
+    "ear_R_helix_rim",
+    "ear_R_antihelix",
+    "ear_R_concha_depth",
+    "ear_R_tragus",
+    "ear_R_lobule_size",
+    "ear_R_upper_height",
+    "ear_R_protrusion",
+    "brow_R_height",
+    "brow_R_width",
+    "brow_R_arch",
+    "brow_R_tilt",
+    "brow_R_horizontal",
+    "brow_R_ridge",
+    "globe_R_offset_x",
+    "globe_R_offset_z",
+    "brow_R_thickness",
+    "globe_R_radius",
+    "globe_R_offset_depth"
+  ],
+  "tests": {
+    "unit": 30,
+    "passed": 30,
+    "blender": "4.3.2"
+  },
+  "control_trial": {
+    "requested": {
+      "head_width": 0.12,
+      "neck_width": 0.12,
+      "ear_L_height": 0.12,
+      "ear_R_width": 0.12,
+      "brow_L_height": 0.12,
+      "brow_R_thickness": 0.12,
+      "globe_L_radius": 0.12,
+      "globe_R_offset_depth": 0.12,
+      "iris_scale_L": 1.04,
+      "iris_scale_R": 0.96
+    },
+    "applied": {
+      "head_width": 0.03932160000000001,
+      "neck_width": 0.03932160000000001,
+      "ear_L_height": 0.03932160000000001,
+      "ear_R_width": 0.03932160000000001,
+      "brow_L_height": 0.03932160000000001,
+      "brow_R_thickness": 0.03932160000000001,
+      "globe_L_radius": 0.03932160000000001,
+      "globe_R_offset_depth": 0.03932160000000001,
+      "iris_scale_L": 1.04,
+      "iris_scale_R": 0.96
+    },
+    "combined_morph_scale": 0.32768000000000014,
+    "minimum_triangle_area_ratio": 0.36512188014809716,
+    "reversed_triangles": 0,
+    "blender_weights": {
+      "checked_shape_keys": 3546,
+      "active_shape_keys": 60,
+      "max_weight_error": 1.3908386109484638e-09,
+      "missing": [],
+      "passed": true
+    }
+  },
+  "image_trials": [
+    {
+      "input": "test-12842",
+      "state": "diagnostic_only_no_landmark_score",
+      "score": null,
+      "approved": false,
+      "source_sha256": "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082",
+      "candidate_sha256": "fe995e53f0856340d765b8281fc3ef1baade0c57d2285598f231944895dc9bc6",
+      "base_unchanged": true,
+      "source_unchanged": true,
+      "applied_values": {
+        "eye_inner_width_R": -0.13717,
+        "eye_outer_width_R": 0.21682,
+        "eye_upper_open_R": -0.07978,
+        "eye_lower_open_R": 0.02794,
+        "eye_inner_width_L": -0.27669,
+        "eye_outer_width_L": 0.27614,
+        "eye_upper_open_L": -0.07927,
+        "eye_lower_open_L": 0.01779,
+        "face_cheek_width": 0.58687,
+        "face_jaw_width": 0.75186,
+        "face_chin_width": 0.54035,
+        "mouth_width": -0.11261,
+        "nose_ala_width": -0.27989
+      },
+      "structural_errors": [],
+      "blender_weights": {
+        "checked_shape_keys": 3546,
+        "active_shape_keys": 39,
+        "max_weight_error": 2.2544860867057537e-08,
+        "missing": [],
+        "passed": true
+      },
+      "render_manifest": {
+        "best.glb": {
+          "sha256": "fe995e53f0856340d765b8281fc3ef1baade0c57d2285598f231944895dc9bc6",
+          "bytes": 131103492
+        },
+        "front_actual_glb.png": {
+          "sha256": "325669b871117753280d03a54f0f1651fcf931838ee2ef2e428c26a6a6e0e142",
+          "bytes": 652187
+        },
+        "front_no_hair.png": {
+          "sha256": "72714d91ce52e1182b643995ce2b6f21e4360ce01dc5b27d0b2c2bddb3a523d1",
+          "bytes": 481723
+        },
+        "reference_vs_bald.png": {
+          "sha256": "43bce59a0c71e8648bb7ca0bc3b7e6c46fef878b50f391e84c18f68578fb4e73",
+          "bytes": 721936
+        },
+        "reference_vs_actual_glb.png": {
+          "sha256": "90d4bb984115dea36a9ed0edb41fda9219a46fac49f00ada3e1e299472639dc0",
+          "bytes": 860855
+        },
+        "structural.json": {
+          "sha256": "0389fa3b2ac1b201917d730d9777196d89b5b2bdd21e1879db30632f496351dc",
+          "bytes": 415
+        }
+      }
+    },
+    {
+      "input": "test-12967",
+      "state": "diagnostic_only_no_landmark_score",
+      "score": null,
+      "approved": false,
+      "source_sha256": "0f6be734c94544f91907ee9f7e8930fc1d8cccad668ffe04d490c73283ae2516",
+      "candidate_sha256": "4c5e3a9ad1193556ec5c99ec51c4616542139d0f2e2d7bb3399ca862d9642113",
+      "base_unchanged": true,
+      "source_unchanged": true,
+      "applied_values": {
+        "eye_inner_width_R": -0.77924,
+        "eye_outer_width_R": -0.22347,
+        "eye_upper_open_R": -0.11508,
+        "eye_lower_open_R": 0.00051,
+        "eye_inner_width_L": -0.08422,
+        "eye_outer_width_L": -0.35848,
+        "eye_upper_open_L": -0.11511,
+        "eye_lower_open_L": 0.0007,
+        "face_cheek_width": -0.34059,
+        "face_jaw_width": 0.85,
+        "face_chin_width": 0.5094,
+        "mouth_width": -0.05049,
+        "nose_ala_width": -0.17499
+      },
+      "structural_errors": [],
+      "blender_weights": {
+        "checked_shape_keys": 3546,
+        "active_shape_keys": 39,
+        "max_weight_error": 2.384185793236071e-08,
+        "missing": [],
+        "passed": true
+      },
+      "render_manifest": {
+        "best.glb": {
+          "sha256": "4c5e3a9ad1193556ec5c99ec51c4616542139d0f2e2d7bb3399ca862d9642113",
+          "bytes": 131103480
+        },
+        "front_actual_glb.png": {
+          "sha256": "3d1abe4fff5430a260423813651dfe31a49e6db4965cc2a1f21035966d630bfe",
+          "bytes": 656087
+        },
+        "front_no_hair.png": {
+          "sha256": "f9875f83a7f5bc0a86e144b0e1be59bb73672d81e734945c4f791386e6dab74b",
+          "bytes": 482601
+        },
+        "reference_vs_bald.png": {
+          "sha256": "934428c450f8bb002b28aa3fae8c7ff3aeaf1ec2e1986df59d007b2aef0b7c9b",
+          "bytes": 426805
+        },
+        "reference_vs_actual_glb.png": {
+          "sha256": "cefece8495f33ddc386ce282e5db9ae8a92aca6bdb0752e5d351f3bc6d5fefdc",
+          "bytes": 580401
+        },
+        "structural.json": {
+          "sha256": "b432316305e96de24c45396b3edb7e704bdb5c2da73471f1a2bd1a6cece62c70",
+          "bytes": 415
+        }
+      }
+    }
+  ],
+  "precise_detector": "MediaPipe unavailable; configured package source could not supply dependency; diagnostic only",
+  "appearance_approved": false,
+  "regression_rounds_consumed": 0,
+  "actions_started": false,
+  "camera_recheck": {
+    "full_head_visible": true,
+    "sha256": "777a4e4f3acc0d7b167d1f9d17895152898328701aa7137eca00fdefad39395f",
+    "source_candidate_sha256": "fe995e53f0856340d765b8281fc3ef1baade0c57d2285598f231944895dc9bc6",
+    "samples": 16,
+    "appearance_approved": false
+  }
+}
