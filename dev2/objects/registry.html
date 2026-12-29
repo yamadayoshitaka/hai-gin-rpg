@@ -1,108 +1,15 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>地形ベースと配置オブジェクトを分離して管理します。個別GLBの確認は近距離のみ。中・遠距離LODと最適化は区画単位の生成工程で扱います。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
-import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
-import {buildObjectGraph} from './object-graph.mjs';
-import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
-let screenRoot=null;try { screenRoot=(await requireRegisteredScreen('objects/registry','./map-studio/screen-object-master.json')).root; } catch(e) { document.getElementById('status').textContent='画面構成マスタ警告: '+e.message+'（オブジェクト一覧は継続読込）'; console.warn('DEV2 screen master:',e); }
-
-(function(){
-const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
-const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
-const group=x=>x.assetType==='terrain_base'||/^COMMON_TERRAIN_(?:BASE|LAYERED)/.test(x.id)?'terrain_base':'object';
-const labels={terrain_base:'地形ベース',object:'オブジェクト（樹木・岩・建物・人物・PBR等）'};
-const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
-const fetchTimeout=async(url,ms=12000)=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}};
-async function start(){
-try{
-const data=await fetchTimeout('./registry.json?v='+Date.now());
-if(!Array.isArray(data.items))throw Error('registry.items不正');
-let graph=null;
-try { graph=buildObjectGraph(data,{files:[]}); }
-catch(e) { console.error('DEV2 object graph:',e); }
-// The inventory is read-only. Its display must not depend on an unrelated action master or router.
-// Individual GLB links use the central registry and viewer; no action dispatch is needed here.
-// Erindor 200-sector inventory: show P1 world map chips and tree-related assets only.
-// Keep other registry entries intact for dependencies, QA history and rollback.
-const erindor200Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id);
-const items=data.items.filter(x=>valid(x)&&erindor200Visible(x));
-const hiddenCount=data.items.filter(x=>valid(x)&&!erindor200Visible(x)).length;
-// Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
-const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
-
-let placeable=new Map();
-try { placeable=mapPreviewObjects(data); }
-catch(e) { console.error('DEV2 2D placement eligibility:',e); }
-// Placement fails closed when validation is unavailable; inventory and GLB review stay visible.
-const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
-const approvedPlaceable=items.filter(x=>placeable.has(x.id)||x.temporaryApproval===true&&x.placementReady===true).length;
-const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
-for(const g of ['terrain_base','object']){if(!counts.has(g))continue;const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
-const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
-function render(){
-const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent=rows.length+' / '+items.length+' 件（エリンドル200区画用＋木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
-for(const g of ['terrain_base','object']){
-if(list.querySelector('[data-group="'+g+'"]'))continue;
-const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
-const d=document.createElement('details');d.dataset.group=g;d.open=true;const summary=document.createElement('summary');summary.textContent=(labels[g]||g)+' ('+subset.length+'件)';d.append(summary);
-for(const x of subset){const a=document.createElement('article');const target=new URL('./viewer.html',location.href);target.searchParams.set('objectId',x.id);target.searchParams.set('view','quality');target.searchParams.set('v','20261225-review-route-2');
-const inactive=['deleted','disabled','retired'].includes(x.status)||(x.active===false&&x.temporaryApproval!==true);
-// Registry inventory must remain usable even if a graph diagnostic fails.
-let reviewResolvable=true;
-if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
-const selectable=!inactive&&(reviewResolvable||x.temporaryApproval===true);
-const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
-if(x.categoryId==='map_tile'){
- const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
- review.textContent='写実品質: '+(passed?'合格・2D配置可能':x.temporaryApproval===true?'未合格・仮承認で2D配置可能':'未審査または不合格・2D配置不可');a.append(review);
- if(!passed&&x.visualEvidence?.observations){const history=document.createElement('small');history.textContent='過去の造形採用履歴あり（現行写実品質ゲートの合格ではありません）。個別3D品質確認で再審査が必要です。';a.append(history);}
- if(!passed&&x.status==='approved'){const legacy=document.createElement('small');legacy.textContent='旧ステータス approved は造形採用履歴であり、写実品質の合格・2D配置許可を意味しません。';a.append(legacy);}
- const preview=x.reviewImages?.near;
- if(typeof preview==='string'&&/^unified\/engine\/candidates\/[A-Za-z0-9_-]+\/near\.(?:jpg|png)$/.test(preview)){
-  const img=document.createElement('img');img.src='./'+preview;img.alt=(x.name||x.id)+(x.id.startsWith('NATURE_TREE_VOLUMETRIC_')?' Cycles 0度の造形確認画像（写実品質未合格）':' 近距離LOD参考画像（GLB実描画の最終証明ではありません）');img.loading='lazy';img.style.cssText='display:block;width:min(100%,360px);height:auto;object-fit:contain;margin:8px 0;border:1px solid #555';a.append(img);
- }
-}
-if(x.temporaryApproval===true&&x.placementReady===true&&x.lodModels?.near?.repoPath){
- const path=x.lodModels.near.repoPath;
- if(/^dev2-modules\/objects\/map-tiles\/temporary-glb\/[A-Za-z0-9_-]+\.glb$/.test(path)){
-  const preview=document.createElement('div');
-  const show=document.createElement('button');show.type='button';show.textContent='3Dプレビューを表示';show.style.cssText='padding:9px;margin:8px 0;cursor:pointer';
-  const note=document.createElement('small');note.textContent='GLB実モデルを操作して確認（写実品質は未合格）';note.style.display='block';
-  show.addEventListener('click',async()=>{
-   show.disabled=true;show.textContent='GLB読込中';
-   if(!customElements.get('model-viewer')){
-    try{await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');}
-    catch(e){show.disabled=false;show.textContent='読込失敗・再試行';return;}
-   }
-   const model=document.createElement('model-viewer');model.setAttribute('camera-controls','');model.setAttribute('auto-rotate','');model.setAttribute('shadow-intensity','1');model.style.cssText='display:block;width:100%;height:240px;background:#303640;border-radius:8px';
-   model.addEventListener('load',()=>{show.textContent='3Dプレビュー表示中';},{once:true});
-   model.addEventListener('error',()=>{show.disabled=false;show.textContent='GLB読込失敗・再試行';model.remove();},{once:true});
-   model.src='./'+path.slice('dev2-modules/objects/'.length);
-   preview.append(model);
-  });
-  preview.append(show,note);a.append(preview);
- }
-}
-const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
-const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
-if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
-if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-studio/index.html?assetId='+encodeURIComponent(x.id)));
-if(reviewAllowed){
- const reviewTarget=target.href;
- a.append(link(candidateReview?'個別GLB品質確認（未承認・実行不可）':'個別GLB品質確認（物理検証とは別）',reviewTarget));
- 
- if(x.categoryId==='map_tile'&&(x.candidateLodModels||x.lodModels)){
-  for(const level of ['near']){const lod=(x.temporaryApproval===true&&x.lodModels?x.lodModels:x.status==='candidate'?x.candidateLodModels:x.lodModels)?.[level];if(lod?.repoPath)a.append(link('近距離GLB',reviewTarget+'&lod='+level));}
- }
-}
-const state=document.createElement('div');state.textContent='状態: '+(canPlace?'2D配置可能':reviewAllowed?'個別3D確認のみ・2D配置不可':'3D確認不可・2D配置不可')+' / '+(x.status||'登録済み');a.append(state);
-if(legacyCandidate(x)){const note=document.createElement('small');note.textContent='旧写真PBR候補：承認対象外。現行の再構築候補を検索してください。';a.append(note);}
-
-d.append(a);}
-list.append(d);
-}}
-q.addEventListener('input',render);category.addEventListener('change',render);render();
-}catch(e){status.textContent='読込失敗: '+(e.name==='AbortError'?'通信タイムアウト':e.message);}
-}
-start();
-})();
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b29"><title>DEV2 オブジェクト一覧</title><style>*{box-sizing:border-box}body{margin:0;background:#101b29;color:#eef5fb;font:15px system-ui}main{max-width:1100px;margin:auto;padding:16px}a{color:#b2dcf4}.back{display:inline-block;margin:7px 0 17px}h1{font-size:27px;margin:0 0 8px}p{color:#bacbd9;line-height:1.6}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.tabs button{font:inherit;font-weight:700;font-size:17px;border:1px solid #57768c;border-radius:10px;padding:15px 8px;color:#e7f3fa;background:#1b3448;cursor:pointer}.tabs button[aria-selected=true]{background:#326b83;border-color:#9fd6e8}.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.tools input{flex:1;min-width:160px;padding:12px;background:#1c3448;border:1px solid #6d8fa5;border-radius:8px;color:white;font:inherit}.tools select{background:#1c3448;color:white;border:1px solid #6d8fa5;border-radius:8px;padding:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:12px}.card{border:1px solid #426178;background:#192e41;border-radius:12px;padding:14px;min-width:0}.card h3{font-size:17px;margin:0 0 8px;overflow-wrap:anywhere}.id{font:12px ui-monospace,monospace;color:#a4c1d4;overflow-wrap:anywhere}.status{font-size:13px;color:#d3e1e9;margin:10px 0}.card a{display:inline-block;margin:7px 8px 0 0}.preview{height:185px;background:#102233;border:1px solid #35566c;border-radius:8px;display:grid;place-items:center;overflow:hidden;margin-top:10px}.preview img{width:100%;height:100%;object-fit:contain}.preview model-viewer{width:100%;height:100%}.preview button{font:inherit;background:#2c637d;color:white;border:1px solid #7ab7d1;border-radius:7px;padding:12px;cursor:pointer}.empty{padding:22px;border:1px solid #426178;border-radius:10px}.notice{border-left:3px solid #e0b86c;background:#233547;padding:12px;margin:14px 0}.pill{display:inline-block;border:1px solid #617c8e;border-radius:20px;padding:4px 9px;font-size:12px;color:#d2e0e8}.hidden{display:none!important}</style></head><body><main><a class="back" href="../index.html">← DEV2メニュー</a><h1>オブジェクト一覧</h1><p>新管理画面。登録済みID・GLB参照・品質状態を移植し、地形ベースとオブジェクトを分けて表示します。</p><div class="tabs" role="tablist"><button id="tabBase" role="tab" aria-selected="true">地形ベース</button><button id="tabObject" role="tab" aria-selected="false">オブジェクト</button></div><div class="tools"><input id="search" type="search" placeholder="名称・ID検索" aria-label="名称・ID検索"><select id="category" aria-label="分類フィルター"><option value="">すべての分類</option></select></div><p id="count" role="status">登録データを読み込み中</p><div id="cards" class="grid"></div><p class="notice">個別GLBは近距離のみ表示します。中・遠距離LOD、結合、最適化は区画の保存・生成工程で実施する設計です。既存の中・遠距離GLBファイルは削除していません。</p></main><script type="module">
+const $=id=>document.getElementById(id);let tab='base',objects=[],bases=[];
+const baseSource='https://github.com/yamadayoshitaka/hai-gin-rpg/tree/dev2-objects/dev2-modules/objects/map-tiles/common-terrain-base';
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const baseIds=['COMMON_TERRAIN_BASE_V2','COMMON_TERRAIN_LAYERED_V1'];
+bases=baseIds.map((id,i)=>({id,name:i?'6面独立レイヤー共通地形ベース':'可変形状共通地形ベース',categoryId:'terrain_base',status:'共通原本・DEV2開発ブランチで管理',sourceUrl:baseSource}));
+function setTab(next){tab=next;$('tabBase').setAttribute('aria-selected',String(tab==='base'));$('tabObject').setAttribute('aria-selected',String(tab==='object'));$('category').replaceChildren(new Option('すべての分類',''));const categories=new Set((tab==='base'?bases:objects).map(x=>x.categoryId||x.assetType||'other'));for(const c of [...categories].sort())$('category').add(new Option(c,c));render()}
+function safeAsset(p){if(typeof p!=='string'||!p||p.includes('..')||/^[a-z]+:/i.test(p)||p.startsWith('/'))return null;return './'+p.replace(/^dev2-modules\/objects\//,'')}
+function nearPath(x){const near=x.lodModels?.near?.repoPath||x.candidateLodModels?.near?.repoPath||x.activeModel||x.candidateModel||x.surface?.repoPath;return safeAsset(near)}
+function link(parent,text,url){const a=make('a',null,text);a.href=url;a.target='_blank';a.rel='noopener';parent.append(a)}
+async function preview(card,path){const box=make('div','preview');const button=make('button',null,'近距離GLBを表示');box.append(button);button.onclick=async()=>{button.disabled=true;button.textContent='読み込み中…';try{if(!customElements.get('model-viewer'))await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');const m=document.createElement('model-viewer');m.setAttribute('camera-controls','');m.setAttribute('shadow-intensity','1');m.src=path;m.addEventListener('error',()=>{box.replaceChildren(make('span',null,'GLB読込失敗'))},{once:true});box.replaceChildren(m)}catch(e){button.disabled=false;button.textContent='再試行'}};card.append(box)}
+function render(){const term=$('search').value.trim().toLowerCase(),cat=$('category').value;const all=tab==='base'?bases:objects;const rows=all.filter(x=>(!cat||(x.categoryId||x.assetType||'other')===cat)&&[x.id,x.name].some(v=>String(v||'').toLowerCase().includes(term)));$('count').textContent=(tab==='base'?'地形ベース':'オブジェクト')+' '+rows.length+' / '+all.length+' 件';const grid=$('cards');grid.replaceChildren();if(!rows.length){grid.append(make('p','empty','該当する登録データはありません'));return}const frag=document.createDocumentFragment();for(const x of rows){const card=make('article','card');card.append(make('h3',null,x.name||x.id),make('div','id',x.id));card.append(make('span','pill',x.categoryId||x.assetType||'other'));card.append(make('div','status','状態: '+(x.status||'登録済み')+(x.temporaryApproval?' / 仮承認':'')));if(tab==='base'){card.append(make('p',null,'共通マスタの参照。配置ごとに独立したbasePlacementIdを発行します。公開用GLBは未接続です。'));link(card,'共通ベース原本を確認',x.sourceUrl)}else{const path=nearPath(x);if(path){const viewer='./viewer.html?objectId='+encodeURIComponent(x.id)+'&view=quality&lod=near';link(card,'近距離品質確認',viewer);preview(card,path)}else if(x.assetType==='pbr_surface'&&x.pbrMaps?.baseColor){const src=safeAsset(x.pbrMaps.baseColor);if(src){const img=make('img');img.src=src;img.alt=x.name||x.id;img.loading='lazy';img.style.cssText='max-width:100%;max-height:180px;object-fit:contain';card.append(img)}}else card.append(make('p',null,'近距離GLBは未登録'));}frag.append(card)}grid.append(frag)}
+$('tabBase').onclick=()=>setTab('base');$('tabObject').onclick=()=>setTab('object');$('search').oninput=render;$('category').onchange=render;
+(async()=>{try{const r=await fetch('./registry.json?v=20261229-migrated',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.items))throw Error('登録データ形式が不正');objects=j.items.filter(x=>x&&x.id&&!['deleted','disabled','retired'].includes(x.status));setTab('base')}catch(e){$('count').textContent='登録データ読込失敗: '+e.message;setTab('base')}})();
 </script></body></html>
