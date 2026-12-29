@@ -1,0 +1,18 @@
+// DEV2 road assembly reference gate: prevent unapproved guardrails from silently entering production.
+export function planRoadGuardrails({roadLengthM,roadWidthM,guardrail,edges=['left','right'],approvedOnly=false}){
+ if(!Number.isFinite(roadLengthM)||roadLengthM<0||!Number.isFinite(roadWidthM)||roadWidthM<=0)throw RangeError('invalid road dimensions');
+ if(!guardrail||!Number.isFinite(guardrail.designPitchM)||guardrail.designPitchM<=0)throw RangeError('invalid guardrail pitch');
+ if(!Array.isArray(edges)||edges.some(e=>!['left','right'].includes(e))||new Set(edges).size!==edges.length)throw Error('invalid road edges');
+ if(approvedOnly&&guardrail.approved!==true)throw Error('guardrail not formally approved');
+ const count=Math.floor(roadLengthM/guardrail.designPitchM);
+ const placements=[];
+ for(const edge of edges)for(let i=0;i<count;i++)placements.push({
+  assetId:guardrail.sourceAssetId,
+  edge,
+  distanceAlongRoadM:(i+.5)*guardrail.designPitchM,
+  offsetFromCenterM:(edge==='left'?-1:1)*roadWidthM/2,
+  tangentAligned:true,
+  status:guardrail.approved===true?'approved':'provisional_only'
+ });
+ return {placements,productionReady:guardrail.approved===true,roadLengthM,roadWidthM};
+}
