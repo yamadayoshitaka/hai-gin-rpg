@@ -137,3 +137,13 @@ test('radar double tap uses event timestamps and captures pointer releases',()=>
  assert.ok(walk.includes('elapsed>=0&&elapsed<650'));
  assert.ok(walk.includes('radarPanel.setPointerCapture(e.pointerId)'));
 });
+
+test('layer 3 registered vegetation uses spatial instancing with real frustum bounds',()=>{
+ const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.ok(walk.includes('for(const site of sites)'));
+ assert.ok(walk.includes('Math.floor(site.x/size)'));
+ assert.ok(walk.includes('new THREE.InstancedMesh(node.geometry,node.material,batch.length)'));
+ assert.ok(walk.includes('instanced.computeBoundingSphere()'));
+ assert.ok(walk.includes('instanced.frustumCulled=true'));
+ assert.ok(!walk.includes('instanced.frustumCulled=false;scene.add(instanced)'));
+});
