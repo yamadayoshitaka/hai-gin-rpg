@@ -64,6 +64,19 @@ for item in rows:
                 valid=(len(raw)>=24 and raw[:8]==bytes.fromhex('89504e470d0a1a0a')) if ref.endswith('.png') else (len(raw)>=32 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP')
                 assert valid, (ident,channel)
             continue
+        if item.get('assetType') == 'terrain_base':
+            # Shared terrain base is a standalone GLB, not a legacy candidate
+            # with candidateMetadata. Provisional placement is not approval.
+            assert item.get('approved') is False and item.get('photorealApproved') is False, ident
+            assert item.get('registrationReady') is False, ident
+            ref=item.get('candidateModel','')
+            assert isinstance(ref,str) and ref.endswith('.glb') and '..' not in ref, ident
+            physical=(root/ref.removeprefix('dev2-modules/objects/')).resolve()
+            assert physical.is_relative_to(root) and physical.is_file(), ident
+            raw=physical.read_bytes()
+            assert len(raw)>=12 and raw[:4]==b'glTF', ident
+            assert struct.unpack('<II',raw[4:12])==(2,len(raw)), ident
+            continue
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()
         assert asset.is_relative_to(root) and metadata.is_relative_to(root), ident
