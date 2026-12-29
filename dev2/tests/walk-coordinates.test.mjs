@@ -111,7 +111,7 @@ test('actual runtime links to coordinate functions, no secondary matrix/sign pat
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const walk=read('erindor-walk-prototype.html'),map=read('erindor-2d.html'),world=read('world-management.html'),settings=read('control-action-bindings.html');
  assert.ok(walk.includes(WALK_BUILD));assert.ok(walk.includes('操作再設計r26'));
- for(const s of ['inputVector(stickX,stickY','stepPosition({x,z,heading:bodyHeading}','modelRotationY(bodyHeading,localForwardHeadingDeg)','cameraPose(x,z,avatarGroundY??h,viewHeading','radarHeading(radarMode,viewHeading)','radarPoint(x,z,centerX,centerZ','sectorAt(x,z)','retireLegacyMovementOverrides(localStorage)','avatarRoot.add(commander)','keys.clear()'])assert.ok(walk.includes(s),s);
+ for(const s of ['inputVector(avatarDownTimer>0||!playerVitals.alive?0:stickX','stepPosition({x,z,heading:bodyHeading}','modelRotationY(bodyHeading,localForwardHeadingDeg)','cameraPose(x,z,avatarGroundY??h,viewHeading','radarHeading(radarMode,viewHeading)','radarPoint(x,z,centerX,centerZ','sectorAt(x,z)','retireLegacyMovementOverrides(localStorage)','avatarRoot.add(commander)','keys.clear()'])assert.ok(walk.includes(s),s);
  for(const s of ['movementFromStick','avatarModelOffset','headingFromVector','h/2-dz','commander.rotation.y=','camera.rotation.y=','horizontalSign','verticalSign'])assert.ok(!walk.includes(s),s);
  assert.equal((walk.match(/camera\.lookAt\(/g)||[]).length,1);
  assert.ok(map.includes('sectorCenter(selection.x,selection.z)'));assert.ok(map.includes('select(...sectorAt'));
