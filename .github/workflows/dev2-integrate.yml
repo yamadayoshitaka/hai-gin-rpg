@@ -32,7 +32,7 @@ on:
       - 'dev2-modules/objects/actions.html'
       - 'dev2-modules/objects/action-sound-bindings.json'
       - 'dev2-modules/objects/map-tiles/**'
-      - 'dev2-modules/objects/map-studio/screen-object-master.json'
+      - 'dev2-modules/objects/map-studio/**'
       - 'dev2-modules/objects/screen-action-router.mjs'
       - 'dev2-modules/objects/action-master.json'
       - 'dev2-modules/objects/tests/screen-action-analog.test.mjs'
