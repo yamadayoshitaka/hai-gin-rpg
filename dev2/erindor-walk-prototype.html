@@ -39,7 +39,15 @@ const textureLoader=new THREE.TextureLoader(),textureCache=new Map();
 async function texture(path,color=false){
  const key=path+':'+color;
  if(!textureCache.has(key))textureCache.set(key,textureLoader.loadAsync('./objects/'+path).then(t=>{
-  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  // Mobile terrain budget: uniform, low-frequency surface maps rather than high-resolution motifs.
+  // Downscale all three PBR channels before first GPU upload; preserve registered source assets.
+  const cap=color?128:64;
+  if(t.image?.width>cap||t.image?.height>cap){
+   const c=document.createElement('canvas');c.width=cap;c.height=cap;
+   const context=c.getContext('2d',{alpha:false});context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+   context.drawImage(t.image,0,0,cap,cap);t.image=c;t.needsUpdate=true;
+  }
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=1;
   if(color)t.colorSpace=THREE.SRGBColorSpace;return t;
  }));
  return textureCache.get(key);
@@ -302,7 +310,7 @@ function animate(){
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius;if(c.mesh.userData.cliffWall)c.mesh.userData.cliffWall.visible=c.mesh.visible}
  // No registered mid/far tree GLBs exist yet: use a bounded near-detail streaming radius, not a new fake LOD.
- for(const batch of vegetationChunks){const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z;const visible=dx*dx+dz*dz<Math.pow(768+size*Math.SQRT1_2,2);for(const mesh of batch.meshes)mesh.visible=visible;}
+ for(const batch of vegetationChunks){const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z;const visible=dx*dx+dz*dz<Math.pow(512+size*Math.SQRT1_2,2);for(const mesh of batch.meshes)mesh.visible=visible;}
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
  if(perfElapsed>=1){
    $('performance').textContent=(terrainBuildError?'地形エラー: '+terrainBuildError+' / ':'')+'操作再設計r26 / FPS '+Math.round(perfFrames/perfElapsed)+' / 地形 '+chunks.length+'/15 / 描画 '+renderer.info.render.calls+' / 三角形 '+renderer.info.render.triangles.toLocaleString();
