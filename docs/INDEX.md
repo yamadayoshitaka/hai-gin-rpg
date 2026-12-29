@@ -1,3 +1,15 @@
+# RPG DEV / DEV2 引継ぎ入口
+
+## 現行DEV2（マップ・アクション・物理）
+- [現行詳細設計 D2-01〜07](design/DETAIL-DESIGN.md): 三層・2D正本・アクションマスタ・物理・T01–T05・QA
+- [CHECKPOINT](design/CHECKPOINT.md): 最新の実測、進捗、未解決、次作業
+- [DEV2-CURRENT-HANDOFF](design/DEV2-CURRENT-HANDOFF.md): 再開手順と公開経路
+- [要件定義](SILVER-REIGN-REQUIREMENTS.md) / [基本設計](design/BASIC-DESIGN.md) / [AGENTS.md](../AGENTS.md)
+旧DEV/STAGE/PROD/MAIN/OWは変更禁止。開発dev2-objects→統合dev2→既存公開repo。旧DEVの記録は履歴として区別する。
+
+---
+
+## 旧DEVの入口（履歴参照）
 # RPG DEV 引継ぎ入口
 
 原本はGitHub devから直接取得。Pagesの公開状態に依存しない。
