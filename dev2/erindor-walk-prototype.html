@@ -148,13 +148,20 @@ scene.add(new THREE.Mesh(cliffGeometry,cliffMaterial));
 const forestSites=[];
 let forestSeed=38141;function forestRandom(){forestSeed=(Math.imul(forestSeed,1664525)+1013904223)>>>0;return forestSeed/4294967296}
 for(let sz=0;sz<rows;sz++)for(let sx=0;sx<cols;sx++){
- const region=regions[sz][sx];if(region!=='C'&&region!=='B')continue;
- const density=region==='C'?16:5;
+ const region=regions[sz][sx];if(region!=='A'&&region!=='B'&&region!=='C')continue;
+ // Mountain forest is the default; sparse treeline and exposed ridges remain natural.
+ const density=region==='C'?60:region==='B'?54:40;
  for(let n=0;n<density;n++){
-  const px=(sx+.08+forestRandom()*.84)*size,pz=(sz+.08+forestRandom()*.84)*size;
+  const px=(sx+.04+forestRandom()*.92)*size,pz=(sz+.04+forestRandom()*.92)*size;
   const py=height(px,pz);
-  if(py>230||Math.abs(height(px+3,pz)-height(px-3,pz))>5||Math.abs(height(px,pz+3)-height(px,pz-3))>5)continue;
-  forestSites.push([px,py,pz,6+forestRandom()*7]);
+  const nx=height(px+3,pz)-height(px-3,pz),nz=height(px,pz+3)-height(px,pz-3);
+  const slope=Math.atan(Math.hypot(nx,nz)/6)*180/Math.PI;
+  if(slope>37||py>245)continue;
+  const treeline=THREE.MathUtils.smoothstep(py,145,245);
+  if(forestRandom()<treeline*.92)continue;
+  // Do not place trees on steep rock faces or above the upper treeline.
+  const treeHeight=(region==='A'?7:9)+forestRandom()*8;
+  forestSites.push([px,py,pz,treeHeight]);
  }
 }
 const treeTrunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.55,.8,1,6),new THREE.MeshStandardMaterial({color:0x574334,roughness:1}),forestSites.length);
