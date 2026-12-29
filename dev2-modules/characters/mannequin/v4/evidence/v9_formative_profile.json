@@ -1,0 +1,18 @@
+{
+  "purpose": "reference_independent_formative_test",
+  "values": {
+    "legacy:head_width": 0.02,
+    "legacy:v8norm.L.eye.inner_taper": 0.1,
+    "legacy:v8norm.R.eye.outer_taper": 0.15,
+    "legacy:v8norm.L.mouth.corner_taper": 0.1,
+    "legacy:v8norm.nose.ridge_curve": 0.1,
+    "legacy:v8norm.L.hairline.forward": 0.1,
+    "local:v6hair.Hair_R9_back.000.section0.x": 0.05,
+    "semantic:chin_lift_m": 0.0002,
+    "curves:L.upper_close": 0.0001,
+    "material6:upper_rim_strength": 0.1,
+    "material7:lip_strength": 0.15,
+    "material7:lip_gain_g": 0.9,
+    "material8:L.brow_hair.gain": -0.05
+  }
+}

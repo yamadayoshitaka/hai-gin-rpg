@@ -1,0 +1,100 @@
+{
+  "role": "reference-independent formative engineering evidence; not similarity or formal quality approval",
+  "source_branch": "dev2-objects",
+  "parent_sha": "572f5c0bcf1a03e5509e247068837149519658a0",
+  "R12_library_id": "libfile_90b6d50acbac8191bde5944a91ad16f4",
+  "R12_sha256": "9c611f92a6f386d16de7307eb252b749ff630bc5f1149da4dbb51bb6f2f58e66",
+  "artifacts": {
+    "v3_common.glb": {
+      "sha256": "275eec0feb19d825b0e3c5e23653c3aa3b23cf33a551c0ee9b8be14770a101d2",
+      "size_bytes": 133645248
+    },
+    "precision_common.glb": {
+      "sha256": "1ea3efd9921bb4a289a28cb6515a76049a6b99db1d8992a2a08ea4a8b40e0ae4",
+      "size_bytes": 146331024
+    },
+    "dense_common.glb": {
+      "sha256": "22ccfd5fdf6435b445beb1263f32b5f8ec3e1539f707382228d81bebf861683f",
+      "size_bytes": 149171980
+    },
+    "v5_master.json": {
+      "sha256": "793042da9842792d8d4aa362add8b4ea5b3f7ce7272e6efe5b3a9de4dde8c940",
+      "size_bytes": 4348043
+    },
+    "v5_refined.json": {
+      "sha256": "83dc77f159c5246fee44c48b4bd6478b4765fe86598e9041d215d34e053bf1d1",
+      "size_bytes": 4412976
+    },
+    "v6_hair_master.json": {
+      "sha256": "90dc6e7062e745ccca6cb7f330687496a06d5b68660235f100151037e60359ba",
+      "size_bytes": 824716
+    },
+    "v7_master.json": {
+      "sha256": "7662fdd2b6ef2c60d60c02fe2738ff4497be56d725f3ad71fdc4ca93af4c1368",
+      "size_bytes": 5562789
+    },
+    "neutral_v8_editable.glb": {
+      "sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+      "size_bytes": 155721496
+    },
+    "dispatch_catalog.json": {
+      "sha256": "80fea0969d6bd95bf8b8934586c1813ec68907825ee9856402d67dc700af0ca9",
+      "size_bytes": 2004916
+    },
+    "v9_profile_full.glb": {
+      "sha256": "1eaeacf7620c8998c1c87629e09ad47aac6407da45801bccec9d7eb95cfcc7d2",
+      "size_bytes": 165468964
+    },
+    "SILVER_REIGN_V9_formative_review.glb": {
+      "sha256": "1f40b8bf78364473d5d1ee584428726ca37880cf1c10118d5aa3303dfeed505b",
+      "size_bytes": 27933068
+    },
+    "SILVER_REIGN_V9_formative_comparison.png": {
+      "sha256": "32fd57ff015a50b30571e9b1f305f062923678ec4a41a03c27ee0ff8733cb722",
+      "size_bytes": 2620997
+    }
+  },
+  "counts": {
+    "curves": 30,
+    "legacy": 382,
+    "local": 5904,
+    "material6": 9,
+    "material7": 11,
+    "material8": 18,
+    "semantic": 17
+  },
+  "active_numeric_entries": 6371,
+  "historical_ids_not_active": 1188,
+  "new_morph_controls": 25,
+  "new_morph_sample_count": 100,
+  "renderer": {
+    "engine": "Blender 4.3.2 Cycles",
+    "samples": 64,
+    "actual_glb_renders": {
+      "neutral_front": "f24863e7052058ca351d4dae56177b5099709fe41884895b8811a12360482320",
+      "v9_front": "29191f8b1c8bc688a72386f9dc994d882a55a9b96c8b070d25f14dab5485d4b8",
+      "v9_nohair": "2384a911fa1021fa00a55d1fdbf844bc71f6d2095dc9ee1c4292c2639bf64688",
+      "v9_oblique": "4e6982c5c67624cc9f1a6aab7c1017235f17c6dedfaaa1167180152dd250e5d4",
+      "v9_side": "4d15811e955388f72be4680791f6e9b78d540783e0442517556982d710a9c760",
+      "v9_back": "7499c5f1cb2d90f856e42559c965fde6252291b2b83b8cf064070e895e000a05"
+    }
+  },
+  "review_library_id": "libfile_ed82837b3484819191100328bb668010",
+  "comparison_library_id": "libfile_57d7561f98c48191a75177e1d6f0d0af",
+  "unit_tests_passed": 22,
+  "unit_test_log": "test_empty (test_unified_numeric_dispatch_v9.DispatchTest.test_empty) ... ok\ntest_input_mapping (test_unified_numeric_dispatch_v9.DispatchTest.test_input_mapping) ... ok\ntest_invalid (test_unified_numeric_dispatch_v9.DispatchTest.test_invalid) ... ok\ntest_namespaces (test_unified_numeric_dispatch_v9.DispatchTest.test_namespaces) ... ok\ntest_registry (test_unified_numeric_dispatch_v9.DispatchTest.test_registry) ... ok\ntest_unknown_historical (test_unified_numeric_dispatch_v9.DispatchTest.test_unknown_historical) ... ok\ntest_all_registry_numeric_entry (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_all_registry_numeric_entry) ... ok\ntest_archived_not_addressable (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_archived_not_addressable) ... ok\ntest_counts (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_counts) ... ok\ntest_new_v8_axes_and_depth (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_new_v8_axes_and_depth) ... ok\ntest_rebuilt_inputs (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_rebuilt_inputs) ... ok\ntest_bounds (test_local_precision_v8.TestNumericContract.test_bounds) ... ok\ntest_compact_support (test_local_precision_v8.TestNumericContract.test_compact_support) ... ok\ntest_depth_not_front (test_local_precision_v8.TestNumericContract.test_depth_not_front) ... ok\ntest_nonfinite (test_local_precision_v8.TestNumericContract.test_nonfinite) ... ok\ntest_registry_names_distinct (test_local_precision_v8.TestNumericContract.test_registry_names_distinct) ... ok\ntest_unknown (test_local_precision_v8.TestNumericContract.test_unknown) ... ok\ntest_all_left_right_controls_isolated (test_local_precision_v8.TestPhysicalControls.test_all_left_right_controls_isolated) ... ok\ntest_mesh_preservation_and_material (test_local_precision_v8.TestPhysicalControls.test_mesh_preservation_and_material) ... ok\ntest_reject_too_large (test_local_precision_v8.TestPhysicalControls.test_reject_too_large) ... ok\ntest_symmetric_parts_distinct (test_local_precision_v8.TestPhysicalControls.test_symmetric_parts_distinct) ... ok\ntest_zero_identity (test_local_precision_v8.TestPhysicalControls.test_zero_identity) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 5.509s\n\nOK\n",
+  "reference_images_used": false,
+  "old_regression_rounds": 7,
+  "new_regression_rounds": 0,
+  "formal_roadmap_complete": 3,
+  "formal_roadmap_total": 80,
+  "approved": false,
+  "full_image_regression_connected": false,
+  "limitations": [
+    "Catalogue range/route tests are not all parameter geometric effect tests. Entries include overlapping semantic and fine controls, dependent settings, material axes and unobservable depth.",
+    "25 new morphs preserve source topology; no anatomical retopology or hair cross-section reconstruction in this increment.",
+    "Corners evaluated by mesh aperture at fixed x bands; not visual similarity or occlusion-aware rendered-image residuals.",
+    "Full self-intersection and contact, motion/skin/LOD and Pixel 8a runtime not proven.",
+    "Fixed-profile review GLB is not the editable common base."
+  ]
+}

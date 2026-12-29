@@ -1,0 +1,1153 @@
+{
+  "source_sha256": "22ccfd5fdf6435b445beb1263f32b5f8ec3e1539f707382228d81bebf861683f",
+  "editable_sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+  "axes": 25,
+  "serialized_endpoints": 50,
+  "max_abs_stored_delta_error_m": 5.820745274665029e-11,
+  "corners": {
+    "L.eye.inner_taper": {
+      "negative_mm": 6.261885689787681,
+      "neutral_mm": 5.5484497702277835,
+      "positive_mm": 4.898025819647671,
+      "positive_converges": true,
+      "negative_opens": true
+    },
+    "L.eye.outer_taper": {
+      "negative_mm": 6.485355890826154,
+      "neutral_mm": 5.776992677898667,
+      "positive_mm": 5.101632449817544,
+      "positive_converges": true,
+      "negative_opens": true
+    },
+    "R.eye.inner_taper": {
+      "negative_mm": 6.261885689787698,
+      "neutral_mm": 5.548450951680248,
+      "positive_mm": 4.898025819647707,
+      "positive_converges": true,
+      "negative_opens": true
+    },
+    "R.eye.outer_taper": {
+      "negative_mm": 6.485355890826039,
+      "neutral_mm": 5.7769926778986935,
+      "positive_mm": 5.101734234966555,
+      "positive_converges": true,
+      "negative_opens": true
+    }
+  },
+  "checks": {
+    "L.eye.inner_taper": {
+      "max_abs_stored_delta_error_m": 2.8972650016959034e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7583530325288209,
+            "reversals": 0,
+            "max_movement_mm": 0.6847089971415699,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5129746859893203
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5103122093714774
+          },
+          "vertex_response_mm": {
+            "front": 0.6847089971415699,
+            "oblique": 0.6847089971415699,
+            "side": 0.6847089971415699,
+            "back": 0.6847089971415699
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.5484497702277835,
+            "deformed": 6.261885689787681,
+            "side": "L",
+            "band": "inner"
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.6804699470614035,
+            "reversals": 0,
+            "max_movement_mm": 0.6847089971415699,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5129746859893203
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5103122093714774
+          },
+          "vertex_response_mm": {
+            "front": 0.6847089971415699,
+            "oblique": 0.6847089971415699,
+            "side": 0.6847089971415699,
+            "back": 0.6847089971415699
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.5484497702277835,
+            "deformed": 4.898025819647671,
+            "side": "L",
+            "band": "inner"
+          }
+        }
+      }
+    },
+    "L.eye.inner_sweep": {
+      "max_abs_stored_delta_error_m": 2.908641491723707e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9032782357199499,
+            "reversals": 0,
+            "max_movement_mm": 0.6491109379567206,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6405394524335861
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422309670597315
+          },
+          "vertex_response_mm": {
+            "front": 0.6491109379567206,
+            "oblique": 0.4589907459715575,
+            "side": 3.9746581623011706e-17,
+            "back": 0.6491109379567206
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.8986133969168953,
+            "reversals": 0,
+            "max_movement_mm": 0.6491109379567206,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6405394524335861
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422309670597315
+          },
+          "vertex_response_mm": {
+            "front": 0.6491109379567206,
+            "oblique": 0.4589907459715575,
+            "side": 3.9746581623011706e-17,
+            "back": 0.6491109379567206
+          }
+        }
+      }
+    },
+    "L.eye.outer_taper": {
+      "max_abs_stored_delta_error_m": 2.8802831322262412e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7792949264478685,
+            "reversals": 0,
+            "max_movement_mm": 0.6845846073701978,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5146487383171916
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5077652749605477
+          },
+          "vertex_response_mm": {
+            "front": 0.6845846073701978,
+            "oblique": 0.6845846073701978,
+            "side": 0.6845846073701978,
+            "back": 0.6845846073701978
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.776992677898667,
+            "deformed": 6.485355890826154,
+            "side": "L",
+            "band": "outer"
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.6801467241475097,
+            "reversals": 0,
+            "max_movement_mm": 0.6845846073701978,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5146487383171916
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5077652749605477
+          },
+          "vertex_response_mm": {
+            "front": 0.6845846073701978,
+            "oblique": 0.6845846073701978,
+            "side": 0.6845846073701978,
+            "back": 0.6845846073701978
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.776992677898667,
+            "deformed": 5.101632449817544,
+            "side": "L",
+            "band": "outer"
+          }
+        }
+      }
+    },
+    "L.eye.outer_sweep": {
+      "max_abs_stored_delta_error_m": 2.8960639008451805e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9017311644816065,
+            "reversals": 0,
+            "max_movement_mm": 0.6498404545709491,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422097212634981
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6396262324415147
+          },
+          "vertex_response_mm": {
+            "front": 0.6498404545709491,
+            "oblique": 0.45950659211646666,
+            "side": 3.9791251632338686e-17,
+            "back": 0.6498404545709491
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.932547150480764,
+            "reversals": 0,
+            "max_movement_mm": 0.6498404545709491,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422097212634981
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6396262324415147
+          },
+          "vertex_response_mm": {
+            "front": 0.6498404545709491,
+            "oblique": 0.45950659211646666,
+            "side": 3.9791251632338686e-17,
+            "back": 0.6498404545709491
+          }
+        }
+      }
+    },
+    "L.tearbag.volume": {
+      "max_abs_stored_delta_error_m": 2.8196609110076043e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9105053298479927,
+            "reversals": 0,
+            "max_movement_mm": 0.648893357720226,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.005580979632213712
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.4588368935108799,
+            "side": 0.648893357720226,
+            "back": 7.946651735200533e-17
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9573728392212845,
+            "reversals": 0,
+            "max_movement_mm": 0.648893357720226,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.005580979632213712
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.4588368935108799,
+            "side": 0.648893357720226,
+            "back": 7.946651735200533e-17
+          }
+        }
+      }
+    },
+    "L.mouth.corner_taper": {
+      "max_abs_stored_delta_error_m": 2.873899642569233e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.8421767567071072,
+            "reversals": 0,
+            "max_movement_mm": 0.6515058339573443,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.6515058339573443,
+            "oblique": 0.6515058339573443,
+            "side": 0.6515058339573443,
+            "back": 0.6515058339573443
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7875631278139642,
+            "reversals": 0,
+            "max_movement_mm": 0.6515058339573443,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.6515058339573443,
+            "oblique": 0.6515058339573443,
+            "side": 0.6515058339573443,
+            "back": 0.6515058339573443
+          }
+        }
+      }
+    },
+    "L.mouth.corner_lift": {
+      "max_abs_stored_delta_error_m": 2.9053895899376625e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9107823277168007,
+            "reversals": 0,
+            "max_movement_mm": 0.599351420532912,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.599351420532912,
+            "oblique": 0.599351420532912,
+            "side": 0.599351420532912,
+            "back": 0.599351420532912
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9099297499296718,
+            "reversals": 0,
+            "max_movement_mm": 0.599351420532912,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.599351420532912,
+            "oblique": 0.599351420532912,
+            "side": 0.599351420532912,
+            "back": 0.599351420532912
+          }
+        }
+      }
+    },
+    "L.brow.arch": {
+      "max_abs_stored_delta_error_m": 5.7868213042613914e-11,
+      "endpoints": {
+        "-1": {
+          "Eyebrow_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 2.024775963984453
+          },
+          "vertex_response_mm": {
+            "front": 1.5999999595806003,
+            "oblique": 1.8227708881288693,
+            "side": 2.024775963984453,
+            "back": 1.5999999595806003
+          }
+        },
+        "1": {
+          "Eyebrow_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.7514470883584776
+          },
+          "vertex_response_mm": {
+            "front": 1.5999999595806003,
+            "oblique": 1.6752367922491482,
+            "side": 1.7514470883584776,
+            "back": 1.5999999595806003
+          }
+        }
+      }
+    },
+    "L.brow.tail_lift": {
+      "max_abs_stored_delta_error_m": 5.559450469427851e-11,
+      "endpoints": {
+        "-1": {
+          "Eyebrow_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.4171004446150484
+          },
+          "vertex_response_mm": {
+            "front": 1.39999995008111,
+            "oblique": 1.4085761481643935,
+            "side": 1.4171004446150484,
+            "back": 1.39999995008111
+          }
+        },
+        "1": {
+          "Eyebrow_L": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.4145189270002745
+          },
+          "vertex_response_mm": {
+            "front": 1.39999995008111,
+            "oblique": 1.4066942045414665,
+            "side": 1.4145189270002745,
+            "back": 1.39999995008111
+          }
+        }
+      }
+    },
+    "L.hairline.lateral": {
+      "max_abs_stored_delta_error_m": 5.820544046741816e-11,
+      "endpoints": {
+        "-1": {
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.9989107099635849,
+            "reversals": 0,
+            "max_movement_mm": 1.337025726549754
+          },
+          "Hair_R9_temple_L": {
+            "minimum_area_ratio": 0.9999999999916596,
+            "reversals": 0,
+            "max_movement_mm": 1.167955842302416
+          },
+          "vertex_response_mm": {
+            "front": 1.3357319305844573,
+            "oblique": 1.0483813045578338,
+            "side": 0.4885220882444243,
+            "back": 1.3357319305844573
+          }
+        },
+        "1": {
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.9670550625071753,
+            "reversals": 0,
+            "max_movement_mm": 1.3495150844746064
+          },
+          "Hair_R9_temple_L": {
+            "minimum_area_ratio": 0.9891027675600551,
+            "reversals": 0,
+            "max_movement_mm": 1.2265414548585352
+          },
+          "vertex_response_mm": {
+            "front": 1.3485075094896823,
+            "oblique": 1.0555470553968884,
+            "side": 0.49873075182781035,
+            "back": 1.3485075094896823
+          }
+        }
+      }
+    },
+    "L.hairline.forward": {
+      "max_abs_stored_delta_error_m": 5.820016690805119e-11,
+      "endpoints": {
+        "-1": {
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.9867448351630833,
+            "reversals": 0,
+            "max_movement_mm": 1.2087827890698197
+          },
+          "Hair_R9_temple_L": {
+            "minimum_area_ratio": 0.9978057647790525,
+            "reversals": 0,
+            "max_movement_mm": 1.1560396578894432
+          },
+          "vertex_response_mm": {
+            "front": 0.6438847344494169,
+            "oblique": 0.9821034844722265,
+            "side": 1.2085778750704843,
+            "back": 0.6438847344494169
+          }
+        },
+        "1": {
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.9739152056941133,
+            "reversals": 0,
+            "max_movement_mm": 1.2277799746362197
+          },
+          "Hair_R9_temple_L": {
+            "minimum_area_ratio": 0.9928923603844984,
+            "reversals": 0,
+            "max_movement_mm": 1.1560396578894432
+          },
+          "vertex_response_mm": {
+            "front": 0.6575766748043056,
+            "oblique": 0.9892671859861484,
+            "side": 1.2277725205180214,
+            "back": 0.6575766748043056
+          }
+        }
+      }
+    },
+    "R.eye.inner_taper": {
+      "max_abs_stored_delta_error_m": 2.909107958866397e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7583579810593266,
+            "reversals": 0,
+            "max_movement_mm": 0.6847090553492308,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5129785276949406
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5103080766275525
+          },
+          "vertex_response_mm": {
+            "front": 0.6847090553492308,
+            "oblique": 0.6847090553492308,
+            "side": 0.6847090553492308,
+            "back": 0.6847090553492308
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.548450951680248,
+            "deformed": 6.261885689787698,
+            "side": "R",
+            "band": "inner"
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.6804630559571572,
+            "reversals": 0,
+            "max_movement_mm": 0.6847090553492308,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5129785276949406
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5103080766275525
+          },
+          "vertex_response_mm": {
+            "front": 0.6847090553492308,
+            "oblique": 0.6847090553492308,
+            "side": 0.6847090553492308,
+            "back": 0.6847090553492308
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.548450951680248,
+            "deformed": 4.898025819647707,
+            "side": "R",
+            "band": "inner"
+          }
+        }
+      }
+    },
+    "R.eye.inner_sweep": {
+      "max_abs_stored_delta_error_m": 2.8751110108145295e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9032781744664586,
+            "reversals": 0,
+            "max_movement_mm": 0.6491114618256688,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6405403837561607
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422309670597315
+          },
+          "vertex_response_mm": {
+            "front": 0.6491114618256688,
+            "oblique": 0.45899111640284324,
+            "side": 3.974661370073323e-17,
+            "back": 0.6491114618256688
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.898765444538081,
+            "reversals": 0,
+            "max_movement_mm": 0.6491114618256688,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6405403837561607
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422309670597315
+          },
+          "vertex_response_mm": {
+            "front": 0.6491114618256688,
+            "oblique": 0.45899111640284324,
+            "side": 3.974661370073323e-17,
+            "back": 0.6491114618256688
+          }
+        }
+      }
+    },
+    "R.eye.outer_taper": {
+      "max_abs_stored_delta_error_m": 2.8868363212072867e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7792890053733081,
+            "reversals": 0,
+            "max_movement_mm": 0.6845250027254224,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5147628835402429
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.50782022299245
+          },
+          "vertex_response_mm": {
+            "front": 0.6845250027254224,
+            "oblique": 0.6845250027254224,
+            "side": 0.6845250027254224,
+            "back": 0.6845250027254224
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.7769926778986935,
+            "deformed": 6.485355890826039,
+            "side": "R",
+            "band": "outer"
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.6801527512279776,
+            "reversals": 0,
+            "max_movement_mm": 0.6845250027254224,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.5147628835402429
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.50782022299245
+          },
+          "vertex_response_mm": {
+            "front": 0.6845250027254224,
+            "oblique": 0.6845250027254224,
+            "side": 0.6845250027254224,
+            "back": 0.6845250027254224
+          },
+          "corner_mean_opening_mm": {
+            "neutral": 5.7769926778986935,
+            "deformed": 5.101734234966555,
+            "side": "R",
+            "band": "outer"
+          }
+        }
+      }
+    },
+    "R.eye.outer_sweep": {
+      "max_abs_stored_delta_error_m": 2.9075638381323432e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9017203567948958,
+            "reversals": 0,
+            "max_movement_mm": 0.6498756119981408,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422094884328544
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6396265234798193
+          },
+          "vertex_response_mm": {
+            "front": 0.6498756119981408,
+            "oblique": 0.45953145217164304,
+            "side": 3.979340440387252e-17,
+            "back": 0.6498756119981408
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9328474484247781,
+            "reversals": 0,
+            "max_movement_mm": 0.6498756119981408,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6422094884328544
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.6396265234798193
+          },
+          "vertex_response_mm": {
+            "front": 0.6498756119981408,
+            "oblique": 0.45953145217164304,
+            "side": 3.979340440387252e-17,
+            "back": 0.6498756119981408
+          }
+        }
+      }
+    },
+    "R.tearbag.volume": {
+      "max_abs_stored_delta_error_m": 2.3759820825218492e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9104982056441214,
+            "reversals": 0,
+            "max_movement_mm": 0.648893357720226,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.005581000095844502
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.4588368935108799,
+            "side": 0.648893357720226,
+            "back": 7.946651735200533e-17
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9574023056878603,
+            "reversals": 0,
+            "max_movement_mm": 0.648893357720226,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 0.005581000095844502
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.4588368935108799,
+            "side": 0.648893357720226,
+            "back": 7.946651735200533e-17
+          }
+        }
+      }
+    },
+    "R.mouth.corner_taper": {
+      "max_abs_stored_delta_error_m": 2.8836801219470076e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.8421798938823437,
+            "reversals": 0,
+            "max_movement_mm": 0.651502632535994,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.651502632535994,
+            "oblique": 0.651502632535994,
+            "side": 0.651502632535994,
+            "back": 0.651502632535994
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.7875937661198851,
+            "reversals": 0,
+            "max_movement_mm": 0.651502632535994,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.651502632535994,
+            "oblique": 0.651502632535994,
+            "side": 0.651502632535994,
+            "back": 0.651502632535994
+          }
+        }
+      }
+    },
+    "R.mouth.corner_lift": {
+      "max_abs_stored_delta_error_m": 2.906548428587702e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9107820310469292,
+            "reversals": 0,
+            "max_movement_mm": 0.5993500235490501,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.5993500235490501,
+            "oblique": 0.5993500235490501,
+            "side": 0.5993500235490501,
+            "back": 0.5993500235490501
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9099305666980219,
+            "reversals": 0,
+            "max_movement_mm": 0.5993500235490501,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.5993500235490501,
+            "oblique": 0.5993500235490501,
+            "side": 0.5993500235490501,
+            "back": 0.5993500235490501
+          }
+        }
+      }
+    },
+    "R.brow.arch": {
+      "max_abs_stored_delta_error_m": 5.748273363380407e-11,
+      "endpoints": {
+        "-1": {
+          "Eyebrow_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 2.0172478450672937
+          },
+          "vertex_response_mm": {
+            "front": 1.5999999595806003,
+            "oblique": 1.8201098077098727,
+            "side": 2.0172478450672937,
+            "back": 1.5999999595806003
+          }
+        },
+        "1": {
+          "Eyebrow_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.7507844877110341
+          },
+          "vertex_response_mm": {
+            "front": 1.5999999595806003,
+            "oblique": 1.676537634266569,
+            "side": 1.7507844877110341,
+            "back": 1.5999999595806003
+          }
+        }
+      }
+    },
+    "R.brow.tail_lift": {
+      "max_abs_stored_delta_error_m": 5.579986559617334e-11,
+      "endpoints": {
+        "-1": {
+          "Eyebrow_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.4171820708052938
+          },
+          "vertex_response_mm": {
+            "front": 1.39999995008111,
+            "oblique": 1.4086172088326714,
+            "side": 1.4171820708052938,
+            "back": 1.39999995008111
+          }
+        },
+        "1": {
+          "Eyebrow_R": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_movement_mm": 1.4146639833703514
+          },
+          "vertex_response_mm": {
+            "front": 1.39999995008111,
+            "oblique": 1.4071270639262317,
+            "side": 1.4146639833703514,
+            "back": 1.39999995008111
+          }
+        }
+      }
+    },
+    "R.hairline.lateral": {
+      "max_abs_stored_delta_error_m": 5.820745274665029e-11,
+      "endpoints": {
+        "-1": {
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9959276705245979,
+            "reversals": 0,
+            "max_movement_mm": 1.3582197467546206
+          },
+          "Hair_R9_temple_R": {
+            "minimum_area_ratio": 0.995834035047362,
+            "reversals": 0,
+            "max_movement_mm": 1.1769720570851918
+          },
+          "vertex_response_mm": {
+            "front": 1.3575611967957006,
+            "oblique": 1.0567430639575448,
+            "side": 0.49935077781926523,
+            "back": 1.3575611967957006
+          }
+        },
+        "1": {
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9905651190839128,
+            "reversals": 0,
+            "max_movement_mm": 1.2701189255006693
+          },
+          "Hair_R9_temple_R": {
+            "minimum_area_ratio": 0.9949383001417691,
+            "reversals": 0,
+            "max_movement_mm": 1.1567397908267456
+          },
+          "vertex_response_mm": {
+            "front": 1.2653289632711173,
+            "oblique": 1.014731631270141,
+            "side": 0.44261682521273465,
+            "back": 1.2653289632711173
+          }
+        }
+      }
+    },
+    "R.hairline.forward": {
+      "max_abs_stored_delta_error_m": 5.8199986496809686e-11,
+      "endpoints": {
+        "-1": {
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9987468372026376,
+            "reversals": 0,
+            "max_movement_mm": 1.1560396578894432
+          },
+          "Hair_R9_temple_R": {
+            "minimum_area_ratio": 0.9982637955019176,
+            "reversals": 0,
+            "max_movement_mm": 1.1948306614395865
+          },
+          "vertex_response_mm": {
+            "front": 0.5943055355549255,
+            "oblique": 0.9558137669133603,
+            "side": 1.194126098672202,
+            "back": 0.5943055355549255
+          }
+        },
+        "1": {
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.986854930008728,
+            "reversals": 0,
+            "max_movement_mm": 1.1560396578894432
+          },
+          "Hair_R9_temple_R": {
+            "minimum_area_ratio": 0.991255243491436,
+            "reversals": 0,
+            "max_movement_mm": 1.1948306614395865
+          },
+          "vertex_response_mm": {
+            "front": 0.6002477577635754,
+            "oblique": 0.9586195531785371,
+            "side": 1.194126098672202,
+            "back": 0.6002477577635754
+          }
+        }
+      }
+    },
+    "nose.ridge_width": {
+      "max_abs_stored_delta_error_m": 1.441387845668371e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9075626880963091,
+            "reversals": 0,
+            "max_movement_mm": 0.32922971877269447,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.32922971877269447,
+            "oblique": 0.23280056671231228,
+            "side": 2.0159506063958175e-17,
+            "back": 0.32922971877269447
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9728321536722808,
+            "reversals": 0,
+            "max_movement_mm": 0.32922971877269447,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.32922971877269447,
+            "oblique": 0.23280056671231228,
+            "side": 2.0159506063958175e-17,
+            "back": 0.32922971877269447
+          }
+        }
+      }
+    },
+    "nose.ridge_curve": {
+      "max_abs_stored_delta_error_m": 2.8824083419566604e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9588425160618332,
+            "reversals": 0,
+            "max_movement_mm": 0.6996423471719027,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.49472184809052505,
+            "side": 0.6996423471719027,
+            "back": 8.568147610120119e-17
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9807012775031214,
+            "reversals": 0,
+            "max_movement_mm": 0.6996423471719027,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.49472184809052505,
+            "side": 0.6996423471719027,
+            "back": 8.568147610120119e-17
+          }
+        }
+      }
+    },
+    "nose.tip_curve": {
+      "max_abs_stored_delta_error_m": 2.581853611113849e-11,
+      "endpoints": {
+        "-1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9610738956250914,
+            "reversals": 0,
+            "max_movement_mm": 0.5996898398734629,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.42404475238320044,
+            "side": 0.5996898398734629,
+            "back": 7.34408242882225e-17
+          }
+        },
+        "1": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.9843909733126376,
+            "reversals": 0,
+            "max_movement_mm": 0.5996898398734629,
+            "outside_max_m": 0.0,
+            "contour_max_m": 0.0
+          },
+          "vertex_response_mm": {
+            "front": 0.0,
+            "oblique": 0.42404475238320044,
+            "side": 0.5996898398734629,
+            "back": 7.34408242882225e-17
+          }
+        }
+      }
+    }
+  },
+  "reference_images_used": false,
+  "approved": false,
+  "scope": "GLB sparse morph readback and mesh aperture; no occlusion-aware multi-view Jacobian or image regression"
+}
