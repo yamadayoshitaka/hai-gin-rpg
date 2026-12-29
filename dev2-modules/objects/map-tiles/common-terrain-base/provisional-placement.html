@@ -5,6 +5,8 @@
 <p>面内をタップして配置します。</p><div id="plane" aria-label="2D面内配置"></div><ul id="layers"></ul>
 <button id="clear">この面の配置を全撤去</button><button id="clearAll">全6面の配置を撤去</button><button id="save">2D保存</button><a id="view" hidden>保存済み面別配置を3D表示</a> <a id="sectorView" hidden>保存済み区画地形を3D表示</a><p id="status" role="status">読込中</p>
 <script type="module">
+import {requireRegisteredScreen} from '../../map-studio/screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-tiles/common-terrain-base/provisional-placement','../../map-studio/screen-object-master.json');
 import {FACES,validateFaceStack} from './face-layer-runtime.mjs';
 import {createField} from '../../map-studio/erindor-field-908.mjs';
 import {readCellOverride,writeCellOverride} from '../../map-studio/provisional-cell-overrides.mjs';
