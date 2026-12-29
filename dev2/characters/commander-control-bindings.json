@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "ERD_COMMANDER_CONTROL_BINDINGS",
   "characterId": "ERD_COMMANDER_FEMALE_001",
   "profiles": {
@@ -14,7 +14,7 @@
       "fastMovementThreshold": 0.8,
       "allowActionSelection": true,
       "movement": {
-        "horizontalSign": -1,
+        "horizontalSign": 1,
         "verticalSign": 1,
         "modelForwardOffsetDeg": 0,
         "cameraRelative": true,
@@ -33,7 +33,7 @@
       "fastMovementThreshold": 0.8,
       "allowActionSelection": false,
       "movement": {
-        "horizontalSign": -1,
+        "horizontalSign": 1,
         "verticalSign": 1,
         "modelForwardOffsetDeg": 0,
         "cameraRelative": true,
@@ -43,5 +43,5 @@
     }
   },
   "defaultProfile": "test",
-  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON. Movement direction, model orientation, avatar selection are controlled via profile and browser-local test overrides."
+  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON. Movement direction, model orientation, avatar selection are controlled via profile and browser-local test overrides. Joystick horizontal right must map to positive camera-right; v1 inverted default is retired."
 }
