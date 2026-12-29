@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "source": "dev2-modules/objects/erindor-800-tile-production-tracker-v1.json",
+  "scope": "definitions only; no runtime geometry, placements, or LOD claimed",
+  "items": [
+    {
+      "assetId": "ERD_SURFACE_GRASSLAND",
+      "nameJa": "草原",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_SOIL",
+      "nameJa": "土",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_SAND",
+      "nameJa": "砂",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_BEDROCK",
+      "nameJa": "岩盤",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_COBBLESTONE",
+      "nameJa": "石畳",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_SNOW",
+      "nameJa": "雪",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_GRAVEL",
+      "nameJa": "砂利",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_MUD",
+      "nameJa": "泥",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_FOREST_FLOOR",
+      "nameJa": "森林床",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_FARMLAND",
+      "nameJa": "畑",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_WETLAND",
+      "nameJa": "湿地",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_RIVERBED",
+      "nameJa": "河床",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_LAKEBED",
+      "nameJa": "湖底",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_SEABED",
+      "nameJa": "海底",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_VOLCANIC_ROCK",
+      "nameJa": "火山岩",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_SURFACE_CLIFF_FACE",
+      "nameJa": "崖面",
+      "sourceCategory": "surface",
+      "representation": "PBR_material",
+      "phase": "P2",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_FLAT",
+      "nameJa": "平地",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_GENTLE_SLOPE",
+      "nameJa": "緩斜面",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_STEEP_SLOPE",
+      "nameJa": "急斜面",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_RIDGE",
+      "nameJa": "尾根",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_VALLEY",
+      "nameJa": "谷",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_CLIFF",
+      "nameJa": "崖",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_TERRACE",
+      "nameJa": "段丘",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_HILL",
+      "nameJa": "丘陵",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_MOUNTAIN",
+      "nameJa": "山岳",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_SHORELINE",
+      "nameJa": "海岸線",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_RIVERBANK",
+      "nameJa": "川岸",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_WATERFALL_DROP",
+      "nameJa": "滝の落差地形",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_LANDFORM_CAVE_ENTRANCE",
+      "nameJa": "洞窟入口地形",
+      "sourceCategory": "landform",
+      "representation": "parameterized_mesh",
+      "phase": "P1",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_SEA",
+      "nameJa": "海",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_LAKE",
+      "nameJa": "湖",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_POND",
+      "nameJa": "池",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_RIVER_STRAIGHT",
+      "nameJa": "直線河川",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_RIVER_BEND",
+      "nameJa": "曲線河川",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_RIVER_CONFLUENCE",
+      "nameJa": "河川合流",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_STREAM",
+      "nameJa": "小川",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_WATERFALL",
+      "nameJa": "滝",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_RAPIDS",
+      "nameJa": "急流",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_SPRING",
+      "nameJa": "湧水",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_WATER_MARSH",
+      "nameJa": "沼沢",
+      "sourceCategory": "water",
+      "representation": "water_ASSY",
+      "phase": "P3",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_DIRT_ROAD",
+      "nameJa": "土道",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_GRAVEL_ROAD",
+      "nameJa": "砂利道",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_STONE_ROAD",
+      "nameJa": "石畳道",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_MOUNTAIN_PATH",
+      "nameJa": "山道",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_ROAD_JUNCTION",
+      "nameJa": "道路交差",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_ROAD_CURVE",
+      "nameJa": "道路曲線",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_BRIDGE_WOOD",
+      "nameJa": "木橋",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_BRIDGE_STONE",
+      "nameJa": "石橋",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_STAIRS",
+      "nameJa": "階段",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_ROAD_GUARDRAIL",
+      "nameJa": "ガードレール",
+      "sourceCategory": "road",
+      "representation": "GLB_ASSY",
+      "phase": "P4",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_GRASS_TUFT",
+      "nameJa": "草株",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_WILDFLOWER",
+      "nameJa": "野花",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_SHRUB",
+      "nameJa": "低木",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_DECIDUOUS_TREE",
+      "nameJa": "広葉樹",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_CONIFER_TREE",
+      "nameJa": "針葉樹",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_DEAD_TREE",
+      "nameJa": "枯木",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_REEDS",
+      "nameJa": "葦",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_MOSS",
+      "nameJa": "苔",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_FERN",
+      "nameJa": "シダ",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_VEGETATION_FALLEN_LOG",
+      "nameJa": "倒木",
+      "sourceCategory": "vegetation",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_SMALL_STONE",
+      "nameJa": "小石",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_BOULDER",
+      "nameJa": "巨岩",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_ROCK_OUTCROP",
+      "nameJa": "露岩",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_DRIFTWOOD",
+      "nameJa": "流木",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_STUMP",
+      "nameJa": "切り株",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_ROOT",
+      "nameJa": "木の根",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_CLIFF_DEBRIS",
+      "nameJa": "崖の落石",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_NATURAL_PROP_WATER_FOAM",
+      "nameJa": "水泡・飛沫",
+      "sourceCategory": "natural_prop",
+      "representation": "GLB_ASSY",
+      "phase": "P5",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_FENCE_WOOD",
+      "nameJa": "木柵",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_FENCE_STONE",
+      "nameJa": "石柵",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_RETAINING_WALL",
+      "nameJa": "擁壁",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_SIGNPOST",
+      "nameJa": "道標",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_GATE",
+      "nameJa": "門",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_WELL",
+      "nameJa": "井戸",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_FIELD_BORDER",
+      "nameJa": "畑の畦",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_CANAL",
+      "nameJa": "用水路",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_CULVERT",
+      "nameJa": "暗渠",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    },
+    {
+      "assetId": "ERD_STRUCTURE_DOCK",
+      "nameJa": "桟橋",
+      "sourceCategory": "structure",
+      "representation": "GLB_ASSY",
+      "phase": "P6",
+      "status": "not_started"
+    }
+  ]
+}
