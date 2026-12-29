@@ -152,7 +152,7 @@ async function buildRegisteredVegetation(){
    if(profile.underwater){placementStats.rejectedWater++;continue;}
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
    placementStats.accepted++;
-   const baseScale=Number(site.scale??1),variation=forest?.78+.44*random():1;
+   const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
    groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
   }
  }
