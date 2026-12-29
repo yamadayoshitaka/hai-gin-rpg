@@ -38,12 +38,14 @@ jobs:
           tasks=[x for x in backlog['tasks'] if x['lane']==lane]
           assert tasks and len({x['taskId'] for x in tasks})==len(tasks)
           assert len({x['proposedCandidateId'] for x in backlog['tasks']})==66
-          assert all(x['proposedCandidateId'] not in existing for x in tasks)
+          # Previously generated candidates may exist; they are not quality approval.
+          assert all(not next((row for row in registry['items'] if row['id']==x['proposedCandidateId']),{}).get('approved',False) for x in tasks)
           assert all(not x['approved'] and not x['placementAllowed'] for x in tasks)
           assert all(x['requiredLOD']==['near','mid','far'] and x['maxRegressions']==5 for x in tasks)
           for x in tasks:
               assert not x['sourceLicenseVerified'] and x['sourceAssetPath'] is None
-          result={'lane':lane,'taskCount':len(tasks),'generatorReady':0,'sourceVerified':0,'glbGenerated':0,'qualityApproved':0,'tasks':[{'taskId':x['taskId'],'tileId':x['tileId'],'blocker':'verified commercial-use photo PBR source and geometry recipe required'} for x in tasks]}
+          registered={x['proposedCandidateId'] for x in tasks if x['proposedCandidateId'] in existing}
+          result={'lane':lane,'taskCount':len(tasks),'registeredCandidateCount':len(registered),'generatorReady':0,'sourceVerified':0,'glbGenerated':None,'qualityApproved':0,'tasks':[{'taskId':x['taskId'],'tileId':x['tileId'],'registeredCandidate':x['proposedCandidateId'] in registered,'blocker':'formal photoreal and source verification required; registration alone is not approval'} for x in tasks]}
           out=Path('readiness');out.mkdir(exist_ok=True)
           (out/(lane+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
           print('PASS',lane,len(tasks),'tasks safely blocked pending genuine source verification')
