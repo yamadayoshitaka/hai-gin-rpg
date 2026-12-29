@@ -121,3 +121,12 @@ test('actual runtime links to coordinate functions, no secondary matrix/sign pat
  assert.equal(bindings.schemaVersion,4);assert.equal(ui.components.radar.orientation,'near_camera_up_far_north_up');assert.equal(ui.components.cameraControl.restoreYawToCharacterFacing,false);
  for(const p of Object.values(bindings.profiles)){assert.equal(p.movement.coordinateContract,WALK_BUILD);assert.ok(!('horizontalSign' in p.movement));assert.ok(!('verticalSign' in p.movement));}
 });
+
+// The model bounds are read during awaited initialization; lexical state must exist first.
+test('avatar camera height is initialized before model bounds calibration',()=>{
+ const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
+ const declaration=walk.indexOf('let avatarNeckHeightM=');
+ const calibration=walk.indexOf('avatarNeckHeightM=Math.max');
+ assert.ok(declaration>=0&&calibration>declaration,'model loading must not hit a temporal dead zone');
+ assert.equal((walk.match(/let avatarNeckHeightM=/g)||[]).length,1);
+});
