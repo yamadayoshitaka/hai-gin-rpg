@@ -35,7 +35,9 @@ class IndependenceAuditTests(unittest.TestCase):
             report = mod.audit("test.glb")
         self.assertTrue(report["pass_structural"])
         self.assertEqual(report["morph_controls"], 2)
-        self.assertEqual(report["overlap_pairs"], 0)\n        self.assertEqual(report["per_control_changed_vertices"]["eye_L"]["Face"], 1)\n        self.assertEqual(report["per_control_changed_vertices"]["nose"]["Face"], 1)
+        self.assertEqual(report["overlap_pairs"], 0)
+        self.assertEqual(report["per_control_changed_vertices"]["eye_L"]["Face"], 1)
+        self.assertEqual(report["per_control_changed_vertices"]["nose"]["Face"], 1)
         self.assertFalse(report["independence_approved"])
 
     def test_shared_vertices_are_not_automatically_approved(self):
