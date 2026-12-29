@@ -125,8 +125,35 @@ addEventListener('blur',()=>keys.clear());
 let stickX=0,stickY=0,stickPointer=null;
 const stick=$('stick'),knob=$('knob');function updateStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=49,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;stickX=dx*scale/max;stickY=dy*scale/max;knob.style.transform='translate('+(stickX*max)+'px,'+(stickY*max)+'px)'}function resetStick(){stickPointer=null;stickX=0;stickY=0;knob.style.transform='translate(0px,0px)'}stick.addEventListener('pointerdown',e=>{e.preventDefault();if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer){e.preventDefault();updateStick(e)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(ev,e=>{if(e.pointerId===stickPointer)resetStick()});addEventListener('blur',resetStick);
 let dragging=false,lastX=0,lastY=0,cameraDistance=7,cameraZoomStart=null;const scenePointers=new Map();const sceneCanvas=renderer.domElement;sceneCanvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.clientX<innerWidth*.45)return;e.preventDefault();sceneCanvas.setPointerCapture(e.pointerId);scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2){const pts=[...scenePointers.values()];cameraZoomStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:cameraDistance};dragging=false}else if(e.clientX>=innerWidth*.45){dragging=true;lastX=e.clientX;lastY=e.clientY}});sceneCanvas.addEventListener('pointermove',e=>{if(!scenePointers.has(e.pointerId))return;scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2&&cameraZoomStart){const pts=[...scenePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);cameraDistance=clamp(cameraZoomStart.zoom*cameraZoomStart.distance/Math.max(1,dist),3,35);return}if(!dragging||scenePointers.size!==1)return;const swipeDelta=(e.clientX-lastX)*.005;viewHeading=normalizeBearing(viewHeading+swipeDelta);pitch=clamp(pitch+(e.clientY-lastY)*.004,-.65,.95);lastX=e.clientX;lastY=e.clientY});for(const eventName of ['pointerup','pointercancel','lostpointercapture'])sceneCanvas.addEventListener(eventName,e=>{scenePointers.delete(e.pointerId);if(scenePointers.size<2)cameraZoomStart=null;dragging=false});
+// Swimming is generated at runtime from the registered avatar skeleton; no GLB overwrite.
+const swimRig={bones:[],time:0,active:false};
+function initialiseSwimRig(){
+ swimRig.bones=[];if(!commander)return;
+ commander.traverse(b=>{if(!b.isBone)return;const n=b.name.toLowerCase();
+  const side=/left|_l\b|\.l\b/.test(n)?-1:/right|_r\b|\.r\b/.test(n)?1:0;
+  const part=/thigh|upleg|upperleg/.test(n)?'thigh':/calf|shin|lowerleg/.test(n)?'calf':/upperarm|shoulder/.test(n)?'arm':/forearm|lowerarm/.test(n)?'forearm':null;
+  if(part&&side)swimRig.bones.push({bone:b,part,side,base:b.rotation.clone()});
+ });
+}
+function updateSwimPose(dt,swimming,traveling){
+ if(!commander)return;
+ const blend=Math.min(1,dt*9);
+ if(swimming){
+  swimRig.time+=dt*(traveling?10:5);
+  // Torso tilts forward; hip remains at the water surface. Alternate flutter kicks.
+  commander.rotation.x+=(Math.PI*.43-commander.rotation.x)*blend;
+ }else commander.rotation.x+=(0-commander.rotation.x)*blend;
+ for(const {bone,part,side,base} of swimRig.bones){
+  const wave=Math.sin(swimRig.time+ (side===1?Math.PI:0));
+  const amplitude=part==='thigh'?.38:part==='calf'?.28:part==='arm'?.32:.18;
+  const target=swimming?base.x+wave*amplitude:base.x;
+  bone.rotation.x+=(target-bone.rotation.x)*blend;
+ }
+ swimRig.active=swimming;
+}
+const waterSurfaceY=-8; // Must match the rendered sea mesh.
 let avatarNeckHeightM=1.5;
-let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding)continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip)actionClips[a.id]=mixer.clipAction(clip)}characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
+let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';initialiseSwimRig();registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding)continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip)actionClips[a.id]=mixer.clipAction(clip)}characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
 const clock=new THREE.Clock();let perfFrames=0,perfElapsed=0,wasMoving=false;
 const worldBounds={minX:2,maxX:cols*size-2,minZ:2,maxZ:rows*size-2};
 const control=bindingMaster.profiles.test;
@@ -142,7 +169,11 @@ function animate(){
  const input=inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
  x=motion.x;z=motion.z;bodyHeading=motion.heading;
- const h=height(x,z),isMoving=motion.moving;
+ const terrainY=height(x,z),isMoving=motion.moving;
+ // Face-height entry: begin flutter-kick swimming only where the water is deep enough.
+ const faceHeight=Math.max(.8,avatarNeckHeightM);
+ const swimming=Boolean(avatarRoot)&&waterSurfaceY>=terrainY+faceHeight;
+ const h=swimming?waterSurfaceY-faceHeight+.12:terrainY;
  if(isMoving&&!wasMoving&&ui.components.cameraControl.restoreBehindCharacterOnMoveStart){
    pitch=ui.components.cameraControl.restorePitch;
  }
@@ -152,8 +183,14 @@ function animate(){
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
-   if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
+   if(swimming){
+    // Never play sword attack, walk or run while swimming.
+    manualAction=null;manualUntil=0;
+    if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();
+    activeAction=null;
+   }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
+   updateSwimPose(dt,swimming,isMoving);
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
  const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
@@ -169,14 +206,14 @@ function animate(){
  const currentSector=sectors.find(s=>s.index[0]===sx&&s.index[1]===sz)?.id||'未定義';
  $('position').textContent='位置: '+x.toFixed(0)+'m / '+z.toFixed(0)+'m　標高 '+h.toFixed(0)+'m　区画 '+currentSector;
  const directionStatus=$('direction-status');
- const label='視点 '+bearingLabel(viewHeading)+' / 身体 '+bearingLabel(bodyHeading)+' / '+currentSector;
+ const label=(swimming?'バタ足泳ぎ / ':'')+'視点 '+bearingLabel(viewHeading)+' / 身体 '+bearingLabel(bodyHeading)+' / '+currentSector;
  if(directionStatus.textContent!==label)directionStatus.textContent=label;
  // Optional read-only inspection telemetry; no synthetic input or model data.
  if(params.get('qa')==='1'){
    directionStatus.dataset.x=String(x);directionStatus.dataset.z=String(z);
    directionStatus.dataset.viewHeading=String(viewHeading);directionStatus.dataset.bodyHeading=String(bodyHeading);
    directionStatus.dataset.radarHeading=String(radarHeading(radarMode,viewHeading));
-   directionStatus.dataset.modelReady=String(Boolean(avatarRoot));directionStatus.dataset.moving=String(isMoving);
+   directionStatus.dataset.modelReady=String(Boolean(avatarRoot));directionStatus.dataset.moving=String(isMoving);directionStatus.dataset.swimming=String(swimming);
    const cameraDir=camera.getWorldDirection(new THREE.Vector3());
    const cameraXZ=Math.hypot(cameraDir.x,cameraDir.z);
    directionStatus.dataset.cameraForwardX=String(cameraDir.x/cameraXZ);
