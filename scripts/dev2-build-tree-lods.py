@@ -15,7 +15,7 @@ for name,_ in targets:
  assert meshes,name
  original=sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)
  assert original>0,(name,original)
- for level,ratio in (("mid",.10),("far",.025)):
+ for level,ratio in (("near",.50),("mid",.05),("far",.01)):
   bpy.ops.wm.read_factory_settings(use_empty=True)
   bpy.ops.import_scene.gltf(filepath=str(source))
   objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
