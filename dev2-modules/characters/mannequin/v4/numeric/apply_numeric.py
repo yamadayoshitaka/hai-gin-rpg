@@ -107,6 +107,13 @@ def run(src,profile,dst,report):
  if oral:raise RuntimeError('Tooth exterior guard failed; cannot safely export')
  bad,mi=assess(f,lf)
  if bad:raise RuntimeError('Combined guard after dental correction failed')
+ # DEV2 independent-shape contract: never silently export a model whose
+ # actual deformation differs from the requested numeric parameters.
+ # Preserve the source and require topology/range repair instead.
+ if f < 1.0 - 1e-9 or lf < 1.0 - 1e-9:
+  raise RuntimeError('Numeric deformation rejected: requested morph range is unsafe; '
+                     'combined_scale='+str(f)+', lower_face_scale='+str(lf)+
+                     '; repair topology/control bounds instead of silently shrinking')
  for n,(m,names,w,r,q0,d0,t,cr,ar,ok,ld,li) in data.items():m['weights']=(w+(r-w)*f*np.where(li,lf,1.)).tolist()
  # Construct settings actually represented by the final GLB, not merely requested.
  actual=dict(values)
