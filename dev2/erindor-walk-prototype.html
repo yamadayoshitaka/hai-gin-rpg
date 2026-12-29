@@ -282,10 +282,10 @@ const testAvatarProfile={
  id:'SR_TEST_COMMANDER_001',role:'test-avatar',name:'試験用女司令官',
  level:1,stats:{maxHp:100,hp:100},physics:{
  gravityMps2:9.81,terminalVelocityMps:52,walkableSlopeDeg:40,
- slideSlopeDeg:48,fallDamageEnabled:false,collisionRadiusM:.48
+ slideSlopeDeg:48,fallDamageEnabled:true,fallSafeDistanceM:3,fallDamagePerMeter:12,collisionRadiusM:.48
  },controls:{movementProfile:'test',camera:'third-person'}
 };
-let avatarGroundY=null,avatarVerticalVelocity=0,avatarAirborne=false,avatarFallDuration=0,avatarFallImpact=0;let avatarNeckHeightM=1.45;const fallGravity=testAvatarProfile.physics.gravityMps2;
+let avatarGroundY=null,avatarVerticalVelocity=0,avatarAirborne=false,avatarFallDuration=0,avatarFallImpact=0,avatarFallStartY=null,avatarDownTimer=0,avatarActionState='idle';let avatarNeckHeightM=1.45;const fallGravity=testAvatarProfile.physics.gravityMps2;
 
 function animate(){
  requestAnimationFrame(animate);
@@ -323,7 +323,7 @@ function animate(){
     }
     lastTerrainEnvironmentHour=Math.floor(currentGameHour)
   }
-  $('hp-value').textContent=playerVitals.hp+' / '+playerVitals.maxHp;$('hp-fill').style.width=(100*playerVitals.hp/playerVitals.maxHp)+'%';$('hp-track').setAttribute('aria-valuenow',String(playerVitals.hp));
+  $('hp-value').textContent=playerVitals.hp+' / '+playerVitals.maxHp;$('hp-fill').style.width=(100*playerVitals.hp/playerVitals.maxHp)+'%';$('hp-fill').style.background=playerVitals.hp<=playerVitals.maxHp*.25?'#e24b4b':'#42b66a';$('hp-track').setAttribute('aria-valuenow',String(playerVitals.hp));
  const currentHourInt=Math.floor(currentGameHour);if(hourSelect.value!==String(currentHourInt))hourSelect.value=String(currentHourInt);const calendarLabel=calendarText();if($('calendar-status').textContent!==calendarLabel)$('calendar-status').textContent=calendarLabel;const weatherNames={clear:'晴れ',cloudy:'曇り',rain:'雨',snow:'雪',storm:'雷雨'};const currentWeather=weatherNames[environment.weather]||environment.weather;const publicLabel=calendarLabel+' / '+currentWeather;if($('world-environment-hud').textContent!==publicLabel)$('world-environment-hud').textContent=publicLabel;
  const keyForward=Number(keys.has('w'))-Number(keys.has('s')),keyRight=Number(keys.has('d'))-Number(keys.has('a'));
  if(keys.has('arrowleft'))viewHeading=normalizeBearing(viewHeading-dt*1.5);
@@ -331,7 +331,7 @@ function animate(){
  if(keys.has('arrowup'))pitch=clamp(pitch+dt*.8,-.65,.95);
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  updatePrecipitation(dt);
- const input=inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
+ const input=inputVector(avatarDownTimer>0||!playerVitals.alive?0:stickX,avatarDownTimer>0||!playerVitals.alive?0:stickY,avatarDownTimer>0||!playerVitals.alive?0:keyForward,avatarDownTimer>0||!playerVitals.alive?0:keyRight,control.movementThreshold);
  const candidate=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
  const travel=Math.hypot(candidate.x-x,candidate.z-z);
  const deltaHeight=baseHeightAt(candidate.x,candidate.z)-baseHeightAt(x,z);
@@ -377,30 +377,42 @@ else motion.moving=false;
     // uses the same footprint as the avatar to avoid sinking into slopes.
     if(avatarGroundY===null)avatarGroundY=groundY;
     const gap=avatarGroundY-groundY;
+    if(avatarAirborne&&avatarFallStartY===null)avatarFallStartY=avatarGroundY;
     if(groundY>avatarGroundY+.04){
-      avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;
+      avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;avatarFallStartY=null;
     }else if(gap>.04||avatarAirborne){
       // Start falling immediately when support disappears: no walking in midair.
-      avatarAirborne=true;avatarFallDuration+=dt;
+      avatarAirborne=true;if(avatarFallStartY===null)avatarFallStartY=avatarGroundY;avatarFallDuration+=dt;
       avatarVerticalVelocity=Math.max(-testAvatarProfile.physics.terminalVelocityMps,avatarVerticalVelocity-fallGravity*dt);
       const nextY=avatarGroundY+avatarVerticalVelocity*dt;
       if(nextY<=groundY){
+        const drop=Math.max(0,(avatarFallStartY??avatarGroundY)-groundY);
         avatarFallImpact=Math.min(1,Math.abs(avatarVerticalVelocity)/15);
+        if(testAvatarProfile.physics.fallDamageEnabled&&drop>testAvatarProfile.physics.fallSafeDistanceM&&playerVitals.alive){
+          const damage=Math.min(playerVitals.maxHp,Math.ceil((drop-testAvatarProfile.physics.fallSafeDistanceM)*testAvatarProfile.physics.fallDamagePerMeter));
+          playerVitals.hp=Math.max(0,playerVitals.hp-damage);playerVitals.alive=playerVitals.hp>0;
+        }
+        avatarDownTimer=playerVitals.alive?(drop>testAvatarProfile.physics.fallSafeDistanceM?1.1:.3):Infinity;
+        avatarFallStartY=null;
         avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;
       }else avatarGroundY=nextY;
     }else{
       avatarGroundY=groundY;avatarVerticalVelocity=0;avatarAirborne=false;avatarFallDuration=0;
     }
     avatarFallImpact=Math.max(0,avatarFallImpact-dt*2.5);
+    if(Number.isFinite(avatarDownTimer))avatarDownTimer=Math.max(0,avatarDownTimer-dt);
     avatarRoot.position.set(x,avatarGroundY+.025,z);
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
-   const fallClip=Object.keys(actionClips).find(id=>/fall|drop|air|jump|落下|転倒/i.test(id));
-   const autoId=avatarAirborne?(fallClip||bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
-   if(avatarAirborne||!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
+   const findClip=(pattern)=>Object.keys(actionClips).find(id=>pattern.test(id));
+   const fallClip=findClip(/fall|drop|air|jump|落下/i),landClip=findClip(/land|着地/i),downClip=findClip(/down|knock|death|die|倒|ダウン|死亡/i),riseClip=findClip(/get.?up|recover|stand|起き|復帰/i);
+   avatarActionState=!playerVitals.alive?'down':avatarAirborne?'fall':avatarDownTimer>.35?'down':avatarDownTimer>0?'rise':avatarFallImpact>.12?'land':isMoving?'move':'idle';
+   const autoId=avatarActionState==='fall'?(fallClip||bindings.idle):avatarActionState==='down'?(downClip||bindings.idle):avatarActionState==='rise'?(riseClip||bindings.idle):avatarActionState==='land'?(landClip||bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
+   if(avatarActionState!=='idle'&&avatarActionState!=='move'||!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
    // Procedural airborne posture when the character has no registered falling clip.
-   avatarRoot.rotation.z=THREE.MathUtils.lerp(avatarRoot.rotation.z,avatarAirborne&&!fallClip?-.24:avatarFallImpact*.16,Math.min(1,dt*8));
+   const fallbackLean=avatarActionState==='fall'&&!fallClip?-.24:avatarActionState==='down'&&!downClip?-1.05:avatarActionState==='rise'&&!riseClip?-.35:avatarFallImpact*.16;
+   avatarRoot.rotation.z=THREE.MathUtils.lerp(avatarRoot.rotation.z,fallbackLean,Math.min(1,dt*8));
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
  // Camera follows the actual vertical body position; horizontal world coordinates remain authoritative.
