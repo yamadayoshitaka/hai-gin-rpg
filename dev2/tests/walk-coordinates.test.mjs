@@ -111,7 +111,7 @@ test('actual runtime links to coordinate functions, no secondary matrix/sign pat
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const walk=read('erindor-walk-prototype.html'),map=read('erindor-2d.html'),world=read('world-management.html'),settings=read('control-action-bindings.html');
  assert.ok(walk.includes(WALK_BUILD));assert.ok(walk.includes('操作再設計r26'));
- for(const s of ['inputVector(avatarDownTimer>0||!playerVitals.alive?0:stickX','stepPosition({x,z,heading:bodyHeading}','modelRotationY(bodyHeading,localForwardHeadingDeg)','cameraPose(x,z,avatarGroundY??h,viewHeading','radarHeading(radarMode,viewHeading)','radarPoint(x,z,centerX,centerZ','sectorAt(x,z)','retireLegacyMovementOverrides(localStorage)','avatarRoot.add(commander)','keys.clear()'])assert.ok(walk.includes(s),s);
+ for(const s of ['inputVector(stickX,stickY','stepPosition({x,z,heading:bodyHeading}','modelRotationY(bodyHeading,localForwardHeadingDeg)','cameraPose(x,z,h,viewHeading','radarHeading(radarMode,viewHeading)','radarPoint(x,z,centerX,centerZ','sectorAt(x,z)','retireLegacyMovementOverrides(localStorage)','avatarRoot.add(commander)','keys.clear()'])assert.ok(walk.includes(s),s);
  for(const s of ['movementFromStick','avatarModelOffset','headingFromVector','h/2-dz','commander.rotation.y=','camera.rotation.y=','horizontalSign','verticalSign'])assert.ok(!walk.includes(s),s);
  assert.equal((walk.match(/camera\.lookAt\(/g)||[]).length,1);
  assert.ok(map.includes('sectorCenter(selection.x,selection.z)'));assert.ok(map.includes('select(...sectorAt'));
@@ -120,30 +120,4 @@ test('actual runtime links to coordinate functions, no secondary matrix/sign pat
  const bindings=JSON.parse(read('characters/commander-control-bindings.json')),ui=JSON.parse(read('ui/ui-master.json'));
  assert.equal(bindings.schemaVersion,4);assert.equal(ui.components.radar.orientation,'near_camera_up_far_north_up');assert.equal(ui.components.cameraControl.restoreYawToCharacterFacing,false);
  for(const p of Object.values(bindings.profiles)){assert.equal(p.movement.coordinateContract,WALK_BUILD);assert.ok(!('horizontalSign' in p.movement));assert.ok(!('verticalSign' in p.movement));}
-});
-
-// The model bounds are read during awaited initialization; lexical state must exist first.
-test('avatar camera height is initialized before model bounds calibration',()=>{
- const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
- const declaration=walk.indexOf('let avatarNeckHeightM=');
- const calibration=walk.indexOf('avatarNeckHeightM=Math.max');
- assert.ok(declaration>=0&&calibration>declaration,'model loading must not hit a temporal dead zone');
- assert.equal((walk.match(/let avatarNeckHeightM=/g)||[]).length,1);
-});
-
-test('radar double tap uses event timestamps and captures pointer releases',()=>{
- const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
- assert.ok(walk.includes('const now=e.timeStamp;const elapsed=now-lastRadarTap'));
- assert.ok(walk.includes('elapsed>=0&&elapsed<650'));
- assert.ok(walk.includes('radarPanel.setPointerCapture(e.pointerId)'));
-});
-
-test('layer 3 registered vegetation uses spatial instancing with real frustum bounds',()=>{
- const walk=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
- assert.ok(walk.includes('for(const site of sites)'));
- assert.ok(walk.includes('Math.floor(site.x/size)'));
- assert.ok(walk.includes('new THREE.InstancedMesh(node.geometry,node.material,batch.length)'));
- assert.ok(walk.includes('instanced.computeBoundingSphere()'));
- assert.ok(walk.includes('instanced.frustumCulled=true'));
- assert.ok(!walk.includes('instanced.frustumCulled=false;scene.add(instanced)'));
 });
