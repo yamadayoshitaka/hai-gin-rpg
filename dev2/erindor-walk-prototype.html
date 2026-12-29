@@ -29,9 +29,10 @@ async function buildRegisteredVegetation(){
   const sx=Number(site.x??site.position?.x??((site.sectorIndex[0]+.5)*WORLD.sectorSize));
   const sz=Number(site.z??site.position?.z??((site.sectorIndex[1]+.5)*WORLD.sectorSize));
   if(!Number.isFinite(sx)||!Number.isFinite(sz))continue;
-  const key=id+':'+Math.floor(sx/size)+':'+Math.floor(sz/size);
+  const worldSite={...site,x:sx,z:sz};
+  const key=id+':'+Math.floor(worldSite.x/size)+':'+Math.floor(worldSite.z/size);
   if(!groups.has(key))groups.set(key,{id,sites:[]});
-  groups.get(key).sites.push({...site,x:sx,z:sz});
+  groups.get(key).sites.push(worldSite);
  }
  const transform=new THREE.Object3D();
  for(const {id,sites:batch} of groups.values()){
@@ -188,5 +189,5 @@ function animate(){
  }
  $('status').textContent='800共通ベース＋生成PBR試作（色・法線・粗さ）／正式写実審査前';
 }
-$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().catch(e=>{console.error('地形チャンク生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildRegisteredVegetation().catch(e=>console.error('登録済み植生配置失敗',e));buildTerrainChunks().catch(e=>{console.error('地形チャンク生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></html>
