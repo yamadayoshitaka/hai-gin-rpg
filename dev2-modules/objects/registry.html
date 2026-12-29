@@ -83,9 +83,7 @@ if(x.temporaryApproval===true&&x.placementReady===true&&x.lodModels?.near?.repoP
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
 const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
 if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
-if(canPlace&&(x.temporaryApproval===true||isPhotorealisticApproved(x))&&(x.categoryId==='map_tile'||x.categoryId==='map_assembly'))a.append(link('2D配置で選択','./map-tiles/common-terrain-base/provisional-placement.html?assetId='+encodeURIComponent(x.id)));
 if(x.id==='COMMON_TERRAIN_LAYERED_V1'&&x.viewerEnabled===true){
- a.append(link('6面地形・実GLB品質検査（正式未承認）','./map-tiles/common-terrain-base/approved-instance-preview.html'));
 }
 if(reviewAllowed){
  const reviewTarget=target.href;
