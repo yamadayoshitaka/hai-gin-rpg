@@ -1,3 +1,9 @@
+## 2026-12-29 — 800区画地形標高と街道GLB追従
+- r26正規座標変換・GLB検査の前回統合 run 52529300675 成功。今回の地形標高追従は別コミットでCI確認中。
+- dev2/ui/terrain-height-sampler.mjs（3a360638）: dev2/erindor-natural-base-placements.jsonのsharedVertexGrid(41×21)を参照し、256m区画内を双線形補間。区画境界を共有頂点で連続化。無効な高さ・範囲外はエラー。
+- dev2/road-natural-diagnostic.html（f88b9168）: 2D下書きの正規ワールド座標を曲線配置計算へ渡し、terrainHeightAtで各ガードレールGLBのY位置を設定。検査専用。テスト（29e86725,13552d62）、CI接続（4e2733eb）。
+- 未完了: 地形形状と道路GLBの接触面/スケール補正、実ブラウザ表示、2D正本保存コミット、保存後3D自動反映、公開。マネキンには変更なし。
+
 ## 2026-12-29 — 街道2D→3Dのr26正規ワールド座標接続
 - 前回の2D下書き→GLB検査契約CI run 52528149579 成功、統合 run 52528149590 成功。
 - r26座標定義 dev2/ui/walk-coordinates.mjs の WORLD={columns:40,rows:20,sectorSize:256} を参照。街道2D下書きを実256m/区画へ変換する roadDraftToCanonicalWorld（ba4b6e8a）、GLB検査への接続（3796d8f9）、テスト（c4b0da3f,6fa631fd）。旧2.4m/区画の仮換算は廃止。
