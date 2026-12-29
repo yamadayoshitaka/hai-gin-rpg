@@ -1,0 +1,50 @@
+name: DEV2 build registered tree polygon LODs
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2]
+    paths:
+      - scripts/dev2-build-tree-lods.py
+      - .github/workflows/dev2-tree-polygon-lods.yml
+permissions:
+  contents: write
+concurrency:
+  group: dev2-tree-polygon-lods
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+          persist-credentials: true
+      - name: Use available Blender or install missing dependency
+        run: |
+          if ! command -v blender >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y blender
+          fi
+          blender --version | head -n 2
+      - name: Generate mid and far GLBs from registered source meshes
+        run: |
+          blender -b --python-exit-code 1 --python scripts/dev2-build-tree-lods.py -- "$PWD/dev2/objects/unified/engine/candidates"
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('dev2/objects/unified/engine/candidates')
+          for name in ['NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE','NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE']:
+              for level in ['mid','far']:
+                  p=root/name/('lod-'+level+'.glb')
+                  assert p.is_file() and p.stat().st_size>1000,p
+                  print(p,p.stat().st_size)
+          PY
+      - name: Commit only generated tree LOD GLBs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/lod-*.glb' 'dev2/objects/unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/lod-*.glb'
+          if ! git diff --cached --quiet; then
+            git commit -m 'DEV2: generate registered tree mid/far polygon LOD GLBs'
+            git push origin HEAD:dev2
+          fi
