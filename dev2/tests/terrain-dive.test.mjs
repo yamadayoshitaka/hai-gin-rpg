@@ -29,3 +29,10 @@ test('exhausted swimmer sinks even without dive input and remains above seabed',
  assert.equal(r.y,-17.85);
  assert.equal(r.submerged,true);
 });
+
+test('exhaustion cannot force movement below the actual shallow seabed',()=>{
+ const shallow={...state,terrainY:-6.8};
+ let y=-6.38;
+ for(let i=0;i<100;i++)y=stepDive({...shallow,y,dt:0.1,diving:false,exhausted:true}).y;
+ assert.ok(y>=shallow.terrainY+0.15);
+});
