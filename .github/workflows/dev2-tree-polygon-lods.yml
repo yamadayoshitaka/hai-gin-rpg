@@ -32,10 +32,11 @@ jobs:
           BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PYTHON="+sys.executable)' 2>&1 | sed -n 's/^BLENDER_PYTHON=//p' | head -1)
           test -n "$BLENDER_PY"
           echo "Blender Python: $BLENDER_PY"
-          if ! blender -b --python-expr 'import numpy' >/dev/null 2>&1; then
+          if ! blender -b --python-exit-code 1 --python-expr 'import numpy' >/dev/null 2>&1; then
             sudo apt-get install -y python3-pip python3-venv
             "$BLENDER_PY" -m pip --version || "$BLENDER_PY" -m ensurepip --upgrade
             "$BLENDER_PY" -m pip install --break-system-packages numpy
+            "$BLENDER_PY" -c "import numpy; print(numpy.__version__)"
           fi
           # Blender ignores user/site Python paths unless system environment is enabled.
           # Debian/Ubuntu Blender overrides sys.path even with system-env enabled.
