@@ -1,5 +1,13 @@
 # SILVER REIGN DEV2 詳細設計 — 現行マップ・アクション・物理契約（2026-12-30）
 
+## 2026-12-30 公開・実ブラウザ検証の確定記録（T01〜T05）
+- **DEV2検査公開成功**: 公開run 52588799960 / job 162724579599 success。公開repo head 3018b75b66bedd2aa2630574c72b86b07d3ee0b4。統合配信原本 3a84ad9d297763d2556cf35d499634305d3f74bb。開発対応 3091a85d552b77556e5c18f32e1e7c9574a7cf28。
+- 公開CIの静的ゲート、実Chromiumの移動4方向・カメラ回転・レーダー近遠・2D復帰、既存アクション管理のポーン実クリップ fall/land/down/recover/swim/dive/drown、フィールド泳ぎ実クリップ、潜水→浮上呼吸リセット、30秒溺死実クリップがすべて成功。初回のレーダー失敗run 52587825624から再検査で解消。物理入力間隔160msをCDPタイムスタンプで与え、製品側900ms閾値は維持。
+- Pages deploy および公開SHA256一致（31ファイル）成功。公開URLを別途GETし source-revision.txt、action-management.html、world-management.html、erindor-walk-prototype.html、characters/commander-motion-report.json 全5件HTTP 200、revisionは3a84ad9d297763d2556cf35d499634305d3f74bb。公開GLB SHA256 fdc25aafaa1bd794a764a5ee9f84ed0d507e413749de3c9403ce81b9ef7790b7（原本51クリップ＋候補5、326 joints）。新画面追加はせず既存アクション管理へ割当。
+- **受入は依然0/5正式完了（検査公開は成功）**: 独立崖側面/河床/海底など実形状正本、面別2D保存完全連携、横方向/第3層オブジェクト衝突、登録遠景LOD、砂浜/崖/区画境界の実地シナリオ、モーション接地・見た目の品質承認、Pixel 8a実機検査は残。高さ場のカプセル支点検査は近似。候補の水中・斜面除外は診断に記録し保存データを勝手に改変しない。768m近景ストリーミングは暫定最適化で正式LODの代替ではない。
+- 正規公開URL: https://yamadayoshitaka.github.io/hai-gin-rpg-dev2/action-management.html / erindor-walk-prototype.html / world-management.html 。公開結果 https://github.com/yamadayoshitaka/hai-gin-rpg-dev2/actions/runs/52588799960 。文書記録だけの後続コミットは公開コードrevisionと混同しない。旧環境・マネキン原本・2D配置正本には変更なし。
+
+
 ## 2026-12-30 公開CI追加実測・レーダー回帰再修正（T01〜T05暫定候補）
 - 公開 run 52587825624 / job 162721217875 は失敗。GLB生成・静的ゲートは成功。実Chromiumの方向・カメラ操作7段階合格。レーダーイベント2回受信、間隔1504.8msのため900msのダブルタップ条件未達。前回20088.5msから改善したものの、逐次CDP呼出しの処理待ちを実際の入力間隔と混同していたため、試験入力に物理時刻0/40/160/200msを明記。900ms閾値は緩和せず、マルチタッチ時リセット、時刻逆行拒否を追加。再試験・実機結果待ち。
 - 実CI計測: 14,921→487描画呼出し（96.7%減）、13,775,430→2,938,854三角形（78.7%減）。SwiftShader 17 FPSでありPixel実測ではない。登録PBRの実12画像と2樹木GLBのGit blob照合、追加単体を含む44/44合格。
