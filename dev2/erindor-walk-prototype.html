@@ -164,27 +164,39 @@ async function buildRegisteredVegetation(){
    gltf.scene.userData.mobileTextureBudgetApplied=true;
   }
   gltf.scene.updateMatrixWorld(true);
+  const isLodTree=/^NATURE_TREE_VOLUMETRIC_(BROADLEAF|CONIFER)_CANDIDATE$/.test(id);
   const minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
-  const meshes=[];
-  gltf.scene.traverse(node=>{
-   if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
-   const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
-   for(let i=0;i<batch.length;i++){
-    const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
-    transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
-    transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
-    instanced.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
+  const lodScenes=[gltf.scene];
+  if(isLodTree){
+   // Generated LODs are derived from this exact registered GLB; original is never changed.
+   const folder=url.slice(0,url.lastIndexOf('/')+1);
+   for(const level of ['mid','far']){
+    const lodUrl=folder+'lod-'+level+'.glb';
+    if(!modelCache.has(lodUrl))modelCache.set(lodUrl,loader.loadAsync(lodUrl));
+    const lod=await modelCache.get(lodUrl);
+    lod.scene.updateMatrixWorld(true);
+    lodScenes.push(lod.scene);
    }
-   instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;
-   instanced.visible=false;scene.add(instanced);meshes.push(instanced);
-  });
-  // Keep all registered placements as the authoritative source.
-  // At distance, thin only tree instances in the render cache, not the master data.
-  const isTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
-  const fullMatrices=isTree?meshes.map(mesh=>Array.from({length:batch.length},(_,i)=>{
-   const matrix=new THREE.Matrix4();mesh.getMatrixAt(i,matrix);return matrix;
-  })):null;
-  vegetationChunks.push({sx,sz,meshes,isTree,fullMatrices,detailLevel:-1});
+  }
+  const lodMeshes=[];
+  for(const lodScene of lodScenes){
+   const meshes=[];
+   lodScene.traverse(node=>{
+    if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
+    const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
+    for(let i=0;i<batch.length;i++){
+     const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
+     transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
+     transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
+     instanced.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
+    }
+    instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;
+    instanced.visible=false;scene.add(instanced);meshes.push(instanced);
+   });
+   lodMeshes.push(meshes);
+  }
+  const meshes=lodMeshes.flat();
+  vegetationChunks.push({sx,sz,meshes,lodMeshes,isLodTree,detailLevel:-1});
  }
 }
 // Sea is rendered once by seaMesh at the registered continent seaLevel.
@@ -363,22 +375,15 @@ function animate(){
  for(const batch of vegetationChunks){
   const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z,dist=Math.hypot(dx,dz);
   const visible=dist<512+size*Math.SQRT1_2;
-  if(batch.isTree&&visible){
-   // Instance-distance LOD until approved simplified GLBs exist.
-   // Near: 100%; mid: 25%; far: 6.25%. No source or placement mutation.
-   const level=dist<160?0:dist<320?1:2;
-   if(level!==batch.detailLevel){
-    const zero=new THREE.Matrix4().makeScale(0,0,0),step=level===0?1:level===1?4:16;
-    for(let m=0;m<batch.meshes.length;m++){
-     const mesh=batch.meshes[m],matrices=batch.fullMatrices[m];
-     for(let i=0;i<matrices.length;i++)mesh.setMatrixAt(i,i%step===0?matrices[i]:zero);
-     mesh.instanceMatrix.needsUpdate=true;
-    }
-    batch.detailLevel=level;
-   }
+  const level=dist<160?0:dist<320?1:2;
+  if(batch.isLodTree){
+   for(let k=0;k<batch.lodMeshes.length;k++)
+    for(const mesh of batch.lodMeshes[k])mesh.visible=visible&&k===level;
+  }else{
+   for(const mesh of batch.meshes)mesh.visible=visible;
   }
-  for(const mesh of batch.meshes)mesh.visible=visible;
  }
+
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
  if(perfElapsed>=1){
    $('performance').textContent=(terrainBuildError?'地形エラー: '+terrainBuildError+' / ':'')+'操作再設計r26 / FPS '+Math.round(perfFrames/perfElapsed)+' / 地形 '+chunks.length+'/15 / 描画 '+renderer.info.render.calls+' / 三角形 '+renderer.info.render.triangles.toLocaleString();
