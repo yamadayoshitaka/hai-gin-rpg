@@ -2,6 +2,13 @@
 #game-vitals{left:auto;right:8px;top:8px;width:min(60vw,430px);box-sizing:border-box;min-width:0}
 #radar-panel{top:calc(8px + 132px);right:8px}
 @media(max-width:500px){#game-vitals{left:auto;right:8px;max-width:calc(100vw - 150px);width:calc(100vw - 150px)}#radar-panel{top:158px}}
+/* r28 mobile layout: radar left of HP; test toggle lower-right */
+#radar-panel{top:8px;left:8px;right:auto;bottom:auto;width:110px;max-width:27vw;padding:3px;box-sizing:border-box}
+#radar-panel canvas{height:84px}
+#game-vitals{right:8px;left:auto;top:8px;width:calc(100vw - 140px);max-width:340px}
+#test-ui-toggle{position:fixed;top:auto;left:auto;right:8px;bottom:8px;max-width:124px;z-index:20}
+#warp{bottom:66px;right:8px}
+@media(max-width:500px){#radar-panel{top:8px;left:8px;right:auto;width:106px;max-width:29vw}#game-vitals{top:8px;left:auto;right:8px;width:calc(100vw - 130px);max-width:calc(100vw - 130px)}#test-ui-toggle{top:auto;left:auto;right:8px;bottom:8px}}
 </style><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="game-vitals" aria-label="体力と暦"><div id="hp-label">HP 100 / 100</div><div id="hp-track"><div id="hp-fill"></div></div><button id="dive-control" type="button" style="touch-action:none">潜水（長押し）</button><div id="water-vitals" aria-live="off">泳ぎ体力 100 / 100 ・ 呼吸 30 / 30</div><div id="game-calendar">暦：読み込み中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button" id="walk-action-bound" type="button" aria-label="割当アクションを実行">⚔</button><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
 import {auditCharacterActionBindings} from './ui/character-action-binding-audit.mjs';
 import {shouldEnterSwimming} from './ui/terrain-swim-transition.mjs';
@@ -9,7 +16,7 @@ import {stepWaterVitals} from './ui/water-vitals.mjs';
 import {stepDive} from './ui/terrain-dive.mjs';
 import {classifyCoastalTerrain} from './ui/terrain-coast-profile.mjs';
 import {compileTerrainLayer,groupTerrainIndices,registeredSurfaceMaps} from './ui/terrain-layer-runtime.mjs';
-import {sweepCapsule,stepGroundVertical} from './ui/terrain-capsule-physics.mjs';
+import {sweepCapsule,stepGroundVertical,capsuleSupport} from './ui/terrain-capsule-physics.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
@@ -208,7 +215,18 @@ function animate(){
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  drawWeather(dt);
  const input=downTimer>0||recoverTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
- const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,wasSwimming?Math.min(2.5,32):32,dt,worldBounds);
+ // r28: directional uphill slowdown, stronger air descent and reduced horizontal drift.
+ const travel=worldFromInput(input.forward,input.right,viewHeading);
+ const travelLength=Math.hypot(travel.x,travel.z);
+ const slopeProbeM=.75;
+ const groundHere=safeHeight(x,z);
+ const gradientUp=travelLength>.001
+   ?(safeHeight(clamp(x+travel.x/travelLength*slopeProbeM,2,cols*size-2),clamp(z+travel.z/travelLength*slopeProbeM,2,rows*size-2))-groundHere)/slopeProbeM:0;
+ const climbDeg=Math.atan(Math.max(0,gradientUp))*180/Math.PI;
+ const uphillFactor=clamp(1-.65*climbDeg/40,.35,1);
+ const airborne=avatarY!==null&&avatarY>capsuleSupport(safeHeight,x,z)+.12&&verticalSpeed<-.01&&!wasSwimming;
+ const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
+ const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
  const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,swimming:wasSwimming});
  x=sweep.x;z=sweep.z;
