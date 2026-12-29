@@ -73,7 +73,7 @@ def build(output):
             bone.rotation_mode="XYZ"
             bone.rotation_euler=(0,0,0)
             bone.location=(0,0,0)
-        for frame in (1,max(2,frames//2),frames):
+        for frame in ((1,10,19,28,36) if clip=="swim" else (1,max(2,frames//2),frames)):
             for bone_name,peak in pose.items():
                 bone=rig.pose.bones[bone_name]
                 if clip=="fall":
@@ -81,7 +81,7 @@ def build(output):
                 elif clip=="land":
                     strength=0.15 if frame==1 else (1.0 if frame<frames else 0.0)
                 elif clip=="swim":
-                    strength=math.sin((frame-1)*2*math.pi/(frames-1))
+                    strength=math.sin((frame-1)*2*math.pi/(frames-1)) # alternating flutter-kick legs
                 elif clip=="down":
                     strength=0.0 if frame==1 else 1.0
                 else:
