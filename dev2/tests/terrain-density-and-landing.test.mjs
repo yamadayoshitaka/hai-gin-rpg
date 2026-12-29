@@ -22,10 +22,11 @@ test('standing below terrain is resolved without fake fall damage',()=>{
  const r=stepGroundVertical({y:9,velocity:0,fallStartY:null,supportY:10,dt:1/30,hp:100});
  assert.equal(r.y,10);assert.equal(r.hp,100);
 });
-test('mobile vitals and radar have distinct layout bands',()=>{
+test('mobile vitals and radar have separate corners',()=>{
  const html=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
- assert.match(html,/#radar-panel\{top:158px\}/);
- assert.match(html,/#game-vitals\{left:auto;right:8px/);
+ assert.match(html,/#radar-panel\\{top:8px;left:8px;right:auto;width:106px/);
+ assert.match(html,/#game-vitals\\{top:8px;left:auto;right:8px/);
+ assert.match(html,/#test-ui-toggle\\{top:auto;left:auto;right:8px;bottom:8px/);
 });
 
 test('registered forest candidates stay canonical but runtime streams only nearby sectors',()=>{
