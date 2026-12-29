@@ -27,3 +27,20 @@ test('mobile vitals and radar have distinct layout bands',()=>{
  assert.match(html,/#radar-panel\{top:158px\}/);
  assert.match(html,/#game-vitals\{left:auto;right:8px/);
 });
+
+test('registered forest candidates stay canonical but runtime streams only nearby sectors',()=>{
+ const html=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(html,/TREE_NEAR_RADIUS_M=240/);
+ assert.match(html,/TREE_UNLOAD_RADIUS_M=440/);
+ assert.match(html,/vegetationGroups\.set\(key,\{id,sx,sz,sites:\[\]\}\)/);
+ assert.match(html,/streamRegisteredVegetation\(performance\.now\(\)\)/);
+ assert.doesNotMatch(html,/for\(const batch of vegetationChunks\)/);
+ assert.match(html,/mesh\.dispose\(\)/);
+});
+test('registered layer-2 PBR uses mipmaps and anisotropic filtering without new generated terrain material',()=>{
+ const html=readFileSync(new URL('../erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(html,/registeredSurfaceMaps\(registryItems/);
+ assert.match(html,/THREE\.LinearMipmapLinearFilter/);
+ assert.match(html,/t\.anisotropy=Math\.min\(8/);
+ assert.match(html,/normalScale:new THREE\.Vector2\(\.85,\.85\)/);
+});
