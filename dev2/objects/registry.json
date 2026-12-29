@@ -596,64 +596,88 @@
       "name": "草原地表",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "assetType": "terrain_surface",
-      "status": "provisional",
+      "assetType": "pbr_surface",
+      "status": "candidate",
       "active": true,
       "approved": false,
       "temporaryApproval": true,
       "placementReady": true,
       "registrationReady": true,
       "viewerEnabled": true,
-      "source": "dev2/erindor-natural-base-placements.json",
-      "layer": 2
+      "source": "existing registered erindor-v1 PBR candidate; not formally quality-approved",
+      "layer": 2,
+      "photorealApproved": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
+      }
     },
     {
       "id": "ERD_SURFACE_ROCK",
       "name": "岩盤地表",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "assetType": "terrain_surface",
-      "status": "provisional",
+      "assetType": "pbr_surface",
+      "status": "candidate",
       "active": true,
       "approved": false,
       "temporaryApproval": true,
       "placementReady": true,
       "registrationReady": true,
       "viewerEnabled": true,
-      "source": "dev2/erindor-natural-base-placements.json",
-      "layer": 2
+      "source": "existing registered erindor-v1 PBR candidate; not formally quality-approved",
+      "layer": 2,
+      "photorealApproved": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp"
+      }
     },
     {
       "id": "ERD_SURFACE_FOREST_FLOOR",
       "name": "森林床",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "assetType": "terrain_surface",
-      "status": "provisional",
+      "assetType": "pbr_surface",
+      "status": "candidate",
       "active": true,
       "approved": false,
       "temporaryApproval": true,
       "placementReady": true,
       "registrationReady": true,
       "viewerEnabled": true,
-      "source": "dev2/erindor-natural-base-placements.json",
-      "layer": 2
+      "source": "existing registered erindor-v1 PBR candidate; not formally quality-approved",
+      "layer": 2,
+      "photorealApproved": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
+      }
     },
     {
       "id": "ERD_SURFACE_SAND",
       "name": "砂浜地表",
       "categoryId": "map_tile",
       "domain": "map_tile",
-      "assetType": "terrain_surface",
-      "status": "provisional",
+      "assetType": "pbr_surface",
+      "status": "candidate",
       "active": true,
       "approved": false,
       "temporaryApproval": true,
       "placementReady": true,
       "registrationReady": true,
       "viewerEnabled": true,
-      "source": "dev2/erindor-natural-base-placements.json",
-      "layer": 2
+      "source": "existing registered erindor-v1 PBR candidate; not formally quality-approved",
+      "layer": 2,
+      "photorealApproved": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
+      }
     }
   ]
 }
