@@ -27,10 +27,17 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y blender
           fi
-          if ! blender -b --python-expr 'import numpy; print(numpy.__version__)' >/dev/null 2>&1; then
-            sudo apt-get install -y python3-numpy
+          # Blender 5 may use a different Python minor version than apt's python3-numpy.
+          # Resolve the interpreter Blender actually imports from.
+          BLENDER_PY=$(blender -b --python-expr 'import sys; print("BLENDER_PYTHON="+sys.executable)' 2>&1 | sed -n 's/^BLENDER_PYTHON=//p' | head -1)
+          test -n "$BLENDER_PY"
+          echo "Blender Python: $BLENDER_PY"
+          if ! blender -b --python-expr 'import numpy' >/dev/null 2>&1; then
+            sudo apt-get install -y python3-pip python3-venv
+            "$BLENDER_PY" -m pip --version || "$BLENDER_PY" -m ensurepip --upgrade
+            "$BLENDER_PY" -m pip install --break-system-packages numpy
           fi
-          blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print("NumPy:",numpy.__version__)'
           blender --version | head -n 2
       - name: Generate mid and far GLBs from registered source meshes
         run: |
