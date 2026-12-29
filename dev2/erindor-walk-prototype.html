@@ -188,9 +188,11 @@ for(const [assetId,template] of verifiedTreeAssets){
    }
   }
  }
+ if(!sites.length){console.info('Tree GLB placement skipped: no valid terrain sites',assetId);continue}
  template.updateMatrixWorld(true);
  template.traverse(node=>{
   if(!node.isMesh||!node.geometry||!node.material)return;
+  if(node.isSkinnedMesh){console.warn('Skinned tree mesh cannot be instanced safely',assetId,node.name);return}
   const instanced=new THREE.InstancedMesh(node.geometry,node.material,sites.length);
   const m=new THREE.Matrix4(),root=new THREE.Matrix4(),pos=new THREE.Vector3(),rot=new THREE.Quaternion(),scale=new THREE.Vector3();
   for(let i=0;i<sites.length;i++){
