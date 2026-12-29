@@ -1,19 +1,18 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-const root=new URL('../',import.meta.url);
-const read=p=>readFileSync(new URL(p,root),'utf8');
-test('existing animation master has 4 actions and actual playback controls',()=>{
- const html=read('animation-master.html');
- const actions=JSON.parse(read('objects/action-master.json')).actions;
- for(const id of ['fall','land','swim','drown']){
-  assert.match(html,new RegExp('value="'+id+'"'));
-  assert.ok(actions.some(a=>a.id===id&&a.clipBinding===id),'missing action '+id);
- }
- for(const id of ['play','reset','timeline','prev','next'])assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(html,/\.\/characters\/commander-female\.glb/);
- assert.match(html,/buildCandidateClips\(THREE,model\)/);
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import {auditCharacterActionBindings} from '../ui/character-action-binding-audit.mjs';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
+const actions=JSON.parse(read('objects/action-master.json')).actions,c=JSON.parse(read('characters/character-master.json')).characters[0];
+const ids=['fall','land','down','recover','swim','dive','drown'];
+test('existing action management uses real clip assignment, old URL redirects',()=>{
+ const html=read('action-management.html'),walk=read('erindor-walk-prototype.html');
+ for(const id of ids){assert.ok(c.requestedActions.includes(id));assert.ok(actions.some(a=>a.id===id&&a.clipBinding===id))}
+ for(const x of ['viewer-play','viewer-stop','mixer.clipAction(clip)','auditCharacterActionBindings','playBody(action'])assert.ok(html.includes(x),x);
+ assert.match(read('animation-master.html'),/action-management\.html\?profile=test/);
+ assert.ok(walk.includes('auditCharacterActionBindings'));assert.ok(existsSync(new URL('objects/unified/engine/bind_commander_physics_clips.py',root)));
 });
-test('animation and terrain dependencies are present',()=>{
- for(const file of ['ui/animation-master-physics.mjs','ui/animation-master-clip-builder.mjs','ui/terrain-dive.mjs','ui/water-vitals.mjs','ui/character-action-binding-audit.mjs','ui/terrain-swim-transition.mjs','ui/terrain-coast-profile.mjs','ui/terrain-triangle-height.mjs'])assert.ok(existsSync(new URL(file,root)),file);
+test('candidate temporarily playable only if real clip and explicit assignment',()=>{
+ const subset=ids.map(id=>actions.find(a=>a.id===id));
+ assert.deepEqual(auditCharacterActionBindings(c,subset,ids).ready.filter(id=>ids.includes(id)).sort(),ids.slice().sort());
+ assert.ok(!auditCharacterActionBindings(c,subset,[]).ready.includes('swim'));
+ assert.ok(!auditCharacterActionBindings({...c,temporaryMotionInspection:null},subset,ids).ready.includes('swim'));
+ assert.ok(subset.find(a=>a.id==='swim').candidateOnly);
 });

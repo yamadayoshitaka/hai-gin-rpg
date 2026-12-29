@@ -4,64 +4,50 @@ import {shouldEnterSwimming} from './ui/terrain-swim-transition.mjs';
 import {stepWaterVitals} from './ui/water-vitals.mjs';
 import {stepDive} from './ui/terrain-dive.mjs';
 import {classifyCoastalTerrain} from './ui/terrain-coast-profile.mjs';
-import {createTerrainTriangleHeight} from './ui/terrain-triangle-height.mjs';
+import {compileTerrainLayer,groupTerrainIndices,registeredSurfaceMaps} from './ui/terrain-layer-runtime.mjs';
+import {sweepCapsule,stepGroundVertical} from './ui/terrain-capsule-physics.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createTerrainMaps} from './objects/terrain-pbr-prototype.mjs';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
 import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,stepPosition,
-modelRotationY,cameraPose,radarHeading,radarPoint,radarArrowAngle,sectorAt,sectorCenter,
+bearingOf,modelRotationY,cameraPose,radarHeading,radarPoint,radarArrowAngle,sectorAt,sectorCenter,
 retireLegacyMovementOverrides} from './ui/walk-coordinates.mjs';
 const ui=await loadUIMaster();window.__walkBootReady=true;const bindingResponse=await fetch('./characters/commander-control-bindings.json',{cache:'no-store'});if(!bindingResponse.ok)throw Error('操作アクション割当マスタ取得失敗');const bindingMaster=await bindingResponse.json();let savedBindings=null;try{savedBindings=JSON.parse(localStorage.getItem('sr-commander-control-test')||'null')}catch(e){localStorage.removeItem('sr-commander-control-test')}const bindings={...bindingMaster.profiles.test.controls,...(savedBindings||{})};retireLegacyMovementOverrides(localStorage);const avatarId=localStorage.getItem('sr-commander-avatar-test')||bindingMaster.profiles.test.avatarId;
 const $=id=>document.getElementById(id);document.documentElement.dataset.walkBuild=WALK_BUILD;let testUIVisible=ui.components.testOverlay.defaultVisible;const toggleTestUI=()=>{testUIVisible=!testUIVisible;for(const id of ui.components.testOverlay.hideTargets){const element=$(id);if(element)element.hidden=!testUIVisible;}$('test-ui-toggle').textContent=testUIVisible?ui.components.testOverlay.toggle.labelHide:ui.components.testOverlay.toggle.labelShow};$('test-ui-toggle').textContent=ui.components.testOverlay.toggle.labelHide;$('test-ui-toggle').onclick=toggleTestUI;let sectors=[],bases;try{const [sr,br]=await Promise.all([fetch('./erindor-800-sectors.json',{cache:'no-store'}),fetch('./erindor-natural-base-placements.json',{cache:'no-store'})]);if(!sr.ok||!br.ok)throw Error('JSON取得失敗');sectors=(await sr.json()).sectors;bases=await br.json();if(sectors.length!==800||bases.basePlacements.length!==800)throw Error('800区画不一致')}catch(e){$('status').textContent='地形読込失敗: '+e.message;throw e}
-const {sectorSize:size,columns:cols,rows}=WORLD,grid=bases.sharedVertexGrid.heightsM,regions=Array.from({length:rows},()=>Array(cols).fill('F'));for(const s of sectors){const [x,z]=s.index;regions[z][x]=s.region}
-// Reconstruct the canonical irregular coastline and four islands on layer 1.
-const coast=bases.continentBaseShape;
-const seaLevel=Number(coast.seaLevelM),oceanFloor=Number(coast.oceanFloorHeightM);
-const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
-const coastDistance=(x,z)=>{
- const u=x/(cols*size),v=z/(rows*size);
- const dx=(u-coast.centerUV[0])/coast.radiusUV[0],dz=(v-coast.centerUV[1])/coast.radiusUV[1];
- const theta=Math.atan2(dz,dx);
- const ripple=coast.harmonics.reduce((n,h)=>n+h.amplitude*(h.kind==='cos'?Math.cos(h.frequency*theta+h.phase):Math.sin(h.frequency*theta+h.phase)),0);
- return Math.hypot(dx,dz)/(1+ripple);
-};
-const coastalHeight=(x,z,inland)=>{
- const d=coastDistance(x,z);
- const land=smooth(coast.coastFadeEnd,coast.coastFadeStart,d);
- // Coastal ramp is bounded independently of the inland elevation: a high
- // inland vertex must never turn the shoreline into an impassable cliff.
- const shoreline=smooth(.76,.98,d);
- const beachElevation=seaLevel-1.2+3.6*(1-shoreline);
- const inlandBlend=1-smooth(.55,.78,d);
- let result=oceanFloor+(beachElevation-oceanFloor)*land+Math.max(0,inland-beachElevation)*inlandBlend;
- for(const island of coast.islands){
-  const u=x/(cols*size),v=z/(rows*size);
-  const r=Math.hypot((u-island.centerUV[0])/island.radiusUV[0],(v-island.centerUV[1])/island.radiusUV[1]);
-  const islandHeight=oceanFloor+(island.peakHeightM-oceanFloor)*(1-smooth(.45,1.15,r));
-  result=Math.max(result,islandHeight);
- }
- return result;
-};
-for(let gz=0;gz<=rows;gz++)for(let gx=0;gx<=cols;gx++)grid[gz][gx]=coastalHeight(gx*size,gz*size,grid[gz][gx]);
+const {sectorSize:size,columns:cols,rows}=WORLD;
+const layer1=compileTerrainLayer(bases,WORLD,8);
+const {vertexHeight,height,normalAt,seaLevel,oceanFloor}=layer1;
+const safeHeight=(x,z)=>height(clamp(x,0,cols*size),clamp(z,0,rows*size));
 const registryResponse=await fetch('./objects/registry.json',{cache:'no-store'});if(!registryResponse.ok)throw Error('オブジェクトマスタ取得失敗');const registryItems=(await registryResponse.json()).items;const registeredIds=new Set(registryItems.map(item=>item.id));const cliffAssetId='DEV2_SURFACE_CLIFF_SLOPE_V1';if(!registeredIds.has(cliffAssetId))throw Error('崖素材がオブジェクトマスタに未登録');
 for(const base of bases.basePlacements){for(const face of ['north','east','south','west']){const materials=base.faces?.[face]?.materials||[];if(materials.length&&materials.some(m=>m.assetId!==cliffAssetId))throw Error(base.sectorId+' の側面が崖以外');}}
 const surfaceIds=bases.basePlacements.reduce((acc,base)=>{const [sx,sz]=base.geometry.gridIndex;const id=base.faces?.top?.materials?.[0]?.assetId;if(!id||!registeredIds.has(id))throw Error(base.sectorId+' の上面素材が未登録');acc[sz][sx]=id;return acc},Array.from({length:rows},()=>Array(cols).fill(null)));
-// Preserve the saved corrected shared-vertex heights. Smoothing a second time causes visible/collision mismatches.
-const cubic=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));const vertexHeight=(x,z)=>{const gx=clamp(x/size,0,cols),gz=clamp(z/size,0,rows),ix=Math.min(cols-1,Math.floor(gx)),iz=Math.min(rows-1,Math.floor(gz)),tx=gx-ix,tz=gz-iz;const r0=grid[Math.max(0,iz-1)],r1=grid[iz],r2=grid[Math.min(rows,iz+1)],r3=grid[Math.min(rows,iz+2)],i0=Math.max(0,ix-1),i1=ix,i2=ix+1,i3=Math.min(cols,ix+2);const h=cubic(cubic(r0[i0],r0[i1],r0[i2],r0[i3],tx),cubic(r1[i0],r1[i1],r1[i2],r1[i3],tx),cubic(r2[i0],r2[i1],r2[i2],r2[i3],tx),cubic(r3[i0],r3[i1],r3[i2],r3[i3],tx),tz);return clamp(h,Math.min(r1[i1],r1[i2],r2[i1],r2[i2]),Math.max(r1[i1],r1[i2],r2[i1],r2[i2]))};
-const height=createTerrainTriangleHeight(vertexHeight,size,cols,rows,8);
 const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};const weatherDef=environmentMaster.weathers[environment.weather];const seasonDef=environmentMaster.seasons[environment.season];const isNight=environment.hour<6||environment.hour>=19||environment.background==='night';const isEvening=environment.hour>=17||environment.hour<8;const skyColor=new THREE.Color(isNight?0x101c38:isEvening?0xd5a18b:0x9bc9e5);if(environment.weather==='storm'||environment.background==='overcast')skyColor.lerp(new THREE.Color(0x677784),.7);const seasonTint=new THREE.Color(seasonDef.terrainTint);const weatherParticles=document.createElement('canvas');weatherParticles.id='weather-particles';weatherParticles.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:2';document.body.append(weatherParticles);const weatherCtx=weatherParticles.getContext('2d');const precipitation=Array.from({length:environment.weather==='snow'?70:environment.weather==='rain'||environment.weather==='storm'?110:0},(_,i)=>({x:(i*73%997)/997,y:(i*149%991)/991,s:(i%7+2)/9}));function drawWeather(dt){if(!precipitation.length)return;const w=innerWidth,h=innerHeight;if(weatherParticles.width!==w||weatherParticles.height!==h){weatherParticles.width=w;weatherParticles.height=h}else weatherCtx.clearRect(0,0,w,h);weatherCtx.strokeStyle=environment.weather==='snow'?'#eaf4ffbb':'#b8d4e9aa';weatherCtx.fillStyle='#f4faffcc';weatherCtx.lineWidth=1.2;for(const p of precipitation){p.y=(p.y+dt*(environment.weather==='snow'?.07:.75)*(1+p.s))%1;p.x=(p.x+dt*(environment.weather==='snow'?.025:.12))%1;if(environment.weather==='snow'){weatherCtx.beginPath();weatherCtx.arc(p.x*w,p.y*h,1.4+p.s*1.5,0,Math.PI*2);weatherCtx.fill()}else{weatherCtx.beginPath();weatherCtx.moveTo(p.x*w,p.y*h);weatherCtx.lineTo(p.x*w-4,p.y*h+10+p.s*10);weatherCtx.stroke()}}} const scene=new THREE.Scene();scene.background=skyColor;scene.fog=new THREE.Fog(skyColor,1100*(1-weatherDef.fog*.6),3200*(1-weatherDef.fog*.65));const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.2,4000);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});window.__walkBootReady=true;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xd6efff,0x465b35,2*weatherDef.light*(isNight?.32:1)));const sun=new THREE.DirectionalLight(0xfff2d3,2*weatherDef.light*(isNight?.18:1));sun.position.set(400,1100,200);scene.add(sun);
-$('performance').textContent='地形素材を準備中';const materialIds=['ERD_SURFACE_GRASSLAND','ERD_SURFACE_ROCK','ERD_SURFACE_FOREST_FLOOR','ERD_SURFACE_SAND'];const materialIndex={A:1,B:1,C:2,D:0,E:0,F:0,G:3,H:3};const mats=materialIds.map(id=>{const maps=createTerrainMaps(id,256),texture=(canvas,srgb=false)=>{const t=new THREE.CanvasTexture(canvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(24,24);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};return new THREE.MeshStandardMaterial({map:texture(maps.color,true),normalMap:texture(maps.normal),roughnessMap:texture(maps.roughness),roughness:maps.definition.roughness,metalness:0,side:THREE.DoubleSide})});const cliffMaterial=new THREE.MeshStandardMaterial({color:0x68665f,roughness:1,side:THREE.DoubleSide}); // Registered cliff material: DEV2_SURFACE_CLIFF_SLOPE_V1
-const blendedTerrainMaterial=new THREE.MeshStandardMaterial({roughness:.95,vertexColors:true,side:THREE.DoubleSide});for(const m of mats)m.color.copy(seasonTint);blendedTerrainMaterial.color.copy(seasonTint);const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;p.setY(i,vertexHeight(x,z))}geo.computeVertexNormals();// One material group per saved base cell: never blend grass into sand.
- const nx=w*segments,nz=d*segments;
- const byId=new Map(materialIds.map((id,index)=>[id,index]));
- for(let zi=0;zi<nz;zi++)for(let xi=0;xi<nx;xi++){
-  const sectorX=cx+Math.floor(xi/segments),sectorZ=cz+Math.floor(zi/segments);
-  const assetId=surfaceIds[sectorZ][sectorX];
-  const index=byId.get(assetId);
-  if(index===undefined)throw Error('第2層の地表PBR素材未対応: '+assetId+' / '+sectorX+','+sectorZ);
-  geo.addGroup((zi*nx+xi)*6,6,index);
+$('performance').textContent='地形素材を準備中';const materialIds=[...new Set(surfaceIds.flat())];
+const textureLoader=new THREE.TextureLoader(),textureCache=new Map();
+async function texture(path,color=false){
+ const key=path+':'+color;
+ if(!textureCache.has(key))textureCache.set(key,textureLoader.loadAsync('./objects/'+path).then(t=>{
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  if(color)t.colorSpace=THREE.SRGBColorSpace;return t;
+ }));
+ return textureCache.get(key);
+}
+const surfaceMaps=registeredSurfaceMaps(registryItems,[...materialIds,cliffAssetId]);
+const allMats=await Promise.all(surfaceMaps.map(async maps=>{
+ const [map,normalMap,roughnessMap]=await Promise.all([texture(maps.baseColor,true),texture(maps.normal),texture(maps.roughness)]);
+ return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,color:seasonTint,side:THREE.DoubleSide});
+}));
+const mats=allMats.slice(0,-1),cliffMaterial=allMats.at(-1);
+const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
+ for(let i=0;i<p.count;i++){
+  const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;
+  p.setY(i,vertexHeight(x,z));n.setXYZ(i,...normalAt(x,z));uv.setXY(i,x/size*24,z/size*24);
  }
+ const nx=w*segments,nz=d*segments,byId=new Map(materialIds.map((id,index)=>[id,index]));
+ const grouped=groupTerrainIndices(geo.index.array,nx,nz,(xi,zi)=>byId.get(surfaceIds[cz+Math.floor(zi/segments)][cx+Math.floor(xi/segments)]),mats.length);
+ geo.setIndex(new THREE.BufferAttribute(grouped.index,1));geo.clearGroups();
+ for(const g of grouped.ranges)geo.addGroup(g.start,g.count,g.materialIndex);
+ geo.computeBoundingSphere();
  const mesh=new THREE.Mesh(geo,mats);mesh.position.set(cx*size+w*size/2,0,cz*size+d*size/2);scene.add(mesh);
  // Exposed base side walls extend to the common ocean-floor datum.
  const wallGeometry=new THREE.BufferGeometry(),wallPositions=[];
@@ -71,60 +57,59 @@ const blendedTerrainMaterial=new THREE.MeshStandardMaterial({roughness:.95,verte
  if(cx===0)for(let i=0;i<d*segments;i++)addWall(0,cz*size+(i+1)*stride,0,cz*size+i*stride);
  if(cx+w===cols)for(let i=0;i<d*segments;i++)addWall(cols*size,cz*size+i*stride,cols*size,cz*size+(i+1)*stride);
  if(cz+d===rows)for(let i=0;i<w*segments;i++)addWall(cx*size+(i+1)*stride,rows*size,cx*size+i*stride,rows*size);
- if(wallPositions.length){wallGeometry.setAttribute('position',new THREE.Float32BufferAttribute(wallPositions,3));wallGeometry.computeVertexNormals();const cliffWall=new THREE.Mesh(wallGeometry,cliffMaterial);scene.add(cliffWall);mesh.userData.cliffWall=cliffWall}
+ if(wallPositions.length){wallGeometry.setAttribute('position',new THREE.Float32BufferAttribute(wallPositions,3));const wallUV=[];for(let i=0;i<wallPositions.length;i+=3)wallUV.push((wallPositions[i]+wallPositions[i+2])/size*24,wallPositions[i+1]/size*24);wallGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(wallUV,2));wallGeometry.computeVertexNormals();const cliffWall=new THREE.Mesh(wallGeometry,cliffMaterial);scene.add(cliffWall);mesh.userData.cliffWall=cliffWall}
  chunks.push({mesh,cx,cz});$('status').textContent='地形チャンク '+chunks.length+'/15 読込済み'}await new Promise(resolve=>setTimeout(resolve,0));} }
 // Layer 2 sea surface uses the same datum as coastline and swimming.
 const seaMesh=new THREE.Mesh(new THREE.PlaneGeometry(cols*size,rows*size),new THREE.MeshStandardMaterial({color:0x357b91,roughness:.28,metalness:.08,transparent:true,opacity:.83,depthWrite:false,side:THREE.DoubleSide}));
 seaMesh.rotation.x=-Math.PI/2;seaMesh.position.set(cols*size/2,seaLevel,rows*size/2);scene.add(seaMesh);
 // Layer 3: render only registered, explicitly placed vegetation GLBs.
 // Empty surfaceObjectPlacements intentionally produces no synthetic vegetation.
+const vegetationChunks=[];
 async function buildRegisteredVegetation(){
- const sites=bases.basePlacements.flatMap(base=>(base.surfaceObjectPlacements||[]).map(site=>({...site,sectorIndex:base.geometry.gridIndex,basePlacementId:base.basePlacementId})));
- if(!sites.length)return;
- const registry=registryItems;
- const eligible=new Map(registry.filter(item=>item.placementReady&&item.temporaryApproval!==false&&(item.assetType==='vegetation'||/TREE|SHRUB|GRASS|FLOWER|BUSH/.test(item.id))).map(item=>[item.id,item]));
- const loader=new GLTFLoader(),groups=new Map();
- for(const site of sites){
-  const id=site.assetId||site.objectId||site.registryId;
-  if(!eligible.has(id))throw Error('第3層の配置物が未登録・未承認・配置不可: '+id+' / '+site.basePlacementId);
-  const size=64;
-  const sx=Number(site.x??site.position?.x??((site.sectorIndex[0]+.5)*WORLD.sectorSize));
-  const sz=Number(site.z??site.position?.z??((site.sectorIndex[1]+.5)*WORLD.sectorSize));
-  if(!Number.isFinite(sx)||!Number.isFinite(sz))throw Error('第3層の配置座標が不正: '+id+' / '+site.basePlacementId);
-  const worldSite={...site,x:sx,z:sz};
-  // Bucket on normalized world coordinates; keep the placement source immutable.
-  const key=id+':'+Math.floor(worldSite.x/size)+':'+Math.floor(worldSite.z/size);
-  if(!groups.has(key))groups.set(key,{id,sites:[]});
-  groups.get(key).sites.push(worldSite);
+ const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
+ const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
+ for(const base of bases.basePlacements)for(const site of base.surfaceObjectPlacements||[]){
+  const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
+  if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
+  const key=id+':'+sx+':'+sz;
+  if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
+  const region=site.placementRegionUV,count=site.countCandidates??1;
+  if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
+  let seed=Number(site.seed??0)>>>0;
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  for(let k=0;k<count;k++){
+   if(region&&(!Array.isArray(region)||region.length!==4||region.some(v=>!Number.isFinite(v)||v<0||v>1)))throw Error('第3層配置領域が不正');
+   const u=region?region[0]+(region[2]-region[0])*random():.5,v=region?region[1]+(region[3]-region[1])*random():.5;
+   const px=Number(site.x??site.position?.x??(sx+u)*size),pz=Number(site.z??site.position?.z??(sz+v)*size);
+   const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
+   if(profile.underwater||!profile.walkable)continue; // saved slope/sea feasibility, not invented placements
+   groups.get(key).sites.push({x:px,z:pz,scale:Number(site.scale??1),rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
+  }
  }
- const transform=new THREE.Object3D(),modelCache=new Map();
- for(const {id,sites:batch} of groups.values()){
-  const item=eligible.get(id);
-  const path=item.activeModel||item.candidateModel;
-  if(!path)throw Error('第3層の登録GLBが存在しない: '+id);
+ const transform=new THREE.Object3D();
+ // Only registered models; cached source meshes, sector-sized batches.
+ for(const {id,sx,sz,sites:batch} of groups.values()){
+  if(!batch.length)continue;
+  const item=eligible.get(id),path=item.activeModel||item.candidateModel;
+  if(!path)throw Error('第3層の登録GLB不足: '+id);
   const url='./objects/'+path.replace(/^dev2-modules\/objects\//,'');
-  let gltf;
-  try{if(!modelCache.has(url))modelCache.set(url,loader.loadAsync(url));gltf=await modelCache.get(url)}catch(error){throw Error('第3層の登録GLB読込失敗: '+id+' / '+error.message)}
-  gltf.scene.updateMatrixWorld(true);
+  if(!modelCache.has(url))modelCache.set(url,loader.loadAsync(url));
+  const gltf=await modelCache.get(url);gltf.scene.updateMatrixWorld(true);
+  const minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
+  const meshes=[];
   gltf.scene.traverse(node=>{
    if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
    const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
    for(let i=0;i<batch.length;i++){
-    const site=batch[i],scale=Number(site.scale??1);
-    const geometryBounds=node.geometry.boundingBox||(node.geometry.computeBoundingBox(),node.geometry.boundingBox);
-    const scaledBottom=geometryBounds.min.y*(Number.isFinite(scale)&&scale>0?scale:1);
-    transform.position.set(site.x,height(site.x,site.z)-scaledBottom+.035,site.z);
-    transform.rotation.set(0,Number(site.rotationY??site.rotation?.y??0),0);
-    transform.scale.setScalar(Number.isFinite(scale)&&scale>0?scale:1);
-    transform.updateMatrix();
-    const matrix=transform.matrix.clone().multiply(node.matrixWorld);
-    instanced.setMatrixAt(i,matrix);
+    const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
+    transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
+    transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
+    instanced.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
    }
-   instanced.instanceMatrix.needsUpdate=true;
-   instanced.computeBoundingSphere();
-   instanced.frustumCulled=true;
-   scene.add(instanced);
+   instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;
+   instanced.visible=false;scene.add(instanced);meshes.push(instanced);
   });
+  vegetationChunks.push({sx,sz,meshes});
  }
 }
 // Sea is rendered once by seaMesh at the registered continent seaLevel.
@@ -134,7 +119,7 @@ const params=new URLSearchParams(location.search);const initial=(key,defaultValu
 let lastRadarTouchTap=0;
 radarPanel.addEventListener('touchstart',e=>{
  if(e.target.closest('button')||e.touches.length!==1)return;
- const now=performance.now();
+ const now=e.timeStamp;
  radarPanel.dataset.touchStartCount=String(Number(radarPanel.dataset.touchStartCount||0)+1);
  radarPanel.dataset.lastTouchInterval=String(lastRadarTouchTap>0?now-lastRadarTouchTap:-1);
  if(lastRadarTouchTap>0&&now-lastRadarTouchTap<900){
@@ -189,52 +174,36 @@ addEventListener('blur',()=>keys.clear());
 let stickX=0,stickY=0,stickPointer=null;
 const stick=$('stick'),knob=$('knob');function updateStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=49,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;stickX=dx*scale/max;stickY=dy*scale/max;knob.style.transform='translate('+(stickX*max)+'px,'+(stickY*max)+'px)'}function resetStick(){stickPointer=null;stickX=0;stickY=0;knob.style.transform='translate(0px,0px)'}stick.addEventListener('pointerdown',e=>{e.preventDefault();if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer){e.preventDefault();updateStick(e)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(ev,e=>{if(e.pointerId===stickPointer)resetStick()});addEventListener('blur',resetStick);
 let dragging=false,lastX=0,lastY=0,cameraDistance=7,cameraZoomStart=null;const scenePointers=new Map();const sceneCanvas=renderer.domElement;sceneCanvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.clientX<innerWidth*.45)return;e.preventDefault();sceneCanvas.setPointerCapture(e.pointerId);scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2){const pts=[...scenePointers.values()];cameraZoomStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:cameraDistance};dragging=false}else if(e.clientX>=innerWidth*.45){dragging=true;lastX=e.clientX;lastY=e.clientY}});sceneCanvas.addEventListener('pointermove',e=>{if(!scenePointers.has(e.pointerId))return;scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2&&cameraZoomStart){const pts=[...scenePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);cameraDistance=clamp(cameraZoomStart.zoom*cameraZoomStart.distance/Math.max(1,dist),3,35);return}if(!dragging||scenePointers.size!==1)return;const swipeDelta=(e.clientX-lastX)*.005;viewHeading=normalizeBearing(viewHeading+swipeDelta);pitch=clamp(pitch+(e.clientY-lastY)*.004,-.65,.95);lastX=e.clientX;lastY=e.clientY});for(const eventName of ['pointerup','pointercancel','lostpointercapture'])sceneCanvas.addEventListener(eventName,e=>{scenePointers.delete(e.pointerId);if(scenePointers.size<2)cameraZoomStart=null;dragging=false});
-// Swimming is generated at runtime from the registered avatar skeleton; no GLB overwrite.
-const swimRig={bones:[],time:0,active:false};
-function initialiseSwimRig(){
- swimRig.bones=[];if(!commander)return;
- commander.traverse(b=>{if(!b.isBone)return;const n=b.name.toLowerCase();
-  const side=/left|_l\b|\.l\b/.test(n)?-1:/right|_r\b|\.r\b/.test(n)?1:0;
-  const part=/thigh|upleg|upperleg/.test(n)?'thigh':/calf|shin|lowerleg/.test(n)?'calf':/upperarm|shoulder/.test(n)?'arm':/forearm|lowerarm/.test(n)?'forearm':null;
-  if(part&&side)swimRig.bones.push({bone:b,part,side,base:b.rotation.clone()});
- });
-}
-// Motion playback must be backed by a character-assigned real GLB clip.
- // Never synthesize swim animation from arbitrary bones.
- function updateSwimPose(dt,swimming,traveling){
-  if(!commander)return;
-  const canSwim=Boolean(actionClips.swim);
-  if(swimming&&!canSwim){swimRig.active=false;return;}
-  swimRig.active=swimming&&canSwim;
- }
  const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
-let currentHP=100;const maxHP=100;let deathCause=null;let waterVitals={stamina:100,air:30,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
+let currentHP=100;const maxHP=100;let deathCause=null;let waterVitals={stamina:100,air:30,underwaterSeconds:0,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,recoverTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
 const diveControl=$('dive-control');
 diveControl.addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;diveControl.setPointerCapture(e.pointerId)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl.addEventListener(type,()=>{diveHeld=false});
 addEventListener('blur',()=>{diveHeld=false});
 const gameStartTime=performance.now();
-let avatarNeckHeightM=1.5;
-let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';initialiseSwimRig();const actionAudit=auditCharacterActionBindings(character,actions,clips.map(clip=>clip.name));
- registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding||!actionAudit.ready.includes(a.id))continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip){const bound=mixer.clipAction(clip);if(a.id==='drown'||a.id==='death'||a.id==='land'){bound.setLoop(THREE.LoopOnce,1);bound.clampWhenFinished=true;}actionClips[a.id]=bound;}}
+let avatarNeckHeightM=1.5,faceReferenceBone=null;
+let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));commander.traverse(o=>{if(o.isBone&&/^head(?:[._-]?[0-9]+)?$/i.test(o.name)&&!faceReferenceBone)faceReferenceBone=o});avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';const actionAudit=auditCharacterActionBindings(character,actions,clips.map(clip=>clip.name));
+ registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding||!actionAudit.ready.includes(a.id))continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip){const bound=mixer.clipAction(clip);if(a.loop===false){bound.setLoop(THREE.LoopOnce,1);bound.clampWhenFinished=true;}actionClips[a.id]=bound;}}
  if(actionAudit.candidate.length||actionAudit.missingClip.length)console.warn('DEV2 unapproved/missing character motions',actionAudit);characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
 const clock=new THREE.Clock();let perfFrames=0,perfElapsed=0,wasMoving=false;
 const worldBounds={minX:2,maxX:cols*size-2,minZ:2,maxZ:rows*size-2};
 const control=bindingMaster.profiles.test;
 function animate(){
  requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.06);
+ const elapsed=clock.getDelta(),dt=Math.min(elapsed,.06);
  const keyForward=Number(keys.has('w'))-Number(keys.has('s')),keyRight=Number(keys.has('d'))-Number(keys.has('a'));
  if(keys.has('arrowleft'))viewHeading=normalizeBearing(viewHeading-dt*1.5);
  if(keys.has('arrowright'))viewHeading=normalizeBearing(viewHeading+dt*1.5);
  if(keys.has('arrowup'))pitch=clamp(pitch+dt*.8,-.65,.95);
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  drawWeather(dt);
- const input=downTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
- const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,32,dt,worldBounds);
- x=motion.x;z=motion.z;bodyHeading=motion.heading;
- const coastProfile=classifyCoastalTerrain((px,pz)=>height(clamp(px,0,cols*size),clamp(pz,0,rows*size)),seaLevel,x,z,{probeM:1});
- const terrainY=coastProfile.heightM,isMoving=motion.moving;
+ const input=downTimer>0||recoverTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
+ const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,wasSwimming?Math.min(2.5,32):32,dt,worldBounds);
+ const oldX=x,oldZ=z;
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,swimming:wasSwimming});
+ x=sweep.x;z=sweep.z;
+ const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
+ const terrainY=sweep.supportY,isMoving=sweep.moving;
  $('hp-label').textContent='HP '+Math.round(currentHP)+' / '+maxHP;
  $('hp-fill').style.width=(100*currentHP/maxHP)+'%';
  $('water-vitals').textContent='泳ぎ体力 '+Math.round(waterVitals.stamina)+' / 100 ・ 呼吸 '+Math.round(waterVitals.air)+' / 30'+(currentHP<=0?' ・ 行動不能':'');
@@ -242,33 +211,29 @@ function animate(){
  const gameHour=Math.floor(gameMinutes/60)%24;
  $('game-calendar').textContent='暦：第1日 '+String(gameHour).padStart(2,'0')+':'+String(gameMinutes%60).padStart(2,'0');
  // Face-height entry: begin flutter-kick swimming only where the water is deep enough.
- const faceHeight=Math.max(.8,avatarNeckHeightM);
+ const actualFaceOffset=faceReferenceBone&&avatarRoot?(avatarRoot.updateMatrixWorld(true),faceReferenceBone.getWorldPosition(new THREE.Vector3()).y-avatarRoot.position.y+.08):avatarNeckHeightM;
+ const faceHeight=Math.max(.25,Math.min(2.4,actualFaceOffset));
  // Swimming is based on the actual sea surface and corrected shared terrain.
  const swimming=shouldEnterSwimming({waterY:waterSurfaceY,terrainY,avatarY,neckHeightM:faceHeight,hasAvatar:Boolean(avatarRoot),wasSwimming});
  wasSwimming=swimming;
- // Step onto gentle slopes, but free-fall over a real downward ledge.
- const targetY=swimming?waterSurfaceY-faceHeight+.12:terrainY;
- if(avatarY===null)avatarY=targetY;
- const priorY=avatarY;
- if(swimming){avatarY=stepDive({y:avatarY,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt:Math.min(dt,1),diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0}).y;verticalSpeed=0;fallStartY=null;}
- else if(targetY>avatarY){avatarY=targetY;verticalSpeed=0;fallStartY=null;}
- else if(targetY<avatarY-.8){
-  if(fallStartY===null)fallStartY=avatarY;
-  verticalSpeed=Math.max(-55,verticalSpeed-22*dt);
-  avatarY=Math.max(targetY,avatarY+verticalSpeed*dt);
-  if(avatarY===targetY&&verticalSpeed<0){
-   const drop=(fallStartY??priorY)-targetY;
-   if(drop>0.8&&currentHP>0)landingTimer=Math.max(landingTimer,0.6);
-   if(drop>2){currentHP=Math.max(0,currentHP-Math.ceil((drop-2)*9));if(currentHP===0)deathCause='fall';downTimer=Math.max(downTimer,1.4);}
-   verticalSpeed=0;fallStartY=null;
-  }
- }else{avatarY=targetY;verticalSpeed=0;fallStartY=null;}
+ // T04: support loss causes continuous fall; no per-frame height snap after a ledge.
+ if(avatarY===null)avatarY=swimming?waterSurfaceY-faceHeight+.12:terrainY;
+ if(swimming){
+  const waterStep=stepDive({y:avatarY,velocity:verticalSpeed,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt,diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0});
+  avatarY=waterStep.y;verticalSpeed=waterStep.velocity;fallStartY=null;
+ }else{
+  const r=stepGroundVertical({y:avatarY,velocity:verticalSpeed,fallStartY,supportY:terrainY,dt,hp:currentHP});
+  avatarY=r.y;verticalSpeed=r.velocity;fallStartY=r.fallStartY;currentHP=r.hp;
+  if(r.landed)landingTimer=Math.max(.6,actionClips.land?.getClip().duration??0);
+  if(r.down){downTimer=Math.max(1.4,actionClips.down?.getClip().duration??0);if(currentHP===0)deathCause='fall';}
+ }
  // Actual head immersion controls breathing; surface swimming must not drown.
- const submerged=Boolean(avatarRoot)&&swimming&&avatarY+faceHeight<waterSurfaceY-.20;
- waterVitals=stepWaterVitals({...waterVitals,hp:currentHP},{dt:Math.min(dt,1),swimming,submerged,exerting:isMoving});
+ const submerged=Boolean(avatarRoot)&&avatarY+faceHeight<waterSurfaceY;
+ // Integrate real elapsed time in bounded steps so the 25/30 second clock is not FPS dependent.
+ let remaining=document.hidden?0:Math.max(0,elapsed);while(remaining>0){const tick=Math.min(remaining,1);waterVitals=stepWaterVitals({...waterVitals,hp:currentHP},{dt:tick,swimming,submerged});currentHP=waterVitals.hp;remaining-=tick;}
  currentHP=waterVitals.hp;
  if(currentHP===0&&deathCause===null)deathCause=submerged?'drown':'other';
- downTimer=Math.max(0,downTimer-dt);
+ const wasDown=downTimer>0;downTimer=Math.max(0,downTimer-dt);recoverTimer=Math.max(0,recoverTimer-dt);if(wasDown&&downTimer===0&&currentHP>0)recoverTimer=Math.max(.6,actionClips.recover?.getClip().duration??0);
  landingTimer=Math.max(0,landingTimer-dt);
  const h=avatarY;
  if(isMoving&&!wasMoving&&ui.components.cameraControl.restoreBehindCharacterOnMoveStart){
@@ -279,20 +244,20 @@ function animate(){
    avatarRoot.position.set(x,h,z);
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
-   const autoId=downTimer>0?(actionClips.down?'down':bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
+   const autoId=downTimer>0?'down':recoverTimer>0?'recover':isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
-    const deathClip=deathCause==='drown'&&actionClips.drown?'drown':actionClips.death?'death':null;
+    const deathClip=deathCause==='drown'&&actionClips.drown?'drown':actionClips.death?'death':actionClips.down?'down':null;
     if(deathClip)playCommanderAction(deathClip);
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(swimming){
     // Swimming physics may run, but motion is allowed only with a real
     // character-assigned swim clip. Never substitute walk or procedural pose.
     manualAction=null;manualUntil=0;
-    if(actionClips.swim)playCommanderAction('swim');
+    const swimId=(diveHeld||keys.has(' ')||waterVitals.exhausted)?'dive':'swim';if(actionClips[swimId])playCommanderAction(swimId);
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
-   }else if(landingTimer>0&&downTimer===0&&actionClips.land){
+   }else if(landingTimer>0&&downTimer===0&&recoverTimer===0&&actionClips.land){
     manualAction=null;manualUntil=0;playCommanderAction('land');
    }else if(fallStartY!==null){
     manualAction=null;manualUntil=0;
@@ -300,13 +265,15 @@ function animate(){
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
-   updateSwimPose(dt,swimming&&currentHP>0,isMoving);
+   
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
  const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
  camera.position.set(pose.position.x,pose.position.y,pose.position.z);
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius;if(c.mesh.userData.cliffWall)c.mesh.userData.cliffWall.visible=c.mesh.visible}
+ // No registered mid/far tree GLBs exist yet: use a bounded near-detail streaming radius, not a new fake LOD.
+ for(const batch of vegetationChunks){const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z;const visible=dx*dx+dz*dz<Math.pow(768+size*Math.SQRT1_2,2);for(const mesh of batch.meshes)mesh.visible=visible;}
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
  if(perfElapsed>=1){
    $('performance').textContent=(terrainBuildError?'地形エラー: '+terrainBuildError+' / ':'')+'操作再設計r26 / FPS '+Math.round(perfFrames/perfElapsed)+' / 地形 '+chunks.length+'/15 / 描画 '+renderer.info.render.calls+' / 三角形 '+renderer.info.render.triangles.toLocaleString();
@@ -333,9 +300,9 @@ function animate(){
      const modelDir=new THREE.Vector3(local.x,0,local.z).applyQuaternion(avatarRoot.getWorldQuaternion(new THREE.Quaternion()));
      directionStatus.dataset.modelForwardX=String(modelDir.x);directionStatus.dataset.modelForwardZ=String(modelDir.z);
    }
-   directionStatus.dataset.renderCalls=String(renderer.info.render.calls);
+   directionStatus.dataset.renderCalls=String(renderer.info.render.calls);directionStatus.dataset.triangles=String(renderer.info.render.triangles);directionStatus.dataset.avatarY=String(avatarY);directionStatus.dataset.supportY=String(terrainY);directionStatus.dataset.faceSubmerged=String(submerged);directionStatus.dataset.underwaterSeconds=String(waterVitals.underwaterSeconds);directionStatus.dataset.hp=String(currentHP);directionStatus.dataset.activeAction=activeAction||'';
  }
  $('status').textContent='800共通ベース＋生成PBR試作（色・法線・粗さ）／正式写実審査前';
 }
-$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>buildRegisteredVegetation()).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>buildRegisteredVegetation()).then(()=>{document.documentElement.dataset.vegetationReady='true'}).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></html>

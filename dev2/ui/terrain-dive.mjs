@@ -1,14 +1,18 @@
-// T05 buoyancy controller. The layer-1 terrain is the only seabed authority.
-export function stepDive({y,terrainY,waterY,neckHeightM,dt,diving,swimming,alive=true,exhausted=false}){
- if(![terrainY,waterY,neckHeightM,dt].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0)throw Error('invalid dive state');
- const surfaceY=waterY-neckHeightM+0.12;
- if(!swimming)return {y:Number.isFinite(y)?y:surfaceY,submerged:false};
- if(!alive){const stoppedY=Number.isFinite(y)?y:surfaceY;return {y:stoppedY,submerged:stoppedY+neckHeightM<waterY-0.20};}
- const floorY=terrainY+0.15;
- const initialY=Number.isFinite(y)?y:surfaceY;
- // Exhaustion removes active flotation: the avatar sinks until supported by seabed.
- // Otherwise diving descends and passive buoyancy returns the avatar to the surface.
- const next=exhausted?initialY-0.6*dt:diving?initialY-1.5*dt:initialY+0.9*dt;
- const result=Math.max(floorY,Math.min(surfaceY,next));
- return {y:result,submerged:result+neckHeightM<waterY-0.20};
+// T05 continuous vertical velocity, gravity/buoyancy, same layer-1 seabed.
+export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swimming,alive=true,exhausted=false}){
+ if(![terrainY,waterY,neckHeightM,dt,velocity].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0)throw Error('invalid dive state');
+ const surfaceY=waterY-neckHeightM+.12,floorY=terrainY+.15;
+ let pos=Number.isFinite(y)?y:surfaceY,v=velocity;
+ if(!swimming||!alive)return {y:pos,velocity:0,submerged:pos+neckHeightM<waterY};
+ // Integrate at bounded substeps. Positive buoyancy cancels gravity at the
+ // equilibrium face height; damping resists motion through water.
+ const steps=Math.max(1,Math.ceil(dt*60)),h=dt/steps,g=9.81;
+ for(let i=0;i<steps;i++){
+  let buoyancy;
+  if(exhausted||diving){const desired=exhausted?-.6:-1.5;buoyancy=g+7*(desired-v);}
+  else buoyancy=g+15*(surfaceY-pos)-8*v;
+  v=Math.max(-5,Math.min(3,v+(buoyancy-g)*h));pos+=v*h;
+  if(pos<floorY){pos=floorY;v=Math.max(0,v);}
+ }
+ return {y:pos,velocity:v,submerged:pos+neckHeightM<waterY};
 }
