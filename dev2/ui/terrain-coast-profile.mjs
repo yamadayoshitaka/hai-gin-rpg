@@ -1,0 +1,14 @@
+// T01/T02 layer-1 shoreline profile, derived exclusively from the existing
+// heightfield. No extra mesh asset or unregistered placement is generated.
+export function classifyCoastalTerrain(sampleHeight, seaLevel, x, z, {probeM=1, walkableMaxSlopeDeg=40}={}) {
+ if(typeof sampleHeight!=='function'||![seaLevel,x,z,probeM,walkableMaxSlopeDeg].every(Number.isFinite)||probeM<=0)throw Error('invalid coastline probe');
+ const h=sampleHeight(x,z);
+ const east=sampleHeight(x+probeM,z),west=sampleHeight(x-probeM,z);
+ const south=sampleHeight(x,z+probeM),north=sampleHeight(x,z-probeM);
+ const dx=(east-west)/(2*probeM),dz=(south-north)/(2*probeM);
+ const slopeDeg=Math.atan(Math.hypot(dx,dz))*180/Math.PI;
+ const underwater=h<seaLevel;
+ return {heightM:h,waterDepthM:Math.max(0,seaLevel-h),underwater,slopeDeg,
+   supportSurface:'terrain_layer_1',walkable:slopeDeg<=walkableMaxSlopeDeg,
+   coastlineTransition: [east,west,south,north].some(v=>(v<seaLevel)!==underwater)};
+}
