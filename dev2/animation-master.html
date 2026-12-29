@@ -26,11 +26,11 @@ const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,6,5);sce
 const grid=new THREE.GridHelper(8,16,0x5e7792,0x35465a);scene.add(grid);
 const camera=new THREE.PerspectiveCamera(40,1,0.01,100);camera.position.set(2,1.7,4);
 import {PHYSICS_MOTIONS as MOTIONS,motionFactor,missingMotionBones} from './ui/animation-master-physics.mjs';
-let model=null,bones=new Map(),original=new Map(),playing=true,elapsed=0,allowed=new Set();
+let model=null,bones=new Map(),original=new Map(),playing=false,elapsed=0,allowed=new Set(),loadReady=false;
 const loader=new GLTFLoader();
 function reset(){for(const [bone,q] of original)bone.quaternion.copy(q)}
 function apply(){
- if(!model)return;
+ if(!model||!loadReady)return;
  reset();
  const motion=MOTIONS[$('action').value];if(!allowed.has($('action').value))return;
  const factor=motionFactor($('action').value,elapsed);
@@ -68,20 +68,21 @@ async function init(){
   if(size.length()===0)throw Error('モデルの形状が空です');
   const height=Math.max(size.y,1);camera.position.set(center.x+height*.8,center.y+height*.15,center.z+height*1.9);camera.lookAt(center);
   camera.near=.01;camera.far=Math.max(100,height*30);camera.updateProjectionMatrix();
+  loadReady=true;playing=true;apply();$('play').textContent='停止';
   status.textContent='モデル読込成功／ボーン名 '+bones.size+' 種／実ボーン '+original.size+' 本／スキン '+skins.length+' 個／候補4種類。\nアクションを選択して骨格の動きを確認してください。\n正式承認・保存は未実施。';
- }catch(error){playing=false;status.textContent='検査停止: '+error.message;console.error(error)}
+ }catch(error){loadReady=false;playing=false;$('play').textContent='再生';status.textContent='検査停止: '+error.message;console.error(error)}
 }
-$('action').onchange=()=>{elapsed=0;apply()};
+$('action').onchange=()=>{elapsed=0;if(loadReady)apply()};
 $('speed').oninput=()=>{$('speedValue').textContent=Number($('speed').value).toFixed(1)};
 $('amplitude').oninput=()=>{$('ampValue').textContent=Number($('amplitude').value).toFixed(2);apply()};
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'停止':'再生'};
+$('play').onclick=()=>{if(!loadReady)return;playing=!playing;if(playing&&elapsed>=MOTIONS[$('action').value].duration)elapsed=0;$('play').textContent=playing?'停止':'再生'};
 $('reset').onclick=()=>{playing=false;elapsed=0;reset();$('timeline').value='0';$('timeValue').textContent='0.00';$('play').textContent='再生'};
 $('timeline').oninput=()=>{playing=false;elapsed=MOTIONS[$('action').value].duration*Number($('timeline').value)/1000;$('play').textContent='再生';apply()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{playing=false;elapsed=Math.max(0,Math.min(MOTIONS[$('action').value].duration,elapsed+delta/30));$('play').textContent='再生';apply()};
 let last=performance.now();function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
  const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- if(playing&&model){elapsed+=dt*Number($('speed').value);const duration=MOTIONS[$('action').value].duration;if(elapsed>duration)elapsed=$('action').value==='swim'?elapsed%duration:duration;apply()}
+ if(playing&&loadReady){elapsed+=dt*Number($('speed').value);const motion=MOTIONS[$('action').value];if(elapsed>=motion.duration){if(motion.loop)elapsed%=motion.duration;else{elapsed=motion.duration;playing=false;$('play').textContent='再生'}}apply()}
  renderer.render(scene,camera)
 }requestAnimationFrame(frame);init();
 </script></html>
