@@ -52,7 +52,17 @@ def validate(raw):
         if not isinstance(v, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", v):
             raise ValueError(f"{k} must be exact SHA256")
         cfg[k] = v.lower()
-    for k,default,upper in (("rounds",5,5),("per_round",16,100),("jobs",2,2)):
+    # Only the exact approved source AND generated dense base may use 6–10 rounds.
+    # This validation needs no scientific dependencies before environment setup.
+    authority=Path(__file__).with_name("regression-authorizations.json")
+    matching=[]
+    if authority.is_file():
+        matching=[r for r in json.loads(authority.read_text())["generations"]
+                  if r["source_sha256"]==cfg["image_sha256"] and r["base_sha256"]==cfg["base_sha256"]]
+    if len(matching)>1:raise ValueError("ambiguous regression generation")
+    round_limit=int(matching[0]["max_rounds"]) if matching else 5
+    if not 1<=round_limit<=10:raise ValueError("invalid authorized round limit")
+    for k,default,upper in (("rounds",5,round_limit),("per_round",16,100),("jobs",2,2)):
         v = raw.get(k,default)
         if isinstance(v,bool) or not re.fullmatch("[0-9]+",str(v)) or not 1 <= int(v) <= upper:
             raise ValueError(f"{k} out of bounds")
@@ -144,3 +154,4 @@ def main():
 
 if __name__=="__main__":
     raise SystemExit(main())
+

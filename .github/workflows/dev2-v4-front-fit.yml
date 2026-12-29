@@ -27,7 +27,7 @@ on:
         type: string
         required: false
       rounds:
-        description: 'Maximum rounds (1–5)'
+        description: 'Maximum rounds (1–5; 6–10 exact authorized generation only)'
         type: number
         default: 5
       per_round:
@@ -109,7 +109,7 @@ jobs:
           blender --version
           cd "$FIT_SRC"
           python -c 'import mediapipe as mp; print(mp.__version__); assert hasattr(mp.solutions,"face_mesh")'
-          python -m unittest test_front_fit_gate test_fit_front_image test_intake_front_image test_prepare_front_fit_ci
+          python -m unittest test_front_fit_gate test_fit_front_image test_intake_front_image test_prepare_front_fit_ci test_adaptive_regression_v4
           python test_landmarks_v4.py
       - name: Execute bounded actual Blender/landmark regression
         timeout-minutes: 315
@@ -131,3 +131,4 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
           compression-level: 0
+

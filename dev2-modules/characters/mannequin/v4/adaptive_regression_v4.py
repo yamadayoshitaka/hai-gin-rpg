@@ -175,6 +175,31 @@ def pixel_proposal(best,defs,m,reference_extra,actual_extra,trust=.75,focus=None
                 k=f"detail_brow_{s}_{section}_thickness";setv(k,best.get(k,0.)+.30)
     return out if out!=best else None
 
+def visible_detail_trial(best,defs,m,extra_ref,trust=.12,sign=1):
+    """Conservative frontal shading hypotheses for under-eye and visible brow.
+    No hidden depth is measured; accept only after real GLB front comparison.
+    The reference's occluded side cannot supply an accurate brow root map.
+    """
+    out=dict(best);ap=m["appearance"]["regions"]
+    def add(k,step):
+        if k not in defs:return
+        d=defs[k];v=best.get(k,d["default"])
+        w=float(np.clip(v+step,d["min"],d["max"]))
+        if abs(w-v)>.015:out[k]=round(w,6)
+    # Both eyelid-adjacent strips actually have visible ROI evidence, but
+    # the sign of relief is a hypothesis, not a frontal depth measurement.
+    side=min("LR",key=lambda s:ap.get("tearbag_anatomical_"+s,{}).get("score",1.))
+    if ap.get("tearbag_anatomical_"+side,{}).get("state")=="measured":
+        add(f"detail_tearbag_{side}_center_volume",sign*trust)
+        add(f"detail_tearbag_{side}_center_crease",sign*trust)
+    # Use the better observed brow side as a bounded height/outline proposal,
+    # rather than force the less visible silhouette behind the fringe.
+    side=max("LR",key=lambda s:ap.get("brow_anatomical_"+s,{}).get("score",0.))
+    if ap.get("brow_anatomical_"+side,{}).get("state")=="measured":
+        add(f"detail_brow_{side}_arch_thickness",sign*trust)
+        add(f"detail_brow_{side}_tail_thickness",sign*trust*.7)
+    return out if out!=best else None
+
 def local_hair_proposal(best,defs,stage,sign,trust):
     # Original style cannot be inferred as a hidden root map. These are
     # bounded existing fringe/crown control hypotheses scored on actual pixels.
@@ -268,7 +293,16 @@ def run(source,base,out,rounds=10,per_round=3,jobs=2):
                 def add(label,v):
                     if v and fingerprint(v) not in seen and len(proposals)<remaining:
                         seen.add(fingerprint(v));proposals.append((label,v))
-                if i==0:
+                if no>=4 and no%3==1:
+                    add("visible_under_eye_and_brow_hypothesis",visible_detail_trial(bv,defs,bm,extra_ref,trust,1))
+                    add("observed_eye_curve_response",surface_proposal(bv,defs,bm,response,trust,"eyes"))
+                elif no>=4 and no%3==2:
+                    add("observed_nose_ridge_response",surface_proposal(bv,defs,bm,response,trust,"nose"))
+                    add("bounded_material_and_iris",pixel_proposal(bv,defs,bm,extra_ref,bm.get("supplemental_observations"),.45,"material"))
+                elif no>=4 and no%3==0:
+                    add("observed_mouth_curve_response",surface_proposal(bv,defs,bm,response,trust,"mouth"))
+                    add("visible_fringe_hypothesis",local_hair_proposal(bv,defs,no//3,(-1 if (no//3)%2 else 1),trust))
+                elif i==0:
                     add("bounded_weakest_surface_response",surface_proposal(bv,defs,bm,response,trust,weakest if weakest!="contour" else None))
                     add("material_and_iris_only",pixel_proposal(bv,defs,bm,extra_ref,bm.get("supplemental_observations"),.80,"material"))
                 else:

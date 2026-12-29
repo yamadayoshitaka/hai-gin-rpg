@@ -12,6 +12,15 @@ class FrontFitCI(unittest.TestCase):
         self.assertEqual((x["rounds"],x["per_round"],x["jobs"]),(5,16,2))
         for k,v in (("rounds",6),("per_round",101),("jobs",0),("jobs",True)):
             with self.assertRaises(ValueError):validate(dict(self.sample(),**{k:v}))
+    def test_authorization_only_exact_source_and_base(self):
+        import json
+        import prepare_front_fit_ci
+        row=json.loads(Path(prepare_front_fit_ci.__file__).with_name("regression-authorizations.json").read_text())["generations"][0]
+        exact=self.sample(row["source_sha256"],row["base_sha256"])
+        self.assertEqual(validate(dict(exact,rounds=10))["rounds"],10)
+        for cfg in (dict(exact,image_sha256="a"*64),dict(exact,base_sha256="b"*64)):
+            with self.assertRaises(ValueError):validate(dict(cfg,rounds=6))
+        with self.assertRaises(ValueError):validate(dict(exact,rounds=11))
     def test_no_arbitrary_paths_or_json(self):
         for spec in ("repo:../x.jpg","repo:/tmp/x.jpg","artifact:../x.jpg","https://example.test/x.jpg","repo:x.json"):
             with self.assertRaises(ValueError):validate(dict(self.sample(),image_path=spec))
@@ -47,3 +56,4 @@ class FrontFitCI(unittest.TestCase):
             cfg=validate(self.sample(digest(outside),"0"*64))
             with self.assertRaises(ValueError):stage(cfg,repo,root/"artifact",root/"staging")
 if __name__=="__main__":unittest.main()
+
