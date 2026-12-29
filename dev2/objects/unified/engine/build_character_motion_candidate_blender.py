@@ -107,7 +107,7 @@ def build(output):
         "qualityReview":{"photoreal":False,"visualReview":"pending",
                          "riggingReview":"pending","audioSyncReview":"pending"},
         "notes":"Biomechanical key-pose diagnostic, not captured motion. No registry insertion or 2D placement."}
-    (output/"motion_contract.json").write_text(json.dumps(contract,indent=2)+"\\n",encoding="utf-8")
+    (output/"motion_contract.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf-8")
     print("DEV2_DIAGNOSTIC_CANDIDATES_CREATED",output)
 
 if __name__=="__main__":
