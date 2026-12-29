@@ -28,27 +28,28 @@ def run(source, schema, output, report):
         candidate = Path(tmp) / 'registered.glb'
         count = convert(source, schema, candidate)
         doc, buffer = glb(candidate)
-    controls = doc["extras"]["v4_numeric_schema"]["controls"]
-    specs = json.loads(schema.read_text())
-    validated = 0
-    for name, spec in specs.items():
-        binding = controls[name]
-        for node_name in binding["nodes"]:
-            node = next(n for n in doc["nodes"] if n.get("name") == node_name and "mesh" in n)
-            mesh = doc["meshes"][node["mesh"]]
-            prim = mesh["primitives"][0]
-            names = mesh["extras"]["targetNames"]
-            for target in binding["targets"]:
-                index = names.index(target)
-                delta = read(doc, buffer, prim["targets"][index]["POSITION"])
-                if not np.isfinite(delta).all():
-                    raise ValueError("Nonfinite real GLB morph " + node_name + ":" + target)
-                validated += 1
-    if sha(source) != source_hash:
-        raise ValueError("Source GLB changed during registration")
-    # Publish the candidate only after the full binary audit succeeds.
-    candidate.replace(output)
-    evidence = {"source_sha256": source_hash, "registered_sha256": sha(output),
+        controls = doc["extras"]["v4_numeric_schema"]["controls"]
+        specs = json.loads(schema.read_text())
+        validated = 0
+        for name, spec in specs.items():
+            binding = controls[name]
+            for node_name in binding["nodes"]:
+                node = next(n for n in doc["nodes"] if n.get("name") == node_name and "mesh" in n)
+                mesh = doc["meshes"][node["mesh"]]
+                prim = mesh["primitives"][0]
+                names = mesh["extras"]["targetNames"]
+                for target in binding["targets"]:
+                    index = names.index(target)
+                    delta = read(doc, buffer, prim["targets"][index]["POSITION"])
+                    if not np.isfinite(delta).all():
+                        raise ValueError("Nonfinite real GLB morph " + node_name + ":" + target)
+                    validated += 1
+        del buffer, doc
+        if sha(source) != source_hash:
+            raise ValueError("Source GLB changed during registration")
+        registered_hash = sha(candidate)
+        candidate.replace(output)
+    evidence = {"source_sha256": source_hash, "registered_sha256": registered_hash,
                 "registered_controls": count, "validated_mesh_target_pairs": validated,
                 "quality_approved": False, "image_fit_verified": False,
                 "eyelash_contact_verified": False}
