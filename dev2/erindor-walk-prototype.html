@@ -14,7 +14,16 @@ const rawHeights=grid.map(row=>row.slice());for(let z=1;z<rows;z++)for(let x=1;x
 const rawBaseHeight=height;
 const coastBase=bases.continentBaseShape;
 const continentRadius=(x,z)=>{const u=(x/(cols*size)-coastBase.centerUV[0])/coastBase.radiusUV[0],v=(z/(rows*size)-coastBase.centerUV[1])/coastBase.radiusUV[1],a=Math.atan2(v,u);const radial=1+coastBase.harmonics.reduce((sum,h)=>sum+h.amplitude*Math[h.kind](h.frequency*a+h.phase),0);return Math.hypot(u,v)/radial};
-const baseHeightAt=(x,z)=>{const fade=THREE.MathUtils.smoothstep(continentRadius(x,z),coastBase.coastFadeStart,coastBase.coastFadeEnd);return rawBaseHeight(x,z)*(1-fade)+coastBase.oceanFloorHeightM*fade};
+const baseHeightAt=(x,z)=>{
+ const fade=THREE.MathUtils.smoothstep(continentRadius(x,z),coastBase.coastFadeStart,coastBase.coastFadeEnd);
+ let y=rawBaseHeight(x,z)*(1-fade)+coastBase.oceanFloorHeightM*fade;
+ for(const island of coastBase.islands||[]){
+  const u=(x/(cols*size)-island.centerUV[0])/island.radiusUV[0],v=(z/(rows*size)-island.centerUV[1])/island.radiusUV[1];
+  const r=Math.hypot(u,v),land=Math.pow(Math.max(0,1-r*r),1.5);
+  y=Math.max(y,coastBase.oceanFloorHeightM+(island.peakHeightM-coastBase.oceanFloorHeightM)*land);
+ }
+ return y;
+};
 const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};const weatherSelect=$('weather-select'),hourSelect=$('hour-select');const gameHourStart=Number.isFinite(+environmentOverrides.hour)?Number(environmentOverrides.hour):environmentMaster.hour;const gameTimeEpoch=Number.isFinite(+environmentOverrides.gameTimeEpoch)?Number(environmentOverrides.gameTimeEpoch):Date.now();const elapsedGameHours=()=>gameHourStart+(Date.now()-gameTimeEpoch)/60000;const gameHour=()=>((elapsedGameHours()%24)+24)%24;// Shared Star-Ring calendar: 360 days/year, 12 months of 30 days, six-day weeks.
 const calendarMonthNames=['芽月','花月','緑月','光月','炎月','風月','穂月','紅月','霧月','霜月','雪月','氷月'];
 const calendarWeekNames=['星の日','月の日','陽の日','風の日','土の日','環の日'];
