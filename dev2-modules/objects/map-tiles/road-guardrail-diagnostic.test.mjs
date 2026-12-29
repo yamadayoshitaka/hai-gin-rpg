@@ -18,3 +18,5 @@ test('2D local road draft is consumed only by provisional 3D diagnostic',()=>{
  assert.match(html,/planPolylineGuardrails\(\{centerline,roadWidthM:road\.widthM/);
  assert.match(html,/正本保存なし/);
 });
+
+test('diagnostic uses canonical 256m r26 coordinates and limits GLB count',()=>{assert.match(html,/roadDraftToCanonicalWorld\(draft,WORLD\)/);assert.match(html,/WORLD\.sectorSize/);assert.match(html,/count\+plan\.placements\.length>2400/);assert.doesNotMatch(html,/metersPerGrid=2\.4/)});
