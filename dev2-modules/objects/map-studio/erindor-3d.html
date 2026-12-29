@@ -6,6 +6,8 @@
 <p id="status" role="status">保存状態を確認中</p><iframe id="viewer" title="保存済みエリンドル3D景観検査"></iframe>
 <p style="margin:12px"><small>現段階では区画単位の既存3D検査エンジンを組み込んでいます。全800区画の同時表示・周辺LOD・恒久正本保存は未実装です。未保存の区画は3D表示されません。</small></p>
 <script type="module">
+import {requireRegisteredScreen} from './screen-root-guard.mjs';
+await requireRegisteredScreen('objects/map-studio/erindor-3d','./screen-object-master.json');
 const sector=document.getElementById('sector'),viewer=document.getElementById('viewer'),status=document.getElementById('status'),params=new URLSearchParams(location.search);
 const prefix='dev2.erindor.face-placement.v1';let sectors=[];
 function savedKey(id){return prefix+':'+id}
