@@ -127,7 +127,7 @@ try {
  report.pass=true;
 } catch(e) {
  report.pass=false;report.failure=String(e.stack||e);
- try { report.failureState=await page.evaluate(()=>({direction:{...document.querySelector('#direction-status')?.dataset},performance:document.querySelector('#performance')?.textContent,radarPanel:document.querySelector('#radar-panel')?.getBoundingClientRect().toJSON(),radarHit:document.elementFromPoint(320,130)?.outerHTML?.slice(0,250)})); } catch {}
+ try { report.failureState=await page.evaluate(()=>({direction:{...document.querySelector('#direction-status')?.dataset},performance:document.querySelector('#performance')?.textContent,radarPanel:document.querySelector('#radar-panel')?.getBoundingClientRect().toJSON(),radarHit:document.elementFromPoint(320,130)?.outerHTML?.slice(0,250),radarDataset:{...document.querySelector('#radar-panel')?.dataset},radarStorage:localStorage.getItem('sr-radar-mode')})); } catch {}
  await captureEvidence('failure.png');
  throw e;
 } finally {
