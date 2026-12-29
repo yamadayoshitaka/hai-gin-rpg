@@ -1,3 +1,7 @@
+## 2026-12-29 統合80工程 続行（独立性監査テスト追加）
+- `numeric/test_audit_control_independence.py`（9ca43f65）: 独立頂点・共有頂点・欠損モーフの3オフライン単体テスト追加。監査本体は端点数/重複とepsilon妥当性を追加拒否（6f655521）。既存A03/A04/H04の検査基盤を強化。
+- 未実行: 単体テスト、実GLB監査、180制御の部位別意味判定、複合変形・実画像品質。GitHub Actionsは未起動。合格・完了数を加算しない。
+
 ## 2026-12-29 統合80工程 実装開始（A03/A04・H04検査基盤）
 - `dev2-modules/characters/mannequin/v4/numeric/audit_control_independence.py` を追加（5ad59c9b）。実GLBの数値モーフ各端点のPOSITION差分から対象頂点集合を抽出、無効結合/欠損/非有限/ゼロ効果をfail-closed報告し、共有頂点の組合せを列挙する。解剖学的に許された連動と不正漏れは別途意味判定が必要。`independence_approved=false`固定。
 - 現時点はコード登録のみ。実GLBを用いた監査実行・全180軸の合格・複合変形・Blender/端末検証は未実施。工程A03/A04/H04は着手であり完了ではない。Actions未起動、旧ライン不変。
