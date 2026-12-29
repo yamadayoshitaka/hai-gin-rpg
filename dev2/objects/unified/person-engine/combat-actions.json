@@ -164,6 +164,15 @@
       "target": "human_skeleton",
       "returnTo": "combat_idle",
       "contactVerified": false
+    },
+    {
+      "id": "swim",
+      "label": "泳ぐ",
+      "clip": "swim",
+      "loop": true,
+      "target": "human_skeleton",
+      "returnTo": null,
+      "contactVerified": false
     }
   ]
 }

@@ -402,6 +402,15 @@
       "clipBinding": "land",
       "loop": false,
       "contactVerified": false
+    },
+    {
+      "id": "swim",
+      "label": "泳ぐ",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "swim",
+      "loop": true,
+      "contactVerified": false
     }
   ],
   "policy": {
