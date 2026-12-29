@@ -291,7 +291,7 @@ function animate(){
     manualAction=null;manualUntil=0;
     if(actionClips.swim)playCommanderAction('swim');
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
-   }else if(landingTimer>0&&actionClips.land){
+   }else if(landingTimer>0&&downTimer===0&&actionClips.land){
     manualAction=null;manualUntil=0;playCommanderAction('land');
    }else if(fallStartY!==null){
     manualAction=null;manualUntil=0;
