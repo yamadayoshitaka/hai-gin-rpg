@@ -250,7 +250,7 @@ function animate(){
  const targetY=swimming?waterSurfaceY-faceHeight+.12:terrainY;
  if(avatarY===null)avatarY=targetY;
  const priorY=avatarY;
- if(swimming){avatarY=stepDive({y:avatarY,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt:Math.min(dt,1),diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0}).y;verticalSpeed=0;fallStartY=null;}
+ if(swimming){avatarY=stepDive({y:avatarY,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt:Math.min(dt,1),diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0}).y;verticalSpeed=0;fallStartY=null;}
  else if(targetY>avatarY){avatarY=targetY;verticalSpeed=0;fallStartY=null;}
  else if(targetY<avatarY-.8){
   if(fallStartY===null)fallStartY=avatarY;
