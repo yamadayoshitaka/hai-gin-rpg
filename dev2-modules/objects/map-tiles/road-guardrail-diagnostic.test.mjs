@@ -11,3 +11,10 @@ test('provisional curve viewer cannot promote unapproved asset',()=>{
  assert.ok(r.placements.length>4);assert.equal(r.productionReady,false);
  assert.ok(r.placements.every(p=>p.status==='provisional_only'));
 });
+
+test('2D local road draft is consumed only by provisional 3D diagnostic',()=>{
+ assert.match(html,/validateRoadDraft\(JSON\.parse\(raw\)\)/);
+ assert.match(html,/silver-reign-dev2-road-draft-v1/);
+ assert.match(html,/planPolylineGuardrails\(\{centerline,roadWidthM:road\.widthM/);
+ assert.match(html,/正本保存なし/);
+});
