@@ -69,14 +69,14 @@ async function buildRegisteredVegetation(){
   if(!groups.has(key))groups.set(key,{id,sites:[]});
   groups.get(key).sites.push(worldSite);
  }
- const transform=new THREE.Object3D();
+ const transform=new THREE.Object3D(),modelCache=new Map();
  for(const {id,sites:batch} of groups.values()){
   const item=eligible.get(id);
   const path=item.activeModel||item.candidateModel;
   if(!path)continue;
   const url='./objects/'+path.replace(/^dev2-modules\/objects\//,'');
   let gltf;
-  try{gltf=await loader.loadAsync(url)}catch(error){console.warn('登録済み植生GLB読込失敗',id,error);continue}
+  try{if(!modelCache.has(url))modelCache.set(url,loader.loadAsync(url));gltf=await modelCache.get(url)}catch(error){console.warn('登録済み植生GLB読込失敗',id,error);continue}
   gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse(node=>{
    if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
