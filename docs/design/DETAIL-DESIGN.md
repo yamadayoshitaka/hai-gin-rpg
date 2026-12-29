@@ -1,3 +1,8 @@
+## 2026-12-29 V4未承認GLB構造監査（即時ローカル）
+- `mannequin-v4-structure-unapproved.zip` の実 `mannequin_v4_lod0.glb` を展開・解析。SHA256 `d981e9cbd3d5d262d0d3ec176a01169baca1b7d84784a5e569c8fffd4962e881`。179制御のスキーマ、20メッシュ、184ノード、1スキン、全メッシュ合計541モーフターゲット。
+- 179×2=358端点名を照合して339存在、19個のMIN名が見つからない。片方向制御の可能性があり仕様照合前に欠損と断定しない。R12由来180制御とは別系統で、品質合格には使用しない。ローカル監査JSON `mannequin_v4_179_structural_audit.json`。
+- 実メッシュの独立性/三角面/画像一致は未判定。Actions未起動、旧ライン不変。80工程正式完了0件。
+
 ## 2026-12-29 数値独立性監査の構文再修復
 - `numeric/audit_control_independence.py`（6539c293）と `numeric/test_audit_control_independence.py`（bef36e35）に、前回追加した `per_control_changed_vertices` 部分でリテラル `\\n` が混入していたことをGitHub実ファイルで確認。両ファイルを実改行へ修復。前回の変更はこの修復までPython構文不成立であったため、稼働済みとみなさない。
 - `per_control_changed_vertices` はモーフ制御ごとのノード別影響頂点数を報告。実GLB180制御の全件監査、Pythonテストの実行、形状改修は引き続き未実施。正式完了0/80、Actions未起動、旧ライン不変。
