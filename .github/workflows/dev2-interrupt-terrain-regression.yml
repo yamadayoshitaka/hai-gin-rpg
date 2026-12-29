@@ -12,6 +12,10 @@ on:
       - 'dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs'
       - 'dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs'
       - 'dev2/road-natural-diagnostic.html'
+      - 'dev2/ui/road-draft.mjs'
+      - 'dev2/ui/road-draft.test.mjs'
+      - 'dev2/road-draft-editor.html'
+      - 'dev2/erindor-2d.html'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.mjs'
@@ -34,5 +38,6 @@ jobs:
           node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs
+          node --test dev2/ui/road-draft.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.test.mjs
