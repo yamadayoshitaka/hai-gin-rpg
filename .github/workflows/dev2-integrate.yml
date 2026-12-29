@@ -32,6 +32,12 @@ on:
       - 'dev2-modules/objects/actions.html'
       - 'dev2-modules/objects/action-sound-bindings.json'
       - 'dev2-modules/objects/map-tiles/**'
+      - 'dev2/road-natural-diagnostic.html'
+      - 'dev2/road-draft-editor.html'
+      - 'dev2/erindor-2d.html'
+      - 'dev2/ui/road-draft.mjs'
+      - 'dev2/ui/terrain-height-sampler.mjs'
+      - 'dev2/ui/road-glb-fit.mjs'
       - 'dev2-modules/objects/map-studio/**'
       - 'dev2-modules/objects/environment-master.json'
       - 'dev2-modules/objects/terrain-pbr-prototype.mjs'
@@ -105,6 +111,27 @@ jobs:
             git show FETCH_HEAD:assets/game/characters/test/commander-female/master.glb > dev2/objects/map-studio/models/commander-female.glb
             test -s dev2/objects/map-studio/models/commander-female.glb
           fi
+          # Promote only the map-preview allowlist from dev2-objects. The checkout is
+          # dev2; files edited in dev2-objects/dev2 otherwise never reach publication.
+          # Do not copy unrelated DEV2 UI, mannequin, or character changes.
+          git fetch --depth=1 origin refs/heads/dev2-objects
+          map_revision=$(git rev-parse FETCH_HEAD)
+          for path in \\
+            dev2/road-natural-diagnostic.html \\
+            dev2/road-draft-editor.html \\
+            dev2/erindor-2d.html \\
+            dev2/ui/road-draft.mjs \\
+            dev2/ui/terrain-height-sampler.mjs \\
+            dev2/ui/road-glb-fit.mjs; do
+            git cat-file -e "$map_revision:$path" || { echo "Missing map preview source: $path"; exit 1; }
+            mkdir -p "$(dirname "$path")"
+            git show "$map_revision:$path" > "$path"
+          done
+          node --check dev2/ui/road-draft.mjs
+          node --check dev2/ui/terrain-height-sampler.mjs
+          node --check dev2/ui/road-glb-fit.mjs
+          test -s dev2/erindor-natural-base-placements.json || { echo 'Missing canonical terrain heights'; exit 1; }
+          test -s dev2/erindor-800-sectors.json || { echo 'Missing canonical 800-sector source'; exit 1; }
           # Never ship retired map tiles or old GLBs after isolated module sync.
           if find dev2/objects/map-tiles/glb dev2/objects/map-tiles/photo-candidates -type f 2>/dev/null | grep -q .; then
             echo 'ERROR: legacy map tile GLBs or photo candidates survived rsync' >&2
