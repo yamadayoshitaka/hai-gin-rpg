@@ -1,0 +1,32 @@
+name: DEV2 focused interrupt and terrain regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - 'dev2/ui/survival-state.mjs'
+      - 'dev2/tests/survival-state.test.mjs'
+      - 'dev2-modules/objects/map-tiles/road-guardrail-placement.mjs'
+      - 'dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs'
+      - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
+      - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
+      - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.mjs'
+      - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.test.mjs'
+      - '.github/workflows/dev2-interrupt-terrain-regression.yml'
+permissions:
+  contents: read
+jobs:
+  focused-node-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate interrupt survival and three-layer terrain contracts
+        run: |
+          node --test dev2/tests/survival-state.test.mjs
+          node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
+          node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs
+          node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.test.mjs
