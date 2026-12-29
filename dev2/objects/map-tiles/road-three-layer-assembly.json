@@ -333,5 +333,43 @@
     "2D_editor_save",
     "3D_viewer",
     "mobile_performance"
-  ]
+  ],
+  "materialRendering": {
+    "strategy": "shared_high_fidelity_PBR_textures_on_low_cost_geometry",
+    "maps": [
+      "baseColor",
+      "normal",
+      "roughness",
+      "metallic",
+      "ambientOcclusion"
+    ],
+    "optionalMaps": [
+      "height",
+      "damageMask",
+      "fractureInterior"
+    ],
+    "texturePolicy": {
+      "nearMaxResolution": 2048,
+      "midMaxResolution": 1024,
+      "farMaxResolution": 512,
+      "compression": "KTX2_BasisU_when_supported",
+      "mipmaps": true,
+      "sharedAtlas": true,
+      "uv": "seamless_world_or_material_local",
+      "alphaCardsForNearVegetation": false
+    },
+    "geometryPolicy": {
+      "bevelRealGeometryOnSilhouette": true,
+      "boltsAndStructuralJointsRealGeometry": true,
+      "microScratchesAndWoodGrainViaNormal": true,
+      "fractureMeshesLoadOnDemand": true
+    },
+    "qualityGate": {
+      "sourceLicense": "commercial_use_permitted",
+      "pbrChannelsVerified": false,
+      "mobileGpuVerified": false,
+      "realTextureAssetsGenerated": false
+    },
+    "runtimeStatus": "definition_only"
+  }
 }
