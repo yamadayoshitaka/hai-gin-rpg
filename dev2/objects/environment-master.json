@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "ERD_ENVIRONMENT_MASTER",
+  "status": "test-prototype",
+  "season": "summer",
+  "hour": 14,
+  "weather": "clear",
+  "background": "dynamic_sky",
+  "quality": "mobile",
+  "seasons": {
+    "spring": {
+      "terrainTint": "#b5c7a0",
+      "temperature": 16
+    },
+    "summer": {
+      "terrainTint": "#ffffff",
+      "temperature": 27
+    },
+    "autumn": {
+      "terrainTint": "#c5ab8b",
+      "temperature": 13
+    },
+    "winter": {
+      "terrainTint": "#d9e4e9",
+      "temperature": 1
+    }
+  },
+  "weathers": {
+    "clear": {
+      "fog": 0.13,
+      "light": 1,
+      "particle": "none"
+    },
+    "cloudy": {
+      "fog": 0.3,
+      "light": 0.7,
+      "particle": "cloud_shadow"
+    },
+    "rain": {
+      "fog": 0.55,
+      "light": 0.55,
+      "particle": "rain"
+    },
+    "snow": {
+      "fog": 0.65,
+      "light": 0.65,
+      "particle": "snow"
+    },
+    "storm": {
+      "fog": 0.8,
+      "light": 0.35,
+      "particle": "rain_lightning"
+    }
+  },
+  "backgrounds": {
+    "dynamic_sky": {
+      "label": "時間連動スカイ",
+      "type": "procedural"
+    },
+    "overcast": {
+      "label": "曇天",
+      "type": "procedural"
+    },
+    "night": {
+      "label": "夜空",
+      "type": "procedural"
+    }
+  },
+  "animationBindings": [
+    {
+      "id": "ENV_RAIN",
+      "trigger": "weather:rain",
+      "effect": "rain",
+      "status": "test"
+    },
+    {
+      "id": "ENV_SNOW",
+      "trigger": "weather:snow",
+      "effect": "snow",
+      "status": "test"
+    },
+    {
+      "id": "ENV_STORM",
+      "trigger": "weather:storm",
+      "effect": "rain_lightning",
+      "status": "test"
+    },
+    {
+      "id": "ENV_CLOUD",
+      "trigger": "weather:cloudy",
+      "effect": "cloud_shadow",
+      "status": "test"
+    },
+    {
+      "id": "ENV_DAY_NIGHT",
+      "trigger": "hour:change",
+      "effect": "sky_light_transition",
+      "status": "test"
+    },
+    {
+      "id": "ENV_SEASON",
+      "trigger": "season:change",
+      "effect": "terrain_tint_transition",
+      "status": "test"
+    }
+  ],
+  "note": "テスト環境設定。品質正式承認ではない。環境演出はオブジェクト一覧の環境カテゴリから参照。"
+}
