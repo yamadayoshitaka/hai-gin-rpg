@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 街道・ガードレール・第3層 検査</title><style>body{margin:0;background:#101b2a;color:#f2f6ff;font:15px system-ui}main{max-width:960px;margin:auto;padding:12px}a{color:#b4e9ff}canvas{width:100%;height:60dvh;min-height:300px;display:block;background:#26394b;touch-action:none}button{font:inherit;padding:10px;margin:4px}#status{white-space:pre-wrap}</style></head><body><main><a href="./erindor-walk-prototype.html">エリンドル歩行検査へ</a><h1>街道・ガードレール・自然第3層 検査</h1><p>仮承認候補を直接読み込みます。正式登録・800区画への保存は行いません。</p><button id="road">街道＋ガードレール</button><button id="detail">第3層・立体樹木</button><button id="both">両方</button><button id="draft">2D街道下書きの3D検査</button><p id="status" role="status">読込待ち</p><canvas id="canvas"></canvas><p>指ドラッグで回転、ピンチで拡大。GLBが欠けている場合は失敗として表示します。</p></main><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script type="module">
+import {planPolylineGuardrails} from '../dev2-modules/objects/map-tiles/road-guardrail-polyline.mjs';
+import {validateRoadDraft,roadDraftToCanonicalWorld} from './ui/road-draft.mjs';
+import {WORLD} from './ui/walk-coordinates.mjs';
+import {createTerrainHeightSampler} from './ui/terrain-height-sampler.mjs';
+import {fitGuardrailTemplate} from './ui/road-glb-fit.mjs';
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id),canvas=$('canvas'),renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));const scene=new THREE.Scene();scene.background=new THREE.Color(0x26394b);scene.add(new THREE.HemisphereLight(0xffffff,0x657d95,2.6));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(6,12,5);scene.add(sun);const camera=new THREE.PerspectiveCamera(48,1,.05,1000);camera.position.set(9,7,11);const controls=new OrbitControls(camera,canvas);controls.target.set(0,0,0);controls.update();const loader=new GLTFLoader(),root=new THREE.Group();scene.add(root);let request=0;
+const prefix='../dev2-modules/objects/unified/engine/candidates/';
+const road=prefix+'NATURE_REBUILD_ROAD_REVISION/near.glb';
+const rail=prefix+'FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb';
+const tree=prefix+'NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb';
+async function loadAsset(url){const g=await loader.loadAsync(url);if(!g.scene)throw Error('GLB scene missing: '+url);return g.scene}
+function fit(group){const box=new THREE.Box3().setFromObject(group);if(box.isEmpty())return;const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),d=Math.max(size.length(),2);controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(d*.8,d*.55,d));camera.near=Math.max(.01,d/1000);camera.far=d*100;camera.updateProjectionMatrix();controls.update()}
+async function show(mode){const token=++request;root.clear();$('status').textContent='GLB読込中: '+mode;const errors=[];let loaded=0;async function add(url,configure){try{const object=await loadAsset(url);if(token!==request)return;configure(object);root.add(object);loaded++}catch(e){errors.push(url.split('/').slice(-2).join('/')+': '+e.message)}}
+if(mode!=='detail'){
+ await add(road,o=>{o.position.set(0,0,0)});
+ try{
+  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const railTemplate=railFit.template;
+  if(token!==request)return;
+  const plan=planPolylineGuardrails({centerline:[{x:-9,z:-9},{x:-9,z:0},{x:0,z:8},{x:9,z:8}],roadWidthM:4.8,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false}});
+  for(const p of plan.placements){
+   const instance=railTemplate.clone(true);
+   instance.position.set(p.x,p.y,p.z);instance.rotation.y=p.headingRad+(railFit.localSpanAxis==='x'?Math.PI/2:0);
+   root.add(instance);loaded++;
+  }
+  $('status').dataset.guardrailInstances=String(plan.placements.length);
+ }catch(e){errors.push('曲線ガードレールGLB: '+e.message)}
+}
+if(mode!=='road'){await add(tree,o=>{o.position.set(mode==='both'?6:0,0,0)})}
+if(token!==request)return;fit(root);$('status').textContent='表示GLBインスタンス: '+loaded+'件（曲線ガードレール '+($('status').dataset.guardrailInstances||'0')+'本） / 仮承認検査のみ'+(errors.length?'\n読込エラー: '+errors.join('\n'):'\nGLB読込成功（外観・継ぎ目・負荷の品質合格ではありません）')}
+async function showDraft(){
+ const token=++request;root.clear();$('status').dataset.guardrailInstances='0';
+ let draft;try{const raw=localStorage.getItem('silver-reign-dev2-road-draft-v1');if(!raw)throw Error('街道下書きがありません');draft=validateRoadDraft(JSON.parse(raw));if(!draft.roads.length)throw Error('街道下書きが空です')}catch(e){$('status').textContent='下書き読込不可: '+e.message;return}
+ $('status').textContent='2D下書きの仮3D検査: '+draft.roads.length+'本';
+ try{
+  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template;if(token!==request)return;
+  let count=0;const origin={x:20*WORLD.sectorSize,z:10*WORLD.sectorSize};
+  const worldRoads=roadDraftToCanonicalWorld(draft,WORLD);
+  const terrain=await fetch('./erindor-natural-base-placements.json').then(r=>{if(!r.ok)throw Error('地形標高データHTTP '+r.status);return r.json()});
+  const sampleHeight=createTerrainHeightSampler(terrain,WORLD);
+  for(const road of worldRoads){
+   const centerline=road.centerline.map(p=>({x:p.x-origin.x,z:p.z-origin.z}));
+   const plan=planPolylineGuardrails({centerline,roadWidthM:road.widthM,guardrail:{sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false},terrainHeightAt:(x,z)=>sampleHeight(x+origin.x,z+origin.z)});
+   if(count+plan.placements.length>2400)throw Error('検査用GLB表示上限2400本を超えます。街道を短くしてください');
+   for(const p of plan.placements){const obj=template.clone(true);obj.position.set(p.x,p.y,p.z);obj.rotation.y=p.headingRad+(railFit.localSpanAxis==='x'?Math.PI/2:0);root.add(obj);count++}
+  }
+  fit(root);$('status').textContent='2D下書き '+draft.roads.length+'道路 / GLB '+count+'本（仮検査のみ・正本保存なし。区画256mのr26正規座標。共有頂点地形の標高に追従。GLB底面を標高へ整列、全体寸法は検査用補正。衝突・接地品質は要検証）';
+ }catch(e){$('status').textContent='3D下書き表示失敗: '+e.message}
+}
+$('draft').onclick=showDraft;
+$('road').onclick=()=>show('road');$('detail').onclick=()=>show('detail');$('both').onclick=()=>show('both');function frame(){requestAnimationFrame(frame);const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}controls.update();renderer.render(scene,camera)}frame();show('both');
+</script></body></html>
