@@ -20,6 +20,18 @@ AXES={
  "nose":("nose_root_height","nose_root_width","nose_mid_height","nose_mid_width","nose_lower_height","nose_lower_width","nose_ala_width","nose_nostril_L","nose_nostril_R","nose_columella"),
  "mouth":("mouth_width","mouth_upper_shape","mouth_lower_shape","mouth_cupids_bow","mouth_corner_height","mouth_philtrum_height","mouth_seam_height","mouth_seal_upper","mouth_seal_lower","mouth_corner_L","mouth_corner_R","mouth_upper_peak_L","mouth_upper_peak_R"),
  "contour":("face_cheek_width","face_jaw_width","face_chin_width","face_jaw_curve","face_chin_height","face_chin_roundness")}
+# Additional R14 cage/globe controls are optional: legacy numeric GLBs
+# must not be rejected merely because they predate these shape keys.
+REQUIRED_AXES={group:tuple(keys) for group,keys in AXES.items()}
+AXES={**AXES,
+      "eyes":AXES["eyes"]+tuple("cage_eye_"+side+"_"+part
+          for side in ("L","R") for part in ("inner_tip","outer_tip","upper_curve","lower_curve"))
+          +tuple("globe_"+side+"_"+part for side in ("L","R")
+                 for part in ("radius","offset_x","offset_z")),
+      "nose":AXES["nose"]+("cage_nose_bridge_width","cage_nose_tip_height","cage_nose_ala_width"),
+      "mouth":AXES["mouth"]+("cage_mouth_corner_L","cage_mouth_corner_R",
+                            "cage_mouth_upper_curve","cage_mouth_lower_curve"),
+      "contour":AXES["contour"]+("cage_lower_face_chin_length","cage_lower_face_jaw_width")}
 HAIRLINE=("hairline_height","hairline_temple_L","hairline_temple_R")
 
 def digest(path):
@@ -141,7 +153,7 @@ def run(source,base,out,rounds=5,per_round=16,jobs=2,diagnostic=False):
                 bounds=[float(d[x]) for x in ("min","default","max")]
                 if not np.isfinite(bounds).all() or not bounds[0]<=bounds[1]<=bounds[2] or bounds[0]==bounds[2]:
                     raise ValueError(f"Invalid numeric control range: {k}")
-            if result["control_coverage"][group]["missing"]:
+            if any(k not in allowed for k in REQUIRED_AXES[group]):
                 result["state"]="blocked_missing_morph_controls"
                 return result
         result["hairline"]["available_controls"]=[k for k in HAIRLINE if k in defs]
