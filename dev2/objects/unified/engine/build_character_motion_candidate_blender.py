@@ -61,6 +61,7 @@ def build(output):
         "fall":(24,{"spine":(-0.25,0,0),"left_arm":(-1.0,0,0.2),"right_arm":(-1.0,0,-0.2),"left_leg":(0.25,0,0),"right_leg":(0.15,0,0)}),
         "land":(18,{"spine":(0.35,0,0),"left_leg":(-0.6,0,0),"right_leg":(-0.6,0,0),"left_arm":(0.35,0,0),"right_arm":(0.35,0,0)}),
         "down":(30,{"spine":(1.1,0,0),"left_leg":(-0.5,0,0),"right_leg":(-0.45,0,0),"left_arm":(0.5,0,0),"right_arm":(0.5,0,0)}),
+        "swim":(36,{"spine":(-0.15,0,0),"left_arm":(-0.95,0,0.2),"right_arm":(0.95,0,-0.2),"left_leg":(0.4,0,0),"right_leg":(-0.4,0,0)}),
         "recover":(36,{"spine":(1.1,0,0),"left_leg":(-0.5,0,0),"right_leg":(-0.45,0,0),"left_arm":(0.5,0,0),"right_arm":(0.5,0,0)})
     }
     contract_actions=[]
@@ -79,6 +80,8 @@ def build(output):
                     strength=0.6 if frame==1 else 1.0
                 elif clip=="land":
                     strength=0.15 if frame==1 else (1.0 if frame<frames else 0.0)
+                elif clip=="swim":
+                    strength=math.sin((frame-1)*2*math.pi/(frames-1))
                 elif clip=="down":
                     strength=0.0 if frame==1 else 1.0
                 else:

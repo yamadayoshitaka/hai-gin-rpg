@@ -5,7 +5,7 @@ import json
 import struct
 from pathlib import Path
 
-EXPECTED = ("fall", "land", "down", "recover")
+EXPECTED = ("fall", "land", "down", "recover", "swim")
 
 def inspect_glb(path):
     data = path.read_bytes()
