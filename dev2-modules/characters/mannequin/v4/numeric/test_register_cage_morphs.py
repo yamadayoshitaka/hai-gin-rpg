@@ -40,6 +40,21 @@ class CageRegistrationTests(unittest.TestCase):
             self.assertEqual(control["nodes"], ["ContinuousBody"])
             self.assertEqual(control["targets"], specs["cage_eye_L_upper_curve"]["targets"])
             self.assertEqual((control["min"], control["max"], control["default"]), (-1, 1, 0))
+    def test_eye_lashes_are_registered_as_same_numeric_control(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, schema, output = (Path(tmp)/x for x in ("source.glb", "schema.json", "output.glb"))
+            source.write_bytes(b"placeholder")
+            doc, specs = fixture()
+            doc["nodes"].append({"name": "Lashes_upper_L", "mesh": 1})
+            doc["meshes"].append(json.loads(json.dumps(doc["meshes"][0])))
+            specs["cage_eye_L_upper_curve"].pop("node")
+            specs["cage_eye_L_upper_curve"]["nodes"] = ["ContinuousBody", "Lashes_upper_L"]
+            schema.write_text(json.dumps(specs))
+            saved = {}
+            with patch.object(mod, "glb", return_value=(doc, memoryview(b""))), patch.object(mod, "pack", side_effect=lambda d,b,p: saved.update(d)):
+                self.assertEqual(mod.convert(source, schema, output), 1)
+            nodes = saved["extras"]["v4_numeric_schema"]["controls"]["cage_eye_L_upper_curve"]["nodes"]
+            self.assertEqual(nodes, ["ContinuousBody", "Lashes_upper_L"])
     def test_rejects_missing_target_without_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             source, schema, output = (Path(tmp)/x for x in ("source.glb", "schema.json", "output.glb"))
