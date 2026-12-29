@@ -208,7 +208,7 @@ function initialiseSwimRig(){
   swimRig.active=swimming&&canSwim;
  }
  const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
-let currentHP=100;const maxHP=100;let waterVitals={stamina:100,air:30,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
+let currentHP=100;const maxHP=100;let waterVitals={stamina:100,air:30,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
 const diveControl=$('dive-control');
 diveControl.addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;diveControl.setPointerCapture(e.pointerId)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl.addEventListener(type,()=>{diveHeld=false});
@@ -258,6 +258,7 @@ function animate(){
   avatarY=Math.max(targetY,avatarY+verticalSpeed*dt);
   if(avatarY===targetY&&verticalSpeed<0){
    const drop=(fallStartY??priorY)-targetY;
+   if(drop>0.8&&currentHP>0)landingTimer=Math.max(landingTimer,0.6);
    if(drop>2){currentHP=Math.max(0,currentHP-Math.ceil((drop-2)*9));downTimer=Math.max(downTimer,1.4);}
    verticalSpeed=0;fallStartY=null;
   }
@@ -267,6 +268,7 @@ function animate(){
  waterVitals=stepWaterVitals({...waterVitals,hp:currentHP},{dt:Math.min(dt,1),swimming,submerged,exerting:isMoving});
  currentHP=waterVitals.hp;
  downTimer=Math.max(0,downTimer-dt);
+ landingTimer=Math.max(0,landingTimer-dt);
  const h=avatarY;
  if(isMoving&&!wasMoving&&ui.components.cameraControl.restoreBehindCharacterOnMoveStart){
    pitch=ui.components.cameraControl.restorePitch;
@@ -289,6 +291,8 @@ function animate(){
     manualAction=null;manualUntil=0;
     if(actionClips.swim)playCommanderAction('swim');
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
+   }else if(landingTimer>0&&actionClips.land){
+    manualAction=null;manualUntil=0;playCommanderAction('land');
    }else if(fallStartY!==null){
     manualAction=null;manualUntil=0;
     if(actionClips.fall)playCommanderAction('fall');
