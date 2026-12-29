@@ -17,6 +17,7 @@ on:
       - 'dev2-modules/objects/object-runtime-gate.mjs'
       - 'dev2-modules/objects/object-runtime-verified-fetch.mjs'
       - 'dev2-modules/objects/verify-object-glbs.mjs'
+      - 'dev2-modules/objects/map-studio/field-construction.test.mjs'
       - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
       - 'dev2-modules/objects/unified/engine/index.html'
@@ -244,3 +245,5 @@ jobs:
 # Retry guarded integration after PBR surface validation fix; 2026-12-29.
 
 # Retry after PNG/WebP PBR verification compatibility fix 2026-12-29.
+
+# Recheck current 800-sector regression instead of removed 30-sector fixtures, 2026-12-29.
