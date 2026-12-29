@@ -12,7 +12,15 @@
       },
       "movementThreshold": 0.08,
       "fastMovementThreshold": 0.8,
-      "allowActionSelection": true
+      "allowActionSelection": true,
+      "movement": {
+        "horizontalSign": -1,
+        "verticalSign": 1,
+        "modelForwardOffsetDeg": 0,
+        "cameraRelative": true,
+        "turnSpeed": 11
+      },
+      "avatarId": "ERD_COMMANDER_FEMALE_001"
     },
     "production": {
       "controls": {
@@ -23,9 +31,17 @@
       },
       "movementThreshold": 0.08,
       "fastMovementThreshold": 0.8,
-      "allowActionSelection": false
+      "allowActionSelection": false,
+      "movement": {
+        "horizontalSign": -1,
+        "verticalSign": 1,
+        "modelForwardOffsetDeg": 0,
+        "cameraRelative": true,
+        "turnSpeed": 11
+      },
+      "avatarId": "ERD_COMMANDER_FEMALE_001"
     }
   },
   "defaultProfile": "test",
-  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON."
+  "note": "Data-driven input to action ID mappings. Only actions assigned to character and present in GLB are executable; browser-local test overrides never modify source JSON. Movement direction, model orientation, avatar selection are controlled via profile and browser-local test overrides."
 }
