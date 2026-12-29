@@ -25,12 +25,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x536079,2));
 const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,6,5);scene.add(light);
 const grid=new THREE.GridHelper(8,16,0x5e7792,0x35465a);scene.add(grid);
 const camera=new THREE.PerspectiveCamera(40,1,0.01,100);camera.position.set(2,1.7,4);
-const MOTIONS={
- fall:{duration:.8,bones:{spine03:[.16,0,0],spine04:[.12,0,0],upperarm01L:[-.35,0,.20],upperarm01R:[-.35,0,-.20],upperleg01L:[.10,0,0],upperleg01R:[-.08,0,0]}},
- land:{duration:.6,bones:{spine03:[.26,0,0],spine04:[.12,0,0],upperleg01L:[-.30,0,0],upperleg01R:[-.30,0,0],lowerleg01L:[.45,0,0],lowerleg01R:[.45,0,0]}},
- swim:{duration:1.2,bones:{spine03:[.12,0,0],upperarm01L:[-.6,0,0],upperarm01R:[.6,0,0],upperleg01L:[.25,0,0],upperleg01R:[-.25,0,0]}},
- drown:{duration:1.5,bones:{spine03:[.34,0,.10],spine04:[.18,0,0],upperarm01L:[-.70,0,.28],upperarm01R:[-.70,0,-.28],upperleg01L:[.12,0,0],upperleg01R:[-.12,0,0]}}
-};
+import {PHYSICS_MOTIONS as MOTIONS,motionFactor,missingMotionBones} from './ui/animation-master-physics.mjs';
 let model=null,bones=new Map(),original=new Map(),playing=true,elapsed=0,allowed=new Set();
 const loader=new GLTFLoader();
 function reset(){for(const [name,q] of original)bones.get(name).quaternion.copy(q)}
@@ -38,11 +33,7 @@ function apply(){
  if(!model)return;
  reset();
  const motion=MOTIONS[$('action').value];if(!allowed.has($('action').value))return;
- const t=elapsed/motion.duration;
- const factor=$('action').value==='swim'?Math.sin(2*Math.PI*t):
- $('action').value==='fall'?.35+.65*Math.sin(Math.PI*Math.min(1,t)):
- $('action').value==='drown'?Math.min(1,t*2.5)*(.75+.25*Math.sin(5*Math.PI*t)):
- Math.sin(Math.PI*Math.min(1,t));
+ const factor=motionFactor($('action').value,elapsed);
  for(const [name,angles] of Object.entries(motion.bones)){
   const bone=bones.get(name);if(!bone)return;
   const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(...angles.map(v=>v*factor*Number($('amplitude').value))));
@@ -64,7 +55,7 @@ async function init(){
   model=gltf.scene;scene.add(model);
   model.traverse(obj=>{if(obj.isBone){if(bones.has(obj.name))throw Error('同名ボーンが重複: '+obj.name);bones.set(obj.name,obj);original.set(obj.name,obj.quaternion.clone())}});
   const required=new Set(Object.values(MOTIONS).flatMap(x=>Object.keys(x.bones)));
-  const missing=[...required].filter(x=>!bones.has(x));
+  const missing=[...new Set([...allowed].flatMap(id=>missingMotionBones(id,new Set(bones.keys()))))];
   if(missing.length)throw Error('必須ボーン不足: '+missing.join(', '));
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   if(size.length()===0)throw Error('モデルの形状が空です');
