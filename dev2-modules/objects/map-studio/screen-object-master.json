@@ -689,6 +689,13 @@
       "label": "erindor-3d.html",
       "components": [],
       "registrationStatus": "registered-inspection-only"
+    },
+    {
+      "id": "objects/map-tiles/common-terrain-base/approved-instance-preview",
+      "path": "map-tiles/common-terrain-base/approved-instance-preview.html",
+      "label": "共通地形ベース検査",
+      "components": [],
+      "registrationStatus": "registered-inspection-only"
     }
   ]
 }
