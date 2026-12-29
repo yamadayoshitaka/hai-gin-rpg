@@ -24,12 +24,14 @@ let precipitationPhase=0;
 function updatePrecipitation(dt){
   const [sectorX,sectorZ]=sectorAt(x,z);const region=regions[sectorZ]?.[sectorX];
   const altitude=height(x,z);
-  // Mountain regions receive local snowfall; higher mountain elevations get blizzards.
+  // Snow cover is a terrain material property; precipitation is controlled by weather.
+  // Clear/cloudy weather must NEVER create falling snow, even on snowy mountains.
   const mountain=region==='A'||region==='B';
-  const blizzard=mountain&&altitude>=180;
-  const localSnow=mountain&&(altitude>=65||environment.weather==='snow'||environment.weather==='rain'||environment.weather==='storm');
-  const snowing=localSnow||environment.weather==='snow';
-  const activeCount=blizzard?520:snowing?220:environment.weather==='storm'?520:environment.weather==='rain'?340:0;
+  const precipitationWeather=environment.weather==='snow'||environment.weather==='rain'||environment.weather==='storm';
+  const coldMountain=mountain&&altitude>=65;
+  const snowing=environment.weather==='snow'||(coldMountain&&(environment.weather==='rain'||environment.weather==='storm'));
+  const blizzard=snowing&&mountain&&altitude>=180;
+  const activeCount=!precipitationWeather?0:blizzard?520:snowing?220:environment.weather==='storm'?520:340;
   rainLines.visible=activeCount>0;
   rainMaterial.color.setHex(snowing?0xf1f7ff:0xa8cde6);
   rainMaterial.opacity=snowing?.78:.52;
