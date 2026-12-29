@@ -28,7 +28,7 @@ with zipfile.ZipFile(archive) as z:
     if len(candidates)!=30 or set(candidates)!=expected_names:
         sys.exit(f"ZIP mismatch: missing={sorted(expected_names-set(candidates))}; extra={sorted(set(candidates)-expected_names)}")
     for relative in sorted(expected):
-        target=ROOT/"dev2"/relative
+        target=ROOT/"dev2/objects"/relative
         if not target.is_file():
             sys.exit(f"Registered target missing: {target}")
         data=z.read(candidates[target.name])
@@ -36,7 +36,7 @@ with zipfile.ZipFile(archive) as z:
             sys.exit(f"Candidate empty or too small: {target.name}")
         if target.suffix==".webp" and data[0:4]!=b"RIFF":
             sys.exit(f"Invalid WebP header: {target.name}")
-        if target.suffix==".png" and not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        if target.suffix==".png" and not data[:4]==bytes([137,80,78,71]):
             sys.exit(f"Invalid PNG header: {target.name}")
         target.write_bytes(data)
         print(f"REGISTERED {relative}: {len(data)} bytes sha256={hashlib.sha256(data).hexdigest()[:12]}")
