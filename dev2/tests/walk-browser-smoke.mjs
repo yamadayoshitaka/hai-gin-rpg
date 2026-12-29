@@ -100,7 +100,9 @@ try {
  // Double-tap toggles near camera-up to far north-up and back.
  const radar=await page.locator('#radar').boundingBox();assert.ok(radar);
  const rx=radar.x+radar.width/2,ry=radar.y+radar.height/2;
- await page.touchscreen.tap(rx,ry);await page.waitForTimeout(120);await page.touchscreen.tap(rx,ry);
+ const radarHit=await page.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return {tag:e?.tagName,id:e?.id,closestPanel:Boolean(e?.closest('#radar-panel'))}},[rx,ry]);
+  report.radarHit=radarHit;assert.ok(radarHit.closestPanel,'Radar center is obscured by '+JSON.stringify(radarHit));
+  await page.touchscreen.tap(rx,ry);await page.waitForTimeout(120);await page.touchscreen.tap(rx,ry);
  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#direction-status').dataset.radarHeading))<1e-8,null,{timeout:8000});
  const far=await snapshot();near(far.radarHeading,0);await captureEvidence('07-far-north-up.png');
  report.checks.push({name:'07-far-north-up',far});
@@ -125,7 +127,7 @@ try {
  report.pass=true;
 } catch(e) {
  report.pass=false;report.failure=String(e.stack||e);
- try { report.failureState=await page.evaluate(()=>({direction:{...document.querySelector('#direction-status')?.dataset},performance:document.querySelector('#performance')?.textContent,radarPanel:document.querySelector('#radar-panel')?.getBoundingClientRect().toJSON()})); } catch {}
+ try { report.failureState=await page.evaluate(()=>({direction:{...document.querySelector('#direction-status')?.dataset},performance:document.querySelector('#performance')?.textContent,radarPanel:document.querySelector('#radar-panel')?.getBoundingClientRect().toJSON(),radarHit:document.elementFromPoint(320,130)?.outerHTML?.slice(0,250)})); } catch {}
  await captureEvidence('failure.png');
  throw e;
 } finally {
