@@ -2,6 +2,13 @@
 #game-vitals{left:auto;right:8px;top:8px;width:min(60vw,430px);box-sizing:border-box;min-width:0}
 #radar-panel{top:calc(8px + 132px);right:8px}
 @media(max-width:500px){#game-vitals{left:auto;right:8px;max-width:calc(100vw - 150px);width:calc(100vw - 150px)}#radar-panel{top:158px}}
+/* r28 mobile layout: radar left of HP; test toggle lower-right */
+#radar-panel{top:8px;left:8px;right:auto;bottom:auto;width:110px;max-width:27vw;padding:3px;box-sizing:border-box}
+#radar-panel canvas{height:84px}
+#game-vitals{right:8px;left:auto;top:8px;width:calc(100vw - 140px);max-width:340px}
+#test-ui-toggle{position:fixed;top:auto;left:auto;right:8px;bottom:8px;max-width:124px;z-index:20}
+#warp{bottom:66px;right:8px}
+@media(max-width:500px){#radar-panel{top:8px;left:8px;right:auto;width:106px;max-width:29vw}#game-vitals{top:8px;left:auto;right:8px;width:calc(100vw - 130px);max-width:calc(100vw - 130px)}#test-ui-toggle{top:auto;left:auto;right:8px;bottom:8px}}
 </style><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="game-vitals" aria-label="体力と暦"><div id="hp-label">HP 100 / 100</div><div id="hp-track"><div id="hp-fill"></div></div><button id="dive-control" type="button" style="touch-action:none">潜水（長押し）</button><div id="water-vitals" aria-live="off">泳ぎ体力 100 / 100 ・ 呼吸 30 / 30</div><div id="game-calendar">暦：読み込み中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button" id="walk-action-bound" type="button" aria-label="割当アクションを実行">⚔</button><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
 import {auditCharacterActionBindings} from './ui/character-action-binding-audit.mjs';
 import {shouldEnterSwimming} from './ui/terrain-swim-transition.mjs';
@@ -9,12 +16,11 @@ import {stepWaterVitals} from './ui/water-vitals.mjs';
 import {stepDive} from './ui/terrain-dive.mjs';
 import {classifyCoastalTerrain} from './ui/terrain-coast-profile.mjs';
 import {compileTerrainLayer,groupTerrainIndices,registeredSurfaceMaps} from './ui/terrain-layer-runtime.mjs';
-import {sweepCapsule,stepGroundVertical} from './ui/terrain-capsule-physics.mjs';
+import {sweepCapsule,stepGroundVertical,capsuleSupport} from './ui/terrain-capsule-physics.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {SimplifyModifier} from 'three/addons/modifiers/SimplifyModifier.js';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
-import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,stepPosition,
+import {WALK_BUILD,WORLD,clamp,normalizeBearing,basis,bearingLabel,inputVector,worldFromInput,stepPosition,
 bearingOf,modelRotationY,cameraPose,radarHeading,radarPoint,radarArrowAngle,sectorAt,sectorCenter,
 retireLegacyMovementOverrides} from './ui/walk-coordinates.mjs';
 const ui=await loadUIMaster();window.__walkBootReady=true;const bindingResponse=await fetch('./characters/commander-control-bindings.json',{cache:'no-store'});if(!bindingResponse.ok)throw Error('操作アクション割当マスタ取得失敗');const bindingMaster=await bindingResponse.json();let savedBindings=null;try{savedBindings=JSON.parse(localStorage.getItem('sr-commander-control-test')||'null')}catch(e){localStorage.removeItem('sr-commander-control-test')}const bindings={...bindingMaster.profiles.test.controls,...(savedBindings||{})};retireLegacyMovementOverrides(localStorage);const avatarId=localStorage.getItem('sr-commander-avatar-test')||bindingMaster.profiles.test.avatarId;
@@ -32,7 +38,7 @@ const textureLoader=new THREE.TextureLoader(),textureCache=new Map();
 async function texture(path,color=false){
  const key=path+':'+color;
  if(!textureCache.has(key))textureCache.set(key,textureLoader.loadAsync('./objects/'+path).then(t=>{
-  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   if(color)t.colorSpace=THREE.SRGBColorSpace;return t;
  }));
  return textureCache.get(key);
@@ -40,7 +46,7 @@ async function texture(path,color=false){
 const surfaceMaps=registeredSurfaceMaps(registryItems,[...materialIds,cliffAssetId]);
 const allMats=await Promise.all(surfaceMaps.map(async maps=>{
  const [map,normalMap,roughnessMap]=await Promise.all([texture(maps.baseColor,true),texture(maps.normal),texture(maps.roughness)]);
- return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,normalScale:new THREE.Vector2(.85,.85),color:seasonTint,side:THREE.DoubleSide});
+ return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,color:seasonTint,side:THREE.DoubleSide});
 }));
 const mats=allMats.slice(0,-1),cliffMaterial=allMats.at(-1);
 const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
@@ -69,146 +75,57 @@ const seaMesh=new THREE.Mesh(new THREE.PlaneGeometry(cols*size,rows*size),new TH
 seaMesh.rotation.x=-Math.PI/2;seaMesh.position.set(cols*size/2,seaLevel,rows*size/2);scene.add(seaMesh);
 // Layer 3: render only registered, explicitly placed vegetation GLBs.
 // Empty surfaceObjectPlacements intentionally produces no synthetic vegetation.
-// Registered layer-3 placement authority remains the canonical 2D base JSON.
-// Index placements once; generate actual GLB instances only for nearby sectors.
-// This prevents 47,700 candidate slope/water tests and 3,010 mesh batches on startup.
-// Inspection profile: one-third tree texture dimensions and triangle count.
-// Original registered GLBs stay untouched; lightweight GPU assets are cached per GLB.
-const TREE_TEXTURE_SCALE=1/3,TREE_TRIANGLE_SCALE=1/3;
-const treeSimplifier=new SimplifyModifier();
-async function makeLightweightTreeTexture(texture){
- if(!texture?.isTexture||!texture.image)return texture;
- const image=texture.image,w=image.width||image.videoWidth,h=image.height||image.videoHeight;
- if(!Number.isFinite(w)||!Number.isFinite(h)||w<3||h<3)return texture;
- const canvas=document.createElement('canvas');
- canvas.width=Math.max(1,Math.round(w*TREE_TEXTURE_SCALE));
- canvas.height=Math.max(1,Math.round(h*TREE_TEXTURE_SCALE));
- const ctx=canvas.getContext('2d');
- if(!ctx)return texture;
- try{ctx.drawImage(image,0,0,canvas.width,canvas.height);}catch{return texture;}
- const reduced=texture.clone();reduced.image=canvas;reduced.needsUpdate=true;
- return reduced;
-}
-async function prepareLightweightTreeModel(gltf){
- const jobs=[];
- gltf.scene.traverse(node=>{
-  if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
-  jobs.push(node);
- });
- for(const node of jobs){
-  const geo=node.geometry,vertexCount=geo.getAttribute('position')?.count||0;
-  const triangleCount=geo.index?geo.index.count/3:vertexCount/3;
-  if(triangleCount>12&&vertexCount>12){
-   try{
-    // SimplifyModifier removes vertices while preserving a valid triangle mesh;
-    // vertex count is the approximation, triangle count is audited afterward.
-    const remove=Math.max(1,Math.floor(vertexCount*2/3));
-    const simplified=treeSimplifier.modify(geo,Math.min(remove,vertexCount-4));
-    const actualTriangles=(simplified.index?simplified.index.count:simplified.getAttribute('position').count)/3;
-    if(actualTriangles<triangleCount&&actualTriangles>0){
-     node.geometry=simplified;
-    }else simplified.dispose();
-   }catch(e){console.warn('樹木簡略化失敗、元メッシュを使用',e);}
-  }
-  const materials=Array.isArray(node.material)?node.material:[node.material];
-  const lightweight=[];
-  for(const source of materials){
-   const mat=source.clone();
-   for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap','alphaMap','emissiveMap','bumpMap']){
-    if(source[key])mat[key]=await makeLightweightTreeTexture(source[key]);
-   }
-   lightweight.push(mat);
-  }
-  node.material=Array.isArray(node.material)?lightweight:lightweight[0];
- }
- gltf.scene.updateMatrixWorld(true);
-}
-const vegetationChunks=new Map(),vegetationPending=new Set();
-const vegetationEligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
-const vegetationGroups=new Map(),vegetationLoader=new GLTFLoader(),vegetationModels=new Map();
-const vegetationStats={candidates:0,accepted:0,rejectedWater:0,rejectedSlope:0};
-let vegetationReady=false,vegetationLastUpdate=0,vegetationBusy=false;
-const TREE_NEAR_RADIUS_M=240,TREE_UNLOAD_RADIUS_M=440;
-function buildRegisteredVegetation(){
+const vegetationChunks=[];
+async function buildRegisteredVegetation(){
+ const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
+ const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
+ const placementStats={candidates:0,accepted:0,rejectedWater:0,rejectedSlope:0};
  for(const base of bases.basePlacements)for(const site of base.surfaceObjectPlacements||[]){
-  const id=site.assetId,item=vegetationEligible.get(id),[sx,sz]=base.geometry.gridIndex;
+  const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
-  const count=site.countCandidates??1,region=site.placementRegionUV;
-  if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
-  if(region&&(!Array.isArray(region)||region.length!==4||region.some(v=>!Number.isFinite(v)||v<0||v>1)))throw Error('第3層配置領域が不正');
   const key=id+':'+sx+':'+sz;
-  if(!vegetationGroups.has(key))vegetationGroups.set(key,{id,sx,sz,sites:[]});
-  vegetationGroups.get(key).sites.push(site);
-  vegetationStats.candidates+=count;
- }
- document.documentElement.dataset.vegetationCandidates=String(vegetationStats.candidates);
- vegetationReady=true;
- document.documentElement.dataset.vegetationReady='true';
-}
-async function createVegetationChunk(key,group){
- const item=vegetationEligible.get(group.id),path=item.activeModel||item.candidateModel;
- if(!path)throw Error('第3層の登録GLB不足: '+group.id);
- const url='./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path);
- if(!vegetationModels.has(url))vegetationModels.set(url,vegetationLoader.loadAsync(url).then(async gltf=>{await prepareLightweightTreeModel(gltf);return gltf;}));
- const gltf=await vegetationModels.get(url);
- gltf.scene.updateMatrixWorld(true);
- const batch=[];
- for(const site of group.sites){
+  if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
+  const region=site.placementRegionUV,count=site.countCandidates??1;
+  if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  const region=site.placementRegionUV,count=site.countCandidates??1;
   for(let k=0;k<count;k++){
+   if(region&&(!Array.isArray(region)||region.length!==4||region.some(v=>!Number.isFinite(v)||v<0||v>1)))throw Error('第3層配置領域が不正');
    const u=region?region[0]+(region[2]-region[0])*random():.5,v=region?region[1]+(region[3]-region[1])*random():.5;
-   const px=Number(site.x??site.position?.x??(group.sx+u)*size),pz=Number(site.z??site.position?.z??(group.sz+v)*size);
+   const px=Number(site.x??site.position?.x??(sx+u)*size),pz=Number(site.z??site.position?.z??(sz+v)*size);
    const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
-   if(profile.underwater){vegetationStats.rejectedWater++;continue;}
-   if(!profile.walkable){vegetationStats.rejectedSlope++;continue;}
-   vegetationStats.accepted++;
-   batch.push({x:px,z:pz,scale:Number(site.scale??1),rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
+   placementStats.candidates++;
+   if(profile.underwater){placementStats.rejectedWater++;continue;}
+   if(!profile.walkable){placementStats.rejectedSlope++;continue;}
+   placementStats.accepted++;
+   groups.get(key).sites.push({x:px,z:pz,scale:Number(site.scale??1),rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
   }
  }
- const meshes=[],transform=new THREE.Object3D(),minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
- if(batch.length)gltf.scene.traverse(node=>{
-  if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
-  const mesh=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
-  for(let i=0;i<batch.length;i++){
-   const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
-   transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
-   transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
-   mesh.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
-  }
-  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.frustumCulled=true;
-  scene.add(mesh);meshes.push(mesh);
- });
- vegetationChunks.set(key,{...group,meshes});
-}
-function streamRegisteredVegetation(now){
- if(!vegetationReady||vegetationBusy||now-vegetationLastUpdate<120)return;
- vegetationLastUpdate=now;
- const unloadSq=TREE_UNLOAD_RADIUS_M*TREE_UNLOAD_RADIUS_M;
- for(const [key,chunk] of vegetationChunks){
-  const dx=(chunk.sx+.5)*size-x,dz=(chunk.sz+.5)*size-z;
-  if(dx*dx+dz*dz>unloadSq){
-   for(const mesh of chunk.meshes){scene.remove(mesh);mesh.dispose();}
-   vegetationChunks.delete(key);
-  }
- }
- let nearest=null,best=Infinity;
- const nearSq=(TREE_NEAR_RADIUS_M+size*.71)**2;
- for(const [key,group] of vegetationGroups){
-  if(vegetationChunks.has(key)||vegetationPending.has(key))continue;
-  const dx=(group.sx+.5)*size-x,dz=(group.sz+.5)*size-z,d2=dx*dx+dz*dz;
-  if(d2<nearSq&&d2<best){best=d2;nearest=[key,group];}
- }
- if(nearest){
-  const [key,group]=nearest;vegetationBusy=true;vegetationPending.add(key);
-  createVegetationChunk(key,group).catch(e=>{terrainBuildError=e.message;console.error('第3層植林生成エラー',e);}).finally(()=>{
-   vegetationPending.delete(key);vegetationBusy=false;
-   document.documentElement.dataset.vegetationLoadedGroups=String(vegetationChunks.size);
-   document.documentElement.dataset.vegetationAccepted=String(vegetationStats.accepted);
-   document.documentElement.dataset.vegetationRejectedWater=String(vegetationStats.rejectedWater);
-   document.documentElement.dataset.vegetationRejectedSlope=String(vegetationStats.rejectedSlope);
+ for(const [name,count] of Object.entries(placementStats))document.documentElement.dataset['vegetation'+name[0].toUpperCase()+name.slice(1)]=String(count);
+ const transform=new THREE.Object3D();
+ // Only registered models; cached source meshes, sector-sized batches.
+ for(const {id,sx,sz,sites:batch} of groups.values()){
+  if(!batch.length)continue;
+  const item=eligible.get(id),path=item.activeModel||item.candidateModel;
+  if(!path)throw Error('第3層の登録GLB不足: '+id);
+  const url='./objects/'+path.replace(/^dev2-modules\/objects\//,'');
+  if(!modelCache.has(url))modelCache.set(url,loader.loadAsync(url));
+  const gltf=await modelCache.get(url);gltf.scene.updateMatrixWorld(true);
+  const minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
+  const meshes=[];
+  gltf.scene.traverse(node=>{
+   if(!node.isMesh||node.isSkinnedMesh||!node.geometry||!node.material)return;
+   const instanced=new THREE.InstancedMesh(node.geometry,node.material,batch.length);
+   for(let i=0;i<batch.length;i++){
+    const site=batch[i],scale=Number.isFinite(site.scale)&&site.scale>0?site.scale:1;
+    transform.position.set(site.x,height(site.x,site.z)-minY*scale,site.z);
+    transform.rotation.set(0,site.rotationY,0);transform.scale.setScalar(scale);transform.updateMatrix();
+    instanced.setMatrixAt(i,transform.matrix.clone().multiply(node.matrixWorld));
+   }
+   instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;
+   instanced.visible=false;scene.add(instanced);meshes.push(instanced);
   });
+  vegetationChunks.push({sx,sz,meshes});
  }
 }
 // Sea is rendered once by seaMesh at the registered continent seaLevel.
@@ -298,7 +215,18 @@ function animate(){
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  drawWeather(dt);
  const input=downTimer>0||recoverTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
- const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,wasSwimming?Math.min(2.5,32):32,dt,worldBounds);
+ // r28: directional uphill slowdown, stronger air descent and reduced horizontal drift.
+ const travel=worldFromInput(input.forward,input.right,viewHeading);
+ const travelLength=Math.hypot(travel.x,travel.z);
+ const slopeProbeM=.75;
+ const groundHere=safeHeight(x,z);
+ const gradientUp=travelLength>.001
+   ?(safeHeight(clamp(x+travel.x/travelLength*slopeProbeM,2,cols*size-2),clamp(z+travel.z/travelLength*slopeProbeM,2,rows*size-2))-groundHere)/slopeProbeM:0;
+ const climbDeg=Math.atan(Math.max(0,gradientUp))*180/Math.PI;
+ const uphillFactor=clamp(1-.65*climbDeg/40,.35,1);
+ const airborne=avatarY!==null&&avatarY>capsuleSupport(safeHeight,x,z)+.12&&verticalSpeed<-.01&&!wasSwimming;
+ const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
+ const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
  const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,swimming:wasSwimming});
  x=sweep.x;z=sweep.z;
@@ -372,8 +300,8 @@ function animate(){
  camera.position.set(pose.position.x,pose.position.y,pose.position.z);
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius;if(c.mesh.userData.cliffWall)c.mesh.userData.cliffWall.visible=c.mesh.visible}
- // Layer-3 streaming is time-sliced; only nearby registered tree batches exist in GPU memory.
- streamRegisteredVegetation(performance.now());
+ // No registered mid/far tree GLBs exist yet: use a bounded near-detail streaming radius, not a new fake LOD.
+ for(const batch of vegetationChunks){const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z;const visible=dx*dx+dz*dz<Math.pow(768+size*Math.SQRT1_2,2);for(const mesh of batch.meshes)mesh.visible=visible;}
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
  if(perfElapsed>=1){
    $('performance').textContent=(terrainBuildError?'地形エラー: '+terrainBuildError+' / ':'')+'操作再設計r26 / FPS '+Math.round(perfFrames/perfElapsed)+' / 地形 '+chunks.length+'/15 / 描画 '+renderer.info.render.calls+' / 三角形 '+renderer.info.render.triangles.toLocaleString();
@@ -404,5 +332,5 @@ function animate(){
  }
  $('status').textContent='800共通ベース＋生成PBR試作（色・法線・粗さ）／正式写実審査前';
 }
-$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>buildRegisteredVegetation()).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>buildRegisteredVegetation()).then(()=>{document.documentElement.dataset.vegetationReady='true'}).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></html>
