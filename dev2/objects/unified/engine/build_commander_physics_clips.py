@@ -116,8 +116,20 @@ def build(source, output):
             {exported_nodes[i].get("name") for i in skin.get("joints",[])}
             for skin in exported_skins
         ]
-        if not any(names[0]==joint_set for joint_set in exported_joint_sets):
-            raise RuntimeError(f"{motion}: exported skin joints differ from source armature")
+        # glTF skins contain deform joints, not necessarily every Blender pose bone.
+        # Compare the actual source GLB skin joint names, not the full pose-bone set.
+        source_raw=source.read_bytes()
+        source_json_size,source_chunk_type=struct.unpack_from("<II",source_raw,12)
+        if source_chunk_type!=0x4e4f534a:
+            raise RuntimeError("source GLB JSON chunk missing")
+        source_document=json.loads(source_raw[20:20+source_json_size])
+        source_nodes=source_document.get("nodes",[])
+        source_joint_sets=[
+            {source_nodes[i].get("name") for i in skin.get("joints",[])}
+            for skin in source_document.get("skins",[])
+        ]
+        if not any(source_joints==exported_joints for source_joints in source_joint_sets for exported_joints in exported_joint_sets):
+            raise RuntimeError(f"{motion}: exported skin joints differ from source GLB skin")
 
         report["clips"].append({"motion":motion,"file":path.name,
                                 "frames":frames,"fps":30,
