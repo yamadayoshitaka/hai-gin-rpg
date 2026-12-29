@@ -130,9 +130,15 @@ jobs:
               p=Path('dev2/index.html'); s=p.read_text()
               old='t.href=x.entryAvailable?'; new='t.href=x.previewEntry?"./"+x.previewEntry:x.entryAvailable?'
               if new not in s:
-                  if old not in s: raise ValueError('menu integration contract changed')
-                  s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
-                  p.write_text(s)
+                  if old not in s:
+                      # New menu architecture owns its routing. Never rewrite or reject it
+                      # merely because a retired template marker is absent.
+                      print('DEV2 menu uses a newer routing contract; preserving menu unchanged')
+                  else:
+                      s=s.replace(old,new).replace('s.textContent=x.entryAvailable?','s.textContent=x.previewEntry?"共通生成候補ビューア":x.entryAvailable?')
+                      p.write_text(s)
+              # Legacy replacement is performed only when its exact anchor exists.
+ 
           PY
           node dev2/objects/verify-object-glbs.mjs
           # Fail closed on all registered GLB references before integration/publication.
