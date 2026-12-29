@@ -1,3 +1,9 @@
+## 2026-12-29 マネキン独立性監査コード構文修復（abe12611）
+- 原因: numeric/audit_control_independence.py の条件式にリテラル \\n が混入し、Python構文が成立しない状態だった。
+- 対象: dev2-modules/characters/mannequin/v4/numeric/audit_control_independence.py。混入したエスケープのみ実改行へ修復し、監査ロジック・品質閾値は変更しない。
+- 検証: GitHub上の修正コミットを確認。実Python単体テスト・実GLB監査は未実施（作業環境からGitHubへの直接clone不可、実GLB未取得）。A03/A04/H04は着手のまま、完了加算なし。
+- Actions: 起動禁止を維持。コミットは [skip ci]。旧ライン変更なし。残: Python単体テスト、180制御実GLB監査、意味分類、32.768%原因調査。
+
 ## 2026-12-29 統合80工程 続行（独立性監査テスト追加）
 - `numeric/test_audit_control_independence.py`（9ca43f65）: 独立頂点・共有頂点・欠損モーフの3オフライン単体テスト追加。監査本体は端点数/重複とepsilon妥当性を追加拒否（6f655521）。既存A03/A04/H04の検査基盤を強化。
 - 未実行: 単体テスト、実GLB監査、180制御の部位別意味判定、複合変形・実画像品質。GitHub Actionsは未起動。合格・完了数を加算しない。
