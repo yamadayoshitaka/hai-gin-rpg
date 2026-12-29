@@ -36,13 +36,15 @@
       "profiles": {
         "test": {
           "enabled": true,
-          "placement": "viewer_overlay",
-          "categorySelector": true,
-          "actionSelector": true,
+          "placement": "sticky_preview_with_scrollable_action_list",
+          "categorySelector": false,
+          "actionSelector": false,
           "play": true,
           "stop": true,
           "showClipStatus": true,
-          "showUnassigned": false
+          "showUnassigned": false,
+          "actionButtonsBelowPreview": true,
+          "autoScrollOnPlay": false
         },
         "production": {
           "enabled": true,
