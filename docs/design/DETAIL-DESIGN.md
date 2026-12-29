@@ -1,3 +1,7 @@
+## 2026-12-29 数値独立性監査の構文再修復
+- `numeric/audit_control_independence.py`（6539c293）と `numeric/test_audit_control_independence.py`（bef36e35）に、前回追加した `per_control_changed_vertices` 部分でリテラル `\\n` が混入していたことをGitHub実ファイルで確認。両ファイルを実改行へ修復。前回の変更はこの修復までPython構文不成立であったため、稼働済みとみなさない。
+- `per_control_changed_vertices` はモーフ制御ごとのノード別影響頂点数を報告。実GLB180制御の全件監査、Pythonテストの実行、形状改修は引き続き未実施。正式完了0/80、Actions未起動、旧ライン不変。
+
 ## 2026-12-29 統合80工程・制御別頂点数の監査拡張
 - `numeric/audit_control_independence.py`（d5928367）: `per_control_changed_vertices` を追加し、制御×メッシュごとの実変形頂点数を監査JSONに出力。重複6組の共有頂点数と合わせて原因切り分け可能。
 - `numeric/test_audit_control_independence.py`（fd797f14）: 独立した2制御の頂点数が各1になることを検査するアサーション追加。
