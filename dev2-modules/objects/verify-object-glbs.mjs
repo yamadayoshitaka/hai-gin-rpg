@@ -11,11 +11,13 @@ function verifyPbrSurface(x){
   if(x.status!=='candidate'||x.temporaryApproval!==true||x.placementReady!==true||x.photorealApproved!==false)errors.push([x.id,'approval','INVALID_PROVISIONAL_SURFACE_STATE']);
   for(const channel of ['baseColor','normal','roughness']){
     const reference=x.pbrMaps?.[channel];
-    if(typeof reference!=='string'||!/^map-tiles\/terrain-pbr\/[A-Za-z0-9_./-]+\.webp$/.test(reference)||reference.includes('..')){errors.push([x.id,channel,'INVALID_PBR_REFERENCE',reference]);continue;}
+    if(typeof reference!=='string'||!/^map-tiles\/terrain-pbr\/[A-Za-z0-9_./-]+\.(?:webp|png)$/.test(reference)||reference.includes('..')){errors.push([x.id,channel,'INVALID_PBR_REFERENCE',reference]);continue;}
     const absolute=resolve(root,reference),rel=relative(root,absolute);
     if(rel==='..'||rel.startsWith('..'+sep)||!existsSync(absolute)||!statSync(absolute).isFile()){errors.push([x.id,channel,'PBR_FILE_MISSING',reference]);continue;}
     const bytes=readFileSync(absolute);
-    if(bytes.length<32||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')errors.push([x.id,channel,'INVALID_WEBP_HEADER',reference]);
+    const isPng=reference.endsWith('.png');
+    const valid=isPng?(bytes.length>=24&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&bytes.readUInt32BE(16)>0&&bytes.readUInt32BE(20)>0):(bytes.length>=32&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP');
+    if(!valid)errors.push([x.id,channel,'INVALID_PBR_IMAGE_HEADER',reference]);
   }
 }
 
