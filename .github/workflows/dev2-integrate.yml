@@ -242,3 +242,5 @@ jobs:
 # DEV2 new Erindor 2D/3D inspection publication requested 2026-12-29; retain all existing release gates.
 
 # Retry guarded integration after PBR surface validation fix; 2026-12-29.
+
+# Retry after PNG/WebP PBR verification compatibility fix 2026-12-29.
