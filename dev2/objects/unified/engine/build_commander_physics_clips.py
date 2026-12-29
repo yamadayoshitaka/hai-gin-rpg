@@ -31,7 +31,11 @@ def build(source, output):
     rigs=[obj for obj in bpy.data.objects if obj.type=="ARMATURE"]
     if not rigs:
         raise RuntimeError("source GLB contains no armature")
-    # A single source armature is required for exact clip names and deterministic\n    # binding. Multi-armature GLBs need a dedicated mapping before export.\n    if len(rigs)!=1:\n        raise RuntimeError(f"expected exactly one armature, found {len(rigs)}; retarget mapping required")\n    names=[set(b.name for b in rig.pose.bones) for rig in rigs]
+    # A single source armature is required for exact clip names and deterministic
+    # binding. Multi-armature GLBs need a dedicated mapping before export.
+    if len(rigs)!=1:
+        raise RuntimeError(f"expected exactly one armature, found {len(rigs)}; retarget mapping required")
+    names=[set(b.name for b in rig.pose.bones) for rig in rigs]
     if any(not REQUIRED.issubset(n) for n in names):
         raise RuntimeError("commander rig is missing required motion bones")
     scene=bpy.context.scene
@@ -39,7 +43,13 @@ def build(source, output):
     output.mkdir(parents=True,exist_ok=True)
     report={"approved":False,"source":str(source),"sourceArmatures":len(rigs),
             "candidateOnly":True,"clips":[],"review":"visual_and_skinning_pending"}
-    # Prevent imported source actions from leaking into candidate exports.\n    for rig in rigs:\n        rig.animation_data_create()\n        rig.animation_data.action=None\n        for track in list(rig.animation_data.nla_tracks):\n            rig.animation_data.nla_tracks.remove(track)\n    for motion,(frames,targets) in MOTIONS.items():
+    # Prevent imported source actions from leaking into candidate exports.
+    for rig in rigs:
+        rig.animation_data_create()
+        rig.animation_data.action=None
+        for track in list(rig.animation_data.nla_tracks):
+            rig.animation_data.nla_tracks.remove(track)
+    for motion,(frames,targets) in MOTIONS.items():
         for rig in rigs:
             rig.animation_data_create()
             for bone in rig.pose.bones:
