@@ -33,7 +33,9 @@
         "recover",
         "draw_sword",
         "sheathe_sword",
-        "jump_slash"
+        "jump_slash",
+        "fall",
+        "land"
       ],
       "actionBindingPolicy": "only_exact_clip_names_present_in_GLTF; otherwise no fake animation",
       "controller": "third_person_joystick",

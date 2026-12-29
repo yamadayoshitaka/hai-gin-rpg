@@ -384,6 +384,24 @@
       "category": "object_review",
       "access": "candidate-review",
       "screenId": "objects/review"
+    },
+    {
+      "id": "fall",
+      "label": "落下",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "fall",
+      "loop": true,
+      "contactVerified": false
+    },
+    {
+      "id": "land",
+      "label": "着地",
+      "category": "combat_motion",
+      "requestedState": null,
+      "clipBinding": "land",
+      "loop": false,
+      "contactVerified": false
     }
   ],
   "policy": {
