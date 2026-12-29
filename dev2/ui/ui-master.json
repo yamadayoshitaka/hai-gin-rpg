@@ -42,7 +42,7 @@
           "zoomOutFactor": 1.55
         }
       },
-      "orientation": "north_up_heading_arrow_clockwise",
+      "orientation": "near_camera_up_far_north_up",
       "production": {
         "enabled": true,
         "alwaysAvailable": true,
@@ -146,8 +146,9 @@
     "cameraControl": {
       "restoreBehindCharacterOnMoveStart": true,
       "restorePitch": 0.15,
-      "restoreYawToCharacterFacing": true,
-      "allowDragWhileStopped": true
+      "restoreYawToCharacterFacing": false,
+      "allowDragWhileStopped": true,
+      "headingContract": "third-person-coordinate-r26"
     },
     "terrainRendering": {
       "dataLoad": "all_800_sectors_at_startup",

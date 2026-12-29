@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "characters": [
     {
       "id": "ERD_COMMANDER_FEMALE_001",
@@ -11,7 +11,9 @@
         "source": "assets/game/characters/test/commander-female/master.glb",
         "published": "./characters/commander-female.glb",
         "format": "glb",
-        "clipInspection": "runtime"
+        "clipInspection": "runtime",
+        "localForwardHeadingDeg": 180,
+        "forwardCalibration": "existing_test_glb_local_positive_Z_from_r25_profile; runtime visual confirmation required"
       },
       "actionMaster": "./objects/action-master.json",
       "requestedActions": [
