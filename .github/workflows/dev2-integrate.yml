@@ -38,6 +38,7 @@ on:
       - 'dev2-modules/objects/map-studio/scene.mjs'
       - 'dev2-modules/objects/map-tiles/**'
       - 'dev2-modules/objects/map-studio/placement-catalog.json'
+      - 'dev2-modules/objects/map-studio/placement-compile.test.mjs'
       - 'dev2-modules/objects/map-studio/footprint.mjs'
       - 'dev2-modules/objects/map-studio/footprint.test.mjs'
       - 'dev2-modules/objects/map-studio/index.html'
