@@ -111,7 +111,9 @@ async function buildRegisteredVegetation(){
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
   const key=id+':'+sx+':'+sz;
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
-  const region=site.placementRegionUV,count=site.countCandidates??1;
+  const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
+  const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
+  const count=isForestTree?registeredCount*3:registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -195,11 +197,11 @@ async function buildRegisteredVegetation(){
   gltf.scene.updateMatrixWorld(true);
   const isLodTree=/^NATURE_TREE_VOLUMETRIC_(BROADLEAF|CONIFER)_CANDIDATE$/.test(id);
   const minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
-  const lodScenes=[gltf.scene];
+  const lodScenes=isLodTree?[]:[gltf.scene];
   if(isLodTree){
    // Generated LODs are derived from this exact registered GLB; original is never changed.
    const folder=url.slice(0,url.lastIndexOf('/')+1);
-   for(const level of ['mid','far']){
+   for(const level of ['near','mid','far']){
     const lodUrl=folder+'lod-'+level+'.glb';
     if(!modelCache.has(lodUrl))modelCache.set(lodUrl,loader.loadAsync(lodUrl));
     const lod=await modelCache.get(lodUrl);
