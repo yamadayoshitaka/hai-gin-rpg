@@ -8,7 +8,7 @@ test('surface swimming consumes stamina but not breath',()=>{
 });
 test('underwater drains air and then HP',()=>{
  const r=stepWaterVitals({stamina:10,air:0.5,hp:20},{dt:1,swimming:true,submerged:true});
- assert.equal(r.air,0);assert.equal(r.hp,5);
+ assert.equal(r.air,0);assert.equal(r.hp,12.5);
 });
 test('recovery on land and no negative stats',()=>{
  const r=stepWaterVitals({stamina:0,air:0,hp:5},{dt:1,swimming:false,submerged:false});
@@ -16,4 +16,13 @@ test('recovery on land and no negative stats',()=>{
 });
 test('reject invalid time step',()=>{
  assert.throws(()=>stepWaterVitals(initial,{dt:-1,swimming:false,submerged:false}));
+});
+
+test('drowning damage is consistent across frame sizes',()=>{
+ const initial={stamina:100,air:0.5,hp:100};
+ const once=stepWaterVitals(initial,{dt:1,swimming:true,submerged:true});
+ let repeated=initial;
+ for(let i=0;i<10;i++)repeated=stepWaterVitals(repeated,{dt:0.1,swimming:true,submerged:true});
+ assert.ok(Math.abs(once.hp-repeated.hp)<1e-8);
+ assert.ok(Math.abs(once.air-repeated.air)<1e-8);
 });
