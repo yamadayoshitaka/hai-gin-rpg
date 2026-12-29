@@ -30,5 +30,5 @@ test('coastline is irregular, bounded, and ocean lies below sea level',()=>{
  const samples=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18;return 1+coast.harmonics.reduce((n,h)=>n+h.amplitude*Math[h.kind](h.frequency*a+h.phase),0)});
  assert.ok(Math.max(...samples)-Math.min(...samples)>.12);
  assert.equal(new Set(coast.islands.map(x=>x.id)).size,coast.islands.length);
- for(const island of coast.islands){assert.ok(island.peakHeightM>coast.seaLevelM);assert.ok(radius(...island.centerUV)>coast.coastFadeStart)}
+ for(const island of coast.islands){assert.ok(island.peakHeightM>coast.seaLevelM);assert.ok(radius(...island.centerUV)>coast.coastFadeEnd)}
 });
