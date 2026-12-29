@@ -191,23 +191,15 @@ function initialiseSwimRig(){
   if(part&&side)swimRig.bones.push({bone:b,part,side,base:b.rotation.clone()});
  });
 }
-function updateSwimPose(dt,swimming,traveling){
- if(!commander)return;
- const blend=Math.min(1,dt*9);
- if(swimming){
-  swimRig.time+=dt*(traveling?10:5);
-  // Torso tilts forward; hip remains at the water surface. Alternate flutter kicks.
-  commander.rotation.x+=(Math.PI*.43-commander.rotation.x)*blend;
- }else commander.rotation.x+=(0-commander.rotation.x)*blend;
- for(const {bone,part,side,base} of swimRig.bones){
-  const wave=Math.sin(swimRig.time+ (side===1?Math.PI:0));
-  const amplitude=part==='thigh'?.38:part==='calf'?.28:part==='arm'?.32:.18;
-  const target=swimming?base.x+wave*amplitude:base.x;
-  bone.rotation.x+=(target-bone.rotation.x)*blend;
+// Motion playback must be backed by a character-assigned real GLB clip.
+ // Never synthesize swim animation from arbitrary bones.
+ function updateSwimPose(dt,swimming,traveling){
+  if(!commander)return;
+  const canSwim=Boolean(actionClips.swim);
+  if(swimming&&!canSwim){swimRig.active=false;return;}
+  swimRig.active=swimming&&canSwim;
  }
- swimRig.active=swimming;
-}
-const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
+ const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
 let currentHP=100;const maxHP=100;let avatarY=null,verticalSpeed=0,downTimer=0,fallStartY=null;
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5;
@@ -265,10 +257,15 @@ function animate(){
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=downTimer>0?(actionClips.down?'down':bindings.idle):isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
    if(swimming){
-    // Never play sword attack, walk or run while swimming.
+    // Swimming physics may run, but motion is allowed only with a real
+    // character-assigned swim clip. Never substitute walk or procedural pose.
     manualAction=null;manualUntil=0;
-    if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();
-    activeAction=null;
+    if(actionClips.swim)playCommanderAction('swim');
+    else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
+   }else if(fallStartY!==null){
+    manualAction=null;manualUntil=0;
+    if(actionClips.fall)playCommanderAction('fall');
+    else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
    updateSwimPose(dt,swimming,isMoving);
