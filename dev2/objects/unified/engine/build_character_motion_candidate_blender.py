@@ -56,64 +56,42 @@ def build(output):
         segment(side+"_foot",side+"_foot",(x*0.16,-0.13,0.10),(0.14,0.25,0.10))
         segment(side+"_arm",side+"_arm",(x*0.43,0,1.05),(0.13,0.13,0.32))
     rig.animation_data_create()
+    action=bpy.data.actions.new("WALK_DIAGNOSTIC_30F")
+    rig.animation_data.action=action
+    for frame in (1,8,15,22,30):
+        t=(frame-1)/29*2*math.pi
+        for name,phase,amp in (
+            ("left_leg",0,0.36),("right_leg",math.pi,0.36),
+            ("left_arm",math.pi,0.24),("right_arm",0,0.24)):
+            pb=rig.pose.bones[name]
+            pb.rotation_mode="XYZ"
+            pb.rotation_euler=(math.sin(t+phase)*amp,0,0)
+            pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=name)
+        root=rig.pose.bones["root"]
+        root.location=(0,0,abs(math.sin(t))*0.025)
+        root.keyframe_insert(data_path="location",frame=frame,group="root")
+    scene.frame_start=1;scene.frame_end=30
     output.mkdir(parents=True,exist_ok=True)
-    specs={
-        "fall":(24,{"spine":(-0.25,0,0),"left_arm":(-1.0,0,0.2),"right_arm":(-1.0,0,-0.2),"left_leg":(0.25,0,0),"right_leg":(0.15,0,0)}),
-        "land":(18,{"spine":(0.35,0,0),"left_leg":(-0.6,0,0),"right_leg":(-0.6,0,0),"left_arm":(0.35,0,0),"right_arm":(0.35,0,0)}),
-        "down":(30,{"spine":(1.1,0,0),"left_leg":(-0.5,0,0),"right_leg":(-0.45,0,0),"left_arm":(0.5,0,0),"right_arm":(0.5,0,0)}),
-        "swim":(36,{"spine":(-0.15,0,0),"left_arm":(-0.95,0,0.2),"right_arm":(0.95,0,-0.2),"left_leg":(0.4,0,0),"right_leg":(-0.4,0,0)}),
-        "recover":(36,{"spine":(1.1,0,0),"left_leg":(-0.5,0,0),"right_leg":(-0.45,0,0),"left_arm":(0.5,0,0),"right_arm":(0.5,0,0)})
-    }
-    contract_actions=[]
-    for clip,(frames,pose) in specs.items():
-        # Each export has exactly one active action, preventing GLTF clip ambiguity.
-        action=bpy.data.actions.new(clip)
-        rig.animation_data.action=action
-        for bone in rig.pose.bones:
-            bone.rotation_mode="XYZ"
-            bone.rotation_euler=(0,0,0)
-            bone.location=(0,0,0)
-        for frame in (1,max(2,frames//2),frames):
-            for bone_name,peak in pose.items():
-                bone=rig.pose.bones[bone_name]
-                if clip=="fall":
-                    strength=0.6 if frame==1 else 1.0
-                elif clip=="land":
-                    strength=0.15 if frame==1 else (1.0 if frame<frames else 0.0)
-                elif clip=="swim":
-                    strength=math.sin((frame-1)*2*math.pi/(frames-1))
-                elif clip=="down":
-                    strength=0.0 if frame==1 else 1.0
-                else:
-                    strength=1.0 if frame==1 else (0.5 if frame<frames else 0.0)
-                bone.rotation_euler=tuple(v*strength for v in peak)
-                bone.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone_name)
-            root=rig.pose.bones["root"]
-            root.location=(0,0,(-0.35 if clip=="down" else -0.18 if clip=="land" else 0)*strength)
-            root.keyframe_insert(data_path="location",frame=frame,group="root")
-        scene.frame_start=1;scene.frame_end=frames
-        bpy.ops.object.select_all(action="DESELECT")
-        rig.select_set(True)
-        for obj in bpy.data.objects:
-            if obj.type=="MESH":obj.select_set(True)
-        bpy.context.view_layer.objects.active=rig
-        glb=output/(clip+"_motion_candidate.glb")
-        bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=True,export_animations=True)
-        contract_actions.append({"actionId":clip,"clipName":clip,"fps":30,"frames":frames,
-                                 "animatedJoints":["root"]+list(pose),"events":[]})
-        rig.animation_data.action=None
-        # Remove previously exported actions to keep exactly one clip per GLB.
-        bpy.data.actions.remove(action,do_unlink=True)
+    bpy.ops.object.select_all(action="DESELECT")
+    rig.select_set(True)
+    for obj in bpy.data.objects:
+        if obj.type=="MESH":obj.select_set(True)
+    bpy.context.view_layer.objects.active=rig
+    glb=output/"character_motion_candidate.glb"
+    bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=True,export_animations=True)
     contract={
         "schema":"dev2-character-action-audio-v1","objectId":"PERSON_MOTION_DIAGNOSTIC_UNREGISTERED",
         "approvalState":"candidate","approved":False,"placementAllowed":False,
         "skeleton":{"jointNames":[b[0] for b in bones]},
-        "audio":[],"actions":contract_actions,
+        "audio":[],
+        "actions":[{"actionId":"WALK_DIAGNOSTIC","clipName":"WALK_DIAGNOSTIC_30F",
+                    "fps":30,"frames":30,"animatedJoints":["root","left_leg","right_leg","left_arm","right_arm"],
+                    "events":[]}],
         "qualityReview":{"photoreal":False,"visualReview":"pending",
                          "riggingReview":"pending","audioSyncReview":"pending"},
-        "notes":"Biomechanical key-pose diagnostic, not captured motion. No registry insertion or 2D placement."}
+        "notes":"Diagnostic geometry only. No registry insertion, no approval, no 2D placement."}
     (output/"motion_contract.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf-8")
-    print("DEV2_DIAGNOSTIC_CANDIDATES_CREATED",output)
+    print("DEV2_DIAGNOSTIC_CANDIDATE_CREATED",glb)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateNaturalAssy} from './natural-assy-three-layer.mjs';
+const sample=()=>({id:'ERD-NATURAL-ASSY-001',layers:{geometry:{sharedBoundaryId:'ERD-BOUNDARY-V1',heightfieldId:'ERD-HF-001',collisionHeightfieldId:'ERD-HF-001',riverbed:[],cliffs:[]},surface:{materials:[{assetId:'ERD_SURFACE_GRASSLAND',albedo:'grass_albedo.png',normal:'grass_normal.png',roughness:'grass_roughness.png',seamless:true}],waterSurface:[]},detail:{instances:[{type:'grass',assetId:'ERD_VEGETATION_GRASS_TUFT',count:100,lods:['near','mid','far'],billboardOnly:false}]}}});
+test('valid three-layer ASSY contract',()=>{const r=validateNaturalAssy(sample());assert.equal(r.instanceCount,100);assert.equal(r.status,'contract_valid_not_render_approved')});
+test('reject missing layer',()=>{const x=sample();delete x.layers.surface;assert.throws(()=>validateNaturalAssy(x),/missing surface/)});
+test('reject divergent collision geometry',()=>{const x=sample();x.layers.geometry.collisionHeightfieldId='other';assert.throws(()=>validateNaturalAssy(x),/collision/)});
+test('reject nonseamless or incomplete PBR',()=>{const x=sample();x.layers.surface.materials[0].seamless=false;assert.throws(()=>validateNaturalAssy(x),/seamless/);delete x.layers.surface.materials[0].normal;assert.throws(()=>validateNaturalAssy(x),/PBR/)});
+test('reject missing LOD or near billboard grass',()=>{const x=sample();x.layers.detail.instances[0].lods=['near'];assert.throws(()=>validateNaturalAssy(x),/LOD/);x.layers.detail.instances[0].lods=['near','mid','far'];x.layers.detail.instances[0].billboardOnly=true;assert.throws(()=>validateNaturalAssy(x),/3D/)});

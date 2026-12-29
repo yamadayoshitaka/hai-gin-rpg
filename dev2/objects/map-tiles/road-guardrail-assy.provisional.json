@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ERD_ROAD_GUARDRAIL_ASSY_V1",
+  "status": "provisional_review_only",
+  "approved": false,
+  "registeredForProduction": false,
+  "sourceAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "sourceCandidate": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+  "sourceLodGlbs": {
+    "near": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+    "mid": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+    "far": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb"
+  },
+  "designPitchM": 2.4,
+  "placement": {
+    "referenceOnly": true,
+    "roadEdge": ["left", "right"],
+    "instanceSpacingM": 2.4,
+    "tangentAligned": true,
+    "followTerrainHeight": true,
+    "allowCurveInstances": true,
+    "avoidJunctions": true,
+    "collision": "requires_runtime_verification"
+  },
+  "reviewGates": {
+    "manualVisual": "pending",
+    "roadSeam": "pending",
+    "mobilePerformance": "pending",
+    "collision": "pending",
+    "registration": "blocked_until_approval"
+  },
+  "notes": "Provisional ASSY registration descriptor only. No mutation of production object registry or 2D placements."
+}

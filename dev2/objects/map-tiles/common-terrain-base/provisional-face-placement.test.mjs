@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveProvisionalFaceInstances as resolve} from './provisional-face-placement.mjs';
+import {resolveApprovedFaceInstances} from './face-instance-gate.mjs';
+const instance={assetId:'P',face:'top',layerId:'a'};
+const row={id:'P',status:'candidate',temporaryApproval:true,placementReady:true,approved:false,photorealApproved:false,active:false,candidateModel:'map-tiles/common-terrain-base/test.glb'};
+const run=(r=row)=>resolve([instance],{items:[r]})[0];
+test('provisional is 2D eligible but never claims loaded or formal',()=>{const result=run();assert.equal(result.placeable2D,true);assert.equal(result.approval,'provisional');assert.equal(result.renderable,false);assert.equal(result.modelPath,row.candidateModel);assert.equal(resolveApprovedFaceInstances([instance],{items:[row]})[0].renderable,false);});
+test('withdrawal, missing registry, non-ready and rejected are blocked',()=>{for(const r of [{...row,temporaryApproval:false},{...row,placementReady:false},{...row,status:'deleted'},{...row,status:'rejected'},{...row,id:'other'}])assert.equal(run(r).placeable2D,false);});
+test('missing or unsafe GLB remains honest 2D placeholder',()=>{for(const candidateModel of [undefined,'../x.glb','https://bad.example/x.glb','map-tiles/common-terrain-base//a.glb']){let r=run({...row,candidateModel});assert.equal(r.placeable2D,true);assert.equal(r.modelPath,null);assert.equal(r.renderable,false);}});
+test('duplicate registry IDs fail closed',()=>assert.throws(()=>resolve([instance],{items:[row,row]}),/duplicate/));
+test('formal gate approval is independent',()=>{let r=run({...row,temporaryApproval:false,active:true,status:'approved',approved:true,photorealApproved:true,modelAvailability:'verified',activeModel:row.candidateModel});assert.equal(r.approval,'formal');assert.equal(r.renderable,true);});

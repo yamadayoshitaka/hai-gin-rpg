@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "objectId": "COMMON_TERRAIN_LAYERED_V1",
+  "baseDimensionsM": {
+    "width": 4,
+    "depth": 4,
+    "height": 1
+  },
+  "dimensionMode": "variable",
+  "faces": {
+    "top": {
+      "axes": [
+        "x",
+        "z"
+      ],
+      "layers": []
+    },
+    "front": {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "layers": []
+    },
+    "right": {
+      "axes": [
+        "z",
+        "y"
+      ],
+      "layers": []
+    },
+    "back": {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "layers": []
+    },
+    "left": {
+      "axes": [
+        "z",
+        "y"
+      ],
+      "layers": []
+    },
+    "bottom": {
+      "axes": [
+        "x",
+        "z"
+      ],
+      "layers": []
+    }
+  },
+  "faceCoordinateSystem": {
+    "type": "normalized-uv",
+    "range": [
+      0,
+      1
+    ],
+    "mapping": "scales-with-base-dimensions"
+  },
+  "layerTypes": [
+    "pbr_surface",
+    "instanced_object",
+    "environment",
+    "collision",
+    "walkability",
+    "destruction"
+  ],
+  "layerFields": [
+    "id",
+    "order",
+    "regionUV",
+    "assetId",
+    "blendMode",
+    "opacity",
+    "parentLayerId",
+    "environmentResponse",
+    "collision",
+    "walkable",
+    "destructible"
+  ],
+  "environmentInputs": [
+    "season",
+    "weather",
+    "temperatureC",
+    "timeOfDay",
+    "wetness",
+    "snowCoverage"
+  ],
+  "instanceState": {
+    "persistent": [
+      "damaged",
+      "destroyed",
+      "harvested",
+      "repaired"
+    ],
+    "collisionRefreshOnChange": true
+  },
+  "optimization": {
+    "target": "Pixel 8a",
+    "instancing": true,
+    "lod": [
+      "near",
+      "mid",
+      "far"
+    ],
+    "mergePbrLayers": true
+  },
+  "implementation": {
+    "faceLayerRuntime": "data_evaluator_implemented_not_renderer_integrated",
+    "environmentShader": "not_implemented",
+    "collisionDestructionBinding": "not_implemented"
+  },
+  "notes": "Six independently UV-addressable faces. This is a configuration contract, not the actual render/physics integration; 800 world sectors are separate."
+}

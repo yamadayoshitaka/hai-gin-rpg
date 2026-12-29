@@ -146,33 +146,6 @@
       "target": "human_skeleton",
       "returnTo": "combat_idle",
       "contactVerified": false
-    },
-    {
-      "id": "fall",
-      "label": "落下",
-      "clip": "fall",
-      "loop": true,
-      "target": "human_skeleton",
-      "returnTo": null,
-      "contactVerified": false
-    },
-    {
-      "id": "land",
-      "label": "着地",
-      "clip": "land",
-      "loop": false,
-      "target": "human_skeleton",
-      "returnTo": "combat_idle",
-      "contactVerified": false
-    },
-    {
-      "id": "swim",
-      "label": "泳ぐ",
-      "clip": "swim",
-      "loop": true,
-      "target": "human_skeleton",
-      "returnTo": null,
-      "contactVerified": false
     }
   ]
 }

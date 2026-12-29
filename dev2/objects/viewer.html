@@ -108,7 +108,7 @@ if(level){
  path=lod[level].repoPath;
 }
 if(path?.startsWith('dev2-modules/objects/'))path=path.slice('dev2-modules/objects/'.length);
-if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates|temporary-glb)|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
+if(!path||!(/^(?:map-tiles\/(?:glb|photo-candidates|temporary-glb|common-terrain-base)|generated|unified\/engine\/candidates)\/[A-Za-z0-9_/-]+\.glb$/.test(path))||path.includes('..'))throw Error('GLB参照先未登録: '+id);
 const candidateURL=new URL('./'+path,location.href);
 if(candidateURL.origin!==location.origin)throw Error('外部GLB参照禁止');
 status.textContent='GLB読込中: '+(item.name||id);
@@ -129,4 +129,32 @@ setTimeout(()=>{if(!customElements.get('model-viewer'))status.textContent='3D描
 setTimeout(()=>{if(status.textContent.includes('3D読込中'))status.textContent='描画待機が長時間継続しています';},20000);
 }catch(e){status.textContent='読込失敗: '+e.message;}
 })();
+</script><a id="terrain-approved-instance-viewer-link" href="./map-tiles/common-terrain-base/approved-instance-preview.html" style="display:none;margin:8px 12px">6面地形＋正式承認済み植生の実GLB配置検査を開く</a><section id="terrain-face-inspector" hidden style="padding:12px;border-top:1px solid #647386;max-height:28vh;overflow:auto"><strong>面別レイヤー検査（GLB仮色プレビュー・PBR素材未接続）</strong><label> 面 <select id="terrain-face-select"></select></label><p id="terrain-face-render-state" role="status">GLB材質読み込み待ち</p><pre id="terrain-face-output" style="white-space:pre-wrap;font:12px monospace"></pre></section><script type="module">
+if(new URLSearchParams(location.search).get('objectId')==='COMMON_TERRAIN_LAYERED_V1'){
+ document.getElementById('terrain-approved-instance-viewer-link').style.display='block';
+ try{
+  const {evaluateFaceLayers,FACES}=await import('./map-tiles/common-terrain-base/face-layer-runtime.mjs');
+  const response=await fetch('./map-tiles/common-terrain-base/face-layer-preview.example.json',{cache:'no-store'});
+  if(!response.ok)throw Error('レイヤー設定 HTTP '+response.status);
+  const config=await response.json();
+  const result=evaluateFaceLayers(config,{wetness:0,snowCoverage:0},{});
+  const {faceInstancePreview}=await import('./map-tiles/common-terrain-base/face-uv-placement.mjs');
+  const instanceCandidates=faceInstancePreview(result);
+  const {resolveApprovedFaceInstances}=await import('./map-tiles/common-terrain-base/face-instance-gate.mjs');
+  const registryResponse=await fetch('./registry.json',{cache:'no-store'});
+  if(!registryResponse.ok)throw Error('台帳 HTTP '+registryResponse.status);
+  const gatedInstances=resolveApprovedFaceInstances(instanceCandidates,await registryResponse.json());
+  const {applyFaceMaterialPreview}=await import('./map-tiles/common-terrain-base/face-material-preview.mjs');
+  const model=document.getElementById('model');
+  const apply=()=>{try{const faces=applyFaceMaterialPreview(model,result);document.getElementById('terrain-face-render-state').textContent='GLB面別プレビュー材質適用: '+faces.join(', ')+'（仮色・PBRテクスチャ未接続）';}catch(error){document.getElementById('terrain-face-render-state').textContent='材質プレビュー未適用: '+error.message;}};
+  model.addEventListener('load',apply);
+  if(model.model?.materials?.length)apply();
+  const section=document.getElementById('terrain-face-inspector');
+  const select=document.getElementById('terrain-face-select');
+  const output=document.getElementById('terrain-face-output');
+  for(const face of FACES)select.add(new Option(face,face));
+  const update=()=>{const layers=result.faces[select.value];const instances=gatedInstances.filter(x=>x.face===select.value);output.textContent=(layers.length?layers.map(x=>x.id+' / '+x.type+' / UV '+x.regionUV.join(',')+' / active='+x.active).join('\n'):'レイヤー未設定')+(instances.length?'\n3D配置候補（未表示・未承認）:\n'+instances.map(x=>x.layerId+' : '+x.position.map(n=>n.toFixed(3)).join(', ')+' m / '+(x.renderable?'承認済み':'表示禁止: '+x.reason)).join('\n'):'');};
+  select.onchange=update;update();section.hidden=false;
+ }catch(error){console.warn('地形レイヤー検査',error);}
+}
 </script></body></html>

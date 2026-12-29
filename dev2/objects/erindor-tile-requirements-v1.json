@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "project": "SILVER REIGN",
+  "world": "Erindor",
+  "scope": "new independent tile taxonomy only; no legacy map/viewer/placement data",
+  "rules": {
+    "registryFirst": true,
+    "terrainMeshShared": true,
+    "surfacePBRSeparate": true,
+    "vegetationIndependent": true,
+    "waterIndependent": true,
+    "threeLODForGLB": true,
+    "provisionalApprovalAllowed": true,
+    "no2D3DViewer": true,
+    "qualityGateBeforeFormalApproval": true
+  },
+  "categories": [
+    {
+      "id": "surface",
+      "label": "地表材質",
+      "count": 16
+    },
+    {
+      "id": "landform",
+      "label": "地形形状",
+      "count": 13
+    },
+    {
+      "id": "water",
+      "label": "水系",
+      "count": 11
+    },
+    {
+      "id": "road",
+      "label": "道・接続",
+      "count": 10
+    },
+    {
+      "id": "vegetation",
+      "label": "植生",
+      "count": 10
+    },
+    {
+      "id": "natural_prop",
+      "label": "自然物",
+      "count": 8
+    },
+    {
+      "id": "structure",
+      "label": "人工構造物",
+      "count": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "ERD_SURFACE_GRASSLAND",
+      "name": "grassland",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_SOIL",
+      "name": "soil",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_SAND",
+      "name": "sand",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_BEDROCK",
+      "name": "bedrock",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_COBBLESTONE",
+      "name": "cobblestone",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_SNOW",
+      "name": "snow",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_GRAVEL",
+      "name": "gravel",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_MUD",
+      "name": "mud",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_FOREST_FLOOR",
+      "name": "forest_floor",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_FARMLAND",
+      "name": "farmland",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_WETLAND",
+      "name": "wetland",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_RIVERBED",
+      "name": "riverbed",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_LAKEBED",
+      "name": "lakebed",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_SEABED",
+      "name": "seabed",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_VOLCANIC_ROCK",
+      "name": "volcanic_rock",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_SURFACE_CLIFF_FACE",
+      "name": "cliff_face",
+      "category": "surface",
+      "representation": "PBR_material",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_FLAT",
+      "name": "flat",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_GENTLE_SLOPE",
+      "name": "gentle_slope",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_STEEP_SLOPE",
+      "name": "steep_slope",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_RIDGE",
+      "name": "ridge",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_VALLEY",
+      "name": "valley",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_CLIFF",
+      "name": "cliff",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_TERRACE",
+      "name": "terrace",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_HILL",
+      "name": "hill",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_MOUNTAIN",
+      "name": "mountain",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_SHORELINE",
+      "name": "shoreline",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_RIVERBANK",
+      "name": "riverbank",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_WATERFALL_DROP",
+      "name": "waterfall_drop",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_LANDFORM_CAVE_ENTRANCE",
+      "name": "cave_entrance",
+      "category": "landform",
+      "representation": "parameterized_mesh",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_SEA",
+      "name": "sea",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_LAKE",
+      "name": "lake",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_POND",
+      "name": "pond",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_RIVER_STRAIGHT",
+      "name": "river_straight",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_RIVER_BEND",
+      "name": "river_bend",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_RIVER_CONFLUENCE",
+      "name": "river_confluence",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_STREAM",
+      "name": "stream",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_WATERFALL",
+      "name": "waterfall",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_RAPIDS",
+      "name": "rapids",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_SPRING",
+      "name": "spring",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_WATER_MARSH",
+      "name": "marsh",
+      "category": "water",
+      "representation": "water_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_DIRT_ROAD",
+      "name": "dirt_road",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_GRAVEL_ROAD",
+      "name": "gravel_road",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_STONE_ROAD",
+      "name": "stone_road",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_MOUNTAIN_PATH",
+      "name": "mountain_path",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_ROAD_JUNCTION",
+      "name": "road_junction",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_ROAD_CURVE",
+      "name": "road_curve",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_BRIDGE_WOOD",
+      "name": "bridge_wood",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_BRIDGE_STONE",
+      "name": "bridge_stone",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_STAIRS",
+      "name": "stairs",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_ROAD_GUARDRAIL",
+      "name": "guardrail",
+      "category": "road",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_GRASS_TUFT",
+      "name": "grass_tuft",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_WILDFLOWER",
+      "name": "wildflower",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_SHRUB",
+      "name": "shrub",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_DECIDUOUS_TREE",
+      "name": "deciduous_tree",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_CONIFER_TREE",
+      "name": "conifer_tree",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_DEAD_TREE",
+      "name": "dead_tree",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_REEDS",
+      "name": "reeds",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_MOSS",
+      "name": "moss",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_FERN",
+      "name": "fern",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_VEGETATION_FALLEN_LOG",
+      "name": "fallen_log",
+      "category": "vegetation",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_SMALL_STONE",
+      "name": "small_stone",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_BOULDER",
+      "name": "boulder",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_ROCK_OUTCROP",
+      "name": "rock_outcrop",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_DRIFTWOOD",
+      "name": "driftwood",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_STUMP",
+      "name": "stump",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_ROOT",
+      "name": "root",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_CLIFF_DEBRIS",
+      "name": "cliff_debris",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_NATURAL_PROP_WATER_FOAM",
+      "name": "water_foam",
+      "category": "natural_prop",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_FENCE_WOOD",
+      "name": "fence_wood",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_FENCE_STONE",
+      "name": "fence_stone",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_RETAINING_WALL",
+      "name": "retaining_wall",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_SIGNPOST",
+      "name": "signpost",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_GATE",
+      "name": "gate",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_WELL",
+      "name": "well",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_FIELD_BORDER",
+      "name": "field_border",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_CANAL",
+      "name": "canal",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_CULVERT",
+      "name": "culvert",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    },
+    {
+      "id": "ERD_STRUCTURE_DOCK",
+      "name": "dock",
+      "category": "structure",
+      "representation": "GLB_ASSY",
+      "status": "definition_only",
+      "registryRequired": true
+    }
+  ]
+}

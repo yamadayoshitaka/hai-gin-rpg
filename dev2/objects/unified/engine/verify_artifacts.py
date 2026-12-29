@@ -7,7 +7,12 @@ assert rows and len(rows)==len({x['id'] for x in rows}), 'empty/duplicate regist
 for item in rows:
     ident=item['id']
     if item.get('categoryId')=='map_tile' and item.get('status')=='candidate':
-        assert item.get('approved') is False and item.get('viewerEnabled') is True, ident
+        assert item.get('approved') is False, ident
+        if item.get('assetType') != 'pbr_surface':
+            assert item.get('viewerEnabled') is True, ident
+        else:
+            # Surface-only candidates have no standalone GLB viewer.
+            assert item.get('viewerEnabled') is False, ident
         # Inactive revision candidates are review-only; never activate them for 2D placement.
         if ident.endswith('_REVISION'):
             assert item.get('active') is False, ident
@@ -26,7 +31,7 @@ for item in rows:
         # Newly registered CC0 candidates are also inactive until full photoreal review.
         # Old prototypes may still carry active=True; neither is 2D-placeable.
         assert item.get('registrationReady') is not True, ident
-        if item.get('temporaryApproval') is True and item.get('placementReady') is True and item.get('modelAvailability') == 'verified':
+        if item.get('assetType') not in ('terrain_base','pbr_surface') and item.get('temporaryApproval') is True and item.get('placementReady') is True and item.get('modelAvailability') == 'verified':
             # Temporary map tiles have verified GLB LODs but no legacy candidateMetadata.
             # This does not grant formal photorealistic approval.
             assert item.get('approved') is False and item.get('placementReady') is True, ident
@@ -42,6 +47,35 @@ for item in rows:
                 raw=physical.read_bytes()
                 assert len(raw)>=12 and raw[:4]==b'glTF', (ident,level)
                 assert struct.unpack('<II',raw[4:12])==(2,len(raw)), (ident,level)
+            continue
+        if item.get('assetType') == 'pbr_surface':
+            # PBR-only candidates intentionally have no GLB or candidateMetadata.
+            # Keep provisional status separate from formal visual approval.
+            assert item.get('temporaryApproval') is True and item.get('placementReady') is True, ident
+            assert item.get('approved') is False and item.get('photorealApproved') is False, ident
+            maps=item.get('pbrMaps',{})
+            assert set(maps)=={'baseColor','normal','roughness'}, ident
+            for channel,ref in maps.items():
+                assert isinstance(ref,str) and ref.startswith('map-tiles/terrain-pbr/'), (ident,channel)
+                assert '..' not in ref and ref.endswith(('.png','.webp')), (ident,channel)
+                physical=(root/ref).resolve()
+                assert physical.is_relative_to(root) and physical.is_file(), (ident,channel)
+                raw=physical.read_bytes()
+                valid=(len(raw)>=24 and raw[:8]==bytes.fromhex('89504e470d0a1a0a')) if ref.endswith('.png') else (len(raw)>=32 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP')
+                assert valid, (ident,channel)
+            continue
+        if item.get('assetType') == 'terrain_base':
+            # Shared terrain base is a standalone GLB, not a legacy candidate
+            # with candidateMetadata. Provisional placement is not approval.
+            assert item.get('approved') is False and item.get('photorealApproved') is False, ident
+            assert item.get('registrationReady') is False, ident
+            ref=item.get('candidateModel','')
+            assert isinstance(ref,str) and ref.endswith('.glb') and '..' not in ref, ident
+            physical=(root/ref.removeprefix('dev2-modules/objects/')).resolve()
+            assert physical.is_relative_to(root) and physical.is_file(), ident
+            raw=physical.read_bytes()
+            assert len(raw)>=12 and raw[:4]==b'glTF', ident
+            assert struct.unpack('<II',raw[4:12])==(2,len(raw)), ident
             continue
         asset=(root/item['candidateModel']).resolve()
         metadata=(root/item['candidateMetadata']).resolve()

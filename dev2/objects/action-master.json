@@ -388,29 +388,35 @@
     {
       "id": "fall",
       "label": "落下",
-      "category": "combat_motion",
+      "category": "locomotion",
       "requestedState": null,
       "clipBinding": "fall",
-      "loop": true,
-      "contactVerified": false
+      "loop": false,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
     },
     {
       "id": "land",
       "label": "着地",
-      "category": "combat_motion",
+      "category": "locomotion",
       "requestedState": null,
       "clipBinding": "land",
       "loop": false,
-      "contactVerified": false
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
     },
     {
       "id": "swim",
-      "label": "泳ぐ",
-      "category": "combat_motion",
+      "label": "泳ぎ",
+      "category": "locomotion",
       "requestedState": null,
       "clipBinding": "swim",
       "loop": true,
-      "contactVerified": false
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate"
     }
   ],
   "policy": {
