@@ -1,0 +1,19 @@
+name: DEV2 Animation Integration QA
+on:
+  push:
+    branches: [dev2-animation-integration-fix]
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify module syntax
+        run: |
+          for f in dev2/ui/animation-master-physics.mjs dev2/ui/animation-master-clip-builder.mjs dev2/ui/terrain-dive.mjs dev2/ui/water-vitals.mjs dev2/ui/character-action-binding-audit.mjs dev2/ui/terrain-swim-transition.mjs dev2/ui/terrain-coast-profile.mjs dev2/ui/terrain-triangle-height.mjs; do node --check "$f"; done
+      - name: Run focused T04 T05 and animation tests
+        run: node --test dev2/tests/animation-master-integration.test.mjs dev2/tests/animation-master-physics.test.mjs dev2/tests/terrain-dive.test.mjs dev2/tests/water-vitals.test.mjs
