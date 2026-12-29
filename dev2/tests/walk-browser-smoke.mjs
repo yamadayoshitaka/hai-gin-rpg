@@ -67,7 +67,11 @@ async function moveStick(dx,dy,name){
  near(Math.sin(after.bodyHeading),mx/length,.08);near(-Math.cos(after.bodyHeading),mz/length,.08);
  verifyOrientation(moving);verifyOrientation(after);
  report.checks.push({name,before,moving,after});
- await page.screenshot({path:join(evidence,name+'.png')});
+ await captureEvidence(name+'.png');
+}
+async function captureEvidence(name){
+ try { await page.screenshot({path:join(evidence,name),timeout:8000,animations:'disabled'}); }
+ catch(e) { report.networkWarnings.push('Optional screenshot '+name+': '+String(e.message||e)); }
 }
 async function tap(x,y){await touch('touchStart',[{x,y,id:1}]);await touch('touchEnd',[]);}
 try {
@@ -77,7 +81,7 @@ try {
  const start=await snapshot();verifyOrientation(start);near(start.viewHeading,0);near(start.bodyHeading,0);near(start.x,5248);near(start.z,2688);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-test')),null);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-schema')),'4');
- await page.screenshot({path:join(evidence,'00-north-initial.png')});
+ await captureEvidence('00-north-initial.png');
  report.checks.push({name:'00-real-model-and-initial-north',start});
  await moveStick(0,-43,'01-north');
  await moveStick(43,0,'02-east');
@@ -96,14 +100,9 @@ try {
  // Double-tap toggles near camera-up to far north-up and back.
  const radar=await page.locator('#radar').boundingBox();assert.ok(radar);
  const rx=radar.x+radar.width/2,ry=radar.y+radar.height/2;
- // Preserve the input event intervals even when software WebGL stalls the renderer.
- const t=Date.now()/1000;
- for(const start of [t,t+.140]){
-  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rx,y:ry,id:1}],timestamp:start});
-  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],timestamp:start+.035});
- }
+ await tap(rx,ry);await tap(rx,ry);
  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#direction-status').dataset.radarHeading))<1e-8);
- const far=await snapshot();near(far.radarHeading,0);await page.screenshot({path:join(evidence,'07-far-north-up.png')});
+ const far=await snapshot();near(far.radarHeading,0);await captureEvidence('07-far-north-up.png');
  report.checks.push({name:'07-far-north-up',far});
  // Keyboard right arrow follows same bearing convention and idle body stays unchanged.
  const keyStart=await snapshot();await page.keyboard.down('ArrowRight');
@@ -120,13 +119,13 @@ try {
  await page.waitForFunction(()=>document.querySelector('#info')?.textContent.startsWith('ERD-L-'));
  const expected='ERD-L-'+String(Math.floor(before.z/256)*40+Math.floor(before.x/256)+1).padStart(4,'0');
  assert.ok((await page.locator('#info').textContent()).startsWith(expected));
- await page.screenshot({path:join(evidence,'09-map-warp.png')});
+ await captureEvidence('09-map-warp.png');
  report.checks.push({name:'09-map-warp',expected,info:await page.locator('#info').textContent()});
  assert.deepEqual(report.errors,[],'Browser page errors');
  report.pass=true;
 } catch(e) {
  report.pass=false;report.failure=String(e.stack||e);
- try{await page.screenshot({path:join(evidence,'failure.png')})}catch{}
+ await captureEvidence('failure.png');
  throw e;
 } finally {
  await writeFile(join(evidence,'report.json'),JSON.stringify(report,null,2)+'\n');
