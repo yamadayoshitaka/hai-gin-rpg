@@ -20,10 +20,10 @@
       "class": "sr-radar",
       "modes": {
         "near": {
-          "radiusM": 500
+          "radiusM": 2400
         },
         "far": {
-          "radiusM": 2400
+          "radiusM": 8000
         }
       },
       "defaultMode": "near",
@@ -31,7 +31,14 @@
         "position": "top-right-below-toggle",
         "avoidOverlap": true,
         "compact": true
-      }
+      },
+      "gestures": {
+        "doubleTap": "toggle_near_far",
+        "pinch": "continuous_radius",
+        "minRadiusM": 500,
+        "maxRadiusM": 12000
+      },
+      "orientation": "north_up_heading_arrow_clockwise"
     },
     "warp": {
       "class": "sr-warp",
@@ -116,6 +123,12 @@
       ],
       "position": "top-left",
       "minimal": true
+    },
+    "cameraControl": {
+      "restoreBehindCharacterOnMoveStart": true,
+      "restorePitch": 0.15,
+      "restoreYawToCharacterFacing": true,
+      "allowDragWhileStopped": true
     }
   },
   "routes": {
