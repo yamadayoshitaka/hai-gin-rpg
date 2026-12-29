@@ -1,3 +1,8 @@
+## 2026-12-29 統合80工程・制御別頂点数の監査拡張
+- `numeric/audit_control_independence.py`（d5928367）: `per_control_changed_vertices` を追加し、制御×メッシュごとの実変形頂点数を監査JSONに出力。重複6組の共有頂点数と合わせて原因切り分け可能。
+- `numeric/test_audit_control_independence.py`（fd797f14）: 独立した2制御の頂点数が各1になることを検査するアサーション追加。
+- GitHub登録のみ。最新変更後の単体テスト実行と180制御原本での監査は未実施。A03/A04/H04は着手、正式完了0/80。Actions起動なし、旧ライン変更なし。
+
 ## 2026-12-29 統合80工程・安全ガードのfail-closed化（e5c70afe）
 - `dev2-modules/characters/mannequin/v4/numeric/apply_numeric.py` の既存挙動を調査。従来は三角面/歯の干渉ガードにより `f` と `lf` を縮小した後、その縮小値をGLBへ出力していた。今回、`f<1` または `lf<1` の場合はGLB出力前に明示エラーとして拒否する処理を追加。無断縮小を合格とみなさない。変形を安全に成立させるトポロジー改修は別工程で未実施。
 - ローカル資産 `mannequin-v4-structure-unapproved.zip` の中身を確認: `parameter_schema.json` と `report.json` は179制御、GLB `mannequin_v4_lod0.glb` は20メッシュ/184ノード/1スキン。これはR12+180制御の共通GLBと同一である根拠はなく、全180制御の検証済みとは扱わない。
