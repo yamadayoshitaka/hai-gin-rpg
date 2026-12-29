@@ -34,8 +34,23 @@ def audit(registry_path, workflow_path):
                     errors.append(f"{oid}: approval lacks {field} evidence")
             if not quality.get("evidence"):
                 errors.append(f"{oid}: approval lacks review evidence")
-        if row.get("status")=="candidate" and not row.get("candidateModel"):
-            errors.append(f"{oid}: candidate missing individual GLB")
+        if row.get("status")=="candidate":
+            if row.get("assetType")=="pbr_surface":
+                # A texture-only surface is not an individual GLB candidate.
+                # Preserve its fail-closed quality gate and validate all channels.
+                maps=row.get("pbrMaps",{})
+                if set(maps)!={"baseColor","normal","roughness"}:
+                    errors.append(f"{oid}: missing PBR channel mapping")
+                else:
+                    for channel,ref in maps.items():
+                        if not isinstance(ref,str) or not ref.startswith("map-tiles/terrain-pbr/") or ".." in ref:
+                            errors.append(f"{oid}: unsafe PBR {channel} path")
+                        elif not (ROOT/ref).is_file():
+                            errors.append(f"{oid}: missing PBR {channel} file")
+                if row.get("approved") or row.get("photorealApproved"):
+                    errors.append(f"{oid}: provisional surface improperly approved")
+            elif not row.get("candidateModel"):
+                errors.append(f"{oid}: candidate missing individual GLB")
     workflow=Path(workflow_path).read_text(encoding="utf-8")
     for required in ("fail-fast: false","QUALITY_HOLD_EXHAUSTED","QUALITY_HOLD_PENDING_VISUAL_REVIEW","UNAPPROVED_INDEPENDENT_VISUAL_EVIDENCE_READY"):
         if required not in workflow: errors.append(f"parallel workflow lacks guard: {required}")
