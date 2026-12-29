@@ -1,3 +1,10 @@
+## 2026-12-29 — 公開CI割り込み修正
+- 統合 run 52526155814 成功後、公開repo run 52526288395 は失敗。800区画方向テスト14/14、3層地形整合3/3、3層GLB登録2/2は成功したが、公開ゲートの必須環境マスタ・地形PBR試作モジュールがdev2統合のrsyncで欠落。公開は未完了。
+- 旧dev2コミット93ccc5ceから environment-master.json（de233433）、terrain-pbr-prototype.mjs（5eda812e）、erindor-tile-catalog.json（e4d1889f）をdev2-objectsへコピー復旧。統合トリガー追加（71da9c15、1837e83f）。最新統合CI結果と公開CI再実行は要確認。
+- Full engine run 52526210954 はブラウザ統合検査でTimeout 35000msにより失敗。テスト合格を偽装するためのタイムアウト緩和はしない。対象ブラウザの読込・画面要素・エラーを追跡すること。
+- phase1 GLB source readiness run 52526262944 成功。登録済み3樹木を未生成扱いしない。
+- 注意: 移植した旧erindor-field.jsonは旧30陸地区画の互換資産。世界→大陸→800区画の現行2D正本を上書きしない。
+
 ## 2026-12-29 — DEV2統合成功・公開検証待ち
 - ガードレールFIELD_GUARDRAIL_001を未承認・正式配置不可・個別ビューア確認可能として登録（8965c16e）。並列素材回帰監査 run 52525787126 成功。
 - 世界管理の欠損マスタ world-hierarchy.json（e443664a）、continent-profiles.json（8639c0a3）、erindor-field.json（aa0d8f0b）を旧統合dev2からdev2-objectsへコピー移植。旧ブランチへの書き込みなし。erindor-field.jsonは旧30区画の互換データであり、800区画の正本への置換は禁止。
