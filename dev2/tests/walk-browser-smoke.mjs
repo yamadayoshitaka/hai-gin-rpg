@@ -96,7 +96,12 @@ try {
  // Double-tap toggles near camera-up to far north-up and back.
  const radar=await page.locator('#radar').boundingBox();assert.ok(radar);
  const rx=radar.x+radar.width/2,ry=radar.y+radar.height/2;
- await page.touchscreen.tap(rx,ry);await page.waitForTimeout(140);await page.touchscreen.tap(rx,ry);
+ // Preserve the input event intervals even when software WebGL stalls the renderer.
+ const t=Date.now()/1000;
+ for(const start of [t,t+.140]){
+  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rx,y:ry,id:1}],timestamp:start});
+  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],timestamp:start+.035});
+ }
  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#direction-status').dataset.radarHeading))<1e-8);
  const far=await snapshot();near(far.radarHeading,0);await page.screenshot({path:join(evidence,'07-far-north-up.png')});
  report.checks.push({name:'07-far-north-up',far});
