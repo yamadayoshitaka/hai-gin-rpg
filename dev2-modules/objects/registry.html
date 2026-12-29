@@ -20,11 +20,8 @@ try { graph=buildObjectGraph(data,{files:[]}); }
 catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
-// Erindor 800-sector inventory: show provisional PBR surfaces, common terrain, and tree-related assets.
-// Keep other registry entries intact for dependencies, QA history and rollback.
-const erindor800Visible=x=>x.id.startsWith('P1_')||/(?:TREE|OAK|SHRUB)/.test(x.id)||x.assetType==='terrain_base'||x.assetType==='pbr_surface';
-const items=data.items.filter(x=>valid(x)&&erindor800Visible(x));
-const hiddenCount=data.items.filter(x=>valid(x)&&!erindor800Visible(x)).length;
+// Show every valid registered object; do not bind the global inventory to a discarded Erindor map.
+const items=data.items.filter(x=>valid(x));
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
@@ -39,7 +36,7 @@ for(const g of counts.keys()){const o=document.createElement('option');o.value=g
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
 const term=q.value.trim().toLowerCase(),rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent=rows.length+' / '+items.length+' 件（エリンドル用・共通地形・木関連／対象外 '+hiddenCount+' 件を一覧から除外／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
+status.textContent=rows.length+' / '+items.length+' 件（全登録対象／未承認レビュー対象 '+reviewable+' 件／2D配置可能 '+approvedPlaceable+' 件）';list.replaceChildren();
 for(const g of counts.keys()){
 if(list.querySelector('[data-group="'+g+'"]'))continue;
 const subset=rows.filter(x=>group(x)===g);if(!subset.length)continue;
