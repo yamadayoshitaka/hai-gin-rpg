@@ -8,6 +8,8 @@ on:
       - 'dev2/tests/survival-state.test.mjs'
       - 'dev2-modules/objects/map-tiles/road-guardrail-placement.mjs'
       - 'dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs'
+      - 'dev2-modules/objects/map-tiles/road-guardrail-polyline.mjs'
+      - 'dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.mjs'
@@ -28,5 +30,6 @@ jobs:
         run: |
           node --test dev2/tests/survival-state.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
+          node --test dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.test.mjs
