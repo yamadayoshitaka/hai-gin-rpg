@@ -13,6 +13,8 @@ for name,_ in targets:
  bpy.ops.import_scene.gltf(filepath=str(source))
  meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
  assert meshes,name
+ for o in meshes:
+  print("TREE_PART",json.dumps({"tree":name,"object":o.name,"polygons":len(o.data.polygons),"materials":[{"name":m.name if m else None,"color":list(m.diffuse_color) if m else None} for m in o.data.materials]}))
  original=sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)
  assert original>0,(name,original)
  for level,ratio in (("near",.25),("mid",.05),("far",.02)):
