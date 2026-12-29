@@ -15,7 +15,19 @@ $('performance').textContent='地形素材を準備中';const materialIds=['ERD_
 // Layer 3: render only registered, explicitly placed vegetation GLBs.
 // Empty surfaceObjectPlacements intentionally produces no synthetic vegetation.
 async function buildRegisteredVegetation(){
- const sites=bases.basePlacements.flatMap(base=>(base.surfaceObjectPlacements||[]).map(site=>({...site,sectorIndex:base.geometry.gridIndex})));
+ const sites=bases.basePlacements.flatMap(base=>(base.surfaceObjectPlacements||[]).flatMap(site=>{
+  const [ix,iz]=base.geometry.gridIndex,region=site.placementRegionUV;
+  if(!Array.isArray(region)||region.length!==4)return [{...site,sectorIndex:[ix,iz]}];
+  const count=Math.max(0,Math.min(128,Math.floor(Number(site.countCandidates)||0)));
+  // Deterministic placement within the base's own UV region; never collapse a forest to one tree.
+  let seed=(Number(site.seed)||1)>>>0;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  return Array.from({length:count},(_,n)=>{
+   const u=region[0]+(region[2]-region[0])*random();
+   const v=region[1]+(region[3]-region[1])*random();
+   return {...site,placementId:site.placementId+'-'+n,sectorIndex:[ix,iz],x:(ix+u)*WORLD.sectorSize,z:(iz+v)*WORLD.sectorSize,rotationY:random()*Math.PI*2};
+  });
+ }));
  if(!sites.length)return;
  const response=await fetch('./objects/registry.json',{cache:'no-store'});
  if(!response.ok)throw Error('植生オブジェクト登録簿取得失敗');
