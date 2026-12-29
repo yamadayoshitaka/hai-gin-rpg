@@ -41,13 +41,13 @@ def build(source, output):
     output.mkdir(parents=True,exist_ok=True)
     report={"approved":False,"source":str(source),"sourceArmatures":len(rigs),
             "candidateOnly":True,"clips":[],"review":"visual_and_skinning_pending"}
-    for motion,(frames,targets) in MOTIONS.items():
+    # Prevent imported source actions from leaking into candidate exports.\n    for rig in rigs:\n        rig.animation_data_create()\n        rig.animation_data.action=None\n        for track in list(rig.animation_data.nla_tracks):\n            rig.animation_data.nla_tracks.remove(track)\n    for motion,(frames,targets) in MOTIONS.items():
         for rig in rigs:
             rig.animation_data_create()
             for bone in rig.pose.bones:
                 bone.rotation_mode="QUATERNION"
                 bone.rotation_quaternion=(1,0,0,0)
-            action=bpy.data.actions.new("DEV2_"+motion.upper()+"_UNAPPROVED")
+            action=bpy.data.actions.new(motion)
             rig.animation_data.action=action
             for frame in (1,frames//4,frames//2,3*frames//4,frames):
                 t=(frame-1)/max(1,frames-1)
