@@ -35,10 +35,11 @@ def inspect(path):
             raise ValueError("invalid skin joint index")
         all_joints.append({nodes[i].get("name") for i in joints})
     matches=[j for j in all_joints if REQUIRED.issubset(j)]
-    if len(matches)!=1:
-        raise ValueError(f"expected exactly one compatible skin, found {len(matches)}")
+    unique_matches={frozenset(j) for j in matches}
+    if len(unique_matches)!=1:
+        raise ValueError(f"expected one unique compatible skeleton, found {len(unique_matches)}")
     result={"status":"candidate_preflight_only","skins":len(skins),
-            "compatibleSkins":len(matches),"requiredBones":sorted(REQUIRED),
+            "compatibleSkins":len(matches),"uniqueCompatibleSkeletons":len(unique_matches),"requiredBones":sorted(REQUIRED),
             "jointCount":len(matches[0]),"existingAnimations":len(doc.get("animations",[]))}
     print(json.dumps(result,ensure_ascii=False))
     return result
