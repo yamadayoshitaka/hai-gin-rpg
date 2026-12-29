@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>地形ベースと配置オブジェクトを分離して管理します。個別GLBの確認は近距離のみ。中・遠距離LODと最適化は区画単位の生成工程で扱います。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>地形ベースと配置オブジェクトを分離して管理します。個別GLBの確認は近距離のみ。中・遠距離LODと最適化は区画単位の生成工程で扱います。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><section aria-labelledby="catalog-heading"><h2 id="catalog-heading">エリンドル制作台帳・検査導線</h2><p id="catalogStatus" role="status">制作台帳を読込中</p><div id="catalogTree"></div><details><summary>地表PBR試作</summary><div id="pbrPrototypes"></div></details><details><summary>植生の旧検査候補（配置不可）</summary><div id="legacyReview"></div></details><details><summary>人物・モンスター／環境管理</summary><div id="relatedMasters"><a href="../action-management.html?profile=test">登録人物のアクション検査</a><br><a href="../environment-management.html">季節・天候・背景を設定</a></div></details><p><a href="../world-management.html">エリンドル世界管理へ</a> ／ <a href="../road-draft-editor.html">街道2D下書きへ（正式配置ではない）</a></p></section><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
@@ -7,7 +7,9 @@ let screenRoot=null;try { screenRoot=(await requireRegisteredScreen('objects/reg
 (function(){
 const status=document.getElementById('status'),list=document.getElementById('list'),q=document.getElementById('query'),category=document.getElementById('category');
 const valid=x=>x&&typeof x.id==='string'&&x.id.length>0&&!['deleted','disabled','retired'].includes(x.status)&&(x.active!==false||(x.assetType==='pbr_surface'&&x.temporaryApproval===true&&x.placementReady===true)||(x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string')); // 未承認・非active候補は一覧と個別GLBレビューに表示するが、2D配置は不可。
-const group=x=>x.assetType==='terrain_base'||/^COMMON_TERRAIN_(?:BASE|LAYERED)/.test(x.id)?'terrain_base':'object';
+const group=x=>['terrain_base','pbr_surface'].includes(x.assetType)||/^COMMON_TERRAIN_(?:BASE|LAYERED)/.test(x.id)?'terrain_base':'object';
+const japaneseNames={"GRAVEL":"砂利","FARMLAND":"農地","WETLAND":"湿地","MOSS_GROUND":"苔の地面","LEAF_LITTER":"落葉地面","VOLCANIC_ASH":"火山灰","DUNE":"砂丘","BOULDER":"巨岩","SMALL_STONE":"小石","ROCK_CLUSTER":"岩群","GIANT_BOULDER":"巨大岩","SNOW_MOUNTAIN":"雪山","VALLEY":"谷","MOUNTAIN_PASS":"峠","NATURAL_SLOPE":"自然斜面","CUT_SLOPE":"切土斜面","PLATEAU":"台地","RIDGE":"尾根","RAVINE":"峡谷","FERN":"シダ","DEAD_TREE":"枯れ木","FALLEN_TREE":"倒木","STUMP":"切り株","REED":"葦","MOSS":"苔","FALLEN_LEAVES":"落ち葉","OCEAN":"海","LAKE":"湖","POND":"池","STREAM":"小川","SHORELINE":"海岸線","SURF":"波打ち際","COASTAL_REEF":"沿岸礁","RIVERBANK":"川岸","COASTAL_CLIFF":"海食崖","ISLAND_LANDFORM":"島の地形","RIVER_SOURCE":"水源","ROAD_CURVE":"曲がり道","ROAD_JUNCTION":"道路交差点","MOUNTAIN_TRAIL":"山道","ROAD_EMBANKMENT":"道路盛土","ROAD_CUT":"切通し道路","BRIDGE":"橋","FORD":"浅瀬","STEPPING_STONES":"飛び石","ROAD_GRAVEL":"砂利道","PATH_FOOT":"歩道","GRASS_SOIL":"草地と土","GRASS_ROCK":"草地と岩","SAND_OCEAN":"砂浜と海","SNOW_ROCK":"雪と岩","SOIL_WATER":"土と水","FOREST_GRASS":"森林草地","MUD_GRASS":"泥と草","CLIFF_SLOPE":"崖斜面","COAST_INLAND":"海岸と内陸","RIVER_TURN":"川の曲がり","RIVER_JUNCTION":"河川合流","RIVER_WATERFALL":"滝","ROAD_SLOPE":"坂道","SHORE_REEF":"海岸礁","DRIFTWOOD":"流木","CAVE_ENTRANCE":"洞窟入口","NATURAL_CAVE_WALL":"洞窟の壁","EROSION_RILL":"浸食溝","SCATTERED_PEBBLES":"散在する小石"};
+const displayName=x=>/^WORLD_TILE_/i.test(x.name||'')?(japaneseNames[x.id.replace(/^P1_/,'').replace(/_V\d+$/,'')]||x.name)+'（仮）':(x.name||x.id);
 const labels={terrain_base:'地形ベース',object:'オブジェクト（樹木・岩・建物・人物・PBR等）'};
 const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;return a;};
 const fetchTimeout=async(url,ms=12000)=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}};
@@ -21,7 +23,7 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 // Show every valid registered object; do not bind the global inventory to a discarded Erindor map.
-const items=data.items.filter(x=>valid(x));
+const items=data.items.filter(x=>valid(x)).map(x=>({...x,name:displayName(x)}));
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
 const legacyCandidate=x=>x.id.startsWith('MAP_TILE_PHOTO_')||x.id.startsWith('MAP_TILE_SEAMLESS_');
 
@@ -104,5 +106,38 @@ q.addEventListener('input',render);category.addEventListener('change',render);re
 }
 start();
 })();
+</script><script type="module">
+// Separate production definitions and archived review assets from the actual registry.
+// Catalogue rows never enter mapPreviewObjects and never authorize 2D placement.
+import {createTerrainMaps,TERRAIN_MATERIALS} from './terrain-pbr-prototype.mjs';
+const catalogGroups={surface:['地形ベース','地表材質'],landform:['地形ベース','地形形状'],water:['マップチップ','水系'],road:['マップチップ','道路・接続'],vegetation:['植生','植生'],natural_prop:['自然物','自然物'],structure:['建造物','構造物']};
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const fetchJson=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()};
+function renderTree(rows,term=''){
+ const root=document.querySelector('#catalogTree');root.replaceChildren();
+ const groups=new Map();
+ for(const x of rows){const [group,sub]=catalogGroups[x.sourceCategory]||['その他','その他'];if(![x.nameJa,x.assetId,group,sub].some(v=>String(v).toLowerCase().includes(term.toLowerCase())))continue;if(!groups.has(group))groups.set(group,new Map());const subs=groups.get(group);if(!subs.has(sub))subs.set(sub,[]);subs.get(sub).push(x);}
+ for(const [group,subs] of groups){const d=el('details');d.open=Boolean(term);d.append(el('summary',group+'（'+[...subs.values()].reduce((n,a)=>n+a.length,0)+'件）'));for(const [sub,items] of subs){const sd=el('details');sd.append(el('summary',sub+'（'+items.length+'件）'));sd.open=Boolean(term);for(const x of items){const row=el('article');row.append(el('strong',x.nameJa+' / '+x.assetId),el('p','制作定義・実体未照合／'+x.representation+'／配置許可なし'));sd.append(row)}d.append(sd)}root.append(d)}
+}
+async function loadTileCatalog(){
+ const j=await fetchJson('./erindor-tile-catalog.json');if(!Array.isArray(j.items)||j.items.length!==78||new Set(j.items.map(x=>x.assetId)).size!==78)throw Error('78素材の定義が不正');
+ renderTree(j.items);document.querySelector('#query').addEventListener('input',e=>renderTree(j.items,e.target.value.trim()));
+ document.querySelector('#catalogStatus').textContent='制作台帳78種類（登録済みGLB・正式配置・写実品質合格とは別）';
+}
+loadTileCatalog().catch(e=>{document.querySelector('#catalogStatus').textContent='制作台帳読込失敗: '+e.message});
+for(const [id,def] of Object.entries(TERRAIN_MATERIALS)){
+ const card=el('article');card.append(el('strong',def.name+'・生成PBR試作'),el('p','面別材質の試作。写実未承認・区画単位の確認用'));const button=el('button','試作テクスチャを表示');
+ button.onclick=()=>{if(card.querySelector('canvas'))return;const c=createTerrainMaps(id,192).color;c.style.cssText='display:block;max-width:100%;height:auto';card.append(c);button.disabled=true};card.append(button);const a=el('a','3D地形で確認');a.href='../erindor-walk-prototype.html';card.append(a);document.querySelector('#pbrPrototypes').append(card);
+}
+const legacyCandidates=[['NATURE_REBUILD_FLOWERMEADOW_REVISION','花畑'],['NATURE_REBUILD_GRASS_REVISION','草の群落']];
+for(const [id,name] of legacyCandidates){
+ const card=el('article');card.append(el('strong',name+'（旧検査候補）'),el('p','中央登録外の保護GLB。2D配置不可・写実未承認'));const button=el('button','近距離GLBを検査');const state=el('p','未読込');button.onclick=async()=>{button.disabled=true;try{const path='./unified/engine/candidates/'+id+'/near.glb';const r=await fetch(path,{method:'HEAD'});if(!r.ok)throw Error('HTTP '+r.status);await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');const model=el('model-viewer');model.setAttribute('camera-controls','');model.style.cssText='width:100%;height:240px;display:block';model.addEventListener('load',()=>state.textContent='GLB読込成功（品質未承認）',{once:true});model.addEventListener('error',()=>{state.textContent='GLB読込失敗';model.remove();button.disabled=false},{once:true});model.src=path;card.append(model);state.textContent='GLB読込中'}catch(e){state.textContent='読込失敗: '+e.message;button.disabled=false}};card.append(button,state);document.querySelector('#legacyReview').append(card);
+}
+async function related(){
+ const root=document.querySelector('#relatedMasters');
+ for(const [path,kind] of [['../characters/character-master.json','人物・モンスター'],['./environment-master.json','環境']]){
+  try{const j=await fetchJson(path);const rows=kind==='人物・モンスター'?(j.characters||[]).map(c=>c.name||c.id):[...(j.animationBindings||[]).map(x=>x.effect||x.id),...Object.values(j.backgrounds||{}).map(x=>x.label||'背景')];if(rows.length)root.append(el('p',kind+'：'+rows.join('、')))}catch(e){root.append(el('p',kind+'マスタ読込警告: '+e.message))}
+ }
+}related();
 </script></body></html>
 
