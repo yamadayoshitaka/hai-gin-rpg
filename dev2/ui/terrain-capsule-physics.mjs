@@ -30,7 +30,14 @@ export function stepGroundVertical({y,velocity=0,fallStartY=null,supportY,dt,hp,
   return {y:supportY,velocity:0,fallStartY:null,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
  }
  // Terrain rises into the capsule only after horizontal sweep has admitted the step.
- if(fallStartY===null&&supportY>=y-stepM)return {y:supportY,velocity:0,fallStartY:null,hp,landed:false,down:false};
+ if(fallStartY===null&&supportY>=y-stepM&&velocity<=0)return {y:supportY,velocity:0,fallStartY:null,hp,landed:false,down:false};
+// The terrain is the authoritative support surface. A capsule already below it
+// must be resolved before integration; never integrate a further downward step.
+if(y<supportY-EPS){
+ const drop=fallStartY===null?0:Math.max(0,fallStartY-supportY);
+ const damage=drop>2?Math.ceil((drop-2)*9):0;
+ return {y:supportY,velocity:0,fallStartY:null,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
+}
  const start=fallStartY??y,v=Math.max(-55,velocity-22*dt),next=y+(velocity+v)*.5*dt;
  if(next>supportY)return {y:next,velocity:v,fallStartY:start,hp,landed:false,down:false};
  const drop=Math.max(0,start-supportY),damage=drop>2?Math.ceil((drop-2)*9):0;
