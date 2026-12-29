@@ -590,62 +590,6 @@
         "evidence": "Generated structural prototype; no real-world visual, device or placement approval"
       },
       "source": "generated/FIELD_GUARDRAIL_001/request.json"
-    },
-    {
-      "id": "ERD_SURFACE_GRASSLAND",
-      "name": "草原",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "assetType": "pbr_surface",
-      "active": true,
-      "status": "provisional",
-      "approved": false,
-      "temporaryApproval": true,
-      "placementReady": true,
-      "source": "erindor-natural-base-placements.json",
-      "photorealApproved": false
-    },
-    {
-      "id": "ERD_SURFACE_ROCK",
-      "name": "岩盤",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "assetType": "pbr_surface",
-      "active": true,
-      "status": "provisional",
-      "approved": false,
-      "temporaryApproval": true,
-      "placementReady": true,
-      "source": "erindor-natural-base-placements.json",
-      "photorealApproved": false
-    },
-    {
-      "id": "ERD_SURFACE_FOREST_FLOOR",
-      "name": "森林床",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "assetType": "pbr_surface",
-      "active": true,
-      "status": "provisional",
-      "approved": false,
-      "temporaryApproval": true,
-      "placementReady": true,
-      "source": "erindor-natural-base-placements.json",
-      "photorealApproved": false
-    },
-    {
-      "id": "ERD_SURFACE_SAND",
-      "name": "砂浜",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "assetType": "pbr_surface",
-      "active": true,
-      "status": "provisional",
-      "approved": false,
-      "temporaryApproval": true,
-      "placementReady": true,
-      "source": "erindor-natural-base-placements.json",
-      "photorealApproved": false
     }
   ]
 }
