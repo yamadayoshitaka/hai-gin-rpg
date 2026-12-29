@@ -1,0 +1,59 @@
+name: DEV2 register uploaded terrain PBR
+on:
+  push:
+    branches: [dev2]
+    paths:
+      - '.github/workflows/dev2-register-uploaded-pbr.yml'
+      - 'silver_reign_pbr_candidates.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: dev2-pbr-registration
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+          persist-credentials: true
+      - name: Backup original 30 PBR textures
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          r=json.loads(Path('dev2/objects/registry.json').read_text())
+          paths={p for x in r['items'] if x.get('assetType')=='pbr_surface' for p in x.get('pbrMaps',{}).values() if p.startswith('map-tiles/terrain-pbr/')}
+          assert len(paths)==30, f'Unexpected registry paths: {len(paths)}'
+          with zipfile.ZipFile('pbr-originals-before-registration.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(paths):
+                  target=Path('dev2')/p
+                  assert target.is_file(), target
+                  z.write(target,p)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev2-pbr-originals
+          path: pbr-originals-before-registration.zip
+          retention-days: 30
+      - name: Replace registered textures and validate
+        run: |
+          python3 scripts/dev2-register-uploaded-pbr.py
+          python3 scripts/dev2-validate-assets.py dev2
+          git diff --check
+      - name: Commit registered textures
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -- dev2/objects/map-tiles/terrain-pbr/
+          if git diff --cached --quiet; then
+            echo 'No texture changes to commit'
+            exit 0
+          fi
+          git commit -m "DEV2: replace 30 registered PBR maps (provisional)"
+          git push origin HEAD:dev2
