@@ -513,7 +513,7 @@ function animate(){
     // Swimming physics may run, but motion is allowed only with a real
     // character-assigned swim clip. Never substitute walk or procedural pose.
     manualAction=null;manualUntil=0;
-    const swimId=(diveHeld||keys.has(' ')||waterVitals.exhausted)?'dive':'swim';if(actionClips[swimId])playCommanderAction(swimId);
+    const swimId=(diveHeld||keys.has(' ')||waterVitals.exhausted)?'dive':(!isMoving&&actionClips.swim_tread?'swim_tread':'swim');if(actionClips[swimId])playCommanderAction(swimId);
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(landingTimer>0&&downTimer===0&&recoverTimer===0&&actionClips.land){
     manualAction=null;manualUntil=0;playCommanderAction('land');
