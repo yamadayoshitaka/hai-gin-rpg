@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/dev2-walk-bgm-qa.yml'
       - 'dev2/erindor-walk-prototype.html'
+      - 'dev2/objects/bgm-master.json'
+      - 'dev2/objects/stage-bgm-bindings.json'
       - 'assets/audio/battle/**'
       - 'qa/dev2-walk-bgm-regression.test.mjs'
   workflow_dispatch:
