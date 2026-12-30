@@ -388,7 +388,7 @@ const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
 let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
 let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;
-const attackStages=[{id:'slash_down',label:'弱'},{id:'slash_diag',label:'中'},{id:'thrust',label:'強'}];
+let attackStages=[]; // Loaded from the common motion master; no hardcoded combo clips.
 let attackQueue=[],attackStage=0,attackRunning=false;
 function startNextAttack(){
  if(!attackQueue.length){attackRunning=false;manualAction=null;manualUntil=0;attackStage=0;return;}
@@ -396,13 +396,14 @@ function startNextAttack(){
  if(!clip){attackRunning=false;attackQueue=[];manualAction=null;return;}
  attackRunning=true;manualAction=stage.id;
  manualUntil=performance.now()+Math.max(150,clip.getClip().duration*1000);
- activeAction=null;playCommanderAction(stage.id);
+ playCommanderAction(stage.id);
  $('performance').textContent='攻撃 '+stage.label+' / 予約 '+attackQueue.length+'件';
 }
 $('walk-action-bound').onclick=()=>{
  // At most three attacks in one combo. A fourth press must wait until the combo ends.
  if(attackRunning&&attackStage>=3){$('performance').textContent='攻撃予約上限3件：連撃終了後に再入力';return;}
  const stage=attackStages[attackStage];
+ if(!stage){$('performance').textContent='攻撃モーションマスタ未準備';return;}
  if(!actionClips[stage.id]){$('performance').textContent='攻撃モーション未登録: '+stage.id;return;}
  attackQueue.push(stage);attackStage++;
  if(!attackRunning)startNextAttack();
@@ -411,6 +412,9 @@ $('walk-action-bound').onclick=()=>{
  const motionMasterResponse=await fetch('./objects/motion-master.json');
  if(!motionMasterResponse.ok)throw Error('共通モーションマスタ読込失敗');
  const commonMotionMaster=await motionMasterResponse.json();
+ const comboMotions=(commonMotionMaster.motions||[]).filter(m=>m.combo?.id==='commander_three_hit').sort((a,b)=>a.combo.stage-b.combo.stage);
+ if(comboMotions.length!==3||comboMotions.some((m,i)=>m.combo.stage!==i+1||m.actionId!==m.clipBinding||m.loop!==false))throw Error('攻撃コンボのモーションマスタ登録が不正');
+ attackStages=comboMotions.map(m=>({id:m.actionId,label:m.combo.strength}));
  const generated=buildCandidateClips(THREE,commander);
  const inspectionIds=new Set(character.temporaryMotionInspection?.actionIds||[]);
  const allowedMotionIds=new Set((commonMotionMaster.motions||[]).filter(m=>m.approval==='candidate').map(m=>m.id));
@@ -527,6 +531,9 @@ function animate(){
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=downTimer>0?'down':recoverTimer>0?'recover':isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
     if(attackRunning&&performance.now()>=manualUntil)startNextAttack();
+    if(attackRunning&&(currentHP<=0||swimming||fallStartY!==null||downTimer>0||recoverTimer>0)){
+      attackQueue=[];attackStage=0;attackRunning=false;manualAction=null;manualUntil=0;
+    }
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
