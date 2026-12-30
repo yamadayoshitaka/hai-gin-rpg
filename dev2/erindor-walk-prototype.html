@@ -117,7 +117,14 @@ for(const id of snowMaterialIds){
  if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
 }
 // Dynamic snow tint follows the actual day/night cycle; avoid per-frame material uploads.
+// Keep the fourth visual layer separate from collision, object IDs and terrain geometry.
 const terrainSnowBaseColors=mats.map(m=>m.color.clone());
+const terrainSnowCoverageByMaterial=materialIds.map(id=>
+ /WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id)?0:
+ /SNOW|ICE|雪/i.test(id)?1:
+ /ROAD|PAVEMENT|STONE|道|石畳/i.test(id)?terrainSnowCoverage*.45:
+ terrainSnowCoverage
+);
 let lastSnowDaylight=-1;
 function updateSnowLighting(daylight){
  if(Math.abs(daylight-lastSnowDaylight)<.025)return;
@@ -127,7 +134,7 @@ function updateSnowLighting(daylight){
   const id=materialIds[i];
   if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
   if(/SNOW|雪/i.test(id))mats[i].color.copy(tint);
-  else if(terrainSnowCoverage>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverage*.55);
+  else if(terrainSnowCoverageByMaterial[i]>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverageByMaterial[i]);
  }
  footprintSnow.copy(tint);
 }
@@ -440,14 +447,18 @@ footprintMesh.count=0;footprintMesh.frustumCulled=false;
 if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 const footprintTimes=new Float64Array(footprintLimit),footprintFadeSeconds=35;
+const footprintMatrices=Array.from({length:footprintLimit},()=>new THREE.Matrix4());
+const footprintHiddenMatrix=new THREE.Matrix4().makeScale(0,0,0);
+const footprintFadeMatrix=new THREE.Matrix4(),footprintFadeScale=new THREE.Matrix4();
 const footprintDark=new THREE.Color(0x728da7),footprintSnow=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
+const footprintBlendColor=new THREE.Color();
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
  // Until the fourth-layer accumulation renderer is connected, only registered
  // snow-surface materials can receive visible footprints.
  const cellX=Math.floor(px/size),cellZ=Math.floor(pz/size);
  const surfaceId=surfaceIds[cellZ]?.[cellX];
- if(typeof surfaceId!=='string'||(!/SNOW|ICE|雪/i.test(surfaceId)&&terrainSnowCoverage<.3)||/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(surfaceId))return;
+ if(typeof surfaceId!=='string'||(terrainSnowCoverageByMaterial[materialIds.indexOf(surfaceId)]??0)<.3)return;
  // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
  const supportNormal=normalAt(px,pz);
  if(!supportNormal||supportNormal[1]<.68)return;
@@ -455,9 +466,11 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(footprintLastX!==null&&Math.hypot(px-footprintLastX,pz-footprintLastZ)<stepSpacing)return;
  const side=(footprintNext%2===0?1:-1)*.17;
  footprintDummy.position.set(px+Math.cos(heading)*side,py+.025,pz-Math.sin(heading)*side);
- footprintDummy.rotation.set(-Math.PI/2,0,-heading);
+ // YXZ rotates the horizontal decal around world-up, keeping it flush with the terrain.
+ footprintDummy.rotation.set(-Math.PI/2,heading,0,'YXZ');
  footprintDummy.scale.set(1,1,1);footprintDummy.updateMatrix();
  footprintMesh.setMatrixAt(footprintNext,footprintDummy.matrix);
+ footprintMatrices[footprintNext].copy(footprintDummy.matrix);
  footprintTimes[footprintNext]=performance.now()/1000;
  footprintMesh.setColorAt(footprintNext,footprintDark);footprintMesh.instanceColor.needsUpdate=true;
  footprintNext=(footprintNext+1)%footprintLimit;footprintCount=Math.min(footprintCount+1,footprintLimit);
@@ -469,11 +482,25 @@ function fadeSnowFootprints(nowSeconds){
  let changed=false;
  for(let i=0;i<footprintCount;i++){
   const age=nowSeconds-footprintTimes[i];
-  if(age<0||age>footprintFadeSeconds+1)continue;
+  if(age<0)continue;
+  // Keep the instanced slot but collapse it when the impression expires.
+  // Reusing the slot on the next step avoids allocations and draw-call growth.
+  if(age>=footprintFadeSeconds){
+   if(footprintTimes[i]!==-1){
+    footprintMesh.setMatrixAt(i,footprintHiddenMatrix);
+    footprintTimes[i]=-1;changed=true;
+   }
+   continue;
+  }
   const t=Math.max(0,Math.min(1,age/footprintFadeSeconds));
-  footprintMesh.setColorAt(i,footprintDark.clone().lerp(footprintSnow,t));changed=true;
+  const size=Math.max(.001,1-t*t);
+  footprintFadeScale.makeScale(size,size,1);
+  footprintFadeMatrix.multiplyMatrices(footprintMatrices[i],footprintFadeScale);
+  footprintMesh.setMatrixAt(i,footprintFadeMatrix);
+  footprintMesh.setColorAt(i,footprintBlendColor.copy(footprintDark).lerp(footprintSnow,t));
+  changed=true;
  }
- if(changed)footprintMesh.instanceColor.needsUpdate=true;
+ if(changed){footprintMesh.instanceMatrix.needsUpdate=true;footprintMesh.instanceColor.needsUpdate=true;}
 }
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
