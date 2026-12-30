@@ -293,6 +293,7 @@ async function buildRegisteredRoads(){
  const network=await response.json();
  if(network.coordinateSystem!=='WORLD_XZ_METERS'||!Array.isArray(network.roads))throw Error('街道正本形式不一致');
  const positions=[],uvs=[],indices=[];
+ const roadBaseIndex=new Map(bases.basePlacements.map(base=>[base.geometry.gridIndex.join(':'),base]));
  const guardrailGroups=new Map(),guardrailLoader=new GLTFLoader();
  for(const road of network.roads){
   const guardrailItem=registryItems.find(item=>item.id===road.guardrailAssetId);
@@ -317,7 +318,7 @@ async function buildRegisteredRoads(){
       const component=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_post_radius');
       if(!component||!(component.radiusM>0)||!component.componentId||!component.materialId)throw Error('ガードレール衝突マスタ未登録: '+guardrailItem.id);
       const col=Math.floor(gx/size),row=Math.floor(gz/size);
-      const base=bases.basePlacements.find(b=>b.geometry.gridIndex[0]===col&&b.geometry.gridIndex[1]===row);
+      const base=roadBaseIndex.get(col+':'+row);
       if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
       const identity={baseId:base.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),component.componentId]),materialId:component.materialId};
       baseLayer3Contact.register(gx,gz,component.radiusM,identity);
