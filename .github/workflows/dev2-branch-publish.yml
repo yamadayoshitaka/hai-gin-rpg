@@ -1,0 +1,73 @@
+name: DEV2 branch guarded Pages publication
+on:
+  push:
+    branches: [dev2]
+    paths:
+      - '.github/workflows/dev2-branch-publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+      - name: Restore existing site and overlay DEV2 only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s dev2/index.html
+          test -s dev2/manifest.json
+          test -s dev2/erindor-walk-prototype.html
+          run=""
+          artifact=""
+          for deployment in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=50" --jq '.[].id'); do
+            log=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" --jq '[.[] | select(.state == "success")] | first | .log_url // ""')
+            candidate=$(echo "$log" | sed -nE 's@.*actions/runs/([0-9]+).*@\1@p')
+            [ -n "$candidate" ] || continue
+            name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts" --jq '[.artifacts[] | select((.name | startswith("github-pages")) and (.expired == false))] | sort_by(.id) | last | .name // ""')
+            [ -n "$name" ] || continue
+            run="$candidate"
+            artifact="$name"
+            break
+          done
+          if [ -z "$run" ]; then echo "::error::No retained Pages artifact; existing public site preserved"; exit 1; fi
+          mkdir -p /tmp/dev2-base pages-dist
+          gh run download "$run" -n "$artifact" -D /tmp/dev2-base
+          tar -xf /tmp/dev2-base/artifact.tar -C pages-dist
+          test -s pages-dist/index.html
+          mkdir -p pages-dist/dev2
+          cp -a dev2/. pages-dist/dev2/
+          cmp dev2/index.html pages-dist/dev2/index.html
+          cmp dev2/erindor-walk-prototype.html pages-dist/dev2/erindor-walk-prototype.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+          name: github-pages-dev2-branch-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-dev2-branch-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify published DEV2 files
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-walk-prototype.html?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live.html &&
+               cmp -s dev2/erindor-walk-prototype.html /tmp/dev2-live.html; then
+              echo "DEV2 walk viewer matches integration branch $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Published DEV2 viewer does not match integration branch"
+          exit 1
