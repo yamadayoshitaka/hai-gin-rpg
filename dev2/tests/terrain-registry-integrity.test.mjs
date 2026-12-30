@@ -12,9 +12,14 @@ test('every layer-3 placement resolves to a registered and existing GLB',()=>{
   assert.ok(item,'unregistered '+p.assetId+' at '+base.sectorId);
   assert.ok(item.temporaryApproval||item.approved,'not approved '+p.assetId);
   assert.ok(item.placementReady,'not placement-ready '+p.assetId);
-  assert.ok(item.candidateModel,'no GLB path '+p.assetId);
-  assert.ok(!item.candidateModel.includes('..'),'unsafe GLB path '+p.assetId);
-  assert.ok(existsSync(new URL('objects/'+item.candidateModel,root)),'missing GLB '+p.assetId);
+  if(item.assetType==='procedural_foliage_cluster'){
+   assert.ok(/^crossed_alpha_(foliage|grass|flower|shrub)_instanced_v1$/.test(item.renderProfile),'unregistered foliage renderer '+p.assetId);
+   assert.ok(item.active===true,'inactive foliage master '+p.assetId);
+  }else{
+   assert.ok(item.candidateModel,'no GLB path '+p.assetId);
+   assert.ok(!item.candidateModel.includes('..'),'unsafe GLB path '+p.assetId);
+   assert.ok(existsSync(new URL('objects/'+item.candidateModel,root)),'missing GLB '+p.assetId);
+  }
   count++;
  }
  assert.ok(count>0,'expected registered forest placements');
