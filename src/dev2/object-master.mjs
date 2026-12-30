@@ -11,7 +11,14 @@ export function createObjectMaster(data) {
       if (!index.has(part.objectId)) throw new Error(`Missing part ${object.id}/${part.objectId}`);
     }
   }
-  return { get: id => index.get(id), list: () => [...index.values()], assemblies: () => [...index.values()].filter(o => o.model?.type === 'building-assembly'), physicsMaster: data.physicsMaster, architectureMaterials: data.architectureMaterials };
+  const resolveMaterial = id => {
+    const physicsId = data.physicsMaster?.materialBindings?.[id];
+    const physics = data.physicsMaster?.materialProfiles?.[physicsId];
+    const material = data.architectureMaterials?.[id] ?? null;
+    if (!physics) throw new Error(`Unregistered material: ${id}`);
+    return { id, physicsId, material, physics };
+  };
+  return { resolveMaterial, get: id => index.get(id), list: () => [...index.values()], assemblies: () => [...index.values()].filter(o => o.model?.type === 'building-assembly'), physicsMaster: data.physicsMaster, architectureMaterials: data.architectureMaterials };
 }
 export async function loadObjectMaster(url = new URL('../../data/map-studio/objects.json', import.meta.url), fetcher = fetch) {
   const response = await fetcher(url);
