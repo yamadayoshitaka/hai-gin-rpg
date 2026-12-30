@@ -135,6 +135,33 @@ function foliageAtlas(conifer){
  foliageAtlases.set(key,tex);return tex;
 }
 const vegetationChunks=[];
+const forestColliderGrid=new Map(),forestColliderCell=12;
+function registerForestTrunk(x,z,radius){
+ const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell),key=cx+':'+cz;
+ if(!forestColliderGrid.has(key))forestColliderGrid.set(key,[]);
+ forestColliderGrid.get(key).push({x,z,radius});
+}
+function resolveForestTrunks(startX,startZ,targetX,targetZ){
+ const dist=Math.hypot(targetX-startX,targetZ-startZ),steps=Math.max(1,Math.ceil(dist/.45));
+ let px=startX,pz=startZ;
+ for(let step=1;step<=steps;step++){
+  let nx=px+(targetX-startX)/steps,nz=pz+(targetZ-startZ)/steps;
+  for(let iteration=0;iteration<2;iteration++){
+   const cx=Math.floor(nx/forestColliderCell),cz=Math.floor(nz/forestColliderCell);
+   for(let gx=cx-1;gx<=cx+1;gx++)for(let gz=cz-1;gz<=cz+1;gz++){
+    for(const trunk of forestColliderGrid.get(gx+':'+gz)||[]){
+     const dx=nx-trunk.x,dz=nz-trunk.z,min=trunk.radius+.35,dsq=dx*dx+dz*dz;
+     if(dsq>=min*min)continue;
+     const d=Math.sqrt(dsq),ux=d>1e-5?dx/d:1,uz=d>1e-5?dz/d:0;
+     nx=trunk.x+ux*min;nz=trunk.z+uz*min;
+    }
+   }
+  }
+  px=nx;pz=nz;
+ }
+ return {x:px,z:pz};
+}
+
 async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
  const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
@@ -154,7 +181,7 @@ async function buildRegisteredVegetation(){
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
   const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
   const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
-  const count=isForestTree&&!site.forestAssyChild?Math.round(registeredCount*6.75):registeredCount;
+  const count=isForestTree&&!site.forestAssyChild?Math.round(registeredCount*6.0):registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -197,6 +224,7 @@ async function buildRegisteredVegetation(){
    placementStats.accepted++;
    const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
    groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
+   if(isForestTree)registerForestTrunk(px,pz,(id.includes('CONIFER')?.23:.29)*baseScale*variation);
   }
  }
  for(const [name,count] of Object.entries(placementStats))document.documentElement.dataset['vegetation'+name[0].toUpperCase()+name.slice(1)]=String(count);
@@ -396,7 +424,8 @@ function animate(){
  const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
- const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,swimming:wasSwimming});
+ const forestMotion=resolveForestTrunks(x,z,motion.x,motion.z);
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:forestMotion.x,targetZ:forestMotion.z,height:safeHeight,swimming:wasSwimming});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
