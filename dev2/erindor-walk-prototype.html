@@ -44,15 +44,20 @@ for(const base of bases.basePlacements){for(const face of ['north','east','south
 const surfaceIds=bases.basePlacements.reduce((acc,base)=>{const [sx,sz]=base.geometry.gridIndex;const id=base.faces?.top?.materials?.[0]?.assetId;if(!id||!registeredIds.has(id))throw Error(base.sectorId+' の上面素材が未登録');acc[sz][sx]=id;return acc},Array.from({length:rows},()=>Array(cols).fill(null)));
 const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};// Provisional DEV2 exploration BGM: existing CC0 assets, documented in
 // assets/audio/battle/STAGE_LICENSES.md. User gesture is required on mobile.
-const [bgmMaster,stageBgmBindings]=await Promise.all([
+const [bgmMaster,stageBgmBindings,buildingBgmBindings]=await Promise.all([
  fetch('./objects/bgm-master.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('BGM master HTTP '+r.status);return r.json()}),
- fetch('./objects/stage-bgm-bindings.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stage BGM bindings HTTP '+r.status);return r.json()})
+ fetch('./objects/stage-bgm-bindings.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stage BGM bindings HTTP '+r.status);return r.json()}),
+ fetch('./objects/building-bgm-bindings.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('building BGM bindings HTTP '+r.status);return r.json()})
 ]);
-const {createStageBgmResolver}=await import('./ui/stage-bgm-resolver.mjs');
+const {createStageBgmResolver,createLocationBgmResolver}=await import('./ui/stage-bgm-resolver.mjs');
 const stageBgmSource=createStageBgmResolver(bgmMaster,stageBgmBindings);
+const locationBgmSource=createLocationBgmResolver(bgmMaster,stageBgmBindings,buildingBgmBindings);
 // Explicit stage context is accepted only when the stage is registered.
 const requestedWalkStageId=new URLSearchParams(location.search).get('stageId');
 if(requestedWalkStageId)stageBgmSource(requestedWalkStageId);
+const requestedWalkBuildingId=new URLSearchParams(location.search).get('buildingId');
+if(requestedWalkBuildingId&&!buildingBgmBindings.buildings.some(b=>b.id===requestedWalkBuildingId))
+ throw Error('Unregistered building '+requestedWalkBuildingId);
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
 const {chooseWalkStage}=await import('./ui/walk-stage-selector.mjs');
@@ -87,7 +92,7 @@ async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
  const track=chooseWalkBgm(px,pz),request=++walkBgmRequest;
  if(track!==walkBgmTrack){
-  walkBgmTrack=track;walkBgmAudio.src=stageBgmSource(track);walkBgmAudio.load();
+  walkBgmTrack=track;walkBgmAudio.src=locationBgmSource({stageId:track,buildingId:requestedWalkBuildingId});walkBgmAudio.load();
  }
  try{
   await walkBgmAudio.play();
