@@ -397,7 +397,7 @@ function animate(){
  slideVelocityX=gravitySlide.velocityX;slideVelocityZ=gravitySlide.velocityZ;
  const slideTargetX=clamp(forestMotion.x+gravitySlide.dx,0,cols*size),slideTargetZ=clamp(forestMotion.z+gravitySlide.dz,0,rows*size);
  const slideForest=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
- const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,swimming:wasSwimming});
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,swimming:wasSwimming,contact:baseLayer3Contact});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
