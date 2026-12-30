@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "design_registered_not_runtime_verified",
+  "gravityMps2": 9.81,
+  "materialReferences": [
+    "WOOD_DARK_OAK",
+    "METAL_DARK_IRON",
+    "METAL_STEEL"
+  ],
+  "rules": {
+    "massKg": "component.volumeM3 * material.physical.density",
+    "gravity": "apply only to detached dynamic rigid bodies",
+    "collision": "static until detached; update collision on break",
+    "damage": "attack impulse and damage -> material resistance -> component health -> joint fracture",
+    "performance": "nearby active rigid bodies only; distant fragments sleep or despawn without deleting persistent broken state"
+  },
+  "materials": {
+    "WOOD_DARK_OAK": {
+      "failureMode": "splinter_and_fracture",
+      "hardnessScale": 0.7,
+      "fractureImpulseNs": 90,
+      "healthPerM3": 600
+    },
+    "METAL_DARK_IRON": {
+      "failureMode": "bend_then_joint_break",
+      "hardnessScale": 1.8,
+      "fractureImpulseNs": 600,
+      "healthPerM3": 2100
+    },
+    "METAL_STEEL": {
+      "failureMode": "bend_then_joint_break",
+      "hardnessScale": 2,
+      "fractureImpulseNs": 750,
+      "healthPerM3": 2600
+    }
+  },
+  "actions": [
+    "impact",
+    "damage",
+    "fracture",
+    "detach",
+    "fall",
+    "land",
+    "settle"
+  ],
+  "assemblies": [
+    {
+      "id": "FIELD_WOOD_FENCE_ASSY_V1",
+      "materialId": "WOOD_DARK_OAK",
+      "components": [
+        "post",
+        "rail",
+        "joint"
+      ],
+      "state": [
+        "intact",
+        "damaged",
+        "broken",
+        "fallen"
+      ]
+    },
+    {
+      "id": "FIELD_IRON_FENCE_ASSY_V1",
+      "materialId": "METAL_DARK_IRON",
+      "components": [
+        "post",
+        "bar",
+        "joint"
+      ],
+      "state": [
+        "intact",
+        "bent",
+        "broken",
+        "fallen"
+      ]
+    }
+  ],
+  "notes": "Provisional gameplay thresholds, not measured real-world structural engineering. GLB generation, registry approval and runtime integration pending."
+}
