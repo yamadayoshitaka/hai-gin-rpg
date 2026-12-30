@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "DEV2_STAGE_BGM_BINDINGS",
+  "status": "provisional",
+  "stages": [
+    {
+      "id": "ERINDOR_FIELD",
+      "bgmId": "BGM_FIELD"
+    },
+    {
+      "id": "ERINDOR_COAST",
+      "bgmId": "BGM_COAST"
+    },
+    {
+      "id": "ERINDOR_SNOW",
+      "bgmId": "BGM_SNOW"
+    }
+  ],
+  "note": "Provisional stage IDs for DEV2 walking viewer; do not override future authoritative stage registry."
+}
