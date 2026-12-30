@@ -36,3 +36,10 @@ test('empty road draft cannot masquerade as a successful inspection manifest',()
  const registry={items:[{id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'}]};
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(blank,{columns:40,rows:20,sectorSize:256},registry),/at least one road/);
 });
+
+test('inspection rejects invalid IDs and unsafe registered guardrail pitch',()=>{
+ const world={columns:40,rows:20,sectorSize:256},draft=addRoadDraft(blank,road);
+ const item={id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'};
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(draft,world,{items:[item]},' '),/invalid guardrail asset ID/);
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(draft,world,{items:[{...item,designPitchM:0.01}]}),/below safe inspection minimum/);
+});
