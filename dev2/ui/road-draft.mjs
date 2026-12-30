@@ -35,7 +35,7 @@ export function roadDraftToWorld(draft,sectorWidthM,sectorHeightM){
 
 export function roadDraftToCanonicalWorld(draft,world){
  validateRoadDraft(draft);
- if(!world||world.columns!==40||world.rows!==20||!Number.isFinite(world.sectorSize)||world.sectorSize<=0)throw Error('invalid canonical world');
+ if(!world||world.columns!==40||world.rows!==20||!Number.isFinite(world.sectorSize)||world.sectorSize!==256)throw Error('invalid canonical world: expected 256m sectors');
  return roadDraftToWorld(draft,world.sectorSize,world.sectorSize);
 }
 
