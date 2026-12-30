@@ -26,9 +26,13 @@ export function applyLayer3Patch(bases,registry,request,{baseSha256,registrySha2
  const eligible=new Set(editableTopAssets(bases,registry).map(i=>i.id));
  const byBase=new Map(bases.basePlacements.map((b,i)=>[b.basePlacementId,i]));
  const used=new Set(bases.basePlacements.flatMap(b=>b.surfaceObjectPlacements.map(s=>s.placementId)));
+ const touched=new Set();
  const next={...bases,basePlacements:bases.basePlacements.slice()},changed=new Set();
  for(const op of request.operations){
   if(!plain(op)||!validId(op.basePlacementId)||!validId(op.placementId))throw Error('不正な配置ID');
+  const operationKey=JSON.stringify([op.basePlacementId,op.placementId]);
+  if(touched.has(operationKey))throw Error('同一配置IDへの複数操作は禁止（保存後に再編集してください）');
+  touched.add(operationKey);
   const i=byBase.get(op.basePlacementId);if(i===undefined)throw Error('未登録ベース');
   const base=next.basePlacements[i];
   if(!changed.has(i)){next.basePlacements[i]={...base,surfaceObjectPlacements:base.surfaceObjectPlacements.slice()};changed.add(i);}
