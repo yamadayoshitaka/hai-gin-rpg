@@ -158,10 +158,13 @@ const railBrokenMaterials=new Map();
 const detachedRailParts=[];
 function stepDetachedRailParts(dt){
  for(const body of detachedRailParts){if(body.settled)continue;
-  body.velocityY-=9.81*dt;body.mesh.position.y+=body.velocityY*dt;
+  // F=mg, a=F/m; mass controls impulse response and friction, not free-fall acceleration.
+  const gravityForceN=body.massKg*9.81;
+  body.velocityY-=gravityForceN/body.massKg*dt;
+  body.mesh.position.y+=body.velocityY*dt;
   body.mesh.rotation.x+=body.spin*dt;
   const floor=safeHeight(body.mesh.position.x,body.mesh.position.z)+body.clearance;
-  if(body.mesh.position.y<=floor){body.mesh.position.y=floor;body.velocityY=0;body.settled=true;}
+  if(body.mesh.position.y<=floor){body.mesh.position.y=floor;body.velocityY=0;body.settled=true;body.mesh.rotation.x=0;}
  }
 }
 
@@ -192,7 +195,12 @@ function damageRailMaterial(){
  detached.castShadow=true;detached.receiveShadow=true;
  // Reuse the registered material mesh rather than inventing an unregistered debris asset.
  scene.add(detached);
- detachedRailParts.push({mesh:detached,velocityY:0,spin:.6,clearance:.08,settled:false});
+ const bounds=new THREE.Box3().setFromObject(detached),dimensions=new THREE.Vector3();bounds.getSize(dimensions);
+ const materialName=String(part.material?.name||'').toLowerCase();
+ const densityKgM3=/rubber|ゴム/.test(materialName)?1100:/steel|iron|metal|鉄|鋼/.test(materialName)?7850:/stone|石/.test(materialName)?2400:650;
+ const massKg=Math.max(.05,dimensions.x*dimensions.y*dimensions.z*densityKgM3*.45);
+ detached.userData.physics={massKg,densityKgM3,gravityMps2:9.81,collision:'terrain',state:'dynamic',materialId:part.userData.materialId};
+ detachedRailParts.push({mesh:detached,massKg,velocityY:0,spin:.6,clearance:.08,settled:false});
  part.setMatrixAt(nearest,new THREE.Matrix4().makeScale(0,0,0));part.instanceMatrix.needsUpdate=true;
  broken.materialIds.push(part.userData.materialId);railBrokenMaterials.set(nearest,broken);
  p.destroyed=railMeshParts.every(m=>broken.materialIds.includes(m.userData.materialId));
