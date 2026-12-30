@@ -117,7 +117,14 @@ for(const id of snowMaterialIds){
  if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
 }
 // Dynamic snow tint follows the actual day/night cycle; avoid per-frame material uploads.
+// Keep the fourth visual layer separate from collision, object IDs and terrain geometry.
 const terrainSnowBaseColors=mats.map(m=>m.color.clone());
+const terrainSnowCoverageByMaterial=materialIds.map(id=>
+ /WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id)?0:
+ /SNOW|ICE|雪/i.test(id)?1:
+ /ROAD|PAVEMENT|STONE|道|石畳/i.test(id)?terrainSnowCoverage*.45:
+ terrainSnowCoverage
+);
 let lastSnowDaylight=-1;
 function updateSnowLighting(daylight){
  if(Math.abs(daylight-lastSnowDaylight)<.025)return;
@@ -127,7 +134,7 @@ function updateSnowLighting(daylight){
   const id=materialIds[i];
   if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
   if(/SNOW|雪/i.test(id))mats[i].color.copy(tint);
-  else if(terrainSnowCoverage>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverage*.55);
+  else if(terrainSnowCoverageByMaterial[i]>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverageByMaterial[i]);
  }
  footprintSnow.copy(tint);
 }
@@ -451,7 +458,7 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  // snow-surface materials can receive visible footprints.
  const cellX=Math.floor(px/size),cellZ=Math.floor(pz/size);
  const surfaceId=surfaceIds[cellZ]?.[cellX];
- if(typeof surfaceId!=='string'||(!/SNOW|ICE|雪/i.test(surfaceId)&&terrainSnowCoverage<.3)||/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(surfaceId))return;
+ if(typeof surfaceId!=='string'||(terrainSnowCoverageByMaterial[materialIds.indexOf(surfaceId)]??0)<.3)return;
  // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
  const supportNormal=normalAt(px,pz);
  if(!supportNormal||supportNormal[1]<.68)return;
