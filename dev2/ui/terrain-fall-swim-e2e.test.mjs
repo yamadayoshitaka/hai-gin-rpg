@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {sweepCapsule,stepGroundVertical,capsuleSupport} from './terrain-capsule-physics.mjs';
+import {baseSupportTransition,carrySlideMomentum} from './base-contact-physics.mjs';
+import {shouldEnterSwimming} from './terrain-swim-transition.mjs';
+import {stepDive} from './terrain-dive.mjs';
+import {stepWaterVitals} from './water-vitals.mjs';
+const dt=1/60;
+const cliff=x=>x<0?12:0;
+const support=capsuleSupport(cliff,-1,0);
+let y=support,velocity=0,fallStartY=null,hp=100;
+const sweep=sweepCapsule({x:-1,z:0,y,targetX:1,targetZ:0,height:cliff,normalAt:()=>[0,1,0]});
+assert.ok(sweep.x>.5,'capsule can pass a downward cliff ledge');
+assert.ok(baseSupportTransition({feetY:y,supportY:sweep.supportY}).airborne,'cliff removes foot support');
+const carried=carrySlideMomentum({velocityX:2,velocityZ:0,dt,airborne:true});
+assert.ok(carried.dx>0,'fall retains slope horizontal momentum');
+let landed=false;
+for(let i=0;i<240;i++){
+ const step=stepGroundVertical({y,velocity,fallStartY,supportY:sweep.supportY,dt,hp});
+ y=step.y;velocity=step.velocity;fallStartY=step.fallStartY;hp=step.hp;
+ if(step.landed){landed=true;break;}
+}
+assert.ok(landed,'fall reaches ground');
+assert.ok(Math.abs(y-sweep.supportY)<1e-5,'feet rest on canonical support');
+assert.ok(hp<100,'long fall applies damage');
+const waterY=5,terrainY=0,neckHeightM=1.5;
+assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:12,neckHeightM}),false,'fall above sea is not swimming');
+assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:3.5,neckHeightM}),true,'neck crossing sea surface enters swimming');
+let diveY=3.5,diveVelocity=-3;
+for(let i=0;i<90;i++){
+ const step=stepDive({y:diveY,velocity:diveVelocity,terrainY,waterY,neckHeightM,dt,diving:false,swimming:true});
+ diveY=step.y;diveVelocity=step.velocity;
+}
+assert.ok(diveY>=terrainY+.15,'buoyancy never penetrates seabed');
+assert.ok(diveY<=waterY,'buoyancy remains in water');
+let vitals={stamina:100,hp:100,air:30,underwaterSeconds:0};
+for(let i=0;i<30;i++)vitals=stepWaterVitals(vitals,{dt:1,swimming:true,submerged:true});
+assert.equal(vitals.hp,0,'30 seconds continuously submerged causes drowning');
+assert.equal(vitals.air,0);
+let recovered=stepWaterVitals({stamina:60,hp:100,air:20,underwaterSeconds:10},{dt:1,swimming:true,submerged:false});
+assert.equal(recovered.air,30,'surfacing resets breath clock');
+assert.equal(shouldEnterSwimming({waterY:1,terrainY:0,avatarY:0,neckHeightM}),false,'shallow shoreline cannot swim');
+console.log('T04/T05 cliff, fall, landing, swim, buoyancy and drowning E2E passed');
