@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "source": {
+    "path": "data/map-studio/objects.json",
+    "blob": "5f9d85f9ed63ddab5dcf2d5921d42e053b2517e2"
+  },
+  "items": [
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "name": "広葉樹（新形状・未合格）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/candidate.json",
+      "candidateRevision": "b8c751ff8ccbf61924c4df5515d97b1d87d2a1f66238791a5ee7c4f8bd09812f",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "CI prototype only; visual and mobile reviews pending"
+      },
+      "dimensions": {
+        "species": "broadleaf",
+        "height_m": 12,
+        "crown_width_m": 8,
+        "trunk_diameter_m": 0.55,
+        "clear_stem_m": 3
+      },
+      "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE/far.png"
+      },
+      "source": "dev2-volumetric-trees.yml",
+      "temporaryApproval": true,
+      "placementReady": true,
+      "photorealApproved": false
+    },
+    {
+      "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "name": "針葉樹（新形状・未合格）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "candidateModel": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/candidate.json",
+      "candidateRevision": "64dbe5bf464751be7a59f6907a012827ca600854e8321551aabc9358404ef080",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "CI prototype only; visual and mobile reviews pending"
+      },
+      "dimensions": {
+        "species": "conifer",
+        "height_m": 16,
+        "crown_width_m": 5.5,
+        "trunk_diameter_m": 0.45,
+        "clear_stem_m": 2
+      },
+      "visualReview": "pending",
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/near.png",
+        "mid": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/mid.png",
+        "far": "unified/engine/candidates/NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE/far.png"
+      },
+      "source": "dev2-volumetric-trees.yml",
+      "temporaryApproval": true,
+      "placementReady": true,
+      "photorealApproved": false
+    },
+    {
+      "id": "NATURE_OAK_THICKET_BRANCHING_V2",
+      "name": "低木（新設計・秋色の多幹広葉樹）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "vegetation",
+      "placementRole": "natural_object",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "viewerEnabled": true,
+      "registrationReady": false,
+      "visualReview": "pending",
+      "behaviorVerification": "review_required",
+      "candidateModel": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+      "candidateMetadata": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/candidate.json",
+      "candidateRevision": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+      "activeRevision": null,
+      "photorealRevisionCycle": 4,
+      "photorealRevisionLimit": 5,
+      "photorealRevisionState": "review_required",
+      "qualityReview": {
+        "photorealistic": true,
+        "geometry": true,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "docs/design/review-batches/20261227-redesign/vegetation-attempt4-tangent-contact.jpg"
+      },
+      "dimensions": {
+        "width": 1.201,
+        "depth": 1.276,
+        "height": 1.265
+      },
+      "collision": {
+        "type": "none",
+        "walkable": false
+      },
+      "candidateLodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near.glb",
+          "sha256": "621ff9bcea05da3cb1b55c8c94ce9e8fae830042120996c5fdfd7b74db178737",
+          "triangles": 10800,
+          "bytes": 3573032
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid.glb",
+          "sha256": "6cbf4ca0ab564c79ef722be84af52f43d4f0292e26c86ee91e1ca6fa3e2494e5",
+          "triangles": 3160,
+          "bytes": 1104792
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far.glb",
+          "sha256": "5bc64930c5bf2096272e6ddc3c82b03f0216cf0df040f9ce196782df9280e1d1",
+          "triangles": 1360,
+          "bytes": 371908
+        }
+      },
+      "reviewImages": {
+        "near": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/near-front.jpg",
+        "mid": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/mid-front.jpg",
+        "far": "unified/engine/candidates/NATURE_OAK_THICKET_BRANCHING_V2/attempt4-tangent/far-front.jpg"
+      },
+      "materialSource": "https://ambientcg.com/view?id=LeafSet030",
+      "materialLicense": "CC0-1.0",
+      "redesignOf": "NATURE_REBUILD_SHRUB_REVISION",
+      "temporaryApproval": true,
+      "placementReady": true,
+      "photorealApproved": false
+    },
+    {
+      "id": "P1_DEAD_TREE_V1",
+      "name": "WORLD_TILE_DEAD_TREE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_DEAD_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_FALLEN_TREE_V1",
+      "name": "WORLD_TILE_FALLEN_TREE（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_FALLEN_TREE_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "P1_STUMP_V1",
+      "name": "WORLD_TILE_STUMP（仮）",
+      "categoryId": "map_tile",
+      "assetType": "terrain_surface",
+      "status": "candidate",
+      "active": true,
+      "approved": false,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "modelAvailability": "verified",
+      "sourceReviewStatus": "rejected_after_revision",
+      "photorealApproved": false,
+      "surface": {
+        "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb"
+      },
+      "candidateModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "activeModel": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb",
+      "lodModels": {
+        "near": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_near.glb"
+        },
+        "mid": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_mid.glb"
+        },
+        "far": {
+          "repoPath": "dev2-modules/objects/map-tiles/temporary-glb/P1_STUMP_V2_REDESIGN_far.glb"
+        }
+      },
+      "collision": {
+        "type": "mesh",
+        "walkable": true
+      }
+    },
+    {
+      "id": "COMMON_TERRAIN_BASE_V2",
+      "name": "マップチップ共通ベース（4m・共有頂点）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_base",
+      "placementRole": "terrain_foundation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "temporaryApproval": false,
+      "placementReady": false,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "photorealApproved": false,
+      "visualReview": "pending",
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "unit": "m",
+        "height": "variable"
+      },
+      "geometry": {
+        "generator": "dev2-modules/objects/map-studio/erindor-terrain-base.mjs",
+        "export": "terrainPatchBase",
+        "cellSizeM": 4,
+        "sharedVertices": true,
+        "variableCornerHeights": true,
+        "boundaryFaces": true,
+        "bottomFace": true,
+        "collision": true
+      },
+      "layers": {
+        "base": "shared terrain mesh",
+        "surface": "separate PBR material",
+        "objects": "separate 3D assets"
+      },
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_BASE_V2.glb",
+      "qualityReview": {
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": null
+      },
+      "notes": "4m共通GLB登録済み。面別2D多層スタックJSON仕様追加。実GLBの面UV対応・ランタイム合成・環境/物理/破壊接続は未実装、公開未検証。",
+      "modelAvailability": "verified",
+      "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
+      "layerImplementationStatus": "schema_only"
+    },
+    {
+      "id": "COMMON_TERRAIN_LAYERED_V1",
+      "name": "面別UV共通地形ベース（可変サイズ・試作）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "terrain_base",
+      "placementRole": "terrain_foundation",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "registrationReady": false,
+      "viewerEnabled": true,
+      "photorealApproved": false,
+      "modelAvailability": "verified",
+      "candidateModel": "map-tiles/common-terrain-base/COMMON_TERRAIN_LAYERED_V1.glb",
+      "generator": "map-tiles/common-terrain-base/build-face-uv-glb.py",
+      "faceLayerSchema": "map-tiles/common-terrain-base/face-layer-stack.schema.json",
+      "faceLayerRuntime": "map-tiles/common-terrain-base/face-layer-runtime.mjs",
+      "dimensions": {
+        "width": 4,
+        "depth": 4,
+        "height": 1,
+        "unit": "m",
+        "variable": true
+      },
+      "qualityReview": {
+        "geometry": true,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "GitHub GLB blob 26246ada1d1126d47a7df919fd8afa5ad28b43bf; 6 outward UV meshes + six independent preview materials; browser rendering not verified."
+      },
+      "notes": "Six-face UV GLB; provisional DEV2 inspection placement only. Formal approval remains false; PBR, collision, mobile and world integration pending."
+    },
+    {
+      "id": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "name": "崖・岩盤",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_COAST_INLAND_V1",
+      "name": "海岸砂礫",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "name": "森林床",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_ROCK_V1",
+      "name": "草地・露岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/grass_rock_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/grass_rock_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/grass_rock_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
+      "name": "山岳礫地",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/mountain_pass_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_PLATEAU_V1",
+      "name": "高原土草",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/plateau_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/plateau_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/plateau_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_ROAD_GRAVEL_V1",
+      "name": "砂利道",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/road_gravel_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/road_gravel_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/road_gravel_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_SNOW_ROCK_V1",
+      "name": "雪・露岩",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/snow_rock_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/snow_rock_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/snow_rock_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_RIVERBED_V1",
+      "name": "濡れた河床",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/riverbed_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/riverbed_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/riverbed_roughness.webp"
+      },
+      "source": "ChatGPT ImageGen; derived PBR; seam-test only",
+      "textureResolution": 512,
+      "materialOnly": true
+    },
+    {
+      "id": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "name": "草原・土",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/grass_albedo.png",
+        "normal": "map-tiles/terrain-pbr/grass_normal.png",
+        "roughness": "map-tiles/terrain-pbr/grass_roughness.png"
+      },
+      "source": "existing registered grass/soil PBR paths",
+      "textureResolution": 1024,
+      "materialOnly": true
+    },
+    {
+      "id": "FIELD_GUARDRAIL_001",
+      "name": "街道ガードレール（構造試作・未承認）",
+      "categoryId": "object",
+      "domain": "object",
+      "placementRole": "road_guardrail",
+      "active": false,
+      "status": "candidate",
+      "approved": false,
+      "photorealApproved": false,
+      "registrationReady": false,
+      "placementReady": false,
+      "publicationAllowed": false,
+      "viewerEnabled": true,
+      "candidateModel": "generated/FIELD_GUARDRAIL_001/candidate.glb",
+      "candidateMetadata": "generated/FIELD_GUARDRAIL_001/candidate.json",
+      "visualReview": "pending",
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "Generated structural prototype; no real-world visual, device or placement approval"
+      },
+      "source": "generated/FIELD_GUARDRAIL_001/request.json"
+    },
+    {
+      "id": "ERD_SURFACE_SAND",
+      "name": "砂浜・砂地",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/coast_inland_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/coast_inland_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/coast_inland_roughness.webp"
+      },
+      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
+      "textureResolution": 512,
+      "materialOnly": true,
+      "aliasOf": "DEV2_SURFACE_COAST_INLAND_V1"
+    },
+    {
+      "id": "ERD_SURFACE_ROCK",
+      "name": "岩盤",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/cliff_slope_roughness.webp"
+      },
+      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
+      "textureResolution": 512,
+      "materialOnly": true,
+      "aliasOf": "DEV2_SURFACE_CLIFF_SLOPE_V1"
+    },
+    {
+      "id": "ERD_SURFACE_FOREST_FLOOR",
+      "name": "森林床",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/erindor-v1/forest_grass_albedo.webp",
+        "normal": "map-tiles/terrain-pbr/erindor-v1/forest_grass_normal.webp",
+        "roughness": "map-tiles/terrain-pbr/erindor-v1/forest_grass_roughness.webp"
+      },
+      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
+      "textureResolution": 512,
+      "materialOnly": true,
+      "aliasOf": "DEV2_SURFACE_FOREST_GRASS_V1"
+    },
+    {
+      "id": "ERD_SURFACE_GRASSLAND",
+      "name": "草原",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "pbr_surface",
+      "status": "candidate",
+      "temporaryApproval": true,
+      "approved": false,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": false,
+      "active": false,
+      "pbrMaps": {
+        "baseColor": "map-tiles/terrain-pbr/grass_albedo.png",
+        "normal": "map-tiles/terrain-pbr/grass_normal.png",
+        "roughness": "map-tiles/terrain-pbr/grass_roughness.png"
+      },
+      "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
+      "textureResolution": 1024,
+      "materialOnly": true,
+      "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1"
+    }
+  ]
+}
