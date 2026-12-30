@@ -20,6 +20,9 @@ if(apply){
  const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
  if(git('rev-parse','--show-toplevel')!==root.replace(/\/$/, '')||git('branch','--show-current')!=='dev2-objects')throw Error('dev2-objects作業ツリー以外では適用不可');
  if(git('status','--porcelain','--',baseRel,registryRel))throw Error('正本/登録マスタに未コミット変更あり。適用不可');
+ // A save must not be applied over a detached or diverged working tree.
+ if(git('rev-parse','--is-shallow-repository')==='true')throw Error('shallow checkoutでは正本保存不可');
+ if(git('status','--porcelain','--untracked-files=no').split('\n').some(line=>line&& !line.endsWith(' '+baseRel)&&!line.endsWith(' '+registryRel)))throw Error('他の追跡ファイルに未コミット変更あり。正本保存を中止');
  const temporary=basePath+'.'+randomUUID()+'.tmp';
  try{
   writeFileSync(temporary,next,{flag:'wx'});
