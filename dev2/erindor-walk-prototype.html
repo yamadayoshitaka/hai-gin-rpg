@@ -299,6 +299,7 @@ async function buildRegisteredRoads(){
   if(!guardrailItem||!guardrailItem.placementReady||!(guardrailItem.temporaryApproval||guardrailItem.approved))throw Error('ガードレール未登録・未承認: '+road.id);
   if(!guardrailGroups.has(guardrailItem.id))guardrailGroups.set(guardrailItem.id,{item:guardrailItem,instances:[]});
   if(!Array.isArray(road.centerline)||road.centerline.length<2||!(road.widthM>0))throw Error('街道形状不正: '+road.id);
+  if(!road.centerline.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))throw Error('街道座標不正: '+road.id);
   for(let k=1;k<road.centerline.length;k++){
    const a=road.centerline[k-1],b=road.centerline[k],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
    if(len<.01)continue;
