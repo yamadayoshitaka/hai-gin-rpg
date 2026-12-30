@@ -75,3 +75,12 @@ test('3D draft checks provisional registration and placement budget before GLB l
  const load=viewer.indexOf('const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template');
  assert.ok(manifest>=0&&load>manifest,'manifest and load order');
 });
+
+test('road preview remains inspection-only and cannot bypass formal publication gate',()=>{
+ const editor=readFileSync(new URL('../dev2/road-draft-editor.html',import.meta.url),'utf8');
+ const viewer=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+ assert.match(editor,/正式な2D正本保存・公開3Dへの反映は行いません/);
+ assert.match(viewer,/仮承認検査のみ/);
+ assert.match(viewer,/const manifest=roadDraftToGuardrailInspectionManifest/);
+ assert.doesNotMatch(editor,/fetch\([^\n]*method:\s*['"]POST/);
+});
