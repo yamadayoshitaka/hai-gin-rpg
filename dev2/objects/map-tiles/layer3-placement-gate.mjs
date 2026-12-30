@@ -10,10 +10,14 @@ export function validateLayer3Placement({placement,objectRegistry,motionRegistry
  for(const id of actionIds){
   const action=actionRegistry.find(x=>x.id===id);
   if(!action)throw Error('unregistered action: '+id);
-  if(!Array.isArray(action.motionIds)||action.motionIds.length===0)throw Error('action missing real motion assignment: '+id);
-  for(const motionId of action.motionIds){
+  const motionIds=action.motionIds??(action.motionId?[action.motionId]:[]);
+  if(!Array.isArray(motionIds)||motionIds.length===0)throw Error('action missing real motion assignment: '+id);
+  for(const motionId of motionIds){
    const motion=motionRegistry.find(x=>x.id===motionId);
-   if(!motion||typeof motion.glbPath!=='string'||!motion.glbPath.toLowerCase().endsWith('.glb')||motion.verified!==true)throw Error('unverified real motion GLB: '+motionId);
+   const embedded=motion?.verified===true&&typeof motion.glbPath==='string'&&motion.glbPath.toLowerCase().endsWith('.glb');
+   const shared=motion?.verified===true&&motion.actualBoneTracks===true&&motion.exactBoneMatch===true&&typeof motion.rigProfile==='string'&&motion.rigProfile===obj.rigProfile&&typeof motion.clipBinding==='string'&&typeof motion.sourceModule==='string'&&typeof motion.builderModule==='string';
+   if(!embedded&&!shared)throw Error('unverified real motion: '+motionId);
+   if(production&&(motion.approval!=='approved'&&motion.approved!==true))throw Error('motion not approved: '+motionId);
   }
  }
  if(obj.requiresMotion===true&&actionIds.length===0)throw Error('required layer3 motion not assigned');
