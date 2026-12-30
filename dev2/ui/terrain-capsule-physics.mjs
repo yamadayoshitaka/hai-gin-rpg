@@ -9,12 +9,13 @@ export function capsuleSupport(height,x,z,r=.3){
  }
  return y;
 }
-export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg=40,stepM=.35,swimming=false,normalAt=null}){
+export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg=40,stepM=.35,swimming=false,normalAt=null,contact=null}){
  const dist=Math.hypot(targetX-x,targetZ-z),samples=Math.max(1,Math.ceil(dist/(radius*.5)));
  const startSupport=capsuleSupport(height,x,z,radius);
  let sx=x,sz=z,ground=startSupport;
  for(let i=1;i<=samples;i++){
   const nx=x+(targetX-x)*i/samples,nz=z+(targetZ-z)*i/samples;
+  if(contact){const p=contact.sweep(sx,sz,nx,nz);if(Math.hypot(p.x-nx,p.z-nz)>EPS)break;}
   const floor=capsuleSupport(height,nx,nz,radius),step=Math.hypot(nx-sx,nz-sz);
   // Reject a wall/steep uphill penetration, not downward ledges or shoreline descent.
   const delta=floor-ground, limit=Math.tan(maxSlopeDeg*Math.PI/180)*step+EPS;
