@@ -116,6 +116,21 @@ for(const id of snowMaterialIds){
  const material=mats[materialIds.indexOf(id)];
  if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
 }
+// Dynamic snow tint follows the actual day/night cycle; avoid per-frame material uploads.
+const terrainSnowBaseColors=mats.map(m=>m.color.clone());
+let lastSnowDaylight=-1;
+function updateSnowLighting(daylight){
+ if(Math.abs(daylight-lastSnowDaylight)<.025)return;
+ lastSnowDaylight=daylight;
+ const tint=new THREE.Color(0xb1c6dc).lerp(new THREE.Color(0xf1f5f8),daylight);
+ for(let i=0;i<mats.length;i++){
+  const id=materialIds[i];
+  if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
+  if(/SNOW|雪/i.test(id))mats[i].color.copy(tint);
+  else if(terrainSnowCoverage>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverage*.55);
+ }
+ footprintSnow.copy(tint);
+}
 const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
  for(let i=0;i<p.count;i++){
   const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;
@@ -398,6 +413,7 @@ function updateDynamicSky(hour,elapsedSeconds){
  const target=skyNight.clone().lerp(skyDusk,twilight).lerp(skyDay,daylight);
  if(environment.weather==='storm'||environment.background==='overcast')target.lerp(new THREE.Color(0x526273),.65);
  scene.background.copy(target);scene.fog.color.copy(target);
+ updateSnowLighting(daylight);
  skyStars.position.copy(camera.position);skyClouds.position.copy(camera.position);moon.position.copy(camera.position);
  sun.position.set(Math.cos(phase)*1100,solarHeight*1100,Math.sin(phase)*1100);
  sun.intensity=(.02+daylight*1.98)*weatherDef.light;
