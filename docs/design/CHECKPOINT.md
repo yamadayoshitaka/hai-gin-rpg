@@ -1,3 +1,8 @@
+## 2026-12-30 水泳実GLB生成・検査用Actions
+- fe1df66d / b56705b9: .github/workflows/dev2-commander-swim-candidate-glb.yml を新設。既存司令官 master.glb のコピーへ bind_commander_physics_clips.py で swim / swim_tread / dive の実joint-backedクリップを追記し、元メッシュ/スキン/材質/バイナリ維持と3クリップの存在/チャンネルを検査、14日保持の未承認アーティファクトのみ保存。公開処理なし。
+- 前回の人物割当・マスタ整合CI: 52656687030 / 52656708510 / 52656714113 success。正式承認・人物実表示・Pixel8a確認・第3層統合は未完了。
+- 注意: 既存の Publish dev and stage playable previews ワークフローが別SHA 42c7b8d0 で動作中。今回の候補GLBワークフローは公開を行わない。既存ワークフローの実行/公開は別途監査対象。
+
 ## 2026-12-30 公開保留・水泳GLB生成工程の継続
 - 方針: 第3層・地形/物理・水泳/潜水・2D保存→3D反映の統合回帰完了までDEV2正式公開を保留。検査用ビューアの検証と正式公開は分離する。
 - 41400f60: bind_commander_physics_clips.py に swim_tread の実GLBキーフレーム追記処理を実装。元GLBのメッシュ/スキン/材質/既存アニメーション/バイナリを保持する既存ゲートを継続。バッチ未実行のため出力GLBは未確認。
