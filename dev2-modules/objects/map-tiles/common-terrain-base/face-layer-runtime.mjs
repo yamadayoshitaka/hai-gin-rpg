@@ -60,6 +60,8 @@ export function evaluateFaceLayers(config,environment={},state={}) {
   const validated=validateFaceStack(config);
   if (!validObject(environment) || !validObject(state)) throw Error('invalid environment/state');
   const snow=fraction(environment.snowCoverage??0,'snowCoverage');
+  // Snow overlay is visual-only: compute per-face coverage, never mutate terrain physics.
+  const snowBias={top:1,front:.25,right:.25,back:.25,left:.25,bottom:0};
   const wet=fraction(environment.wetness??0,'wetness');
   const faces={};
   for (const face of FACES) {
@@ -77,7 +79,7 @@ export function evaluateFaceLayers(config,environment={},state={}) {
     faces[face]=layers.map(layer=>{
       const response=layer.environmentResponse??{};
       const active=isActive(layer);
-      return {...layer,active,effects:{snowCoverage:response.snow===false?0:snow,wetness:response.wetness===false?0:wet},
+      return {...layer,active,effects:{snowCoverage:response.snow===false?0:layer.layerIndex===4?Math.min(1,snow*(snowBias[face]??0)):snow,wetness:response.wetness===false?0:wet},
         collisionEnabled:active&&layer.collision?.enabled===true,
         walkable:active&&layer.walkable===true};
     });
