@@ -48,3 +48,12 @@ test('audio load failure resets play state and permits retry',()=>{
  assert.match(handler,/walkBgmRequest\+\+/);
  assert.match(handler,/updateWalkBgmTelemetry\(\)/);
 });
+
+test('failed playback clears cached track so retry reloads its source',()=>{
+ const errorStart=html.indexOf("walkBgmAudio.addEventListener('error'");
+ const syncStart=html.indexOf('async function syncWalkBgm',errorStart);
+ const clickStart=html.indexOf("$('walk-bgm-toggle').addEventListener",syncStart);
+ assert.match(html.slice(errorStart,syncStart),/walkBgmTrack=''/);
+ assert.match(html.slice(syncStart,clickStart),/walkBgmTrack=''/);
+ assert.match(html.slice(syncStart,clickStart),/if\(track!==walkBgmTrack\)/);
+});
