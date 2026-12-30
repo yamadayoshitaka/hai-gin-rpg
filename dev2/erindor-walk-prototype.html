@@ -60,6 +60,8 @@ function setWalkStageBgm(stageId=null){
  if(stageId!==null)stageBgmSource(stageId);
  if(activeWalkStageId===stageId)return;
  activeWalkStageId=stageId;
+ // A stage transition exits any previous building; never carry indoor audio across stages.
+ activeWalkBuildingId=null;
  if(walkBgmPlaying)void syncWalkBgm(walkBgmLastX,walkBgmLastZ);
 }
 window.addEventListener('sr:walk-stage-change',event=>{
