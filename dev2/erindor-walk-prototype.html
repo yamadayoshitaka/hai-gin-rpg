@@ -18,7 +18,7 @@ import {stepDive} from './ui/terrain-dive.mjs';
 import {classifyCoastalTerrain} from './ui/terrain-coast-profile.mjs';
 import {compileTerrainLayer,groupTerrainIndices,registeredSurfaceMaps} from './ui/terrain-layer-runtime.mjs';
 import {sweepCapsule,stepGroundVertical,capsuleSupport} from './ui/terrain-capsule-physics.mjs';
-import {slopeGravityStep,baseSurfaceFriction,baseSupportTransition,carrySlideMomentum} from './ui/base-contact-physics.mjs';
+import {slopeGravityStep,baseSurfaceFriction,baseSupportTransition,carrySlideMomentum,classifySlopeLanding} from './ui/base-contact-physics.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
@@ -398,7 +398,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl
 addEventListener('blur',()=>{diveHeld=false});
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
-let slideVelocityX=0,slideVelocityZ=0;
+let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
 let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));commander.traverse(o=>{if(o.isBone&&/^head(?:[._-]?[0-9]+)?$/i.test(o.name)&&!faceReferenceBone)faceReferenceBone=o});avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';const actionAudit=auditCharacterActionBindings(character,actions,clips.map(clip=>clip.name));
  registeredActions=actions.filter(a=>character.requestedActions.includes(a.id));for(const a of registeredActions){if(!a.clipBinding||!actionAudit.ready.includes(a.id))continue;const clip=clips.find(c=>c.name.toLowerCase()===a.clipBinding.toLowerCase());if(clip){const bound=mixer.clipAction(clip);if(a.loop===false){bound.setLoop(THREE.LoopOnce,1);bound.clampWhenFinished=true;}actionClips[a.id]=bound;}}
  if(actionAudit.candidate.length||actionAudit.missingClip.length)console.warn('DEV2 unapproved/missing character motions',actionAudit);characterStatus.textContent=(p245Loaded?'女司令官（検査用身体＋P245頭部）':'女司令官・検査用モデル')+' / 使用可能アクション: '+(Object.keys(actionClips).join('・')||'該当クリップなし（静止表示）');}catch(e){characterStatus.textContent='女司令官読込不可: '+e.message;console.error(e)}function playCommanderAction(id){if(activeAction===id)return;const next=actionClips[id];if(activeAction&&actionClips[activeAction])actionClips[activeAction].fadeOut(.18);if(next)next.reset().fadeIn(.18).play();activeAction=id}
@@ -414,7 +414,7 @@ function animate(){
  if(keys.has('arrowup'))pitch=clamp(pitch+dt*.8,-.65,.95);
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  drawWeather(dt);
- const input=downTimer>0||recoverTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
+ const input=downTimer>0||recoverTimer>0||tumbleTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
  // r28: directional uphill slowdown, stronger air descent and reduced horizontal drift.
  const travel=worldFromInput(input.forward,input.right,viewHeading);
  const travelLength=Math.hypot(travel.x,travel.z);
@@ -470,9 +470,18 @@ function animate(){
   const waterStep=stepDive({y:avatarY,velocity:verticalSpeed,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt,diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0});
   avatarY=waterStep.y;verticalSpeed=waterStep.velocity;fallStartY=null;
  }else{
+  const verticalSpeedBeforeStep=verticalSpeed;
   const r=stepGroundVertical({y:avatarY,velocity:verticalSpeed,fallStartY,supportY:terrainY,dt,hp:currentHP});
   avatarY=r.y;verticalSpeed=r.velocity;fallStartY=r.fallStartY;currentHP=r.hp;
-  if(r.landed){slideVelocityX=0;slideVelocityZ=0;landingTimer=Math.max(.6,actionClips.land?.getClip().duration??0);}
+  if(r.landed){
+   const impact=classifySlopeLanding({normal:normalAt(x,z),impactSpeed:Math.abs(verticalSpeedBeforeStep),friction:baseFriction});
+   if(impact.state==='tumble'||impact.state==='slide'){
+    tumbleTimer=Math.max(tumbleTimer,impact.state==='tumble'?1.6:.8);
+    downTimer=Math.max(downTimer,impact.state==='tumble'?1.4:0);
+   }else if(impact.state==='stagger')landingTimer=Math.max(.8,actionClips.land?.getClip().duration??0);
+   else landingTimer=Math.max(.6,actionClips.land?.getClip().duration??0);
+   if(impact.state!=='tumble'&&impact.state!=='slide'){slideVelocityX=0;slideVelocityZ=0;}
+  }
   if(r.down){downTimer=Math.max(1.4,actionClips.down?.getClip().duration??0);if(currentHP===0)deathCause='fall';}
  }
  // Actual head immersion controls breathing; surface swimming must not drown.
@@ -481,6 +490,7 @@ function animate(){
  let remaining=document.hidden?0:Math.max(0,elapsed);while(remaining>0){const tick=Math.min(remaining,1);waterVitals=stepWaterVitals({...waterVitals,hp:currentHP},{dt:tick,swimming,submerged});currentHP=waterVitals.hp;remaining-=tick;}
  currentHP=waterVitals.hp;
  if(currentHP===0&&deathCause===null)deathCause=submerged?'drown':'other';
+ tumbleTimer=Math.max(0,tumbleTimer-dt);
  const wasDown=downTimer>0;downTimer=Math.max(0,downTimer-dt);recoverTimer=Math.max(0,recoverTimer-dt);if(wasDown&&downTimer===0&&currentHP>0)recoverTimer=Math.max(.6,actionClips.recover?.getClip().duration??0);
  landingTimer=Math.max(0,landingTimer-dt);
  const h=avatarY;
