@@ -50,14 +50,20 @@ const walkBgmTracks=Object.freeze({
  field:'../assets/audio/battle/forest.ogg'
 });
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;
-let walkBgmPlaying=false,walkBgmTrack='';
-function chooseWalkBgm(){
+let walkBgmPlaying=false,walkBgmTrack='',walkBgmSector='';
+function chooseWalkBgm(px,pz){
  if(environment.season==='winter'||environment.weather==='snow')return 'snow';
+ // The current registered top-surface material determines coastal ambience.
+ if(Number.isFinite(px)&&Number.isFinite(pz)){
+  const ix=Math.floor(px/size),iz=Math.floor(pz/size);
+  const id=surfaceIds[iz]?.[ix]||'';
+  if(/COAST|BEACH|SHORE|SAND|海岸|砂浜/i.test(id))return 'coast';
+ }
  return 'field';
 }
-async function syncWalkBgm(){
+async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying)return;
- const track=chooseWalkBgm();
+ const track=chooseWalkBgm(px,pz);
  if(track!==walkBgmTrack){
   walkBgmTrack=track;walkBgmAudio.src=walkBgmTracks[track];walkBgmAudio.load();
  }
@@ -730,6 +736,11 @@ function animate(){
  }
  const [sx,sz]=sectorAt(x,z);
  const currentSector=sectors.find(s=>s.index[0]===sx&&s.index[1]===sz)?.id||'未定義';
+ // Change tracks only when entering a new sector; never restart audio each frame.
+ if(walkBgmPlaying&&walkBgmSector!==currentSector){
+  walkBgmSector=currentSector;
+  if(chooseWalkBgm(x,z)!==walkBgmTrack)void syncWalkBgm(x,z);
+ }
  $('position').textContent='位置: '+x.toFixed(0)+'m / '+z.toFixed(0)+'m　標高 '+h.toFixed(0)+'m　区画 '+currentSector;
  const directionStatus=$('direction-status');
  const label=(swimming?'バタ足泳ぎ / ':'')+'視点 '+bearingLabel(viewHeading)+' / 身体 '+bearingLabel(bodyHeading)+' / '+currentSector;
