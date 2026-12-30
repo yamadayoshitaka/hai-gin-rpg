@@ -31,3 +31,8 @@ test('inspection manifest estimates GLB load and rejects excessive placement bef
  const long={...road,centerline:[{x:0,z:0},{x:40,z:0}]};
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,long),world,registry),/exceeds 2400/);
 });
+
+test('empty road draft cannot masquerade as a successful inspection manifest',()=>{
+ const registry={items:[{id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'}]};
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(blank,{columns:40,rows:20,sectorSize:256},registry),/at least one road/);
+});
