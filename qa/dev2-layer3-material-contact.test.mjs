@@ -21,3 +21,10 @@ test('removal is isolated by component and material identity',()=>{
 test('missing registered dimensions rejected',()=>{
  assert.throws(()=>createLayer3ContactRuntime().registerTree({item:{id:'x'},x:0,z:0,scale:1}));
 });
+
+test('large registered collider is found beyond adjacent grid cells',()=>{
+ const r=createLayer3ContactRuntime();
+ r.registerTree({item,x:0,z:0,scale:60,identity:id('large')});
+ const p=r.sweep(31,0,25,0);
+ assert.ok(Math.hypot(p.x,p.z)>=30.35-1e-8);
+});
