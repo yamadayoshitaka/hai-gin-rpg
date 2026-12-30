@@ -425,8 +425,7 @@
       "registrationStatus": "unapproved_motion_candidate",
       "temporaryInspectionAllowed": true,
       "motionSource": "characters/commander-female.glb",
-      "motionBuildReport": "characters/commander-motion-report.json",
-      "motionId": "swim"
+      "motionBuildReport": "characters/commander-motion-report.json"
     },
     {
       "id": "drown",
@@ -454,21 +453,7 @@
       "registrationStatus": "unapproved_motion_candidate",
       "temporaryInspectionAllowed": true,
       "motionSource": "characters/commander-female.glb",
-      "motionBuildReport": "characters/commander-motion-report.json",
-      "motionId": "dive"
-    },
-    {
-      "id": "swim_tread",
-      "label": "立ち泳ぎ",
-      "category": "locomotion",
-      "requestedState": null,
-      "clipBinding": "swim_tread",
-      "motionId": "swim_tread",
-      "loop": true,
-      "candidateOnly": true,
-      "contactVerified": false,
-      "temporaryInspectionAllowed": true,
-      "registrationStatus": "unapproved_motion_candidate"
+      "motionBuildReport": "characters/commander-motion-report.json"
     }
   ],
   "policy": {

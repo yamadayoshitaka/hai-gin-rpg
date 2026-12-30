@@ -44,8 +44,7 @@
         "queueLimit": 3,
         "allowMovement": true,
         "waitForPreviousClip": true
-      },
-      "duration": 0.85
+      }
     },
     {
       "id": "slash_diag",
@@ -61,8 +60,7 @@
         "queueLimit": 3,
         "allowMovement": true,
         "waitForPreviousClip": true
-      },
-      "duration": 0.9
+      }
     },
     {
       "id": "thrust",
@@ -78,8 +76,7 @@
         "queueLimit": 3,
         "allowMovement": true,
         "waitForPreviousClip": true
-      },
-      "duration": 0.75
+      }
     }
   ],
   "requirements": {

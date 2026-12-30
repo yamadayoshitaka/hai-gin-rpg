@@ -772,52 +772,7 @@
         "seams": false,
         "mobilePerformance": false,
         "evidence": "Existing 3-mesh 3-material near/mid/far GLB; provisional 2D draft inspection only. Formal visual, seam, collision and Pixel device acceptance pending."
-      },
-      "collisionComponents": [
-        {
-          "componentId": "rail-post-provisional",
-          "materialId": "timber-oak",
-          "shape": "registered_guardrail_post_radius",
-          "radiusM": 0.22,
-          "approval": "provisional",
-          "contactVerified": false
-        },
-        {
-          "componentId": "rail-crossbar-provisional",
-          "materialId": "timber-oak",
-          "shape": "registered_guardrail_crossbar_radius",
-          "radiusM": 0.18,
-          "approval": "provisional",
-          "contactVerified": false
-        }
-      ]
-    },
-    {
-      "id": "ERD_FOREST_TEXTURE_CLUSTER_V1",
-      "name": "軽量テクスチャ森（広域配置）",
-      "categoryId": "map_tile",
-      "domain": "map_tile",
-      "assetType": "procedural_foliage_cluster",
-      "active": true,
-      "status": "provisional",
-      "approved": false,
-      "temporaryApproval": true,
-      "placementReady": true,
-      "viewerEnabled": true,
-      "renderProfile": "crossed_alpha_foliage_instanced_v1",
-      "dimensions": {
-        "height_m": 12,
-        "crown_width_m": 8,
-        "trunk_diameter_m": 0.4
-      },
-      "collisionComponents": [
-        {
-          "componentId": "trunk",
-          "materialId": "timber-oak",
-          "shape": "registered_trunk_radius",
-          "approval": "provisional"
-        }
-      ]
+      }
     }
   ]
 }
