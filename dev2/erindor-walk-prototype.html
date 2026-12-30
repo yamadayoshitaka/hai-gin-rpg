@@ -465,12 +465,14 @@ function animate(){
  // T04: support loss causes continuous fall; no per-frame height snap after a ledge.
  if(avatarY===null)avatarY=swimming?waterSurfaceY-faceHeight+.12:terrainY;
  if(swimming){
+  // Water dynamics take over from airborne tangential slide; never carry ground friction into swimming.
+  slideVelocityX=0;slideVelocityZ=0;
   const waterStep=stepDive({y:avatarY,velocity:verticalSpeed,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt,diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0});
   avatarY=waterStep.y;verticalSpeed=waterStep.velocity;fallStartY=null;
  }else{
   const r=stepGroundVertical({y:avatarY,velocity:verticalSpeed,fallStartY,supportY:terrainY,dt,hp:currentHP});
   avatarY=r.y;verticalSpeed=r.velocity;fallStartY=r.fallStartY;currentHP=r.hp;
-  if(r.landed)landingTimer=Math.max(.6,actionClips.land?.getClip().duration??0);
+  if(r.landed){slideVelocityX=0;slideVelocityZ=0;landingTimer=Math.max(.6,actionClips.land?.getClip().duration??0);}
   if(r.down){downTimer=Math.max(1.4,actionClips.down?.getClip().duration??0);if(currentHP===0)deathCause='fall';}
  }
  // Actual head immersion controls breathing; surface swimming must not drown.
