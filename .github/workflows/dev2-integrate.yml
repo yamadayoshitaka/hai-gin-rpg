@@ -24,6 +24,7 @@ on:
       - 'dev2-modules/objects/object-graph-ui.test.mjs'
       - 'dev2-modules/objects/object-graph.test.mjs'
       - 'dev2-modules/objects/unified/engine/verify_artifacts.py'
+      - 'dev2-modules/objects/unified/engine/bind_commander_physics_clips.py'
       - 'dev2-modules/objects/index.html'
       - 'dev2-modules/objects/registry.html'
       - 'dev2-modules/objects/verify-object-glbs.mjs'
