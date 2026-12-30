@@ -4,7 +4,9 @@ export function planRoadGuardrails({roadLengthM,roadWidthM,guardrail,edges=['lef
  if(!guardrail||!Number.isFinite(guardrail.designPitchM)||guardrail.designPitchM<=0)throw RangeError('invalid guardrail pitch');
  if(!Array.isArray(edges)||edges.some(e=>!['left','right'].includes(e))||new Set(edges).size!==edges.length)throw Error('invalid road edges');
  if(approvedOnly&&guardrail.approved!==true)throw Error('guardrail not formally approved');
+ if(typeof guardrail.sourceAssetId!=='string'||!guardrail.sourceAssetId.trim())throw Error('unregistered guardrail source');
  const count=Math.floor(roadLengthM/guardrail.designPitchM);
+ if(!Number.isSafeInteger(count)||count*edges.length>10000)throw RangeError('guardrail placement limit exceeded');
  const placements=[];
  for(const edge of edges)for(let i=0;i<count;i++)placements.push({
   assetId:guardrail.sourceAssetId,

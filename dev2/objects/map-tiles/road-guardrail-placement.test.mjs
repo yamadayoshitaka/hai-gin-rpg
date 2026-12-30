@@ -4,3 +4,10 @@ test('road edges create reusable instances without approving asset',()=>{const r
 test('reject unapproved production guardrail',()=>assert.throws(()=>planRoadGuardrails({roadLengthM:12,roadWidthM:6,guardrail,approvedOnly:true}),/not formally approved/));
 test('approved asset is production ready',()=>{const r=planRoadGuardrails({roadLengthM:4.8,roadWidthM:4,guardrail:{...guardrail,approved:true},approvedOnly:true});assert.equal(r.productionReady,true);assert.equal(r.placements.length,4);});
 test('reject invalid dimensions, pitch and duplicate edges',()=>{const args={roadLengthM:12,roadWidthM:4,guardrail};assert.throws(()=>planRoadGuardrails({...args,roadLengthM:-1}),RangeError);assert.throws(()=>planRoadGuardrails({...args,guardrail:{...guardrail,designPitchM:0}}),RangeError);assert.throws(()=>planRoadGuardrails({...args,edges:['left','left']}),/invalid road edges/);});
+
+test('reject runaway guardrail instancing and missing master asset ID',()=>{
+ const args={roadLengthM:12,roadWidthM:4,guardrail};
+ assert.throws(()=>planRoadGuardrails({...args,roadLengthM:1e308,guardrail:{...guardrail,designPitchM:1e-308}}),/limit/);
+ assert.throws(()=>planRoadGuardrails({...args,roadLengthM:120000}),/limit/);
+ assert.throws(()=>planRoadGuardrails({...args,guardrail:{...guardrail,sourceAssetId:''}}),/source/);
+});
