@@ -396,6 +396,28 @@ function updateDynamicSky(hour,elapsedSeconds){
  // Reduce star visibility in heavy cloud cover; keep the same single points draw call.
  skyStars.visible=daylight<.15&&!stormy;
 }
+// Transient snow-surface impressions (environment effect, not map placements).
+// One instanced draw call; a bounded ring buffer prevents unbounded geometry growth.
+const snowFootprintEnabled=environment.weather==='snow'||environment.season==='winter';
+const footprintLimit=64,footprintDummy=new THREE.Object3D();
+const footprintMaterial=new THREE.MeshBasicMaterial({color:0x728da7,transparent:true,opacity:.38,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+const footprintMesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(.23,.42),footprintMaterial,footprintLimit);
+footprintMesh.count=0;footprintMesh.frustumCulled=false;
+if(snowFootprintEnabled)scene.add(footprintMesh);
+let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
+function stampSnowFootprint(px,pz,py,heading,speedMps){
+ if(!snowFootprintEnabled||!Number.isFinite(py))return;
+ const stepSpacing=Math.max(.42,Math.min(1.05,.45+speedMps*.018));
+ if(footprintLastX!==null&&Math.hypot(px-footprintLastX,pz-footprintLastZ)<stepSpacing)return;
+ const side=(footprintNext%2===0?1:-1)*.17;
+ footprintDummy.position.set(px+Math.cos(heading)*side,py+.025,pz-Math.sin(heading)*side);
+ footprintDummy.rotation.set(-Math.PI/2,0,-heading);
+ footprintDummy.scale.set(1,1,1);footprintDummy.updateMatrix();
+ footprintMesh.setMatrixAt(footprintNext,footprintDummy.matrix);
+ footprintNext=(footprintNext+1)%footprintLimit;footprintCount=Math.min(footprintCount+1,footprintLimit);
+ footprintMesh.count=footprintCount;footprintMesh.instanceMatrix.needsUpdate=true;
+ footprintLastX=px;footprintLastZ=pz;
+}
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
 let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
@@ -480,6 +502,7 @@ function animate(){
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
+ if(isMoving&&!wasSwimming&&fallStartY===null&&Number.isFinite(terrainY)&&walkSpeedMode!=='horse')stampSnowFootprint(x,z,terrainY,bodyHeading,Math.hypot(x-oldX,z-oldZ)/Math.max(dt,.001));
  // A ledge removes support; preserve horizontal sliding momentum into the fall.
  const ledge=baseSupportTransition({feetY:avatarY,supportY:terrainY});
  if(ledge.airborne&&!wasSwimming){
