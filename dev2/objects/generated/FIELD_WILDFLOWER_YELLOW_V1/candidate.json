@@ -1,0 +1,11 @@
+{
+  "assetId": "FIELD_WILDFLOWER_YELLOW_V1",
+  "parts": [
+    "stem",
+    "petal-left",
+    "petal-right",
+    "flower-center"
+  ],
+  "triangles": 48,
+  "status": "procedural_candidate_not_photoreal"
+}

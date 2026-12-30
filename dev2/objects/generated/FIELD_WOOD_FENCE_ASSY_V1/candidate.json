@@ -1,0 +1,11 @@
+{
+  "assetId": "FIELD_WOOD_FENCE_ASSY_V1",
+  "parts": [
+    "post-left",
+    "post-right",
+    "rail-0",
+    "rail-1"
+  ],
+  "triangles": 48,
+  "status": "procedural_candidate_not_photoreal"
+}
