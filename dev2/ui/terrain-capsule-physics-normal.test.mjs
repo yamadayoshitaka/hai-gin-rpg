@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {sweepCapsule} from './terrain-capsule-physics.mjs';
+const slope=(x,z)=>x*2;
+const steep=()=>[-2/Math.sqrt(5),1/Math.sqrt(5),0];
+const uphill=sweepCapsule({x:0,z:0,y:0,targetX:1,targetZ:0,height:slope,normalAt:steep});
+assert.equal(uphill.x,0,'steep uphill face blocks capsule');
+const downhill=sweepCapsule({x:1,z:0,y:2,targetX:0,targetZ:0,height:slope,normalAt:steep});
+assert.ok(downhill.x<1,'steep downhill remains open for gravity/falling');
+const flat=sweepCapsule({x:0,z:0,y:0,targetX:1,targetZ:0,height:()=>0,normalAt:()=>[0,1,0]});
+assert.equal(flat.x,1,'flat movement unchanged');
+console.log('shared-base normal collision regression passed');
