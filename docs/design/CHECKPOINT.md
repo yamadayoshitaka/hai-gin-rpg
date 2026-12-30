@@ -1,3 +1,9 @@
+## 2026-12-30 最新設計統合・引継ぎ確定
+- bc305e48: DETAIL-DESIGN.md 冒頭に最新の共通ボーンモーション正本・全第3層マスタ・T01〜T05/66工程・一括公開ゲートを統合。旧履歴は削除せず現行決定を優先。
+- 60546969: DEV2-CURRENT-HANDOFF.md を現行実装SHA、CI、未完了、並列作業、公開保留に全面更新。古い「人物別GLB生成」「CI許可なし禁止」等の古い進捗表記と現行実行事実の混同を解消。
+- 最新確認: 共通ボーンruntime QA run 52657382013 success。水泳検査GLB生成 run 52656889861 success。正式DEV2公開、Pixel8a実機、T01〜T05全受入、第3層2D保存連携は未完了。
+- 次回再開は docs/design/DEV2-CURRENT-HANDOFF.md → DETAIL-DESIGN.md 冒頭 → 本CHECKPOINT → GitHub最新CI。実装と設計を区別し、正式公開は統合回帰後に一括。
+
 ## 2026-12-30 共通ボーンモーション方式への転換
 - ユーザー確定: 人物別GLB複製より共通モーションマスタ→アクションマスタ→既存人物のボーンへ適用を優先。
 - be27c187: dev2/objects/motion-master.json を新設し swim/swim_tread/dive の共通ボーンキーフレーム定義への参照を登録。222b7dc6: 対応テスト。
