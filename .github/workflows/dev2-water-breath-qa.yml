@@ -7,6 +7,9 @@ on:
       - 'dev2/ui/water-vitals.mjs'
       - 'dev2/ui/swim-survival.mjs'
       - 'qa/dev2-water-breath-regression.test.mjs'
+      - 'qa/dev2-water-physics-regression.test.mjs'
+      - 'dev2/ui/terrain-dive.mjs'
+      - 'dev2/ui/swim-face-clearance.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +23,4 @@ jobs:
         with:
           node-version: '22'
       - name: Verify breath and drowning boundaries
-        run: node --test qa/dev2-water-breath-regression.test.mjs
+        run: node --test qa/dev2-water-breath-regression.test.mjs qa/dev2-water-physics-regression.test.mjs
