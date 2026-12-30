@@ -57,6 +57,11 @@ for(const x of registry.items){
   if(x.assetType==='pbr_surface'){
     if(hasGlb)errors.push([x.id,'model','PBR_SURFACE_MUST_NOT_DECLARE_GLB']);
     verifyPbrSurface(x);
+  } else if(x.assetType==='composite_assy'){
+    if(hasGlb)errors.push([x.id,'model','COMPOSITE_MUST_USE_REGISTERED_COMPONENTS']);
+    const reference=x.compositeDefinition;
+    if(typeof reference!=='string'||!/^unified\/engine\/assemblies\/[A-Za-z0-9_-]+\.json$/.test(reference)||!existsSync(resolve(root,reference)))errors.push([x.id,'assembly','INVALID_COMPOSITE_DEFINITION',reference]);
+    if(!Array.isArray(x.components)||!x.components.length||x.components.some(c=>!registry.items.some(item=>item.id===c.assetId&&item.id!==x.id&&(item.activeModel||item.candidateModel))))errors.push([x.id,'assembly','UNREGISTERED_COMPOSITE_COMPONENT']);
   } else if(!hasGlb)errors.push([x.id,'model','NO_GLB_REFERENCE']);
   for(const [label,path,sha] of refs)check(x.id,label,path,sha);
 }

@@ -166,6 +166,20 @@ for item in rows:
             assert len(data)>=12 and data[:4]==b'glTF', asset
             assert struct.unpack('<II',data[4:12])==(2,len(data)), asset
             assert hashlib.sha256(data).hexdigest()==entry['sha256'], (ident,level)
+    elif item.get('categoryId')=='map_tile' and item.get('assetType')=='composite_assy':
+        assert item.get('active') is True and item.get('temporaryApproval') is True and item.get('photorealApproved') is False, ident
+        definition=item.get('compositeDefinition','')
+        assert definition.startswith('unified/engine/assemblies/') and definition.endswith('.json') and '..' not in definition, ident
+        assembly=(root/definition).resolve()
+        assert assembly.is_relative_to(root) and assembly.is_file(), ident
+        assert json.loads(assembly.read_text()), ident
+        components=item.get('components')
+        assert isinstance(components,list) and len(components)>0, ident
+        registered={entry['id']:entry for entry in rows}
+        for component in components:
+            child=registered.get(component.get('assetId'))
+            assert child is not None and child['id']!=ident and (child.get('activeModel') or child.get('candidateModel')), (ident,component)
+            assert isinstance(component.get('weight'),(int,float)) and 0<component['weight']<=1, (ident,component)
     elif item.get('categoryId')=='map_tile':
         assert item.get('approved') is True, ident
         for field,magic in (('surface',b'glTF'),('texture',b'RIFF')):

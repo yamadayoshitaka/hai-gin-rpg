@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "NATURE_FOREST_TEMPERATE_ASSY_V1",
+  "name": "温帯自然林ASSY",
+  "type": "registered_composite",
+  "layer": 3,
+  "basePolicy": "existing_3_layer_common_base_only",
+  "placementMode": "expand_into_registered_tree_instances",
+  "composition": [
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "weight": 0.7
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "weight": 0.3
+    }
+  ],
+  "parameters": {
+    "density": 1,
+    "groveCountMin": 3,
+    "groveCountMax": 8,
+    "randomSeed": 4171,
+    "leafAtlasSize": 512,
+    "collision": "trunk_pending",
+    "lod": "registered_lod_only"
+  },
+  "approval": "temporary",
+  "notes": "Registered tree GLBs only; explicit layer-3 placement required. No procedural proxy or count amplification. Texture and LOD generation pending.",
+  "placementCountPolicy": "saved_count_exact",
+  "texturePolicy": {
+    "material": {
+      "uv": "preserve_and_validate",
+      "alpha": "cutout_for_foliage",
+      "maps": [
+        "baseColor",
+        "normal",
+        "roughness",
+        "occlusion"
+      ]
+    },
+    "assembly": {
+      "bakedMaps": [
+        "occlusion",
+        "baseColor"
+      ],
+      "atlas": "shared",
+      "status": "pending"
+    },
+    "quality": "temporary_approval_photoreal_review_deferred"
+  }
+}
