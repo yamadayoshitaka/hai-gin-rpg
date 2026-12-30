@@ -1,0 +1,23 @@
+name: DEV2 Water Breath QA
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-water-breath-qa.yml'
+      - 'dev2/ui/water-vitals.mjs'
+      - 'dev2/ui/swim-survival.mjs'
+      - 'qa/dev2-water-breath-regression.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  water-breath:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify breath and drowning boundaries
+        run: node --test qa/dev2-water-breath-regression.test.mjs
