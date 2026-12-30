@@ -33,7 +33,9 @@ export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,s
  if(y===null)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  if(fallStartY===null&&supportY>=y-stepM&&velocity<=0)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  const nextSeconds=fallSeconds+dt;
- const damage=tickDamage(fallSeconds,nextSeconds);
+ // Landing does not charge an additional airborne damage tick; only unsupported flight does.
+ const landingNow=y<=supportY+EPS&&velocity<=0&&fallStartY!==null;
+ const damage=landingNow?0:tickDamage(fallSeconds,nextSeconds);
  const nextHP=Math.max(0,hp-damage);
  const start=fallStartY??y;
  if(y<supportY-EPS||supportY>=y-EPS&&velocity<=0&&fallStartY!==null)
