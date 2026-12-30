@@ -21,3 +21,11 @@ test('2D warp carries canonical revision and 3D refuses stale revision',()=>{
  assert.match(threeD,/verifyCanonicalRevision\(expectedBaseSha256,document\.documentElement\.dataset\.canonicalBaseSha256\)/);
  assert.match(threeD,/from '\.\/ui\/canonical-revision-gate\.mjs'/);
 });
+
+test('2D and 3D also handshake the canonical object registry revision',()=>{
+ const twoD=page('dev2/erindor-2d.html'),threeD=page('dev2/erindor-walk-prototype.html');
+ assert.match(twoD,/searchParams\.set\('expectedRegistrySha256',hashes\.registrySha256\)/);
+ assert.match(threeD,/registryResponse\.text\(\)/);
+ assert.match(threeD,/dataset\.canonicalRegistrySha256=registrySha256/);
+ assert.match(threeD,/verifyCanonicalRevision\(new URLSearchParams\(location\.search\)\.get\('expectedRegistrySha256'\),registrySha256\)/);
+});
