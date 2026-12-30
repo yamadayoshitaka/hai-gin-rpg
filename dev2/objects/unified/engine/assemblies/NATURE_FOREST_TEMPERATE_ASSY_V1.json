@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "NATURE_FOREST_TEMPERATE_ASSY_V1",
+  "name": "温帯自然林ASSY",
+  "type": "registered_composite",
+  "layer": 3,
+  "basePolicy": "existing_3_layer_common_base_only",
+  "placementMode": "expand_into_registered_tree_instances",
+  "treeCountMultiplier": 6.75,
+  "composition": [
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+      "weight": 0.7
+    },
+    {
+      "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+      "weight": 0.3
+    }
+  ],
+  "parameters": {
+    "density": 1,
+    "groveCountMin": 3,
+    "groveCountMax": 8,
+    "randomSeed": 4171,
+    "leafAtlasSize": 512,
+    "collision": "trunk_pending",
+    "lod": "mobile_alpha_cutout_proxy"
+  },
+  "approval": "temporary",
+  "notes": "No independent forest GLB: ASSY references registered tree GLBs and runtime foliage proxies. No automatic placement without an explicit layer-3 ASSY placement."
+}
