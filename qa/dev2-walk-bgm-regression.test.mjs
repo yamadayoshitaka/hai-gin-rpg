@@ -161,3 +161,11 @@ test('background visibility suspends BGM without losing user playback intent',()
  assert.match(handler,/updateWalkBgmTelemetry\(\)/);
  assert.match(handler,/else if\(walkBgmPlaying\)void syncWalkBgm/);
 });
+
+test('BGM telemetry distinguishes requested from resolved stage and clears stale errors',()=>{
+ assert.match(html,/walkBgmTelemetry\.bgmResolvedStage=walkBgmTrack\|\|'none'/);
+ const stage=html.slice(html.indexOf('function setWalkStageBgm'),html.indexOf("window.addEventListener('sr:walk-stage-change'"));
+ const building=html.slice(html.indexOf('function setWalkBuildingBgm'),html.indexOf("window.addEventListener('sr:walk-building-change'"));
+ assert.match(stage,/delete walkBgmTelemetry\.bgmError/);
+ assert.match(building,/delete walkBgmTelemetry\.bgmError/);
+});
