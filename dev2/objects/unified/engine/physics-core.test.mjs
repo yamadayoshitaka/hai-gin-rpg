@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import R from '@dimforge/rapier3d-compat';
+import * as R from '@dimforge/rapier3d-compat';
 import {createPhysics} from './physics-core.mjs';
 import {chooseSound,ASSET_IDS,createAudio} from './audio-router.mjs';
 import fs from 'node:fs';
