@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {planPolylineGuardrails} from '../dev2-modules/objects/map-tiles/road-guardrail-polyline.mjs';
+
+const guardrail={sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,approved:false};
+const input={centerline:[{x:0,z:0},{x:10,z:0}],roadWidthM:4.8,guardrail};
+const registry=JSON.parse(readFileSync(new URL('../dev2/objects/registry.json',import.meta.url),'utf8'));
+
+test('current canonical registry rejects unregistered road guardrail in placement path',()=>{
+ assert.throws(()=>planPolylineGuardrails({...input,registry}),/not placement-ready/);
+});
+test('registered provisional candidate is allowed only for inspection, not production',()=>{
+ const provisional={items:[{id:guardrail.sourceAssetId,placementReady:true,temporaryApproval:true,status:'candidate'}]};
+ const plan=planPolylineGuardrails({...input,registry:provisional});
+ assert.ok(plan.placements.length>0);
+ assert.equal(plan.productionReady,false);
+ assert.throws(()=>planPolylineGuardrails({...input,registry:provisional,approvedOnly:true}),/unapproved|provisional/);
+});
+test('disabled, material-only and malformed registry entries fail closed',()=>{
+ for(const item of [{status:'disabled',placementReady:true},{status:'candidate',placementReady:true,materialOnly:true},{status:'candidate',placementReady:false}]){
+  assert.throws(()=>planPolylineGuardrails({...input,registry:{items:[{id:guardrail.sourceAssetId,...item}]}}),/not placement-ready/);
+ }
+ assert.throws(()=>planPolylineGuardrails({...input,registry:{}}),/invalid object registry/);
+});
+test('3D draft viewer supplies registry to actual polyline instancing',()=>{
+ const html=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+ assert.match(html,/registryPromise=fetch\('\.\/objects\/registry\.json'\)/);
+ assert.match(html,/terrainHeightAt:\(x,z\)=>sampleHeight\(x\+origin\.x,z\+origin\.z\),registry/);
+});
