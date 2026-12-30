@@ -4,6 +4,8 @@ on:
     branches: [dev2]
     paths:
       - '.github/workflows/dev2-branch-publish.yml'
+      - 'dev2/erindor-walk-prototype.html'
+      - 'dev2/characters/character-master.json'
   workflow_dispatch:
 permissions:
   contents: read
