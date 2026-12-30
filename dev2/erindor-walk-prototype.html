@@ -72,8 +72,13 @@ walkBgmAudio.addEventListener('playing',updateWalkBgmTelemetry);
 walkBgmAudio.addEventListener('pause',updateWalkBgmTelemetry);
 walkBgmAudio.addEventListener('error',()=>{
  if(!walkBgmPlaying)return;
+ walkBgmRequest++;
+ walkBgmPlaying=false;
+ $('walk-bgm-toggle').setAttribute('aria-pressed','false');
+ $('walk-bgm-toggle').textContent='BGM再生';
  $('walk-bgm-status').textContent='音源の読み込みに失敗: '+walkBgmTrack;
  walkBgmTelemetry.bgmError=walkBgmTrack;
+ updateWalkBgmTelemetry();
 });
 async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
