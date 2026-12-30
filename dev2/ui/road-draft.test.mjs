@@ -22,3 +22,12 @@ test('2D road editor exports provisional registered guardrail manifest without c
  assert.match(html,/fetch\('\.\/objects\/registry\.json'/);
  assert.match(html,/2D正本への保存・正式承認はしていません/);
 });
+
+test('inspection manifest estimates GLB load and rejects excessive placement before rendering',()=>{
+ const registry={items:[{id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'}]};
+ const world={columns:40,rows:20,sectorSize:256};
+ const one=roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),world,registry);
+ assert.equal(one.estimatedGuardrailInstances,Math.floor(Math.hypot(256,256)/2.4)*2);
+ const long={...road,centerline:[{x:0,z:0},{x:40,z:0}]};
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,long),world,registry),/exceeds 2400/);
+});
