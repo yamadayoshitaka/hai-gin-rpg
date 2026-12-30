@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {terrainContact,projectToContactPlane,resolveBaseMotion,slopeGravityStep,baseSurfaceFriction,baseSupportTransition,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
+import {terrainContact,projectToContactPlane,resolveBaseMotion,slopeGravityStep,baseSurfaceFriction,baseSupportTransition,carrySlideMomentum,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
 const flat={height:()=>0,normalAt:()=>[0,1,0]};
 assert.equal(WORLD_GRAVITY_MPS2,9.81);
 assert.deepEqual(projectToContactPlane([2,-3,4],[0,1,0]),[2,0,4]);
@@ -30,3 +30,9 @@ assert.ok(Math.abs(rockSlide.dx)>Math.abs(sandSlide.dx));
 assert.equal(baseSupportTransition({feetY:5,supportY:1}).airborne,true);
 assert.equal(baseSupportTransition({feetY:5,supportY:4.8}).airborne,false);
 assert.equal(baseSupportTransition({feetY:5,supportY:5}).dropM,0);
+
+const airborneCarry=carrySlideMomentum({velocityX:3,velocityZ:-2,dt:1/60,airborne:true});
+assert.ok(airborneCarry.dx>0&&airborneCarry.dz<0);
+assert.ok(airborneCarry.velocityX>0&&airborneCarry.velocityX<3);
+assert.equal(carrySlideMomentum({velocityX:3,airborne:false}).dx,0);
+assert.equal(carrySlideMomentum({velocityX:3,airborne:true,swimming:true}).dx,0);
