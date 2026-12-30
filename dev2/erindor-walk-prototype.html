@@ -391,7 +391,7 @@ let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,active
 let attackStages=[]; // Loaded from the common motion master; no hardcoded combo clips.
 let attackQueue=[],attackStage=0,attackRunning=false,attackDeferred=false;
 function startNextAttack(){
- if(!attackQueue.length){attackRunning=false;manualAction=null;manualUntil=0;attackStage=0;if(attackDeferred){attackDeferred=false;queueMicrotask(()=>{$('walk-action-bound').click();});}return;}
+ if(!attackQueue.length){attackRunning=false;manualAction=null;manualUntil=0;attackStage=0;if(attackDeferred){attackDeferred=false;const first=attackStages[0];if(first&&actionClips[first.id]){attackQueue.push(first);attackStage=1;startNextAttack();}}return;}
  const stage=attackQueue.shift(),clip=actionClips[stage.id];
  if(!clip){attackRunning=false;attackQueue=[];manualAction=null;return;}
  attackRunning=true;manualAction=stage.id;
@@ -530,10 +530,10 @@ function animate(){
    avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=downTimer>0?'down':recoverTimer>0?'recover':isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
-    if(attackRunning&&performance.now()>=manualUntil)startNextAttack();
     if(attackRunning&&(currentHP<=0||swimming||fallStartY!==null||downTimer>0||recoverTimer>0)){
       attackQueue=[];attackStage=0;attackRunning=false;attackDeferred=false;manualAction=null;manualUntil=0;
     }
+    if(attackRunning&&performance.now()>=manualUntil)startNextAttack();
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
