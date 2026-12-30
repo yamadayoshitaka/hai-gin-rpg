@@ -61,7 +61,21 @@ function terrainPattern(path,kind){
   const grain=Math.sin(TAU*(23*u+11*v)+phase)*Math.cos(TAU*(13*u-19*v));
   const micro=Math.sin(TAU*37*u+phase)*Math.cos(TAU*41*v+phase);
   const n=7*fine+3*grain+1.5*micro,k=(y*size+x)*4;
-  if(kind==='normal'){frame.data[k]=128;frame.data[k+1]=128;frame.data[k+2]=255;}
+  if(kind==='normal'){
+   // Tileable height-field gradient: shared phase and harmonics with albedo.
+   const sample=(a,b)=>{
+    const f=Math.sin(TAU*(7*a+3*b)+phase)*Math.sin(TAU*(5*b-2*a)+phase*.7);
+    const g=Math.sin(TAU*(23*a+11*b)+phase)*Math.cos(TAU*(13*a-19*b));
+    const m=Math.sin(TAU*37*a+phase)*Math.cos(TAU*41*b+phase);
+    return 7*f+3*g+1.5*m;
+   };
+   const du=(sample(u+1/size,v)-sample(u-1/size,v))*.055;
+   const dv=(sample(u,v+1/size)-sample(u,v-1/size))*.055;
+   const inv=1/Math.hypot(du,dv,1);
+   frame.data[k]=Math.round(127.5*(1-du*inv));
+   frame.data[k+1]=Math.round(127.5*(1-dv*inv));
+   frame.data[k+2]=Math.round(127.5*(1+inv));
+  }
   else if(kind==='roughness'){const r=Math.max(0,Math.min(255,Math.round(210+n)));frame.data[k]=frame.data[k+1]=frame.data[k+2]=r;}
   else {for(let c=0;c<3;c++)frame.data[k+c]=Math.max(0,Math.min(255,Math.round(palette[c]+n)));}
   frame.data[k+3]=255;
