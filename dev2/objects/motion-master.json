@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate_only_not_quality_approved",
+  "description": "Common rig bone-keyframe motion definitions; character GLB is not duplicated. Runtime may build THREE.AnimationClip only after exact bone match and explicit inspection authorization.",
+  "rigProfile": "DEV2_COMMANDER_BONE_NAMES_V1",
+  "sourceModule": "../ui/animation-master-physics.mjs",
+  "builderModule": "../ui/animation-master-clip-builder.mjs",
+  "motions": [
+    {
+      "id": "swim",
+      "actionId": "swim",
+      "clipBinding": "swim",
+      "duration": 1.2,
+      "loop": true,
+      "approval": "candidate"
+    },
+    {
+      "id": "swim_tread",
+      "actionId": "swim_tread",
+      "clipBinding": "swim_tread",
+      "duration": 1.4,
+      "loop": true,
+      "approval": "candidate"
+    },
+    {
+      "id": "dive",
+      "actionId": "dive",
+      "clipBinding": "dive",
+      "duration": 1.2,
+      "loop": true,
+      "approval": "candidate"
+    },
+    {
+      "id": "slash_down",
+      "actionId": "slash_down",
+      "clipBinding": "slash_down",
+      "loop": false,
+      "approval": "candidate",
+      "combo": {
+        "id": "commander_three_hit",
+        "stage": 1,
+        "strength": "弱",
+        "displayName": "縦斬り",
+        "queueLimit": 3,
+        "allowMovement": true,
+        "waitForPreviousClip": true
+      }
+    },
+    {
+      "id": "slash_diag",
+      "actionId": "slash_diag",
+      "clipBinding": "slash_diag",
+      "loop": false,
+      "approval": "candidate",
+      "combo": {
+        "id": "commander_three_hit",
+        "stage": 2,
+        "strength": "中",
+        "displayName": "斜め斬り",
+        "queueLimit": 3,
+        "allowMovement": true,
+        "waitForPreviousClip": true
+      }
+    },
+    {
+      "id": "thrust",
+      "actionId": "thrust",
+      "clipBinding": "thrust",
+      "loop": false,
+      "approval": "candidate",
+      "combo": {
+        "id": "commander_three_hit",
+        "stage": 3,
+        "strength": "強",
+        "displayName": "突き",
+        "queueLimit": 3,
+        "allowMovement": true,
+        "waitForPreviousClip": true
+      }
+    }
+  ],
+  "requirements": {
+    "actualBoneTracks": true,
+    "exactBoneMatch": true,
+    "temporaryInspectionOnly": true,
+    "placementAllowed": false
+  }
+}
