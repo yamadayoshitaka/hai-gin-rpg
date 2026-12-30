@@ -67,7 +67,7 @@ async function moveStick(dx,dy,name){
  near(Math.sin(after.bodyHeading),mx/length,.08);near(-Math.cos(after.bodyHeading),mz/length,.08);
  verifyOrientation(moving);verifyOrientation(after);
  report.checks.push({name,before,moving,after});
- await captureEvidence(name+'.png');
+ // Avoid repeated GPU readbacks during mobile movement regression; capture at scene milestones only.
 }
 async function captureEvidence(name){
  try { await page.screenshot({path:join(evidence,name),timeout:8000,animations:'disabled'}); }
