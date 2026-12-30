@@ -191,7 +191,13 @@ async function buildRegisteredVegetation(){
    const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
    const placementRef=Object.freeze({baseId:base.basePlacementId,placementId:site.placementId,childIndex:k,assemblyComponentIndex:site.assemblyComponentIndex??null});
    groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2),placementRef});
-   if(isForestTree)baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation});
+   if(isForestTree){
+    const trunk=item.collisionComponents?.find(c=>c.shape==='registered_trunk_radius');
+    if(trunk){
+     const identity={baseId:placementRef.baseId,placementId:placementRef.placementId,componentId:JSON.stringify([placementRef.assemblyComponentIndex,placementRef.childIndex,trunk.componentId]),materialId:trunk.materialId};
+     baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation,identity});
+    }else baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation});
+   }
   }
  }
  for(const [name,count] of Object.entries(placementStats))document.documentElement.dataset['vegetation'+name[0].toUpperCase()+name.slice(1)]=String(count);
