@@ -1,10 +1,17 @@
 // DEV2 map-only provisional road edge sampler. Does not write 2D placements or grant approval.
-export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['left','right'],approvedOnly=false,terrainHeightAt=null}){
+export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['left','right'],approvedOnly=false,terrainHeightAt=null,registry}){
  if(!Array.isArray(centerline)||centerline.length<2)throw new RangeError('road requires at least two points');
  if(!Number.isFinite(roadWidthM)||roadWidthM<=0)throw new RangeError('invalid road width');
  if(!guardrail||!Number.isFinite(guardrail.designPitchM)||guardrail.designPitchM<=0)throw new RangeError('invalid pitch');
  if(!Array.isArray(edges)||edges.some(e=>!['left','right'].includes(e))||new Set(edges).size!==edges.length)throw new Error('invalid edges');
  if(approvedOnly&&guardrail.approved!==true)throw new Error('unapproved guardrail');
+ if(typeof guardrail.sourceAssetId!=='string'||!guardrail.sourceAssetId.trim())throw new Error('unregistered guardrail source');
+ if(registry!==undefined){
+  if(!Array.isArray(registry?.items))throw new Error('invalid object registry');
+  const item=registry.items.find(x=>x.id===guardrail.sourceAssetId);
+  if(!item||item.materialOnly||item.placementReady!==true||['deleted','disabled','retired','rejected'].includes(item.status))throw new Error('guardrail asset is not placement-ready in object registry');
+  if(approvedOnly&&(item.temporaryApproval===true||item.approved!==true))throw new Error('provisional guardrail cannot enter production');
+ }
  if(terrainHeightAt!==null&&typeof terrainHeightAt!=='function')throw new TypeError('invalid terrain sampler');
  const segments=[];let total=0;
  for(let i=1;i<centerline.length;i++){
