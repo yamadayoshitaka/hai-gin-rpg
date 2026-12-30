@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "DEV2_BUILDING_BGM_BINDINGS",
+  "status": "provisional",
+  "buildings": [],
+  "note": "No building BGM is assigned until registered building IDs and licensed BGM IDs are confirmed. Stage BGM is the fallback."
+}
