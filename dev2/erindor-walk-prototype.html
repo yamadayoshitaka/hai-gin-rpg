@@ -100,6 +100,18 @@ const allMats=await Promise.all(surfaceMaps.map(async maps=>{
 const mats=allMats.slice(0,-1),cliffMaterial=allMats.at(-1);
 // Render registered snow surfaces as snow, without repainting unrelated terrain.
 const snowMaterialIds=materialIds.filter(id=>/SNOW|雪/i.test(id));
+// Lightweight fourth-layer visual snow tint: no new geometry or draw calls.
+// This is a provisional whole-surface accumulation approximation.
+const terrainSnowCoverage=environment.weather==='snow'?.72:environment.season==='winter'?.38:0;
+const snowTint=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
+if(terrainSnowCoverage>0){
+ for(let i=0;i<materialIds.length;i++){
+  const id=materialIds[i];
+  if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
+  if(/SNOW|雪/i.test(id))continue;
+  mats[i].color.lerp(snowTint,terrainSnowCoverage);
+ }
+}
 for(const id of snowMaterialIds){
  const material=mats[materialIds.indexOf(id)];
  if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
@@ -417,7 +429,7 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  // snow-surface materials can receive visible footprints.
  const cellX=Math.floor(px/size),cellZ=Math.floor(pz/size);
  const surfaceId=surfaceIds[cellZ]?.[cellX];
- if(typeof surfaceId!=='string'||!/SNOW|ICE|雪/i.test(surfaceId))return;
+ if(typeof surfaceId!=='string'||(!/SNOW|ICE|雪/i.test(surfaceId)&&terrainSnowCoverage<.3)||/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(surfaceId))return;
  // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
  const supportNormal=normalAt(px,pz);
  if(!supportNormal||supportNormal[1]<.68)return;
