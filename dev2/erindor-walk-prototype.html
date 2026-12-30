@@ -139,14 +139,22 @@ async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
  const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
  const placementStats={candidates:0,accepted:0,rejectedWater:0,rejectedSlope:0};
- for(const base of bases.basePlacements)for(const site of base.surfaceObjectPlacements||[]){
+ for(const base of bases.basePlacements)for(const site of (base.surfaceObjectPlacements||[]).flatMap(entry=>{
+  if(entry.assetId!=='NATURE_FOREST_TEMPERATE_ASSY_V1')return [entry];
+  // Expand only explicitly placed forest ASSY instances into registered child trees.
+  // Keep the base master untouched; runtime children retain the registered tree IDs.
+  const total=Math.max(1,Math.round(Number(entry.countCandidates??1)*Number(entry.density??1)*6.75));
+  const broadleaf=Math.round(total*.7),conifer=total-broadleaf;
+  return [{...entry,assetId:'NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE',countCandidates:broadleaf,forestAssyChild:true},
+   {...entry,assetId:'NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE',countCandidates:conifer,forestAssyChild:true}].filter(x=>x.countCandidates>0);
+ })){
   const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
   const key=id+':'+sx+':'+sz;
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
   const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
   const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
-  const count=isForestTree?Math.round(registeredCount*6.75):registeredCount;
+  const count=isForestTree&&!site.forestAssyChild?Math.round(registeredCount*6.75):registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
