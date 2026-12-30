@@ -781,6 +781,14 @@
           "radiusM": 0.22,
           "approval": "provisional",
           "contactVerified": false
+        },
+        {
+          "componentId": "rail-crossbar-provisional",
+          "materialId": "timber-oak",
+          "shape": "registered_guardrail_crossbar_radius",
+          "radiusM": 0.18,
+          "approval": "provisional",
+          "contactVerified": false
         }
       ]
     },
