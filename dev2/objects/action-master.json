@@ -428,6 +428,20 @@
       "motionBuildReport": "characters/commander-motion-report.json"
     },
     {
+      "id": "swim_tread",
+      "label": "立ち泳ぎ（顔を水面上に維持）",
+      "category": "locomotion",
+      "requestedState": null,
+      "clipBinding": "swim_tread",
+      "loop": true,
+      "contactVerified": false,
+      "candidateOnly": true,
+      "registrationStatus": "unapproved_motion_candidate",
+      "temporaryInspectionAllowed": false,
+      "motionSource": "characters/commander-female.glb",
+      "motionBuildReport": "characters/commander-motion-report.json"
+    },
+    {
       "id": "drown",
       "label": "溺死",
       "category": "locomotion",
