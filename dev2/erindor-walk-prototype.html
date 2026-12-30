@@ -52,15 +52,14 @@ const {createStageBgmResolver}=await import('./ui/stage-bgm-resolver.mjs');
 const stageBgmSource=createStageBgmResolver(bgmMaster,stageBgmBindings);
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
+const {chooseWalkStage}=await import('./ui/walk-stage-selector.mjs');
 function chooseWalkBgm(px,pz){
- if(environment.season==='winter'||environment.weather==='snow')return 'ERINDOR_SNOW';
- // The current registered top-surface material determines coastal ambience.
+ let surfaceId='';
  if(Number.isFinite(px)&&Number.isFinite(pz)){
   const ix=Math.floor(px/size),iz=Math.floor(pz/size);
-  const id=surfaceIds[iz]?.[ix]||'';
-  if(/COAST|BEACH|SHORE|SAND|海岸|砂浜/i.test(id))return 'ERINDOR_COAST';
+  surfaceId=surfaceIds[iz]?.[ix]||'';
  }
- return 'ERINDOR_FIELD';
+ return chooseWalkStage({season:environment.season,weather:environment.weather,surfaceId});
 }
 let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
