@@ -1,11 +1,11 @@
 // Base-owned derived layer-3 contact index. Transitional circular trunk collision; not full mesh collision.
 export function createLayer3ContactRuntime(){
 const forestColliderGrid=new Map(),forestColliderCell=12;
-function registerForestTrunk(x,z,radius){
+function registerForestTrunk(x,z,radius,identity=null){
  if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('invalid layer3 collider');
  const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell),key=cx+':'+cz;
  if(!forestColliderGrid.has(key))forestColliderGrid.set(key,[]);
- forestColliderGrid.get(key).push({x,z,radius});
+ forestColliderGrid.get(key).push({x,z,radius,identity});
 }
 function resolveForestTrunks(startX,startZ,targetX,targetZ){
  const dist=Math.hypot(targetX-startX,targetZ-startZ),steps=Math.max(1,Math.ceil(dist/.45));
@@ -29,10 +29,20 @@ function resolveForestTrunks(startX,startZ,targetX,targetZ){
 }
 
 
-function registerTree({item,x,z,scale}){
+function registerTree({item,x,z,scale,identity=null}){
  const diameter=item?.dimensions?.trunk_diameter_m;
  if(!item?.id||!item.placementReady||!Number.isFinite(diameter)||diameter<=0||!Number.isFinite(scale)||scale<=0)throw Error('Missing registered tree collision dimensions');
- registerForestTrunk(x,z,diameter*scale/2);
+ registerForestTrunk(x,z,diameter*scale/2,identity);
 }
-return {register:registerForestTrunk,registerTree,sweep:resolveForestTrunks};
+function removeComponent(identity){
+ if(!identity||!['baseId','placementId','componentId','materialId'].every(k=>typeof identity[k]==='string'&&identity[k].length))throw Error('Invalid component identity');
+ let removed=0;
+ for(const [key,entries] of forestColliderGrid){
+  const kept=entries.filter(entry=>!entry.identity||!['baseId','placementId','componentId','materialId'].every(k=>entry.identity[k]===identity[k]));
+  removed+=entries.length-kept.length;
+  if(kept.length)forestColliderGrid.set(key,kept);else forestColliderGrid.delete(key);
+ }
+ return removed;
+}
+return {register:registerForestTrunk,registerTree,removeComponent,sweep:resolveForestTrunks};
 }
