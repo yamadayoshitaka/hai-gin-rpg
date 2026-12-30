@@ -58,5 +58,25 @@ function removeComponent(identity){
  maxColliderRadius=remainingMaxRadius;
  return removed;
 }
-return {register:registerForestTrunk,registerTree,removeComponent,sweep:resolveForestTrunks};
+function nearestAttackTarget(x,z,forwardX,forwardZ,reach=3){
+ if(![x,z,forwardX,forwardZ,reach].every(Number.isFinite)||reach<=0||reach>20)throw Error('Invalid attack query');
+ const length=Math.hypot(forwardX,forwardZ);
+ if(length<1e-6)return null;
+ const ux=forwardX/length,uz=forwardZ/length;
+ const cellReach=Math.ceil((reach+maxColliderRadius)/forestColliderCell)+1;
+ const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell);
+ let best=null,bestDistance=Infinity;
+ for(let gx=cx-cellReach;gx<=cx+cellReach;gx++)for(let gz=cz-cellReach;gz<=cz+cellReach;gz++){
+  for(const trunk of forestColliderGrid.get(gx+':'+gz)||[]){
+   if(!trunk.identity)continue;
+   const dx=trunk.x-x,dz=trunk.z-z;
+   const along=dx*ux+dz*uz,side=Math.abs(dx*uz-dz*ux);
+   if(along<-.1||along>reach+trunk.radius||side>trunk.radius+.6)continue;
+   const distance=Math.max(0,along-trunk.radius);
+   if(distance<bestDistance){bestDistance=distance;best={identity:trunk.identity,distance,x:trunk.x,z:trunk.z,radius:trunk.radius};}
+  }
+ }
+ return best;
+}
+return {register:registerForestTrunk,registerTree,removeComponent,sweep:resolveForestTrunks,nearestAttackTarget};
 }
