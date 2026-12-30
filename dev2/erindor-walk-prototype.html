@@ -377,7 +377,7 @@ async function buildRegisteredRoads(){
   const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),quaternion=new THREE.Quaternion(),scaleVector=new THREE.Vector3();
   for(const sourceMesh of source){
    const instanced=new THREE.InstancedMesh(sourceMesh.geometry,sourceMesh.material,instances.length);
-   instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=false;
+   instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=true;
    instances.forEach((instance,i)=>{
     position.set(instance.x,instance.y-offset.y*scale,instance.z);
     quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),instance.angle);
@@ -385,7 +385,7 @@ async function buildRegisteredRoads(){
     matrix.compose(position,quaternion,scaleVector);
     instanced.setMatrixAt(i,matrix);
    });
-   instanced.instanceMatrix.needsUpdate=true;scene.add(instanced);
+   instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();scene.add(instanced);
   }
   guardrailCount+=instances.length;
  }
