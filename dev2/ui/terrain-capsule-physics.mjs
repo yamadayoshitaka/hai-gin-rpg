@@ -42,8 +42,3 @@ export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,s
  if(next>supportY)return {y:next,velocity:v,fallStartY:start,fallSeconds:nextSeconds,hp:nextHP,landed:false,down:damage>0};
  return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:nextHP,landed:start-supportY>.8,down:damage>0};
 }
- const start=fallStartY??y,v=Math.max(-55,velocity-22*dt),next=y+(velocity+v)*.5*dt;
- if(next>supportY)return {y:next,velocity:v,fallStartY:start,fallSeconds:fallSeconds+dt,hp,landed:false,down:false};
- const drop=Math.max(0,start-supportY),damage=damageFor(fallSeconds+dt);
- return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
-}
