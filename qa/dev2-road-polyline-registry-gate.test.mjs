@@ -68,3 +68,10 @@ test('2D and 3D diagnostics consume one registry-validated guardrail manifest',(
  assert.match(viewer,/sourceAssetId:manifest\.assetId/);
  assert.match(editor,/roadDraftToGuardrailInspectionManifest\(draft,WORLD,registry\)/);
 });
+
+test('3D draft checks provisional registration and placement budget before GLB load',()=>{
+ const viewer=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+ const manifest=viewer.indexOf('const manifest=roadDraftToGuardrailInspectionManifest(draft,WORLD,registry,railAssetId)');
+ const load=viewer.indexOf('const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template');
+ assert.ok(manifest>=0&&load>manifest,'manifest and load order');
+});
