@@ -14,7 +14,8 @@ function registerForestTrunk(x,z,radius,identity=null){
 }
 function resolveForestTrunks(startX,startZ,targetX,targetZ){
  const dist=Math.hypot(targetX-startX,targetZ-startZ),steps=Math.max(1,Math.ceil(dist/.45));
- let px=startX,pz=startZ;
+ if(![startX,startZ,targetX,targetZ].every(Number.isFinite))throw Error('Invalid layer3 sweep coordinates');
+ let px=startX,pz=startZ,contacted=false;
  for(let step=1;step<=steps;step++){
   let nx=px+(targetX-startX)/steps,nz=pz+(targetZ-startZ)/steps;
   for(let iteration=0;iteration<2;iteration++){
@@ -24,6 +25,7 @@ function resolveForestTrunks(startX,startZ,targetX,targetZ){
     for(const trunk of forestColliderGrid.get(gx+':'+gz)||[]){
      const dx=nx-trunk.x,dz=nz-trunk.z,min=trunk.radius+.35,dsq=dx*dx+dz*dz;
      if(dsq>=min*min)continue;
+     contacted=true;
      const d=Math.sqrt(dsq),ux=d>1e-5?dx/d:1,uz=d>1e-5?dz/d:0;
      nx=trunk.x+ux*min;nz=trunk.z+uz*min;
     }
@@ -31,7 +33,7 @@ function resolveForestTrunks(startX,startZ,targetX,targetZ){
   }
   px=nx;pz=nz;
  }
- return {x:px,z:pz};
+ return contacted?{x:px,z:pz}:{x:targetX,z:targetZ};
 }
 
 
