@@ -9,7 +9,7 @@ export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swi
  const steps=Math.max(1,Math.ceil(dt*60)),h=dt/steps,g=9.81;
  for(let i=0;i<steps;i++){
   let buoyancy;
-  if(exhausted||diving){const desired=exhausted?-.6:-1.5;buoyancy=g+7*(desired-v);}
+  if(diving){const desired=exhausted?-.6:-1.5;buoyancy=g+7*(desired-v);}
   else buoyancy=g+15*(surfaceY-pos)-8*v;
   v=Math.max(-5,Math.min(3,v+(buoyancy-g)*h));pos+=v*h;
   if(pos<floorY){pos=floorY;v=Math.max(0,v);}
