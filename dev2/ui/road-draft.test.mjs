@@ -49,3 +49,9 @@ test('canonical 800-sector road projection rejects preview-scale sector dimensio
  assert.throws(()=>roadDraftToCanonicalWorld(draft,{columns:40,rows:20,sectorSize:100}),/expected 256m/);
  assert.throws(()=>roadDraftToCanonicalWorld(draft,{columns:40,rows:20,sectorSize:512}),/expected 256m/);
 });
+
+test('provisional road inspection rejects duplicate object-master guardrail entries',()=>{
+ const world={columns:40,rows:20,sectorSize:256};
+ const item={id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'};
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),world,{items:[item,{...item}]}),/exactly one registry entry/);
+});
