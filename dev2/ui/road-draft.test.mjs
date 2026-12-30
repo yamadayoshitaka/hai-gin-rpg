@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {validateRoadDraft,addRoadDraft,roadDraftToWorld,roadDraftToCanonicalWorld,roadDraftToGuardrailInspectionManifest} from './road-draft.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {validateRoadDraft,addRoadDraft,roadDraftToWorld,roadDraftToCanonicalWorld,roadDraftToGuardrailInspectionManifest} from './road-draft.mjs';
 const blank={version:1,roads:[]};const road={id:'road-1',widthM:4.8,centerline:[{x:1,z:2},{x:2,z:3}],approved:false};
 test('road draft keeps 800-sector coordinates and world projection',()=>{const d=addRoadDraft(blank,road);assert.equal(d.roads.length,1);assert.deepEqual(roadDraftToWorld(d,100,100)[0].centerline,[{x:100,z:200},{x:200,z:300}]);assert.equal(d.roads[0].centerline[0].x,1)});
 test('road draft fails closed on duplicate IDs and formal approval',()=>{const d=addRoadDraft(blank,road);assert.throws(()=>addRoadDraft(d,road),/road ID/);assert.throws(()=>addRoadDraft(blank,{...road,approved:true}),/cannot approve/)});
@@ -13,4 +13,12 @@ test('registered provisional guardrail produces 2D inspection-only manifest',()=
  assert.equal(manifest.roads[0].centerline[0].x,256);
  assert.deepEqual(manifest.roads[0].guardrailEdges,['left','right']);
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),{columns:40,rows:20,sectorSize:256},{items:[]}),/not registered/);
+});
+
+test('2D road editor exports provisional registered guardrail manifest without canonical save',()=>{
+ const html=readFileSync(new URL('../road-draft-editor.html',import.meta.url),'utf8');
+ assert.match(html,/id="guardrail-export"/);
+ assert.match(html,/roadDraftToGuardrailInspectionManifest\(draft,WORLD,registry\)/);
+ assert.match(html,/fetch\('\.\/objects\/registry\.json'/);
+ assert.match(html,/2D正本への保存・正式承認はしていません/);
 });
