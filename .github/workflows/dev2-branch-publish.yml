@@ -14,7 +14,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: dev2-branch-pages
   cancel-in-progress: false
 jobs:
   publish:
