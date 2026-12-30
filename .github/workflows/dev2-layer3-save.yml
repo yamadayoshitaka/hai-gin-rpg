@@ -36,4 +36,6 @@ jobs:
         run: |
           test "$(git branch --show-current)" = dev2-objects
           test "$(git show --pretty=format: --name-only HEAD)" = dev2/erindor-natural-base-placements.json
+          git fetch origin dev2-objects
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse FETCH_HEAD)" || { echo 'DEV2 branch changed during save; refusing stale push'; exit 1; }
           git push origin HEAD:dev2-objects
