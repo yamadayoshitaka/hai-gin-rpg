@@ -16,6 +16,10 @@ export function planRoadGuardrails({roadLengthM,roadWidthM,guardrail,edges=['lef
  const placements=[];
  for(const edge of edges)for(let i=0;i<count;i++)placements.push({
   assetId:guardrail.sourceAssetId,
+  // Stable per-component identity for material damage and collision removal.
+  // The owning common base supplies baseId and the material master supplies materialId.
+  placementId:`${guardrail.id||guardrail.sourceAssetId}:${edge}:${i}`,
+  componentId:`${guardrail.sourceAssetId}:${edge}:${i}`,
   edge,
   distanceAlongRoadM:(i+.5)*guardrail.designPitchM,
   offsetFromCenterM:(edge==='left'?-1:1)*roadWidthM/2,
