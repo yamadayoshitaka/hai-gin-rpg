@@ -9,6 +9,9 @@ test('manual-only canonical layer3 save is restricted to DEV2 branch and a seria
  assert.match(workflow,/cancel-in-progress: false/);
  assert.match(workflow,/node --test qa\/dev2-layer3-save-transaction\.test\.mjs/);
  assert.match(workflow,/--apply --commit/);
+ assert.match(workflow,/git fetch origin dev2-objects/);
+ assert.match(workflow,/git rev-parse HEAD\^/);
+ assert.match(workflow,/git rev-parse FETCH_HEAD/);
  assert.match(workflow,/git push origin HEAD:dev2-objects/);
  assert.match(workflow,/git show --pretty=format: --name-only HEAD/);
 });
