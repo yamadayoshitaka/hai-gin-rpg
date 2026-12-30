@@ -21,7 +21,7 @@ if(apply){
  if(git('rev-parse','--show-toplevel')!==root.replace(/\/$/, '')||git('branch','--show-current')!=='dev2-objects')throw Error('dev2-objects作業ツリー以外では適用不可');
  if(git('status','--porcelain','--',baseRel,registryRel))throw Error('正本/登録マスタに未コミット変更あり。適用不可');
  // Refuse unrelated tracked changes; a shallow checkout remains supported.
- if(git('status','--porcelain','--untracked-files=no').split('\n').some(line=>line&& !line.endsWith(' '+baseRel)&&!line.endsWith(' '+registryRel)))throw Error('他の追跡ファイルに未コミット変更あり。正本保存を中止');
+ if(git('status','--porcelain','--untracked-files=no'))throw Error('他の追跡ファイルに未コミット変更あり。正本保存を中止');
  const temporary=basePath+'.'+randomUUID()+'.tmp';
  try{
   writeFileSync(temporary,next,{flag:'wx'});
