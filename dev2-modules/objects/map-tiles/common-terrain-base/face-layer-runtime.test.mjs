@@ -52,3 +52,14 @@ test('layer4 rejects physical, destructible, and object-placement overrides',()=
  }
  assert.throws(()=>validateFaceStack({...base,faces:{top:{layers:[{id:'bad-index',layerIndex:5,type:'environment'}]}}}),/layerIndex/);
 });
+
+test('fourth-layer snow is strongest on upward faces and never changes collision',()=>{
+ const snow={id:'snow-visual',layerIndex:4,type:'environment'};
+ const c={...base,faces:{top:{layers:[{id:'ground',walkable:true},snow]},front:{layers:[snow]},bottom:{layers:[snow]}}};
+ const result=evaluateFaceLayers(c,{snowCoverage:.8,wetness:.3});
+ assert.equal(result.faces.top[1].effects.snowCoverage,.8);
+ assert.equal(result.faces.front[0].effects.snowCoverage,.2);
+ assert.equal(result.faces.bottom[0].effects.snowCoverage,0);
+ assert.equal(result.faces.top[0].walkable,true);
+ assert.equal(result.faces.top[1].collisionEnabled,false);
+});
