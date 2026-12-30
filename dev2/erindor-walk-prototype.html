@@ -98,6 +98,12 @@ const allMats=await Promise.all(surfaceMaps.map(async maps=>{
  return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,color:seasonTint,side:THREE.DoubleSide});
 }));
 const mats=allMats.slice(0,-1),cliffMaterial=allMats.at(-1);
+// Render registered snow surfaces as snow, without repainting unrelated terrain.
+const snowMaterialIds=materialIds.filter(id=>/SNOW|雪/i.test(id));
+for(const id of snowMaterialIds){
+ const material=mats[materialIds.indexOf(id)];
+ if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
+}
 const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
  for(let i=0;i<p.count;i++){
   const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;
@@ -407,6 +413,14 @@ if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
+ // Until the fourth-layer accumulation renderer is connected, only registered
+ // snow-surface materials can receive visible footprints.
+ const cellX=Math.floor(px/size),cellZ=Math.floor(pz/size);
+ const surfaceId=surfaceIds[cellZ]?.[cellX];
+ if(typeof surfaceId!=='string'||!/SNOW|ICE|雪/i.test(surfaceId))return;
+ // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
+ const supportNormal=normalAt(px,pz);
+ if(!supportNormal||supportNormal[1]<.68)return;
  const stepSpacing=Math.max(.42,Math.min(1.05,.45+speedMps*.018));
  if(footprintLastX!==null&&Math.hypot(px-footprintLastX,pz-footprintLastZ)<stepSpacing)return;
  const side=(footprintNext%2===0?1:-1)*.17;
