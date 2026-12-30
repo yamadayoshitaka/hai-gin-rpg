@@ -772,7 +772,17 @@
         "seams": false,
         "mobilePerformance": false,
         "evidence": "Existing 3-mesh 3-material near/mid/far GLB; provisional 2D draft inspection only. Formal visual, seam, collision and Pixel device acceptance pending."
-      }
+      },
+      "collisionComponents": [
+        {
+          "componentId": "rail-post-provisional",
+          "materialId": "timber-oak",
+          "shape": "registered_guardrail_post_radius",
+          "radiusM": 0.22,
+          "approval": "provisional",
+          "contactVerified": false
+        }
+      ]
     },
     {
       "id": "ERD_FOREST_TEXTURE_CLUSTER_V1",
