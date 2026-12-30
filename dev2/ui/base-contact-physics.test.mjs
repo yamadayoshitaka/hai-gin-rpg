@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {terrainContact,projectToContactPlane,resolveBaseMotion,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
+import {terrainContact,projectToContactPlane,resolveBaseMotion,slopeGravityStep,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
 const flat={height:()=>0,normalAt:()=>[0,1,0]};
 assert.equal(WORLD_GRAVITY_MPS2,9.81);
 assert.deepEqual(projectToContactPlane([2,-3,4],[0,1,0]),[2,0,4]);
@@ -13,3 +13,10 @@ const sliding=resolveBaseMotion({layer:steep,x:1,z:0,targetX:0,targetZ:0});
 assert.equal(sliding.sliding,true);
 assert.ok(sliding.x<1);
 console.log('Base contact physics tests passed');
+
+const steepSlide=slopeGravityStep({normal:[-2,1,0],dt:1/60});
+assert.equal(steepSlide.sliding,true);
+assert.ok(steepSlide.dx<0,'gravity slides downhill along negative X');
+assert.ok(steepSlide.velocityX<0);
+assert.equal(slopeGravityStep({normal:[0,1,0],dt:1/60}).sliding,false);
+assert.equal(slopeGravityStep({normal:[-2,1,0],dt:0}).dx,0);
