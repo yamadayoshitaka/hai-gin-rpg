@@ -1,6 +1,13 @@
 // Shared terrain-base contact mechanics. No independent per-sector gravity.
 // Uses the same layer-1 triangle height and normal as the rendered 800-sector mesh.
 export const WORLD_GRAVITY_MPS2=9.81;
+// Provisional gameplay friction coefficients keyed by registered surface IDs.
+// These are tuning values, not measured physical properties.
+export const BASE_SURFACE_FRICTION=Object.freeze({
+ ERD_SURFACE_SAND:.72,ERD_SURFACE_ROCK:.28,
+ ERD_SURFACE_FOREST_FLOOR:.62,ERD_SURFACE_GRASSLAND:.55
+});
+export function baseSurfaceFriction(id){return BASE_SURFACE_FRICTION[id]??.55;}
 export function terrainContact(layer,x,z,material={staticFriction:.8,dynamicFriction:.65}){
  const y=layer.height(x,z),n=layer.normalAt(x,z);
  if(!Number.isFinite(y)||n.length!==3||n.some(v=>!Number.isFinite(v)))throw Error('invalid base contact');
