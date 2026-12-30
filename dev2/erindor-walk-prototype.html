@@ -170,11 +170,14 @@ function damageRailMaterial(){
   if(dist<best&&(dx*forward.x+dz*forward.z)/Math.max(.001,dist)>.35){nearest=i;best=dist;}
  }
  if(nearest<0)return false;
- const p=railSamples[nearest];p.destroyed=true;
- // Destruction is material-component scoped; all mesh parts at this placement are removed.
- const zero=new THREE.Matrix4().makeScale(0,0,0);
- for(const part of railMeshParts){part.setMatrixAt(nearest,zero);part.instanceMatrix.needsUpdate=true;}
- railBrokenMaterials.set(nearest,{assetId:guardrailMaster.id,materialIds:railMeshParts.map(m=>m.userData.materialId),x:p.x,z:p.z});
+ const p=railSamples[nearest];
+ // Each hit removes one registered GLB material mesh component, not the whole placement.
+ const broken=railBrokenMaterials.get(nearest)||{assetId:guardrailMaster.id,materialIds:[],x:p.x,z:p.z};
+ const part=railMeshParts.find(m=>!broken.materialIds.includes(m.userData.materialId));
+ if(!part)return false;
+ part.setMatrixAt(nearest,new THREE.Matrix4().makeScale(0,0,0));part.instanceMatrix.needsUpdate=true;
+ broken.materialIds.push(part.userData.materialId);railBrokenMaterials.set(nearest,broken);
+ p.destroyed=railMeshParts.every(m=>broken.materialIds.includes(m.userData.materialId));
  return true;
 }
 
