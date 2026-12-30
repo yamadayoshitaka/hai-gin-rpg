@@ -465,6 +465,11 @@ async function buildRegisteredVegetation(){
  // Only registered models; cached source meshes, sector-sized batches.
  for(const {id,sx,sz,sites:batch} of groups.values()){
   if(!batch.length)continue;
+  // Keep every canonical layer-3 placement and collision identity; defer distant GPU geometry.
+  // The current viewer has no sector streaming yet, so never allocate all 800 sectors at boot.
+  const nearestX=Math.max(sx*size,Math.min(x,(sx+1)*size));
+  const nearestZ=Math.max(sz*size,Math.min(z,(sz+1)*size));
+  if(Math.hypot(nearestX-x,nearestZ-z)>450)continue;
   const item=eligible.get(id),path=item.activeModel||item.candidateModel;
   if(!path)throw Error('第3層の登録GLB不足: '+id);
   const url='./objects/'+path.replace(/^dev2-modules\/objects\//,'');
