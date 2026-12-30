@@ -57,7 +57,7 @@ test('failed playback clears cached track so retry reloads its source',()=>{
  const clickStart=html.indexOf("$('walk-bgm-toggle').addEventListener",syncStart);
  assert.match(html.slice(errorStart,syncStart),/walkBgmTrack=''/);
  assert.match(html.slice(syncStart,clickStart),/walkBgmTrack=''/);
- assert.match(html.slice(syncStart,clickStart),/if\(track!==walkBgmTrack\)/);
+ assert.match(html.slice(syncStart,clickStart),/source!==activeWalkBgmSource/);
 });
 
 test('walking stage selection handles winter, coast and field',()=>{
@@ -110,4 +110,15 @@ test('building enter and exit events trigger registered BGM source refresh',()=>
  assert.match(html,/buildingId:activeWalkBuildingId/);
  assert.match(html,/walkBgmTrack=''/);
  assert.match(html,/if\(walkBgmPlaying\)void syncWalkBgm\(walkBgmLastX,walkBgmLastZ\)/);
+});
+
+test('BGM source identity prevents repeated playback and reloads on building change',()=>{
+ const start=html.indexOf('async function syncWalkBgm');
+ const end=html.indexOf("$('walk-bgm-toggle').addEventListener",start);
+ const sync=html.slice(start,end);
+ assert.match(sync,/source=locationBgmSource/);
+ assert.match(sync,/source===activeWalkBgmSource/);
+ assert.match(sync,/!walkBgmAudio\.paused\)return/);
+ assert.match(sync,/if\(source!==activeWalkBgmSource\)/);
+ assert.match(sync,/walkBgmAudio\.src=source/);
 });
