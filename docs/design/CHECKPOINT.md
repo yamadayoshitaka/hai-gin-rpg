@@ -1,3 +1,10 @@
+## 2026-12-30 共通ボーンモーション方式への転換
+- ユーザー確定: 人物別GLB複製より共通モーションマスタ→アクションマスタ→既存人物のボーンへ適用を優先。
+- be27c187: dev2/objects/motion-master.json を新設し swim/swim_tread/dive の共通ボーンキーフレーム定義への参照を登録。222b7dc6: 対応テスト。
+- 25eb4b13: action-master の3アクションに motionMaster/motionId を設定。f57598a5: 司令官の検査用モーション割当に swim_tread を追加。
+- d38bc9e6: 3D歩行ビューアで既存rigのboneを使って THREE.AnimationClip を生成し、登録済み候補かつ人物割当・一時検査許可がある場合のみミキサーへ渡す。37e08cba: tread の一時検査許可。8211fdb3: 実行接続QA。
+- 生成済みGLBアーティファクトは検査用のまま保持。人物別GLBを正式なモーション正本とはしない。写実審査・実ブラウザ/Pixel8a確認・正式公開は未完了。既存DEV/STAGE/PROD/MAINは変更しない。
+
 ## 2026-12-30 水泳候補GLB生成失敗の割り込み監査
 - 初回 run 52656861108 は失敗。実ジョブログで bind_commander_physics_clips.py の必須 output/--report 引数欠落（shell の二重バックスラッシュ）を確認。b56705b9 で改行継続記号を修正済み。
 - 修正版 run 52656889861 は再実行中。生成・検証・artifact成功の確認前に完了としない。正式DEV2公開は保留。
