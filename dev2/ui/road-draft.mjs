@@ -16,6 +16,7 @@ export function validateRoadDraft(draft){
    previous=p;
   }
   if(!Number.isFinite(segments)||segments<=0)throw Error('invalid road length');
+  if(segments>1000)throw Error('road draft exceeds safe world-length limit');
   if(road.status==='formal'||road.status==='approved'||road.status==='production')throw Error('draft cannot claim production status');
   if(road.approved===true||road.productionReady===true)throw Error('draft cannot approve assets');
  }
