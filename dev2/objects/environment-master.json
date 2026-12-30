@@ -102,7 +102,41 @@
       "trigger": "season:change",
       "effect": "terrain_tint_transition",
       "status": "test"
+    },
+    {
+      "id": "ENV_LAYER4_SNOW_ACCUMULATION",
+      "trigger": "weather:snow",
+      "effect": "surface_snow_accumulation",
+      "status": "test"
+    },
+    {
+      "id": "ENV_LAYER4_RIVER_UV",
+      "trigger": "registered_river:active",
+      "effect": "uv_flow",
+      "status": "requires_registered_river"
     }
   ],
-  "note": "テスト環境設定。品質正式承認ではない。環境演出はオブジェクト一覧の環境カテゴリから参照。"
+  "note": "テスト環境設定。品質正式承認ではない。環境演出はオブジェクト一覧の環境カテゴリから参照。",
+  "layer4": {
+    "id": "ERD_LAYER4_ENVIRONMENT",
+    "type": "environment_uv_material_animation",
+    "sourceOfTruth": "environment-master.json",
+    "snow": {
+      "accumulationPerSecond": 0.006,
+      "meltPerSecond": 0.002,
+      "maxCoverage": 0.85,
+      "terrainMaterialTint": "#e8eff4",
+      "roadMaterialTint": "#e8eff4"
+    },
+    "rain": {
+      "wetness": 0.65
+    },
+    "flow": {
+      "uvSpeedPerSecond": 0.025,
+      "requiresRegisteredRiverPlacement": true
+    },
+    "wind": {
+      "requiresRegisteredMotionClip": true
+    }
+  }
 }
