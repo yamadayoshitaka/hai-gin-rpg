@@ -1,3 +1,8 @@
+## 2026-12-30 第3層800区画の正本棚卸しコード
+- 9481ab77: dev2/objects/map-tiles/layer3-canonical-audit.mjs を追加。エリンドル800区画の layerStack 第3層 source=surfaceObjectPlacements を全件検査し、オブジェクト種類・登録/未登録・承認・要モーション・未割当を集計する。既存2D正本の変更はしない。
+- 23534f3c: qa/dev2-layer3-canonical-audit.test.mjs を追加。実正本800区画の構造と欠落マスタ・割当漏れを検査。CI結果は別途確認する。
+- 既存第3層連携CI 52655242082 / 52655246425 は success。実保存経路への接続、実GLBモーション・品質・公開は引き続き未完了。
+
 ## 2026-12-30 第3層の共通面配置とマスタ参照の連携
 - d833e555 / 253ce417 の共通第3層マスタゲート CI 52655087339 / 52655093088 は success。
 - 1c027173: dev2/objects/map-tiles/common-terrain-base/layer3-face-master-resolver.mjs を新規作成。既存 resolveProvisionalFaceInstances の仮承認/正式承認を保持しつつ、配置オブジェクトID、実GLBモーション、アクション割当の登録ゲートを重ねる。未登録・未割当を配置不可として返す。正本や2D保存は直接変更しない。
