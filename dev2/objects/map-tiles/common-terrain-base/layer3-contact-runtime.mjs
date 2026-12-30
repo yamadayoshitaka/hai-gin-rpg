@@ -1,13 +1,16 @@
 // Base-owned derived layer-3 contact index. Transitional circular trunk collision; not full mesh collision.
+const identityKeys=['baseId','placementId','componentId','materialId'];
+function validIdentity(identity){return !!identity&&identityKeys.every(k=>typeof identity[k]==='string'&&identity[k].length>0);}
 export function createLayer3ContactRuntime(){
 const forestColliderGrid=new Map(),forestColliderCell=12;
 let maxColliderRadius=0;
 function registerForestTrunk(x,z,radius,identity=null){
  if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('invalid layer3 collider');
+ if(identity!==null&&!validIdentity(identity))throw Error('Invalid component identity');
  maxColliderRadius=Math.max(maxColliderRadius,radius);
  const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell),key=cx+':'+cz;
  if(!forestColliderGrid.has(key))forestColliderGrid.set(key,[]);
- forestColliderGrid.get(key).push({x,z,radius,identity});
+ forestColliderGrid.get(key).push({x,z,radius,identity:identity===null?null:Object.freeze({...identity})});
 }
 function resolveForestTrunks(startX,startZ,targetX,targetZ){
  const dist=Math.hypot(targetX-startX,targetZ-startZ),steps=Math.max(1,Math.ceil(dist/.45));
@@ -38,10 +41,10 @@ function registerTree({item,x,z,scale,identity=null}){
  registerForestTrunk(x,z,diameter*scale/2,identity);
 }
 function removeComponent(identity){
- if(!identity||!['baseId','placementId','componentId','materialId'].every(k=>typeof identity[k]==='string'&&identity[k].length))throw Error('Invalid component identity');
+ if(!validIdentity(identity))throw Error('Invalid component identity');
  let removed=0;
  for(const [key,entries] of forestColliderGrid){
-  const kept=entries.filter(entry=>!entry.identity||!['baseId','placementId','componentId','materialId'].every(k=>entry.identity[k]===identity[k]));
+  const kept=entries.filter(entry=>!entry.identity||!identityKeys.every(k=>entry.identity[k]===identity[k]));
   removed+=entries.length-kept.length;
   if(kept.length)forestColliderGrid.set(key,kept);else forestColliderGrid.delete(key);
  }
