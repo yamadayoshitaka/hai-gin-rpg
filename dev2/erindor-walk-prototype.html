@@ -233,8 +233,38 @@ async function buildRegisteredVegetation(){
    });
    lodMeshes.push(meshes);
   }
-  const meshes=lodMeshes.flat();
-  vegetationChunks.push({sx,sz,meshes,lodMeshes,isLodTree,detailLevel:-1});
+  // Lightweight 3D forest proxy: retain every registered tree position and
+  // visible trunk/canopy volume while avoiding ~5k triangles per distant tree.
+  const proxyMeshes=[];
+  if(isLodTree){
+   const bounds=new THREE.Box3().setFromObject(gltf.scene),dim=bounds.getSize(new THREE.Vector3());
+   const h=Math.max(2,dim.y),w=Math.max(1,Math.max(dim.x,dim.z));
+   const bark=new THREE.MeshStandardMaterial({color:0x594331,roughness:1});
+   const leaf=new THREE.MeshStandardMaterial({color:id.includes('CONIFER')?0x274b31:0x37643a,roughness:1,side:THREE.DoubleSide});
+   const trunkGeo=new THREE.CylinderGeometry(w*.065,w*.10,h*.78,6,1);
+   trunkGeo.translate(0,h*.39,0);
+   const canopyGeo=new THREE.IcosahedronGeometry(1,0);
+   const trunk=new THREE.InstancedMesh(trunkGeo,bark,batch.length);
+   const canopy=new THREE.InstancedMesh(canopyGeo,leaf,batch.length*4);
+   const mat=new THREE.Matrix4(),offset=new THREE.Matrix4();
+   const clusters=[[-.25,.62,-.16],[.28,.73,.15],[-.12,.87,.25],[.1,.97,-.2]];
+   for(let i=0;i<batch.length;i++){
+    trunk.setMatrixAt(i,placements[i]);
+    for(let j=0;j<4;j++){
+     const c=clusters[j];
+     offset.makeTranslation(c[0]*w,c[1]*h,c[2]*w);
+     offset.scale(new THREE.Vector3(w*.38,h*.23,w*.38));
+     mat.multiplyMatrices(placements[i],offset);
+     canopy.setMatrixAt(i*4+j,mat);
+    }
+   }
+   for(const mesh of [trunk,canopy]){
+    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
+    mesh.frustumCulled=true;mesh.visible=false;scene.add(mesh);proxyMeshes.push(mesh);
+   }
+  }
+  const meshes=lodMeshes.flat().concat(proxyMeshes);
+  vegetationChunks.push({sx,sz,meshes,lodMeshes,proxyMeshes,isLodTree,detailLevel:-1});
  }
 }
 // Sea is rendered once by seaMesh at the registered continent seaLevel.
@@ -415,19 +445,16 @@ function animate(){
  for(const batch of vegetationChunks){
   const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z,dist=Math.hypot(dx,dz);
   const visible=dist<300+size*.7072;
-  const level=dist<72?0:dist<165?1:2;
   if(batch.isLodTree){
-   // Preserve near forest density; progressively thin only distant GPU instances.
-   // Instance matrices and layer-3 placement masters remain unchanged.
-   const density=level===0?1:level===1?.70:.22;
+   // Draw complete forest silhouettes with 3D proxy trunks and canopy.
+   // Detailed original-material trees are limited to 5% of nearby instances.
+   for(const mesh of batch.proxyMeshes)mesh.visible=visible;
    for(let k=0;k<batch.lodMeshes.length;k++)
     for(const mesh of batch.lodMeshes[k]){
-     mesh.visible=visible&&k===level;
-     mesh.count=Math.max(1,Math.floor(mesh.instanceMatrix.count*density));
+     mesh.visible=visible&&dist<45&&k===0;
+     mesh.count=Math.max(1,Math.ceil(mesh.instanceMatrix.count*.05));
     }
-  }else{
-   for(const mesh of batch.meshes)mesh.visible=visible;
-  }
+  }else for(const mesh of batch.meshes)mesh.visible=visible;
  }
 
  renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
