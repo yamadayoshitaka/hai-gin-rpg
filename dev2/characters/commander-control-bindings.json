@@ -40,6 +40,6 @@
       "avatarId": "ERD_COMMANDER_FEMALE_001"
     }
   },
-  "defaultProfile": "test",
-  "note": "Data-driven action bindings. Logical axes are fixed by walk-coordinates.mjs; per-model localForwardHeadingDeg is registered in character-master.json. Browser-local action/avatar overrides do not alter world coordinates."
+  "defaultProfile": "production",
+  "note": "Data-driven action bindings. Logical axes are fixed by walk-coordinates.mjs; per-model localForwardHeadingDeg is registered in character-master.json. Browser-local action/avatar overrides do not alter world coordinates. Production HUD attack button is fixed to slash_diag (袈裟斬り); local test overrides cannot change it."
 }
