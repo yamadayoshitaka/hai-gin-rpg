@@ -1,6 +1,7 @@
 // T05 continuous vertical velocity, gravity/buoyancy, same layer-1 seabed.
 export function stepDive({y,velocity=0,terrainY,waterY,neckHeightM,dt,diving,swimming,alive=true,exhausted=false}){
- if(![terrainY,waterY,neckHeightM,dt,velocity].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0)throw Error('invalid dive state');
+ if(![terrainY,waterY,neckHeightM,dt,velocity].every(Number.isFinite)||dt<0||dt>1||neckHeightM<=0||
+  (y!==null&&y!==undefined&&!Number.isFinite(y)))throw Error('invalid dive state');
  const surfaceY=waterY-neckHeightM+.12,floorY=terrainY+.15;
  let pos=Number.isFinite(y)?y:surfaceY,v=velocity;
  if(!swimming||!alive)return {y:pos,velocity:0,submerged:pos+neckHeightM<waterY};
