@@ -137,9 +137,10 @@ async function buildRegisteredVegetation(){
    cumulative+=component.weight;
    const next=i===components.length-1?total:Math.round(total*cumulative/sum);
    const countCandidates=next-allocated;allocated=next;
-   return {...entry,assetId:component.assetId,countCandidates,forestAssyChild:true};
+   return {...entry,assetId:component.assetId,countCandidates,forestAssyChild:true,assemblyComponentIndex:i};
   }).filter(x=>x.countCandidates>0);
  })){
+  if(typeof site.placementId!=='string'||!site.placementId||typeof base.basePlacementId!=='string'||!base.basePlacementId)throw Error('第3層永続配置ID不足');
   const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
   const key=id+':'+sx+':'+sz;
@@ -188,7 +189,8 @@ async function buildRegisteredVegetation(){
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
    placementStats.accepted++;
    const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
-   groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2)});
+   const placementRef=Object.freeze({baseId:base.basePlacementId,placementId:site.placementId,childIndex:k,assemblyComponentIndex:site.assemblyComponentIndex??null});
+   groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2),placementRef});
    if(isForestTree)baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation});
   }
  }
