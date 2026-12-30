@@ -24,3 +24,13 @@ test('unverified threshold or effects cannot fracture',()=>{
   assert.equal(r.impact(id('a'),1000).status,'unverified');
  }
 });
+
+test('very large finite impacts saturate verified threshold and isolate instances',()=>{
+ const r=runtime(1e308);
+ assert.equal(r.impact(id('a'),1e308).damageJ,1e308);
+ assert.equal(r.impact(id('a'),1).status,'already_fractured');
+ assert.equal(r.get(id('b')).damageJ,0);
+ const r2=runtime(1e308);
+ assert.equal(r2.impact(id('a'),9e307).fractured,false);
+ assert.equal(r2.impact(id('a'),9e307).damageJ,1e308);
+});
