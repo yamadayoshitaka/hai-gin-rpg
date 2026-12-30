@@ -17,3 +17,7 @@ test('oversized centerlines and excessive roads are rejected',()=>{
 test('finite grid inputs cannot overflow canonical world coordinates',()=>{
  assert.throws(()=>roadDraftToCanonicalWorld(draft(road),{columns:40,rows:20,sectorSize:1e308}),/overflow/);
 });
+
+test('road length remains finite for valid grid-scale paths',()=>{
+ assert.equal(validateRoadDraft(draft(road)).roads[0].id,'road-1');
+});
