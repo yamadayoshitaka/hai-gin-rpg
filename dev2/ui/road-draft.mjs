@@ -45,6 +45,7 @@ export function roadDraftToCanonicalWorld(draft,world){
  */
 export function roadDraftToGuardrailInspectionManifest(draft,world,registry,assetId='FIELD_GUARDRAIL_HEWN_MODULAR_V2'){
  const roads=roadDraftToCanonicalWorld(draft,world);
+ if(!roads.length)throw Error('guardrail inspection requires at least one road');
  if(!Array.isArray(registry?.items))throw Error('invalid object registry');
  const asset=registry.items.find(item=>item.id===assetId);
  if(!asset||asset.materialOnly||asset.placementReady!==true||asset.temporaryApproval!==true||asset.approved===true||['deleted','disabled','retired','rejected'].includes(asset.status))
