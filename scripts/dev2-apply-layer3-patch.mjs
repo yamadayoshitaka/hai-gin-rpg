@@ -11,6 +11,7 @@ const basePath=resolve(root,baseRel),registryPath=resolve(root,registryRel);
 const [requestPath,flag,...extra]=process.argv.slice(2);
 if(!requestPath||extra.length||(flag&&flag!=='--apply')){console.error('Usage: node scripts/dev2-apply-layer3-patch.mjs REQUEST.json [--apply]');process.exit(2);}
 const apply=flag==='--apply';
+if(requestPath&&resolve(requestPath)===basePath)throw Error('正本JSONを保存要求として指定できません');
 const raw=readFileSync(basePath,'utf8'),registryRaw=readFileSync(registryPath,'utf8');
 const request=JSON.parse(readFileSync(requestPath,'utf8'));
 const before={baseSha256:await sha256Text(raw),registrySha256:await sha256Text(registryRaw)};
