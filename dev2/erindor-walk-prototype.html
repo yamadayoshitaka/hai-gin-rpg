@@ -106,8 +106,9 @@ const foliageAtlases=new Map();
 function foliageAtlas(conifer){
  const key=conifer?'needle':'broadleaf';
  if(foliageAtlases.has(key))return foliageAtlases.get(key);
- const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
  const ctx=canvas.getContext('2d');let seed=conifer?9173:4171;
+ const resolution=canvas.width;ctx.scale(resolution/256,resolution/256);
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const palette=conifer?['#183f29','#245336','#326443','#49724a','#66835b']:['#23492c','#326638','#477a43','#59884b','#789658'];
  // Branch silhouette remains visible between individual leaf clusters.
@@ -116,11 +117,11 @@ function foliageAtlas(conifer){
   const y=40+rnd()*160,side=rnd()<.5?-1:1;
   ctx.beginPath();ctx.moveTo(128,252);ctx.quadraticCurveTo(128+side*25,y+40,128+side*(35+rnd()*75),y);ctx.stroke();
  }
- for(let i=0;i<540;i++){
+ for(let i=0;i<1250;i++){
   const y=12+rnd()*224,normalized=Math.abs(y-125)/125;
   const span=conifer?(1-y/256)*105+8:Math.sqrt(Math.max(.02,1-normalized*normalized))*113;
   const x=128+(rnd()*2-1)*span;
-  const radius=conifer?2+rnd()*5:3+rnd()*8;
+  const radius=conifer?1.2+rnd()*3.7:1.7+rnd()*5.5;
   ctx.fillStyle=palette[Math.floor(rnd()*palette.length)];
   ctx.beginPath();
   if(conifer){ctx.moveTo(x-radius*1.4,y+radius);ctx.lineTo(x,y-radius*1.9);ctx.lineTo(x+radius*1.4,y+radius);ctx.closePath();}
@@ -145,7 +146,7 @@ async function buildRegisteredVegetation(){
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
   const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
   const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
-  const count=isForestTree?Math.round(registeredCount*4.5):registeredCount;
+  const count=isForestTree?Math.round(registeredCount*6.75):registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
