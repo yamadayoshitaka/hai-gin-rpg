@@ -8,7 +8,7 @@
         "idle": "idle",
         "move": "walk",
         "fastMove": "run",
-        "actionButton": "slash_down"
+        "actionButton": "slash_diag"
       },
       "movementThreshold": 0.08,
       "fastMovementThreshold": 0.8,
@@ -26,7 +26,7 @@
         "idle": "idle",
         "move": "walk",
         "fastMove": "run",
-        "actionButton": "slash_down"
+        "actionButton": "slash_diag"
       },
       "movementThreshold": 0.08,
       "fastMovementThreshold": 0.8,
