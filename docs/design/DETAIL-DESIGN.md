@@ -1,5 +1,12 @@
 
 ## 2026-12-30 街道・ガードレールASSY移行とステージ座標配置
+
+### 2026-12-30 ガードレール第3層暫定衝突
+- `FIELD_GUARDRAIL_HEWN_MODULAR_V2` の `collisionComponents` に `registered_guardrail_post_radius` を仮登録（半径0.22m、正式承認・接触検証なし）。
+- `buildRegisteredRoads()` の描画対象インスタンスに対し、道路ID・左右・区間・ピッチと共通ベース配置IDを組み合わせた衝突IDで `baseLayer3Contact.register` へ登録する。道路の第2層とガードレールの第3層は分離する。
+- 支柱の円形近似のみ。横桟の連続衝突、破壊アクション、全105区間の動的ストリーミング、公開反映・実機検証は未完了。仮承認を正式承認へ昇格しない。
+
+
 - 元定義 `dev2-objects:dev2-modules/objects/map-tiles/road-guardrail-assy.provisional.json` を同一パスで統合 `dev2` にコピー。ID `ERD_ROAD_GUARDRAIL_ASSY_V1`、素材 `FIELD_GUARDRAIL_HEWN_MODULAR_V2`、仮承認のまま（正式承認不可）。
 - 配置正本は `dev2/erindor-stage-road-network.json`。86ステージ座標・105街道区間を保持し、各 `fromStageId`/`toStageId` が登録済みステージを参照することを照合済み。既存座標を変更・推定・再生成しない。
 - `dev2/erindor-walk-prototype.html` で地形生成後 `buildRegisteredRoads()` を呼び、路面（第2層）と左右ガードレールの仮配置を再開。路面幅・中心線・ガードレール間隔は既存ネットワークに従う。旧DEV・人物マネキンには変更なし。
