@@ -17,7 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    environment: github-pages
+    environment: dev2-pages
     steps:
       - uses: actions/checkout@v4
         with:
