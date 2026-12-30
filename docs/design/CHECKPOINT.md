@@ -1,3 +1,9 @@
+## 2026-12-30 T04/T05 CI成功・共通ベース物理のCI拡充
+- T04/T05統合回帰 CI 52653270563: success。verify job の node --test qa/dev2-*.test.mjs 成功を確認。対象は崖・落下・着地・泳ぎ・浮力・呼吸・溺死のモジュール結合テスト。実ブラウザ動作の保証ではない。
+- cf8db63d: qa/dev2-base-contact-regression.test.mjs を追加。面法線カプセル判定、急斜面、材質別摩擦、滑落・支持喪失・空中速度の既存単体テストを DEV2 object master CI に登録。
+- 共通ベース物理拡充CI 52653427105 は記録時 queued。結果確認と失敗時修正が必要。
+- 未完了: ブラウザでの3D連続動作・実GLBモーション・Pixel 8a操作、公開ラインSHA照合。公開系は 42c7b8d0 のプレビューが待機・実行中であり DEV2最新版公開成功とは扱わない。
+
 ## 2026-12-30 T04/T05 統合回帰のCI接続
 - コミット f225714f: dev2/ui/terrain-fall-swim-e2e.test.mjs で崖の支持喪失→自由落下→着地/HP減少、海面進入→浮力/海底接触、連続潜水30秒→溺死、浮上→呼吸回復、浅瀬泳ぎ禁止を一連の回帰に追加。
 - コミット af75b777: qa/dev2-terrain-fall-swim-e2e.test.mjs を追加し、既存 .github/workflows/dev2-object-master.yml の node --test qa/dev2-*.test.mjs に自動参加。既存workflow定義は変更しない。
