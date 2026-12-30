@@ -38,3 +38,18 @@ export function roadDraftToCanonicalWorld(draft,world){
  if(!world||world.columns!==40||world.rows!==20||!Number.isFinite(world.sectorSize)||world.sectorSize<=0)throw Error('invalid canonical world');
  return roadDraftToWorld(draft,world.sectorSize,world.sectorSize);
 }
+
+/**
+ * Build an inspection-only 2D placement manifest from the existing road draft.
+ * It is derived data, not a canonical save or an approval transaction.
+ */
+export function roadDraftToGuardrailInspectionManifest(draft,world,registry,assetId='FIELD_GUARDRAIL_HEWN_MODULAR_V2'){
+ const roads=roadDraftToCanonicalWorld(draft,world);
+ if(!Array.isArray(registry?.items))throw Error('invalid object registry');
+ const asset=registry.items.find(item=>item.id===assetId);
+ if(!asset||asset.materialOnly||asset.placementReady!==true||asset.temporaryApproval!==true||asset.approved===true||['deleted','disabled','retired','rejected'].includes(asset.status))
+  throw Error('guardrail is not registered for provisional inspection');
+ if(!Number.isFinite(asset.designPitchM)||asset.designPitchM<=0)throw Error('invalid registered guardrail pitch');
+ return {schema:'dev2-road-guardrail-inspection-v1',canonical:false,approved:false,world:{columns:world.columns,rows:world.rows,sectorSize:world.sectorSize},
+  assetId,designPitchM:asset.designPitchM,roads:roads.map(r=>({id:r.id,widthM:r.widthM,centerline:r.centerline,guardrailEdges:['left','right'],status:'provisional_only'}))};
+}
