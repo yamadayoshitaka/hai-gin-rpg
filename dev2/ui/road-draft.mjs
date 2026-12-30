@@ -48,7 +48,10 @@ export function roadDraftToGuardrailInspectionManifest(draft,world,registry,asse
  if(!roads.length)throw Error('guardrail inspection requires at least one road');
  if(!Array.isArray(registry?.items))throw Error('invalid object registry');
  if(typeof assetId!=='string'||!assetId.trim())throw Error('invalid guardrail asset ID');
- const asset=registry.items.find(item=>item.id===assetId);
+ const matches=registry.items.filter(item=>item?.id===assetId);
+ if(matches.length===0)throw Error('guardrail is not registered for provisional inspection');
+ if(matches.length!==1)throw Error('guardrail must have exactly one registry entry');
+ const asset=matches[0];
  if(!asset||asset.materialOnly||asset.placementReady!==true||asset.temporaryApproval!==true||asset.approved===true||['deleted','disabled','retired','rejected'].includes(asset.status))
   throw Error('guardrail is not registered for provisional inspection');
  if(!Number.isFinite(asset.designPitchM)||asset.designPitchM<=0)throw Error('invalid registered guardrail pitch');
