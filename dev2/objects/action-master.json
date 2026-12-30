@@ -424,9 +424,10 @@
       "candidateOnly": true,
       "registrationStatus": "unapproved_motion_candidate",
       "temporaryInspectionAllowed": true,
-      "motionSource": "characters/commander-female.glb",
-      "motionBuildReport": "characters/commander-motion-report.json",
-      "motionId": "swim"
+      "motionSource": "ui/animation-master-physics.mjs",
+      "motionBuildReport": null,
+      "motionId": "swim",
+      "motionMaster": "./motion-master.json"
     },
     {
       "id": "drown",
@@ -453,9 +454,10 @@
       "candidateOnly": true,
       "registrationStatus": "unapproved_motion_candidate",
       "temporaryInspectionAllowed": true,
-      "motionSource": "characters/commander-female.glb",
-      "motionBuildReport": "characters/commander-motion-report.json",
-      "motionId": "dive"
+      "motionSource": "ui/animation-master-physics.mjs",
+      "motionBuildReport": null,
+      "motionId": "dive",
+      "motionMaster": "./motion-master.json"
     },
     {
       "id": "swim_tread",
