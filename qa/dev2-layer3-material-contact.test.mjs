@@ -28,3 +28,13 @@ test('large registered collider is found beyond adjacent grid cells',()=>{
  const p=r.sweep(31,0,25,0);
  assert.ok(Math.hypot(p.x,p.z)>=30.35-1e-8);
 });
+
+test('invalid component identity rejected and registered identity immutable',()=>{
+ const r=createLayer3ContactRuntime();
+ assert.throws(()=>r.registerTree({item,x:0,z:0,scale:1,identity:{placementId:'a'}}));
+ const identity=id('a');
+ r.registerTree({item,x:0,z:0,scale:1,identity});
+ identity.placementId='b';
+ assert.equal(r.removeComponent(id('b')),0);
+ assert.equal(r.removeComponent(id('a')),1);
+});
