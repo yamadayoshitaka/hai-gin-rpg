@@ -67,12 +67,10 @@ async function moveStick(dx,dy,name){
  near(Math.sin(after.bodyHeading),mx/length,.08);near(-Math.cos(after.bodyHeading),mz/length,.08);
  verifyOrientation(moving);verifyOrientation(after);
  report.checks.push({name,before,moving,after});
- // Avoid synchronous GPU readback between consecutive CDP touch events.
- // Capture once at the final stable map state instead.
- report.checks.push({name:'evidence-deferred-'+name});
+ await captureEvidence(name+'.png');
 }
 async function captureEvidence(name){
- try { await page.screenshot({path:join(evidence,name),timeout:4000,animations:'allow'}); }
+ try { await page.screenshot({path:join(evidence,name),timeout:8000,animations:'disabled'}); }
  catch(e) { report.networkWarnings.push('Optional screenshot '+name+': '+String(e.message||e)); }
 }
 async function tap(x,y){await touch('touchStart',[{x,y,id:1}]);await touch('touchEnd',[]);}
@@ -84,7 +82,7 @@ try {
  const start=await snapshot();verifyOrientation(start);assert.ok(start.renderCalls<1500,'draw call regression '+start.renderCalls);near(start.viewHeading,0);near(start.bodyHeading,0);near(start.x,5248);near(start.z,2688);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-test')),null);
  assert.equal(await page.evaluate(()=>localStorage.getItem('sr-commander-movement-schema')),'4');
- // Initial screenshot is optional and can stall software WebGL before touch QA.
+ await captureEvidence('00-north-initial.png');
  report.checks.push({name:'00-real-model-and-initial-north',start});
  await moveStick(0,-43,'01-north');
  await moveStick(43,0,'02-east');
@@ -139,7 +137,7 @@ try {
 } catch(e) {
  report.pass=false;report.failure=String(e.stack||e);
  try { report.failureState=await page.evaluate(()=>({direction:{...document.querySelector('#direction-status')?.dataset},performance:document.querySelector('#performance')?.textContent,radarPanel:document.querySelector('#radar-panel')?.getBoundingClientRect().toJSON(),radarHit:document.elementFromPoint(320,130)?.outerHTML?.slice(0,250),radarDataset:{...document.querySelector('#radar-panel')?.dataset},radarStorage:localStorage.getItem('sr-radar-mode')})); } catch {}
- // Preserve JSON diagnostic state even if the renderer/browser has crashed.
+ await captureEvidence('failure.png');
  throw e;
 } finally {
  await writeFile(join(evidence,'report.json'),JSON.stringify(report,null,2)+'\n');
