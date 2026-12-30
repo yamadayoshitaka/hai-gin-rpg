@@ -208,20 +208,21 @@ async function buildRegisteredVegetation(){
  for(const {id,sx,sz,sites:batch} of groups.values()){
   if(!batch.length)continue;
   const item=eligible.get(id),path=item.activeModel||item.candidateModel;
-  if(item.renderProfile==='crossed_alpha_foliage_instanced_v1'){
+  if(item.renderProfile?.startsWith('crossed_alpha_')&&item.renderProfile.endsWith('_instanced_v1')){
    // Registered forest master: three textured crossed foliage planes + cheap trunk.
    // Keep detailed tree GLBs available for individual placements only.
+   const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
    const foliageCanvas=document.createElement('canvas');foliageCanvas.width=128;foliageCanvas.height=128;
    const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,128,128);
    for(let i=0;i<150;i++){const a=i*2.3999632297,r=Math.sqrt((i+.5)/150),px=64+Math.cos(a)*r*55,py=60+Math.sin(a)*r*48;
-    ctx.fillStyle=['#345d31','#4d793d','#648b48','#799957'][i%4];ctx.beginPath();ctx.ellipse(px,py,6+(i%4),4+(i%3),a,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle=(isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'])[i%4];ctx.beginPath();ctx.ellipse(px,py,6+(i%4),4+(i%3),a,0,Math.PI*2);ctx.fill();}
    const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
    const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
    const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
-   const crown=new THREE.PlaneGeometry(7,9);crown.translate(0,7.5,0);
-   const trunk=new THREE.CylinderGeometry(.2,.32,5,3);trunk.translate(0,2.5,0);
+   const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.65:isShrub?2.2:7,isGrass?.8:isFlower?.9:isShrub?2.4:9);crown.translate(0,isGrass?.4:isFlower?.45:isShrub?1.3:7.5,0);
+   const trunk=new THREE.CylinderGeometry(isShrub?.08:.2,isShrub?.14:.32,isShrub?1.2:5,3);trunk.translate(0,isShrub?.6:2.5,0);
    const lodMeshes=[[]];const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3();
-   for(let plane=0;plane<4;plane++){
+   for(let plane=0;plane<(isGrass||isFlower?3:4);plane++){
     const geom=plane===3?trunk:crown,material=plane===3?trunkMaterial:foliageMaterial;
     const instanced=new THREE.InstancedMesh(geom,material,batch.length);
     for(let i=0;i<batch.length;i++){const site=batch[i],factor=site.scale||1;
