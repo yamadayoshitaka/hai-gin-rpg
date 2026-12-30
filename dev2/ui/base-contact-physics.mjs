@@ -43,3 +43,11 @@ export function slopeGravityStep({normal,dt,maxSlopeDeg=40,friction=.35,maxSpeed
  const vx=velocityX+a[0]*scale*h,vz=velocityZ+a[2]*scale*h,speed=Math.hypot(vx,vz),limit=speed>maxSpeed?maxSpeed/speed:1;
  return {dx:vx*limit*h,dz:vz*limit*h,velocityX:vx*limit,velocityZ:vz*limit,sliding:true};
 }
+
+// Determine whether the feet have lost their base support at a cliff edge.
+// A downward step greater than the step clearance is a fall, not a walkable ramp.
+export function baseSupportTransition({feetY,supportY,stepM=.35,epsilon=.12}){
+ if(!Number.isFinite(feetY)||!Number.isFinite(supportY))return {airborne:false,dropM:0};
+ const dropM=Math.max(0,feetY-supportY);
+ return {airborne:dropM>Math.max(stepM,epsilon),dropM};
+}
