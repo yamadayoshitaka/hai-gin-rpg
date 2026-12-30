@@ -34,6 +34,9 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
  return {x:sx,z:sz,supportY:ground,moving:Math.hypot(sx-x,sz-z)>EPS};
 }
 export function stepGroundVertical({y,velocity=0,fallStartY=null,supportY,dt,hp,stepM=.35}){
+ if(![velocity,supportY,dt,hp,stepM].every(Number.isFinite)||
+  (y!==null&&!Number.isFinite(y))||(fallStartY!==null&&!Number.isFinite(fallStartY))||
+  dt<=0||dt>1||hp<0||stepM<0)throw Error('Invalid vertical physics parameters');
  if(y===null)return {y:supportY,velocity:0,fallStartY:null,hp,landed:false,down:false};
  if(supportY>=y- EPS&&velocity<=0&&fallStartY!==null){
   const drop=Math.max(0,fallStartY-supportY),damage=drop>2?Math.ceil((drop-2)*9):0;
