@@ -6,6 +6,9 @@ export const PHYSICS_MOTIONS=Object.freeze({
  swim:{duration:1.2,loop:true,bones:{spine03:[.12,0,0],upperarm01L:[-.6,0,0],upperarm01R:[.6,0,0],upperleg01L:[.25,0,0],upperleg01R:[-.25,0,0]}},
  swim_tread:{duration:1.4,loop:true,bones:{spine03:[.06,0,0],upperarm01L:[-.3,0,.18],upperarm01R:[-.3,0,-.18],upperleg01L:[.18,0,0],upperleg01R:[-.18,0,0],lowerleg01L:[-.22,0,0],lowerleg01R:[.22,0,0]}},
  dive:{duration:1.2,loop:true,bones:{spine03:[.14,0,0],spine04:[.07,0,0],upperarm01L:[-.65,0,0],upperarm01R:[.65,0,0],upperleg01L:[.35,0,0],upperleg01R:[-.35,0,0],lowerleg01L:[-.25,0,0],lowerleg01R:[.25,0,0]}},
+ slash_down:{duration:.85,loop:false,bones:{spine03:[-.12,0,0],spine04:[-.2,0,0],upperarm01L:[-.35,0,.15],upperarm01R:[-1.1,0,-.25],lowerarm01R:[-.45,0,0],upperleg01L:[.2,0,0]}},
+ slash_diag:{duration:.9,loop:false,bones:{spine03:[-.15,.1,0],spine04:[-.25,.1,0],upperarm01L:[-.25,0,.15],upperarm01R:[-.85,.15,-.35],lowerarm01R:[-.35,0,0],upperleg01R:[.2,0,0]}},
+ thrust:{duration:.75,loop:false,bones:{spine03:[-.1,0,0],spine04:[-.12,0,0],upperarm01L:[-.25,0,.1],upperarm01R:[-.95,0,0],lowerarm01R:[-.15,0,0],upperleg01L:[.25,0,0]}},
  drown:{duration:1.5,loop:false,bones:{spine03:[.34,0,.10],spine04:[.18,0,0],upperarm01L:[-.70,0,.28],upperarm01R:[-.70,0,-.28],upperleg01L:[.12,0,0],upperleg01R:[-.12,0,0]}}
 });
 export function motionFactor(id,elapsed){
