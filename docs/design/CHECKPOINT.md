@@ -1,3 +1,8 @@
+## 2026-12-30 水面バタ足の顔出し・潜水・浮上回帰
+- 現行 dev2/ui/terrain-dive.mjs の通常水泳の目標顔位置は waterY + 0.12m（avatarY=waterY-neckHeightM+0.12）。潜水操作中は水中へ、解除後は浮力で水面へ戻す。dev2/erindor-walk-prototype.html は顔の実装上の高さ faceHeight を使用して水中呼吸を判定。
+- 95bfa545: qa/dev2-surface-swim-face-clearance.test.mjs を追加。通常水泳中の顔出し・呼吸回復、潜水中の顔没水・呼吸減少、潜水解除後の再浮上を数値回帰。
+- 未完了: バタ足・立ち泳ぎ・潜水の実GLBクリップとモーション/アクションマスタ登録・人物割当、顔/鼻/口ボーン位置の実描画計測、Pixel 8a実画面確認。
+
 ## 2026-12-30 第3層800区画の正本棚卸しコード
 - 9481ab77: dev2/objects/map-tiles/layer3-canonical-audit.mjs を追加。エリンドル800区画の layerStack 第3層 source=surfaceObjectPlacements を全件検査し、オブジェクト種類・登録/未登録・承認・要モーション・未割当を集計する。既存2D正本の変更はしない。
 - 23534f3c: qa/dev2-layer3-canonical-audit.test.mjs を追加。実正本800区画の構造と欠落マスタ・割当漏れを検査。CI結果は別途確認する。
