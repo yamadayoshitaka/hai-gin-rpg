@@ -191,7 +191,7 @@ function damageRailMaterial(){
  const part=railMeshParts.find(m=>!broken.materialIds.includes(m.userData.materialId));
  if(!part)return false;
  const detached=new THREE.Mesh(part.geometry,part.material);
- detached.position.set(p.x,p.y,p.z);detached.rotation.y=p.angle+Math.PI/2;
+ detached.position.set(p.x,p.y+(railAssemblyGroundOffset||0),p.z);detached.rotation.y=p.angle+Math.PI/2;
  detached.castShadow=true;detached.receiveShadow=true;
  // Reuse the registered material mesh rather than inventing an unregistered debris asset.
  scene.add(detached);
@@ -228,18 +228,23 @@ for(const road of stageRoadNetwork.roads){
   }
  }
 }
+let railAssemblyGroundOffset=0;
 const railLoader=new GLTFLoader();
 try{
  const railGltf=await railLoader.loadAsync('./objects/'+guardrailMaster.candidateModel);
  railGltf.scene.updateMatrixWorld(true);
+ const assemblyBounds=new THREE.Box3().setFromObject(railGltf.scene);
+ const assemblyGroundOffset=Number.isFinite(assemblyBounds.min.y)?-assemblyBounds.min.y:0;
+ railAssemblyGroundOffset=assemblyGroundOffset;
  railGltf.scene.traverse(node=>{
   if(!node.isMesh||!node.geometry)return;
   const geom=node.geometry.clone();geom.applyMatrix4(node.matrixWorld);
+  // Preserve the assembly's original relative mesh transforms; ground the complete assembly by its lowest point.
   const mesh=new THREE.InstancedMesh(geom,node.material,railSamples.length);
   mesh.userData.materialId=node.material?.name||'guardrail-material-'+railMeshParts.length;
   railMeshParts.push(mesh);
   const mat=new THREE.Matrix4(),pos=new THREE.Vector3(),quat=new THREE.Quaternion(),sca=new THREE.Vector3(1,1,1),axis=new THREE.Vector3(0,1,0);
-  for(let i=0;i<railSamples.length;i++){const p=railSamples[i];pos.set(p.x,p.y,p.z);quat.setFromAxisAngle(axis,p.angle+Math.PI/2);mat.compose(pos,quat,sca);mesh.setMatrixAt(i,mat);}
+  for(let i=0;i<railSamples.length;i++){const p=railSamples[i];pos.set(p.x,p.y+assemblyGroundOffset,p.z);quat.setFromAxisAngle(axis,p.angle+Math.PI/2);mat.compose(pos,quat,sca);mesh.setMatrixAt(i,mat);}
   mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);
  });
 }catch(error){console.error('登録済みガードレールGLB表示失敗',error);$('performance').textContent='街道表示済み・ガードレール読込失敗: '+error.message;}
