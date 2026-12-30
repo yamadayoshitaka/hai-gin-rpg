@@ -57,8 +57,6 @@ for(const x of registry.items){
   if(x.assetType==='pbr_surface'){
     if(hasGlb)errors.push([x.id,'model','PBR_SURFACE_MUST_NOT_DECLARE_GLB']);
     verifyPbrSurface(x);
-  } else if(x.assetType==='procedural_foliage_cluster'){
-    if(hasGlb||!/^crossed_alpha_(foliage|grass|flower|shrub)_instanced_v1$/.test(x.renderProfile)||x.placementReady!==true||x.temporaryApproval!==true)errors.push([x.id,'model','INVALID_REGISTERED_PROCEDURAL_FOLIAGE']);
   } else if(!hasGlb)errors.push([x.id,'model','NO_GLB_REFERENCE']);
   for(const [label,path,sha] of refs)check(x.id,label,path,sha);
 }

@@ -130,42 +130,12 @@
     },
     {
       "id": "slash_diag",
-      "label": "袈裟斬り",
+      "label": "斜め斬り",
       "category": "combat_motion",
       "requestedState": null,
       "clipBinding": "slash_diag",
       "loop": false,
-      "contactVerified": false,
-      "hitEffect": {
-        "kind": "material_fracture",
-        "trigger": "weapon_contact",
-        "target": "registered_material_component",
-        "requiresMotionClip": "slash_diag",
-        "requiresCollision": true
-      }
-    },
-    {
-      "id": "material_fracture",
-      "label": "材質破壊",
-      "category": "material_action",
-      "requestedState": "fractured",
-      "clipBinding": "slash_diag",
-      "loop": false,
-      "contactVerified": false,
-      "temporaryInspectionAllowed": true,
-      "hitEffect": {
-        "kind": "material_fracture",
-        "trigger": "weapon_contact",
-        "target": "registered_material_component",
-        "requiresMotionClip": "slash_diag",
-        "requiresCollision": true
-      },
-      "physics": {
-        "gravityMps2": 9.81,
-        "groundCollision": true,
-        "scope": "detached_material_component"
-      },
-      "status": "provisional"
+      "contactVerified": false
     },
     {
       "id": "thrust",
