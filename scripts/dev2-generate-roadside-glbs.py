@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate simple registered DEV2 fence and wildflower GLBs using only stdlib."""
-import json,struct,base64,pathlib,math
+import json,struct,base64,pathlib,math,zlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'dev2/objects/generated'
 def glb(asset, parts):
     positions=[];indices=[];materials=[];meshes=[];nodes=[]
@@ -15,6 +15,7 @@ def glb(asset, parts):
         meshes.append((start,len(faces),len(materials)-1,name))
     # separate primitives so individual components can later be fractured
     binary=bytearray();views=[];accessors=[];primitives=[]
+    images=[];textures=[]
     def add(raw,target):
         while len(binary)%4:binary.append(0)
         offset=len(binary);binary.extend(raw)
@@ -28,9 +29,34 @@ def glb(asset, parts):
         ai=len(accessors);accessors.append({'bufferView':vi,'componentType':5126,'count':8,'type':'VEC3','min':[min(xyz[i::3]) for i in range(3)],'max':[max(xyz[i::3]) for i in range(3)]})
         ii=add(struct.pack('<36H',*(i-start for i in iv)),34963)
         bi=len(accessors);accessors.append({'bufferView':ii,'componentType':5123,'count':36,'type':'SCALAR'})
-        primitives.append({'attributes':{'POSITION':ai},'indices':bi,'material':material})
+        # Procedural UV-mapped albedo texture; rough grain/oxidation pattern.
+        uv=[(0,0),(1,0),(1,1),(0,1),(0,0),(1,0),(1,1),(0,1)]
+        ti=add(struct.pack('<16f',*(c for pair in uv for c in pair)),34962)
+        ui=len(accessors);accessors.append({'bufferView':ti,'componentType':5126,'count':8,'type':'VEC2'})
+        primitives.append({'attributes':{'POSITION':ai,'TEXCOORD_0':ui},'indices':bi,'material':material})
         nodes.append({'name':name,'mesh':len(primitives)-1,'extras':{'fracturePartId':name}})
-    obj={'asset':{'version':'2.0','generator':'DEV2 stdlib GLB'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':[{'primitives':[p]} for p in primitives],'materials':materials,'buffers':[{'byteLength':len(binary)}],'bufferViews':views,'accessors':accessors}
+    def png_rgba(seed,color):
+        width=height=32
+        def chunk(tag,payload):
+            return struct.pack('>I',len(payload))+tag+payload+struct.pack('>I',zlib.crc32(tag+payload)&0xffffffff)
+        rows=[]
+        for y in range(height):
+            row=bytearray([0])
+            for x in range(width):
+                grain=math.sin(y*1.7+seed)*.12+math.sin(x*.4+y*.7+seed)*.07
+                if 'IRON' in asset: grain=math.sin(x*1.9+y*2.4+seed)*.065
+                for c in color[:3]:row.append(max(0,min(255,round(255*c*(1+grain)))))
+                row.append(255)
+            rows.append(bytes(row))
+        return bytes([137,80,78,71,13,10,26,10])+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
+    for i,(_,_,_,color) in enumerate(parts):
+        img=png_rgba(i,color);view=add(img,None)
+        views[view].pop('target',None)
+        images.append({'bufferView':view,'mimeType':'image/png'})
+        textures.append({'source':i})
+        materials[i]['pbrMetallicRoughness']['baseColorFactor']=[1,1,1,1]
+        materials[i]['pbrMetallicRoughness']['baseColorTexture']={'index':i}
+    obj={'images':images,'textures':textures,'asset':{'version':'2.0','generator':'DEV2 stdlib GLB'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':[{'primitives':[p]} for p in primitives],'materials':materials,'buffers':[{'byteLength':len(binary)}],'bufferViews':views,'accessors':accessors}
     js=json.dumps(obj,separators=(',',':')).encode();js+=b' ' *((-len(js))%4)
     binary.extend(b'\0'*((-len(binary))%4))
     output=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(binary))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binary),b'BIN\0')+binary
