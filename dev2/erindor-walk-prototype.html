@@ -311,7 +311,7 @@ async function buildRegisteredRoads(){
     for(const side of [-1,1]){
      const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
      // Keep the initial mobile scene bounded; distant rails must be streamed, not rendered globally.
-     if(Math.hypot(gx-x,gz-z)<500)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+     if(Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
     }
    }
    const steps=Math.max(1,Math.ceil(len/8));
