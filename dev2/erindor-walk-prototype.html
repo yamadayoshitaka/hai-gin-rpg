@@ -148,7 +148,7 @@ async function buildRegisteredVegetation(){
   const key=id+':'+sx+':'+sz;
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
   const region=site.placementRegionUV,registeredCount=site.countCandidates??1;
-  const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
+  const isForestTree=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id)||id==='ERD_FOREST_TEXTURE_CLUSTER_V1';
   const count=registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   let seed=Number(site.seed??0)>>>0;
@@ -156,7 +156,7 @@ async function buildRegisteredVegetation(){
   // Natural forest: preserve registered layer-3 anchors and candidate counts.
   // Previously explicit x/z with countCandidates>1 stacked all trees at one point.
   // Spread those candidates around the anchor, and arrange region candidates into groves.
-  const forest=/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id);
+  const forest=isForestTree;
   const explicitX=site.x??site.position?.x,explicitZ=site.z??site.position?.z;
   const hasAnchor=Number.isFinite(Number(explicitX))&&Number.isFinite(Number(explicitZ))&&explicitX!=null&&explicitZ!=null;
   const groveCenters=forest&&!hasAnchor&&count>1?Array.from({length:Math.max(3,Math.min(8,Math.ceil(count/22)))},()=>({
@@ -188,9 +188,12 @@ async function buildRegisteredVegetation(){
    const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
    placementStats.candidates++;
    if(profile.underwater){placementStats.rejectedWater++;continue;}
+   // No forest, flowers or grass on sand/rock sectors: layer-2 biome is authoritative.
+   const biome=base.faces?.top?.materials?.[0]?.assetId||'';
+   if(item.assetType==='procedural_foliage_cluster'&&!/FOREST_FLOOR|GRASSLAND/.test(biome)){placementStats.rejectedSlope++;continue;}
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
    placementStats.accepted++;
-   const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
+   const baseScale=Number(site.scale??1),variation=(forest?.65+.85*random():.55+1.15*random());
    const placementRef=Object.freeze({baseId:base.basePlacementId,placementId:site.placementId,childIndex:k,assemblyComponentIndex:site.assemblyComponentIndex??null});
    groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2),placementRef});
    if(isForestTree){
@@ -214,8 +217,10 @@ async function buildRegisteredVegetation(){
    const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
    const foliageCanvas=document.createElement('canvas');foliageCanvas.width=128;foliageCanvas.height=128;
    const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,128,128);
-   for(let i=0;i<150;i++){const a=i*2.3999632297,r=Math.sqrt((i+.5)/150),px=64+Math.cos(a)*r*55,py=60+Math.sin(a)*r*48;
-    ctx.fillStyle=(isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'])[i%4];ctx.beginPath();ctx.ellipse(px,py,6+(i%4),4+(i%3),a,0,Math.PI*2);ctx.fill();}
+   let atlasSeed=2166136261;for(const ch of id+':'+sx+':'+sz)atlasSeed=Math.imul(atlasSeed^ch.charCodeAt(0),16777619)>>>0;
+   const atlasRand=()=>((atlasSeed=(Math.imul(atlasSeed,1664525)+1013904223)>>>0)/4294967296);
+   for(let i=0;i<210;i++){const a=atlasRand()*Math.PI*2,r=Math.sqrt(atlasRand()),px=64+Math.cos(a)*r*55,py=60+Math.sin(a)*r*48;
+    ctx.fillStyle=(isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'])[i%4];ctx.beginPath();ctx.ellipse(px,py,3+atlasRand()*9,2+atlasRand()*7,a,0,Math.PI*2);ctx.fill();}
    const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
    const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
    const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
@@ -400,7 +405,7 @@ function animate(){
  if(keys.has('arrowup'))pitch=clamp(pitch+dt*.8,-.65,.95);
  if(keys.has('arrowdown'))pitch=clamp(pitch-dt*.8,-.65,.95);
  drawWeather(dt);
- const input=downTimer>0||recoverTimer>0||tumbleTimer>0||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
+ const input=downTimer>0||recoverTimer>0||tumbleTimer>0||performance.now()<manualUntil||currentHP<=0?inputVector(0,0,0,0,control.movementThreshold):inputVector(stickX,stickY,keyForward,keyRight,control.movementThreshold);
  // r28: directional uphill slowdown, stronger air descent and reduced horizontal drift.
  const travel=worldFromInput(input.forward,input.right,viewHeading);
  const travelLength=Math.hypot(travel.x,travel.z);
