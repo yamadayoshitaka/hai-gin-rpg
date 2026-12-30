@@ -1,3 +1,8 @@
+## 2026-12-30 水泳候補GLB生成失敗の割り込み監査
+- 初回 run 52656861108 は失敗。実ジョブログで bind_commander_physics_clips.py の必須 output/--report 引数欠落（shell の二重バックスラッシュ）を確認。b56705b9 で改行継続記号を修正済み。
+- 修正版 run 52656889861 は再実行中。生成・検証・artifact成功の確認前に完了としない。正式DEV2公開は保留。
+- 既存の Publish dev and stage playable previews は別SHA 42c7b8d0 で実行されており、今回の候補GLB公開とは無関係。旧ラインの変更・手動起動はしない。
+
 ## 2026-12-30 水泳実GLB生成・検査用Actions
 - fe1df66d / b56705b9: .github/workflows/dev2-commander-swim-candidate-glb.yml を新設。既存司令官 master.glb のコピーへ bind_commander_physics_clips.py で swim / swim_tread / dive の実joint-backedクリップを追記し、元メッシュ/スキン/材質/バイナリ維持と3クリップの存在/チャンネルを検査、14日保持の未承認アーティファクトのみ保存。公開処理なし。
 - 前回の人物割当・マスタ整合CI: 52656687030 / 52656708510 / 52656714113 success。正式承認・人物実表示・Pixel8a確認・第3層統合は未完了。
