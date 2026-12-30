@@ -84,3 +84,22 @@ test('actual: deleted permanent ID cannot be resurrected in one save request',()
  assert.throws(()=>run(del,{...add,placementId:original.placementId}),/削除済み配置ID/);
  assert.throws(()=>run(add,{type:'delete',...target},add),/削除済み配置ID/);
 });
+
+test('CLI: explicit --commit saves only canonical base in isolated dev2-objects checkout',()=>{
+ const dir=mkdtempSync(resolve(tmpdir(),'dev2-save-commit-test-'));
+ const paths=[basePath,registryPath,'dev2/objects/map-tiles/common-terrain-base/layer3-save-transaction.mjs','dev2/objects/map-tiles/common-terrain-base/layer-placement-contract.mjs','dev2/objects/map-tiles/layer3-placement-gate.mjs','scripts/dev2-apply-layer3-patch.mjs'];
+ try{
+  for(const p of paths){mkdirSync(dirname(resolve(dir,p)),{recursive:true});copyFileSync(resolve(root,p),resolve(dir,p));}
+  const git=(...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8'}).trim();
+  git('init','-b','dev2-objects');git('add','.');git('-c','user.name=Regression','-c','user.email=regression@example.invalid','commit','-m','Fixture');
+  const before=git('rev-parse','HEAD'),patch=resolve(dir,'request.json');writeFileSync(patch,JSON.stringify(request(add)));
+  const cli=(...args)=>execFileSync(process.execPath,[resolve(dir,paths.at(-1)),patch,...args],{encoding:'utf8'});
+  assert.throws(()=>cli('--commit'));
+  const result=JSON.parse(cli('--apply','--commit'));
+  assert.equal(result.mode,'canonical-committed');assert.notEqual(git('rev-parse','HEAD'),before);
+  assert.equal(git('show','--pretty=format:','--name-only','HEAD'),basePath);
+  assert.deepEqual(JSON.parse(readFileSync(resolve(dir,basePath),'utf8')),run(add).bases);
+  assert.equal(readFileSync(resolve(dir,registryPath),'utf8'),registryRaw);
+  assert.equal(git('status','--porcelain','--untracked-files=no'),'');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
