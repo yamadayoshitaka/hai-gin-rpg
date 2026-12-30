@@ -38,3 +38,13 @@ test('shared resolver rejects unknown and duplicate master IDs',()=>{
  assert.throws(()=>createStageBgmResolver({...bgm,tracks:[...bgm.tracks,bgm.tracks[0]]},stages),/duplicate BGM/);
  assert.throws(()=>createStageBgmResolver(bgm,{...stages,stages:[...stages.stages,stages.stages[0]]}),/duplicate stage/);
 });
+
+test('audio load failure resets play state and permits retry',()=>{
+ const start=html.indexOf("walkBgmAudio.addEventListener('error'");
+ const end=html.indexOf("async function syncWalkBgm",start);
+ assert.ok(start>=0&&end>start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/walkBgmPlaying=false/);
+ assert.match(handler,/walkBgmRequest\+\+/);
+ assert.match(handler,/updateWalkBgmTelemetry\(\)/);
+});
