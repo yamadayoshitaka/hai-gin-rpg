@@ -1,3 +1,9 @@
+## 2026-12-30 花・岩の独立並列監査とCI回帰
+- 花: bcd9f990 で qa/dev2-flower-master-regression.test.mjs を登録。FIELD_WILDFLOWER_WHITE_V1 / YELLOW_V1 / PURPLE_V1 のオブジェクトマスタID、candidate.glb、candidate.jsonのID一致、approved=false / active=false を検証する。
+- 岩: 4a18b1bd で qa/dev2-rock-candidate-regression.test.mjs を登録。NATURE_REBUILD_ROCK_REVISION の near/mid/far GLBと候補メタデータ、正式承認の非迂回を検証する。現行 dev2/objects/registry.json には同岩候補の正式登録を確認できず、候補存在を登録済みと偽らない。
+- これは66工程の59（資産・登録照合）と61（LOD存在確認）の一部。写実合格、岩の破壊、花の風揺れ実モーション、2D保存→3D反映、実画面確認は未完了。
+- 旧DEV/STAGE/PROD/MAIN/OWと既存地形ベース第1〜3層は変更していない。
+
 ## 2026-12-30 66工程への追加確定：花・岩（59〜66）
 - 既存58工程（共通マスタ、森、柵、斜面転落、街道、統合・公開）に、花・岩の8工程を追加し、合計66工程として管理する。既存工程の番号と定義は維持。
 - 59 花・岩の既存GLBとオブジェクトマスタ照合（候補・仮承認・正式承認を区別）。
