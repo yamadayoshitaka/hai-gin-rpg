@@ -1,3 +1,11 @@
+## 2026-12-30 森・街道・柵の独立並列ゲート実装
+- 街道・柵既存回帰 CI 52654327081 success。仮承認柵は正式配置禁止を維持。
+- 2bf05ee9: dev2/objects/map-tiles/road-master-gate.mjs に街道ID・路面材質ID・第3層オブジェクトIDの登録検証、正式使用時の承認ゲートを実装。登録済み正本へ勝手に追加・上書きしない。
+- 83de51b7: qa/dev2-road-master-gate.test.mjs に未登録ID・未承認街道拒否のCI回帰を追加。
+- 6a586d15: qa/dev2-forest-registry-gate.test.mjs に既存植林ビューアの参照経路の静的回帰を追加。これは実GLB描画・FPS検証ではない。
+- 3系統のCI 52654444313 / 52654450988 / 52654455454 は記録時 queued。CI合格確認と実ブラウザ検証が残る。
+- 未完了: 街道ASSY第1〜3層の実マップ保存/表示、柵の破壊マスタ/実モーション/音源、森の実描画と負荷、転落実GLBモーション割当、DEV2公開SHA照合。
+
 ## 2026-12-30 街道・柵の既存資産監査とCI接続
 - 既存 dev2/objects/map-tiles/road-guardrail-assy.provisional.json は ERD_ROAD_GUARDRAIL_ASSY_V1、sourceAssetId FIELD_GUARDRAIL_HEWN_MODULAR_V2、designPitchM=2.4、approved=false、registeredForProduction=false。**正式登録済み・実マップ配置済みとは扱わない**。
 - road-guardrail-placement.mjs は approvedOnly=true で未承認配置を拒否し、仮配置は provisional_only として返す。既存正本と承認状態を改変しない。
