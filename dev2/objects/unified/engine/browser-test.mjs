@@ -10,7 +10,9 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  const base=process.argv[2]||'http://127.0.0.1:8841/objects/unified/engine/';
  await page.goto(new URL('../../registry.html',base).href);
- await page.waitForFunction(()=>/件（未承認レビュー対象/.test(document.querySelector('#status')?.textContent||''),{},{timeout:35000});
+ await page.waitForFunction(()=>/件（全登録対象／未承認レビュー対象/.test(document.querySelector('#status')?.textContent||'')||/読込失敗:/.test(document.querySelector('#status')?.textContent||''),{},{timeout:35000});
+ const loadedStatus=await page.locator('#status').textContent();
+ assert.match(loadedStatus,/件（全登録対象／未承認レビュー対象/,'Object registry must finish loading: '+loadedStatus);
  const status=await page.locator('#status').textContent();
  const links=page.locator('#list a[href*="viewer.html?objectId="]');
  assert(await links.count()>0,'Registered candidate quality-viewer links must exist');
