@@ -12,6 +12,9 @@ export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['
   if(!item||item.materialOnly||item.placementReady!==true||['deleted','disabled','retired','rejected'].includes(item.status))throw new Error('guardrail asset is not placement-ready in object registry');
   if(approvedOnly&&(item.temporaryApproval===true||item.approved!==true))throw new Error('provisional guardrail cannot enter production');
  }
+ const registered=registry?.items?.find(x=>x.id===guardrail.sourceAssetId);
+ const productionReady=guardrail.approved===true&&registered?.approved===true&&registered.temporaryApproval!==true&&registered.placementReady===true;
+ if(approvedOnly&&!productionReady)throw new Error('guardrail is not production-ready in object registry');
  if(terrainHeightAt!==null&&typeof terrainHeightAt!=='function')throw new TypeError('invalid terrain sampler');
  const segments=[];let total=0;
  for(let i=1;i<centerline.length;i++){
@@ -23,6 +26,7 @@ export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['
   total+=length;
  }
  const count=Math.floor(total/guardrail.designPitchM);
+ if(!Number.isSafeInteger(count)||count*edges.length>10000)throw new RangeError('guardrail placement limit exceeded');
  const placements=[];
  for(let i=0;i<count;i++){
   const distance=(i+.5)*guardrail.designPitchM;
@@ -36,8 +40,8 @@ export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['
    const px=x+segment.dz*offset,pz=z-segment.dx*offset;
    const height=terrainHeightAt?terrainHeightAt(px,pz):y;
    if(!Number.isFinite(height))throw new RangeError('invalid terrain height');
-   placements.push({assetId:guardrail.sourceAssetId,edge,distanceAlongRoadM:distance,x:px,y:height,z:pz,headingRad,tangentAligned:true,status:guardrail.approved===true?'approved':'provisional_only'});
+   placements.push({assetId:guardrail.sourceAssetId,edge,distanceAlongRoadM:distance,x:px,y:height,z:pz,headingRad,tangentAligned:true,status:productionReady?'approved':'provisional_only'});
   }
  }
- return {placements,roadLengthM:total,productionReady:guardrail.approved===true,provisionalOnly:guardrail.approved!==true};
+ return {placements,roadLengthM:total,productionReady,provisionalOnly:!productionReady};
 }
