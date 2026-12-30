@@ -1,16 +1,21 @@
 // DEV2 800-sector road draft: explicit local preview, never a committed canonical 2D save.
 export const ROAD_DRAFT_VERSION=1;
 export function validateRoadDraft(draft){
- if(!draft||draft.version!==ROAD_DRAFT_VERSION||!Array.isArray(draft.roads))throw Error('invalid road draft');
+ if(!draft||draft.version!==ROAD_DRAFT_VERSION||!Array.isArray(draft.roads)||draft.roads.length>1000)throw Error('invalid road draft');
  const ids=new Set();
  for(const road of draft.roads){
   if(typeof road.id!=='string'||!road.id||ids.has(road.id))throw Error('invalid road ID');
   ids.add(road.id);
   if(!Array.isArray(road.centerline)||road.centerline.length<2)throw Error('invalid road centerline');
   if(!Number.isFinite(road.widthM)||road.widthM<=0||road.widthM>40)throw Error('invalid road width');
+  if(road.centerline.length>800)throw Error('road centerline exceeds limit');
+  let previous=null,segments=0;
   for(const p of road.centerline){
-   if(!Number.isFinite(p.x)||!Number.isFinite(p.z)||p.x<0||p.x>40||p.z<0||p.z>20)throw Error('road point outside 800-sector grid');
+   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||p.x<0||p.x>40||p.z<0||p.z>20)throw Error('road point outside 800-sector grid');
+   if(previous){const distance=Math.hypot(p.x-previous.x,p.z-previous.z);if(distance===0)throw Error('duplicate adjacent road points');segments+=distance;}
+   previous=p;
   }
+  if(segments<=0)throw Error('zero-length road');
   if(road.approved===true||road.productionReady===true)throw Error('draft cannot approve assets');
  }
  return draft;
