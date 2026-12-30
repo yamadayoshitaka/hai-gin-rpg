@@ -232,6 +232,10 @@ for(const id of snowMaterialIds){
 // Dynamic snow tint follows the actual day/night cycle; avoid per-frame material uploads.
 // Keep the fourth visual layer separate from collision, object IDs and terrain geometry.
 const terrainSnowBaseColors=mats.map(m=>m.color.clone());
+// Fourth-layer weather overlay is material-only: it never mutates the registered terrain base.
+const terrainWetness=(environment.weather==='rain'||environment.weather==='storm')?1:0;
+const terrainWetnessByMaterial=materialIds.map(id=>/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id)?0:/ROAD|GRAVEL|PAVEMENT|STONE|道|砂利|石畳/i.test(id)?terrainWetness*.72:terrainWetness*.38);
+const terrainBaseRoughness=mats.map(m=>m.roughness);
 const terrainSnowCoverageByMaterial=materialIds.map(id=>
  /WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id)?0:
  /SNOW|ICE|雪/i.test(id)?1:
@@ -247,7 +251,12 @@ function updateSnowLighting(daylight){
   const id=materialIds[i];
   if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
   if(/SNOW|雪/i.test(id))mats[i].color.copy(tint);
-  else if(terrainSnowCoverageByMaterial[i]>0)mats[i].color.copy(terrainSnowBaseColors[i]).lerp(tint,terrainSnowCoverageByMaterial[i]);
+  else {
+   mats[i].color.copy(terrainSnowBaseColors[i]);
+   if(terrainWetnessByMaterial[i]>0)mats[i].color.multiplyScalar(1-.22*terrainWetnessByMaterial[i]);
+   if(terrainSnowCoverageByMaterial[i]>0)mats[i].color.lerp(tint,terrainSnowCoverageByMaterial[i]);
+  }
+  mats[i].roughness=Math.max(.32,terrainBaseRoughness[i]-.24*terrainWetnessByMaterial[i]);
  }
  footprintSnow.copy(tint);
 }
