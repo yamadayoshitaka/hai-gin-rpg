@@ -36,6 +36,14 @@
       "x": 5504,
       "z": 2688,
       "status": "provisional"
+    },
+    {
+      "id": "ERD-STAGE-005",
+      "name": "エリンドル森林ステージ5",
+      "sectorId": "ERD-L-0384",
+      "x": 6016,
+      "z": 2432,
+      "status": "provisional"
     }
   ],
   "roads": [
@@ -90,6 +98,30 @@
         {
           "x": 5504,
           "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 2.4,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-FOREST-ROAD-001",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-003",
+      "toStageId": "ERD-STAGE-005",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 2432
+        },
+        {
+          "x": 5760,
+          "z": 2432
+        },
+        {
+          "x": 6016,
+          "z": 2432
         }
       ],
       "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
