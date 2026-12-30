@@ -145,6 +145,29 @@
       }
     },
     {
+      "id": "material_fracture",
+      "label": "材質破壊",
+      "category": "material_action",
+      "requestedState": "fractured",
+      "clipBinding": "slash_diag",
+      "loop": false,
+      "contactVerified": false,
+      "temporaryInspectionAllowed": true,
+      "hitEffect": {
+        "kind": "material_fracture",
+        "trigger": "weapon_contact",
+        "target": "registered_material_component",
+        "requiresMotionClip": "slash_diag",
+        "requiresCollision": true
+      },
+      "physics": {
+        "gravityMps2": 9.81,
+        "groundCollision": true,
+        "scope": "detached_material_component"
+      },
+      "status": "provisional"
+    },
+    {
       "id": "thrust",
       "label": "突き",
       "category": "combat_motion",
