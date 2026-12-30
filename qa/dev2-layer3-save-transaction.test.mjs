@@ -69,6 +69,10 @@ test('CLI: dry run does not write; real atomic apply only on clean dev2-objects 
   assert.throws(()=>cli('--apply'),/他の追跡ファイル/);
   assert.equal(readFileSync(resolve(dir,basePath),'utf8'),raw);
   writeFileSync(unrelated,originalScript);
+  writeFileSync(unrelated,originalScript+'\n// staged tracked fixture\n');git('add','scripts/dev2-apply-layer3-patch.mjs');
+  assert.throws(()=>cli('--apply'),/他の追跡ファイル/);
+  assert.equal(readFileSync(resolve(dir,basePath),'utf8'),raw);
+  git('reset','--hard','HEAD');
   const result=cli('--apply');assert.equal(result.mode,'working-tree-updated-not-committed');assert.equal(result.changedBases,1);
   const changed=JSON.parse(readFileSync(resolve(dir,basePath),'utf8'));assert.deepEqual(changed,run(add).bases);
   assert.equal(readFileSync(resolve(dir,registryPath),'utf8'),registryRaw);assert.match(git('status','--porcelain','--',basePath),/M/);assert.throws(()=>cli('--apply'));
