@@ -98,6 +98,12 @@ const allMats=await Promise.all(surfaceMaps.map(async maps=>{
  return new THREE.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,metalness:0,color:seasonTint,side:THREE.DoubleSide});
 }));
 const mats=allMats.slice(0,-1),cliffMaterial=allMats.at(-1);
+// Render registered snow surfaces as snow, without repainting unrelated terrain.
+const snowMaterialIds=materialIds.filter(id=>/SNOW|雪/i.test(id));
+for(const id of snowMaterialIds){
+ const material=mats[materialIds.indexOf(id)];
+ if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
+}
 const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function buildTerrainChunks(){for(let cz=0;cz<rows;cz+=chunk){for(let cx=0;cx<cols;cx+=chunk){const w=Math.min(chunk,cols-cx),d=Math.min(chunk,rows-cz),geo=new THREE.PlaneGeometry(w*size,d*size,w*segments,d*segments);geo.rotateX(-Math.PI/2);const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
  for(let i=0;i<p.count;i++){
   const x=cx*size+p.getX(i)+w*size/2,z=cz*size+p.getZ(i)+d*size/2;
