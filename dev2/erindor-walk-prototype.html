@@ -427,7 +427,7 @@ function animate(){
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
  const forestMotion=resolveForestTrunks(x,z,motion.x,motion.z);
- const sweep=sweepCapsule({x,z,y:avatarY,targetX:forestMotion.x,targetZ:forestMotion.z,height:safeHeight,swimming:wasSwimming});
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:forestMotion.x,targetZ:forestMotion.z,height:safeHeight,normalAt,swimming:wasSwimming});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
