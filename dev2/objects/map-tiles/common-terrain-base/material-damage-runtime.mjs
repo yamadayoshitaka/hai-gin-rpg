@@ -1,0 +1,26 @@
+// Component-local damage; unverified material thresholds never trigger fracture.
+export function createMaterialDamageRuntime({resolveMaterial}){
+ if(typeof resolveMaterial!=='function')throw Error('Material resolver required');
+ const states=new Map();
+ const keyOf=id=>{
+  const values=['baseId','placementId','componentId','materialId'].map(k=>id?.[k]);
+  if(values.some(v=>typeof v!=='string'||!v.length))throw Error('Invalid component identity');
+  return JSON.stringify(values);
+ };
+ function impact(identity,energyJ){
+  const key=keyOf(identity);
+  if(!Number.isFinite(energyJ)||energyJ<0)throw Error('Invalid impact energy');
+  const material=resolveMaterial(identity.materialId);
+  const fracture=material?.physics?.fracture;
+  const threshold=fracture?.damageThresholdJ;
+  if(!Number.isFinite(threshold)||threshold<=0)return {status:'unconfigured',damageJ:0,fractured:false};
+  const previous=states.get(key)||{damageJ:0,fractured:false};
+  if(previous.fractured)return {...previous,status:'already_fractured'};
+  const damageJ=Math.min(threshold,previous.damageJ+energyJ);
+  const fractured=damageJ>=threshold;
+  const state={damageJ,fractured};
+  states.set(key,state);
+  return {...state,status:fractured?'fractured':'damaged'};
+ }
+ return {impact,get:identity=>({...states.get(keyOf(identity))||{damageJ:0,fractured:false}})};
+}
