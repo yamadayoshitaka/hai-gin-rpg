@@ -343,6 +343,31 @@ const diveControl=$('dive-control');
 diveControl.addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;diveControl.setPointerCapture(e.pointerId)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl.addEventListener(type,()=>{diveHeld=false});
 addEventListener('blur',()=>{diveHeld=false});
+
+// Environment master: game clock drives sky, sun, moon, stars and cloud layer.
+const skyStars=new THREE.Group(),skyClouds=new THREE.Group();
+scene.add(skyStars,skyClouds);
+const skyStarGeo=new THREE.SphereGeometry(1.8,4,3),skyStarMat=new THREE.MeshBasicMaterial({color:0xe4efff,depthWrite:false,fog:false});
+for(let i=0;i<115;i++){const theta=(i*.61803398875%1)*Math.PI*2,alt=.13+((i*.754877666%1)*1.3);const star=new THREE.Mesh(skyStarGeo,skyStarMat);star.position.set(Math.cos(theta)*Math.cos(alt)*1550,Math.sin(alt)*1550,Math.sin(theta)*Math.cos(alt)*1550);skyStars.add(star)}
+const cloudGeo=new THREE.SphereGeometry(1,7,5),cloudMat=new THREE.MeshBasicMaterial({color:0xe8edf0,transparent:true,opacity:.23,depthWrite:false,fog:false});
+for(let i=0;i<20;i++){const cloud=new THREE.Mesh(cloudGeo,cloudMat);const theta=i*2.399963;cloud.position.set(Math.cos(theta)*850,350+i%5*35,Math.sin(theta)*850);cloud.scale.set(110+i%4*36,12+i%3*6,42+i%5*11);skyClouds.add(cloud)}
+const moon=new THREE.Mesh(new THREE.SphereGeometry(21,20,12),new THREE.MeshBasicMaterial({color:0xe4e9ee,fog:false}));scene.add(moon);
+const skyNight=new THREE.Color(0x071225),skyDay=new THREE.Color(0x91c8ed),skyDusk=new THREE.Color(0xbd7869);
+function updateDynamicSky(hour,elapsedSeconds){
+ const phase=hour/24*Math.PI*2,solarHeight=Math.sin((hour-6)/24*Math.PI*2);
+ const daylight=THREE.MathUtils.smoothstep(solarHeight,-.12,.2),twilight=(1-daylight)*THREE.MathUtils.smoothstep(solarHeight,-.5,-.05);
+ const target=skyNight.clone().lerp(skyDusk,twilight).lerp(skyDay,daylight);
+ if(environment.weather==='storm'||environment.background==='overcast')target.lerp(new THREE.Color(0x526273),.65);
+ scene.background.copy(target);scene.fog.color.copy(target);
+ sun.position.set(Math.cos(phase)*1100,solarHeight*1100,Math.sin(phase)*1100);
+ sun.intensity=(.02+daylight*1.98)*weatherDef.light;
+ moon.position.set(-Math.cos(phase)*1050,-solarHeight*1050,-Math.sin(phase)*1050);
+ moon.visible=solarHeight<.1;
+ skyStars.visible=daylight<.15&&environment.weather!=='storm'&&environment.background!=='overcast';
+ skyClouds.visible=daylight>.08&&environment.weather!=='storm';
+ skyClouds.rotation.y=elapsedSeconds*.00015;
+ cloudMat.opacity=.09+daylight*.16;
+}
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
 let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
@@ -415,6 +440,7 @@ function animate(){
  $('water-vitals').textContent='泳ぎ体力 '+Math.round(waterVitals.stamina)+' / 100 ・ 呼吸 '+Math.round(waterVitals.air)+' / 30'+(currentHP<=0?' ・ 行動不能':'');
  const gameMinutes=Math.floor((performance.now()-gameStartTime)/1000*2);
  const gameHour=Math.floor(gameMinutes/60)%24;
+  updateDynamicSky(gameHour+(gameMinutes%60)/60,(performance.now()-gameStartTime)/1000);
  $('game-calendar').textContent='暦：第1日 '+String(gameHour).padStart(2,'0')+':'+String(gameMinutes%60).padStart(2,'0');
  // Face-height entry: begin flutter-kick swimming only where the water is deep enough.
  const actualFaceOffset=faceReferenceBone&&avatarRoot?(avatarRoot.updateMatrixWorld(true),faceReferenceBone.getWorldPosition(new THREE.Vector3()).y-avatarRoot.position.y+.08):avatarNeckHeightM;
