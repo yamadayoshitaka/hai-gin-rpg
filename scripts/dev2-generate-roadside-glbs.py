@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Generate simple registered DEV2 fence and wildflower GLBs using only stdlib."""
+import json,struct,base64,pathlib,math
+ROOT=pathlib.Path(__file__).resolve().parents[1]/'dev2/objects/generated'
+def glb(asset, parts):
+    positions=[];indices=[];materials=[];meshes=[];nodes=[]
+    for name,center,size,color in parts:
+        x,y,z=center;w,h,d=size
+        v=[(x+sx*w/2,y+sy*h/2,z+sz*d/2) for sx,sy,sz in [(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]]
+        start=len(positions)//3
+        positions.extend(t for xyz in v for t in xyz)
+        faces=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,1,2,6,1,6,5,0,4,7,0,7,3]
+        indices.extend(start+i for i in faces)
+        materials.append({'name':name,'pbrMetallicRoughness':{'baseColorFactor':color,'metallicFactor':.5 if 'IRON' in asset else 0,'roughnessFactor':.75}})
+        meshes.append((start,len(faces),len(materials)-1,name))
+    # separate primitives so individual components can later be fractured
+    binary=bytearray();views=[];accessors=[];primitives=[]
+    def add(raw,target):
+        while len(binary)%4:binary.append(0)
+        offset=len(binary);binary.extend(raw)
+        views.append({'buffer':0,'byteOffset':offset,'byteLength':len(raw),'target':target})
+        return len(views)-1
+    for start,count,material,name in meshes:
+        # every part owns its 8 vertices, with local indices
+        xyz=positions[start*3:(start+8)*3]
+        iv=indices[material*36:(material+1)*36]
+        vi=add(struct.pack('<24f',*xyz),34962)
+        ai=len(accessors);accessors.append({'bufferView':vi,'componentType':5126,'count':8,'type':'VEC3','min':[min(xyz[i::3]) for i in range(3)],'max':[max(xyz[i::3]) for i in range(3)]})
+        ii=add(struct.pack('<36H',*(i-start for i in iv)),34963)
+        bi=len(accessors);accessors.append({'bufferView':ii,'componentType':5123,'count':36,'type':'SCALAR'})
+        primitives.append({'attributes':{'POSITION':ai},'indices':bi,'material':material})
+        nodes.append({'name':name,'mesh':len(primitives)-1,'extras':{'fracturePartId':name}})
+    obj={'asset':{'version':'2.0','generator':'DEV2 stdlib GLB'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':[{'primitives':[p]} for p in primitives],'materials':materials,'buffers':[{'byteLength':len(binary)}],'bufferViews':views,'accessors':accessors}
+    js=json.dumps(obj,separators=(',',':')).encode();js+=b' ' *((-len(js))%4)
+    binary.extend(b'\0'*((-len(binary))%4))
+    output=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(binary))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binary),b'BIN\0')+binary
+    target=ROOT/asset/'candidate.glb';target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(output)
+    (target.parent/'candidate.json').write_text(json.dumps({'assetId':asset,'parts':[p[0] for p in parts],'triangles':len(parts)*12,'status':'procedural_candidate_not_photoreal'},ensure_ascii=False,indent=2))
+wood=[.32,.19,.09,1];iron=[.19,.21,.23,1];green=[.24,.43,.13,1];flower=[.8,.72,.95,1]
+for asset,color in [('FIELD_WOOD_FENCE_ASSY_V1',wood),('FIELD_IRON_FENCE_ASSY_V1',iron)]:
+    parts=[('post-left',(-1.4,.65,0),(.14,1.3,.14),color),('post-right',(1.4,.65,0),(.14,1.3,.14),color)]
+    parts +=[(f'rail-{i}',(0,y,0),(2.85,.12,.11),color) for i,y in enumerate((.43,.94))]
+    glb(asset,parts)
+for asset,c in [('FIELD_WILDFLOWER_WHITE_V1',[.91,.9,.83,1]),('FIELD_WILDFLOWER_YELLOW_V1',[.92,.76,.17,1]),('FIELD_WILDFLOWER_PURPLE_V1',flower)]:
+    glb(asset,[('stem',(0,.21,0),(.025,.42,.025),green),('petal-left',(-.09,.44,0),(.2,.035,.14),c),('petal-right',(.09,.44,0),(.2,.035,.14),c),('flower-center',(0,.45,0),(.075,.05,.075),[.9,.62,.12,1])])
+print('Generated 5 GLBs under',ROOT)
