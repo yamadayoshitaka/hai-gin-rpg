@@ -29,20 +29,18 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
  return {x:sx,z:sz,supportY:ground,moving:Math.hypot(sx-x,sz-z)>EPS};
 }
 export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,supportY,dt,hp,stepM=.35}){
- const damageFor=(seconds)=>seconds>=3?Math.min(100,Math.ceil((seconds-3)*25)+10):0;
+ const tickDamage=(from,to)=>Math.max(0,Math.floor(to)-Math.max(2,Math.floor(from)))*10+(from<3&&to>=3?10:0);
  if(y===null)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
- if(supportY>=y- EPS&&velocity<=0&&fallStartY!==null){
-  const drop=Math.max(0,fallStartY-supportY),damage=damageFor(fallSeconds+dt);
-  return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
- }
- // Terrain rises into the capsule only after horizontal sweep has admitted the step.
  if(fallStartY===null&&supportY>=y-stepM&&velocity<=0)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
-// The terrain is the authoritative support surface. A capsule already below it
-// must be resolved before integration; never integrate a further downward step.
-if(y<supportY-EPS){
- const drop=fallStartY===null?0:Math.max(0,fallStartY-supportY);
- const damage=damageFor(fallSeconds+dt);
- return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
+ const nextSeconds=fallSeconds+dt;
+ const damage=tickDamage(fallSeconds,nextSeconds);
+ const nextHP=Math.max(0,hp-damage);
+ const start=fallStartY??y;
+ if(y<supportY-EPS||supportY>=y-EPS&&velocity<=0&&fallStartY!==null)
+  return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:nextHP,landed:start-supportY>.8,down:damage>0};
+ const v=Math.max(-55,velocity-22*dt),next=y+(velocity+v)*.5*dt;
+ if(next>supportY)return {y:next,velocity:v,fallStartY:start,fallSeconds:nextSeconds,hp:nextHP,landed:false,down:damage>0};
+ return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:nextHP,landed:start-supportY>.8,down:damage>0};
 }
  const start=fallStartY??y,v=Math.max(-55,velocity-22*dt),next=y+(velocity+v)*.5*dt;
  if(next>supportY)return {y:next,velocity:v,fallStartY:start,fallSeconds:fallSeconds+dt,hp,landed:false,down:false};
