@@ -26,13 +26,11 @@ export function applyLayer3Patch(bases,registry,request,{baseSha256,registrySha2
  const eligible=new Set(editableTopAssets(bases,registry).map(i=>i.id));
  const byBase=new Map(bases.basePlacements.map((b,i)=>[b.basePlacementId,i]));
  const used=new Set(bases.basePlacements.flatMap(b=>b.surfaceObjectPlacements.map(s=>s.placementId)));
- const touched=new Set();
+ const deleted=new Set();
  const next={...bases,basePlacements:bases.basePlacements.slice()},changed=new Set();
  for(const op of request.operations){
   if(!plain(op)||!validId(op.basePlacementId)||!validId(op.placementId))throw Error('不正な配置ID');
-  const operationKey=JSON.stringify([op.basePlacementId,op.placementId]);
-  if(touched.has(operationKey))throw Error('同一配置IDへの複数操作は禁止（保存後に再編集してください）');
-  touched.add(operationKey);
+  if(deleted.has(op.placementId))throw Error('削除済み配置IDは同一保存要求内で再利用できません');
   const i=byBase.get(op.basePlacementId);if(i===undefined)throw Error('未登録ベース');
   const base=next.basePlacements[i];
   if(!changed.has(i)){next.basePlacements[i]={...base,surfaceObjectPlacements:base.surfaceObjectPlacements.slice()};changed.add(i);}
@@ -53,7 +51,7 @@ export function applyLayer3Patch(bases,registry,request,{baseSha256,registrySha2
    position(op.x,op.z);sites[j]={...sites[j],x:op.x,z:op.z};
   }else if(op.type==='delete'){
    if(!exactKeys(op,['type','basePlacementId','placementId'])||j<0||!eligible.has(sites[j].assetId))throw Error('削除対象がありません');
-   sites.splice(j,1); // never reuse deleted IDs in a single transaction
+   deleted.add(op.placementId);sites.splice(j,1); // never reuse deleted IDs in a single transaction
   }else throw Error('未対応の操作');
  }
  const audit=validateBasePlacements(next,registry);
