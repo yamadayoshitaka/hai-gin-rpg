@@ -513,8 +513,23 @@ async function buildRegisteredVegetation(){
    const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
    const foliageCanvas=document.createElement('canvas');foliageCanvas.width=256;foliageCanvas.height=256;
    const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,256,256);
-   for(let i=0;i<150;i++){const a=i*2.3999632297,r=Math.sqrt((i+.5)/150),px=128+Math.cos(a)*r*110,py=120+Math.sin(a)*r*96;
-    ctx.fillStyle=(isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'])[i%4];ctx.beginPath();ctx.ellipse(px,py,12+(i%4)*2,8+(i%3)*2,a,0,Math.PI*2);ctx.fill();}
+   // Leaf silhouettes replace circular painted discs. Retain one alpha texture per registered foliage batch.
+   const leafColors=isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#294d28','#38652f','#4e7737','#729149','#87a75a'];
+   const leafCount=isGrass?190:isFlower?125:240;
+   for(let i=0;i<leafCount;i++){
+    const a=i*2.3999632297,r=Math.sqrt((i+.5)/leafCount);
+    const px=128+Math.cos(a)*r*111,py=122+Math.sin(a)*r*104;
+    const leafAngle=a+(i%7-3)*.23,leafLength=(isGrass?17:13)+(i%6)*2,leafWidth=(isGrass?2.2:4)+(i%4)*.7;
+    ctx.save();ctx.translate(px,py);ctx.rotate(leafAngle);
+    ctx.fillStyle=leafColors[i%leafColors.length];ctx.beginPath();
+    ctx.moveTo(-leafLength*.55,0);
+    ctx.quadraticCurveTo(-leafLength*.2,-leafWidth*1.5,leafLength*.48,-leafWidth*.25);
+    ctx.lineTo(leafLength*.65,0);
+    ctx.quadraticCurveTo(leafLength*.2,leafWidth*1.35,-leafLength*.55,0);
+    ctx.fill();
+    ctx.strokeStyle='rgba(12,34,13,.23)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-leafLength*.45,0);ctx.lineTo(leafLength*.48,0);ctx.stroke();
+    ctx.restore();
+   }
    const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
    const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
    const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
