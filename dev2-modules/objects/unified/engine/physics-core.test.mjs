@@ -12,6 +12,19 @@ assert(sim.action('drop'));for(let i=0;i<130;i++)sim.step();assert(Math.abs(sim.
 assert(sim.action('drag'));const x=sim.main.translation().x;for(let i=0;i<90;i++)sim.step();assert(sim.main.translation().x>x+.12);assert(events.some(e=>e.eventId==='drag_loop'));sim.action('drag');
 assert(sim.action('break',{partId:'right'}));assert.equal(sim.pieces.size,1);assert.equal(sim.colliders.size,1);assert(sim.action('collapse'));assert.equal(sim.pieces.size,2);sim.dispose();
 events=[];sim=createPhysics(R,{parts:[p('left',0)],onEvent:e=>events.push(e)});assert(sim.action('burn'));for(let i=0;i<500;i++)sim.step();assert.equal(sim.pieces.size,1);assert(events.some(e=>e.eventId==='burn_collapse'));sim.dispose();
+// Detached ASSY parts must become gravity-driven bodies with their own mass.
+events=[];sim=createPhysics(R,{parts:[p('rubber',0),p('support',.45)],onEvent:e=>events.push(e)});
+assert(sim.action('lift'));
+for(let i=0;i<3;i++)sim.step();
+assert(sim.action('break',{partId:'rubber'}));
+const loose=sim.pieces.get('rubber').body;
+assert(loose.isDynamic(),'detached part must be a dynamic rigid body');
+assert(loose.mass()>0,'detached part must retain positive physical mass');
+const initialY=loose.translation().y;
+for(let i=0;i<30;i++)sim.step();
+assert(loose.translation().y<initialY-.05,'detached rubber part must fall under gravity');
+assert(events.some(e=>e.eventId==='part_break'&&e.partId==='rubber'));
+sim.dispose();
 assert.equal(chooseSound({eventId:'impact',materialId:'WOOD_DARK_OAK',energyJ:20}),'kenney_impact_impactWood_heavy_000');
 const audioRoot=process.argv[2];if(audioRoot){const m=JSON.parse(fs.readFileSync(audioRoot+'/assets/audio-assets.json')); for(const id of ASSET_IDS){assert(m[id]?.licenseVerified&&m[id].redistributionAllowed);assert(fs.statSync(audioRoot+'/'+m[id].url).size>0)}}
 console.log('RAPIER lift/drop/ground impact/drag/detach/collapse/burn + audio routing PASS');
