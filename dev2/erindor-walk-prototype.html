@@ -277,12 +277,13 @@ async function buildRegisteredVegetation(){
    // Registered forest master: three textured crossed foliage planes + cheap trunk.
    // Keep detailed tree GLBs available for individual placements only.
    const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
-   const foliageCanvas=document.createElement('canvas');foliageCanvas.width=128;foliageCanvas.height=128;
-   const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,128,128);
+   const foliageCanvas=document.createElement('canvas');foliageCanvas.width=256;foliageCanvas.height=256;
+   const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,256,256);
    let atlasSeed=2166136261;for(const ch of id+':'+sx+':'+sz)atlasSeed=Math.imul(atlasSeed^ch.charCodeAt(0),16777619)>>>0;
    const atlasRand=()=>((atlasSeed=(Math.imul(atlasSeed,1664525)+1013904223)>>>0)/4294967296);
-   for(let i=0;i<210;i++){const a=atlasRand()*Math.PI*2,r=Math.sqrt(atlasRand()),px=64+Math.cos(a)*r*55,py=60+Math.sin(a)*r*48;
-    ctx.fillStyle=(isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'])[i%4];ctx.beginPath();ctx.ellipse(px,py,3+atlasRand()*9,2+atlasRand()*7,a,0,Math.PI*2);ctx.fill();}
+   for(let i=0;i<320;i++){const a=atlasRand()*Math.PI*2,r=Math.pow(atlasRand(),.75),px=128+Math.cos(a)*r*111,py=122+Math.sin(a)*r*105;
+    const palette=isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#345d31','#4d793d','#648b48','#799957'];
+    ctx.fillStyle=palette[Math.floor(atlasRand()*palette.length)];ctx.beginPath();ctx.ellipse(px,py,2+atlasRand()*13,2+atlasRand()*10,a,0,Math.PI*2);ctx.fill();}
    const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
    const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
    const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
@@ -577,11 +578,15 @@ function animate(){
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
    }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
+   // Down/death animation must not translate the avatar root below the support surface.
+   if(downTimer>0||currentHP<=0||tumbleTimer>0){avatarRoot.position.y=Math.max(avatarRoot.position.y,safeHeight(x,z)+.12);}
    
  }
  // A single camera path, also when GLB is absent. Orbit yaw is not the model Euler angle.
  const pose=cameraPose(x,z,h,viewHeading,cameraDistance,pitch);
- camera.position.set(pose.position.x,pose.position.y,pose.position.z);
+ // Keep the third-person camera outside terrain, even during cliff falls.
+ const cameraGround=safeHeight(clamp(pose.position.x,2,cols*size-2),clamp(pose.position.z,2,rows*size-2));
+ camera.position.set(pose.position.x,Math.max(pose.position.y,cameraGround+2.1),pose.position.z);
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius;if(c.mesh.userData.cliffWall)c.mesh.userData.cliffWall.visible=c.mesh.visible}
  // No registered mid/far tree GLBs exist yet: use a bounded near-detail streaming radius, not a new fake LOD.
