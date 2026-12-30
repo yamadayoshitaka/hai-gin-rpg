@@ -101,6 +101,38 @@ const seaMesh=new THREE.Mesh(new THREE.PlaneGeometry(cols*size,rows*size),new TH
 seaMesh.rotation.x=-Math.PI/2;seaMesh.position.set(cols*size/2,seaLevel,rows*size/2);scene.add(seaMesh);
 // Layer 3: render only registered, explicitly placed vegetation GLBs.
 // Empty surfaceObjectPlacements intentionally produces no synthetic vegetation.
+// Shared alpha-cutout foliage atlases. Visual detail lives in texels, not triangles.
+const foliageAtlases=new Map();
+function foliageAtlas(conifer){
+ const key=conifer?'needle':'broadleaf';
+ if(foliageAtlases.has(key))return foliageAtlases.get(key);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+ const ctx=canvas.getContext('2d');let seed=conifer?9173:4171;
+ const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const palette=conifer?['#183f29','#245336','#326443','#49724a','#66835b']:['#23492c','#326638','#477a43','#59884b','#789658'];
+ // Branch silhouette remains visible between individual leaf clusters.
+ ctx.strokeStyle='#594632';ctx.lineWidth=3;ctx.lineCap='round';
+ for(let k=0;k<16;k++){
+  const y=40+rnd()*160,side=rnd()<.5?-1:1;
+  ctx.beginPath();ctx.moveTo(128,252);ctx.quadraticCurveTo(128+side*25,y+40,128+side*(35+rnd()*75),y);ctx.stroke();
+ }
+ for(let i=0;i<540;i++){
+  const y=12+rnd()*224,normalized=Math.abs(y-125)/125;
+  const span=conifer?(1-y/256)*105+8:Math.sqrt(Math.max(.02,1-normalized*normalized))*113;
+  const x=128+(rnd()*2-1)*span;
+  const radius=conifer?2+rnd()*5:3+rnd()*8;
+  ctx.fillStyle=palette[Math.floor(rnd()*palette.length)];
+  ctx.beginPath();
+  if(conifer){ctx.moveTo(x-radius*1.4,y+radius);ctx.lineTo(x,y-radius*1.9);ctx.lineTo(x+radius*1.4,y+radius);ctx.closePath();}
+  else ctx.ellipse(x,y,radius*1.4,radius*.72,rnd()*Math.PI,0,Math.PI*2);
+  ctx.fill();
+ }
+ const tex=new THREE.CanvasTexture(canvas);
+ tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
+ tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;
+ tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ foliageAtlases.set(key,tex);return tex;
+}
 const vegetationChunks=[];
 async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
@@ -233,31 +265,31 @@ async function buildRegisteredVegetation(){
    });
    lodMeshes.push(meshes);
   }
-  // Extreme triangle budget: preserve EVERY registered tree location.
-  // Each proxy uses a 3-sided trunk and one 8-face canopy (roughly 16 tris/tree).
-  // No original 5k-triangle LOD instances are rendered in this performance pass.
+  // Three crossed alpha-cutout foliage planes plus a 3-sided trunk:
+  // ~12 triangles per tree, but detailed leaf silhouette and visible gaps.
   const proxyMeshes=[];
   if(isLodTree){
    const bounds=new THREE.Box3().setFromObject(gltf.scene),dim=bounds.getSize(new THREE.Vector3());
    const h=Math.max(2,dim.y),w=Math.max(1,Math.max(dim.x,dim.z));
-   const bark=new THREE.MeshStandardMaterial({color:0x594331,roughness:1});
-   const leaf=new THREE.MeshStandardMaterial({color:id.includes('CONIFER')?0x274b31:0x37643a,roughness:1,side:THREE.DoubleSide});
-   const trunkGeo=new THREE.CylinderGeometry(w*.065,w*.10,h*.78,3,1, true);
-   trunkGeo.translate(0,h*.39,0);
-   const canopyGeo=new THREE.OctahedronGeometry(1,0);
+   const conifer=id.includes('CONIFER');
+   const bark=new THREE.MeshStandardMaterial({color:0x624934,roughness:1});
+   const leaf=new THREE.MeshStandardMaterial({map:foliageAtlas(conifer),color:0xffffff,roughness:1,alphaTest:.48,transparent:false,side:THREE.DoubleSide,depthWrite:true});
+   const trunkGeo=new THREE.CylinderGeometry(w*.045,w*.085,h*.77,3,1,true);
+   trunkGeo.translate(0,h*.385,0);
    const trunk=new THREE.InstancedMesh(trunkGeo,bark,batch.length);
-   const canopy=new THREE.InstancedMesh(canopyGeo,leaf,batch.length);
-   const mat=new THREE.Matrix4(),offset=new THREE.Matrix4();
-   offset.makeTranslation(0,h*.75,0);
-   offset.scale(new THREE.Vector3(w*.60,h*.38,w*.60));
-   for(let i=0;i<batch.length;i++){
-    trunk.setMatrixAt(i,placements[i]);
-    mat.multiplyMatrices(placements[i],offset);
-    canopy.setMatrixAt(i,mat);
+   for(let i=0;i<batch.length;i++)trunk.setMatrixAt(i,placements[i]);
+   proxyMeshes.push(trunk);
+   for(let k=0;k<3;k++){
+    const canopyGeo=new THREE.PlaneGeometry(w*(conifer?1.05:1.28),h*(conifer?.80:.60));
+    canopyGeo.translate(0,h*(conifer?.68:.76),0);
+    canopyGeo.rotateY(k*Math.PI/3);
+    const canopy=new THREE.InstancedMesh(canopyGeo,leaf,batch.length);
+    for(let i=0;i<batch.length;i++)canopy.setMatrixAt(i,placements[i]);
+    proxyMeshes.push(canopy);
    }
-   for(const mesh of [trunk,canopy]){
+   for(const mesh of proxyMeshes){
     mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
-    mesh.frustumCulled=true;mesh.visible=false;scene.add(mesh);proxyMeshes.push(mesh);
+    mesh.frustumCulled=true;mesh.visible=false;scene.add(mesh);
    }
   }
   const meshes=lodMeshes.flat().concat(proxyMeshes);
