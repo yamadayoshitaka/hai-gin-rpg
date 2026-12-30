@@ -59,3 +59,12 @@ test('long multi-segment centerline preserves ordered placement distances',()=>{
  assert.ok(plan.placements.length>=198&&plan.placements.length<=200);
  for(let i=2;i<plan.placements.length;i+=2)assert.ok(plan.placements[i].distanceAlongRoadM>plan.placements[i-2].distanceAlongRoadM);
 });
+
+test('2D and 3D diagnostics consume one registry-validated guardrail manifest',()=>{
+ const viewer=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+ const editor=readFileSync(new URL('../dev2/road-draft-editor.html',import.meta.url),'utf8');
+ assert.match(viewer,/roadDraftToGuardrailInspectionManifest\(draft,WORLD,registry,railAssetId\)/);
+ assert.match(viewer,/designPitchM:manifest\.designPitchM/);
+ assert.match(viewer,/sourceAssetId:manifest\.assetId/);
+ assert.match(editor,/roadDraftToGuardrailInspectionManifest\(draft,WORLD,registry\)/);
+});
