@@ -151,6 +151,33 @@ function inRoadClearance(x,z){
  return false;
 }
 const railSamples=[];
+const railMeshParts=[];
+const railBrokenMaterials=new Map();
+function sweepRail(x0,z0,x1,z1){
+ let nx=x1,nz=z1;
+ for(const p of railSamples){if(p.destroyed)continue;
+  const dx=nx-p.x,dz=nz-p.z,dist=Math.hypot(dx,dz);
+  if(dist<.85){const old=Math.hypot(x0-p.x,z0-p.z);if(old>=.85){nx=x0;nz=z0;}else if(dist>.001){nx=p.x+dx/dist*.85;nz=p.z+dz/dist*.85;}}
+ }
+ return {x:nx,z:nz};
+}
+function damageRailMaterial(){
+ const forward=basis(bodyHeading).forward;
+ let nearest=-1,best=3.2;
+ for(let i=0;i<railSamples.length;i++){
+  const p=railSamples[i];if(p.destroyed)continue;
+  const dx=p.x-x,dz=p.z-z,dist=Math.hypot(dx,dz);
+  if(dist<best&&(dx*forward.x+dz*forward.z)/Math.max(.001,dist)>.35){nearest=i;best=dist;}
+ }
+ if(nearest<0)return false;
+ const p=railSamples[nearest];p.destroyed=true;
+ // Destruction is material-component scoped; all mesh parts at this placement are removed.
+ const zero=new THREE.Matrix4().makeScale(0,0,0);
+ for(const part of railMeshParts){part.setMatrixAt(nearest,zero);part.instanceMatrix.needsUpdate=true;}
+ railBrokenMaterials.set(nearest,{assetId:guardrailMaster.id,materialIds:railMeshParts.map(m=>m.userData.materialId),x:p.x,z:p.z});
+ return true;
+}
+
 for(const road of stageRoadNetwork.roads){
  if(!stageById.has(road.fromStageId)||!stageById.has(road.toStageId)||road.guardrailAssetId!==guardrailMaster.id)throw Error('街道接続・マスタID不一致');
  const points=road.centerline;
@@ -180,6 +207,8 @@ try{
   if(!node.isMesh||!node.geometry)return;
   const geom=node.geometry.clone();geom.applyMatrix4(node.matrixWorld);
   const mesh=new THREE.InstancedMesh(geom,node.material,railSamples.length);
+  mesh.userData.materialId=node.material?.name||'guardrail-material-'+railMeshParts.length;
+  railMeshParts.push(mesh);
   const mat=new THREE.Matrix4(),pos=new THREE.Vector3(),quat=new THREE.Quaternion(),sca=new THREE.Vector3(1,1,1),axis=new THREE.Vector3(0,1,0);
   for(let i=0;i<railSamples.length;i++){const p=railSamples[i];pos.set(p.x,p.y,p.z);quat.setFromAxisAngle(axis,p.angle+Math.PI/2);mat.compose(pos,quat,sca);mesh.setMatrixAt(i,mat);}
   mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);
@@ -454,7 +483,7 @@ addEventListener('blur',()=>{diveHeld=false});
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
 let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
-let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);$('performance').textContent='実行：'+id};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));commander.traverse(o=>{if(o.isBone&&/^head(?:[._-]?[0-9]+)?$/i.test(o.name)&&!faceReferenceBone)faceReferenceBone=o});avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';// Shared bone-motion master: build actual keyframe tracks on this character's
+let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;$('walk-action-bound').onclick=()=>{const id=bindings.actionButton;if(!actionClips[id]){$('performance').textContent='割当アクション未登録: '+id;return}manualAction=id;manualUntil=performance.now()+Math.max(900,actionClips[id].getClip().duration*1000);activeAction=null;playCommanderAction(id);const railHit=damageRailMaterial();$('performance').textContent='実行：'+id+(railHit?' / ガードレール材質破壊':'')};const characterStatus=$('character-status');try{const [masterResponse,actionResponse]=await Promise.all([fetch('./characters/character-master.json'),fetch('./objects/action-master.json')]);if(!masterResponse.ok||!actionResponse.ok)throw Error('人物・アクションマスタ読込失敗');const character=(await masterResponse.json()).characters.find(c=>c.id===avatarId),actions=(await actionResponse.json()).actions;if(!character)throw Error('選択アバターが人物マスタに未登録: '+avatarId);localForwardHeadingDeg=character.model.localForwardHeadingDeg;if(!Number.isFinite(localForwardHeadingDeg))throw Error('人物モデル正面方位が未登録: '+avatarId);const loader=new GLTFLoader();let p245File=null;try{p245File=await new Promise((resolve,reject)=>{const req=indexedDB.open('silver-reign-dev2-p245',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('models'))req.result.createObjectStore('models')};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('models','readonly'),get=tx.objectStore('models').get('P245');get.onsuccess=()=>{resolve(get.result||null);db.close()};get.onerror=()=>{reject(get.error);db.close()}}})}catch(err){console.warn('P245登録確認:',err)}const gltf=await loader.loadAsync(character.model.published);let p245Loaded=false;commander=gltf.scene;if(p245File){let faceGltf=null;const url=URL.createObjectURL(p245File);try{faceGltf=await loader.loadAsync(url)}catch(err){console.warn('P245顔の読み込みに失敗:',err)}finally{URL.revokeObjectURL(url)}if(faceGltf){try{const configRes=await fetch('./characters/commander-preview-config.json',{cache:'no-store'});if(!configRes.ok)throw Error('顔合成設定を取得できません');const config=await configRes.json();const face=faceGltf.scene;const bodyBox=new THREE.Box3().setFromObject(commander),bodyHeight=bodyBox.getSize(new THREE.Vector3()).y;const faceBox=new THREE.Box3().setFromObject(face),faceHeight=faceBox.getSize(new THREE.Vector3()).y;if(bodyHeight<=0||faceHeight<=0)throw Error('顔・身体の寸法が不正');const faceCenter=faceBox.getCenter(new THREE.Vector3());const faceScale=bodyHeight*config.headAttach.targetHeadHeightRatio/faceHeight;const headBones=[];commander.traverse(o=>{if(o.isBone&&/head/i.test(o.name))headBones.push(o)});const headBone=config.headAttach.preferredBoneNames.map(n=>headBones.find(b=>b.name===n)).find(Boolean)||headBones[0];if(!headBone)throw Error('身体の頭部ボーンが見つかりません');const rx=new RegExp(config.headCut.meshNamePatterns.join('|'),'i');commander.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&rx.test(o.name||''))o.visible=false});headBone.add(face);face.scale.setScalar(faceScale);face.position.set(-faceCenter.x*faceScale,-faceCenter.y*faceScale,-faceCenter.z*faceScale);p245Loaded=true}catch(err){console.warn('P245頭部合成をスキップ:',err)}}} commander.scale.setScalar(1);const avatarBounds=new THREE.Box3().setFromObject(commander);const avatarHeight=avatarBounds.getSize(new THREE.Vector3()).y;avatarNeckHeightM=Math.max(.5,Math.min(2.4,avatarHeight*.84));commander.traverse(o=>{if(o.isBone&&/^head(?:[._-]?[0-9]+)?$/i.test(o.name)&&!faceReferenceBone)faceReferenceBone=o});avatarRoot=new THREE.Group();avatarRoot.name='WorldBearingRoot';avatarRoot.add(commander);avatarRoot.rotation.y=modelRotationY(bodyHeading,localForwardHeadingDeg);scene.add(avatarRoot);mixer=new THREE.AnimationMixer(commander);const clips=gltf.animations||[];if(!p245Loaded&&p245File)$('performance').textContent='P245頭部合成失敗・身体モデルを表示';// Shared bone-motion master: build actual keyframe tracks on this character's
  // existing rig only for explicitly permitted inspection actions. No model clone.
  const motionMasterResponse=await fetch('./objects/motion-master.json');
  if(!motionMasterResponse.ok)throw Error('共通モーションマスタ読込失敗');
@@ -496,7 +525,8 @@ function animate(){
  const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
- const forestMotion=baseLayer3Contact.sweep(x,z,motion.x,motion.z);
+ const forestMotionRaw=baseLayer3Contact.sweep(x,z,motion.x,motion.z);
+ const forestMotion=sweepRail(x,z,forestMotionRaw.x,forestMotionRaw.z);
  const baseNormal=normalAt(x,z);
  const baseColumn=Math.min(cols-1,Math.max(0,Math.floor(x/size)));
  const baseRow=Math.min(rows-1,Math.max(0,Math.floor(z/size)));
@@ -506,7 +536,8 @@ function animate(){
   :slopeGravityStep({normal:baseNormal,dt,friction:baseFriction,velocityX:slideVelocityX,velocityZ:slideVelocityZ});
  slideVelocityX=gravitySlide.velocityX;slideVelocityZ=gravitySlide.velocityZ;
  const slideTargetX=clamp(forestMotion.x+gravitySlide.dx,0,cols*size),slideTargetZ=clamp(forestMotion.z+gravitySlide.dz,0,rows*size);
- const slideForest=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
+ const slideForestRaw=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
+ const slideForest=sweepRail(forestMotion.x,forestMotion.z,slideForestRaw.x,slideForestRaw.z);
  const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,swimming:wasSwimming,contact:baseLayer3Contact});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
