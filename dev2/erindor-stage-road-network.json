@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "canonical": true,
+  "approval": "provisional",
+  "coordinateSystem": "WORLD_XZ_METERS",
+  "stagePlacementPolicy": "four test-stage centers on registered grassland/forest-floor sectors; replace with authored stage gates after review",
+  "stages": [
+    {
+      "id": "ERD-STAGE-001",
+      "name": "エリンドル仮設ステージ1",
+      "sectorId": "ERD-L-0380",
+      "x": 4992,
+      "z": 2432,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-STAGE-002",
+      "name": "エリンドル仮設ステージ2",
+      "sectorId": "ERD-L-0381",
+      "x": 5248,
+      "z": 2432,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-STAGE-003",
+      "name": "エリンドル仮設ステージ3",
+      "sectorId": "ERD-L-0382",
+      "x": 5504,
+      "z": 2432,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-STAGE-004",
+      "name": "エリンドル仮設ステージ4",
+      "sectorId": "ERD-L-0422",
+      "x": 5504,
+      "z": 2688,
+      "status": "provisional"
+    }
+  ],
+  "roads": [
+    {
+      "id": "ERD-ROAD-001",
+      "fromStageId": "ERD-STAGE-001",
+      "toStageId": "ERD-STAGE-002",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 2432
+        },
+        {
+          "x": 5248,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 2.4,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-ROAD-002",
+      "fromStageId": "ERD-STAGE-002",
+      "toStageId": "ERD-STAGE-003",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2432
+        },
+        {
+          "x": 5504,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 2.4,
+      "status": "provisional"
+    },
+    {
+      "id": "ERD-ROAD-003",
+      "fromStageId": "ERD-STAGE-003",
+      "toStageId": "ERD-STAGE-004",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 2432
+        },
+        {
+          "x": 5504,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 2.4,
+      "status": "provisional"
+    }
+  ]
+}
