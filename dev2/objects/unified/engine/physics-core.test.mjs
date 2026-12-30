@@ -8,8 +8,26 @@ Error.stackTraceLimit=4;
 process.on('uncaughtException',error=>{console.error('RAPIER_TEST_UNCAUGHT:',error?.message, String(error?.stack||'').split('\n').slice(0,5).map(line=>line.slice(0,300)).join('\n'));process.exitCode=1;});
 process.on('unhandledRejection',error=>{console.error('RAPIER_TEST_REJECTION:',error?.message||String(error));process.exitCode=1;});
 let R;
-try { R = await import('@dimforge/rapier3d-compat'); await R.init(); }
-catch (error) { console.error('RAPIER_IMPORT_OR_INIT_FAILED:', error?.message || String(error)); process.exit(1); }
+try {
+  // Rapier 0.17.3 publishes a CommonJS entry with a .js suffix under an ESM
+  // package. Bundle it as CJS before loading, rather than importing that .js
+  // file directly (Node 22 otherwise throws "exports is not defined").
+  const {build} = await import('esbuild');
+  const {mkdtemp,rm} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {createRequire} = await import('node:module');
+  const tmp = await mkdtemp(join(tmpdir(),'dev2-rapier-'));
+  try {
+    const outfile = join(tmp,'rapier.cjs');
+    await build({entryPoints:[import.meta.resolve('@dimforge/rapier3d-compat').replace(/^file:\/\//,'')],bundle:true,platform:'node',format:'cjs',outfile,logLevel:'silent'});
+    R = createRequire(import.meta.url)(outfile);
+    await R.init();
+  } finally { await rm(tmp,{recursive:true,force:true}); }
+} catch(error) {
+  console.error('RAPIER_IMPORT_OR_INIT_FAILED:',error?.message||String(error));
+  process.exit(1);
+}
 const p=(id,x)=>({id,center:{x,y:.25,z:0},half:{x:.2,y:.25,z:.2},massKg:3,materialId:'WOOD_DARK_OAK'});
 let events=[];let sim=createPhysics(R,{parts:[p('left',-.21),p('right',.21)],onEvent:e=>events.push(e)});
 for(let i=0;i<60;i++)sim.step();let y=sim.main.translation().y;
