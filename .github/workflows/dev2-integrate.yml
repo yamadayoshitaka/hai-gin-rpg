@@ -19,6 +19,8 @@ on:
       - 'dev2-modules/objects/verify-object-glbs.mjs'
       - 'dev2-modules/objects/object-categories.json'
       - 'dev2-modules/objects/unified/engine/viewer.mjs'
+      - 'dev2-modules/objects/unified/engine/physics-core.test.mjs'
+      - 'dev2-modules/objects/unified/engine/physics-core.mjs'
       - 'dev2-modules/objects/unified/engine/index.html'
       - 'dev2-modules/objects/object-graph.mjs'
       - 'dev2-modules/objects/object-graph-ui.test.mjs'
@@ -189,6 +191,7 @@ jobs:
           python3 dev2/objects/unified/engine/verify_artifacts.py
           npm install --no-save --no-package-lock --ignore-scripts --prefix /tmp/dev2-scene-build esbuild@0.25.12 three@0.180.0 @dimforge/rapier3d-compat@0.19.3
           ln -s /tmp/dev2-scene-build/node_modules node_modules
+          node dev2/objects/unified/engine/physics-core.test.mjs dev2/objects/audio
           if [ -f dev2/objects/map-studio/scene.mjs ]; then
             /tmp/dev2-scene-build/node_modules/.bin/esbuild dev2/objects/map-studio/scene.mjs --bundle --minify --format=esm --platform=browser --target=es2022 --outfile=dev2/objects/map-studio/scene.bundle.js
           else
