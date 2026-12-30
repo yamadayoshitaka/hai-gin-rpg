@@ -229,7 +229,7 @@ function animate(){
  const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
- const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,swimming:wasSwimming});
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:motion.x,targetZ:motion.z,height:safeHeight,normalAt,swimming:wasSwimming});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
