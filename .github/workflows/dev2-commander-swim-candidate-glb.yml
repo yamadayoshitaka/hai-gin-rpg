@@ -1,0 +1,56 @@
+name: DEV2 commander swim candidate GLB artifact (no deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2]
+    paths:
+      - '.github/workflows/dev2-commander-swim-candidate-glb.yml'
+      - 'dev2/objects/unified/engine/bind_commander_physics_clips.py'
+permissions:
+  contents: read
+jobs:
+  build-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source and generate non-approved real GLB clips
+        run: |
+          set -euo pipefail
+          test -s assets/game/characters/test/commander-female/master.glb
+          mkdir -p /tmp/dev2-swim-candidate
+          python3 dev2/objects/unified/engine/bind_commander_physics_clips.py \\
+            assets/game/characters/test/commander-female/master.glb \\
+            /tmp/dev2-swim-candidate/commander-swim-candidate.glb \\
+            --report /tmp/dev2-swim-candidate/report.json
+      - name: Verify real GLB animation channels and source preservation
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          sys.path.insert(0,'dev2/objects/unified/engine')
+          from bind_commander_physics_clips import unpack
+          from pathlib import Path
+          root=Path('/tmp/dev2-swim-candidate')
+          original,source=unpack(Path('assets/game/characters/test/commander-female/master.glb').read_bytes())
+          candidate,binary=unpack((root/'commander-swim-candidate.glb').read_bytes())
+          motions={a.get('name','').casefold():a for a in candidate['animations']}
+          for name in ('swim','swim_tread','dive'):
+              assert name in motions,name
+              a=motions[name]
+              assert len(a['channels'])>=4,name
+              assert all(c['target']['path']=='rotation' for c in a['channels']),name
+              assert all(c['target']['node'] in {j for skin in candidate['skins'] for j in skin['joints']} for c in a['channels']),name
+          for key in ('nodes','meshes','skins','materials','textures','images'):
+              assert candidate.get(key)==original.get(key),key
+          assert binary[:len(source)]==source
+          report=json.loads((root/'report.json').read_text())
+          assert report['status']=='candidate_not_quality_approved'
+          print('VALIDATED_UNAPPROVED_SWIM_GLB', {k:len(motions[k]['channels']) for k in ('swim','swim_tread','dive')})
+          PY
+      - name: Upload inspection artifact only (never publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev2-commander-swim-unapproved
+          path: /tmp/dev2-swim-candidate/
+          if-no-files-found: error
+          retention-days: 14
