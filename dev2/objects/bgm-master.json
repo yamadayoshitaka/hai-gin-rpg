@@ -5,15 +5,15 @@
   "tracks": [
     {
       "id": "BGM_SNOW",
-      "src": "../assets/audio/battle/snow.mp3"
+      "src": "./assets/audio/battle/snow.mp3"
     },
     {
       "id": "BGM_COAST",
-      "src": "../assets/audio/battle/coast.ogg"
+      "src": "./assets/audio/battle/coast.ogg"
     },
     {
       "id": "BGM_FIELD",
-      "src": "../assets/audio/battle/forest.ogg"
+      "src": "./assets/audio/battle/forest.ogg"
     }
   ]
 }
