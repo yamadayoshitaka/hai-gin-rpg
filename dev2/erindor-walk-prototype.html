@@ -103,18 +103,10 @@ const snowMaterialIds=materialIds.filter(id=>/SNOW|雪/i.test(id));
 // Lightweight fourth-layer visual snow tint: no new geometry or draw calls.
 // This is a provisional whole-surface accumulation approximation.
 const terrainSnowCoverage=environment.weather==='snow'?.72:environment.season==='winter'?.38:0;
-const snowTint=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
-if(terrainSnowCoverage>0){
- for(let i=0;i<materialIds.length;i++){
-  const id=materialIds[i];
-  if(/WATER|RIVER|OCEAN|SEA|LAVA|川|海|水/i.test(id))continue;
-  if(/SNOW|雪/i.test(id))continue;
-  mats[i].color.lerp(snowTint,terrainSnowCoverage);
- }
-}
+// Snow is applied once by updateSnowLighting, using untinted base colors.
 for(const id of snowMaterialIds){
  const material=mats[materialIds.indexOf(id)];
- if(material){material.color.copy(new THREE.Color(isNight?0xb1c6dc:0xf1f5f8));material.roughness=.92;}
+ if(material)material.roughness=.92;
 }
 // Dynamic snow tint follows the actual day/night cycle; avoid per-frame material uploads.
 // Keep the fourth visual layer separate from collision, object IDs and terrain geometry.
