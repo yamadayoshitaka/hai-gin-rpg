@@ -43,3 +43,9 @@ test('inspection rejects invalid IDs and unsafe registered guardrail pitch',()=>
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(draft,world,{items:[item]},' '),/invalid guardrail asset ID/);
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(draft,world,{items:[{...item,designPitchM:0.01}]}),/below safe inspection minimum/);
 });
+
+test('canonical 800-sector road projection rejects preview-scale sector dimensions',()=>{
+ const draft=addRoadDraft(blank,road);
+ assert.throws(()=>roadDraftToCanonicalWorld(draft,{columns:40,rows:20,sectorSize:100}),/expected 256m/);
+ assert.throws(()=>roadDraftToCanonicalWorld(draft,{columns:40,rows:20,sectorSize:512}),/expected 256m/);
+});
