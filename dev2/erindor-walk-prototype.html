@@ -55,16 +55,28 @@ const locationBgmSource=createLocationBgmResolver(bgmMaster,stageBgmBindings,bui
 // Explicit stage context is accepted only when the stage is registered.
 const requestedWalkStageId=new URLSearchParams(location.search).get('stageId');
 if(requestedWalkStageId)stageBgmSource(requestedWalkStageId);
+let activeWalkStageId=requestedWalkStageId;
+function setWalkStageBgm(stageId=null){
+ if(stageId!==null)stageBgmSource(stageId);
+ if(activeWalkStageId===stageId)return;
+ activeWalkStageId=stageId;
+ if(walkBgmPlaying)void syncWalkBgm(walkBgmLastX,walkBgmLastZ);
+}
+window.addEventListener('sr:walk-stage-change',event=>{
+ try{setWalkStageBgm(event.detail?.stageId??null)}
+ catch(error){walkBgmTelemetry.bgmError=String(error.message);updateWalkBgmTelemetry()}
+});
 const requestedWalkBuildingId=new URLSearchParams(location.search).get('buildingId');
 if(requestedWalkBuildingId&&!buildingBgmBindings.buildings.some(b=>b.id===requestedWalkBuildingId))
  throw Error('Unregistered building '+requestedWalkBuildingId);
 let activeWalkBuildingId=requestedWalkBuildingId;
+let activeWalkBgmSource='';
 function setWalkBuildingBgm(buildingId=null){
  if(buildingId!==null&&(!buildingBgmBindings.buildings.some(b=>b.id===buildingId)))
   throw Error('Unregistered building '+buildingId);
  if(activeWalkBuildingId===buildingId)return;
  activeWalkBuildingId=buildingId;
- walkBgmTrack='';
+ // Resolve by stage and building together: a building change can preserve stage ID.
  if(walkBgmPlaying)void syncWalkBgm(walkBgmLastX,walkBgmLastZ);
 }
 window.addEventListener('sr:walk-building-change',event=>{
@@ -80,7 +92,7 @@ function chooseWalkBgm(px,pz){
   const ix=Math.floor(px/size),iz=Math.floor(pz/size);
   surfaceId=surfaceIds[iz]?.[ix]||'';
  }
- return chooseWalkStage({stageId:requestedWalkStageId,season:environment.season,weather:environment.weather,surfaceId});
+ return chooseWalkStage({stageId:activeWalkStageId,season:environment.season,weather:environment.weather,surfaceId});
 }
 let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
@@ -98,15 +110,19 @@ walkBgmAudio.addEventListener('error',()=>{
  $('walk-bgm-toggle').textContent='BGM再生';
  $('walk-bgm-status').textContent='音源の読み込みに失敗: '+walkBgmTrack;
  walkBgmTelemetry.bgmError=walkBgmTrack;
- walkBgmTrack='';
+ walkBgmTrack='';activeWalkBgmSource='';
  updateWalkBgmTelemetry();
 });
 async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
- const track=chooseWalkBgm(px,pz),request=++walkBgmRequest;
- if(track!==walkBgmTrack){
-  walkBgmTrack=track;walkBgmAudio.src=locationBgmSource({stageId:track,buildingId:activeWalkBuildingId});walkBgmAudio.load();
+ const track=chooseWalkBgm(px,pz);
+ const source=locationBgmSource({stageId:track,buildingId:activeWalkBuildingId});
+ if(track===walkBgmTrack&&source===activeWalkBgmSource&&!walkBgmAudio.paused)return;
+ const request=++walkBgmRequest;
+ if(source!==activeWalkBgmSource){
+  activeWalkBgmSource=source;walkBgmAudio.src=source;walkBgmAudio.load();
  }
+ walkBgmTrack=track;
  try{
   await walkBgmAudio.play();
   if(request!==walkBgmRequest||!walkBgmPlaying)return;
@@ -117,7 +133,7 @@ async function syncWalkBgm(px,pz){
   walkBgmPlaying=false;$('walk-bgm-toggle').setAttribute('aria-pressed','false');
   $('walk-bgm-toggle').textContent='BGM再生';
   $('walk-bgm-status').textContent='再生失敗: '+e.message;
-  walkBgmTelemetry.bgmError=String(e.message);walkBgmTrack='';updateWalkBgmTelemetry();
+  walkBgmTelemetry.bgmError=String(e.message);walkBgmTrack='';activeWalkBgmSource='';updateWalkBgmTelemetry();
  }
 }
 $('walk-bgm-toggle').addEventListener('click',()=>{
