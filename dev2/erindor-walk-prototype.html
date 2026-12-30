@@ -196,7 +196,7 @@ async function buildRegisteredVegetation(){
     if(trunk){
      const identity={baseId:placementRef.baseId,placementId:placementRef.placementId,componentId:JSON.stringify([placementRef.assemblyComponentIndex,placementRef.childIndex,trunk.componentId]),materialId:trunk.materialId};
      baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation,identity});
-    }else baseLayer3Contact.registerTree({item,x:px,z:pz,scale:baseScale*variation});
+    }else throw Error('未登録の幹衝突構成: '+item.id);
    }
   }
  }
