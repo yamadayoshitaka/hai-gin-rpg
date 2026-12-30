@@ -130,3 +130,9 @@ test('runtime stage-change event validates registry and switches BGM',()=>{
  assert.match(html,/activeWalkStageId=stageId/);
  assert.match(html,/stageId:activeWalkStageId/);
 });
+
+test('stage transitions clear stale building audio context',()=>{
+ const stageHandler=html.slice(html.indexOf('function setWalkStageBgm'),html.indexOf("window.addEventListener('sr:walk-stage-change'"));
+ assert.match(stageHandler,/activeWalkBuildingId=null/);
+ assert.match(stageHandler,/if\(walkBgmPlaying\)void syncWalkBgm/);
+});
