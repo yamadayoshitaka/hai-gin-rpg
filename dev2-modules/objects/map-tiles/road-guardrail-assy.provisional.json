@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "ERD_ROAD_GUARDRAIL_ASSY_V1",
+  "status": "provisional_review_only",
+  "approved": false,
+  "registeredForProduction": false,
+  "sourceAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+  "sourceCandidate": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+  "sourceLodGlbs": {
+    "near": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+    "mid": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+    "far": "dev2-modules/objects/unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb"
+  },
+  "designPitchM": 2.4,
+  "placement": {
+    "referenceOnly": true,
+    "roadEdge": [
+      "left",
+      "right"
+    ],
+    "instanceSpacingM": 2.4,
+    "tangentAligned": true,
+    "followTerrainHeight": true,
+    "allowCurveInstances": true,
+    "avoidJunctions": true,
+    "collision": "requires_runtime_verification"
+  },
+  "reviewGates": {
+    "manualVisual": "pending",
+    "roadSeam": "pending",
+    "mobilePerformance": "pending",
+    "collision": "pending",
+    "registration": "provisional_registry_entry_present_formal_approval_pending"
+  },
+  "notes": "Object registry contains a provisional candidate entry; this descriptor is not a second source of truth. Only diagnostic placement is permitted. No canonical 2D save or production publication has been performed.",
+  "registry": {
+    "path": "dev2/objects/registry.json",
+    "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+    "registration": "temporary_approval_inspection_only",
+    "placementReadyForInspection": true,
+    "formalApproval": false
+  }
+}
