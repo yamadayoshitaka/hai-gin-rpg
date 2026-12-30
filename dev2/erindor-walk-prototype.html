@@ -403,6 +403,7 @@ $('walk-action-bound').onclick=()=>{
  // At most three attacks in one combo. A fourth press must wait until the combo ends.
  if(attackRunning&&attackStage>=3){$('performance').textContent='攻撃予約上限3件：連撃終了後に再入力';return;}
  const stage=attackStages[attackStage];
+ if(!stage){$('performance').textContent='攻撃モーションマスタ未準備';return;}
  if(!actionClips[stage.id]){$('performance').textContent='攻撃モーション未登録: '+stage.id;return;}
  attackQueue.push(stage);attackStage++;
  if(!attackRunning)startNextAttack();
@@ -530,6 +531,9 @@ function animate(){
    const fast=input.magnitude>control.fastMovementThreshold;
    const autoId=downTimer>0?'down':recoverTimer>0?'recover':isMoving?(fast&&actionClips[bindings.fastMove]?bindings.fastMove:bindings.move):bindings.idle;
     if(attackRunning&&performance.now()>=manualUntil)startNextAttack();
+    if(attackRunning&&(currentHP<=0||swimming||fallStartY!==null||downTimer>0||recoverTimer>0)){
+      attackQueue=[];attackStage=0;attackRunning=false;manualAction=null;manualUntil=0;
+    }
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
