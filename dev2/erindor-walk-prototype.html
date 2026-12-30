@@ -441,6 +441,7 @@ if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 const footprintTimes=new Float64Array(footprintLimit),footprintFadeSeconds=35;
 const footprintDark=new THREE.Color(0x728da7),footprintSnow=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
+const footprintBlendColor=new THREE.Color();
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
  // Until the fourth-layer accumulation renderer is connected, only registered
@@ -455,7 +456,8 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(footprintLastX!==null&&Math.hypot(px-footprintLastX,pz-footprintLastZ)<stepSpacing)return;
  const side=(footprintNext%2===0?1:-1)*.17;
  footprintDummy.position.set(px+Math.cos(heading)*side,py+.025,pz-Math.sin(heading)*side);
- footprintDummy.rotation.set(-Math.PI/2,0,-heading);
+ // YXZ rotates the horizontal decal around world-up, keeping it flush with the terrain.
+ footprintDummy.rotation.set(-Math.PI/2,heading,0,'YXZ');
  footprintDummy.scale.set(1,1,1);footprintDummy.updateMatrix();
  footprintMesh.setMatrixAt(footprintNext,footprintDummy.matrix);
  footprintTimes[footprintNext]=performance.now()/1000;
@@ -469,9 +471,9 @@ function fadeSnowFootprints(nowSeconds){
  let changed=false;
  for(let i=0;i<footprintCount;i++){
   const age=nowSeconds-footprintTimes[i];
-  if(age<0||age>footprintFadeSeconds+1)continue;
+  if(age<0||age>=footprintFadeSeconds)continue;
   const t=Math.max(0,Math.min(1,age/footprintFadeSeconds));
-  footprintMesh.setColorAt(i,footprintDark.clone().lerp(footprintSnow,t));changed=true;
+  footprintMesh.setColorAt(i,footprintBlendColor.copy(footprintDark).lerp(footprintSnow,t));changed=true;
  }
  if(changed)footprintMesh.instanceColor.needsUpdate=true;
 }
