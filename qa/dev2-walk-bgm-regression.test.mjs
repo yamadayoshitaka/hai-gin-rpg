@@ -142,3 +142,11 @@ test('BGM telemetry identifies stage, building and resolved source for runtime Q
  assert.match(html,/walkBgmTelemetry\.bgmBuilding=activeWalkBuildingId\|\|'none'/);
  assert.match(html,/walkBgmTelemetry\.bgmSource=activeWalkBgmSource\|\|'none'/);
 });
+
+test('switching audio source pauses prior stream before loading new source',()=>{
+ const start=html.indexOf('async function syncWalkBgm');
+ const end=html.indexOf("$('walk-bgm-toggle').addEventListener",start);
+ const sync=html.slice(start,end);
+ assert.match(sync,/if\(source!==activeWalkBgmSource\)\{[\s\S]*?walkBgmAudio\.pause\(\);[\s\S]*?walkBgmAudio\.src=source;walkBgmAudio\.load\(\)/);
+ assert.match(html,/walkBgmAudio\.addEventListener\('ended',updateWalkBgmTelemetry\)/);
+});
