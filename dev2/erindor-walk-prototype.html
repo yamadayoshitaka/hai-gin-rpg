@@ -311,7 +311,16 @@ async function buildRegisteredRoads(){
     for(const side of [-1,1]){
      const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
      // Keep the initial mobile scene bounded; distant rails must be streamed, not rendered globally.
-     if(Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+     if(Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96){
+      guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+      const component=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_post_radius');
+      if(!component||!(component.radiusM>0)||!component.componentId||!component.materialId)throw Error('ガードレール衝突マスタ未登録: '+guardrailItem.id);
+      const col=Math.floor(gx/size),row=Math.floor(gz/size);
+      const base=bases.basePlacements.find(b=>b.geometry.gridIndex[0]===col&&b.geometry.gridIndex[1]===row);
+      if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
+      const identity={baseId:base.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),component.componentId]),materialId:component.materialId};
+      baseLayer3Contact.register(gx,gz,component.radiusM,identity);
+     }
     }
    }
    const steps=Math.max(1,Math.ceil(len/8));
