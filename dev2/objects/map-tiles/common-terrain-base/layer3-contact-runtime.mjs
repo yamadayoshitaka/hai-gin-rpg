@@ -13,8 +13,11 @@ function registerForestTrunk(x,z,radius,identity=null){
  forestColliderGrid.get(key).push({x,z,radius,identity:identity===null?null:Object.freeze({...identity})});
 }
 function resolveForestTrunks(startX,startZ,targetX,targetZ){
- const dist=Math.hypot(targetX-startX,targetZ-startZ),steps=Math.max(1,Math.ceil(dist/.45));
  if(![startX,startZ,targetX,targetZ].every(Number.isFinite))throw Error('Invalid layer3 sweep coordinates');
+ const dist=Math.hypot(targetX-startX,targetZ-startZ);
+ // Reject unbounded sweeps before allocating iterations; callers must subdivide long moves.
+ if(!Number.isFinite(dist)||dist>100)throw Error('Layer3 sweep exceeds safe movement distance');
+ const steps=Math.max(1,Math.ceil(dist/.45));
  let px=startX,pz=startZ,contacted=false;
  for(let step=1;step<=steps;step++){
   let nx=px+(targetX-startX)/steps,nz=pz+(targetZ-startZ)/steps;
