@@ -1,0 +1,23 @@
+{
+  "region_iou": {
+    "eye_R": 0.8095238095238095,
+    "iris_R": 0.8936842105263157,
+    "pupil_R": 0.7093023255813954,
+    "eye_L": 0.8266433973240256,
+    "iris_L": 0.8775956284153006,
+    "pupil_L": 0.7509433962264151,
+    "brow_L": 0.5960975609756097,
+    "lips": 0.9298913043478261,
+    "forehead": 0.3377054765352185,
+    "jaw": 0.6455367231638418,
+    "jaw_band": 0.09634374165999467
+  },
+  "v11_five_region_mean_iou": 0.699972309741298,
+  "six_region_mean_iou": 0.6908997119783886,
+  "nose_landmark_agreement": 0.9787647403327517,
+  "nose_worst_point_error_ipd": 0.04745522044333168,
+  "jaw_point_agreement": 0.8788204821696105,
+  "jaw_worst_point_error_ipd": 0.2302453171554218,
+  "mouth_seam_mean_error_ipd": 0.01267934345175847,
+  "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+}

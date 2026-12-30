@@ -1,0 +1,62 @@
+{
+  "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+  "output_sha256": "738959bfacd5f4fc29ffc2f161e33f61fd85ad423d8b19a1a3cbc560ae87ceaa",
+  "profile": {
+    "mat12.L.iris.lightness": -0.32,
+    "mat12.R.iris.contrast": 0.3,
+    "mat12.L.upper_rim.darkness": 0.3,
+    "mat12.R.lower_rim.darkness": 0.2,
+    "mat12.lip.lightness": -0.2,
+    "mat12.lip.redness": 0.1,
+    "mat12.hair.lightness": -0.1,
+    "mat12.L.brow.darkness": 0.2
+  },
+  "images": {
+    "eye": {
+      "texels_changed": 88781,
+      "L": {
+        "island": 0,
+        "iris_texels": 50104,
+        "sclera_texels": 114408
+      },
+      "R": {
+        "island": 1,
+        "iris_texels": 50115,
+        "sclera_texels": 114462
+      }
+    },
+    "skin": {
+      "texels_changed": 19242,
+      "L": {
+        "upper_mask": 6889,
+        "lower_mask": 4132
+      },
+      "R": {
+        "upper_mask": 6883,
+        "lower_mask": 4124
+      },
+      "lip": {
+        "texels": 7298,
+        "mouth_center_m": 1.4985246111271304,
+        "halfwidth_m": 0.019499999999999997
+      }
+    }
+  },
+  "materials": {
+    "Eyebrow_L": [
+      0.025704001021385193,
+      0.021310399314761162,
+      0.017223599718511104,
+      1
+    ],
+    "hair_material_9": [
+      0.9,
+      0.9,
+      0.9,
+      1.0
+    ]
+  },
+  "geometry_unchanged": true,
+  "original_binary_prefix_unchanged": true,
+  "approved": false
+}

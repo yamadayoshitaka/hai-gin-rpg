@@ -1,0 +1,192 @@
+{
+  "source": "out/v11/final/V11_12842_editable.glb",
+  "reference_images_used": false,
+  "regression_rounds_used": 0,
+  "baseline_lash_bindings": {
+    "Lashes_lower_L": {
+      "strands": 24,
+      "offset_max_mm": 0.016755489640210147,
+      "offset_median_mm": 0.005172610297575131,
+      "outside_half_mm": 0
+    },
+    "Lashes_lower_R": {
+      "strands": 24,
+      "offset_max_mm": 0.01678239975737599,
+      "offset_median_mm": 0.00522852074265896,
+      "outside_half_mm": 0
+    },
+    "Lashes_upper_L": {
+      "strands": 90,
+      "offset_max_mm": 0.03639023265088098,
+      "offset_median_mm": 0.005711900326070191,
+      "outside_half_mm": 0
+    },
+    "Lashes_upper_R": {
+      "strands": 90,
+      "offset_max_mm": 0.03281985141239756,
+      "offset_median_mm": 0.005702197680062104,
+      "outside_half_mm": 0
+    }
+  },
+  "simultaneous_profile_lash_material_errors": {
+    "mixed_positive": {
+      "Lashes_lower_L": {
+        "strands": 24,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.2108491659579219e-16,
+        "strand_centerline_length_max_error_m": 2.8172993452035833e-16,
+        "root_sigma_material_max_error_m": 2.237726045655905e-16,
+        "roots_front_skin_ray_count": 24,
+        "nonroot_centers_front_visible_fraction": 0.9416666666666667
+      },
+      "Lashes_lower_R": {
+        "strands": 24,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.031820282226253e-16,
+        "strand_centerline_length_max_error_m": 4.122136659789888e-16,
+        "root_sigma_material_max_error_m": 2.237726045655905e-16,
+        "roots_front_skin_ray_count": 24,
+        "nonroot_centers_front_visible_fraction": 0.9583333333333334
+      },
+      "Lashes_upper_L": {
+        "strands": 90,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.0162094650083562e-16,
+        "strand_centerline_length_max_error_m": 3.684118982105744e-16,
+        "root_sigma_material_max_error_m": 2.238801616996866e-16,
+        "roots_front_skin_ray_count": 90,
+        "nonroot_centers_front_visible_fraction": 0.9533333333333334
+      },
+      "Lashes_upper_R": {
+        "strands": 90,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.162508995658119e-16,
+        "strand_centerline_length_max_error_m": 3.4867941867133823e-16,
+        "root_sigma_material_max_error_m": 2.238801616996866e-16,
+        "roots_front_skin_ray_count": 89,
+        "nonroot_centers_front_visible_fraction": 0.9577777777777777
+      }
+    },
+    "mixed_negative": {
+      "Lashes_lower_L": {
+        "strands": 24,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.5539483315727488e-16,
+        "strand_centerline_length_max_error_m": 3.023297757975829e-16,
+        "root_sigma_material_max_error_m": 2.237726045655905e-16,
+        "roots_front_skin_ray_count": 24,
+        "nonroot_centers_front_visible_fraction": 0.9833333333333333
+      },
+      "Lashes_lower_R": {
+        "strands": 24,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.0554270904662303e-16,
+        "strand_centerline_length_max_error_m": 3.1468968056391766e-16,
+        "root_sigma_material_max_error_m": 2.237726045655905e-16,
+        "roots_front_skin_ray_count": 24,
+        "nonroot_centers_front_visible_fraction": 0.9833333333333333
+      },
+      "Lashes_upper_L": {
+        "strands": 90,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.2661604174136277e-16,
+        "strand_centerline_length_max_error_m": 4.100452616340178e-16,
+        "root_sigma_material_max_error_m": 2.237726045655905e-16,
+        "roots_front_skin_ray_count": 90,
+        "nonroot_centers_front_visible_fraction": 1.0
+      },
+      "Lashes_upper_R": {
+        "strands": 90,
+        "rigid_material_transform_max_error_m": 0.0,
+        "root_offset_distance_max_error_m": 2.452634720751662e-16,
+        "strand_centerline_length_max_error_m": 3.5648567431323386e-16,
+        "root_sigma_material_max_error_m": 2.238801616996866e-16,
+        "roots_front_skin_ray_count": 89,
+        "nonroot_centers_front_visible_fraction": 1.0
+      }
+    }
+  },
+  "cap_response": {
+    "L": {
+      "iris_oval": {
+        "iris_boundary_max_mm": 0.5887686367694211,
+        "pupil_boundary_max_mm": 0.0,
+        "pupil_center_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pupil_oval": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.24926006666340683,
+        "pupil_center_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pupil_dx": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.6511501249991727,
+        "pupil_center_mm": [
+          0.65,
+          0.0,
+          0.034700037088719604
+        ]
+      },
+      "pupil_dy": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.6509082647105796,
+        "pupil_center_mm": [
+          0.0,
+          0.65,
+          0.03746260591194761
+        ]
+      }
+    },
+    "R": {
+      "iris_oval": {
+        "iris_boundary_max_mm": 0.5993795797547384,
+        "pupil_boundary_max_mm": 0.0,
+        "pupil_center_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pupil_oval": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.24860425402568637,
+        "pupil_center_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pupil_dx": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.6601945988107222,
+        "pupil_center_mm": [
+          0.65,
+          0.0,
+          0.045653371277931676
+        ]
+      },
+      "pupil_dy": {
+        "iris_boundary_max_mm": 0.0,
+        "pupil_boundary_max_mm": 0.6502756706986561,
+        "pupil_center_mm": [
+          0.0,
+          0.65,
+          0.053189603006820185
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Material coordinate preserves original root surface offset; prior offsets are reported, not silently eliminated.",
+    "Front-ray sample is not full 3D lash contact certification.",
+    "No portrait fitting or quality approval."
+  ]
+}

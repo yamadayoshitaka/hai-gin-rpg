@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/54a2eb35b414/src/numeric/portrait_fit_v12.py", line 133, in <module>
+    run(a.source,a.anchor,a.target,a.output,a.rounds,a.authorization)
+  File "/workspace/scratch/54a2eb35b414/src/numeric/portrait_fit_v12.py", line 76, in run
+    if authorization!='owner-approved-separate-frame':raise ValueError('Explicit new original regression frame approval required')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Explicit new original regression frame approval required

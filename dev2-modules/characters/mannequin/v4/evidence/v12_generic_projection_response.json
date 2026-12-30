@@ -1,0 +1,24 @@
+{
+  "narrow_pointed": {
+    "eye_iris_pupil_iou_to_neutral": {
+      "eye_L": 0.9642857142857143,
+      "eye_R": 0.9661482159194876,
+      "pupil_L": 0.7226027397260274,
+      "pupil_R": 0.7368421052631579,
+      "iris_L": 0.9591280653950953,
+      "iris_R": 0.9595141700404858
+    },
+    "reference_images_used": false
+  },
+  "wide_round": {
+    "eye_iris_pupil_iou_to_neutral": {
+      "eye_L": 0.9550045913682277,
+      "eye_R": 0.9560036663611365,
+      "pupil_L": 0.7256944444444444,
+      "pupil_R": 0.7108843537414966,
+      "iris_L": 0.9466484268125855,
+      "iris_R": 0.9444444444444444
+    },
+    "reference_images_used": false
+  }
+}

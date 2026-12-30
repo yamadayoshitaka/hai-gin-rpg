@@ -1,0 +1,101 @@
+{
+  "source_sha": "8a1b319c2fd7e6c7c8a57b8e278bbe761f4d43f0a2d04bf02121b8ba9ea8e39a",
+  "margin_m": 0.0006,
+  "reference_images_used": false,
+  "profiles": {
+    "repair_final": {
+      "profile": {
+        "R.fringe.clearance_repair": 1.0,
+        "R.temple.clearance_repair": 1.0
+      },
+      "success": true,
+      "geometry": {
+        "Hair_R9_fringe_R": {
+          "minimum_area_ratio": 0.9860444474307472,
+          "reversals": 0,
+          "max_movement_mm": 1.631875351122782,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 1.3877787807814457e-17
+        },
+        "Hair_R9_temple_R": {
+          "minimum_area_ratio": 0.9740722809254817,
+          "reversals": 0,
+          "max_movement_mm": 2.2082821212252486,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 6.938893903907228e-18
+        }
+      },
+      "seconds": 8.928857564926147
+    },
+    "sweepplus_final": {
+      "profile": {
+        "L.fringe.sweep_m": 0.006,
+        "R.fringe.sweep_m": 0.006
+      },
+      "success": true,
+      "geometry": {
+        "Hair_R9_fringe_L": {
+          "minimum_area_ratio": 0.9808201543712908,
+          "reversals": 0,
+          "max_movement_mm": 6.000000000000005,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 6.938893903907228e-18
+        },
+        "Hair_R9_fringe_R": {
+          "minimum_area_ratio": 0.9935676352626799,
+          "reversals": 0,
+          "max_movement_mm": 6.000000000000005,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 6.938893903907228e-18
+        }
+      },
+      "seconds": 2.342428207397461
+    },
+    "curveplus_final": {
+      "profile": {
+        "L.fringe.curve_m": 0.004,
+        "R.fringe.curve_m": 0.004,
+        "L.fringe.length_m": 0.006,
+        "R.fringe.length_m": 0.006
+      },
+      "success": true,
+      "geometry": {
+        "Hair_R9_fringe_L": {
+          "minimum_area_ratio": 0.9465085571866272,
+          "reversals": 0,
+          "max_movement_mm": 6.000000000000005,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 6.938893903907228e-18
+        },
+        "Hair_R9_fringe_R": {
+          "minimum_area_ratio": 0.994785579348386,
+          "reversals": 0,
+          "max_movement_mm": 6.111777785614882,
+          "root_max_delta_m": 0.0,
+          "ring_offset_error_m": 1.3877787807814457e-17
+        }
+      },
+      "seconds": 5.043529033660889
+    },
+    "sweepminus_final": {
+      "profile": {
+        "L.fringe.sweep_m": -0.006,
+        "R.fringe.sweep_m": -0.006
+      },
+      "success": false,
+      "reason": "Ambiguous actual skin correction direction"
+    },
+    "mixed_final": {
+      "profile": {
+        "L.fringe.angle_deg": 3.5,
+        "R.fringe.angle_deg": -3.5,
+        "L.fringe.split_m": 0.0045,
+        "R.fringe.split_m": -0.0045,
+        "L.fringe.length_m": -0.006,
+        "R.fringe.length_m": 0.006
+      },
+      "success": false,
+      "reason": "Ambiguous actual skin correction direction"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source_sha256": "4b0cd318fb98bf80f2bebad809b36ddbc8bdfc42e1a298f23e993fd5ea3859c8",
+  "output_sha256": "4b86348634f3933122e9a1b23f53cbfbc8b23fca6b3fba42e24a31b88b02c755",
+  "profile": {
+    "hair12:R.fringe.clearance_repair": 1.0,
+    "hair12:R.temple.clearance_repair": 1.0
+  },
+  "geometry": {
+    "Hair_R9_fringe_R": {
+      "min_area_ratio": 0.9860444474307472,
+      "reversals": 0,
+      "max_displacement_mm": 1.631875351122782
+    },
+    "Hair_R9_temple_R": {
+      "min_area_ratio": 0.9740722809254817,
+      "reversals": 0,
+      "max_displacement_mm": 2.2082821212252486
+    }
+  },
+  "structure": {
+    "file": "out/v12/final/SILVER_REIGN_V12_12842_contact_repair.glb",
+    "sha256": "4b86348634f3933122e9a1b23f53cbfbc8b23fca6b3fba42e24a31b88b02c755",
+    "accessors": 309,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 57,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "max_reload_abs_error_m": 5.773097278005679e-11,
+  "legacy_buffers_skin_uv_targets_preserved": true,
+  "approved": false,
+  "reference_used": false
+}

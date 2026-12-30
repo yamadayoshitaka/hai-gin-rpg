@@ -1,0 +1,262 @@
+{
+  "narrow_pointed": {
+    "profile": {
+      "outline.L.jaw_width_m": -0.0035,
+      "outline.R.jaw_width_m": -0.0035,
+      "outline.L.jaw_angle_deg": 5.0,
+      "outline.R.jaw_angle_deg": 5.0,
+      "outline.L.cheek_width_m": -0.002,
+      "outline.R.cheek_width_m": -0.002,
+      "outline.chin.width_ratio": -0.12,
+      "outline.chin.height_m": 0.0025,
+      "outline.chin.taper_ratio": 0.1,
+      "outline.chin.curve_m": 0.0012,
+      "nose12.ridge_taper_ratio": 0.1,
+      "nose12.tip_width_ratio": -0.08,
+      "nose12.base_width_ratio": -0.08,
+      "nose12.base_y_m": 0.0007,
+      "nose12.columella_width_ratio": -0.06,
+      "nose12.L.ala_x_m": -0.00065,
+      "nose12.R.ala_x_m": -0.00065,
+      "nose12.L.nostril_aspect_ratio": 0.07,
+      "nose12.R.nostril_aspect_ratio": 0.07
+    },
+    "geometry": {
+      "changed_triangles": 9072,
+      "minimum_area_ratio": 0.7057511468993268,
+      "flips": 0
+    },
+    "eye_aperture": {
+      "L": {
+        "unchanged": true,
+        "area_mm2_before": 132.12407260514854,
+        "area_mm2_after": 132.12407260514854
+      },
+      "R": {
+        "unchanged": true,
+        "area_mm2_before": 132.15946649689755,
+        "area_mm2_after": 132.15946649689755
+      }
+    },
+    "coarse_oral": {},
+    "exact_oral": {},
+    "unresolved_oral_rays": [],
+    "trace_xy_shift_mm": {
+      "outline.L.y1468": [
+        -0.0760576935798854,
+        0.0
+      ],
+      "outline.R.y1468": [
+        0.07605904113482803,
+        0.0
+      ],
+      "outline.L.y1475": [
+        -0.5010901029280507,
+        0.0
+      ],
+      "outline.R.y1475": [
+        0.501094812319157,
+        0.0
+      ],
+      "outline.L.y1485": [
+        -2.997437608704037,
+        0.0
+      ],
+      "outline.R.y1485": [
+        2.9974433532464135,
+        0.0
+      ],
+      "outline.L.y1495": [
+        -4.514324556215442,
+        0.0
+      ],
+      "outline.R.y1495": [
+        4.514358260888189,
+        0.0
+      ],
+      "outline.L.y1505": [
+        -3.6682917573600675,
+        0.0
+      ],
+      "outline.R.y1505": [
+        3.6682180334600827,
+        0.0
+      ],
+      "outline.L.y1515": [
+        -1.8827154793237753,
+        0.0
+      ],
+      "outline.R.y1515": [
+        1.8827088198634447,
+        0.0
+      ],
+      "outline.L.y1525": [
+        -1.6134844999676905,
+        0.0
+      ],
+      "outline.R.y1525": [
+        1.6134844282154197,
+        0.0
+      ],
+      "outline.L.y1535": [
+        -1.7612466363487593,
+        0.0
+      ],
+      "outline.R.y1535": [
+        1.7612195846593433,
+        0.0
+      ],
+      "outline.L.y1545": [
+        -0.748003450050938,
+        0.0
+      ],
+      "outline.R.y1545": [
+        0.7479796623537371,
+        0.0
+      ],
+      "outline.L.y1555": [
+        -0.05787847935857793,
+        0.0
+      ],
+      "outline.R.y1555": [
+        0.05787596870356071,
+        0.0
+      ],
+      "outline.chin.tip": [
+        1.4508579415281417e-05,
+        -1.8351847450368552
+      ]
+    },
+    "max_body_move_mm": 5.236655158679757
+  },
+  "wide_round": {
+    "profile": {
+      "outline.L.jaw_width_m": 0.0035,
+      "outline.R.jaw_width_m": 0.0035,
+      "outline.L.jaw_angle_deg": -5.0,
+      "outline.R.jaw_angle_deg": -5.0,
+      "outline.L.cheek_width_m": 0.002,
+      "outline.R.cheek_width_m": 0.002,
+      "outline.chin.width_ratio": 0.12,
+      "outline.chin.height_m": -0.0025,
+      "outline.chin.taper_ratio": -0.1,
+      "outline.chin.curve_m": -0.0012,
+      "nose12.ridge_taper_ratio": -0.1,
+      "nose12.tip_width_ratio": 0.08,
+      "nose12.base_width_ratio": 0.08,
+      "nose12.base_y_m": -0.0007,
+      "nose12.columella_width_ratio": 0.06,
+      "nose12.L.ala_x_m": 0.00065,
+      "nose12.R.ala_x_m": 0.00065,
+      "nose12.L.nostril_aspect_ratio": -0.07,
+      "nose12.R.nostril_aspect_ratio": -0.07
+    },
+    "geometry": {
+      "changed_triangles": 9072,
+      "minimum_area_ratio": 0.6803608599209767,
+      "flips": 0
+    },
+    "eye_aperture": {
+      "L": {
+        "unchanged": true,
+        "area_mm2_before": 132.12407260514854,
+        "area_mm2_after": 132.12407260514854
+      },
+      "R": {
+        "unchanged": true,
+        "area_mm2_before": 132.15946649689755,
+        "area_mm2_after": 132.15946649689755
+      }
+    },
+    "coarse_oral": {},
+    "exact_oral": {},
+    "unresolved_oral_rays": [],
+    "trace_xy_shift_mm": {
+      "outline.L.y1468": [
+        0.07561183314944847,
+        0.0
+      ],
+      "outline.R.y1468": [
+        -0.0756131882498276,
+        0.0
+      ],
+      "outline.L.y1475": [
+        0.5019959602001953,
+        0.0
+      ],
+      "outline.R.y1475": [
+        -0.5020008428639409,
+        0.0
+      ],
+      "outline.L.y1485": [
+        4.015949481557312,
+        0.0
+      ],
+      "outline.R.y1485": [
+        -4.015865240366345,
+        0.0
+      ],
+      "outline.L.y1495": [
+        4.961438651426168,
+        0.0
+      ],
+      "outline.R.y1495": [
+        -4.961459929226184,
+        0.0
+      ],
+      "outline.L.y1505": [
+        3.607770773442022,
+        0.0
+      ],
+      "outline.R.y1505": [
+        -3.6077766815086205,
+        0.0
+      ],
+      "outline.L.y1515": [
+        1.9252162989838588,
+        0.0
+      ],
+      "outline.R.y1515": [
+        -1.9252267487128578,
+        0.0
+      ],
+      "outline.L.y1525": [
+        1.6157699523985518,
+        0.0
+      ],
+      "outline.R.y1525": [
+        -1.6157698971524803,
+        0.0
+      ],
+      "outline.L.y1535": [
+        1.7612466363487593,
+        0.0
+      ],
+      "outline.R.y1535": [
+        -1.7612195846593293,
+        0.0
+      ],
+      "outline.L.y1545": [
+        0.748003450050938,
+        0.0
+      ],
+      "outline.R.y1545": [
+        -0.7479796623537371,
+        0.0
+      ],
+      "outline.L.y1555": [
+        0.05787847935856405,
+        0.0
+      ],
+      "outline.R.y1555": [
+        -0.05787596870356071,
+        0.0
+      ],
+      "outline.chin.tip": [
+        -1.4508579415281417e-05,
+        1.8351847450368552
+      ]
+    },
+    "max_body_move_mm": 5.132351553089649
+  }
+}

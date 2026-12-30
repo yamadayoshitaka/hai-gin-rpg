@@ -1,0 +1,968 @@
+{
+  "outline.L.jaw_width_m": [
+    {
+      "value": -0.006,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.7966173586194617,
+        "flips": 0
+      },
+      "max_move_mm": 5.997031875041162,
+      "passed": true
+    },
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.888341853250529,
+        "flips": 0
+      },
+      "max_move_mm": 2.998515937520581,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9563457595277457,
+        "flips": 0
+      },
+      "max_move_mm": 2.998515937520581,
+      "passed": true
+    },
+    {
+      "value": 0.006,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9253445865231213,
+        "flips": 0
+      },
+      "max_move_mm": 5.997031875041162,
+      "passed": true
+    }
+  ],
+  "outline.L.jaw_angle_deg": [
+    {
+      "value": -9.0,
+      "check": {
+        "changed_triangles": 1081,
+        "minimum_area_ratio": 0.9477259663214336,
+        "flips": 0
+      },
+      "max_move_mm": 4.3376504217844705,
+      "passed": true
+    },
+    {
+      "value": -4.5,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9745008145247072,
+        "flips": 0
+      },
+      "max_move_mm": 2.1704985866420983,
+      "passed": true
+    },
+    {
+      "value": 4.5,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9464269101070393,
+        "flips": 0
+      },
+      "max_move_mm": 2.1704985866420983,
+      "passed": true
+    },
+    {
+      "value": 9.0,
+      "check": {
+        "changed_triangles": 1081,
+        "minimum_area_ratio": 0.8955452263595433,
+        "flips": 0
+      },
+      "max_move_mm": 4.33765042178447,
+      "passed": true
+    }
+  ],
+  "outline.L.cheek_width_m": [
+    {
+      "value": -0.006,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.6721716616605458,
+        "flips": 0
+      },
+      "max_move_mm": 5.999997271016049,
+      "passed": true
+    },
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.8182078718200652,
+        "flips": 0
+      },
+      "max_move_mm": 2.9999986355080246,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.818996311984718,
+        "flips": 0
+      },
+      "max_move_mm": 2.9999986355080246,
+      "passed": true
+    },
+    {
+      "value": 0.006,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.7111564243134935,
+        "flips": 0
+      },
+      "max_move_mm": 5.999997271016049,
+      "passed": true
+    }
+  ],
+  "outline.R.jaw_width_m": [
+    {
+      "value": -0.006,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.7966143911282293,
+        "flips": 0
+      },
+      "max_move_mm": 5.997028535028519,
+      "passed": true
+    },
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.8883402865448754,
+        "flips": 0
+      },
+      "max_move_mm": 2.9985142675142593,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9563466508746502,
+        "flips": 0
+      },
+      "max_move_mm": 2.9985142675142593,
+      "passed": true
+    },
+    {
+      "value": 0.006,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9253463873585226,
+        "flips": 0
+      },
+      "max_move_mm": 5.997028535028519,
+      "passed": true
+    }
+  ],
+  "outline.R.jaw_angle_deg": [
+    {
+      "value": -9.0,
+      "check": {
+        "changed_triangles": 1081,
+        "minimum_area_ratio": 0.9477254659138985,
+        "flips": 0
+      },
+      "max_move_mm": 4.337670652161663,
+      "passed": true
+    },
+    {
+      "value": -4.5,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9745005547173169,
+        "flips": 0
+      },
+      "max_move_mm": 2.170508709635155,
+      "passed": true
+    },
+    {
+      "value": 4.5,
+      "check": {
+        "changed_triangles": 1077,
+        "minimum_area_ratio": 0.9464265404194965,
+        "flips": 0
+      },
+      "max_move_mm": 2.170508709635155,
+      "passed": true
+    },
+    {
+      "value": 9.0,
+      "check": {
+        "changed_triangles": 1081,
+        "minimum_area_ratio": 0.8955458995564132,
+        "flips": 0
+      },
+      "max_move_mm": 4.337670652161662,
+      "passed": true
+    }
+  ],
+  "outline.R.cheek_width_m": [
+    {
+      "value": -0.006,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.6721676531708121,
+        "flips": 0
+      },
+      "max_move_mm": 5.999997330368391,
+      "passed": true
+    },
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.8182052679581373,
+        "flips": 0
+      },
+      "max_move_mm": 2.9999986651841954,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.818988964929249,
+        "flips": 0
+      },
+      "max_move_mm": 2.9999986651841954,
+      "passed": true
+    },
+    {
+      "value": 0.006,
+      "check": {
+        "changed_triangles": 1191,
+        "minimum_area_ratio": 0.7111595357778114,
+        "flips": 0
+      },
+      "max_move_mm": 5.999997330368391,
+      "passed": true
+    }
+  ],
+  "outline.chin.width_ratio": [
+    {
+      "value": -0.24,
+      "check": {
+        "changed_triangles": 1620,
+        "minimum_area_ratio": 0.6707477537650927,
+        "flips": 0
+      },
+      "max_move_mm": 5.796417003415174,
+      "passed": true
+    },
+    {
+      "value": -0.12,
+      "check": {
+        "changed_triangles": 1620,
+        "minimum_area_ratio": 0.8308734655608819,
+        "flips": 0
+      },
+      "max_move_mm": 2.898208501707587,
+      "passed": true
+    },
+    {
+      "value": 0.12,
+      "check": {
+        "changed_triangles": 1620,
+        "minimum_area_ratio": 0.8397021353541102,
+        "flips": 0
+      },
+      "max_move_mm": 2.898208501707587,
+      "passed": true
+    },
+    {
+      "value": 0.24,
+      "check": {
+        "changed_triangles": 1620,
+        "minimum_area_ratio": 0.7137194309527722,
+        "flips": 0
+      },
+      "max_move_mm": 5.796417003415174,
+      "passed": true
+    }
+  ],
+  "outline.chin.height_m": [
+    {
+      "value": -0.005,
+      "check": {
+        "changed_triangles": 1630,
+        "minimum_area_ratio": 0.5593744310116652,
+        "flips": 0
+      },
+      "max_move_mm": 4.999855763271832,
+      "passed": true
+    },
+    {
+      "value": -0.0025,
+      "check": {
+        "changed_triangles": 1624,
+        "minimum_area_ratio": 0.7792371289470474,
+        "flips": 0
+      },
+      "max_move_mm": 2.499927881635916,
+      "passed": true
+    },
+    {
+      "value": 0.0025,
+      "check": {
+        "changed_triangles": 1624,
+        "minimum_area_ratio": 0.9450923776740933,
+        "flips": 0
+      },
+      "max_move_mm": 2.499927881635916,
+      "passed": true
+    },
+    {
+      "value": 0.005,
+      "check": {
+        "changed_triangles": 1630,
+        "minimum_area_ratio": 0.8954035575935221,
+        "flips": 0
+      },
+      "max_move_mm": 4.999855763271832,
+      "passed": true
+    }
+  ],
+  "outline.chin.taper_ratio": [
+    {
+      "value": -0.22,
+      "check": {
+        "changed_triangles": 932,
+        "minimum_area_ratio": 0.7084398097373467,
+        "flips": 0
+      },
+      "max_move_mm": 4.6042030583034395,
+      "passed": true
+    },
+    {
+      "value": -0.11,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.8361431665264598,
+        "flips": 0
+      },
+      "max_move_mm": 2.3021015291517197,
+      "passed": true
+    },
+    {
+      "value": 0.11,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.8737484180463561,
+        "flips": 0
+      },
+      "max_move_mm": 2.3021015291517197,
+      "passed": true
+    },
+    {
+      "value": 0.22,
+      "check": {
+        "changed_triangles": 932,
+        "minimum_area_ratio": 0.7517975577257251,
+        "flips": 0
+      },
+      "max_move_mm": 4.6042030583034395,
+      "passed": true
+    }
+  ],
+  "outline.chin.curve_m": [
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.9206641325858874,
+        "flips": 0
+      },
+      "max_move_mm": 2.6842785806837495,
+      "passed": true
+    },
+    {
+      "value": -0.0015,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.9578369178733644,
+        "flips": 0
+      },
+      "max_move_mm": 1.3421392903418747,
+      "passed": true
+    },
+    {
+      "value": 0.0015,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.8772383737419895,
+        "flips": 0
+      },
+      "max_move_mm": 1.3421392903418747,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 930,
+        "minimum_area_ratio": 0.7590297211334402,
+        "flips": 0
+      },
+      "max_move_mm": 2.6842785806837495,
+      "passed": true
+    }
+  ],
+  "nose12.ridge_taper_ratio": [
+    {
+      "value": -0.22,
+      "check": {
+        "changed_triangles": 1872,
+        "minimum_area_ratio": 0.9628286988179366,
+        "flips": 0
+      },
+      "max_move_mm": 0.18619284661996602,
+      "passed": true
+    },
+    {
+      "value": -0.11,
+      "check": {
+        "changed_triangles": 1866,
+        "minimum_area_ratio": 0.9813822408773069,
+        "flips": 0
+      },
+      "max_move_mm": 0.09309642330998301,
+      "passed": true
+    },
+    {
+      "value": 0.11,
+      "check": {
+        "changed_triangles": 1866,
+        "minimum_area_ratio": 0.9781356754255205,
+        "flips": 0
+      },
+      "max_move_mm": 0.09309642330998301,
+      "passed": true
+    },
+    {
+      "value": 0.22,
+      "check": {
+        "changed_triangles": 1872,
+        "minimum_area_ratio": 0.956436609688603,
+        "flips": 0
+      },
+      "max_move_mm": 0.18619284661996602,
+      "passed": true
+    }
+  ],
+  "nose12.tip_width_ratio": [
+    {
+      "value": -0.22,
+      "check": {
+        "changed_triangles": 1756,
+        "minimum_area_ratio": 0.8051646621469163,
+        "flips": 0
+      },
+      "max_move_mm": 0.6544534920290976,
+      "passed": true
+    },
+    {
+      "value": -0.11,
+      "check": {
+        "changed_triangles": 1756,
+        "minimum_area_ratio": 0.9020025335725137,
+        "flips": 0
+      },
+      "max_move_mm": 0.3272267460145488,
+      "passed": true
+    },
+    {
+      "value": 0.11,
+      "check": {
+        "changed_triangles": 1756,
+        "minimum_area_ratio": 0.9638384215483955,
+        "flips": 0
+      },
+      "max_move_mm": 0.3272267460145488,
+      "passed": true
+    },
+    {
+      "value": 0.22,
+      "check": {
+        "changed_triangles": 1756,
+        "minimum_area_ratio": 0.9288855267158326,
+        "flips": 0
+      },
+      "max_move_mm": 0.6544534920290976,
+      "passed": true
+    }
+  ],
+  "nose12.base_width_ratio": [
+    {
+      "value": -0.22,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.7710609695234786,
+        "flips": 0
+      },
+      "max_move_mm": 1.1508259795845182,
+      "passed": true
+    },
+    {
+      "value": -0.11,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.8852768440383002,
+        "flips": 0
+      },
+      "max_move_mm": 0.5754129897922591,
+      "passed": true
+    },
+    {
+      "value": 0.11,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.936460111154793,
+        "flips": 0
+      },
+      "max_move_mm": 0.5754129897922591,
+      "passed": true
+    },
+    {
+      "value": 0.22,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.8732567422566486,
+        "flips": 0
+      },
+      "max_move_mm": 1.1508259795845182,
+      "passed": true
+    }
+  ],
+  "nose12.base_y_m": [
+    {
+      "value": -0.003,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.5612151110614535,
+        "flips": 0
+      },
+      "max_move_mm": 2.9750701374110253,
+      "passed": true
+    },
+    {
+      "value": -0.0015,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.7797885965961688,
+        "flips": 0
+      },
+      "max_move_mm": 1.4875350687055127,
+      "passed": true
+    },
+    {
+      "value": 0.0015,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.7533055313705205,
+        "flips": 0
+      },
+      "max_move_mm": 1.4875350687055127,
+      "passed": true
+    },
+    {
+      "value": 0.003,
+      "check": {
+        "changed_triangles": 2194,
+        "minimum_area_ratio": 0.508166387890999,
+        "flips": 0
+      },
+      "max_move_mm": 2.9750701374110253,
+      "passed": true
+    }
+  ],
+  "nose12.columella_width_ratio": [
+    {
+      "value": -0.24,
+      "check": {
+        "changed_triangles": 352,
+        "minimum_area_ratio": 0.7757451044518269,
+        "flips": 0
+      },
+      "max_move_mm": 0.250581546554171,
+      "passed": true
+    },
+    {
+      "value": -0.12,
+      "check": {
+        "changed_triangles": 352,
+        "minimum_area_ratio": 0.8878366320668615,
+        "flips": 0
+      },
+      "max_move_mm": 0.1252907732770855,
+      "passed": true
+    },
+    {
+      "value": 0.12,
+      "check": {
+        "changed_triangles": 352,
+        "minimum_area_ratio": 0.9438958269736505,
+        "flips": 0
+      },
+      "max_move_mm": 0.1252907732770855,
+      "passed": true
+    },
+    {
+      "value": 0.24,
+      "check": {
+        "changed_triangles": 352,
+        "minimum_area_ratio": 0.8892303496234155,
+        "flips": 0
+      },
+      "max_move_mm": 0.250581546554171,
+      "passed": true
+    }
+  ],
+  "nose12.L.ala_x_m": [
+    {
+      "value": -0.002,
+      "check": {
+        "changed_triangles": 993,
+        "minimum_area_ratio": 0.6745035890859302,
+        "flips": 0
+      },
+      "max_move_mm": 1.992641730431996,
+      "passed": true
+    },
+    {
+      "value": -0.001,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8369201783732092,
+        "flips": 0
+      },
+      "max_move_mm": 0.996320865215998,
+      "passed": true
+    },
+    {
+      "value": 0.001,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8612782750971176,
+        "flips": 0
+      },
+      "max_move_mm": 0.996320865215998,
+      "passed": true
+    },
+    {
+      "value": 0.002,
+      "check": {
+        "changed_triangles": 993,
+        "minimum_area_ratio": 0.7264701889432023,
+        "flips": 0
+      },
+      "max_move_mm": 1.992641730431996,
+      "passed": true
+    }
+  ],
+  "nose12.L.ala_y_m": [
+    {
+      "value": -0.0017,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.7795423699945558,
+        "flips": 0
+      },
+      "max_move_mm": 1.6937454708671966,
+      "passed": true
+    },
+    {
+      "value": -0.00085,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8892248041916238,
+        "flips": 0
+      },
+      "max_move_mm": 0.8468727354335983,
+      "passed": true
+    },
+    {
+      "value": 0.00085,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8618202664687008,
+        "flips": 0
+      },
+      "max_move_mm": 0.8468727354335983,
+      "passed": true
+    },
+    {
+      "value": 0.0017,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.7256963766728274,
+        "flips": 0
+      },
+      "max_move_mm": 1.6937454708671966,
+      "passed": true
+    }
+  ],
+  "nose12.L.nostril_aspect_ratio": [
+    {
+      "value": -0.18,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.8299591915005886,
+        "flips": 0
+      },
+      "max_move_mm": 0.3347615882558261,
+      "passed": true
+    },
+    {
+      "value": -0.09,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9148709669101762,
+        "flips": 0
+      },
+      "max_move_mm": 0.15129327088844216,
+      "passed": true
+    },
+    {
+      "value": 0.09,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9364675173942386,
+        "flips": 0
+      },
+      "max_move_mm": 0.1286896322790572,
+      "passed": true
+    },
+    {
+      "value": 0.18,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.881492715251474,
+        "flips": 0
+      },
+      "max_move_mm": 0.2489257278429608,
+      "passed": true
+    }
+  ],
+  "nose12.L.nostril_angle_deg": [
+    {
+      "value": -8.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9083449092576213,
+        "flips": 0
+      },
+      "max_move_mm": 0.21414333168575572,
+      "passed": true
+    },
+    {
+      "value": -4.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9555263260312514,
+        "flips": 0
+      },
+      "max_move_mm": 0.10713693076635775,
+      "passed": true
+    },
+    {
+      "value": 4.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9453421519397902,
+        "flips": 0
+      },
+      "max_move_mm": 0.10713693076635776,
+      "passed": true
+    },
+    {
+      "value": 8.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.887674215694911,
+        "flips": 0
+      },
+      "max_move_mm": 0.21414333168575572,
+      "passed": true
+    }
+  ],
+  "nose12.R.ala_x_m": [
+    {
+      "value": -0.002,
+      "check": {
+        "changed_triangles": 993,
+        "minimum_area_ratio": 0.6745001610504296,
+        "flips": 0
+      },
+      "max_move_mm": 1.992654264089911,
+      "passed": true
+    },
+    {
+      "value": -0.001,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8369184855247104,
+        "flips": 0
+      },
+      "max_move_mm": 0.9963271320449555,
+      "passed": true
+    },
+    {
+      "value": 0.001,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8612784962878748,
+        "flips": 0
+      },
+      "max_move_mm": 0.9963271320449555,
+      "passed": true
+    },
+    {
+      "value": 0.002,
+      "check": {
+        "changed_triangles": 993,
+        "minimum_area_ratio": 0.7264895492129934,
+        "flips": 0
+      },
+      "max_move_mm": 1.992654264089911,
+      "passed": true
+    }
+  ],
+  "nose12.R.ala_y_m": [
+    {
+      "value": -0.0017,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.7795525633535036,
+        "flips": 0
+      },
+      "max_move_mm": 1.693756124476424,
+      "passed": true
+    },
+    {
+      "value": -0.00085,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8892298801754737,
+        "flips": 0
+      },
+      "max_move_mm": 0.846878062238212,
+      "passed": true
+    },
+    {
+      "value": 0.00085,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.8618228401794563,
+        "flips": 0
+      },
+      "max_move_mm": 0.846878062238212,
+      "passed": true
+    },
+    {
+      "value": 0.0017,
+      "check": {
+        "changed_triangles": 991,
+        "minimum_area_ratio": 0.7257018250076965,
+        "flips": 0
+      },
+      "max_move_mm": 1.693756124476424,
+      "passed": true
+    }
+  ],
+  "nose12.R.nostril_aspect_ratio": [
+    {
+      "value": -0.18,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.8299644827835145,
+        "flips": 0
+      },
+      "max_move_mm": 0.33476031286277624,
+      "passed": true
+    },
+    {
+      "value": -0.09,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.914873224175346,
+        "flips": 0
+      },
+      "max_move_mm": 0.15129318321058294,
+      "passed": true
+    },
+    {
+      "value": 0.09,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9364662899867185,
+        "flips": 0
+      },
+      "max_move_mm": 0.12868955237736793,
+      "passed": true
+    },
+    {
+      "value": 0.18,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.8814941758697725,
+        "flips": 0
+      },
+      "max_move_mm": 0.248925055322425,
+      "passed": true
+    }
+  ],
+  "nose12.R.nostril_angle_deg": [
+    {
+      "value": -8.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9083460745151789,
+        "flips": 0
+      },
+      "max_move_mm": 0.2141439614808085,
+      "passed": true
+    },
+    {
+      "value": -4.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9555268443692839,
+        "flips": 0
+      },
+      "max_move_mm": 0.10713724585582814,
+      "passed": true
+    },
+    {
+      "value": 4.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.9453407635426361,
+        "flips": 0
+      },
+      "max_move_mm": 0.1071372458558281,
+      "passed": true
+    },
+    {
+      "value": 8.0,
+      "check": {
+        "changed_triangles": 692,
+        "minimum_area_ratio": 0.8876712261204535,
+        "flips": 0
+      },
+      "max_move_mm": 0.21414396148080853,
+      "passed": true
+    }
+  ]
+}

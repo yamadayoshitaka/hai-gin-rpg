@@ -1,0 +1,1978 @@
+{
+  "source": "out/v11/final/V11_12842_editable.glb",
+  "reference_images_used": false,
+  "regression_rounds_used": 0,
+  "registered_axes": 58,
+  "individual_samples": 232,
+  "individual_pass": 232,
+  "failures": [],
+  "individual": {
+    "v12_eye_L_upper_inner_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9081772830345953,
+        "max_movement_mm": 1.2376821055767404,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9525098061269783,
+        "max_movement_mm": 0.6188676011751096,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8346681112973505,
+        "max_movement_mm": 0.6143186002558436,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6770104816284916,
+        "max_movement_mm": 1.2183851655241096,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_upper_mid_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9442111765409946,
+        "max_movement_mm": 1.3429053144311018,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9688406557926101,
+        "max_movement_mm": 0.6539316673312814,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.862935184722668,
+        "max_movement_mm": 0.6123196078432587,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.7284140993963374,
+        "max_movement_mm": 1.1792560282468112,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_upper_outer_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9085208350195744,
+        "max_movement_mm": 1.3687179574743205,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9520605704264451,
+        "max_movement_mm": 0.6841089091762459,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8647246135903399,
+        "max_movement_mm": 0.6707546551972355,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.7368318575983076,
+        "max_movement_mm": 1.3139739347603092,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_lower_inner_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.931058057180776,
+        "max_movement_mm": 1.0285434011399113,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9616692295216492,
+        "max_movement_mm": 0.5101093891557659,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.7765680345506558,
+        "max_movement_mm": 0.5077904551039474,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.5540926909101747,
+        "max_movement_mm": 1.015031947058308,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_lower_mid_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9503304382321609,
+        "max_movement_mm": 0.909706301396751,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9728649570690594,
+        "max_movement_mm": 0.4548531506982645,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8383746614653151,
+        "max_movement_mm": 0.4548531506982645,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6767519525783467,
+        "max_movement_mm": 0.909706301396751,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_lower_outer_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9266882744063107,
+        "max_movement_mm": 1.0132289493256508,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9593754601200422,
+        "max_movement_mm": 0.5066144746628254,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8102540272249833,
+        "max_movement_mm": 0.5066144746628254,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6216107209888294,
+        "max_movement_mm": 1.0132289493256508,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_inner_angle": [
+      {
+        "value": -0.16,
+        "area_min": 0.9236337034185576,
+        "max_movement_mm": 0.36920956746387423,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.08,
+        "area_min": 0.9612693241428725,
+        "max_movement_mm": 0.18390057616885364,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.08,
+        "area_min": 0.9529876342182231,
+        "max_movement_mm": 0.18487622314110688,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.16,
+        "area_min": 0.9055249095607849,
+        "max_movement_mm": 0.37372684910350595,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_inner_taper": [
+      {
+        "value": -0.22,
+        "area_min": 0.8162072285978671,
+        "max_movement_mm": 0.7617273723938865,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.11,
+        "area_min": 0.9071192970163882,
+        "max_movement_mm": 0.3917936526972057,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.13,
+        "area_min": 0.8702760621170404,
+        "max_movement_mm": 0.492048042447269,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.26,
+        "area_min": 0.7405784293944077,
+        "max_movement_mm": 1.015740265108914,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_inner_extension": [
+      {
+        "value": -0.00065,
+        "area_min": 0.8348171406966076,
+        "max_movement_mm": 0.6494966630869181,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.9174016378016553,
+        "max_movement_mm": 0.32474833154345906,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8967720979297468,
+        "max_movement_mm": 0.32474833154345906,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.7935489901505907,
+        "max_movement_mm": 0.6494966630869181,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_outer_angle": [
+      {
+        "value": -0.16,
+        "area_min": 0.921287846827228,
+        "max_movement_mm": 0.5398490871218602,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.08,
+        "area_min": 0.9608135539344621,
+        "max_movement_mm": 0.27427158055841466,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.08,
+        "area_min": 0.9630329682637958,
+        "max_movement_mm": 0.28322891519029847,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.16,
+        "area_min": 0.9255943194808826,
+        "max_movement_mm": 0.575530759750828,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_outer_taper": [
+      {
+        "value": -0.22,
+        "area_min": 0.8209255031275666,
+        "max_movement_mm": 0.46985657989173646,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.11,
+        "area_min": 0.9103911835435882,
+        "max_movement_mm": 0.23492828994586823,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.13,
+        "area_min": 0.8702392759731906,
+        "max_movement_mm": 0.2781198506971889,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.26,
+        "area_min": 0.7405171975133088,
+        "max_movement_mm": 0.5627976017777111,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_outer_extension": [
+      {
+        "value": -0.00065,
+        "area_min": 0.8481864520068352,
+        "max_movement_mm": 0.6498881259081324,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.9240050975634441,
+        "max_movement_mm": 0.3249440629540662,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.9011437591661067,
+        "max_movement_mm": 0.3249440629540662,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.8022924568271984,
+        "max_movement_mm": 0.6498881259081324,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_upper_margin_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8258719332837379,
+        "max_movement_mm": 0.8587571966716384,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9075555086695023,
+        "max_movement_mm": 0.410524777196937,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9704742946085314,
+        "max_movement_mm": 0.3769387057561752,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9436139647272678,
+        "max_movement_mm": 0.7242254141900737,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_lower_margin_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.814524532032811,
+        "max_movement_mm": 0.35837810575173323,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.8960571663214089,
+        "max_movement_mm": 0.17918905287586662,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9614974190462154,
+        "max_movement_mm": 0.17918905287586662,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9448847327071531,
+        "max_movement_mm": 0.35837810575173323,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_upper_crease": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8743905755964343,
+        "max_movement_mm": 0.23971142621340147,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9348928150350998,
+        "max_movement_mm": 0.11985571310671461,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9507928142957139,
+        "max_movement_mm": 0.11985571310671461,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9090619954673456,
+        "max_movement_mm": 0.23971142621340147,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_tearbag_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8807047610216789,
+        "max_movement_mm": 0.27717426248496935,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9385471908221366,
+        "max_movement_mm": 0.13858713124248467,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9130045535351158,
+        "max_movement_mm": 0.13858713124248467,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.8403169299023213,
+        "max_movement_mm": 0.27717426248496935,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_tear_trough": [
+      {
+        "value": -0.00038,
+        "area_min": 0.9274940186882509,
+        "max_movement_mm": 0.1603373548571263,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9629106659699586,
+        "max_movement_mm": 0.08016867742854927,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9692245465667267,
+        "max_movement_mm": 0.08016867742854927,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9394600259537361,
+        "max_movement_mm": 0.1603373548571263,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_iris_oval": [
+      {
+        "value": -0.1,
+        "area_min": 0.7351829287831575,
+        "max_movement_mm": 0.7937518452867308,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.05,
+        "area_min": 0.8589574174724118,
+        "max_movement_mm": 0.429681810120609,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.05,
+        "area_min": 0.876978143371389,
+        "max_movement_mm": 0.3763979767109684,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.1,
+        "area_min": 0.7500665010868254,
+        "max_movement_mm": 0.7603192210470826,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_pupil_oval": [
+      {
+        "value": -0.12,
+        "area_min": 0.772172984383099,
+        "max_movement_mm": 0.252781737734868,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.06,
+        "area_min": 0.8822042363630588,
+        "max_movement_mm": 0.1264095961619919,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.06,
+        "area_min": 0.8913193313301696,
+        "max_movement_mm": 0.12645983188186602,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.12,
+        "area_min": 0.7887615205274365,
+        "max_movement_mm": 0.2529867897237559,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_pupil_dx": [
+      {
+        "value": -0.00065,
+        "area_min": 0.6689392004312739,
+        "max_movement_mm": 0.6511654976916937,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.841944334926775,
+        "max_movement_mm": 0.32547123333059225,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8376678764601445,
+        "max_movement_mm": 0.32547100564154424,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.6799442294047569,
+        "max_movement_mm": 0.6511501249991705,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_L_pupil_dy": [
+      {
+        "value": -0.00065,
+        "area_min": 0.6032229652450104,
+        "max_movement_mm": 0.6510786794556901,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.7983964423884787,
+        "max_movement_mm": 0.32554436388041086,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8157094418627101,
+        "max_movement_mm": 0.3255516625699158,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.612404096470026,
+        "max_movement_mm": 0.6510796542624105,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_upper_inner_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9117293820184699,
+        "max_movement_mm": 1.250752459644643,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9541680694032361,
+        "max_movement_mm": 0.6254998140668772,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8327800587739903,
+        "max_movement_mm": 0.6211576174099939,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6735695088085796,
+        "max_movement_mm": 1.232295205081513,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_upper_mid_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9451592750530647,
+        "max_movement_mm": 1.2795108256790624,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9695026199950413,
+        "max_movement_mm": 0.6231803629713519,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8651503547666831,
+        "max_movement_mm": 0.5842729721604005,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.7326128644564165,
+        "max_movement_mm": 1.1264524378164236,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_upper_outer_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9124519569195969,
+        "max_movement_mm": 1.1477714343938903,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9540587021159199,
+        "max_movement_mm": 0.5813480658307156,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8630432458926828,
+        "max_movement_mm": 0.5849456604053603,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.7270290900303767,
+        "max_movement_mm": 1.1600199319028504,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_lower_inner_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9333951555548043,
+        "max_movement_mm": 1.0206050095985701,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9629721274749029,
+        "max_movement_mm": 0.5100467759026155,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.7998997322417941,
+        "max_movement_mm": 0.5094991402315194,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6003038972596897,
+        "max_movement_mm": 1.0184159196186833,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_lower_mid_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9535584472632481,
+        "max_movement_mm": 0.907325417117244,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9745100144507353,
+        "max_movement_mm": 0.45366270855873303,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8421569461605647,
+        "max_movement_mm": 0.45366270855873303,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6843219518268877,
+        "max_movement_mm": 0.907325417117244,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_lower_outer_arc": [
+      {
+        "value": -0.00095,
+        "area_min": 0.9270246165351733,
+        "max_movement_mm": 1.0126292450105545,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000475,
+        "area_min": 0.9597877906133173,
+        "max_movement_mm": 0.5063146225052773,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000475,
+        "area_min": 0.8120060188773812,
+        "max_movement_mm": 0.5063146225052773,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00095,
+        "area_min": 0.6251375902810705,
+        "max_movement_mm": 1.0126292450105545,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_inner_angle": [
+      {
+        "value": -0.16,
+        "area_min": 0.9079860448042287,
+        "max_movement_mm": 0.3890395160728467,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.08,
+        "area_min": 0.9542164410439553,
+        "max_movement_mm": 0.19298438491946068,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.08,
+        "area_min": 0.9602540602073636,
+        "max_movement_mm": 0.19222249254084664,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.16,
+        "area_min": 0.9199942229165342,
+        "max_movement_mm": 0.38598619841464926,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_inner_taper": [
+      {
+        "value": -0.22,
+        "area_min": 0.827503094879467,
+        "max_movement_mm": 0.7136196534380396,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.11,
+        "area_min": 0.9135452366841531,
+        "max_movement_mm": 0.36712935318306394,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.13,
+        "area_min": 0.870345036479737,
+        "max_movement_mm": 0.46138674626937587,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.26,
+        "area_min": 0.740725450653588,
+        "max_movement_mm": 0.9528688064575728,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_inner_extension": [
+      {
+        "value": -0.00065,
+        "area_min": 0.8391238042776815,
+        "max_movement_mm": 0.6492786331525058,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.919498883754752,
+        "max_movement_mm": 0.3246393165762529,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8999937847631545,
+        "max_movement_mm": 0.3246393165762529,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.8002331639839934,
+        "max_movement_mm": 0.649278633152504,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_outer_angle": [
+      {
+        "value": -0.16,
+        "area_min": 0.9237604864560933,
+        "max_movement_mm": 0.4879849405781647,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.08,
+        "area_min": 0.9621065958511268,
+        "max_movement_mm": 0.23857626522075118,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.08,
+        "area_min": 0.9574408763359075,
+        "max_movement_mm": 0.2299273901726675,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.16,
+        "area_min": 0.9145329649100535,
+        "max_movement_mm": 0.4531172134512389,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_outer_taper": [
+      {
+        "value": -0.22,
+        "area_min": 0.817566236834841,
+        "max_movement_mm": 0.47086880382374297,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.11,
+        "area_min": 0.9087032862263337,
+        "max_movement_mm": 0.23543440191176046,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.13,
+        "area_min": 0.8702983340967326,
+        "max_movement_mm": 0.27824065680492893,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.26,
+        "area_min": 0.7406466744850592,
+        "max_movement_mm": 0.5564813136098579,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_outer_extension": [
+      {
+        "value": -0.00065,
+        "area_min": 0.853340645540182,
+        "max_movement_mm": 0.6498414878677305,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.9264075183909168,
+        "max_movement_mm": 0.3249207439338653,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.9055068744454149,
+        "max_movement_mm": 0.3249207439338653,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.8110190363368541,
+        "max_movement_mm": 0.6498414878677305,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_upper_margin_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.826716935480074,
+        "max_movement_mm": 0.9602529830098206,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.907538241451055,
+        "max_movement_mm": 0.45197341188424506,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9725175558085492,
+        "max_movement_mm": 0.4039496313329269,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9474183047414462,
+        "max_movement_mm": 0.767352409255438,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_lower_margin_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8595151655753133,
+        "max_movement_mm": 0.36362185423827187,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9227882793809906,
+        "max_movement_mm": 0.18181092711913593,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9616428021427376,
+        "max_movement_mm": 0.18181092711913593,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9467834454082473,
+        "max_movement_mm": 0.36362185423827187,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_upper_crease": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8706791762141262,
+        "max_movement_mm": 0.24274714656544183,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9328524896303666,
+        "max_movement_mm": 0.12137357328270704,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9536762320411517,
+        "max_movement_mm": 0.12137357328270704,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9136962612420855,
+        "max_movement_mm": 0.24274714656544183,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_tearbag_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8835757200235618,
+        "max_movement_mm": 0.28457127817138606,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.939836044411122,
+        "max_movement_mm": 0.14228563908569303,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9346762707684574,
+        "max_movement_mm": 0.14228563908569303,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.8723587190308807,
+        "max_movement_mm": 0.28457127817138606,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_tear_trough": [
+      {
+        "value": -0.00038,
+        "area_min": 0.934637291680043,
+        "max_movement_mm": 0.16271226256237004,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9664132497613548,
+        "max_movement_mm": 0.08135613128118502,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9674614908019179,
+        "max_movement_mm": 0.08135613128118502,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9366066261962365,
+        "max_movement_mm": 0.16271226256237004,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_iris_oval": [
+      {
+        "value": -0.1,
+        "area_min": 0.7714942021621713,
+        "max_movement_mm": 0.5995838483589324,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.05,
+        "area_min": 0.8916741070157896,
+        "max_movement_mm": 0.29948745426971896,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.05,
+        "area_min": 0.8992114398804201,
+        "max_movement_mm": 0.29910489618372077,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.1,
+        "area_min": 0.7915028409256932,
+        "max_movement_mm": 0.5993795797547136,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_pupil_oval": [
+      {
+        "value": -0.12,
+        "area_min": 0.8138892255395027,
+        "max_movement_mm": 0.2744030497206391,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.06,
+        "area_min": 0.9051153977375735,
+        "max_movement_mm": 0.1374955979800377,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.06,
+        "area_min": 0.9007143555965639,
+        "max_movement_mm": 0.1379323042086547,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.12,
+        "area_min": 0.8043447444269575,
+        "max_movement_mm": 0.2761079400186264,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_pupil_dx": [
+      {
+        "value": -0.00065,
+        "area_min": 0.745219102037682,
+        "max_movement_mm": 0.6622820651427082,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.8732240712663885,
+        "max_movement_mm": 0.3349372558874128,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8748219560462707,
+        "max_movement_mm": 0.33493133889050886,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.7491418739143771,
+        "max_movement_mm": 0.6612979024208311,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_eye_R_pupil_dy": [
+      {
+        "value": -0.00065,
+        "area_min": 0.6951564465320803,
+        "max_movement_mm": 0.6642195864251772,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000325,
+        "area_min": 0.8482644079169468,
+        "max_movement_mm": 0.3366619408810745,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000325,
+        "area_min": 0.8629653702684031,
+        "max_movement_mm": 0.33680109394838303,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00065,
+        "area_min": 0.7231186831199498,
+        "max_movement_mm": 0.6629443749274307,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_cupid_cleft": [
+      {
+        "value": -0.00075,
+        "area_min": 0.7183671192812933,
+        "max_movement_mm": 0.741173090680558,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.8586837289257278,
+        "max_movement_mm": 0.370586545340279,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.8123579936131828,
+        "max_movement_mm": 0.370586545340279,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.6331082754101588,
+        "max_movement_mm": 0.741173090680558,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_cupid_peak_L": [
+      {
+        "value": -0.00085,
+        "area_min": 0.6320056555350434,
+        "max_movement_mm": 0.7726873197300144,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000425,
+        "area_min": 0.8140458903865314,
+        "max_movement_mm": 0.3863436598650072,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000425,
+        "area_min": 0.8570903458855991,
+        "max_movement_mm": 0.3863436598650072,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00085,
+        "area_min": 0.7301594010043472,
+        "max_movement_mm": 0.7726873197300144,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_cupid_peak_R": [
+      {
+        "value": -0.00085,
+        "area_min": 0.6269812163572621,
+        "max_movement_mm": 0.7807351070339141,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000425,
+        "area_min": 0.8115544201705791,
+        "max_movement_mm": 0.3903675535170681,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000425,
+        "area_min": 0.8603716632529697,
+        "max_movement_mm": 0.3903675535170681,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00085,
+        "area_min": 0.7367632982385837,
+        "max_movement_mm": 0.7807351070339141,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_lower_curve_center": [
+      {
+        "value": -0.00075,
+        "area_min": 0.7221912202131382,
+        "max_movement_mm": 0.7473037553915596,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.859407470957804,
+        "max_movement_mm": 0.3736518776957798,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.8334303490734661,
+        "max_movement_mm": 0.3736518776957798,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.6740579487662166,
+        "max_movement_mm": 0.7473037553915596,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_lower_curve_L": [
+      {
+        "value": -0.00075,
+        "area_min": 0.7380958327962204,
+        "max_movement_mm": 0.6117959167282194,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.8675937227222976,
+        "max_movement_mm": 0.3058979583641097,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.8565216444361458,
+        "max_movement_mm": 0.3058979583641097,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.7152049292744708,
+        "max_movement_mm": 0.6117959167282194,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_lower_curve_R": [
+      {
+        "value": -0.00075,
+        "area_min": 0.7430008461853173,
+        "max_movement_mm": 0.6193697147942601,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.870021816481147,
+        "max_movement_mm": 0.30968485739713003,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.8567836210607304,
+        "max_movement_mm": 0.30968485739713003,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.7158022149560189,
+        "max_movement_mm": 0.6193697147942601,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_seam_center_wave": [
+      {
+        "value": -0.0006,
+        "area_min": 0.8584569963561375,
+        "max_movement_mm": 0.5999982646727187,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.0003,
+        "area_min": 0.929067688544876,
+        "max_movement_mm": 0.29999913233647035,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.0003,
+        "area_min": 0.9339217805287157,
+        "max_movement_mm": 0.29999913233647035,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.0006,
+        "area_min": 0.8681406742340468,
+        "max_movement_mm": 0.5999982646727187,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_corner_curl_L": [
+      {
+        "value": -0.00075,
+        "area_min": 0.8099367017597261,
+        "max_movement_mm": 0.749993320757758,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.9045665508749962,
+        "max_movement_mm": 0.37499666037899004,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.9190218076641373,
+        "max_movement_mm": 0.37499666037899004,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.8385569037439676,
+        "max_movement_mm": 0.749993320757758,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_corner_curl_R": [
+      {
+        "value": -0.00075,
+        "area_min": 0.811156853844173,
+        "max_movement_mm": 0.7491123604073113,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.000375,
+        "area_min": 0.9052147261083858,
+        "max_movement_mm": 0.3745561802037667,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.000375,
+        "area_min": 0.9183179579935662,
+        "max_movement_mm": 0.3745561802037667,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00075,
+        "area_min": 0.8369570724918147,
+        "max_movement_mm": 0.7491123604073113,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_corner_taper_L": [
+      {
+        "value": -0.18,
+        "area_min": 0.8870032560626334,
+        "max_movement_mm": 0.4699971393669067,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.09,
+        "area_min": 0.9435015990353695,
+        "max_movement_mm": 0.23499856968345334,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.1,
+        "area_min": 0.8409646475410804,
+        "max_movement_mm": 0.2611095218705284,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.2,
+        "area_min": 0.6866631455412712,
+        "max_movement_mm": 0.5222190437408347,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_corner_taper_R": [
+      {
+        "value": -0.18,
+        "area_min": 0.8880271658718225,
+        "max_movement_mm": 0.4696692402073044,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.09,
+        "area_min": 0.944005586989711,
+        "max_movement_mm": 0.23483462010354117,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.1,
+        "area_min": 0.8389133943642805,
+        "max_movement_mm": 0.26092735567062597,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.2,
+        "area_min": 0.681824898850473,
+        "max_movement_mm": 0.521854711341474,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_upper_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8672851921956168,
+        "max_movement_mm": 0.3786574680725574,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9321934009149123,
+        "max_movement_mm": 0.18932873403626482,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.949799326388625,
+        "max_movement_mm": 0.18932873403626482,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9119691139575703,
+        "max_movement_mm": 0.3786574680725574,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_lower_roll": [
+      {
+        "value": -0.00038,
+        "area_min": 0.9114661700261464,
+        "max_movement_mm": 0.37538774027426336,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9531420584277777,
+        "max_movement_mm": 0.18769387013714556,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9485118419499902,
+        "max_movement_mm": 0.18769387013714556,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.8997239755857191,
+        "max_movement_mm": 0.37538774027426336,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_commissure_depth_L": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8969078529959149,
+        "max_movement_mm": 0.378895979270627,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9467406800738027,
+        "max_movement_mm": 0.18944798963532739,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9515157439897654,
+        "max_movement_mm": 0.18944798963532739,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9046417168376683,
+        "max_movement_mm": 0.378895979270627,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_commissure_depth_R": [
+      {
+        "value": -0.00038,
+        "area_min": 0.895350605580219,
+        "max_movement_mm": 0.377806683316384,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9460208526962541,
+        "max_movement_mm": 0.188903341658192,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.951416890048646,
+        "max_movement_mm": 0.188903341658192,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.9041641953221582,
+        "max_movement_mm": 0.377806683316384,
+        "reversals": 0,
+        "ok": true
+      }
+    ],
+    "v12_lip_cupid_border_depth": [
+      {
+        "value": -0.00038,
+        "area_min": 0.8314168355674154,
+        "max_movement_mm": 0.37259520026558524,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": -0.00019,
+        "area_min": 0.9086457962114649,
+        "max_movement_mm": 0.18629760013277874,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00019,
+        "area_min": 0.9309770384055658,
+        "max_movement_mm": 0.18629760013277874,
+        "reversals": 0,
+        "ok": true
+      },
+      {
+        "value": 0.00038,
+        "area_min": 0.8931099233381005,
+        "max_movement_mm": 0.37259520026558524,
+        "reversals": 0,
+        "ok": true
+      }
+    ]
+  },
+  "neutral_arrays_unchanged": true,
+  "baseline_eyes": {
+    "L": {
+      "width_mm": 27.542759793707063,
+      "height_mm": 10.678814012484272,
+      "area_mm2": 178.7050410971782
+    },
+    "R": {
+      "width_mm": 28.209043574558258,
+      "height_mm": 10.42400555120615,
+      "area_mm2": 179.75388170317004
+    }
+  },
+  "baseline_oral": {
+    "opening_mm2": 2.0863636363615106,
+    "visible_teeth_mm2": 1.6227272727256192
+  },
+  "mixed_half_range_samples": [
+    {
+      "name": "mixed_positive",
+      "profile": {
+        "v12_eye_L_upper_inner_arc": 0.000475,
+        "v12_eye_L_upper_outer_arc": 0.000475,
+        "v12_eye_L_lower_mid_arc": 0.000475,
+        "v12_eye_L_inner_angle": 0.08,
+        "v12_eye_L_outer_taper": 0.13,
+        "v12_eye_L_inner_extension": 0.000325,
+        "v12_eye_L_upper_margin_roll": 0.00019,
+        "v12_eye_L_upper_crease": 0.00019,
+        "v12_eye_L_tearbag_roll": 0.00019,
+        "v12_eye_L_iris_oval": 0.05,
+        "v12_eye_L_pupil_oval": 0.06,
+        "v12_eye_L_pupil_dx": 0.000325,
+        "v12_eye_L_pupil_dy": 0.000325,
+        "v12_eye_R_upper_inner_arc": 0.000475,
+        "v12_eye_R_upper_outer_arc": 0.000475,
+        "v12_eye_R_lower_mid_arc": 0.000475,
+        "v12_eye_R_inner_angle": 0.08,
+        "v12_eye_R_outer_taper": 0.13,
+        "v12_eye_R_inner_extension": 0.000325,
+        "v12_eye_R_upper_margin_roll": 0.00019,
+        "v12_eye_R_upper_crease": 0.00019,
+        "v12_eye_R_tearbag_roll": 0.00019,
+        "v12_eye_R_iris_oval": 0.05,
+        "v12_eye_R_pupil_oval": 0.06,
+        "v12_eye_R_pupil_dx": 0.000325,
+        "v12_eye_R_pupil_dy": 0.000325,
+        "v12_lip_cupid_cleft": 0.000375,
+        "v12_lip_cupid_peak_L": 0.000425,
+        "v12_lip_cupid_peak_R": 0.000425,
+        "v12_lip_lower_curve_center": 0.000375,
+        "v12_lip_corner_curl_L": 0.000375,
+        "v12_lip_corner_curl_R": 0.000375,
+        "v12_lip_seam_center_wave": 0.0003,
+        "v12_lip_corner_taper_L": 0.1,
+        "v12_lip_corner_taper_R": 0.1,
+        "v12_lip_upper_roll": 0.00019,
+        "v12_lip_lower_roll": 0.00019,
+        "v12_lip_commissure_depth_L": 0.00019,
+        "v12_lip_commissure_depth_R": 0.00019,
+        "v12_lip_cupid_border_depth": 0.00019
+      },
+      "ok": true,
+      "checks": {
+        "Lashes_lower_L": {
+          "minimum_area_ratio": 0.9999999999831465,
+          "reversals": 0,
+          "max_movement_mm": 0.44015892195933226
+        },
+        "Lashes_upper_L": {
+          "minimum_area_ratio": 0.9999999999885074,
+          "reversals": 0,
+          "max_movement_mm": 0.6829487083857265
+        },
+        "Eyeball_L": {
+          "minimum_area_ratio": 0.7390870848763457,
+          "reversals": 0,
+          "max_movement_mm": 0.5678135085791568
+        },
+        "Lashes_lower_R": {
+          "minimum_area_ratio": 0.9999999999812719,
+          "reversals": 0,
+          "max_movement_mm": 0.43913937703949585
+        },
+        "Lashes_upper_R": {
+          "minimum_area_ratio": 0.9999999999912663,
+          "reversals": 0,
+          "max_movement_mm": 0.6307017222610719
+        },
+        "Eyeball_R": {
+          "minimum_area_ratio": 0.8110436666986008,
+          "reversals": 0,
+          "max_movement_mm": 0.5705106076864852
+        },
+        "ContinuousBody": {
+          "minimum_area_ratio": 0.7173388390420193,
+          "reversals": 0,
+          "max_movement_mm": 0.5163562643681837
+        }
+      },
+      "eyes": {
+        "L": {
+          "width_mm": 27.764878824301473,
+          "height_mm": 11.25014454356954,
+          "area_mm2": 188.408760215468
+        },
+        "R": {
+          "width_mm": 28.436535861449855,
+          "height_mm": 11.080760048289173,
+          "area_mm2": 189.79903613429227
+        }
+      },
+      "oral_metric": {
+        "opening_mm2": 2.271818181815867,
+        "visible_teeth_mm2": 1.738636363634592
+      },
+      "oral_protrusions": {},
+      "exact_protrusions": {},
+      "unresolved_rays": []
+    },
+    {
+      "name": "mixed_negative",
+      "profile": {
+        "v12_eye_L_upper_inner_arc": -0.000475,
+        "v12_eye_L_upper_outer_arc": -0.000475,
+        "v12_eye_L_lower_mid_arc": -0.000475,
+        "v12_eye_L_inner_angle": -0.08,
+        "v12_eye_L_outer_taper": -0.11,
+        "v12_eye_L_inner_extension": -0.000325,
+        "v12_eye_L_upper_margin_roll": -0.00019,
+        "v12_eye_L_upper_crease": -0.00019,
+        "v12_eye_L_tearbag_roll": -0.00019,
+        "v12_eye_L_iris_oval": -0.05,
+        "v12_eye_L_pupil_oval": -0.06,
+        "v12_eye_L_pupil_dx": -0.000325,
+        "v12_eye_L_pupil_dy": -0.000325,
+        "v12_eye_R_upper_inner_arc": -0.000475,
+        "v12_eye_R_upper_outer_arc": -0.000475,
+        "v12_eye_R_lower_mid_arc": -0.000475,
+        "v12_eye_R_inner_angle": -0.08,
+        "v12_eye_R_outer_taper": -0.11,
+        "v12_eye_R_inner_extension": -0.000325,
+        "v12_eye_R_upper_margin_roll": -0.00019,
+        "v12_eye_R_upper_crease": -0.00019,
+        "v12_eye_R_tearbag_roll": -0.00019,
+        "v12_eye_R_iris_oval": -0.05,
+        "v12_eye_R_pupil_oval": -0.06,
+        "v12_eye_R_pupil_dx": -0.000325,
+        "v12_eye_R_pupil_dy": -0.000325,
+        "v12_lip_cupid_cleft": -0.000375,
+        "v12_lip_cupid_peak_L": -0.000425,
+        "v12_lip_cupid_peak_R": -0.000425,
+        "v12_lip_lower_curve_center": -0.000375,
+        "v12_lip_corner_curl_L": -0.000375,
+        "v12_lip_corner_curl_R": -0.000375,
+        "v12_lip_seam_center_wave": -0.0003,
+        "v12_lip_corner_taper_L": -0.09,
+        "v12_lip_corner_taper_R": -0.09,
+        "v12_lip_upper_roll": -0.00019,
+        "v12_lip_lower_roll": -0.00019,
+        "v12_lip_commissure_depth_L": -0.00019,
+        "v12_lip_commissure_depth_R": -0.00019,
+        "v12_lip_cupid_border_depth": -0.00019
+      },
+      "ok": true,
+      "checks": {
+        "Lashes_lower_L": {
+          "minimum_area_ratio": 0.9999999999871579,
+          "reversals": 0,
+          "max_movement_mm": 0.4402524276571706
+        },
+        "Lashes_upper_L": {
+          "minimum_area_ratio": 0.9999999999904715,
+          "reversals": 0,
+          "max_movement_mm": 0.6958584145130112
+        },
+        "Eyeball_L": {
+          "minimum_area_ratio": 0.682057534048508,
+          "reversals": 0,
+          "max_movement_mm": 0.5676466037649497
+        },
+        "Lashes_lower_R": {
+          "minimum_area_ratio": 0.9999999999846705,
+          "reversals": 0,
+          "max_movement_mm": 0.4392311411946083
+        },
+        "Lashes_upper_R": {
+          "minimum_area_ratio": 0.9999999999903177,
+          "reversals": 0,
+          "max_movement_mm": 0.634857050614093
+        },
+        "Eyeball_R": {
+          "minimum_area_ratio": 0.8027207629413217,
+          "reversals": 0,
+          "max_movement_mm": 0.5705111930911738
+        },
+        "ContinuousBody": {
+          "minimum_area_ratio": 0.7982896200858658,
+          "reversals": 0,
+          "max_movement_mm": 0.5163562643681837
+        }
+      },
+      "eyes": {
+        "L": {
+          "width_mm": 27.09852173251824,
+          "height_mm": 10.21855694248952,
+          "area_mm2": 168.52263319996393
+        },
+        "R": {
+          "width_mm": 27.754059000775058,
+          "height_mm": 9.927624334482354,
+          "area_mm2": 169.81168315951075
+        }
+      },
+      "oral_metric": {
+        "opening_mm2": 2.1559090909068943,
+        "visible_teeth_mm2": 1.6690909090892085
+      },
+      "oral_protrusions": {},
+      "exact_protrusions": {},
+      "unresolved_rays": []
+    }
+  ],
+  "limitations": [
+    "Triangle orientation/area and front sampled contact only, not full 3D self-intersection or animation.",
+    "Individual shape fields do not imply all combinations feasible. No visual matching or quality approval."
+  ]
+}

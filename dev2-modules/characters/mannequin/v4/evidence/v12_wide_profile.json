@@ -1,0 +1,89 @@
+{
+  "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+  "output_sha256": "857dcfc46fa630b17a1a5231c4dca23e945b541daf6db28ceb8e5307e2a74463",
+  "profile": {
+    "face12:outline.L.jaw_width_m": 0.0035,
+    "face12:outline.R.jaw_width_m": 0.0035,
+    "face12:outline.L.jaw_angle_deg": -5.0,
+    "face12:outline.R.jaw_angle_deg": -5.0,
+    "face12:outline.L.cheek_width_m": 0.002,
+    "face12:outline.R.cheek_width_m": 0.002,
+    "face12:outline.chin.width_ratio": 0.12,
+    "face12:outline.chin.height_m": -0.0025,
+    "face12:outline.chin.taper_ratio": -0.1,
+    "face12:outline.chin.curve_m": -0.0012,
+    "face12:nose12.ridge_taper_ratio": -0.1,
+    "face12:nose12.tip_width_ratio": 0.08,
+    "face12:nose12.base_width_ratio": 0.08,
+    "face12:nose12.base_y_m": -0.0007,
+    "face12:nose12.columella_width_ratio": 0.06,
+    "face12:nose12.L.ala_x_m": 0.00065,
+    "face12:nose12.R.ala_x_m": 0.00065,
+    "face12:nose12.L.nostril_aspect_ratio": -0.07,
+    "face12:nose12.R.nostril_aspect_ratio": -0.07,
+    "eye12:v12_eye_L_upper_mid_arc": -0.0004,
+    "eye12:v12_eye_L_lower_mid_arc": 0.00027,
+    "eye12:v12_eye_L_inner_angle": -0.07,
+    "eye12:v12_eye_L_pupil_oval": -0.04,
+    "eye12:v12_eye_R_upper_mid_arc": -0.0004,
+    "eye12:v12_eye_R_lower_mid_arc": 0.00027,
+    "eye12:v12_eye_R_inner_angle": -0.07,
+    "eye12:v12_eye_R_pupil_oval": -0.04,
+    "eye12:v12_lip_cupid_cleft": -0.00032,
+    "eye12:v12_lip_lower_curve_center": 0.00035
+  },
+  "geometry": {
+    "Lashes_lower_L": {
+      "min_area_ratio": 0.9999999999859227,
+      "reversals": 0,
+      "max_displacement_mm": 0.2517547142672542
+    },
+    "Lashes_upper_L": {
+      "min_area_ratio": 0.9999999999914682,
+      "reversals": 0,
+      "max_displacement_mm": 0.5917267468110018
+    },
+    "Eyeball_L": {
+      "min_area_ratio": 0.9369463011497257,
+      "reversals": 0,
+      "max_displacement_mm": 0.09309386158965348
+    },
+    "Lashes_lower_R": {
+      "min_area_ratio": 0.9999999999861102,
+      "reversals": 0,
+      "max_displacement_mm": 0.2518461705112471
+    },
+    "Lashes_upper_R": {
+      "min_area_ratio": 0.9999999999914251,
+      "reversals": 0,
+      "max_displacement_mm": 0.5657761380492333
+    },
+    "Eyeball_R": {
+      "min_area_ratio": 0.9367678900029285,
+      "reversals": 0,
+      "max_displacement_mm": 0.09330245119464459
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.6803608599209767,
+      "reversals": 0,
+      "max_displacement_mm": 5.132351553089649
+    }
+  },
+  "structure": {
+    "file": "out/v12/final/wide_round.glb",
+    "sha256": "857dcfc46fa630b17a1a5231c4dca23e945b541daf6db28ceb8e5307e2a74463",
+    "accessors": 276,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 24,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "max_reload_abs_error_m": 2.2757084758295854e-10,
+  "legacy_buffers_skin_uv_targets_preserved": true,
+  "approved": false,
+  "reference_used": false
+}

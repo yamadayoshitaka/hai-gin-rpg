@@ -1,0 +1,13 @@
+{
+  "collision_pass": true,
+  "collision": {
+    "new_distal_contact_pairs": 0,
+    "new_head_or_same_strand_pairs": 0
+  },
+  "oral_pass": true,
+  "oral": {
+    "coarse": {},
+    "fine": {},
+    "holes": []
+  }
+}
