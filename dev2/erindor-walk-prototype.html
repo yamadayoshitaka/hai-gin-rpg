@@ -338,7 +338,7 @@ let stickX=0,stickY=0,stickPointer=null;
 const stick=$('stick'),knob=$('knob');function updateStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=49,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;stickX=dx*scale/max;stickY=dy*scale/max;knob.style.transform='translate('+(stickX*max)+'px,'+(stickY*max)+'px)'}function resetStick(){stickPointer=null;stickX=0;stickY=0;knob.style.transform='translate(0px,0px)'}stick.addEventListener('pointerdown',e=>{e.preventDefault();if(stickPointer!==null)return;stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer){e.preventDefault();updateStick(e)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(ev,e=>{if(e.pointerId===stickPointer)resetStick()});addEventListener('blur',resetStick);
 let dragging=false,lastX=0,lastY=0,cameraDistance=7,cameraZoomStart=null;const scenePointers=new Map();const sceneCanvas=renderer.domElement;sceneCanvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.clientX<innerWidth*.45)return;e.preventDefault();sceneCanvas.setPointerCapture(e.pointerId);scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2){const pts=[...scenePointers.values()];cameraZoomStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:cameraDistance};dragging=false}else if(e.clientX>=innerWidth*.45){dragging=true;lastX=e.clientX;lastY=e.clientY}});sceneCanvas.addEventListener('pointermove',e=>{if(!scenePointers.has(e.pointerId))return;scenePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(scenePointers.size===2&&cameraZoomStart){const pts=[...scenePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);cameraDistance=clamp(cameraZoomStart.zoom*cameraZoomStart.distance/Math.max(1,dist),3,35);return}if(!dragging||scenePointers.size!==1)return;const swipeDelta=(e.clientX-lastX)*.005;viewHeading=normalizeBearing(viewHeading+swipeDelta);pitch=clamp(pitch+(e.clientY-lastY)*.004,-.65,.95);lastX=e.clientX;lastY=e.clientY});for(const eventName of ['pointerup','pointercancel','lostpointercapture'])sceneCanvas.addEventListener(eventName,e=>{scenePointers.delete(e.pointerId);if(scenePointers.size<2)cameraZoomStart=null;dragging=false});
  const waterSurfaceY=seaLevel; // Canonical datum shared with the rendered sea.
-let currentHP=100;const maxHP=100;let deathCause=null;let waterVitals={stamina:100,air:30,underwaterSeconds:0,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,recoverTimer=0,landingTimer=0,fallStartY=null,wasSwimming=false,diveHeld=false;
+let currentHP=100;const maxHP=100;let deathCause=null;let waterVitals={stamina:100,air:30,underwaterSeconds:0,hp:100};let avatarY=null,verticalSpeed=0,downTimer=0,recoverTimer=0,landingTimer=0,fallStartY=null,fallSeconds=0,wasSwimming=false,diveHeld=false;
 const diveControl=$('dive-control');
 diveControl.addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;diveControl.setPointerCapture(e.pointerId)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])diveControl.addEventListener(type,()=>{diveHeld=false});
@@ -428,13 +428,13 @@ function animate(){
   // Water dynamics take over from airborne tangential slide; never carry ground friction into swimming.
   slideVelocityX=0;slideVelocityZ=0;
   const waterStep=stepDive({y:avatarY,velocity:verticalSpeed,terrainY,waterY:waterSurfaceY,neckHeightM:faceHeight,dt,diving:diveHeld||keys.has(' '),swimming,alive:currentHP>0,exhausted:waterVitals.exhausted===true||waterVitals.stamina<=0});
-  avatarY=waterStep.y;verticalSpeed=waterStep.velocity;fallStartY=null;
+  avatarY=waterStep.y;verticalSpeed=waterStep.velocity;fallStartY=null;fallSeconds=0;
  }else{
   const verticalSpeedBeforeStep=verticalSpeed;
-  const r=stepGroundVertical({y:avatarY,velocity:verticalSpeed,fallStartY,supportY:terrainY,dt,hp:currentHP});
-  avatarY=r.y;verticalSpeed=r.velocity;fallStartY=r.fallStartY;currentHP=r.hp;
+  const r=stepGroundVertical({y:avatarY,velocity:verticalSpeed,fallStartY,fallSeconds,supportY:terrainY,dt,hp:currentHP});
+  avatarY=r.y;verticalSpeed=r.velocity;fallStartY=r.fallStartY;fallSeconds=r.fallSeconds;currentHP=r.hp;
   if(r.landed){
-   const impact=classifySlopeLanding({normal:normalAt(x,z),impactSpeed:Math.abs(verticalSpeedBeforeStep),friction:baseFriction});
+   const impact=classifySlopeLanding({normal:normalAt(x,z),impactSpeed:r.down?Math.abs(verticalSpeedBeforeStep):0,friction:baseFriction});
    if(impact.state==='tumble'||impact.state==='slide'){
     tumbleTimer=Math.max(tumbleTimer,impact.state==='tumble'?1.6:.8);
     downTimer=Math.max(downTimer,impact.state==='tumble'?1.4:0);
