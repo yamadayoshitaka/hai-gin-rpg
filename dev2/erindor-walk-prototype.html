@@ -208,6 +208,31 @@ async function buildRegisteredVegetation(){
  for(const {id,sx,sz,sites:batch} of groups.values()){
   if(!batch.length)continue;
   const item=eligible.get(id),path=item.activeModel||item.candidateModel;
+  if(item.renderProfile==='crossed_alpha_foliage_instanced_v1'){
+   // Registered forest master: three textured crossed foliage planes + cheap trunk.
+   // Keep detailed tree GLBs available for individual placements only.
+   const foliageCanvas=document.createElement('canvas');foliageCanvas.width=128;foliageCanvas.height=128;
+   const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,128,128);
+   for(let i=0;i<150;i++){const a=i*2.3999632297,r=Math.sqrt((i+.5)/150),px=64+Math.cos(a)*r*55,py=60+Math.sin(a)*r*48;
+    ctx.fillStyle=['#345d31','#4d793d','#648b48','#799957'][i%4];ctx.beginPath();ctx.ellipse(px,py,6+(i%4),4+(i%3),a,0,Math.PI*2);ctx.fill();}
+   const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
+   const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
+   const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
+   const crown=new THREE.PlaneGeometry(7,9);crown.translate(0,7.5,0);
+   const trunk=new THREE.CylinderGeometry(.2,.32,5,3);trunk.translate(0,2.5,0);
+   const lodMeshes=[[]];const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3();
+   for(let plane=0;plane<4;plane++){
+    const geom=plane===3?trunk:crown,material=plane===3?trunkMaterial:foliageMaterial;
+    const instanced=new THREE.InstancedMesh(geom,material,batch.length);
+    for(let i=0;i<batch.length;i++){const site=batch[i],factor=site.scale||1;
+     position.set(site.x,height(site.x,site.z),site.z);
+     rotation.setFromAxisAngle(new THREE.Vector3(0,1,0),site.rotationY+(plane===3?0:plane*Math.PI/3));
+     scale.setScalar(factor);matrix.compose(position,rotation,scale);instanced.setMatrixAt(i,matrix);}
+    instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;instanced.visible=false;scene.add(instanced);lodMeshes[0].push(instanced);
+   }
+   vegetationChunks.push({sx,sz,meshes:lodMeshes[0],lodMeshes,isLodTree:false,detailLevel:-1});
+   continue;
+  }
   if(!path)throw Error('第3層の登録GLB不足: '+id);
   const url='./objects/'+path.replace(/^dev2-modules\/objects\//,'');
   if(!modelCache.has(url))modelCache.set(url,loader.loadAsync(url));
