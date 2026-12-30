@@ -90,3 +90,16 @@ test('road GLB diagnostic must fail rather than silently render zero registered 
  assert.match(viewer,/plan\.placements\.length===0/);
  assert.match(viewer,/配置候補がありません/);
 });
+
+test('isolated integration registry retains provisional guardrail and all LOD paths',()=>{
+ const source=JSON.parse(readFileSync(new URL('../dev2-modules/objects/registry.json',import.meta.url),'utf8'));
+ const target=source.items.filter(x=>x.id==='FIELD_GUARDRAIL_HEWN_MODULAR_V2');
+ assert.equal(target.length,1,'isolated source must contain exactly one guardrail');
+ const item=target[0];
+ assert.equal(item.temporaryApproval,true);
+ assert.equal(item.approved,false);
+ assert.equal(item.publicationAllowed,false);
+ for(const lod of ['near','mid','far']){
+  assert.ok(item.lodModels[lod].endsWith('/'+lod+'.glb'));
+ }
+});
