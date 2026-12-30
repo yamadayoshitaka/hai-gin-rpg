@@ -1,0 +1,38 @@
+name: DEV2 roadside GLB candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev2]
+    paths:
+      - scripts/dev2-generate-roadside-glbs.py
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2
+      - name: Generate registered candidate GLBs
+        run: python3 scripts/dev2-generate-roadside-glbs.py
+      - name: Validate GLB magic and length
+        run: |
+          python3 - <<'PY'
+          import pathlib,struct
+          files=list(pathlib.Path('dev2/objects/generated').glob('FIELD_*_V1/candidate.glb'))
+          assert len(files)==5, len(files)
+          for p in files:
+              b=p.read_bytes()
+              assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b),p
+          print('Validated',len(files),'GLBs')
+          PY
+      - name: Commit generated candidate binaries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev2/objects/generated/FIELD_*_V1/
+          if ! git diff --cached --quiet; then
+            git commit -m "DEV2 generate fence and wildflower candidate GLBs"
+            git push origin HEAD:dev2
+          fi
