@@ -424,7 +424,7 @@ function animate(){
    ?(safeHeight(clamp(x+travel.x/travelLength*slopeProbeM,2,cols*size-2),clamp(z+travel.z/travelLength*slopeProbeM,2,rows*size-2))-groundHere)/slopeProbeM:0;
  const climbDeg=Math.atan(Math.max(0,gradientUp))*180/Math.PI;
  const uphillFactor=clamp(1-.65*climbDeg/40,.35,1);
- const airborne=avatarY!==null&&avatarY>capsuleSupport(safeHeight,x,z)+.12&&verticalSpeed<-.01&&!wasSwimming;
+ const airborne=avatarY!==null&&baseSupportTransition({feetY:avatarY,supportY:capsuleSupport(safeHeight,x,z)}).airborne&&!wasSwimming;
  const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
@@ -446,7 +446,7 @@ function animate(){
  // A ledge removes support; preserve horizontal sliding momentum into the fall.
  const ledge=baseSupportTransition({feetY:avatarY,supportY:terrainY});
  if(ledge.airborne&&!wasSwimming){
-  // Keep the last grounded tangent velocity for the next airborne frame.
+  // The sweep has crossed a ledge; keep the tangential velocity for the next airborne frame.
  }else if(!gravitySlide.sliding&&!airborne){
   slideVelocityX=0;slideVelocityZ=0;
  }
