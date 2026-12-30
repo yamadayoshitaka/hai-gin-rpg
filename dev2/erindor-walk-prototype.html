@@ -396,7 +396,7 @@ function startNextAttack(){
  if(!clip){attackRunning=false;attackQueue=[];manualAction=null;return;}
  attackRunning=true;manualAction=stage.id;
  manualUntil=performance.now()+Math.max(150,clip.getClip().duration*1000);
- activeAction=null;playCommanderAction(stage.id);
+ playCommanderAction(stage.id);
  $('performance').textContent='攻撃 '+stage.label+' / 予約 '+attackQueue.length+'件';
 }
 $('walk-action-bound').onclick=()=>{
