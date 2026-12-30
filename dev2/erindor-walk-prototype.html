@@ -50,6 +50,9 @@ const [bgmMaster,stageBgmBindings]=await Promise.all([
 ]);
 const {createStageBgmResolver}=await import('./ui/stage-bgm-resolver.mjs');
 const stageBgmSource=createStageBgmResolver(bgmMaster,stageBgmBindings);
+// Explicit stage context is accepted only when the stage is registered.
+const requestedWalkStageId=new URLSearchParams(location.search).get('stageId');
+if(requestedWalkStageId)stageBgmSource(requestedWalkStageId);
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
 const {chooseWalkStage}=await import('./ui/walk-stage-selector.mjs');
@@ -59,7 +62,7 @@ function chooseWalkBgm(px,pz){
   const ix=Math.floor(px/size),iz=Math.floor(pz/size);
   surfaceId=surfaceIds[iz]?.[ix]||'';
  }
- return chooseWalkStage({season:environment.season,weather:environment.weather,surfaceId});
+ return chooseWalkStage({stageId:requestedWalkStageId,season:environment.season,weather:environment.weather,surfaceId});
 }
 let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
