@@ -94,7 +94,7 @@
         ],
         "status": "candidate_only_requires_generated_GLB_and_runtime_clip",
         "sourceSHA256": "59e40394d82d5dfba2526889e0c25379af1114f42a31348ea1e6129c1363deb9",
-        "generatedGLBSHA256": "fdc25aafaa1bd794a764a5ee9f84ed0d507e413749de3c9403ce81b9ef7790b7",
+        "generatedGLBSHA256": "71fac5161cda09f91e4eab76e2014e83bc0b843ab4c6853f443e099aa60df99e",
         "commonMotionMaster": "./objects/motion-master.json",
         "mode": "shared_bone_tracks_exact_joint_match_only"
       }
