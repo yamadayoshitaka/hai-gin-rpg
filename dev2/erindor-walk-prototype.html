@@ -344,7 +344,7 @@ async function buildRegisteredRoads(){
   catch(error){console.warn('ガードレールGLB読込失敗（街道描画は継続）',item.id,error);continue;}
   const source=[];
   gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
-  if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
+  if(!source.length){console.warn('ガードレールGLBにメッシュなし（街道描画は継続）',item.id);continue;}
   const unit=new THREE.Group();for(const mesh of source){const copy=mesh.clone();copy.geometry=mesh.geometry;unit.add(copy)}
   const bounds=new THREE.Box3().setFromObject(unit),dimensions=bounds.getSize(new THREE.Vector3());
   const scale=dimensions.x>0?2.4/dimensions.x:1;
