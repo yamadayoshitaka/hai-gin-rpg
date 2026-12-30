@@ -11,3 +11,13 @@ test('reject runaway guardrail instancing and missing master asset ID',()=>{
  assert.throws(()=>planRoadGuardrails({...args,roadLengthM:120000}),/limit/);
  assert.throws(()=>planRoadGuardrails({...args,guardrail:{...guardrail,sourceAssetId:''}}),/source/);
 });
+
+test('registry-backed guardrail placement rejects absent, disabled, and material-only assets',()=>{
+ const args={roadLengthM:12,roadWidthM:4,guardrail};
+ const item={id:guardrail.sourceAssetId,placementReady:true,materialOnly:false,status:'candidate'};
+ assert.equal(planRoadGuardrails({...args,registry:{items:[item]}}).placements.length,10);
+ assert.throws(()=>planRoadGuardrails({...args,registry:{items:[]}}),/not placement-ready/);
+ for(const change of [{placementReady:false},{materialOnly:true},{status:'deleted'}])
+  assert.throws(()=>planRoadGuardrails({...args,registry:{items:[{...item,...change}]}}),/not placement-ready/);
+ assert.throws(()=>planRoadGuardrails({...args,registry:{items:[{...item,temporaryApproval:true}]},approvedOnly:true,guardrail:{...guardrail,approved:true}}),/provisional/);
+});
