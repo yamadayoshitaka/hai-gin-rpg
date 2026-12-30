@@ -100,6 +100,9 @@ let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
 function updateWalkBgmTelemetry(){
  walkBgmTelemetry.bgmTrack=walkBgmTrack||'none';
+ walkBgmTelemetry.bgmStage=activeWalkStageId||'auto';
+ walkBgmTelemetry.bgmBuilding=activeWalkBuildingId||'none';
+ walkBgmTelemetry.bgmSource=activeWalkBgmSource||'none';
  walkBgmTelemetry.bgmState=walkBgmPlaying?(walkBgmAudio.paused?'loading':'playing'):'stopped';
 }
 walkBgmAudio.addEventListener('playing',updateWalkBgmTelemetry);
@@ -128,7 +131,7 @@ async function syncWalkBgm(px,pz){
  try{
   await walkBgmAudio.play();
   if(request!==walkBgmRequest||!walkBgmPlaying)return;
-  $('walk-bgm-status').textContent='再生中: '+track;
+  $('walk-bgm-status').textContent='再生中: '+(activeWalkBuildingId?'建物 '+activeWalkBuildingId+' / ':'')+track;
   delete walkBgmTelemetry.bgmError;updateWalkBgmTelemetry();
  }catch(e){
   if(request!==walkBgmRequest||!walkBgmPlaying)return;
