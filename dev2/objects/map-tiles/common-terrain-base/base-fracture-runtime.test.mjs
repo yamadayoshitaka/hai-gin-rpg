@@ -33,4 +33,21 @@ const unverified=createBaseFractureRuntime({
 assert.equal(unverified.attack(id,{energyJ:100,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'unverified');
 assert.equal(unsafeRemoval,0);
 assert.throws(()=>runtime.impact(id,-1),/Invalid impact energy/);
+
+// Independent placements of the same material must never share damage state.
+const separate={...id,placementId:'P2'};
+assert.equal(runtime.attack(separate,{energyJ:9,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'damaged');
+assert.equal(runtime.get(separate).damageJ,9);
+assert.equal(runtime.get(id).fractured,true);
+assert.equal(runtime.attack(separate,{energyJ:1,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'fractured');
+assert.equal(removed,3);
+// A verified action alone is insufficient when the effects gate is unverified.
+const noEffects=createBaseFractureRuntime({
+ resolveMaterial:()=>({physics:{fracture:{damageThresholdJ:1,status:'verified'}}}),
+ validateEffects:()=>false,
+ contact:{removeComponent:()=>{unsafeRemoval++;return 1;}}
+});
+assert.equal(noEffects.attack(id,{energyJ:100,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'unverified');
+assert.equal(unsafeRemoval,0);
+
 console.log('Material action verification, accumulated damage and collider removal PASS');
