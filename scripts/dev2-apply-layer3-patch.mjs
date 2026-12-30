@@ -25,7 +25,7 @@ if(apply){
  const temporary=basePath+'.'+randomUUID()+'.tmp';
  try{
   writeFileSync(temporary,next,{flag:'wx'});
-  if(readFileSync(basePath,'utf8')!==raw||readFileSync(registryPath,'utf8')!==registryRaw||git('branch','--show-current')!=='dev2-objects')throw Error('適用中に元データ/ブランチが変更されました');
+  if(readFileSync(basePath,'utf8')!==raw||readFileSync(registryPath,'utf8')!==registryRaw||git('branch','--show-current')!=='dev2-objects'||git('status','--porcelain','--untracked-files=no'))throw Error('適用中に元データ/ブランチ/作業ツリーが変更されました');
   renameSync(temporary,basePath);
  }finally{try{unlinkSync(temporary)}catch(error){if(error.code!=='ENOENT')throw error;}}
 }
