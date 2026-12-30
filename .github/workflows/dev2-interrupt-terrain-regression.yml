@@ -26,6 +26,8 @@ on:
       - 'qa/dev2-canonical-2d-3d-reflection.test.mjs'
       - 'scripts/dev2-apply-layer3-patch.mjs'
       - 'qa/dev2-layer3-save-transaction.test.mjs'
+      - 'qa/dev2-layer3-save-workflow.test.mjs'
+      - '.github/workflows/dev2-layer3-save.yml'
       - 'dev2/objects/map-tiles/common-terrain-base/layer3-save-transaction.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
@@ -49,6 +51,7 @@ jobs:
           node --test dev2/ui/canonical-revision-gate.test.mjs
           node --test qa/dev2-canonical-2d-3d-reflection.test.mjs
           node --test qa/dev2-layer3-save-transaction.test.mjs
+          node --test qa/dev2-layer3-save-workflow.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs
