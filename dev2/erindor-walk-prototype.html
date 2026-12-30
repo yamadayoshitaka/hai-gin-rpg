@@ -402,6 +402,8 @@ async function buildRegisteredVegetation(){
  })){
   if(typeof site.placementId!=='string'||!site.placementId||typeof base.basePlacementId!=='string'||!base.basePlacementId)throw Error('第3層永続配置ID不足');
   const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
+  // DEV2 requested removal: suppress all layer-3 tree placements, including expanded forest ASSY children.
+  if(/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id)||site.forestAssyChild)continue;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
   const key=id+':'+sx+':'+sz;
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
@@ -943,5 +945,5 @@ function animate(){
  }
  $('status').textContent='800共通ベース＋生成PBR試作（色・法線・粗さ）／正式写実審査前';
 }
-$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>Promise.all([buildRegisteredVegetation(),buildRegisteredRoads()])).then(()=>{document.documentElement.dataset.vegetationReady='true';document.documentElement.dataset.layer4SnowCoverage=String(terrainSnowCoverage);document.documentElement.dataset.layer4RoadWetness=String(environment.weather==='rain'||environment.weather==='storm'?1:0)}).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+$('performance').textContent='操作再設計r26 / 3D描画を開始';animate();buildTerrainChunks().then(()=>Promise.all([buildRegisteredVegetation()])).then(()=>{document.documentElement.dataset.vegetationReady='true';document.documentElement.dataset.layer4SnowCoverage=String(terrainSnowCoverage);document.documentElement.dataset.layer4RoadWetness=String(environment.weather==='rain'||environment.weather==='storm'?1:0)}).catch(e=>{console.error('地形・植生生成失敗',e);terrainBuildError=e.message;$('status').textContent='地形・植生生成エラー: '+e.message});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></html>
