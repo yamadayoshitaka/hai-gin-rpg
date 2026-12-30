@@ -24,3 +24,15 @@ export function resolveBaseMotion({layer,x,z,targetX,targetZ,maxSlopeDeg=40,dt=1
  const slideX=g[0]*dt*dt*.5*(1-friction),slideZ=g[2]*dt*dt*.5*(1-friction);
  return {x:x+slideX,z:z+slideZ,contact,sliding:true};
 }
+
+// Gravity projected onto the registered base face. Horizontal acceleration is
+// bounded and frame-rate independent; no downhill movement on walkable ground.
+export function slopeGravityStep({normal,dt,maxSlopeDeg=40,friction=.35,maxSpeed=4,velocityX=0,velocityZ=0}){
+ if(!Array.isArray(normal)||normal.length!==3||normal.some(v=>!Number.isFinite(v))||dt<=0)return {dx:0,dz:0,velocityX:0,velocityZ:0,sliding:false};
+ const length=Math.hypot(...normal);if(length<1e-8)return {dx:0,dz:0,velocityX:0,velocityZ:0,sliding:false};
+ const n=normal.map(v=>v/length),slope=Math.acos(Math.max(-1,Math.min(1,n[1])))*180/Math.PI;
+ if(slope<=maxSlopeDeg)return {dx:0,dz:0,velocityX:0,velocityZ:0,sliding:false};
+ const a=projectToContactPlane([0,-WORLD_GRAVITY_MPS2,0],n),scale=Math.max(0,1-friction),h=Math.min(dt,1/20);
+ const vx=velocityX+a[0]*scale*h,vz=velocityZ+a[2]*scale*h,speed=Math.hypot(vx,vz),limit=speed>maxSpeed?maxSpeed/speed:1;
+ return {dx:vx*limit*h,dz:vz*limit*h,velocityX:vx*limit,velocityZ:vz*limit,sliding:true};
+}
