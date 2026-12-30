@@ -49,6 +49,7 @@ async function showDraft(){
    const centerline=road.centerline.map(p=>({x:p.x-origin.x,z:p.z-origin.z}));
    const plan=planPolylineGuardrails({centerline,roadWidthM:road.widthM,guardrail:{sourceAssetId:manifest.assetId,designPitchM:manifest.designPitchM,approved:false},terrainHeightAt:(x,z)=>sampleHeight(x+origin.x,z+origin.z),registry});
    if(count+plan.placements.length>2400)throw Error('検査用GLB表示上限2400本を超えます。街道を短くしてください');
+   if(plan.placements.length===0)throw Error('登録済みガードレールの配置候補がありません');
    for(const p of plan.placements){const obj=template.clone(true);obj.position.set(p.x,p.y,p.z);obj.rotation.y=p.headingRad+(railFit.localSpanAxis==='x'?Math.PI/2:0);root.add(obj);count++}
   }
   fit(root);$('status').textContent='2D下書き '+draft.roads.length+'道路 / GLB '+count+'本（仮検査のみ・正本保存なし。区画256mのr26正規座標。共有頂点地形の標高に追従。GLB底面を標高へ整列、全体寸法は検査用補正。衝突・接地品質は要検証）';
