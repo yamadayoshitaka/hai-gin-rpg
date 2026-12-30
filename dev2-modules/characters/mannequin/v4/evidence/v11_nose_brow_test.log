@@ -1,0 +1,8 @@
+test_all_individual_signed_endpoints (test_portrait_nose_brows_v11.TestV11BrowNose.test_all_individual_signed_endpoints) ... ok
+test_trace (test_portrait_nose_brows_v11.TestV11BrowNose.test_trace) ... ok
+test_zero_identity (test_portrait_nose_brows_v11.TestV11BrowNose.test_zero_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.638s
+
+OK

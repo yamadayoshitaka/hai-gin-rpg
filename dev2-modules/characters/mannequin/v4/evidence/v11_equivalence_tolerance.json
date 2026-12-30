@@ -1,0 +1,9 @@
+{
+  "strict_bitwise_equivalence": false,
+  "position_max_abs_error_m": 7.105427357601002e-15,
+  "per_mesh": {
+    "ContinuousBody": 7.105427357601002e-15
+  },
+  "indices_nodes_skin_matrices_exact": true,
+  "pass_0_2um_tolerance": true
+}

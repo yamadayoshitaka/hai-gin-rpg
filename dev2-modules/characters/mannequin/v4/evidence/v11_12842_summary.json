@@ -1,0 +1,5109 @@
+{
+  "purpose": "user-authorized separate 5 original-regression rounds, plus collision-only refusal of one group; not formal approval",
+  "old_regression_unchanged": {
+    "completed": 7,
+    "cap": 10,
+    "best_round": 5
+  },
+  "new_rounds": 5,
+  "new_cap": 5,
+  "new_original_regression_after_safety_rollback": 0,
+  "common_editable_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+  "common_review_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+  "control_counts": {
+    "eye_lip": 32,
+    "nose_brow": 23,
+    "hair": 10,
+    "profile_total": 65
+  },
+  "formal_roadmap_completed": 3,
+  "formal_roadmap_total": 80,
+  "approved": false,
+  "baseline": {
+    "profile": {
+      "eye_L_dx": 0.0,
+      "eye_L_dy": 0.0,
+      "eye_L_width": 0.0,
+      "eye_L_upper": 0.0,
+      "eye_L_lower": 0.0,
+      "eye_L_tilt": 0.0,
+      "eye_L_inner_lift": 0.0,
+      "eye_L_outer_lift": 0.0,
+      "eye_L_gaze_x": 0.0,
+      "eye_L_gaze_y": 0.0,
+      "eye_L_iris_scale": 0.0,
+      "eye_L_pupil_scale": 0.0,
+      "eye_R_dx": 0.0,
+      "eye_R_dy": 0.0,
+      "eye_R_width": 0.0,
+      "eye_R_upper": 0.0,
+      "eye_R_lower": 0.0,
+      "eye_R_tilt": 0.0,
+      "eye_R_inner_lift": 0.0,
+      "eye_R_outer_lift": 0.0,
+      "eye_R_gaze_x": 0.0,
+      "eye_R_gaze_y": 0.0,
+      "eye_R_iris_scale": 0.0,
+      "eye_R_pupil_scale": 0.0,
+      "mouth_dx": 0.0,
+      "mouth_dy": 0.0,
+      "mouth_width": 0.0,
+      "mouth_upper": 0.0,
+      "mouth_lower": 0.0,
+      "mouth_tilt": 0.0,
+      "mouth_L_corner_lift": 0.0,
+      "mouth_R_corner_lift": 0.0,
+      "brow.L.translate_x_m": 0.0,
+      "brow.L.translate_y_m": 0.0,
+      "brow.L.angle_deg": 0.0,
+      "brow.L.width_ratio": 0.0,
+      "brow.L.thickness_ratio": 0.0,
+      "brow.L.arch_m": 0.0,
+      "brow.L.tail_y_m": 0.0,
+      "brow.R.translate_x_m": 0.0,
+      "brow.R.translate_y_m": 0.0,
+      "brow.R.angle_deg": 0.0,
+      "brow.R.width_ratio": 0.0,
+      "brow.R.thickness_ratio": 0.0,
+      "brow.R.arch_m": 0.0,
+      "brow.R.tail_y_m": 0.0,
+      "nose.alar_width_ratio": 0.0,
+      "nose.ridge_width_ratio": 0.0,
+      "nose.base_y_m": 0.0,
+      "nose.L.alar_x_m": 0.0,
+      "nose.L.nostril_width_ratio": 0.0,
+      "nose.L.nostril_y_m": 0.0,
+      "nose.R.alar_x_m": 0.0,
+      "nose.R.nostril_width_ratio": 0.0,
+      "nose.R.nostril_y_m": 0.0,
+      "L.fringe.sweep_m": 0.0,
+      "L.fringe.lift_m": 0.0,
+      "L.fringe.angle_deg": 0.0,
+      "L.fringe.forehead_open_m": 0.0,
+      "R.fringe.sweep_m": 0.0,
+      "R.fringe.lift_m": 0.0,
+      "R.fringe.angle_deg": 0.0,
+      "R.fringe.forehead_open_m": 0.0,
+      "part.x_m": 0.0,
+      "part.angle_deg": 0.0
+    },
+    "metrics": {
+      "region_iou": {
+        "eye_R": 0.5230352303523035,
+        "pupil_R": 0.4873417721518987,
+        "iris_R": 0.646878198567042,
+        "eye_L": 0.4088594704684318,
+        "pupil_L": 0.5980066445182725,
+        "iris_L": 0.6058091286307054,
+        "brow_L": 0.1517561298873426,
+        "lips": 0.8593439363817097,
+        "forehead": 0.23644963354354867
+      },
+      "five_region_mean_iou": 0.43588888012666727,
+      "eyes_lips_mean_iou": 0.5970795457341483,
+      "all_visible_masks_mean_iou": 0.5019422382779172,
+      "nose_point_agreement": 0.9522253808576957,
+      "nose_mean_error_ipd": 0.04777461914230429,
+      "mouth_seam_mean_error_ipd": 0.020397942474254773,
+      "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+    },
+    "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+    "approved": false
+  },
+  "five_rounds": [
+    {
+      "round": 1,
+      "receipt": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "output_sha256": "696b535c0431bc7138650481ea0d3ddce586ad2f4da9a8b734154dd78017cc9c",
+        "profile": {
+          "eye_L_dx": -0.0002183601037093528,
+          "eye_L_dy": -0.0017062499999999999,
+          "eye_L_width": 0.02460898554547109,
+          "eye_L_upper": 0.000733658964271161,
+          "eye_L_lower": 0.000975,
+          "eye_L_tilt": -0.005747601425891996,
+          "eye_L_inner_lift": -0.00023206067423611754,
+          "eye_L_outer_lift": -0.00032767233674928746,
+          "eye_L_gaze_x": 0.000145099741299721,
+          "eye_L_gaze_y": 0.00073125,
+          "eye_L_iris_scale": -0.05293671258763171,
+          "eye_L_pupil_scale": 0.013522001529833018,
+          "eye_R_dx": 0.00011694167067941526,
+          "eye_R_dy": -0.0013240925544577874,
+          "eye_R_width": 0.021253416033576857,
+          "eye_R_upper": 0.0009403303456791151,
+          "eye_R_lower": 0.000975,
+          "eye_R_tilt": 0.022693889124354584,
+          "eye_R_inner_lift": 5.33030522186109e-05,
+          "eye_R_outer_lift": -0.000525614756048471,
+          "eye_R_gaze_x": -2.0922840439387786e-05,
+          "eye_R_gaze_y": -6.135112504001815e-05,
+          "eye_R_iris_scale": -0.05249983890942765,
+          "eye_R_pupil_scale": -0.03866793933473024,
+          "mouth_dx": 0.00021029079820309704,
+          "mouth_dy": -0.0001768518458218942,
+          "mouth_width": -0.05468950143733544,
+          "mouth_upper": -9.508592590815508e-05,
+          "mouth_lower": -0.00023865836882132067,
+          "mouth_tilt": 0.006552510611557214,
+          "mouth_L_corner_lift": -0.00015154649554661374,
+          "mouth_R_corner_lift": -2.304264869127671e-05,
+          "brow.L.translate_x_m": 0.0002296448769593038,
+          "brow.L.translate_y_m": -0.0016137172494629535,
+          "brow.L.angle_deg": 2.0041330405612414,
+          "brow.L.width_ratio": -0.06255417516128056,
+          "brow.L.thickness_ratio": -0.037676032245322934,
+          "brow.L.arch_m": 0.0003363269130728889,
+          "brow.L.tail_y_m": 0.0004750962977766556,
+          "brow.R.translate_x_m": 0.0,
+          "brow.R.translate_y_m": 0.0,
+          "brow.R.angle_deg": 0.0,
+          "brow.R.width_ratio": 0.0,
+          "brow.R.thickness_ratio": 0.0,
+          "brow.R.arch_m": 0.0,
+          "brow.R.tail_y_m": 0.0,
+          "nose.alar_width_ratio": -0.012750189625869136,
+          "nose.ridge_width_ratio": 0.0,
+          "nose.base_y_m": -0.0017592009483285152,
+          "nose.L.alar_x_m": 0.0001759687559063754,
+          "nose.L.nostril_width_ratio": 0.00024263930977663507,
+          "nose.L.nostril_y_m": -8.36707651494879e-05,
+          "nose.R.alar_x_m": -0.00019860534768897182,
+          "nose.R.nostril_width_ratio": -0.005397026991791087,
+          "nose.R.nostril_y_m": -7.90485817069736e-05,
+          "L.fringe.sweep_m": 0.010203272968567812,
+          "L.fringe.lift_m": -0.0028859950109756598,
+          "L.fringe.angle_deg": -1.8381064612313534,
+          "L.fringe.forehead_open_m": 0.006952864598337499,
+          "R.fringe.sweep_m": 0.0020447519879158377,
+          "R.fringe.lift_m": -0.009749999999999998,
+          "R.fringe.angle_deg": -3.1371126208846976,
+          "R.fringe.forehead_open_m": 0.008774999999999998,
+          "part.x_m": 0.0,
+          "part.angle_deg": 0.0
+        },
+        "geometry": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.5213274629632954,
+            "reversals": 0,
+            "max_displacement_mm": 2.6828829746285026
+          },
+          "Eyeball_L": {
+            "minimum_area_ratio": 0.7397679999794949,
+            "reversals": 0,
+            "max_displacement_mm": 1.9179939284354937
+          },
+          "Eyeball_R": {
+            "minimum_area_ratio": 0.8814224139918585,
+            "reversals": 0,
+            "max_displacement_mm": 1.6826097669309075
+          },
+          "Eyebrow_L": {
+            "minimum_area_ratio": 0.5830447218700681,
+            "reversals": 0,
+            "max_displacement_mm": 3.305212698521505
+          },
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.894133433230013,
+            "reversals": 0,
+            "max_displacement_mm": 15.70311970668209
+          },
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9748012019312153,
+            "reversals": 0,
+            "max_displacement_mm": 17.23381782718307
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 0.9999999999838903,
+            "reversals": 0,
+            "max_displacement_mm": 2.6898759071944927
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 0.9999999999851581,
+            "reversals": 0,
+            "max_displacement_mm": 2.322795030363521
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 0.9999999999909622,
+            "reversals": 0,
+            "max_displacement_mm": 2.1206541794839904
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 0.9999999999912504,
+            "reversals": 0,
+            "max_displacement_mm": 2.18969474135295
+          },
+          "Lower_Tooth_L1": {
+            "minimum_area_ratio": 0.9999999999999999,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765356
+          },
+          "Lower_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Lower_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_R1": {
+            "minimum_area_ratio": 0.999999999999999,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Lower_Tooth_R2": {
+            "minimum_area_ratio": 0.9999999999999986,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Lower_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Lower_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Tongue": {
+            "minimum_area_ratio": 0.9999999999999988,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Upper_Tooth_L1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765356
+          },
+          "Upper_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Upper_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_R1": {
+            "minimum_area_ratio": 0.999999999999999,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Upper_Tooth_R2": {
+            "minimum_area_ratio": 0.9999999999999986,
+            "reversals": 0,
+            "max_displacement_mm": 0.27477044087653596
+          },
+          "Upper_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          },
+          "Upper_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.2747704408765346
+          }
+        },
+        "structure": {
+          "file": "out/v11/fit/round1.glb",
+          "sha256": "696b535c0431bc7138650481ea0d3ddce586ad2f4da9a8b734154dd78017cc9c",
+          "accessors": 308,
+          "meshes": 47,
+          "vertices": 222161,
+          "triangles": 383236,
+          "morph_target_mesh_slots": 56,
+          "bones": 163,
+          "skin_weight_max_error": 1.7881393432617188e-07,
+          "errors": [],
+          "approved": false
+        },
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.7511415525114156,
+            "pupil_R": 0.6181818181818182,
+            "iris_R": 0.8814655172413793,
+            "eye_L": 0.6988155668358714,
+            "pupil_L": 0.7153846153846154,
+            "iris_L": 0.8915254237288136,
+            "brow_L": 0.43283582089552236,
+            "lips": 0.9047869542346134,
+            "forehead": 0.35903673072245196
+          },
+          "five_region_mean_iou": 0.629323325039975,
+          "eyes_lips_mean_iou": 0.784914691193967,
+          "all_visible_masks_mean_iou": 0.6947971110818334,
+          "nose_point_agreement": 0.9728312662267384,
+          "nose_mean_error_ipd": 0.02716873377326153,
+          "mouth_seam_mean_error_ipd": 0.012860828911175457,
+          "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+        },
+        "approved": false,
+        "neutral_unchanged": true
+      },
+      "contact": {
+        "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha": "696b535c0431bc7138650481ea0d3ddce586ad2f4da9a8b734154dd78017cc9c",
+        "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+        "checks": {
+          "Hair_R9_back": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_crown": {
+            "old_pairs": 588,
+            "new_pairs": 588,
+            "additional_pairs": 0,
+            "old_contact_strands": 18,
+            "new_contact_strands": 18,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_R": {
+            "old_pairs": 104,
+            "new_pairs": 1552,
+            "additional_pairs": 1552,
+            "old_contact_strands": 5,
+            "new_contact_strands": 33,
+            "additional_contact_strands": 29,
+            "new_strand_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              11,
+              13,
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              26,
+              31,
+              36,
+              37,
+              38,
+              39,
+              46,
+              48,
+              49
+            ]
+          },
+          "Hair_R9_nape": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_L": {
+            "old_pairs": 1650,
+            "new_pairs": 1650,
+            "additional_pairs": 0,
+            "old_contact_strands": 27,
+            "new_contact_strands": 27,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_R": {
+            "old_pairs": 1602,
+            "new_pairs": 1602,
+            "additional_pairs": 0,
+            "old_contact_strands": 25,
+            "new_contact_strands": 25,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_R": {
+            "old_pairs": 62,
+            "new_pairs": 62,
+            "additional_pairs": 0,
+            "old_contact_strands": 3,
+            "new_contact_strands": 3,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          }
+        },
+        "approved": false
+      },
+      "self_collision": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha256": "696b535c0431bc7138650481ea0d3ddce586ad2f4da9a8b734154dd78017cc9c",
+        "checks": {
+          "ContinuousBody": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "new_pair_examples": []
+          },
+          "Hair_R9_back": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_crown": {
+            "before_pairs": 15,
+            "after_pairs": 15,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 133,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_nape": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_L": {
+            "before_pairs": 13,
+            "after_pairs": 13,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 76,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_R": {
+            "before_pairs": 10,
+            "after_pairs": 10,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 75,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          }
+        },
+        "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+        "approved": false,
+        "scope": "head and each individual physical hair strand; relative old/new"
+      },
+      "render_sha256": "7aa79443c7ef921e95d7a07fdf04803c982fcf39bea4230c4b129200de8f8181"
+    },
+    {
+      "round": 2,
+      "receipt": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "output_sha256": "107fcefa7be072ca2a9a2219b4c3230709ef79f7c5d673daea5a6304a3419a7f",
+        "profile": {
+          "eye_L_dx": -0.00010849131085228078,
+          "eye_L_dy": -0.0021574781588290385,
+          "eye_L_width": 0.040039305840114156,
+          "eye_L_upper": 0.0011016799513940431,
+          "eye_L_lower": 0.0013340653767116805,
+          "eye_L_tilt": -0.014852260067088622,
+          "eye_L_inner_lift": -0.0001392243044799373,
+          "eye_L_outer_lift": -0.0006208899166590538,
+          "eye_L_gaze_x": 4.173737038577894e-05,
+          "eye_L_gaze_y": 0.0008931273660262088,
+          "eye_L_iris_scale": -0.08084135356922265,
+          "eye_L_pupil_scale": 0.004333645281753725,
+          "eye_R_dx": -0.00038571580981459257,
+          "eye_R_dy": -0.0016925857142214402,
+          "eye_R_width": 0.06769560966680323,
+          "eye_R_upper": 0.001336593994521326,
+          "eye_R_lower": 0.0012503099555138486,
+          "eye_R_tilt": 0.03288067653871593,
+          "eye_R_inner_lift": -5.962954461643309e-05,
+          "eye_R_outer_lift": -0.00047503219913717324,
+          "eye_R_gaze_x": 0.00011315560871375106,
+          "eye_R_gaze_y": 9.615064861562877e-05,
+          "eye_R_iris_scale": -0.07931732402262007,
+          "eye_R_pupil_scale": -0.036713686076772466,
+          "mouth_dx": 0.0002602841676525128,
+          "mouth_dy": -0.00021617725379522072,
+          "mouth_width": -0.06798072292042102,
+          "mouth_upper": -0.00013100843611543164,
+          "mouth_lower": -0.0003578713812999822,
+          "mouth_tilt": 0.009168195488461688,
+          "mouth_L_corner_lift": -0.0002339700604619723,
+          "mouth_R_corner_lift": -2.8414487866243856e-05,
+          "brow.L.translate_x_m": 0.0005871616776183388,
+          "brow.L.translate_y_m": -0.0018832527383600877,
+          "brow.L.angle_deg": 3.4177268709305033,
+          "brow.L.width_ratio": -0.06409667728701525,
+          "brow.L.thickness_ratio": -0.07687246387066901,
+          "brow.L.arch_m": 0.00017022019654646477,
+          "brow.L.tail_y_m": 0.0006275895775819847,
+          "brow.R.translate_x_m": 0.0,
+          "brow.R.translate_y_m": 0.0,
+          "brow.R.angle_deg": 0.0,
+          "brow.R.width_ratio": 0.0,
+          "brow.R.thickness_ratio": 0.0,
+          "brow.R.arch_m": 0.0,
+          "brow.R.tail_y_m": 0.0,
+          "nose.alar_width_ratio": -0.0169812468780435,
+          "nose.ridge_width_ratio": -6.264068639704117e-10,
+          "nose.base_y_m": -0.0021942058156476847,
+          "nose.L.alar_x_m": 0.00027190077415158517,
+          "nose.L.nostril_width_ratio": 0.00036642406672787205,
+          "nose.L.nostril_y_m": -0.00011203608362830934,
+          "nose.R.alar_x_m": -0.0002975412418750683,
+          "nose.R.nostril_width_ratio": -0.008529535284994793,
+          "nose.R.nostril_y_m": -0.00010776654597590115,
+          "L.fringe.sweep_m": 0.014921963781140683,
+          "L.fringe.lift_m": -0.003406148120783023,
+          "L.fringe.angle_deg": -4.543483665998397,
+          "L.fringe.forehead_open_m": 0.011371718759002496,
+          "R.fringe.sweep_m": -0.004555248012084161,
+          "R.fringe.lift_m": -0.013080006172323898,
+          "R.fringe.angle_deg": -5.119483192225865,
+          "R.fringe.forehead_open_m": 0.0033749999999999995,
+          "part.x_m": 0.0,
+          "part.angle_deg": 0.0
+        },
+        "geometry": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.367821564255794,
+            "reversals": 0,
+            "max_displacement_mm": 3.4922322695589894
+          },
+          "Eyeball_L": {
+            "minimum_area_ratio": 0.6659803733107148,
+            "reversals": 0,
+            "max_displacement_mm": 2.492763779934485
+          },
+          "Eyeball_R": {
+            "minimum_area_ratio": 0.8431673524988605,
+            "reversals": 0,
+            "max_displacement_mm": 2.6634486691503803
+          },
+          "Eyebrow_L": {
+            "minimum_area_ratio": 0.5756476738939333,
+            "reversals": 0,
+            "max_displacement_mm": 4.355901471069103
+          },
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.8375661692822733,
+            "reversals": 0,
+            "max_displacement_mm": 22.33243548286212
+          },
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9977791154710921,
+            "reversals": 0,
+            "max_displacement_mm": 30.344142543228703
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 0.9999999999910563,
+            "reversals": 0,
+            "max_displacement_mm": 3.4994692154357363
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 0.9999999999885626,
+            "reversals": 0,
+            "max_displacement_mm": 2.9990441448131437
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 0.999999999992493,
+            "reversals": 0,
+            "max_displacement_mm": 3.0303358852266244
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 0.9999999999918676,
+            "reversals": 0,
+            "max_displacement_mm": 3.013535222606546
+          },
+          "Lower_Tooth_L1": {
+            "minimum_area_ratio": 0.9999999999999998,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R6": {
+            "minimum_area_ratio": 0.9999999999999958,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Lower_Tooth_R7": {
+            "minimum_area_ratio": 0.999999999999997,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Tongue": {
+            "minimum_area_ratio": 0.9999999999999999,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L1": {
+            "minimum_area_ratio": 0.9999999999999998,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R6": {
+            "minimum_area_ratio": 0.9999999999999957,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          },
+          "Upper_Tooth_R7": {
+            "minimum_area_ratio": 0.999999999999997,
+            "reversals": 0,
+            "max_displacement_mm": 0.33834960172725476
+          }
+        },
+        "structure": {
+          "file": "out/v11/fit/round2.glb",
+          "sha256": "107fcefa7be072ca2a9a2219b4c3230709ef79f7c5d673daea5a6304a3419a7f",
+          "accessors": 308,
+          "meshes": 47,
+          "vertices": 222161,
+          "triangles": 383236,
+          "morph_target_mesh_slots": 56,
+          "bones": 163,
+          "skin_weight_max_error": 1.7881393432617188e-07,
+          "errors": [],
+          "approved": false
+        },
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.6148997134670487,
+            "pupil_R": 0.6733067729083665,
+            "iris_R": 0.8996655518394648,
+            "eye_L": 0.796776050662061,
+            "pupil_L": 0.7037037037037037,
+            "iris_L": 0.9001109877913429,
+            "brow_L": 0.5303308823529411,
+            "lips": 0.9264864864864865,
+            "forehead": 0.3877918312253162
+          },
+          "five_region_mean_iou": 0.6512569928387707,
+          "eyes_lips_mean_iou": 0.7793874168718654,
+          "all_visible_masks_mean_iou": 0.7147857756040813,
+          "nose_point_agreement": 0.9773267688297634,
+          "nose_mean_error_ipd": 0.0226732311702366,
+          "mouth_seam_mean_error_ipd": 0.012662821802918056,
+          "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+        },
+        "approved": false,
+        "neutral_unchanged": true
+      },
+      "contact": {
+        "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha": "107fcefa7be072ca2a9a2219b4c3230709ef79f7c5d673daea5a6304a3419a7f",
+        "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+        "checks": {
+          "Hair_R9_back": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_crown": {
+            "old_pairs": 588,
+            "new_pairs": 588,
+            "additional_pairs": 0,
+            "old_contact_strands": 18,
+            "new_contact_strands": 18,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_R": {
+            "old_pairs": 104,
+            "new_pairs": 7884,
+            "additional_pairs": 7884,
+            "old_contact_strands": 5,
+            "new_contact_strands": 187,
+            "additional_contact_strands": 182,
+            "new_strand_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              88,
+              89,
+              90,
+              93,
+              96,
+              97,
+              99,
+              100,
+              102,
+              103,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          "Hair_R9_nape": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_L": {
+            "old_pairs": 1650,
+            "new_pairs": 1650,
+            "additional_pairs": 0,
+            "old_contact_strands": 27,
+            "new_contact_strands": 27,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_R": {
+            "old_pairs": 1602,
+            "new_pairs": 1602,
+            "additional_pairs": 0,
+            "old_contact_strands": 25,
+            "new_contact_strands": 25,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_R": {
+            "old_pairs": 62,
+            "new_pairs": 62,
+            "additional_pairs": 0,
+            "old_contact_strands": 3,
+            "new_contact_strands": 3,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          }
+        },
+        "approved": false
+      },
+      "self_collision": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha256": "107fcefa7be072ca2a9a2219b4c3230709ef79f7c5d673daea5a6304a3419a7f",
+        "checks": {
+          "ContinuousBody": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "new_pair_examples": []
+          },
+          "Hair_R9_back": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_crown": {
+            "before_pairs": 15,
+            "after_pairs": 15,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 133,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_nape": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_L": {
+            "before_pairs": 13,
+            "after_pairs": 13,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 76,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_R": {
+            "before_pairs": 10,
+            "after_pairs": 10,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 75,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          }
+        },
+        "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+        "approved": false,
+        "scope": "head and each individual physical hair strand; relative old/new"
+      },
+      "render_sha256": "77320acf71be5464c421701d4c4fdff0518b6d6032cc6c22a6335cf73fa89e81"
+    },
+    {
+      "round": 3,
+      "receipt": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "output_sha256": "cbe615e0e11e3cc5ce45b5318ec0901dbfc44fda09d9e5ab44f1377eafebeae4",
+        "profile": {
+          "eye_L_dx": -9.920216773732047e-05,
+          "eye_L_dy": -0.002218951466062876,
+          "eye_L_width": 0.04164086429709474,
+          "eye_L_upper": 0.0011473969732310016,
+          "eye_L_lower": 0.0013808465979312547,
+          "eye_L_tilt": -0.01715173524206511,
+          "eye_L_inner_lift": -0.0001361266352275256,
+          "eye_L_outer_lift": -0.000650334989280563,
+          "eye_L_gaze_x": 2.849354892075898e-05,
+          "eye_L_gaze_y": 0.0009111353535393253,
+          "eye_L_iris_scale": -0.08597219326238943,
+          "eye_L_pupil_scale": 0.0026267630244075036,
+          "eye_R_dx": -0.0005197251239568997,
+          "eye_R_dy": -0.001734487808911976,
+          "eye_R_width": 0.07505560966680323,
+          "eye_R_upper": 0.0014029345950691934,
+          "eye_R_lower": 0.0012947066926347916,
+          "eye_R_tilt": 0.03672198451776702,
+          "eye_R_inner_lift": -9.503282657925141e-05,
+          "eye_R_outer_lift": -0.00040143219913717324,
+          "eye_R_gaze_x": 0.0001526613894436039,
+          "eye_R_gaze_y": 9.261779122876963e-05,
+          "eye_R_iris_scale": -0.08191529609390774,
+          "eye_R_pupil_scale": -0.038133513015870014,
+          "mouth_dx": 0.00026726984433070745,
+          "mouth_dy": -0.00022192833954569812,
+          "mouth_width": -0.06980725185815793,
+          "mouth_upper": -0.00013473204364915188,
+          "mouth_lower": -0.00036846012339765714,
+          "mouth_tilt": 0.009450178637074477,
+          "mouth_L_corner_lift": -0.00024094016030388384,
+          "mouth_R_corner_lift": -2.9210796337976074e-05,
+          "brow.L.translate_x_m": 0.0006627786777480382,
+          "brow.L.translate_y_m": -0.0019156077451186677,
+          "brow.L.angle_deg": 3.618508012192671,
+          "brow.L.width_ratio": -0.06430605729540237,
+          "brow.L.thickness_ratio": -0.08251675438456757,
+          "brow.L.arch_m": 0.00013799456746958007,
+          "brow.L.tail_y_m": 0.0006554024068684387,
+          "brow.R.translate_x_m": 0.0,
+          "brow.R.translate_y_m": 0.0,
+          "brow.R.angle_deg": 0.0,
+          "brow.R.width_ratio": 0.0,
+          "brow.R.thickness_ratio": 0.0,
+          "brow.R.arch_m": 0.0,
+          "brow.R.tail_y_m": 0.0,
+          "nose.alar_width_ratio": -0.01745200404234565,
+          "nose.ridge_width_ratio": -6.80051890306701e-10,
+          "nose.base_y_m": -0.002253059079722973,
+          "nose.L.alar_x_m": 0.0002800629418681245,
+          "nose.L.nostril_width_ratio": 0.00037728134676526877,
+          "nose.L.nostril_y_m": -0.00011517032771068745,
+          "nose.R.alar_x_m": -0.0003063418460379341,
+          "nose.R.nostril_width_ratio": -0.008788954255953222,
+          "nose.R.nostril_y_m": -0.00011081140365899434,
+          "L.fringe.sweep_m": 0.01551522849374943,
+          "L.fringe.lift_m": -0.0035089540509410967,
+          "L.fringe.angle_deg": -4.7977899246458335,
+          "L.fringe.forehead_open_m": 0.011826136678178462,
+          "R.fringe.sweep_m": -0.005567248012084161,
+          "R.fringe.lift_m": -0.013772005555091508,
+          "R.fringe.angle_deg": -5.671483192225865,
+          "R.fringe.forehead_open_m": 0.002547,
+          "part.x_m": 0.0,
+          "part.angle_deg": 0.0
+        },
+        "geometry": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.34760977893631173,
+            "reversals": 0,
+            "max_displacement_mm": 3.6030154476284704
+          },
+          "Eyeball_L": {
+            "minimum_area_ratio": 0.6530783588583212,
+            "reversals": 0,
+            "max_displacement_mm": 2.5809599530792404
+          },
+          "Eyeball_R": {
+            "minimum_area_ratio": 0.8395046007322303,
+            "reversals": 0,
+            "max_displacement_mm": 2.898649106513393
+          },
+          "Eyebrow_L": {
+            "minimum_area_ratio": 0.5710502401879777,
+            "reversals": 0,
+            "max_displacement_mm": 4.521084529436251
+          },
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.8316718475347549,
+            "reversals": 0,
+            "max_displacement_mm": 23.156738524301336
+          },
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9967654476917165,
+            "reversals": 0,
+            "max_displacement_mm": 33.46917347080528
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 0.9999999999846978,
+            "reversals": 0,
+            "max_displacement_mm": 3.6093679736267714
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 0.9999999999878145,
+            "reversals": 0,
+            "max_displacement_mm": 3.1182995097564317
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 0.9999999999927323,
+            "reversals": 0,
+            "max_displacement_mm": 3.160360139617685
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 0.999999999991516,
+            "reversals": 0,
+            "max_displacement_mm": 3.1643129819704794
+          },
+          "Lower_Tooth_L1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154577023
+          },
+          "Lower_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_L5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Lower_Tooth_L6": {
+            "minimum_area_ratio": 0.999999999999993,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Lower_Tooth_L7": {
+            "minimum_area_ratio": 0.9999999999999964,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Lower_Tooth_R1": {
+            "minimum_area_ratio": 0.9999999999999993,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154577023
+          },
+          "Lower_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Lower_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Lower_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Lower_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Tongue": {
+            "minimum_area_ratio": 0.9999999999999993,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154577023
+          },
+          "Upper_Tooth_L1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154577023
+          },
+          "Upper_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_L5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Upper_Tooth_L6": {
+            "minimum_area_ratio": 0.9999999999999931,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Upper_Tooth_L7": {
+            "minimum_area_ratio": 0.9999999999999964,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Upper_Tooth_R1": {
+            "minimum_area_ratio": 0.9999999999999992,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154577023
+          },
+          "Upper_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.34739798154576956
+          },
+          "Upper_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Upper_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          },
+          "Upper_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3473979815457722
+          }
+        },
+        "structure": {
+          "file": "out/v11/fit/round3.glb",
+          "sha256": "cbe615e0e11e3cc5ce45b5318ec0901dbfc44fda09d9e5ab44f1377eafebeae4",
+          "accessors": 308,
+          "meshes": 47,
+          "vertices": 222161,
+          "triangles": 383236,
+          "morph_target_mesh_slots": 56,
+          "bones": 163,
+          "skin_weight_max_error": 1.7881393432617188e-07,
+          "errors": [],
+          "approved": false
+        },
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.5260744985673352,
+            "pupil_R": 0.525,
+            "iris_R": 0.7248322147651006,
+            "eye_L": 0.8091118800461361,
+            "pupil_L": 0.7228464419475655,
+            "iris_L": 0.8917127071823204,
+            "brow_L": 0.5545112781954887,
+            "lips": 0.930257801899593,
+            "forehead": 0.39297785400797053
+          },
+          "five_region_mean_iou": 0.6425866625433048,
+          "eyes_lips_mean_iou": 0.7551480601710215,
+          "all_visible_masks_mean_iou": 0.6752582974012789,
+          "nose_point_agreement": 0.9778603590823904,
+          "nose_mean_error_ipd": 0.02213964091760954,
+          "mouth_seam_mean_error_ipd": 0.012664098769369634,
+          "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+        },
+        "approved": false,
+        "neutral_unchanged": true
+      },
+      "contact": {
+        "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha": "cbe615e0e11e3cc5ce45b5318ec0901dbfc44fda09d9e5ab44f1377eafebeae4",
+        "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+        "checks": {
+          "Hair_R9_back": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_crown": {
+            "old_pairs": 588,
+            "new_pairs": 588,
+            "additional_pairs": 0,
+            "old_contact_strands": 18,
+            "new_contact_strands": 18,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_R": {
+            "old_pairs": 104,
+            "new_pairs": 8272,
+            "additional_pairs": 8272,
+            "old_contact_strands": 5,
+            "new_contact_strands": 191,
+            "additional_contact_strands": 186,
+            "new_strand_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              93,
+              94,
+              96,
+              97,
+              99,
+              100,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          "Hair_R9_nape": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_L": {
+            "old_pairs": 1650,
+            "new_pairs": 1650,
+            "additional_pairs": 0,
+            "old_contact_strands": 27,
+            "new_contact_strands": 27,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_R": {
+            "old_pairs": 1602,
+            "new_pairs": 1602,
+            "additional_pairs": 0,
+            "old_contact_strands": 25,
+            "new_contact_strands": 25,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_R": {
+            "old_pairs": 62,
+            "new_pairs": 62,
+            "additional_pairs": 0,
+            "old_contact_strands": 3,
+            "new_contact_strands": 3,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          }
+        },
+        "approved": false
+      },
+      "self_collision": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha256": "cbe615e0e11e3cc5ce45b5318ec0901dbfc44fda09d9e5ab44f1377eafebeae4",
+        "checks": {
+          "ContinuousBody": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "new_pair_examples": []
+          },
+          "Hair_R9_back": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_crown": {
+            "before_pairs": 15,
+            "after_pairs": 15,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 133,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_nape": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_L": {
+            "before_pairs": 13,
+            "after_pairs": 13,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 76,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_R": {
+            "before_pairs": 10,
+            "after_pairs": 10,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 75,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          }
+        },
+        "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+        "approved": false,
+        "scope": "head and each individual physical hair strand; relative old/new"
+      },
+      "render_sha256": "fa5d1093a81fef92e1ae7d768a7c33a0c2c9bf401d2bf41d909a851d350b7cbb"
+    },
+    {
+      "round": 4,
+      "receipt": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "output_sha256": "f7e1b0920be984911031c2b9596ec84f62c3f2deb689b4bab03391b228bb7cbf",
+        "profile": {
+          "eye_L_dx": -0.000134046753640647,
+          "eye_L_dy": -0.0022687004592110865,
+          "eye_L_width": 0.03951280686804671,
+          "eye_L_upper": 0.0011575385325996715,
+          "eye_L_lower": 0.0014054005503870536,
+          "eye_L_tilt": -0.021390490517157024,
+          "eye_L_inner_lift": -0.00018893350888226512,
+          "eye_L_outer_lift": -0.0006491234059658775,
+          "eye_L_gaze_x": 7.50631792907692e-05,
+          "eye_L_gaze_y": 0.0009936635594233528,
+          "eye_L_iris_scale": -0.08860216059429647,
+          "eye_L_pupil_scale": 0.0008938928768670714,
+          "eye_R_dx": -0.00027217048785817564,
+          "eye_R_dy": -0.00157294098343601,
+          "eye_R_width": 0.06900190005576051,
+          "eye_R_upper": 0.001134193994521326,
+          "eye_R_lower": 0.001300333859155759,
+          "eye_R_tilt": 0.03222654186471256,
+          "eye_R_inner_lift": -0.00011281656257877366,
+          "eye_R_outer_lift": -0.0004758637440665133,
+          "eye_R_gaze_x": 2.8278469698239114e-05,
+          "eye_R_gaze_y": 0.00013333523785854644,
+          "eye_R_iris_scale": -0.06859946282887289,
+          "eye_R_pupil_scale": -0.03095293112562353,
+          "mouth_dx": 0.0002756643161356213,
+          "mouth_dy": -0.00022882863210526194,
+          "mouth_width": -0.07199837072726992,
+          "mouth_upper": -0.0001391970179498167,
+          "mouth_lower": -0.00038116225002550366,
+          "mouth_tilt": 0.009802177114604045,
+          "mouth_L_corner_lift": -0.00024928316956932054,
+          "mouth_R_corner_lift": -3.0184692218445034e-05,
+          "brow.L.translate_x_m": 0.0005003201183464834,
+          "brow.L.translate_y_m": -0.001966494336283061,
+          "brow.L.angle_deg": 4.226635919803457,
+          "brow.L.width_ratio": -0.06769425097814794,
+          "brow.L.thickness_ratio": -0.07099878147627771,
+          "brow.L.arch_m": 6.159132677286093e-05,
+          "brow.L.tail_y_m": 0.0007353313367501381,
+          "brow.R.translate_x_m": 0.0,
+          "brow.R.translate_y_m": 0.0,
+          "brow.R.angle_deg": 0.0,
+          "brow.R.width_ratio": 0.0,
+          "brow.R.thickness_ratio": 0.0,
+          "brow.R.arch_m": 0.0,
+          "brow.R.tail_y_m": 0.0,
+          "nose.alar_width_ratio": -0.01801691249702333,
+          "nose.ridge_width_ratio": -6.814096020105259e-10,
+          "nose.base_y_m": -0.00232368301569695,
+          "nose.L.alar_x_m": 0.00028985754336591446,
+          "nose.L.nostril_width_ratio": 0.0003903101337623961,
+          "nose.L.nostril_y_m": -0.00011893141805614466,
+          "nose.R.alar_x_m": -0.0003169025699872238,
+          "nose.R.nostril_width_ratio": -0.009100256966524512,
+          "nose.R.nostril_y_m": -0.0001144652343891025,
+          "L.fringe.sweep_m": 0.01506875629392342,
+          "L.fringe.lift_m": -0.0046750485518071375,
+          "L.fringe.angle_deg": -4.41139695383205,
+          "L.fringe.forehead_open_m": 0.012401265989297493,
+          "R.fringe.sweep_m": -0.0023288480120841615,
+          "R.fringe.lift_m": -0.014602404814412637,
+          "R.fringe.angle_deg": -6.333883192225864,
+          "R.fringe.forehead_open_m": 0.002331329214128695,
+          "part.x_m": 0.0,
+          "part.angle_deg": 0.0
+        },
+        "geometry": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.3344673403887354,
+            "reversals": 0,
+            "max_displacement_mm": 3.6849855668386784
+          },
+          "Eyeball_L": {
+            "minimum_area_ratio": 0.6347179519092202,
+            "reversals": 0,
+            "max_displacement_mm": 2.646024818992936
+          },
+          "Eyeball_R": {
+            "minimum_area_ratio": 0.8764934436453452,
+            "reversals": 0,
+            "max_displacement_mm": 2.501704529144655
+          },
+          "Eyebrow_L": {
+            "minimum_area_ratio": 0.5757211594721539,
+            "reversals": 0,
+            "max_displacement_mm": 4.786899379259432
+          },
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.8390101566214869,
+            "reversals": 0,
+            "max_displacement_mm": 23.91272715807415
+          },
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9994840759893666,
+            "reversals": 0,
+            "max_displacement_mm": 34.31289484091276
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 0.9999999999898588,
+            "reversals": 0,
+            "max_displacement_mm": 3.689473565763471
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 0.9999999999825839,
+            "reversals": 0,
+            "max_displacement_mm": 2.909953412871714
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 0.9999999999902794,
+            "reversals": 0,
+            "max_displacement_mm": 3.2643938502850225
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 0.9999999999921655,
+            "reversals": 0,
+            "max_displacement_mm": 2.859345543051416
+          },
+          "Lower_Tooth_L1": {
+            "minimum_area_ratio": 0.9999999999999999,
+            "reversals": 0,
+            "max_displacement_mm": 0.35826436895355557
+          },
+          "Lower_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535555
+          },
+          "Lower_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535555
+          },
+          "Lower_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R6": {
+            "minimum_area_ratio": 0.9999999999999958,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Lower_Tooth_R7": {
+            "minimum_area_ratio": 0.9999999999999974,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Tongue": {
+            "minimum_area_ratio": 0.9999999999999989,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_L1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.35826436895355557
+          },
+          "Upper_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535555
+          },
+          "Upper_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535555
+          },
+          "Upper_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R5": {
+            "minimum_area_ratio": 0.9999999999999929,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R6": {
+            "minimum_area_ratio": 0.9999999999999957,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          },
+          "Upper_Tooth_R7": {
+            "minimum_area_ratio": 0.9999999999999974,
+            "reversals": 0,
+            "max_displacement_mm": 0.3582643689535568
+          }
+        },
+        "structure": {
+          "file": "out/v11/fit/round4.glb",
+          "sha256": "f7e1b0920be984911031c2b9596ec84f62c3f2deb689b4bab03391b228bb7cbf",
+          "accessors": 308,
+          "meshes": 47,
+          "vertices": 222161,
+          "triangles": 383236,
+          "morph_target_mesh_slots": 56,
+          "bones": 163,
+          "skin_weight_max_error": 1.7881393432617188e-07,
+          "errors": [],
+          "approved": false
+        },
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.5661133371493989,
+            "pupil_R": 0.6419753086419753,
+            "iris_R": 0.7997775305895439,
+            "eye_L": 0.8144927536231884,
+            "pupil_L": 0.7340823970037453,
+            "iris_L": 0.886438809261301,
+            "brow_L": 0.5711538461538461,
+            "lips": 0.931015752308528,
+            "forehead": 0.40353031465848044
+          },
+          "five_region_mean_iou": 0.6572612007786883,
+          "eyes_lips_mean_iou": 0.7705406143603718,
+          "all_visible_masks_mean_iou": 0.7053977832655565,
+          "nose_point_agreement": 0.9784539749296939,
+          "nose_mean_error_ipd": 0.021546025070306174,
+          "mouth_seam_mean_error_ipd": 0.012671825359493186,
+          "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+        },
+        "approved": false,
+        "neutral_unchanged": true
+      },
+      "contact": {
+        "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha": "f7e1b0920be984911031c2b9596ec84f62c3f2deb689b4bab03391b228bb7cbf",
+        "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+        "checks": {
+          "Hair_R9_back": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_crown": {
+            "old_pairs": 588,
+            "new_pairs": 588,
+            "additional_pairs": 0,
+            "old_contact_strands": 18,
+            "new_contact_strands": 18,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_R": {
+            "old_pairs": 104,
+            "new_pairs": 8404,
+            "additional_pairs": 8404,
+            "old_contact_strands": 5,
+            "new_contact_strands": 193,
+            "additional_contact_strands": 188,
+            "new_strand_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              93,
+              94,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          "Hair_R9_nape": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_L": {
+            "old_pairs": 1650,
+            "new_pairs": 1650,
+            "additional_pairs": 0,
+            "old_contact_strands": 27,
+            "new_contact_strands": 27,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_R": {
+            "old_pairs": 1602,
+            "new_pairs": 1602,
+            "additional_pairs": 0,
+            "old_contact_strands": 25,
+            "new_contact_strands": 25,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_R": {
+            "old_pairs": 62,
+            "new_pairs": 62,
+            "additional_pairs": 0,
+            "old_contact_strands": 3,
+            "new_contact_strands": 3,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          }
+        },
+        "approved": false
+      },
+      "self_collision": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha256": "f7e1b0920be984911031c2b9596ec84f62c3f2deb689b4bab03391b228bb7cbf",
+        "checks": {
+          "ContinuousBody": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "new_pair_examples": []
+          },
+          "Hair_R9_back": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_crown": {
+            "before_pairs": 15,
+            "after_pairs": 15,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 133,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_nape": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_L": {
+            "before_pairs": 13,
+            "after_pairs": 13,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 76,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_R": {
+            "before_pairs": 10,
+            "after_pairs": 10,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 75,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          }
+        },
+        "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+        "approved": false,
+        "scope": "head and each individual physical hair strand; relative old/new"
+      },
+      "render_sha256": "9841c9381d6c0dfb69b409fd9b59cde68dd34d995ec4f371e4cf2fe1397f0e34"
+    },
+    {
+      "round": 5,
+      "receipt": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "output_sha256": "27870e30b414c7a236216dca7273568e726ffacec9f4d3705b0108a1b85c252b",
+        "profile": {
+          "eye_L_dx": -0.00013579918285742945,
+          "eye_L_dy": -0.002309819806957608,
+          "eye_L_width": 0.03949805087785833,
+          "eye_L_upper": 0.0011799873969921386,
+          "eye_L_lower": 0.0014329911304148681,
+          "eye_L_tilt": -0.02496302473019378,
+          "eye_L_inner_lift": -0.0002146605891514888,
+          "eye_L_outer_lift": -0.0006676496519941897,
+          "eye_L_gaze_x": 8.454444449204626e-05,
+          "eye_L_gaze_y": 0.0010344493567414177,
+          "eye_L_iris_scale": -0.09202390657933282,
+          "eye_L_pupil_scale": -0.0010866437881932411,
+          "eye_R_dx": -0.00012144146072397345,
+          "eye_R_dy": -0.001498669816114604,
+          "eye_R_width": 0.06478494932264883,
+          "eye_R_upper": 0.001042193994521326,
+          "eye_R_lower": 0.0013703004732401815,
+          "eye_R_tilt": 0.029691500648819806,
+          "eye_R_inner_lift": -0.0001295432900447207,
+          "eye_R_outer_lift": -0.00047614451928043486,
+          "eye_R_gaze_x": -4.072153030175972e-05,
+          "eye_R_gaze_y": 0.0001282897799194684,
+          "eye_R_iris_scale": -0.0648405742446302,
+          "eye_R_pupil_scale": -0.026826743328443144,
+          "mouth_dx": 0.00028133466385567144,
+          "mouth_dy": -0.0002334065281502188,
+          "mouth_width": -0.07349791435165634,
+          "mouth_upper": -0.0001426373822500881,
+          "mouth_lower": -0.0003914921966301597,
+          "mouth_tilt": 0.010063700842483113,
+          "mouth_L_corner_lift": -0.00025616539353300326,
+          "mouth_R_corner_lift": -3.086168507836722e-05,
+          "brow.L.translate_x_m": 0.00047990506494181124,
+          "brow.L.translate_y_m": -0.0020115708769109235,
+          "brow.L.angle_deg": 4.474914547413433,
+          "brow.L.width_ratio": -0.06898094480370835,
+          "brow.L.thickness_ratio": -0.07230536902334517,
+          "brow.L.arch_m": 2.773155866855167e-05,
+          "brow.L.tail_y_m": 0.0007589385176621391,
+          "brow.R.translate_x_m": 0.0,
+          "brow.R.translate_y_m": 0.0,
+          "brow.R.angle_deg": 0.0,
+          "brow.R.width_ratio": 0.0,
+          "brow.R.thickness_ratio": 0.0,
+          "brow.R.arch_m": 0.0,
+          "brow.R.tail_y_m": 0.0,
+          "nose.alar_width_ratio": -0.018441325046109916,
+          "nose.ridge_width_ratio": -7.18570805457806e-10,
+          "nose.base_y_m": -0.002372389510118585,
+          "nose.L.alar_x_m": 0.00029792765157837206,
+          "nose.L.nostril_width_ratio": 0.00040097820498441136,
+          "nose.L.nostril_y_m": -0.00012171237537521197,
+          "nose.R.alar_x_m": -0.0003254552252752753,
+          "nose.R.nostril_width_ratio": -0.009357698589637396,
+          "nose.R.nostril_y_m": -0.00011720879635521194,
+          "L.fringe.sweep_m": 0.015104093365499267,
+          "L.fringe.lift_m": -0.005311811402329508,
+          "L.fringe.angle_deg": -4.364501161399372,
+          "L.fringe.forehead_open_m": 0.012852512542441533,
+          "R.fringe.sweep_m": -0.0013168480120841616,
+          "R.fringe.lift_m": -0.015142164332971374,
+          "R.fringe.angle_deg": -6.885883192225863,
+          "R.fringe.forehead_open_m": 0.0019466597270132095,
+          "part.x_m": 0.0,
+          "part.angle_deg": 0.0
+        },
+        "geometry": {
+          "ContinuousBody": {
+            "minimum_area_ratio": 0.32195094419656917,
+            "reversals": 0,
+            "max_displacement_mm": 3.7590663869896175
+          },
+          "Eyeball_L": {
+            "minimum_area_ratio": 0.6217348003466194,
+            "reversals": 0,
+            "max_displacement_mm": 2.737408485794872
+          },
+          "Eyeball_R": {
+            "minimum_area_ratio": 0.8867541598377656,
+            "reversals": 0,
+            "max_displacement_mm": 2.284598850750787
+          },
+          "Eyebrow_L": {
+            "minimum_area_ratio": 0.5783763139487225,
+            "reversals": 0,
+            "max_displacement_mm": 4.945199478939343
+          },
+          "Hair_R9_fringe_L": {
+            "minimum_area_ratio": 0.8404891146890833,
+            "reversals": 0,
+            "max_displacement_mm": 24.6009524570723
+          },
+          "Hair_R9_fringe_R": {
+            "minimum_area_ratio": 0.9999073890857312,
+            "reversals": 0,
+            "max_displacement_mm": 36.025320621841594
+          },
+          "Lashes_lower_L": {
+            "minimum_area_ratio": 0.999999999980706,
+            "reversals": 0,
+            "max_displacement_mm": 3.7618697795438902
+          },
+          "Lashes_lower_R": {
+            "minimum_area_ratio": 0.9999999999891702,
+            "reversals": 0,
+            "max_displacement_mm": 2.8880806100520826
+          },
+          "Lashes_upper_L": {
+            "minimum_area_ratio": 0.9999999999916356,
+            "reversals": 0,
+            "max_displacement_mm": 3.3782831945390033
+          },
+          "Lashes_upper_R": {
+            "minimum_area_ratio": 0.9999999999922699,
+            "reversals": 0,
+            "max_displacement_mm": 2.6649472795136027
+          },
+          "Lower_Tooth_L1": {
+            "minimum_area_ratio": 0.9999999999999998,
+            "reversals": 0,
+            "max_displacement_mm": 0.36555136502262614
+          },
+          "Lower_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.365551365022626
+          },
+          "Lower_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R1": {
+            "minimum_area_ratio": 0.9999999999999996,
+            "reversals": 0,
+            "max_displacement_mm": 0.36555136502262614
+          },
+          "Lower_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Lower_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Tongue": {
+            "minimum_area_ratio": 0.9999999999999989,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_L1": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.36555136502262614
+          },
+          "Upper_Tooth_L2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.365551365022626
+          },
+          "Upper_Tooth_L3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_L4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_L5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_L6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_L7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R1": {
+            "minimum_area_ratio": 0.9999999999999996,
+            "reversals": 0,
+            "max_displacement_mm": 0.36555136502262614
+          },
+          "Upper_Tooth_R2": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R3": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R4": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R5": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R6": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          },
+          "Upper_Tooth_R7": {
+            "minimum_area_ratio": 1.0,
+            "reversals": 0,
+            "max_displacement_mm": 0.3655513650226273
+          }
+        },
+        "structure": {
+          "file": "out/v11/fit/round5.glb",
+          "sha256": "27870e30b414c7a236216dca7273568e726ffacec9f4d3705b0108a1b85c252b",
+          "accessors": 308,
+          "meshes": 47,
+          "vertices": 222161,
+          "triangles": 383236,
+          "morph_target_mesh_slots": 56,
+          "bones": 163,
+          "skin_weight_max_error": 1.7881393432617188e-07,
+          "errors": [],
+          "approved": false
+        },
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.5469107551487414,
+            "pupil_R": 0.5732217573221757,
+            "iris_R": 0.7420417124039517,
+            "eye_L": 0.8266433973240256,
+            "pupil_L": 0.7509433962264151,
+            "iris_L": 0.8775956284153006,
+            "brow_L": 0.5960975609756097,
+            "lips": 0.9298913043478261,
+            "forehead": 0.40790082814670026
+          },
+          "five_region_mean_iou": 0.6614887691885806,
+          "eyes_lips_mean_iou": 0.7678151522735309,
+          "all_visible_masks_mean_iou": 0.694582926701194,
+          "nose_point_agreement": 0.9787647403327517,
+          "nose_mean_error_ipd": 0.021235259667248232,
+          "mouth_seam_mean_error_ipd": 0.01267934345175847,
+          "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+        },
+        "approved": false,
+        "neutral_unchanged": true
+      },
+      "contact": {
+        "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha": "27870e30b414c7a236216dca7273568e726ffacec9f4d3705b0108a1b85c252b",
+        "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+        "checks": {
+          "Hair_R9_back": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_crown": {
+            "old_pairs": 588,
+            "new_pairs": 588,
+            "additional_pairs": 0,
+            "old_contact_strands": 18,
+            "new_contact_strands": 18,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_fringe_R": {
+            "old_pairs": 104,
+            "new_pairs": 8511,
+            "additional_pairs": 8511,
+            "old_contact_strands": 5,
+            "new_contact_strands": 194,
+            "additional_contact_strands": 189,
+            "new_strand_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          "Hair_R9_nape": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_L": {
+            "old_pairs": 1650,
+            "new_pairs": 1650,
+            "additional_pairs": 0,
+            "old_contact_strands": 27,
+            "new_contact_strands": 27,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_side_R": {
+            "old_pairs": 1602,
+            "new_pairs": 1602,
+            "additional_pairs": 0,
+            "old_contact_strands": 25,
+            "new_contact_strands": 25,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_L": {
+            "old_pairs": 0,
+            "new_pairs": 0,
+            "additional_pairs": 0,
+            "old_contact_strands": 0,
+            "new_contact_strands": 0,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          },
+          "Hair_R9_temple_R": {
+            "old_pairs": 62,
+            "new_pairs": 62,
+            "additional_pairs": 0,
+            "old_contact_strands": 3,
+            "new_contact_strands": 3,
+            "additional_contact_strands": 0,
+            "new_strand_ids": []
+          }
+        },
+        "approved": false
+      },
+      "self_collision": {
+        "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+        "candidate_sha256": "27870e30b414c7a236216dca7273568e726ffacec9f4d3705b0108a1b85c252b",
+        "checks": {
+          "ContinuousBody": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "new_pair_examples": []
+          },
+          "Hair_R9_back": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_crown": {
+            "before_pairs": 15,
+            "after_pairs": 15,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 133,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_fringe_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 195,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_nape": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 66,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_L": {
+            "before_pairs": 13,
+            "after_pairs": 13,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 76,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_side_R": {
+            "before_pairs": 10,
+            "after_pairs": 10,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 75,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_L": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          },
+          "Hair_R9_temple_R": {
+            "before_pairs": 0,
+            "after_pairs": 0,
+            "new_pairs": 0,
+            "resolved_pairs": 0,
+            "strands": 61,
+            "new_overlap_strands": []
+          }
+        },
+        "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+        "approved": false,
+        "scope": "head and each individual physical hair strand; relative old/new"
+      },
+      "render_sha256": "49ee69387ecc3d33d4face5adea0485180855b29d1b6c5e8fc9ba23f5cb4513b"
+    }
+  ],
+  "final_safety": {
+    "original_round": 5,
+    "original_regression_rounds": 5,
+    "additional_original_optimization_rounds": 0,
+    "collision_reason": "All five R.fringe candidates introduced new distal hair-to-head triangle contacts; revert exactly that independent profile group to unchanged V10 defaults; no original-image search or rescaling used.",
+    "rolled_back_values": {
+      "R.fringe.sweep_m": -0.0013168480120841616,
+      "R.fringe.lift_m": -0.015142164332971374,
+      "R.fringe.angle_deg": -6.885883192225863,
+      "R.fringe.forehead_open_m": 0.0019466597270132095
+    },
+    "final_profile": {
+      "eye_L_dx": -0.00013579918285742945,
+      "eye_L_dy": -0.002309819806957608,
+      "eye_L_width": 0.03949805087785833,
+      "eye_L_upper": 0.0011799873969921386,
+      "eye_L_lower": 0.0014329911304148681,
+      "eye_L_tilt": -0.02496302473019378,
+      "eye_L_inner_lift": -0.0002146605891514888,
+      "eye_L_outer_lift": -0.0006676496519941897,
+      "eye_L_gaze_x": 8.454444449204626e-05,
+      "eye_L_gaze_y": 0.0010344493567414177,
+      "eye_L_iris_scale": -0.09202390657933282,
+      "eye_L_pupil_scale": -0.0010866437881932411,
+      "eye_R_dx": -0.00012144146072397345,
+      "eye_R_dy": -0.001498669816114604,
+      "eye_R_width": 0.06478494932264883,
+      "eye_R_upper": 0.001042193994521326,
+      "eye_R_lower": 0.0013703004732401815,
+      "eye_R_tilt": 0.029691500648819806,
+      "eye_R_inner_lift": -0.0001295432900447207,
+      "eye_R_outer_lift": -0.00047614451928043486,
+      "eye_R_gaze_x": -4.072153030175972e-05,
+      "eye_R_gaze_y": 0.0001282897799194684,
+      "eye_R_iris_scale": -0.0648405742446302,
+      "eye_R_pupil_scale": -0.026826743328443144,
+      "mouth_dx": 0.00028133466385567144,
+      "mouth_dy": -0.0002334065281502188,
+      "mouth_width": -0.07349791435165634,
+      "mouth_upper": -0.0001426373822500881,
+      "mouth_lower": -0.0003914921966301597,
+      "mouth_tilt": 0.010063700842483113,
+      "mouth_L_corner_lift": -0.00025616539353300326,
+      "mouth_R_corner_lift": -3.086168507836722e-05,
+      "brow.L.translate_x_m": 0.00047990506494181124,
+      "brow.L.translate_y_m": -0.0020115708769109235,
+      "brow.L.angle_deg": 4.474914547413433,
+      "brow.L.width_ratio": -0.06898094480370835,
+      "brow.L.thickness_ratio": -0.07230536902334517,
+      "brow.L.arch_m": 2.773155866855167e-05,
+      "brow.L.tail_y_m": 0.0007589385176621391,
+      "brow.R.translate_x_m": 0.0,
+      "brow.R.translate_y_m": 0.0,
+      "brow.R.angle_deg": 0.0,
+      "brow.R.width_ratio": 0.0,
+      "brow.R.thickness_ratio": 0.0,
+      "brow.R.arch_m": 0.0,
+      "brow.R.tail_y_m": 0.0,
+      "nose.alar_width_ratio": -0.018441325046109916,
+      "nose.ridge_width_ratio": -7.18570805457806e-10,
+      "nose.base_y_m": -0.002372389510118585,
+      "nose.L.alar_x_m": 0.00029792765157837206,
+      "nose.L.nostril_width_ratio": 0.00040097820498441136,
+      "nose.L.nostril_y_m": -0.00012171237537521197,
+      "nose.R.alar_x_m": -0.0003254552252752753,
+      "nose.R.nostril_width_ratio": -0.009357698589637396,
+      "nose.R.nostril_y_m": -0.00011720879635521194,
+      "L.fringe.sweep_m": 0.015104093365499267,
+      "L.fringe.lift_m": -0.005311811402329508,
+      "L.fringe.angle_deg": -4.364501161399372,
+      "L.fringe.forehead_open_m": 0.012852512542441533,
+      "R.fringe.sweep_m": 0.0,
+      "R.fringe.lift_m": 0.0,
+      "R.fringe.angle_deg": 0.0,
+      "R.fringe.forehead_open_m": 0.0,
+      "part.x_m": 0.0,
+      "part.angle_deg": 0.0
+    },
+    "before_rollback": {
+      "region_iou": {
+        "eye_R": 0.5469107551487414,
+        "pupil_R": 0.5732217573221757,
+        "iris_R": 0.7420417124039517,
+        "eye_L": 0.8266433973240256,
+        "pupil_L": 0.7509433962264151,
+        "iris_L": 0.8775956284153006,
+        "brow_L": 0.5960975609756097,
+        "lips": 0.9298913043478261,
+        "forehead": 0.40790082814670026
+      },
+      "five_region_mean_iou": 0.6614887691885806,
+      "eyes_lips_mean_iou": 0.7678151522735309,
+      "all_visible_masks_mean_iou": 0.694582926701194,
+      "nose_point_agreement": 0.9787647403327517,
+      "nose_mean_error_ipd": 0.021235259667248232,
+      "mouth_seam_mean_error_ipd": 0.01267934345175847,
+      "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+    },
+    "after_read_only_measurement": {
+      "region_iou": {
+        "eye_R": 0.8095238095238095,
+        "pupil_R": 0.7093023255813954,
+        "iris_R": 0.8936842105263157,
+        "eye_L": 0.8266433973240256,
+        "pupil_L": 0.7509433962264151,
+        "iris_L": 0.8775956284153006,
+        "brow_L": 0.5960975609756097,
+        "lips": 0.9298913043478261,
+        "forehead": 0.3377054765352185
+      },
+      "five_region_mean_iou": 0.699972309741298,
+      "eyes_lips_mean_iou": 0.8553528370652205,
+      "all_visible_masks_mean_iou": 0.7479319010506573,
+      "nose_point_agreement": 0.9787647403327517,
+      "nose_mean_error_ipd": 0.021235259667248232,
+      "mouth_seam_mean_error_ipd": 0.01267934345175847,
+      "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+    },
+    "approved": false
+  },
+  "final_receipt": {
+    "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+    "output_sha256": "4b0cd318fb98bf80f2bebad809b36ddbc8bdfc42e1a298f23e993fd5ea3859c8",
+    "profile": {
+      "eye_L_dx": -0.00013579918285742945,
+      "eye_L_dy": -0.002309819806957608,
+      "eye_L_width": 0.03949805087785833,
+      "eye_L_upper": 0.0011799873969921386,
+      "eye_L_lower": 0.0014329911304148681,
+      "eye_L_tilt": -0.02496302473019378,
+      "eye_L_inner_lift": -0.0002146605891514888,
+      "eye_L_outer_lift": -0.0006676496519941897,
+      "eye_L_gaze_x": 8.454444449204626e-05,
+      "eye_L_gaze_y": 0.0010344493567414177,
+      "eye_L_iris_scale": -0.09202390657933282,
+      "eye_L_pupil_scale": -0.0010866437881932411,
+      "eye_R_dx": -0.00012144146072397345,
+      "eye_R_dy": -0.001498669816114604,
+      "eye_R_width": 0.06478494932264883,
+      "eye_R_upper": 0.001042193994521326,
+      "eye_R_lower": 0.0013703004732401815,
+      "eye_R_tilt": 0.029691500648819806,
+      "eye_R_inner_lift": -0.0001295432900447207,
+      "eye_R_outer_lift": -0.00047614451928043486,
+      "eye_R_gaze_x": -4.072153030175972e-05,
+      "eye_R_gaze_y": 0.0001282897799194684,
+      "eye_R_iris_scale": -0.0648405742446302,
+      "eye_R_pupil_scale": -0.026826743328443144,
+      "mouth_dx": 0.00028133466385567144,
+      "mouth_dy": -0.0002334065281502188,
+      "mouth_width": -0.07349791435165634,
+      "mouth_upper": -0.0001426373822500881,
+      "mouth_lower": -0.0003914921966301597,
+      "mouth_tilt": 0.010063700842483113,
+      "mouth_L_corner_lift": -0.00025616539353300326,
+      "mouth_R_corner_lift": -3.086168507836722e-05,
+      "brow.L.translate_x_m": 0.00047990506494181124,
+      "brow.L.translate_y_m": -0.0020115708769109235,
+      "brow.L.angle_deg": 4.474914547413433,
+      "brow.L.width_ratio": -0.06898094480370835,
+      "brow.L.thickness_ratio": -0.07230536902334517,
+      "brow.L.arch_m": 2.773155866855167e-05,
+      "brow.L.tail_y_m": 0.0007589385176621391,
+      "brow.R.translate_x_m": 0.0,
+      "brow.R.translate_y_m": 0.0,
+      "brow.R.angle_deg": 0.0,
+      "brow.R.width_ratio": 0.0,
+      "brow.R.thickness_ratio": 0.0,
+      "brow.R.arch_m": 0.0,
+      "brow.R.tail_y_m": 0.0,
+      "nose.alar_width_ratio": -0.018441325046109916,
+      "nose.ridge_width_ratio": -7.18570805457806e-10,
+      "nose.base_y_m": -0.002372389510118585,
+      "nose.L.alar_x_m": 0.00029792765157837206,
+      "nose.L.nostril_width_ratio": 0.00040097820498441136,
+      "nose.L.nostril_y_m": -0.00012171237537521197,
+      "nose.R.alar_x_m": -0.0003254552252752753,
+      "nose.R.nostril_width_ratio": -0.009357698589637396,
+      "nose.R.nostril_y_m": -0.00011720879635521194,
+      "L.fringe.sweep_m": 0.015104093365499267,
+      "L.fringe.lift_m": -0.005311811402329508,
+      "L.fringe.angle_deg": -4.364501161399372,
+      "L.fringe.forehead_open_m": 0.012852512542441533,
+      "R.fringe.sweep_m": 0.0,
+      "R.fringe.lift_m": 0.0,
+      "R.fringe.angle_deg": 0.0,
+      "R.fringe.forehead_open_m": 0.0,
+      "part.x_m": 0.0,
+      "part.angle_deg": 0.0
+    },
+    "geometry": {
+      "ContinuousBody": {
+        "minimum_area_ratio": 0.32195094419656917,
+        "reversals": 0,
+        "max_displacement_mm": 3.7590663869896175
+      },
+      "Eyeball_L": {
+        "minimum_area_ratio": 0.6217348003466194,
+        "reversals": 0,
+        "max_displacement_mm": 2.737408485794872
+      },
+      "Eyeball_R": {
+        "minimum_area_ratio": 0.8867541598377656,
+        "reversals": 0,
+        "max_displacement_mm": 2.284598850750787
+      },
+      "Eyebrow_L": {
+        "minimum_area_ratio": 0.5783763139487225,
+        "reversals": 0,
+        "max_displacement_mm": 4.945199478939343
+      },
+      "Hair_R9_fringe_L": {
+        "minimum_area_ratio": 0.8404891146890833,
+        "reversals": 0,
+        "max_displacement_mm": 24.6009524570723
+      },
+      "Lashes_lower_L": {
+        "minimum_area_ratio": 0.999999999980706,
+        "reversals": 0,
+        "max_displacement_mm": 3.7618697795438902
+      },
+      "Lashes_lower_R": {
+        "minimum_area_ratio": 0.9999999999891702,
+        "reversals": 0,
+        "max_displacement_mm": 2.8880806100520826
+      },
+      "Lashes_upper_L": {
+        "minimum_area_ratio": 0.9999999999916356,
+        "reversals": 0,
+        "max_displacement_mm": 3.3782831945390033
+      },
+      "Lashes_upper_R": {
+        "minimum_area_ratio": 0.9999999999922699,
+        "reversals": 0,
+        "max_displacement_mm": 2.6649472795136027
+      },
+      "Lower_Tooth_L1": {
+        "minimum_area_ratio": 0.9999999999999998,
+        "reversals": 0,
+        "max_displacement_mm": 0.36555136502262614
+      },
+      "Lower_Tooth_L2": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.365551365022626
+      },
+      "Lower_Tooth_L3": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_L4": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_L5": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_L6": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_L7": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R1": {
+        "minimum_area_ratio": 0.9999999999999996,
+        "reversals": 0,
+        "max_displacement_mm": 0.36555136502262614
+      },
+      "Lower_Tooth_R2": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R3": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R4": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R5": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R6": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Lower_Tooth_R7": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Tongue": {
+        "minimum_area_ratio": 0.9999999999999989,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_L1": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.36555136502262614
+      },
+      "Upper_Tooth_L2": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.365551365022626
+      },
+      "Upper_Tooth_L3": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_L4": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_L5": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_L6": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_L7": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R1": {
+        "minimum_area_ratio": 0.9999999999999996,
+        "reversals": 0,
+        "max_displacement_mm": 0.36555136502262614
+      },
+      "Upper_Tooth_R2": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R3": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R4": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R5": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R6": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      },
+      "Upper_Tooth_R7": {
+        "minimum_area_ratio": 1.0,
+        "reversals": 0,
+        "max_displacement_mm": 0.3655513650226273
+      }
+    },
+    "structure": {
+      "file": "out/v11/final/SILVER_REIGN_V11_12842_profile_review.glb",
+      "sha256": "4b0cd318fb98bf80f2bebad809b36ddbc8bdfc42e1a298f23e993fd5ea3859c8",
+      "accessors": 307,
+      "meshes": 47,
+      "vertices": 222161,
+      "triangles": 383236,
+      "morph_target_mesh_slots": 55,
+      "bones": 163,
+      "skin_weight_max_error": 1.7881393432617188e-07,
+      "errors": [],
+      "approved": false
+    },
+    "metrics": {
+      "region_iou": {
+        "eye_R": 0.8095238095238095,
+        "pupil_R": 0.7093023255813954,
+        "iris_R": 0.8936842105263157,
+        "eye_L": 0.8266433973240256,
+        "pupil_L": 0.7509433962264151,
+        "iris_L": 0.8775956284153006,
+        "brow_L": 0.5960975609756097,
+        "lips": 0.9298913043478261,
+        "forehead": 0.3377054765352185
+      },
+      "five_region_mean_iou": 0.699972309741298,
+      "eyes_lips_mean_iou": 0.8553528370652205,
+      "all_visible_masks_mean_iou": 0.7479319010506573,
+      "nose_point_agreement": 0.9787647403327517,
+      "nose_mean_error_ipd": 0.021235259667248232,
+      "mouth_seam_mean_error_ipd": 0.01267934345175847,
+      "method": "actual depth-tested GLB eye/iris/pupil and brow fiber masks, visible forehead skin; tracked body-surface barycentric lip/nose marks; manually traced reference, not official human likeness"
+    },
+    "approved": false,
+    "neutral_unchanged": true
+  },
+  "final_contact": {
+    "source_sha": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+    "candidate_sha": "4b0cd318fb98bf80f2bebad809b36ddbc8bdfc42e1a298f23e993fd5ea3859c8",
+    "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+    "checks": {
+      "Hair_R9_back": {
+        "old_pairs": 0,
+        "new_pairs": 0,
+        "additional_pairs": 0,
+        "old_contact_strands": 0,
+        "new_contact_strands": 0,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_crown": {
+        "old_pairs": 588,
+        "new_pairs": 588,
+        "additional_pairs": 0,
+        "old_contact_strands": 18,
+        "new_contact_strands": 18,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_fringe_L": {
+        "old_pairs": 0,
+        "new_pairs": 0,
+        "additional_pairs": 0,
+        "old_contact_strands": 0,
+        "new_contact_strands": 0,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_fringe_R": {
+        "old_pairs": 104,
+        "new_pairs": 206,
+        "additional_pairs": 133,
+        "old_contact_strands": 5,
+        "new_contact_strands": 5,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_nape": {
+        "old_pairs": 0,
+        "new_pairs": 0,
+        "additional_pairs": 0,
+        "old_contact_strands": 0,
+        "new_contact_strands": 0,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_side_L": {
+        "old_pairs": 1650,
+        "new_pairs": 1650,
+        "additional_pairs": 0,
+        "old_contact_strands": 27,
+        "new_contact_strands": 27,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_side_R": {
+        "old_pairs": 1602,
+        "new_pairs": 1602,
+        "additional_pairs": 0,
+        "old_contact_strands": 25,
+        "new_contact_strands": 25,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_temple_L": {
+        "old_pairs": 0,
+        "new_pairs": 0,
+        "additional_pairs": 0,
+        "old_contact_strands": 0,
+        "new_contact_strands": 0,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      },
+      "Hair_R9_temple_R": {
+        "old_pairs": 62,
+        "new_pairs": 62,
+        "additional_pairs": 0,
+        "old_contact_strands": 3,
+        "new_contact_strands": 3,
+        "additional_contact_strands": 0,
+        "new_strand_ids": []
+      }
+    },
+    "approved": false
+  },
+  "final_collision": {
+    "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+    "candidate_sha256": "4b0cd318fb98bf80f2bebad809b36ddbc8bdfc42e1a298f23e993fd5ea3859c8",
+    "checks": {
+      "ContinuousBody": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "new_pair_examples": []
+      },
+      "Hair_R9_back": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 66,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_crown": {
+        "before_pairs": 15,
+        "after_pairs": 15,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 133,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_fringe_L": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 195,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_fringe_R": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 195,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_nape": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 66,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_side_L": {
+        "before_pairs": 13,
+        "after_pairs": 13,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 76,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_side_R": {
+        "before_pairs": 10,
+        "after_pairs": 10,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 75,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_temple_L": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 61,
+        "new_overlap_strands": []
+      },
+      "Hair_R9_temple_R": {
+        "before_pairs": 0,
+        "after_pairs": 0,
+        "new_pairs": 0,
+        "resolved_pairs": 0,
+        "strands": 61,
+        "new_overlap_strands": []
+      }
+    },
+    "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+    "approved": false,
+    "scope": "head and each individual physical hair strand; relative old/new"
+  },
+  "final_pose": {
+    "source": "SILVER_REIGN_V11_12842_profile_review.glb",
+    "bones": 163,
+    "meshes": 48,
+    "poses": {
+      "head_neck": {
+        "bones_degrees": {
+          "neck": [
+            7,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            12,
+            5
+          ]
+        },
+        "nonfinite_coordinates": 0,
+        "new_collapsed_triangles": 0,
+        "affected_meshes": {
+          "ContinuousBody": {
+            "movement_max_mm": 38.26243209838867,
+            "min_area_ratio": 0.731330156326294,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyeball_L": {
+            "movement_max_mm": 17.699703216552734,
+            "min_area_ratio": 0.9996897578239441,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyeball_R": {
+            "movement_max_mm": 10.406514167785645,
+            "min_area_ratio": 0.9997072219848633,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_L": {
+            "movement_max_mm": 19.388381958007812,
+            "min_area_ratio": 0.979670524597168,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_R": {
+            "movement_max_mm": 10.773812294006348,
+            "min_area_ratio": 0.9765530824661255,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_back": {
+            "movement_max_mm": 39.59755325317383,
+            "min_area_ratio": 0.9985368847846985,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_crown": {
+            "movement_max_mm": 40.04556655883789,
+            "min_area_ratio": 0.9981864094734192,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_L": {
+            "movement_max_mm": 30.790151596069336,
+            "min_area_ratio": 0.9981910586357117,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_R": {
+            "movement_max_mm": 30.72309112548828,
+            "min_area_ratio": 0.9986230731010437,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_nape": {
+            "movement_max_mm": 39.18401336669922,
+            "min_area_ratio": 0.998644232749939,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_L": {
+            "movement_max_mm": 38.98299026489258,
+            "min_area_ratio": 0.9976377487182617,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_R": {
+            "movement_max_mm": 38.34112548828125,
+            "min_area_ratio": 0.9984174370765686,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_L": {
+            "movement_max_mm": 32.79339599609375,
+            "min_area_ratio": 0.9981115460395813,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_R": {
+            "movement_max_mm": 31.437889099121094,
+            "min_area_ratio": 0.9984367489814758,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_L": {
+            "movement_max_mm": 17.03151512145996,
+            "min_area_ratio": 0.978765070438385,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_R": {
+            "movement_max_mm": 8.67002010345459,
+            "min_area_ratio": 0.9820917844772339,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_L": {
+            "movement_max_mm": 17.80508041381836,
+            "min_area_ratio": 0.9932975769042969,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_R": {
+            "movement_max_mm": 9.099806785583496,
+            "min_area_ratio": 0.9905337691307068,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L1": {
+            "movement_max_mm": 9.241564750671387,
+            "min_area_ratio": 0.9998483657836914,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L2": {
+            "movement_max_mm": 8.807991027832031,
+            "min_area_ratio": 0.9998294115066528,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L3": {
+            "movement_max_mm": 8.49659538269043,
+            "min_area_ratio": 0.9998601078987122,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L4": {
+            "movement_max_mm": 8.061527252197266,
+            "min_area_ratio": 0.9998461008071899,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L5": {
+            "movement_max_mm": 7.726393222808838,
+            "min_area_ratio": 0.9998561143875122,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L6": {
+            "movement_max_mm": 8.009947776794434,
+            "min_area_ratio": 0.9998506903648376,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L7": {
+            "movement_max_mm": 8.722886085510254,
+            "min_area_ratio": 0.9998285174369812,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R1": {
+            "movement_max_mm": 9.729433059692383,
+            "min_area_ratio": 0.999878466129303,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R2": {
+            "movement_max_mm": 10.238094329833984,
+            "min_area_ratio": 0.9998435974121094,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R3": {
+            "movement_max_mm": 10.507848739624023,
+            "min_area_ratio": 0.9998601078987122,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R4": {
+            "movement_max_mm": 10.472271919250488,
+            "min_area_ratio": 0.9998739361763,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R5": {
+            "movement_max_mm": 10.493905067443848,
+            "min_area_ratio": 0.9998634457588196,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R6": {
+            "movement_max_mm": 10.408729553222656,
+            "min_area_ratio": 0.9998556971549988,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R7": {
+            "movement_max_mm": 10.426692962646484,
+            "min_area_ratio": 0.9998752474784851,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Tongue": {
+            "movement_max_mm": 10.612333297729492,
+            "min_area_ratio": 0.9997848868370056,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L1": {
+            "movement_max_mm": 8.869470596313477,
+            "min_area_ratio": 0.9998528957366943,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L2": {
+            "movement_max_mm": 8.268540382385254,
+            "min_area_ratio": 0.9998535513877869,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L3": {
+            "movement_max_mm": 7.728754043579102,
+            "min_area_ratio": 0.999886155128479,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L4": {
+            "movement_max_mm": 7.241936683654785,
+            "min_area_ratio": 0.9998416304588318,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L5": {
+            "movement_max_mm": 7.1249566078186035,
+            "min_area_ratio": 0.9998400211334229,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L6": {
+            "movement_max_mm": 7.623145580291748,
+            "min_area_ratio": 0.9998473525047302,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L7": {
+            "movement_max_mm": 8.579377174377441,
+            "min_area_ratio": 0.9998511672019958,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R1": {
+            "movement_max_mm": 9.576709747314453,
+            "min_area_ratio": 0.9998009204864502,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R2": {
+            "movement_max_mm": 10.278301239013672,
+            "min_area_ratio": 0.9998788237571716,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R3": {
+            "movement_max_mm": 10.742445945739746,
+            "min_area_ratio": 0.9998703002929688,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R4": {
+            "movement_max_mm": 10.93908977508545,
+            "min_area_ratio": 0.9998404383659363,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R5": {
+            "movement_max_mm": 11.094415664672852,
+            "min_area_ratio": 0.9998462796211243,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R6": {
+            "movement_max_mm": 11.170674324035645,
+            "min_area_ratio": 0.999828040599823,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R7": {
+            "movement_max_mm": 11.299334526062012,
+            "min_area_ratio": 0.9998425841331482,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          }
+        }
+      },
+      "face_jaw_eyes": {
+        "bones_degrees": {
+          "jaw": [
+            5,
+            0,
+            0
+          ],
+          "eye.L": [
+            0,
+            5,
+            0
+          ],
+          "eye.R": [
+            0,
+            5,
+            0
+          ]
+        },
+        "nonfinite_coordinates": 0,
+        "new_collapsed_triangles": 0,
+        "affected_meshes": {
+          "ContinuousBody": {
+            "movement_max_mm": 7.157720565795898,
+            "min_area_ratio": 0.09096754342317581,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyeball_L": {
+            "movement_max_mm": 1.515489935874939,
+            "min_area_ratio": 0.9997668266296387,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyeball_R": {
+            "movement_max_mm": 1.4885929822921753,
+            "min_area_ratio": 0.9997164607048035,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9982901215553284,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9983030557632446,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_back": {
+            "movement_max_mm": 0.0002396468771621585,
+            "min_area_ratio": 0.9999410510063171,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_crown": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9997943639755249,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_L": {
+            "movement_max_mm": 0.00024257332552224398,
+            "min_area_ratio": 0.9996678233146667,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9996898770332336,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_nape": {
+            "movement_max_mm": 0.00023956000222824514,
+            "min_area_ratio": 0.9999603033065796,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_L": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999751448631287,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_R": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.999964714050293,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_L": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999423623085022,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_R": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999383687973022,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9969809055328369,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9970159530639648,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9976588487625122,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9976605772972107,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L1": {
+            "movement_max_mm": 6.616532325744629,
+            "min_area_ratio": 0.9998190402984619,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L2": {
+            "movement_max_mm": 6.582550048828125,
+            "min_area_ratio": 0.9998151659965515,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L3": {
+            "movement_max_mm": 6.66697359085083,
+            "min_area_ratio": 0.9998661875724792,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L4": {
+            "movement_max_mm": 6.517002105712891,
+            "min_area_ratio": 0.9998908042907715,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L5": {
+            "movement_max_mm": 6.124191761016846,
+            "min_area_ratio": 0.9998413324356079,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L6": {
+            "movement_max_mm": 5.828170299530029,
+            "min_area_ratio": 0.9998226761817932,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_L7": {
+            "movement_max_mm": 5.458226203918457,
+            "min_area_ratio": 0.9998397827148438,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R1": {
+            "movement_max_mm": 6.619629383087158,
+            "min_area_ratio": 0.9998166561126709,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R2": {
+            "movement_max_mm": 6.591278553009033,
+            "min_area_ratio": 0.9998153448104858,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R3": {
+            "movement_max_mm": 6.680180549621582,
+            "min_area_ratio": 0.9998638033866882,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R4": {
+            "movement_max_mm": 6.534393787384033,
+            "min_area_ratio": 0.9998556971549988,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R5": {
+            "movement_max_mm": 6.146629810333252,
+            "min_area_ratio": 0.9998624324798584,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R6": {
+            "movement_max_mm": 5.853877544403076,
+            "min_area_ratio": 0.9998244047164917,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lower_Tooth_R7": {
+            "movement_max_mm": 5.48673152923584,
+            "min_area_ratio": 0.999846339225769,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Tongue": {
+            "movement_max_mm": 6.006385326385498,
+            "min_area_ratio": 0.7919654846191406,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L1": {
+            "movement_max_mm": 0.00024027681502047926,
+            "min_area_ratio": 0.9999998807907104,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L2": {
+            "movement_max_mm": 0.00024027579638641328,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L3": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L4": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L5": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999964833259583,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L6": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L7": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R1": {
+            "movement_max_mm": 0.00024027681502047926,
+            "min_area_ratio": 0.9999997019767761,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R2": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R3": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R4": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R5": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999956488609314,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R6": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999977350234985,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R7": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999986290931702,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          }
+        }
+      },
+      "upper_lower_limb": {
+        "bones_degrees": {
+          "upper_arm.L": [
+            0,
+            0,
+            18
+          ],
+          "upper_arm.R": [
+            0,
+            0,
+            -18
+          ],
+          "forearm.L": [
+            0,
+            12,
+            0
+          ],
+          "thigh.L": [
+            12,
+            0,
+            0
+          ],
+          "shin.L": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "nonfinite_coordinates": 0,
+        "new_collapsed_triangles": 0,
+        "affected_meshes": {
+          "ContinuousBody": {
+            "movement_max_mm": 196.42015075683594,
+            "min_area_ratio": 0.020810160785913467,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyeball_R": {
+            "movement_max_mm": 0.0001274381356779486,
+            "min_area_ratio": 0.9999925494194031,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9982901215553284,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Eyebrow_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9983030557632446,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_back": {
+            "movement_max_mm": 0.0002396468771621585,
+            "min_area_ratio": 0.9999410510063171,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_crown": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9997943639755249,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_L": {
+            "movement_max_mm": 0.00024257332552224398,
+            "min_area_ratio": 0.9996678233146667,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_fringe_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9996898770332336,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_nape": {
+            "movement_max_mm": 0.00023956000222824514,
+            "min_area_ratio": 0.9999603033065796,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_L": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999751448631287,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_side_R": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.999964714050293,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_L": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999423623085022,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Hair_R9_temple_R": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 0.9999383687973022,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9969809055328369,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_lower_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9970159530639648,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_L": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9976588487625122,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Lashes_upper_R": {
+            "movement_max_mm": 0.00024258048506453633,
+            "min_area_ratio": 0.9976605772972107,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Tongue": {
+            "movement_max_mm": 0.00024423390277661383,
+            "min_area_ratio": 0.9997463226318359,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L1": {
+            "movement_max_mm": 0.00024027681502047926,
+            "min_area_ratio": 0.9999998807907104,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L2": {
+            "movement_max_mm": 0.00024027579638641328,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L3": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L4": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L5": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999964833259583,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L6": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_L7": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R1": {
+            "movement_max_mm": 0.00024027681502047926,
+            "min_area_ratio": 0.9999997019767761,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R2": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R3": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R4": {
+            "movement_max_mm": 0.00024028122425079346,
+            "min_area_ratio": 1.0,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R5": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999956488609314,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R6": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999977350234985,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          },
+          "Upper_Tooth_R7": {
+            "movement_max_mm": 0.00023947126464918256,
+            "min_area_ratio": 0.9999986290931702,
+            "new_collapsed_triangles": 0,
+            "nonfinite_coordinates": 0
+          }
+        }
+      }
+    },
+    "approved": false,
+    "scope": "Blender import and synthetic pose only; not action master playback, animation, contact or Pixel 8a runtime"
+  },
+  "oral": {
+    "base": {
+      "coarse": {},
+      "fine": {},
+      "holes": []
+    },
+    "final": {
+      "coarse": {},
+      "fine": {},
+      "holes": []
+    }
+  },
+  "editable_receipt": {
+    "source_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+    "output_sha256": "8a1b319c2fd7e6c7c8a57b8e278bbe761f4d43f0a2d04bf02121b8ba9ea8e39a",
+    "profile": {
+      "eye_L_dx": -0.00013579918285742945,
+      "eye_L_dy": -0.002309819806957608,
+      "eye_L_width": 0.03949805087785833,
+      "eye_L_upper": 0.0011799873969921386,
+      "eye_L_lower": 0.0014329911304148681,
+      "eye_L_tilt": -0.02496302473019378,
+      "eye_L_inner_lift": -0.0002146605891514888,
+      "eye_L_outer_lift": -0.0006676496519941897,
+      "eye_L_gaze_x": 8.454444449204626e-05,
+      "eye_L_gaze_y": 0.0010344493567414177,
+      "eye_L_iris_scale": -0.09202390657933282,
+      "eye_L_pupil_scale": -0.0010866437881932411,
+      "eye_R_dx": -0.00012144146072397345,
+      "eye_R_dy": -0.001498669816114604,
+      "eye_R_width": 0.06478494932264883,
+      "eye_R_upper": 0.001042193994521326,
+      "eye_R_lower": 0.0013703004732401815,
+      "eye_R_tilt": 0.029691500648819806,
+      "eye_R_inner_lift": -0.0001295432900447207,
+      "eye_R_outer_lift": -0.00047614451928043486,
+      "eye_R_gaze_x": -4.072153030175972e-05,
+      "eye_R_gaze_y": 0.0001282897799194684,
+      "eye_R_iris_scale": -0.0648405742446302,
+      "eye_R_pupil_scale": -0.026826743328443144,
+      "mouth_dx": 0.00028133466385567144,
+      "mouth_dy": -0.0002334065281502188,
+      "mouth_width": -0.07349791435165634,
+      "mouth_upper": -0.0001426373822500881,
+      "mouth_lower": -0.0003914921966301597,
+      "mouth_tilt": 0.010063700842483113,
+      "mouth_L_corner_lift": -0.00025616539353300326,
+      "mouth_R_corner_lift": -3.086168507836722e-05,
+      "brow.L.translate_x_m": 0.00047990506494181124,
+      "brow.L.translate_y_m": -0.0020115708769109235,
+      "brow.L.angle_deg": 4.474914547413433,
+      "brow.L.width_ratio": -0.06898094480370835,
+      "brow.L.thickness_ratio": -0.07230536902334517,
+      "brow.L.arch_m": 2.773155866855167e-05,
+      "brow.L.tail_y_m": 0.0007589385176621391,
+      "brow.R.translate_x_m": 0.0,
+      "brow.R.translate_y_m": 0.0,
+      "brow.R.angle_deg": 0.0,
+      "brow.R.width_ratio": 0.0,
+      "brow.R.thickness_ratio": 0.0,
+      "brow.R.arch_m": 0.0,
+      "brow.R.tail_y_m": 0.0,
+      "nose.alar_width_ratio": -0.018441325046109916,
+      "nose.ridge_width_ratio": -7.18570805457806e-10,
+      "nose.base_y_m": -0.002372389510118585,
+      "nose.L.alar_x_m": 0.00029792765157837206,
+      "nose.L.nostril_width_ratio": 0.00040097820498441136,
+      "nose.L.nostril_y_m": -0.00012171237537521197,
+      "nose.R.alar_x_m": -0.0003254552252752753,
+      "nose.R.nostril_width_ratio": -0.009357698589637396,
+      "nose.R.nostril_y_m": -0.00011720879635521194,
+      "L.fringe.sweep_m": 0.015104093365499267,
+      "L.fringe.lift_m": -0.005311811402329508,
+      "L.fringe.angle_deg": -4.364501161399372,
+      "L.fringe.forehead_open_m": 0.012852512542441533,
+      "R.fringe.sweep_m": 0.0,
+      "R.fringe.lift_m": 0.0,
+      "R.fringe.angle_deg": 0.0,
+      "R.fringe.forehead_open_m": 0.0,
+      "part.x_m": 0.0,
+      "part.angle_deg": 0.0
+    },
+    "old_binary_prefix_identical": true,
+    "legacy_mesh_targets_and_weights_preserved": true,
+    "structural": {
+      "file": "out/v11/final/V11_12842_editable.glb",
+      "sha256": "8a1b319c2fd7e6c7c8a57b8e278bbe761f4d43f0a2d04bf02121b8ba9ea8e39a",
+      "accessors": 4665,
+      "meshes": 47,
+      "vertices": 222161,
+      "triangles": 383236,
+      "morph_target_mesh_slots": 4163,
+      "bones": 163,
+      "skin_weight_max_error": 1.7881393432617188e-07,
+      "errors": [],
+      "approved": false
+    },
+    "geometry": {
+      "Eyeball_L": {
+        "min_area_ratio": 0.6217348003466194,
+        "reversals": 0
+      },
+      "Lashes_lower_L": {
+        "min_area_ratio": 0.999999999980706,
+        "reversals": 0
+      },
+      "Lashes_upper_L": {
+        "min_area_ratio": 0.9999999999916356,
+        "reversals": 0
+      },
+      "Eyeball_R": {
+        "min_area_ratio": 0.8867541598377656,
+        "reversals": 0
+      },
+      "Lashes_lower_R": {
+        "min_area_ratio": 0.9999999999891702,
+        "reversals": 0
+      },
+      "Lashes_upper_R": {
+        "min_area_ratio": 0.9999999999922699,
+        "reversals": 0
+      },
+      "Lower_Tooth_L1": {
+        "min_area_ratio": 0.9999999999999998,
+        "reversals": 0
+      },
+      "Lower_Tooth_L2": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_L3": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_L4": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_L5": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_L6": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_L7": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R1": {
+        "min_area_ratio": 0.9999999999999996,
+        "reversals": 0
+      },
+      "Lower_Tooth_R2": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R3": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R4": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R5": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R6": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lower_Tooth_R7": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Tongue": {
+        "min_area_ratio": 0.9999999999999989,
+        "reversals": 0
+      },
+      "Upper_Tooth_L1": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L2": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L3": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L4": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L5": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L6": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_L7": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R1": {
+        "min_area_ratio": 0.9999999999999996,
+        "reversals": 0
+      },
+      "Upper_Tooth_R2": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R3": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R4": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R5": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R6": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Upper_Tooth_R7": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "ContinuousBody": {
+        "min_area_ratio": 0.32195094419656917,
+        "reversals": 0
+      },
+      "Eyebrow_L": {
+        "min_area_ratio": 0.5783763139487225,
+        "reversals": 0
+      },
+      "Hair_R9_fringe_L": {
+        "min_area_ratio": 0.8404891146890833,
+        "reversals": 0
+      }
+    },
+    "approved": false,
+    "source_photo_used": false
+  },
+  "editable_compact_tolerance": {
+    "strict_bitwise_equivalence": false,
+    "position_max_abs_error_m": 7.105427357601002e-15,
+    "per_mesh": {
+      "ContinuousBody": 7.105427357601002e-15
+    },
+    "indices_nodes_skin_matrices_exact": true,
+    "pass_0_2um_tolerance": true
+  },
+  "eye_range_recheck": {
+    "eye_L_dy=-0.003": {
+      "Eyeball_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_lower_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_upper_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "ContinuousBody": {
+        "min_area_ratio": 0.3668352980992164,
+        "reversals": 0
+      }
+    },
+    "eye_L_dy=-0.0015": {
+      "Eyeball_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_lower_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_upper_L": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "ContinuousBody": {
+        "min_area_ratio": 0.6832657568456612,
+        "reversals": 0
+      }
+    },
+    "eye_R_dy=-0.003": {
+      "Eyeball_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_lower_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_upper_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "ContinuousBody": {
+        "min_area_ratio": 0.366818970091843,
+        "reversals": 0
+      }
+    },
+    "eye_R_dy=-0.0015": {
+      "Eyeball_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_lower_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "Lashes_upper_R": {
+        "min_area_ratio": 1.0,
+        "reversals": 0
+      },
+      "ContinuousBody": {
+        "min_area_ratio": 0.6832586912425965,
+        "reversals": 0
+      }
+    }
+  },
+  "endpoint_test_scope": {
+    "eyes_lips_initial": "62/64, -3.5mm negative dy endpoints rejected; -3.0mm and -1.5mm both verified eyes",
+    "nose_brow": "92/92 individual signed half/full",
+    "hair": "40/40 individual signed half/full; extreme all10 combos passed; interbody contacts separately rejected in real fit"
+  },
+  "library": {
+    "review_glb": "libfile_2ee631477f288191bba9223cabc6322d",
+    "comparison": "libfile_63cfa43eb2848191a37acd329af1ba56",
+    "five_round_sheet": "libfile_636dcb904a208191b26080719233dfda"
+  },
+  "limitations": [
+    "manual target polygon, iris/pupil ellipse estimates and lip/nose traced skin geometry, not formal likeness; no source-specific texture copying",
+    "observed left eyebrow obscured; depth and true hair roots unobserved",
+    "all 5 raw candidates have new hair contact strands; final 133 additional triangle-pair contacts on existing strands remain",
+    "separate portrait repeatability and all old IDs image regression not yet verified"
+  ],
+  "final_render_sha256": {
+    "hair": "06f505970dd846630037d030f2cb484465254b7714044a2b6348954dd2e16daa",
+    "nohair": "77a93c05697a0d3a0ac5a42a0f9d6b5b2b0729705e5d4219bd39c958c8fe215a",
+    "oblique": "4159b9a94c7eb3c1688cf34778057d2261b5b5a9985aa78f2638bb99c49448cd",
+    "side": "5abd42e334832f3318f4d50ab4f34db45bcbde2e9765e40c413f69ccf22bdfb7",
+    "back": "9539ec291c8168c6ced9aaf2ab183cfdfcf1b5c1cfcc4b9e71ce94aec86a67c8"
+  },
+  "eye_registry_before_tightening": "bea14529a54df60d96d1c59c65e5b90379fbb9ade86932db0cf178bb79b4dd89"
+}

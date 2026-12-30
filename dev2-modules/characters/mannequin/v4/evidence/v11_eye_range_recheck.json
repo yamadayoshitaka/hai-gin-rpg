@@ -1,0 +1,74 @@
+{
+  "eye_L_dy=-0.003": {
+    "Eyeball_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_lower_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_upper_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.3668352980992164,
+      "reversals": 0
+    }
+  },
+  "eye_L_dy=-0.0015": {
+    "Eyeball_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_lower_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_upper_L": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.6832657568456612,
+      "reversals": 0
+    }
+  },
+  "eye_R_dy=-0.003": {
+    "Eyeball_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_lower_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_upper_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.366818970091843,
+      "reversals": 0
+    }
+  },
+  "eye_R_dy=-0.0015": {
+    "Eyeball_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_lower_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "Lashes_upper_R": {
+      "min_area_ratio": 1.0,
+      "reversals": 0
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.6832586912425965,
+      "reversals": 0
+    }
+  }
+}
