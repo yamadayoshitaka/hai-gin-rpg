@@ -10,6 +10,8 @@ on:
       - 'dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs'
       - 'dev2-modules/objects/map-tiles/road-guardrail-polyline.mjs'
       - 'dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs'
+      - 'qa/dev2-road-polyline-registry-gate.test.mjs'
+      - 'dev2/objects/registry.json'
       - 'dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs'
       - 'dev2/road-natural-diagnostic.html'
       - 'dev2/ui/road-draft.mjs'
@@ -54,6 +56,7 @@ jobs:
           node --test qa/dev2-layer3-save-workflow.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs
+          node --test qa/dev2-road-polyline-registry-gate.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs
           node --test dev2/ui/road-draft.test.mjs
           node --test dev2/ui/terrain-height-sampler.test.mjs
