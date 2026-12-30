@@ -25,5 +25,9 @@ export function createMaterialDamageRuntime({resolveMaterial,validateEffects=()=
   states.set(key,state);
   return {...state,status:fractured?'fractured':'damaged'};
  }
- return {impact,get:identity=>({...states.get(keyOf(identity))||{damageJ:0,fractured:false}})};
+ function attack(identity,{energyJ,actionId,verifiedActionIds=[]}={}){
+  if(typeof actionId!=='string'||!verifiedActionIds.includes(actionId))return {status:'action_unverified',damageJ:0,fractured:false};
+  return impact(identity,energyJ);
+ }
+ return {impact,attack,get:identity=>({...states.get(keyOf(identity))||{damageJ:0,fractured:false}})};
 }
