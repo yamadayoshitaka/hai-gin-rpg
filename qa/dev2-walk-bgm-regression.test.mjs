@@ -118,7 +118,7 @@ test('BGM source identity prevents repeated playback and reloads on building cha
  const sync=html.slice(start,end);
  assert.match(sync,/source=locationBgmSource/);
  assert.match(sync,/source===activeWalkBgmSource/);
- assert.match(sync,/!walkBgmAudio\.paused\)return/);
+ assert.match(sync,/!walkBgmAudio\.paused\)\{/);
  assert.match(sync,/if\(source!==activeWalkBgmSource\)/);
  assert.match(sync,/walkBgmAudio\.src=source/);
 });
