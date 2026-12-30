@@ -15,7 +15,7 @@ export function validateRoadDraft(draft){
    if(previous){const distance=Math.hypot(p.x-previous.x,p.z-previous.z);if(distance===0)throw Error('duplicate adjacent road points');segments+=distance;}
    previous=p;
   }
-  if(segments<=0)throw Error('zero-length road');
+  if(!Number.isFinite(segments)||segments<=0)throw Error('invalid road length');
   if(road.approved===true||road.productionReady===true)throw Error('draft cannot approve assets');
  }
  return draft;
