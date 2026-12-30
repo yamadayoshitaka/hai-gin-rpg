@@ -439,7 +439,7 @@
       "contactVerified": false,
       "candidateOnly": true,
       "registrationStatus": "unapproved_motion_candidate",
-      "temporaryInspectionAllowed": false,
+      "temporaryInspectionAllowed": true,
       "motionSource": "ui/animation-master-physics.mjs",
       "motionBuildReport": null,
       "motionMaster": "./motion-master.json",
