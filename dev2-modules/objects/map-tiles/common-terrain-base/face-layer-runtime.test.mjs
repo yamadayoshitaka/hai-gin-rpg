@@ -34,3 +34,21 @@ test('face-scoped destruction does not affect same layer ID on other faces',()=>
 test('environment values outside normalized range rejected',()=>{
  assert.throws(()=>evaluateFaceLayers(base,{snowCoverage:1.2}),/snowCoverage/);
 });
+
+test('optional layer4 visual overlay preserves existing ground and layer3 placements',()=>{
+ const c={...base,faces:{...base.faces,top:{layers:[...base.faces.top.layers,{id:'night-glow',layerIndex:4,type:'environment',order:4,regionUV:[0,0,1,1],environmentResponse:{snow:false}}]}}};
+ const result=evaluateFaceLayers(c,{snowCoverage:.7});
+ assert.equal(result.faces.top.length,3);
+ assert.equal(result.faces.top[0].walkable,true);
+ assert.equal(result.faces.top[1].collisionEnabled,true);
+ assert.equal(result.faces.top[2].collisionEnabled,false);
+ assert.equal(result.faces.top[2].walkable,false);
+ assert.equal(result.faces.top[2].effects.snowCoverage,0);
+});
+test('layer4 rejects physical, destructible, and object-placement overrides',()=>{
+ for(const extra of [{collision:{enabled:true}},{walkable:true},{destructible:true},{type:'instanced_object'}]){
+  const layer={id:'illegal-fourth',layerIndex:4,type:'environment',...extra};
+  assert.throws(()=>validateFaceStack({...base,faces:{top:{layers:[layer]}}}),/layer4/);
+ }
+ assert.throws(()=>validateFaceStack({...base,faces:{top:{layers:[{id:'bad-index',layerIndex:5,type:'environment'}]}}}),/layerIndex/);
+});
