@@ -1,0 +1,23 @@
+name: DEV2 Walk BGM QA
+on:
+  push:
+    branches: [dev2-objects]
+    paths:
+      - '.github/workflows/dev2-walk-bgm-qa.yml'
+      - 'dev2/erindor-walk-prototype.html'
+      - 'assets/audio/battle/**'
+      - 'qa/dev2-walk-bgm-regression.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  walk-bgm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check walking BGM controls and bundled audio
+        run: node --test qa/dev2-walk-bgm-regression.test.mjs
