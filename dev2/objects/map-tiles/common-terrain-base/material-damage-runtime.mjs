@@ -17,7 +17,9 @@ export function createMaterialDamageRuntime({resolveMaterial,validateEffects=()=
   if(fracture.status!=='verified'||!validateEffects(fracture))return {status:'unverified',damageJ:0,fractured:false};
   const previous=states.get(key)||{damageJ:0,fractured:false};
   if(previous.fractured)return {...previous,status:'already_fractured'};
-  const damageJ=Math.min(threshold,previous.damageJ+energyJ);
+  // Saturate without overflowing finite Joule inputs into Infinity.
+  const remaining=Math.max(0,threshold-previous.damageJ);
+  const damageJ=energyJ>=remaining?threshold:previous.damageJ+energyJ;
   const fractured=damageJ>=threshold;
   const state={damageJ,fractured};
   states.set(key,state);
