@@ -31,3 +31,20 @@ test('3D draft viewer supplies registry to actual polyline instancing',()=>{
  assert.match(html,/registryPromise=fetch\('\.\/objects\/registry\.json'\)/);
  assert.match(html,/terrainHeightAt:\(x,z\)=>sampleHeight\(x\+origin\.x,z\+origin\.z\),registry/);
 });
+
+test('asset-level approved flag cannot override provisional registry status',()=>{
+ const fakeApproved={...guardrail,approved:true};
+ const plan=planPolylineGuardrails({...input,guardrail:fakeApproved,registry});
+ assert.equal(plan.productionReady,false);
+ assert.ok(plan.placements.every(x=>x.status==='provisional_only'));
+ assert.throws(()=>planPolylineGuardrails({...input,guardrail:fakeApproved,registry,approvedOnly:true}),/provisional|production-ready/);
+});
+test('formal production requires matching approved object registry record',()=>{
+ const formal={items:[{id:guardrail.sourceAssetId,placementReady:true,approved:true,temporaryApproval:false,status:'approved'}]};
+ const plan=planPolylineGuardrails({...input,guardrail:{...guardrail,approved:true},registry:formal,approvedOnly:true});
+ assert.equal(plan.productionReady,true);
+ assert.ok(plan.placements.every(x=>x.status==='approved'));
+});
+test('extremely long guardrail plans are bounded',()=>{
+ assert.throws(()=>planPolylineGuardrails({...input,centerline:[{x:0,z:0},{x:50000,z:0}],registry}),/placement limit exceeded/);
+});
