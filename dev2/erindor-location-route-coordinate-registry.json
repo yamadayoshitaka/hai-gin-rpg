@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "sourcePriority": [
+    "docs/design/world/manifest.json",
+    "docs/design/world/eryndor-locations.json"
+  ],
+  "status": "coordinate_registry_only_not_layer3_placed",
+  "coordinateUnit": "m",
+  "locations": [
+    {
+      "id": "celestia-capital",
+      "name": "王都セレスティア",
+      "nationId": "celestia",
+      "type": "capital",
+      "position": [
+        0,
+        -55
+      ],
+      "positionSource": "eryndor-locations",
+      "originalPosition": [
+        0,
+        -55
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "celestia-town",
+      "name": "白銀の宿場町",
+      "nationId": "celestia",
+      "type": "town",
+      "position": [
+        193,
+        32
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        170,
+        -55
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "celestia-cave",
+      "name": "星見の洞窟",
+      "nationId": "celestia",
+      "type": "cave",
+      "position": [
+        155,
+        167
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        0,
+        95
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "celestia-dungeon",
+      "name": "旧王国地下遺構",
+      "nationId": "celestia",
+      "type": "dungeon",
+      "position": [
+        -170,
+        -55
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -170,
+        -55
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "celestia-tower",
+      "name": "黎明の塔",
+      "nationId": "celestia",
+      "type": "tower",
+      "position": [
+        0,
+        -205
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        0,
+        -205
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "norvein-capital",
+      "name": "王都ノルヴェイン",
+      "nationId": "norvein",
+      "type": "capital",
+      "position": [
+        -420,
+        -710
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -420,
+        -710
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "norvein-town",
+      "name": "霜麦の村",
+      "nationId": "norvein",
+      "type": "town",
+      "position": [
+        -318,
+        -590
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -318,
+        -590
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "norvein-cave",
+      "name": "凍風洞窟",
+      "nationId": "norvein",
+      "type": "cave",
+      "position": [
+        -556,
+        -620
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -556,
+        -620
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "norvein-dungeon",
+      "name": "北境砦地下牢",
+      "nationId": "norvein",
+      "type": "dungeon",
+      "position": [
+        -522,
+        -830
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -522,
+        -830
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "norvein-tower",
+      "name": "白狼の監視塔",
+      "nationId": "norvein",
+      "type": "tower",
+      "position": [
+        -284,
+        -800
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -284,
+        -800
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "valgras-capital",
+      "name": "帝都ヴァルグラス",
+      "nationId": "valgras",
+      "type": "capital",
+      "position": [
+        690,
+        -440
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        690,
+        -440
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "valgras-town",
+      "name": "黒鉄の鉱山町",
+      "nationId": "valgras",
+      "type": "town",
+      "position": [
+        642,
+        -296
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        642,
+        -296
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "valgras-cave",
+      "name": "赤鉄坑道",
+      "nationId": "valgras",
+      "type": "cave",
+      "position": [
+        527,
+        -483
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        527,
+        -483
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "valgras-dungeon",
+      "name": "帝国旧兵器庫",
+      "nationId": "valgras",
+      "type": "dungeon",
+      "position": [
+        738,
+        -584
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        738,
+        -584
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "valgras-tower",
+      "name": "黒鷲の塔",
+      "nationId": "valgras",
+      "type": "tower",
+      "position": [
+        853,
+        -398
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        853,
+        -398
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "leandor-capital",
+      "name": "公都レアンドル",
+      "nationId": "leandor",
+      "type": "capital",
+      "position": [
+        -920,
+        -180
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -920,
+        -180
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "leandor-town",
+      "name": "風車の町",
+      "nationId": "leandor",
+      "type": "town",
+      "position": [
+        -1080,
+        -128
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -1080,
+        -128
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "leandor-cave",
+      "name": "風鳴りの洞窟",
+      "nationId": "leandor",
+      "type": "cave",
+      "position": [
+        -979,
+        -321
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -979,
+        -321
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "leandor-dungeon",
+      "name": "自由騎士の廃砦",
+      "nationId": "leandor",
+      "type": "dungeon",
+      "position": [
+        -760,
+        -232
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -760,
+        -232
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "leandor-tower",
+      "name": "西境の灯塔",
+      "nationId": "leandor",
+      "type": "tower",
+      "position": [
+        -861,
+        -39
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -861,
+        -39
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "iris-capital",
+      "name": "聖都イリス",
+      "nationId": "iris",
+      "type": "capital",
+      "position": [
+        90,
+        -530
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        90,
+        -530
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "iris-town",
+      "name": "巡礼宿場",
+      "nationId": "iris",
+      "type": "town",
+      "position": [
+        -52,
+        -612
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -52,
+        -612
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "iris-cave",
+      "name": "聖泉洞窟",
+      "nationId": "iris",
+      "type": "cave",
+      "position": [
+        183,
+        -656
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        183,
+        -656
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "iris-dungeon",
+      "name": "封印の地下聖堂",
+      "nationId": "iris",
+      "type": "dungeon",
+      "position": [
+        167,
+        -410
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        232,
+        -448
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "iris-tower",
+      "name": "月祈りの塔",
+      "nationId": "iris",
+      "type": "tower",
+      "position": [
+        -3,
+        -404
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -3,
+        -404
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "almarest-capital",
+      "name": "商都アルマレスト",
+      "nationId": "almarest",
+      "type": "capital",
+      "position": [
+        -460,
+        520
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -460,
+        520
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "almarest-town",
+      "name": "黄金市の町",
+      "nationId": "almarest",
+      "type": "town",
+      "position": [
+        -471,
+        370
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -471,
+        370
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "almarest-cave",
+      "name": "琥珀の洞窟",
+      "nationId": "almarest",
+      "type": "cave",
+      "position": [
+        -290,
+        511
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -290,
+        511
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "almarest-dungeon",
+      "name": "没落貴族の地下宮殿",
+      "nationId": "almarest",
+      "type": "dungeon",
+      "position": [
+        -449,
+        670
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -449,
+        670
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "almarest-tower",
+      "name": "黄金の塔",
+      "nationId": "almarest",
+      "type": "tower",
+      "position": [
+        -630,
+        530
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        -630,
+        530
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "estria-capital",
+      "name": "港都エストリア",
+      "nationId": "estria",
+      "type": "capital",
+      "position": [
+        760,
+        540
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        760,
+        540
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "estria-town",
+      "name": "潮風の町",
+      "nationId": "estria",
+      "type": "town",
+      "position": [
+        905,
+        443
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        890,
+        443
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "estria-cave",
+      "name": "海蝕洞窟",
+      "nationId": "estria",
+      "type": "cave",
+      "position": [
+        884,
+        658
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        870,
+        654
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "estria-dungeon",
+      "name": "密輸団の地下水路",
+      "nationId": "estria",
+      "type": "dungeon",
+      "position": [
+        639,
+        650
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        631,
+        637
+      ],
+      "stageInteriorStatus": "not_implemented"
+    },
+    {
+      "id": "estria-tower",
+      "name": "海峡の灯塔",
+      "nationId": "estria",
+      "type": "tower",
+      "position": [
+        650,
+        426
+      ],
+      "positionSource": "manifest",
+      "originalPosition": [
+        650,
+        426
+      ],
+      "stageInteriorStatus": "not_implemented"
+    }
+  ],
+  "routes": [
+    {
+      "id": "ERD-ROUTE-001",
+      "from": "celestia-capital",
+      "to": "celestia-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          193,
+          32
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-002",
+      "from": "norvein-capital",
+      "to": "norvein-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          -420,
+          -710
+        ],
+        [
+          -318,
+          -590
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-003",
+      "from": "celestia-capital",
+      "to": "norvein-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          -420,
+          -710
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-004",
+      "from": "valgras-capital",
+      "to": "valgras-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          690,
+          -440
+        ],
+        [
+          642,
+          -296
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-005",
+      "from": "celestia-capital",
+      "to": "valgras-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          690,
+          -440
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-006",
+      "from": "leandor-capital",
+      "to": "leandor-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          -920,
+          -180
+        ],
+        [
+          -1080,
+          -128
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-007",
+      "from": "celestia-capital",
+      "to": "leandor-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          -920,
+          -180
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-008",
+      "from": "iris-capital",
+      "to": "iris-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          90,
+          -530
+        ],
+        [
+          -52,
+          -612
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-009",
+      "from": "celestia-capital",
+      "to": "iris-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          90,
+          -530
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-010",
+      "from": "almarest-capital",
+      "to": "almarest-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          -460,
+          520
+        ],
+        [
+          -471,
+          370
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-011",
+      "from": "celestia-capital",
+      "to": "almarest-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          -460,
+          520
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-012",
+      "from": "estria-capital",
+      "to": "estria-town",
+      "type": "road",
+      "endpointPositions": [
+        [
+          760,
+          540
+        ],
+        [
+          905,
+          443
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    },
+    {
+      "id": "ERD-ROUTE-013",
+      "from": "celestia-capital",
+      "to": "estria-capital",
+      "type": "highway",
+      "endpointPositions": [
+        [
+          0,
+          -55
+        ],
+        [
+          760,
+          540
+        ]
+      ],
+      "pathGeometryStatus": "not_authored",
+      "fencePlacementStatus": "not_authored"
+    }
+  ],
+  "notes": "Coordinates are preserved in original world frame. Do not treat them as dev2 800-sector coordinates until explicit transform is validated. No direct runtime placement."
+}
