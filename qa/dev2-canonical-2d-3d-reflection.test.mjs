@@ -36,7 +36,7 @@ test('2D editor offers validated clipboard request and explicit Actions save lin
  assert.match(twoD,/navigator\.clipboard\.writeText\(JSON\.stringify\(draft\)\)/);
  assert.match(twoD,/applyLayer3Patch\(b,registry,draft,hashes\);await navigator\.clipboard/);
  assert.match(twoD,/actions\/workflows\/dev2-layer3-save\.yml/);
- assert.match(twoD,/el\('edit-copy'\)\.disabled=el\('edit-check'\)\.disabled=el\('edit-reset'\)\.disabled/);
+ assert.match(twoD,/el\('edit-copy'\)\.disabled=el\('edit-check'\)\.disabled=el\('edit-git-check'\)\.disabled=el\('edit-reset'\)\.disabled/);
 });
 
 test('2D editor confirms published canonical save by comparing expected raw SHA-256',()=>{
@@ -46,4 +46,13 @@ test('2D editor confirms published canonical save by comparing expected raw SHA-
  assert.match(twoD,/fetch\('\.\/erindor-natural-base-placements\.json',\{cache:'no-store'\}\)/);
  assert.match(twoD,/if\(actual!==expected\)/);
  assert.match(twoD,/保存済み正本との一致を確認しました/);
+});
+
+test('2D distinguishes saved GitHub canonical base from published deployment',()=>{
+ const twoD=page('dev2/erindor-2d.html');
+ assert.match(twoD,/id="edit-git-check"/);
+ assert.match(twoD,/raw\.githubusercontent\.com\/yamadayoshitaka\/hai-gin-rpg\/dev2-objects\/dev2\/erindor-natural-base-placements\.json/);
+ assert.match(twoD,/GitHub dev2-objectsの保存正本との一致を確認しました/);
+ assert.match(twoD,/公開反映は別途確認してください/);
+ assert.match(twoD,/id="edit-check"[^>]*>公開反映を確認/);
 });
