@@ -17,4 +17,20 @@ assert.equal(result.removedColliders,1);
 assert.equal(removed,1);
 assert.equal(runtime.attack(id,{energyJ:2,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'already_fractured');
 assert.equal(removed,1);
+
+// Impact and verified action must share damage on the same material component.
+const second={...id,componentId:'post'};
+assert.equal(runtime.impact(second,3).status,'damaged');
+assert.equal(runtime.attack(second,{energyJ:7,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'fractured');
+assert.equal(removed,2);
+// Never remove collision for provisional or unverified material definitions.
+let unsafeRemoval=0;
+const unverified=createBaseFractureRuntime({
+ resolveMaterial:()=>({physics:{fracture:{damageThresholdJ:1,status:'candidate'}}}),
+ validateEffects:()=>true,
+ contact:{removeComponent:()=>{unsafeRemoval++;return 1;}}
+});
+assert.equal(unverified.attack(id,{energyJ:100,actionId:'STRIKE',verifiedActionIds:['STRIKE']}).status,'unverified');
+assert.equal(unsafeRemoval,0);
+assert.throws(()=>runtime.impact(id,-1),/Invalid impact energy/);
 console.log('Material action verification, accumulated damage and collider removal PASS');
