@@ -1,3 +1,10 @@
+## 2026-12-30 街道・柵の既存資産監査とCI接続
+- 既存 dev2/objects/map-tiles/road-guardrail-assy.provisional.json は ERD_ROAD_GUARDRAIL_ASSY_V1、sourceAssetId FIELD_GUARDRAIL_HEWN_MODULAR_V2、designPitchM=2.4、approved=false、registeredForProduction=false。**正式登録済み・実マップ配置済みとは扱わない**。
+- road-guardrail-placement.mjs は approvedOnly=true で未承認配置を拒否し、仮配置は provisional_only として返す。既存正本と承認状態を改変しない。
+- コミット 8f0195da: qa/dev2-road-guardrail-regression.test.mjs で既存の道路柵配置・曲線追従・診断テストを DEV2 object master CI に接続。CI結果待ち。
+- 斜面着地判定コミット de391f41/08b80440/e5c0d9f7 のCI 52653885135/52653921084/52653939121 は成功。ただし実モーションマスタ登録・実画面での転がり動作は未完了。
+- 次の実装ゲート: 街道マスタID→第1層道路形状→第2層登録PBR→第3層登録済み柵/植生のID参照、2D正本保存→3D反映。未承認柵を自動的に正式配置しない。実GLB品質・破壊・音源・モーションは別途マスタ登録と実体割当が必須。
+
 ## 2026-12-30 T04/T05 CI成功・共通ベース物理のCI拡充
 - T04/T05統合回帰 CI 52653270563: success。verify job の node --test qa/dev2-*.test.mjs 成功を確認。対象は崖・落下・着地・泳ぎ・浮力・呼吸・溺死のモジュール結合テスト。実ブラウザ動作の保証ではない。
 - cf8db63d: qa/dev2-base-contact-regression.test.mjs を追加。面法線カプセル判定、急斜面、材質別摩擦、滑落・支持喪失・空中速度の既存単体テストを DEV2 object master CI に登録。
