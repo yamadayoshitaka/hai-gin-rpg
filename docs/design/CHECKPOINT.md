@@ -1,3 +1,8 @@
+## 2026-12-30 水泳3D実行経路に共通モジュールを接続
+- 71559288: dev2/erindor-walk-prototype.html で swimFaceState（顔オフセットから呼吸判定）と selectSwimMotion（人物へ実割当された actionClips のみ選択）を実際の水泳分岐へ接続。既存の浮力・水中体力処理は維持。潜水/疲労は dive、停止は swim_tread が存在する場合、移動は swim。欠落クリップを歩行で代用しない。
+- b6abf12c: qa/dev2-swim-tread-runtime.test.mjs を共通モジュール接続の回帰に更新。
+- 残件: 実GLBクリップ書出しとGLB内クリップ検査、人物への登録・割当、実3D表示/Pixel8a、DEV2公開の反映SHA確認。実GLBを生成・公開したとは報告しない。
+
 ## 2026-12-30 水泳アクションの実行選択を接続
 - f1269588: dev2/erindor-walk-prototype.html の水泳アクション選択を修正。潜水/疲労は dive、非移動時は実ロード済み swim_tread クリップがある場合だけ立ち泳ぎ、移動時は swim。実クリップが無ければアクションを停止し、歩行等の代用は禁止。
 - 236fe598: qa/dev2-swim-tread-runtime.test.mjs に実行経路の静的回帰。
