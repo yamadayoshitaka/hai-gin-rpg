@@ -1,3 +1,10 @@
+## 2026-12-30 第3層の共通面配置とマスタ参照の連携
+- d833e555 / 253ce417 の共通第3層マスタゲート CI 52655087339 / 52655093088 は success。
+- 1c027173: dev2/objects/map-tiles/common-terrain-base/layer3-face-master-resolver.mjs を新規作成。既存 resolveProvisionalFaceInstances の仮承認/正式承認を保持しつつ、配置オブジェクトID、実GLBモーション、アクション割当の登録ゲートを重ねる。未登録・未割当を配置不可として返す。正本や2D保存は直接変更しない。
+- adea1819: qa/dev2-layer3-face-master-resolver.test.mjs を追加。草の未割当拒否、検証済み風揺れアクションで仮承認2Dのみ許可、未登録オブジェクト拒否をCIへ接続。
+- CI 52655242082 / 52655246425 は記録時 queued。公開プレビューの42c7b8d0はDEV2最新SHAではない。
+- 残件: 実2D保存経路への接続、全第3層登録棚卸し、実GLBモーション作成と登録、3D描画、実機、DEV2公開検証。
+
 ## 2026-12-30 第3層全件・66工程の実行順序と共通登録ゲート
 - d833e555: dev2/objects/map-tiles/layer3-placement-gate.mjs を追加。第3層オブジェクトID、アクションID、検証済み実GLBモーションID、承認状態、座標を配置前に検査する。静的物体は不要なモーションを強制しない。
 - 253ce417: qa/dev2-layer3-placement-gate.test.mjs を追加。未登録オブジェクト/アクション、未検証GLB、未承認正式配置、草の必須モーション、静的岩の許容をCI回帰。
