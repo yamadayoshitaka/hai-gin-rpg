@@ -60,3 +60,8 @@ test('road validation rejects point arrays and oversized centerlines before proj
  assert.throws(()=>addRoadDraft(blank,{...road,centerline:[[1,2],{x:2,z:3}]}),/outside 800-sector grid/);
  assert.throws(()=>addRoadDraft(blank,{...road,centerline:Array.from({length:801},(_,i)=>({x:i/100,z:1}))}),/centerline exceeds limit/);
 });
+
+test('road draft rejects excessive winding centerline before any GLB work',()=>{
+ const points=Array.from({length:700},(_,i)=>({x:i%2?39:1,z:1+i/100}));
+ assert.throws(()=>addRoadDraft(blank,{...road,centerline:points}),/safe world-length limit/);
+});
