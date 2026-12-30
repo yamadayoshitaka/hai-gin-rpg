@@ -1386,3 +1386,10 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - **実統合/回帰入口** `numeric/formative_dispatch_v10.py` V9の6371数値入口を維持し、V10 eye_lip4/nose_brow23/hair_section7/depth_material16を追加計6421（重複/従属/材質を含み独立自由度数ではない）。全登録入口の最小/中間/初期/最大振分け検査、実4系統合成と旧V8目・生え際指定量100%→髪補正の複合GLB成功。 `numeric/projection_probe_v10.py` 全登録IDを指定できる、実GLB生成→同条件実投影→ROI RGB RMSE→値提案の共通入口。自己生成素材GLBのみを対象とし、眼球roughness 0.35→0.725提案、残差0.005519→0.001017（81.6%減、類似度ではない）。全IDの画像応答実測/Jacobian/原画特徴校正は未完、原画回帰を開始しない。
 - **安全・互換** 最終編集用SHA256 9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c、170223864 bytes、47mesh/222161頂点/383236tri/163骨、旧4108 morph slots/旧BIN prefix/旧skin・ノード・UV・インデックス・基本属性全保持、最低面積比0.3656427・面反転0・GLB構造エラー0。頭首/顎眼球/手足のBlender静的診断3ポーズで新規縮退0・非有限座標0（共通アクションクリップ再生ではない）。V8/V9/V10の選択fixture/単体45/45合格。新GLBによりトポロジーは変更せず、真のリトポロジー/全可変範囲・スキニング接触・Pixel8a/LODは未合格。
 - **実成果物** 確認用GLB SHA256 e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457、28,588,208 bytes、実効位置/法線/接線誤差0、201属性・10画像・材質/ノード/skin/indices等価性合格、Library `libfile_a92af2da6a488191a79ad7515b423915`（固定プロファイル、編集用の代替不可）。Blender4.3.2 Cycles64 samplesの同一カメラ・照明の髪なし拡大比較 Library `libfile_6d46849375908191ba6091203b0d91dc`、髪あり正面/45/90/180比較 `libfile_d169b9c18f8881918931ba425619864f`。SHA・実測数値・再現手順は `v4/evidence/v10_*`、`v4/V10-FORMATIVE-REBUILD.md`。巨大なGLBや原画はGitバイナリへ追加しない。旧環境変更、Actions起動、統合公開なし。正式80工程は3/80のまま。形成全範囲合格後・別途承認のうえ原画回帰。 
+
+
+### 2026-12-30 DEV2 T03 回帰復元（r28継続）
+- dev2 と dev2-objects の比較は ahead 5652 / behind 1428。全体マージ禁止、対象差分を個別照合。
+- `80bd81fefac0f3b64b4e908e07700883d9ce55c6`: terrain-capsule-physics.mjs の共有三角面法線判定を復元、r28重力38・終端65維持。
+- `e6f030ba36f8f8cea16ecbd364482bd3d90219bb`: erindor-walk-prototype.html の sweepCapsule に normalAt を接続。
+- 統合側にのみ存在する配置JSON、滑落・接地遷移処理の差分は未解決。実動作/CI未検証、T01〜T05正式0/5。三層ベース・2D正本・登録IDを維持。旧環境・統合・公開変更なし。
