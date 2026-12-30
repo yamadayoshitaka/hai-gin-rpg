@@ -233,30 +233,27 @@ async function buildRegisteredVegetation(){
    });
    lodMeshes.push(meshes);
   }
-  // Lightweight 3D forest proxy: retain every registered tree position and
-  // visible trunk/canopy volume while avoiding ~5k triangles per distant tree.
+  // Extreme triangle budget: preserve EVERY registered tree location.
+  // Each proxy uses a 3-sided trunk and one 8-face canopy (roughly 16 tris/tree).
+  // No original 5k-triangle LOD instances are rendered in this performance pass.
   const proxyMeshes=[];
   if(isLodTree){
    const bounds=new THREE.Box3().setFromObject(gltf.scene),dim=bounds.getSize(new THREE.Vector3());
    const h=Math.max(2,dim.y),w=Math.max(1,Math.max(dim.x,dim.z));
    const bark=new THREE.MeshStandardMaterial({color:0x594331,roughness:1});
    const leaf=new THREE.MeshStandardMaterial({color:id.includes('CONIFER')?0x274b31:0x37643a,roughness:1,side:THREE.DoubleSide});
-   const trunkGeo=new THREE.CylinderGeometry(w*.065,w*.10,h*.78,6,1);
+   const trunkGeo=new THREE.CylinderGeometry(w*.065,w*.10,h*.78,3,1, true);
    trunkGeo.translate(0,h*.39,0);
-   const canopyGeo=new THREE.IcosahedronGeometry(1,0);
+   const canopyGeo=new THREE.OctahedronGeometry(1,0);
    const trunk=new THREE.InstancedMesh(trunkGeo,bark,batch.length);
-   const canopy=new THREE.InstancedMesh(canopyGeo,leaf,batch.length*4);
+   const canopy=new THREE.InstancedMesh(canopyGeo,leaf,batch.length);
    const mat=new THREE.Matrix4(),offset=new THREE.Matrix4();
-   const clusters=[[-.25,.62,-.16],[.28,.73,.15],[-.12,.87,.25],[.1,.97,-.2]];
+   offset.makeTranslation(0,h*.75,0);
+   offset.scale(new THREE.Vector3(w*.60,h*.38,w*.60));
    for(let i=0;i<batch.length;i++){
     trunk.setMatrixAt(i,placements[i]);
-    for(let j=0;j<4;j++){
-     const c=clusters[j];
-     offset.makeTranslation(c[0]*w,c[1]*h,c[2]*w);
-     offset.scale(new THREE.Vector3(w*.38,h*.23,w*.38));
-     mat.multiplyMatrices(placements[i],offset);
-     canopy.setMatrixAt(i*4+j,mat);
-    }
+    mat.multiplyMatrices(placements[i],offset);
+    canopy.setMatrixAt(i,mat);
    }
    for(const mesh of [trunk,canopy]){
     mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
@@ -446,14 +443,9 @@ function animate(){
   const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z,dist=Math.hypot(dx,dz);
   const visible=dist<300+size*.7072;
   if(batch.isLodTree){
-   // Draw complete forest silhouettes with 3D proxy trunks and canopy.
-   // Detailed original-material trees are limited to 5% of nearby instances.
+   // No density thinning: every tree stays visible as a trunk and canopy.
    for(const mesh of batch.proxyMeshes)mesh.visible=visible;
-   for(let k=0;k<batch.lodMeshes.length;k++)
-    for(const mesh of batch.lodMeshes[k]){
-     mesh.visible=visible&&dist<45&&k===0;
-     mesh.count=Math.max(1,Math.ceil(mesh.instanceMatrix.count*.05));
-    }
+   for(const lod of batch.lodMeshes)for(const mesh of lod)mesh.visible=false;
   }else for(const mesh of batch.meshes)mesh.visible=visible;
  }
 
