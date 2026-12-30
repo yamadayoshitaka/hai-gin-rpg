@@ -10,14 +10,14 @@ export function stepWaterVitals(state,{dt,swimming,submerged,rules=SWIM_RULES}){
  let stamina=clamp(state.stamina,rules.maxStamina),hp=clamp(state.hp,100),underwaterSeconds=prev;
  if(hp>0){
   stamina=clamp(stamina+(swimming?-rules.drainPerSecond:rules.recoverPerSecond)*dt,rules.maxStamina);
-  const breathDepleting=submerged||(swimming&&stamina===0);
-  underwaterSeconds=breathDepleting?Math.min(rules.deathSeconds,prev+dt):0;
+  // Breath depends on actual face submersion; exhaustion alone is not drowning.
+  underwaterSeconds=submerged?Math.min(rules.deathSeconds,prev+dt):0;
   if(rules.deathSeconds-underwaterSeconds<1e-8)underwaterSeconds=rules.deathSeconds;
-  if(breathDepleting){
+  if(submerged){
    const from=Math.max(prev,rules.damageStartSeconds),to=Math.min(underwaterSeconds,rules.deathSeconds);
    if(to>from)hp=Math.max(0,hp-100*(to-from)/(rules.deathSeconds-rules.damageStartSeconds));
    if(underwaterSeconds>=rules.deathSeconds)hp=0;
   }
  }
- return {stamina,underwaterSeconds,air:Math.max(0,rules.deathSeconds-underwaterSeconds),hp,drowned:hp===0&&Boolean(submerged||(swimming&&stamina===0)),exhausted:stamina===0};
+ return {stamina,underwaterSeconds,air:Math.max(0,rules.deathSeconds-underwaterSeconds),hp,drowned:hp===0&&Boolean(submerged),exhausted:stamina===0};
 }
