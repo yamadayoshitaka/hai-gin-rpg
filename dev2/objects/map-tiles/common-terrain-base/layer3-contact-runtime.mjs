@@ -1,8 +1,10 @@
 // Base-owned derived layer-3 contact index. Transitional circular trunk collision; not full mesh collision.
 export function createLayer3ContactRuntime(){
 const forestColliderGrid=new Map(),forestColliderCell=12;
+let maxColliderRadius=0;
 function registerForestTrunk(x,z,radius,identity=null){
  if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('invalid layer3 collider');
+ maxColliderRadius=Math.max(maxColliderRadius,radius);
  const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell),key=cx+':'+cz;
  if(!forestColliderGrid.has(key))forestColliderGrid.set(key,[]);
  forestColliderGrid.get(key).push({x,z,radius,identity});
@@ -14,7 +16,8 @@ function resolveForestTrunks(startX,startZ,targetX,targetZ){
   let nx=px+(targetX-startX)/steps,nz=pz+(targetZ-startZ)/steps;
   for(let iteration=0;iteration<2;iteration++){
    const cx=Math.floor(nx/forestColliderCell),cz=Math.floor(nz/forestColliderCell);
-   for(let gx=cx-1;gx<=cx+1;gx++)for(let gz=cz-1;gz<=cz+1;gz++){
+   const reach=Math.max(1,Math.ceil((maxColliderRadius+.35)/forestColliderCell));
+   for(let gx=cx-reach;gx<=cx+reach;gx++)for(let gz=cz-reach;gz<=cz+reach;gz++){
     for(const trunk of forestColliderGrid.get(gx+':'+gz)||[]){
      const dx=nx-trunk.x,dz=nz-trunk.z,min=trunk.radius+.35,dsq=dx*dx+dz*dz;
      if(dsq>=min*min)continue;
