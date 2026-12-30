@@ -1,0 +1,36 @@
+{
+  "source_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+  "review_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+  "original_size": 170223864,
+  "review_size": 28588208,
+  "active_morph_slots": 17,
+  "original_morph_slots": 4125,
+  "scope": "fixed-profile review only; not a replacement for editable original",
+  "equivalence": {
+    "passed": true,
+    "mesh_count": 47,
+    "effective_position_normal_tangent_max_abs_error": 0,
+    "matching_base_attribute_streams": 201,
+    "matching_image_hashes": 10,
+    "materials_textures_indices_nodes_skin_match": true,
+    "source_candidates": [
+      "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+      "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457"
+    ],
+    "scope": "effective base/active morph geometry and material equivalence at tested profile, not future morph endpoint equivalence"
+  },
+  "structural": {
+    "file": "SILVER_REIGN_V10_anatomical_review.glb",
+    "sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+    "accessors": 269,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 17,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "approved": false
+}

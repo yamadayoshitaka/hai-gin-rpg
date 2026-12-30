@@ -1,0 +1,88 @@
+{
+  "source_sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+  "candidate_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+  "checks": {
+    "ContinuousBody": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "new_pair_examples": []
+    },
+    "Hair_R9_back": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 66,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_crown": {
+      "before_pairs": 17,
+      "after_pairs": 15,
+      "new_pairs": 0,
+      "resolved_pairs": 2,
+      "strands": 133,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_fringe_L": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 195,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_fringe_R": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 195,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_nape": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 66,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_side_L": {
+      "before_pairs": 18,
+      "after_pairs": 13,
+      "new_pairs": 0,
+      "resolved_pairs": 5,
+      "strands": 76,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_side_R": {
+      "before_pairs": 11,
+      "after_pairs": 10,
+      "new_pairs": 0,
+      "resolved_pairs": 1,
+      "strands": 75,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_temple_L": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 61,
+      "new_overlap_strands": []
+    },
+    "Hair_R9_temple_R": {
+      "before_pairs": 0,
+      "after_pairs": 0,
+      "new_pairs": 0,
+      "resolved_pairs": 0,
+      "strands": 61,
+      "new_overlap_strands": []
+    }
+  },
+  "method": "Blender BVHTree overlap, exclude shared/welded vertices; no claim of exact volumetric collision certification",
+  "approved": false,
+  "scope": "head and each individual physical hair strand; relative old/new"
+}

@@ -1,0 +1,954 @@
+[
+  {
+    "id": "nose.dorsum_relief",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 590,
+            "minimum_area_ratio": 0.9614401244272961,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 596,
+            "minimum_area_ratio": 0.9308642535771797,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.bridge_narrow",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 1908,
+            "minimum_area_ratio": 0.8963055895210786,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 1908,
+            "minimum_area_ratio": 0.7930832123378844,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.tip_definition",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 1898,
+            "minimum_area_ratio": 0.9512840954198086,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 1898,
+            "minimum_area_ratio": 0.9082581067719403,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.columella",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 226,
+            "minimum_area_ratio": 0.8752183515346006,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 226,
+            "minimum_area_ratio": 0.7562756286048077,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.L.ala_definition",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 815,
+            "minimum_area_ratio": 0.9312456425866386,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 816,
+            "minimum_area_ratio": 0.8686975888170605,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.L.nostril_recess",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 479,
+            "minimum_area_ratio": 0.8501618836643012,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 480,
+            "minimum_area_ratio": 0.7793130927632841,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.L.arch",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.8572068861477089,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.7912870093132859,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.L.groom",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.7291076122602914,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.518117063628772,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.L.shaft",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 1.01348222989672,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 1.02695282020485,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.R.ala_definition",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 815,
+            "minimum_area_ratio": 0.9312418999169138,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 816,
+            "minimum_area_ratio": 0.8686911193910474,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "nose.R.nostril_recess",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 479,
+            "minimum_area_ratio": 0.8501635354909922,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 480,
+            "minimum_area_ratio": 0.7793276982613475,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.R.arch",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.8440968779994832,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.7649851520118437,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.R.groom",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.7261553146605041,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 0.5089389071081291,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "brow.R.shaft",
+    "samples": [
+      {
+        "value": 0,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 0.5,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 1.0143386598590556,
+            "flips": 0
+          }
+        },
+        "passed": true
+      },
+      {
+        "value": 1,
+        "checks": {
+          "ContinuousBody": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_L": {
+            "changed_triangles": 0,
+            "minimum_area_ratio": 1.0,
+            "flips": 0
+          },
+          "Eyebrow_R": {
+            "changed_triangles": 8460,
+            "minimum_area_ratio": 1.0286389925737953,
+            "flips": 0
+          }
+        },
+        "passed": true
+      }
+    ]
+  }
+]

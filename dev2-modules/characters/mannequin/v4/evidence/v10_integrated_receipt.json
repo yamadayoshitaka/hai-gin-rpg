@@ -1,0 +1,1267 @@
+{
+  "source_sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+  "output_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+  "profile": {
+    "purpose": "reference_independent_formative_test",
+    "values": {
+      "eye_lip:eye_left_section": 1.0,
+      "eye_lip:eye_right_section": 1.0,
+      "eye_lip:lip_contact_section": 1.0,
+      "eye_lip:lip_shape_section": 1.0,
+      "nose_brow:nose.dorsum_relief": 0.9,
+      "nose_brow:nose.bridge_narrow": 0.8,
+      "nose_brow:nose.tip_definition": 0.8,
+      "nose_brow:nose.columella": 0.75,
+      "nose_brow:material.nostril": 0.72,
+      "nose_brow:material.alar_crease": 0.62,
+      "nose_brow:material.lip_vermilion": 0.85,
+      "nose_brow:material.upper_lid": 0.7,
+      "nose_brow:material.lower_lid": 0.55,
+      "nose_brow:nose.L.ala_definition": 0.8,
+      "nose_brow:nose.L.nostril_recess": 0.65,
+      "nose_brow:brow.L.arch": 0.85,
+      "nose_brow:brow.L.groom": 0.8,
+      "nose_brow:brow.L.shaft": 0.9,
+      "nose_brow:material.L.brow_skin": 0.9,
+      "nose_brow:material.L.brow_hair": 0.65,
+      "nose_brow:nose.R.ala_definition": 0.8,
+      "nose_brow:nose.R.nostril_recess": 0.65,
+      "nose_brow:brow.R.arch": 0.85,
+      "nose_brow:brow.R.groom": 0.8,
+      "nose_brow:brow.R.shaft": 0.9,
+      "nose_brow:material.R.brow_skin": 0.9,
+      "nose_brow:material.R.brow_hair": 0.65,
+      "hair_section:section_strength": 1.0,
+      "hair_section:root_strength": 1.0,
+      "hair_section:root_taper": 0.7,
+      "hair_section:broad_width_ratio": 0.7,
+      "hair_section:maximum_aspect": 5.5,
+      "hair_section:part_shadow": 0.18,
+      "hair_section:root_spread_mm": 0.0,
+      "depth_material:skin.pore_strength": 0.48,
+      "depth_material:skin.roughness_variation": 0.45,
+      "depth_material:skin.tzone_smoothness": 0.34,
+      "depth_material:eye.roughness_factor": 0.76,
+      "depth_material:eye.clearcoat": 0.18,
+      "depth_material:eye.specular": 0.24,
+      "depth_material:L.iris.pupil_ratio": 0.32,
+      "depth_material:L.iris.contrast": 0.68,
+      "depth_material:L.iris.limbus": 0.55,
+      "depth_material:L.iris.tint": 0.15,
+      "depth_material:L.sclera.redness": 0.12,
+      "depth_material:R.iris.pupil_ratio": 0.32,
+      "depth_material:R.iris.contrast": 0.68,
+      "depth_material:R.iris.limbus": 0.55,
+      "depth_material:R.iris.tint": 0.15,
+      "depth_material:R.sclera.redness": 0.12
+    }
+  },
+  "catalogue_count": 6421,
+  "new_v10_counts": {
+    "eye_lip": 4,
+    "nose_brow": 23,
+    "hair_section": 7,
+    "depth_material": 16
+  },
+  "executed_stages": [
+    "eye_lip",
+    "nose_brow",
+    "hair_section",
+    "depth_material"
+  ],
+  "stages": {
+    "eye_lip": {
+      "source_sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+      "output_sha256": "30df992dd38e04efaaa85d6a0df6bf8e3d4e6a45dc1413018375e9f6bf99b54f",
+      "profile": {
+        "eye_left_section": 1.0,
+        "eye_right_section": 1.0,
+        "lip_contact_section": 1.0,
+        "lip_shape_section": 1.0
+      },
+      "checks": {
+        "ContinuousBody": {
+          "minimum_area_ratio": 0.36564266931594375,
+          "reversals": 0,
+          "max_movement_mm": 1.5622160700577437
+        },
+        "Lashes_lower_L": {
+          "minimum_area_ratio": 0.9986335955819977,
+          "reversals": 0,
+          "max_movement_mm": 1.4943135331466928
+        },
+        "Lashes_lower_R": {
+          "minimum_area_ratio": 0.9983594270785355,
+          "reversals": 0,
+          "max_movement_mm": 1.4981689240332872
+        },
+        "Lashes_upper_L": {
+          "minimum_area_ratio": 0.9948607923093445,
+          "reversals": 0,
+          "max_movement_mm": 2.060934828573778
+        },
+        "Lashes_upper_R": {
+          "minimum_area_ratio": 0.9887228084656705,
+          "reversals": 0,
+          "max_movement_mm": 1.8949958576997037
+        }
+      },
+      "eyes": {
+        "L": {
+          "before": {
+            "width_mm": 26.291182904969897,
+            "max_height_mm": 7.6143097603553755,
+            "left_end_band_mm": 5.248528489806416,
+            "right_end_band_mm": 5.395529606252213,
+            "area_mm2": 155.38274089584823
+          },
+          "after": {
+            "width_mm": 26.291182904969897,
+            "max_height_mm": 8.10838393965585,
+            "left_end_band_mm": 3.4005500993453057,
+            "right_end_band_mm": 3.2486607923915742,
+            "area_mm2": 132.12407260514854
+          }
+        },
+        "R": {
+          "before": {
+            "width_mm": 26.291185291484,
+            "max_height_mm": 7.6143097603553755,
+            "left_end_band_mm": 5.3955296062522375,
+            "right_end_band_mm": 5.248528489806491,
+            "area_mm2": 155.34737310178826
+          },
+          "after": {
+            "width_mm": 26.291185291484,
+            "max_height_mm": 8.108383939656294,
+            "left_end_band_mm": 3.248660792391611,
+            "right_end_band_mm": 3.409746196969679,
+            "area_mm2": 132.15946649689755
+          }
+        }
+      },
+      "oral_visibility": {
+        "before": {
+          "front_visible_tooth_sample_count": 1741,
+          "front_visible_tooth_area_mm2": 17.410000000036636,
+          "oral_opening_sample_count": 2189,
+          "oral_opening_area_mm2": 21.89000000004606,
+          "sampling_pitch_mm": [
+            0.1999999999999988,
+            0.050000000000105516
+          ]
+        },
+        "after": {
+          "front_visible_tooth_sample_count": 165,
+          "front_visible_tooth_area_mm2": 1.650000000003472,
+          "oral_opening_sample_count": 207,
+          "oral_opening_area_mm2": 2.070000000004356,
+          "sampling_pitch_mm": [
+            0.1999999999999988,
+            0.050000000000105516
+          ]
+        }
+      },
+      "oral_exterior": {
+        "coarse": {},
+        "exact": {},
+        "unresolved_rays": []
+      },
+      "lash_attachment": {
+        "Lashes_lower_L": {
+          "strand_count": 24,
+          "follicle_max_shift_mm": 1.4916658088764754,
+          "max_z_clearance_correction_mm": 1.2281655639967692,
+          "nonroot_front_visible_fraction": 1.0
+        },
+        "Lashes_lower_R": {
+          "strand_count": 24,
+          "follicle_max_shift_mm": 1.4949427097235013,
+          "max_z_clearance_correction_mm": 1.3572521658342107,
+          "nonroot_front_visible_fraction": 1.0
+        },
+        "Lashes_upper_L": {
+          "strand_count": 90,
+          "follicle_max_shift_mm": 2.0604881649455153,
+          "max_z_clearance_correction_mm": 1.4606575790840626,
+          "nonroot_front_visible_fraction": 1.0
+        },
+        "Lashes_upper_R": {
+          "strand_count": 90,
+          "follicle_max_shift_mm": 1.894483909314853,
+          "max_z_clearance_correction_mm": 1.543572597985765,
+          "nonroot_front_visible_fraction": 1.0
+        }
+      },
+      "structure": {
+        "file": "eye_lip.glb",
+        "sha256": "30df992dd38e04efaaa85d6a0df6bf8e3d4e6a45dc1413018375e9f6bf99b54f",
+        "accessors": 4606,
+        "meshes": 47,
+        "vertices": 222161,
+        "triangles": 383236,
+        "morph_target_mesh_slots": 4113,
+        "bones": 163,
+        "skin_weight_max_error": 1.7881393432617188e-07,
+        "errors": [],
+        "approved": false
+      },
+      "approved": false,
+      "reference_images_used": false,
+      "limitations": [
+        "No retopology; old indexed topology and morph definitions retained.",
+        "Front sampled aperture/exposure, not complete self-intersection or animated lip-contact proof.",
+        "No resemblance metric."
+      ]
+    },
+    "nose_brow": {
+      "source_sha256": "30df992dd38e04efaaa85d6a0df6bf8e3d4e6a45dc1413018375e9f6bf99b54f",
+      "output_sha256": "b610b0613ed6d5ab8f7075b176c91ab945b69fd7c89e14173d299de850a26522",
+      "profile": {
+        "nose.dorsum_relief": 0.9,
+        "nose.bridge_narrow": 0.8,
+        "nose.tip_definition": 0.8,
+        "nose.columella": 0.75,
+        "material.nostril": 0.72,
+        "material.alar_crease": 0.62,
+        "material.lip_vermilion": 0.85,
+        "material.upper_lid": 0.7,
+        "material.lower_lid": 0.55,
+        "nose.L.ala_definition": 0.8,
+        "nose.L.nostril_recess": 0.65,
+        "brow.L.arch": 0.85,
+        "brow.L.groom": 0.8,
+        "brow.L.shaft": 0.9,
+        "material.L.brow_skin": 0.9,
+        "material.L.brow_hair": 0.65,
+        "nose.R.ala_definition": 0.8,
+        "nose.R.nostril_recess": 0.65,
+        "brow.R.arch": 0.85,
+        "brow.R.groom": 0.8,
+        "brow.R.shaft": 0.9,
+        "material.R.brow_skin": 0.9,
+        "material.R.brow_hair": 0.65
+      },
+      "geometry_checks": {
+        "ContinuousBody": {
+          "changed_triangles": 3882,
+          "minimum_area_ratio": 0.8174880411354493,
+          "flips": 0
+        },
+        "Eyebrow_L": {
+          "changed_triangles": 8460,
+          "minimum_area_ratio": 0.6282894773311328,
+          "flips": 0
+        },
+        "Eyebrow_R": {
+          "changed_triangles": 8460,
+          "minimum_area_ratio": 0.6209326915056133,
+          "flips": 0
+        }
+      },
+      "brows": {
+        "L": {
+          "strands": 235,
+          "root_max_shift_mm": 2.102974113385724,
+          "root_attachment_error_mm": 0.0,
+          "min_nonroot_center_clearance_mm": 0.07820370919786601,
+          "average_planar_length_before_mm": 2.0017827657338203,
+          "average_planar_length_after_mm": 2.3417620251229088,
+          "max_cross_section_radius_increase_percent": 31.499999999999993,
+          "outer_tail_root_thickness_factor_at_endpoint": 0.42200000000000004
+        },
+        "R": {
+          "strands": 235,
+          "root_max_shift_mm": 2.2569382834997347,
+          "root_attachment_error_mm": 0.0,
+          "min_nonroot_center_clearance_mm": 0.07922211187955108,
+          "average_planar_length_before_mm": 1.9991037630005442,
+          "average_planar_length_after_mm": 2.3379449509927053,
+          "max_cross_section_radius_increase_percent": 31.499999999999993,
+          "outer_tail_root_thickness_factor_at_endpoint": 0.42200000000000004
+        }
+      },
+      "nose_sections": {
+        "x_mm": [
+          0.0,
+          2.0,
+          4.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ],
+        "y_mm": [
+          1522.0,
+          1524.0,
+          1528.0,
+          1532.0,
+          1538.0,
+          1544.0,
+          1551.0,
+          1559.0,
+          1566.0
+        ],
+        "front_depth_before_mm": [
+          [
+            155.29827635311614,
+            154.7660273163818,
+            150.96262498930102,
+            147.95043501676432,
+            145.25160641609745,
+            144.23497061983028,
+            143.40024914488626,
+            141.19198642820626,
+            138.8231207832025
+          ],
+          [
+            158.10408883274124,
+            157.52401131753453,
+            155.56303887857808,
+            148.18205129785116,
+            145.1778321775032,
+            145.5939292270612,
+            145.9552742305687,
+            142.4053971681982,
+            138.94322090699288
+          ],
+          [
+            160.06097793709313,
+            159.68559741045019,
+            158.46238402759678,
+            156.91501010551053,
+            154.9996707945148,
+            152.44445918152206,
+            148.9791379695738,
+            143.76270181584513,
+            138.97758499725083
+          ],
+          [
+            160.53867182913746,
+            160.01234854128398,
+            158.98892427645868,
+            157.31056944244307,
+            155.0664357554286,
+            152.35720416041653,
+            148.07420028600922,
+            141.7425557116774,
+            138.919208993819
+          ],
+          [
+            158.38192436031693,
+            157.56084590878788,
+            156.28516275964645,
+            154.31796540176526,
+            151.64965364786232,
+            147.7632277210244,
+            143.34711362875245,
+            140.9803647817694,
+            139.13008724998258
+          ],
+          [
+            154.09872103666345,
+            153.24198737837335,
+            151.7450903129129,
+            149.43817083295997,
+            146.72341461321304,
+            143.94944655348246,
+            141.1493400547498,
+            139.05663280733427,
+            137.35327526775748
+          ],
+          [
+            149.10148209065093,
+            148.64546749751742,
+            147.39934614515542,
+            145.17278099883904,
+            142.24536355912926,
+            139.07352972042418,
+            135.86626895859578,
+            133.4707984656785,
+            131.92699824573455
+          ],
+          [
+            145.24060580880698,
+            144.58248396924193,
+            143.0173341618611,
+            140.6568559945527,
+            137.63597561107065,
+            133.73825053729763,
+            131.31054634795046,
+            130.39364307472422,
+            130.16989320255382
+          ],
+          [
+            143.43239410101802,
+            142.54983501117263,
+            141.34109344878178,
+            139.58607957599702,
+            137.17525727738678,
+            134.7965834217926,
+            133.16552970023767,
+            132.5695658064835,
+            132.30103756196667
+          ]
+        ],
+        "front_depth_after_mm": [
+          [
+            155.3486681262864,
+            154.7804882223492,
+            150.8838853686986,
+            147.4213257728133,
+            144.81545738364414,
+            144.2108278600624,
+            143.44006503284345,
+            140.9618200859546,
+            138.7205365842517
+          ],
+          [
+            158.27563573354635,
+            157.60751273944916,
+            155.5033061313982,
+            147.5709733651617,
+            144.8153434445003,
+            145.8643096563502,
+            146.1707277071462,
+            141.64270015585268,
+            138.61702713290694
+          ],
+          [
+            160.75452738363091,
+            160.10578927286622,
+            158.47700812833068,
+            156.85954218539956,
+            155.34807034185033,
+            153.13341668570996,
+            149.33574273217027,
+            141.12207829945675,
+            138.22889533577506
+          ],
+          [
+            161.60576724835826,
+            160.73370572172954,
+            159.08180232909945,
+            157.06919870247748,
+            155.01846566749467,
+            152.48935583653864,
+            148.1222525534125,
+            140.30969172436366,
+            138.26675546488983
+          ],
+          [
+            157.98981739338797,
+            157.12455759187546,
+            155.80702841476702,
+            153.88833311843604,
+            151.31414790956225,
+            147.51424760825017,
+            143.3000582725968,
+            140.96260838947288,
+            139.12138854992153
+          ],
+          [
+            154.73214629965358,
+            153.60151528202854,
+            151.54467076310792,
+            148.86363505342038,
+            146.1689530206429,
+            143.5379363776803,
+            140.97429720670232,
+            139.0163191893986,
+            137.3496496559984
+          ],
+          [
+            150.80959414208579,
+            149.80243822815268,
+            147.2236455780103,
+            144.29876541860148,
+            141.34656525216465,
+            138.6029407031386,
+            135.6962496267928,
+            133.4476221508551,
+            131.9255418976469
+          ],
+          [
+            146.9017612693002,
+            145.5983635462671,
+            142.798375348902,
+            139.72604879654975,
+            136.9164728221056,
+            133.40189745301993,
+            131.2765047151119,
+            130.39210908968386,
+            130.16987994801843
+          ],
+          [
+            144.02606332270304,
+            142.83879289017176,
+            141.20696059273624,
+            139.1144213665268,
+            136.76245961513763,
+            134.6285043468487,
+            133.13968515974182,
+            132.5671660644968,
+            132.30100868904188
+          ]
+        ],
+        "maximum_sample_depth_delta_mm": 2.6406235163883878,
+        "ridge_relief_center_to_8mm_before_at_1551_mm": 6.856118531521673,
+        "ridge_relief_center_to_8mm_after_at_1551_mm": 9.463028889921134,
+        "alar_relief_10mm_to_14mm_before_at_1528_mm": 8.68175736567693,
+        "alar_relief_10mm_to_14mm_after_at_1528_mm": 12.011338386253215
+      },
+      "materials": {
+        "mask_counts": {
+          "material.nostril": {
+            "mask_pixels": 352,
+            "peak_mask": 0.8123466372489929
+          },
+          "material.alar_crease": {
+            "mask_pixels": 802,
+            "peak_mask": 0.9272599220275879
+          },
+          "material.upper_lid": {
+            "mask_pixels": 9126,
+            "peak_mask": 0.998485803604126
+          },
+          "material.lower_lid": {
+            "mask_pixels": 7494,
+            "peak_mask": 0.9972116947174072
+          },
+          "material.L.brow_skin": {
+            "mask_pixels": 1805,
+            "peak_mask": 0.9600514769554138
+          },
+          "material.R.brow_skin": {
+            "mask_pixels": 1747,
+            "peak_mask": 0.9399423599243164
+          },
+          "material.lip_vermilion": {
+            "mask_pixels": 7572,
+            "peak_mask": 1.0
+          }
+        },
+        "changed_texture_pixels": 29780,
+        "brow_material_clones": {
+          "L": {
+            "before": [
+              0.04500000178813934,
+              0.03799999877810478,
+              0.03099999949336052,
+              1
+            ],
+            "after": [
+              0.03213000127673149,
+              0.02663799914345145,
+              0.02152949964813888,
+              1
+            ]
+          },
+          "R": {
+            "before": [
+              0.04500000178813934,
+              0.03799999877810478,
+              0.03099999949336052,
+              1
+            ],
+            "after": [
+              0.03213000127673149,
+              0.02663799914345145,
+              0.02152949964813888,
+              1
+            ]
+          }
+        },
+        "lip_measurement": {
+          "sampled_x_mm": [
+            -20.8,
+            -20.106666666666666,
+            -19.41333333333333,
+            -18.72,
+            -18.026666666666667,
+            -17.333333333333332,
+            -16.639999999999997,
+            -15.946666666666665,
+            -15.253333333333332,
+            -14.56,
+            -13.866666666666665,
+            -13.173333333333332,
+            -12.479999999999999,
+            -11.786666666666665,
+            -11.093333333333332,
+            -10.4,
+            -9.706666666666665,
+            -9.013333333333332,
+            -8.319999999999999,
+            -7.626666666666665,
+            -6.933333333333333,
+            -6.239999999999999,
+            -5.546666666666665,
+            -4.853333333333331,
+            -4.159999999999997,
+            -3.4666666666666663,
+            -2.7733333333333325,
+            -2.0799999999999983,
+            -1.3866666666666645,
+            -0.6933333333333305,
+            0.0,
+            0.693333333333334,
+            1.386666666666668,
+            2.080000000000002,
+            2.773333333333336,
+            3.4666666666666663,
+            4.16,
+            4.853333333333334,
+            5.546666666666669,
+            6.240000000000003,
+            6.933333333333333,
+            7.626666666666667,
+            8.32,
+            9.013333333333335,
+            9.706666666666669,
+            10.400000000000002,
+            11.093333333333337,
+            11.786666666666667,
+            12.480000000000006,
+            13.173333333333336,
+            13.866666666666665,
+            14.560000000000004,
+            15.253333333333334,
+            15.94666666666667,
+            16.64,
+            17.333333333333332,
+            18.02666666666667,
+            18.72,
+            19.413333333333338,
+            20.10666666666667,
+            20.8
+          ],
+          "groove_y_mm": [
+            1497.965267998039,
+            1498.1942993878113,
+            1498.3943564981626,
+            1498.4669942986507,
+            1498.4791059068614,
+            1498.4799759104903,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4799759104903,
+            1498.4791781753986,
+            1498.4694597724629,
+            1498.4259049122445,
+            1498.3541191772727,
+            1498.3113620521463,
+            1498.3113620521463,
+            1498.3541191772727,
+            1498.4259049122445,
+            1498.4694356829502,
+            1498.4783563507947,
+            1498.4694356829502,
+            1498.4259049122445,
+            1498.3540950877602,
+            1498.3105161380297,
+            1498.3000000000025,
+            1498.2894838619752,
+            1498.2459290017568,
+            1498.1749169123643,
+            1498.1410804550821,
+            1498.1749169123643,
+            1498.2459290017568,
+            1498.2894838619752,
+            1498.3000000000025,
+            1498.3105161380297,
+            1498.3540950877602,
+            1498.4259049122445,
+            1498.4694356829502,
+            1498.4783563507947,
+            1498.4694356829502,
+            1498.4259049122445,
+            1498.3541191772727,
+            1498.3113620521463,
+            1498.3113620521463,
+            1498.3541191772727,
+            1498.4259049122445,
+            1498.4694597724629,
+            1498.4791781753986,
+            1498.4799759104903,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4800000000025,
+            1498.4799759104903,
+            1498.4791059068614,
+            1498.4669942986507,
+            1498.3943564981626,
+            1498.1942993878113,
+            1497.965267998039
+          ],
+          "median_valley_depth_mm": 2.0381166433804863,
+          "method": "actual front-ray surface groove; continuous tapered UV envelope"
+        },
+        "material_channels": "Skin_Atlas baseColor image and Eyebrow L/R baseColorFactor only; no iris, normal or roughness edits"
+      },
+      "structure": {
+        "file": "nose_brow.glb",
+        "sha256": "b610b0613ed6d5ab8f7075b176c91ab945b69fd7c89e14173d299de850a26522",
+        "accessors": 4609,
+        "meshes": 47,
+        "vertices": 222161,
+        "triangles": 383236,
+        "morph_target_mesh_slots": 4116,
+        "bones": 163,
+        "skin_weight_max_error": 1.7881393432617188e-07,
+        "errors": [],
+        "approved": false
+      },
+      "binary_prefix_unchanged": true,
+      "approved": false,
+      "reference_images_used": false,
+      "image_regression_started": false,
+      "limits": [
+        "existing topology retained, no new nasal cavity cut",
+        "projected anatomical samples and local triangle guards only, no full self-intersection certification",
+        "visual improvement needs human render comparison, not a likeness score"
+      ]
+    },
+    "hair_section": {
+      "output_sha256": "1c1a3f16564fd7ed63b268d03533c840c2bee45931996ad3dd5ffe35c36dee4a",
+      "source_sha256": "b610b0613ed6d5ab8f7075b176c91ab945b69fd7c89e14173d299de850a26522",
+      "profile": {
+        "section_strength": 1.0,
+        "root_strength": 1.0,
+        "root_taper": 0.7,
+        "broad_width_ratio": 0.7,
+        "maximum_aspect": 5.5,
+        "part_shadow": 0.18,
+        "root_spread_mm": 0.0
+      },
+      "geometry": {
+        "Hair_R9_back": {
+          "strands": 66,
+          "old_root_distance_mm": [
+            2.1220951242676613,
+            2.336011559694648,
+            3.236825459283714,
+            4.010282828636576,
+            4.4762244904205915
+          ],
+          "new_root_distance_mm": [
+            3.469446951953614e-15,
+            1.2173676128502642e-14,
+            4.869271710827659e-14,
+            2.5871496756164954e-13,
+            4.749730215254803e-13
+          ],
+          "old_section_aspect": [
+            1.1943334469856661,
+            1.5382764852844808,
+            3.1863903333979406,
+            8.407327808346322,
+            9.201490009843273
+          ],
+          "new_section_aspect": [
+            1.1943334469856661,
+            1.5382764852844808,
+            2.6166599151236523,
+            5.499999999999997,
+            5.50000000000035
+          ],
+          "old_broad_rings_gt8": 269,
+          "new_broad_rings_gt8": 0,
+          "guarded_distal_rings": 0,
+          "min_triangle_area_ratio_vs_original": 0.5806678466294521,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 4.4762244904205915,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_crown": {
+          "strands": 133,
+          "old_root_distance_mm": [
+            4.074447673320084,
+            4.329207055503673,
+            5.155988711349395,
+            5.880023377322981,
+            6.712210960321861
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            9.932130464591044e-15,
+            4.849669161010092e-14,
+            2.503108501471111e-13,
+            4.564136255741982e-13
+          ],
+          "old_section_aspect": [
+            1.188688018113659,
+            1.53828189899844,
+            2.8721597501010088,
+            7.26894678927011,
+            22.977675805226493
+          ],
+          "new_section_aspect": [
+            1.188688018113659,
+            1.5382817330295375,
+            2.3561444258374817,
+            5.280707055480846,
+            10.377014879779644
+          ],
+          "old_broad_rings_gt8": 90,
+          "new_broad_rings_gt8": 1,
+          "guarded_distal_rings": 11,
+          "min_triangle_area_ratio_vs_original": 0.5788869256237836,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.712210960321861,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_fringe_L": {
+          "strands": 195,
+          "old_root_distance_mm": [
+            0.7836291171658663,
+            1.96052291099135,
+            5.294644908056478,
+            6.265780518892958,
+            6.540211642402872
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            1.4304896245381993e-14,
+            6.546139416680337e-14,
+            2.5438405243138007e-13,
+            4.863293474929362e-13
+          ],
+          "old_section_aspect": [
+            1.1063367993714417,
+            1.538392479714079,
+            3.011151615426956,
+            6.889117992146945,
+            11.835814280267178
+          ],
+          "new_section_aspect": [
+            1.1063367993714417,
+            1.538392479714079,
+            2.404244653184453,
+            5.012263005876541,
+            5.500000000000717
+          ],
+          "old_broad_rings_gt8": 292,
+          "new_broad_rings_gt8": 0,
+          "guarded_distal_rings": 0,
+          "min_triangle_area_ratio_vs_original": 0.48877168111727415,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.576798036667858,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_fringe_R": {
+          "strands": 195,
+          "old_root_distance_mm": [
+            0.7836604965313898,
+            1.8858705047530233,
+            5.284792157442305,
+            6.258886074552596,
+            6.540060703696547
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            1.1796119636642296e-14,
+            5.419449386414209e-14,
+            2.5834178075811976e-13,
+            4.723674640779292e-13
+          ],
+          "old_section_aspect": [
+            1.116326474442363,
+            1.5384183488822096,
+            3.0244433559662993,
+            6.966073063215956,
+            12.158102842464773
+          ],
+          "new_section_aspect": [
+            1.116326474442363,
+            1.5384183488822096,
+            2.4042409888391685,
+            5.020809849196465,
+            5.5000000000006395
+          ],
+          "old_broad_rings_gt8": 307,
+          "new_broad_rings_gt8": 0,
+          "guarded_distal_rings": 0,
+          "min_triangle_area_ratio_vs_original": 0.5046256576313723,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.577003653674524,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_nape": {
+          "strands": 66,
+          "old_root_distance_mm": [
+            0.7836338423778518,
+            0.7944916809051956,
+            1.5702345667174467,
+            2.164709063229271,
+            2.8702576270757088
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            9.065765980967908e-15,
+            5.838007201653137e-14,
+            2.5303597790805593e-13,
+            2.7888247071549123e-13
+          ],
+          "old_section_aspect": [
+            1.4619065501615698,
+            1.5383817368952648,
+            4.533423065919249,
+            11.73576063615459,
+            12.97220226340066
+          ],
+          "new_section_aspect": [
+            1.4619065501615698,
+            1.5383817368952648,
+            3.3026908215914625,
+            5.500000000000094,
+            11.229873667677305
+          ],
+          "old_broad_rings_gt8": 622,
+          "new_broad_rings_gt8": 2,
+          "guarded_distal_rings": 7,
+          "min_triangle_area_ratio_vs_original": 0.41710309440651905,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 2.8702576270757088,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_side_L": {
+          "strands": 76,
+          "old_root_distance_mm": [
+            0.783658952150062,
+            1.0478257599115455,
+            2.525239871812676,
+            4.161405250354445,
+            6.02080893936244
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            8.955064043046107e-15,
+            6.745999829314317e-14,
+            2.4248925493354436e-13,
+            2.623278184359913e-13
+          ],
+          "old_section_aspect": [
+            1.2066817128646257,
+            1.5383507780030634,
+            3.913114039514109,
+            10.307121481643863,
+            14.840543778575991
+          ],
+          "new_section_aspect": [
+            1.2066817128646257,
+            1.5383507780030634,
+            2.9926204800526657,
+            5.500000000000029,
+            11.529504244355772
+          ],
+          "old_broad_rings_gt8": 492,
+          "new_broad_rings_gt8": 2,
+          "guarded_distal_rings": 25,
+          "min_triangle_area_ratio_vs_original": 0.41802220329074763,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.02080893936244,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_side_R": {
+          "strands": 75,
+          "old_root_distance_mm": [
+            0.7836521108776174,
+            0.9652512897024874,
+            2.2370344766991144,
+            3.5981599805277713,
+            5.614505631466581
+          ],
+          "new_root_distance_mm": [
+            3.469446951953614e-15,
+            6.938893903907228e-15,
+            4.2207643840401624e-14,
+            2.381058058050187e-13,
+            2.579785197273824e-13
+          ],
+          "old_section_aspect": [
+            1.189823454170834,
+            1.5383105210946275,
+            3.8512544268935605,
+            10.198369709291194,
+            15.002225124755187
+          ],
+          "new_section_aspect": [
+            1.189823454170834,
+            1.5383105210946275,
+            2.970822838431572,
+            5.5000000000000435,
+            12.025189920357791
+          ],
+          "old_broad_rings_gt8": 420,
+          "new_broad_rings_gt8": 9,
+          "guarded_distal_rings": 50,
+          "min_triangle_area_ratio_vs_original": 0.4246956175457385,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 5.614505631466581,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_temple_L": {
+          "strands": 61,
+          "old_root_distance_mm": [
+            0.7836214282336811,
+            1.3059460799427043,
+            2.9278564686491784,
+            5.360889147362163,
+            6.073833313448629
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            1.4304896245381993e-14,
+            5.003707553108401e-14,
+            2.4943851800766487e-13,
+            4.797882622604313e-13
+          ],
+          "old_section_aspect": [
+            1.1994597475833937,
+            1.5383137417878656,
+            3.470270731968962,
+            9.374035360530012,
+            12.525053558267203
+          ],
+          "new_section_aspect": [
+            1.1994597475833937,
+            1.5383137417878656,
+            2.760693701852159,
+            5.5000000000000115,
+            5.656475800507819
+          ],
+          "old_broad_rings_gt8": 257,
+          "new_broad_rings_gt8": 0,
+          "guarded_distal_rings": 0,
+          "min_triangle_area_ratio_vs_original": 0.4444104837372374,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.073833313448629,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        },
+        "Hair_R9_temple_R": {
+          "strands": 61,
+          "old_root_distance_mm": [
+            0.7836903363001919,
+            1.1149769117571804,
+            3.1798008933910507,
+            5.338258799986352,
+            6.150440535578215
+          ],
+          "new_root_distance_mm": [
+            0.0,
+            1.3877787807814457e-14,
+            6.397344083151129e-14,
+            2.4019500181425535e-13,
+            2.8886141113097297e-13
+          ],
+          "old_section_aspect": [
+            1.1954313002028476,
+            1.5382567019788342,
+            3.469619748689006,
+            9.16777759308208,
+            12.75523623643636
+          ],
+          "new_section_aspect": [
+            1.1954313002028476,
+            1.5382567019788347,
+            2.759536827386592,
+            5.500000000000014,
+            5.76042926806803
+          ],
+          "old_broad_rings_gt8": 273,
+          "new_broad_rings_gt8": 0,
+          "guarded_distal_rings": 0,
+          "min_triangle_area_ratio_vs_original": 0.4302142643930886,
+          "reversed_triangles_vs_original": 0,
+          "maximum_move_mm": 6.150440535578215,
+          "seam_gap_mm": 0.0,
+          "new_zero_area_count": 0,
+          "old_zero_area_count": 0
+        }
+      },
+      "hair_albedo_changed_pixels": 153130,
+      "structure": {
+        "file": "hair_section.glb",
+        "sha256": "1c1a3f16564fd7ed63b268d03533c840c2bee45931996ad3dd5ffe35c36dee4a",
+        "accessors": 4627,
+        "meshes": 47,
+        "vertices": 222161,
+        "triangles": 383236,
+        "morph_target_mesh_slots": 4125,
+        "bones": 163,
+        "skin_weight_max_error": 1.7881393432617188e-07,
+        "errors": [],
+        "approved": false
+      },
+      "serialized_geometry": {
+        "Hair_R9_back": {
+          "max_root_distance_mm": 9.637407304061745e-08,
+          "broad_rings_gt8": 0
+        },
+        "Hair_R9_crown": {
+          "max_root_distance_mm": 2.25020016546371e-07,
+          "broad_rings_gt8": 1
+        },
+        "Hair_R9_fringe_L": {
+          "max_root_distance_mm": 1.753501910628932e-07,
+          "broad_rings_gt8": 0
+        },
+        "Hair_R9_fringe_R": {
+          "max_root_distance_mm": 1.8028375281713817e-07,
+          "broad_rings_gt8": 0
+        },
+        "Hair_R9_nape": {
+          "max_root_distance_mm": 6.853089648809518e-08,
+          "broad_rings_gt8": 2
+        },
+        "Hair_R9_side_L": {
+          "max_root_distance_mm": 2.0134883815229597e-07,
+          "broad_rings_gt8": 2
+        },
+        "Hair_R9_side_R": {
+          "max_root_distance_mm": 1.632354213035562e-07,
+          "broad_rings_gt8": 9
+        },
+        "Hair_R9_temple_L": {
+          "max_root_distance_mm": 2.481402999400805e-07,
+          "broad_rings_gt8": 0
+        },
+        "Hair_R9_temple_R": {
+          "max_root_distance_mm": 1.7707788408277047e-07,
+          "broad_rings_gt8": 0
+        }
+      },
+      "old_binary_identical": true,
+      "all_old_bindings_preserved": true,
+      "approved": false,
+      "reference_images_used": false,
+      "limitations": [
+        "sampled triangle checks relative to original, not global fiber intersections",
+        "morph field evaluated at supplied base/profile; legacy arbitrary combinations need revalidation"
+      ]
+    },
+    "depth_material": {
+      "source_sha256": "1c1a3f16564fd7ed63b268d03533c840c2bee45931996ad3dd5ffe35c36dee4a",
+      "output_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+      "profile": {
+        "skin.pore_strength": 0.48,
+        "skin.roughness_variation": 0.45,
+        "skin.tzone_smoothness": 0.34,
+        "eye.roughness_factor": 0.76,
+        "eye.clearcoat": 0.18,
+        "eye.specular": 0.24,
+        "L.iris.pupil_ratio": 0.32,
+        "L.iris.contrast": 0.68,
+        "L.iris.limbus": 0.55,
+        "L.iris.tint": 0.15,
+        "L.sclera.redness": 0.12,
+        "R.iris.pupil_ratio": 0.32,
+        "R.iris.contrast": 0.68,
+        "R.iris.limbus": 0.55,
+        "R.iris.tint": 0.15,
+        "R.sclera.redness": 0.12
+      },
+      "skin": {
+        "face_mask_texels": 278758,
+        "normal_changed_texels": 308958,
+        "roughness_changed_texels": 177259,
+        "normal_outside_mask_delta": 0,
+        "normal_max_channel_delta": 8,
+        "roughness_max_channel_delta": 10
+      },
+      "eye": {
+        "L": {
+          "centre_px": [
+            294.0,
+            726.5
+          ],
+          "radii_px": [
+            123.5,
+            127.0
+          ],
+          "old_pupil_radius_ratio": 0.32445005220486833,
+          "new_pupil_radius_ratio": 0.32,
+          "changed_texels": 90846,
+          "outside_support_changed": 0
+        },
+        "R": {
+          "centre_px": [
+            720.5,
+            305.0
+          ],
+          "radii_px": [
+            125.0,
+            125.5
+          ],
+          "old_pupil_radius_ratio": 0.32319710602567653,
+          "new_pupil_radius_ratio": 0.32,
+          "changed_texels": 90848,
+          "outside_support_changed": 0
+        }
+      },
+      "structure": {
+        "file": "depth_material.glb",
+        "sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+        "accessors": 4627,
+        "meshes": 47,
+        "vertices": 222161,
+        "triangles": 383236,
+        "morph_target_mesh_slots": 4125,
+        "bones": 163,
+        "skin_weight_max_error": 1.7881393432617188e-07,
+        "errors": [],
+        "approved": false
+      },
+      "geometry_changed": false,
+      "old_binary_prefix_identical": true,
+      "scope": "UV texture and optical material only; no shape or original portrait fitting",
+      "reference_images_used": false,
+      "approved": false
+    }
+  },
+  "structural": {
+    "file": "V10_editable.glb",
+    "sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+    "accessors": 4627,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 4125,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "approved": false,
+  "reference_images_used": false,
+  "image_regression_started": false,
+  "limitations": [
+    "Registered numeric route only: no all-ID image residual optimizer",
+    "New corrective section geometry uses legacy deformed input; arbitrary combinations can be rejected",
+    "Original distinct neutral input retained"
+  ]
+}

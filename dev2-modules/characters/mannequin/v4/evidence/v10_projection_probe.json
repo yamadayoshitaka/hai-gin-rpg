@@ -1,0 +1,50 @@
+{
+  "target_sha256": "78037333a425440e4691e5b897e80f64161eda382c426cce5faa794ddc4c8e91",
+  "key": "depth_material:eye.roughness_factor",
+  "focus": "eyes",
+  "views": [
+    0.0
+  ],
+  "observation": "appearance_requires_actual_render",
+  "baseline_value": 0.35,
+  "proposed_value": 0.725,
+  "measured_residual_improvement": 0.004502121126279235,
+  "trials": [
+    {
+      "value": 0.25,
+      "residual_by_yaw": {
+        "0.0": 0.006342992652207613
+      },
+      "mean_roi_rmse": 0.006342992652207613,
+      "candidate_sha256": "21f6eab2577a6ac9e42a04acf53d7b86c70aeb60dab96aa955214eb2de51627f",
+      "rendered": true
+    },
+    {
+      "value": 0.35,
+      "residual_by_yaw": {
+        "0.0": 0.005519128404557705
+      },
+      "mean_roi_rmse": 0.005519128404557705,
+      "candidate_sha256": "e51f26874f52088a81ae8f878c51b32b0bcc896db857258b9db2c6ff87ffdcee",
+      "rendered": true
+    },
+    {
+      "value": 0.725,
+      "residual_by_yaw": {
+        "0.0": 0.00101700727827847
+      },
+      "mean_roi_rmse": 0.00101700727827847,
+      "candidate_sha256": "1128ad4426c597c6e69ec0a1aaa2182ee659e391c415556c513c1e08c12290c5",
+      "rendered": true
+    }
+  ],
+  "target_kind": "self_generated_formative_glb",
+  "reference_images_used": false,
+  "image_regression_started": false,
+  "approved": false,
+  "limitations": [
+    "ROI RGB RMSE is a synthetic render residual, not human likeness",
+    "only requested key sampled",
+    "reference alignment, true occlusion/visibility per control, real image feature calibration and all-ID testing remain"
+  ]
+}

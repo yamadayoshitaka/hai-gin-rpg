@@ -1,0 +1,402 @@
+{
+  "default": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "combined_min": {
+    "profile": {
+      "section_strength": 0.0,
+      "root_strength": 0.0,
+      "root_taper": 0.6,
+      "broad_width_ratio": 0.55,
+      "maximum_aspect": 4.0,
+      "part_shadow": 0.0,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 1.0,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 6.712210960321861,
+    "passed": true
+  },
+  "combined_max": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 1.0,
+      "broad_width_ratio": 1.0,
+      "maximum_aspect": 12.0,
+      "part_shadow": 0.35,
+      "root_spread_mm": 10.0
+    },
+    "minimum_area": 0.36101099070735065,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.755492167010471e-13,
+    "passed": true
+  },
+  "combined_mid": {
+    "profile": {
+      "section_strength": 0.5,
+      "root_strength": 0.5,
+      "root_taper": 0.8,
+      "broad_width_ratio": 0.775,
+      "maximum_aspect": 8.0,
+      "part_shadow": 0.175,
+      "root_spread_mm": 5.0
+    },
+    "minimum_area": 0.7495685700077527,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 3.3561054801609322,
+    "passed": true
+  },
+  "section_strength=0.0": {
+    "profile": {
+      "section_strength": 0.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.9342951388497536,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.807531907212065e-13,
+    "passed": true
+  },
+  "section_strength=0.5": {
+    "profile": {
+      "section_strength": 0.5,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.6806287095818687,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 5.110843941787471e-13,
+    "passed": true
+  },
+  "section_strength=1.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "root_strength=0.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 0.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 6.712210960321861,
+    "passed": true
+  },
+  "root_strength=0.5": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 0.5,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 3.356105480160938,
+    "passed": true
+  },
+  "root_strength=1.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "root_taper=0.6": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.6,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.3283120923602092,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.864809227958196e-13,
+    "passed": true
+  },
+  "root_taper=0.8": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.8,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.5165083254750704,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.90457592513324e-13,
+    "passed": true
+  },
+  "root_taper=1.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 1.0,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.5394216636510651,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 5.271989893436074e-13,
+    "passed": true
+  },
+  "broad_width_ratio=0.55": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.55,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.3048637111134132,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.744904746134193e-13,
+    "passed": false
+  },
+  "broad_width_ratio=0.775": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.775,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4523898881155404,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.863293474929362e-13,
+    "passed": true
+  },
+  "broad_width_ratio=1.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 1.0,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.5582502692425941,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 5.194446892679256e-13,
+    "passed": true
+  },
+  "maximum_aspect=4.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 4.0,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "maximum_aspect=8.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 8.0,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "maximum_aspect=12.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 12.0,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "part_shadow=0.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.0,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "part_shadow=0.175": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.175,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "part_shadow=0.35": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.35,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "root_spread_mm=0.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 0.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.871207306311855e-13,
+    "passed": true
+  },
+  "root_spread_mm=5.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 5.0
+    },
+    "minimum_area": 0.4171030944065182,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.863293474929362e-13,
+    "passed": true
+  },
+  "root_spread_mm=10.0": {
+    "profile": {
+      "section_strength": 1.0,
+      "root_strength": 1.0,
+      "root_taper": 0.7,
+      "broad_width_ratio": 0.7,
+      "maximum_aspect": 5.5,
+      "part_shadow": 0.18,
+      "root_spread_mm": 10.0
+    },
+    "minimum_area": 0.26555898975723774,
+    "reversed": 0,
+    "new_degenerate": 0,
+    "max_root_distance_mm": 4.982493048981751e-13,
+    "passed": false
+  }
+}

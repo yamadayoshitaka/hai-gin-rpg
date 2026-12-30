@@ -1,0 +1,283 @@
+{
+  "limits": {
+    "section_strength": [
+      0.0,
+      1.0
+    ],
+    "root_strength": [
+      0.0,
+      1.0
+    ],
+    "root_taper": [
+      0.67,
+      1.0
+    ],
+    "broad_width_ratio": [
+      0.66,
+      1.0
+    ],
+    "maximum_aspect": [
+      4.0,
+      12.0
+    ],
+    "part_shadow": [
+      0.0,
+      0.35
+    ],
+    "root_spread_mm": [
+      0.0,
+      7.0
+    ]
+  },
+  "sample_count": 41,
+  "passing": 41,
+  "scope": "post terminal section guard; geometry only; part_shadow has no geometry effect; continuous and arbitrary combinations remain subject to guards. BVH only default profile independently audited",
+  "samples": {
+    "default": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined_min": {
+      "minimum_area": 1.0,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined_max": {
+      "minimum_area": 0.5472241972760982,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined_mid": {
+      "minimum_area": 0.8083860791951812,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "section_strength=0.0": {
+      "minimum_area": 0.9342951388497536,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "section_strength=0.5": {
+      "minimum_area": 0.6806287095818688,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "section_strength=1.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_strength=0.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_strength=0.5": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_strength=1.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_taper=0.67": {
+      "minimum_area": 0.3893512997452956,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_taper=0.835": {
+      "minimum_area": 0.5394216636510651,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_taper=1.0": {
+      "minimum_area": 0.5394216636510651,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "broad_width_ratio=0.66": {
+      "minimum_area": 0.39828347109506856,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "broad_width_ratio=0.8300000000000001": {
+      "minimum_area": 0.4782668701689538,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "broad_width_ratio=1.0": {
+      "minimum_area": 0.558250269242591,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "maximum_aspect=4.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "maximum_aspect=8.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "maximum_aspect=12.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "part_shadow=0.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "part_shadow=0.175": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "part_shadow=0.35": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_spread_mm=0.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_spread_mm=3.5": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "root_spread_mm=7.0": {
+      "minimum_area": 0.3947190717909254,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.67/0.0/4.0": {
+      "minimum_area": 0.37178383286411115,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.67/0.0/12.0": {
+      "minimum_area": 0.37178383286411115,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.67/7.0/4.0": {
+      "minimum_area": 0.37178383286411115,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.67/7.0/12.0": {
+      "minimum_area": 0.37178383286411115,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.7/0.0/4.0": {
+      "minimum_area": 0.39828347109506856,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.7/0.0/12.0": {
+      "minimum_area": 0.39828347109506856,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.7/7.0/4.0": {
+      "minimum_area": 0.37419199737621806,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.66/0.7/7.0/12.0": {
+      "minimum_area": 0.37419199737621806,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.67/0.0/4.0": {
+      "minimum_area": 0.3893512997452956,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.67/0.0/12.0": {
+      "minimum_area": 0.3893512997452956,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.67/7.0/4.0": {
+      "minimum_area": 0.3893512997452956,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.67/7.0/12.0": {
+      "minimum_area": 0.3893512997452956,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.7/0.0/4.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.7/0.0/12.0": {
+      "minimum_area": 0.41710309440651905,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.7/7.0/4.0": {
+      "minimum_area": 0.3947190717909254,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    },
+    "combined:0.7/0.7/7.0/12.0": {
+      "minimum_area": 0.3947190717909254,
+      "reversed": 0,
+      "new_degenerate": 0,
+      "passed": true
+    }
+  }
+}

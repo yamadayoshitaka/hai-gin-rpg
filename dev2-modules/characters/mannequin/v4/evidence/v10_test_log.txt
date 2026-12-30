@@ -1,0 +1,50 @@
+test_invalid (test_formative_dispatch_v10.Contract.test_invalid) ... ok
+test_iris_island_reject (test_formative_dispatch_v10.Contract.test_iris_island_reject) ... ok
+test_new_keys (test_formative_dispatch_v10.Contract.test_new_keys) ... ok
+test_projection_focus (test_formative_dispatch_v10.Contract.test_projection_focus) ... ok
+test_unknown (test_formative_dispatch_v10.Contract.test_unknown) ... ok
+test_all_inputs_have_numeric_route (test_formative_dispatch_v10.RealCatalog.test_all_inputs_have_numeric_route) ... ok
+test_combination (test_eye_lip_formative_v10.ActualSections.test_combination) ... ok
+test_eye_axes_samples (test_eye_lip_formative_v10.ActualSections.test_eye_axes_samples) ... ok
+test_mouth_axes_samples (test_eye_lip_formative_v10.ActualSections.test_mouth_axes_samples) ... ok
+test_controls (test_eye_lip_formative_v10.Sections.test_controls) ... ok
+test_invalid (test_eye_lip_formative_v10.Sections.test_invalid) ... ok
+test_positive_section (test_eye_lip_formative_v10.Sections.test_positive_section) ... ok
+test_all_default_tip_centers_preserved (test_hair_formative_v10.GeometryTests.test_all_default_tip_centers_preserved) ... ok
+test_default_profile (test_hair_formative_v10.GeometryTests.test_default_profile) ... ok
+test_root_spread_profile (test_hair_formative_v10.GeometryTests.test_root_spread_profile) ... ok
+test_zero_geometry_strength (test_hair_formative_v10.GeometryTests.test_zero_geometry_strength) ... ok
+test_defaults (test_hair_formative_v10.ProfileTests.test_defaults) ... ok
+test_reject_unknown_nonfinite (test_hair_formative_v10.ProfileTests.test_reject_unknown_nonfinite) ... ok
+test_brow_root_attachment (test_nose_brow_formative_v10.NeutralFormation.test_brow_root_attachment) ... ok
+test_combined_maximum (test_nose_brow_formative_v10.NeutralFormation.test_combined_maximum) ... ok
+test_every_shape_axis_endpoints_and_midpoint (test_nose_brow_formative_v10.NeutralFormation.test_every_shape_axis_endpoints_and_midpoint) ... ok
+test_material_lip_bound_to_actual_groove (test_nose_brow_formative_v10.NeutralFormation.test_material_lip_bound_to_actual_groove) ... ok
+test_nose_does_not_change_eye_apertures (test_nose_brow_formative_v10.NeutralFormation.test_nose_does_not_change_eye_apertures) ... ok
+test_empty (test_unified_numeric_dispatch_v9.DispatchTest.test_empty) ... ok
+test_input_mapping (test_unified_numeric_dispatch_v9.DispatchTest.test_input_mapping) ... ok
+test_invalid (test_unified_numeric_dispatch_v9.DispatchTest.test_invalid) ... ok
+test_namespaces (test_unified_numeric_dispatch_v9.DispatchTest.test_namespaces) ... ok
+test_registry (test_unified_numeric_dispatch_v9.DispatchTest.test_registry) ... ok
+test_unknown_historical (test_unified_numeric_dispatch_v9.DispatchTest.test_unknown_historical) ... ok
+test_all_registry_numeric_entry (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_all_registry_numeric_entry) ... ok
+test_archived_not_addressable (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_archived_not_addressable) ... ok
+test_counts (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_counts) ... ok
+test_new_v8_axes_and_depth (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_new_v8_axes_and_depth) ... ok
+test_rebuilt_inputs (test_unified_numeric_dispatch_v9.FullCatalogueTest.test_rebuilt_inputs) ... ok
+test_bounds (test_local_precision_v8.TestNumericContract.test_bounds) ... ok
+test_compact_support (test_local_precision_v8.TestNumericContract.test_compact_support) ... ok
+test_depth_not_front (test_local_precision_v8.TestNumericContract.test_depth_not_front) ... ok
+test_nonfinite (test_local_precision_v8.TestNumericContract.test_nonfinite) ... ok
+test_registry_names_distinct (test_local_precision_v8.TestNumericContract.test_registry_names_distinct) ... ok
+test_unknown (test_local_precision_v8.TestNumericContract.test_unknown) ... ok
+test_all_left_right_controls_isolated (test_local_precision_v8.TestPhysicalControls.test_all_left_right_controls_isolated) ... ok
+test_mesh_preservation_and_material (test_local_precision_v8.TestPhysicalControls.test_mesh_preservation_and_material) ... ok
+test_reject_too_large (test_local_precision_v8.TestPhysicalControls.test_reject_too_large) ... ok
+test_symmetric_parts_distinct (test_local_precision_v8.TestPhysicalControls.test_symmetric_parts_distinct) ... ok
+test_zero_identity (test_local_precision_v8.TestPhysicalControls.test_zero_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 32.046s
+
+OK

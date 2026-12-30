@@ -1,0 +1,144 @@
+{
+  "source_sha256": "8af8aa94212439735a1b44c9dc5c88d8b64a3ae7f141c46a40594a3082dd0ba5",
+  "output_sha256": "d68a0abc8b9607a584e7f6e9d277015c6ea4a16e8ad8b23e0f0f44dd828a90a8",
+  "profile": {
+    "eye_left_section": 1.0,
+    "eye_right_section": 1.0,
+    "lip_contact_section": 1.0,
+    "lip_shape_section": 1.0
+  },
+  "checks": {
+    "ContinuousBody": {
+      "minimum_area_ratio": 0.36564266931594375,
+      "reversals": 0,
+      "max_movement_mm": 1.5622160700577437
+    },
+    "Lashes_lower_L": {
+      "minimum_area_ratio": 0.9986335955819977,
+      "reversals": 0,
+      "max_movement_mm": 1.4943135331466928
+    },
+    "Lashes_lower_R": {
+      "minimum_area_ratio": 0.9983594270785355,
+      "reversals": 0,
+      "max_movement_mm": 1.4981689240332872
+    },
+    "Lashes_upper_L": {
+      "minimum_area_ratio": 0.9948607923093445,
+      "reversals": 0,
+      "max_movement_mm": 2.060934828573778
+    },
+    "Lashes_upper_R": {
+      "minimum_area_ratio": 0.9887228084656705,
+      "reversals": 0,
+      "max_movement_mm": 1.8949958576997037
+    }
+  },
+  "eyes": {
+    "L": {
+      "before": {
+        "width_mm": 26.291182904969897,
+        "max_height_mm": 7.6143097603553755,
+        "left_end_band_mm": 5.248528489806416,
+        "right_end_band_mm": 5.395529606252213,
+        "area_mm2": 155.38274089584823
+      },
+      "after": {
+        "width_mm": 26.291182904969897,
+        "max_height_mm": 8.10838393965585,
+        "left_end_band_mm": 3.4005500993453057,
+        "right_end_band_mm": 3.2486607923915742,
+        "area_mm2": 132.12407260514854
+      }
+    },
+    "R": {
+      "before": {
+        "width_mm": 26.291185291484,
+        "max_height_mm": 7.6143097603553755,
+        "left_end_band_mm": 5.3955296062522375,
+        "right_end_band_mm": 5.248528489806491,
+        "area_mm2": 155.34737310178826
+      },
+      "after": {
+        "width_mm": 26.291185291484,
+        "max_height_mm": 8.108383939656294,
+        "left_end_band_mm": 3.248660792391611,
+        "right_end_band_mm": 3.409746196969679,
+        "area_mm2": 132.15946649689755
+      }
+    }
+  },
+  "oral_visibility": {
+    "before": {
+      "front_visible_tooth_sample_count": 1741,
+      "front_visible_tooth_area_mm2": 17.410000000036636,
+      "oral_opening_sample_count": 2189,
+      "oral_opening_area_mm2": 21.89000000004606,
+      "sampling_pitch_mm": [
+        0.1999999999999988,
+        0.050000000000105516
+      ]
+    },
+    "after": {
+      "front_visible_tooth_sample_count": 383,
+      "front_visible_tooth_area_mm2": 3.8300000000080594,
+      "oral_opening_sample_count": 501,
+      "oral_opening_area_mm2": 5.0100000000105425,
+      "sampling_pitch_mm": [
+        0.1999999999999988,
+        0.050000000000105516
+      ]
+    }
+  },
+  "oral_exterior": {
+    "coarse": {},
+    "exact": {},
+    "unresolved_rays": []
+  },
+  "lash_attachment": {
+    "Lashes_lower_L": {
+      "strand_count": 24,
+      "follicle_max_shift_mm": 1.4916658088764754,
+      "max_z_clearance_correction_mm": 1.2281655639967692,
+      "nonroot_front_visible_fraction": 1.0
+    },
+    "Lashes_lower_R": {
+      "strand_count": 24,
+      "follicle_max_shift_mm": 1.4949427097235013,
+      "max_z_clearance_correction_mm": 1.3572521658342107,
+      "nonroot_front_visible_fraction": 1.0
+    },
+    "Lashes_upper_L": {
+      "strand_count": 90,
+      "follicle_max_shift_mm": 2.0604881649455153,
+      "max_z_clearance_correction_mm": 1.4606575790840626,
+      "nonroot_front_visible_fraction": 1.0
+    },
+    "Lashes_upper_R": {
+      "strand_count": 90,
+      "follicle_max_shift_mm": 1.894483909314853,
+      "max_z_clearance_correction_mm": 1.543572597985765,
+      "nonroot_front_visible_fraction": 1.0
+    }
+  },
+  "structure": {
+    "file": "candidate.glb",
+    "sha256": "d68a0abc8b9607a584e7f6e9d277015c6ea4a16e8ad8b23e0f0f44dd828a90a8",
+    "accessors": 4606,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 4113,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "approved": false,
+  "reference_images_used": false,
+  "limitations": [
+    "No retopology; old indexed topology and morph definitions retained.",
+    "Front sampled aperture/exposure, not complete self-intersection or animated lip-contact proof.",
+    "No resemblance metric."
+  ]
+}
