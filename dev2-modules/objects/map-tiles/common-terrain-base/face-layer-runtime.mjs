@@ -26,6 +26,11 @@ export function validateFaceStack(config) {
         throw Error('duplicate or missing layer id');
       ids.add(layer.id);
       if (layer.type != null && !TYPES.has(layer.type)) throw Error('unknown layer type');
+      // Optional fourth layer is a visual/environment overlay, never a replacement
+      // for canonical layer-3 placements or terrain collision.
+      if (layer.layerIndex != null && (!Number.isInteger(layer.layerIndex) || layer.layerIndex<1 || layer.layerIndex>4)) throw Error('invalid layerIndex');
+      if (layer.layerIndex===4 && !['environment','pbr_surface'].includes(layer.type)) throw Error('layer4 must be a visual overlay');
+      if (layer.layerIndex===4 && (layer.collision?.enabled===true || layer.walkable===true || layer.destructible===true)) throw Error('layer4 cannot own physics');
       const uv = layer.regionUV ?? [0,0,1,1];
       if (!Array.isArray(uv) || uv.length !== 4 || uv.some(v=>!Number.isFinite(v)||v<0||v>1) || uv[0]>=uv[2] || uv[1]>=uv[3])
         throw Error('invalid regionUV');
