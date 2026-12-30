@@ -38,6 +38,11 @@ on:
       - 'dev2/tests/walk-browser-smoke.mjs'
       - 'dev2/tests/walk-coordinates.test.mjs'
       - 'dev2/erindor-walk-prototype.html'
+      - 'dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.mjs'
+      - 'dev2/objects/map-tiles/common-terrain-base/material-damage-runtime.mjs'
+      - 'dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.test.mjs'
+      - 'dev2/objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs'
+      - 'qa/dev2-base-fracture.test.mjs'
       - 'dev2/erindor-2d.html'
       - 'dev2/ui/road-draft.mjs'
       - 'dev2/ui/terrain-height-sampler.mjs'
@@ -120,7 +125,7 @@ jobs:
           # Do not copy unrelated DEV2 UI, mannequin, or character changes.
           git fetch --depth=1 origin refs/heads/dev2-objects
           map_revision=$(git rev-parse FETCH_HEAD)
-          for path in dev2/road-natural-diagnostic.html dev2/road-draft-editor.html dev2/erindor-2d.html dev2/ui/road-draft.mjs dev2/ui/terrain-height-sampler.mjs dev2/ui/road-glb-fit.mjs dev2/tests/walk-browser-smoke.mjs dev2/tests/walk-coordinates.test.mjs dev2/erindor-walk-prototype.html; do
+          for path in dev2/road-natural-diagnostic.html dev2/road-draft-editor.html dev2/erindor-2d.html dev2/ui/road-draft.mjs dev2/ui/terrain-height-sampler.mjs dev2/ui/road-glb-fit.mjs dev2/tests/walk-browser-smoke.mjs dev2/tests/walk-coordinates.test.mjs dev2/erindor-walk-prototype.html dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.mjs dev2/objects/map-tiles/common-terrain-base/material-damage-runtime.mjs dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.test.mjs dev2/objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs; do
             git cat-file -e "$map_revision:$path" || { echo "Missing map preview source: $path"; exit 1; }
             mkdir -p "$(dirname "$path")"
             git show "$map_revision:$path" > "$path"
@@ -132,6 +137,7 @@ jobs:
           node --check dev2/ui/terrain-height-sampler.mjs
           node --check dev2/ui/road-glb-fit.mjs
           node --check dev2/tests/walk-browser-smoke.mjs
+          node --test dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.test.mjs
           test -s dev2/erindor-natural-base-placements.json || { echo 'Missing canonical terrain heights'; exit 1; }
           test -s dev2/erindor-800-sectors.json || { echo 'Missing canonical 800-sector source'; exit 1; }
           # Never ship retired map tiles or old GLBs after isolated module sync.
