@@ -15,3 +15,10 @@ test('registered guardrail near/mid/far are actual valid GLB containers',()=>{
   assert.equal(bytes.readUInt32LE(8),bytes.length,lod);
  }
 });
+
+test('guardrail crossbar collision does not span gaps wider than actual asset pitch',()=>{
+ const source=readFileSync(new URL('../dev2/erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(source,/const crossbarLength=Math\.min\(pitch,guardrailItem\.designPitchM\|\|2\.4\)/);
+ assert.match(source,/const advance=\(sample\/samples\)\*crossbarLength/);
+ assert.match(source,/baseLayer3Contact\.register\(bx,bz,bar\.radiusM/);
+});
