@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "canonical": true,
-  "approval": "provisional",
+  "approval": "provisional_road_network",
   "coordinateSystem": "WORLD_XZ_METERS",
-  "stagePlacementPolicy": "four test-stage centers on registered grassland/forest-floor sectors; replace with authored stage gates after review",
+  "stagePlacementPolicy": "Provisional road junctions from registered 800-sector grassland/forest floor; NOT authored story stages. Preserve real stage anchors when available.",
   "stages": [
     {
       "id": "ERD-STAGE-001",
@@ -44,6 +44,654 @@
       "x": 6016,
       "z": 2432,
       "status": "provisional"
+    },
+    {
+      "id": "ERD-STAGE-006",
+      "name": "エリンドル道路接続点 ERD-STAGE-006",
+      "sectorId": "ERD-L-0341",
+      "x": 5248,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-007",
+      "name": "エリンドル道路接続点 ERD-STAGE-007",
+      "sectorId": "ERD-L-0342",
+      "x": 5504,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-008",
+      "name": "エリンドル道路接続点 ERD-STAGE-008",
+      "sectorId": "ERD-L-0340",
+      "x": 4992,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-009",
+      "name": "エリンドル道路接続点 ERD-STAGE-009",
+      "sectorId": "ERD-L-0301",
+      "x": 5248,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-010",
+      "name": "エリンドル道路接続点 ERD-STAGE-010",
+      "sectorId": "ERD-L-0379",
+      "x": 4736,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-011",
+      "name": "エリンドル道路接続点 ERD-STAGE-011",
+      "sectorId": "ERD-L-0419",
+      "x": 4736,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-012",
+      "name": "エリンドル道路接続点 ERD-STAGE-012",
+      "sectorId": "ERD-L-0378",
+      "x": 4480,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-013",
+      "name": "エリンドル道路接続点 ERD-STAGE-013",
+      "sectorId": "ERD-L-0339",
+      "x": 4736,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-014",
+      "name": "エリンドル道路接続点 ERD-STAGE-014",
+      "sectorId": "ERD-L-0420",
+      "x": 4992,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-015",
+      "name": "エリンドル道路接続点 ERD-STAGE-015",
+      "sectorId": "ERD-L-0421",
+      "x": 5248,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-016",
+      "name": "エリンドル道路接続点 ERD-STAGE-016",
+      "sectorId": "ERD-L-0460",
+      "x": 4992,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-017",
+      "name": "エリンドル道路接続点 ERD-STAGE-017",
+      "sectorId": "ERD-L-0461",
+      "x": 5248,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-018",
+      "name": "エリンドル道路接続点 ERD-STAGE-018",
+      "sectorId": "ERD-L-0462",
+      "x": 5504,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-019",
+      "name": "エリンドル道路接続点 ERD-STAGE-019",
+      "sectorId": "ERD-L-0501",
+      "x": 5248,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-020",
+      "name": "エリンドル道路接続点 ERD-STAGE-020",
+      "sectorId": "ERD-L-0300",
+      "x": 4992,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-021",
+      "name": "エリンドル道路接続点 ERD-STAGE-021",
+      "sectorId": "ERD-L-0299",
+      "x": 4736,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-022",
+      "name": "エリンドル道路接続点 ERD-STAGE-022",
+      "sectorId": "ERD-L-0260",
+      "x": 4992,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-023",
+      "name": "エリンドル道路接続点 ERD-STAGE-023",
+      "sectorId": "ERD-L-0423",
+      "x": 5760,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-024",
+      "name": "エリンドル道路接続点 ERD-STAGE-024",
+      "sectorId": "ERD-L-0424",
+      "x": 6016,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-025",
+      "name": "エリンドル道路接続点 ERD-STAGE-025",
+      "sectorId": "ERD-L-0463",
+      "x": 5760,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-026",
+      "name": "エリンドル道路接続点 ERD-STAGE-026",
+      "sectorId": "ERD-L-0383",
+      "x": 5760,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-027",
+      "name": "エリンドル道路接続点 ERD-STAGE-027",
+      "sectorId": "ERD-L-0221",
+      "x": 5248,
+      "z": 1408,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-028",
+      "name": "エリンドル道路接続点 ERD-STAGE-028",
+      "sectorId": "ERD-L-0222",
+      "x": 5504,
+      "z": 1408,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-029",
+      "name": "エリンドル道路接続点 ERD-STAGE-029",
+      "sectorId": "ERD-L-0261",
+      "x": 5248,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-030",
+      "name": "エリンドル道路接続点 ERD-STAGE-030",
+      "sectorId": "ERD-L-0220",
+      "x": 4992,
+      "z": 1408,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-031",
+      "name": "エリンドル道路接続点 ERD-STAGE-031",
+      "sectorId": "ERD-L-0181",
+      "x": 5248,
+      "z": 1152,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-032",
+      "name": "エリンドル道路接続点 ERD-STAGE-032",
+      "sectorId": "ERD-L-0262",
+      "x": 5504,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-033",
+      "name": "エリンドル道路接続点 ERD-STAGE-033",
+      "sectorId": "ERD-L-0263",
+      "x": 5760,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-034",
+      "name": "エリンドル道路接続点 ERD-STAGE-034",
+      "sectorId": "ERD-L-0302",
+      "x": 5504,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-035",
+      "name": "エリンドル道路接続点 ERD-STAGE-035",
+      "sectorId": "ERD-L-0303",
+      "x": 5760,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-036",
+      "name": "エリンドル道路接続点 ERD-STAGE-036",
+      "sectorId": "ERD-L-0304",
+      "x": 6016,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-037",
+      "name": "エリンドル道路接続点 ERD-STAGE-037",
+      "sectorId": "ERD-L-0343",
+      "x": 5760,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-038",
+      "name": "エリンドル道路接続点 ERD-STAGE-038",
+      "sectorId": "ERD-L-0338",
+      "x": 4480,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-039",
+      "name": "エリンドル道路接続点 ERD-STAGE-039",
+      "sectorId": "ERD-L-0337",
+      "x": 4224,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-040",
+      "name": "エリンドル道路接続点 ERD-STAGE-040",
+      "sectorId": "ERD-L-0298",
+      "x": 4480,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-041",
+      "name": "エリンドル道路接続点 ERD-STAGE-041",
+      "sectorId": "ERD-L-0344",
+      "x": 6016,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-042",
+      "name": "エリンドル道路接続点 ERD-STAGE-042",
+      "sectorId": "ERD-L-0345",
+      "x": 6272,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-043",
+      "name": "エリンドル道路接続点 ERD-STAGE-043",
+      "sectorId": "ERD-L-0385",
+      "x": 6272,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-044",
+      "name": "エリンドル道路接続点 ERD-STAGE-044",
+      "sectorId": "ERD-L-0386",
+      "x": 6528,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-045",
+      "name": "エリンドル道路接続点 ERD-STAGE-045",
+      "sectorId": "ERD-L-0425",
+      "x": 6272,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-046",
+      "name": "エリンドル道路接続点 ERD-STAGE-046",
+      "sectorId": "ERD-L-0502",
+      "x": 5504,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-047",
+      "name": "エリンドル道路接続点 ERD-STAGE-047",
+      "sectorId": "ERD-L-0503",
+      "x": 5760,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-048",
+      "name": "エリンドル道路接続点 ERD-STAGE-048",
+      "sectorId": "ERD-L-0542",
+      "x": 5504,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-049",
+      "name": "エリンドル道路接続点 ERD-STAGE-049",
+      "sectorId": "ERD-L-0259",
+      "x": 4736,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-050",
+      "name": "エリンドル道路接続点 ERD-STAGE-050",
+      "sectorId": "ERD-L-0258",
+      "x": 4480,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-051",
+      "name": "エリンドル道路接続点 ERD-STAGE-051",
+      "sectorId": "ERD-L-0219",
+      "x": 4736,
+      "z": 1408,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-052",
+      "name": "エリンドル道路接続点 ERD-STAGE-052",
+      "sectorId": "ERD-L-0376",
+      "x": 3968,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-053",
+      "name": "エリンドル道路接続点 ERD-STAGE-053",
+      "sectorId": "ERD-L-0377",
+      "x": 4224,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-054",
+      "name": "エリンドル道路接続点 ERD-STAGE-054",
+      "sectorId": "ERD-L-0416",
+      "x": 3968,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-055",
+      "name": "エリンドル道路接続点 ERD-STAGE-055",
+      "sectorId": "ERD-L-0375",
+      "x": 3712,
+      "z": 2432,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-056",
+      "name": "エリンドル道路接続点 ERD-STAGE-056",
+      "sectorId": "ERD-L-0336",
+      "x": 3968,
+      "z": 2176,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-057",
+      "name": "エリンドル道路接続点 ERD-STAGE-057",
+      "sectorId": "ERD-L-0417",
+      "x": 4224,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-058",
+      "name": "エリンドル道路接続点 ERD-STAGE-058",
+      "sectorId": "ERD-L-0418",
+      "x": 4480,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-059",
+      "name": "エリンドル道路接続点 ERD-STAGE-059",
+      "sectorId": "ERD-L-0457",
+      "x": 4224,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-060",
+      "name": "エリンドル道路接続点 ERD-STAGE-060",
+      "sectorId": "ERD-L-0458",
+      "x": 4480,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-061",
+      "name": "エリンドル道路接続点 ERD-STAGE-061",
+      "sectorId": "ERD-L-0459",
+      "x": 4736,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-062",
+      "name": "エリンドル道路接続点 ERD-STAGE-062",
+      "sectorId": "ERD-L-0498",
+      "x": 4480,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-063",
+      "name": "エリンドル道路接続点 ERD-STAGE-063",
+      "sectorId": "ERD-L-0464",
+      "x": 6016,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-064",
+      "name": "エリンドル道路接続点 ERD-STAGE-064",
+      "sectorId": "ERD-L-0465",
+      "x": 6272,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-065",
+      "name": "エリンドル道路接続点 ERD-STAGE-065",
+      "sectorId": "ERD-L-0504",
+      "x": 6016,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-066",
+      "name": "エリンドル道路接続点 ERD-STAGE-066",
+      "sectorId": "ERD-L-0499",
+      "x": 4736,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-067",
+      "name": "エリンドル道路接続点 ERD-STAGE-067",
+      "sectorId": "ERD-L-0500",
+      "x": 4992,
+      "z": 3200,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-068",
+      "name": "エリンドル道路接続点 ERD-STAGE-068",
+      "sectorId": "ERD-L-0539",
+      "x": 4736,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-069",
+      "name": "エリンドル道路接続点 ERD-STAGE-069",
+      "sectorId": "ERD-L-0540",
+      "x": 4992,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-070",
+      "name": "エリンドル道路接続点 ERD-STAGE-070",
+      "sectorId": "ERD-L-0541",
+      "x": 5248,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-071",
+      "name": "エリンドル道路接続点 ERD-STAGE-071",
+      "sectorId": "ERD-L-0580",
+      "x": 4992,
+      "z": 3712,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-072",
+      "name": "エリンドル道路接続点 ERD-STAGE-072",
+      "sectorId": "ERD-L-0581",
+      "x": 5248,
+      "z": 3712,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-073",
+      "name": "エリンドル道路接続点 ERD-STAGE-073",
+      "sectorId": "ERD-L-0582",
+      "x": 5504,
+      "z": 3712,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-074",
+      "name": "エリンドル道路接続点 ERD-STAGE-074",
+      "sectorId": "ERD-L-0621",
+      "x": 5248,
+      "z": 3968,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-075",
+      "name": "エリンドル道路接続点 ERD-STAGE-075",
+      "sectorId": "ERD-L-0180",
+      "x": 4992,
+      "z": 1152,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-076",
+      "name": "エリンドル道路接続点 ERD-STAGE-076",
+      "sectorId": "ERD-L-0179",
+      "x": 4736,
+      "z": 1152,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-077",
+      "name": "エリンドル道路接続点 ERD-STAGE-077",
+      "sectorId": "ERD-L-0140",
+      "x": 4992,
+      "z": 896,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-078",
+      "name": "エリンドル道路接続点 ERD-STAGE-078",
+      "sectorId": "ERD-L-0297",
+      "x": 4224,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-079",
+      "name": "エリンドル道路接続点 ERD-STAGE-079",
+      "sectorId": "ERD-L-0296",
+      "x": 3968,
+      "z": 1920,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-080",
+      "name": "エリンドル道路接続点 ERD-STAGE-080",
+      "sectorId": "ERD-L-0257",
+      "x": 4224,
+      "z": 1664,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-081",
+      "name": "エリンドル道路接続点 ERD-STAGE-081",
+      "sectorId": "ERD-L-0426",
+      "x": 6528,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-082",
+      "name": "エリンドル道路接続点 ERD-STAGE-082",
+      "sectorId": "ERD-L-0427",
+      "x": 6784,
+      "z": 2688,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-083",
+      "name": "エリンドル道路接続点 ERD-STAGE-083",
+      "sectorId": "ERD-L-0466",
+      "x": 6528,
+      "z": 2944,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-084",
+      "name": "エリンドル道路接続点 ERD-STAGE-084",
+      "sectorId": "ERD-L-0543",
+      "x": 5760,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-085",
+      "name": "エリンドル道路接続点 ERD-STAGE-085",
+      "sectorId": "ERD-L-0544",
+      "x": 6016,
+      "z": 3456,
+      "status": "provisional_road_junction_not_story_stage"
+    },
+    {
+      "id": "ERD-STAGE-086",
+      "name": "エリンドル道路接続点 ERD-STAGE-086",
+      "sectorId": "ERD-L-0583",
+      "x": 5760,
+      "z": 3712,
+      "status": "provisional_road_junction_not_story_stage"
     }
   ],
   "roads": [
@@ -127,6 +775,2026 @@
       "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
       "guardrailPitchM": 2.4,
       "status": "provisional"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-001",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-006",
+      "toStageId": "ERD-STAGE-007",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2176
+        },
+        {
+          "x": 5504,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-002",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-006",
+      "toStageId": "ERD-STAGE-002",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2176
+        },
+        {
+          "x": 5248,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-003",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-006",
+      "toStageId": "ERD-STAGE-008",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2176
+        },
+        {
+          "x": 4992,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-004",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-006",
+      "toStageId": "ERD-STAGE-009",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2176
+        },
+        {
+          "x": 5248,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-005",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-003",
+      "toStageId": "ERD-STAGE-007",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 2432
+        },
+        {
+          "x": 5504,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-006",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-010",
+      "toStageId": "ERD-STAGE-001",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 2432
+        },
+        {
+          "x": 4992,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-007",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-010",
+      "toStageId": "ERD-STAGE-011",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 2432
+        },
+        {
+          "x": 4736,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-008",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-010",
+      "toStageId": "ERD-STAGE-012",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 2432
+        },
+        {
+          "x": 4480,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-009",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-010",
+      "toStageId": "ERD-STAGE-013",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 2432
+        },
+        {
+          "x": 4736,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-010",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-014",
+      "toStageId": "ERD-STAGE-015",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 2688
+        },
+        {
+          "x": 5248,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-011",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-014",
+      "toStageId": "ERD-STAGE-016",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 2688
+        },
+        {
+          "x": 4992,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-012",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-014",
+      "toStageId": "ERD-STAGE-011",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 2688
+        },
+        {
+          "x": 4736,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-013",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-014",
+      "toStageId": "ERD-STAGE-001",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 2688
+        },
+        {
+          "x": 4992,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-014",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-017",
+      "toStageId": "ERD-STAGE-018",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2944
+        },
+        {
+          "x": 5504,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-015",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-017",
+      "toStageId": "ERD-STAGE-019",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2944
+        },
+        {
+          "x": 5248,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-016",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-017",
+      "toStageId": "ERD-STAGE-016",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2944
+        },
+        {
+          "x": 4992,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-017",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-017",
+      "toStageId": "ERD-STAGE-015",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 2944
+        },
+        {
+          "x": 5248,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-018",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-020",
+      "toStageId": "ERD-STAGE-009",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1920
+        },
+        {
+          "x": 5248,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-019",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-020",
+      "toStageId": "ERD-STAGE-008",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1920
+        },
+        {
+          "x": 4992,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-020",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-020",
+      "toStageId": "ERD-STAGE-021",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1920
+        },
+        {
+          "x": 4736,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-021",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-020",
+      "toStageId": "ERD-STAGE-022",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1920
+        },
+        {
+          "x": 4992,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-022",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-023",
+      "toStageId": "ERD-STAGE-024",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 2688
+        },
+        {
+          "x": 6016,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-023",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-023",
+      "toStageId": "ERD-STAGE-025",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 2688
+        },
+        {
+          "x": 5760,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-024",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-023",
+      "toStageId": "ERD-STAGE-004",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 2688
+        },
+        {
+          "x": 5504,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-025",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-023",
+      "toStageId": "ERD-STAGE-026",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 2688
+        },
+        {
+          "x": 5760,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-026",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-027",
+      "toStageId": "ERD-STAGE-028",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 1408
+        },
+        {
+          "x": 5504,
+          "z": 1408
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-027",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-027",
+      "toStageId": "ERD-STAGE-029",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 1408
+        },
+        {
+          "x": 5248,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-028",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-027",
+      "toStageId": "ERD-STAGE-030",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 1408
+        },
+        {
+          "x": 4992,
+          "z": 1408
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-029",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-027",
+      "toStageId": "ERD-STAGE-031",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 1408
+        },
+        {
+          "x": 5248,
+          "z": 1152
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-030",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-032",
+      "toStageId": "ERD-STAGE-033",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 1664
+        },
+        {
+          "x": 5760,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-031",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-032",
+      "toStageId": "ERD-STAGE-034",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 1664
+        },
+        {
+          "x": 5504,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-032",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-032",
+      "toStageId": "ERD-STAGE-029",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 1664
+        },
+        {
+          "x": 5248,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-033",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-032",
+      "toStageId": "ERD-STAGE-028",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 1664
+        },
+        {
+          "x": 5504,
+          "z": 1408
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-034",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-035",
+      "toStageId": "ERD-STAGE-036",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 1920
+        },
+        {
+          "x": 6016,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-035",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-035",
+      "toStageId": "ERD-STAGE-037",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 1920
+        },
+        {
+          "x": 5760,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-036",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-035",
+      "toStageId": "ERD-STAGE-034",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 1920
+        },
+        {
+          "x": 5504,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-037",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-035",
+      "toStageId": "ERD-STAGE-033",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 1920
+        },
+        {
+          "x": 5760,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-038",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-038",
+      "toStageId": "ERD-STAGE-013",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2176
+        },
+        {
+          "x": 4736,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-039",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-038",
+      "toStageId": "ERD-STAGE-012",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2176
+        },
+        {
+          "x": 4480,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-040",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-038",
+      "toStageId": "ERD-STAGE-039",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2176
+        },
+        {
+          "x": 4224,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-041",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-038",
+      "toStageId": "ERD-STAGE-040",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2176
+        },
+        {
+          "x": 4480,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-042",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-041",
+      "toStageId": "ERD-STAGE-042",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2176
+        },
+        {
+          "x": 6272,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-043",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-041",
+      "toStageId": "ERD-STAGE-005",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2176
+        },
+        {
+          "x": 6016,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-044",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-041",
+      "toStageId": "ERD-STAGE-037",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2176
+        },
+        {
+          "x": 5760,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-045",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-041",
+      "toStageId": "ERD-STAGE-036",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2176
+        },
+        {
+          "x": 6016,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-046",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-043",
+      "toStageId": "ERD-STAGE-044",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6272,
+          "z": 2432
+        },
+        {
+          "x": 6528,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-047",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-043",
+      "toStageId": "ERD-STAGE-045",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6272,
+          "z": 2432
+        },
+        {
+          "x": 6272,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-048",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-043",
+      "toStageId": "ERD-STAGE-005",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6272,
+          "z": 2432
+        },
+        {
+          "x": 6016,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-049",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-043",
+      "toStageId": "ERD-STAGE-042",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6272,
+          "z": 2432
+        },
+        {
+          "x": 6272,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-050",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-046",
+      "toStageId": "ERD-STAGE-047",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 3200
+        },
+        {
+          "x": 5760,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-051",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-046",
+      "toStageId": "ERD-STAGE-048",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 3200
+        },
+        {
+          "x": 5504,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-052",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-046",
+      "toStageId": "ERD-STAGE-019",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 3200
+        },
+        {
+          "x": 5248,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-053",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-046",
+      "toStageId": "ERD-STAGE-018",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5504,
+          "z": 3200
+        },
+        {
+          "x": 5504,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-054",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-049",
+      "toStageId": "ERD-STAGE-022",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 1664
+        },
+        {
+          "x": 4992,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-055",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-049",
+      "toStageId": "ERD-STAGE-021",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 1664
+        },
+        {
+          "x": 4736,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-056",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-049",
+      "toStageId": "ERD-STAGE-050",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 1664
+        },
+        {
+          "x": 4480,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-057",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-049",
+      "toStageId": "ERD-STAGE-051",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 1664
+        },
+        {
+          "x": 4736,
+          "z": 1408
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-058",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-052",
+      "toStageId": "ERD-STAGE-053",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 3968,
+          "z": 2432
+        },
+        {
+          "x": 4224,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-059",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-052",
+      "toStageId": "ERD-STAGE-054",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 3968,
+          "z": 2432
+        },
+        {
+          "x": 3968,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-060",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-052",
+      "toStageId": "ERD-STAGE-055",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 3968,
+          "z": 2432
+        },
+        {
+          "x": 3712,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-061",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-052",
+      "toStageId": "ERD-STAGE-056",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 3968,
+          "z": 2432
+        },
+        {
+          "x": 3968,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-062",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-057",
+      "toStageId": "ERD-STAGE-058",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 2688
+        },
+        {
+          "x": 4480,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-063",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-057",
+      "toStageId": "ERD-STAGE-059",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 2688
+        },
+        {
+          "x": 4224,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-064",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-057",
+      "toStageId": "ERD-STAGE-054",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 2688
+        },
+        {
+          "x": 3968,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-065",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-057",
+      "toStageId": "ERD-STAGE-053",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 2688
+        },
+        {
+          "x": 4224,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-066",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-060",
+      "toStageId": "ERD-STAGE-061",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2944
+        },
+        {
+          "x": 4736,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-067",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-060",
+      "toStageId": "ERD-STAGE-062",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2944
+        },
+        {
+          "x": 4480,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-068",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-060",
+      "toStageId": "ERD-STAGE-059",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2944
+        },
+        {
+          "x": 4224,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-069",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-060",
+      "toStageId": "ERD-STAGE-058",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4480,
+          "z": 2944
+        },
+        {
+          "x": 4480,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-070",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-063",
+      "toStageId": "ERD-STAGE-064",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2944
+        },
+        {
+          "x": 6272,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-071",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-063",
+      "toStageId": "ERD-STAGE-065",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2944
+        },
+        {
+          "x": 6016,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-072",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-063",
+      "toStageId": "ERD-STAGE-025",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2944
+        },
+        {
+          "x": 5760,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-073",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-063",
+      "toStageId": "ERD-STAGE-024",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6016,
+          "z": 2944
+        },
+        {
+          "x": 6016,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-074",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-066",
+      "toStageId": "ERD-STAGE-067",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 3200
+        },
+        {
+          "x": 4992,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-075",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-066",
+      "toStageId": "ERD-STAGE-068",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 3200
+        },
+        {
+          "x": 4736,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-076",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-066",
+      "toStageId": "ERD-STAGE-062",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 3200
+        },
+        {
+          "x": 4480,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-077",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-066",
+      "toStageId": "ERD-STAGE-061",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4736,
+          "z": 3200
+        },
+        {
+          "x": 4736,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-078",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-069",
+      "toStageId": "ERD-STAGE-070",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 3456
+        },
+        {
+          "x": 5248,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-079",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-069",
+      "toStageId": "ERD-STAGE-071",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 3456
+        },
+        {
+          "x": 4992,
+          "z": 3712
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-080",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-069",
+      "toStageId": "ERD-STAGE-068",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 3456
+        },
+        {
+          "x": 4736,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-081",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-069",
+      "toStageId": "ERD-STAGE-067",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 3456
+        },
+        {
+          "x": 4992,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-082",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-072",
+      "toStageId": "ERD-STAGE-073",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 3712
+        },
+        {
+          "x": 5504,
+          "z": 3712
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-083",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-072",
+      "toStageId": "ERD-STAGE-074",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 3712
+        },
+        {
+          "x": 5248,
+          "z": 3968
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-084",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-072",
+      "toStageId": "ERD-STAGE-071",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 3712
+        },
+        {
+          "x": 4992,
+          "z": 3712
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-085",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-072",
+      "toStageId": "ERD-STAGE-070",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5248,
+          "z": 3712
+        },
+        {
+          "x": 5248,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-086",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-075",
+      "toStageId": "ERD-STAGE-031",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1152
+        },
+        {
+          "x": 5248,
+          "z": 1152
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-087",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-075",
+      "toStageId": "ERD-STAGE-030",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1152
+        },
+        {
+          "x": 4992,
+          "z": 1408
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-088",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-075",
+      "toStageId": "ERD-STAGE-076",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1152
+        },
+        {
+          "x": 4736,
+          "z": 1152
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-089",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-075",
+      "toStageId": "ERD-STAGE-077",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4992,
+          "z": 1152
+        },
+        {
+          "x": 4992,
+          "z": 896
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-090",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-078",
+      "toStageId": "ERD-STAGE-040",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 1920
+        },
+        {
+          "x": 4480,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-091",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-078",
+      "toStageId": "ERD-STAGE-039",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 1920
+        },
+        {
+          "x": 4224,
+          "z": 2176
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-092",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-078",
+      "toStageId": "ERD-STAGE-079",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 1920
+        },
+        {
+          "x": 3968,
+          "z": 1920
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-093",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-078",
+      "toStageId": "ERD-STAGE-080",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 4224,
+          "z": 1920
+        },
+        {
+          "x": 4224,
+          "z": 1664
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-094",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-081",
+      "toStageId": "ERD-STAGE-082",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6528,
+          "z": 2688
+        },
+        {
+          "x": 6784,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-095",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-081",
+      "toStageId": "ERD-STAGE-083",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6528,
+          "z": 2688
+        },
+        {
+          "x": 6528,
+          "z": 2944
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-096",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-081",
+      "toStageId": "ERD-STAGE-045",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6528,
+          "z": 2688
+        },
+        {
+          "x": 6272,
+          "z": 2688
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-097",
+      "type": "forest_road",
+      "fromStageId": "ERD-STAGE-081",
+      "toStageId": "ERD-STAGE-044",
+      "widthM": 3.4,
+      "centerline": [
+        {
+          "x": 6528,
+          "z": 2688
+        },
+        {
+          "x": 6528,
+          "z": 2432
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-098",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-084",
+      "toStageId": "ERD-STAGE-085",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 3456
+        },
+        {
+          "x": 6016,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-099",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-084",
+      "toStageId": "ERD-STAGE-086",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 3456
+        },
+        {
+          "x": 5760,
+          "z": 3712
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-100",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-084",
+      "toStageId": "ERD-STAGE-048",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 3456
+        },
+        {
+          "x": 5504,
+          "z": 3456
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
+    },
+    {
+      "id": "ERD-EXPANDED-ROAD-101",
+      "type": "interstage_road",
+      "fromStageId": "ERD-STAGE-084",
+      "toStageId": "ERD-STAGE-047",
+      "widthM": 4.8,
+      "centerline": [
+        {
+          "x": 5760,
+          "z": 3456
+        },
+        {
+          "x": 5760,
+          "z": 3200
+        }
+      ],
+      "guardrailAssetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "guardrailPitchM": 12,
+      "status": "provisional_road_network"
     }
   ]
 }
