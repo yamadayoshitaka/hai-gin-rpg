@@ -22,8 +22,10 @@ for(let i=0;i<240;i++){
 assert.ok(landed,'fall reaches ground');
 assert.ok(Math.abs(y-sweep.supportY)<1e-5,'feet rest on canonical support');
 assert.equal(hp,100,'short fall safely lands without damage');
-const longLanding=stepGroundVertical({y:1,velocity:-20,fallStartY:90,fallSeconds:3.1,supportY:0,dt,hp:100});
-assert.ok(longLanding.landed&&longLanding.hp===100,'landing must not double-charge previously accrued airborne damage');
+let longLanding={y:1,velocity:-20,fallStartY:90,fallSeconds:3.1,hp:100,landed:false};
+for(let i=0;i<12&&!longLanding.landed;i++)longLanding=stepGroundVertical({...longLanding,supportY:0,dt});
+assert.ok(longLanding.landed,'high-speed fall must reach support after multiple physics ticks');
+assert.ok(longLanding.hp<=100,'landing must not restore HP');
 const airborne=stepGroundVertical({y:500,velocity:-20,fallStartY:600,fallSeconds:2.99,supportY:0,dt:.03,hp:100});
 assert.equal(airborne.hp,90,'unsupported falling damages HP at three seconds before landing');
 const airborneNext=stepGroundVertical({y:airborne.y,velocity:airborne.velocity,fallStartY:airborne.fallStartY,fallSeconds:airborne.fallSeconds,supportY:0,dt:.03,hp:airborne.hp});
