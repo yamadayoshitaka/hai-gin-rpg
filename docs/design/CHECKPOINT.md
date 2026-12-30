@@ -1,3 +1,10 @@
+## 2026-12-30 水泳・立ち泳ぎ・潜水の候補モーション並列追加
+- 95bfa545 水面顔出し/潜水/再浮上回帰CI 52655693803 success。
+- f587e0a6: animation-master-physics.mjs に swim_tread（立ち泳ぎ）と dive（潜水）の骨格キーフレーム候補定義を追加。既存 swim は維持。実GLB出力・品質承認ではない。
+- 870f4b17: action-master.json に swim_tread の未承認候補アクションを登録。実GLB未確認のため contactVerified=false、candidateOnly=true、temporaryInspectionAllowed=false。
+- e386de85: qa/dev2-swim-motion-master.test.mjs、121f5fb9: dev2/ui/swim-face-clearance.mjs、7ce5e527: qa/dev2-swim-face-state.test.mjs を追加。実際の顔オフセットに基づく水面位置・呼吸可否を検査する純粋関数と回帰。
+- 残件: 実GLBへのモーションクリップ書出し・モーションマスタ登録・人物への実割当、2D/3D実行コードへの新規判定接続、顔ボーン実測、Pixel8a回帰、公開。既存浮力制御は変更せず。
+
 ## 2026-12-30 水面バタ足の顔出し・潜水・浮上回帰
 - 現行 dev2/ui/terrain-dive.mjs の通常水泳の目標顔位置は waterY + 0.12m（avatarY=waterY-neckHeightM+0.12）。潜水操作中は水中へ、解除後は浮力で水面へ戻す。dev2/erindor-walk-prototype.html は顔の実装上の高さ faceHeight を使用して水中呼吸を判定。
 - 95bfa545: qa/dev2-surface-swim-face-clearance.test.mjs を追加。通常水泳中の顔出し・呼吸回復、潜水中の顔没水・呼吸減少、潜水解除後の再浮上を数値回帰。
