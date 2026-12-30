@@ -2240,3 +2240,9 @@ User requested realistic parameterized eye/nose/mouth/ear and finer under-eye, n
 
 ### 2026-12-30 植林仮承認・軽量写実表現
 正式写実審査は保留するが、UV、透過カットアウト、材質PBR、ASSYベイク、共有アトラス、登録LODによる軽量写実表現は継続。既存ASSY復元 f27c70fc/3af0e999、保存数厳守・構成参照 778bc361。材質参照 ac9c0b42、破砕仮設定 47bac93c。実画像・実機・統合未検証。旧ライン変更・手動CIなし。
+
+
+### 2026-12-30 第3層配置ID・衝突回帰
+- 6637b694 大型衝突検索、704c7a0e 回帰追加、0960d442 識別キー保護、5002d285 回帰追加、3452428f 非衝突終点誤差修正。取得ソース直接JS実行5/5合格（Node正式CI未実施）。
+- b7cf535e: dev2/erindor-natural-base-placements.json の第3層3010定義中2850欠落IDを既存basePlacementIdと保存順から一度だけ付与。既存ID・座標・数・素材・倍率は保持。以後は永続IDを保持し、並べ替えで再生成しない。2D保存側のID保持・生成、ASSY子個体識別、材質結合、実衝突は未完了。
+- T01〜T05正式0/5。手動Actions・統合・公開なし。旧ライン・マネキン変更なし。
