@@ -59,3 +59,13 @@ export function carrySlideMomentum({velocityX=0,velocityZ=0,dt=1/60,airborne=fal
  const vx=velocityX*attenuation,vz=velocityZ*attenuation;
  return {dx:vx*h,dz:vz*h,velocityX:vx,velocityZ:vz};
 }
+
+// Classify landing stability from the registered layer-1 surface normal and impact speed.
+export function classifySlopeLanding({normal,impactSpeed=0,friction=.55}){
+ if(!Array.isArray(normal)||normal.length!==3||!normal.every(Number.isFinite)||!Number.isFinite(impactSpeed)||!Number.isFinite(friction))throw Error('invalid landing contact');
+ const magnitude=Math.hypot(...normal);if(magnitude<1e-8)throw Error('zero landing normal');
+ const slopeDeg=Math.acos(Math.max(-1,Math.min(1,normal[1]/magnitude)))*180/Math.PI;
+ const severity=slopeDeg+Math.max(0,impactSpeed-3)*1.5+(0.55-Math.max(0,Math.min(1,friction)))*12;
+ const state=severity>55?'tumble':severity>40?'slide':severity>25?'stagger':'land';
+ return {state,slopeDeg,severity,impactSpeed};
+}
