@@ -44,22 +44,25 @@ for(const base of bases.basePlacements){for(const face of ['north','east','south
 const surfaceIds=bases.basePlacements.reduce((acc,base)=>{const [sx,sz]=base.geometry.gridIndex;const id=base.faces?.top?.materials?.[0]?.assetId;if(!id||!registeredIds.has(id))throw Error(base.sectorId+' の上面素材が未登録');acc[sz][sx]=id;return acc},Array.from({length:rows},()=>Array(cols).fill(null)));
 const environmentMaster=await(await fetch('./objects/environment-master.json',{cache:'no-store'})).json();let environmentOverrides={};try{environmentOverrides=JSON.parse(localStorage.getItem('sr-environment-test')||'{}')||{}}catch(e){}const environment={season:environmentOverrides.season in environmentMaster.seasons?environmentOverrides.season:environmentMaster.season,weather:environmentOverrides.weather in environmentMaster.weathers?environmentOverrides.weather:environmentMaster.weather,background:environmentOverrides.background in environmentMaster.backgrounds?environmentOverrides.background:environmentMaster.background,hour:Number.isFinite(+environmentOverrides.hour)?Math.max(0,Math.min(23,+environmentOverrides.hour)):environmentMaster.hour};// Provisional DEV2 exploration BGM: existing CC0 assets, documented in
 // assets/audio/battle/STAGE_LICENSES.md. User gesture is required on mobile.
-const walkBgmTracks=Object.freeze({
- snow:'../assets/audio/battle/snow.mp3',
- coast:'../assets/audio/battle/coast.ogg',
- field:'../assets/audio/battle/forest.ogg'
-});
+const [bgmMaster,stageBgmBindings]=await Promise.all([
+ fetch('./objects/bgm-master.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('BGM master HTTP '+r.status);return r.json()}),
+ fetch('./objects/stage-bgm-bindings.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stage BGM bindings HTTP '+r.status);return r.json()})
+]);
+const bgmById=new Map(bgmMaster.tracks.map(t=>[t.id,t.src]));
+const stageBgmById=new Map(stageBgmBindings.stages.map(t=>[t.id,t.bgmId]));
+for(const [stageId,bgmId] of stageBgmById)if(!bgmById.has(bgmId))throw Error('Unregistered BGM '+bgmId+' for '+stageId);
+function stageBgmSource(stageId){const bgmId=stageBgmById.get(stageId);if(!bgmId)throw Error('Unregistered stage '+stageId);return bgmById.get(bgmId)}
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
 function chooseWalkBgm(px,pz){
- if(environment.season==='winter'||environment.weather==='snow')return 'snow';
+ if(environment.season==='winter'||environment.weather==='snow')return 'ERINDOR_SNOW';
  // The current registered top-surface material determines coastal ambience.
  if(Number.isFinite(px)&&Number.isFinite(pz)){
   const ix=Math.floor(px/size),iz=Math.floor(pz/size);
   const id=surfaceIds[iz]?.[ix]||'';
-  if(/COAST|BEACH|SHORE|SAND|海岸|砂浜/i.test(id))return 'coast';
+  if(/COAST|BEACH|SHORE|SAND|海岸|砂浜/i.test(id))return 'ERINDOR_COAST';
  }
- return 'field';
+ return 'ERINDOR_FIELD';
 }
 let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
@@ -78,7 +81,7 @@ async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
  const track=chooseWalkBgm(px,pz),request=++walkBgmRequest;
  if(track!==walkBgmTrack){
-  walkBgmTrack=track;walkBgmAudio.src=walkBgmTracks[track];walkBgmAudio.load();
+  walkBgmTrack=track;walkBgmAudio.src=stageBgmSource(track);walkBgmAudio.load();
  }
  try{
   await walkBgmAudio.play();
