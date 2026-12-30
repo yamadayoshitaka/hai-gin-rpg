@@ -361,10 +361,17 @@ addEventListener('blur',()=>{diveHeld=false});
 // Environment master: game clock drives sky, sun, moon, stars and cloud layer.
 const skyStars=new THREE.Group(),skyClouds=new THREE.Group();
 scene.add(skyStars,skyClouds);
-const skyStarGeo=new THREE.SphereGeometry(1.8,4,3),skyStarMat=new THREE.MeshBasicMaterial({color:0xe4efff,depthWrite:false,fog:false});
-for(let i=0;i<115;i++){const theta=(i*.61803398875%1)*Math.PI*2,alt=.13+((i*.754877666%1)*1.3);const star=new THREE.Mesh(skyStarGeo,skyStarMat);star.position.set(Math.cos(theta)*Math.cos(alt)*1550,Math.sin(alt)*1550,Math.sin(theta)*Math.cos(alt)*1550);skyStars.add(star)}
+// One draw call for stars rather than 115 separate sphere meshes.
+const starPositions=new Float32Array(115*3);
+for(let i=0;i<115;i++){const theta=(i*.61803398875%1)*Math.PI*2,alt=.13+((i*.754877666%1)*1.3);starPositions[i*3]=Math.cos(theta)*Math.cos(alt)*1550;starPositions[i*3+1]=Math.sin(alt)*1550;starPositions[i*3+2]=Math.sin(theta)*Math.cos(alt)*1550;}
+const skyStarGeo=new THREE.BufferGeometry();skyStarGeo.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
+const skyStarMat=new THREE.PointsMaterial({color:0xe4efff,size:3,sizeAttenuation:false,depthWrite:false,depthTest:false,fog:false});
+skyStars.add(new THREE.Points(skyStarGeo,skyStarMat));
+// Cloud forms share one geometry/material and one instanced draw call.
 const cloudGeo=new THREE.SphereGeometry(1,7,5),cloudMat=new THREE.MeshBasicMaterial({color:0xe8edf0,transparent:true,opacity:.23,depthWrite:false,fog:false});
-for(let i=0;i<20;i++){const cloud=new THREE.Mesh(cloudGeo,cloudMat);const theta=i*2.399963;cloud.position.set(Math.cos(theta)*850,350+i%5*35,Math.sin(theta)*850);cloud.scale.set(110+i%4*36,12+i%3*6,42+i%5*11);skyClouds.add(cloud)}
+const cloudInstances=new THREE.InstancedMesh(cloudGeo,cloudMat,20),cloudTransform=new THREE.Object3D();
+for(let i=0;i<20;i++){const theta=i*2.399963;cloudTransform.position.set(Math.cos(theta)*850,350+i%5*35,Math.sin(theta)*850);cloudTransform.scale.set(110+i%4*36,12+i%3*6,42+i%5*11);cloudTransform.updateMatrix();cloudInstances.setMatrixAt(i,cloudTransform.matrix);}
+cloudInstances.instanceMatrix.needsUpdate=true;cloudInstances.frustumCulled=false;skyClouds.add(cloudInstances);
 const moon=new THREE.Mesh(new THREE.SphereGeometry(21,20,12),new THREE.MeshBasicMaterial({color:0xe4e9ee,fog:false}));scene.add(moon);
 const skyNight=new THREE.Color(0x071225),skyDay=new THREE.Color(0x91c8ed),skyDusk=new THREE.Color(0xbd7869);
 function updateDynamicSky(hour,elapsedSeconds){
@@ -380,9 +387,14 @@ function updateDynamicSky(hour,elapsedSeconds){
  moon.position.set(camera.position.x-Math.cos(phase)*1050,camera.position.y-solarHeight*1050,camera.position.z-Math.sin(phase)*1050);
  moon.visible=solarHeight<.1;
  skyStars.visible=daylight<.15&&environment.weather!=='storm'&&environment.background!=='overcast';
- skyClouds.visible=daylight>.08&&environment.weather!=='storm';
+ // Clouds remain visible at night as dim silhouettes, without extra lights or draw calls.
+ const stormy=environment.weather==='storm'||environment.background==='overcast';
+ skyClouds.visible=true;
  skyClouds.rotation.y=elapsedSeconds*.00015;
- cloudMat.opacity=.09+daylight*.16;
+ cloudMat.color.setRGB(.13+daylight*.77,.18+daylight*.76,.27+daylight*.67);
+ cloudMat.opacity=stormy?.29:(.13+daylight*.12);
+ // Reduce star visibility in heavy cloud cover; keep the same single points draw call.
+ skyStars.visible=daylight<.15&&!stormy;
 }
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
