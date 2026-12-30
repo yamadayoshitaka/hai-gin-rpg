@@ -18,7 +18,7 @@ import {stepDive} from './ui/terrain-dive.mjs';
 import {classifyCoastalTerrain} from './ui/terrain-coast-profile.mjs';
 import {compileTerrainLayer,groupTerrainIndices,registeredSurfaceMaps} from './ui/terrain-layer-runtime.mjs';
 import {sweepCapsule,stepGroundVertical,capsuleSupport} from './ui/terrain-capsule-physics.mjs';
-import {slopeGravityStep,baseSurfaceFriction} from './ui/base-contact-physics.mjs';
+import {slopeGravityStep,baseSurfaceFriction,baseSupportTransition} from './ui/base-contact-physics.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadUIMaster,mapURL} from './ui/ui-master.mjs';
@@ -441,6 +441,13 @@ function animate(){
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
+ // A ledge removes support; preserve horizontal sliding momentum into the fall.
+ const ledge=baseSupportTransition({feetY:avatarY,supportY:terrainY});
+ if(ledge.airborne&&!wasSwimming){
+  slideVelocityX*=.995;slideVelocityZ*=.995;
+ }else if(!gravitySlide.sliding){
+  slideVelocityX=0;slideVelocityZ=0;
+ }
  $('hp-label').textContent='HP '+Math.round(currentHP)+' / '+maxHP;
  $('hp-fill').style.width=(100*currentHP/maxHP)+'%';
  $('water-vitals').textContent='泳ぎ体力 '+Math.round(waterVitals.stamina)+' / 100 ・ 呼吸 '+Math.round(waterVitals.air)+' / 30'+(currentHP<=0?' ・ 行動不能':'');
