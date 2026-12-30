@@ -14,7 +14,10 @@
   "designPitchM": 2.4,
   "placement": {
     "referenceOnly": true,
-    "roadEdge": ["left", "right"],
+    "roadEdge": [
+      "left",
+      "right"
+    ],
     "instanceSpacingM": 2.4,
     "tangentAligned": true,
     "followTerrainHeight": true,
@@ -27,7 +30,14 @@
     "roadSeam": "pending",
     "mobilePerformance": "pending",
     "collision": "pending",
-    "registration": "blocked_until_approval"
+    "registration": "provisional_registry_entry_present_formal_approval_pending"
   },
-  "notes": "Provisional ASSY registration descriptor only. No mutation of production object registry or 2D placements."
+  "notes": "Object registry contains a provisional candidate entry; this descriptor is not a second source of truth. Only diagnostic placement is permitted. No canonical 2D save or production publication has been performed.",
+  "registry": {
+    "path": "dev2/objects/registry.json",
+    "assetId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+    "registration": "temporary_approval_inspection_only",
+    "placementReadyForInspection": true,
+    "formalApproval": false
+  }
 }
