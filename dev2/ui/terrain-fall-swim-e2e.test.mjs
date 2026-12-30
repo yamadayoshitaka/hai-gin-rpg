@@ -28,6 +28,10 @@ const airborne=stepGroundVertical({y:500,velocity:-20,fallStartY:600,fallSeconds
 assert.equal(airborne.hp,90,'unsupported falling damages HP at three seconds before landing');
 const airborneNext=stepGroundVertical({y:airborne.y,velocity:airborne.velocity,fallStartY:airborne.fallStartY,fallSeconds:airborne.fallSeconds,supportY:0,dt:.03,hp:airborne.hp});
 assert.equal(airborneNext.hp,90,'same second cannot charge fall damage twice');
+// Exhausted divers must regain surface buoyancy once the dive input is released.
+let recoveryY=-5,recoveryV=-1;
+for(let i=0;i<240;i++){const r=stepDive({y:recoveryY,velocity:recoveryV,terrainY:-18,waterY:0,neckHeightM:1.5,dt:1/60,diving:false,swimming:true,alive:true,exhausted:true});recoveryY=r.y;recoveryV=r.velocity;}
+assert.ok(recoveryY>-1.5,'released dive returns to breathable surface even when stamina is exhausted');
 const waterY=5,terrainY=0,neckHeightM=1.5;
 assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:12,neckHeightM}),false,'fall above sea is not swimming');
 assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:3.5,neckHeightM}),true,'neck crossing sea surface enters swimming');
