@@ -150,3 +150,14 @@ test('switching audio source pauses prior stream before loading new source',()=>
  assert.match(sync,/if\(source!==activeWalkBgmSource\)\{[\s\S]*?walkBgmAudio\.pause\(\);[\s\S]*?walkBgmAudio\.src=source;walkBgmAudio\.load\(\)/);
  assert.match(html,/walkBgmAudio\.addEventListener\('ended',updateWalkBgmTelemetry\)/);
 });
+
+test('background visibility suspends BGM without losing user playback intent',()=>{
+ assert.match(html,/document\.hidden\?'suspended'/);
+ const start=html.indexOf("document.addEventListener('visibilitychange'");
+ const end=html.indexOf('\n});',start)+4;
+ const handler=html.slice(start,end);
+ assert.match(handler,/walkBgmRequest\+\+/);
+ assert.match(handler,/walkBgmAudio\.pause\(\)/);
+ assert.match(handler,/updateWalkBgmTelemetry\(\)/);
+ assert.match(handler,/else if\(walkBgmPlaying\)void syncWalkBgm/);
+});
