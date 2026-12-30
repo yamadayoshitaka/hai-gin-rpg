@@ -78,6 +78,7 @@ walkBgmAudio.addEventListener('error',()=>{
  $('walk-bgm-toggle').textContent='BGM再生';
  $('walk-bgm-status').textContent='音源の読み込みに失敗: '+walkBgmTrack;
  walkBgmTelemetry.bgmError=walkBgmTrack;
+ walkBgmTrack='';
  updateWalkBgmTelemetry();
 });
 async function syncWalkBgm(px,pz){
@@ -96,7 +97,7 @@ async function syncWalkBgm(px,pz){
   walkBgmPlaying=false;$('walk-bgm-toggle').setAttribute('aria-pressed','false');
   $('walk-bgm-toggle').textContent='BGM再生';
   $('walk-bgm-status').textContent='再生失敗: '+e.message;
-  walkBgmTelemetry.bgmError=String(e.message);updateWalkBgmTelemetry();
+  walkBgmTelemetry.bgmError=String(e.message);walkBgmTrack='';updateWalkBgmTelemetry();
  }
 }
 $('walk-bgm-toggle').addEventListener('click',()=>{
