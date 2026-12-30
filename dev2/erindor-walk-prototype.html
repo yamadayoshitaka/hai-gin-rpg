@@ -407,6 +407,9 @@ if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
+ // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
+ const supportNormal=normalAt(px,pz);
+ if(!supportNormal||supportNormal[1]<.68)return;
  const stepSpacing=Math.max(.42,Math.min(1.05,.45+speedMps*.018));
  if(footprintLastX!==null&&Math.hypot(px-footprintLastX,pz-footprintLastZ)<stepSpacing)return;
  const side=(footprintNext%2===0?1:-1)*.17;
