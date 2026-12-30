@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {terrainContact,projectToContactPlane,resolveBaseMotion,slopeGravityStep,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
+import {terrainContact,projectToContactPlane,resolveBaseMotion,slopeGravityStep,baseSurfaceFriction,WORLD_GRAVITY_MPS2} from './base-contact-physics.mjs';
 const flat={height:()=>0,normalAt:()=>[0,1,0]};
 assert.equal(WORLD_GRAVITY_MPS2,9.81);
 assert.deepEqual(projectToContactPlane([2,-3,4],[0,1,0]),[2,0,4]);
@@ -20,3 +20,9 @@ assert.ok(steepSlide.dx<0,'gravity slides downhill along negative X');
 assert.ok(steepSlide.velocityX<0);
 assert.equal(slopeGravityStep({normal:[0,1,0],dt:1/60}).sliding,false);
 assert.equal(slopeGravityStep({normal:[-2,1,0],dt:0}).dx,0);
+
+assert.ok(baseSurfaceFriction('ERD_SURFACE_ROCK')<baseSurfaceFriction('ERD_SURFACE_SAND'));
+assert.equal(baseSurfaceFriction('unknown'),.55);
+const rockSlide=slopeGravityStep({normal:[-2,1,0],dt:1/60,friction:baseSurfaceFriction('ERD_SURFACE_ROCK')});
+const sandSlide=slopeGravityStep({normal:[-2,1,0],dt:1/60,friction:baseSurfaceFriction('ERD_SURFACE_SAND')});
+assert.ok(Math.abs(rockSlide.dx)>Math.abs(sandSlide.dx));
