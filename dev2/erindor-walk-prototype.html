@@ -423,6 +423,8 @@ const footprintMesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(.23,.42),foo
 footprintMesh.count=0;footprintMesh.frustumCulled=false;
 if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
+const footprintTimes=new Float64Array(footprintLimit),footprintFadeSeconds=35;
+const footprintDark=new THREE.Color(0x728da7),footprintSnow=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
  // Until the fourth-layer accumulation renderer is connected, only registered
@@ -440,9 +442,22 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  footprintDummy.rotation.set(-Math.PI/2,0,-heading);
  footprintDummy.scale.set(1,1,1);footprintDummy.updateMatrix();
  footprintMesh.setMatrixAt(footprintNext,footprintDummy.matrix);
+ footprintTimes[footprintNext]=performance.now()/1000;
+ footprintMesh.setColorAt(footprintNext,footprintDark);footprintMesh.instanceColor.needsUpdate=true;
  footprintNext=(footprintNext+1)%footprintLimit;footprintCount=Math.min(footprintCount+1,footprintLimit);
  footprintMesh.count=footprintCount;footprintMesh.instanceMatrix.needsUpdate=true;
  footprintLastX=px;footprintLastZ=pz;
+}
+function fadeSnowFootprints(nowSeconds){
+ if(!snowFootprintEnabled||!footprintCount)return;
+ let changed=false;
+ for(let i=0;i<footprintCount;i++){
+  const age=nowSeconds-footprintTimes[i];
+  if(age<0||age>footprintFadeSeconds+1)continue;
+  const t=Math.max(0,Math.min(1,age/footprintFadeSeconds));
+  footprintMesh.setColorAt(i,footprintDark.clone().lerp(footprintSnow,t));changed=true;
+ }
+ if(changed)footprintMesh.instanceColor.needsUpdate=true;
 }
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
@@ -634,7 +649,7 @@ function animate(){
   for(const mesh of batch.meshes)mesh.visible=visible;
  }
 
- renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
+ fadeSnowFootprints(performance.now()/1000);renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
  if(perfElapsed>=1){
    $('performance').textContent=(terrainBuildError?'地形エラー: '+terrainBuildError+' / ':'')+'操作再設計r26 / FPS '+Math.round(perfFrames/perfElapsed)+' / 地形 '+chunks.length+'/15 / 描画 '+renderer.info.render.calls+' / 三角形 '+renderer.info.render.triangles.toLocaleString();
    perfFrames=0;perfElapsed=0;
