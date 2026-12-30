@@ -8,7 +8,10 @@ Error.stackTraceLimit=4;
 process.on('uncaughtException',error=>{console.error('RAPIER_TEST_UNCAUGHT:',error?.message, String(error?.stack||'').split('\n').slice(0,5).map(line=>line.slice(0,300)).join('\n'));process.exitCode=1;});
 process.on('unhandledRejection',error=>{console.error('RAPIER_TEST_REJECTION:',error?.message||String(error));process.exitCode=1;});
 let R;
-try { R = await import('@dimforge/rapier3d-compat'); await R.init(); }
+try { const packageEntry = import.meta.resolve('@dimforge/rapier3d-compat');
+  const esmEntry = new URL('./rapier.es.js', packageEntry);
+  R = await import(esmEntry.href);
+  await R.init(); }
 catch (error) { console.error('RAPIER_IMPORT_OR_INIT_FAILED:', error?.message || String(error)); process.exit(1); }
 const p=(id,x)=>({id,center:{x,y:.25,z:0},half:{x:.2,y:.25,z:.2},massKg:3,materialId:'WOOD_DARK_OAK'});
 let events=[];let sim=createPhysics(R,{parts:[p('left',-.21),p('right',.21)],onEvent:e=>events.push(e)});
