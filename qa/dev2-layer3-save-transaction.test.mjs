@@ -69,3 +69,9 @@ test('CLI: dry run does not write; real atomic apply only on clean dev2-objects 
   assert.equal(readFileSync(resolve(dir,registryPath),'utf8'),registryRaw);assert.match(git('status','--porcelain','--',basePath),/M/);assert.throws(()=>cli('--apply'));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('actual: deleted permanent ID cannot be resurrected in one save request',()=>{
+ const del={type:'delete',basePlacementId:base.basePlacementId,placementId:original.placementId};
+ assert.throws(()=>run(del,{...add,placementId:original.placementId}),/削除済み配置ID/);
+ assert.throws(()=>run(add,{type:'delete',...target},add),/削除済み配置ID/);
+});
