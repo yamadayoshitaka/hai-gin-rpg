@@ -136,3 +136,9 @@ test('stage transitions clear stale building audio context',()=>{
  assert.match(stageHandler,/activeWalkBuildingId=null/);
  assert.match(stageHandler,/if\(walkBgmPlaying\)void syncWalkBgm/);
 });
+
+test('BGM telemetry identifies stage, building and resolved source for runtime QA',()=>{
+ assert.match(html,/walkBgmTelemetry\.bgmStage=activeWalkStageId\|\|'auto'/);
+ assert.match(html,/walkBgmTelemetry\.bgmBuilding=activeWalkBuildingId\|\|'none'/);
+ assert.match(html,/walkBgmTelemetry\.bgmSource=activeWalkBgmSource\|\|'none'/);
+});
