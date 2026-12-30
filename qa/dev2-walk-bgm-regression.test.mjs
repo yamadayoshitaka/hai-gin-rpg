@@ -75,7 +75,7 @@ test('explicit registered stage selection takes precedence over weather',()=>{
 test('walking viewer accepts only registered explicit stage IDs',()=>{
  assert.match(html,/new URLSearchParams\(location\.search\)\.get\('stageId'\)/);
  assert.match(html,/if\(requestedWalkStageId\)stageBgmSource\(requestedWalkStageId\)/);
- assert.match(html,/stageId:requestedWalkStageId/);
+ assert.match(html,/stageId:activeWalkStageId/);
  for(const stage of stages.stages)assert.ok(createStageBgmResolver(bgm,stages)(stage.id));
  assert.throws(()=>createStageBgmResolver(bgm,stages)('UNKNOWN_STAGE'),/unregistered stage/);
 });
