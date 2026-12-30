@@ -322,6 +322,21 @@ async function buildRegisteredRoads(){
       if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
       const identity={baseId:base.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),component.componentId]),materialId:component.materialId};
       baseLayer3Contact.register(gx,gz,component.radiusM,identity);
+      // Registered layer-3 crossbar: bounded capsule approximation sampled at <=0.55 m.
+      // Each sample retains the canonical base identity for material-based damage/removal.
+      const bar=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_crossbar_radius');
+      if(bar){
+       if(!(bar.radiusM>0)||!bar.componentId||!bar.materialId)throw Error('ガードレール横桟衝突マスタ不正');
+       const samples=Math.ceil(pitch/.55);
+       for(let sample=1;sample<=samples;sample++){
+        const advance=(sample/samples)*pitch;
+        if(dist+advance>=len)break;
+        const bx=gx+dx/len*advance,bz=gz+dz/len*advance;
+        const bc=roadBaseIndex.get(Math.floor(bx/size)+':'+Math.floor(bz/size));
+        if(!bc)throw Error('横桟配置先ベースなし: '+road.id);
+        baseLayer3Contact.register(bx,bz,bar.radiusM,{baseId:bc.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),sample,bar.componentId]),materialId:bar.materialId});
+       }
+      }
      }
     }
    }
