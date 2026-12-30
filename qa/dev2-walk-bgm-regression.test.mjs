@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync,statSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {chooseWalkStage} from '../dev2/ui/walk-stage-selector.mjs';
@@ -24,7 +24,11 @@ test('all stage BGM references resolve to nonempty packaged audio',()=>{
  for(const stage of stages.stages){
   const src=tracks.get(stage.bgmId);
   assert.ok(src,'unknown BGM ID '+stage.bgmId);
-  const path=resolve(root,'dev2',src);
+  // Source checkout stores CC0 assets at assets/audio; Pages packages them under dev2/assets/audio.
+  const publishedPath=resolve(root,'dev2',src);
+  const sourcePath=resolve(root,src.replace(/^\.\/assets\//,'assets/'));
+  assert.match(src,/^\.\/assets\/audio\/battle\/[^/]+\.(?:ogg|mp3)$/);
+  const path=existsSync(publishedPath)?publishedPath:sourcePath;
   assert.ok(statSync(path).size>1000,stage.id+' audio missing or empty');
  }
 });
