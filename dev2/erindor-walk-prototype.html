@@ -388,7 +388,7 @@ const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
 let slideVelocityX=0,slideVelocityZ=0,tumbleTimer=0;
 let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,activeAction=null,actionClips={},registeredActions=[],manualAction=null,manualUntil=0;
-const attackStages=[{id:'slash_down',label:'弱'},{id:'slash_diag',label:'中'},{id:'thrust',label:'強'}];
+let attackStages=[]; // Loaded from the common motion master; no hardcoded combo clips.
 let attackQueue=[],attackStage=0,attackRunning=false;
 function startNextAttack(){
  if(!attackQueue.length){attackRunning=false;manualAction=null;manualUntil=0;attackStage=0;return;}
@@ -411,6 +411,9 @@ $('walk-action-bound').onclick=()=>{
  const motionMasterResponse=await fetch('./objects/motion-master.json');
  if(!motionMasterResponse.ok)throw Error('共通モーションマスタ読込失敗');
  const commonMotionMaster=await motionMasterResponse.json();
+ const comboMotions=(commonMotionMaster.motions||[]).filter(m=>m.combo?.id==='commander_three_hit').sort((a,b)=>a.combo.stage-b.combo.stage);
+ if(comboMotions.length!==3||comboMotions.some((m,i)=>m.combo.stage!==i+1||m.actionId!==m.clipBinding||m.loop!==false))throw Error('攻撃コンボのモーションマスタ登録が不正');
+ attackStages=comboMotions.map(m=>({id:m.actionId,label:m.combo.strength}));
  const generated=buildCandidateClips(THREE,commander);
  const inspectionIds=new Set(character.temporaryMotionInspection?.actionIds||[]);
  const allowedMotionIds=new Set((commonMotionMaster.motions||[]).filter(m=>m.approval==='candidate').map(m=>m.id));
