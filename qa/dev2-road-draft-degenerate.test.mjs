@@ -21,3 +21,9 @@ test('finite grid inputs cannot overflow canonical world coordinates',()=>{
 test('road length remains finite for valid grid-scale paths',()=>{
  assert.equal(validateRoadDraft(draft(road)).roads[0].id,'road-1');
 });
+
+test('malformed road entries and forged formal statuses are rejected',()=>{
+ for(const bad of [null,[],{...road,id:'   '},{...road,status:'formal'},{...road,status:'approved'},{...road,status:'production'}]){
+  assert.throws(()=>validateRoadDraft(draft(bad)));
+ }
+});
