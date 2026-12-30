@@ -29,7 +29,7 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
  return {x:sx,z:sz,supportY:ground,moving:Math.hypot(sx-x,sz-z)>EPS};
 }
 export function stepGroundVertical({y,velocity=0,fallStartY=null,fallSeconds=0,supportY,dt,hp,stepM=.35}){
- const tickDamage=(from,to)=>Math.max(0,Math.floor(to)-Math.max(2,Math.floor(from)))*10+(from<3&&to>=3?10:0);
+ const tickDamage=(from,to)=>Math.max(0,Math.floor(to)-Math.max(2,Math.floor(from)))*10;
  if(y===null)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  if(fallStartY===null&&supportY>=y-stepM&&velocity<=0)return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp,landed:false,down:false};
  const nextSeconds=fallSeconds+dt;
