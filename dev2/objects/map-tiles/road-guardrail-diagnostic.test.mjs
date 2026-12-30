@@ -3,7 +3,7 @@ const html=readFileSync(new URL('../../../dev2/road-natural-diagnostic.html',imp
 test('provisional viewer loads real guardrail GLB and uses curved placement planner',()=>{
  assert.match(html,/planPolylineGuardrails\(/);assert.match(html,/railTemplate\.clone\(true\)/);assert.match(html,/instance\.rotation\.y=p\.headingRad/);
  assert.match(html,/road-guardrail-polyline\.mjs/);
- assert.match(html,/FIELD_GUARDRAIL_HEWN_MODULAR_V2\/near\.glb/);
+ assert.match(html,/const railAssetId='FIELD_GUARDRAIL_HEWN_MODULAR_V2'/);assert.match(html,/const rail=prefix\+railAssetId\+'\/near\.glb'/);
  assert.ok(existsSync(new URL('../unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb',import.meta.url)));
 });
 test('provisional curve viewer cannot promote unapproved asset',()=>{
