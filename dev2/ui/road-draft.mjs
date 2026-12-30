@@ -27,7 +27,9 @@ export function addRoadDraft(draft,road){
 export function roadDraftToWorld(draft,sectorWidthM,sectorHeightM){
  validateRoadDraft(draft);
  if(!Number.isFinite(sectorWidthM)||sectorWidthM<=0||!Number.isFinite(sectorHeightM)||sectorHeightM<=0)throw Error('invalid sector dimensions');
- return draft.roads.map(r=>({...r,centerline:r.centerline.map(p=>({x:p.x*sectorWidthM,z:p.z*sectorHeightM})),status:'provisional_only'}));
+ const roads=draft.roads.map(r=>({...r,centerline:r.centerline.map(p=>({x:p.x*sectorWidthM,z:p.z*sectorHeightM})),status:'provisional_only'}));
+ if(roads.some(r=>r.centerline.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.z))))throw Error('road world coordinate overflow');
+ return roads;
 }
 
 export function roadDraftToCanonicalWorld(draft,world){
