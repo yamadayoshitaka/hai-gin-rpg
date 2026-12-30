@@ -64,6 +64,11 @@ test('CLI: dry run does not write; real atomic apply only on clean dev2-objects 
   const cli=(...args)=>JSON.parse(execFileSync(process.execPath,[resolve(dir,paths.at(-1)),patch,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
   assert.equal(cli().mode,'validation-only');assert.equal(readFileSync(resolve(dir,basePath),'utf8'),raw);
   git('switch','-c','wrong-branch');assert.throws(()=>cli('--apply'));git('switch','dev2-objects');
+  const unrelated=resolve(dir,'scripts/dev2-apply-layer3-patch.mjs');
+  const originalScript=readFileSync(unrelated,'utf8');writeFileSync(unrelated,originalScript+'\n// dirty tracked fixture\n');
+  assert.throws(()=>cli('--apply'),/他の追跡ファイル/);
+  assert.equal(readFileSync(resolve(dir,basePath),'utf8'),raw);
+  writeFileSync(unrelated,originalScript);
   const result=cli('--apply');assert.equal(result.mode,'working-tree-updated-not-committed');assert.equal(result.changedBases,1);
   const changed=JSON.parse(readFileSync(resolve(dir,basePath),'utf8'));assert.deepEqual(changed,run(add).bases);
   assert.equal(readFileSync(resolve(dir,registryPath),'utf8'),registryRaw);assert.match(git('status','--porcelain','--',basePath),/M/);assert.throws(()=>cli('--apply'));
