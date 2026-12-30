@@ -19,9 +19,9 @@ jobs:
           set -euo pipefail
           test -s assets/game/characters/test/commander-female/master.glb
           mkdir -p /tmp/dev2-swim-candidate
-          python3 dev2/objects/unified/engine/bind_commander_physics_clips.py \\
-            assets/game/characters/test/commander-female/master.glb \\
-            /tmp/dev2-swim-candidate/commander-swim-candidate.glb \\
+          python3 dev2/objects/unified/engine/bind_commander_physics_clips.py \
+            assets/game/characters/test/commander-female/master.glb \
+            /tmp/dev2-swim-candidate/commander-swim-candidate.glb \
             --report /tmp/dev2-swim-candidate/report.json
       - name: Verify real GLB animation channels and source preservation
         run: |
