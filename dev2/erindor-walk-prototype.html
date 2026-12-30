@@ -48,10 +48,8 @@ const [bgmMaster,stageBgmBindings]=await Promise.all([
  fetch('./objects/bgm-master.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('BGM master HTTP '+r.status);return r.json()}),
  fetch('./objects/stage-bgm-bindings.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stage BGM bindings HTTP '+r.status);return r.json()})
 ]);
-const bgmById=new Map(bgmMaster.tracks.map(t=>[t.id,t.src]));
-const stageBgmById=new Map(stageBgmBindings.stages.map(t=>[t.id,t.bgmId]));
-for(const [stageId,bgmId] of stageBgmById)if(!bgmById.has(bgmId))throw Error('Unregistered BGM '+bgmId+' for '+stageId);
-function stageBgmSource(stageId){const bgmId=stageBgmById.get(stageId);if(!bgmId)throw Error('Unregistered stage '+stageId);return bgmById.get(bgmId)}
+const {createStageBgmResolver}=await import('./ui/stage-bgm-resolver.mjs');
+const stageBgmSource=createStageBgmResolver(bgmMaster,stageBgmBindings);
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
 function chooseWalkBgm(px,pz){
