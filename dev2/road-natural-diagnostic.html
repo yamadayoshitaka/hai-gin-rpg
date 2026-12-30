@@ -37,10 +37,11 @@ async function showDraft(){
  let draft;try{const raw=localStorage.getItem('silver-reign-dev2-road-draft-v1');if(!raw)throw Error('街道下書きがありません');draft=validateRoadDraft(JSON.parse(raw));if(!draft.roads.length)throw Error('街道下書きが空です')}catch(e){$('status').textContent='下書き読込不可: '+e.message;return}
  $('status').textContent='2D下書きの仮3D検査: '+draft.roads.length+'本';
  try{
-  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template;if(token!==request)return;
-  let count=0;const origin={x:20*WORLD.sectorSize,z:10*WORLD.sectorSize};
   const registry=await registryPromise;
   const manifest=roadDraftToGuardrailInspectionManifest(draft,WORLD,registry,railAssetId);
+  if(token!==request)return;
+  const railFit=fitGuardrailTemplate(await loadAsset(rail),THREE);const template=railFit.template;if(token!==request)return;
+  let count=0;const origin={x:20*WORLD.sectorSize,z:10*WORLD.sectorSize};
   const worldRoads=manifest.roads;
   const terrain=await fetch('./erindor-natural-base-placements.json').then(r=>{if(!r.ok)throw Error('地形標高データHTTP '+r.status);return r.json()});
   const sampleHeight=createTerrainHeightSampler(terrain,WORLD);
