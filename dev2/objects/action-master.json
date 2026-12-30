@@ -130,12 +130,19 @@
     },
     {
       "id": "slash_diag",
-      "label": "斜め斬り",
+      "label": "袈裟斬り",
       "category": "combat_motion",
       "requestedState": null,
       "clipBinding": "slash_diag",
       "loop": false,
-      "contactVerified": false
+      "contactVerified": false,
+      "hitEffect": {
+        "kind": "material_fracture",
+        "trigger": "weapon_contact",
+        "target": "registered_material_component",
+        "requiresMotionClip": "slash_diag",
+        "requiresCollision": true
+      }
     },
     {
       "id": "thrust",
