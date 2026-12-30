@@ -20,6 +20,13 @@ on:
       - 'dev2/ui/road-glb-fit.test.mjs'
       - 'dev2/road-draft-editor.html'
       - 'dev2/erindor-2d.html'
+      - 'dev2/erindor-walk-prototype.html'
+      - 'dev2/ui/canonical-revision-gate.mjs'
+      - 'dev2/ui/canonical-revision-gate.test.mjs'
+      - 'qa/dev2-canonical-2d-3d-reflection.test.mjs'
+      - 'scripts/dev2-apply-layer3-patch.mjs'
+      - 'qa/dev2-layer3-save-transaction.test.mjs'
+      - 'dev2/objects/map-tiles/common-terrain-base/layer3-save-transaction.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.mjs'
@@ -39,6 +46,9 @@ jobs:
       - name: Validate interrupt survival and three-layer terrain contracts
         run: |
           node --test dev2/tests/survival-state.test.mjs
+          node --test dev2/ui/canonical-revision-gate.test.mjs
+          node --test qa/dev2-canonical-2d-3d-reflection.test.mjs
+          node --test qa/dev2-layer3-save-transaction.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-placement.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-polyline.test.mjs
           node --test dev2-modules/objects/map-tiles/road-guardrail-diagnostic.test.mjs
