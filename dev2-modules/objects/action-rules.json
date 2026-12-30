@@ -467,6 +467,39 @@
       "transition": {},
       "motionCommand": "playClip",
       "contactRequiredForDamage": true
+    },
+    "dive": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "drown": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
+    },
+    "swim_tread": {
+      "guards": [
+        "targetExists",
+        "targetIsCharacter",
+        "motionPreviewAllowed",
+        "targetMotionRegistered"
+      ],
+      "transition": {},
+      "motionCommand": "playClip",
+      "contactRequiredForDamage": true
     }
   }
 }
