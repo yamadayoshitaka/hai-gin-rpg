@@ -10,7 +10,7 @@
 #test-ui-toggle{position:fixed;top:auto;left:auto;right:8px;bottom:8px;max-width:124px;z-index:20}
 #warp{bottom:66px;right:8px}
 @media(max-width:500px){#radar-panel{top:8px;left:8px;right:auto;width:106px;max-width:29vw}#game-vitals{top:8px;left:auto;right:8px;width:calc(100vw - 130px);max-width:calc(100vw - 130px)}#test-ui-toggle{top:auto;left:auto;right:8px;bottom:8px}}
-</style><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="game-vitals" aria-label="体力と暦"><div id="hp-label">HP 100 / 100</div><div id="hp-track"><div id="hp-fill"></div></div><button id="dive-control" type="button" style="touch-action:none">潜水（長押し）</button><div id="water-vitals" aria-live="off">泳ぎ体力 100 / 100 ・ 呼吸 30 / 30</div><div id="game-calendar">暦：読み込み中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button sr-attack-button" id="walk-action-bound" type="button" aria-label="袈裟斬りで攻撃">こうげき</button><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
+</style><button class="sr-button" id="test-ui-toggle" type="button">検査UIを隠す</button><div id="hud"><a href="./world-management.html">← 世界管理</a><div id="position">読込中</div><div id="performance">FPS: -- / 描画: --</div><div id="direction-status" aria-live="off">視点・身体の方位を計算中</div><div id="character-status">女司令官: モデル確認中</div><div id="status">800区画の標高を読込中</div></div><div id="game-vitals" aria-label="体力と暦"><div id="hp-label">HP 100 / 100</div><div id="hp-track"><div id="hp-fill"></div></div><button id="dive-control" type="button" style="touch-action:none">潜水（長押し）</button><div id="water-vitals" aria-live="off">泳ぎ体力 100 / 100 ・ 呼吸 30 / 30</div><div id="game-calendar">暦：読み込み中</div></div><div id="stick" class="sr-joystick" aria-label="移動スティック"><div id="knob" class="sr-knob"></div></div><div id="radar-panel" class="sr-radar sr-window"><canvas id="radar" width="160" height="145"></canvas><div class="sr-radar-actions"></div></div><button class="sr-button sr-warp" id="warp">2Dマップ・ワープ</button><button class="sr-button sr-attack-button" id="walk-action-bound" type="button" aria-label="袈裟斬りで攻撃">こうげき</button><label style="position:fixed;right:12px;top:12px;z-index:9;background:#152b39df;padding:8px;border-radius:6px">移動速度 <select id="travel-speed"><option value="walk" selected>徒歩（従来の1/3）</option><option value="horse">馬相当（従来速度）</option></select></label><div id="help">右側をドラッグ：視点回転<br>左スティック：倒した方向・強さで移動<br>PC：WASD移動・矢印キー視点<br>試作地形・正式品質未承認</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.__walkBootReady=false;window.__walkBootError=function(message){const el=document.getElementById('performance');if(el){el.textContent=message;el.style.color='#ffbd99';el.style.whiteSpace='normal';el.style.maxWidth='75vw'}const status=document.getElementById('status');if(status){status.hidden=false;status.textContent=message}};window.addEventListener('error',e=>window.__walkBootError('起動エラー: '+(e.message||e.target?.src||'スクリプト読込失敗')),true);window.addEventListener('unhandledrejection',e=>window.__walkBootError('読込エラー: '+(e.reason?.message||String(e.reason))));setTimeout(()=>{if(!window.__walkBootReady)window.__walkBootError('3D起動が15秒以上停止。外部モジュール・WebGL・JSON読込を確認してください')},15000);</script><script type="module">
 import {auditCharacterActionBindings} from './ui/character-action-binding-audit.mjs';
 import {verifyCanonicalRevision} from './ui/canonical-revision-gate.mjs';
 import {shouldEnterSwimming} from './ui/terrain-swim-transition.mjs';
@@ -48,7 +48,7 @@ const textureLoader=new THREE.TextureLoader(),textureCache=new Map();
 // Seamless display-only terrain pattern: world-space UVs share one origin across all bases.
 // The original registry paths remain the material identity; no source images are downloaded.
 function terrainPattern(path,kind){
- const size=128,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+ const size=256,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
  const ctx=canvas.getContext('2d',{alpha:false}),frame=ctx.createImageData(size,size);
  const id=path.toLowerCase();
  const palette=id.includes('snow')?[195,204,203]:id.includes('sand')||id.includes('coast')?[155,143,111]:id.includes('road')||id.includes('gravel')?[112,107,93]:id.includes('rock')||id.includes('cliff')||id.includes('mountain')?[111,112,104]:id.includes('river')?[109,113,103]:id.includes('forest')?[75,102,68]:[94,119,70];
@@ -60,8 +60,10 @@ function terrainPattern(path,kind){
   const fine=Math.sin(TAU*(7*u+3*v)+phase)*Math.sin(TAU*(5*v-2*u)+phase*.7);
   const grain=Math.sin(TAU*(23*u+11*v)+phase)*Math.cos(TAU*(13*u-19*v));
   const micro=Math.sin(TAU*37*u+phase)*Math.cos(TAU*41*v+phase);
-  const n=7*fine+3*grain+1.5*micro,k=(y*size+x)*4;
-  if(kind==='normal'){frame.data[k]=128;frame.data[k+1]=128;frame.data[k+2]=255;}
+  const broad=Math.sin(TAU*(2*u+v)+phase)*Math.cos(TAU*(u-3*v)+phase*.41);
+  const flecks=Math.sin(TAU*(61*u+29*v)+phase)*Math.cos(TAU*(47*v-13*u));
+  const n=13*broad+9*fine+5*grain+3*micro+2*flecks,k=(y*size+x)*4;
+  if(kind==='normal'){frame.data[k]=Math.max(0,Math.min(255,Math.round(128+fine*30+grain*18)));frame.data[k+1]=Math.max(0,Math.min(255,Math.round(128+micro*22-flecks*12)));frame.data[k+2]=235;}
   else if(kind==='roughness'){const r=Math.max(0,Math.min(255,Math.round(210+n)));frame.data[k]=frame.data[k+1]=frame.data[k+2]=r;}
   else {for(let c=0;c<3;c++)frame.data[k+c]=Math.max(0,Math.min(255,Math.round(palette[c]+n)));}
   frame.data[k+3]=255;
@@ -505,6 +507,8 @@ let commander=null,avatarRoot=null,localForwardHeadingDeg=null,mixer=null,active
 const clock=new THREE.Clock();let perfFrames=0,perfElapsed=0,wasMoving=false;
 const worldBounds={minX:2,maxX:cols*size-2,minZ:2,maxZ:rows*size-2};
 const control=bindingMaster.profiles.test;
+const speedControl=$('travel-speed');try{speedControl.value=localStorage.getItem('sr-travel-speed')==='horse'?'horse':'walk'}catch(e){}
+speedControl.addEventListener('change',()=>{try{localStorage.setItem('sr-travel-speed',speedControl.value)}catch(e){}});
 function animate(){
  requestAnimationFrame(animate);
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.06);
@@ -525,7 +529,7 @@ function animate(){
  const climbDeg=Math.atan(Math.max(0,gradientUp))*180/Math.PI;
  const uphillFactor=clamp(1-.65*climbDeg/40,.35,1);
  const airborne=avatarY!==null&&baseSupportTransition({feetY:avatarY,supportY:capsuleSupport(safeHeight,x,z)}).airborne&&!wasSwimming;
- const moveSpeed=(wasSwimming?2.5:32)*uphillFactor*(airborne?.38:1);
+ const moveSpeed=(wasSwimming?2.5:(speedControl.value==='horse'?32:32/3))*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
  const forestMotionRaw=baseLayer3Contact.sweep(x,z,motion.x,motion.z);
@@ -541,7 +545,7 @@ function animate(){
  const slideTargetX=clamp(forestMotion.x+gravitySlide.dx,0,cols*size),slideTargetZ=clamp(forestMotion.z+gravitySlide.dz,0,rows*size);
  const slideForestRaw=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
  const slideForest=sweepRail(forestMotion.x,forestMotion.z,slideForestRaw.x,slideForestRaw.z);
- const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,swimming:wasSwimming,contact:baseLayer3Contact});
+ const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,maxSlopeDeg:65,swimming:wasSwimming,contact:baseLayer3Contact});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
