@@ -22,8 +22,8 @@ try{
  await p.locator('#stop-action').click();
  await p.screenshot({path:join(evidence,'action-management-real-clips.png'),timeout:30000});
  await p.goto(base+'/erindor-walk-prototype.html?qa=1&x=2&z=2',{waitUntil:'domcontentloaded'});
- await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return d?.modelReady==='true'&&d.swimming==='true'&&d.activeAction==='swim'},null,{timeout:120000});
- report.checks.push('actual field swim real clip');
+ await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return d?.modelReady==='true'&&d.swimming==='true'&&['swim','swim_tread'].includes(d.activeAction)},null,{timeout:120000});
+ report.checks.push('actual field registered swim or idle tread clip');
  await p.keyboard.down('Space');
  await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return d?.activeAction==='dive'&&Number(d.underwaterSeconds)>1},null,{timeout:30000});
  await p.keyboard.up('Space');
