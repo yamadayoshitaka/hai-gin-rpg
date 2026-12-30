@@ -293,12 +293,26 @@ async function buildRegisteredRoads(){
  const network=await response.json();
  if(network.coordinateSystem!=='WORLD_XZ_METERS'||!Array.isArray(network.roads))throw Error('街道正本形式不一致');
  const positions=[],uvs=[],indices=[];
+ const guardrailGroups=new Map(),guardrailLoader=new GLTFLoader();
  for(const road of network.roads){
+  const guardrailItem=registryItems.find(item=>item.id===road.guardrailAssetId);
+  if(!guardrailItem||!guardrailItem.placementReady||!(guardrailItem.temporaryApproval||guardrailItem.approved))throw Error('ガードレール未登録・未承認: '+road.id);
+  if(!guardrailGroups.has(guardrailItem.id))guardrailGroups.set(guardrailItem.id,{item:guardrailItem,instances:[]});
   if(!Array.isArray(road.centerline)||road.centerline.length<2||!(road.widthM>0))throw Error('街道形状不正: '+road.id);
   for(let k=1;k<road.centerline.length;k++){
    const a=road.centerline[k-1],b=road.centerline[k],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
    if(len<.01)continue;
    const nx=-dz/len*road.widthM/2,nz=dx/len*road.widthM/2;
+   const pitch=road.guardrailPitchM;
+   if(!(pitch>0))throw Error('ガードレール配置ピッチ不正: '+road.id);
+   // One registered guardrail instance per side and pitch; never synthesize an unregistered model.
+   for(let dist=pitch/2;dist<len;dist+=pitch){
+    const t=dist/len,px=a.x+dx*t,pz=a.z+dz*t;
+    for(const side of [-1,1]){
+     const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
+     guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+    }
+   }
    const steps=Math.max(1,Math.ceil(len/8));
    for(let j=0;j<steps;j++){
     const t0=j/steps,t1=(j+1)/steps,base=positions.length/3;
@@ -319,6 +333,34 @@ async function buildRegisteredRoads(){
  const mesh=new THREE.Mesh(geometry,material);
  mesh.name='registered-erindor-stage-road-network';
  mesh.frustumCulled=true;scene.add(mesh);
+ let guardrailCount=0;
+ for(const {item,instances} of guardrailGroups.values()){
+  const path=item.activeModel||item.candidateModel;
+  if(!path)throw Error('登録ガードレールGLB不足: '+item.id);
+  const gltf=await guardrailLoader.loadAsync('./objects/'+path.replace(/^dev2-modules\\/objects\\//,''));
+  const source=[];
+  gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
+  if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
+  const unit=new THREE.Group();for(const mesh of source){const copy=mesh.clone();copy.geometry=mesh.geometry;unit.add(copy)}
+  const bounds=new THREE.Box3().setFromObject(unit),dimensions=bounds.getSize(new THREE.Vector3());
+  const scale=dimensions.x>0?2.4/dimensions.x:1;
+  const offset=bounds.getCenter(new THREE.Vector3());
+  const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),quaternion=new THREE.Quaternion(),scaleVector=new THREE.Vector3();
+  for(const sourceMesh of source){
+   const instanced=new THREE.InstancedMesh(sourceMesh.geometry,sourceMesh.material,instances.length);
+   instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=false;
+   instances.forEach((instance,i)=>{
+    position.set(instance.x,instance.y-offset.y*scale,instance.z);
+    quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),instance.angle);
+    scaleVector.set(scale,scale,scale);
+    matrix.compose(position,quaternion,scaleVector);
+    instanced.setMatrixAt(i,matrix);
+   });
+   instanced.instanceMatrix.needsUpdate=true;scene.add(instanced);
+  }
+  guardrailCount+=instances.length;
+ }
+ document.documentElement.dataset.registeredGuardrailCount=String(guardrailCount);
  document.documentElement.dataset.registeredRoadCount=String(network.roads.length);
  document.documentElement.dataset.roadReady='true';
 }
