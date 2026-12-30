@@ -9,6 +9,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'dev2/erindor-walk-prototype.html'),'utf8');
 const bgm=JSON.parse(readFileSync(resolve(root,'dev2/objects/bgm-master.json'),'utf8'));
 const stages=JSON.parse(readFileSync(resolve(root,'dev2/objects/stage-bgm-bindings.json'),'utf8'));
+const buildings=JSON.parse(readFileSync(resolve(root,'dev2/objects/building-bgm-bindings.json'),'utf8'));
 test('walking BGM is resolved through stage ID and registered BGM ID',()=>{
  assert.match(html,/id="walk-bgm-toggle"/);
  assert.match(html,/walkBgmAudio\.play\(\)/);
@@ -91,4 +92,13 @@ test('building BGM override rejects duplicate and unregistered IDs',()=>{
  assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:[{id:'B',bgmId:'UNKNOWN'}]}),/unregistered building BGM/);
  assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:[{id:'B',bgmId:'BGM_FIELD'},{id:'B',bgmId:'BGM_SNOW'}]}),/duplicate building/);
  assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:{}}),/invalid building BGM registry/);
+});
+
+test('walking viewer loads registered building BGM master and rejects unknown IDs',()=>{
+ assert.match(html,/building-bgm-bindings\.json/);
+ assert.match(html,/requestedWalkBuildingId/);
+ assert.match(html,/Unregistered building/);
+ assert.equal(buildings.buildings.length,0);
+ const locationSource=createLocationBgmResolver(bgm,stages,buildings);
+ assert.equal(locationSource({stageId:'ERINDOR_FIELD'}),createStageBgmResolver(bgm,stages)('ERINDOR_FIELD'));
 });
