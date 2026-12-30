@@ -1,0 +1,92 @@
+{
+  "source": "out/v12/final/SILVER_REIGN_V12_12842_profile_review.glb",
+  "source_sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+  "final_file": "out/v13/final/SILVER_REIGN_V13_12842_profile_review.glb",
+  "sha256": "05c552e6d2250b9af262e3fc7da65059a9e80ad8157bcc255fbb0f6edcaac3b5",
+  "final_selected_source": "out/v13/resume/round5_hair.glb",
+  "authorized_rounds_used": 5,
+  "completed_rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "round4_continued_from_saved_derivatives": true,
+  "new_contact_pass": true,
+  "collision": {
+    "new_distal_contact_pairs": 0,
+    "new_head_or_same_strand_pairs": 0
+  },
+  "oral_pass": true,
+  "oral": {
+    "coarse": {},
+    "fine": {},
+    "holes": []
+  },
+  "metrics": {
+    "visible_iou": {
+      "forehead": 0.5628311973294114,
+      "eye_L": 0.9173510396645116,
+      "iris_L": 0.8462083628632175,
+      "pupil_L": 0.5763358778625954,
+      "eye_R": 0.9166234215533645,
+      "iris_R": 0.9308286516853933,
+      "pupil_R": 0.5764966740576497
+    },
+    "hair_hidden_eye_iou": {
+      "eye_L": 0.9173510396645116,
+      "iris_L": 0.8462083628632175,
+      "pupil_L": 0.5763358778625954,
+      "eye_R": 0.9307798007557541,
+      "iris_R": 0.9286214135759272,
+      "pupil_R": 0.5695509309967142
+    },
+    "target_sample_count": {
+      "eye_R": 356,
+      "eye_L": 384,
+      "iris_R": 154,
+      "iris_L": 156,
+      "pupil_R": 56,
+      "pupil_L": 58,
+      "forehead": 693
+    },
+    "target_scope": "visible reference; hidden roots/depth not measured; iris and pupil clipped to visible aperture",
+    "eye_mean": {
+      "L": 0.7799650934634416,
+      "R": 0.8079829157654692
+    },
+    "all_7_mean": 0.7609536035737348,
+    "boundary": {
+      "eye_R": {
+        "mean_symmetric_edge_error_source_px": 1.7777003755005887,
+        "boundary_within_2px": 0.7184466019417476
+      },
+      "eye_L": {
+        "mean_symmetric_edge_error_source_px": 1.6458680869093616,
+        "boundary_within_2px": 0.7290715372907154
+      },
+      "iris_R": {
+        "mean_symmetric_edge_error_source_px": 1.1921141538911693,
+        "boundary_within_2px": 0.8476454293628809
+      },
+      "iris_L": {
+        "mean_symmetric_edge_error_source_px": 2.566097739806888,
+        "boundary_within_2px": 0.48450704225352115
+      },
+      "pupil_R": {
+        "mean_symmetric_edge_error_source_px": 4.463431745616864,
+        "boundary_within_2px": 0.35877862595419846
+      },
+      "pupil_L": {
+        "mean_symmetric_edge_error_source_px": 4.272764254017969,
+        "boundary_within_2px": 0.3333333333333333
+      },
+      "forehead": {
+        "mean_symmetric_edge_error_source_px": 82.33296603724487,
+        "boundary_within_2px": 0.3316906747536012
+      }
+    }
+  },
+  "quality_approved": false
+}

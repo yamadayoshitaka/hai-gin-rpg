@@ -1,0 +1,839 @@
+{
+  "source": "SILVER_REIGN_V13_12842_profile_review.glb",
+  "bones": 163,
+  "meshes": 48,
+  "poses": {
+    "head_neck": {
+      "bones_degrees": {
+        "neck": [
+          7,
+          0,
+          0
+        ],
+        "head": [
+          0,
+          12,
+          5
+        ]
+      },
+      "nonfinite_coordinates": 0,
+      "new_collapsed_triangles": 0,
+      "affected_meshes": {
+        "ContinuousBody": {
+          "movement_max_mm": 38.26243209838867,
+          "min_area_ratio": 0.7311467528343201,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyeball_L": {
+          "movement_max_mm": 17.701684951782227,
+          "min_area_ratio": 0.9995864033699036,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyeball_R": {
+          "movement_max_mm": 10.400191307067871,
+          "min_area_ratio": 0.9997201561927795,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_L": {
+          "movement_max_mm": 19.398374557495117,
+          "min_area_ratio": 0.9786847829818726,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_R": {
+          "movement_max_mm": 10.773812294006348,
+          "min_area_ratio": 0.9765530824661255,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_back": {
+          "movement_max_mm": 39.59755325317383,
+          "min_area_ratio": 0.9985368847846985,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_crown": {
+          "movement_max_mm": 40.04556655883789,
+          "min_area_ratio": 0.9981864094734192,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_L": {
+          "movement_max_mm": 30.790151596069336,
+          "min_area_ratio": 0.9975963830947876,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_R": {
+          "movement_max_mm": 30.72309112548828,
+          "min_area_ratio": 0.9981000423431396,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_nape": {
+          "movement_max_mm": 39.18401336669922,
+          "min_area_ratio": 0.998644232749939,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_L": {
+          "movement_max_mm": 38.98299026489258,
+          "min_area_ratio": 0.9976377487182617,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_R": {
+          "movement_max_mm": 38.34112548828125,
+          "min_area_ratio": 0.9984174370765686,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_L": {
+          "movement_max_mm": 32.79339599609375,
+          "min_area_ratio": 0.9981115460395813,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_R": {
+          "movement_max_mm": 31.437889099121094,
+          "min_area_ratio": 0.9984367489814758,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_L": {
+          "movement_max_mm": 17.041282653808594,
+          "min_area_ratio": 0.9868698120117188,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_R": {
+          "movement_max_mm": 8.542716979980469,
+          "min_area_ratio": 0.9843981862068176,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_L": {
+          "movement_max_mm": 17.826648712158203,
+          "min_area_ratio": 0.9920593500137329,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_R": {
+          "movement_max_mm": 9.047161102294922,
+          "min_area_ratio": 0.9925035834312439,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L1": {
+          "movement_max_mm": 9.24202823638916,
+          "min_area_ratio": 0.9998490810394287,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L2": {
+          "movement_max_mm": 8.808359146118164,
+          "min_area_ratio": 0.999845027923584,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L3": {
+          "movement_max_mm": 8.49692440032959,
+          "min_area_ratio": 0.9998451471328735,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L4": {
+          "movement_max_mm": 8.061602592468262,
+          "min_area_ratio": 0.9998401999473572,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L5": {
+          "movement_max_mm": 7.72631311416626,
+          "min_area_ratio": 0.9998292326927185,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L6": {
+          "movement_max_mm": 8.009639739990234,
+          "min_area_ratio": 0.999833881855011,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L7": {
+          "movement_max_mm": 8.722369194030762,
+          "min_area_ratio": 0.9998244047164917,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R1": {
+          "movement_max_mm": 9.729962348937988,
+          "min_area_ratio": 0.9998818635940552,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R2": {
+          "movement_max_mm": 10.238659858703613,
+          "min_area_ratio": 0.9998491406440735,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R3": {
+          "movement_max_mm": 10.5084228515625,
+          "min_area_ratio": 0.9998759031295776,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R4": {
+          "movement_max_mm": 10.472820281982422,
+          "min_area_ratio": 0.9998381733894348,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R5": {
+          "movement_max_mm": 10.494396209716797,
+          "min_area_ratio": 0.999837338924408,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R6": {
+          "movement_max_mm": 10.409236907958984,
+          "min_area_ratio": 0.9998077154159546,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R7": {
+          "movement_max_mm": 10.4270658493042,
+          "min_area_ratio": 0.9998307824134827,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Tongue": {
+          "movement_max_mm": 10.611760139465332,
+          "min_area_ratio": 0.9997411966323853,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L1": {
+          "movement_max_mm": 8.870078086853027,
+          "min_area_ratio": 0.9998739957809448,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L2": {
+          "movement_max_mm": 8.268948554992676,
+          "min_area_ratio": 0.9998184442520142,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L3": {
+          "movement_max_mm": 7.729131698608398,
+          "min_area_ratio": 0.9998329877853394,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L4": {
+          "movement_max_mm": 7.242107391357422,
+          "min_area_ratio": 0.9999005794525146,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L5": {
+          "movement_max_mm": 7.124841213226318,
+          "min_area_ratio": 0.9998520612716675,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L6": {
+          "movement_max_mm": 7.622775077819824,
+          "min_area_ratio": 0.9998533129692078,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L7": {
+          "movement_max_mm": 8.578849792480469,
+          "min_area_ratio": 0.9998310208320618,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R1": {
+          "movement_max_mm": 9.577362060546875,
+          "min_area_ratio": 0.9998696446418762,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R2": {
+          "movement_max_mm": 10.278972625732422,
+          "min_area_ratio": 0.9998635649681091,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R3": {
+          "movement_max_mm": 10.743111610412598,
+          "min_area_ratio": 0.9998729228973389,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R4": {
+          "movement_max_mm": 10.939614295959473,
+          "min_area_ratio": 0.9998883008956909,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R5": {
+          "movement_max_mm": 11.094972610473633,
+          "min_area_ratio": 0.9998407363891602,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R6": {
+          "movement_max_mm": 11.171149253845215,
+          "min_area_ratio": 0.9998529553413391,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R7": {
+          "movement_max_mm": 11.299691200256348,
+          "min_area_ratio": 0.9998509883880615,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        }
+      }
+    },
+    "face_jaw_eyes": {
+      "bones_degrees": {
+        "jaw": [
+          5,
+          0,
+          0
+        ],
+        "eye.L": [
+          0,
+          5,
+          0
+        ],
+        "eye.R": [
+          0,
+          5,
+          0
+        ]
+      },
+      "nonfinite_coordinates": 0,
+      "new_collapsed_triangles": 0,
+      "affected_meshes": {
+        "ContinuousBody": {
+          "movement_max_mm": 7.152761936187744,
+          "min_area_ratio": 0.0934002548456192,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyeball_L": {
+          "movement_max_mm": 1.5186623334884644,
+          "min_area_ratio": 0.9995045065879822,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyeball_R": {
+          "movement_max_mm": 1.4847755432128906,
+          "min_area_ratio": 0.9995343685150146,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9980402588844299,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9983030557632446,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_back": {
+          "movement_max_mm": 0.0002396468771621585,
+          "min_area_ratio": 0.9999410510063171,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_crown": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9997943639755249,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_L": {
+          "movement_max_mm": 0.00024257332552224398,
+          "min_area_ratio": 0.999667763710022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9996897578239441,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_nape": {
+          "movement_max_mm": 0.00023956000222824514,
+          "min_area_ratio": 0.9999603033065796,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_L": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999751448631287,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_R": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.999964714050293,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_L": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999423623085022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_R": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999383687973022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9969927668571472,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9970241189002991,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9976306557655334,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9976615309715271,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L1": {
+          "movement_max_mm": 6.616900444030762,
+          "min_area_ratio": 0.9998331665992737,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L2": {
+          "movement_max_mm": 6.58283805847168,
+          "min_area_ratio": 0.9998665452003479,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L3": {
+          "movement_max_mm": 6.667247772216797,
+          "min_area_ratio": 0.9998630881309509,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L4": {
+          "movement_max_mm": 6.517183303833008,
+          "min_area_ratio": 0.9998617172241211,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L5": {
+          "movement_max_mm": 6.1243438720703125,
+          "min_area_ratio": 0.9998621940612793,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L6": {
+          "movement_max_mm": 5.8282151222229,
+          "min_area_ratio": 0.9998530149459839,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_L7": {
+          "movement_max_mm": 5.458227634429932,
+          "min_area_ratio": 0.9998438954353333,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R1": {
+          "movement_max_mm": 6.6200690269470215,
+          "min_area_ratio": 0.9998277425765991,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R2": {
+          "movement_max_mm": 6.591776371002197,
+          "min_area_ratio": 0.9998255372047424,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R3": {
+          "movement_max_mm": 6.680724620819092,
+          "min_area_ratio": 0.9998669624328613,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R4": {
+          "movement_max_mm": 6.53497838973999,
+          "min_area_ratio": 0.9998667240142822,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R5": {
+          "movement_max_mm": 6.147237300872803,
+          "min_area_ratio": 0.9998545050621033,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R6": {
+          "movement_max_mm": 5.854507923126221,
+          "min_area_ratio": 0.999856173992157,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lower_Tooth_R7": {
+          "movement_max_mm": 5.4873247146606445,
+          "min_area_ratio": 0.9998413324356079,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Tongue": {
+          "movement_max_mm": 6.0068511962890625,
+          "min_area_ratio": 0.7919566631317139,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L1": {
+          "movement_max_mm": 0.00024027681502047926,
+          "min_area_ratio": 0.9999998807907104,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L2": {
+          "movement_max_mm": 0.00024027579638641328,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L3": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L4": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L5": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999964833259583,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L6": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L7": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R1": {
+          "movement_max_mm": 0.00024027681502047926,
+          "min_area_ratio": 0.9999997019767761,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R2": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R3": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R4": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R5": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999956488609314,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R6": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999976754188538,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R7": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999988079071045,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        }
+      }
+    },
+    "upper_lower_limb": {
+      "bones_degrees": {
+        "upper_arm.L": [
+          0,
+          0,
+          18
+        ],
+        "upper_arm.R": [
+          0,
+          0,
+          -18
+        ],
+        "forearm.L": [
+          0,
+          12,
+          0
+        ],
+        "thigh.L": [
+          12,
+          0,
+          0
+        ],
+        "shin.L": [
+          -12,
+          0,
+          0
+        ]
+      },
+      "nonfinite_coordinates": 0,
+      "new_collapsed_triangles": 0,
+      "affected_meshes": {
+        "ContinuousBody": {
+          "movement_max_mm": 196.42015075683594,
+          "min_area_ratio": 0.020810160785913467,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyeball_R": {
+          "movement_max_mm": 0.0001274381356779486,
+          "min_area_ratio": 0.9999849796295166,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9980402588844299,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Eyebrow_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9983030557632446,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_back": {
+          "movement_max_mm": 0.0002396468771621585,
+          "min_area_ratio": 0.9999410510063171,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_crown": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9997943639755249,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_L": {
+          "movement_max_mm": 0.00024257332552224398,
+          "min_area_ratio": 0.999667763710022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_fringe_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9996897578239441,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_nape": {
+          "movement_max_mm": 0.00023956000222824514,
+          "min_area_ratio": 0.9999603033065796,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_L": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999751448631287,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_side_R": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.999964714050293,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_L": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999423623085022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Hair_R9_temple_R": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 0.9999383687973022,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9969927668571472,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_lower_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9970241189002991,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_L": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9976306557655334,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Lashes_upper_R": {
+          "movement_max_mm": 0.00024258048506453633,
+          "min_area_ratio": 0.9976615309715271,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Tongue": {
+          "movement_max_mm": 0.00024423390277661383,
+          "min_area_ratio": 0.9997463226318359,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L1": {
+          "movement_max_mm": 0.00024027681502047926,
+          "min_area_ratio": 0.9999998807907104,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L2": {
+          "movement_max_mm": 0.00024027579638641328,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L3": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L4": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L5": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999964833259583,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L6": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_L7": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R1": {
+          "movement_max_mm": 0.00024027681502047926,
+          "min_area_ratio": 0.9999997019767761,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R2": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R3": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R4": {
+          "movement_max_mm": 0.00024028122425079346,
+          "min_area_ratio": 1.0,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R5": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999956488609314,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R6": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999976754188538,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        },
+        "Upper_Tooth_R7": {
+          "movement_max_mm": 0.00023947126464918256,
+          "min_area_ratio": 0.9999988079071045,
+          "new_collapsed_triangles": 0,
+          "nonfinite_coordinates": 0
+        }
+      }
+    }
+  },
+  "approved": false,
+  "scope": "Blender import and synthetic pose only; not action master playback, animation, contact or Pixel 8a runtime"
+}

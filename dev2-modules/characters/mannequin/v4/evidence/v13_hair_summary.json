@@ -1,0 +1,43 @@
+{
+  "reference_images_used": false,
+  "original_regression_rounds_used": 0,
+  "hair_module_sha256": "d3000a46860d3f774d13c03d62b46d6a0fe4caf08f9bec875fa4ae87daf7b3b6",
+  "sources": {
+    "v10": {
+      "source": "out/v10/final/SILVER_REIGN_V10_anatomical_review.glb",
+      "source_sha256": "e17a89b4a8b075e854ef2fa6031eecd8ec0ce9829c945e08804eb35433bac457",
+      "local_probes": [
+        96,
+        96
+      ],
+      "coarse_probes": [
+        9,
+        16
+      ],
+      "combined_actual_bvh": [
+        5,
+        5
+      ],
+      "local_minimum_area_ratio": 0.5106091213432037,
+      "local_max_movement_mm": 14.68878799280043
+    },
+    "v12": {
+      "source": "out/v12/final/SILVER_REIGN_V12_12842_profile_review.glb",
+      "source_sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+      "local_probes": [
+        96,
+        96
+      ],
+      "coarse_probes": [
+        10,
+        16
+      ],
+      "combined_actual_bvh": [
+        5,
+        5
+      ],
+      "local_minimum_area_ratio": 0.5072308720969343,
+      "local_max_movement_mm": 12.886805910036284
+    }
+  }
+}

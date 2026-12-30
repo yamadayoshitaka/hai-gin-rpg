@@ -1,0 +1,64 @@
+{
+  "visible_iou": {
+    "forehead": 0.40197924420895914,
+    "eye_L": 0.7433384379785605,
+    "iris_L": 0.6842849067269644,
+    "pupil_L": 0.3759929390997352,
+    "eye_R": 0.7395167575993764,
+    "iris_R": 0.7399944797129451,
+    "pupil_R": 0.4340659340659341
+  },
+  "hair_hidden_eye_iou": {
+    "eye_L": 0.7433384379785605,
+    "iris_L": 0.6842849067269644,
+    "pupil_L": 0.3759929390997352,
+    "eye_R": 0.72083583884546,
+    "iris_R": 0.7391783843396746,
+    "pupil_R": 0.4289592760180995
+  },
+  "target_sample_count": {
+    "eye_R": 356,
+    "eye_L": 384,
+    "iris_R": 154,
+    "iris_L": 156,
+    "pupil_R": 56,
+    "pupil_L": 58,
+    "forehead": 693
+  },
+  "target_scope": "visible reference; hidden roots/depth not measured; iris and pupil clipped to visible aperture",
+  "eye_mean": {
+    "L": 0.6012054279350867,
+    "R": 0.6378590571260851
+  },
+  "all_7_mean": 0.5884532427703536,
+  "boundary": {
+    "eye_R": {
+      "mean_symmetric_edge_error_source_px": 5.877120311155069,
+      "boundary_within_2px": 0.17045454545454544
+    },
+    "eye_L": {
+      "mean_symmetric_edge_error_source_px": 5.645093449263319,
+      "boundary_within_2px": 0.2643856920684292
+    },
+    "iris_R": {
+      "mean_symmetric_edge_error_source_px": 5.430297498858187,
+      "boundary_within_2px": 0.10817941952506596
+    },
+    "iris_L": {
+      "mean_symmetric_edge_error_source_px": 6.636974481623423,
+      "boundary_within_2px": 0.17486338797814208
+    },
+    "pupil_R": {
+      "mean_symmetric_edge_error_source_px": 7.345798731905285,
+      "boundary_within_2px": 0.26112759643916916
+    },
+    "pupil_L": {
+      "mean_symmetric_edge_error_source_px": 8.736850700374488,
+      "boundary_within_2px": 0.13857677902621723
+    },
+    "forehead": {
+      "mean_symmetric_edge_error_source_px": 127.8034458189601,
+      "boundary_within_2px": 0.18937644341801385
+    }
+  }
+}

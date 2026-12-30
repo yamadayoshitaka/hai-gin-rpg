@@ -1,0 +1,7 @@
+{
+  "authorization": "explicit user approval separate V13 max5",
+  "source_sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+  "target_sha256": "8f407b35078aa8ebd689096468510cb16d8e1459c9df60a00779c1fde8b19251",
+  "rounds_cap": 5,
+  "previous_history_preserved": true
+}

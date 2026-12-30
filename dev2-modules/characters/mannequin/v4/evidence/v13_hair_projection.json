@@ -1,0 +1,88 @@
+{
+  "v10": {
+    "source": "out/v10/final/SILVER_REIGN_V10_anatomical_review.glb",
+    "ROI_pixel_bounds": [
+      251,
+      102,
+      517,
+      328
+    ],
+    "base_visible_pixels": 30642,
+    "profiles": {
+      "inward_local": {
+        "pixels": 23935,
+        "visible_area_change_pct_vs_neutral": -21.888257946609222,
+        "mask_iou_vs_neutral": 0.7808849442015271,
+        "pixels_changed": 6715
+      },
+      "outward_local": {
+        "pixels": 36692,
+        "visible_area_change_pct_vs_neutral": 19.744142027282805,
+        "mask_iou_vs_neutral": 0.8333650992457865,
+        "pixels_changed": 6120
+      },
+      "right_inward_bias": {
+        "pixels": 24671,
+        "visible_area_change_pct_vs_neutral": -19.48632595783565,
+        "mask_iou_vs_neutral": 0.8051367404216435,
+        "pixels_changed": 5971
+      },
+      "left_inward_bias": {
+        "pixels": 26767,
+        "visible_area_change_pct_vs_neutral": -12.646041381110894,
+        "mask_iou_vs_neutral": 0.873539586188891,
+        "pixels_changed": 3875
+      },
+      "all_inward_small": {
+        "pixels": 27003,
+        "visible_area_change_pct_vs_neutral": -11.875856667319361,
+        "mask_iou_vs_neutral": 0.8778096292918105,
+        "pixels_changed": 3751
+      }
+    },
+    "reference_images_used": false
+  },
+  "v12": {
+    "source": "out/v12/final/SILVER_REIGN_V12_12842_profile_review.glb",
+    "ROI_pixel_bounds": [
+      251,
+      102,
+      517,
+      333
+    ],
+    "base_visible_pixels": 30112,
+    "profiles": {
+      "inward_local": {
+        "pixels": 23372,
+        "visible_area_change_pct_vs_neutral": -22.383103081827837,
+        "mask_iou_vs_neutral": 0.775402489626556,
+        "pixels_changed": 6766
+      },
+      "outward_local": {
+        "pixels": 34519,
+        "visible_area_change_pct_vs_neutral": 14.635361317747076,
+        "mask_iou_vs_neutral": 0.8716805189539834,
+        "pixels_changed": 4431
+      },
+      "right_inward_bias": {
+        "pixels": 23711,
+        "visible_area_change_pct_vs_neutral": -21.25730605738576,
+        "mask_iou_vs_neutral": 0.7870115209668316,
+        "pixels_changed": 6415
+      },
+      "left_inward_bias": {
+        "pixels": 26744,
+        "visible_area_change_pct_vs_neutral": -11.184909670563226,
+        "mask_iou_vs_neutral": 0.8881509032943677,
+        "pixels_changed": 3368
+      },
+      "all_inward_small": {
+        "pixels": 26495,
+        "visible_area_change_pct_vs_neutral": -12.011822529224226,
+        "mask_iou_vs_neutral": 0.87857166561577,
+        "pixels_changed": 3659
+      }
+    },
+    "reference_images_used": false
+  }
+}

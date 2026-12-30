@@ -1,0 +1,39 @@
+{
+  "best_file": "out/v13/resume/round5_hair.glb",
+  "rounds_used": 5,
+  "metrics": {
+    "visible_iou": {
+      "forehead": 0.5628311973294114,
+      "eye_L": 0.9173510396645116,
+      "iris_L": 0.8462083628632175,
+      "pupil_L": 0.5763358778625954,
+      "eye_R": 0.9166234215533645,
+      "iris_R": 0.9308286516853933,
+      "pupil_R": 0.5764966740576497
+    },
+    "hair_hidden_eye_iou": {
+      "eye_L": 0.9173510396645116,
+      "iris_L": 0.8462083628632175,
+      "pupil_L": 0.5763358778625954,
+      "eye_R": 0.9307798007557541,
+      "iris_R": 0.9286214135759272,
+      "pupil_R": 0.5695509309967142
+    },
+    "target_sample_count": {
+      "eye_R": 356,
+      "eye_L": 384,
+      "iris_R": 154,
+      "iris_L": 156,
+      "pupil_R": 56,
+      "pupil_L": 58,
+      "forehead": 693
+    },
+    "target_scope": "visible reference; hidden roots/depth not measured; iris and pupil clipped to visible aperture",
+    "eye_mean": {
+      "L": 0.7799650934634416,
+      "R": 0.8079829157654692
+    },
+    "all_7_mean": 0.7609536035737348
+  },
+  "quality_approved": false
+}

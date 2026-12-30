@@ -1,0 +1,110 @@
+{
+  "source_sha256": "bd3cb7b96eb29ed45c4f951fdc34fcf83a8ad131308bb4e141fbf97f1024d082",
+  "target_sha256": "8f407b35078aa8ebd689096468510cb16d8e1459c9df60a00779c1fde8b19251",
+  "fit_started": false,
+  "parts": {
+    "eye_R": {
+      "samples": 356,
+      "native_pixel_mask_area_at_750": 2101,
+      "confidence_mean": 0.724817415730337,
+      "confidence_below_0_45": 56,
+      "local_edge_refined": 284,
+      "bounds": [
+        239.0,
+        292.547,
+        328.0,
+        327.0
+      ],
+      "old_new_target_mask_iou": 0.7945046439628483
+    },
+    "eye_L": {
+      "samples": 384,
+      "native_pixel_mask_area_at_750": 2055,
+      "confidence_mean": 0.6730260416666666,
+      "confidence_below_0_45": 100,
+      "local_edge_refined": 182,
+      "bounds": [
+        434.0,
+        295.5,
+        530.0,
+        327.0
+      ],
+      "old_new_target_mask_iou": 0.8211546225272507
+    },
+    "iris_R": {
+      "samples": 154,
+      "native_pixel_mask_area_at_750": 1001,
+      "confidence_mean": 0.5767402597402598,
+      "confidence_below_0_45": 69,
+      "local_edge_refined": 138,
+      "bounds": [
+        264.211,
+        292.575,
+        302.026,
+        322.968
+      ],
+      "raster_boundary_pixels_outside_aperture": 2,
+      "old_new_target_mask_iou": 0.7716289945440374
+    },
+    "pupil_R": {
+      "samples": 56,
+      "native_pixel_mask_area_at_750": 205,
+      "confidence_mean": 0.42333928571428564,
+      "confidence_below_0_45": 32,
+      "local_edge_refined": 102,
+      "bounds": [
+        278.182,
+        294.104,
+        291.37,
+        311.291
+      ],
+      "raster_boundary_pixels_outside_aperture": 0,
+      "old_new_target_mask_iou": 0.4450704225352113
+    },
+    "iris_L": {
+      "samples": 156,
+      "native_pixel_mask_area_at_750": 892,
+      "confidence_mean": 0.5672179487179486,
+      "confidence_below_0_45": 76,
+      "local_edge_refined": 133,
+      "bounds": [
+        460.115,
+        295.5,
+        498.304,
+        322.899
+      ],
+      "raster_boundary_pixels_outside_aperture": 0,
+      "old_new_target_mask_iou": 0.7453781512605042
+    },
+    "pupil_L": {
+      "samples": 58,
+      "native_pixel_mask_area_at_750": 196,
+      "confidence_mean": 0.40587931034482755,
+      "confidence_below_0_45": 29,
+      "local_edge_refined": 76,
+      "bounds": [
+        472.951,
+        295.5,
+        486.913,
+        310.682
+      ],
+      "raster_boundary_pixels_outside_aperture": 0,
+      "old_new_target_mask_iou": 0.5652173913043478
+    },
+    "forehead": {
+      "samples": 693,
+      "native_pixel_mask_area_at_750": 17933,
+      "confidence_mean": 0.5818686868686869,
+      "confidence_below_0_45": 227,
+      "local_edge_refined": 572,
+      "bounds": [
+        405.0,
+        115.0,
+        558.5,
+        288.0
+      ],
+      "old_new_target_mask_iou": 0.9148878091390511
+    }
+  },
+  "note": "Visual overlay inspection completed. This is single-reference measurement, not proof of ground-truth contour or 3D geometry; adjacent samples correlated. All percentages compare target annotation geometry, not mannequin fit. The dense target narrows prior aperture/iris/pupil approximations; recompute comparator baseline against the same trace."
+}

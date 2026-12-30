@@ -1,0 +1,320 @@
+{
+  "v10": {
+    "fixture": "out/v10/final/V10_editable.glb",
+    "fixture_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+    "eye_y_lock_m": 1.5804886531829834,
+    "original_image_used": false,
+    "forehead_pixels_baseline": 30642,
+    "profiles": {
+      "bias": {
+        "profile": {
+          "R.bias_x_m": 0.012,
+          "L.bias_x_m": -0.008
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.5185988736657731,
+            "reversals": 0,
+            "max_displacement_mm": 12.58209570993519
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.6083996869266666,
+            "reversals": 0,
+            "max_displacement_mm": 12.0
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 22073,
+        "forehead_area_pct_change": -27.964884798642387,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "local_inward": {
+        "profile": {
+          "R.edge_x_02_m": 0.012,
+          "R.edge_x_03_m": 0.012,
+          "R.edge_x_04_m": 0.012,
+          "R.edge_x_05_m": 0.012,
+          "R.edge_x_06_m": 0.012,
+          "R.edge_x_07_m": 0.012,
+          "L.edge_x_02_m": -0.006,
+          "L.edge_x_03_m": -0.006,
+          "L.edge_x_04_m": -0.006,
+          "L.edge_x_05_m": -0.006,
+          "L.edge_x_06_m": -0.006,
+          "L.edge_x_07_m": -0.006
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.7406220260509643,
+            "reversals": 0,
+            "max_displacement_mm": 9.373291668029053
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.7848666959531254,
+            "reversals": 0,
+            "max_displacement_mm": 11.942660296326395
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 24915,
+        "forehead_area_pct_change": -18.690033287644415,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "upper_inward": {
+        "profile": {
+          "R.edge_x_04_m": 0.018,
+          "R.edge_x_05_m": 0.018,
+          "R.edge_x_06_m": 0.018,
+          "R.edge_x_07_m": 0.018,
+          "R.edge_x_08_m": 0.018,
+          "R.edge_x_09_m": 0.018,
+          "R.edge_x_10_m": 0.018,
+          "L.edge_x_04_m": -0.012,
+          "L.edge_x_05_m": -0.012,
+          "L.edge_x_06_m": -0.012,
+          "L.edge_x_07_m": -0.012,
+          "L.edge_x_08_m": -0.012,
+          "L.edge_x_09_m": -0.012,
+          "L.edge_x_10_m": -0.012
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.3319270425851559,
+            "reversals": 0,
+            "max_displacement_mm": 15.582945191227482
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.4729085275215632,
+            "reversals": 0,
+            "max_displacement_mm": 17.98222970868109
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 18813,
+        "forehead_area_pct_change": -38.60387703152536,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "upper_outward": {
+        "profile": {
+          "R.edge_x_04_m": -0.012,
+          "R.edge_x_05_m": -0.012,
+          "R.edge_x_06_m": -0.012,
+          "R.edge_x_07_m": -0.012,
+          "R.edge_x_08_m": -0.012,
+          "R.edge_x_09_m": -0.012,
+          "R.edge_x_10_m": -0.012,
+          "L.edge_x_04_m": 0.012,
+          "L.edge_x_05_m": 0.012,
+          "L.edge_x_06_m": 0.012,
+          "L.edge_x_07_m": 0.012,
+          "L.edge_x_08_m": 0.012,
+          "L.edge_x_09_m": 0.012,
+          "L.edge_x_10_m": 0.012
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.8076280035061384,
+            "reversals": 0,
+            "max_displacement_mm": 11.988153141950113
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.763927187851844,
+            "reversals": 0,
+            "max_displacement_mm": 11.988153139120726
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 38895,
+        "forehead_area_pct_change": 26.93362052085373,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      }
+    }
+  },
+  "v12": {
+    "fixture": "out/v12/final/SILVER_REIGN_V12_12842_profile_review.glb",
+    "fixture_sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+    "eye_y_lock_m": 1.578959622499242,
+    "original_image_used": false,
+    "forehead_pixels_baseline": 30112,
+    "profiles": {
+      "bias": {
+        "profile": {
+          "R.bias_x_m": 0.012,
+          "L.bias_x_m": -0.008
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.5292404527220794,
+            "reversals": 0,
+            "max_displacement_mm": 8.491056183228373
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.5821214888771805,
+            "reversals": 0,
+            "max_displacement_mm": 12.19760763480487
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 20270,
+        "forehead_area_pct_change": -32.684643995749205,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "local_inward": {
+        "profile": {
+          "R.edge_x_02_m": 0.012,
+          "R.edge_x_03_m": 0.012,
+          "R.edge_x_04_m": 0.012,
+          "R.edge_x_05_m": 0.012,
+          "R.edge_x_06_m": 0.012,
+          "R.edge_x_07_m": 0.012,
+          "L.edge_x_02_m": -0.006,
+          "L.edge_x_03_m": -0.006,
+          "L.edge_x_04_m": -0.006,
+          "L.edge_x_05_m": -0.006,
+          "L.edge_x_06_m": -0.006,
+          "L.edge_x_07_m": -0.006
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.8260160520605575,
+            "reversals": 0,
+            "max_displacement_mm": 5.971409573682557
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.7723569247134189,
+            "reversals": 0,
+            "max_displacement_mm": 12.036808434354832
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 23100,
+        "forehead_area_pct_change": -23.28639744952179,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "upper_inward": {
+        "profile": {
+          "R.edge_x_04_m": 0.018,
+          "R.edge_x_05_m": 0.018,
+          "R.edge_x_06_m": 0.018,
+          "R.edge_x_07_m": 0.018,
+          "R.edge_x_08_m": 0.018,
+          "R.edge_x_09_m": 0.018,
+          "R.edge_x_10_m": 0.018,
+          "L.edge_x_04_m": -0.012,
+          "L.edge_x_05_m": -0.012,
+          "L.edge_x_06_m": -0.012,
+          "L.edge_x_07_m": -0.012,
+          "L.edge_x_08_m": -0.012,
+          "L.edge_x_09_m": -0.012,
+          "L.edge_x_10_m": -0.012
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.3752634805224588,
+            "reversals": 0,
+            "max_displacement_mm": 12.4855358284127
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.41705303451422915,
+            "reversals": 0,
+            "max_displacement_mm": 17.982225292774004
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 18115,
+        "forehead_area_pct_change": -39.84125929861849,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      },
+      "upper_outward": {
+        "profile": {
+          "R.edge_x_04_m": -0.012,
+          "R.edge_x_05_m": -0.012,
+          "R.edge_x_06_m": -0.012,
+          "R.edge_x_07_m": -0.012,
+          "R.edge_x_08_m": -0.012,
+          "R.edge_x_09_m": -0.012,
+          "R.edge_x_10_m": -0.012,
+          "L.edge_x_04_m": 0.012,
+          "L.edge_x_05_m": 0.012,
+          "L.edge_x_06_m": 0.012,
+          "L.edge_x_07_m": 0.012,
+          "L.edge_x_08_m": 0.012,
+          "L.edge_x_09_m": 0.012,
+          "L.edge_x_10_m": 0.012
+        },
+        "geometry": {
+          "Hair_R9_fringe_L": {
+            "min_area_ratio": 0.7724330066447063,
+            "reversals": 0,
+            "max_displacement_mm": 11.988118000657924
+          },
+          "Hair_R9_fringe_R": {
+            "min_area_ratio": 0.7663200989412333,
+            "reversals": 0,
+            "max_displacement_mm": 11.988150195182671
+          }
+        },
+        "eye_xor_pixels": {
+          "L": 0,
+          "R": 0
+        },
+        "forehead_pixels": 37169,
+        "forehead_area_pct_change": 23.435839532412327,
+        "bvh": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "pass": true
+      }
+    }
+  }
+}
