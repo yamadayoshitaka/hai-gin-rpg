@@ -18,6 +18,6 @@ test('2D warp carries canonical revision and 3D refuses stale revision',()=>{
  const twoD=page('dev2/erindor-2d.html'),threeD=page('dev2/erindor-walk-prototype.html');
  assert.match(twoD,/searchParams\.set\('expectedBaseSha256',hashes\.baseSha256\)/);
  assert.match(threeD,/new URLSearchParams\(location\.search\)\.get\('expectedBaseSha256'\)/);
- assert.match(threeD,/expectedBaseSha256!==document\.documentElement\.dataset\.canonicalBaseSha256/);
- assert.match(threeD,/2Dと3Dの地形正本が一致しません/);
+ assert.match(threeD,/verifyCanonicalRevision\(expectedBaseSha256,document\.documentElement\.dataset\.canonicalBaseSha256\)/);
+ assert.match(threeD,/from '\.\/ui\/canonical-revision-gate\.mjs'/);
 });
