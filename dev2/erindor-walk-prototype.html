@@ -410,13 +410,21 @@ function animate(){
  camera.lookAt(pose.target.x,pose.target.y,pose.target.z);
  for(const c of chunks){const dx=(c.cx+4)*size-x,dz=(c.cz+4)*size-z;const viewRadius=ui.components.terrainRendering?.farRadiusM??3200;c.mesh.visible=dx*dx+dz*dz<viewRadius*viewRadius;if(c.mesh.userData.cliffWall)c.mesh.userData.cliffWall.visible=c.mesh.visible}
  // No registered mid/far tree GLBs exist yet: use a bounded near-detail streaming radius, not a new fake LOD.
+ // Forest rendering budget: keep all registered placements, but reduce distant GPU work.
+ // Sector-level visibility/LOD avoids per-tree CPU loops in the animation frame.
  for(const batch of vegetationChunks){
   const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z,dist=Math.hypot(dx,dz);
-  const visible=dist<512+size*Math.SQRT1_2;
-  const level=dist<160?0:dist<320?1:2;
+  const visible=dist<300+size*.7072;
+  const level=dist<72?0:dist<165?1:2;
   if(batch.isLodTree){
+   // Preserve near forest density; progressively thin only distant GPU instances.
+   // Instance matrices and layer-3 placement masters remain unchanged.
+   const density=level===0?1:level===1?.70:.22;
    for(let k=0;k<batch.lodMeshes.length;k++)
-    for(const mesh of batch.lodMeshes[k])mesh.visible=visible&&k===level;
+    for(const mesh of batch.lodMeshes[k]){
+     mesh.visible=visible&&k===level;
+     mesh.count=Math.max(1,Math.floor(mesh.instanceMatrix.count*density));
+    }
   }else{
    for(const mesh of batch.meshes)mesh.visible=visible;
   }
