@@ -682,6 +682,46 @@
       "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1"
+    },
+    {
+      "id": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "name": "街道ガードレール（石材・木材複合／仮承認）",
+      "categoryId": "object",
+      "domain": "object",
+      "placementRole": "road_guardrail",
+      "assetType": "glb_material_assembly",
+      "status": "candidate",
+      "active": false,
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "registrationReady": false,
+      "placementReady": true,
+      "publicationAllowed": false,
+      "viewerEnabled": true,
+      "materialOnly": false,
+      "source": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+      "candidateModel": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+      "candidateMetadata": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/candidate.json",
+      "lodModels": {
+        "near": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/near.glb",
+        "mid": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/mid.glb",
+        "far": "unified/engine/candidates/FIELD_GUARDRAIL_HEWN_MODULAR_V2/far.glb"
+      },
+      "designPitchM": 2.4,
+      "materialComposition": {
+        "stone": "ambientCG Rock051 derivative",
+        "wood": "Poly Haven large_castle_door derivative",
+        "embeddedMaterialCount": 3
+      },
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "Existing 3-mesh 3-material near/mid/far GLB; provisional 2D draft inspection only. Formal visual, seam, collision and Pixel device acceptance pending."
+      }
     }
   ]
 }
