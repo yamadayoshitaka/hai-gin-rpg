@@ -387,9 +387,14 @@ function updateDynamicSky(hour,elapsedSeconds){
  moon.position.set(camera.position.x-Math.cos(phase)*1050,camera.position.y-solarHeight*1050,camera.position.z-Math.sin(phase)*1050);
  moon.visible=solarHeight<.1;
  skyStars.visible=daylight<.15&&environment.weather!=='storm'&&environment.background!=='overcast';
- skyClouds.visible=daylight>.08&&environment.weather!=='storm';
+ // Clouds remain visible at night as dim silhouettes, without extra lights or draw calls.
+ const stormy=environment.weather==='storm'||environment.background==='overcast';
+ skyClouds.visible=true;
  skyClouds.rotation.y=elapsedSeconds*.00015;
- cloudMat.opacity=.09+daylight*.16;
+ cloudMat.color.setRGB(.13+daylight*.77,.18+daylight*.76,.27+daylight*.67);
+ cloudMat.opacity=stormy?.29:(.13+daylight*.12);
+ // Reduce star visibility in heavy cloud cover; keep the same single points draw call.
+ skyStars.visible=daylight<.15&&!stormy;
 }
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
