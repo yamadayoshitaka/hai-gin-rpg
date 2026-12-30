@@ -46,6 +46,6 @@ if(y<supportY-EPS){
 }
  const start=fallStartY??y,v=Math.max(-55,velocity-22*dt),next=y+(velocity+v)*.5*dt;
  if(next>supportY)return {y:next,velocity:v,fallStartY:start,fallSeconds:fallSeconds+dt,hp,landed:false,down:false};
- const drop=Math.max(0,start-supportY),damage=drop>2?Math.ceil((drop-2)*9):0;
+ const drop=Math.max(0,start-supportY),damage=damageFor(fallSeconds+dt);
  return {y:supportY,velocity:0,fallStartY:null,fallSeconds:0,hp:Math.max(0,hp-damage),landed:drop>.8,down:damage>0};
 }
