@@ -370,8 +370,8 @@ skyStars.add(new THREE.Points(skyStarGeo,skyStarMat));
 // Cloud forms share one geometry/material and one instanced draw call.
 const cloudGeo=new THREE.SphereGeometry(1,7,5),cloudMat=new THREE.MeshBasicMaterial({color:0xe8edf0,transparent:true,opacity:.23,depthWrite:false,fog:false});
 const cloudInstances=new THREE.InstancedMesh(cloudGeo,cloudMat,20),cloudTransform=new THREE.Object3D();
-for(let i=0;i<20;i++){const theta=i*2.399963;cloudTransform.position.set(Math.cos(theta)*850,350+i%5*35,Math.sin(theta)*850);cloudTransform.scale.set(110+i%4*36,12+i%3*6,42+i%5*11);cloudTransform.updateMatrix();cloudInstances.setMatrixAt(i,cloudTransform.matrix);}
-cloudInstances.instanceMatrix.needsUpdate=true;cloudInstances.frustumCulled=false;skyClouds.add(cloudInstances);
+for(let i=0;i<20;i++){const theta=i*2.399963;cloudTransform.position.set(Math.cos(theta)*850,350+i%5*35,Math.sin(theta)*850);cloudTransform.scale.set(110+i%4*36,12+i%3*6,42+i%5*11);cloudTransform.updateMatrix();cloudInstances.setMatrixAt(i,cloudTransform.matrix);const shade=.76+(i*7%11)/45;cloudInstances.setColorAt(i,new THREE.Color(shade,shade*.98,shade*.94));}
+cloudInstances.instanceMatrix.needsUpdate=true;cloudInstances.instanceColor.needsUpdate=true;cloudInstances.frustumCulled=false;skyClouds.add(cloudInstances);
 const moon=new THREE.Mesh(new THREE.SphereGeometry(21,20,12),new THREE.MeshBasicMaterial({color:0xe4e9ee,fog:false}));scene.add(moon);
 const skyNight=new THREE.Color(0x071225),skyDay=new THREE.Color(0x91c8ed),skyDusk=new THREE.Color(0xbd7869);
 function updateDynamicSky(hour,elapsedSeconds){
