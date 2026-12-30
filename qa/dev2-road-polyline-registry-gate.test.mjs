@@ -30,6 +30,7 @@ test('3D draft viewer supplies registry to actual polyline instancing',()=>{
  const html=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
  assert.match(html,/registryPromise=fetch\('\.\/objects\/registry\.json'\)/);
  assert.match(html,/terrainHeightAt:\(x,z\)=>sampleHeight\(x\+origin\.x,z\+origin\.z\),registry/);
+ assert.match(html,/sourceAssetId:railAssetId/);
 });
 
 test('asset-level approved flag cannot override provisional registry status',()=>{
