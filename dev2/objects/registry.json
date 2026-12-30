@@ -682,6 +682,41 @@
       "textureResolution": 1024,
       "materialOnly": true,
       "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1"
+    },
+    {
+      "id": "NATURE_FOREST_TEMPERATE_ASSY_V1",
+      "name": "温帯自然林ASSY（広葉樹・針葉樹群生）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "registrationReady": true,
+      "viewerEnabled": true,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "photorealApproved": false,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/NATURE_FOREST_TEMPERATE_ASSY_V1.json",
+      "components": [
+        {
+          "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+          "weight": 0.7
+        },
+        {
+          "assetId": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
+          "weight": 0.3
+        }
+      ],
+      "qualityReview": {
+        "photorealistic": false,
+        "geometry": false,
+        "pbrMaterials": false,
+        "seams": false,
+        "mobilePerformance": false,
+        "evidence": "Runtime foliage proxy and compound forest layout; formal quality review pending"
+      },
+      "source": "DEV2 registered layer-3 forest assembly"
     }
   ]
 }
