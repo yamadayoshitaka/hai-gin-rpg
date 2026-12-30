@@ -51,3 +51,11 @@ export function baseSupportTransition({feetY,supportY,stepM=.35,epsilon=.12}){
  const dropM=Math.max(0,feetY-supportY);
  return {airborne:dropM>Math.max(stepM,epsilon),dropM};
 }
+
+// Retain tangential velocity across a cliff edge, damp only while airborne.
+export function carrySlideMomentum({velocityX=0,velocityZ=0,dt=1/60,airborne=false,swimming=false,drag=.12}){
+ if(swimming||!airborne)return {dx:0,dz:0,velocityX:0,velocityZ:0};
+ const h=Math.max(0,Math.min(dt,.05)),attenuation=Math.exp(-Math.max(0,drag)*h);
+ const vx=velocityX*attenuation,vz=velocityZ*attenuation;
+ return {dx:vx*h,dz:vz*h,velocityX:vx,velocityZ:vz};
+}
