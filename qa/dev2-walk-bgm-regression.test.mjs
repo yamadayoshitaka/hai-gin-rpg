@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
+import {createStageBgmResolver} from '../dev2/ui/stage-bgm-resolver.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'dev2/erindor-walk-prototype.html'),'utf8');
 const bgm=JSON.parse(readFileSync(resolve(root,'dev2/objects/bgm-master.json'),'utf8'));
@@ -24,4 +25,16 @@ test('all stage BGM references resolve to nonempty packaged audio',()=>{
   const path=resolve(root,'dev2',src);
   assert.ok(statSync(path).size>1000,stage.id+' audio missing or empty');
  }
+});
+
+test('shared resolver maps each registered stage to its exact track',()=>{
+ const resolveStage=createStageBgmResolver(bgm,stages);
+ const tracks=new Map(bgm.tracks.map(t=>[t.id,t.src]));
+ for(const stage of stages.stages)assert.equal(resolveStage(stage.id),tracks.get(stage.bgmId));
+ assert.throws(()=>resolveStage('UNREGISTERED_STAGE'),/unregistered stage/);
+});
+test('shared resolver rejects unknown and duplicate master IDs',()=>{
+ assert.throws(()=>createStageBgmResolver(bgm,{stages:[{id:'X',bgmId:'UNKNOWN'}]}),/unregistered BGM/);
+ assert.throws(()=>createStageBgmResolver({...bgm,tracks:[...bgm.tracks,bgm.tracks[0]]},stages),/duplicate BGM/);
+ assert.throws(()=>createStageBgmResolver(bgm,{...stages,stages:[...stages.stages,stages.stages[0]]}),/duplicate stage/);
 });
