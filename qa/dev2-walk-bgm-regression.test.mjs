@@ -14,7 +14,7 @@ test('walking BGM is resolved through stage ID and registered BGM ID',()=>{
  assert.match(html,/id="walk-bgm-toggle"/);
  assert.match(html,/walkBgmAudio\.play\(\)/);
  assert.match(html,/walkBgmAudio\.pause\(\)/);
- assert.match(html,/stageBgmSource\(track\)/);
+ assert.match(html,/locationBgmSource\(/);
  assert.match(html,/stage-bgm-bindings\.json/);
  assert.match(html,/bgm-master\.json/);
 });
