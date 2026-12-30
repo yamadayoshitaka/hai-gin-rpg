@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateLayer3Placement as check} from '../dev2/objects/map-tiles/layer3-placement-gate.mjs';
+const objectRegistry=[{id:'GRASS',approved:false,active:false,requiresMotion:true},{id:'ROCK',approved:true,active:true,requiresMotion:false}];
+const motionRegistry=[{id:'WIND',glbPath:'motions/wind.glb',verified:true}];
+const actionRegistry=[{id:'SWAY',motionIds:['WIND']}];
+const base={objectRegistry,motionRegistry,actionRegistry};
+test('grass requires real registered action and motion',()=>{assert.throws(()=>check({...base,placement:{objectId:'GRASS',x:0,z:0}}),/required/);assert.equal(check({...base,placement:{objectId:'GRASS',x:0,z:0,actionIds:['SWAY']}}).productionReady,false)});
+test('unregistered object and action fail closed',()=>{assert.throws(()=>check({...base,placement:{objectId:'FLOWER',x:0,z:0}}),/unregistered/);assert.throws(()=>check({...base,placement:{objectId:'GRASS',x:0,z:0,actionIds:['MISSING']}}),/unregistered action/)});
+test('unverified motion and unapproved production fail closed',()=>{assert.throws(()=>check({...base,motionRegistry:[{id:'WIND',glbPath:'motions/wind.glb',verified:false}],placement:{objectId:'GRASS',x:0,z:0,actionIds:['SWAY']}}),/unverified/);assert.throws(()=>check({...base,placement:{objectId:'GRASS',x:0,z:0,actionIds:['SWAY']},production:true}),/not approved/)});
+test('static approved rock needs no fabricated motion',()=>assert.equal(check({...base,placement:{objectId:'ROCK',x:1,z:2},production:true}).productionReady,true));
