@@ -49,3 +49,13 @@ test('formal production requires matching approved object registry record',()=>{
 test('extremely long guardrail plans are bounded',()=>{
  assert.throws(()=>planPolylineGuardrails({...input,centerline:[{x:0,z:0},{x:50000,z:0}],registry}),/placement limit exceeded/);
 });
+
+test('production mode never bypasses missing registry',()=>{
+ assert.throws(()=>planPolylineGuardrails({...input,guardrail:{...guardrail,approved:true},approvedOnly:true}),/requires object registry/);
+});
+test('long multi-segment centerline preserves ordered placement distances',()=>{
+ const centerline=Array.from({length:101},(_,i)=>({x:i*2.4,z:0}));
+ const plan=planPolylineGuardrails({...input,centerline,registry});
+ assert.equal(plan.placements.length,200);
+ for(let i=2;i<plan.placements.length;i+=2)assert.ok(plan.placements[i].distanceAlongRoadM>plan.placements[i-2].distanceAlongRoadM);
+});
