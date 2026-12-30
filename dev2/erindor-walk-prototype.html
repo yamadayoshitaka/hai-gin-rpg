@@ -138,6 +138,18 @@ const guardrailMaster=registryItems.find(p=>p.id==='FIELD_GUARDRAIL_HEWN_MODULAR
 if(!guardrailMaster?.placementReady||!guardrailMaster?.candidateModel)throw Error('街道ガードレール未登録');
 const roadMaterial=new THREE.MeshStandardMaterial({color:0x766c58,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:THREE.DoubleSide});
 const roadBaseColor=roadMaterial.color.clone();
+// Road reservations are authoritative exclusion corridors for layer-3 vegetation.
+const roadCorridors=stageRoadNetwork.roads.flatMap(road=>road.centerline.slice(1).map((b,i)=>({a:road.centerline[i],b,half:road.widthM/2+2.2})));
+function inRoadClearance(x,z){
+ for(const {a,b,half} of roadCorridors){
+  const dx=b.x-a.x,dz=b.z-a.z,len2=dx*dx+dz*dz;
+  if(!len2)continue;
+  const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/len2));
+  const ox=x-a.x-t*dx,oz=z-a.z-t*dz;
+  if(ox*ox+oz*oz<half*half)return true;
+ }
+ return false;
+}
 const railSamples=[];
 for(const road of stageRoadNetwork.roads){
  if(!stageById.has(road.fromStageId)||!stageById.has(road.toStageId)||road.guardrailAssetId!==guardrailMaster.id)throw Error('街道接続・マスタID不一致');
@@ -154,7 +166,7 @@ for(const road of stageRoadNetwork.roads){
   }
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
   const mesh=new THREE.Mesh(geo,roadMaterial);scene.add(mesh);
-  for(let distance=3;distance<len-3;distance+=road.guardrailPitchM){
+  for(let distance=3;distance<len-3;distance+=Math.max(10,road.guardrailPitchM)){
    const t=distance/len,x=a.x+dx*t,z=a.z+dz*t;
    for(const side of [-1,1]){const xx=x+side*nx*(half+.7),zz=z+side*nz*(half+.7);railSamples.push({x:xx,z:zz,y:safeHeight(xx,zz),angle:Math.atan2(dx,dz)});}
   }
@@ -169,7 +181,7 @@ try{
   const geom=node.geometry.clone();geom.applyMatrix4(node.matrixWorld);
   const mesh=new THREE.InstancedMesh(geom,node.material,railSamples.length);
   const mat=new THREE.Matrix4(),pos=new THREE.Vector3(),quat=new THREE.Quaternion(),sca=new THREE.Vector3(1,1,1),axis=new THREE.Vector3(0,1,0);
-  for(let i=0;i<railSamples.length;i++){const p=railSamples[i];pos.set(p.x,p.y,p.z);quat.setFromAxisAngle(axis,p.angle);mat.compose(pos,quat,sca);mesh.setMatrixAt(i,mat);}
+  for(let i=0;i<railSamples.length;i++){const p=railSamples[i];pos.set(p.x,p.y,p.z);quat.setFromAxisAngle(axis,p.angle+Math.PI/2);mat.compose(pos,quat,sca);mesh.setMatrixAt(i,mat);}
   mesh.instanceMatrix.needsUpdate=true;scene.add(mesh);
  });
 }catch(error){console.error('登録済みガードレールGLB表示失敗',error);$('performance').textContent='街道表示済み・ガードレール読込失敗: '+error.message;}
@@ -248,6 +260,7 @@ async function buildRegisteredVegetation(){
    // Keep forest candidates within their registered base; no cross-sector injection.
    px=Math.max(sx*size+.1,Math.min((sx+1)*size-.1,px));
    pz=Math.max(sz*size+.1,Math.min((sz+1)*size-.1,pz));
+   if(inRoadClearance(px,pz)){placementStats.rejectedSlope++;continue;}
    const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
    placementStats.candidates++;
    if(profile.underwater){placementStats.rejectedWater++;continue;}
