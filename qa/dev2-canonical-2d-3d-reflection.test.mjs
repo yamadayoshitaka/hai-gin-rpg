@@ -36,7 +36,7 @@ test('2D editor offers validated clipboard request and explicit Actions save lin
  assert.match(twoD,/navigator\.clipboard\.writeText\(JSON\.stringify\(draft\)\)/);
  assert.match(twoD,/applyLayer3Patch\(b,registry,draft,hashes\);await navigator\.clipboard/);
  assert.match(twoD,/actions\/workflows\/dev2-layer3-save\.yml/);
- assert.match(twoD,/el\('edit-copy'\)\.disabled=el\('edit-reset'\)\.disabled/);
+ assert.match(twoD,/el\('edit-copy'\)\.disabled=el\('edit-check'\)\.disabled=el\('edit-reset'\)\.disabled/);
 });
 
 test('2D editor confirms published canonical save by comparing expected raw SHA-256',()=>{
