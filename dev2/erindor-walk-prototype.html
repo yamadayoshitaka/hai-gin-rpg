@@ -58,6 +58,19 @@ if(requestedWalkStageId)stageBgmSource(requestedWalkStageId);
 const requestedWalkBuildingId=new URLSearchParams(location.search).get('buildingId');
 if(requestedWalkBuildingId&&!buildingBgmBindings.buildings.some(b=>b.id===requestedWalkBuildingId))
  throw Error('Unregistered building '+requestedWalkBuildingId);
+let activeWalkBuildingId=requestedWalkBuildingId;
+function setWalkBuildingBgm(buildingId=null){
+ if(buildingId!==null&&(!buildingBgmBindings.buildings.some(b=>b.id===buildingId)))
+  throw Error('Unregistered building '+buildingId);
+ if(activeWalkBuildingId===buildingId)return;
+ activeWalkBuildingId=buildingId;
+ walkBgmTrack='';
+ if(walkBgmPlaying)void syncWalkBgm(walkBgmLastX,walkBgmLastZ);
+}
+window.addEventListener('sr:walk-building-change',event=>{
+ try{setWalkBuildingBgm(event.detail?.buildingId??null)}
+ catch(error){walkBgmTelemetry.bgmError=String(error.message);updateWalkBgmTelemetry()}
+});
 const walkBgmAudio=new Audio();walkBgmAudio.loop=true;walkBgmAudio.volume=.22;walkBgmAudio.preload='none';
 let walkBgmPlaying=false,walkBgmTrack='',walkBgmCell='',walkBgmLastX=NaN,walkBgmLastZ=NaN;
 const {chooseWalkStage}=await import('./ui/walk-stage-selector.mjs');
@@ -92,7 +105,7 @@ async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
  const track=chooseWalkBgm(px,pz),request=++walkBgmRequest;
  if(track!==walkBgmTrack){
-  walkBgmTrack=track;walkBgmAudio.src=locationBgmSource({stageId:track,buildingId:requestedWalkBuildingId});walkBgmAudio.load();
+  walkBgmTrack=track;walkBgmAudio.src=locationBgmSource({stageId:track,buildingId:activeWalkBuildingId});walkBgmAudio.load();
  }
  try{
   await walkBgmAudio.play();
