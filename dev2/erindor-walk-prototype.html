@@ -502,7 +502,7 @@ function animate(){
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
  const terrainY=sweep.supportY,isMoving=sweep.moving;
- if(isMoving&&!wasSwimming&&fallStartY===null&&Number.isFinite(terrainY))stampSnowFootprint(x,z,terrainY,bodyHeading,Math.hypot(x-oldX,z-oldZ)/Math.max(dt,.001));
+ if(isMoving&&!wasSwimming&&fallStartY===null&&Number.isFinite(terrainY)&&walkSpeedMode!=='horse')stampSnowFootprint(x,z,terrainY,bodyHeading,Math.hypot(x-oldX,z-oldZ)/Math.max(dt,.001));
  // A ledge removes support; preserve horizontal sliding momentum into the fall.
  const ledge=baseSupportTransition({feetY:avatarY,supportY:terrainY});
  if(ledge.airborne&&!wasSwimming){
