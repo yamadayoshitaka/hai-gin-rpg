@@ -55,3 +55,8 @@ test('provisional road inspection rejects duplicate object-master guardrail entr
  const item={id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'};
  assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),world,{items:[item,{...item}]}),/exactly one registry entry/);
 });
+
+test('road validation rejects point arrays and oversized centerlines before projection',()=>{
+ assert.throws(()=>addRoadDraft(blank,{...road,centerline:[[1,2],{x:2,z:3}]}),/outside 800-sector grid/);
+ assert.throws(()=>addRoadDraft(blank,{...road,centerline:Array.from({length:801},(_,i)=>({x:i/100,z:1}))}),/centerline exceeds limit/);
+});
