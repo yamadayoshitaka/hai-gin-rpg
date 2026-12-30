@@ -13,3 +13,7 @@ test('oversized centerlines and excessive roads are rejected',()=>{
  assert.throws(()=>validateRoadDraft(draft({...road,centerline:Array.from({length:801},(_,i)=>({x:i/30,z:1}))})),/limit/);
  assert.throws(()=>validateRoadDraft({version:1,roads:Array.from({length:1001},(_,i)=>({...road,id:'road-'+i}))}),/invalid/);
 });
+
+test('finite grid inputs cannot overflow canonical world coordinates',()=>{
+ assert.throws(()=>roadDraftToCanonicalWorld(draft(road),{columns:40,rows:20,sectorSize:1e308}),/overflow/);
+});
