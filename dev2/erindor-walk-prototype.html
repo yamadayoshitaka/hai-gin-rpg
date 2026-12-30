@@ -440,6 +440,9 @@ footprintMesh.count=0;footprintMesh.frustumCulled=false;
 if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 const footprintTimes=new Float64Array(footprintLimit),footprintFadeSeconds=35;
+const footprintMatrices=Array.from({length:footprintLimit},()=>new THREE.Matrix4());
+const footprintHiddenMatrix=new THREE.Matrix4().makeScale(0,0,0);
+const footprintFadeMatrix=new THREE.Matrix4(),footprintFadeScale=new THREE.Matrix4();
 const footprintDark=new THREE.Color(0x728da7),footprintSnow=new THREE.Color(isNight?0xb1c6dc:0xf1f5f8);
 const footprintBlendColor=new THREE.Color();
 function stampSnowFootprint(px,pz,py,heading,speedMps){
@@ -460,6 +463,7 @@ function stampSnowFootprint(px,pz,py,heading,speedMps){
  footprintDummy.rotation.set(-Math.PI/2,heading,0,'YXZ');
  footprintDummy.scale.set(1,1,1);footprintDummy.updateMatrix();
  footprintMesh.setMatrixAt(footprintNext,footprintDummy.matrix);
+ footprintMatrices[footprintNext].copy(footprintDummy.matrix);
  footprintTimes[footprintNext]=performance.now()/1000;
  footprintMesh.setColorAt(footprintNext,footprintDark);footprintMesh.instanceColor.needsUpdate=true;
  footprintNext=(footprintNext+1)%footprintLimit;footprintCount=Math.min(footprintCount+1,footprintLimit);
@@ -471,11 +475,25 @@ function fadeSnowFootprints(nowSeconds){
  let changed=false;
  for(let i=0;i<footprintCount;i++){
   const age=nowSeconds-footprintTimes[i];
-  if(age<0||age>=footprintFadeSeconds)continue;
+  if(age<0)continue;
+  // Keep the instanced slot but collapse it when the impression expires.
+  // Reusing the slot on the next step avoids allocations and draw-call growth.
+  if(age>=footprintFadeSeconds){
+   if(footprintTimes[i]!==-1){
+    footprintMesh.setMatrixAt(i,footprintHiddenMatrix);
+    footprintTimes[i]=-1;changed=true;
+   }
+   continue;
+  }
   const t=Math.max(0,Math.min(1,age/footprintFadeSeconds));
-  footprintMesh.setColorAt(i,footprintBlendColor.copy(footprintDark).lerp(footprintSnow,t));changed=true;
+  const size=Math.max(.001,1-t*t);
+  footprintFadeScale.makeScale(size,size,1);
+  footprintFadeMatrix.multiplyMatrices(footprintMatrices[i],footprintFadeScale);
+  footprintMesh.setMatrixAt(i,footprintFadeMatrix);
+  footprintMesh.setColorAt(i,footprintBlendColor.copy(footprintDark).lerp(footprintSnow,t));
+  changed=true;
  }
- if(changed)footprintMesh.instanceColor.needsUpdate=true;
+ if(changed){footprintMesh.instanceMatrix.needsUpdate=true;footprintMesh.instanceColor.needsUpdate=true;}
 }
 const gameStartTime=performance.now();
 let avatarNeckHeightM=1.5,faceReferenceBone=null;
