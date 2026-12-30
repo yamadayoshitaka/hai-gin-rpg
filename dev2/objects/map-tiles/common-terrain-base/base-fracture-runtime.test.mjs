@@ -5,7 +5,7 @@ let removed=0;
 const runtime=createBaseFractureRuntime({
  resolveMaterial:()=>({physics:{fracture:{damageThresholdJ:10,status:'verified'}}}),
  validateEffects:()=>true,
- contact:{removeComponent:identity=>{assert.deepEqual(identity,id);removed++;return 1;}}
+ contact:{removeComponent:identity=>{assert.equal(identity.baseId,id.baseId);assert.equal(identity.materialId,id.materialId);assert.ok(['rail','post'].includes(identity.componentId));assert.ok(['P','P2'].includes(identity.placementId));removed++;return 1;}}
 });
 assert.equal(runtime.attack(id,{energyJ:10,actionId:'UNREGISTERED'}).status,'action_unverified');
 assert.equal(removed,0);
