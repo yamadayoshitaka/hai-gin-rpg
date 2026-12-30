@@ -393,7 +393,7 @@ let attackQueue=[],attackStage=0,attackRunning=false,attackDeferred=false;
 function startNextAttack(){
  if(!attackQueue.length){attackRunning=false;manualAction=null;manualUntil=0;attackStage=0;if(attackDeferred){attackDeferred=false;const first=attackStages[0];if(first&&actionClips[first.id]){attackQueue.push(first);attackStage=1;startNextAttack();}}return;}
  const stage=attackQueue.shift(),clip=actionClips[stage.id];
- if(!clip){attackRunning=false;attackQueue=[];manualAction=null;return;}
+ if(!clip){attackRunning=false;attackQueue=[];attackStage=0;attackDeferred=false;manualAction=null;return;}
  attackRunning=true;manualAction=stage.id;
  manualUntil=performance.now()+Math.max(150,clip.getClip().duration*1000);
  playCommanderAction(stage.id);
@@ -552,7 +552,7 @@ function animate(){
     manualAction=null;manualUntil=0;
     if(actionClips.fall)playCommanderAction('fall');
     else{if(activeAction&&actionClips[activeAction])actionClips[activeAction].stop();activeAction=null;}
-   }else if(!(manualAction&&performance.now()<manualUntil)){manualAction=null;playCommanderAction(autoId);}
+   }else if(!attackRunning){manualAction=null;playCommanderAction(autoId);}
    if(mixer)mixer.update(dt);
    
  }
