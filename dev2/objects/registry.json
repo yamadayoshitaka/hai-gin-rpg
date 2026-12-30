@@ -765,6 +765,63 @@
           "approval": "provisional"
         }
       ]
+    },
+    {
+      "id": "ERD_GRASS_TEXTURE_CLUSTER_V1",
+      "name": "軽量草束（広域配置）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_grass_instanced_v1",
+      "dimensions": {
+        "height_m": 0.65,
+        "crown_width_m": 0.8
+      },
+      "collisionComponents": []
+    },
+    {
+      "id": "ERD_FLOWER_TEXTURE_CLUSTER_V1",
+      "name": "軽量野花（広域配置）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_flower_instanced_v1",
+      "dimensions": {
+        "height_m": 0.8,
+        "crown_width_m": 0.6
+      },
+      "collisionComponents": []
+    },
+    {
+      "id": "ERD_SHRUB_TEXTURE_CLUSTER_V1",
+      "name": "軽量低木（広域配置）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_shrub_instanced_v1",
+      "dimensions": {
+        "height_m": 2.2,
+        "crown_width_m": 2.5
+      },
+      "collisionComponents": []
     }
   ]
 }
