@@ -4,7 +4,7 @@ export function validateRoadDraft(draft){
  if(!draft||draft.version!==ROAD_DRAFT_VERSION||!Array.isArray(draft.roads)||draft.roads.length>1000)throw Error('invalid road draft');
  const ids=new Set();
  for(const road of draft.roads){
-  if(typeof road.id!=='string'||!road.id||ids.has(road.id))throw Error('invalid road ID');
+  if(!road||typeof road!=='object'||Array.isArray(road)||typeof road.id!=='string'||!road.id.trim()||ids.has(road.id))throw Error('invalid road ID');
   ids.add(road.id);
   if(!Array.isArray(road.centerline)||road.centerline.length<2)throw Error('invalid road centerline');
   if(!Number.isFinite(road.widthM)||road.widthM<=0||road.widthM>40)throw Error('invalid road width');
@@ -16,6 +16,7 @@ export function validateRoadDraft(draft){
    previous=p;
   }
   if(!Number.isFinite(segments)||segments<=0)throw Error('invalid road length');
+  if(road.status==='formal'||road.status==='approved'||road.status==='production')throw Error('draft cannot claim production status');
   if(road.approved===true||road.productionReady===true)throw Error('draft cannot approve assets');
  }
  return draft;
