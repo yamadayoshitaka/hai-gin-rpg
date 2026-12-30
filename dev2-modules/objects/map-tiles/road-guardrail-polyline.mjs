@@ -5,6 +5,7 @@ export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['
  if(!guardrail||!Number.isFinite(guardrail.designPitchM)||guardrail.designPitchM<=0)throw new RangeError('invalid pitch');
  if(!Array.isArray(edges)||edges.some(e=>!['left','right'].includes(e))||new Set(edges).size!==edges.length)throw new Error('invalid edges');
  if(approvedOnly&&guardrail.approved!==true)throw new Error('unapproved guardrail');
+ if(approvedOnly&&registry===undefined)throw new Error('production placement requires object registry');
  if(typeof guardrail.sourceAssetId!=='string'||!guardrail.sourceAssetId.trim())throw new Error('unregistered guardrail source');
  if(registry!==undefined){
   if(!Array.isArray(registry?.items))throw new Error('invalid object registry');
@@ -28,9 +29,11 @@ export function planPolylineGuardrails({centerline,roadWidthM,guardrail,edges=['
  const count=Math.floor(total/guardrail.designPitchM);
  if(!Number.isSafeInteger(count)||count*edges.length>10000)throw new RangeError('guardrail placement limit exceeded');
  const placements=[];
+ let segmentIndex=0;
  for(let i=0;i<count;i++){
   const distance=(i+.5)*guardrail.designPitchM;
-  const segment=segments.find(s=>distance<s.start+s.length)||segments.at(-1);
+  while(segmentIndex<segments.length-1&&distance>=segments[segmentIndex].start+segments[segmentIndex].length)segmentIndex++;
+  const segment=segments[segmentIndex];
   const t=(distance-segment.start)/segment.length;
   const x=segment.a.x+(segment.b.x-segment.a.x)*t,z=segment.a.z+(segment.b.z-segment.a.z)*t;
   const y=Number.isFinite(segment.a.y)&&Number.isFinite(segment.b.y)?segment.a.y+(segment.b.y-segment.a.y)*t:0;
