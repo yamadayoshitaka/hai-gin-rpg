@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
+import {chooseWalkStage} from '../dev2/ui/walk-stage-selector.mjs';
 import {createStageBgmResolver} from '../dev2/ui/stage-bgm-resolver.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'dev2/erindor-walk-prototype.html'),'utf8');
@@ -56,4 +57,16 @@ test('failed playback clears cached track so retry reloads its source',()=>{
  assert.match(html.slice(errorStart,syncStart),/walkBgmTrack=''/);
  assert.match(html.slice(syncStart,clickStart),/walkBgmTrack=''/);
  assert.match(html.slice(syncStart,clickStart),/if\(track!==walkBgmTrack\)/);
+});
+
+test('walking stage selection handles winter, coast and field',()=>{
+ assert.equal(chooseWalkStage({season:'winter',weather:'clear',surfaceId:'GRASS'}),'ERINDOR_SNOW');
+ assert.equal(chooseWalkStage({season:'summer',weather:'snow',surfaceId:'GRASS'}),'ERINDOR_SNOW');
+ assert.equal(chooseWalkStage({season:'summer',weather:'clear',surfaceId:'BEACH_SAND'}),'ERINDOR_COAST');
+ assert.equal(chooseWalkStage({season:'summer',weather:'clear',surfaceId:'GRASS'}),'ERINDOR_FIELD');
+});
+test('explicit registered stage selection takes precedence over weather',()=>{
+ const stage=chooseWalkStage({stageId:'ERINDOR_COAST',season:'winter',weather:'snow'});
+ assert.equal(stage,'ERINDOR_COAST');
+ assert.ok(createStageBgmResolver(bgm,stages)(stage));
 });
