@@ -1,3 +1,9 @@
+## 2026-12-30 T04/T05 統合回帰のCI接続
+- コミット f225714f: dev2/ui/terrain-fall-swim-e2e.test.mjs で崖の支持喪失→自由落下→着地/HP減少、海面進入→浮力/海底接触、連続潜水30秒→溺死、浮上→呼吸回復、浅瀬泳ぎ禁止を一連の回帰に追加。
+- コミット af75b777: qa/dev2-terrain-fall-swim-e2e.test.mjs を追加し、既存 .github/workflows/dev2-object-master.yml の node --test qa/dev2-*.test.mjs に自動参加。既存workflow定義は変更しない。
+- 直前修正 82db0c9f / ea1143df はマスタ検証CI 52653047393 / 52653096162 成功。
+- 今回の統合テストCI 52653270563 は記録時 queued。成功を確認するまでT04/T05受入完了としない。実GLB再生・Pixel 8a実画面・公開SHAの確認も未完了。
+
 ## 2026-12-30 DEV2 共通ベース物理・落下接続（実装済／実画面未検証）
 - 対象: dev2/ui/base-contact-physics.mjs, dev2/ui/terrain-capsule-physics.mjs, dev2/erindor-walk-prototype.html, dev2/ui/base-contact-physics.test.mjs。
 - 共通地形の面法線をカプセル判定に渡し、急斜面進入阻止、登録済み地表ID別の暫定摩擦、斜面重力による滑落、崖縁の支持喪失、空中への水平速度引継ぎを実装。既存の800区画・3層ベース・2D正本は未変更。
