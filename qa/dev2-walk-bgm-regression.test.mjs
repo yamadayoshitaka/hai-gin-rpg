@@ -122,3 +122,11 @@ test('BGM source identity prevents repeated playback and reloads on building cha
  assert.match(sync,/if\(source!==activeWalkBgmSource\)/);
  assert.match(sync,/walkBgmAudio\.src=source/);
 });
+
+test('runtime stage-change event validates registry and switches BGM',()=>{
+ assert.match(html,/sr:walk-stage-change/);
+ assert.match(html,/function setWalkStageBgm\(stageId=null\)/);
+ assert.match(html,/if\(stageId!==null\)stageBgmSource\(stageId\)/);
+ assert.match(html,/activeWalkStageId=stageId/);
+ assert.match(html,/stageId:activeWalkStageId/);
+});
