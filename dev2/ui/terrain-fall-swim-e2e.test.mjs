@@ -7,7 +7,7 @@ import {stepWaterVitals} from './water-vitals.mjs';
 const dt=1/60;
 const cliff=x=>x<0?12:0;
 const support=capsuleSupport(cliff,-1,0);
-let y=support,velocity=0,fallStartY=null,hp=100;
+let y=support,velocity=0,fallStartY=null,fallSeconds=0,hp=100;
 const sweep=sweepCapsule({x:-1,z:0,y,targetX:1,targetZ:0,height:cliff,normalAt:()=>[0,1,0]});
 assert.ok(sweep.x>.5,'capsule can pass a downward cliff ledge');
 assert.ok(baseSupportTransition({feetY:y,supportY:sweep.supportY}).airborne,'cliff removes foot support');
@@ -15,13 +15,15 @@ const carried=carrySlideMomentum({velocityX:2,velocityZ:0,dt,airborne:true});
 assert.ok(carried.dx>0,'fall retains slope horizontal momentum');
 let landed=false;
 for(let i=0;i<240;i++){
- const step=stepGroundVertical({y,velocity,fallStartY,supportY:sweep.supportY,dt,hp});
- y=step.y;velocity=step.velocity;fallStartY=step.fallStartY;hp=step.hp;
+ const step=stepGroundVertical({y,velocity,fallStartY,fallSeconds,supportY:sweep.supportY,dt,hp});
+ y=step.y;velocity=step.velocity;fallStartY=step.fallStartY;fallSeconds=step.fallSeconds;hp=step.hp;
  if(step.landed){landed=true;break;}
 }
 assert.ok(landed,'fall reaches ground');
 assert.ok(Math.abs(y-sweep.supportY)<1e-5,'feet rest on canonical support');
-assert.ok(hp<100,'long fall applies damage');
+assert.equal(hp,100,'short fall safely lands without damage');
+const longLanding=stepGroundVertical({y:1,velocity:-20,fallStartY:90,fallSeconds:3.1,supportY:0,dt,hp:100});
+assert.ok(longLanding.landed&&longLanding.hp<100,'three-second fall applies landing damage');
 const waterY=5,terrainY=0,neckHeightM=1.5;
 assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:12,neckHeightM}),false,'fall above sea is not swimming');
 assert.equal(shouldEnterSwimming({waterY,terrainY,avatarY:3.5,neckHeightM}),true,'neck crossing sea surface enters swimming');
