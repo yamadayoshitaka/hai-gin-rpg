@@ -7,8 +7,11 @@ const guardrail={sourceAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.
 const input={centerline:[{x:0,z:0},{x:10,z:0}],roadWidthM:4.8,guardrail};
 const registry=JSON.parse(readFileSync(new URL('../dev2/objects/registry.json',import.meta.url),'utf8'));
 
-test('current canonical registry rejects unregistered road guardrail in placement path',()=>{
- assert.throws(()=>planPolylineGuardrails({...input,registry}),/not placement-ready/);
+test('canonical registry permits provisional guardrail inspection but rejects production',()=>{
+ const plan=planPolylineGuardrails({...input,registry});
+ assert.ok(plan.placements.length>0);
+ assert.equal(plan.productionReady,false);
+ assert.throws(()=>planPolylineGuardrails({...input,registry,approvedOnly:true}),/unapproved|provisional/);
 });
 test('registered provisional candidate is allowed only for inspection, not production',()=>{
  const provisional={items:[{id:guardrail.sourceAssetId,placementReady:true,temporaryApproval:true,status:'candidate'}]};
