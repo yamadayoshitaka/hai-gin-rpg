@@ -42,7 +42,15 @@
       "source": "dev2-volumetric-trees.yml",
       "temporaryApproval": true,
       "placementReady": true,
-      "photorealApproved": false
+      "photorealApproved": false,
+      "collisionComponents": [
+        {
+          "componentId": "trunk",
+          "materialId": "timber-oak",
+          "shape": "registered_trunk_radius",
+          "approval": "provisional"
+        }
+      ]
     },
     {
       "id": "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE",
@@ -81,7 +89,15 @@
       "source": "dev2-volumetric-trees.yml",
       "temporaryApproval": true,
       "placementReady": true,
-      "photorealApproved": false
+      "photorealApproved": false,
+      "collisionComponents": [
+        {
+          "componentId": "trunk",
+          "materialId": "timber-oak",
+          "shape": "registered_trunk_radius",
+          "approval": "provisional"
+        }
+      ]
     },
     {
       "id": "NATURE_OAK_THICKET_BRANCHING_V2",
