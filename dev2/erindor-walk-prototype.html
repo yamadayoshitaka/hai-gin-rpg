@@ -55,6 +55,17 @@ const locationBgmSource=createLocationBgmResolver(bgmMaster,stageBgmBindings,bui
 // Explicit stage context is accepted only when the stage is registered.
 const requestedWalkStageId=new URLSearchParams(location.search).get('stageId');
 if(requestedWalkStageId)stageBgmSource(requestedWalkStageId);
+let activeWalkStageId=requestedWalkStageId;
+function setWalkStageBgm(stageId=null){
+ if(stageId!==null)stageBgmSource(stageId);
+ if(activeWalkStageId===stageId)return;
+ activeWalkStageId=stageId;
+ if(walkBgmPlaying)void syncWalkBgm(walkBgmLastX,walkBgmLastZ);
+}
+window.addEventListener('sr:walk-stage-change',event=>{
+ try{setWalkStageBgm(event.detail?.stageId??null)}
+ catch(error){walkBgmTelemetry.bgmError=String(error.message);updateWalkBgmTelemetry()}
+});
 const requestedWalkBuildingId=new URLSearchParams(location.search).get('buildingId');
 if(requestedWalkBuildingId&&!buildingBgmBindings.buildings.some(b=>b.id===requestedWalkBuildingId))
  throw Error('Unregistered building '+requestedWalkBuildingId);
@@ -81,7 +92,7 @@ function chooseWalkBgm(px,pz){
   const ix=Math.floor(px/size),iz=Math.floor(pz/size);
   surfaceId=surfaceIds[iz]?.[ix]||'';
  }
- return chooseWalkStage({stageId:requestedWalkStageId,season:environment.season,weather:environment.weather,surfaceId});
+ return chooseWalkStage({stageId:activeWalkStageId,season:environment.season,weather:environment.weather,surfaceId});
 }
 let walkBgmRequest=0;
 const walkBgmTelemetry=document.documentElement.dataset;
