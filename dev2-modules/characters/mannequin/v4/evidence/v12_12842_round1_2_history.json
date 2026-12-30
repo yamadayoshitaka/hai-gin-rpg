@@ -1,0 +1,884 @@
+[
+  {
+    "round": 1,
+    "probe_count": 67,
+    "proposal_count": 5,
+    "probes": [
+      {
+        "key": "eye11:eye_L_dx",
+        "step": 0.000875,
+        "response": 8.855855214908194
+      },
+      {
+        "key": "eye11:eye_L_dy",
+        "step": 0.0008125000000000001,
+        "response": 15.645247505636087
+      },
+      {
+        "key": "eye11:eye_L_width",
+        "step": 0.04,
+        "response": 5.905013931907014
+      },
+      {
+        "key": "eye11:eye_L_tilt",
+        "step": 0.02625,
+        "response": 4.245387455497819
+      },
+      {
+        "key": "eye11:eye_L_gaze_x",
+        "step": 0.000375,
+        "response": 3.4479426360664447
+      },
+      {
+        "key": "eye11:eye_L_gaze_y",
+        "step": 0.000375,
+        "response": 2.8646655755250023
+      },
+      {
+        "key": "eye11:eye_L_iris_scale",
+        "step": 0.045,
+        "response": 2.064161728617238
+      },
+      {
+        "key": "eye11:eye_L_pupil_scale",
+        "step": 0.0625,
+        "response": 1.5741479754667096
+      },
+      {
+        "key": "eye11:eye_R_dx",
+        "step": 0.000875,
+        "response": 10.38125861974859
+      },
+      {
+        "key": "eye11:eye_R_dy",
+        "step": 0.0008125000000000001,
+        "response": 16.4261223224668
+      },
+      {
+        "key": "eye11:eye_R_width",
+        "step": 0.04,
+        "response": 8.229616397287955
+      },
+      {
+        "key": "eye11:eye_R_tilt",
+        "step": 0.02625,
+        "response": 4.701270595518863
+      },
+      {
+        "key": "eye11:eye_R_gaze_x",
+        "step": 0.000375,
+        "response": 3.1289906920710813
+      },
+      {
+        "key": "eye11:eye_R_gaze_y",
+        "step": 0.000375,
+        "response": 3.373576425440944
+      },
+      {
+        "key": "eye11:eye_R_iris_scale",
+        "step": 0.045,
+        "response": 3.0779970787120954
+      },
+      {
+        "key": "eye11:eye_R_pupil_scale",
+        "step": 0.0625,
+        "response": 1.4982174341851529
+      },
+      {
+        "key": "eye12:v12_eye_L_upper_inner_arc",
+        "step": 0.0002375,
+        "response": 2.9600017289438596
+      },
+      {
+        "key": "eye12:v12_eye_L_upper_mid_arc",
+        "step": 0.0002375,
+        "response": 2.4872638513726137
+      },
+      {
+        "key": "eye12:v12_eye_L_upper_outer_arc",
+        "step": 0.0002375,
+        "response": 1.7000000000000455
+      },
+      {
+        "key": "eye12:v12_eye_L_lower_inner_arc",
+        "step": 0.0002375,
+        "response": 2.410704010387248
+      },
+      {
+        "key": "eye12:v12_eye_L_lower_mid_arc",
+        "step": 0.0002375,
+        "response": 1.7553121313055429
+      },
+      {
+        "key": "eye12:v12_eye_L_lower_outer_arc",
+        "step": 0.0002375,
+        "response": 1.7014895346587906
+      },
+      {
+        "key": "nose11:brow.L.translate_x_m",
+        "step": 0.001125,
+        "response": 5.159457335805734
+      },
+      {
+        "key": "nose11:brow.L.translate_y_m",
+        "step": 0.000875,
+        "response": 11.536897329871646
+      },
+      {
+        "key": "nose11:brow.L.angle_deg",
+        "step": 3.0,
+        "response": 5.923681287847918
+      },
+      {
+        "key": "nose11:brow.L.width_ratio",
+        "step": 0.05,
+        "response": 3.478505426185217
+      },
+      {
+        "key": "nose11:brow.L.thickness_ratio",
+        "step": 0.075,
+        "response": 4.6669047558312435
+      },
+      {
+        "key": "nose11:brow.L.arch_m",
+        "step": 0.0005,
+        "response": 4.794788837894749
+      },
+      {
+        "key": "nose11:brow.L.tail_y_m",
+        "step": 0.00045,
+        "response": 3.4785054261852353
+      },
+      {
+        "key": "eye11:mouth_dx",
+        "step": 0.000875,
+        "response": 8.124015049396474
+      },
+      {
+        "key": "eye11:mouth_dy",
+        "step": 0.000875,
+        "response": 8.124015049395862
+      },
+      {
+        "key": "eye11:mouth_width",
+        "step": 0.05,
+        "response": 5.784738721613914
+      },
+      {
+        "key": "eye11:mouth_upper",
+        "step": 0.0005,
+        "response": 1.785038633265285
+      },
+      {
+        "key": "eye11:mouth_lower",
+        "step": 0.0005,
+        "response": 1.160079435048823
+      },
+      {
+        "key": "eye11:mouth_tilt",
+        "step": 0.02625,
+        "response": 3.301986356168036
+      },
+      {
+        "key": "eye12:v12_lip_cupid_cleft",
+        "step": 0.0001875,
+        "response": 0.049187842251456004
+      },
+      {
+        "key": "eye12:v12_lip_cupid_peak_L",
+        "step": 0.0002125,
+        "response": 0.07847641083317543
+      },
+      {
+        "key": "eye12:v12_lip_cupid_peak_R",
+        "step": 0.0002125,
+        "response": 0.07596694970131124
+      },
+      {
+        "key": "face12:outline.L.jaw_width_m",
+        "step": 0.0015,
+        "response": 7.313767443926449
+      },
+      {
+        "key": "face12:outline.L.jaw_angle_deg",
+        "step": 2.25,
+        "response": 4.3108403985503
+      },
+      {
+        "key": "face12:outline.L.cheek_width_m",
+        "step": 0.0015,
+        "response": 0.0
+      },
+      {
+        "key": "face12:outline.R.jaw_width_m",
+        "step": 0.0015,
+        "response": 7.024767369731997
+      },
+      {
+        "key": "face12:outline.R.jaw_angle_deg",
+        "step": 2.25,
+        "response": 4.179346239417982
+      },
+      {
+        "key": "face12:outline.R.cheek_width_m",
+        "step": 0.0015,
+        "response": 0.0
+      },
+      {
+        "key": "face12:outline.chin.width_ratio",
+        "step": 0.06,
+        "response": 6.3474309885305
+      },
+      {
+        "key": "face12:outline.chin.height_m",
+        "step": 0.00125,
+        "response": 6.439012274041296
+      },
+      {
+        "key": "face12:outline.chin.taper_ratio",
+        "step": 0.055,
+        "response": 4.866541979484993
+      },
+      {
+        "key": "face12:outline.chin.curve_m",
+        "step": 0.00075,
+        "response": 2.7137041258503767
+      },
+      {
+        "key": "face12:nose12.ridge_taper_ratio",
+        "step": 0.055,
+        "response": 0.0
+      },
+      {
+        "key": "face12:nose12.tip_width_ratio",
+        "step": 0.055,
+        "response": 0.004766272355240879
+      },
+      {
+        "key": "face12:nose12.base_width_ratio",
+        "step": 0.055,
+        "response": 1.6526822015993656
+      },
+      {
+        "key": "face12:nose12.base_y_m",
+        "step": 0.00075,
+        "response": 2.682694955090608
+      },
+      {
+        "key": "face12:nose12.columella_width_ratio",
+        "step": 0.06,
+        "response": 0.042911396109502675
+      },
+      {
+        "key": "face12:nose12.L.ala_x_m",
+        "step": 0.0005,
+        "response": 0.6082508861101301
+      },
+      {
+        "key": "face12:nose12.L.ala_y_m",
+        "step": 0.000425,
+        "response": 0.5170132531934523
+      },
+      {
+        "key": "face12:nose12.L.nostril_aspect_ratio",
+        "step": 0.045,
+        "response": 0.25786045805238994
+      },
+      {
+        "key": "face12:nose12.L.nostril_angle_deg",
+        "step": 2.0,
+        "response": 0.2087156457343293
+      },
+      {
+        "key": "hair12:L.fringe.sweep_m",
+        "step": 0.003,
+        "response": 25.793022312245665
+      },
+      {
+        "key": "hair12:L.fringe.angle_deg",
+        "step": 1.75,
+        "response": 19.166637681137487
+      },
+      {
+        "key": "hair12:L.fringe.length_m",
+        "step": 0.003,
+        "response": 7.483314773547909
+      },
+      {
+        "key": "hair12:L.fringe.curve_m",
+        "step": 0.002,
+        "response": 14.89160837518899
+      },
+      {
+        "key": "hair12:L.fringe.split_m",
+        "step": 0.00225,
+        "response": 18.45210015147328
+      },
+      {
+        "key": "hair12:R.fringe.sweep_m",
+        "step": 0.003,
+        "response": 7.631513611335621
+      },
+      {
+        "key": "hair12:R.fringe.angle_deg",
+        "step": 1.75,
+        "response": 18.812761626087735
+      },
+      {
+        "key": "hair12:R.fringe.length_m",
+        "step": 0.003,
+        "response": 22.59911502692087
+      },
+      {
+        "key": "hair12:R.fringe.curve_m",
+        "step": 0.002,
+        "response": 54.37646549749256
+      },
+      {
+        "key": "hair12:R.fringe.split_m",
+        "step": 0.00225,
+        "response": 8.726969691708604
+      }
+    ],
+    "attempts": [
+      {
+        "factor": 1.0,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.67,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.4,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.22,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.1,
+        "profile": {
+          "eye11:eye_L_dx": 1.4088722192337682e-05,
+          "eye11:eye_L_dy": -3.869444674300713e-05,
+          "eye11:eye_L_width": 0.0020035788113186574,
+          "eye11:eye_L_tilt": 0.0001731959393815965,
+          "eye11:eye_L_gaze_x": 1.5464733707960672e-05,
+          "eye11:eye_L_gaze_y": 6.435198357089216e-06,
+          "eye11:eye_L_iris_scale": -0.0035791720215889705,
+          "eye11:eye_L_pupil_scale": -0.005265394474110364,
+          "eye11:eye_R_dx": 1.3076830927301811e-05,
+          "eye11:eye_R_dy": -4.393301434284849e-05,
+          "eye11:eye_R_width": -0.003820933575324467,
+          "eye11:eye_R_tilt": 0.0026625879972241506,
+          "eye11:eye_R_gaze_x": -1.433594436543385e-05,
+          "eye11:eye_R_gaze_y": 1.5266640592601204e-05,
+          "eye11:eye_R_iris_scale": -0.0046220254050749945,
+          "eye11:eye_R_pupil_scale": 0.0006494106588695943,
+          "eye12:v12_eye_L_upper_inner_arc": 3.5208481346042044e-05,
+          "eye12:v12_eye_L_upper_mid_arc": 2.1786731346292413e-05,
+          "eye12:v12_eye_L_upper_outer_arc": -1.3192521831144407e-05,
+          "eye12:v12_eye_L_lower_inner_arc": 1.9774979751387297e-05,
+          "eye12:v12_eye_L_lower_mid_arc": 9.488340336794626e-06,
+          "eye12:v12_eye_L_lower_outer_arc": 2.489964276603073e-05,
+          "nose11:brow.L.translate_x_m": 4.658536514814946e-05,
+          "nose11:brow.L.translate_y_m": -2.6392625174164106e-05,
+          "nose11:brow.L.angle_deg": 0.2610358046805014,
+          "nose11:brow.L.width_ratio": -0.002216978212524977,
+          "nose11:brow.L.thickness_ratio": 0.0044234431367302885,
+          "nose11:brow.L.arch_m": -2.8348613925098804e-05,
+          "nose11:brow.L.tail_y_m": 2.6347009840025086e-05,
+          "eye11:mouth_dx": 6.1113101474377906e-06,
+          "eye11:mouth_dy": -5.369997606657346e-06,
+          "eye11:mouth_width": -0.001585334364233251,
+          "eye11:mouth_upper": -5.111925153451832e-06,
+          "eye11:mouth_lower": -2.746346055144456e-05,
+          "eye11:mouth_tilt": 0.00024784874459008827,
+          "eye12:v12_lip_cupid_cleft": 1.3748237129349941e-07,
+          "eye12:v12_lip_cupid_peak_L": -2.0315617408119276e-07,
+          "eye12:v12_lip_cupid_peak_R": 7.522741925066967e-09,
+          "face12:outline.L.jaw_width_m": -0.00043199999999999993,
+          "face12:outline.L.jaw_angle_deg": 0.3142718694112523,
+          "face12:outline.L.cheek_width_m": 0.0,
+          "face12:outline.R.jaw_width_m": -0.00043199999999999993,
+          "face12:outline.R.jaw_angle_deg": 0.26976213287212997,
+          "face12:outline.R.cheek_width_m": 0.0,
+          "face12:outline.chin.width_ratio": -0.017279999999999997,
+          "face12:outline.chin.height_m": -9.893297075408185e-05,
+          "face12:outline.chin.taper_ratio": 0.008166474420985313,
+          "face12:outline.chin.curve_m": 2.7688018771974125e-05,
+          "face12:nose12.ridge_taper_ratio": 0.0,
+          "face12:nose12.tip_width_ratio": -3.718033659329999e-05,
+          "face12:nose12.base_width_ratio": -0.0046540183225346286,
+          "face12:nose12.base_y_m": -0.00014130814297365658,
+          "face12:nose12.columella_width_ratio": -0.00034415687394339164,
+          "face12:nose12.L.ala_x_m": 3.562050485474597e-05,
+          "face12:nose12.L.ala_y_m": 4.75292241694436e-06,
+          "face12:nose12.L.nostril_aspect_ratio": 0.0004732304380771564,
+          "face12:nose12.L.nostril_angle_deg": -0.030307364479154414,
+          "hair12:L.fringe.sweep_m": 8.844023999984483e-05,
+          "hair12:L.fringe.angle_deg": -0.11046318705404722,
+          "hair12:L.fringe.length_m": -0.0005710784455098302,
+          "hair12:L.fringe.curve_m": 0.0002708376586646518,
+          "hair12:L.fringe.split_m": -0.0001166548258999579,
+          "hair12:R.fringe.sweep_m": -0.0008639999999999999,
+          "hair12:R.fringe.angle_deg": -0.5039999999999999,
+          "hair12:R.fringe.length_m": 0.0008639999999999999,
+          "hair12:R.fringe.curve_m": -0.0005759999999999999,
+          "hair12:R.fringe.split_m": -0.0006274390243880441
+        },
+        "loss": 154.41646794710758,
+        "metrics": {
+          "region_iou": {
+            "eye_R": 0.8124287343215507,
+            "iris_R": 0.8945147679324894,
+            "pupil_R": 0.7265625,
+            "eye_L": 0.8351776354105999,
+            "iris_L": 0.8726877040261154,
+            "pupil_L": 0.7764705882352941,
+            "brow_L": 0.6417759838546923,
+            "lips": 0.9298913043478261,
+            "forehead": 0.34448333981589524,
+            "jaw": 0.6504041899123306,
+            "jaw_band": 0.14186176142697882
+          },
+          "v11_five_region_mean_iou": 0.7127513995501128,
+          "six_region_mean_iou": 0.7023601979438158,
+          "nose_landmark_agreement": 0.9792162173285722,
+          "nose_worst_point_error_ipd": 0.04673402715632437,
+          "jaw_point_agreement": 0.8826033283247332,
+          "jaw_worst_point_error_ipd": 0.2231455346783835,
+          "mouth_seam_mean_error_ipd": 0.012700991358009376,
+          "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+        },
+        "large_part_regressions": [],
+        "contact_audit": {
+          "new_distal_contact_pairs": 0,
+          "new_head_or_same_strand_pairs": 0
+        },
+        "oral_audit": {
+          "coarse": {},
+          "fine": {},
+          "holes": []
+        }
+      }
+    ],
+    "accepted": true,
+    "selected_sha": "b182e636df255cd1aa189c046538329909010e1226cde0d4c078cb6d34b25881",
+    "best_round": 1,
+    "best_metrics": {
+      "region_iou": {
+        "eye_R": 0.8124287343215507,
+        "iris_R": 0.8945147679324894,
+        "pupil_R": 0.7265625,
+        "eye_L": 0.8351776354105999,
+        "iris_L": 0.8726877040261154,
+        "pupil_L": 0.7764705882352941,
+        "brow_L": 0.6417759838546923,
+        "lips": 0.9298913043478261,
+        "forehead": 0.34448333981589524,
+        "jaw": 0.6504041899123306,
+        "jaw_band": 0.14186176142697882
+      },
+      "v11_five_region_mean_iou": 0.7127513995501128,
+      "six_region_mean_iou": 0.7023601979438158,
+      "nose_landmark_agreement": 0.9792162173391824,
+      "nose_worst_point_error_ipd": 0.04673402713760535,
+      "jaw_point_agreement": 0.8826033282682972,
+      "jaw_worst_point_error_ipd": 0.22314553481114208,
+      "mouth_seam_mean_error_ipd": 0.012700991353864094,
+      "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+    }
+  },
+  {
+    "round": 2,
+    "probe_count": 67,
+    "proposal_count": 5,
+    "probes": [
+      {
+        "key": "eye12:v12_eye_L_pupil_oval",
+        "step": 0.03,
+        "response": 1.802668780002393
+      },
+      {
+        "key": "eye12:v12_eye_L_pupil_dx",
+        "step": 0.0001625,
+        "response": 1.718746439784282
+      },
+      {
+        "key": "eye12:v12_eye_L_pupil_dy",
+        "step": 0.0001625,
+        "response": 0.9520263880790913
+      },
+      {
+        "key": "eye12:v12_eye_R_upper_inner_arc",
+        "step": 0.0002375,
+        "response": 0.3892984146655626
+      },
+      {
+        "key": "eye12:v12_eye_R_upper_mid_arc",
+        "step": 0.0002375,
+        "response": 1.7590139713989381
+      },
+      {
+        "key": "eye12:v12_eye_R_upper_outer_arc",
+        "step": 0.0002375,
+        "response": 2.4047477262693606
+      },
+      {
+        "key": "eye12:v12_eye_R_lower_inner_arc",
+        "step": 0.0002375,
+        "response": 1.7378528984340766
+      },
+      {
+        "key": "eye12:v12_eye_R_lower_mid_arc",
+        "step": 0.0002375,
+        "response": 1.887248061650032
+      },
+      {
+        "key": "eye12:v12_eye_R_lower_outer_arc",
+        "step": 0.0002375,
+        "response": 0.12620766091002825
+      },
+      {
+        "key": "eye12:v12_eye_R_pupil_oval",
+        "step": 0.03,
+        "response": 2.3143949226442038
+      },
+      {
+        "key": "eye12:v12_eye_R_pupil_dx",
+        "step": 0.0001625,
+        "response": 2.7574812539119407
+      },
+      {
+        "key": "eye12:v12_eye_R_pupil_dy",
+        "step": 0.0001625,
+        "response": 1.95613126793768
+      },
+      {
+        "key": "eye11:eye_L_dx",
+        "step": 0.000875,
+        "response": 8.300550795953404
+      },
+      {
+        "key": "eye11:eye_L_dy",
+        "step": 0.0008125000000000001,
+        "response": 17.3175879483348
+      },
+      {
+        "key": "eye11:eye_L_width",
+        "step": 0.04,
+        "response": 5.12674377298282
+      },
+      {
+        "key": "eye11:eye_L_tilt",
+        "step": 0.02625,
+        "response": 5.040428204168277
+      },
+      {
+        "key": "eye11:eye_L_gaze_x",
+        "step": 0.000375,
+        "response": 2.4571920757273857
+      },
+      {
+        "key": "eye11:eye_L_gaze_y",
+        "step": 0.000375,
+        "response": 2.2116832830139845
+      },
+      {
+        "key": "eye11:eye_L_iris_scale",
+        "step": 0.045,
+        "response": 3.66529640834132
+      },
+      {
+        "key": "eye11:eye_L_pupil_scale",
+        "step": 0.0625,
+        "response": 2.253663352716982
+      },
+      {
+        "key": "eye11:eye_R_dx",
+        "step": 0.000875,
+        "response": 9.716568436202602
+      },
+      {
+        "key": "eye11:eye_R_dy",
+        "step": 0.0008125000000000001,
+        "response": 15.704446205631788
+      },
+      {
+        "key": "nose11:brow.L.translate_x_m",
+        "step": 0.001125,
+        "response": 5.715767664977271
+      },
+      {
+        "key": "nose11:brow.L.translate_y_m",
+        "step": 0.000875,
+        "response": 11.693160394008068
+      },
+      {
+        "key": "nose11:brow.L.angle_deg",
+        "step": 3.0,
+        "response": 6.024948132556817
+      },
+      {
+        "key": "nose11:brow.L.width_ratio",
+        "step": 0.05,
+        "response": 3.966106403010407
+      },
+      {
+        "key": "nose11:brow.L.thickness_ratio",
+        "step": 0.075,
+        "response": 3.2999999999999736
+      },
+      {
+        "key": "nose11:brow.L.arch_m",
+        "step": 0.0005,
+        "response": 5.715767664977271
+      },
+      {
+        "key": "nose11:brow.L.tail_y_m",
+        "step": 0.00045,
+        "response": 2.200000000000017
+      },
+      {
+        "key": "eye12:v12_lip_lower_curve_center",
+        "step": 0.0001875,
+        "response": 0.006289509913187885
+      },
+      {
+        "key": "eye12:v12_lip_corner_curl_L",
+        "step": 0.0001875,
+        "response": 0.39085286039961287
+      },
+      {
+        "key": "eye12:v12_lip_corner_curl_R",
+        "step": 0.0001875,
+        "response": 0.29986243271866986
+      },
+      {
+        "key": "eye11:mouth_dx",
+        "step": 0.000875,
+        "response": 8.128950637725294
+      },
+      {
+        "key": "eye11:mouth_dy",
+        "step": 0.000875,
+        "response": 8.128950637725513
+      },
+      {
+        "key": "eye11:mouth_width",
+        "step": 0.05,
+        "response": 5.780665993869042
+      },
+      {
+        "key": "eye11:mouth_upper",
+        "step": 0.0005,
+        "response": 1.7876763320157798
+      },
+      {
+        "key": "eye11:mouth_lower",
+        "step": 0.0005,
+        "response": 1.1732423917550767
+      },
+      {
+        "key": "eye11:mouth_tilt",
+        "step": 0.02625,
+        "response": 3.3006737758918643
+      },
+      {
+        "key": "face12:outline.L.jaw_width_m",
+        "step": 0.0015,
+        "response": 7.32126228600356
+      },
+      {
+        "key": "face12:outline.L.jaw_angle_deg",
+        "step": 2.25,
+        "response": 4.251301228156389
+      },
+      {
+        "key": "face12:outline.L.cheek_width_m",
+        "step": 0.0015,
+        "response": 0.0
+      },
+      {
+        "key": "face12:outline.R.jaw_width_m",
+        "step": 0.0015,
+        "response": 7.03091583190623
+      },
+      {
+        "key": "face12:outline.R.jaw_angle_deg",
+        "step": 2.25,
+        "response": 4.118585043990876
+      },
+      {
+        "key": "face12:outline.R.cheek_width_m",
+        "step": 0.0015,
+        "response": 0.0
+      },
+      {
+        "key": "face12:outline.chin.width_ratio",
+        "step": 0.06,
+        "response": 6.417384253558934
+      },
+      {
+        "key": "face12:outline.chin.height_m",
+        "step": 0.00125,
+        "response": 6.550486085789106
+      },
+      {
+        "key": "face12:outline.chin.taper_ratio",
+        "step": 0.055,
+        "response": 4.869339776025756
+      },
+      {
+        "key": "face12:outline.chin.curve_m",
+        "step": 0.00075,
+        "response": 2.7111460514767143
+      },
+      {
+        "key": "face12:nose12.R.ala_x_m",
+        "step": 0.0005,
+        "response": 0.5525084983221066
+      },
+      {
+        "key": "face12:nose12.R.ala_y_m",
+        "step": 0.000425,
+        "response": 0.4696322235749105
+      },
+      {
+        "key": "face12:nose12.R.nostril_aspect_ratio",
+        "step": 0.045,
+        "response": 0.23072344705347347
+      },
+      {
+        "key": "face12:nose12.R.nostril_angle_deg",
+        "step": 2.0,
+        "response": 0.1860040308996492
+      },
+      {
+        "key": "face12:nose12.ridge_taper_ratio",
+        "step": 0.055,
+        "response": 0.0
+      },
+      {
+        "key": "face12:nose12.tip_width_ratio",
+        "step": 0.055,
+        "response": 0.0040519557436885754
+      },
+      {
+        "key": "face12:nose12.base_width_ratio",
+        "step": 0.055,
+        "response": 1.6378032561442681
+      },
+      {
+        "key": "face12:nose12.base_y_m",
+        "step": 0.00075,
+        "response": 2.6536033958453866
+      },
+      {
+        "key": "face12:nose12.columella_width_ratio",
+        "step": 0.06,
+        "response": 0.041054753025491664
+      },
+      {
+        "key": "hair12:L.fringe.sweep_m",
+        "step": 0.003,
+        "response": 25.879721791394942
+      },
+      {
+        "key": "hair12:L.fringe.angle_deg",
+        "step": 1.75,
+        "response": 19.798989873223356
+      },
+      {
+        "key": "hair12:L.fringe.length_m",
+        "step": 0.003,
+        "response": 5.986651818838283
+      },
+      {
+        "key": "hair12:L.fringe.curve_m",
+        "step": 0.002,
+        "response": 15.553777676178818
+      },
+      {
+        "key": "hair12:L.fringe.split_m",
+        "step": 0.00225,
+        "response": 20.24648117575005
+      },
+      {
+        "key": "hair12:R.fringe.sweep_m",
+        "step": 0.003,
+        "response": 12.030378215168458
+      },
+      {
+        "key": "hair12:R.fringe.angle_deg",
+        "step": 1.75,
+        "response": 18.12208597264675
+      },
+      {
+        "key": "hair12:R.fringe.length_m",
+        "step": 0.003,
+        "response": 26.393938698117775
+      },
+      {
+        "key": "hair12:R.fringe.curve_m",
+        "step": 0.002,
+        "response": 49.58477588937958
+      },
+      {
+        "key": "hair12:R.fringe.split_m",
+        "step": 0.00225,
+        "response": 5.721013896155093
+      }
+    ],
+    "attempts": [
+      {
+        "factor": 1.0,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.67,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.4,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.22,
+        "rejected": "Ambiguous actual skin correction direction"
+      },
+      {
+        "factor": 0.1,
+        "rejected": "Ambiguous actual skin correction direction"
+      }
+    ],
+    "accepted": false,
+    "selected_sha": null,
+    "best_round": 1,
+    "best_metrics": {
+      "region_iou": {
+        "eye_R": 0.8124287343215507,
+        "iris_R": 0.8945147679324894,
+        "pupil_R": 0.7265625,
+        "eye_L": 0.8351776354105999,
+        "iris_L": 0.8726877040261154,
+        "pupil_L": 0.7764705882352941,
+        "brow_L": 0.6417759838546923,
+        "lips": 0.9298913043478261,
+        "forehead": 0.34448333981589524,
+        "jaw": 0.6504041899123306,
+        "jaw_band": 0.14186176142697882
+      },
+      "v11_five_region_mean_iou": 0.7127513995501128,
+      "six_region_mean_iou": 0.7023601979438158,
+      "nose_landmark_agreement": 0.9792162173391824,
+      "nose_worst_point_error_ipd": 0.04673402713760535,
+      "jaw_point_agreement": 0.8826033282682972,
+      "jaw_worst_point_error_ipd": 0.22314553481114208,
+      "mouth_seam_mean_error_ipd": 0.012700991353864094,
+      "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+    }
+  }
+]

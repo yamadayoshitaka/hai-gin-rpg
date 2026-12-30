@@ -1,0 +1,9 @@
+{
+  "round": 3,
+  "status": "interrupted_before_proposal_or_export",
+  "charge_to_new_authorized_frame": 1,
+  "reason": "Round 2 all five proposals rejected by combined hair/skin constraint; round 3 derivative phase interrupted to separate local proposals. No new round-3 GLB or accepted update. Original round1/2 histories untouched.",
+  "prior_best_round": 1,
+  "exit_code": 130,
+  "remaining_authorized_rounds": [4,5]
+}

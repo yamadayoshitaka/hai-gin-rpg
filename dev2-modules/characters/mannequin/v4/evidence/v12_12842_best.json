@@ -1,0 +1,29 @@
+{
+  "best_round": 5,
+  "best_file": "out/v12/resume/round5.glb",
+  "metrics": {
+    "region_iou": {
+      "eye_R": 0.7813394390383515,
+      "iris_R": 0.8953488372093024,
+      "pupil_R": 0.7265625,
+      "eye_L": 0.8351776354105999,
+      "iris_L": 0.8726877040261154,
+      "pupil_L": 0.7764705882352941,
+      "brow_L": 0.6417759838546923,
+      "lips": 0.9298913043478261,
+      "forehead": 0.3987030084353211,
+      "jaw": 0.6504041899123306,
+      "jaw_band": 0.14186176142697882
+    },
+    "v11_five_region_mean_iou": 0.7173774742173582,
+    "six_region_mean_iou": 0.7062152601665203,
+    "nose_landmark_agreement": 0.9792162173391824,
+    "nose_worst_point_error_ipd": 0.04673402713760535,
+    "jaw_point_agreement": 0.8826033282682972,
+    "jaw_worst_point_error_ipd": 0.22314553481114208,
+    "mouth_seam_mean_error_ipd": 0.012700991353864094,
+    "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+  },
+  "total_new_rounds_charged": 5,
+  "approved": false
+}

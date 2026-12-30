@@ -1,0 +1,219 @@
+{
+  "authorized_new_rounds": 5,
+  "completed": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "interrupted": [
+    3
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "accepted": true,
+      "probe_count": 67,
+      "proposal_count": 5,
+      "best_round": 1,
+      "best_metrics": {
+        "region_iou": {
+          "eye_R": 0.8124287343215507,
+          "iris_R": 0.8945147679324894,
+          "pupil_R": 0.7265625,
+          "eye_L": 0.8351776354105999,
+          "iris_L": 0.8726877040261154,
+          "pupil_L": 0.7764705882352941,
+          "brow_L": 0.6417759838546923,
+          "lips": 0.9298913043478261,
+          "forehead": 0.34448333981589524,
+          "jaw": 0.6504041899123306,
+          "jaw_band": 0.14186176142697882
+        },
+        "v11_five_region_mean_iou": 0.7127513995501128,
+        "six_region_mean_iou": 0.7023601979438158,
+        "nose_landmark_agreement": 0.9792162173391824,
+        "nose_worst_point_error_ipd": 0.04673402713760535,
+        "jaw_point_agreement": 0.8826033282682972,
+        "jaw_worst_point_error_ipd": 0.22314553481114208,
+        "mouth_seam_mean_error_ipd": 0.012700991353864094,
+        "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+      },
+      "selected_sha": "b182e636df255cd1aa189c046538329909010e1226cde0d4c078cb6d34b25881"
+    },
+    {
+      "round": 2,
+      "accepted": false,
+      "probe_count": 67,
+      "proposal_count": 5,
+      "best_round": 1,
+      "best_metrics": {
+        "region_iou": {
+          "eye_R": 0.8124287343215507,
+          "iris_R": 0.8945147679324894,
+          "pupil_R": 0.7265625,
+          "eye_L": 0.8351776354105999,
+          "iris_L": 0.8726877040261154,
+          "pupil_L": 0.7764705882352941,
+          "brow_L": 0.6417759838546923,
+          "lips": 0.9298913043478261,
+          "forehead": 0.34448333981589524,
+          "jaw": 0.6504041899123306,
+          "jaw_band": 0.14186176142697882
+        },
+        "v11_five_region_mean_iou": 0.7127513995501128,
+        "six_region_mean_iou": 0.7023601979438158,
+        "nose_landmark_agreement": 0.9792162173391824,
+        "nose_worst_point_error_ipd": 0.04673402713760535,
+        "jaw_point_agreement": 0.8826033282682972,
+        "jaw_worst_point_error_ipd": 0.22314553481114208,
+        "mouth_seam_mean_error_ipd": 0.012700991353864094,
+        "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+      },
+      "selected_sha": null
+    },
+    {
+      "round": 4,
+      "accepted": true,
+      "probe_count": 69,
+      "proposal_count": 28,
+      "best_round": 4,
+      "best_metrics": {
+        "region_iou": {
+          "eye_R": 0.8053806525472238,
+          "iris_R": 0.8945147679324894,
+          "pupil_R": 0.7265625,
+          "eye_L": 0.8351776354105999,
+          "iris_L": 0.8726877040261154,
+          "pupil_L": 0.7764705882352941,
+          "brow_L": 0.6417759838546923,
+          "lips": 0.9298913043478261,
+          "forehead": 0.3596742437802041,
+          "jaw": 0.6504041899123306,
+          "jaw_band": 0.14186176142697882
+        },
+        "v11_five_region_mean_iou": 0.7143799639881092,
+        "six_region_mean_iou": 0.7037173349754795,
+        "nose_landmark_agreement": 0.9792162173391824,
+        "nose_worst_point_error_ipd": 0.04673402713760535,
+        "jaw_point_agreement": 0.8826033282682972,
+        "jaw_worst_point_error_ipd": 0.22314553481114208,
+        "mouth_seam_mean_error_ipd": 0.012700991353864094,
+        "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+      },
+      "selected_sha": "a41e34c49ec5cd42820bf5c517441e81fb9b720d70dbf97831458029ac695210"
+    },
+    {
+      "round": 5,
+      "accepted": true,
+      "probe_count": 69,
+      "proposal_count": 28,
+      "best_round": 5,
+      "best_metrics": {
+        "region_iou": {
+          "eye_R": 0.7813394390383515,
+          "iris_R": 0.8953488372093024,
+          "pupil_R": 0.7265625,
+          "eye_L": 0.8351776354105999,
+          "iris_L": 0.8726877040261154,
+          "pupil_L": 0.7764705882352941,
+          "brow_L": 0.6417759838546923,
+          "lips": 0.9298913043478261,
+          "forehead": 0.3987030084353211,
+          "jaw": 0.6504041899123306,
+          "jaw_band": 0.14186176142697882
+        },
+        "v11_five_region_mean_iou": 0.7173774742173582,
+        "six_region_mean_iou": 0.7062152601665203,
+        "nose_landmark_agreement": 0.9792162173391824,
+        "nose_worst_point_error_ipd": 0.04673402713760535,
+        "jaw_point_agreement": 0.8826033282682972,
+        "jaw_worst_point_error_ipd": 0.22314553481114208,
+        "mouth_seam_mean_error_ipd": 0.012700991353864094,
+        "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+      },
+      "selected_sha": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3"
+    }
+  ],
+  "baseline": {
+    "region_iou": {
+      "eye_R": 0.8095238095238095,
+      "iris_R": 0.8936842105263157,
+      "pupil_R": 0.7093023255813954,
+      "eye_L": 0.8266433973240256,
+      "iris_L": 0.8775956284153006,
+      "pupil_L": 0.7509433962264151,
+      "brow_L": 0.5960975609756097,
+      "lips": 0.9298913043478261,
+      "forehead": 0.3377054765352185,
+      "jaw": 0.6455367231638418,
+      "jaw_band": 0.09634374165999467
+    },
+    "v11_five_region_mean_iou": 0.699972309741298,
+    "six_region_mean_iou": 0.6908997119783886,
+    "nose_landmark_agreement": 0.9787647403327517,
+    "nose_worst_point_error_ipd": 0.04745522044333168,
+    "jaw_point_agreement": 0.8788204821696105,
+    "jaw_worst_point_error_ipd": 0.2302453171554218,
+    "mouth_seam_mean_error_ipd": 0.01267934345175847,
+    "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+  },
+  "final": {
+    "source_round": 5,
+    "selected_source_file": "out/v12/resume/round5.glb",
+    "sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+    "new_original_frame_charge": 5,
+    "completed_rounds": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "interrupted_rounds": [
+      3
+    ],
+    "final_reloaded_collision_pass": true,
+    "collision": {
+      "new_distal_contact_pairs": 0,
+      "new_head_or_same_strand_pairs": 0
+    },
+    "oral_pass": true,
+    "oral": {
+      "coarse": {},
+      "fine": {},
+      "holes": []
+    },
+    "metrics": {
+      "region_iou": {
+        "eye_R": 0.7813394390383515,
+        "iris_R": 0.8953488372093024,
+        "pupil_R": 0.7265625,
+        "eye_L": 0.8351776354105999,
+        "iris_L": 0.8726877040261154,
+        "pupil_L": 0.7764705882352941,
+        "brow_L": 0.6417759838546923,
+        "lips": 0.9298913043478261,
+        "forehead": 0.3987030084353211,
+        "jaw": 0.6504041899123306,
+        "jaw_band": 0.14186176142697882
+      },
+      "v11_five_region_mean_iou": 0.7173774742173582,
+      "six_region_mean_iou": 0.7062152601665203,
+      "nose_landmark_agreement": 0.9792162173391824,
+      "nose_worst_point_error_ipd": 0.04673402713760535,
+      "jaw_point_agreement": 0.8826033282682972,
+      "jaw_worst_point_error_ipd": 0.22314553481114208,
+      "mouth_seam_mean_error_ipd": 0.012700991353864094,
+      "scope": "five-region same method as V11; jaw closed lower-face region and near-boundary band IoU; nose only visible point proxy, no true depth/surface similarity; manually annotated target"
+    },
+    "approved": false
+  },
+  "library": {
+    "glb": "libfile_18aa6bd9adf48191ae3da1cf49f0e576",
+    "multiview": "libfile_a8b80e6e17b88191b82f8397d190bb14",
+    "traces": "libfile_776cbb25bdb48191b77863e03a77f7eb",
+    "generic": "libfile_8db87b1e39788191bf5b2a1fbaad27ef"
+  },
+  "quality_approved": false,
+  "official_progress": "3/80"
+}

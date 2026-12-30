@@ -1,0 +1,89 @@
+{
+  "source_sha": "a41e34c49ec5cd42820bf5c517441e81fb9b720d70dbf97831458029ac695210",
+  "candidate_sha": "in-memory-trial",
+  "scope": "actual head/upper neck triangles versus hair beyond the first three rings; preexisting contact separately counted; not hair-hair collision",
+  "checks": {
+    "Hair_R9_back": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_crown": {
+      "old_pairs": 588,
+      "new_pairs": 588,
+      "additional_pairs": 0,
+      "old_contact_strands": 18,
+      "new_contact_strands": 18,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_fringe_L": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_fringe_R": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_nape": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_side_L": {
+      "old_pairs": 1650,
+      "new_pairs": 1650,
+      "additional_pairs": 0,
+      "old_contact_strands": 27,
+      "new_contact_strands": 27,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_side_R": {
+      "old_pairs": 1602,
+      "new_pairs": 1602,
+      "additional_pairs": 0,
+      "old_contact_strands": 25,
+      "new_contact_strands": 25,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_temple_L": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    },
+    "Hair_R9_temple_R": {
+      "old_pairs": 0,
+      "new_pairs": 0,
+      "additional_pairs": 0,
+      "old_contact_strands": 0,
+      "new_contact_strands": 0,
+      "additional_contact_strands": 0,
+      "new_strand_ids": []
+    }
+  },
+  "approved": false
+}

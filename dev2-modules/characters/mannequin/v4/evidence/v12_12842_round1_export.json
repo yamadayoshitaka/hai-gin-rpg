@@ -1,0 +1,284 @@
+{
+  "source_sha256": "4b86348634f3933122e9a1b23f53cbfbc8b23fca6b3fba42e24a31b88b02c755",
+  "output_sha256": "b182e636df255cd1aa189c046538329909010e1226cde0d4c078cb6d34b25881",
+  "profile": {
+    "eye11:eye_L_dx": 1.4088722192337682e-05,
+    "eye11:eye_L_dy": -3.869444674300713e-05,
+    "eye11:eye_L_width": 0.0020035788113186574,
+    "eye11:eye_L_tilt": 0.0001731959393815965,
+    "eye11:eye_L_gaze_x": 1.5464733707960672e-05,
+    "eye11:eye_L_gaze_y": 6.435198357089216e-06,
+    "eye11:eye_L_iris_scale": -0.0035791720215889705,
+    "eye11:eye_L_pupil_scale": -0.005265394474110364,
+    "eye11:eye_R_dx": 1.3076830927301811e-05,
+    "eye11:eye_R_dy": -4.393301434284849e-05,
+    "eye11:eye_R_width": -0.003820933575324467,
+    "eye11:eye_R_tilt": 0.0026625879972241506,
+    "eye11:eye_R_gaze_x": -1.433594436543385e-05,
+    "eye11:eye_R_gaze_y": 1.5266640592601204e-05,
+    "eye11:eye_R_iris_scale": -0.0046220254050749945,
+    "eye11:eye_R_pupil_scale": 0.0006494106588695943,
+    "eye12:v12_eye_L_upper_inner_arc": 3.5208481346042044e-05,
+    "eye12:v12_eye_L_upper_mid_arc": 2.1786731346292413e-05,
+    "eye12:v12_eye_L_upper_outer_arc": -1.3192521831144407e-05,
+    "eye12:v12_eye_L_lower_inner_arc": 1.9774979751387297e-05,
+    "eye12:v12_eye_L_lower_mid_arc": 9.488340336794626e-06,
+    "eye12:v12_eye_L_lower_outer_arc": 2.489964276603073e-05,
+    "nose11:brow.L.translate_x_m": 4.658536514814946e-05,
+    "nose11:brow.L.translate_y_m": -2.6392625174164106e-05,
+    "nose11:brow.L.angle_deg": 0.2610358046805014,
+    "nose11:brow.L.width_ratio": -0.002216978212524977,
+    "nose11:brow.L.thickness_ratio": 0.0044234431367302885,
+    "nose11:brow.L.arch_m": -2.8348613925098804e-05,
+    "nose11:brow.L.tail_y_m": 2.6347009840025086e-05,
+    "eye11:mouth_dx": 6.1113101474377906e-06,
+    "eye11:mouth_dy": -5.369997606657346e-06,
+    "eye11:mouth_width": -0.001585334364233251,
+    "eye11:mouth_upper": -5.111925153451832e-06,
+    "eye11:mouth_lower": -2.746346055144456e-05,
+    "eye11:mouth_tilt": 0.00024784874459008827,
+    "eye12:v12_lip_cupid_cleft": 1.3748237129349941e-07,
+    "eye12:v12_lip_cupid_peak_L": -2.0315617408119276e-07,
+    "eye12:v12_lip_cupid_peak_R": 7.522741925066967e-09,
+    "face12:outline.L.jaw_width_m": -0.00043199999999999993,
+    "face12:outline.L.jaw_angle_deg": 0.3142718694112523,
+    "face12:outline.R.jaw_width_m": -0.00043199999999999993,
+    "face12:outline.R.jaw_angle_deg": 0.26976213287212997,
+    "face12:outline.chin.width_ratio": -0.017279999999999997,
+    "face12:outline.chin.height_m": -9.893297075408185e-05,
+    "face12:outline.chin.taper_ratio": 0.008166474420985313,
+    "face12:outline.chin.curve_m": 2.7688018771974125e-05,
+    "face12:nose12.tip_width_ratio": -3.718033659329999e-05,
+    "face12:nose12.base_width_ratio": -0.0046540183225346286,
+    "face12:nose12.base_y_m": -0.00014130814297365658,
+    "face12:nose12.columella_width_ratio": -0.00034415687394339164,
+    "face12:nose12.L.ala_x_m": 3.562050485474597e-05,
+    "face12:nose12.L.ala_y_m": 4.75292241694436e-06,
+    "face12:nose12.L.nostril_aspect_ratio": 0.0004732304380771564,
+    "face12:nose12.L.nostril_angle_deg": -0.030307364479154414,
+    "hair12:L.fringe.sweep_m": 8.844023999984483e-05,
+    "hair12:L.fringe.angle_deg": -0.11046318705404722,
+    "hair12:L.fringe.length_m": -0.0005710784455098302,
+    "hair12:L.fringe.curve_m": 0.0002708376586646518,
+    "hair12:L.fringe.split_m": -0.0001166548258999579,
+    "hair12:R.fringe.sweep_m": -0.0008639999999999999,
+    "hair12:R.fringe.angle_deg": -0.5039999999999999,
+    "hair12:R.fringe.length_m": 0.0008639999999999999,
+    "hair12:R.fringe.curve_m": -0.0005759999999999999,
+    "hair12:R.fringe.split_m": -0.0006274390243880441
+  },
+  "geometry": {
+    "Eyeball_L": {
+      "min_area_ratio": 0.987935187353605,
+      "reversals": 0,
+      "max_displacement_mm": 0.05791582040510623
+    },
+    "Lashes_lower_L": {
+      "min_area_ratio": 0.9999981749031036,
+      "reversals": 0,
+      "max_displacement_mm": 0.07072317317289414
+    },
+    "Lashes_upper_L": {
+      "min_area_ratio": 0.9999977482160335,
+      "reversals": 0,
+      "max_displacement_mm": 0.06948710540916592
+    },
+    "Eyeball_R": {
+      "min_area_ratio": 0.9788867051063932,
+      "reversals": 0,
+      "max_displacement_mm": 0.11875458265595372
+    },
+    "Lashes_lower_R": {
+      "min_area_ratio": 0.9999999999905507,
+      "reversals": 0,
+      "max_displacement_mm": 0.10647162488865149
+    },
+    "Lashes_upper_R": {
+      "min_area_ratio": 0.9999999999914524,
+      "reversals": 0,
+      "max_displacement_mm": 0.10287073266248253
+    },
+    "Lower_Tooth_L1": {
+      "min_area_ratio": 0.9999999999999999,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L2": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L3": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L4": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L5": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L6": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_L7": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R1": {
+      "min_area_ratio": 0.9999999999999998,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R2": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R3": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R4": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R5": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R6": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Lower_Tooth_R7": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Tongue": {
+      "min_area_ratio": 0.9999999999999991,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L1": {
+      "min_area_ratio": 0.9999999999999999,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L2": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L3": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L4": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L5": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L6": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_L7": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R1": {
+      "min_area_ratio": 0.9999999999999998,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R2": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R3": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R4": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R5": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R6": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "Upper_Tooth_R7": {
+      "min_area_ratio": 1.0,
+      "reversals": 0,
+      "max_displacement_mm": 0.008135415540320098
+    },
+    "ContinuousBody": {
+      "min_area_ratio": 0.967465875727848,
+      "reversals": 0,
+      "max_displacement_mm": 0.5803488280428156
+    },
+    "Eyebrow_L": {
+      "min_area_ratio": 0.9764434135728899,
+      "reversals": 0,
+      "max_displacement_mm": 0.21021128523655927
+    },
+    "Hair_R9_fringe_L": {
+      "min_area_ratio": 0.9793356391998385,
+      "reversals": 0,
+      "max_displacement_mm": 0.5602837812014123
+    },
+    "Hair_R9_fringe_R": {
+      "min_area_ratio": 0.9790881425735343,
+      "reversals": 0,
+      "max_displacement_mm": 3.019840553050711
+    }
+  },
+  "structure": {
+    "file": "out/v12/fit/round1.glb",
+    "sha256": "b182e636df255cd1aa189c046538329909010e1226cde0d4c078cb6d34b25881",
+    "accessors": 348,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 96,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "max_reload_abs_error_m": 1.1641466957090785e-10,
+  "legacy_buffers_skin_uv_targets_preserved": true,
+  "approved": false,
+  "reference_used": false
+}

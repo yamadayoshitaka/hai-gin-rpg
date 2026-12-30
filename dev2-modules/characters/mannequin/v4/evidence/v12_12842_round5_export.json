@@ -1,0 +1,45 @@
+{
+  "source_sha256": "a41e34c49ec5cd42820bf5c517441e81fb9b720d70dbf97831458029ac695210",
+  "output_sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+  "profile": {
+    "hair12:L.fringe.sweep_m": 0.00037649572621491364,
+    "hair12:L.fringe.angle_deg": -0.7749876316180012,
+    "hair12:L.fringe.length_m": -0.0004642759020654886,
+    "hair12:L.fringe.curve_m": 0.0006320075037187391,
+    "hair12:L.fringe.split_m": 0.0005875035204786425,
+    "hair12:R.fringe.sweep_m": -0.0007924110806599169,
+    "hair12:R.fringe.angle_deg": -2.0824999999999996,
+    "hair12:R.fringe.length_m": 0.0035699999999999994,
+    "hair12:R.fringe.curve_m": -0.0018052400418254368,
+    "hair12:R.fringe.split_m": 0.0026774999999999993
+  },
+  "geometry": {
+    "Hair_R9_fringe_L": {
+      "min_area_ratio": 0.9813169865630423,
+      "reversals": 0,
+      "max_displacement_mm": 1.608209816162377
+    },
+    "Hair_R9_fringe_R": {
+      "min_area_ratio": 0.9245890016796601,
+      "reversals": 0,
+      "max_displacement_mm": 10.12599687692911
+    }
+  },
+  "structure": {
+    "file": "out/v12/resume/round5.glb",
+    "sha256": "5e6098061e5a2cee8a65ea7e9b10c7c0bbee89146d2ba4f9ee29351e3f3f8bd3",
+    "accessors": 352,
+    "meshes": 47,
+    "vertices": 222161,
+    "triangles": 383236,
+    "morph_target_mesh_slots": 100,
+    "bones": 163,
+    "skin_weight_max_error": 1.7881393432617188e-07,
+    "errors": [],
+    "approved": false
+  },
+  "max_reload_abs_error_m": 4.048930080102764e-10,
+  "legacy_buffers_skin_uv_targets_preserved": true,
+  "approved": false,
+  "reference_used": false
+}
