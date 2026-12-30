@@ -155,7 +155,7 @@ const railMeshParts=[];
 const railBrokenMaterials=new Map();
 function sweepRail(x0,z0,x1,z1){
  let nx=x1,nz=z1;
- for(const p of railSamples){if(p.destroyed)continue;
+ for(const p of railSamples){if(p.destroyed||Math.abs(nx-p.x)>1||Math.abs(nz-p.z)>1)continue;
   const dx=nx-p.x,dz=nz-p.z,dist=Math.hypot(dx,dz);
   if(dist<.85){const old=Math.hypot(x0-p.x,z0-p.z);if(old>=.85){nx=x0;nz=z0;}else if(dist>.001){nx=p.x+dx/dist*.85;nz=p.z+dz/dist*.85;}}
  }
