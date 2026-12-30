@@ -536,8 +536,11 @@ function updateDynamicSky(hour,elapsedSeconds){
  updateSnowLighting(daylight);
  skyStars.position.copy(camera.position);skyClouds.position.copy(camera.position);moon.position.copy(camera.position);
  sun.position.set(Math.cos(phase)*1100,solarHeight*1100,Math.sin(phase)*1100);
- sun.intensity=(.02+daylight*1.98)*weatherDef.light;
- skyAmbient.intensity=(.12+daylight*1.88)*weatherDef.light;
+ // Dynamic sky updates every frame: preserve a moonlit visibility floor even at dusk in rain.
+ const nightVisibility=1-daylight;
+ const safeWeatherLight=Math.max(.8,weatherDef.light);
+ sun.intensity=Math.max((.02+daylight*1.98)*weatherDef.light,nightVisibility*1.05*safeWeatherLight);
+ skyAmbient.intensity=Math.max((.12+daylight*1.88)*weatherDef.light,nightVisibility*1.9*safeWeatherLight);
  moon.position.set(camera.position.x-Math.cos(phase)*1050,camera.position.y-solarHeight*1050,camera.position.z-Math.sin(phase)*1050);
  moon.visible=solarHeight<.1;
  skyStars.visible=daylight<.15&&environment.weather!=='storm'&&environment.background!=='overcast';
