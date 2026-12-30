@@ -102,3 +102,12 @@ test('walking viewer loads registered building BGM master and rejects unknown ID
  const locationSource=createLocationBgmResolver(bgm,stages,buildings);
  assert.equal(locationSource({stageId:'ERINDOR_FIELD'}),createStageBgmResolver(bgm,stages)('ERINDOR_FIELD'));
 });
+
+test('building enter and exit events trigger registered BGM source refresh',()=>{
+ assert.match(html,/sr:walk-building-change/);
+ assert.match(html,/function setWalkBuildingBgm\(buildingId=null\)/);
+ assert.match(html,/activeWalkBuildingId=buildingId/);
+ assert.match(html,/buildingId:activeWalkBuildingId/);
+ assert.match(html,/walkBgmTrack=''/);
+ assert.match(html,/if\(walkBgmPlaying\)void syncWalkBgm\(walkBgmLastX,walkBgmLastZ\)/);
+});
