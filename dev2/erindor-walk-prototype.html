@@ -533,7 +533,7 @@ function animate(){
     if(attackRunning&&(currentHP<=0||swimming||fallStartY!==null||downTimer>0||recoverTimer>0)){
       attackQueue=[];attackStage=0;attackRunning=false;attackDeferred=false;manualAction=null;manualUntil=0;
     }
-    if(attackRunning&&performance.now()>=manualUntil)startNextAttack();
+    if(attackRunning&&manualAction&&actionClips[manualAction]&&actionClips[manualAction].time>=actionClips[manualAction].getClip().duration-0.025)startNextAttack();
    if(currentHP<=0){
     // Death is terminal until an explicit respawn. No idle/walk/swim fallback.
     manualAction=null;manualUntil=0;diveHeld=false;
