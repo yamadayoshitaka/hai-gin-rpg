@@ -1,0 +1,39 @@
+name: DEV2 canonical layer3 save
+on:
+  workflow_dispatch:
+    inputs:
+      request_json:
+        description: 'JSON exported from the DEV2 2D layer3 editor (max 1000 operations)'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: dev2-layer3-canonical-save
+  cancel-in-progress: false
+jobs:
+  validate-and-commit:
+    if: github.ref == 'refs/heads/dev2-objects'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev2-objects
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify layer3 save regression
+        run: node --test qa/dev2-layer3-save-transaction.test.mjs
+      - name: Validate and apply exact 2D export
+        env:
+          REQUEST_JSON: ${{ inputs.request_json }}
+        run: |
+          node -e "const fs=require('node:fs');const s=process.env.REQUEST_JSON;JSON.parse(s);fs.writeFileSync(process.env.RUNNER_TEMP+'/dev2-layer3-request.json',s)"
+          node scripts/dev2-apply-layer3-patch.mjs "$RUNNER_TEMP/dev2-layer3-request.json" --apply --commit
+      - name: Push canonical base commit only
+        run: |
+          test "$(git branch --show-current)" = dev2-objects
+          test "$(git show --pretty=format: --name-only HEAD)" = dev2/erindor-natural-base-placements.json
+          git push origin HEAD:dev2-objects
