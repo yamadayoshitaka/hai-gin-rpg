@@ -1,3 +1,10 @@
+
+## 2026-12-30 街道・ガードレールASSY移行とステージ座標配置
+- 元定義 `dev2-objects:dev2-modules/objects/map-tiles/road-guardrail-assy.provisional.json` を同一パスで統合 `dev2` にコピー。ID `ERD_ROAD_GUARDRAIL_ASSY_V1`、素材 `FIELD_GUARDRAIL_HEWN_MODULAR_V2`、仮承認のまま（正式承認不可）。
+- 配置正本は `dev2/erindor-stage-road-network.json`。86ステージ座標・105街道区間を保持し、各 `fromStageId`/`toStageId` が登録済みステージを参照することを照合済み。既存座標を変更・推定・再生成しない。
+- `dev2/erindor-walk-prototype.html` で地形生成後 `buildRegisteredRoads()` を呼び、路面（第2層）と左右ガードレールの仮配置を再開。路面幅・中心線・ガードレール間隔は既存ネットワークに従う。旧DEV・人物マネキンには変更なし。
+- **未検証**：公開環境のGLB取得・実表示、ガードレールの第3層ベース衝突コンポーネント、Pixel 8aでの性能、正式品質審査。CIと公開を通過するまで完成扱いにしない。
+
 # SILVER REIGN DEV2 詳細設計 — 現行マップ・アクション・物理契約（2026-12-30）
 
 ## 2026-12-30 現行統合設計：共通ボーンモーション・第3層・一括公開ゲート（最新決定）
