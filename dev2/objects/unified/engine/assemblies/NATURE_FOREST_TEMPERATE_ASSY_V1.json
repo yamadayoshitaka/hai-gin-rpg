@@ -6,7 +6,6 @@
   "layer": 3,
   "basePolicy": "existing_3_layer_common_base_only",
   "placementMode": "expand_into_registered_tree_instances",
-  "treeCountMultiplier": 6.75,
   "composition": [
     {
       "assetId": "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
@@ -24,8 +23,30 @@
     "randomSeed": 4171,
     "leafAtlasSize": 512,
     "collision": "trunk_pending",
-    "lod": "mobile_alpha_cutout_proxy"
+    "lod": "registered_lod_only"
   },
   "approval": "temporary",
-  "notes": "No independent forest GLB: ASSY references registered tree GLBs and runtime foliage proxies. No automatic placement without an explicit layer-3 ASSY placement."
+  "notes": "Registered tree GLBs only; explicit layer-3 placement required. No procedural proxy or count amplification. Texture and LOD generation pending.",
+  "placementCountPolicy": "saved_count_exact",
+  "texturePolicy": {
+    "material": {
+      "uv": "preserve_and_validate",
+      "alpha": "cutout_for_foliage",
+      "maps": [
+        "baseColor",
+        "normal",
+        "roughness",
+        "occlusion"
+      ]
+    },
+    "assembly": {
+      "bakedMaps": [
+        "occlusion",
+        "baseColor"
+      ],
+      "atlas": "shared",
+      "status": "pending"
+    },
+    "quality": "temporary_approval_photoreal_review_deferred"
+  }
 }
