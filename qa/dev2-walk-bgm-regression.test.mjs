@@ -4,7 +4,7 @@ import {readFileSync,statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {chooseWalkStage} from '../dev2/ui/walk-stage-selector.mjs';
-import {createStageBgmResolver} from '../dev2/ui/stage-bgm-resolver.mjs';
+import {createStageBgmResolver,createLocationBgmResolver} from '../dev2/ui/stage-bgm-resolver.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'dev2/erindor-walk-prototype.html'),'utf8');
 const bgm=JSON.parse(readFileSync(resolve(root,'dev2/objects/bgm-master.json'),'utf8'));
@@ -77,4 +77,18 @@ test('walking viewer accepts only registered explicit stage IDs',()=>{
  assert.match(html,/stageId:requestedWalkStageId/);
  for(const stage of stages.stages)assert.ok(createStageBgmResolver(bgm,stages)(stage.id));
  assert.throws(()=>createStageBgmResolver(bgm,stages)('UNKNOWN_STAGE'),/unregistered stage/);
+});
+
+test('registered building overrides stage BGM; unregistered building falls back',()=>{
+ const stageSource=createStageBgmResolver(bgm,stages);
+ const source=createLocationBgmResolver(bgm,stages,{buildings:[{id:'TEST_BUILDING',bgmId:'BGM_SNOW'}]});
+ assert.equal(source({stageId:'ERINDOR_FIELD',buildingId:'TEST_BUILDING'}),stageSource('ERINDOR_SNOW'));
+ assert.equal(source({stageId:'ERINDOR_FIELD',buildingId:'NOT_REGISTERED'}),stageSource('ERINDOR_FIELD'));
+ assert.equal(source({stageId:'ERINDOR_FIELD'}),stageSource('ERINDOR_FIELD'));
+ assert.throws(()=>source({stageId:'UNKNOWN',buildingId:'TEST_BUILDING'}),/unregistered stage/);
+});
+test('building BGM override rejects duplicate and unregistered IDs',()=>{
+ assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:[{id:'B',bgmId:'UNKNOWN'}]}),/unregistered building BGM/);
+ assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:[{id:'B',bgmId:'BGM_FIELD'},{id:'B',bgmId:'BGM_SNOW'}]}),/duplicate building/);
+ assert.throws(()=>createLocationBgmResolver(bgm,stages,{buildings:{}}),/invalid building BGM registry/);
 });
