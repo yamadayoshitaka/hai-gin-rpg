@@ -107,6 +107,7 @@ function updateWalkBgmTelemetry(){
 }
 walkBgmAudio.addEventListener('playing',updateWalkBgmTelemetry);
 walkBgmAudio.addEventListener('pause',updateWalkBgmTelemetry);
+walkBgmAudio.addEventListener('ended',updateWalkBgmTelemetry);
 walkBgmAudio.addEventListener('error',()=>{
  if(!walkBgmPlaying)return;
  walkBgmRequest++;
@@ -122,9 +123,13 @@ async function syncWalkBgm(px,pz){
  if(!walkBgmPlaying||document.hidden)return;
  const track=chooseWalkBgm(px,pz);
  const source=locationBgmSource({stageId:track,buildingId:activeWalkBuildingId});
- if(track===walkBgmTrack&&source===activeWalkBgmSource&&!walkBgmAudio.paused)return;
+ if(track===walkBgmTrack&&source===activeWalkBgmSource&&!walkBgmAudio.paused){
+  updateWalkBgmTelemetry();return;
+ }
  const request=++walkBgmRequest;
  if(source!==activeWalkBgmSource){
+  // Pause the previous stream before changing its source to avoid overlapping audio.
+  walkBgmAudio.pause();
   activeWalkBgmSource=source;walkBgmAudio.src=source;walkBgmAudio.load();
  }
  walkBgmTrack=track;
