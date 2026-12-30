@@ -295,6 +295,7 @@ async function buildRegisteredRoads(){
  const positions=[],uvs=[],indices=[];
  const roadBaseIndex=new Map(bases.basePlacements.map(base=>[base.geometry.gridIndex.join(':'),base]));
  const guardrailGroups=new Map(),guardrailLoader=new GLTFLoader();
+ const guardrailCandidates=[];
  for(const road of network.roads){
   const guardrailItem=registryItems.find(item=>item.id===road.guardrailAssetId);
   if(!guardrailItem||!guardrailItem.placementReady||!(guardrailItem.temporaryApproval||guardrailItem.approved))throw Error('ガードレール未登録・未承認: '+road.id);
@@ -312,33 +313,14 @@ async function buildRegisteredRoads(){
     const t=dist/len,px=a.x+dx*t,pz=a.z+dz*t;
     for(const side of [-1,1]){
      const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
-     // Keep the initial mobile scene bounded; distant rails must be streamed, not rendered globally.
-     if(Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96){
-      guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
-      const component=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_post_radius');
-      if(!component||!(component.radiusM>0)||!component.componentId||!component.materialId)throw Error('ガードレール衝突マスタ未登録: '+guardrailItem.id);
-      const col=Math.floor(gx/size),row=Math.floor(gz/size);
-      const base=roadBaseIndex.get(col+':'+row);
-      if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
-      const identity={baseId:base.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),component.componentId]),materialId:component.materialId};
-      baseLayer3Contact.register(gx,gz,component.radiusM,identity);
-      // Registered layer-3 crossbar: bounded capsule approximation sampled at <=0.55 m.
-      // Each sample retains the canonical base identity for material-based damage/removal.
-      const bar=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_crossbar_radius');
-      if(bar){
-       if(!(bar.radiusM>0)||!bar.componentId||!bar.materialId)throw Error('ガードレール横桟衝突マスタ不正');
-       const crossbarLength=Math.min(pitch,guardrailItem.designPitchM||2.4);
-       const samples=Math.ceil(crossbarLength/.55);
-       for(let sample=1;sample<=samples;sample++){
-        const advance=(sample/samples)*crossbarLength;
-        if(dist+advance>=len)break;
-        const bx=gx+dx/len*advance,bz=gz+dz/len*advance;
-        const bc=roadBaseIndex.get(Math.floor(bx/size)+':'+Math.floor(bz/size));
-        if(!bc)throw Error('横桟配置先ベースなし: '+road.id);
-        baseLayer3Contact.register(bx,bz,bar.radiusM,{baseId:bc.basePlacementId,placementId:road.id,componentId:JSON.stringify([side,k,Math.round(dist/pitch),sample,bar.componentId]),materialId:bar.materialId});
-       }
-      }
-     }
+     const component=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_post_radius');
+     const bar=guardrailItem.collisionComponents?.find(c=>c.shape==='registered_guardrail_crossbar_radius');
+     if(!component||!(component.radiusM>0)||!component.componentId||!component.materialId||!bar||!(bar.radiusM>0)||!bar.componentId||!bar.materialId)throw Error('ガードレール衝突マスタ未登録: '+guardrailItem.id);
+     const base=roadBaseIndex.get(Math.floor(gx/size)+':'+Math.floor(gz/size));
+     if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
+     guardrailCandidates.push({itemId:guardrailItem.id,x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx),
+      roadId:road.id,side,k,dist,pitch,dx,dz,len,post:component,bar,baseId:base.basePlacementId});
+
     }
    }
    const steps=Math.max(1,Math.ceil(len/8));
@@ -361,35 +343,56 @@ async function buildRegisteredRoads(){
  const mesh=new THREE.Mesh(geometry,material);
  mesh.name='registered-erindor-stage-road-network';
  mesh.frustumCulled=true;scene.add(mesh);
- let guardrailCount=0;
- for(const {item,instances} of guardrailGroups.values()){
+ const streamMeshes=[];
+ for(const {item} of guardrailGroups.values()){
   const path=item.activeModel||item.candidateModel;
   if(!path)throw Error('登録ガードレールGLB不足: '+item.id);
-  if(!instances.length)continue;
   const gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));
-  const source=[];
-  gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
+  const source=[];gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
   if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
   const unit=new THREE.Group();for(const mesh of source){const copy=mesh.clone();copy.geometry=mesh.geometry;unit.add(copy)}
   const bounds=new THREE.Box3().setFromObject(unit),dimensions=bounds.getSize(new THREE.Vector3());
-  const scale=dimensions.x>0?2.4/dimensions.x:1;
-  const offset=bounds.getCenter(new THREE.Vector3());
-  const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),quaternion=new THREE.Quaternion(),scaleVector=new THREE.Vector3();
+  const scale=dimensions.x>0?2.4/dimensions.x:1,offset=bounds.getCenter(new THREE.Vector3());
   for(const sourceMesh of source){
-   const instanced=new THREE.InstancedMesh(sourceMesh.geometry,sourceMesh.material,instances.length);
-   instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=true;
-   instances.forEach((instance,i)=>{
-    position.set(instance.x,instance.y-offset.y*scale,instance.z);
-    quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),instance.angle);
-    scaleVector.set(scale,scale,scale);
-    matrix.compose(position,quaternion,scaleVector);
-    instanced.setMatrixAt(i,matrix);
-   });
-   instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();scene.add(instanced);
+   const instanced=new THREE.InstancedMesh(sourceMesh.geometry,sourceMesh.material,96);
+   instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=false;instanced.count=0;
+   scene.add(instanced);streamMeshes.push({itemId:item.id,mesh:instanced,scale,offsetY:offset.y});
   }
-  guardrailCount+=instances.length;
  }
- document.documentElement.dataset.registeredGuardrailCount=String(guardrailCount);
+ let lastGuardrailStreamX=Infinity,lastGuardrailStreamZ=Infinity;
+ function refreshGuardrailStream(force=false){
+  if(!force&&Math.hypot(x-lastGuardrailStreamX,z-lastGuardrailStreamZ)<24)return;
+  lastGuardrailStreamX=x;lastGuardrailStreamZ=z;
+  const selected=guardrailCandidates.filter(c=>Math.hypot(c.x-x,c.z-z)<120).sort((a,b)=>
+   (a.x-x)**2+(a.z-z)**2-(b.x-x)**2-(b.z-z)**2).slice(0,96);
+  const nextContact=createLayer3ContactRuntime();
+  for(const c of selected){
+   const identity={baseId:c.baseId,placementId:c.roadId,componentId:JSON.stringify([c.side,c.k,Math.round(c.dist/c.pitch),c.post.componentId]),materialId:c.post.materialId};
+   nextContact.register(c.x,c.z,c.post.radiusM,identity);
+   const crossbarLength=Math.min(c.pitch,registryItems.find(i=>i.id===c.itemId)?.designPitchM||2.4);
+   const samples=Math.ceil(crossbarLength/.55);
+   for(let sample=1;sample<=samples;sample++){
+    const advance=sample/samples*crossbarLength;if(c.dist+advance>=c.len)break;
+    const bx=c.x+c.dx/c.len*advance,bz=c.z+c.dz/c.len*advance;
+    const base=roadBaseIndex.get(Math.floor(bx/size)+':'+Math.floor(bz/size));
+    if(!base)throw Error('横桟配置先ベースなし: '+c.roadId);
+    nextContact.register(bx,bz,c.bar.radiusM,{baseId:base.basePlacementId,placementId:c.roadId,componentId:JSON.stringify([c.side,c.k,Math.round(c.dist/c.pitch),sample,c.bar.componentId]),materialId:c.bar.materialId});
+   }
+  }
+  const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),quaternion=new THREE.Quaternion(),scaleVector=new THREE.Vector3();
+  for(const entry of streamMeshes){
+   const group=selected.filter(c=>c.itemId===entry.itemId);
+   entry.mesh.count=group.length;
+   group.forEach((c,i)=>{position.set(c.x,c.y-entry.offsetY*entry.scale,c.z);
+    quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),c.angle);
+    scaleVector.setScalar(entry.scale);matrix.compose(position,quaternion,scaleVector);entry.mesh.setMatrixAt(i,matrix)});
+   entry.mesh.instanceMatrix.needsUpdate=true;
+  }
+  guardrailStreamContact=nextContact;
+  document.documentElement.dataset.registeredGuardrailCount=String(selected.length);
+ }
+ guardrailStreamRefresh=refreshGuardrailStream;
+ refreshGuardrailStream(true);
  document.documentElement.dataset.registeredRoadCount=String(network.roads.length);
  document.documentElement.dataset.roadReady='true';
 }
@@ -398,6 +401,7 @@ async function buildRegisteredRoads(){
 // Shared alpha-cutout foliage atlases. Visual detail lives in texels, not triangles.
 const vegetationChunks=[];
 const baseLayer3Contact=createLayer3ContactRuntime();
+let guardrailStreamContact=createLayer3ContactRuntime(),guardrailStreamRefresh=()=>{};
 async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
  const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
@@ -841,7 +845,9 @@ function animate(){
  const moveSpeed=(wasSwimming?2.5:(walkSpeedMode==='horse'?32:32/3))*uphillFactor*(airborne?.38:1);
  const motion=stepPosition({x,z,heading:bodyHeading},input,viewHeading,moveSpeed,dt,worldBounds);
  const oldX=x,oldZ=z;
- const forestMotion=baseLayer3Contact.sweep(x,z,motion.x,motion.z);
+ guardrailStreamRefresh();
+ const treeMotion=baseLayer3Contact.sweep(x,z,motion.x,motion.z);
+ const forestMotion=guardrailStreamContact.sweep(x,z,treeMotion.x,treeMotion.z);
  const baseNormal=normalAt(x,z);
  const baseColumn=Math.min(cols-1,Math.max(0,Math.floor(x/size)));
  const baseRow=Math.min(rows-1,Math.max(0,Math.floor(z/size)));
@@ -851,7 +857,8 @@ function animate(){
   :slopeGravityStep({normal:baseNormal,dt,friction:baseFriction,velocityX:slideVelocityX,velocityZ:slideVelocityZ});
  slideVelocityX=gravitySlide.velocityX;slideVelocityZ=gravitySlide.velocityZ;
  const slideTargetX=clamp(forestMotion.x+gravitySlide.dx,0,cols*size),slideTargetZ=clamp(forestMotion.z+gravitySlide.dz,0,rows*size);
- const slideForest=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
+ const slideTrees=baseLayer3Contact.sweep(forestMotion.x,forestMotion.z,slideTargetX,slideTargetZ);
+ const slideForest=guardrailStreamContact.sweep(forestMotion.x,forestMotion.z,slideTrees.x,slideTrees.z);
  const sweep=sweepCapsule({x,z,y:avatarY,targetX:slideForest.x,targetZ:slideForest.z,height:safeHeight,normalAt,swimming:wasSwimming,contact:baseLayer3Contact});
  x=sweep.x;z=sweep.z;
  const acceptedHeading=bearingOf(x-oldX,z-oldZ);if(acceptedHeading!==null)bodyHeading=acceptedHeading;
