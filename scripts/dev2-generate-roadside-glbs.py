@@ -6,10 +6,16 @@ def glb(asset, parts):
     positions=[];indices=[];materials=[];meshes=[];nodes=[]
     for name,center,size,color in parts:
         x,y,z=center;w,h,d=size
-        v=[(x+sx*w/2,y+sy*h/2,z+sz*d/2) for sx,sy,sz in [(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]]
+        bevel=min(w,h,d)*.14
+        outline=[(-w/2+bevel,-h/2),(w/2-bevel,-h/2),(w/2,-h/2+bevel),(w/2,h/2-bevel),(w/2-bevel,h/2),(-w/2+bevel,h/2),(-w/2,h/2-bevel),(-w/2,-h/2+bevel)]
+        v=[(x+u,y+vv,z+zz*d/2) for zz in (-1,1) for u,vv in outline]
         start=len(positions)//3
         positions.extend(t for xyz in v for t in xyz)
-        faces=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,1,2,6,1,6,5,0,4,7,0,7,3]
+        faces=[]
+        for j in range(1,7):faces.extend([0,j+1,j,8,8+j,8+j+1])
+        for j in range(8):
+            k=(j+1)%8
+            faces.extend([j,k,8+k,j,8+k,8+j])
         indices.extend(start+i for i in faces)
         materials.append({'name':name,'pbrMetallicRoughness':{'baseColorFactor':color,'metallicFactor':.5 if 'IRON' in asset else 0,'roughnessFactor':.75}})
         meshes.append((start,len(faces),len(materials)-1,name))
@@ -21,18 +27,20 @@ def glb(asset, parts):
         offset=len(binary);binary.extend(raw)
         views.append({'buffer':0,'byteOffset':offset,'byteLength':len(raw),'target':target})
         return len(views)-1
+    cursor=0
     for start,count,material,name in meshes:
         # every part owns its 8 vertices, with local indices
-        xyz=positions[start*3:(start+8)*3]
-        iv=indices[material*36:(material+1)*36]
-        vi=add(struct.pack('<24f',*xyz),34962)
-        ai=len(accessors);accessors.append({'bufferView':vi,'componentType':5126,'count':8,'type':'VEC3','min':[min(xyz[i::3]) for i in range(3)],'max':[max(xyz[i::3]) for i in range(3)]})
-        ii=add(struct.pack('<36H',*(i-start for i in iv)),34963)
-        bi=len(accessors);accessors.append({'bufferView':ii,'componentType':5123,'count':36,'type':'SCALAR'})
+        xyz=positions[start*3:(start+16)*3]
+        iv=indices[cursor:cursor+count]
+        cursor+=count
+        vi=add(struct.pack('<48f',*xyz),34962)
+        ai=len(accessors);accessors.append({'bufferView':vi,'componentType':5126,'count':16,'type':'VEC3','min':[min(xyz[i::3]) for i in range(3)],'max':[max(xyz[i::3]) for i in range(3)]})
+        ii=add(struct.pack('<'+str(count)+'H',*(i-start for i in iv)),34963)
+        bi=len(accessors);accessors.append({'bufferView':ii,'componentType':5123,'count':count,'type':'SCALAR'})
         # Procedural UV-mapped albedo texture; rough grain/oxidation pattern.
-        uv=[(0,0),(1,0),(1,1),(0,1),(0,0),(1,0),(1,1),(0,1)]
-        ti=add(struct.pack('<16f',*(c for pair in uv for c in pair)),34962)
-        ui=len(accessors);accessors.append({'bufferView':ti,'componentType':5126,'count':8,'type':'VEC2'})
+        uv=[(u/w+.5,v/h+.5) for u,v in outline]*2
+        ti=add(struct.pack('<32f',*(c for pair in uv for c in pair)),34962)
+        ui=len(accessors);accessors.append({'bufferView':ti,'componentType':5126,'count':16,'type':'VEC2'})
         primitives.append({'attributes':{'POSITION':ai,'TEXCOORD_0':ui},'indices':bi,'material':material})
         nodes.append({'name':name,'mesh':len(primitives)-1,'extras':{'fracturePartId':name}})
     def png_rgba(seed,color):
@@ -61,7 +69,7 @@ def glb(asset, parts):
     binary.extend(b'\0'*((-len(binary))%4))
     output=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(binary))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binary),b'BIN\0')+binary
     target=ROOT/asset/'candidate.glb';target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(output)
-    (target.parent/'candidate.json').write_text(json.dumps({'assetId':asset,'parts':[p[0] for p in parts],'triangles':len(parts)*12,'status':'procedural_candidate_not_photoreal'},ensure_ascii=False,indent=2))
+    (target.parent/'candidate.json').write_text(json.dumps({'assetId':asset,'parts':[p[0] for p in parts],'triangles':len(parts)*28,'status':'procedural_candidate_not_photoreal'},ensure_ascii=False,indent=2))
 wood=[.32,.19,.09,1];iron=[.19,.21,.23,1];green=[.24,.43,.13,1];flower=[.8,.72,.95,1]
 for asset,color in [('FIELD_WOOD_FENCE_ASSY_V1',wood),('FIELD_IRON_FENCE_ASSY_V1',iron)]:
     parts=[('post-left',(-1.4,.65,0),(.14,1.3,.14),color),('post-right',(1.4,.65,0),(.14,1.3,.14),color)]
