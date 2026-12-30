@@ -21,3 +21,11 @@
 - 実ブラウザ・実機での音声再生、ステージ遷移、3D実表示は未検証。
 - T01〜T05の正式受入は0/5。開発ブランチのCI成功だけでは正式公開しない。
 - 他作業ラインと同時編集される巨大なCHECKPOINT.mdは、この記録作成では上書きしない。
+
+## 追記: 建物BGMと最新CI
+- `dev2/objects/building-bgm-bindings.json` を登録正本として追加。現時点の `buildings` は空であり、正式な建物IDや音源は捏造していない。
+- `dev2/ui/stage-bgm-resolver.mjs` に `createLocationBgmResolver` を追加。登録済み建物BGMを優先し、未登録の建物ではステージBGMへフォールバックする。
+- 歩行ビューアは `stageId` と `buildingId` のクエリ入力を受け、未登録の明示IDを拒否。建物BGMマスタを読み込んで共通解決器に接続。
+- 回帰テスト12件成功: https://github.com/yamadayoshitaka/hai-gin-rpg/actions/runs/52701157112
+- 水泳・物理13件と合計25件成功。ただし静的検査・単体テストであり実ブラウザの音声確認ではない。
+- 未完了: 正式な建物/ステージ管理IDとの自動接続、実際の建物内外切替、実機音声確認、T01〜T05、統合と公開。
