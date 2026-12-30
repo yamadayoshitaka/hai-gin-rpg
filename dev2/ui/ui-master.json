@@ -86,7 +86,7 @@
           "showUnassigned": false
         }
       },
-      "defaultProfile": "test",
+      "defaultProfile": "production",
       "source": "../objects/action-master.json",
       "onlyRealGLBClips": true
     },
@@ -101,19 +101,19 @@
       },
       "hideTargets": [
         "hud",
-        "warp",
-        "walk-action-bound"
+        "warp"
       ],
       "keepTargets": [
         "radar-panel",
         "stick",
         "knob",
-        "test-ui-toggle"
+        "test-ui-toggle",
+        "walk-action-bound"
       ],
       "defaultVisible": true
     },
     "walkActionControl": {
-      "profile": "test",
+      "profile": "production",
       "panelId": null,
       "categorySelector": false,
       "actionSelector": false,
@@ -125,11 +125,14 @@
       "boundActionButton": {
         "id": "walk-action-bound",
         "component": "button",
-        "label": "⚔",
-        "ariaLabel": "割当アクションを実行",
+        "class": "sr-attack-button",
+        "label": "こうげき",
+        "ariaLabel": "袈裟斬りで攻撃",
         "source": "../characters/commander-control-bindings.json",
         "bindingKey": "actionButton",
-        "position": "bottom-left-above-joystick"
+        "position": "bottom-right",
+        "production": true,
+        "alwaysVisible": true
       }
     },
     "performanceOverlay": {
