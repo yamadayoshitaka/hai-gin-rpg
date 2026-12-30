@@ -3,6 +3,10 @@ import * as R from '@dimforge/rapier3d-compat';
 import {createPhysics} from './physics-core.mjs';
 import {chooseSound,ASSET_IDS,createAudio} from './audio-router.mjs';
 import fs from 'node:fs';
+// Prevent Rapier's minified one-line bundle from hiding the actual CI failure.
+Error.stackTraceLimit=4;
+process.on('uncaughtException',error=>{console.error('RAPIER_TEST_UNCAUGHT:',error?.message, String(error?.stack||'').split('\n').slice(0,5).map(line=>line.slice(0,300)).join('\n'));process.exitCode=1;});
+process.on('unhandledRejection',error=>{console.error('RAPIER_TEST_REJECTION:',error?.message||String(error));process.exitCode=1;});
 await R.init();
 const p=(id,x)=>({id,center:{x,y:.25,z:0},half:{x:.2,y:.25,z:.2},massKg:3,materialId:'WOOD_DARK_OAK'});
 let events=[];let sim=createPhysics(R,{parts:[p('left',-.21),p('right',.21)],onEvent:e=>events.push(e)});
