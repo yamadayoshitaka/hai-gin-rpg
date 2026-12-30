@@ -5,7 +5,8 @@ export function createLayer3ContactRuntime(){
 const forestColliderGrid=new Map(),forestColliderCell=12;
 let maxColliderRadius=0;
 function registerForestTrunk(x,z,radius,identity=null){
- if(![x,z,radius].every(Number.isFinite)||radius<=0)throw Error('invalid layer3 collider');
+ // A malformed collider must never expand the spatial search to an unbounded grid.
+ if(![x,z,radius].every(Number.isFinite)||radius<=0||radius>100)throw Error('invalid layer3 collider');
  if(identity!==null&&!validIdentity(identity))throw Error('Invalid component identity');
  maxColliderRadius=Math.max(maxColliderRadius,radius);
  const cx=Math.floor(x/forestColliderCell),cz=Math.floor(z/forestColliderCell),key=cx+':'+cz;
