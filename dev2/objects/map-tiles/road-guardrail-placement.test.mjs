@@ -21,3 +21,12 @@ test('registry-backed guardrail placement rejects absent, disabled, and material
   assert.throws(()=>planRoadGuardrails({...args,registry:{items:[{...item,...change}]}}),/not placement-ready/);
  assert.throws(()=>planRoadGuardrails({...args,registry:{items:[{...item,temporaryApproval:true}]},approvedOnly:true,guardrail:{...guardrail,approved:true}}),/provisional/);
 });
+
+test('guardrail components have distinct stable material-fracture identities',()=>{
+ const args={roadLengthM:7.2,roadWidthM:6,guardrail};
+ const a=planRoadGuardrails(args).placements;
+ const b=planRoadGuardrails(args).placements;
+ assert.deepEqual(a.map(x=>[x.placementId,x.componentId]),b.map(x=>[x.placementId,x.componentId]));
+ assert.equal(new Set(a.map(x=>x.placementId)).size,a.length);
+ assert.equal(new Set(a.map(x=>x.componentId)).size,a.length);
+});

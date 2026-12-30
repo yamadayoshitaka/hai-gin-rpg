@@ -296,8 +296,9 @@ async function buildRegisteredRoads(){
  const guardrailGroups=new Map(),guardrailLoader=new GLTFLoader();
  for(const road of network.roads){
   const guardrailItem=registryItems.find(item=>item.id===road.guardrailAssetId);
-  if(!guardrailItem||!guardrailItem.placementReady||!(guardrailItem.temporaryApproval||guardrailItem.approved))throw Error('ガードレール未登録・未承認: '+road.id);
-  if(!guardrailGroups.has(guardrailItem.id))guardrailGroups.set(guardrailItem.id,{item:guardrailItem,instances:[]});
+  // A missing guardrail candidate must not suppress the registered road surface.
+  const guardrailReady=!!(guardrailItem&&guardrailItem.placementReady&&(guardrailItem.temporaryApproval||guardrailItem.approved));
+  if(guardrailReady&&!guardrailGroups.has(guardrailItem.id))guardrailGroups.set(guardrailItem.id,{item:guardrailItem,instances:[]});
   if(!Array.isArray(road.centerline)||road.centerline.length<2||!(road.widthM>0))throw Error('街道形状不正: '+road.id);
   for(let k=1;k<road.centerline.length;k++){
    const a=road.centerline[k-1],b=road.centerline[k],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
@@ -311,7 +312,7 @@ async function buildRegisteredRoads(){
     for(const side of [-1,1]){
      const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
      // Keep the initial mobile scene bounded; distant rails must be streamed, not rendered globally.
-     if(Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+     if(guardrailReady&&Math.hypot(gx-x,gz-z)<120 && guardrailGroups.get(guardrailItem.id).instances.length<96)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
     }
    }
    const steps=Math.max(1,Math.ceil(len/8));
@@ -337,12 +338,13 @@ async function buildRegisteredRoads(){
  let guardrailCount=0;
  for(const {item,instances} of guardrailGroups.values()){
   const path=item.activeModel||item.candidateModel;
-  if(!path)throw Error('登録ガードレールGLB不足: '+item.id);
-  if(!instances.length)continue;
-  const gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));
+  if(!path||!instances.length)continue;
+  let gltf;
+  try{gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));}
+  catch(error){console.warn('ガードレールGLB読込失敗（街道描画は継続）',item.id,error);continue;}
   const source=[];
   gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
-  if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
+  if(!source.length){console.warn('ガードレールGLBにメッシュなし（街道描画は継続）',item.id);continue;}
   const unit=new THREE.Group();for(const mesh of source){const copy=mesh.clone();copy.geometry=mesh.geometry;unit.add(copy)}
   const bounds=new THREE.Box3().setFromObject(unit),dimensions=bounds.getSize(new THREE.Vector3());
   const scale=dimensions.x>0?2.4/dimensions.x:1;
