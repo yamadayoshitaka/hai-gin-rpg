@@ -29,5 +29,10 @@ function resolveForestTrunks(startX,startZ,targetX,targetZ){
 }
 
 
-return {register:registerForestTrunk,sweep:resolveForestTrunks};
+function registerTree({item,x,z,scale}){
+ const diameter=item?.dimensions?.trunk_diameter_m;
+ if(!item?.id||!item.placementReady||!Number.isFinite(diameter)||diameter<=0||!Number.isFinite(scale)||scale<=0)throw Error('Missing registered tree collision dimensions');
+ registerForestTrunk(x,z,diameter*scale/2);
+}
+return {register:registerForestTrunk,registerTree,sweep:resolveForestTrunks};
 }
