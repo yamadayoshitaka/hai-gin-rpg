@@ -33,6 +33,7 @@ on:
       - 'dev2/objects/map-tiles/common-terrain-base/layer3-save-transaction.mjs'
       - 'dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.mjs'
       - 'dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.test.mjs'
+      - 'qa/dev2-base-fracture.test.mjs'
       - 'dev2/objects/map-tiles/common-terrain-base/material-damage-runtime.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.mjs'
       - 'dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs'
@@ -65,5 +66,6 @@ jobs:
           node --test dev2/ui/terrain-height-sampler.test.mjs
           node --test dev2/ui/road-glb-fit.test.mjs
           node --test dev2/objects/map-tiles/common-terrain-base/base-fracture-runtime.test.mjs
+          node --test qa/dev2-base-fracture.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-assy-three-layer.test.mjs
           node --test dev2-modules/objects/map-tiles/common-terrain-base/natural-detail-instancing.test.mjs
