@@ -310,7 +310,8 @@ async function buildRegisteredRoads(){
     const t=dist/len,px=a.x+dx*t,pz=a.z+dz*t;
     for(const side of [-1,1]){
      const gx=px+nx*side*1.22,gz=pz+nz*side*1.22;
-     guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
+     // Keep the initial mobile scene bounded; distant rails must be streamed, not rendered globally.
+     if(Math.hypot(gx-x,gz-z)<500)guardrailGroups.get(guardrailItem.id).instances.push({x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx)});
     }
    }
    const steps=Math.max(1,Math.ceil(len/8));
@@ -337,6 +338,7 @@ async function buildRegisteredRoads(){
  for(const {item,instances} of guardrailGroups.values()){
   const path=item.activeModel||item.candidateModel;
   if(!path)throw Error('登録ガードレールGLB不足: '+item.id);
+  if(!instances.length)continue;
   const gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));
   const source=[];
   gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
