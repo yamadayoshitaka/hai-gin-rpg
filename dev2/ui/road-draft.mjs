@@ -50,6 +50,15 @@ export function roadDraftToGuardrailInspectionManifest(draft,world,registry,asse
  if(!asset||asset.materialOnly||asset.placementReady!==true||asset.temporaryApproval!==true||asset.approved===true||['deleted','disabled','retired','rejected'].includes(asset.status))
   throw Error('guardrail is not registered for provisional inspection');
  if(!Number.isFinite(asset.designPitchM)||asset.designPitchM<=0)throw Error('invalid registered guardrail pitch');
+ // Preflight the same bounded 3D diagnostic budget before any GLB allocation.
+ let totalInstances=0;
+ for(const road of roads){
+  let length=0;
+  for(let i=1;i<road.centerline.length;i++)length+=Math.hypot(road.centerline[i].x-road.centerline[i-1].x,road.centerline[i].z-road.centerline[i-1].z);
+  const instances=Math.floor(length/asset.designPitchM)*2;
+  if(!Number.isSafeInteger(instances)||instances>2400-totalInstances)throw Error('guardrail inspection exceeds 2400 GLB instances');
+  totalInstances+=instances;
+ }
  return {schema:'dev2-road-guardrail-inspection-v1',canonical:false,approved:false,world:{columns:world.columns,rows:world.rows,sectorSize:world.sectorSize},
-  assetId,designPitchM:asset.designPitchM,roads:roads.map(r=>({id:r.id,widthM:r.widthM,centerline:r.centerline,guardrailEdges:['left','right'],status:'provisional_only'}))};
+  assetId,designPitchM:asset.designPitchM,estimatedGuardrailInstances:totalInstances,roads:roads.map(r=>({id:r.id,widthM:r.widthM,centerline:r.centerline,guardrailEdges:['left','right'],status:'provisional_only'}))};
 }
