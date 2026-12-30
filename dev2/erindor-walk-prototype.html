@@ -337,7 +337,7 @@ async function buildRegisteredRoads(){
  for(const {item,instances} of guardrailGroups.values()){
   const path=item.activeModel||item.candidateModel;
   if(!path)throw Error('登録ガードレールGLB不足: '+item.id);
-  const gltf=await guardrailLoader.loadAsync('./objects/'+path.replace(/^dev2-modules\\/objects\\//,''));
+  const gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));
   const source=[];
   gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
   if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
