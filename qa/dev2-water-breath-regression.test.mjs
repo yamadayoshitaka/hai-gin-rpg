@@ -60,3 +60,14 @@ test('custom swim depth threshold applies to default face submersion',()=>{
  assert.equal(deep.submerged,true);
  assert.equal(deep.underwaterSeconds,1);
 });
+
+test('quarter-second frames preserve 25/30-second drowning boundaries',()=>{
+ let s=initial();
+ for(let i=0;i<100;i++)s=tick(s,.25,true);
+ assert.equal(s.underwaterSeconds,25);
+ assert.equal(s.hp,100);
+ for(let i=0;i<20;i++)s=tick(s,.25,true);
+ assert.equal(s.underwaterSeconds,30);
+ assert.equal(s.hp,0);
+ assert.equal(s.drowned,true);
+});
