@@ -106110,52 +106110,142 @@
       "wood": {
         "density": 650,
         "friction": 0.55,
-        "restitution": 0.2
+        "restitution": 0.2,
+        "fracture": {
+          "mode": "splinter",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "stone": {
         "density": 2600,
         "friction": 0.75,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "brittle",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "metal": {
         "density": 7800,
         "friction": 0.45,
-        "restitution": 0.15
+        "restitution": 0.15,
+        "fracture": {
+          "mode": "ductile",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "ceramic": {
         "density": 2200,
         "friction": 0.6,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "brittle",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "glass": {
         "density": 2500,
         "friction": 0.4,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "shatter",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "fabric": {
         "density": 250,
         "friction": 0.65,
-        "restitution": 0.05
+        "restitution": 0.05,
+        "fracture": {
+          "mode": "tear",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "soil": {
         "density": 1500,
         "friction": 0.8,
-        "restitution": 0.05
+        "restitution": 0.05,
+        "fracture": {
+          "mode": "crumble",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "plant": {
         "density": 350,
         "friction": 0.65,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "tear",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "plaster": {
         "density": 1400,
         "friction": 0.65,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "crumble",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       },
       "leather": {
         "density": 900,
         "friction": 0.6,
-        "restitution": 0.1
+        "restitution": 0.1,
+        "fracture": {
+          "mode": "tear",
+          "status": "candidate_unverified",
+          "damageThresholdJ": null,
+          "fragmentModelIds": [],
+          "actionId": null,
+          "motionId": null,
+          "audioId": null
+        }
       }
     },
     "materialBindings": {
@@ -106224,6 +106314,19 @@
         "estimated-solid-fraction"
       ],
       "estimateWarning": "Building and component fractions are provisional; replace with measured closed mesh volumes when available."
+    },
+    "fracturePolicy": {
+      "unit": "material_component",
+      "stateKey": [
+        "placementId",
+        "componentId",
+        "materialId"
+      ],
+      "sharedMaterialImmutable": true,
+      "requireVerifiedThreshold": true,
+      "requireRegisteredEffects": true,
+      "collisionOwner": "common_terrain_base",
+      "status": "candidate_unverified"
     }
   }
 }
