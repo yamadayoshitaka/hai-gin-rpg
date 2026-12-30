@@ -1,7 +1,16 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {validateRoadDraft,addRoadDraft,roadDraftToWorld,roadDraftToCanonicalWorld} from './road-draft.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {validateRoadDraft,addRoadDraft,roadDraftToWorld,roadDraftToCanonicalWorld,roadDraftToGuardrailInspectionManifest} from './road-draft.mjs';
 const blank={version:1,roads:[]};const road={id:'road-1',widthM:4.8,centerline:[{x:1,z:2},{x:2,z:3}],approved:false};
 test('road draft keeps 800-sector coordinates and world projection',()=>{const d=addRoadDraft(blank,road);assert.equal(d.roads.length,1);assert.deepEqual(roadDraftToWorld(d,100,100)[0].centerline,[{x:100,z:200},{x:200,z:300}]);assert.equal(d.roads[0].centerline[0].x,1)});
 test('road draft fails closed on duplicate IDs and formal approval',()=>{const d=addRoadDraft(blank,road);assert.throws(()=>addRoadDraft(d,road),/road ID/);assert.throws(()=>addRoadDraft(blank,{...road,approved:true}),/cannot approve/)});
 test('road draft rejects out of bounds and malformed coordinates',()=>{assert.throws(()=>addRoadDraft(blank,{...road,centerline:[{x:0,z:0},{x:41,z:0}]}),/outside/);assert.throws(()=>validateRoadDraft({version:2,roads:[]}),/invalid/);assert.throws(()=>roadDraftToWorld(addRoadDraft(blank,road),0,100),/dimensions/)});
 
 test('r26 canonical 40x20 sectors use 256 meters, not preview scale',()=>{const r=roadDraftToCanonicalWorld(addRoadDraft(blank,road),{columns:40,rows:20,sectorSize:256});assert.deepEqual(r[0].centerline,[{x:256,z:512},{x:512,z:768}]);assert.throws(()=>roadDraftToCanonicalWorld(addRoadDraft(blank,road),{columns:40,rows:20,sectorSize:0}),/canonical/)});
+
+test('registered provisional guardrail produces 2D inspection-only manifest',()=>{
+ const registry={items:[{id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2',designPitchM:2.4,temporaryApproval:true,approved:false,placementReady:true,status:'candidate'}]};
+ const manifest=roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),{columns:40,rows:20,sectorSize:256},registry);
+ assert.equal(manifest.canonical,false);assert.equal(manifest.approved,false);
+ assert.equal(manifest.roads[0].centerline[0].x,256);
+ assert.deepEqual(manifest.roads[0].guardrailEdges,['left','right']);
+ assert.throws(()=>roadDraftToGuardrailInspectionManifest(addRoadDraft(blank,road),{columns:40,rows:20,sectorSize:256},{items:[]}),/not registered/);
+});
