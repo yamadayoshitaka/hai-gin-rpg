@@ -25,7 +25,7 @@
       "branch": "dev2-objects",
       "path": "objects/",
       "dependencies": [],
-      "sourceRevision": "9f54d696b5a9afef3ad80274ff3895a168c47430",
+      "sourceRevision": "bb27c39b680c55fa802e4d733457aa165b73578a",
       "publishedRevision": null,
       "status": "integrated",
       "entryAvailable": true
