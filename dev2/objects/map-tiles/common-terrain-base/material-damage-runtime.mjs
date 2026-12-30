@@ -1,5 +1,5 @@
 // Component-local damage; unverified material thresholds never trigger fracture.
-export function createMaterialDamageRuntime({resolveMaterial}){
+export function createMaterialDamageRuntime({resolveMaterial,validateEffects=()=>false}){
  if(typeof resolveMaterial!=='function')throw Error('Material resolver required');
  const states=new Map();
  const keyOf=id=>{
@@ -14,6 +14,7 @@ export function createMaterialDamageRuntime({resolveMaterial}){
   const fracture=material?.physics?.fracture;
   const threshold=fracture?.damageThresholdJ;
   if(!Number.isFinite(threshold)||threshold<=0)return {status:'unconfigured',damageJ:0,fractured:false};
+  if(fracture.status!=='verified'||!validateEffects(fracture))return {status:'unverified',damageJ:0,fractured:false};
   const previous=states.get(key)||{damageJ:0,fractured:false};
   if(previous.fractured)return {...previous,status:'already_fractured'};
   const damageJ=Math.min(threshold,previous.damageJ+energyJ);
