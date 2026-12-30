@@ -8,9 +8,9 @@ import {applyLayer3Patch,sha256Text} from '../dev2/objects/map-tiles/common-terr
 const root=fileURLToPath(new URL('../',import.meta.url));
 const baseRel='dev2/erindor-natural-base-placements.json',registryRel='dev2/objects/registry.json';
 const basePath=resolve(root,baseRel),registryPath=resolve(root,registryRel);
-const [requestPath,flag,...extra]=process.argv.slice(2);
-if(!requestPath||extra.length||(flag&&flag!=='--apply')){console.error('Usage: node scripts/dev2-apply-layer3-patch.mjs REQUEST.json [--apply]');process.exit(2);}
-const apply=flag==='--apply';
+const [requestPath,...flags]=process.argv.slice(2);
+if(!requestPath||flags.length>2||flags.some(f=>!['--apply','--commit'].includes(f))||new Set(flags).size!==flags.length||(flags.includes('--commit')&&!flags.includes('--apply'))){console.error('Usage: node scripts/dev2-apply-layer3-patch.mjs REQUEST.json [--apply [--commit]]');process.exit(2);}
+const apply=flags.includes('--apply'),commit=flags.includes('--commit');
 if(requestPath&&resolve(requestPath)===basePath)throw Error('正本JSONを保存要求として指定できません');
 const raw=readFileSync(basePath,'utf8'),registryRaw=readFileSync(registryPath,'utf8');
 const request=JSON.parse(readFileSync(requestPath,'utf8'));
@@ -28,6 +28,13 @@ if(apply){
   writeFileSync(temporary,next,{flag:'wx'});
   if(readFileSync(basePath,'utf8')!==raw||readFileSync(registryPath,'utf8')!==registryRaw||git('branch','--show-current')!=='dev2-objects'||git('status','--porcelain','--untracked-files=no'))throw Error('適用中に元データ/ブランチ/作業ツリーが変更されました');
   renameSync(temporary,basePath);
+  if(commit){
+   // Stage only the canonical file, never the request or other unrelated assets.
+   git('add','--',baseRel);
+   const staged=git('diff','--cached','--name-only');
+   if(staged!==baseRel)throw Error('正本以外がステージされています。コミットを中止');
+   git('-c','user.name=DEV2 Canonical Save','-c','user.email=dev2-save@users.noreply.github.com','commit','-m','DEV2: apply validated layer3 2D save','--',baseRel);
+  }
  }finally{try{unlinkSync(temporary)}catch(error){if(error.code!=='ENOENT')throw error;}}
 }
-console.log(JSON.stringify({mode:apply?'working-tree-updated-not-committed':'validation-only',changedBases:result.changedBases,...result.audit,...before,proposedBaseSha256:await sha256Text(next)},null,2));
+console.log(JSON.stringify({mode:commit?'canonical-committed':apply?'working-tree-updated-not-committed':'validation-only',changedBases:result.changedBases,...result.audit,...before,proposedBaseSha256:await sha256Text(next)},null,2));
