@@ -229,18 +229,9 @@ async function buildRegisteredVegetation(){
   gltf.scene.updateMatrixWorld(true);
   const isLodTree=/^NATURE_TREE_VOLUMETRIC_(BROADLEAF|CONIFER)_CANDIDATE$/.test(id);
   const minY=new THREE.Box3().setFromObject(gltf.scene).min.y;
+  // Tree originals remain registered and are read for physical bounds;
+  // skip loading three unused detailed LOD GLBs in the mobile foliage pass.
   const lodScenes=isLodTree?[]:[gltf.scene];
-  if(isLodTree){
-   // Generated LODs are derived from this exact registered GLB; original is never changed.
-   const folder=url.slice(0,url.lastIndexOf('/')+1);
-   for(const level of ['near','mid','far']){
-    const lodUrl=folder+'lod-'+level+'.glb';
-    if(!modelCache.has(lodUrl))modelCache.set(lodUrl,loader.loadAsync(lodUrl));
-    const lod=await modelCache.get(lodUrl);
-    lod.scene.updateMatrixWorld(true);
-    lodScenes.push(lod.scene);
-   }
-  }
   // Compute shared placement matrices once, then reuse across all LODs.
   // Avoid repeating height sampling, trigonometry and transform updates 3x.
   const placements=batch.map(site=>{
