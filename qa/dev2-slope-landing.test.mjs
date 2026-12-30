@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {classifySlopeLanding} from '../dev2/ui/base-contact-physics.mjs';
+const normal=deg=>[Math.sin(deg*Math.PI/180),Math.cos(deg*Math.PI/180),0];
+assert.equal(classifySlopeLanding({normal:normal(0)}).state,'land');
+assert.equal(classifySlopeLanding({normal:normal(30)}).state,'stagger');
+assert.equal(classifySlopeLanding({normal:normal(45)}).state,'slide');
+assert.equal(classifySlopeLanding({normal:normal(60)}).state,'tumble');
+assert.equal(classifySlopeLanding({normal:normal(35),impactSpeed:20}).state,'tumble');
+assert.ok(classifySlopeLanding({normal:normal(38),friction:.2}).severity>classifySlopeLanding({normal:normal(38),friction:.8}).severity);
+assert.throws(()=>classifySlopeLanding({normal:[0,0,0]}));
