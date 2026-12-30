@@ -17,3 +17,21 @@ export function createStageBgmResolver(bgmMaster,stageBindings){
   return tracks.get(bgmId);
  };
 }
+
+// Building-specific BGM is optional; an unknown building falls back to its registered stage.
+// Only IDs explicitly registered in the supplied building bindings can override stage audio.
+export function createLocationBgmResolver(bgmMaster,stageBindings,buildingBindings={buildings:[]}){
+ const stageSource=createStageBgmResolver(bgmMaster,stageBindings);
+ if(!Array.isArray(buildingBindings?.buildings))throw Error('invalid building BGM registry');
+ const tracks=new Map(bgmMaster.tracks.map(t=>[t.id,t.src])),buildings=new Map();
+ for(const entry of buildingBindings.buildings){
+  if(typeof entry?.id!=='string'||!entry.id||typeof entry.bgmId!=='string'||buildings.has(entry.id))
+   throw Error('invalid or duplicate building ID');
+  if(!tracks.has(entry.bgmId))throw Error('unregistered building BGM '+entry.bgmId+' for '+entry.id);
+  buildings.set(entry.id,entry.bgmId);
+ }
+ return ({stageId,buildingId=null}={})=>{
+  const stageAudio=stageSource(stageId);
+  return buildingId&&buildings.has(buildingId)?tracks.get(buildings.get(buildingId)):stageAudio;
+ };
+}
