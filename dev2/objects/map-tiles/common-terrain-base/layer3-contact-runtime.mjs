@@ -45,11 +45,13 @@ function registerTree({item,x,z,scale,identity=null}){
 function removeComponent(identity){
  if(!validIdentity(identity))throw Error('Invalid component identity');
  let removed=0;
+ let remainingMaxRadius=0;
  for(const [key,entries] of forestColliderGrid){
   const kept=entries.filter(entry=>!entry.identity||!identityKeys.every(k=>entry.identity[k]===identity[k]));
   removed+=entries.length-kept.length;
-  if(kept.length)forestColliderGrid.set(key,kept);else forestColliderGrid.delete(key);
+  if(kept.length){forestColliderGrid.set(key,kept);for(const entry of kept)remainingMaxRadius=Math.max(remainingMaxRadius,entry.radius);}else forestColliderGrid.delete(key);
  }
+ maxColliderRadius=remainingMaxRadius;
  return removed;
 }
 return {register:registerForestTrunk,registerTree,removeComponent,sweep:resolveForestTrunks};
