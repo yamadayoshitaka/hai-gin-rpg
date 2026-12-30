@@ -103,3 +103,16 @@ test('isolated integration registry retains provisional guardrail and all LOD pa
   assert.ok(item.lodModels[lod].endsWith('/'+lod+'.glb'));
  }
 });
+
+test('isolated guardrail LODs resolve to real binary GLBs, not registry-only references',()=>{
+ const source=JSON.parse(readFileSync(new URL('../dev2-modules/objects/registry.json',import.meta.url),'utf8'));
+ const item=source.items.find(x=>x.id==='FIELD_GUARDRAIL_HEWN_MODULAR_V2');
+ assert.ok(item);
+ for(const lod of ['near','mid','far']){
+  const path=new URL('../dev2-modules/objects/'+item.lodModels[lod],import.meta.url);
+  const data=readFileSync(path);
+  assert.ok(data.byteLength>20,lod+' GLB is empty');
+  assert.equal(data.toString('ascii',0,4),'glTF',lod+' must be a real GLB');
+  assert.equal(data.readUInt32LE(8),data.byteLength,lod+' GLB length mismatch');
+ }
+});
