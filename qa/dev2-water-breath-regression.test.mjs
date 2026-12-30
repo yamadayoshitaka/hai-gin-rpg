@@ -48,3 +48,15 @@ test('compatibility swimTick uses face submersion rather than depth alone',()=>{
  s=swimTick(s,{depthM:2,dt:1,faceSubmerged:true});
  assert.equal(s.underwaterSeconds,1);
 });
+
+test('custom swim depth threshold applies to default face submersion',()=>{
+ const rules={...SWIM_RULES,swimDepthM:3};
+ const shallow=swimTick(initial(),{depthM:2,dt:1,rules});
+ assert.equal(shallow.swimming,false);
+ assert.equal(shallow.submerged,false);
+ assert.equal(shallow.underwaterSeconds,0);
+ const deep=swimTick(shallow,{depthM:4,dt:1,rules});
+ assert.equal(deep.swimming,true);
+ assert.equal(deep.submerged,true);
+ assert.equal(deep.underwaterSeconds,1);
+});
