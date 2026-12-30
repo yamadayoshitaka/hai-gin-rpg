@@ -19,8 +19,8 @@ test('T03 swept capsule blocks high wall before feet enter it',()=>{
  const ground=(x)=>x>=2?3:0;const s=sweepCapsule({x:0,z:0,y:0,targetX:4,targetZ:0,height:ground});
  assert.ok(s.x<2-.1);assert.ok(capsuleSupport(ground,s.x,s.z)<=.35);
 });
-test('T04 descending ledge is not a wall; gravity eventually lands and damages',()=>{
+test('T04 descending ledge is not a wall; short fall lands without damage',()=>{
  const ground=(x)=>x<2?5:0,s=sweepCapsule({x:0,z:0,y:5,targetX:4,targetZ:0,height:ground});assert.equal(s.x,4);
  let a={y:5,velocity:0,fallStartY:null,hp:100};let landed=false;for(let i=0;i<120;i++){a=stepGroundVertical({...a,supportY:s.supportY,dt:1/60});landed||=a.landed}
- assert.equal(a.y,0);assert.ok(landed);assert.equal(a.hp,73);
+ assert.equal(a.y,0);assert.ok(landed);assert.equal(a.hp,100);
 });
