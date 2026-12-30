@@ -84,3 +84,9 @@ test('road preview remains inspection-only and cannot bypass formal publication 
  assert.match(viewer,/const manifest=roadDraftToGuardrailInspectionManifest/);
  assert.doesNotMatch(editor,/fetch\([^\n]*method:\s*['"]POST/);
 });
+
+test('road GLB diagnostic must fail rather than silently render zero registered placements',()=>{
+ const viewer=readFileSync(new URL('../dev2/road-natural-diagnostic.html',import.meta.url),'utf8');
+ assert.match(viewer,/plan\.placements\.length===0/);
+ assert.match(viewer,/配置候補がありません/);
+});
