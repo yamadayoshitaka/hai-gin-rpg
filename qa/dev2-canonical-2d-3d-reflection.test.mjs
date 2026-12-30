@@ -29,3 +29,12 @@ test('2D and 3D also handshake the canonical object registry revision',()=>{
  assert.match(threeD,/dataset\.canonicalRegistrySha256=registrySha256/);
  assert.match(threeD,/verifyCanonicalRevision\(new URLSearchParams\(location\.search\)\.get\('expectedRegistrySha256'\),registrySha256\)/);
 });
+
+test('2D editor offers validated clipboard request and explicit Actions save link',()=>{
+ const twoD=page('dev2/erindor-2d.html');
+ assert.match(twoD,/id="edit-copy"/);
+ assert.match(twoD,/navigator\.clipboard\.writeText\(JSON\.stringify\(draft\)\)/);
+ assert.match(twoD,/applyLayer3Patch\(b,registry,draft,hashes\);await navigator\.clipboard/);
+ assert.match(twoD,/actions\/workflows\/dev2-layer3-save\.yml/);
+ assert.match(twoD,/el\('edit-copy'\)\.disabled=el\('edit-reset'\)\.disabled/);
+});
