@@ -9,7 +9,7 @@ export function capsuleSupport(height,x,z,r=.3){
  }
  return y;
 }
-export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg=40,stepM=.35,swimming=false}){
+export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg=40,stepM=.35,swimming=false,normalAt=null}){
  const dist=Math.hypot(targetX-x,targetZ-z),samples=Math.max(1,Math.ceil(dist/(radius*.5)));
  const startSupport=capsuleSupport(height,x,z,radius);
  let sx=x,sz=z,ground=startSupport;
@@ -18,6 +18,11 @@ export function sweepCapsule({x,z,y,targetX,targetZ,height,radius=.3,maxSlopeDeg
   const floor=capsuleSupport(height,nx,nz,radius),step=Math.hypot(nx-sx,nz-sz);
   // Reject a wall/steep uphill penetration, not downward ledges or shoreline descent.
   const delta=floor-ground, limit=Math.tan(maxSlopeDeg*Math.PI/180)*step+EPS;
+  // The shared layer-1 triangle normal is the collision authority for steep uphill faces.
+  // Height sweep remains authoritative for step clearance and downward ledges.
+  const n=normalAt?normalAt(nx,nz):null;
+  const steepUphill=Boolean(n&&n.length===3&&n.every(Number.isFinite)&&n[1]>EPS&&n[1]<Math.cos(maxSlopeDeg*Math.PI/180)&&delta>EPS);
+  if(steepUphill&&!swimming)break;
   if(delta>limit&&floor>Math.max(y??startSupport,startSupport)+stepM&&(!swimming||floor>y+stepM))break;
   sx=nx;sz=nz;ground=floor;
  }
