@@ -37,6 +37,7 @@
         "fall",
         "land",
         "swim",
+        "swim_tread",
         "dive",
         "drown"
       ],
