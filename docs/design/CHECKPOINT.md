@@ -1,3 +1,11 @@
+## 2026-12-30 公開保留・水泳GLB生成工程の継続
+- 方針: 第3層・地形/物理・水泳/潜水・2D保存→3D反映の統合回帰完了までDEV2正式公開を保留。検査用ビューアの検証と正式公開は分離する。
+- 41400f60: bind_commander_physics_clips.py に swim_tread の実GLBキーフレーム追記処理を実装。元GLBのメッシュ/スキン/材質/既存アニメーション/バイナリを保持する既存ゲートを継続。バッチ未実行のため出力GLBは未確認。
+- 63e71f7c: commander character-master に swim_tread requestedActions を追加。アクションマスタの candidateOnly=true/contactVerified=false は維持。
+- c08ed228: qa/dev2-commander-swim-glb-contract.test.mjs、2fcc7876: qa/dev2-swim-release-gate.test.mjs。マスタ整合と未承認リリース防止の回帰。
+- 前回の3D実行経路CI 52656298313 は failure（verify の node --test）。後続CI 52656317654 は success。失敗原因の詳細ログは未検証のため未解決として扱う。
+- 未完了: GLB生成実行/アーティファクト確認、人物実再生、地形/第3層統合、Pixel8a実画面、正式公開。
+
 ## 2026-12-30 水泳3D実行経路に共通モジュールを接続
 - 71559288: dev2/erindor-walk-prototype.html で swimFaceState（顔オフセットから呼吸判定）と selectSwimMotion（人物へ実割当された actionClips のみ選択）を実際の水泳分岐へ接続。既存の浮力・水中体力処理は維持。潜水/疲労は dive、停止は swim_tread が存在する場合、移動は swim。欠落クリップを歩行で代用しない。
 - b6abf12c: qa/dev2-swim-tread-runtime.test.mjs を共通モジュール接続の回帰に更新。
