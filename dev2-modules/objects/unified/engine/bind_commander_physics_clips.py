@@ -37,10 +37,12 @@ def pack(doc,blob):
 # Existing action-master rig contract: exact joint names, including duplicate
 # skin instances. Preserve any existing exact clip and never replace it.
 BONES=('root','neck02','spine03','spine04','upperarm01L','upperarm01R','lowerarm01L','lowerarm01R','upperleg01L','upperleg01R','lowerleg01L','lowerleg01R')
-DURATIONS={'fall':.8,'land':.6,'down':1.4,'recover':.9,'swim':1.2,'dive':1.2,'drown':1.5}
+DURATIONS={'fall':.8,'land':.6,'down':1.4,'recover':.9,'swim':1.2,'swim_tread':1.4,'dive':1.2,'drown':1.5}
 def pose(action,t):
     # t in [0,1]. Authored distinct left/right kick, knee flex and arm recovery.
     wave=math.sin(2*math.pi*t); reverse=-wave
+    if action=='swim_tread':
+        return {'spine03':(.06,0,.025*wave),'upperarm01L':(-.30+.24*wave,0,.18),'upperarm01R':(-.30+.24*reverse,0,-.18),'lowerarm01L':(.16+.12*wave,0,0),'lowerarm01R':(.16+.12*reverse,0,0),'upperleg01L':(.18*wave,0,0),'upperleg01R':(.18*reverse,0,0),'lowerleg01L':(-.22+.12*reverse,0,0),'lowerleg01R':(.22+.12*wave,0,0)}
     if action in ('swim','dive'):
         pitch=.34 if action=='dive' else .22
         return {
