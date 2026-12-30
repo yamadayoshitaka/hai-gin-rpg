@@ -407,6 +407,11 @@ if(snowFootprintEnabled)scene.add(footprintMesh);
 let footprintCount=0,footprintNext=0,footprintLastX=null,footprintLastZ=null;
 function stampSnowFootprint(px,pz,py,heading,speedMps){
  if(!snowFootprintEnabled||!Number.isFinite(py))return;
+ // Until the fourth-layer accumulation renderer is connected, only registered
+ // snow-surface materials can receive visible footprints.
+ const cellX=Math.floor(px/size),cellZ=Math.floor(pz/size);
+ const surfaceId=surfaceIds[cellZ]?.[cellX];
+ if(typeof surfaceId!=='string'||!/SNOW|ICE|雪/i.test(surfaceId))return;
  // Avoid floating marks on cliff faces: a footstep requires a reasonably flat support normal.
  const supportNormal=normalAt(px,pz);
  if(!supportNormal||supportNormal[1]<.68)return;
