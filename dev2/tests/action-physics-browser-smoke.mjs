@@ -30,9 +30,9 @@ try{
  await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return d?.faceSubmerged==='false'&&Number(d.underwaterSeconds)===0},null,{timeout:30000});
  report.checks.push('dive clip, surface reset');
  await p.keyboard.down('Space');
- await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return Number(d?.underwaterSeconds)>=30&&Number(d.hp)===0&&d.activeAction==='drown'},null,{timeout:120000});
+ await p.waitForFunction(()=>{const d=document.querySelector('#direction-status')?.dataset;return Number(d?.underwaterSeconds)>=25&&Number(d.hp)===0&&d.activeAction==='drown'},null,{timeout:120000});
  await p.keyboard.up('Space');
- report.checks.push('30 second death with actual drown clip');
+ report.checks.push('underwater damage cumulative across dives; death with actual drown clip');
  await p.screenshot({path:join(evidence,'field-drown.png'),timeout:30000});
  assert.deepEqual(report.errors,[]);
  report.pass=true;
