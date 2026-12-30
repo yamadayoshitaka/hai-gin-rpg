@@ -7,11 +7,11 @@ export function validateRoadDraft(draft){
   if(!road||typeof road!=='object'||Array.isArray(road)||typeof road.id!=='string'||!road.id.trim()||ids.has(road.id))throw Error('invalid road ID');
   ids.add(road.id);
   if(!Array.isArray(road.centerline)||road.centerline.length<2)throw Error('invalid road centerline');
-  if(!Number.isFinite(road.widthM)||road.widthM<=0||road.widthM>40)throw Error('invalid road width');
   if(road.centerline.length>800)throw Error('road centerline exceeds limit');
+  if(!Number.isFinite(road.widthM)||road.widthM<=0||road.widthM>40)throw Error('invalid road width');
   let previous=null,segments=0;
   for(const p of road.centerline){
-   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||p.x<0||p.x>40||p.z<0||p.z>20)throw Error('road point outside 800-sector grid');
+   if(!p||typeof p!=='object'||Array.isArray(p)||!Number.isFinite(p.x)||!Number.isFinite(p.z)||p.x<0||p.x>40||p.z<0||p.z>20)throw Error('road point outside 800-sector grid');
    if(previous){const distance=Math.hypot(p.x-previous.x,p.z-previous.z);if(distance===0)throw Error('duplicate adjacent road points');segments+=distance;}
    previous=p;
   }
