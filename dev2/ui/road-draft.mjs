@@ -47,10 +47,12 @@ export function roadDraftToGuardrailInspectionManifest(draft,world,registry,asse
  const roads=roadDraftToCanonicalWorld(draft,world);
  if(!roads.length)throw Error('guardrail inspection requires at least one road');
  if(!Array.isArray(registry?.items))throw Error('invalid object registry');
+ if(typeof assetId!=='string'||!assetId.trim())throw Error('invalid guardrail asset ID');
  const asset=registry.items.find(item=>item.id===assetId);
  if(!asset||asset.materialOnly||asset.placementReady!==true||asset.temporaryApproval!==true||asset.approved===true||['deleted','disabled','retired','rejected'].includes(asset.status))
   throw Error('guardrail is not registered for provisional inspection');
  if(!Number.isFinite(asset.designPitchM)||asset.designPitchM<=0)throw Error('invalid registered guardrail pitch');
+ if(asset.designPitchM<0.1)throw Error('guardrail pitch is below safe inspection minimum');
  // Preflight the same bounded 3D diagnostic budget before any GLB allocation.
  let totalInstances=0;
  for(const road of roads){
