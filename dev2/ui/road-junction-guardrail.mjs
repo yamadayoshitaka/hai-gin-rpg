@@ -4,9 +4,12 @@
 export function roadJunctions(roads){
  const segments=[];
  for(const road of roads){
+  if(typeof road?.id!=='string'||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>!p||![p.x,p.z].every(Number.isFinite)))throw Error('INVALID_JUNCTION_ROAD');
   for(let i=1;i<road.centerline.length;i++){
    const a=road.centerline[i-1],b=road.centerline[i];
-   if(Math.hypot(b.x-a.x,b.z-a.z)<.001)continue;
+   const length=Math.hypot(b.x-a.x,b.z-a.z);
+   if(!Number.isFinite(length))throw Error('INVALID_JUNCTION_SEGMENT');
+   if(length<.001)continue;
    segments.push({roadId:road.id,a,b});
   }
  }
@@ -31,7 +34,7 @@ export function roadJunctions(roads){
  return points;
 }
 export function guardrailClearsJunction(candidate,junctions,clearanceM=5){
- if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z))throw Error('INVALID_GUARDRAIL_POSITION');
+ if(!Number.isFinite(candidate?.x)||!Number.isFinite(candidate?.z)||!Number.isFinite(clearanceM)||clearanceM<0||!Array.isArray(junctions)||junctions.some(p=>!p||![p.x,p.z].every(Number.isFinite)))throw Error('INVALID_GUARDRAIL_POSITION');
  return !junctions.some(p=>Math.hypot(candidate.x-p.x,candidate.z-p.z)<clearanceM);
 }
 
@@ -43,15 +46,18 @@ export function guardrailClearsJunction(candidate,junctions,clearanceM=5){
  * slight gap that the exact line-intersection test cannot see.
  */
 export function guardrailClearsOtherRoadCorridors(candidate,ownerRoadId,roads,halfRailM=1.2){
- if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z)||!(halfRailM>0))
+ if(!Number.isFinite(candidate?.x)||!Number.isFinite(candidate?.z)||!Number.isFinite(halfRailM)||halfRailM<=0||!Array.isArray(roads))
   throw Error('INVALID_GUARDRAIL_CORRIDOR');
  for(const road of roads){
+  if(!road||!Number.isFinite(road.widthM)||road.widthM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>!p||![p.x,p.z].every(Number.isFinite)))throw Error('INVALID_REGISTERED_ROAD_CORRIDOR');
   if(road.id===ownerRoadId)continue;
+  if(!Number.isFinite(road?.widthM)||road.widthM<=0||!Array.isArray(road.centerline))throw Error('INVALID_REGISTERED_ROAD_CORRIDOR');
   const radius=road.widthM/2+halfRailM+.6;
   const radiusSq=radius*radius;
   for(let i=1;i<road.centerline.length;i++){
    const a=road.centerline[i-1],b=road.centerline[i];
    const dx=b.x-a.x,dz=b.z-a.z,lenSq=dx*dx+dz*dz;
+   if(!Number.isFinite(lenSq)||!Number.isFinite(radiusSq))throw Error('INVALID_REGISTERED_ROAD_CORRIDOR_EXTENT');
    if(lenSq<1e-8)continue;
    const t=Math.max(0,Math.min(1,((candidate.x-a.x)*dx+(candidate.z-a.z)*dz)/lenSq));
    const ex=candidate.x-a.x-t*dx,ez=candidate.z-a.z-t*dz;
