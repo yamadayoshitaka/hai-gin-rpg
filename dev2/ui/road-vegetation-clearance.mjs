@@ -44,6 +44,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    const radiusCells=Math.ceil(extraRadiusM/cellSizeM);
    if(!Number.isSafeInteger(radiusCells)||radiusCells>500)throw Error('TREE_CLEARANCE_QUERY_BUDGET_EXCEEDED');
    const cx=Math.floor(x/cellSizeM),cz=Math.floor(z/cellSizeM),indices=new Set();
+   if(!Number.isSafeInteger(cx)||!Number.isSafeInteger(cz))throw Error('INVALID_TREE_CLEARANCE_GRID');
    for(let ix=cx-radiusCells;ix<=cx+radiusCells;ix++)for(let iz=cz-radiusCells;iz<=cz+radiusCells;iz++)
     for(const index of cells.get(cellKey(ix,iz))||[])indices.add(index);
    for(const index of indices){
