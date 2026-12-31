@@ -34,3 +34,16 @@ test('world bounds overflow is rejected without sampling terrain',()=>{
  assert.throws(()=>createCanonicalWorldSupport({terrain:untouched,world:{columns:2,rows:2,sectorSize:1e308},sectors:[sector(0,0)]}),/invalid canonical world bounds/);
  assert.equal(calls,0);
 });
+
+test('invalid canonical world terrain is rejected before any sector sample',()=>{
+ for(const invalid of [null,{}, {seaLevel:0,height:42}, {seaLevel:NaN,height:()=>0}, {seaLevel:Infinity,height:()=>0}]){
+  assert.throws(()=>createCanonicalWorldSupport({terrain:invalid,world,sectors:[sector(0,0)]}),/canonical terrain|canonical world sectors/);
+ }
+});
+test('shared boundary is sampled only from the adjacent registered sector',()=>{
+ const observed=[];
+ const traced={seaLevel:0,height:(x,z)=>{observed.push([x,z]);return x+z;}};
+ const support=createCanonicalWorldSupport({terrain:traced,world,sectors:[sector(0,0),sector(1,0)]});
+ assert.equal(support.supportAt(100,25),125);
+ assert.deepEqual(observed,[[100,25]]);
+});
