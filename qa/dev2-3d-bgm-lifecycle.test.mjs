@@ -19,3 +19,10 @@ test('3D BGM has cancellation and strict registered path guard',()=>{
  assert.ok(html.includes('audioPlay.disabled=true;audioStop.disabled=false'), 'stop must be enabled while loading');
  assert.ok(html.includes("track.src.includes('..')"));
 });
+
+test('3D action audio does not repeatedly fetch empty bindings',()=>{
+ assert.ok(html.includes('actionAudioUnavailable=false'));
+ assert.ok(html.includes('actionAudioUnavailable||actionAudioBridge'));
+ assert.ok(html.includes('actionAudioUnavailable=true;return'));
+ assert.ok(html.includes('actionAudioBridge?.dispose()'));
+});
