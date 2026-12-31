@@ -48,7 +48,9 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   // Spread those candidates around the anchor, and arrange region candidates into groves.
   const forest=isForestTree;
   const explicitX=site.x??site.position?.x,explicitZ=site.z??site.position?.z;
-  const hasAnchor=Number.isFinite(Number(explicitX))&&Number.isFinite(Number(explicitZ))&&explicitX!=null&&explicitZ!=null;
+  const hasX=explicitX!=null,hasZ=explicitZ!=null;
+  if(hasX!==hasZ||(hasX&&(!Number.isFinite(Number(explicitX))||!Number.isFinite(Number(explicitZ)))))throw Error('第3層配置アンカー座標不正: '+site.placementId);
+  const hasAnchor=hasX&&hasZ;
   const groveCenters=forest&&!hasAnchor&&count>1?Array.from({length:Math.max(3,Math.min(8,Math.ceil(count/22)))},()=>({
    u:(region?region[0]:.08)+(region?region[2]-region[0]:.84)*(.12+.76*random()),
    v:(region?region[1]:.08)+(region?region[3]-region[1]:.84)*(.12+.76*random())
