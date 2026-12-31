@@ -180,8 +180,8 @@ try{
  }
  scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
- let renderPending=false;
- function scheduleRender(){if(renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;renderer.render(scene,camera)})}
+ let renderPending=false,renderDisposed=false;
+ function scheduleRender(){if(renderDisposed||renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;if(!renderDisposed&&!document.hidden)renderer.render(scene,camera)})}
  function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
  updateCamera();
  canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
@@ -197,7 +197,7 @@ try{
  window.addEventListener('resize',()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);scheduleRender()});
 }catch(e){root.dataset.previewReady='false';status.textContent='3D正本読込エラー: '+e.message;console.error(e);renderer?.dispose();}
 window.addEventListener('pagehide',()=>{
- cancelAnimationFrame(frame);const disposed=new Set();
+ renderDisposed=true;cancelAnimationFrame(frame);const disposed=new Set();
  scene?.traverse(n=>{for(const resource of [n.geometry,...(Array.isArray(n.material)?n.material:[n.material])])if(resource&&!disposed.has(resource)){disposed.add(resource);for(const v of Object.values(resource))if(v?.isTexture&&!disposed.has(v)){disposed.add(v);v.dispose();}resource.dispose?.();}});
  renderer?.dispose();
 },{once:true});
