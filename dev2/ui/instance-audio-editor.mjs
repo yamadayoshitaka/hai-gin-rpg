@@ -1,0 +1,28 @@
+// Isolated DEV2 audio binding editor: optimistic concurrency, fixed repository/branch/path.
+import {REPO,BRANCH} from '../objects/base-save-transaction.mjs';
+export const AUDIO_BINDINGS_PATH='dev2/objects/instance-audio-bindings.json';
+export function assignInstanceBgm(bindings,instanceId,bgmId,master){
+ const next=structuredClone(bindings);
+ if(!master?.tracks?.some(t=>t.id===bgmId&&t.licenseVerified===true&&t.commercialUse===true&&t.redistributionAllowed===true))throw Error('未承認・未登録BGM');
+ const instances=[next.continent,...next.stages,...next.objectInstances];
+ const target=instances.find(x=>x?.instanceId===instanceId);
+ if(!target)throw Error('未登録インスタンス');
+ target.bgmId=bgmId;
+ return next;
+}
+export async function saveInstanceAudioBindings({token,expectedSha,bindings,fetchImpl=fetch}){
+ if(!token||!(/^[a-f0-9]{40}$/).test(expectedSha))throw Error('認証またはファイルSHAが不正');
+ const url='https://api.github.com/repos/'+REPO+'/contents/'+AUDIO_BINDINGS_PATH;
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
+ const current=await fetchImpl(url+'?ref='+encodeURIComponent(BRANCH),{headers,cache:'no-store',credentials:'omit',redirect:'error'});
+ if(!current.ok)throw Error('保存前照合 HTTP '+current.status);
+ const snapshot=await current.json();
+ if(snapshot.sha!==expectedSha)throw Error('音源割当が他の変更と競合しました。再読込してください');
+ const text=JSON.stringify(bindings,null,2)+'\\n';
+ const bytes=new TextEncoder().encode(text);let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ const response=await fetchImpl(url,{method:'PUT',headers,cache:'no-store',credentials:'omit',redirect:'error',body:JSON.stringify({message:'DEV2: update object-instance BGM bindings [isolated]',branch:BRANCH,sha:expectedSha,content:btoa(binary)})});
+ if(!response.ok)throw Error('音源割当保存 HTTP '+response.status);
+ const result=await response.json();
+ if(!result.commit?.sha||!result.content?.sha)throw Error('保存応答不正');
+ return {revision:result.commit.sha,sha:result.content.sha};
+}
