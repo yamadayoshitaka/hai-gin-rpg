@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createCanonicalWorldSupport} from '../dev2/ui/base-canonical-world-support.mjs';
+import {compileTerrainLayer} from '../dev2/ui/terrain-layer-runtime.mjs';
 const saved=JSON.parse(readFileSync(new URL('../dev2/erindor-natural-base-placements.json',import.meta.url),'utf8'));
 const plan=JSON.parse(readFileSync(new URL('../dev2/erindor-800-sectors.json',import.meta.url),'utf8'));
 const world={columns:40,rows:20,sectorSize:256};
@@ -34,4 +35,14 @@ test('removing a saved sector makes its location unwalkable, not implicitly gene
  const remaining=saved.basePlacements.filter(s=>s!==missing);
  const support=createCanonicalWorldSupport({terrain:{seaLevel:0,height:()=>0},world,sectors:remaining});
  assert.throws(()=>support.supportAt(12*256+10,7*256+10),/unregistered canonical sector/);
+});
+
+test('actual canonical terrain triangle height is used for support on both sides of a saved sector boundary',()=>{
+ const terrain=compileTerrainLayer(saved,world,8);
+ const support=createCanonicalWorldSupport({terrain,world,sectors:saved.basePlacements});
+ for(const [x,z] of [[256-0.01,128],[256,128],[256+0.01,128],[12*256+128,7*256+128],[39*256+128,19*256+128]]){
+  const expected=terrain.height(x,z);
+  assert.ok(Number.isFinite(expected));
+  assert.equal(support.supportAt(x,z),expected);
+ }
 });
