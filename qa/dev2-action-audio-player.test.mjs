@@ -61,3 +61,16 @@ test('failed effect playback pauses and frees its voice',async()=>{
  assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
  adapter.dispose();
 });
+
+test('stopAll silences active voices, permits later actions, and invalidates pending plays',async()=>{
+ const created=[];let resume;
+ const adapter=createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',createAudio:url=>{
+  const player={src:url,paused:false,pause(){this.paused=true},addEventListener(){},play(){return created.length===1?new Promise(resolve=>{resume=resolve}):Promise.resolve()}};
+  created.push(player);return player;
+ }});
+ const pending=adapter.emit({objectId:'rock',actionId:'break',event:'impact'});
+ adapter.stopAll();assert.equal(created[0].src,'');assert.equal(created[0].paused,true);
+ resume();assert.equal(await pending,null);
+ assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
+ adapter.dispose();assert.equal(created[1].src,'');
+});
