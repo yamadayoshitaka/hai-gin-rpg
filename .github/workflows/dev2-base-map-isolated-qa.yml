@@ -19,6 +19,9 @@ on:
       - 'qa/dev2-*.test.mjs'
       - '.github/workflows/dev2-base-map-isolated-qa.yml'
   workflow_dispatch:
+concurrency:
+  group: dev2-base-map-isolated-qa-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
