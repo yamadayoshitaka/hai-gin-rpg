@@ -815,3 +815,20 @@ test('layer3 addition rejects wrong asset type pbr_surface after valid PBR edit'
  await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation],fetchImpl:m.mock}),/正式合格済み第3層素材/);
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
 });
+
+test('road topology rejects a duplicated stage identifier',()=>{
+ const f=fixtures();f.roads.stages.push({...f.roads.stages[0]});
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路ステージID\/区画\/座標不正/);
+});
+test('road topology rejects a disconnected road endpoint after otherwise valid geometry',()=>{
+ const f=fixtures();f.roads.roads[0].centerline[1].x=255;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路端点とステージ座標不一致/);
+});
+test('road topology rejects a zero-length interior road segment',()=>{
+ const f=fixtures();f.roads.roads[0].centerline.splice(1,0,{x:0,z:0});
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路中心線に長さ0の区間/);
+});
+test('road topology rejects a road with invalid guardrail pitch',()=>{
+ const f=fixtures();f.roads.roads[0].guardrailPitchM=0;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路寸法\/中心線不正/);
+});
