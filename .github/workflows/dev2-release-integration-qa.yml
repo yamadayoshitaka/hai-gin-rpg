@@ -1,0 +1,30 @@
+name: DEV2 release integration full QA
+on:
+  push:
+    branches: ['dev2-release-integration-20261231']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dev2-release-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  full-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run all integrated DEV2 regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tests < <(find qa -maxdepth 1 -type f -name 'dev2-*.test.mjs' | sort)
+          if (( ${#tests[@]} < 20 )); then echo 'Insufficient DEV2 regression coverage'; exit 1; fi
+          printf 'Running %s DEV2 regression files\\n' "${#tests[@]}"
+          node --test --test-concurrency=4 "${tests[@]}"
+      - name: Validate integrated DEV2 module syntax
+        shell: bash
+        run: find dev2/ui dev2/objects -type f -name '*.mjs' -print0 | xargs -0 -r -n 1 node --check
