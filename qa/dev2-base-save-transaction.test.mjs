@@ -911,3 +911,18 @@ test('canonical layer two faces must contain registered material arrays',()=>{
   f=>{f.world.basePlacements[0].faces.side={materials:{}}},
  ]){const f=fixtures();mutate(f);assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));}
 });
+
+test('canonical validation rejects malformed registry arrays and null sector bases with explicit errors',()=>{
+ for(const mutate of [
+  f=>{delete f.registry.items},
+  f=>{f.registry.items=null},
+  f=>{f.registry.items={}},
+ ]){
+  const f=fixtures();mutate(f);
+  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/登録マスタ配列不正/);
+ }
+ for(const bad of [null,undefined,[],false]){
+  const f=fixtures();f.world.basePlacements[0]=bad;
+  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ベース定義不正/);
+ }
+});
