@@ -1048,3 +1048,8 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 対象: `dev2/objects/base-save-transaction.mjs`、`qa/dev2-save-branch-isolation.test.mjs`、`.github/workflows/dev2-save-guard-isolated-qa.yml`。
 - 実装SHA: `14a216cc7aee4494e37d4e0f14701f9ae5141409`、テストSHA: `265dcad3127c51750b1f46410d76383482bd0a75`、CI定義SHA: `0b821b18fff6e4edbb89ded593baa2caa54d8363`。
 - 検証: CI結果・実認証GitHub保存・実機・正式品質承認は未確認。隔離ブランチからの統合・本番公開禁止。CI成功を確認してからのみ工程加算。
+
+### 2026-12-31 保存CIの公開禁止回帰（追加）
+- 対象 `qa/dev2-save-branch-isolation.test.mjs`、SHA `555fa73860f3650c08efa989de1ee9bb1d69b841`。
+- 追加検査: 専用CIが隔離ブランチのみを監視し、`contents: read` 権限で動作し、Pages公開・Git push・release生成を行わないことを静的に検証。既存のGitHub保存処理回帰と同時にNode 22で実行。
+- CI run 52976658112。成功確定前は工程を加算しない。統合・公開禁止。保存実動作、HD品質、Pixel実機は別ゲート。
