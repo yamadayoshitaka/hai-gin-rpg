@@ -22,6 +22,8 @@ test('2D save rejects non-string base and placement IDs',()=>{
  world.basePlacements[0].basePlacementId=123;
  assert.throws(()=>assertCanonical(world,registry,sectors,roads),/区画ID不一致/);
  const [w,r,s,rd]=source();
- w.basePlacements[0].surfaceObjectPlacements[0].placementId=123;
+ const populated=w.basePlacements.find(b=>b.surfaceObjectPlacements?.length);
+ assert.ok(populated,'canonical fixture must contain at least one third-layer placement');
+ populated.surfaceObjectPlacements[0].placementId=123;
  assert.throws(()=>assertCanonical(w,r,s,rd),/第3層ID不正/);
 });
