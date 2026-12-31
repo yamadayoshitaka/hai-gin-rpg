@@ -110,3 +110,5 @@
 - **音源同時再生の負荷抑制**: `dev2/ui/action-audio-player.mjs` の効果音同時発音数を初期8音（設定可能1〜32）に制限し、dispose後は再生禁止（`d958d21b`）。`qa/dev2-action-audio-player.test.mjs` に上限・dispose後無音テスト追加（`8db7fb61`）。端末性能実測・3D配線・音質承認は未完了。
 
 - **効果音の再生寿命修正**: `dev2/ui/action-audio-player.mjs` で音声終了・エラー時にactive枠とsrcを解放、非同期play中のdispose後は戻り値nullとして再生終了（`785e6565`）。`qa/dev2-action-audio-player.test.mjs` に音声終了後の枠再利用と再生待機中のdisposeを追加（`fdac975d`）。CI成功・ブラウザ・実機・3Dイベント配線は未確認。
+
+- **音声再生失敗時の復帰**: `dev2/ui/action-audio-player.mjs` はplay()のrejectまたはaudio error時にpauseしてvoice枠・srcを解放する（`b6b34b92`）。`qa/dev2-action-audio-player.test.mjs` に失敗後の再試行検証追加（`bf918d14`）。CI・実機・実音源品質は未確認。
