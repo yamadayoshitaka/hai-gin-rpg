@@ -17,7 +17,10 @@ test('all 800 canonical bases preserve 3010 registered lightweight forest placem
  assert.equal(forest.approved,false);
  assert.ok(forest.collisionComponents.some(c=>c.componentId&&c.materialId&&c.shape==='registered_trunk_radius'));
  assert.match(viewer,/ERD_FOREST_TEXTURE_CLUSTER_V1/);
- assert.match(viewer,/const leafColors=/);
+ assert.match(viewer,/const leafColors=|const palette=/);
+ assert.match(viewer,/new THREE\.CanvasTexture\(foliageCanvas\)/);
+ assert.match(viewer,/const proceduralFoliageVisuals=new Map\(\)/);
+ assert.match(viewer,/roadClearance\.isExcluded\(px,pz\)/);
 });
 test('provisional road guardrail retains layer3 contact and moving visibility budget',()=>{
  const rail=registry.items.find(item=>item.id==='FIELD_GUARDRAIL_HEWN_MODULAR_V2');
