@@ -90,3 +90,8 @@
 - run 52986174133 のisolated-parallel-node-qa 10シャード全件success、isolated-release-gate-tests successを確認。Chromiumは確認時in_progress。
 - createCanonicalWorldSupportが不正なterrain.height/seaLevelを区画解決前に拒否する防御を追加（de5d3747）。区画境界の一意サンプル・不正地形拒否のNode回帰を追加（7c9b9114）。
 - 最新run 52986283442は確認時queued。未完了の10-04-B（3D実接続）とD（受入）は未計上。488/700を維持。
+
+## 2027-01-01 並列物理防御実装
+- 地形衝突三角形サンプラの非有限頂点値/危険なグリッド寸法を拒否。実装46205668、回帰0323f273。CI 52986608883は確認時in_progress。
+- 独立して浮力計算の有限入力からの力オーバーフローを拒否。実装ebb24ee2、回帰11ea738c。CI 52986678961は確認時queued。
+- 10シャードNode・Chromium・品質ゲートは並列。いずれも本番公開・統合なし。実プレイ受入未実施のため進捗488/700維持。
