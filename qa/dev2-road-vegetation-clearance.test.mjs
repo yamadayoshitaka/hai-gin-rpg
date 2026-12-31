@@ -118,3 +118,12 @@ test('limits aggregate spatial index size across individually valid segments',()
  const roads=Array.from({length:5},(_,i)=>({id:'wide-'+i,widthM:300,guardrailPitchM:2.4,centerline:[{x:i*2000,z:0},{x:i*2000+500,z:0}]}));
  assert.throws(()=>createRoadVegetationClearance({coordinateSystem:'WORLD_XZ_METERS',roads},{cellSizeM:1}),/ROAD_CLEARANCE_INDEX_BUDGET/);
 });
+
+test('malformed registered road vertices and unsafe query cells fail closed',()=>{
+ const road=(centerline)=>({coordinateSystem:'WORLD_XZ_METERS',roads:[{id:'malformed',widthM:4,guardrailPitchM:2.4,centerline}]});
+ assert.throws(()=>createRoadVegetationClearance(road([null,{x:1,z:1}])),/INVALID_ROAD_COORDINATE/);
+ assert.throws(()=>createRoadVegetationClearance(road([{x:0,z:0},null])),/INVALID_ROAD_COORDINATE/);
+ const gate=createRoadVegetationClearance(road([{x:0,z:0},{x:20,z:0}]));
+ assert.throws(()=>gate.isExcluded(1e308,0),/INVALID_TREE_CLEARANCE_POINT/);
+ assert.equal(gate.isExcluded(10,0),true);
+});
