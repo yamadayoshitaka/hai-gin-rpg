@@ -4,7 +4,7 @@ export function guardrailSupportHeight(height,x,z,dx,dz,halfLengthM=1.2){
  if(typeof height!=='function'||![x,z,dx,dz,halfLengthM].every(Number.isFinite)||halfLengthM<=0)
   throw Error('INVALID_GUARDRAIL_SUPPORT');
  const length=Math.hypot(dx,dz);
- if(length<1e-5)throw Error('INVALID_GUARDRAIL_TANGENT');
+ if(!Number.isFinite(length)||length<1e-5)throw Error('INVALID_GUARDRAIL_TANGENT');
  const ux=dx/length,uz=dz/length;
  const center=height(x,z);
  const front=height(x+ux*halfLengthM,z+uz*halfLengthM);
