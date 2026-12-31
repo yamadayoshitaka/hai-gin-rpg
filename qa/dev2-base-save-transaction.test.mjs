@@ -849,3 +849,20 @@ test('road topology rejects a non-finite centerline point',()=>{
  const f=fixtures();f.roads.roads[0].centerline[0].x=Infinity;
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路寸法\/中心線不正/);
 });
+
+test('canonical map rejects duplicate sector IDs before edits',()=>{
+ const f=fixtures();f.sectors.sectors[1].id=f.sectors.sectors[0].id;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ID重複/);
+});
+test('canonical map rejects duplicate grid cells before edits',()=>{
+ const f=fixtures();f.world.basePlacements[1].geometry.gridIndex=[...f.world.basePlacements[0].geometry.gridIndex];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画グリッド座標重複/);
+});
+test('canonical map rejects a missing registered base definition',()=>{
+ const f=fixtures();f.world.basePlacements[1].baseDefinitionId='UNKNOWN_BASE';
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/ベース三層不正/);
+});
+test('canonical map rejects duplicate layer3 placement IDs across sectors',()=>{
+ const f=fixtures();f.world.basePlacements[42].surfaceObjectPlacements[0].placementId=f.world.basePlacements[41].surfaceObjectPlacements[0].placementId;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/第3層ID不正/);
+});
