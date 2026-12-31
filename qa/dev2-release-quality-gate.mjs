@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-export function auditDev2Release({ledger,world,registry,roads,indexPresent=false,actualPublishedSha=null,expectedPublishedSha=null}){
+export function auditDev2Release({ledger,world,registry,roads,indexPresent=false,actualPublishedSha=null,expectedPublishedSha=null,phase='premerge'}){
  const reasons=[];
  const rows=[...String(ledger||'').matchAll(/^\| (\d\d)-(\d\d)-([ABCD]) \|[^\n]*?\| (完了|未監査) \|/gm)];
  const keys=new Set(rows.map(m=>m[1]+'-'+m[2]+'-'+m[3]));
@@ -27,8 +27,9 @@ export function auditDev2Release({ledger,world,registry,roads,indexPresent=false
    reasons.push('RELEASE_UNAPPROVED_PLACED_ASSET:'+id);
  }
  if(!indexPresent)reasons.push('RELEASE_OPTIMIZATION_INDEX_MISSING');
- if(!/^[a-f0-9]{40}$/.test(expectedPublishedSha||'')||actualPublishedSha!==expectedPublishedSha)
+ if(phase==='published'&&(!/^[a-f0-9]{40}$/.test(expectedPublishedSha||'')||actualPublishedSha!==expectedPublishedSha))
   reasons.push('RELEASE_PUBLIC_SHA_UNVERIFIED');
+ if(!['premerge','published'].includes(phase))reasons.push('RELEASE_INVALID_PHASE');
  return {ready:reasons.length===0,complete,total:700,placedAssetCount:placed.size,reasons};
 }
 
@@ -44,7 +45,8 @@ if(isCli){
   roads:json('dev2/erindor-stage-road-network.json'),
   indexPresent:existsSync(indexPath),
   expectedPublishedSha:process.env.DEV2_RELEASE_COMMIT_SHA||null,
-  actualPublishedSha:process.env.DEV2_PUBLIC_COMMIT_SHA||null
+  actualPublishedSha:process.env.DEV2_PUBLIC_COMMIT_SHA||null,
+  phase:process.env.DEV2_RELEASE_PHASE||'premerge'
  });
  console.log(JSON.stringify({ready:result.ready,complete:result.complete,reasons:result.reasons.slice(0,25),suppressed:Math.max(0,result.reasons.length-25)},null,2));
  if(!result.ready)process.exitCode=1;
