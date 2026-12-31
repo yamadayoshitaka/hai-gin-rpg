@@ -76,3 +76,22 @@ test('layer-3 renderer rejects partial or non-finite explicit anchor coordinates
  assert.match(source,/Number\.isFinite\(Number\(explicitZ\)\)/);
  assert.match(source,/第3層配置アンカー座標不正/);
 });
+
+test('registered sector BGM media files exist and retain commercial redistribution approval',()=>{
+ const master=read('dev2/objects/bgm-master.json');
+ assert.ok(Array.isArray(master.tracks)&&master.tracks.length>0,'registered BGM tracks required');
+ const ids=new Set();
+ for(const track of master.tracks){
+  assert.ok(track.id&&!ids.has(track.id),'duplicate or missing BGM id');ids.add(track.id);
+  assert.equal(track.licenseVerified,true,track.id);
+  assert.equal(track.commercialUse,true,track.id);
+  assert.equal(track.redistributionAllowed,true,track.id);
+  assert.match(track.src,/^\.\/assets\/audio\/[\w/-]+\.(?:ogg|mp3)$/);
+  const relative='dev2/'+track.src.slice(2);
+  const bytes=readFileSync(new URL('../'+relative,import.meta.url));
+  assert.ok(bytes.length>1024,track.id+' missing or empty media');
+  const ogg=bytes.toString('ascii',0,4)==='OggS';
+  const mp3=bytes.toString('ascii',0,3)==='ID3'||bytes[0]===255&&(bytes[1]&224)===224;
+  assert.ok(track.src.endsWith('.ogg')?ogg:mp3,track.id+' invalid audio header');
+ }
+});
