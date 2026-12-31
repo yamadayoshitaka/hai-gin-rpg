@@ -132,4 +132,6 @@ test('canonical near/mid/far LOD preserves primary foliage and trunks while redu
  assert.match(viewer,/addProceduralInstances\(content,item,group\.sites,h,foliageLodMeshes\)/);
  assert.match(viewer,/const foliageLodMeshes=\[\];[\s\S]*for\(const group of groups\)/);
  assert.match(viewer,/updateProceduralLod\(foliageLodMeshes,orbitRadius\)/);
+ assert.match(viewer,/root\.dataset\.layer3LodTier=String\(updateProceduralLod\(foliageLodMeshes,orbitRadius\)\)/);
+ assert.match(viewer,/root\.dataset\.layer3VisiblePlanes=String\(foliageLodMeshes\.filter/);
 });
