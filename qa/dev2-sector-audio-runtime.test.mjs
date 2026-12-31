@@ -46,3 +46,15 @@ test('rejects malformed audio hierarchy and track arrays explicitly',()=>{
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:[]}}),/invalid sector stage bindings/);
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:'coast-stage'}}),/invalid sector stage bindings/);
 });
+
+test('rejects unlicensed music at the selected sector while preserving approved fallback',()=>{
+ const unsafe={tracks:[...master.tracks,{id:'unsafe',src:'unsafe.ogg',licenseVerified:false,commercialUse:true,redistributionAllowed:true}]};
+ const selected={...bindings,stages:[{...bindings.stages[0],bgmId:'unsafe'}]};
+ assert.throws(()=>resolveSectorBgm({bindings:selected,master:unsafe,sectorId:'s2',knownSectorIds:['s1','s2']}),/unapproved BGM/);
+ assert.equal(resolveSectorBgm({bindings:selected,master:unsafe,sectorId:'s1',knownSectorIds:['s1','s2']}).audio.id,'field');
+});
+test('duplicate instance identifiers and invalid stage parent are rejected',()=>{
+ const args={master,sectorId:'s2',knownSectorIds:['s1','s2']};
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,objectInstances:[{instanceId:'coast-stage',kind:'object',parentInstanceId:'continent'}]}}),/duplicate or invalid instance/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,stages:[{...bindings.stages[0],parentInstanceId:'missing'}]}}),/invalid stage hierarchy/);
+});
