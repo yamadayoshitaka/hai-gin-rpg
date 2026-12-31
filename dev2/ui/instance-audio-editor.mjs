@@ -10,6 +10,14 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
  target.bgmId=bgmId;
  return next;
 }
+export function assignSectorStage(bindings,sectorId,stageInstanceId,knownSectorIds){
+ const next=structuredClone(bindings);
+ if(!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
+ if(!next.stages.some(x=>x.instanceId===stageInstanceId&&x.kind==='stage'))throw Error('未登録ステージ');
+ if(!next.sectorStages||typeof next.sectorStages!=='object'||Array.isArray(next.sectorStages))next.sectorStages={};
+ next.sectorStages[sectorId]=stageInstanceId;
+ return next;
+}
 export async function saveInstanceAudioBindings({token,expectedSha,bindings,fetchImpl=fetch}){
  if(!token||!(/^[a-f0-9]{40}$/).test(expectedSha))throw Error('認証またはファイルSHAが不正');
  const url='https://api.github.com/repos/'+REPO+'/contents/'+AUDIO_BINDINGS_PATH;
