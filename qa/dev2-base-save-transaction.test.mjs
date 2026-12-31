@@ -794,3 +794,24 @@ test('batch rejects PBR surface missing placement approval after valid layer3 ed
  await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'PBR'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
 });
+
+test('layer3 addition rejects a registry asset with approved=false after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);f.registry.items.find(a=>a.id==='GRASS').approved=false;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation],fetchImpl:m.mock}),/正式合格済み第3層素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('layer3 addition rejects a registry asset with photorealApproved=false after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);f.registry.items.find(a=>a.id==='GRASS').photorealApproved=false;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation],fetchImpl:m.mock}),/正式合格済み第3層素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('layer3 addition rejects a registry asset with placementReady=false after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);f.registry.items.find(a=>a.id==='GRASS').placementReady=false;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation],fetchImpl:m.mock}),/正式合格済み第3層素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('layer3 addition rejects wrong asset type pbr_surface after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);f.registry.items.find(a=>a.id==='GRASS').assetType='pbr_surface';
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation],fetchImpl:m.mock}),/正式合格済み第3層素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
