@@ -63,8 +63,9 @@ export function assertCanonical(world,registry,sectors,roads) {
   gridCells.add(gridKey);
   if(!assets.has(b.baseDefinitionId)||!same(b.layerStack?.map(x=>x.layer),[1,2,3])||!b.layerStack[2].enabled)fail('ベース三層不正');
   for(const f of Object.values(b.faces||{}))for(const m of f.materials||[])if(!assets.has(m.assetId))fail('未登録面素材');
+  if(b.surfaceObjectPlacements!=null&&!Array.isArray(b.surfaceObjectPlacements))fail('第3層配置配列不正');
   for(const p of b.surfaceObjectPlacements||[]){
-   if(typeof p.placementId!=='string'||!p.placementId||placementIds.has(p.placementId)||!assets.has(p.assetId))fail('第3層ID不正');
+   if(typeof p?.placementId!=='string'||!p.placementId||placementIds.has(p.placementId)||!assets.has(p.assetId))fail('第3層ID不正');
    placementIds.add(p.placementId);
    if(p.assetId===FOREST)forest++;
   }
