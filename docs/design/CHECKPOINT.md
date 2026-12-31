@@ -420,3 +420,7 @@
 ## 2026-12-31 Git ref更新応答不一致CI合格
 - `dc8830c7116a86e3aab86239ca189add476b9966`、Actions run `52978919522` / job `164032977051` は `completed/success`。ref PATCH応答SHA不一致を保存成功と誤認しないmock回帰1工程407→408/700。
 - 実認証保存・WebGL実描画・Pixel実機は未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 ref PATCH 409競合回帰CI待機
+- テスト `a199f30be2e482fed1c9477869615c566f9d2dec`、設計 `81ca1bcff47f9b20f1dbb53134d93914a5b46b2a`、Actions run `52979076650` は確認時点 `in_progress`。進捗408/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機は未合格。統合・本番公開なし、旧ライン・マネキン変更なし。
