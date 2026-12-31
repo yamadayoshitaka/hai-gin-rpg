@@ -50,6 +50,12 @@ let reviewResolvable=true;
 if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
 const selectable=!inactive&&(reviewResolvable||x.temporaryApproval===true);
 const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
+if(x.assetType==='procedural_foliage_cluster'||x.assetType==='procedural_rock_cluster'){
+ const name=document.createElement('strong');name.textContent=x.name+' ('+x.id+')';a.append(name);
+ const note=document.createElement('p');note.textContent='第3層の登録済みインスタンス素材／2D正本から3D生成／写実品質は未合格・仮承認';a.append(note);
+ const view=document.createElement('a');view.href='../erindor-walk-prototype.html?x=5120&z=2560&nature='+encodeURIComponent(x.id);view.textContent='3Dマップで配置を確認';view.style.cssText='display:inline-block;padding:8px;border:1px solid #778;border-radius:5px';a.append(view);
+ d.append(a);continue;
+}
 if(x.assetType==='pbr_surface'){const name=document.createElement('strong');name.textContent=x.name+' ('+x.id+')';a.append(name);const image=document.createElement('img');image.src='./'+x.pbrMaps.baseColor;image.alt=x.name+' 地表テクスチャ';image.loading='lazy';image.style.cssText='display:block;width:min(100%,256px);height:auto;margin:8px 0';a.append(image);const note=document.createElement('div');note.textContent='共通地形ベース用PBR素材・仮承認／正式写実未審査・独立GLBではない';a.append(note);for(const [k,path] of Object.entries(x.pbrMaps))a.append(link(k,'./'+path));d.append(a);continue;}
 if(x.categoryId==='map_tile'){
  const review=document.createElement('div');const passed=isPhotorealisticApproved(x);
