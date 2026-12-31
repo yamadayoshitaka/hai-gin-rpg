@@ -4,6 +4,8 @@
 <body><header><a id="back" href="./base-placement-2d.html">← 2Dベース配置</a><h2 id="heading">保存済み共通ベース3D</h2><small>2D正本の配置ID・第1層形状・第2層材質・第3層配置定義を読み込みます。未承認アセットや未登録形状を捏造して描画しません。</small></header><canvas id="view"></canvas><p id="status" role="status">読込中</p>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
+import {compileTerrainLayer} from '../ui/terrain-layer-runtime.mjs';
+import {WORLD} from '../ui/walk-coordinates.mjs';
 const params=new URLSearchParams(location.search),id=params.get('sector');
 const load=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
 try{
@@ -17,10 +19,28 @@ const canvas=document.getElementById('view'),renderer=new THREE.WebGLRenderer({c
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x142e46);
 const camera=new THREE.PerspectiveCamera(55,canvas.clientWidth/canvas.clientHeight,.1,3000);
-const h=b.geometry.cornerHeightsM;
-if(!Array.isArray(h)||h.length!==4)throw Error('地形の四隅高さが不正');
-const min=Math.min(...h),vertices=new Float32Array([-128,h[0]-min,-128,128,h[1]-min,-128,128,h[2]-min,128,-128,h[3]-min,128]);
-const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(vertices,3));geometry.setIndex([0,2,1,0,3,2]);geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));geometry.computeVertexNormals();
+// Use the SAME registered terrain runtime as the DEV2 world, including coastal
+// shaping and shared boundary elevations. The selected sector is a view only.
+const terrain=compileTerrainLayer(all,WORLD,8);
+const [gridX,gridZ]=b.geometry.gridIndex,sectorSize=WORLD.sectorSize,steps=16;
+const worldX=gridX*sectorSize,worldZ=gridZ*sectorSize;
+const heights=[];for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++)heights.push(terrain.vertexHeight(worldX+ix*sectorSize/steps,worldZ+iz*sectorSize/steps));
+const min=Math.min(...heights),max=Math.max(...heights);
+const vertices=[],uv=[],indices=[];
+for(let iz=0;iz<=steps;iz++)for(let ix=0;ix<=steps;ix++){
+ const i=iz*(steps+1)+ix;
+ vertices.push(ix/steps*sectorSize-128,heights[i]-min,iz/steps*sectorSize-128);
+ uv.push(ix/steps,iz/steps);
+}
+for(let z=0;z<steps;z++)for(let x=0;x<steps;x++){
+ const a=z*(steps+1)+x,c=a+steps+1;
+ indices.push(a,c+1,a+1,a,c,c+1);
+}
+const geometry=new THREE.BufferGeometry();
+geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+geometry.setIndex(indices);geometry.computeVertexNormals();
+const center=(max-min)/2;
 const mat=b.faces.top.materials?.[0]?.assetId||'';
 const color=mat.includes('SNOW')?0xcbdbe5:mat.includes('SAND')?0xbda474:mat.includes('ROCK')?0x777f84:0x568268;
 const surface=registry.items.find(x=>x.id===mat),maps=surface?.pbrMaps||{};
@@ -33,7 +53,7 @@ for(const [field,property] of [['baseColor','map'],['normal','normalMap'],['roug
 }
 const ground=new THREE.Mesh(geometry,material);scene.add(ground);
 scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
-const center=(Math.max(...h)-min)/2;camera.position.set(280,250+center,320);camera.lookAt(0,center,0);
+camera.position.set(280,250+center,320);camera.lookAt(0,center,0);
 const objects=new Map(registry.items.map(x=>[x.id,x]));
 const placements=b.surfaceObjectPlacements||[],unknown=placements.filter(p=>!objects.has(p.assetId));
 let scope=0;for(const p of placements)scope+=p.countCandidates??1;
