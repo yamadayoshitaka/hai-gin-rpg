@@ -23,6 +23,7 @@ let renderer,frame,scene;
 try{
  if(revision&&!SHA_RE.test(revision))throw Error('保存コミットSHA不正');
  const canonical=(local,path)=>revision?readRevisionJSON(revision,path):load(local);
+ const audioMaster=(local,path)=>revision?load(rawPath(path)):load(local);
  const worldResponse=await fetch(revision?rawPath(WORLD_PATH):'../erindor-natural-base-placements.json',{cache:'no-store',credentials:'omit',redirect:'error'});
  if(!worldResponse.ok)throw Error(WORLD_PATH+' HTTP '+worldResponse.status);
  const worldBytes=new Uint8Array(await worldResponse.arrayBuffer()),all=JSON.parse(new TextDecoder().decode(worldBytes));
@@ -55,7 +56,7 @@ try{
  audioPlay.onclick=async()=>{
   const generation=++audioGeneration;audioPlay.disabled=true;audioStop.disabled=false;
   try{
-   const [bindings,master]=await Promise.all([load('./instance-audio-bindings.json'),load('./bgm-master.json')]);
+   const [bindings,master]=await Promise.all([audioMaster('./instance-audio-bindings.json','dev2/objects/instance-audio-bindings.json'),audioMaster('./bgm-master.json','dev2/objects/bgm-master.json')]);
    if(audioClosed||generation!==audioGeneration)return;
    const resolved=resolveSectorBgm({bindings,master,sectorId:sector,knownSectorIds:all.basePlacements.map(x=>x.sectorId)});
    if(!resolved)throw Error('大陸BGM未登録');
@@ -85,7 +86,7 @@ try{
   if(pendingActionEvents.length<8)pendingActionEvents.push({...detail});
   if(actionAudioPending)return;
   actionAudioPending=(async()=>{
-   const [bindings,assets]=await Promise.all([load('./instance-audio-bindings.json'),load('../audio/assets/audio-assets.json')]);
+   const [bindings,assets]=await Promise.all([audioMaster('./instance-audio-bindings.json','dev2/objects/instance-audio-bindings.json'),audioMaster('../audio/assets/audio-assets.json','dev2/audio/assets/audio-assets.json')]);
    if(actionAudioClosed)return;
    if(!bindings.actionBindings?.length){actionAudioUnavailable=true;return;}
    actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),shouldPlay:()=>!document.hidden,onError:error=>console.warn('登録効果音の再生失敗',error)});
