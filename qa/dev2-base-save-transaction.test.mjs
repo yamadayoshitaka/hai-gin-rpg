@@ -174,10 +174,10 @@ test('2D editor carries all four canonical snapshot digests into an isolated sav
  assert.match(html,/expectedSectorsDigest,expectedRoadsDigest,operations:structuredClone\(operations\)/);
  assert.match(html,/digestJSON\(sectorData\),digestJSON\(roads\)/);
 });
-test('saved 3D revision rejects missing optimization index while undeployed static preview remains supported',()=>{
+test('3D refuses missing optimization index for both saved revisions and live HEAD',()=>{
  const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
- assert.match(html,/else if\(revision\|\|indexResponse.status!==404\)/);
- assert.match(html,/runtimeIndexVerified='not-generated'/);
+ assert.match(html,/else throw Error\('保存済み最適化索引が未確認:/);
+ assert.doesNotMatch(html,/runtimeIndexVerified='not-generated'/);
  assert.match(html,/JSON\.stringify\(runtimeIndex\)!==JSON\.stringify\(expected\)/);
  assert.match(html,/new Set\(runtimeIndex\.sectors\.map\(s=>s\.sectorId\)\)\.size!==800/);
 });
