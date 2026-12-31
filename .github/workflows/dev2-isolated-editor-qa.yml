@@ -64,11 +64,11 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: dev2-playwright-chromium-${{ runner.os }}-1.51.1
-      - name: Install pinned Chromium outside repository
+      - name: Install pinned Chromium outside repository (reuse browser cache)
         run: |
           mkdir -p "$RUNNER_TEMP/dev2-playwright"
-          npm install --prefix "$RUNNER_TEMP/dev2-playwright" --no-package-lock --no-save playwright@1.51.1
-          "$RUNNER_TEMP/dev2-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/dev2-playwright" --no-package-lock --no-save --prefer-offline playwright@1.51.1
+          "$RUNNER_TEMP/dev2-playwright/node_modules/.bin/playwright" install chromium
       - name: Browser smoke (local isolated snapshot, no deployment)
         env:
           EXACT_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
