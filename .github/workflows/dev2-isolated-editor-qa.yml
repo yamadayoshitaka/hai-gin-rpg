@@ -20,7 +20,7 @@ concurrency:
 jobs:
   dev2-qa:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
           node --test qa/dev2-*.test.mjs
   chromium-smoke:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
