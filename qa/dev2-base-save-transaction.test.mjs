@@ -397,3 +397,16 @@ test('pre-commit branch race refuses ref PATCH despite prepared blobs and tree',
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,0);
  assert.equal(m.calls.filter(c=>c.path==='/git/commits'&&c.method==='POST').length,1);
 });
+
+test('unavailable final HEAD verification never returns successful save',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(path==='/git/ref/heads/'+BRANCH&&calls.filter(c=>c.path===path).length===3)return {ok:false,status:503};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock}),/HTTP 503/);
+ assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,3);
+});
