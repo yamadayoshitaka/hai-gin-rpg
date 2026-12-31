@@ -503,7 +503,8 @@ async function buildRegisteredVegetation(){
   if(typeof site.placementId!=='string'||!site.placementId||typeof base.basePlacementId!=='string'||!base.basePlacementId)throw Error('第3層永続配置ID不足');
   const id=site.assetId,item=eligible.get(id),[sx,sz]=base.geometry.gridIndex;
   // DEV2 requested removal: suppress all layer-3 tree placements, including expanded forest ASSY children.
-  if(id!=='ERD_FOREST_TEXTURE_CLUSTER_V1'&&(/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id)||site.forestAssyChild))continue;
+  // Assembly membership does not mean TREE: retain grass, flowers, shrubs and rocks.
+  if(id!=='ERD_FOREST_TEXTURE_CLUSTER_V1'&&/TREE|樹木|OAK|PINE|CEDAR|BIRCH|WILLOW/i.test(id))continue;
   if(!item)throw Error('第3層の配置物が未登録・配置不可: '+id+' / '+base.basePlacementId);
   const key=id+':'+sx+':'+sz;
   if(!groups.has(key))groups.set(key,{id,sx,sz,sites:[]});
