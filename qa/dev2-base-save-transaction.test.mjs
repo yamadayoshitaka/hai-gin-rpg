@@ -79,10 +79,10 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
 });
 test('stale snapshot prevents writes; conflict prevents ref change; ref rejection not success',async()=>{
  const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
- const stale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedWorldDigest:'stale',fetchImpl:stale.mock}),/変更/);
- const sectorStale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedSectorsDigest:'stale',fetchImpl:sectorStale.mock}),/変更/);
+ const stale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedWorldDigest:'0'.repeat(64),fetchImpl:stale.mock}),/変更/);
+ const sectorStale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedSectorsDigest:'0'.repeat(64),fetchImpl:sectorStale.mock}),/変更/);
  assert.equal(sectorStale.calls.filter(c=>c.method!=='GET').length,0);
- const roadStale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedRoadsDigest:'stale',fetchImpl:roadStale.mock}),/変更/);
+ const roadStale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedRoadsDigest:'0'.repeat(64),fetchImpl:roadStale.mock}),/変更/);
  assert.equal(roadStale.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(stale.calls.filter(c=>c.method!=='GET').length,0);
  const collision=mockGit(f,{conflict:true});await assert.rejects(saveBaseTransaction({...args,fetchImpl:collision.mock}),/競合/);
@@ -105,4 +105,10 @@ test('saved 3D revision rejects missing optimization index while undeployed stat
  assert.match(html,/else if\(revision\|\|indexResponse.status!==404\)/);
  assert.match(html,/runtimeIndexVerified='not-generated'/);
  assert.match(html,/runtimeIndex\.worldBlobSha!==digest/);
+});
+
+test('malformed canonical digests are rejected before GitHub network access',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:'bad',expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/ダイジェスト/);
+ assert.equal(m.calls.length,0);
 });
