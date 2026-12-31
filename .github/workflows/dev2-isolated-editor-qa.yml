@@ -164,6 +164,18 @@ jobs:
               await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===0&&document.querySelector('#save').disabled,{},{timeout:10000});
               if(!(await page.locator('#draftStatus').innerText()).includes('下書き変更なし'))throw Error('Draft reset mutated the saved 2D base');
               await page.screenshot({path:'browser-smoke-artifacts/2d.png'});
+              await page.setViewportSize({width:393,height:851});
+              const mobile2d=await page.evaluate(()=>({
+                width:innerWidth,height:innerHeight,
+                sector:document.querySelector('#sector')?.value,
+                preview:!!document.querySelector('#preview'),
+                saveDisabled:document.querySelector('#save')?.disabled,
+                draftCount:document.querySelectorAll('#draftList li').length
+              }));
+              if(mobile2d.width!==393||mobile2d.height!==851||mobile2d.sector!=='ERD-L-0382'||!mobile2d.preview||mobile2d.saveDisabled!==true||mobile2d.draftCount!==0)
+                throw Error('Pixel-class 2D viewport lost the selected sector, preview, or draft protection');
+              await page.screenshot({path:'browser-smoke-artifacts/mobile-2d.png'});
+              await page.setViewportSize({width:1280,height:900});
               await page.locator('#preview').click();
               await page.waitForSelector('html[data-preview-ready="true"]',{timeout:120000});
               const data=await page.evaluate(()=>({...document.documentElement.dataset}));
