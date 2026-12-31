@@ -90,6 +90,11 @@ jobs:
             try {
               await page.goto(origin+'/dev2/objects/registry.html');
               await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('800区画'),{},{timeout:60000});
+              await page.locator('#all-placed-bases > summary').click();
+              await page.locator('#all-placed-bases input[aria-label="配置済みベースを検索"]').fill('ERD-L-0382');
+              await page.waitForFunction(()=>document.querySelectorAll('#all-placed-bases article').length===1,{},{timeout:10000});
+              const inventoryRow=await page.locator('#all-placed-bases article').first().innerText();
+              if(!['第1層:','第2層:','第3層:'].every(label=>inventoryRow.includes(label)))throw Error('Canonical inventory missing explicit three-layer sector labels');
               await page.screenshot({path:'browser-smoke-artifacts/registry.png'});
               await page.locator('a[href="./base-placement-2d.html"]').first().click();
               await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('読込に成功'),{},{timeout:60000});
