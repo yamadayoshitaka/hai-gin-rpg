@@ -30,3 +30,13 @@ test('invalid layer3 placements are rejected before GPU allocation',()=>{
  assert.throws(()=>render({},item,{},()=>1),/INVALID_LAYER3_BATCH/);
  assert.equal(allocations(),0);
 });
+
+test('registered foliage uses shared 512px alpha-cutout leaf atlas and mipmaps',()=>{
+ assert.match(source,/const side=isTree\?512:256,foliageCanvas=/);
+ assert.match(source,/foliageCanvas\.width=side;foliageCanvas\.height=side/);
+ assert.match(source,/ctx\.quadraticCurveTo\(-leafLength\*\.15,-leafWidth\*1\.45/);
+ assert.match(source,/ctx\.clip\(\)/);
+ assert.match(source,/foliageTexture\.generateMipmaps=true/);
+ assert.match(source,/alphaTest:\.43,side:THREE\.DoubleSide/);
+ assert.match(source,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
+});
