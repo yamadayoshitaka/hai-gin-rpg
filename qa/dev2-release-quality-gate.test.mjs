@@ -84,3 +84,12 @@ test('completed ledger entry without evidence is rejected before release',()=>{
  assert.equal(result.ready,false);
  assert.ok(result.reasons.includes('RELEASE_COMPLETION_WITHOUT_EVIDENCE:1'));
 });
+
+test('placeholder evidence is not an acceptance proof',()=>{
+ for(const placeholder of ['-', '—', '未確認', '未検証', 'TODO', 'TBD', 'N/A']){
+  const ledger=fakeLedger(true).replace('| 01-01-A | gate | A | 完了 | proof |',`| 01-01-A | gate | A | 完了 | ${placeholder} |`);
+  const result=auditDev2Release({ledger,world,registry:approved(),roads,indexPresent:true,indexVerified:true});
+  assert.equal(result.ready,false,placeholder);
+  assert.ok(result.reasons.includes('RELEASE_COMPLETION_WITHOUT_EVIDENCE:1'),placeholder);
+ }
+});
