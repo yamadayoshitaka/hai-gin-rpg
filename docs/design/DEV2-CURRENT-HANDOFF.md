@@ -100,3 +100,5 @@
 - **BGM/SFX品質選定案（未適用）**: `dev2/objects/curated-audio-proposals.json` に既存CC0 BGM9場面・Kenney効果音12用途の候補を記録。探索は落ち着いた楽曲、戦闘は専用曲へ分離する方針。草・雪・石畳・木の足音、木柵破壊、岩・金属衝突、剣、扉の効果音を用途別に分類。現行インスタンス・アクション正本は変更しない。河川・滝・風雨・雷・水泳のループ音源は未検証のため割当禁止。実聴・音量正規化・継ぎ目・Android再生検証後に承認する。`qa/dev2-curated-audio-proposals.test.mjs` 追加。
 
 - **選定候補の試聴UI**: `dev2/objects/audio-management.html` にCC0 BGM9場面・Kenney SFX12用途の試聴を追加。選定JSONの `proposed_not_activated` と `noAutomaticOverrides` を確認し、ライセンスフラグ・音声種別・パスを検証。試聴では割当を変更しない。`qa/dev2-curated-audio-preview.test.mjs` 追加。聴感・ループ継ぎ目・音量・Android実機検証は未完了。
+
+- **割込不具合 2026-12-31**: 音源試聴画面 `renderCurated` の正規表現が二重エスケープでJS構文不正になる問題を修正（`5dcfb953`）。`qa/dev2-audio-inline-syntax.test.mjs` でHTML内ES moduleを `node --check` 検査し再発防止。直前CIはキャンセルであり成功扱いしない。音声実聴・品質評価は未実施。
