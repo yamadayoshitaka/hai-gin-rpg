@@ -76,3 +76,11 @@ test('release gate validates actual index data against raw Git blob SHA and 2D s
  const wrong=Buffer.from(worldBytes);wrong[20]^=1;
  assert.equal(verifyCanonicalRuntimeIndex({world,registry,index,worldBytes:wrong}),false);
 });
+
+
+test('completed ledger entry without evidence is rejected before release',()=>{
+ const ledger=fakeLedger(true).replace('| 01-01-A | gate | A | 完了 | proof |','| 01-01-A | gate | A | 完了 |  |');
+ const result=auditDev2Release({ledger,world,registry:approved(),roads,indexPresent:true,indexVerified:true});
+ assert.equal(result.ready,false);
+ assert.ok(result.reasons.includes('RELEASE_COMPLETION_WITHOUT_EVIDENCE:1'));
+});
