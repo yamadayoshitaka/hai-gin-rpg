@@ -134,3 +134,20 @@ test("release safety: published SHA mismatch",()=>{
 test("release safety: incomplete ledger",()=>{
  const ledger=fakeLedger(true).replace('| 01-01-A | gate | A | 完了 | proof |','| 01-01-A | gate | A | 未監査 | proof |');assert.ok(auditDev2Release({ledger,world,registry:approved(),roads,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_UNVERIFIED_STEPS:699/700'));
 });
+
+test('published SHA contract accepts only exact lowercase 40-byte commit identity',()=>{
+ const ledger=fakeLedger(true),r=approved(),sha='a'.repeat(40);
+ for(const bad of [undefined,null,'',sha.toUpperCase(),sha+'x','0'.repeat(39),'g'.repeat(40)]){
+  const out=auditDev2Release({ledger,world,registry:r,roads,indexPresent:true,indexVerified:true,phase:'published',expectedPublishedSha:bad,actualPublishedSha:bad});
+  assert.ok(out.reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'),String(bad));
+ }
+ assert.equal(auditDev2Release({ledger,world,registry:r,roads,indexPresent:true,indexVerified:true,phase:'published',expectedPublishedSha:sha,actualPublishedSha:sha}).ready,true);
+});
+test('published SHA contract rejects missing actual SHA and mismatched revision',()=>{
+ const ledger=fakeLedger(true),r=approved(),sha='b'.repeat(40);
+ for(const actual of [null,undefined,'',sha.slice(0,39),'c'.repeat(40)]){
+  const out=auditDev2Release({ledger,world,registry:r,roads,indexPresent:true,indexVerified:true,phase:'published',expectedPublishedSha:sha,actualPublishedSha:actual});
+  assert.equal(out.ready,false);
+  assert.ok(out.reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'));
+ }
+});
