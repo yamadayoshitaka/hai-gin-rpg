@@ -7,7 +7,8 @@ export function advanceAvatarPhysics(state,{dt,supportHeight,seaLevel,damagePerS
  const vertical=stepVertical({height:state.y,velocity:state.vy,groundHeight:supportHeight,dt});
  const submerged=vertical.height<seaLevel;
  const entering=submerged&&state.submergedSeconds===0;
- const submergedSeconds=submerged?state.submergedSeconds+dt:0;
+ // Millisecond quantization prevents 600 * 0.05 from falling below 30 s due to IEEE-754 drift.
+ const submergedSeconds=submerged?Math.round((state.submergedSeconds+dt)*1000)/1000:0;
  const diveStartHp=entering?state.hp:submerged?state.diveStartHp:state.hp;
  const vitality=submerged?underwaterVitality({submergedSeconds,hp:diveStartHp,maxHp:state.maxHp,damagePerSecond}):{hp:state.hp,dead:state.hp===0,drowning:false,oxygenRemainingSeconds:25};
  return {...state,y:vertical.height,vy:vertical.velocity,hp:vitality.hp,diveStartHp:submerged?diveStartHp:vitality.hp,submergedSeconds,submerged,landed:vertical.landed,fallSpeedAtImpact:vertical.fallSpeedAtImpact,drowning:vitality.drowning,dead:vitality.dead};
