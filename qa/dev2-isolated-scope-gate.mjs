@@ -14,11 +14,13 @@ const allowed=[
  /^data\/map-studio\/objects\.json$/
 ];
 const protectedLine=/(?:^|\/)(?:mannequin|face-regression|model-jobs)(?:\/|[-.])/i;
+// Map-only commits cannot edit the mannequin upload UI or its pinned private API.
+const protectedModelUi=/^dev2\/(?:character-model-(?:creator\.(?:html|mjs)|preview\.html)|model-creator-api\.mjs|characters\/)/;
 export function auditIsolatedScope(files){
  if(!Array.isArray(files)||!files.length)throw Error('DEV2_SCOPE_NO_CHANGED_FILES');
  const denied=[];
  for(const path of files){
-  if(typeof path!=='string'||!path||path.includes('\\')||path.includes('..')||path.startsWith('/')||protectedLine.test(path)||!allowed.some(re=>re.test(path)))
+  if(typeof path!=='string'||!path||path.includes('\\')||path.includes('..')||path.startsWith('/')||protectedLine.test(path)||protectedModelUi.test(path)||!allowed.some(re=>re.test(path)))
    denied.push(path);
  }
  return denied;
