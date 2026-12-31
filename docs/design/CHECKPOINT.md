@@ -474,3 +474,7 @@
 ## 2026-12-31 不変revision不正JSON拒否CI待機
 - テスト `d2ed5ef9adea542239adda58f28af55781256e7a`、設計 `b598ccec510af335c3534c618a11aa26ebbb404c`、Actions run `52980534287` は確認時点in_progress。417/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 不変revision不正JSON拒否CI合格
+- `d2ed5ef9adea542239adda58f28af55781256e7a`、Actions run `52980534287` / job `164038336301` は `completed/success`。不正JSON時に別revisionへフォールバックしないmock回帰1工程417→418/700。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
