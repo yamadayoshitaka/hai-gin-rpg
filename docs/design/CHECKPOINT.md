@@ -458,3 +458,7 @@
 ## 2026-12-31 3D不変revision読込の不正入力拒否CI待機
 - テスト `49a75be6d992f61fcb7bc26e637f28da3c206914`、設計 `f37d61493642f875ad52e2c9244c7eea23b1221d`、Actions run `52980176583` は確認時点in_progress。415/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 3D不変revision読込の不正入力拒否CI合格
+- `49a75be6d992f61fcb7bc26e637f28da3c206914`、Actions run `52980176583` / job `164037135949` は `completed/success`。不正revision・未登録pathを通信前に拒否するmock回帰1工程415→416/700。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
