@@ -52,7 +52,7 @@ try{
  const stopAudio=()=>{audioGeneration++;if(activeAudio){activeAudio.pause();activeAudio.removeAttribute('src');activeAudio.load();activeAudio=null;}audioStop.disabled=true;audioPlay.disabled=audioClosed;};
  audioPlay.disabled=false;
  audioPlay.onclick=async()=>{
-  const generation=++audioGeneration;audioPlay.disabled=true;
+  const generation=++audioGeneration;audioPlay.disabled=true;audioStop.disabled=false;
   try{
    const [bindings,master]=await Promise.all([load('./instance-audio-bindings.json'),load('./bgm-master.json')]);
    if(audioClosed||generation!==audioGeneration)return;
