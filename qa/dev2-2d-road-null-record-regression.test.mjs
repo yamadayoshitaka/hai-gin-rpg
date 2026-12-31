@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assertRoadTopology} from '../dev2/objects/base-save-transaction.mjs';
+const sectorIds=new Set(['s1','s2']);
+const stages=[{id:'a',sectorId:'s1',x:0,z:0},{id:'b',sectorId:'s2',x:10,z:0}];
+const road={id:'r',fromStageId:'a',toStageId:'b',widthM:4,guardrailPitchM:2,centerline:[{x:0,z:0},{x:10,z:0}]};
+test('registered topology is accepted',()=>assert.equal(assertRoadTopology({stages,roads:[road]},sectorIds).roads,1));
+test('null stage is rejected as invalid topology',()=>assert.throws(()=>assertRoadTopology({stages:[null,...stages],roads:[road]},sectorIds),/道路ステージID/));
+test('null road is rejected as invalid topology',()=>assert.throws(()=>assertRoadTopology({stages,roads:[null]},sectorIds),/道路接続ID/));
+test('null centerline vertex is rejected',()=>assert.throws(()=>assertRoadTopology({stages,roads:[{...road,centerline:[null,{x:10,z:0}]}]},sectorIds),/道路寸法/));
