@@ -16,7 +16,7 @@ permissions:
   contents: read
 concurrency:
   group: dev2-isolated-editor-qa-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   dev2-qa:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
