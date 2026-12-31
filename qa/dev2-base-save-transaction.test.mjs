@@ -246,3 +246,14 @@ test('save rejects 501 edits before any Git write',async()=>{
  await assert.rejects(saveBaseTransaction(args),/1〜500件/);
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
 });
+
+test('malformed canonical JSON aborts 2D save before Git write',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const broken=async(url,opts)=>{
+  calls.push({url,method:opts.method});
+  if(url.includes('/contents/'+WORLD_PATH+'?ref='))return {ok:true,status:200,text:async()=>'{invalid JSON'};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:broken}),SyntaxError);
+ assert.equal(calls.filter(c=>c.method!=='GET').length,0);
+});
