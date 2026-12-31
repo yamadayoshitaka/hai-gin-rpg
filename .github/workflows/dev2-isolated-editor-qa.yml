@@ -229,6 +229,26 @@ jobs:
               await draftPage.locator('#resetDraft').click();
               await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===0&&document.querySelector('#save').disabled,{},{timeout:10000});
               await draftPage.screenshot({path:'browser-smoke-artifacts/synthetic-approved-draft.png'});
+              // HEAD reload checks are local browser/API fixtures; no GitHub writes.
+              await draftPage.locator('#addObject').click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
+              draftPage.once('dialog',dialog=>dialog.dismiss());
+              await draftPage.locator('#reloadHead').click();
+              if(await draftPage.locator('#draftList li').count()!==1||new URL(draftPage.url()).searchParams.has('revision'))
+                throw Error('Dismissed HEAD reload destroyed an unsaved 2D draft');
+              await draftPage.locator('#resetDraft').click();
+              const headRef='https://api.github.com/repos/yamadayoshitaka/hai-gin-rpg/git/ref/heads/dev2-base-editor-20261231';
+              await draftPage.route(headRef,route=>route.fulfill({status:503,json:{message:'Offline GitHub fixture'}}));
+              await draftPage.locator('#reloadHead').click();
+              await draftPage.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('HTTP 503'),{},{timeout:10000});
+              if(new URL(draftPage.url()).searchParams.has('revision'))throw Error('Failed HEAD fetch navigated to a bogus revision');
+              await draftPage.unroute(headRef);
+              const fixtureSha='a'.repeat(40);
+              await draftPage.route(headRef,route=>route.fulfill({status:200,json:{object:{sha:fixtureSha}}}));
+              await Promise.all([
+                draftPage.waitForURL(url=>url.searchParams.get('revision')===fixtureSha&&url.searchParams.get('sector')==='ERD-L-0382',{timeout:10000}),
+                draftPage.locator('#reloadHead').click()
+              ]);
               await draftPage.close();
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
               writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,renderPerf,errors},null,2));
