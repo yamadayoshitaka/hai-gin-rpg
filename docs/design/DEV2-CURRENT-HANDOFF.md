@@ -92,3 +92,5 @@
 - **工程8部分実装**: `dev2/ui/action-effect-runtime.mjs` に登録済みオブジェクトID・アクションID・イベントID・CC0実効果音を照合する独立解決器を追加。`qa/dev2-action-effect-runtime.test.mjs` に正常・未登録・非active・ライセンス不許可・BGM非干渉のテストを追加。アクション正本のID一覧との実結合、管理画面編集、3Dイベント発火、実音声再生は未完了。フィクスチャ音源と未準備の物理音源は使用しない。
 
 - **音源UI回帰修正**: インスタンス切替時に既存BGM選択値を同期。GitHub blob SHA取得不可時はBGM保存を無効化。`qa/dev2-audio-manager-state.test.mjs` 追加。アクション効果音管理UI/実イベント接続は引き続き未完了。最新CI・実機再生は未確認。
+
+- **工程8管理画面監査**: `dev2/objects/audio-management.html` にアクション音源割当の読み取り専用監査を追加。登録オブジェクトID、効果音カタログID、ライセンス・種別を検証し、アクション正本未照合を明示。`qa/dev2-action-effect-audit-ui.test.mjs` 追加。現在 `actionBindings` は空配列なので実割当・編集保存・3D実イベント再生は未完了。マネキン・人物ライン変更なし。
