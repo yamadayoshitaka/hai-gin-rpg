@@ -598,3 +598,28 @@ test('mixed batch rejects a layer3 asset lacking photoreal approval after PBR ed
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('mixed batch rejects infinite local X after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,localX:Infinity}],fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects local Z below margin after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,localZ:0}],fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects rotation greater than full turn after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,rotationY:Math.PI*2+0.01}],fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects scale below minimum after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,scale:0.09}],fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
