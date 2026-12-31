@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: dev2-base-map-isolated-qa-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
