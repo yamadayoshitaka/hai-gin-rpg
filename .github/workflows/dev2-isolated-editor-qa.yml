@@ -128,15 +128,21 @@ jobs:
               await page.locator('a[href="./base-placement-2d.html"]').first().click();
               await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('読込に成功'),{},{timeout:60000});
               await page.selectOption('#sector','ERD-L-0382');
-              // Exercise the actual registered 2D draft editing controls without ever writing to GitHub.
-              await page.locator('#changeSurface').click();
-              await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
-              if(await page.locator('#save').isDisabled())throw Error('2D approved surface draft did not enable save');
-              await page.locator('#resetDraft').click();
-              await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===0&&document.querySelector('#save').disabled,{},{timeout:10000});
-              await page.locator('#addObject').click();
-              await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
-              await page.locator('#resetDraft').click();
+              // Release eligibility is fail-closed: with zero formally approved map assets,
+              // editing must stay disabled. Exercise real drafts only when approved IDs exist.
+              const surfaceCount=await page.locator('#surface option').count();
+              const objectCount=await page.locator('#object option').count();
+              if(surfaceCount){
+                await page.locator('#changeSurface').click();
+                await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
+                if(await page.locator('#save').isDisabled())throw Error('Approved surface draft did not enable save');
+                await page.locator('#resetDraft').click();
+              }else if(await page.locator('#changeSurface').isEnabled())throw Error('Unapproved surface editing was enabled');
+              if(objectCount){
+                await page.locator('#addObject').click();
+                await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
+                await page.locator('#resetDraft').click();
+              }else if(await page.locator('#addObject').isEnabled())throw Error('Unapproved layer-3 editing was enabled');
               await page.waitForFunction(()=>document.querySelectorAll('#draftList li').length===0&&document.querySelector('#save').disabled,{},{timeout:10000});
               if(!(await page.locator('#draftStatus').innerText()).includes('下書き変更なし'))throw Error('Draft reset mutated the saved 2D base');
               await page.screenshot({path:'browser-smoke-artifacts/2d.png'});
