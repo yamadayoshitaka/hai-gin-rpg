@@ -32,12 +32,12 @@ export function assertRoadTopology(roads,sectorIds){
  if(!Array.isArray(roads?.stages)||!Array.isArray(roads?.roads))fail('道路ステージ定義不正');
  const stages=new Map(),roadIds=new Set();
  for(const stage of roads.stages){
-  if(typeof stage.id!=='string'||!stage.id||stages.has(stage.id)||!sectorIds.has(stage.sectorId)||![stage.x,stage.z].every(Number.isFinite))fail('道路ステージID/区画/座標不正');
+  if(typeof stage?.id!=='string'||!stage.id||stages.has(stage.id)||!sectorIds.has(stage.sectorId)||![stage.x,stage.z].every(Number.isFinite))fail('道路ステージID/区画/座標不正');
   stages.set(stage.id,stage);
  }
  for(const road of roads.roads){
-  if(typeof road.id!=='string'||!road.id||roadIds.has(road.id)||!stages.has(road.fromStageId)||!stages.has(road.toStageId)||road.fromStageId===road.toStageId)fail('道路接続ID不正');
-  if(!Number.isFinite(road.widthM)||road.widthM<=0||!Number.isFinite(road.guardrailPitchM)||road.guardrailPitchM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>![p.x,p.z].every(Number.isFinite)))fail('道路寸法/中心線不正');
+  if(typeof road?.id!=='string'||!road.id||roadIds.has(road.id)||!stages.has(road.fromStageId)||!stages.has(road.toStageId)||road.fromStageId===road.toStageId)fail('道路接続ID不正');
+  if(!Number.isFinite(road.widthM)||road.widthM<=0||!Number.isFinite(road.guardrailPitchM)||road.guardrailPitchM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>!p||![p.x,p.z].every(Number.isFinite)))fail('道路寸法/中心線不正');
   const first=road.centerline[0],last=road.centerline.at(-1),from=stages.get(road.fromStageId),to=stages.get(road.toStageId);
   if(first.x!==from.x||first.z!==from.z||last.x!==to.x||last.z!==to.z)fail('道路端点とステージ座標不一致');
   if(road.centerline.some((p,i)=>i>0&&p.x===road.centerline[i-1].x&&p.z===road.centerline[i-1].z))fail('道路中心線に長さ0の区間');
@@ -48,12 +48,13 @@ export function assertRoadTopology(roads,sectorIds){
 export function assertCanonical(world,registry,sectors,roads) {
  if(world?.schemaVersion!=='terrain-layer-stack-v3'||world.basePlacements?.length!==800||sectors?.sectors?.length!==800)fail('800区画正本不一致');
  const ids=new Set(),baseIds=new Set(),placementIds=new Set(),gridCells=new Set(),assets=new Map();
- for(const a of registry?.items||[]){if(!a.id||assets.has(a.id))fail('登録ID不正');assets.set(a.id,a)}
+ for(const a of registry?.items||[]){if(typeof a?.id!=='string'||!a.id||assets.has(a.id))fail('登録ID不正');assets.set(a.id,a)}
+ if(sectors.sectors.some(s=>typeof s?.id!=='string'||!s.id))fail('区画ID不正');
  const sectorIds=new Set(sectors.sectors.map(s=>s.id));
  if(sectorIds.size!==800)fail('区画ID重複');
  let forest=0;
  for(const b of world.basePlacements){
-  if(!sectorIds.has(b.sectorId)||ids.has(b.sectorId)||!b.basePlacementId||baseIds.has(b.basePlacementId))fail('区画ID不一致');
+  if(!sectorIds.has(b.sectorId)||ids.has(b.sectorId)||typeof b.basePlacementId!=='string'||!b.basePlacementId||baseIds.has(b.basePlacementId))fail('区画ID不一致');
   ids.add(b.sectorId);baseIds.add(b.basePlacementId);
   const grid=b.geometry?.gridIndex,size=b.geometry?.sizeM;
   if(!Array.isArray(grid)||grid.length!==2||grid.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))fail('区画形状不正');
@@ -62,8 +63,9 @@ export function assertCanonical(world,registry,sectors,roads) {
   gridCells.add(gridKey);
   if(!assets.has(b.baseDefinitionId)||!same(b.layerStack?.map(x=>x.layer),[1,2,3])||!b.layerStack[2].enabled)fail('ベース三層不正');
   for(const f of Object.values(b.faces||{}))for(const m of f.materials||[])if(!assets.has(m.assetId))fail('未登録面素材');
+  if(b.surfaceObjectPlacements!=null&&!Array.isArray(b.surfaceObjectPlacements))fail('第3層配置配列不正');
   for(const p of b.surfaceObjectPlacements||[]){
-   if(!p.placementId||placementIds.has(p.placementId)||!assets.has(p.assetId))fail('第3層ID不正');
+   if(typeof p?.placementId!=='string'||!p.placementId||placementIds.has(p.placementId)||!assets.has(p.assetId))fail('第3層ID不正');
    placementIds.add(p.placementId);
    if(p.assetId===FOREST)forest++;
   }
