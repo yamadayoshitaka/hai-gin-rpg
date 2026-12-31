@@ -118,10 +118,14 @@ export function applyOperations(world,registry,sectors,roads,operations) {
 // Derived metadata only. It never introduces placements and is regenerated atomically on save.
 export function buildRuntimeIndex(world,registry,worldBlobSha) {
  if(!SHA_RE.test(worldBlobSha))fail('正本SHA不正');
+ if(!Array.isArray(registry?.items)||registry.items.some(a=>typeof a?.id!=='string'||!a.id.trim())||new Set(registry.items.map(a=>a.id)).size!==registry.items.length)fail('3D索引の登録マスタ不正');
  const items=new Map(registry.items.map(a=>[a.id,a]));
- const placementIds=new Set();
+ const placementIds=new Set(),baseIds=new Set();
  if(world?.basePlacements?.length!==800||new Set(world.basePlacements.map(b=>b.sectorId)).size!==800)fail('3D索引の800区画正本不正');
  return {schema:'dev2-base-runtime-index-v1',source:WORLD_PATH,worldBlobSha,sectors:world.basePlacements.map(b=>{
+  if(typeof b.basePlacementId!=='string'||!b.basePlacementId.trim()||baseIds.has(b.basePlacementId)||!items.has(b.baseDefinitionId))fail('3D索引のベース登録ID重複・欠落');
+  baseIds.add(b.basePlacementId);
+  if(!b.faces||typeof b.faces!=='object'||Object.values(b.faces).some(face=>!Array.isArray(face?.materials)||face.materials.some(m=>!items.has(m?.assetId))))fail('3D索引の面素材登録不正');
   const groups=new Map();
   for(const p of b.surfaceObjectPlacements){
    if(typeof p.placementId!=='string'||!p.placementId.trim()||placementIds.has(p.placementId))fail('第3層配置ID重複・欠落: '+p.placementId);
