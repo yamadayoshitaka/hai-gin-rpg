@@ -5,15 +5,16 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
  const next=structuredClone(bindings);
  if(!master?.tracks?.some(t=>t.id===bgmId&&t.licenseVerified===true&&t.commercialUse===true&&t.redistributionAllowed===true))throw Error('未承認・未登録BGM');
  const instances=[next.continent,...next.stages,...next.objectInstances];
- const target=instances.find(x=>x?.instanceId===instanceId);
- if(!target)throw Error('未登録インスタンス');
+ const matches=instances.filter(x=>x?.instanceId===instanceId);
+ if(matches.length!==1)throw Error(matches.length?'インスタンスID重複':'未登録インスタンス');
+ const target=matches[0];
  target.bgmId=bgmId;
  return next;
 }
 export function assignSectorStage(bindings,sectorId,stageInstanceId,knownSectorIds){
  const next=structuredClone(bindings);
  if(!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
- if(!next.stages.some(x=>x.instanceId===stageInstanceId&&x.kind==='stage'))throw Error('未登録ステージ');
+ if(next.stages.filter(x=>x.instanceId===stageInstanceId&&x.kind==='stage').length!==1)throw Error('未登録または重複ステージ');
  if(!next.sectorStages||typeof next.sectorStages!=='object'||Array.isArray(next.sectorStages))next.sectorStages={};
  next.sectorStages[sectorId]=stageInstanceId;
  return next;
