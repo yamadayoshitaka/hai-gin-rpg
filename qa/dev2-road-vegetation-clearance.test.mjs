@@ -115,6 +115,6 @@ test('rejects pathological spatial-index allocations and unbounded query radii',
 });
 
 test('limits aggregate spatial index size across individually valid segments',()=>{
- const roads=Array.from({length:5},(_,i)=>({id:'wide-'+i,widthM:1200,guardrailPitchM:2.4,centerline:[{x:i*2000,z:0},{x:i*2000+1200,z:0}]}));
+ const roads=Array.from({length:5},(_,i)=>({id:'wide-'+i,widthM:300,guardrailPitchM:2.4,centerline:[{x:i*2000,z:0},{x:i*2000+500,z:0}]}));
  assert.throws(()=>createRoadVegetationClearance({coordinateSystem:'WORLD_XZ_METERS',roads},{cellSizeM:1}),/ROAD_CLEARANCE_INDEX_BUDGET/);
 });
