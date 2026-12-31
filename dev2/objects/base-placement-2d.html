@@ -172,6 +172,7 @@ function drawDetail(){
   const x=(p.x-gx*sx)/sx*512,z=(p.z-gz*sz)/sz*512;
   if(x<0||x>512||z<0||z>512)continue;
   d.beginPath();d.arc(x,z,Math.max(2,Math.min(7,2+Math.log2(p.countCandidates||1))),0,Math.PI*2);d.fill();
+  if(editing?.placementId===p.placementId){d.strokeStyle='#ff9382';d.lineWidth=2;d.stroke();}
  }
  const x=Number($('localX').value),z=Number($('localZ').value);
  if(Number.isFinite(x)&&Number.isFinite(z)){
@@ -182,9 +183,23 @@ function drawDetail(){
 $('detail').onpointerdown=e=>{
  if(saving)return;
  const r=$('detail').getBoundingClientRect(),b=draftBases.get(selected),[sx,sz]=b.geometry.sizeM;
- $('localX').value=Math.max(.1,Math.min(sx-.1,(e.clientX-r.left)/r.width*sx)).toFixed(1);
- $('localZ').value=Math.max(.1,Math.min(sz-.1,(e.clientY-r.top)/r.height*sz)).toFixed(1);
- drawDetail();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加・変更で下書きに反映します。';
+ const localX=Math.max(.1,Math.min(sx-.1,(e.clientX-r.left)/r.width*sx));
+ const localZ=Math.max(.1,Math.min(sz-.1,(e.clientY-r.top)/r.height*sz));
+ const nearest=(b.surfaceObjectPlacements||[]).filter(p=>canEdit(p,objects.get(p.assetId))&&Number.isFinite(p.x)&&Number.isFinite(p.z)).map(p=>({p,d:Math.hypot((p.x-b.geometry.gridIndex[0]*sx-localX)/sx*512,(p.z-b.geometry.gridIndex[1]*sz-localZ)/sz*512)})).sort((a,b)=>a.d-b.d)[0];
+ if(nearest&&nearest.d<=12){
+  editing=nearest.p;
+  $('localX').value=(editing.x-b.geometry.gridIndex[0]*sx).toFixed(1);
+  $('localZ').value=(editing.z-b.geometry.gridIndex[1]*sz).toFixed(1);
+  $('scale').value=editing.scale??1;
+  $('rotation').value=((editing.rotationY??0)*180/Math.PI).toFixed(1);
+  refreshDraft();drawDetail();
+  $('draftStatus').textContent='登録配置を選択しました。座標を変更し「選択配置を変更」で下書きに反映します。';
+  return;
+ }
+ editing=null;refreshDraft();
+ $('localX').value=localX.toFixed(1);
+ $('localZ').value=localZ.toFixed(1);
+ drawDetail();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加ボタンで下書きに反映します。';
 };
 for(const id of ['localX','localZ'])$(id).addEventListener('input',drawDetail);
 $('sector').onchange=e=>{selected=e.target.value;editing=null;lastSelectedSector=null;render()};
