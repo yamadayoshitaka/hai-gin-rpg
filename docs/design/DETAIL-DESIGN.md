@@ -1,8 +1,28 @@
 # 現行設計の読み方（2026-12-31整理）
 
+## 2026-12-31 DEV2マップ⇔人物生成バッチの非干渉契約（331→335/700）
+
+### 原因
+メニューの「人物モデル作成」は顔画像をPrivateリポジトリ`yamadayoshitaka/hai-gin-rpg-model-jobs`へ送ってGLBを生成する設計だったが、2026-12-31時点でPrivate repoはREADMEだけで、`model-create.yml`と共通GLB private Releaseが存在せず、`connect()`でfail-closedとなる状態だった。DEV2のマップ開発と将来の顔回帰バッチの改修が混在しないよう、コード・データ・CIの境界を固定する。
+
+### 実装・変更
+- Private `hai-gin-rpg-model-jobs/main`: `model_job.py`、`model_accuracy_policy.py`（`FIT_POLICY_VERSION=private-visible-contour-v1`、5回×100候補、入力をコピーして無破壊で処理）、`test_model_job.py`、`test_accuracy_policy.py`、`test_isolation.py`、`model-create.yml`、`model-worker-qa.yml`、READMEを追加。モデル実行は**workflow_dispatchのみ**、Private Releaseの依頼1件を検証して処理し、生成データは専用private job releaseと`model-data/<job_id>`へ保管。マップ正本/旧DEV/マネキン原本を更新しない。
+- エンジンは既存の検証済みコミット`17004b6ac882340f3015f41182e2df24be8df4bd`を**読み取り専用・不変SHA**で取り込む。DEV2を更新してもモデル生成エンジンは変わらない。今後の精度改修はPrivate側`model_accuracy_policy.py`・`model_job.py`に限定。深部のエンジン修正が必要になればPrivate側へ依存コードを移植し、マップ側には書かない。
+- マップ隔離ブランチ`dev2-base-editor-20261231`の`qa/dev2-isolated-scope-gate.mjs`に人物メニュー/送信API/`dev2/characters/`を変更禁止する保護を追加。`qa/dev2-model-worker-isolation.test.mjs`で固定Private APIと認証拒否、人物UI変更拒否を検証。マップの2D/3D正本データ・人物UI本体には変更なし。
+- 変更SHA：Private worker `1ce6b1f`、Private workflow `6ff6cc4`、Private policy `53239e7`、map guard `4530c8a`、map contract test `d62e533`、台帳 `6cfd48b`。
+
+### 検証
+- Private worker単体・隔離CI `52955766039` **success**。マップNode `52955450147`、Chromium `52955450149` **success**。異なるCIでコード/データを保護。
+- 実GLB生成は**未検証**。Privateの`sr-common-v10` release（`SILVER_REIGN_V10_editable_common.glb`, 170223864 byte, SHA256 `9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c`）が未登録のため`GithubJobs.connect()`は接続を拒否する。勝手な代替モデル/原画/承認値を作らない。
+- 商用ライセンス、見た目の正式品質、人物共通ボーン/アクション、実機Pixel 8a、マップ統合・正式公開は別工程。元のPrivate共通GLBは変更しない。
+
+### 公開・未解決
+独立バッチとCIは追加されたが、**公開・DEV2統合は保留**。Private共通GLBを原本SHA検証付きで用意後、画像→worker→生成GLB→3Dプレビュー→登録候補の実往復を検証する。作業単位は**335/700**（残365）。
+
+
 ## 2026-12-31 DEV2隔離ライン最新監査 — 700作業単位（旧記述より優先）
 
-- 実績台帳の正本: `docs/design/DEV2-700-WORK-LEDGER.md`、**331/700完了（2026-12-31最新監査時）**。完了は成果物＋成功CIを確認した単位のみ。未実施・品質未合格・実機未検証を完了と扱わない。
+- 実績台帳の正本: `docs/design/DEV2-700-WORK-LEDGER.md`、**335/700完了（2026-12-31最新監査時）**。完了は成果物＋成功CIを確認した単位のみ。未実施・品質未合格・実機未検証を完了と扱わない。
 - 変更対象: `dev2-base-editor-20261231` のみ。旧DEV/STAGE/PROD/MAIN/OWおよび並行マネキン資産は変更しない。隔離スコープを`qa/dev2-isolated-scope-gate.mjs`とChromium CIで機械的に検査。マスタ`src/dev2/object-master.mjs`は許可、別ラインのマネキン変更は拒否。
 - 正本3D: `base-3d.html` が保存済み2D区画の第1層地形・第2層登録PBR・第3層登録InstancedMesh/GLB・105道路とガードレールを読み込む。旧歩行ビューアーの機能復帰を意味しない。正本外の直接配置は禁止。
 - LOD: 登録葉/草の交差面を距離180/480mで近・中・遠の3段階にし、幹と主面は保持。`layer3VisiblePlanes`等で実ブラウザの遠景描画面数減少を確認。Android実機FPS/発熱/メモリ品質は未受入。
