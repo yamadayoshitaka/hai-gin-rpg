@@ -20,7 +20,8 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: dev2-branch-pages
+  # Shared with MAIN's Pages publisher to prevent two uploads racing and erasing DEV2 routes.
+  group: pages
   cancel-in-progress: false
 jobs:
   publish:
