@@ -117,7 +117,7 @@ const base64Utf8 = content=>{
  for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
  return btoa(s);
 };
-export async function saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,operations,fetchImpl=fetch}) {
+export async function saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations,fetchImpl=fetch}) {
  if(typeof token!=='string'||!token.trim()||!Array.isArray(operations)||!operations.length)fail('認証と保存操作が必要');
  // Only the fixed repository origin and branch are writable, regardless of any user input.
  const apiPrefix='https://api.github.com/repos/'+REPO;
@@ -132,7 +132,7 @@ export async function saveBaseTransaction({token,expectedWorldDigest,expectedReg
  const [commit,worldText,registryText,sectorsText,roadsText]=await Promise.all([api('/git/commits/'+head),raw(WORLD_PATH),raw(REGISTRY_PATH),raw(SECTORS_PATH),raw(ROADS_PATH)]);
  if(!SHA_RE.test(commit.tree?.sha||''))fail('HEADツリー不明');
  const world=JSON.parse(worldText),registry=JSON.parse(registryText),sectors=JSON.parse(sectorsText),roads=JSON.parse(roadsText);
- if(await digestJSON(world)!==expectedWorldDigest||await digestJSON(registry)!==expectedRegistryDigest)fail('読み込み後に正本/マスタが変更されました。再読込してください。');
+ if(await digestJSON(world)!==expectedWorldDigest||await digestJSON(registry)!==expectedRegistryDigest||await digestJSON(sectors)!==expectedSectorsDigest||await digestJSON(roads)!==expectedRoadsDigest)fail('読み込み後に正本/マスタ/区画/道路が変更されました。再読込してください。');
  const next=applyOperations(world,registry,sectors,roads,operations);
  if(same(world,next))fail('変更なし');
  const worldJSON=JSON.stringify(next,null,2)+'\n',worldSha=await gitBlobSha(worldJSON);
