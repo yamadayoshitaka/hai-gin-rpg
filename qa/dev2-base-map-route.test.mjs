@@ -109,3 +109,10 @@ test('2D sector selector uses all canonical 800 sectors and redraws the selected
  assert.equal(new Set(sectors.map(s=>s.id)).size,800);
  assert.deepEqual(new Set(sectors.map(s=>s.id)),new Set(bases.map(b=>b.sectorId)));
 });
+
+test('2D sector deep link rejects unknown sector instead of silently editing first sector',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ assert.match(editor,/const sectorParam=new URLSearchParams\(location\.search\)\.get\('sector'\)/);
+ assert.match(editor,/if\(sectorParam&&!bases\.has\(sectorParam\)\)throw Error\('URL指定区画が800区画正本に存在しません: '\+sectorParam\)/);
+ assert.match(editor,/\$\('sector'\)\.onchange=e=>\{selected=e\.target\.value;editing=null;lastSelectedSector=null;render\(\)\}/);
+});
