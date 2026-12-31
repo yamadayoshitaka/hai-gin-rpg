@@ -13,3 +13,8 @@ test('rejects stale stage and sector bindings instead of silently falling back',
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:{s3:'coast-stage'}}}),/unregistered sector binding/);
  assert.throws(()=>resolveSectorBgm({...args,sectorId:'s3',bindings}),/unregistered sector/);
 });
+
+test('action sound effects do not invalidate the BGM-only music catalog',()=>{
+ const withEffects={...bindings,actionBindings:[{objectId:'rock',actionId:'break',soundEvents:{impact:'kenney_rpg_impact'}}]};
+ assert.equal(resolveSectorBgm({bindings:withEffects,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
+});
