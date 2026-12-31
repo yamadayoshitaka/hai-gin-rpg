@@ -214,3 +214,16 @@ test('3D BGM recovers controls on media load error and unexpected end',()=>{
  assert.match(source,/音源読込失敗/);
  assert.match(source,/音源再生終了/);
 });
+
+test('HD PBR sampler avoids a temporary octave array for each pixel',()=>{
+ const source=html('dev2/ui/terrain-hd-pbr.mjs');
+ assert.doesNotMatch(source,/octaves\.map\(fn=>fn\(u,v\)\)/);
+ assert.match(source,/const a=octaves\[0\]\(u,v\),b=octaves\[1\]\(u,v\)/);
+});
+test('guardrail instancing uses one grouped pass over registered road placements',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/const railsByAsset=new Map\(\)/);
+ assert.match(source,/for\(const rail of roads\.rails\)/);
+ assert.match(source,/\.\.\.\[\.\.\.railsByAsset\]\.map\(\(\[id,sites\]\)=>async\(\)=>\{/);
+ assert.doesNotMatch(source,/roads\.rails\.filter\(r=>r\.id===id\)/);
+});
