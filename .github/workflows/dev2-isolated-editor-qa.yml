@@ -89,6 +89,12 @@ jobs:
               if(data.runtimeIndexVerified!=='true')throw Error('3D preview did not verify the canonical runtime index');
               if(!data.baseId)throw Error('3D preview did not resolve the saved base placement');
               await page.screenshot({path:'browser-smoke-artifacts/3d.png'});
+              await page.locator('#playBgm').click();
+              await page.waitForFunction(()=>document.querySelector('#audioStatus')?.textContent.startsWith('再生中:'),{},{timeout:45000});
+              const playing=await page.evaluate(()=>document.querySelector('#audioStatus')?.textContent);
+              if(!playing.includes('BGM_'))throw Error('Registered BGM did not resolve to a playable track');
+              await page.locator('#stopBgm').click();
+              await page.waitForFunction(()=>document.querySelector('#stopBgm')?.disabled===true,{},{timeout:10000});
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
               writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,errors},null,2));
             } catch(error) {
