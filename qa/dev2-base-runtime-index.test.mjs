@@ -45,3 +45,26 @@ test('3D viewer refuses missing or stale runtime index for both live HEAD and im
  assert.doesNotMatch(html,/runtimeIndexVerified='not-generated'/);
  assert.match(html,/root\.dataset\.runtimeIndexVerified='true'/);
 });
+
+test('runtime index rejects duplicate sector identity and missing sectors before producing a 3D snapshot',()=>{
+ const duplicate=structuredClone(world);
+ duplicate.basePlacements[1].sectorId=duplicate.basePlacements[0].sectorId;
+ assert.throws(()=>buildRuntimeIndex(duplicate,registry,worldSha),/800区画正本不正/);
+ const missing=structuredClone(world);
+ missing.basePlacements.pop();
+ assert.throws(()=>buildRuntimeIndex(missing,registry,worldSha),/800区画正本不正/);
+});
+
+test('runtime index rejects invalid instance candidate counts and unknown registered IDs',()=>{
+ const base=world.basePlacements.find(s=>s.surfaceObjectPlacements.length);
+ assert.ok(base,'existing 2D source must contain a registered placement');
+ for(const count of [0,-1,1.5,10001,NaN]){
+  const altered=structuredClone(world);
+  const target=altered.basePlacements.find(s=>s.sectorId===base.sectorId).surfaceObjectPlacements[0];
+  target.countCandidates=count;
+  assert.throws(()=>buildRuntimeIndex(altered,registry,worldSha),/最適化対象不正/);
+ }
+ const altered=structuredClone(world);
+ altered.basePlacements.find(s=>s.sectorId===base.sectorId).surfaceObjectPlacements[0].assetId='UNKNOWN_UNREGISTERED';
+ assert.throws(()=>buildRuntimeIndex(altered,registry,worldSha),/最適化対象不正/);
+});
