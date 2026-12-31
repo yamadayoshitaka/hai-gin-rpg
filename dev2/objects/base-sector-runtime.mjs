@@ -123,9 +123,10 @@ export function compileSectorRoads({base,items,network,terrain,world}){
  const positions=[],uvs=[],indices=[],rails=[],roadIds=new Set();
  for(const road of network.roads){
   const item=byId.get(road.guardrailAssetId),pitch=road.guardrailPitchM;
-  if(!placementEligible(item)||!(pitch>0)||!(road.widthM>0)||!Array.isArray(road.centerline)||road.centerline.length<2||!road.centerline.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))throw Error('登録街道・ガードレール不正: '+road.id);
+  if(!placementEligible(item)||!Number.isFinite(pitch)||pitch<=0||!Number.isFinite(road.widthM)||road.widthM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||!road.centerline.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.z)))throw Error('登録街道・ガードレール不正: '+road.id);
   for(let k=1;k<road.centerline.length;k++){
    const a=road.centerline[k-1],b=road.centerline[k],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+   if(!Number.isFinite(len)||len/pitch>100000||len/8>100000)throw Error('街道生成負荷上限超過: '+road.id);
    if(len<.01)continue;
    const nx=-dz/len*road.widthM/2,nz=dx/len*road.widthM/2;
    if(Math.max(a.x,b.x)+Math.abs(nx)*1.22<x0||Math.min(a.x,b.x)-Math.abs(nx)*1.22>x1||Math.max(a.z,b.z)+Math.abs(nz)*1.22<z0||Math.min(a.z,b.z)-Math.abs(nz)*1.22>z1)continue;
