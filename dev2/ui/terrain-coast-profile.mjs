@@ -11,8 +11,10 @@ export function classifyCoastalTerrain(sampleHeight, seaLevel, x, z, {probeM=1, 
  const dx=(east-west)/(2*probeM),dz=(south-north)/(2*probeM);
  if(!Number.isFinite(dx)||!Number.isFinite(dz))throw Error('invalid coastline gradient');
  const slopeDeg=Math.atan(Math.hypot(dx,dz))*180/Math.PI;
+ const depth=seaLevel-h;
+ if(!Number.isFinite(depth))throw Error('invalid coastline water depth');
  const underwater=h<seaLevel;
- return {heightM:h,waterDepthM:Math.max(0,seaLevel-h),underwater,slopeDeg,
+ return {heightM:h,waterDepthM:Math.max(0,depth),underwater,slopeDeg,
    supportSurface:'terrain_layer_1',walkable:slopeDeg<=walkableMaxSlopeDeg,
    coastlineTransition: [east,west,south,north].some(v=>(v<seaLevel)!==underwater)};
 }
