@@ -47,3 +47,11 @@ test('3D action effects stop when hidden and stay gated until foreground',()=>{
  assert.ok(html.includes('shouldPlay:()=>!document.hidden'));
  assert.ok(html.includes('pendingActionEvents.length=0;actionAudioBridge?.stopAll()'));
 });
+
+test('static 3D sector review renders on demand, not every animation frame while idle',()=>{
+ assert.match(html,/function scheduleRender\(\)/);
+ assert.match(html,/if\(renderPending\|\|document.hidden\)return/);
+ assert.match(html,/renderer\.setSize\(w,h,false\);scheduleRender\(\)/);
+ assert.match(html,/if\(!document.hidden\)scheduleRender\(\)/);
+ assert.doesNotMatch(html,/function render\(\)\{frame=requestAnimationFrame\(render\)/);
+});
