@@ -116,3 +116,5 @@
 - **音源実体のCI検査**: `qa/dev2-curated-audio-media.test.mjs` を追加（`99e73612`）。選定候補BGMとSFXのファイル存在、256byte超、OGG/MP3ヘッダー、Git LFSポインタ誤認を検査。音質・音量・ループ継ぎ目・Android実機は対象外で、CI成功確認前は合格としない。
 
 - **音源検査・試聴負荷の追加改善**: `qa/dev2-curated-audio-media.test.mjs` は音源全体をメモリに展開せず12バイトのみ読み込む方式に変更（`ca4be2a7`）。`dev2/objects/audio-management.html` は試聴切替時に既存srcを解除しload()で読み込みを破棄してから次の音源を指定（`cf98b5fa`）。CI・ブラウザ・実機の結果は未確認。
+
+- **3DビューアBGM競合修正**: `dev2/objects/base-3d.html` に世代番号による遅延再生抑止、停止・pagehide時のリソース解放、承認済み音源パス検査、音量0.65を追加（`1e0c3ec0`）。`qa/dev2-3d-bgm-lifecycle.test.mjs` にHTML内JS構文と中断ガードの回帰検査追加（`2693c1da`）。CI・ブラウザ・Androidでの実動作は未確認。
