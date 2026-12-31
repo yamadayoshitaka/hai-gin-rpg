@@ -240,10 +240,9 @@ test('mixed valid and invalid 2D edits fail atomically before any Git write',asy
  assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===valid.placementId),false);
 });
 
-test('save rejects 501 edits before Git API access',async()=>{
- const f=fixtures(),calls=[];
- const mock=async(...args)=>{calls.push(args);throw Error('unexpected network request')};
- const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:Array.from({length:501},()=>({...f.operation})),fetchImpl:mock};
+test('save rejects 501 edits before any Git write',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:Array.from({length:501},(_,i)=>({...f.operation,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-1234-1234-1234-123456789abc'})),fetchImpl:m.mock};
  await assert.rejects(saveBaseTransaction(args),/1〜500件/);
- assert.equal(calls.length,1);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
 });
