@@ -26,3 +26,11 @@ test('3D action audio does not repeatedly fetch empty bindings',()=>{
  assert.ok(html.includes('actionAudioUnavailable=true;return'));
  assert.ok(html.includes('actionAudioBridge?.dispose()'));
 });
+
+test('3D viewer wires registered action audio without synthetic gameplay events',()=>{
+ assert.ok(html.includes("import {attachRegisteredActionAudio} from '../ui/registered-action-audio-bridge.mjs'"));
+ assert.ok(html.includes("window.addEventListener('dev2:action-event',handleRegisteredAction)"));
+ assert.ok(html.includes('actionAudioClosed=true;window.removeEventListener'));
+ assert.ok(html.includes('if(actionAudioClosed)return;'));
+ assert.ok(!html.includes("canvas.addEventListener('click',()=>window.dispatchEvent"));
+});
