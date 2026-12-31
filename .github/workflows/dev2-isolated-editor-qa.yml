@@ -185,6 +185,42 @@ jobs:
               if(!playing.includes('BGM_'))throw Error('Registered BGM did not resolve to a playable track');
               await page.locator('#stopBgm').click();
               await page.waitForFunction(()=>document.querySelector('#stopBgm')?.disabled===true,{},{timeout:10000});
+              // Synthetic, memory-only approved fixtures validate the edit UI. Never alter
+              // Git, the actual shared master, registered approvals or saved 2D data.
+              const draftPage=await browser.newPage({viewport:{width:1280,height:900}});
+              draftPage.on('pageerror',error=>errors.push('synthetic draft: '+error.message));
+              await draftPage.route('**/dev2/objects/registry.json*',async route=>{
+                const response=await route.fetch(),master=await response.json();
+                for(const id of ['ERD_SURFACE_SAND','ERD_GRASS_TUFT_INSTANCED_V1']){
+                  const item=master.items.find(x=>x.id===id);
+                  if(!item)throw Error('Synthetic draft fixture lacks registered asset '+id);
+                  item.placementReady=true;item.approved=true;item.photorealApproved=true;
+                }
+                await route.fulfill({response,json:master});
+              });
+              await draftPage.goto(origin+'/dev2/objects/base-placement-2d.html?sector=ERD-L-0382');
+              await draftPage.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('読込に成功'),{},{timeout:60000});
+              await draftPage.selectOption('#surface','ERD_SURFACE_SAND');
+              await draftPage.locator('#changeSurface').click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
+              if(await draftPage.locator('#save').isDisabled())throw Error('Synthetic approved surface draft did not enable save');
+              await draftPage.locator('#resetDraft').click();
+              await draftPage.selectOption('#object','ERD_GRASS_TUFT_INSTANCED_V1');
+              await draftPage.locator('#localX').fill('144');
+              await draftPage.locator('#localZ').fill('134');
+              await draftPage.locator('#addObject').click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===1,{},{timeout:10000});
+              const placedDraft=draftPage.locator('#placed li').filter({hasText:'ERD_GRASS_TUFT_INSTANCED_V1'});
+              await placedDraft.getByRole('button',{name:'座標編集'}).click();
+              await draftPage.locator('#scale').fill('1.2');
+              await draftPage.locator('#updateObject').click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===2,{},{timeout:10000});
+              await placedDraft.getByRole('button',{name:'削除下書き'}).click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===3,{},{timeout:10000});
+              await draftPage.locator('#resetDraft').click();
+              await draftPage.waitForFunction(()=>document.querySelectorAll('#draftList li').length===0&&document.querySelector('#save').disabled,{},{timeout:10000});
+              await draftPage.screenshot({path:'browser-smoke-artifacts/synthetic-approved-draft.png'});
+              await draftPage.close();
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
               writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,errors},null,2));
             } catch(error) {
