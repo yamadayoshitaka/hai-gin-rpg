@@ -95,3 +95,11 @@ test('positive canopy radius expands clearance across spatial index cells withou
  assert.throws(()=>gate.isExcluded(50,12,Infinity),/INVALID_TREE_CLEARANCE_POINT/);
  assert.throws(()=>gate.isExcluded(50,12,-1),/INVALID_TREE_CLEARANCE_POINT/);
 });
+
+test('rejects infinite road dimensions and coordinate overflow before building the spatial index',()=>{
+ const make=(widthM,guardrailPitchM,a,b)=>({coordinateSystem:'WORLD_XZ_METERS',roads:[{id:'edge',widthM,guardrailPitchM,centerline:[a,b]}]});
+ const a={x:0,z:0},b={x:20,z:0};
+ assert.throws(()=>createRoadVegetationClearance(make(Infinity,2.4,a,b)),/INVALID_REGISTERED_ROAD/);
+ assert.throws(()=>createRoadVegetationClearance(make(4,Infinity,a,b)),/INVALID_REGISTERED_ROAD/);
+ assert.throws(()=>createRoadVegetationClearance(make(4,2.4,{x:-1e308,z:0},{x:1e308,z:0})),/INVALID_ROAD_COORDINATE/);
+});
