@@ -19,7 +19,7 @@ const params=new URLSearchParams(location.search),sector=params.get('sector'),re
 const rawPath=path=>'https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+path;
 const load=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
 const objectPath=path=>{const value=path?.replace(/^dev2-modules\/objects\//,'');if(!value||value.includes('..')||!/^[\w./-]+$/.test(value))throw Error('登録アセットパス不正');return revision?rawPath('dev2/objects/'+value):'./'+value;};
-let renderer,frame,scene;
+let renderer,frame,scene,renderDisposed=false;
 try{
  if(revision&&!SHA_RE.test(revision))throw Error('保存コミットSHA不正');
  const canonical=(local,path)=>revision?readRevisionJSON(revision,path):load(local);
@@ -181,7 +181,7 @@ try{
  }
  scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
- let renderPending=false,renderDisposed=false;
+ let renderPending=false;
  function scheduleRender(){if(renderDisposed||renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;if(!renderDisposed&&!document.hidden)renderer.render(scene,camera)})}
  function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
  updateCamera();
