@@ -135,9 +135,9 @@ test('2D save refuses overflowing world coordinates despite finite grid inputs',
  const f=fixtures();
  const world=structuredClone(f.world);
  world.basePlacements[41].geometry.gridIndex=[Number.MAX_SAFE_INTEGER,0];
- assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/配置ワールド座標が安全範囲外/);
+ assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/区画ベース座標が40×20範囲外/);
  world.basePlacements[41].geometry.gridIndex=[0,Number.MAX_SAFE_INTEGER];
- assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/配置ワールド座標が安全範囲外/);
+ assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/区画ベース座標が40×20範囲外/);
 });
 
 test('canonical save rejects malformed geometry in any of 800 sectors',()=>{
@@ -952,6 +952,7 @@ test('canonical 800-sector plan indices must match each saved base grid coordina
  f.sectors.sectors.forEach((s,i)=>{s.index=[i%40,Math.floor(i/40)]});
  assert.doesNotThrow(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));
  f.sectors.sectors[41].index=[2,1];
+ f.sectors.sectors[42].index=[1,1];
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画とベース座標不一致/);
 });
 test('canonical sector grid plan rejects duplicated and out-of-bounds indices',()=>{
