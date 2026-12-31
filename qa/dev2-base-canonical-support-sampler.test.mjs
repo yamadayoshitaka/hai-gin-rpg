@@ -39,12 +39,11 @@ test('malformed grid dimensions, index arity and coordinate overflow are rejecte
  }
 });
 
-test('local-to-world addition overflow fails before terrain sampling',()=>{
+test('huge world bounds fail before calling the terrain sampler',()=>{
  let calls=0;
  const hugeWorld={columns:2,rows:2,sectorSize:1e308};
  const hugeSector={geometry:{gridIndex:[1,1]}};
  const hugeTerrain={seaLevel:0,height:()=>{calls++;return 0;}};
- const sampler=createCanonicalSupportSampler({terrain:hugeTerrain,world:hugeWorld,sector:hugeSector});
- assert.throws(()=>sampler.supportAt(1e308,1e308),/canonical world coordinates invalid/);
+ assert.throws(()=>createCanonicalSupportSampler({terrain:hugeTerrain,world:hugeWorld,sector:hugeSector}),/invalid canonical sector geometry/);
  assert.equal(calls,0);
 });
