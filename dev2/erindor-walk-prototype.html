@@ -18,6 +18,7 @@ import {stepWaterVitals} from './ui/water-vitals.mjs';
 import {stepDive} from './ui/terrain-dive.mjs';
 import {swimFaceState} from './ui/swim-face-clearance.mjs';
 import {selectSwimMotion} from './ui/swim-motion-selection.mjs';
+import {createRoadVegetationClearance} from './ui/road-vegetation-clearance.mjs';
 import {validateBasePlacements} from './objects/map-tiles/common-terrain-base/layer-placement-contract.mjs';
 import {createLayer3ContactRuntime} from './objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs';
 import {buildCandidateClips} from './ui/animation-master-clip-builder.mjs';
@@ -285,12 +286,16 @@ const chunk=8,segments=8,chunks=[];let terrainBuildError='';async function build
 const seaMesh=new THREE.Mesh(new THREE.PlaneGeometry(cols*size,rows*size),new THREE.MeshStandardMaterial({color:0x357b91,roughness:.28,metalness:.08,transparent:true,opacity:.83,depthWrite:false,side:THREE.DoubleSide}));
 seaMesh.rotation.x=-Math.PI/2;seaMesh.position.set(cols*size/2,seaLevel,rows*size/2);scene.add(seaMesh);
 
+// 2D road network is one shared canonical fetch for road mesh, forest clearing and collision.
+// No separate road map or synthetic/manual tree positions are allowed.
+const canonicalRoadNetworkPromise=fetch('./erindor-stage-road-network.json',{cache:'no-store'}).then(async response=>{
+ if(!response.ok)throw Error('街道ネットワーク取得失敗: '+response.status);
+ return response.json();
+});
 // Registered stage-road network is a 2D-authored overlay on the shared terrain base.
 // Its registered PBR material is layer 2; geometry follows canonical height, without replacing layer 1 or layer 3.
 async function buildRegisteredRoads(){
- const response=await fetch('./erindor-stage-road-network.json',{cache:'no-store'});
- if(!response.ok)throw Error('街道ネットワーク取得失敗: '+response.status);
- const network=await response.json();
+ const network=await canonicalRoadNetworkPromise;
  if(network.coordinateSystem!=='WORLD_XZ_METERS'||!Array.isArray(network.roads))throw Error('街道正本形式不一致');
  const positions=[],uvs=[],indices=[];
  const roadBaseIndex=new Map(bases.basePlacements.map(base=>[base.geometry.gridIndex.join(':'),base]));
@@ -404,8 +409,9 @@ const baseLayer3Contact=createLayer3ContactRuntime();
 let guardrailStreamContact=createLayer3ContactRuntime(),guardrailStreamRefresh=()=>{};
 async function buildRegisteredVegetation(){
  const eligible=new Map(registryItems.filter(item=>item.placementReady&&(item.temporaryApproval||item.approved)).map(item=>[item.id,item]));
+ const roadClearance=createRoadVegetationClearance(await canonicalRoadNetworkPromise);
  const groups=new Map(),loader=new GLTFLoader(),modelCache=new Map();
- const placementStats={candidates:0,accepted:0,rejectedWater:0,rejectedSlope:0};
+ const placementStats={candidates:0,accepted:0,rejectedRoad:0,rejectedWater:0,rejectedSlope:0};
  const assemblyDefinitions=new Map();
  for(const item of eligible.values()){
   if(item.assetType!=='composite_assy'||!item.compositeDefinition)continue;
@@ -476,8 +482,11 @@ async function buildRegisteredVegetation(){
    // Keep forest candidates within their registered base; no cross-sector injection.
    px=Math.max(sx*size+.1,Math.min((sx+1)*size-.1,px));
    pz=Math.max(sz*size+.1,Math.min((sz+1)*size-.1,pz));
-   const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
+   // Reject road and guardrail overlaps BEFORE adding visual instances OR trunk collision.
+   // Shared 2D road geometry remains authoritative; no per-frame terrain scans.
    placementStats.candidates++;
+   if(isForestTree && roadClearance.isExcluded(px,pz)){placementStats.rejectedRoad++;continue;}
+   const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
    if(profile.underwater){placementStats.rejectedWater++;continue;}
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
    placementStats.accepted++;
