@@ -141,3 +141,14 @@ test('3D map rejects duplicate or missing canonical sector IDs before rendering'
  assert.match(source,/3D正本の区画ID重複・欠落/);
  assert.match(source,/if\(!b\)throw Error\('存在しない区画ID: '\+sector\)/);
 });
+
+test('successful 2D atomic save routes to immutable matching sector 3D preview',()=>{
+ const source=html('dev2/objects/base-placement-2d.html');
+ assert.match(source,/const result=await saveBaseTransaction\(/);
+ assert.match(source,/operations\.length=0;refreshDraft\(\);\s*\/\/ Successful atomic save/);
+ assert.match(source,/new URL\('\.\/base-3d\.html',location\.href\)/);
+ assert.match(source,/previewUrl\.searchParams\.set\('sector',selected\)/);
+ assert.match(source,/previewUrl\.searchParams\.set\('revision',result\.revision\)/);
+ assert.match(source,/location\.assign\(previewUrl\.href\)/);
+ assert.doesNotMatch(source,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
+});
