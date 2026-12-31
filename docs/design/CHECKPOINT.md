@@ -407,3 +407,8 @@
 ## 2026-12-31 Git blob SHA不一致の保存中止CI合格
 - `a7c633a240890b84ad606dfb2b8c285b02ef56eb`、Actions run `52978519482` / job `164031631352` は `completed/success`。blob SHA不一致時にtree/commit/ref更新を拒否するmock回帰1工程404→405/700。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 Git tree SHA不正の更新停止CI合格
+- `bc61872f1c82267b9cf05eb211f63372e468547c`、Actions run `52978688361` / job `164032200619` は `completed/success`。tree SHA不正時のcommit/ref更新拒否回帰1工程405→406/700。
+- commit SHA不正回帰 `0894203a9c9587d3b8b4c11909ebc06640a8700a`、設計 `97bc94e7180d0794f5771d80c8aed04854debe35`、Actions run `52978789763` は確認時点in_progress、未加算。
+- 実認証保存・WebGL実描画・Pixel実機は未合格。統合・公開なし、旧ライン・マネキン変更なし。
