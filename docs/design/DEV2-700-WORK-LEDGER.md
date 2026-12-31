@@ -2,8 +2,8 @@
 
 > 35大工程×5小工程×4作業(A調査/B実装/C自動テスト/D受入証跡)。既存の38.86%は暫定見積であり、この実績数へ換算しない。
 
-- 証跡付き完了: **172/700**
-- 未完了・未監査: **528/700**
+- 証跡付き完了: **175/700**
+- 未完了・未監査: **525/700**
 - 完了の条件: 対象の成果物と成功CIまたは同等の検証証跡を確認。実装のみ、CI待ち、推定値は計上しない。
 - この台帳は2026-12-31時点の保守的な初回監査。過去に完了した未監査作業を0件と断定するものではない。
 
@@ -216,7 +216,7 @@
 | 11-02-A | 勾配 | A:調査 | 完了 | guardrail-terrain-support.mjs 3点地形勾配サンプル監査; CI 52933842750 |
 | 11-02-B | 勾配 | B:実装 | 完了 | guardrailSupportHeight の3点支持高さ・補正上限実装; CI 52933842750 |
 | 11-02-C | 勾配 | C:自動テスト | 完了 | qa/dev2-guardrail-support-junction.test.mjs 勾配・支持高・上限検証; CI 52943963097 成功 |
-| 11-02-D | 勾配 | D:受入証跡 | 未監査 | — |
+| 11-02-D | 勾配 | D:受入証跡 | 完了 | qa/dev2-guardrail-support-junction.test.mjs 地形勾配・支持; CI 52943963097 成功 |
 | 11-03-A | 埋没 | A:調査 | 完了 | road-vegetation-clearance.mjs 道路・樹木干渉拒否を監査; CI 52933842750 |
 | 11-03-B | 埋没 | B:実装 | 完了 | createRoadVegetationClearance の道路半幅+樹冠4.5mバッファ実装; CI 52933842750 |
 | 11-03-C | 埋没 | C:自動テスト | 完了 | 道路樹冠の追加半径・隣接空間セル境界テスト qa/dev2-road-vegetation-clearance.test.mjs; CI 52934673930 成功 |
@@ -224,7 +224,7 @@
 | 11-04-A | 浮遊 | A:調査 | 完了 | addProceduralInstances の地形高さに沿った配置と高さ補正を監査; CI 52933842750 |
 | 11-04-B | 浮遊 | B:実装 | 完了 | guardrailSupportHeight の地形追従・浮遊補正上限実装; CI 52933842750 |
 | 11-04-C | 浮遊 | C:自動テスト | 完了 | qa/dev2-guardrail-support-junction.test.mjs 崖上浮遊防止・異常地形値拒否; CI 52943963097 成功 |
-| 11-04-D | 浮遊 | D:受入証跡 | 未監査 | — |
+| 11-04-D | 浮遊 | D:受入証跡 | 完了 | qa/dev2-guardrail-support-junction.test.mjs 浮遊上限・崖異常値; CI 52943963097 成功 |
 | 11-05-A | 接地 | A:調査 | 完了 | compileSectorLayer3 の地形高さ・海面・道路除外を監査; CI 52933842750 |
 | 11-05-B | 接地 | B:実装 | 完了 | compileSectorLayer3 海面/斜面/道路による接地候補選別実装; CI 52933842750 |
 | 11-05-C | 接地 | C:自動テスト | 完了 | qa/dev2-base-sector-runtime.test.mjs road exclusion/配置境界; CI 52933842750 |
@@ -368,7 +368,7 @@
 | 18-05-A | 接地 | A:調査 | 完了 | compileSectorRoads terrain.height と柵支持高さを監査; CI 52933842750 |
 | 18-05-B | 接地 | B:実装 | 完了 | compileSectorRoads guardrailSupportHeight による接地実装; CI 52933842750 |
 | 18-05-C | 接地 | C:自動テスト | 完了 | qa/dev2-base-sector-runtime.test.mjs 柵の地形追従・区画所有回帰; CI 52933842750 |
-| 18-05-D | 接地 | D:受入証跡 | 未監査 | — |
+| 18-05-D | 接地 | D:受入証跡 | 完了 | qa/dev2-guardrail-support-junction.test.mjs ガードレール接地・交差点; CI 52943963097 成功 |
 | 19-01-A | 道路干渉 | A:調査 | 未監査 | — |
 | 19-01-B | 道路干渉 | B:実装 | 未監査 | — |
 | 19-01-C | 道路干渉 | C:自動テスト | 未監査 | — |
