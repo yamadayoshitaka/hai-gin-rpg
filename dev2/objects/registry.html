@@ -67,6 +67,15 @@ let reviewResolvable=true;
 if(graph){try{reviewResolvable=graph.resolve(x.id,{allowCandidate:true}).ok;}catch(e){console.error('object graph resolution:',x.id,e);}}
 const selectable=!inactive&&(reviewResolvable||x.temporaryApproval===true);
 const canPlace=selectable&&placeable.has(x.id)&&(x.temporaryApproval===true||isPhotorealisticApproved(x));
+if(isNaturePattern(x)){
+ const name=document.createElement('strong');name.textContent=x.name;a.append(name);
+ const weights=(x.components||[]).map(c=>({id:c.assetId,pct:Math.round(c.weight*100)}));
+ const names={'ERD_GRASS_TUFT_INSTANCED_V1':'草','ERD_WILDFLOWER_INSTANCED_V1':'花','ERD_LOW_SHRUB_INSTANCED_V1':'低木','ERD_FIELD_ROCK_INSTANCED_V1':'岩'};
+ const composition=document.createElement('p');composition.textContent=weights.map(c=>(names[c.id]||c.id)+' '+c.pct+'%').join(' / ');a.append(composition);
+ const note=document.createElement('small');note.textContent='使用中の第3層セット・仮承認／共有インスタンスで軽量表示';a.append(note);
+ const view=link('3Dマップで確認','../erindor-walk-prototype.html?x=5120&z=2560&nature='+encodeURIComponent(x.id));a.append(view);
+ d.append(a);continue;
+}
 if(x.assetType==='procedural_foliage_cluster'||x.assetType==='procedural_rock_cluster'){
  const name=document.createElement('strong');name.textContent=x.name+' ('+x.id+')';a.append(name);
  const note=document.createElement('p');note.textContent='第3層の登録済みインスタンス素材／2D正本から3D生成／写実品質は未合格・仮承認';a.append(note);
