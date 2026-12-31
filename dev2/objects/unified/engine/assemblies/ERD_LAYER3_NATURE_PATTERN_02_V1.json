@@ -1,0 +1,26 @@
+{
+  "id": "ERD_LAYER3_NATURE_PATTERN_02_V1",
+  "layer": 3,
+  "version": 1,
+  "status": "provisional",
+  "renderMode": "shared_instanced",
+  "composition": [
+    {
+      "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+      "weight": 0.35
+    },
+    {
+      "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+      "weight": 0.44
+    },
+    {
+      "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+      "weight": 0.14
+    },
+    {
+      "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+      "weight": 0.07
+    }
+  ],
+  "source": "DEV2 2D base layer-3 registered pattern; no extra mesh or draw pass"
+}
