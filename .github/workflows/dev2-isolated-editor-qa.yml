@@ -254,6 +254,15 @@ jobs:
               if((await draftPage.locator('#saveStatus').innerText()).includes('保存済み'))
                 throw Error('Rejected save claimed a successful GitHub revision');
               await draftPage.unroute('https://api.github.com/**');
+              // A 403 permission denial must fail closed before any commit and
+              // must never turn into a success message or erase the user's draft.
+              await draftPage.route('https://api.github.com/**',route=>route.fulfill({status:403,json:{message:'Permission denied'}}));
+              await draftPage.locator('#token').fill('synthetic-denied-token-not-a-secret');
+              await draftPage.locator('#save').click();
+              await draftPage.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('HTTP 403'),{},{timeout:10000});
+              if(await draftPage.locator('#draftList li').count()!==1||await draftPage.locator('#save').isDisabled()||await draftPage.locator('#token').inputValue()!=='')
+                throw Error('403 permission denial corrupted draft or exposed credentials');
+              await draftPage.unroute('https://api.github.com/**');
               await draftPage.locator('#resetDraft').click();
               // HEAD reload checks are local browser/API fixtures; no GitHub writes.
               await draftPage.locator('#addObject').click();
