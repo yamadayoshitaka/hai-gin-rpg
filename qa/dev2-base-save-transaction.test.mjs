@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {webcrypto} from 'node:crypto';
+import {WORLD_PATH,REGISTRY_PATH,SECTORS_PATH,ROADS_PATH,INDEX_PATH,BRANCH,REPO,assertCanonical,applyOperations,buildRuntimeIndex,saveBaseTransaction,digestJSON,gitBlobSha,readRevisionJSON} from '../dev2/objects/base-save-transaction.mjs';
+if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
+
+const approved={approved:true,photorealApproved:true,placementReady:true};
+const fixtures=()=>{
+ const items=[
+ {id:'BASE'}, {id:'ORIGINAL'}, {id:'ERD_FOREST_TEXTURE_CLUSTER_V1'}, {id:'FIELD_GUARDRAIL_HEWN_MODULAR_V2'},
+ {id:'PBR',assetType:'pbr_surface',...approved,pbrMaps:{baseColor:'a',normal:'n',roughness:'r'}},
+ {id:'GRASS',assetType:'procedural_foliage_cluster',...approved},
+ {id:'BAD',assetType:'procedural_rock_cluster',...approved,photorealApproved:false},
+ ];
+ const bases=Array.from({length:800},(_,i)=>({sectorId:'s'+i,basePlacementId:'b'+i,baseDefinitionId:'BASE',geometry:{gridIndex:[i%40,Math.floor(i/40)],sizeM:[256,256]},faces:{top:{materials:[{assetId:'ORIGINAL',regionUV:[0,0,1,1],materialPlacementId:'m'+i}]}},layerStack:[{layer:1},{layer:2},{layer:3,enabled:true}],surfaceObjectPlacements:[]}));
+ for(let i=0;i<3010;i++)bases[i%800].surfaceObjectPlacements.push({placementId:'forest'+i,assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1',countCandidates:120});
+ const world={schemaVersion:'terrain-layer-stack-v3',basePlacements:bases},registry={items},sectors={sectors:bases.map(b=>({id:b.sectorId}))},roads={coordinateSystem:'WORLD_XZ_METERS',roads:Array.from({length:105},()=>({guardrailAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2'}))};
+ const operation={type:'add_layer3_object',sectorId:'s41',basePlacementId:'b41',assetId:'GRASS',placementId:'ERD-EDIT-12345678-1234-1234-1234-123456789abc',localX:9,localZ:11,scale:1.2,rotationY:2};
+ return {world,registry,sectors,roads,operation};
+};
+test('approved operations preserve canonical base and existing forest, round-trip own placements',()=>{
+ const {world,registry,sectors,roads,operation}=fixtures();
+ assertCanonical(world,registry,sectors,roads);
+ const next=applyOperations(world,registry,sectors,roads,[{...operation,type:'set_layer2_surface',assetId:'PBR'},operation]);
+ assert.equal(next.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ assert.deepEqual(next.basePlacements[41].geometry,world.basePlacements[41].geometry);
+ assert.deepEqual(next.basePlacements[41].surfaceObjectPlacements.slice(0,-1),world.basePlacements[41].surfaceObjectPlacements);
+ const p=next.basePlacements[41].surfaceObjectPlacements.at(-1);
+ assert.deepEqual([p.x,p.z,p.scale,p.rotationY],[265,267,1.2,2]);
+ const changed=applyOperations(next,registry,sectors,roads,[{...operation,type:'update_layer3_object',localX:19}]);
+ assert.equal(changed.basePlacements[41].surfaceObjectPlacements.at(-1).x,275);
+ const removed=applyOperations(changed,registry,sectors,roads,[{...operation,type:'remove_layer3_object'}]);
+ assert.deepEqual(removed.basePlacements.flatMap(b=>b.surfaceObjectPlacements),world.basePlacements.flatMap(b=>b.surfaceObjectPlacements));
+ const index=buildRuntimeIndex(next,registry,'a'.repeat(40));
+ assert.equal(index.sectors.length,800);
+ assert.equal(index.worldBlobSha,'a'.repeat(40));
+ assert.equal(index.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
+ assert.ok(index.sectors[41].materialIds.includes('PBR'));
+});
+test('reject unapproved, stale, duplicate, out of bounds, existing assets and corrupt topology',()=>{
+ const {world,registry,sectors,roads,operation}=fixtures();
+ for(const bad of [{...operation,assetId:'BAD'},{...operation,localZ:-1},{...operation,basePlacementId:'bad'},{...operation,assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1'}, {...operation,type:'remove_layer3_object',placementId:'forest41',assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1'}])assert.throws(()=>applyOperations(world,registry,sectors,roads,[bad]));
+ assert.throws(()=>applyOperations(world,registry,sectors,roads,[operation,operation]));
+ assert.throws(()=>assertCanonical(world,registry,sectors,{...roads,roads:roads.roads.slice(1)}));
+ const corrupted=structuredClone(world);corrupted.basePlacements[0].surfaceObjectPlacements.pop();assert.throws(()=>assertCanonical(corrupted,registry,sectors,roads));
+ assert.equal(world.basePlacements.flatMap(b=>b.surfaceObjectPlacements).length,3010);
+});
+function mockGit(f,{conflict=false,patchError=false}={}){
+ const head='a'.repeat(40),tree='b'.repeat(40),created='c'.repeat(40),calls=[];
+ const prefix='https://api.github.com/repos/'+REPO;
+ const data={[WORLD_PATH]:f.world,[REGISTRY_PATH]:f.registry,[SECTORS_PATH]:f.sectors,[ROADS_PATH]:f.roads};
+ let refs=0;const blobs=new Map();
+ const ok=(value,raw=false)=>({ok:true,status:200,json:async()=>value,text:async()=>raw?JSON.stringify(value):String(value)});
+ const mock=async(url,opts)=>{
+  assert.ok(url.startsWith(prefix));assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer ephemeral');
+  const path=url.slice(prefix.length),body=opts.body?JSON.parse(opts.body):null;calls.push({path,method:opts.method,body});
+  assert.ok(!JSON.stringify(body).includes('ephemeral'));
+  if(path==='/git/ref/heads/'+BRANCH){refs++;return ok({object:{sha:refs===2&&conflict?'d'.repeat(40):head}})}
+  if(path==='/git/commits/'+head)return ok({tree:{sha:tree}});
+  if(path.startsWith('/contents/')){const [p,q]=path.slice(10).split('?');assert.equal(q,'ref='+head);assert.ok(p in data,p);return ok(data[p],true)}
+  if(path==='/git/blobs'){const content=Buffer.from(body.content,'base64').toString();const sha=await gitBlobSha(content);blobs.set(sha,content);return ok({sha})}
+  if(path==='/git/trees'){assert.equal(body.base_tree,tree);assert.deepEqual(body.tree.map(e=>e.path),[WORLD_PATH,INDEX_PATH]);for(const e of body.tree)assert.ok(blobs.has(e.sha));return ok({sha:'e'.repeat(40)})}
+  if(path==='/git/commits'){assert.deepEqual(body.parents,[head]);return ok({sha:created})}
+  if(path==='/git/refs/heads/'+BRANCH){assert.deepEqual(body,{sha:created,force:false});return patchError?{ok:false,status:422}:ok({object:{sha:created}})}
+  throw Error('unexpected '+path);
+ };
+ return {mock,calls,blobs,created};
+}
+test('atomic saved commit contains canonical world and derived index, fixed branch only',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const result=await saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),operations:[f.operation],fetchImpl:m.mock});
+ assert.equal(result.revision,m.created);
+ const world=JSON.parse(m.blobs.get(result.worldBlobSha)),index=JSON.parse(m.blobs.get(result.indexBlobSha));
+ assert.equal(index.worldBlobSha,result.worldBlobSha);
+ assert.equal(world.basePlacements.length,800);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(await gitBlobSha(''), 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391');
+});
+test('stale snapshot prevents writes; conflict prevents ref change; ref rejection not success',async()=>{
+ const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),operations:[f.operation]};
+ const stale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedWorldDigest:'stale',fetchImpl:stale.mock}),/変更/);
+ assert.equal(stale.calls.filter(c=>c.method!=='GET').length,0);
+ const collision=mockGit(f,{conflict:true});await assert.rejects(saveBaseTransaction({...args,fetchImpl:collision.mock}),/競合/);
+ assert.equal(collision.calls.filter(c=>c.method==='PATCH').length,0);
+ const rejected=mockGit(f,{patchError:true});await assert.rejects(saveBaseTransaction({...args,fetchImpl:rejected.mock}),/HTTP 422/);
+});
+test('immutable 3D snapshot lookup accepts only exact SHA and allowlisted canonical files',async()=>{
+ await assert.rejects(readRevisionJSON('dev2',WORLD_PATH,()=>{throw Error('should not fetch')}),/不正/);
+ const value=await readRevisionJSON('a'.repeat(40),WORLD_PATH,async(url,opts)=>{assert.ok(url.endsWith('/'+'a'.repeat(40)+'/'+WORLD_PATH));assert.equal(opts.credentials,'omit');assert.equal(opts.headers,undefined);return {ok:true,json:async()=>({valid:true})}});
+ assert.equal(value.valid,true);
+});
