@@ -20,7 +20,12 @@ export function createInstanceAudioResolver({tracks,instances,actions=[]}) {
    current=current.parentInstanceId?instanceMap.get(current.parentInstanceId):null;
   }
  }
- for(const a of actions)for(const id of Object.values(a.soundEvents||{}))if(id&&!trackMap.has(id))throw Error('unregistered action audio '+id);
+ for(const a of actions){
+  if(a.soundEvents!==undefined&&(a.soundEvents===null||typeof a.soundEvents!=='object'||Array.isArray(a.soundEvents)))throw Error('invalid action sound events');
+  for(const [event,id] of Object.entries(a.soundEvents||{})){
+   if(!event||typeof id!=='string'||!id||!trackMap.has(id))throw Error('unregistered action audio '+id);
+  }
+ }
  function chain(instanceId){const found=[],seen=new Set();let id=instanceId;
   while(id){if(seen.has(id))throw Error('instance parent cycle');seen.add(id);const o=instanceMap.get(id);if(!o)throw Error('unknown instance '+id);found.push(o);id=o.parentInstanceId}
   return found;
