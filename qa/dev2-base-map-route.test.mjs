@@ -150,7 +150,7 @@ test('successful 2D atomic save routes to immutable matching sector 3D preview',
  assert.match(source,/const result=await saveBaseTransaction\(/);
  assert.match(source,/operations\.length=0;refreshDraft\(\);\s*\/\/ Successful atomic save/);
  assert.match(source,/new URL\('\.\/base-3d\.html',location\.href\)/);
- assert.match(source,/previewUrl\.searchParams\.set\('sector',selected\)/);
+ assert.match(source,/previewUrl\.searchParams\.set\('sector',savedSector\)/);
  assert.match(source,/previewUrl\.searchParams\.set\('revision',result\.revision\)/);
  assert.match(source,/location\.assign\(previewUrl\.href\)/);
  assert.doesNotMatch(source,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
