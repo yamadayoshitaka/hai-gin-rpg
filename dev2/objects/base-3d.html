@@ -17,7 +17,7 @@ import {REPO,WORLD_PATH,REGISTRY_PATH,ROADS_PATH,INDEX_PATH,SHA_RE,buildRuntimeI
 const status=document.getElementById('status'),root=document.documentElement;
 const params=new URLSearchParams(location.search),sector=params.get('sector'),revision=params.get('revision');
 const rawPath=path=>'https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+path;
-const load=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
+const load=async path=>{const r=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
 const objectPath=path=>{const value=path?.replace(/^dev2-modules\/objects\//,'');if(!value||value.includes('..')||!/^[\w./-]+$/.test(value))throw Error('登録アセットパス不正');return revision?rawPath('dev2/objects/'+value):'./'+value;};
 let renderer,frame,scene,renderDisposed=false;
 try{
