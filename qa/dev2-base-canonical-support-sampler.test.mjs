@@ -47,3 +47,14 @@ test('huge world bounds fail before calling the terrain sampler',()=>{
  assert.throws(()=>createCanonicalSupportSampler({terrain:hugeTerrain,world:hugeWorld,sector:hugeSector}),/invalid canonical sector geometry/);
  assert.equal(calls,0);
 });
+
+test('sector boundaries have a single canonical owner and never double-sample',()=>{
+ const sampler=createCanonicalSupportSampler({terrain,world,sector});
+ assert.equal(sampler.supportAt(0,0),5);
+ assert.equal(sampler.supportAt(99.999,99.999),6.99998);
+ for(const [x,z] of [[100,0],[0,100],[100,100],[-0.001,0],[0,-0.001]]){
+  assert.throws(()=>sampler.supportAt(x,z),/outside canonical sector/);
+ }
+ const east=createCanonicalSupportSampler({terrain,world,sector:{geometry:{gridIndex:[3,3]}}});
+ assert.equal(east.supportAt(0,0),6);
+});
