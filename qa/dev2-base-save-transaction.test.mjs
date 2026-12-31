@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {webcrypto} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {WORLD_PATH,REGISTRY_PATH,SECTORS_PATH,ROADS_PATH,INDEX_PATH,BRANCH,REPO,assertCanonical,applyOperations,buildRuntimeIndex,saveBaseTransaction,digestJSON,gitBlobSha,readRevisionJSON} from '../dev2/objects/base-save-transaction.mjs';
+import {WORLD_PATH,REGISTRY_PATH,SECTORS_PATH,ROADS_PATH,INDEX_PATH,BRANCH,REPO,assertCanonical,assertRoadTopology,applyOperations,buildRuntimeIndex,saveBaseTransaction,digestJSON,gitBlobSha,readRevisionJSON} from '../dev2/objects/base-save-transaction.mjs';
 if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
 
 const approved={approved:true,photorealApproved:true,placementReady:true};
@@ -15,7 +15,7 @@ const fixtures=()=>{
  ];
  const bases=Array.from({length:800},(_,i)=>({sectorId:'s'+i,basePlacementId:'b'+i,baseDefinitionId:'BASE',geometry:{gridIndex:[i%40,Math.floor(i/40)],sizeM:[256,256]},faces:{top:{materials:[{assetId:'ORIGINAL',regionUV:[0,0,1,1],materialPlacementId:'m'+i}]}},layerStack:[{layer:1},{layer:2},{layer:3,enabled:true}],surfaceObjectPlacements:[]}));
  for(let i=0;i<3010;i++)bases[i%800].surfaceObjectPlacements.push({placementId:'forest'+i,assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1',countCandidates:120});
- const world={schemaVersion:'terrain-layer-stack-v3',basePlacements:bases},registry={items},sectors={sectors:bases.map(b=>({id:b.sectorId}))},roads={coordinateSystem:'WORLD_XZ_METERS',roads:Array.from({length:105},()=>({guardrailAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2'}))};
+ const world={schemaVersion:'terrain-layer-stack-v3',basePlacements:bases},registry={items},sectors={sectors:bases.map(b=>({id:b.sectorId}))},roads={coordinateSystem:'WORLD_XZ_METERS',stages:[{id:'a',sectorId:'s0',x:0,z:0},{id:'b',sectorId:'s1',x:256,z:0}],roads:Array.from({length:105},(_,i)=>({id:'r'+i,fromStageId:'a',toStageId:'b',widthM:4.8,guardrailPitchM:2.4,centerline:[{x:0,z:0},{x:256,z:0}],guardrailAssetId:'FIELD_GUARDRAIL_HEWN_MODULAR_V2'}))};
  const operation={type:'add_layer3_object',sectorId:'s41',basePlacementId:'b41',assetId:'GRASS',placementId:'ERD-EDIT-12345678-1234-1234-1234-123456789abc',localX:9,localZ:11,scale:1.2,rotationY:2};
  return {world,registry,sectors,roads,operation};
 };
@@ -111,4 +111,15 @@ test('malformed canonical digests are rejected before GitHub network access',asy
  const f=fixtures(),m=mockGit(f);
  await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:'bad',expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/ダイジェスト/);
  assert.equal(m.calls.length,0);
+});
+
+test('road topology rejects duplicate IDs, unknown stages and invalid guardrail pitch',()=>{
+ const {world,registry,sectors,roads}=fixtures();
+ assert.deepEqual(assertRoadTopology(roads,new Set(sectors.sectors.map(s=>s.id))),{stages:2,roads:105});
+ const duplicate=structuredClone(roads);duplicate.roads[1].id=duplicate.roads[0].id;
+ assert.throws(()=>assertCanonical(world,registry,sectors,duplicate),/道路接続ID/);
+ const unknown=structuredClone(roads);unknown.roads[0].toStageId='missing';
+ assert.throws(()=>assertCanonical(world,registry,sectors,unknown),/道路接続ID/);
+ const pitch=structuredClone(roads);pitch.roads[0].guardrailPitchM=0;
+ assert.throws(()=>assertCanonical(world,registry,sectors,pitch),/道路寸法/);
 });
