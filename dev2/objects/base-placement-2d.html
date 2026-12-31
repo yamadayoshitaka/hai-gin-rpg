@@ -13,39 +13,96 @@
 <label>第2層・登録済み表面素材 <select id="surface"></select></label>
 <button id="changeSurface">第2層を下書きへ設定</button>
 <label>第3層・登録済み立体素材 <select id="object"></select></label>
+<fieldset><legend>区画内配置（m）</legend>
+<label>X <input id="localX" type="number" min="0.1" max="255.9" step="0.1" value="128"></label>
+<label>Z <input id="localZ" type="number" min="0.1" max="255.9" step="0.1" value="128"></label>
+<label>倍率 <input id="scale" type="number" min="0.1" max="10" step="0.1" value="1"></label>
+<label>回転角（度） <input id="rotation" type="number" min="0" max="360" step="1" value="0"></label>
 <button id="addObject">第3層を下書きへ追加</button>
+<button id="updateObject" disabled>選択配置を変更</button></fieldset>
 <button id="resetDraft">下書きを取消</button>
 <button id="exportDraft">保存要求JSONを出力</button>
-<p class="muted" id="draftStatus">下書き変更なし。正式配置はマップ正本への保存が必要です。</p>
+<ul id="draftList"></ul><p class="muted" id="draftStatus">下書き変更なし。正式配置はマップ正本への保存が必要です。</p>
 <p><a id="preview" href="#">保存済みベースを3Dで読み込む</a></p>
-<p class="muted">配置の編集・保存は正本へのトランザクション接続が必要です。未実装の保存ボタンやブラウザ内の仮保存で、保存済みと偽装しません。</p>
+<h3>GitHub正本への保存</h3>
+<p class="muted">保存先は隔離開発ブランチのみ。正式公開ではありません。短期限・このリポジトリ限定の fine-grained token（Contents: Read and write）を使用します。トークンをブラウザ保存・ログ・URL・成果物に残しません。</p>
+<label>GitHub 保存トークン <input id="token" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub 保存トークン"></label>
+<button id="save" disabled>正本へ保存</button>
+<button id="reloadHead">隔離ブランチ最新を読込</button>
+<p id="saveStatus" role="status" aria-live="polite"></p>
 </section></div><p id="status" role="status"></p></main>
 <script type="module">
+import {REPO,BRANCH,WORLD_PATH,SECTORS_PATH,REGISTRY_PATH,ROADS_PATH,canAdd,canEdit,digestJSON,applyOperations,readRevisionJSON,saveBaseTransaction,SHA_RE} from './base-save-transaction.mjs';
 const $=id=>document.getElementById(id),ctx=$('map').getContext('2d');
-const load=async path=>{const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' HTTP '+response.status);return response.json()};
+const revision=new URLSearchParams(location.search).get('revision');
+const load=async (path,canonicalPath)=>{if(revision)return readRevisionJSON(revision,canonicalPath);const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' HTTP '+response.status);return response.json()};
 try{
-const [baseData,sectorData,registry]=await Promise.all([load('../erindor-natural-base-placements.json'),load('../erindor-800-sectors.json'),load('./registry.json')]);
+const [baseData,sectorData,registry,roads]=await Promise.all([load('../erindor-natural-base-placements.json',WORLD_PATH),load('../erindor-800-sectors.json',SECTORS_PATH),load('./registry.json',REGISTRY_PATH),load('../erindor-stage-road-network.json',ROADS_PATH)]);
+const expectedWorldDigest=await digestJSON(baseData),expectedRegistryDigest=await digestJSON(registry);
 if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
 const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
 const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
 const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.approved===true&&o.photorealApproved===true);
-const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&['procedural_foliage_cluster','procedural_rock_cluster'].includes(o.assetType));
+const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&canAdd(o));
 for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
 for(const o of validObjects)$('object').add(new Option(o.name||o.id,o.id));
 for(const id of ['surface','object']){const select=$(id);if(!select.options.length){select.add(new Option('正式合格済み素材なし（配置不可）',''));select.disabled=true;}}
 $('changeSurface').disabled=!validSurface.length;
 $('addObject').disabled=!validObjects.length;
 const operations=[];
-function stage(op){operations.push(op);$('draftStatus').textContent='未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。';}
-$('changeSurface').onclick=()=>{if(!$('surface').value)return;stage({type:'set_layer2_surface',sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId:$('surface').value});};
-$('addObject').onclick=()=>{if(!$('object').value)return;stage({type:'add_layer3_object',sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId:$('object').value});};
-$('resetDraft').onclick=()=>{operations.length=0;$('draftStatus').textContent='下書きを破棄しました。';};
+let saving=false,editing=null;
+const editControls=['changeSurface','addObject','updateObject','resetDraft','exportDraft','save','reloadHead','token'];
+function refreshDraft(){
+ $('draftList').replaceChildren();
+ for(const [i,op] of operations.entries()){
+  const li=document.createElement('li');li.textContent=op.sectorId+' / '+op.type+' / '+op.assetId+(op.localX===undefined?'':' / '+op.localX+','+op.localZ);
+  const cancel=document.createElement('button');cancel.textContent='取消';cancel.disabled=saving;cancel.onclick=()=>{operations.splice(i,1);refreshDraft()};li.append(' ',cancel);$('draftList').append(li)
+ }
+ $('draftStatus').textContent=operations.length?'未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。':'下書き変更なし。';
+ for(const id of editControls)$(id).disabled=saving;
+ $('save').disabled=saving||!operations.length;
+ $('changeSurface').disabled=saving||!validSurface.length;
+ $('addObject').disabled=saving||!validObjects.length;
+ $('updateObject').disabled=saving||!editing;
+}
+function stage(op){
+ if(saving)return;
+ try{applyOperations(baseData,registry,sectorData,roads,[...operations,op]);operations.push(op);refreshDraft();$('saveStatus').textContent='';}
+ catch(e){$('draftStatus').textContent='下書き不可: '+e.message;}
+}
+const transform=()=>({localX:$('localX').valueAsNumber,localZ:$('localZ').valueAsNumber,scale:$('scale').valueAsNumber,rotationY:$('rotation').valueAsNumber*Math.PI/180});
+const baseOp=(type,assetId)=>({type,sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId});
+$('changeSurface').onclick=()=>{if($('surface').value)stage(baseOp('set_layer2_surface',$('surface').value))};
+$('addObject').onclick=()=>{if($('object').value)stage({...baseOp('add_layer3_object',$('object').value),placementId:'ERD-EDIT-'+crypto.randomUUID(),...transform()})};
+$('updateObject').onclick=()=>{if(editing)stage({...baseOp('update_layer3_object',editing.assetId),placementId:editing.placementId,...transform()})};
+$('resetDraft').onclick=()=>{operations.length=0;refreshDraft()};
 $('exportDraft').onclick=()=>{
-if(!operations.length){$('draftStatus').textContent='保存対象の下書きがありません。';return}
-const request={schema:'dev2-base-placement-edit-request-v1',source:'dev2/erindor-natural-base-placements.json',baseDefinitionId:baseData.baseDefinitionId,operations};
-const blob=new Blob([JSON.stringify(request,null,2)+'\\n'],{type:'application/json'});
-const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dev2-base-placement-save-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-$('draftStatus').textContent='保存要求JSONを出力しました。Gitへの保存・3D反映は未実施です。';
+ if(!operations.length){$('draftStatus').textContent='保存対象の下書きがありません。';return}
+ const request={schema:'dev2-base-placement-edit-request-v1',source:WORLD_PATH,baseDefinitionId:baseData.baseDefinitionId,expectedWorldDigest,expectedRegistryDigest,operations};
+ const blob=new Blob([JSON.stringify(request,null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dev2-base-placement-save-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('draftStatus').textContent='保存要求JSONを出力しました。Gitへの保存・3D反映は未実施です。';
+};
+function goToRevision(sha){const url=new URL(location.href);url.searchParams.set('revision',sha);url.searchParams.set('sector',selected);location.assign(url)}
+$('reloadHead').onclick=async()=>{
+ if(operations.length&&!confirm('未保存の下書きを破棄して再読込しますか？'))return;
+ try{
+  const res=await fetch('https://api.github.com/repos/'+REPO+'/git/ref/heads/'+BRANCH,{cache:'no-store',credentials:'omit'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const sha=(await res.json()).object?.sha;if(!SHA_RE.test(sha||''))throw Error('HEAD不明');
+  goToRevision(sha);
+ }catch(e){$('saveStatus').textContent='最新HEAD読込失敗: '+e.message}
+};
+$('save').onclick=async()=>{
+ if(saving||!operations.length)return;
+ const token=$('token').value.trim();$('token').value='';
+ if(!token){$('saveStatus').textContent='保存トークンを入力してください。';return}
+ saving=true;refreshDraft();$('saveStatus').textContent='GitHubへ検証付き保存を実行中…';
+ try{
+  const result=await saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,operations:structuredClone(operations)});
+  $('saveStatus').textContent='隔離ブランチへ保存済み: '+result.revision;
+  operations.length=0;refreshDraft();goToRevision(result.revision);
+ }catch(e){$('saveStatus').textContent='保存確認できません: '+e.message;saving=false;refreshDraft()}
 };
 for(const s of sectors)$('sector').add(new Option(s.id,s.id));
 let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
@@ -57,20 +114,23 @@ if(s.id===selected){ctx.strokeStyle='#fbe48c';ctx.lineWidth=3;ctx.strokeRect(x*w
 }
 }
 function render(){
-const b=bases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
+editing=null;refreshDraft();const b=bases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
 const top=b.faces?.top?.materials||[],stack=b.layerStack||[];
 $('layers').replaceChildren();
 for(const n of [1,2,3]){const p=document.createElement('p'),s=stack.find(x=>x.layer===n);p.textContent='第'+n+'層：'+(s?.type||'未定義')+(n===2?' / '+(top.map(x=>x.assetId).join(', ')||'素材なし'):'');$('layers').append(p)}
 const placed=b.surfaceObjectPlacements||[];$('placed').replaceChildren();
-for(const p of placed){const li=document.createElement('li'),o=objects.get(p.assetId);li.textContent=(o?.name||p.assetId)+' / '+p.assetId+' / '+(p.countCandidates??1)+'候補';if(!o){li.style.color='#ffb5aa';li.textContent+='【マスタ未登録】'}$('placed').append(li)}
+for(const p of placed){const li=document.createElement('li'),o=objects.get(p.assetId);li.textContent=(o?.name||p.assetId)+' / '+p.assetId+' / '+(p.countCandidates??1)+'候補';if(!o){li.style.color='#ffb5aa';li.textContent+='【マスタ未登録】'}if(canEdit(p,o)){
+ const edit=document.createElement('button');edit.textContent='座標編集';edit.onclick=()=>{editing=p;const [sx,sz]=b.geometry.gridIndex,[w,h]=b.geometry.sizeM;$('localX').value=p.x-sx*w;$('localZ').value=p.z-sz*h;$('scale').value=p.scale??1;$('rotation').value=(p.rotationY??0)*180/Math.PI;refreshDraft()};
+ const remove=document.createElement('button');remove.textContent='削除下書き';remove.onclick=()=>stage({...baseOp('remove_layer3_object',p.assetId),placementId:p.placementId});li.append(' ',edit,' ',remove)
+ }else li.append('（既存保護配置 / 読取専用）');$('placed').append(li)}
 if(!placed.length){const li=document.createElement('li');li.textContent='配置なし';$('placed').append(li)}
 $('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
-$('preview').href='./base-3d.html?sector='+encodeURIComponent(selected);
-$('mapInfo').textContent='800区画 / 現行配置正本 / 選択 '+selected;
+$('preview').href='./base-3d.html?sector='+encodeURIComponent(selected)+(revision?'&revision='+encodeURIComponent(revision):'');
+$('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision:'配信済み正本')+' / 選択 '+selected;
 draw();
 }
 $('sector').onchange=e=>{selected=e.target.value;render()};
 $('map').onpointerdown=e=>{const r=$('map').getBoundingClientRect(),x=Math.max(0,Math.min(39,Math.floor((e.clientX-r.left)/r.width*40))),z=Math.max(0,Math.min(19,Math.floor((e.clientY-r.top)/r.height*20)));const s=byIndex.get(x+','+z);if(s){selected=s.id;render()}};
 render();$('status').textContent='配置正本・登録マスタの読込に成功しました。';
-}catch(e){$('status').textContent='読み込み失敗: '+e.message;console.error(e)}
+}catch(e){$('status').textContent='読み込み失敗: '+e.message;for(const el of document.querySelectorAll('button'))el.disabled=true}
 </script></body></html>
