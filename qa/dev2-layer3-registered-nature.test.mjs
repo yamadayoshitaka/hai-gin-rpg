@@ -53,7 +53,7 @@ test('natural objects have enough deterministic instanced density near third-per
 test('wildflowers use distinct petals and shared atlas rather than tree leaf-only silhouette',()=>{
  assert.match(viewer,/if\(isFlower\)\{/);
  assert.match(viewer,/const blossomColors=\[/);
- assert.match(viewer,/for\(let bloom=0;bloom<58;bloom\+\+\)/);
+ assert.match(viewer,/for\(let bloom=0;bloom<42;bloom\+\+\)/);
  assert.match(viewer,/for\(let petal=0;petal<5;petal\+\+\)/);
  assert.match(viewer,/ctx\.ellipse\(cx\+Math\.cos\(a\)/);
  assert.match(viewer,/const side=isTree\?512:256/);
