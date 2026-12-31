@@ -132,7 +132,7 @@ async function renderCurated(){
  for(const bgm of selection.bgm){
   if(!/^data\/map-studio\/product-bgm\/[a-z]+\.(?:ogg|mp3)$/.test(bgm.asset))throw Error('候補BGMの参照パスが不正');
   const row=document.createElement('p'),label=document.createElement('span');label.textContent=(names[bgm.context]||bgm.context)+' — '+bgm.title+'（候補）';
-  row.append(button('▶ 試聴',()=>play(bgm.context,new URL('../'+bgm.asset,root))),label);$('curatedBgm').append(row);
+  row.append(button('▶ 試聴',()=>play(bgm.context,new URL(bgm.asset,root))),label);$('curatedBgm').append(row);
  }
  for(const group of selection.effects){
   const row=document.createElement('p'),label=document.createElement('span');label.textContent=group.context+' — '+group.ids.length+'候補';row.append(label);
