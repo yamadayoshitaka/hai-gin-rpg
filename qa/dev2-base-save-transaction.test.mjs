@@ -90,7 +90,7 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
  const immutableWorld=await readRevisionJSON(result.revision,WORLD_PATH,immutableFetch);
  const immutableIndex=await readRevisionJSON(result.revision,INDEX_PATH,immutableFetch);
  assert.deepEqual(immutableWorld,world);
- assert.deepEqual(immutableIndex,buildRuntimeIndex(immutableWorld,f.registry,await gitBlobSha(JSON.stringify(immutableWorld,null,2)+'\\n')));
+ assert.deepEqual(immutableIndex,buildRuntimeIndex(immutableWorld,f.registry,await gitBlobSha(JSON.stringify(immutableWorld,null,2)+'\n')));
  assert.equal(immutableIndex.worldBlobSha,result.worldBlobSha);
  assert.equal(index.sectors.reduce((n,s)=>n+s.groups.filter(g=>g.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').reduce((sum,g)=>sum+g.placementIds.length,0),0),3010);
  assert.equal(world.basePlacements.length,800);
