@@ -59,3 +59,16 @@ test('registered v1 road surface fallback is explicit; unknown schemas fail clos
  assert.deepEqual(resolveRoadSurfaceAssetId({...canonical,surfaceAssetId:'material'}),{id:'material',binding:'network'});
  assert.throws(()=>resolveRoadSurfaceAssetId(network));
 });
+
+test('layer-3 runtime rejects malformed anchors and transforms before instancing',()=>{
+ const args={items,assemblyDefinitions:assy,network,terrain,world};
+ const record={placementId:'bad-anchor',assetId:'grass',countCandidates:1,x:20,z:30};
+ const check=(changes,pattern)=>assert.throws(()=>compileSectorLayer3({...args,base:B(0,0,[{...record,...changes}])}),pattern);
+ check({z:null},/アンカー座標不正/);
+ check({x:Infinity},/アンカー座標不正/);
+ check({z:NaN},/アンカー座標不正/);
+ check({scale:0},/配置変換/);
+ check({rotationY:Infinity},/配置変換/);
+ check({slopeLimitDeg:91},/配置変換/);
+ assert.equal(compileSectorLayer3({...args,base:B(0,0,[record])}).placementStats.candidates,1);
+});
