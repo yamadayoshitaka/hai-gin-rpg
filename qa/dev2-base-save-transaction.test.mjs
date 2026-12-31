@@ -50,19 +50,20 @@ function mockGit(f,{conflict=false,patchError=false}={}){
  const head='a'.repeat(40),tree='b'.repeat(40),created='c'.repeat(40),calls=[];
  const prefix='https://api.github.com/repos/'+REPO;
  const data={[WORLD_PATH]:f.world,[REGISTRY_PATH]:f.registry,[SECTORS_PATH]:f.sectors,[ROADS_PATH]:f.roads};
+ let moved=false;
  let refs=0;const blobs=new Map();
  const ok=(value,raw=false)=>({ok:true,status:200,json:async()=>value,text:async()=>raw?JSON.stringify(value):String(value)});
  const mock=async(url,opts)=>{
   assert.ok(url.startsWith(prefix));assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer ephemeral');
   const path=url.slice(prefix.length),body=opts.body?JSON.parse(opts.body):null;calls.push({path,method:opts.method,body});
   assert.ok(!JSON.stringify(body).includes('ephemeral'));
-  if(path==='/git/ref/heads/'+BRANCH){refs++;return ok({object:{sha:refs===2&&conflict?'d'.repeat(40):head}})}
+  if(path==='/git/ref/heads/'+BRANCH){refs++;return ok({object:{sha:refs===2&&conflict?'d'.repeat(40):moved?created:head}})}
   if(path==='/git/commits/'+head)return ok({tree:{sha:tree}});
-  if(path.startsWith('/contents/')){const [p,q]=path.slice(10).split('?');assert.equal(q,'ref='+head);assert.ok(p in data,p);return ok(data[p],true)}
+  if(path.startsWith('/contents/')){const [p,q]=path.slice(10).split('?');if(q==='ref='+created){assert.ok([WORLD_PATH,INDEX_PATH].includes(p));const entry=[...blobs.entries()].find(([,content])=>{try{const value=JSON.parse(content);return p===WORLD_PATH?value.schemaVersion==='terrain-layer-stack-v3':value.schema==='dev2-base-runtime-index-v1'}catch{return false}});assert.ok(entry,p);return ok({sha:entry[0]})}assert.equal(q,'ref='+head);assert.ok(p in data,p);return ok(data[p],true)}
   if(path==='/git/blobs'){const content=Buffer.from(body.content,'base64').toString();const sha=await gitBlobSha(content);blobs.set(sha,content);return ok({sha})}
   if(path==='/git/trees'){assert.equal(body.base_tree,tree);assert.deepEqual(body.tree.map(e=>e.path),[WORLD_PATH,INDEX_PATH]);for(const e of body.tree)assert.ok(blobs.has(e.sha));return ok({sha:'e'.repeat(40)})}
   if(path==='/git/commits'){assert.deepEqual(body.parents,[head]);return ok({sha:created})}
-  if(path==='/git/refs/heads/'+BRANCH){assert.deepEqual(body,{sha:created,force:false});return patchError?{ok:false,status:422}:ok({object:{sha:created}})}
+  if(path==='/git/refs/heads/'+BRANCH){assert.deepEqual(body,{sha:created,force:false});if(patchError)return {ok:false,status:422};moved=true;return ok({object:{sha:created}})}
   throw Error('unexpected '+path);
  };
  return {mock,calls,blobs,created};
