@@ -124,6 +124,10 @@ $('save').onclick=async()=>{
  }catch(e){$('saveStatus').textContent='保存確認できません: '+e.message;saving=false;refreshDraft()}
 };
 for(const s of sectors)$('sector').add(new Option(s.id,s.id));
+// Use the canonical sector list for both the selector and map; never silently
+// route a malformed URL to an unrelated sector when the user has unsaved work.
+const sectorParam=new URLSearchParams(location.search).get('sector');
+if(sectorParam&&!bases.has(sectorParam))throw Error('URL指定区画が800区画正本に存在しません: '+sectorParam);
 let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
 function draw(){
 const w=800/40,h=400/20;ctx.clearRect(0,0,800,400);
