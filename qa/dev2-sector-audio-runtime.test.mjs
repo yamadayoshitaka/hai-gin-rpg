@@ -14,6 +14,12 @@ test('rejects stale stage and sector bindings instead of silently falling back',
  assert.throws(()=>resolveSectorBgm({...args,sectorId:'s3',bindings}),/unregistered sector/);
 });
 
+test('rejects a nested continent or stage disguised as an object instance',()=>{
+ const args={bindings,master,sectorId:'s2',knownSectorIds:['s1','s2']};
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,continent:{...bindings.continent,parentInstanceId:'unknown'}}}),/invalid continent instance/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,objectInstances:[{instanceId:'bad',kind:'stage',parentInstanceId:'continent'}]}}),/invalid object instance kind/);
+});
+
 test('action sound effects do not invalidate the BGM-only music catalog',()=>{
  const withEffects={...bindings,actionBindings:[{objectId:'rock',actionId:'break',soundEvents:{impact:'kenney_rpg_impact'}}]};
  assert.equal(resolveSectorBgm({bindings:withEffects,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
