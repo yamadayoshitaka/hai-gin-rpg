@@ -24,6 +24,7 @@ export function createActionAudioPlayer({registry,bindings,assets,createAudio,ba
   if(disposed){player.pause?.();release();return null}
   return {audioId:effect.audioId,player};
  }
- function dispose(){disposed=true;for(const player of active){player.pause?.();player.src='';}active.clear()}
- return {emit,dispose};
+ function stopAll(){for(const player of active){player.pause?.();player.src='';}active.clear()}
+ function dispose(){disposed=true;stopAll()}
+ return {emit,stopAll,dispose};
 }
