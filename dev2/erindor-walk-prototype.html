@@ -639,15 +639,25 @@ async function buildRegisteredVegetation(){
      const leafLength=isTree?6+rand()*10:isGrass?15+rand()*23:isShrub?5+rand()*10:6+rand()*8;
      const leafWidth=isTree?2.8+rand()*5.2:isGrass?1.4+rand()*2.5:3+rand()*4;
      ctx.save();ctx.translate(px,py);ctx.rotate(a+rand()*2.2-1.1);
-     ctx.fillStyle=palette[Math.floor(rand()*palette.length)];
+     const leafColor=palette[Math.floor(rand()*palette.length)];
+     ctx.fillStyle=leafColor;
      ctx.beginPath();ctx.moveTo(-leafLength*.72,0);
      ctx.quadraticCurveTo(-leafLength*.15,-leafWidth*1.45,leafLength*.82,-leafWidth*.14);
      ctx.quadraticCurveTo(leafLength*.9,leafWidth*.43,leafLength*.66,leafWidth*.59);
      ctx.quadraticCurveTo(-leafLength*.1,leafWidth*1.27,-leafLength*.72,0);ctx.fill();
+     // Bake directional micro-shading and fine midrib detail into the same
+     // alpha-cutout texture. No new transparent planes or material passes.
+     ctx.save();ctx.clip();
+     const shade=ctx.createLinearGradient(-leafLength*.5,-leafWidth,leafLength*.8,leafWidth);
+     shade.addColorStop(0,'rgba(8,24,8,.34)');
+     shade.addColorStop(.48,'rgba(255,249,196,.12)');
+     shade.addColorStop(1,'rgba(7,24,11,.24)');
+     ctx.fillStyle=shade;ctx.fillRect(-leafLength,-leafWidth*2,leafLength*2.2,leafWidth*4);
      if(k%3===0){
-      ctx.strokeStyle='rgba(201,211,145,.30)';ctx.lineWidth=.7;
-      ctx.beginPath();ctx.moveTo(-leafLength*.4,.2);ctx.lineTo(leafLength*.52,0);ctx.stroke();
+      ctx.strokeStyle='rgba(221,226,165,.42)';ctx.lineWidth=.65;
+      ctx.beginPath();ctx.moveTo(-leafLength*.48,.1);ctx.quadraticCurveTo(0,-leafWidth*.2,leafLength*.55,0);ctx.stroke();
      }
+     ctx.restore();
      ctx.restore();
     }
     if(isFlower){
