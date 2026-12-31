@@ -34,7 +34,7 @@ export function roadJunctions(roads){
  return points;
 }
 export function guardrailClearsJunction(candidate,junctions,clearanceM=5){
- if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z))throw Error('INVALID_GUARDRAIL_POSITION');
+ if(!Number.isFinite(candidate?.x)||!Number.isFinite(candidate?.z)||!Number.isFinite(clearanceM)||clearanceM<0||!Array.isArray(junctions)||junctions.some(p=>!p||![p.x,p.z].every(Number.isFinite)))throw Error('INVALID_GUARDRAIL_POSITION');
  return !junctions.some(p=>Math.hypot(candidate.x-p.x,candidate.z-p.z)<clearanceM);
 }
 
