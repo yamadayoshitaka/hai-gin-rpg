@@ -11,7 +11,7 @@ const current=json('objects/instance-audio-bindings.json');
 test('live DEV2 action-effect catalog audits without inventing missing sound bindings',()=>{
  const result=auditActionSoundBindings({bindings:current,registry,actionMaster,assets});
  assert.equal(result.registeredBindings,current.actionBindings.length);
- assert.equal(result.registeredEvents,0);
+ assert.equal(result.registeredEvents,current.actionBindings.reduce((count,item)=>count+Object.keys(item.soundEvents||{}).length,0));
 });
 test('sound audit rejects unknown actions, objects, and duplicate mappings',()=>{
  const fixture={items:[{id:'registered',active:true}]};
