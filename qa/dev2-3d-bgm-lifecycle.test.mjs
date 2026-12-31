@@ -110,3 +110,11 @@ test('2D map shows a marker for sectors with existing registered layer-3 placeme
  assert.match(html,/const placements=b\?\.surfaceObjectPlacements\|\|\[\]/);
  assert.match(html,/if\(placements\.length\)\{ctx\.fillStyle/);
 });
+
+test('2D draft updates map and placement list without mutating saved world',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/draftBases=operations\.length\?new Map\(applyOperations\(baseData,registry,sectorData,roads,operations\)/);
+ assert.match(html,/operations\.push\(op\);updateDraftBases\(\);refreshDraft\(\);render\(\)/);
+ assert.match(html,/s\.index,b=draftBases\.get\(s\.id\)/);
+ assert.match(html,/const b=draftBases\.get\(selected\)/);
+});
