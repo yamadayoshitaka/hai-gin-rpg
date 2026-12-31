@@ -74,6 +74,10 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
  assert.equal(result.revision,m.created);
  const world=JSON.parse(m.blobs.get(result.worldBlobSha)),index=JSON.parse(m.blobs.get(result.indexBlobSha));
  assert.equal(index.worldBlobSha,result.worldBlobSha);
+ // Reconstruct the exact runtime index that the immutable 3D revision must accept.
+ assert.deepEqual(index,buildRuntimeIndex(world,f.registry,await gitBlobSha(JSON.stringify(world,null,2)+'\n')));
+ assert.equal(index.sectors.length,800);
+ assert.equal(index.sectors.reduce((n,s)=>n+s.groups.filter(g=>g.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').reduce((sum,g)=>sum+g.placementIds.length,0),0),3010);
  assert.equal(world.basePlacements.length,800);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
  assert.deepEqual(m.calls.filter(c=>c.path.includes('?ref='+m.created)).map(c=>c.path.split('?')[0]).sort(),['/contents/'+INDEX_PATH,'/contents/'+WORLD_PATH].sort());
