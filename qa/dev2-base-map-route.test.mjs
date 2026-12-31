@@ -95,3 +95,17 @@ test('registered sector BGM media files exist and retain commercial redistributi
   assert.ok(track.src.endsWith('.ogg')?ogg:mp3,track.id+' invalid audio header');
  }
 });
+
+test('2D sector selector uses all canonical 800 sectors and redraws the selected base',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ assert.match(editor,/<select id="sector"><\/select>/);
+ assert.match(editor,/for\(const s of sectors\)\$\('sector'\)\.add\(new Option\(s\.id,s\.id\)\)/);
+ assert.match(editor,/\$\('sector'\)\.onchange=e=>\{selected=e\.target\.value;editing=null;lastSelectedSector=null;render\(\)\}/);
+ assert.match(editor,/const b=draftBases\.get\(selected\);if\(!b\)throw Error/);
+ assert.match(editor,/draw\(\);drawDetail\(\);updateRoadWarning\(\);refreshDraft\(\)/);
+ const sectors=read('dev2/erindor-800-sectors.json').sectors;
+ const bases=read('dev2/erindor-natural-base-placements.json').basePlacements;
+ assert.equal(sectors.length,800);
+ assert.equal(new Set(sectors.map(s=>s.id)).size,800);
+ assert.deepEqual(new Set(sectors.map(s=>s.id)),new Set(bases.map(b=>b.sectorId)));
+});
