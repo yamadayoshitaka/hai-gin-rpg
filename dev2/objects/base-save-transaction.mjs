@@ -49,6 +49,7 @@ export function assertCanonical(world,registry,sectors,roads) {
  if(world?.schemaVersion!=='terrain-layer-stack-v3'||world.basePlacements?.length!==800||sectors?.sectors?.length!==800)fail('800区画正本不一致');
  const ids=new Set(),baseIds=new Set(),placementIds=new Set(),gridCells=new Set(),assets=new Map();
  for(const a of registry?.items||[]){if(typeof a?.id!=='string'||!a.id||assets.has(a.id))fail('登録ID不正');assets.set(a.id,a)}
+ if(sectors.sectors.some(s=>typeof s?.id!=='string'||!s.id))fail('区画ID不正');
  const sectorIds=new Set(sectors.sectors.map(s=>s.id));
  if(sectorIds.size!==800)fail('区画ID重複');
  let forest=0;
