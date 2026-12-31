@@ -10,6 +10,16 @@ export function createInstanceAudioResolver({tracks,instances,actions=[]}) {
   if(o.parentInstanceId&&!instanceMap.has(o.parentInstanceId))throw Error('missing parent '+o.parentInstanceId);
   if(o.bgmId&&!trackMap.has(o.bgmId))throw Error('unregistered BGM '+o.bgmId);
  }
+ // Validate every instance, including objects not currently selected by a sector.
+ // Otherwise a dormant cycle could survive until runtime playback.
+ for(const o of instances){
+  const seen=new Set();let current=o;
+  while(current){
+   if(seen.has(current.instanceId))throw Error('instance parent cycle');
+   seen.add(current.instanceId);
+   current=current.parentInstanceId?instanceMap.get(current.parentInstanceId):null;
+  }
+ }
  for(const a of actions)for(const id of Object.values(a.soundEvents||{}))if(id&&!trackMap.has(id))throw Error('unregistered action audio '+id);
  function chain(instanceId){const found=[],seen=new Set();let id=instanceId;
   while(id){if(seen.has(id))throw Error('instance parent cycle');seen.add(id);const o=instanceMap.get(id);if(!o)throw Error('unknown instance '+id);found.push(o);id=o.parentInstanceId}
