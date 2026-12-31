@@ -76,6 +76,8 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
  assert.equal(index.worldBlobSha,result.worldBlobSha);
  assert.equal(world.basePlacements.length,800);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+ assert.deepEqual(m.calls.filter(c=>c.path.includes('?ref='+m.created)).map(c=>c.path.split('?')[0]).sort(),['/contents/'+INDEX_PATH,'/contents/'+WORLD_PATH].sort());
+ assert.equal(m.calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,3);
  assert.equal(await gitBlobSha(''), 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391');
 });
 test('stale snapshot prevents writes; conflict prevents ref change; ref rejection not success',async()=>{
