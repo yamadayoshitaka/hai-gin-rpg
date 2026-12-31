@@ -104,3 +104,5 @@
 - **割込不具合 2026-12-31**: 音源試聴画面 `renderCurated` の正規表現が二重エスケープでJS構文不正になる問題を修正（`5dcfb953`）。`qa/dev2-audio-inline-syntax.test.mjs` でHTML内ES moduleを `node --check` 検査し再発防止。直前CIはキャンセルであり成功扱いしない。音声実聴・品質評価は未実施。
 
 - **音源試聴の追加回帰対策**: `qa/dev2-audio-inline-syntax.test.mjs` の誤った二重エスケープを修正（`f2fe6c06`）。BGM候補の参照元は `dev2/` からリポジトリ直下 `data/map-studio/product-bgm/` への `../` を維持（`eab7b6e3`）、`qa/dev2-curated-audio-url.test.mjs` でURL経路を検査（`8a1708f6`）。CI実行結果と実音声は未確認。
+
+- **効果音再生ゲイン安全策**: `dev2/ui/action-audio-player.mjs` に初期音量0.65、0〜1の有限値検査を追加（`ccda9c47`）。`qa/dev2-action-audio-player.test.mjs` に音量回帰を追加（`76919246`）。LUFS測定・ピーク・実聴・Android音量調整の代替ではなく、3Dランタイム接続前の初期安全設定。音源選定の承認状態は変更しない。
