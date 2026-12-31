@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {compileSectorLayer3,compileSectorRoads,compileSectorGround} from '../dev2/objects/base-sector-runtime.mjs';
+import {compileSectorLayer3,compileSectorRoads,compileSectorGround,resolveRoadSurfaceAssetId} from '../dev2/objects/base-sector-runtime.mjs';
 import {createRoadVegetationClearance} from '../dev2/ui/road-vegetation-clearance.mjs';
 import {createTerrainTriangleHeight} from '../dev2/ui/terrain-triangle-height.mjs';
 const world={columns:2,rows:2,sectorSize:256};
@@ -51,4 +51,11 @@ test('ground uses collision triangles and shared UV phase, not independent tesse
   assert.deepEqual(a.uvs.slice(2*ai,2*ai+2),b.uvs.slice(2*bi,2*bi+2));
  }
  assert.equal(height(8,8),(t.vertexHeight(0,0)*.5+t.vertexHeight(0,32)*.25+t.vertexHeight(32,0)*.25));
+});
+
+test('registered v1 road surface fallback is explicit; unknown schemas fail closed',()=>{
+ const canonical={...network,schemaVersion:1,canonical:true};
+ assert.deepEqual(resolveRoadSurfaceAssetId(canonical),{id:'DEV2_SURFACE_ROAD_GRAVEL_V1',binding:'legacy-registered-v1'});
+ assert.deepEqual(resolveRoadSurfaceAssetId({...canonical,surfaceAssetId:'material'}),{id:'material',binding:'network'});
+ assert.throws(()=>resolveRoadSurfaceAssetId(network));
 });
