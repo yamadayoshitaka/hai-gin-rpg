@@ -93,3 +93,44 @@ test('placeholder evidence is not an acceptance proof',()=>{
   assert.ok(result.reasons.includes('RELEASE_COMPLETION_WITHOUT_EVIDENCE:1'),placeholder);
  }
 });
+
+// Ten independent release-gate regression scenarios; no production publish.
+test("release safety: duplicate sector ID",()=>{
+ const w=structuredClone(world);w.basePlacements[1].sectorId=w.basePlacements[0].sectorId;assert.ok(auditDev2Release({ledger:fakeLedger(true),world:w,registry:approved(),roads,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_SECTORS'));
+});
+
+test("release safety: 799 sectors",()=>{
+ const w={...world,basePlacements:world.basePlacements.slice(1)};assert.ok(auditDev2Release({ledger:fakeLedger(true),world:w,registry:approved(),roads,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_SECTORS'));
+});
+
+test("release safety: 106 roads",()=>{
+ const r={...roads,roads:[...roads.roads,roads.roads[0]]};assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads:r,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_ROADS'));
+});
+
+test("release safety: 104 roads",()=>{
+ const r={...roads,roads:roads.roads.slice(1)};assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads:r,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_ROADS'));
+});
+
+test("release safety: unapproved placement",()=>{
+ const r=approved();r.items[0].approved=false;assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:r,roads,indexPresent:true,indexVerified:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
+
+test("release safety: unapproved photoreal",()=>{
+ const r=approved();r.items[0].photorealApproved=false;assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:r,roads,indexPresent:true,indexVerified:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
+
+test("release safety: unready placement",()=>{
+ const r=approved();r.items[0].placementReady=false;assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:r,roads,indexPresent:true,indexVerified:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
+
+test("release safety: invalid release phase",()=>{
+ assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true,indexVerified:true,phase:'unknown'}).reasons.includes('RELEASE_INVALID_PHASE'));
+});
+
+test("release safety: published SHA mismatch",()=>{
+ assert.ok(auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true,indexVerified:true,phase:'published',expectedPublishedSha:'a'.repeat(40),actualPublishedSha:'b'.repeat(40)}).reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'));
+});
+
+test("release safety: incomplete ledger",()=>{
+ const ledger=fakeLedger(true).replace('| 01-01-A | gate | A | 完了 | proof |','| 01-01-A | gate | A | 未監査 | proof |');assert.ok(auditDev2Release({ledger,world,registry:approved(),roads,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_UNVERIFIED_STEPS:699/700'));
+});
