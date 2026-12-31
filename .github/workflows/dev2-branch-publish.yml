@@ -9,6 +9,7 @@ on:
       - 'src/dev2/**'
       - 'data/map-studio/objects.json'
       - 'qa/dev2-*.test.mjs'
+      - 'docs/design/CHECKPOINT.md'
       - '.github/workflows/dev2-branch-publish.yml'
       - '.github/workflows/dev2-integrate.yml'
       - '.github/workflows/dev2-object-master.yml'
