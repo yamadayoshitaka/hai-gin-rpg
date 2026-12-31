@@ -380,7 +380,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          88,
+          90,
+          85
+        ],
+        "accent": [
+          150,
+          143,
+          126
+        ],
+        "roughness": 0.86,
+        "relief": 1.3,
+        "seed": 31,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_COAST_INLAND_V1",
@@ -402,7 +423,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          147,
+          127,
+          91
+        ],
+        "accent": [
+          211,
+          188,
+          143
+        ],
+        "roughness": 0.92,
+        "relief": 0.6,
+        "seed": 41,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_FOREST_GRASS_V1",
@@ -424,7 +466,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          55,
+          64,
+          34
+        ],
+        "accent": [
+          130,
+          109,
+          65
+        ],
+        "roughness": 0.96,
+        "relief": 1.05,
+        "seed": 51,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_GRASS_ROCK_V1",
@@ -446,7 +509,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          64,
+          87,
+          43
+        ],
+        "accent": [
+          139,
+          139,
+          103
+        ],
+        "roughness": 0.92,
+        "relief": 1,
+        "seed": 61,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_MOUNTAIN_PASS_V1",
@@ -468,7 +552,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          91,
+          85,
+          77
+        ],
+        "accent": [
+          151,
+          145,
+          132
+        ],
+        "roughness": 0.91,
+        "relief": 1.3,
+        "seed": 71,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_PLATEAU_V1",
@@ -490,7 +595,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          90,
+          87,
+          48
+        ],
+        "accent": [
+          158,
+          144,
+          89
+        ],
+        "roughness": 0.93,
+        "relief": 0.8,
+        "seed": 81,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_ROAD_GRAVEL_V1",
@@ -512,7 +638,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          98,
+          89,
+          77
+        ],
+        "accent": [
+          167,
+          153,
+          129
+        ],
+        "roughness": 0.95,
+        "relief": 1.1,
+        "seed": 91,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_SNOW_ROCK_V1",
@@ -534,7 +681,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          161,
+          174,
+          182
+        ],
+        "accent": [
+          237,
+          243,
+          247
+        ],
+        "roughness": 0.85,
+        "relief": 0.8,
+        "seed": 101,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_RIVERBED_V1",
@@ -556,7 +724,28 @@
       },
       "source": "ChatGPT ImageGen; derived PBR; seam-test only",
       "textureResolution": 512,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          78,
+          79,
+          65
+        ],
+        "accent": [
+          137,
+          127,
+          98
+        ],
+        "roughness": 0.66,
+        "relief": 0.9,
+        "seed": 111,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "DEV2_SURFACE_GRASS_SOIL_V1",
@@ -578,7 +767,28 @@
       },
       "source": "existing registered grass/soil PBR paths",
       "textureResolution": 1024,
-      "materialOnly": true
+      "materialOnly": true,
+      "hdPbrProfile": {
+        "base": [
+          59,
+          83,
+          32
+        ],
+        "accent": [
+          132,
+          151,
+          68
+        ],
+        "roughness": 0.94,
+        "relief": 0.8,
+        "seed": 121,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "FIELD_GUARDRAIL_001",
@@ -628,7 +838,28 @@
       "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
       "textureResolution": 512,
       "materialOnly": true,
-      "aliasOf": "DEV2_SURFACE_COAST_INLAND_V1"
+      "aliasOf": "DEV2_SURFACE_COAST_INLAND_V1",
+      "hdPbrProfile": {
+        "base": [
+          147,
+          127,
+          91
+        ],
+        "accent": [
+          211,
+          188,
+          143
+        ],
+        "roughness": 0.92,
+        "relief": 0.6,
+        "seed": 41,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "ERD_SURFACE_ROCK",
@@ -651,7 +882,28 @@
       "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
       "textureResolution": 512,
       "materialOnly": true,
-      "aliasOf": "DEV2_SURFACE_CLIFF_SLOPE_V1"
+      "aliasOf": "DEV2_SURFACE_CLIFF_SLOPE_V1",
+      "hdPbrProfile": {
+        "base": [
+          88,
+          90,
+          85
+        ],
+        "accent": [
+          150,
+          143,
+          126
+        ],
+        "roughness": 0.86,
+        "relief": 1.3,
+        "seed": 31,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "ERD_SURFACE_FOREST_FLOOR",
@@ -674,7 +926,28 @@
       "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
       "textureResolution": 512,
       "materialOnly": true,
-      "aliasOf": "DEV2_SURFACE_FOREST_GRASS_V1"
+      "aliasOf": "DEV2_SURFACE_FOREST_GRASS_V1",
+      "hdPbrProfile": {
+        "base": [
+          55,
+          64,
+          34
+        ],
+        "accent": [
+          130,
+          109,
+          65
+        ],
+        "roughness": 0.96,
+        "relief": 1.05,
+        "seed": 51,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "ERD_SURFACE_GRASSLAND",
@@ -697,7 +970,28 @@
       "source": "Canonical ERD layer-2 surface asset ID; registered to preserve existing 800 layer-1/2 base placements",
       "textureResolution": 1024,
       "materialOnly": true,
-      "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1"
+      "aliasOf": "DEV2_SURFACE_GRASS_SOIL_V1",
+      "hdPbrProfile": {
+        "base": [
+          59,
+          83,
+          32
+        ],
+        "accent": [
+          132,
+          151,
+          68
+        ],
+        "roughness": 0.94,
+        "relief": 0.8,
+        "seed": 121,
+        "version": "periodic-hd-v1",
+        "mobileSize": 1024,
+        "desktopSize": 2048,
+        "repeatMeters": 16,
+        "approval": "provisional",
+        "photorealApproved": false
+      }
     },
     {
       "id": "NATURE_FOREST_TEMPERATE_ASSY_V1",
@@ -817,6 +1111,88 @@
           "shape": "registered_trunk_radius",
           "approval": "provisional"
         }
+      ],
+      "visualVariants": [
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_01",
+          "scale": 0.81,
+          "color": "#f5f8df",
+          "rotationY": 0,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_02",
+          "scale": 1.08,
+          "color": "#e7f3d2",
+          "rotationY": 0.6283185307179586,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_03",
+          "scale": 0.92,
+          "color": "#d9edc8",
+          "rotationY": 1.2566370614359172,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_04",
+          "scale": 1.17,
+          "color": "#ecf4ce",
+          "rotationY": 1.8849555921538759,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_05",
+          "scale": 0.76,
+          "color": "#cde8c5",
+          "rotationY": 2.5132741228718345,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_06",
+          "scale": 1.02,
+          "color": "#f5f1c7",
+          "rotationY": 3.141592653589793,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_07",
+          "scale": 1.23,
+          "color": "#daeac8",
+          "rotationY": 3.7699111843077517,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_08",
+          "scale": 0.87,
+          "color": "#e4f4e1",
+          "rotationY": 4.39822971502571,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_09",
+          "scale": 1.13,
+          "color": "#ece2b9",
+          "rotationY": 5.026548245743669,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FOREST_TEXTURE_CLUSTER_V1_VAR_10",
+          "scale": 0.96,
+          "color": "#d4edca",
+          "rotationY": 5.654866776461628,
+          "approval": "provisional",
+          "photorealApproved": false
+        }
       ]
     },
     {
@@ -837,7 +1213,89 @@
         "height_m": 0.8
       },
       "collisionComponents": [],
-      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved",
+      "visualVariants": [
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_01",
+          "scale": 0.81,
+          "color": "#e7f4c5",
+          "rotationY": 0,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_02",
+          "scale": 1.08,
+          "color": "#d9edaa",
+          "rotationY": 0.6283185307179586,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_03",
+          "scale": 0.92,
+          "color": "#f2e6b3",
+          "rotationY": 1.2566370614359172,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_04",
+          "scale": 1.17,
+          "color": "#cae4ad",
+          "rotationY": 1.8849555921538759,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_05",
+          "scale": 0.76,
+          "color": "#eaf5d9",
+          "rotationY": 2.5132741228718345,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_06",
+          "scale": 1.02,
+          "color": "#d6e3bd",
+          "rotationY": 3.141592653589793,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_07",
+          "scale": 1.23,
+          "color": "#ebf0b0",
+          "rotationY": 3.7699111843077517,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_08",
+          "scale": 0.87,
+          "color": "#c9eace",
+          "rotationY": 4.39822971502571,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_09",
+          "scale": 1.13,
+          "color": "#e4dfb0",
+          "rotationY": 5.026548245743669,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_GRASS_TUFT_INSTANCED_V1_VAR_10",
+          "scale": 0.96,
+          "color": "#e0f3ce",
+          "rotationY": 5.654866776461628,
+          "approval": "provisional",
+          "photorealApproved": false
+        }
+      ]
     },
     {
       "id": "ERD_WILDFLOWER_INSTANCED_V1",
@@ -857,7 +1315,89 @@
         "height_m": 0.8
       },
       "collisionComponents": [],
-      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved",
+      "visualVariants": [
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_01",
+          "scale": 0.81,
+          "color": "#fff1dd",
+          "rotationY": 0,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_02",
+          "scale": 1.08,
+          "color": "#f9d6dc",
+          "rotationY": 0.6283185307179586,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_03",
+          "scale": 0.92,
+          "color": "#e6e0ff",
+          "rotationY": 1.2566370614359172,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_04",
+          "scale": 1.17,
+          "color": "#fff7c7",
+          "rotationY": 1.8849555921538759,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_05",
+          "scale": 0.76,
+          "color": "#ffd6eb",
+          "rotationY": 2.5132741228718345,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_06",
+          "scale": 1.02,
+          "color": "#e0e7ff",
+          "rotationY": 3.141592653589793,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_07",
+          "scale": 1.23,
+          "color": "#fff9f2",
+          "rotationY": 3.7699111843077517,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_08",
+          "scale": 0.87,
+          "color": "#f7e9c9",
+          "rotationY": 4.39822971502571,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_09",
+          "scale": 1.13,
+          "color": "#f5d0cb",
+          "rotationY": 5.026548245743669,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_WILDFLOWER_INSTANCED_V1_VAR_10",
+          "scale": 0.96,
+          "color": "#efdbfa",
+          "rotationY": 5.654866776461628,
+          "approval": "provisional",
+          "photorealApproved": false
+        }
+      ]
     },
     {
       "id": "ERD_LOW_SHRUB_INSTANCED_V1",
@@ -877,7 +1417,89 @@
         "height_m": 2
       },
       "collisionComponents": [],
-      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved",
+      "visualVariants": [
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_01",
+          "scale": 0.81,
+          "color": "#e3ecc9",
+          "rotationY": 0,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_02",
+          "scale": 1.08,
+          "color": "#d3e4b8",
+          "rotationY": 0.6283185307179586,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_03",
+          "scale": 0.92,
+          "color": "#e9d6a8",
+          "rotationY": 1.2566370614359172,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_04",
+          "scale": 1.17,
+          "color": "#cde1b8",
+          "rotationY": 1.8849555921538759,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_05",
+          "scale": 0.76,
+          "color": "#f4e4c1",
+          "rotationY": 2.5132741228718345,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_06",
+          "scale": 1.02,
+          "color": "#dfebc6",
+          "rotationY": 3.141592653589793,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_07",
+          "scale": 1.23,
+          "color": "#d9dec0",
+          "rotationY": 3.7699111843077517,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_08",
+          "scale": 0.87,
+          "color": "#e5f2cf",
+          "rotationY": 4.39822971502571,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_09",
+          "scale": 1.13,
+          "color": "#c9dfb4",
+          "rotationY": 5.026548245743669,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_LOW_SHRUB_INSTANCED_V1_VAR_10",
+          "scale": 0.96,
+          "color": "#e7d6b0",
+          "rotationY": 5.654866776461628,
+          "approval": "provisional",
+          "photorealApproved": false
+        }
+      ]
     },
     {
       "id": "ERD_FIELD_ROCK_INSTANCED_V1",
@@ -897,7 +1519,89 @@
         "height_m": 1.1
       },
       "collisionComponents": [],
-      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved",
+      "visualVariants": [
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_01",
+          "scale": 0.81,
+          "color": "#eeede7",
+          "rotationY": 0,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_02",
+          "scale": 1.08,
+          "color": "#ded8cb",
+          "rotationY": 0.6283185307179586,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_03",
+          "scale": 0.92,
+          "color": "#d7dee0",
+          "rotationY": 1.2566370614359172,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_04",
+          "scale": 1.17,
+          "color": "#f2eadc",
+          "rotationY": 1.8849555921538759,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_05",
+          "scale": 0.76,
+          "color": "#e7e5dc",
+          "rotationY": 2.5132741228718345,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_06",
+          "scale": 1.02,
+          "color": "#cfd6cf",
+          "rotationY": 3.141592653589793,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_07",
+          "scale": 1.23,
+          "color": "#ddd0c0",
+          "rotationY": 3.7699111843077517,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_08",
+          "scale": 0.87,
+          "color": "#e9d9cc",
+          "rotationY": 4.39822971502571,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_09",
+          "scale": 1.13,
+          "color": "#dde1e1",
+          "rotationY": 5.026548245743669,
+          "approval": "provisional",
+          "photorealApproved": false
+        },
+        {
+          "id": "ERD_FIELD_ROCK_INSTANCED_V1_VAR_10",
+          "scale": 0.96,
+          "color": "#f8eddf",
+          "rotationY": 5.654866776461628,
+          "approval": "provisional",
+          "photorealApproved": false
+        }
+      ]
     },
     {
       "id": "ERD_LAYER3_NATURE_PATTERN_01_V1",
