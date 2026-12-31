@@ -985,3 +985,12 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 回帰検証: `qa/dev2-unified-menu.test.mjs` (`43fed910`) は共通入口とリンク先全ファイル、および生成UIモジュールの依存を検証。統合後のDEV2検証CI `52879541490` は成功。
 - Pages競合修正: `main` の `.github/workflows/three-environment-pages.yml` (`67f5c807`) のDEV2展開を2ファイルのみのコピーから `dev2/` 一式へ変更し、世界管理・3D・マネキンの公開照合を追加。MAINのゲーム本体は変更しない。DEV2の `.github/workflows/dev2-branch-publish.yml` (`750fd142`) は共通 `pages` 排他制御を使用し公開処理競合を抑制。
 - 未完条件: MAINの更新済みPages公開CIと全URLの外部HTTP 200を検証するまでは、世界管理404が直ったと断定しない。大容量Pages配信(約2.6GB)も要改善課題として維持する。
+
+## DEV2 3D歩行：街道上の樹木除去・軽量PBR植生（2026-12-31）
+- 問題：実機画面で中央街道上に森林幹が生え、道路通行を妨害。原因は3層の登録済み森林ランダム候補47,700本に対して、2D正本105街道の道路／ガードレール離隔検査が存在せず、森林描画と幹衝突が道路と無関係に登録されること。
+- 正本：`dev2/erindor-stage-road-network.json`、森林マスタ`ERD_FOREST_TEXTURE_CLUSTER_V1`と`dev2/erindor-natural-base-placements.json`（800区画・3010配置）を変更しない。構成のハードコードや直接配置は不可。
+- `dev2/ui/road-vegetation-clearance.mjs` (`b389a706`）：105街道を格子インデックス化して中心線から道路半幅×1.22（登録済みガードレール側方）＋4.5m（樹冠緩衝）を除外。点から折線の距離を算出し、交点や端点も除外する。距離計算は生成時だけ、GPU負荷なし。
+- `dev2/erindor-walk-prototype.html` (`1399a501`）：道路ネットワークは描画と植林で同じPromiseを共有。森林候補ごとに道路離隔を確認し、道路内はインスタンス行列も登録幹衝突も生成しない。除外件数を`data-vegetation-rejected-road`として集計。未登録木・旧ASSY子等の拒否は維持。
+- 軽量写実改善 (`14b8f4fc`)：森林の単純な256pxの葉面を、不規則なシルエット・陰影・葉脈・枝を含む512pxアルファカットアウト葉アトラスに更新。幹には128×256pxの樹皮アルベドと6角テーパー形状を使用。描画は引き続き1木当たり3葉板＋1幹のインスタンス方式で、テクスチャ／ジオメトリは描画プロファイルごとに共有し、区画ごとの再生成を廃止。新規外部ライセンス依存なし。写真品質・写実合格は未宣言。
+- 回帰：`qa/dev2-road-vegetation-clearance.test.mjs` (`e019d454`)で全105路線の中心線、道路・レール離隔、除外後の物理一致、共有GPUアトラスを検証。従来`qa/dev2-restored-forest-road-contract.test.mjs`と`scripts/dev2-regression-lock.mjs`は新描画方式の厳格検証へ更新（`c6b3ff49`,`2c794665`）。仕様緩和なし。
+- 公開条件：全回帰・新DEV2 Pages公開・HTML/JSON反映・実機で街道を確認。これらの完了前に完全復旧・実機写実合格とはしない。
