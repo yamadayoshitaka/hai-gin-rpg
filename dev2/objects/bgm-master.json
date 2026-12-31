@@ -5,15 +5,43 @@
   "tracks": [
     {
       "id": "BGM_SNOW",
-      "src": "./assets/audio/battle/snow.mp3"
+      "src": "./assets/audio/battle/snow.mp3",
+      "title": "Battle Theme",
+      "author": "Wolfgang_",
+      "sourceUrl": "https://opengameart.org/content/battle-theme-0",
+      "license": "CC0-1.0",
+      "licenseVerified": true,
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "licenseEvidence": "dev2/assets/audio/battle/STAGE_LICENSES.md",
+      "repositorySource": "data/map-studio/product-bgm/snow.mp3"
     },
     {
       "id": "BGM_COAST",
-      "src": "./assets/audio/battle/coast.ogg"
+      "src": "./assets/audio/battle/coast.ogg",
+      "title": "Fairy Adventure",
+      "author": "MintoDog",
+      "sourceUrl": "https://opengameart.org/content/fairy-adventure",
+      "license": "CC0-1.0",
+      "licenseVerified": true,
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "licenseEvidence": "dev2/assets/audio/battle/STAGE_LICENSES.md",
+      "repositorySource": "data/map-studio/product-bgm/coast.ogg"
     },
     {
       "id": "BGM_FIELD",
-      "src": "./assets/audio/battle/forest.ogg"
+      "src": "./assets/audio/battle/forest.ogg",
+      "title": "Fairy Battles",
+      "author": "MintoDog",
+      "sourceUrl": "https://opengameart.org/content/fairy-battles",
+      "license": "CC0-1.0",
+      "licenseVerified": true,
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "licenseEvidence": "dev2/assets/audio/battle/STAGE_LICENSES.md",
+      "repositorySource": "data/map-studio/product-bgm/forest.ogg"
     }
-  ]
+  ],
+  "note": "DEV2 root-relative paths; stage assignments remain provisional. Existing repository CC0 recordings restored without changing their bytes."
 }

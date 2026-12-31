@@ -1,19 +1,60 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DEV2 音源管理</title><style>body{margin:0;background:#142236;color:#f2f6fd;font:15px system-ui}main{max-width:850px;margin:auto;padding:18px}a{color:#b4e4ff}section{background:#233b52;padding:14px;border-radius:10px;margin:10px 0}button,input{padding:8px;font:inherit}button{margin:4px}p{line-height:1.5}</style>
-<main><a href="../index.html">← DEV2メニュー</a><h1>音源管理・参照検査</h1><p>登録済みのライセンス確認済み音源を直接再生します。BGMは別マスタの実ファイル照合が必要です。</p>
-<section><h2>音源参照の状態</h2><p id="audit">照合中</p></section>
+<title>DEV2 音源管理</title><style>body{margin:0;background:#142236;color:#f2f6fd;font:15px system-ui}main{max-width:850px;margin:auto;padding:18px}a{color:#b4e4ff}section{background:#233b52;padding:14px;border-radius:10px;margin:10px 0}button,input{padding:8px;font:inherit}button{margin:4px}p{line-height:1.5}audio{width:100%}li{margin:6px 0}</style>
+<main><a href="../index.html">← DEV2メニュー</a><h1>音源管理・参照検査</h1><p>ライセンス登録済み音源の参照と試聴を行います。実機の音質・音量・正式承認は別途検証が必要です。</p>
+<section><h2>再生</h2><audio id="player" controls preload="none"></audio><p id="status" role="status">音源を選択してください。</p></section>
+<section><h2>ステージBGM</h2><p id="audit" role="status">照合中</p><div id="stages"></div></section>
 <section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
-<audio id="player" controls preload="none"></audio><p id="status" role="status"></p></main>
-<script type="module">
-const $=id=>document.getElementById(id),load=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
-try{
-const [assets,bgm]=await Promise.all([load('../audio/assets/audio-assets.json'),load('./bgm-master.json')]);
-const entries=Object.entries(assets).filter(([,v])=>v.licenseVerified===true&&v.commercialUse===true&&v.url&&v.category==='effect');
-const missing=[];
-for(const t of bgm.tracks||[]){const path=new URL(t.src,location.href);try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});if(!r.ok)missing.push(t.id+' ('+r.status+')')}catch{missing.push(t.id+' (参照不可)')}}
-$('audit').textContent=missing.length?'BGM参照不一致: '+missing.join('、')+'。実音源が未登録のためBGMの再生は未復旧。':'BGMマスタのURL検査成功（音声内容は未検証）';
-function render(){const q=$('search').value.toLowerCase(),rows=entries.filter(([id])=>id.toLowerCase().includes(q)).slice(0,60);$('items').replaceChildren();$('count').textContent=rows.length+'件表示 / 登録 '+entries.length+'件';
-for(const [id,meta] of rows){const btn=document.createElement('button');btn.textContent='▶ '+id;btn.onclick=()=>{const url=new URL('../audio/'+meta.url,location.href);$('player').src=url.href;$('player').play().then(()=>$('status').textContent='再生: '+id).catch(e=>$('status').textContent='再生失敗: '+e.message)};$('items').append(btn)}}
-$('search').oninput=render;render();
-}catch(e){$('audit').textContent='音源マスタ読込エラー: '+e.message;console.error(e)}
+<section><h2>環境音・物理イベント</h2><p id="environment">照合中</p><p id="physics">照合中</p></section>
+</main><script type="module">
+import {createLocationBgmResolver} from '../ui/stage-bgm-resolver.mjs';
+const $=id=>document.getElementById(id);
+const root=new URL('../',location.href);
+const load=async p=>{const r=await fetch(new URL(p,root),{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
+const player=$('player');
+let selected='',selection=0;
+function play(id,url){
+ const key=++selection; selected=id; player.pause(); player.src=url.href;
+ $('status').textContent='読込中: '+id;
+ player.play().then(()=>{if(key===selection)$('status').textContent='再生開始: '+id;}).catch(e=>{if(key===selection)$('status').textContent='再生失敗: '+id+' — '+e.message});
+}
+player.addEventListener('error',()=>{if(player.error)$('status').textContent='音声デコード／読込失敗: '+selected+' (code '+player.error.code+')';});
+const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;};
+const eligible=v=>v?.licenseVerified===true&&v.commercialUse===true&&v.redistributionAllowed===true;
+async function inspect(url){
+ try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});if(!r.ok)return 'HTTP '+r.status;
+ const type=r.headers.get('content-type')||'';
+ if(type&&!/^(audio\/|application\/octet-stream)/i.test(type))return '音声以外: '+type;
+ return null;}catch(e){return '参照不可: '+e.message;}
+}
+async function renderBgm(){
+ const [master,stage,building]=await Promise.all([load('objects/bgm-master.json'),load('objects/stage-bgm-bindings.json'),load('objects/building-bgm-bindings.json')]);
+ const resolve=createLocationBgmResolver(master,stage,building);
+ const tracks=new Map(master.tracks.map(t=>[t.id,t]));
+ const checks=await Promise.all(master.tracks.map(async t=>[t.id,eligible(t)?await inspect(new URL(t.src,root)):'ライセンス未確認']));
+ const errors=new Map(checks.filter(([,error])=>error));
+ $('audit').textContent=errors.size?'BGM参照不足: '+Array.from(errors,([id,e])=>id+' ('+e+')').join('、'):'BGM '+master.tracks.length+'件のHTTP参照成功。音声デコード・実機の確認は別途必要。割当は暫定。';
+ for(const s of stage.stages){
+  const track=tracks.get(s.bgmId),row=document.createElement('div'),label=document.createElement('span');
+  label.textContent=s.id+' — '+track.title+' / '+track.author+' ('+track.license+')';
+  const b=button('▶ 試聴',()=>play(s.id,new URL(resolve({stageId:s.id}),root)));
+  b.disabled=errors.has(s.bgmId);row.append(b,label);$('stages').append(row);
+ }
+}
+async function renderEffects(){
+ const assets=await load('audio/assets/audio-assets.json');
+ const entries=Object.entries(assets).filter(([,v])=>eligible(v)&&v.url&&v.category==='effect');
+ function render(){const q=$('search').value.toLowerCase(),rows=entries.filter(([id])=>id.toLowerCase().includes(q));$('items').replaceChildren();$('count').textContent=rows.length+'件表示 / 登録 '+entries.length+'件';
+ for(const [id,meta] of rows){$('items').append(button('▶ '+id,()=>play(id,new URL('audio/'+meta.url,root))));}}
+ $('search').oninput=render;render();
+}
+async function renderEnvironment(){
+ const env=await load('objects/environment-action-audio-master.json');
+ $('environment').textContent=(env.fixtureOnly||!env.approved)?'環境音 '+env.audioMaster.length+'件は試験フィクスチャのみ。正式承認済み実音源ではないため再生・配置対象外。':'環境音の正式承認・参照を個別確認してください。';
+ const phys=await load('audio/physics-bindings.json');
+ const ready=phys.assets.filter(a=>a.status==='ready'&&a.path).length;
+ $('physics').textContent='物理イベント '+phys.assets.length+'件中、音源準備済み '+ready+'件 / 未準備 '+(phys.assets.length-ready)+'件。';
+}
+for(const [job,target] of [[renderBgm,'audit'],[renderEffects,'count'],[renderEnvironment,'environment']]){
+ job().catch(e=>{$(target).textContent='音源マスタ読込エラー: '+e.message;console.error(e)});
+}
 </script></html>
