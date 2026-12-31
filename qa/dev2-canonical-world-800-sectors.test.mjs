@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createCanonicalWorldSupport} from '../dev2/ui/base-canonical-world-support.mjs';
+const saved=JSON.parse(readFileSync(new URL('../dev2/erindor-natural-base-placements.json',import.meta.url),'utf8'));
+const plan=JSON.parse(readFileSync(new URL('../dev2/erindor-800-sectors.json',import.meta.url),'utf8'));
+const world={columns:40,rows:20,sectorSize:256};
+test('all 800 saved 2D base sectors are the only canonical support inputs',()=>{
+ assert.equal(saved.basePlacements.length,800);
+ assert.equal(plan.sectors.length,800);
+ const keys=new Set(plan.sectors.map(s=>s.index.join(',')));
+ assert.equal(keys.size,800);
+ const ids=new Set(saved.basePlacements.map(s=>s.sectorId));
+ assert.equal(ids.size,800);
+ for(const base of saved.basePlacements){
+  assert.ok(keys.has(base.geometry.gridIndex.join(',')),base.sectorId);
+  assert.equal(base.geometry.sizeM[0],world.sectorSize);
+  assert.equal(base.geometry.sizeM[1],world.sectorSize);
+ }
+ let calls=0;
+ const terrain={seaLevel:0,height:(x,z)=>{calls++;return x+z;}};
+ const support=createCanonicalWorldSupport({terrain,world,sectors:saved.basePlacements});
+ assert.equal(support.supportAt(0,0),0);
+ assert.equal(support.supportAt(255.9,0),255.9);
+ assert.equal(support.supportAt(256,0),256);
+ assert.equal(support.supportAt(39*256+128,19*256+128),59*256);
+ assert.equal(calls,4);
+ assert.throws(()=>support.supportAt(40*256,0),/outside canonical world/);
+ assert.equal(calls,4);
+});
+test('removing a saved sector makes its location unwalkable, not implicitly generated',()=>{
+ const missing=saved.basePlacements.find(s=>s.geometry.gridIndex[0]===12&&s.geometry.gridIndex[1]===7);
+ assert.ok(missing);
+ const remaining=saved.basePlacements.filter(s=>s!==missing);
+ const support=createCanonicalWorldSupport({terrain:{seaLevel:0,height:()=>0},world,sectors:remaining});
+ assert.throws(()=>support.supportAt(12*256+10,7*256+10),/unregistered canonical sector/);
+});
