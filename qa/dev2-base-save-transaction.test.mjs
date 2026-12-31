@@ -926,3 +926,23 @@ test('canonical validation rejects malformed registry arrays and null sector bas
   assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ベース定義不正/);
  }
 });
+
+test('canonical layer three rejects duplicate asset IDs and missing registry shape before mutations',()=>{
+ const f=fixtures();
+ f.registry.items.push({...f.registry.items[0]});
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/登録ID不正/);
+ const g=fixtures();
+ g.registry.items=[];
+ assert.throws(()=>assertCanonical(g.world,g.registry,g.sectors,g.roads),/ベース三層不正/);
+});
+test('canonical road topology rejects nonfinite endpoints and zero-length segments',()=>{
+ for(const mutate of [
+  f=>{f.roads.stages[0].x=Infinity},
+  f=>{f.roads.roads[0].centerline[0].x=Infinity},
+  f=>{f.roads.roads[0].centerline.splice(1,0,{x:0,z:0})},
+  f=>{f.roads.roads[0].widthM=0},
+ ]){
+  const f=fixtures();mutate(f);
+  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));
+ }
+});
