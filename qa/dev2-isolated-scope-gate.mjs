@@ -6,17 +6,19 @@ import {fileURLToPath} from 'node:url';
 
 const allowed=[
  /^dev2\//,
+ /^src\/dev2\/object-master\.mjs$/,
  /^qa\/dev2-[\w.-]+\.test\.mjs$/,
  /^qa\/dev2-isolated-scope-gate\.mjs$/,
  /^\.github\/workflows\/dev2-(?:base-map-isolated-qa|isolated-editor-qa)\.yml$/,
  /^docs\/design\/(?:DEV2-700-WORK-LEDGER|DETAIL-DESIGN|CHECKPOINT)\.md$/,
  /^data\/map-studio\/objects\.json$/
 ];
+const protectedLine=/(?:^|\/)(?:mannequin|face-regression|model-jobs)(?:\/|[-.])/i;
 export function auditIsolatedScope(files){
  if(!Array.isArray(files)||!files.length)throw Error('DEV2_SCOPE_NO_CHANGED_FILES');
  const denied=[];
  for(const path of files){
-  if(typeof path!=='string'||!path||path.includes('\\')||path.includes('..')||path.startsWith('/')||!allowed.some(re=>re.test(path)))
+  if(typeof path!=='string'||!path||path.includes('\\')||path.includes('..')||path.startsWith('/')||protectedLine.test(path)||!allowed.some(re=>re.test(path)))
    denied.push(path);
  }
  return denied;
