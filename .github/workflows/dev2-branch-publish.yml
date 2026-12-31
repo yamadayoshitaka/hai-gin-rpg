@@ -57,6 +57,7 @@ jobs:
           cp assets/game/characters/test/commander-female/master.glb pages-dist/assets/game/characters/test/commander-female/master.glb
           cmp dev2/index.html pages-dist/dev2/index.html
           cmp dev2/erindor-walk-prototype.html pages-dist/dev2/erindor-walk-prototype.html
+          cmp assets/game/characters/test/commander-female/master.glb pages-dist/assets/game/characters/test/commander-female/master.glb
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
