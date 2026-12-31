@@ -96,3 +96,5 @@
 - **工程8管理画面監査**: `dev2/objects/audio-management.html` にアクション音源割当の読み取り専用監査を追加。登録オブジェクトID、効果音カタログID、ライセンス・種別を検証し、アクション正本未照合を明示。`qa/dev2-action-effect-audit-ui.test.mjs` 追加。現在 `actionBindings` は空配列なので実割当・編集保存・3D実イベント再生は未完了。マネキン・人物ライン変更なし。
 
 - **工程8イベント再生アダプター**: `dev2/ui/action-audio-player.mjs` に登録アクションイベントからの遅延音源生成・再生・画面終了時disposeを追加。`qa/dev2-action-audio-player.test.mjs` で未登録イベント無音、イベント発火時のみ再生、リソース解放を検査。実3Dアクションランタイムへの配線・実アクション正本ID・ブラウザ実音は未検証。CIと公開の合格判定には含めない。
+
+- **BGM/SFX品質選定案（未適用）**: `dev2/objects/curated-audio-proposals.json` に既存CC0 BGM9場面・Kenney効果音12用途の候補を記録。探索は落ち着いた楽曲、戦闘は専用曲へ分離する方針。草・雪・石畳・木の足音、木柵破壊、岩・金属衝突、剣、扉の効果音を用途別に分類。現行インスタンス・アクション正本は変更しない。河川・滝・風雨・雷・水泳のループ音源は未検証のため割当禁止。実聴・音量正規化・継ぎ目・Android再生検証後に承認する。`qa/dev2-curated-audio-proposals.test.mjs` 追加。
