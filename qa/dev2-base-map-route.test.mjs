@@ -181,3 +181,11 @@ test('2D save pins selected sector until verified commit routes to immutable 3D'
  assert.match(editor,/const editControls=\['sector','changeSurface'/);
  assert.match(editor,/for\(const id of editControls\)\$\(id\)\.disabled=saving/);
 });
+
+test('sector BGM rejects ambiguous duplicate canonical sector IDs',async()=>{
+ const {resolveSectorBgm}=await import('../dev2/ui/sector-audio-runtime.mjs');
+ const bindings={continent:{instanceId:'CONTINENT',kind:'continent',bgmId:'FIELD'},stages:[],objectInstances:[],sectorStages:{}};
+ const master={tracks:[{id:'FIELD',src:'./assets/audio/battle/forest.ogg',licenseVerified:true,commercialUse:true,redistributionAllowed:true}]};
+ assert.throws(()=>resolveSectorBgm({bindings,master,sectorId:'A',knownSectorIds:['A','A']}),/duplicate canonical sector/);
+ assert.equal(resolveSectorBgm({bindings,master,sectorId:'A',knownSectorIds:['A']}).audio.id,'FIELD');
+});
