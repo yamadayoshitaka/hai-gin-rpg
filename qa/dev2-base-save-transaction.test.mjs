@@ -93,3 +93,15 @@ test('immutable 3D snapshot lookup accepts only exact SHA and allowlisted canoni
  const value=await readRevisionJSON('a'.repeat(40),WORLD_PATH,async(url,opts)=>{assert.ok(url.endsWith('/'+'a'.repeat(40)+'/'+WORLD_PATH));assert.equal(opts.credentials,'omit');assert.equal(opts.headers,undefined);return {ok:true,json:async()=>({valid:true})}});
  assert.equal(value.valid,true);
 });
+
+test('2D editor carries all four canonical snapshot digests into an isolated save',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/expectedSectorsDigest,expectedRoadsDigest,operations:structuredClone\(operations\)/);
+ assert.match(html,/digestJSON\(sectorData\),digestJSON\(roads\)/);
+});
+test('saved 3D revision rejects missing optimization index while undeployed static preview remains supported',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/else if\(revision\|\|indexResponse.status!==404\)/);
+ assert.match(html,/runtimeIndexVerified='not-generated'/);
+ assert.match(html,/runtimeIndex\.worldBlobSha!==digest/);
+});
