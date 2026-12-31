@@ -355,3 +355,16 @@ test('saved canonical readback SHA mismatch fails instead of reporting success',
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(m.calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
 });
+
+test('saved canonical world readback SHA mismatch fails instead of reporting success',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(path==='/contents/'+WORLD_PATH+'?ref='+m.created)return {ok:true,status:200,json:async()=>({sha:'f'.repeat(40)})};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock}),/保存後の正本・3D索引照合失敗/);
+ assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
+});
