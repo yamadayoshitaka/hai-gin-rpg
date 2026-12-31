@@ -306,7 +306,17 @@ jobs:
           mkdir -p site/dev2/src/dev2 site/dev2/data/map-studio
           cp -a dev2-src/src/dev2/. site/dev2/src/dev2/
           cp dev2-src/data/map-studio/objects.json site/dev2/data/map-studio/
-          cp dev2-src/dev2/index.html dev2-src/dev2/manifest.json site/dev2/
+          # Publish the entire validated DEV2 tree. The previous two-file copy
+          # left world-management.html and the mannequin creator at HTTP 404.
+          cp -a dev2-src/dev2/. site/dev2/
+          for required in index.html manifest.json world-management.html erindor-walk-prototype.html character-model-creator.html character-model-creator.mjs character-model-preview.html model-creator-api.mjs objects/registry.html; do
+            test -s "site/dev2/$required"
+            cmp "dev2-src/dev2/$required" "site/dev2/$required"
+          done
+          # This is a single public menu; both game and mannequin tools link here.
+          grep -Fq 'href="./character-model-creator.html"' site/dev2/index.html
+          grep -Fq 'href="./world-management.html"' site/dev2/index.html
+          grep -Fq 'href="./erindor-walk-prototype.html"' site/dev2/index.html
           sha256sum -c /tmp/prod.sha || test "${{ inputs.publish_main }}" = true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -335,7 +345,7 @@ jobs:
           root=https://yamadayoshitaka.github.io/hai-gin-rpg
           for attempt in $(seq 1 15); do
             ok=true
-            for p in dev2/index.html dev2/manifest.json map-studio-dev/building-studio.html map-studio-dev/src/building-compiler.mjs map-studio-dev/src/reference-wall-builder.mjs map-studio-dev/src/map-studio-object-models.mjs map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
+            for p in dev2/index.html dev2/manifest.json dev2/world-management.html dev2/erindor-walk-prototype.html dev2/character-model-creator.html dev2/character-model-creator.mjs dev2/character-model-preview.html dev2/model-creator-api.mjs dev2/objects/registry.html map-studio-dev/building-studio.html map-studio-dev/src/building-compiler.mjs map-studio-dev/src/reference-wall-builder.mjs map-studio-dev/src/map-studio-object-models.mjs map-studio-dev/index.html map-studio-dev/eryndor-map.html map-studio-dev/src/map-studio-material-pixels.mjs map-studio-dev/src/map-studio-profiles.mjs map-studio-dev/src/map-studio-eryndor.mjs map-studio-dev/data/map-studio/chapter-01-eryndor-map2d.json map-studio-dev/object-catalog.html map-studio-dev/map-studio.html map-studio-dev/data/map-studio/object-categories.json map-studio-dev/src/map-studio-renderer.mjs map-studio-dev/data/map-studio/tiles.json map-studio-dev/data/map-studio/characters.json map-studio-dev/data/map-studio/objects.json map-studio-dev/data/map-studio/test-map.json world-environments.html world-environments.json silver-reign-field-dev.html silver-reign-field-stage.html silver-reign-field.html index.html stage-output/object-master.json; do
               if ! curl -fsSL "$root/$p?verify=$GITHUB_RUN_ID-$attempt" -o /tmp/public-file; then echo "HTTP failure: $p"; ok=false; elif ! cmp -s "/tmp/public-file" "site/$p"; then echo "Content mismatch: $p"; sha256sum /tmp/public-file "site/$p"; ok=false; fi
             done
             if $ok; then
