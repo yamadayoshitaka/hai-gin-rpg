@@ -33,7 +33,7 @@ jobs:
       - name: Check exact isolated SHA and execute all DEV2 Node QA
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
-          node --test qa/dev2-*.test.mjs
+          node --test --test-concurrency=4 qa/dev2-*.test.mjs
   chromium-smoke:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
     runs-on: ubuntu-24.04
