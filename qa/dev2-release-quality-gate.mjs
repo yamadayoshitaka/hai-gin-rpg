@@ -20,6 +20,9 @@ export function auditDev2Release({ledger,world,registry,roads,indexPresent=false
  const expectedIds=new Set(Array.from({length:35},(_,stage)=>Array.from({length:5},(_,sub)=>'ABCD'.split('').map(part=>String(stage+1).padStart(2,'0')+'-'+String(sub+1).padStart(2,'0')+'-'+part)).flat()).flat());
  if(rows.length!==700||keys.size!==700||expectedIds.size!==700||[...expectedIds].some(id=>!keys.has(id)))reasons.push('RELEASE_LEDGER_INCOMPLETE_SCHEMA');
  const complete=rows.filter(m=>m[4]==='完了').length;
+ // A completion row without a concrete evidence reference must never authorize release.
+ const unproven=rows.filter(m=>m[4]==='完了'&&!/^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*完了\s*\|\s*\S[^|]*\|\s*$/.test(m[0]));
+ if(unproven.length)reasons.push('RELEASE_COMPLETION_WITHOUT_EVIDENCE:'+unproven.length);
  if(complete!==700)reasons.push('RELEASE_UNVERIFIED_STEPS:'+complete+'/700');
  if(world?.basePlacements?.length!==800||new Set((world?.basePlacements||[]).map(b=>b.sectorId)).size!==800)
   reasons.push('RELEASE_CANONICAL_SECTORS');
