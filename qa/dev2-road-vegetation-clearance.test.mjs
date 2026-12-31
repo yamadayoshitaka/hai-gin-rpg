@@ -103,3 +103,13 @@ test('rejects infinite road dimensions and coordinate overflow before building t
  assert.throws(()=>createRoadVegetationClearance(make(4,Infinity,a,b)),/INVALID_REGISTERED_ROAD/);
  assert.throws(()=>createRoadVegetationClearance(make(4,2.4,{x:-1e308,z:0},{x:1e308,z:0})),/INVALID_ROAD_COORDINATE/);
 });
+
+test('rejects pathological spatial-index allocations and unbounded query radii',()=>{
+ const make=(widthM,a,b)=>({coordinateSystem:'WORLD_XZ_METERS',roads:[{id:'bounded',widthM,guardrailPitchM:2.4,centerline:[a,b]}]});
+ const a={x:0,z:0},b={x:20,z:0};
+ assert.throws(()=>createRoadVegetationClearance(make(1e308,a,b)),/INVALID_REGISTERED_ROAD|ROAD_CLEARANCE_INDEX_BUDGET/);
+ assert.throws(()=>createRoadVegetationClearance(make(4,a,{x:1e7,z:0}),{cellSizeM:1}),/ROAD_CLEARANCE_INDEX_BUDGET/);
+ const gate=createRoadVegetationClearance(make(4,a,b),{cellSizeM:16});
+ assert.throws(()=>gate.isExcluded(0,0,100000),/TREE_CLEARANCE_QUERY_BUDGET/);
+ assert.equal(gate.isExcluded(10,0),true);
+});
