@@ -227,3 +227,12 @@ test('guardrail instancing uses one grouped pass over registered road placements
  assert.match(source,/\.\.\.\[\.\.\.railsByAsset\]\.map\(\(\[id,sites\]\)=>async\(\)=>\{/);
  assert.doesNotMatch(source,/roads\.rails\.filter\(r=>r\.id===id\)/);
 });
+
+test('3D WebGL context loss suspends rendering and restores immutable preview',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/addEventListener\('webglcontextlost',event=>\{event\.preventDefault\(\)/);
+ assert.match(source,/renderDisposed=true;cancelAnimationFrame\(frame\)/);
+ assert.match(source,/root\.dataset\.previewReady='false'/);
+ assert.match(source,/addEventListener\('webglcontextrestored',\(\)=>\{/);
+ assert.match(source,/if\(!document\.hidden\)location\.reload\(\)/);
+});
