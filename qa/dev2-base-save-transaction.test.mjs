@@ -120,6 +120,24 @@ test('saved 3D revision rejects missing optimization index while undeployed stat
  assert.match(html,/runtimeIndex\.worldBlobSha!==digest/);
 });
 
+test('saved runtime index detects tampered forest placements, materials and world blob SHA',async()=>{
+ const f=fixtures(),next=applyOperations(f.world,f.registry,f.sectors,f.roads,[f.operation]);
+ const serialized=JSON.stringify(next,null,2)+'\\n';
+ const blob=await gitBlobSha(serialized),index=buildRuntimeIndex(next,f.registry,blob);
+ const verify=(candidateWorld,candidateIndex,candidateBlob)=>{
+  const expected=buildRuntimeIndex(candidateWorld,f.registry,candidateBlob);
+  return candidateIndex.schema===expected.schema&&candidateIndex.source===expected.source&&candidateIndex.worldBlobSha===candidateBlob&&JSON.stringify(candidateIndex.sectors)===JSON.stringify(expected.sectors);
+ };
+ assert.equal(verify(next,index,blob),true);
+ const alteredForest=structuredClone(next);
+ alteredForest.basePlacements[0].surfaceObjectPlacements[0].countCandidates++;
+ assert.equal(verify(alteredForest,index,blob),false);
+ const alteredMaterial=structuredClone(next);
+ alteredMaterial.basePlacements[41].faces.top.materials[0].assetId='PBR';
+ assert.equal(verify(alteredMaterial,index,blob),false);
+ assert.equal(verify(next,index,'f'.repeat(40)),false);
+});
+
 test('malformed canonical digests are rejected before GitHub network access',async()=>{
  const f=fixtures(),m=mockGit(f);
  await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:'bad',expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/ダイジェスト/);
