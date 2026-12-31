@@ -37,3 +37,11 @@ test('updated 2D source or registered asset invalidates optimization index witho
  const mutated=structuredClone(stored);mutated.sectors[0].materialIds.push('tampered');
  assert.notDeepEqual(mutated,stored);
 });
+
+test('3D viewer refuses missing or stale runtime index for both live HEAD and immutable revision',()=>{
+ const html=readFileSync(new URL('objects/base-3d.html',dir),'utf8');
+ assert.match(html,/if\(JSON\.stringify\(runtimeIndex\)!==JSON\.stringify\(expected\)\)throw Error/);
+ assert.match(html,/else throw Error\('保存済み最適化索引が未確認:/);
+ assert.doesNotMatch(html,/runtimeIndexVerified='not-generated'/);
+ assert.match(html,/root\.dataset\.runtimeIndexVerified='true'/);
+});
