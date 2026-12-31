@@ -12,5 +12,12 @@ test('action audio plays only on explicit event and releases resources',async()=
  assert.equal(calls.length,0);
  assert.equal((await adapter.emit({objectId:'rock',actionId:'break',event:'impact'})).audioId,'hit');
  assert.equal(calls[0],'https://example.test/dev2/audio/assets/hit.ogg');
+ assert.equal(players[0].volume,0.65);
  adapter.dispose();assert.equal(players[0].paused,true);assert.equal(players[0].src,'');
+});
+
+test('action audio rejects invalid gain before allocating playback',()=>{
+ for(const effectVolume of [-0.1,1.1,Number.NaN,Number.POSITIVE_INFINITY]){
+  assert.throws(()=>createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',createAudio:()=>({}),effectVolume}),/invalid effect volume/);
+ }
 });
