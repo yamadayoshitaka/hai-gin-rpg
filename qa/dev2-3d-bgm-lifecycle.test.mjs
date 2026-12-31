@@ -150,3 +150,12 @@ test('2D selected placement remains editable after draft redraw',()=>{
  assert.match(html,/draw\(\);drawDetail\(\);refreshDraft\(\)/);
  assert.match(html,/selected=e\.target\.value;editing=null/);
 });
+
+test('sector detail allows selecting an approved existing object by tapping its marker',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/nearest&&nearest\.d<=12/);
+ assert.match(html,/canEdit\(p,objects\.get\(p\.assetId\)\)/);
+ assert.match(html,/editing=nearest\.p/);
+ assert.match(html,/editing=null;refreshDraft\(\)/);
+ assert.match(html,/editing\?\.placementId===p\.placementId/);
+});
