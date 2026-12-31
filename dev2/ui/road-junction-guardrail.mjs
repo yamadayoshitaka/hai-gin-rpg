@@ -43,10 +43,11 @@ export function guardrailClearsJunction(candidate,junctions,clearanceM=5){
  * slight gap that the exact line-intersection test cannot see.
  */
 export function guardrailClearsOtherRoadCorridors(candidate,ownerRoadId,roads,halfRailM=1.2){
- if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z)||!(halfRailM>0))
+ if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z)||!Number.isFinite(halfRailM)||halfRailM<=0)
   throw Error('INVALID_GUARDRAIL_CORRIDOR');
  for(const road of roads){
   if(road.id===ownerRoadId)continue;
+  if(!Number.isFinite(road?.widthM)||road.widthM<=0||!Array.isArray(road.centerline))throw Error('INVALID_REGISTERED_ROAD_CORRIDOR');
   const radius=road.widthM/2+halfRailM+.6;
   const radiusSq=radius*radius;
   for(let i=1;i<road.centerline.length;i++){
