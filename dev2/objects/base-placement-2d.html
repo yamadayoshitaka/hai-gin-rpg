@@ -9,6 +9,14 @@
 <p>現在の800区画の共通ベースを読み込みます。第1層形状・第2層表面・第3層配置はマップ正本から表示します。未保存の変更は3Dに反映されません。</p>
 <div class="layout"><section><h2>800区画マップ</h2><canvas id="map" width="800" height="400" aria-label="エリンドル800区画のベース配置図"></canvas><label>区画 <select id="sector"></select></label><p class="muted" id="mapInfo">読込中</p></section>
 <section><h2 id="title">選択ベース</h2><div id="layers"></div><h3>第3層の登録配置</h3><ul id="placed"></ul><p id="audit" class="muted"></p>
+<h3>ベース配置の編集下書き</h3>
+<label>第2層・登録済み表面素材 <select id="surface"></select></label>
+<button id="changeSurface">第2層を下書きへ設定</button>
+<label>第3層・登録済み立体素材 <select id="object"></select></label>
+<button id="addObject">第3層を下書きへ追加</button>
+<button id="resetDraft">下書きを取消</button>
+<button id="exportDraft">保存要求JSONを出力</button>
+<p class="muted" id="draftStatus">下書き変更なし。正式配置はマップ正本への保存が必要です。</p>
 <p><a id="preview" href="#">保存済みベースを3Dで読み込む</a></p>
 <p class="muted">配置の編集・保存は正本へのトランザクション接続が必要です。未実装の保存ボタンやブラウザ内の仮保存で、保存済みと偽装しません。</p>
 </section></div><p id="status" role="status"></p></main>
@@ -20,6 +28,22 @@ const [baseData,sectorData,registry]=await Promise.all([load('../erindor-natural
 if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
 const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
 const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
+const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.temporaryApproval===true);
+const validObjects=registry.items.filter(o=>o.placementReady===true&&o.temporaryApproval===true&&['procedural_foliage_cluster','procedural_rock_cluster'].includes(o.assetType));
+for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
+for(const o of validObjects)$('object').add(new Option(o.name||o.id,o.id));
+const operations=[];
+function stage(op){operations.push(op);$('draftStatus').textContent='未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。';}
+$('changeSurface').onclick=()=>{if(!$('surface').value)return;stage({type:'set_layer2_surface',sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId:$('surface').value});};
+$('addObject').onclick=()=>{if(!$('object').value)return;stage({type:'add_layer3_object',sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId:$('object').value});};
+$('resetDraft').onclick=()=>{operations.length=0;$('draftStatus').textContent='下書きを破棄しました。';};
+$('exportDraft').onclick=()=>{
+if(!operations.length){$('draftStatus').textContent='保存対象の下書きがありません。';return}
+const request={schema:'dev2-base-placement-edit-request-v1',source:'dev2/erindor-natural-base-placements.json',baseDefinitionId:baseData.baseDefinitionId,operations};
+const blob=new Blob([JSON.stringify(request,null,2)+'\\n'],{type:'application/json'});
+const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dev2-base-placement-save-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('draftStatus').textContent='保存要求JSONを出力しました。Gitへの保存・3D反映は未実施です。';
+};
 for(const s of sectors)$('sector').add(new Option(s.id,s.id));
 let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
 function draw(){
