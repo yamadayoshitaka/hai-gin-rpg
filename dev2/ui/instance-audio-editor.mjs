@@ -15,7 +15,7 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
 }
 export function assignSectorStage(bindings,sectorId,stageInstanceId,knownSectorIds){
  const next=structuredClone(bindings);
- if(typeof sectorId!=='string'||!sectorId||!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
+ if(typeof sectorId!=='string'||!sectorId||['__proto__','prototype','constructor'].includes(sectorId)||!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
  if(typeof stageInstanceId!=='string'||!stageInstanceId)throw Error('未登録ステージ');
  if(!next||!Array.isArray(next.stages))throw Error('音源割当正本形式不正');
  const stageMatches=next.stages.filter(x=>x?.instanceId===stageInstanceId&&x.kind==='stage');
