@@ -24,4 +24,6 @@ test('rejects malformed audio hierarchy and track arrays explicitly',()=>{
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,stages:{}}}),/invalid audio master arrays/);
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,objectInstances:{}}}),/invalid audio master arrays/);
  assert.throws(()=>resolveSectorBgm({...args,master:{tracks:{}}}),/invalid audio master arrays/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:[]}}),/invalid sector stage bindings/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:'coast-stage'}}),/invalid sector stage bindings/);
 });
