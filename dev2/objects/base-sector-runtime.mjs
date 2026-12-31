@@ -100,6 +100,14 @@ function clipPolygon(polygon,edge,limit,sign){
  }
  return out;
 }
+// The version-1 canonical network has no surface field; its documented DEV2
+// renderer uses this registered gravel master. This is a material binding only.
+export function resolveRoadSurfaceAssetId(network){
+ if(network?.schemaVersion!==1||network.coordinateSystem!=='WORLD_XZ_METERS'||network.canonical!==true)throw Error('街道材質の正本形式不一致');
+ const id=network.surfaceAssetId??'DEV2_SURFACE_ROAD_GRAVEL_V1';
+ if(typeof id!=='string'||!id)throw Error('登録街道材質ID不正');
+ return {id,binding:network.surfaceAssetId?'network':'legacy-registered-v1'};
+}
 export function compileSectorRoads({base,items,network,terrain,world}){
  if(network.coordinateSystem!=='WORLD_XZ_METERS'||!Array.isArray(network.roads))throw Error('街道正本形式不一致');
  const {sectorSize:size}=world,[sx,sz]=base.geometry.gridIndex;
