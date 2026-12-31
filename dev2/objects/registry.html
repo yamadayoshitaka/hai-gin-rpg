@@ -33,9 +33,15 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // and registered ASSY presets; GLB is not a prerequisite for an instanced object.
 const items=data.items.filter(x=>valid(x)).map(x=>({...x,name:displayName(x)}));
 const assigned=new Set();
+let baseRecords=[];
 try{
  const bases=await fetchTimeout('../erindor-natural-base-placements.json',18000);
- for(const base of bases.basePlacements||[])for(const p of base.surfaceObjectPlacements||[])assigned.add(p.assetId);
+ baseRecords=bases.basePlacements||[];
+ for(const base of baseRecords){
+  if(base.baseDefinitionId)assigned.add(base.baseDefinitionId);
+  for(const face of Object.values(base.faces||{}))for(const p of face?.materials||[])if(p.assetId)assigned.add(p.assetId);
+  for(const p of base.surfaceObjectPlacements||[])if(p.assetId)assigned.add(p.assetId);
+ }
 }catch(e){console.warn('2D配置の参照が取れないため、登録状態を基準に表示します',e);}
 // An ASSY registered on a 2D base also uses its registered components.
 for(const assy of items){
@@ -70,6 +76,25 @@ function render(){
  const rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id,simpleGroup(x)].some(v=>String(v||'').toLowerCase().includes(term)));
  status.textContent='登録素材 '+rows.length+'件 / 全'+items.length+'件。第3層の実配置は2D区画から確認。';
  list.replaceChildren();
+ // Existing 800-sector base is the inventory source, not a separate list of assets.
+const sectorDetails=document.createElement('details');sectorDetails.id='all-placed-bases';
+const sectorSummary=document.createElement('summary');sectorSummary.textContent='マップ配置済み共通ベース：'+baseRecords.length+'区画（第1〜3層）';sectorDetails.append(sectorSummary);
+const sectorSearch=document.createElement('input');sectorSearch.type='search';sectorSearch.placeholder='区画ID・素材IDで検索';sectorSearch.setAttribute('aria-label','配置済みベースを検索');sectorDetails.append(sectorSearch);
+const sectorRows=document.createElement('div');sectorDetails.append(sectorRows);
+function showSectorRows(){
+ sectorRows.replaceChildren();const q=sectorSearch.value.toLowerCase().trim();
+ for(const b of baseRecords){
+  const surface=Object.values(b.faces||{}).flatMap(f=>f?.materials||[]).map(m=>m.assetId);
+  const layer3=(b.surfaceObjectPlacements||[]).map(p=>p.assetId);
+  if(q&&![b.sectorId,b.baseDefinitionId,...surface,...layer3].some(v=>String(v||'').toLowerCase().includes(q)))continue;
+  const row=document.createElement('article'),a=link(b.sectorId+' — '+b.baseDefinitionId,'./base-placement-2d.html?sector='+encodeURIComponent(b.sectorId));
+  const info=document.createElement('small');info.textContent='第2層: '+(surface.join(', ')||'なし')+' / 第3層: '+(layer3.join(', ')||'なし')+' ('+layer3.length+'配置定義)';
+  row.append(a,info);sectorRows.append(row);
+ }
+}
+sectorSearch.oninput=showSectorRows;sectorDetails.ontoggle=()=>{if(sectorDetails.open)showSectorRows()};
+list.append(sectorDetails);
+
  const sections=[
   ['第3層・エリンドル配置素材',x=>assigned.has(x.id)],
   ['単体オブジェクト・地形ベース原本',x=>!assigned.has(x.id)&&group(x)==='terrain_base'],
