@@ -1,3 +1,8 @@
+## 2027-01-01 CI失敗1件の原因修正（公開前検証）
+- 新設隔離CI run `52992236397` は失敗。ログより `qa/dev2-base-map-route.test.mjs` の「2D editor warns before discarding unsaved operations...」が旧 `goToRevision(result.revision)` 遷移を要求していたことを確認。
+- 修正 `0b222cd1`: 保存成功後の実装済み `base-3d.html` / `sector` / `revision` 遷移を検査する期待値に更新。未保存警告ガードの検証は維持。
+- 修正後CI成功・実ブラウザ受入は未確認。484/700、残216。旧ライン・マネキン・本番公開変更なし。
+
 ## 2027-01-01 DEV2専用CI起動（公開ゲート未達）
 - 新設 `981425a8` / `.github/workflows/dev2-isolated-acceptance.yml`。隔離ブランチへのpushと手動実行のみ。Node 22で `qa/dev2-base-save-transaction.test.mjs` と `qa/dev2-base-map-route.test.mjs` を実行。contents:read、公開・デプロイ処理なし。
 - GitHub Actions run `52992236397` / job `canonical-regression` の起動を確認。最終成功・実ブラウザ受入は未確認。正式484/700、残216、公開禁止を維持。
