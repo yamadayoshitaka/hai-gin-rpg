@@ -119,10 +119,13 @@ export function applyOperations(world,registry,sectors,roads,operations) {
 export function buildRuntimeIndex(world,registry,worldBlobSha) {
  if(!SHA_RE.test(worldBlobSha))fail('正本SHA不正');
  const items=new Map(registry.items.map(a=>[a.id,a]));
+ const placementIds=new Set();
  if(world?.basePlacements?.length!==800||new Set(world.basePlacements.map(b=>b.sectorId)).size!==800)fail('3D索引の800区画正本不正');
  return {schema:'dev2-base-runtime-index-v1',source:WORLD_PATH,worldBlobSha,sectors:world.basePlacements.map(b=>{
   const groups=new Map();
   for(const p of b.surfaceObjectPlacements){
+   if(typeof p.placementId!=='string'||!p.placementId.trim()||placementIds.has(p.placementId))fail('第3層配置ID重複・欠落: '+p.placementId);
+   placementIds.add(p.placementId);
    const n=p.countCandidates??1;
    if(!Number.isInteger(n)||n<1||n>10000||!items.has(p.assetId))fail('第3層最適化対象不正: '+p.placementId);
    const g=groups.get(p.assetId)||{assetId:p.assetId,placementIds:[],candidateCount:0};
