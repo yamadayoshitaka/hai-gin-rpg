@@ -36,3 +36,16 @@ test('viewer renders approved-to-place instanced flowers grass shrubs and rocks 
  assert.match(viewer,/new THREE\.InstancedMesh\(visual\.geometry,visual\.material,batch\.length\)/);
  assert.match(viewer,/!isForestTree && roadClearance\.isExcluded\(px,pz\)/);
 });
+
+test('natural objects have enough deterministic instanced density near third-person spawn to be visible',()=>{
+ const center=bases.basePlacements.find(b=>b.geometry.gridIndex[0]===20&&b.geometry.gridIndex[1]===10);
+ assert.ok(center);
+ const counts={ERD_GRASS_TUFT_INSTANCED_V1:180,ERD_WILDFLOWER_INSTANCED_V1:72,ERD_LOW_SHRUB_INSTANCED_V1:20,ERD_FIELD_ROCK_INSTANCED_V1:16};
+ for(const [id,n] of Object.entries(counts)){
+  const p=center.surfaceObjectPlacements.find(x=>x.assetId===id);
+  assert.equal(p.countCandidates,n,id);
+  assert.deepEqual(p.placementRegionUV,[.23,.23,.77,.77],id);
+ }
+ assert.match(viewer,/if\(Math\.hypot\(nearestX-x,nearestZ-z\)>450\)continue/);
+ assert.match(viewer,/new THREE\.InstancedMesh\(geom,material,batch\.length\)/);
+});
