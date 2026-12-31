@@ -88,3 +88,28 @@ test('layer3 instance scales are precomputed once per placement using bounded ty
  assert.match(source,/siteFactors\[siteIndex\]=site\.scale\*\(Number\.isFinite\(variant\.scale\)/);
  assert.match(source,/const site=batch\[i\],v=siteVariants\[i\],factor=siteFactors\[i\]/);
 });
+
+test('real instance batch samples terrain and resolves variants once per site, not per plane',()=>{
+ const sites=[{x:1,z:2,scale:2,rotationY:0,placementRef:'a'},{x:3,z:4,scale:1,rotationY:.2,placementRef:'b'}];
+ let heights=0,variants=0,meshes=0,matrices=0;
+ class Vector3{set(){return this}setScalar(){return this}}
+ class Quaternion{setFromAxisAngle(){return this}}
+ class Matrix4{compose(){return this}}
+ class Color{constructor(){}}
+ class InstancedMesh{
+  constructor(geometry,material,count){assert.equal(count,2);meshes++;this.instanceMatrix={};}
+  setMatrixAt(){matrices++}
+  computeBoundingSphere(){}
+ }
+ const scene={add(){}};
+ const ctx={Number,Array,Error,Float64Array,Float32Array,
+  profileVisual:()=>({planes:3,crown:{},foliageMaterial:{}}),
+  siteVariation:()=>{variants++;return {scale:1.5}},
+  THREE:{Matrix4,Quaternion,Vector3,Color,InstancedMesh}};
+ vm.runInNewContext(functionSource+';globalThis.render=addProceduralInstances;',ctx);
+ assert.equal(ctx.render(scene,{id:'grass',renderProfile:'crossed_alpha_grass_instanced_v1'},sites,()=>{heights++;return 2}),true);
+ assert.equal(heights,2);
+ assert.equal(variants,2);
+ assert.equal(meshes,3);
+ assert.equal(matrices,6);
+});
