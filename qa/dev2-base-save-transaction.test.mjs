@@ -228,3 +228,28 @@ test('road topology rejects duplicate IDs, unknown stages and invalid guardrail 
  const zeroLength=structuredClone(roads);zeroLength.roads[0].centerline.splice(1,0,{x:0,z:0});
  assert.throws(()=>assertCanonical(world,registry,sectors,zeroLength),/長さ0/);
 });
+
+test('GitHub 401/403 permission denials never write blobs, trees, commits or refs',async()=>{
+ const f=fixtures();
+ const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
+ for(const status of [401,403]){
+  const calls=[];
+  const denied=async(url,opts)=>{
+   assert.ok(url.startsWith('https://api.github.com/repos/'+REPO));
+   assert.equal(opts.headers.Authorization,'Bearer ephemeral');
+   assert.equal(opts.credentials,'omit');
+   calls.push({url,method:opts.method});
+   return {ok:false,status};
+  };
+  await assert.rejects(saveBaseTransaction({...args,fetchImpl:denied}),new RegExp('HTTP '+status));
+  assert.equal(calls.length,1,'permission denial must stop at HEAD before any write');
+  assert.equal(calls[0].method,'GET');
+ }
+});
+
+test('403 denied during blob upload does not attempt tree, commit or branch mutation',async()=>{
+ const f=fixtures(),m=mockGit(f),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
+ const denied=async(url,opts)=>url.endsWith('/git/blobs')?{ok:false,status:403}:m.mock(url,opts);
+ await assert.rejects(saveBaseTransaction({...args,fetchImpl:denied}),/HTTP 403/);
+ assert.equal(m.calls.filter(c=>c.path==='/git/trees'||c.path==='/git/commits'||c.method==='PATCH').length,0);
+});
