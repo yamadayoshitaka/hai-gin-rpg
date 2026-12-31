@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: '22'
       - name: DEV2 complete automated regression suite
-        run: node --test qa/dev2-*.test.mjs
+        run: node --test --test-concurrency=4 qa/dev2-*.test.mjs
   syntax:
     runs-on: ubuntu-latest
     timeout-minutes: 8
