@@ -52,7 +52,7 @@ for(const id of ['surface','object']){const select=$(id);if(!select.options.leng
 $('changeSurface').disabled=!validSurface.length;
 $('addObject').disabled=!validObjects.length;
 const operations=[];
-let saving=false,editing=null,draftBases=bases;
+let saving=false,editing=null,draftBases=bases,lastSelectedSector=null;
 function updateDraftBases(){draftBases=operations.length?new Map(applyOperations(baseData,registry,sectorData,roads,operations).basePlacements.map(b=>[b.sectorId,b])):bases;}
 // Prevent accidental loss of uncommitted map edits during navigation or refresh.
 // The prompt is intentionally suppressed after the verified GitHub save clears the draft.
@@ -160,7 +160,21 @@ $('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision
 draw();
 }
 $('sector').onchange=e=>{selected=e.target.value;render()};
-$('map').onpointerdown=e=>{const r=$('map').getBoundingClientRect(),x=Math.max(0,Math.min(39,Math.floor((e.clientX-r.left)/r.width*40))),z=Math.max(0,Math.min(19,Math.floor((e.clientY-r.top)/r.height*20)));const s=byIndex.get(x+','+z);if(s){selected=s.id;render()}};
+$('map').onpointerdown=e=>{
+ const r=$('map').getBoundingClientRect(),gridX=(e.clientX-r.left)/r.width*40,gridZ=(e.clientY-r.top)/r.height*20;
+ const x=Math.max(0,Math.min(39,Math.floor(gridX))),z=Math.max(0,Math.min(19,Math.floor(gridZ)));
+ const target=byIndex.get(x+','+z);if(!target)return;
+ const repeat=selected===target.id&&lastSelectedSector===selected;
+ selected=target.id;render();
+ // A second tap in the selected sector chooses an exact local placement position.
+ if(repeat){
+  const base=draftBases.get(selected),[sizeX,sizeZ]=base.geometry.sizeM;
+  $('localX').value=Math.max(.1,Math.min(sizeX-.1,(gridX-x)*sizeX)).toFixed(1);
+  $('localZ').value=Math.max(.1,Math.min(sizeZ-.1,(gridZ-z)*sizeZ)).toFixed(1);
+  $('draftStatus').textContent='区画内座標を設定しました。追加・変更ボタンで下書きに反映します。';
+ }
+ lastSelectedSector=selected;
+};
 render();$('status').textContent='配置正本・登録マスタの読込に成功しました。';
 }catch(e){$('status').textContent='読み込み失敗: '+e.message;for(const el of document.querySelectorAll('button'))el.disabled=true}
 </script></body></html>
