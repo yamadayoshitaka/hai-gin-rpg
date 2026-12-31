@@ -173,3 +173,11 @@ test('3D renderer refuses duplicate and out-of-world canonical grid coordinates'
  assert.match(source,/3D正本の区画座標重複/);
  assert.match(source,/3D正本の区画座標範囲外/);
 });
+
+test('2D save pins selected sector until verified commit routes to immutable 3D',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ assert.match(editor,/const savedSector=selected;\s*saving=true/);
+ assert.match(editor,/previewUrl\.searchParams\.set\('sector',savedSector\)/);
+ assert.match(editor,/const editControls=\['sector','changeSurface'/);
+ assert.match(editor,/for\(const id of editControls\)\$\(id\)\.disabled=saving/);
+});
