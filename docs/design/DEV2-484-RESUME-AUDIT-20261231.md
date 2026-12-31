@@ -35,3 +35,9 @@
 - qa/dev2-release-quality-gate.test.mjs に欠落証跡の拒否回帰を追加。コード 051fa412。
 - 同SHAの push workflow runs を照会したが0件。Node/Chromium CIは今回未実行・未確認。**新規進捗加算0**。
 - 本番公開禁止、統合禁止。次回は隔離CIを起動・照合し、回帰成功後に台帳の未完了作業IDと対応付ける。
+
+## 2026-12-31 品質ゲート追加バッチ
+- 完了行の証跡空欄に加え、ハイフン・未確認・未検証・TODO・TBD・N/Aを拒否。実装SHA 488ddab2。
+- qa/dev2-release-quality-gate.test.mjs に7種類の負例回帰を追加。テストSHA d8f0a0f8。
+- 隔離ブランチだけを既存の非公開Chromium smoke workflowのpush対象に追加。設定SHA 97d16e95。公開workflowは起動しない。
+- GitHub Actions run 52985171395 は確認時queued。CI未合格のため新規受入0、484/700据え置き。
