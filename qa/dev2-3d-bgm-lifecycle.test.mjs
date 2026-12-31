@@ -50,8 +50,10 @@ test('3D action effects stop when hidden and stay gated until foreground',()=>{
 
 test('static 3D sector review renders on demand, not every animation frame while idle',()=>{
  assert.match(html,/function scheduleRender\(\)/);
- assert.match(html,/if\(renderPending\|\|document.hidden\)return/);
+ assert.match(html,/if\(renderDisposed\|\|renderPending\|\|document.hidden\)return/);
  assert.match(html,/renderer\.setSize\(w,h,false\);scheduleRender\(\)/);
  assert.match(html,/if\(document.hidden\)\{cancelAnimationFrame\(frame\);renderPending=false\}else scheduleRender\(\)/);
+ assert.match(html,/renderDisposed=true;cancelAnimationFrame\(frame\)/);
+ assert.match(html,/if\(!renderDisposed&&!document.hidden\)renderer.render\(scene,camera\)/);
  assert.doesNotMatch(html,/function render\(\)\{frame=requestAnimationFrame\(render\)/);
 });
