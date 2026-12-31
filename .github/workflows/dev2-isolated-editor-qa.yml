@@ -87,6 +87,7 @@ jobs:
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA="$(git rev-parse HEAD^)"; fi
           git diff --name-only --no-renames "$BASE_SHA"...HEAD | node qa/dev2-isolated-scope-gate.mjs
           node qa/dev2-map-dependency-gate.mjs
+          node dev2/objects/registry-sync.mjs --check
       - name: Restore pinned Playwright browser cache
         uses: actions/cache@v4
         with:
