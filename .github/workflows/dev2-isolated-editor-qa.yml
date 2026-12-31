@@ -46,6 +46,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore pinned Playwright browser cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: dev2-playwright-chromium-${{ runner.os }}-1.51.1
       - name: Install pinned Chromium outside repository
         run: |
           mkdir -p "$RUNNER_TEMP/dev2-playwright"
