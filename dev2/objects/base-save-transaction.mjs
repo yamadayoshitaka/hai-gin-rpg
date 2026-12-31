@@ -55,6 +55,8 @@ export function assertCanonical(world,registry,sectors,roads) {
  for(const b of world.basePlacements){
   if(!sectorIds.has(b.sectorId)||ids.has(b.sectorId)||!b.basePlacementId||baseIds.has(b.basePlacementId))fail('区画ID不一致');
   ids.add(b.sectorId);baseIds.add(b.basePlacementId);
+  const grid=b.geometry?.gridIndex,size=b.geometry?.sizeM;
+  if(!Array.isArray(grid)||grid.length!==2||grid.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))fail('区画形状不正');
   if(!assets.has(b.baseDefinitionId)||!same(b.layerStack?.map(x=>x.layer),[1,2,3])||!b.layerStack[2].enabled)fail('ベース三層不正');
   for(const f of Object.values(b.faces||{}))for(const m of f.materials||[])if(!assets.has(m.assetId))fail('未登録面素材');
   for(const p of b.surfaceObjectPlacements||[]){
