@@ -17,7 +17,7 @@ export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
   if(!knownSectorIds.includes(sector))throw Error('unregistered sector binding '+sector);
   if(!stages.some(s=>s.instanceId===stageId))throw Error('unregistered stage binding '+stageId);
  }
- const stageId=bindings.sectorStages?.[sectorId];
+ const stageId=Object.hasOwn(bindings.sectorStages||{},sectorId)?bindings.sectorStages[sectorId]:undefined;
  // BGM master contains music only. Action SFX are validated against their own audio catalog.
  const resolver=createInstanceAudioResolver({tracks:master.tracks,instances:[bindings.continent,...stages,...objects],actions:[]});
  const result=resolver.bgm(stageId||bindings.continent.instanceId);
