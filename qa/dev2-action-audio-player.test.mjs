@@ -33,3 +33,22 @@ test('effect voices are bounded and no playback occurs after disposal',async()=>
  assert.equal(created,1);
  assert.throws(()=>createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',maxConcurrent:0,createAudio:()=>({})}),/concurrent voice/);
 });
+
+test('effect end releases voice capacity for the next event',async()=>{
+ const players=[];
+ const adapter=createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',maxConcurrent:1,createAudio:url=>{const listeners={};const player={src:url,play:async()=>{},pause:()=>{},addEventListener:(type,cb)=>{listeners[type]=cb},end:()=>listeners.ended()};players.push(player);return player;}});
+ assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
+ assert.equal(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}),null);
+ players[0].end();assert.equal(players[0].src,'');
+ assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
+ assert.equal(players.length,2);adapter.dispose();
+});
+test('pending playback cannot survive disposal',async()=>{
+ let resume;
+ const player={src:'',pause(){this.paused=true},addEventListener(){},play(){return new Promise(resolve=>{resume=resolve})}};
+ const adapter=createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',createAudio:url=>{player.src=url;return player}});
+ const pending=adapter.emit({objectId:'rock',actionId:'break',event:'impact'});
+ adapter.dispose();resume();
+ assert.equal(await pending,null);
+ assert.equal(player.paused,true);assert.equal(player.src,'');
+});
