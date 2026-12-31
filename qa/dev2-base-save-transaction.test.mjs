@@ -549,3 +549,28 @@ test('batch rejects second duplicate placement after PBR edit without writes',as
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('mixed batch rejects invalid sector after valid PBR edit with zero Git writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,sectorId:'missing'}],fetchImpl:m.mock}),/区画またはベースID/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects out-of-bounds local coordinate after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,localX:256}],fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects unsupported edit after valid layer3 addition without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'replace_world'}],fetchImpl:m.mock}),/未対応の編集操作/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
+test('mixed batch rejects malformed new placement ID after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,placementId:'../unsafe'}],fetchImpl:m.mock}),/新規配置ID不正/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
