@@ -91,7 +91,10 @@ try{
  const html=read(paths.walkViewer);
  const checks=[
  [/ERD_FOREST_TEXTURE_CLUSTER_V1/,'forest renderer binding'],
- [/const leafColors=/,'lightweight textured leaf silhouette'],
+ [/const leafColors=|const palette=/,'lightweight textured leaf silhouette'],
+ [/new THREE\.CanvasTexture\(foliageCanvas\)/,'registered alpha foliage texture'],
+ [/const proceduralFoliageVisuals=new Map\(\)/,'shared one-atlas-per-profile GPU budget'],
+ [/roadClearance\.isExcluded\(px,pz\)/,'registered road and guardrail vegetation clearance'],
  [/function buildRegisteredVegetation\(/,'registered layer3 forest renderer'],
  [/baseLayer3Contact\.registerTree/,'base-owned forest contact'],
  [/function refreshGuardrailStream\(force=false\)/,'dynamic moving road rail'],
