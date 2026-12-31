@@ -19,7 +19,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
   if(!Number.isFinite(radius))throw Error('INVALID_REGISTERED_ROAD: '+road.id);
   for(let i=1;i<road.centerline.length;i++){
    const a=road.centerline[i-1],b=road.centerline[i];
-   if(![a.x,a.z,b.x,b.z].every(Number.isFinite))throw Error('INVALID_ROAD_COORDINATE: '+road.id);
+   if(!a||!b||![a.x,a.z,b.x,b.z].every(Number.isFinite))throw Error('INVALID_ROAD_COORDINATE: '+road.id);
    const dx=b.x-a.x,dz=b.z-a.z,len2=dx*dx+dz*dz;
    if(!Number.isFinite(len2))throw Error('INVALID_ROAD_COORDINATE: '+road.id);
    if(len2<.0001)continue;
@@ -49,6 +49,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    const radiusCells=Math.ceil(extraRadiusM/cellSizeM);
    if(!Number.isSafeInteger(radiusCells)||radiusCells>31)throw Error('TREE_CLEARANCE_QUERY_BUDGET');
    const cx=Math.floor(x/cellSizeM),cz=Math.floor(z/cellSizeM),indices=new Set();
+   if(!Number.isSafeInteger(cx)||!Number.isSafeInteger(cz))throw Error('INVALID_TREE_CLEARANCE_POINT');
    for(let ix=cx-radiusCells;ix<=cx+radiusCells;ix++)for(let iz=cz-radiusCells;iz<=cz+radiusCells;iz++)
     for(const index of cells.get(cellKey(ix,iz))||[])indices.add(index);
    for(const index of indices){
