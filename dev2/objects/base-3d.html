@@ -53,6 +53,16 @@ try{
  else root.dataset.runtimeIndexVerified='not-generated';
  if(all.basePlacements?.length!==800||network.roads?.length!==105)throw Error('800区画・105街道正本が取得できません');
  if(all.basePlacements.some(x=>!x||typeof x.sectorId!=='string')||new Set(all.basePlacements.map(x=>x.sectorId)).size!==800)throw Error('3D正本の区画ID重複・欠落');
+ // Reject a stale or corrupted 2D grid before rendering the wrong sector in 3D.
+ const sectorGrid=new Set();
+ for(const base of all.basePlacements){
+  const grid=base.geometry?.gridIndex;
+  if(!Array.isArray(grid)||grid.length!==2||!Number.isSafeInteger(grid[0])||!Number.isSafeInteger(grid[1])||grid[0]<0||grid[0]>=40||grid[1]<0||grid[1]>=20)throw Error('3D正本の区画座標範囲外: '+base.sectorId);
+  const key=grid.join(',');
+  if(sectorGrid.has(key))throw Error('3D正本の区画座標重複: '+key);
+  sectorGrid.add(key);
+ }
+ if(sectorGrid.size!==800)throw Error('3D正本の区画座標欠落');
  const b=all.basePlacements.find(x=>x.sectorId===sector);
  if(!b)throw Error('存在しない区画ID: '+sector);
  root.dataset.baseId=b.basePlacementId;
