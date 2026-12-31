@@ -58,3 +58,12 @@ test('2D save verifies canonical world and 3D index at immutable commit after br
  assert.match(source,/savedWorld\.sha!==worldBlob\|\|savedIndex\.sha!==indexBlob/);
  assert.match(source,/finalHead!==created\.sha/);
 });
+
+test('layer-3 renderer validates scale, rotation and slope before instance generation',()=>{
+ const source=html('dev2/objects/base-sector-runtime.mjs');
+ assert.match(source,/Number\.isFinite\(baseScale\)/);
+ assert.match(source,/Number\.isFinite\(rotationY\)/);
+ assert.match(source,/Number\.isFinite\(slopeLimit\)/);
+ assert.match(source,/slopeLimit<0\|\|slopeLimit>90/);
+ assert.match(source,/walkableMaxSlopeDeg:slopeLimit/);
+});
