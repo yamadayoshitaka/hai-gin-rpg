@@ -93,3 +93,10 @@ test('ground albedo adds organic mineral and soil variation in same shared 128px
  assert.match(viewer,/const earth=soil\?/);
  assert.match(viewer,/tex\.generateMipmaps=true/);
 });
+
+test('registered nature ASSY children are not discarded as trees',()=>{
+ assert.doesNotMatch(viewer,/\|\|site\.forestAssyChild\)\)continue/);
+ assert.match(viewer,/if\(id!=='ERD_FOREST_TEXTURE_CLUSTER_V1'&&\/TREE\|樹木\|OAK\|PINE\|CEDAR\|BIRCH\|WILLOW\/i\.test\(id\)\)continue/);
+ const ids=['ERD_GRASS_TUFT_INSTANCED_V1','ERD_WILDFLOWER_INSTANCED_V1','ERD_LOW_SHRUB_INSTANCED_V1','ERD_FIELD_ROCK_INSTANCED_V1'];
+ for(const id of ids)assert.ok(registry.items.some(x=>x.id===id&&x.placementReady),id);
+});
