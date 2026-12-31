@@ -31,3 +31,10 @@ test('clearance rejects invalid network, coordinates and query radii',()=>{
  for(const args of [[NaN,0],[0,Infinity],[0,0,-1]])
   assert.throws(()=>clearance.isExcluded(...args),/INVALID_TREE_CLEARANCE_POINT/);
 });
+
+test('nonfinite road width or guardrail pitch fails closed',()=>{
+ for(const [field,value] of [['widthM',Infinity],['widthM',NaN],['guardrailPitchM',Infinity],['guardrailPitchM',NaN]]){
+  const invalid={...network,roads:[{...network.roads[0],[field]:value}]};
+  assert.throws(()=>createRoadVegetationClearance(invalid),/INVALID_REGISTERED_ROAD/,field);
+ }
+});
