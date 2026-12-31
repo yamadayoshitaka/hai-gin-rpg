@@ -115,6 +115,13 @@ jobs:
               // An undeployed static preview may legitimately lack a generated index.
               // Immutable saved revisions must verify their index; covered separately by Node QA.
               if(!data.baseId)throw Error('3D preview did not resolve the saved base placement');
+              const expectedBaseId=await page.evaluate(async()=>{
+                const response=await fetch('/dev2/erindor-natural-base-placements.json',{cache:'no-store'});
+                const world=await response.json();
+                return world.basePlacements.find(base=>base.sectorId==='ERD-L-0382')?.basePlacementId;
+              });
+              if(!expectedBaseId||data.baseId!==expectedBaseId||new URL(page.url()).searchParams.get('sector')!=='ERD-L-0382')
+                throw Error('2D selected sector does not match the exact 3D canonical base');
               await page.screenshot({path:'browser-smoke-artifacts/3d.png'});
               const initialLod=await page.evaluate(()=>({...document.documentElement.dataset}));
               if(initialLod.layer3LodTier!=='1'||Number(initialLod.layer3TotalPlanes)<=0)throw Error('Canonical mid-distance instanced foliage LOD telemetry missing');
