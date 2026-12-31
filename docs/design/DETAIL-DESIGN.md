@@ -1136,3 +1136,7 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 ### 2026-12-31 3D不変revision読込404時の非フォールバック
 - `dd608a27fcbe8cf7609c9d518a846b7e1c6dbe5b`：不変SHA指定の3D索引取得がHTTP 404なら失敗させ、変更可能なブランチ・別URLへの再取得を禁止する回帰を追加。取得はcredentials omit / redirect error / cache no-store。
 - CI合格前は416/700据置き。実認証保存・WebGL実描画・Pixel実機未合格。統合・公開禁止、旧ライン・マネキン変更なし。
+
+### 2026-12-31 3D不変revisionの不正JSON拒否
+- `d2ed5ef9adea542239adda58f28af55781256e7a`：不変revision指定の2D正本がHTTP 200でもJSON不正なら読込失敗を伝播し、別revisionへ再試行しない回帰を追加。
+- CI合格前は417/700据置き。実認証保存・WebGL実描画・Pixel実機未合格。統合・公開禁止、旧ライン・マネキン変更なし。
