@@ -3,7 +3,8 @@ import {REPO,BRANCH} from '../objects/base-save-transaction.mjs';
 export const AUDIO_BINDINGS_PATH='dev2/objects/instance-audio-bindings.json';
 export function assignInstanceBgm(bindings,instanceId,bgmId,master){
  const next=structuredClone(bindings);
- if(!master?.tracks?.some(t=>t.id===bgmId&&t.licenseVerified===true&&t.commercialUse===true&&t.redistributionAllowed===true))throw Error('未承認・未登録BGM');
+ const tracks=master?.tracks?.filter(t=>t.id===bgmId)||[];
+ if(tracks.length!==1||!tracks[0].licenseVerified||!tracks[0].commercialUse||!tracks[0].redistributionAllowed)throw Error('未承認・未登録BGM');
  const instances=[next.continent,...next.stages,...next.objectInstances];
  const matches=instances.filter(x=>x?.instanceId===instanceId);
  if(matches.length!==1)throw Error(matches.length?'インスタンスID重複':'未登録インスタンス');
