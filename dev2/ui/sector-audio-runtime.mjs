@@ -13,9 +13,12 @@ export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
  for(const stage of stages)if(stage.kind!=='stage'||stage.parentInstanceId!==bindings.continent.instanceId)throw Error('invalid stage hierarchy');
  for(const object of objects)if(object.kind==='continent'||object.kind==='stage')throw Error('invalid object instance kind');
  if(bindings.sectorStages!=null&&(typeof bindings.sectorStages!=='object'||Array.isArray(bindings.sectorStages)))throw Error('invalid sector stage bindings');
+ if(new Set(knownSectorIds).size!==knownSectorIds.length)throw Error('duplicate canonical sector');
+ const knownSectorSet=new Set(knownSectorIds);
+ const stageIdSet=new Set(stages.map(stage=>stage.instanceId));
  for(const [sector,stageId] of Object.entries(bindings.sectorStages||{})){
-  if(!knownSectorIds.includes(sector))throw Error('unregistered sector binding '+sector);
-  if(!stages.some(s=>s.instanceId===stageId))throw Error('unregistered stage binding '+stageId);
+  if(!knownSectorSet.has(sector))throw Error('unregistered sector binding '+sector);
+  if(!stageIdSet.has(stageId))throw Error('unregistered stage binding '+stageId);
  }
  const stageId=Object.hasOwn(bindings.sectorStages||{},sectorId)?bindings.sectorStages[sectorId]:undefined;
  // BGM master contains music only. Action SFX are validated against their own audio catalog.
