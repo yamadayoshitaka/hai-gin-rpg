@@ -37,3 +37,21 @@ test('actual ocean-floor support accumulates underwater exposure to the 30-secon
  assert.equal(state.hp,0);
  assert.equal(state.dead,true);
 });
+
+test('canonical movement crosses a saved sector boundary and samples the destination terrain',()=>{
+ const runtime=createSavedAvatarRuntime({savedBases:saved,world});
+ const x=255.9,z=128;
+ const state={x,z,y:runtime.supportAt(x,z)+1,vy:0,hp:100,maxHp:100,submergedSeconds:0,diveStartHp:100};
+ const next=runtime.move(state,{dt:0.1,axisX:1,axisZ:0,speed:3});
+ assert.ok(next.x>256);
+ assert.equal(next.z,z);
+ assert.equal(next.y>=runtime.supportAt(next.x,next.z),true);
+ assert.equal(state.x,x,'canonical movement must not mutate input state');
+});
+test('canonical movement refuses outside-world travel and invalid joystick magnitude',()=>{
+ const runtime=createSavedAvatarRuntime({savedBases:saved,world});
+ const state={x:0.1,z:128,y:100,vy:0,hp:100,maxHp:100,submergedSeconds:0,diveStartHp:100};
+ assert.throws(()=>runtime.move(state,{dt:0.1,axisX:-1,axisZ:0,speed:3}),/outside canonical world/);
+ assert.throws(()=>runtime.move(state,{dt:0.1,axisX:1,axisZ:1,speed:3}),/invalid avatar movement/);
+ assert.equal(state.x,0.1);
+});
