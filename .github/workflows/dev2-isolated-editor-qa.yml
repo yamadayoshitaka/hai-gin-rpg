@@ -22,6 +22,10 @@ jobs:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,10 +34,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check exact isolated SHA and execute all DEV2 Node QA
+      - name: Check exact isolated SHA and execute DEV2 Node shard ${{ matrix.shard }} of 4
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
-          node --test --test-concurrency=4 qa/dev2-*.test.mjs
+          mapfile -t tests < <(find qa -maxdepth 1 -name 'dev2-*.test.mjs' -type f | sort)
+          selected=()
+          for i in "${!tests[@]}"; do
+            if (( i % 4 == SHARD )); then selected+=("${tests[$i]}"); fi
+          done
+          if (( ${#selected[@]} )); then node --test --test-concurrency=4 "${selected[@]}"; fi
   chromium-smoke:
     if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
     runs-on: ubuntu-24.04
