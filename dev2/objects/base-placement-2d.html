@@ -43,8 +43,16 @@ const [baseData,sectorData,registry,roads]=await Promise.all([load('../erindor-n
 const [expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest]=await Promise.all([digestJSON(baseData),digestJSON(registry),digestJSON(sectorData),digestJSON(roads)]);
 if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
 const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
-const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
-if(bases.size!==800||new Set(sectors.map(s=>s.id)).size!==800||byIndex.size!==800||sectors.some(s=>!bases.has(s.id)))throw Error('800区画のID・座標が正本と一致しません');
+const sectors=sectorData.sectors, byIndex=new Map();
+for(const s of sectors){
+ if(!Array.isArray(s.index)||s.index.length!==2||!Number.isSafeInteger(s.index[0])||!Number.isSafeInteger(s.index[1])||s.index[0]<0||s.index[0]>=40||s.index[1]<0||s.index[1]>=20)throw Error('区画計画の40×20座標が不正: '+s.id);
+ const key=s.index.join(',');
+ if(byIndex.has(key))throw Error('区画計画の座標が重複: '+key);
+ byIndex.set(key,s);
+ const base=bases.get(s.id);
+ if(!base||base.geometry?.gridIndex?.join(',')!==key)throw Error('区画IDとベース座標が不一致: '+s.id);
+}
+if(bases.size!==800||new Set(sectors.map(s=>s.id)).size!==800||byIndex.size!==800)throw Error('800区画のID・座標が正本と一致しません');
 const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.approved===true&&o.photorealApproved===true);
 const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&canAdd(o));
 for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
