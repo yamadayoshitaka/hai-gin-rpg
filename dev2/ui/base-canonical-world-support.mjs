@@ -5,6 +5,8 @@ export function createCanonicalWorldSupport({terrain,world,sectors}){
  if(!terrain||!world||!Array.isArray(sectors)||!sectors.length)throw Error('canonical world sectors required');
  const size=world.sectorSize;
  if(!finite(size)||size<=0||!Number.isSafeInteger(world.columns)||!Number.isSafeInteger(world.rows)||world.columns<=0||world.rows<=0)throw Error('invalid canonical world');
+ const worldWidth=world.columns*size,worldDepth=world.rows*size;
+ if(!finite(worldWidth)||!finite(worldDepth))throw Error('invalid canonical world bounds');
  const samplers=new Map();
  for(const sector of sectors){
   const grid=sector?.geometry?.gridIndex;
@@ -14,7 +16,7 @@ export function createCanonicalWorldSupport({terrain,world,sectors}){
   samplers.set(key,createCanonicalSupportSampler({terrain,world,sector}));
  }
  function locate(worldX,worldZ){
-  if(!finite(worldX)||!finite(worldZ)||worldX<0||worldZ<0||worldX>=world.columns*size||worldZ>=world.rows*size)throw Error('avatar outside canonical world');
+  if(!finite(worldX)||!finite(worldZ)||worldX<0||worldZ<0||worldX>=worldWidth||worldZ>=worldDepth)throw Error('avatar outside canonical world');
   const col=Math.floor(worldX/size),row=Math.floor(worldZ/size);
   const sampler=samplers.get(col+','+row);
   if(!sampler)throw Error('unregistered canonical sector');
