@@ -130,5 +130,6 @@ test('canonical near/mid/far LOD preserves primary foliage and trunks while redu
  assert.throws(()=>ctx.lod(meshes,NaN),/INVALID_LAYER3_LOD/);
  const viewer=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
  assert.match(viewer,/addProceduralInstances\(content,item,group\.sites,h,foliageLodMeshes\)/);
+ assert.match(viewer,/const foliageLodMeshes=\[\];[\s\S]*for\(const group of groups\)/);
  assert.match(viewer,/updateProceduralLod\(foliageLodMeshes,orbitRadius\)/);
 });
