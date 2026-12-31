@@ -180,6 +180,14 @@ jobs:
               await page.waitForFunction(()=>document.documentElement.dataset.layer3LodTier==='0',{},{timeout:10000});
               const nearVisible=Number(await page.evaluate(()=>document.documentElement.dataset.layer3VisiblePlanes));
               if(!(farVisible>0&&nearVisible>farVisible))throw Error('Camera zoom failed to reduce instanced foliage draw planes at distance');
+              await page.waitForFunction(()=>Number(document.documentElement.dataset.renderFrameCount)>=2,{},{timeout:10000});
+              const renderPerf=await page.evaluate(()=>({
+                count:Number(document.documentElement.dataset.renderFrameCount),
+                lastMs:Number(document.documentElement.dataset.renderCpuMs),
+                averageMs:Number(document.documentElement.dataset.renderCpuAverageMs)
+              }));
+              if(!renderPerf.count||!Number.isFinite(renderPerf.lastMs)||!Number.isFinite(renderPerf.averageMs)||renderPerf.lastMs<0||renderPerf.averageMs<0)
+                throw Error('3D render timing instrumentation missing or invalid');
               await page.locator('#playBgm').click();
               await page.waitForFunction(()=>document.querySelector('#audioStatus')?.textContent.startsWith('再生中:'),{},{timeout:45000});
               const playing=await page.evaluate(()=>document.querySelector('#audioStatus')?.textContent);
@@ -223,7 +231,7 @@ jobs:
               await draftPage.screenshot({path:'browser-smoke-artifacts/synthetic-approved-draft.png'});
               await draftPage.close();
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
-              writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,errors},null,2));
+              writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,renderPerf,errors},null,2));
             } catch(error) {
               await page.screenshot({path:'browser-smoke-artifacts/failure.png'}).catch(()=>{});
               writeFileSync('browser-smoke-artifacts/failure.json',JSON.stringify({sha:process.env.EXACT_HEAD,url:page.url(),error:error.message,errors},null,2));
