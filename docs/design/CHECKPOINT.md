@@ -576,3 +576,8 @@
 - `1259598fa2447ddeabf73fb0e0b5d13a68b8afc8`、Actions run `52983297964` / job `164047493551` は `completed/success`。500件PBR、250区画混合、末尾不正PBR、末尾不正座標の4工程452→456/700。
 - 次の4工程テスト `e6c0be39f2edc34bcb534bbb22b6539b1763913c`、設計 `a31d5476dc9a3ae7caa7865bfabe2cb79551f68d`、Actions run `52983477715` は確認時点in_progress、未加算。456/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 ID整合4工程CI合格・PBRマップ4工程CI待機
+- `e6c0be39f2edc34bcb534bbb22b6539b1763913c`、Actions run `52983477715` / job `164048105646` は `completed/success`。ベースID不一致・素材ID不一致更新/削除・別区画配置拒否の4工程456→460/700。
+- 次の4工程テスト `1decfc858e57e9e0ecee3eaa4af8c851cb72ed76`、設計 `2a7d3a72efa8ba123e2bd60bc9c5ff4345e0d4f7`、Actions run `52983644325` は確認時点in_progress、未加算。460/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
