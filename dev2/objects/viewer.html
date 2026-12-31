@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><nav id="lod-links" aria-label="LOD別3D品質確認" style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap"></nav><div id="review-images" style="padding:4px 12px;display:flex;gap:8px;overflow-x:auto"></div><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><section id="environment-action-test" hidden style="margin:8px 12px;padding:12px;border:1px solid #647386;border-radius:8px"><strong>環境アクション・音源同期（未承認の論理テスト）</strong><p>登録GLBの表示と独立したイベント検査です。実際のGLB破砕・水流UVアニメーションではありません。音は合成テスト信号です。</p><button type="button" id="env-action-play" style="padding:9px">動作イベント・音源を試す</button><button type="button" id="env-action-stop" style="padding:9px">停止</button><p id="env-action-state" role="status">未実行</p></section><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEV2 3Dビューア</title><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>body{margin:0;background:#181c22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}header{padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#acd}model-viewer{width:100%;flex:1;min-height:0;background:#303640}p{margin:8px 12px}</style></head><body><header><a href="./registry.html">一覧へ戻る</a><strong id="name"></strong></header><model-viewer id="model" camera-controls touch-action="none" shadow-intensity="1"></model-viewer><section id="terrain-assy-preview" hidden style="flex:1;min-height:380px;display:none;flex-direction:column"><div style="padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong>実配置の3層集約プレビュー</strong><label>区画 <select id="assy-sector"><option value="ERD-L-0380">ERD-L-0380</option><option value="ERD-L-0382">ERD-L-0382</option></select></label><a id="assy-open" target="_blank" rel="noopener">3D全画面</a></div><p>第1層の地形・第2層の地表材質・第3層の登録済み自然物を、既存3Dランタイムで表示します。4m単体GLBではなく区画の実配置です。</p><iframe id="assy-runtime" title="既存の3層地形ランタイム" loading="lazy" style="border:0;flex:1;min-height:340px;background:#303640"></iframe></section><nav id="lod-links" aria-label="LOD別3D品質確認" style="padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap"></nav><div id="review-images" style="padding:4px 12px;display:flex;gap:8px;overflow-x:auto"></div><p id="review-mode">個別GLBは閲覧可能です。マップチップの2D配置は写実品質審査に合格したものだけ許可されます。</p><section id="environment-action-test" hidden style="margin:8px 12px;padding:12px;border:1px solid #647386;border-radius:8px"><strong>環境アクション・音源同期（未承認の論理テスト）</strong><p>登録GLBの表示と独立したイベント検査です。実際のGLB破砕・水流UVアニメーションではありません。音は合成テスト信号です。</p><button type="button" id="env-action-play" style="padding:9px">動作イベント・音源を試す</button><button type="button" id="env-action-stop" style="padding:9px">停止</button><p id="env-action-state" role="status">未実行</p></section><p id="status" role="status">3Dビューア起動中（10秒以内に結果表示）</p><script type="module">
 import {buildObjectGraph,isPhotorealisticApproved} from './object-graph.mjs';
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 try{await requireRegisteredScreen('objects/viewer','./map-studio/screen-object-master.json');}catch(e){console.warn('個別3D品質確認: 画面構成マスタ警告',e); /* Read-only GLB review remains accessible; no placement or runtime execution. */}
@@ -9,6 +9,24 @@ status.textContent='登録情報を取得しています';
 const timeout=(p,ms=12000)=>Promise.race([p,new Promise((_,reject)=>setTimeout(()=>reject(Error('読込タイムアウト')),ms))]);
 try{
 const id=new URLSearchParams(location.search).get('objectId');
+if(id==='COMMON_TERRAIN_LAYERED_V1'){
+ const section=document.getElementById('terrain-assy-preview');
+ const sector=document.getElementById('assy-sector');
+ const frame=document.getElementById('assy-runtime');
+ const open=document.getElementById('assy-open');
+ const update=()=>{
+  const coord=sector.value==='ERD-L-0382'?{x:5120,z:2816}:{x:5120,z:2560};
+  const url=new URL('../erindor-walk-prototype.html',location.href);
+  url.searchParams.set('x',String(coord.x));url.searchParams.set('z',String(coord.z));
+  url.searchParams.set('preview','layer3-assy');
+  frame.src=url.href;open.href=url.href;
+ };
+ sector.addEventListener('change',update);
+ section.hidden=false;section.style.display='flex';model.style.display='none';
+ document.getElementById('review-mode').textContent='既存3Dランタイムの実配置を参照しています。写実品質の承認・2D配置許可を意味しません。';
+ update();
+}
+
 if(!id||!/^[A-Za-z0-9_-]{1,100}$/.test(id))throw Error('不正なオブジェクトID');
 const res=await timeout(fetch('./registry.json?v='+Date.now(),{cache:'no-store'}));
 if(!res.ok)throw Error('登録マスタ HTTP '+res.status);
