@@ -20,7 +20,7 @@ import {swimFaceState} from './ui/swim-face-clearance.mjs';
 import {selectSwimMotion} from './ui/swim-motion-selection.mjs';
 import {createRoadVegetationClearance} from './ui/road-vegetation-clearance.mjs';
 import {guardrailSupportHeight} from './ui/guardrail-terrain-support.mjs';
-import {roadJunctions,guardrailClearsJunction} from './ui/road-junction-guardrail.mjs';
+import {roadJunctions,guardrailClearsJunction,guardrailClearsOtherRoadCorridors} from './ui/road-junction-guardrail.mjs';
 import {validateBasePlacements} from './objects/map-tiles/common-terrain-base/layer-placement-contract.mjs';
 import {createLayer3ContactRuntime} from './objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs';
 import {buildCandidateClips} from './ui/animation-master-clip-builder.mjs';
@@ -339,6 +339,7 @@ async function buildRegisteredRoads(){
      if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
      // Road junctions remain open; never place registered rail GLBs or collisions across intersections.
      if(!guardrailClearsJunction({x:gx,z:gz},junctions,Math.max(5,road.widthM*.95)))continue;
+     if(!guardrailClearsOtherRoadCorridors({x:gx,z:gz},road.id,network.roads))continue;
      guardrailCandidates.push({itemId:guardrailItem.id,x:gx,y:guardrailSupportHeight(safeHeight,gx,gz,dx,dz),z:gz,angle:Math.atan2(-dz,dx),
       roadId:road.id,side,k,dist,pitch,dx,dz,len,post:component,bar,baseId:base.basePlacementId});
 
