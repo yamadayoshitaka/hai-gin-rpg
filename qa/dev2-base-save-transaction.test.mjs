@@ -179,6 +179,7 @@ test('saved 3D revision rejects missing optimization index while undeployed stat
  assert.match(html,/else if\(revision\|\|indexResponse.status!==404\)/);
  assert.match(html,/runtimeIndexVerified='not-generated'/);
  assert.match(html,/JSON\.stringify\(runtimeIndex\)!==JSON\.stringify\(expected\)/);
+ assert.match(html,/new Set\(runtimeIndex\.sectors\.map\(s=>s\.sectorId\)\)\.size!==800/);
 });
 
 test('saved runtime index detects tampered forest placements, materials and world blob SHA',async()=>{
