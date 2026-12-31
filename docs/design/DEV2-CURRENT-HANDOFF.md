@@ -114,3 +114,5 @@
 - **音声再生失敗時の復帰**: `dev2/ui/action-audio-player.mjs` はplay()のrejectまたはaudio error時にpauseしてvoice枠・srcを解放する（`b6b34b92`）。`qa/dev2-action-audio-player.test.mjs` に失敗後の再試行検証追加（`bf918d14`）。CI・実機・実音源品質は未確認。
 
 - **音源実体のCI検査**: `qa/dev2-curated-audio-media.test.mjs` を追加（`99e73612`）。選定候補BGMとSFXのファイル存在、256byte超、OGG/MP3ヘッダー、Git LFSポインタ誤認を検査。音質・音量・ループ継ぎ目・Android実機は対象外で、CI成功確認前は合格としない。
+
+- **音源検査・試聴負荷の追加改善**: `qa/dev2-curated-audio-media.test.mjs` は音源全体をメモリに展開せず12バイトのみ読み込む方式に変更（`ca4be2a7`）。`dev2/objects/audio-management.html` は試聴切替時に既存srcを解除しload()で読み込みを破棄してから次の音源を指定（`cf98b5fa`）。CI・ブラウザ・実機の結果は未確認。
