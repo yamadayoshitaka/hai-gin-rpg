@@ -102,6 +102,13 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
+test('canonical save rejects overlapping sector grid cells across 800 sectors',()=>{
+ const f=fixtures(),world=structuredClone(f.world);
+ world.basePlacements[799].geometry.gridIndex=[...world.basePlacements[41].geometry.gridIndex];
+ assert.throws(()=>assertCanonical(world,f.registry,f.sectors,f.roads),/区画グリッド座標重複/);
+ assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/区画グリッド座標重複/);
+});
+
 test('2D save refuses overflowing world coordinates despite finite grid inputs',()=>{
  const f=fixtures();
  const world=structuredClone(f.world);
