@@ -1,4 +1,4 @@
-# DEV2 700作業単位 実績台帳| 完了 | 固定正本パス/固定ブランチとGit APIモック検証 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 登録/区画/ベース/配置の重複拒否回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 未承認・未登録・保護配置の拒否回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 未登録面素材・第3層参照拒否と第2層構造拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988454651 success; aa645ac8/0c2a3ddb || 完了 | 800区画・重複区画拒否の正本回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 局所座標範囲/変換・異常座標拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 承認PBR面差替え/元形状保持と不正面拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988454651 success || 完了 | 承認済第3層追加/不承認・重複・範囲外拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 編集器所有配置の変更削除/既存森林3010保護 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success |
+# DEV2 700作業単位 実績台帳
 
 > **全体進捗の復元基準は484/700（残216、ユーザー確認値）。本ファイルの177は部分監査件数であり、全体進捗の巻き戻しに使用しない。484件の個別証跡のうち未突合分は「要照合」。**
 >
@@ -14,19 +14,19 @@
 | 01-01-A | 正本パス | A:調査 | 完了 | base-save-transaction.mjs の WORLD/REGISTRY/SECTORS/ROADS/INDEX_PATH を監査; CI 52933842750 成功 |
 | 01-01-B | 正本パス | B:実装 | 完了 | 固定正本パスと隔離ブランチ定数 base-save-transaction.mjs; CI 52933842750 |
 | 01-01-C | 正本パス | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 固定branch/正本パス検証; CI 52933842750 |
-| 01-01-D | 正本パス | D:受入証跡 | 未監査 | — |
+| 01-01-D | 正本パス | D:受入証跡 | 完了 | 固定正本パスと隔離branch; CI 52988267152 success |
 | 01-02-A | ID一意性 | A:調査 | 完了 | assertCanonical の sector/base/placement/registry ID 重複拒否を監査; CI 52933842750 成功 |
 | 01-02-B | ID一意性 | B:実装 | 完了 | assertCanonical に登録/区画/ベース/配置ID重複拒否; CI 52933842750 |
 | 01-02-C | ID一意性 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 重複ID・800区画重複検証; CI 52933842750 |
-| 01-02-D | ID一意性 | D:受入証跡 | 未監査 | — |
+| 01-02-D | ID一意性 | D:受入証跡 | 完了 | ID重複拒否回帰; CI 52988267152 success |
 | 01-03-A | 登録条件 | A:調査 | 完了 | isApproved/canAdd/canEdit と未登録配置拒否を監査; CI 52933842750 成功 |
 | 01-03-B | 登録条件 | B:実装 | 完了 | isApproved/canAdd/canEdit と applyOperations 承認ゲート; CI 52933842750 |
 | 01-03-C | 登録条件 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 未承認/既存配置拒否; CI 52933842750 |
-| 01-03-D | 登録条件 | D:受入証跡 | 未監査 | — |
+| 01-03-D | 登録条件 | D:受入証跡 | 完了 | 登録承認条件回帰; CI 52988267152 success |
 | 01-04-A | 参照整合 | A:調査 | 完了 | assertCanonical の面素材・第3層素材参照照合を監査; CI 52933842750 成功 |
 | 01-04-B | 参照整合 | B:実装 | 完了 | assertCanonical で登録マスタ参照整合を強制; CI 52933842750 |
 | 01-04-C | 参照整合 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 素材参照/正本整合拒否; CI 52933842750 |
-| 01-04-D | 参照整合 | D:受入証跡 | 未監査 | — |
+| 01-04-D | 参照整合 | D:受入証跡 | 完了 | 第2層参照整合; CI 52988454651 success |
 | 01-05-A | 移行 | A:調査 | 未監査 | — |
 | 01-05-B | 移行 | B:実装 | 未監査 | — |
 | 01-05-C | 移行 | C:自動テスト | 未監査 | — |
@@ -42,11 +42,11 @@
 | 02-03-A | 800区画ID | A:調査 | 完了 | 800区画の sectors/world 照合と重複拒否を監査; CI 52933842750 成功 |
 | 02-03-B | 800区画ID | B:実装 | 完了 | assertCanonical 800区画 ID 検証実装; qa/dev2-base-save-transaction.test.mjs; CI 52933842750 成功 |
 | 02-03-C | 800区画ID | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 800区画テスト CI 52932542467 成功 |
-| 02-03-D | 800区画ID | D:受入証跡 | 未監査 | — |
+| 02-03-D | 800区画ID | D:受入証跡 | 完了 | 800区画ID回帰; CI 52988267152 success |
 | 02-04-A | 座標 | A:調査 | 完了 | coordinates の gridIndex・sizeM・local座標と上限を監査; CI 52933842750 |
 | 02-04-B | 座標 | B:実装 | 完了 | coordinates の境界・安全整数検証実装; CI 52933842750 |
 | 02-04-C | 座標 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 異常座標回帰; CI 52933842750 |
-| 02-04-D | 座標 | D:受入証跡 | 未監査 | — |
+| 02-04-D | 座標 | D:受入証跡 | 完了 | 座標回帰; CI 52988267152 success |
 | 02-05-A | 接続 | A:調査 | 未監査 | — |
 | 02-05-B | 接続 | B:実装 | 未監査 | — |
 | 02-05-C | 接続 | C:自動テスト | 未監査 | — |
@@ -78,15 +78,15 @@
 | 04-02-A | 面編集 | A:調査 | 完了 | base-placement-2d.html top.materials と set_layer2_surface 操作を監査; CI 52933842750 |
 | 04-02-B | 面編集 | B:実装 | 完了 | applyOperations の正式承認PBR面差替え実装; CI 52933842750 |
 | 04-02-C | 面編集 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs PBR差替え/元形状維持; CI 52933842750 |
-| 04-02-D | 面編集 | D:受入証跡 | 未監査 | — |
+| 04-02-D | 面編集 | D:受入証跡 | 完了 | 面素材拒否回帰; CI 52988454651 success |
 | 04-03-A | 配置追加 | A:調査 | 完了 | 2D詳細図タップ/登録済み第3層配置導線を監査; CI 52933842750 |
 | 04-03-B | 配置追加 | B:実装 | 完了 | applyOperations add_layer3_object 登録・承認・範囲検証実装; CI 52933842750 |
 | 04-03-C | 配置追加 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 追加/不承認/範囲外/重複拒否; CI 52933842750 |
-| 04-03-D | 配置追加 | D:受入証跡 | 未監査 | — |
+| 04-03-D | 配置追加 | D:受入証跡 | 完了 | 第3層追加回帰; CI 52988267152 success |
 | 04-04-A | 配置変更削除 | A:調査 | 完了 | update/remove_layer3_object と既存配置保護を監査; CI 52933842750 |
 | 04-04-B | 配置変更削除 | B:実装 | 完了 | applyOperations 編集器所有配置のみ変更・削除実装; CI 52933842750 |
 | 04-04-C | 配置変更削除 | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs 更新削除と既存3010配置保護; CI 52933842750 |
-| 04-04-D | 配置変更削除 | D:受入証跡 | 未監査 | — |
+| 04-04-D | 配置変更削除 | D:受入証跡 | 完了 | 編集・削除回帰; CI 52988267152 success |
 | 04-05-A | 保存UI | A:調査 | 完了 | base-placement-2d.html 4正本digest/保存UI/不変revision遷移を監査; CI 52933842750 |
 | 04-05-B | 保存UI | B:実装 | 完了 | base-placement-2d.html saveBaseTransaction/保存後SHA遷移実装; CI 52933842750 |
 | 04-05-C | 保存UI | C:自動テスト | 完了 | qa/dev2-base-save-transaction.test.mjs HTML保存引数/モック保存E2E; CI 52933842750 |
