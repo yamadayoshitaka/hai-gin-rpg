@@ -90,3 +90,5 @@
 - **工程7再監査（2026-12-31）**: GitHub Contents APIで `dev2/assets/audio/battle/{forest.ogg,coast.ogg,snow.mp3}` の存在と非ゼロサイズ（3,174,513 / 4,657,629 / 4,646,747 bytes）を確認。先行記述の「BGM実ファイル不在」は現行隔離ブランチでは誤り・解消済み。`qa/dev2-bgm-assets.test.mjs` でマスタの実ファイルとライセンスフラグを検査。ブラウザ再生・公開経路・実機デコードは未検証。旧 `qa/dev2-sector-stage-audio.test.mjs` の3D解決器変更後の古い文字列検査を更新。工程7はファイル存在確認済み、受入未完了。
 
 - **工程8部分実装**: `dev2/ui/action-effect-runtime.mjs` に登録済みオブジェクトID・アクションID・イベントID・CC0実効果音を照合する独立解決器を追加。`qa/dev2-action-effect-runtime.test.mjs` に正常・未登録・非active・ライセンス不許可・BGM非干渉のテストを追加。アクション正本のID一覧との実結合、管理画面編集、3Dイベント発火、実音声再生は未完了。フィクスチャ音源と未準備の物理音源は使用しない。
+
+- **音源UI回帰修正**: インスタンス切替時に既存BGM選択値を同期。GitHub blob SHA取得不可時はBGM保存を無効化。`qa/dev2-audio-manager-state.test.mjs` 追加。アクション効果音管理UI/実イベント接続は引き続き未完了。最新CI・実機再生は未確認。
