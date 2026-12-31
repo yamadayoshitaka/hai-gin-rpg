@@ -158,10 +158,13 @@ export function addProceduralInstances(scene,item,batch,height){
  if(!Array.isArray(batch)||typeof height!=='function')throw Error('INVALID_LAYER3_BATCH');
  if(batch.length===0)return true;
  // Reject invalid placement data before allocating GPU instance buffers.
- for(const site of batch){
+ const siteHeights=new Float64Array(batch.length);
+ for(let siteIndex=0;siteIndex<batch.length;siteIndex++){
+  const site=batch[siteIndex];
   if(!site||![site.x,site.z,site.scale,site.rotationY].every(Number.isFinite)||site.scale<=0)throw Error('INVALID_LAYER3_SITE');
   const y=height(site.x,site.z);
   if(!Number.isFinite(y))throw Error('INVALID_LAYER3_TERRAIN_HEIGHT');
+  siteHeights[siteIndex]=y;
  }
  const visual=profileVisual(item);if(!visual)return false;
  const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
@@ -172,7 +175,7 @@ export function addProceduralInstances(scene,item,batch,height){
   mesh.name='registered-layer3-'+item.id;
   for(let i=0;i<batch.length;i++){
    const site=batch[i],v=siteVariation(item,site),factor=site.scale*(Number.isFinite(v.scale)&&v.scale>0?v.scale:1);
-   position.set(site.x,height(site.x,site.z)+(rock?.26*factor:0),site.z);
+   position.set(site.x,siteHeights[i]+(rock?.26*factor:0),site.z);
    rotation.setFromAxisAngle(up,site.rotationY+(plane===3?0:plane*Math.PI/3)+(Number.isFinite(v.rotationY)?v.rotationY:0));scale.setScalar(factor);
    matrix.compose(position,rotation,scale);mesh.setMatrixAt(i,matrix);
    if(typeof v.color==='string'&&/^#[0-9a-f]{6}$/i.test(v.color))mesh.setColorAt(i,new THREE.Color(v.color));
