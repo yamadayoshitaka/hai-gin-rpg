@@ -1208,3 +1208,7 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 ### 2026-12-31 PBR必須マップ・配置承認の独立4工程回帰
 - テスト `1decfc858e57e9e0ecee3eaa4af8c851cb72ed76`：①normal空、②roughness欠落、③baseColor null、④placementReady=falseのPBR素材を、先行正常第3層追加後に拒否。Git書込0回・元正本不変を検証。
 - 先行ID整合4工程はCI `52983477715` / job `164048105646` success、456→460/700。新4工程はCI合格まで未加算。実認証保存・WebGL実描画・Pixel実機未合格。統合・公開禁止。
+
+### 2026-12-31 第3層マスタ承認・種別の独立4工程回帰
+- テスト `ab84b2efb4c4fac4437f6d317e66c93d7fca2aba`：①approved=false、②photorealApproved=false、③placementReady=false、④第3層対象がPBR種別に誤登録された場合、先行正常PBR編集後に全体拒否・Git書込0回を検証。
+- 先行PBR必須マップ4工程はCI `52983644325` / job `164048653168` success、460→464/700。新4工程はCI合格まで未加算。実認証保存・WebGL実描画・Pixel実機未合格。統合・公開禁止。
