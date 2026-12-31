@@ -77,6 +77,21 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
  // Reconstruct the exact runtime index that the immutable 3D revision must accept.
  assert.deepEqual(index,buildRuntimeIndex(world,f.registry,await gitBlobSha(JSON.stringify(world,null,2)+'\n')));
  assert.equal(index.sectors.length,800);
+ // Exercise the public immutable read path consumed by the 3D viewer after a save.
+ const immutableFetch=async(url,opts)=>{
+  assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');
+  const prefix='https://raw.githubusercontent.com/'+REPO+'/'+result.revision+'/';
+  assert.ok(url.startsWith(prefix));
+  const path=url.slice(prefix.length);
+  const content=path===WORLD_PATH?m.blobs.get(result.worldBlobSha):path===INDEX_PATH?m.blobs.get(result.indexBlobSha):null;
+  assert.ok(content,'unexpected immutable path '+path);
+  return {ok:true,json:async()=>JSON.parse(content)};
+ };
+ const immutableWorld=await readRevisionJSON(result.revision,WORLD_PATH,immutableFetch);
+ const immutableIndex=await readRevisionJSON(result.revision,INDEX_PATH,immutableFetch);
+ assert.deepEqual(immutableWorld,world);
+ assert.deepEqual(immutableIndex,buildRuntimeIndex(immutableWorld,f.registry,await gitBlobSha(JSON.stringify(immutableWorld,null,2)+'\\n')));
+ assert.equal(immutableIndex.worldBlobSha,result.worldBlobSha);
  assert.equal(index.sectors.reduce((n,s)=>n+s.groups.filter(g=>g.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').reduce((sum,g)=>sum+g.placementIds.length,0),0),3010);
  assert.equal(world.basePlacements.length,800);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
