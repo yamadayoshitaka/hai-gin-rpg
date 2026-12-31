@@ -39,6 +39,8 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   if(region&&(!Array.isArray(region)||region.length!==4||region.some(v=>!Number.isFinite(v)||v<0||v>1)||region[0]>=region[2]||region[1]>=region[3]))throw Error('第3層配置領域が不正');
   const count=registeredCount;
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
+  const baseScale=Number(site.scale??1),rotationY=Number(site.rotationY??site.rotation?.y??0),slopeLimit=Number(site.slopeLimitDeg??40);
+  if(!Number.isFinite(baseScale)||baseScale<=0||!Number.isFinite(rotationY)||!Number.isFinite(slopeLimit)||slopeLimit<0||slopeLimit>90)throw Error('第3層配置変換・傾斜制限不正: '+site.placementId);
   let seed=Number(site.seed??0)>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   // Natural forest: preserve registered layer-3 anchors and candidate counts.
@@ -76,14 +78,13 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
    // Shared 2D road geometry remains authoritative; no per-frame terrain scans.
    placementStats.candidates++;
    if(roadClearance.isExcluded(px,pz)){placementStats.rejectedRoad++;continue;}
-   const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
+   const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:slopeLimit});
    if(profile.underwater){placementStats.rejectedWater++;continue;}
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
    placementStats.accepted++;
-   const baseScale=Number(site.scale??1),variation=forest ? .78+.44*random() : 1;
-   if(!Number.isFinite(baseScale)||baseScale<=0)throw Error('第3層配置倍率不正: '+site.placementId);
+   const variation=forest ? .78+.44*random() : 1;
    const placementRef=Object.freeze({baseId:base.basePlacementId,placementId:site.placementId,childIndex:k,assemblyComponentIndex:site.assemblyComponentIndex??null});
-   groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:Number(site.rotationY??site.rotation?.y??random()*Math.PI*2),placementRef});
+   groups.get(key).sites.push({x:px,z:pz,scale:baseScale*variation,rotationY:site.rotationY!=null||site.rotation?.y!=null?rotationY:random()*Math.PI*2,placementRef});
   }
  }
  return {groups:[...groups.values()].filter(g=>g.sites.length),placementStats};
