@@ -49,3 +49,13 @@ test('natural objects have enough deterministic instanced density near third-per
  assert.match(viewer,/if\(Math\.hypot\(nearestX-x,nearestZ-z\)>450\)continue/);
  assert.match(viewer,/new THREE\.InstancedMesh\(geom,material,batch\.length\)/);
 });
+
+test('wildflowers use distinct petals and shared atlas rather than tree leaf-only silhouette',()=>{
+ assert.match(viewer,/if\(isFlower\)\{/);
+ assert.match(viewer,/const blossomColors=\[/);
+ assert.match(viewer,/for\(let bloom=0;bloom<58;bloom\+\+\)/);
+ assert.match(viewer,/for\(let petal=0;petal<5;petal\+\+\)/);
+ assert.match(viewer,/ctx\.ellipse\(cx\+Math\.cos\(a\)/);
+ assert.match(viewer,/const side=isTree\?512:256/);
+ assert.match(viewer,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
+});
