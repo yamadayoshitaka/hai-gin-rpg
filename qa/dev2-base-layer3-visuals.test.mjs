@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+// Execute the actual exported implementation with a minimal GPU allocation spy.
+// The module imports browser-only Three.js, so avoid creating a WebGL context in Node.
+const source=readFileSync(new URL('../dev2/objects/base-layer3-visuals.mjs',import.meta.url),'utf8');
+const start=source.indexOf('export function addProceduralInstances(');
+assert.ok(start>=0,'registered layer3 renderer must exist');
+const functionSource=source.slice(start).replace(/^export /,'');
+function createRenderer(){
+ let allocated=0;
+ const ctx={Number,Array,Error,profileVisual:()=>({planes:3,crown:{},foliageMaterial:{}}),siteVariation:()=>({}),
+ THREE:{Matrix4:class{},Quaternion:class{},Vector3:class{constructor(){}},InstancedMesh:class{constructor(){allocated++}}}};
+ vm.runInNewContext(functionSource+';globalThis.render=addProceduralInstances;',ctx);
+ return {render:ctx.render,allocations:()=>allocated};
+}
+test('empty batch is accepted without allocating GPU buffers',()=>{
+ const {render,allocations}=createRenderer();
+ assert.equal(render({}, {renderProfile:'crossed_alpha_grass_instanced_v1'}, [],()=>1),true);
+ assert.equal(allocations(),0);
+});
+test('invalid layer3 placements are rejected before GPU allocation',()=>{
+ const {render,allocations}=createRenderer();
+ const item={renderProfile:'crossed_alpha_grass_instanced_v1'};
+ for(const site of [{x:NaN,z:1,scale:1,rotationY:0},{x:1,z:1,scale:0,rotationY:0},{x:1,z:Infinity,scale:1,rotationY:0},{x:1,z:1,scale:1,rotationY:Infinity},null]){
+  assert.throws(()=>render({},item,[site],()=>1),/INVALID_LAYER3_SITE/);
+ }
+ assert.throws(()=>render({},item,[{x:1,z:2,scale:1,rotationY:0}],()=>Infinity),/INVALID_LAYER3_TERRAIN_HEIGHT/);
+ assert.throws(()=>render({},item,{},()=>1),/INVALID_LAYER3_BATCH/);
+ assert.equal(allocations(),0);
+});
