@@ -18,6 +18,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    const a=road.centerline[i-1],b=road.centerline[i];
    if(!a||!b||![a.x,a.z,b.x,b.z].every(Number.isFinite))throw Error('INVALID_ROAD_COORDINATE: '+road.id);
    const dx=b.x-a.x,dz=b.z-a.z,len2=dx*dx+dz*dz;
+   if(!Number.isFinite(len2)||!Number.isFinite(radius))throw Error('INVALID_ROAD_SEGMENT_EXTENT: '+road.id);
    if(len2<.0001)continue;
    const index=segments.length;
    segments.push({ax:a.x,az:a.z,dx,dz,len2,radius,roadId:road.id});
