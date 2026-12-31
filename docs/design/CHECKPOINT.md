@@ -470,3 +470,7 @@
 ## 2026-12-31 不変revision読込404の非フォールバックCI合格
 - `dd608a27fcbe8cf7609c9d518a846b7e1c6dbe5b`、Actions run `52980379808` / job `164037806958` は `completed/success`。3D索引404時に変更可能ブランチへフォールバックしないmock回帰1工程416→417/700。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 不変revision不正JSON拒否CI待機
+- テスト `d2ed5ef9adea542239adda58f28af55781256e7a`、設計 `b598ccec510af335c3534c618a11aa26ebbb404c`、Actions run `52980534287` は確認時点in_progress。417/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
