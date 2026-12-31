@@ -25,7 +25,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    environment: dev2-pages
+    environment:
+      name: dev2-pages
+      url: ${{ steps.deploy.outputs.page_url }}dev2/
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,6 +88,7 @@ jobs:
       - name: Revalidate latest runtime before Pages deploy
         run: node scripts/dev2-release-freshness.mjs
       - uses: actions/deploy-pages@v4
+        id: deploy
         with:
           artifact_name: github-pages-dev2-branch-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify published DEV2 files
@@ -106,6 +109,8 @@ jobs:
                curl -fsSL --max-time 30 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-natural-base-placements.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-placements.json &&
                cmp -s dev2/erindor-natural-base-placements.json /tmp/dev2-live-placements.json; then
               echo "DEV2 walk viewer matches integration branch $GITHUB_SHA"
+              echo "DEV2 menu: https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/" >> "$GITHUB_STEP_SUMMARY"
+              echo "DEV2 3D viewer: https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-walk-prototype.html" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 5
