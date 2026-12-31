@@ -5,6 +5,7 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
  const next=structuredClone(bindings);
  const tracks=master?.tracks?.filter(t=>t.id===bgmId)||[];
  if(tracks.length!==1||!tracks[0].licenseVerified||!tracks[0].commercialUse||!tracks[0].redistributionAllowed)throw Error('未承認・未登録BGM');
+ if(!next||!Array.isArray(next.stages)||!Array.isArray(next.objectInstances))throw Error('音源割当正本形式不正');
  const instances=[next.continent,...next.stages,...next.objectInstances];
  const matches=instances.filter(x=>x?.instanceId===instanceId);
  if(matches.length!==1)throw Error(matches.length?'インスタンスID重複':'未登録インスタンス');
@@ -15,7 +16,8 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
 export function assignSectorStage(bindings,sectorId,stageInstanceId,knownSectorIds){
  const next=structuredClone(bindings);
  if(!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
- const stageMatches=next.stages.filter(x=>x.instanceId===stageInstanceId&&x.kind==='stage');
+ if(!next||!Array.isArray(next.stages))throw Error('音源割当正本形式不正');
+ const stageMatches=next.stages.filter(x=>x?.instanceId===stageInstanceId&&x.kind==='stage');
  if(!stageMatches.length)throw Error('未登録ステージ');
  if(stageMatches.length!==1)throw Error('重複ステージ');
  if(!next.sectorStages||typeof next.sectorStages!=='object'||Array.isArray(next.sectorStages))next.sectorStages={};
