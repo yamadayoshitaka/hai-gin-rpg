@@ -121,7 +121,13 @@ $('save').onclick=async()=>{
  try{
   const result=await saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations:structuredClone(operations)});
   $('saveStatus').textContent='隔離ブランチへ保存済み: '+result.revision;
-  operations.length=0;refreshDraft();goToRevision(result.revision);
+  operations.length=0;refreshDraft();
+  // Successful atomic save is the only transition into the immutable 3D view.
+  // The 3D viewer verifies the saved world blob and derived runtime index.
+  const previewUrl=new URL('./base-3d.html',location.href);
+  previewUrl.searchParams.set('sector',selected);
+  previewUrl.searchParams.set('revision',result.revision);
+  location.assign(previewUrl.href);
  }catch(e){$('saveStatus').textContent='保存確認できません: '+e.message;saving=false;refreshDraft()}
 };
 for(const s of sectors)$('sector').add(new Option(s.id,s.id));
