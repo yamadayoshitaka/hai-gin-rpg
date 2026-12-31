@@ -48,25 +48,30 @@ try{
  // Audio bindings are registered independently of the rendered meshes and fetched lazily.
  // No stage is inferred from sector geography until an authoritative stage mapping exists.
  const audioPlay=document.getElementById('playBgm'),audioStop=document.getElementById('stopBgm'),audioStatus=document.getElementById('audioStatus');
- let activeAudio=null;
+ let activeAudio=null,audioGeneration=0,audioClosed=false;
+ const stopAudio=()=>{audioGeneration++;if(activeAudio){activeAudio.pause();activeAudio.removeAttribute('src');activeAudio.load();activeAudio=null;}audioStop.disabled=true;audioPlay.disabled=audioClosed;};
  audioPlay.disabled=false;
  audioPlay.onclick=async()=>{
-  audioPlay.disabled=true;
+  const generation=++audioGeneration;audioPlay.disabled=true;
   try{
    const [bindings,master]=await Promise.all([load('./instance-audio-bindings.json'),load('./bgm-master.json')]);
+   if(audioClosed||generation!==audioGeneration)return;
    const resolved=resolveSectorBgm({bindings,master,sectorId:sector,knownSectorIds:all.basePlacements.map(x=>x.sectorId)});
    if(!resolved)throw Error('大陸BGM未登録');
    const track=resolved.audio;
    if(!track.licenseVerified||!track.commercialUse||!track.redistributionAllowed)throw Error('音源ライセンス未承認');
-   const source=new URL('../'+track.src.replace(/^\.\//,''),location.href);
-   if(activeAudio){activeAudio.pause();activeAudio.src='';}
-   activeAudio=new Audio(source.href);activeAudio.loop=true;
-   await activeAudio.play();audioStop.disabled=false;
-   audioStatus.textContent='再生中: '+track.id+' / '+resolved.instanceId;
-  }catch(error){audioStatus.textContent='音源再生不可: '+error.message;audioPlay.disabled=false;}
+   if(!/^\\.\\/assets\\/audio\\/[\\w./-]+\\.(?:ogg|mp3)$/.test(track.src)||track.src.includes('..'))throw Error('音源参照パス不正');
+   const source=new URL('../'+track.src.replace(/^\\.\\//,''),location.href);
+   if(source.origin!==location.origin)throw Error('音源参照先が異なるオリジン');
+   stopAudio();audioGeneration=generation;
+   const sound=new Audio(source.href);activeAudio=sound;sound.loop=true;sound.volume=0.65;
+   await sound.play();
+   if(audioClosed||generation!==audioGeneration){sound.pause();sound.removeAttribute('src');sound.load();return;}
+   audioStop.disabled=false;audioStatus.textContent='再生中: '+track.id+' / '+resolved.instanceId;
+  }catch(error){if(!audioClosed&&generation===audioGeneration){stopAudio();audioStatus.textContent='音源再生不可: '+error.message;}}
  };
- audioStop.onclick=()=>{if(activeAudio){activeAudio.pause();activeAudio.src='';activeAudio=null;}audioStop.disabled=true;audioPlay.disabled=false;audioStatus.textContent='停止';};
- window.addEventListener('pagehide',()=>{if(activeAudio){activeAudio.pause();activeAudio.src='';}},{once:true});
+ audioStop.onclick=()=>{stopAudio();audioStatus.textContent='停止';};
+ window.addEventListener('pagehide',()=>{audioClosed=true;stopAudio();},{once:true});
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
