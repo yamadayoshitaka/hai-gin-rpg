@@ -102,6 +102,15 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
+test('2D save rejects fractional and negative grid coordinates before placement',()=>{
+ const f=fixtures();
+ for(const invalid of [[1.5,1],[-1,1],[1,-2],[Number.NaN,1],[1,Number.POSITIVE_INFINITY]]){
+  const world=structuredClone(f.world);
+  world.basePlacements[41].geometry.gridIndex=invalid;
+  assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/区画形状不正/);
+ }
+});
+
 test('immutable 3D snapshot lookup accepts only exact SHA and allowlisted canonical files',async()=>{
  await assert.rejects(readRevisionJSON('dev2',WORLD_PATH,()=>{throw Error('should not fetch')}),/不正/);
  const value=await readRevisionJSON('a'.repeat(40),WORLD_PATH,async(url,opts)=>{assert.ok(url.endsWith('/'+'a'.repeat(40)+'/'+WORLD_PATH));assert.equal(opts.credentials,'omit');assert.equal(opts.headers,undefined);return {ok:true,json:async()=>({valid:true})}});
