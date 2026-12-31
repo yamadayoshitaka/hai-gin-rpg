@@ -1,0 +1,29 @@
+name: DEV2 save guard isolated QA
+on:
+  push:
+    branches: [dev2-save-guard-20261231]
+    paths:
+      - 'dev2/objects/base-save-transaction.mjs'
+      - 'qa/dev2-save-branch-isolation.test.mjs'
+      - 'qa/dev2-base-save-transaction.test.mjs'
+      - '.github/workflows/dev2-save-guard-isolated-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  save-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify immutable checkout
+        run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - name: Verify source syntax and save regression
+        run: |
+          node --check dev2/objects/base-save-transaction.mjs
+          node --test qa/dev2-save-branch-isolation.test.mjs qa/dev2-base-save-transaction.test.mjs
