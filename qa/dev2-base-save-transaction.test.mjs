@@ -348,3 +348,10 @@ test('GitHub ref update conflict HTTP 409 never reports saved revision',async()=
  assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(calls.filter(c=>c.path.includes('?ref='+m.created)).length,0);
 });
+
+test('saved canonical readback SHA mismatch fails instead of reporting success',async()=>{
+ const f=fixtures(),m=mockGit(f,{corruptSavedIndex:true});
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/保存後の正本・3D索引照合失敗/);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(m.calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
+});
