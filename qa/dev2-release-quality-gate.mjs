@@ -31,6 +31,14 @@ export function auditDev2Release({ledger,world,registry,roads,indexPresent=false
  if(world?.basePlacements?.length!==800||new Set((world?.basePlacements||[]).map(b=>b.sectorId)).size!==800)
   reasons.push('RELEASE_CANONICAL_SECTORS');
  if(roads?.roads?.length!==105)reasons.push('RELEASE_CANONICAL_ROADS');
+ const registryItems=registry?.items||[];
+ if(new Set(registryItems.map(item=>item.id)).size!==registryItems.length)
+  reasons.push('RELEASE_DUPLICATE_REGISTRY_ID');
+ if((roads?.roads||[]).some(road=>!road||typeof road.id!=='string'||!road.id.trim()))
+  reasons.push('RELEASE_ROAD_ID_MISSING');
+ const roadIds=(roads?.roads||[]).map(road=>road?.id);
+ if(new Set(roadIds).size!==roadIds.length)
+  reasons.push('RELEASE_DUPLICATE_ROAD_ID');
  const items=new Map((registry?.items||[]).map(item=>[item.id,item]));
  const placed=new Set();
  for(const b of world?.basePlacements||[]){
