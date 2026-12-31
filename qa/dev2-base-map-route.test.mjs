@@ -161,3 +161,13 @@ test('2D sector grid mapping rejects malformed coordinates and wrong base placem
  assert.match(source,/区画計画の座標が重複/);
  assert.match(source,/区画IDとベース座標が不一致/);
 });
+
+test('3D renderer refuses duplicate and out-of-world canonical grid coordinates',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/const sectorGrid=new Set\(\)/);
+ assert.match(source,/grid\[0\]>=40/);
+ assert.match(source,/grid\[1\]>=20/);
+ assert.match(source,/sectorGrid\.has\(key\)/);
+ assert.match(source,/3D正本の区画座標重複/);
+ assert.match(source,/3D正本の区画座標範囲外/);
+});
