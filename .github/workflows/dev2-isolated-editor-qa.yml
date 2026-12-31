@@ -6,6 +6,7 @@ on:
       - 'dev2/**'
       - 'data/map-studio/objects.json'
       - 'qa/dev2-*.test.mjs'
+      - 'qa/dev2-release-quality-gate.mjs'
       - '.github/workflows/dev2-isolated-editor-qa.yml'
   push:
     branches: [dev2-base-editor-20261231, dev2-progress-audit-20261231]
@@ -13,6 +14,7 @@ on:
       - 'dev2/**'
       - 'data/map-studio/objects.json'
       - 'qa/dev2-*.test.mjs'
+      - 'qa/dev2-release-quality-gate.mjs'
       - '.github/workflows/dev2-isolated-editor-qa.yml'
 permissions:
   contents: read
@@ -20,6 +22,22 @@ concurrency:
   group: dev2-isolated-editor-qa-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 jobs:
+  isolated-release-gate-tests:
+    if: github.event_name == 'push' && github.ref_name == 'dev2-progress-audit-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and release gate regression without deployment
+        run: |
+          node --check qa/dev2-release-quality-gate.mjs
+          node --check qa/dev2-release-quality-gate.test.mjs
+          node --test qa/dev2-release-quality-gate.test.mjs
   release-premerge-gate:
     # Do not merge a partially audited map or provisional 3D materials.
     # Push builds are allowed to iterate; only integration requests are blocked.
