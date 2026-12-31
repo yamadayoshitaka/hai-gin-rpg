@@ -20,6 +20,11 @@ test('rejects a nested continent or stage disguised as an object instance',()=>{
  assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,objectInstances:[{instanceId:'bad',kind:'stage',parentInstanceId:'continent'}]}}),/invalid object instance kind/);
 });
 
+test('does not inherit a stage binding from the object prototype',()=>{
+ const inherited=Object.create({s2:'coast-stage'});
+ assert.equal(resolveSectorBgm({bindings:{...bindings,sectorStages:inherited},master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'field');
+});
+
 test('action sound effects do not invalidate the BGM-only music catalog',()=>{
  const withEffects={...bindings,actionBindings:[{objectId:'rock',actionId:'break',soundEvents:{impact:'kenney_rpg_impact'}}]};
  assert.equal(resolveSectorBgm({bindings:withEffects,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
