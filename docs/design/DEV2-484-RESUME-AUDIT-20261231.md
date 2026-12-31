@@ -41,3 +41,8 @@
 - qa/dev2-release-quality-gate.test.mjs に7種類の負例回帰を追加。テストSHA d8f0a0f8。
 - 隔離ブランチだけを既存の非公開Chromium smoke workflowのpush対象に追加。設定SHA 97d16e95。公開workflowは起動しない。
 - GitHub Actions run 52985171395 は確認時queued。CI未合格のため新規受入0、484/700据え置き。
+
+## 2026-12-31 CI実行分離
+- 隔離ブランチのpushでNode22の構文検査とqa/dev2-release-quality-gate.test.mjsを実行するisolated-release-gate-testsを追加。commit 45cb1d91。
+- CI run 52985285132 は取得時queued。既存Chromium run 52985171395 はin_progress。
+- 結果確定前に工程完了としない。公開禁止・旧ラインとマネキンの変更禁止を維持。
