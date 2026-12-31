@@ -11,6 +11,7 @@ export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
   ids.add(item.instanceId);
  }
  for(const stage of stages)if(stage.kind!=='stage'||stage.parentInstanceId!==bindings.continent.instanceId)throw Error('invalid stage hierarchy');
+ if(bindings.sectorStages!=null&&(typeof bindings.sectorStages!=='object'||Array.isArray(bindings.sectorStages)))throw Error('invalid sector stage bindings');
  for(const [sector,stageId] of Object.entries(bindings.sectorStages||{})){
   if(!knownSectorIds.includes(sector))throw Error('unregistered sector binding '+sector);
   if(!stages.some(s=>s.instanceId===stageId))throw Error('unregistered stage binding '+stageId);
