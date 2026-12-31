@@ -1,0 +1,162 @@
+{
+  "schema": "dev2-curated-audio-proposals-v1",
+  "status": "proposed_not_activated",
+  "policy": {
+    "license": "CC0-1.0",
+    "qualityGate": "auditory review, loop seamlessness, level normalization and Android playback required before activation",
+    "binding": "BGM to continent/stage instance; SFX to registered object/action/event or material action; no unregistered placements",
+    "noAutomaticOverrides": true
+  },
+  "bgm": [
+    {
+      "context": "continent_exploration",
+      "asset": "data/map-studio/product-bgm/coast.ogg",
+      "title": "Fairy Adventure",
+      "reason": "exploration candidate; less battle-oriented than existing field track",
+      "priority": 1
+    },
+    {
+      "context": "forest_danger_or_encounter",
+      "asset": "data/map-studio/product-bgm/forest.ogg",
+      "title": "Fairy Battles",
+      "priority": 2
+    },
+    {
+      "context": "snow_battle",
+      "asset": "data/map-studio/product-bgm/snow.mp3",
+      "title": "Battle Theme",
+      "priority": 2
+    },
+    {
+      "context": "desert",
+      "asset": "data/map-studio/product-bgm/desert.mp3",
+      "title": "Desert Theme",
+      "priority": 2
+    },
+    {
+      "context": "ruins_mystery",
+      "asset": "data/map-studio/product-bgm/ruins.ogg",
+      "title": "Whispers in the Fog",
+      "priority": 2
+    },
+    {
+      "context": "siege_or_castle_battle",
+      "asset": "data/map-studio/product-bgm/siege.ogg",
+      "title": "Heartfelt Battle",
+      "priority": 2
+    },
+    {
+      "context": "boss_battle",
+      "asset": "data/map-studio/product-bgm/battle.ogg",
+      "title": "The Final Battle",
+      "priority": 3
+    },
+    {
+      "context": "victory",
+      "asset": "data/map-studio/product-bgm/victory.ogg",
+      "title": "Just a random fanfare",
+      "priority": 3
+    },
+    {
+      "context": "defeat",
+      "asset": "data/map-studio/product-bgm/defeat.ogg",
+      "title": "Game Over",
+      "priority": 3
+    }
+  ],
+  "effects": [
+    {
+      "context": "footstep_grass",
+      "ids": [
+        "kenney_impact_footstep_grass_000",
+        "kenney_impact_footstep_grass_001",
+        "kenney_impact_footstep_grass_002"
+      ]
+    },
+    {
+      "context": "footstep_snow",
+      "ids": [
+        "kenney_impact_footstep_snow_000",
+        "kenney_impact_footstep_snow_001",
+        "kenney_impact_footstep_snow_002"
+      ]
+    },
+    {
+      "context": "footstep_road_stone",
+      "ids": [
+        "kenney_impact_footstep_concrete_000",
+        "kenney_impact_footstep_concrete_001",
+        "kenney_impact_footstep_concrete_002"
+      ]
+    },
+    {
+      "context": "footstep_wood",
+      "ids": [
+        "kenney_impact_footstep_wood_000",
+        "kenney_impact_footstep_wood_001"
+      ]
+    },
+    {
+      "context": "wood_guardrail_hit",
+      "ids": [
+        "kenney_impact_impactWood_medium_000",
+        "kenney_impact_impactWood_medium_001"
+      ]
+    },
+    {
+      "context": "wood_guardrail_break",
+      "ids": [
+        "kenney_impact_impactWood_heavy_000",
+        "kenney_impact_impactWood_heavy_001"
+      ]
+    },
+    {
+      "context": "rock_hit_or_break",
+      "ids": [
+        "kenney_impact_impactMining_000",
+        "kenney_impact_impactMining_001"
+      ]
+    },
+    {
+      "context": "metal_hit",
+      "ids": [
+        "kenney_impact_impactMetal_medium_000",
+        "kenney_impact_impactMetal_medium_001"
+      ]
+    },
+    {
+      "context": "sword_draw",
+      "ids": [
+        "kenney_rpg_drawKnife1",
+        "kenney_rpg_drawKnife2"
+      ]
+    },
+    {
+      "context": "blade_swipe",
+      "ids": [
+        "kenney_rpg_knifeSlice",
+        "kenney_rpg_knifeSlice2"
+      ]
+    },
+    {
+      "context": "door_open",
+      "ids": [
+        "kenney_rpg_doorOpen_1",
+        "kenney_rpg_doorOpen_2"
+      ]
+    },
+    {
+      "context": "door_close",
+      "ids": [
+        "kenney_rpg_doorClose_1",
+        "kenney_rpg_doorClose_2"
+      ]
+    }
+  ],
+  "gaps": [
+    "No verified river/waterfall ambience loops",
+    "No verified rain/wind/thunder ambience loops",
+    "No verified swimming/splash sound catalog",
+    "No measured listening-quality, seamless loop or loudness review"
+  ]
+}
