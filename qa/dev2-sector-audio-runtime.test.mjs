@@ -18,3 +18,10 @@ test('action sound effects do not invalidate the BGM-only music catalog',()=>{
  const withEffects={...bindings,actionBindings:[{objectId:'rock',actionId:'break',soundEvents:{impact:'kenney_rpg_impact'}}]};
  assert.equal(resolveSectorBgm({bindings:withEffects,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
 });
+
+test('rejects malformed audio hierarchy and track arrays explicitly',()=>{
+ const args={bindings,master,sectorId:'s2',knownSectorIds:['s1','s2']};
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,stages:{}}}),/invalid audio master arrays/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,objectInstances:{}}}),/invalid audio master arrays/);
+ assert.throws(()=>resolveSectorBgm({...args,master:{tracks:{}}}),/invalid audio master arrays/);
+});
