@@ -53,6 +53,17 @@ export function assertCanonical(world,registry,sectors,roads) {
  if(sectors.sectors.some(s=>typeof s?.id!=='string'||!s.id))fail('区画ID不正');
  const sectorIds=new Set(sectors.sectors.map(s=>s.id));
  if(sectorIds.size!==800)fail('区画ID重複');
+ // Validate grid identity against the canonical 800-sector plan when indices
+ // are provided. Older synthetic QA fixtures without indices remain supported.
+ const sectorGrid=new Map(),sectorCells=new Set();
+ for(const s of sectors.sectors){
+  if(s.index==null)continue;
+  if(!Array.isArray(s.index)||s.index.length!==2||!Number.isSafeInteger(s.index[0])||!Number.isSafeInteger(s.index[1])||s.index[0]<0||s.index[0]>=40||s.index[1]<0||s.index[1]>=20)fail('区画計画グリッド座標不正');
+  const key=s.index.join(',');
+  if(sectorCells.has(key))fail('区画計画グリッド座標重複');
+  sectorCells.add(key);sectorGrid.set(s.id,key);
+ }
+ if(sectorGrid.size!==0&&sectorGrid.size!==800)fail('区画計画グリッド座標欠落');
  let forest=0;
  for(const b of world.basePlacements){
   if(!b||typeof b!=='object'||Array.isArray(b))fail('区画ベース定義不正');
@@ -61,6 +72,7 @@ export function assertCanonical(world,registry,sectors,roads) {
   const grid=b.geometry?.gridIndex,size=b.geometry?.sizeM;
   if(!Array.isArray(grid)||grid.length!==2||grid.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))fail('区画形状不正');
   const gridKey=grid.join(',');
+  if(sectorGrid.size&&sectorGrid.get(b.sectorId)!==gridKey)fail('区画計画とベース座標不一致');
   if(gridCells.has(gridKey))fail('区画グリッド座標重複');
   gridCells.add(gridKey);
   if(!assets.has(b.baseDefinitionId)||!same(b.layerStack?.map(x=>x.layer),[1,2,3])||!b.layerStack[2].enabled)fail('ベース三層不正');
