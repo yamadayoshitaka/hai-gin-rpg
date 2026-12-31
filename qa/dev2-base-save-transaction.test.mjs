@@ -623,3 +623,28 @@ test('mixed batch rejects scale below minimum after PBR edit without writes',asy
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('mixed batch rejects unregistered layer3 asset after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,assetId:'NOT_IN_MASTER'}],fetchImpl:m.mock}),/正式合格済み第3層素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects unregistered PBR asset after valid layer3 edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'NOT_IN_MASTER'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
+test('mixed batch rejects update of missing placement after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,type:'update_layer3_object'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('mixed batch rejects removal of missing placement after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,type:'remove_layer3_object'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
