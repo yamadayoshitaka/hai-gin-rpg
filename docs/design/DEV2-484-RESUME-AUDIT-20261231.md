@@ -51,3 +51,9 @@
 - qa/dev2-release-quality-gate.test.mjs に区画ID重複・799区画・106道路・104道路・未承認配置・未承認写実・配置準備未了・無効公開phase・公開SHA不一致・699/700未完了の計10ケースを追加。SHA f7dfee82。
 - 直前CI run 52985285132 の isolated-release-gate-tests は success（この10件追加前のSHA）。
 - 追加後CI run 52985392558 は確認時 queued。10件の新規ケースはCI未確認、工程加算なし。484/700据え置き。本番公開禁止。
+
+## 2026-12-31 初回の検証済み工程加算
+- GitHub Actions run 52985392558 isolated-release-gate-tests success。品質ゲートの追加異常系10件を含むNode回帰成功を確認。
+- 台帳 35-03-D（品質ゲート受入証跡）を未監査→完了に更新。隔離台帳395→396/700、ユーザー引き継ぎ進捗484→485/700（重複加算防止のため作業ID明記）。
+- Chromium smoke は確認時in_progress。Nodeの成功だけを受入証跡とし、Chromiumや実機の成功は主張しない。
+- 484件の過去証跡との完全突合は依然未了。未検証の残工程を完了にしない。本番公開・統合禁止。
