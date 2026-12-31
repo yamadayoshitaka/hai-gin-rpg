@@ -416,3 +416,7 @@
 ## 2026-12-31 Git commit SHA不正の参照更新停止CI合格
 - `0894203a9c9587d3b8b4c11909ebc06640a8700a`、Actions run `52978789763` / job `164032541197` は `completed/success`。commit SHA不正時にref PATCHしないmock回帰1工程406→407/700。
 - 実認証保存・実WebGL・Pixel実機未合格。統合・公開禁止、旧ライン・マネキン変更なし。
+
+## 2026-12-31 Git ref更新応答不一致CI合格
+- `dc8830c7116a86e3aab86239ca189add476b9966`、Actions run `52978919522` / job `164032977051` は `completed/success`。ref PATCH応答SHA不一致を保存成功と誤認しないmock回帰1工程407→408/700。
+- 実認証保存・WebGL実描画・Pixel実機は未合格。統合・公開なし、旧ライン・マネキン変更なし。
