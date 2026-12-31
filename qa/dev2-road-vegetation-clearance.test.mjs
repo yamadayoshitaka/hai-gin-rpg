@@ -73,3 +73,14 @@ test('terrain material detail remains a single cached 128px tile with no geometr
  assert.match(viewer,/foliageTexture\.generateMipmaps=true/);
  assert.match(viewer,/barkTexture\.generateMipmaps=true/);
 });
+
+test('mobile near-mid-far foliage LOD only hides existing shared instanced planes',()=>{
+ const viewer=readFileSync(new URL('../dev2/erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(viewer,/isInstancedFoliage:true/);
+ assert.match(viewer,/if\(batch\.isInstancedFoliage\)/);
+ assert.match(viewer,/const near=dist<260,mid=dist<470/);
+ assert.match(viewer,/plane===1&&mid/);
+ assert.match(viewer,/plane===2&&near/);
+ assert.match(viewer,/plane===3&&near/);
+ assert.match(viewer,/for\(const mesh of batch\.meshes\)mesh\.visible=visible/);
+});
