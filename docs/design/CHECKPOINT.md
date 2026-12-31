@@ -586,3 +586,8 @@
 - `1decfc858e57e9e0ecee3eaa4af8c851cb72ed76`、Actions run `52983644325` / job `164048653168` は `completed/success`。normal・roughness・baseColor欠落と配置承認拒否4工程460→464/700。
 - 次の4工程テスト `ab84b2efb4c4fac4437f6d317e66c93d7fca2aba`、設計 `69a6a6684025a5dc813004da3eda8125c584afb1`、Actions run `52983823432` は確認時点in_progress、未加算。464/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 第3層承認4工程CI合格・街道接続4工程CI待機
+- `ab84b2efb4c4fac4437f6d317e66c93d7fca2aba`、Actions run `52983823432` / job `164049259590` は `completed/success`。第3層素材承認3種・種別不一致拒否4工程464→468/700。
+- 次の4工程テスト `ee6785416f5942822436a72c076cf268c4b89641`、設計 `d0b3d3c1db06c97b06b988e7f784da82f361ad9d`、Actions run `52984024751` は確認時点in_progress、未加算。468/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
