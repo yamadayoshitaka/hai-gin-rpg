@@ -435,3 +435,13 @@ test('immutable 3D revision fetch failure cannot fall back to mutable branch',as
  assert.equal(seen[0].opts.redirect,'error');
  assert.equal(seen[0].opts.cache,'no-store');
 });
+
+test('immutable 3D revision JSON parser rejects malformed body without retry',async()=>{
+ const revision='a'.repeat(40),seen=[];
+ const fetchImpl=async(url,opts)=>{
+  seen.push(url);
+  return {ok:true,status:200,json:async()=>{throw new SyntaxError('invalid JSON')}};
+ };
+ await assert.rejects(readRevisionJSON(revision,WORLD_PATH,fetchImpl),SyntaxError);
+ assert.deepEqual(seen,['https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+WORLD_PATH]);
+});
