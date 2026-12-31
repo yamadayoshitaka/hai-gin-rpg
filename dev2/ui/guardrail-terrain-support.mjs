@@ -16,5 +16,8 @@ export function guardrailSupportHeight(height,x,z,dx,dz,halfLengthM=1.2){
  // The lowest vertex must remain above terrain under the full model footprint.
  // Cap the adjustment to prevent tall floating rails at abrupt cliffs; in those
  // cases retain the canonical base surface rather than inventing support pillars.
- return center+Math.min(.65,Math.max(0,front-center,back-center));
+ const lift=Math.min(.65,Math.max(0,front-center,back-center));
+ const support=center+lift;
+ if(!Number.isFinite(support))throw Error('INVALID_TERRAIN_SUPPORT_RESULT');
+ return support;
 }
