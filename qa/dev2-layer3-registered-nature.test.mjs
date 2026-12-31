@@ -59,3 +59,12 @@ test('wildflowers use distinct petals and shared atlas rather than tree leaf-onl
  assert.match(viewer,/const side=isTree\?512:256/);
  assert.match(viewer,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
 });
+
+test('stone and foliage visual quality stays instanced and texture-budgeted',()=>{
+ assert.match(viewer,/stoneCanvas\.width=stoneCanvas\.height=128/);
+ assert.match(viewer,/const stoneTexture=new THREE\.CanvasTexture\(stoneCanvas\)/);
+ assert.match(viewer,/mesh\.setColorAt\(i,new THREE\.Color\(\)\.setRGB\(tint,tint\*\.99,tint\*\.94\)\)/);
+ assert.match(viewer,/const palette=isFlower\?/);
+ assert.match(viewer,/isGrass\?15\+rand\(\)\*23/);
+ assert.match(viewer,/new THREE\.InstancedMesh\(visual\.geometry,visual\.material,batch\.length\)/);
+});
