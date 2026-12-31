@@ -30,14 +30,17 @@ export async function gitBlobSha(content) {
 }
 export function assertRoadTopology(roads,sectorIds){
  if(!Array.isArray(roads?.stages)||!Array.isArray(roads?.roads))fail('道路ステージ定義不正');
- const stages=new Set(),roadIds=new Set();
+ const stages=new Map(),roadIds=new Set();
  for(const stage of roads.stages){
   if(typeof stage.id!=='string'||!stage.id||stages.has(stage.id)||!sectorIds.has(stage.sectorId)||![stage.x,stage.z].every(Number.isFinite))fail('道路ステージID/区画/座標不正');
-  stages.add(stage.id);
+  stages.set(stage.id,stage);
  }
  for(const road of roads.roads){
   if(typeof road.id!=='string'||!road.id||roadIds.has(road.id)||!stages.has(road.fromStageId)||!stages.has(road.toStageId)||road.fromStageId===road.toStageId)fail('道路接続ID不正');
   if(!Number.isFinite(road.widthM)||road.widthM<=0||!Number.isFinite(road.guardrailPitchM)||road.guardrailPitchM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>![p.x,p.z].every(Number.isFinite)))fail('道路寸法/中心線不正');
+  const first=road.centerline[0],last=road.centerline.at(-1),from=stages.get(road.fromStageId),to=stages.get(road.toStageId);
+  if(first.x!==from.x||first.z!==from.z||last.x!==to.x||last.z!==to.z)fail('道路端点とステージ座標不一致');
+  if(road.centerline.some((p,i)=>i>0&&p.x===road.centerline[i-1].x&&p.z===road.centerline[i-1].z))fail('道路中心線に長さ0の区間');
   roadIds.add(road.id);
  }
  return {stages:stages.size,roads:roadIds.size};
