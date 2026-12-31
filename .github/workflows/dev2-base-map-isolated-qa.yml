@@ -20,7 +20,7 @@ on:
       - '.github/workflows/dev2-base-map-isolated-qa.yml'
   workflow_dispatch:
 concurrency:
-  group: dev2-base-map-isolated-qa-${{ github.ref }}
+  group: dev2-base-map-isolated-qa-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: false
 permissions:
   contents: read
