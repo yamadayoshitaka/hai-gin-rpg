@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: DEV2 independent regression shard ${{ matrix.shard }} of 8
+      - name: DEV2 independent regression shard ${{ matrix.shard }} of 12
         env:
           SHARD: ${{ matrix.shard }}
         run: |
@@ -37,7 +37,7 @@ jobs:
           mapfile -t tests < <(find qa -maxdepth 1 -name 'dev2-*.test.mjs' -type f | sort)
           selected=()
           for i in "${!tests[@]}"; do
-            if (( i % 8 == SHARD )); then selected+=("${tests[$i]}"); fi
+            if (( i % 12 == SHARD )); then selected+=("${tests[$i]}"); fi
           done
           if (( ${#selected[@]} )); then node --test --test-concurrency=4 "${selected[@]}"; fi
   syntax:
