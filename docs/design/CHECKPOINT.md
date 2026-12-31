@@ -1,3 +1,9 @@
+## 2027-01-01 保存正本の第2層検証強化（隔離ライン、正式公開なし）
+- commit 5def72505b861cd906e7646b454a5b3fbe070494: 正本保存の異常系10ケース追加。GitHub Actions run 52988267152 の save-regression **success** を確認。テスト10ケースを700工程の10単位とは数えない。
+- commit aa645ac8cf759bbe64440e350d0f191c7ae59e53: `assertCanonical` の第2層 `faces` / `top.materials` 必須検証と、面ごとの配列型検証を追加。第1層の形状、森林3010配置、道路105区間は変更しない。
+- commit 0c2a3ddb0b7beea3041cc5a997a3070d1d3c1e48: 第2層の欠落・空・null・不正配列など6異常系の回帰テスト追加。GitHub Actions run 52988454651 は確認時点で **in_progress**。成功・受入完了とは扱わない。
+- 700工程の引継ぎ進捗480/700は変更しない。別ブランチの168/700監査台帳とは未照合。個別IDの証跡照合が完了するまで加算しない。旧ライン・マネキン・本番公開は変更しない。
+
 ## 2027-01-01 引継ぎCI再確認（save-guard隔離ライン）
 - 指定GitHub Actions run 52984652081: save-regression **success** を確認。
 - 指定テストコミット d8ab66c441253c418bffb92ee23bace4ab8d8aee: `test(dev2): four canonical base material and layer structural gates` を確認。
