@@ -707,3 +707,40 @@ test('PBR edit followed by layer3 add then remove persists only the PBR edit',()
  assert.ok(idx.sectors[41].materialIds.includes('PBR'));
  assert.equal(idx.sectors[41].groups.some(g=>g.assetId==='GRASS'),false);
 });
+
+test('500 repeated PBR edits to one sector collapse to one material and retain forests',()=>{
+ const f=fixtures(),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,Array.from({length:500},()=>({...op})));
+ assert.equal(next.basePlacements[41].faces.top.materials.length,1);
+ assert.equal(next.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+});
+test('500 mixed PBR and layer3 additions to 250 sectors retain all derived groups',()=>{
+ const f=fixtures(),ops=[];
+ for(let i=0;i<250;i++){
+  const sectorId='s'+i,basePlacementId='b'+i;
+  ops.push({...f.operation,type:'set_layer2_surface',sectorId,basePlacementId,assetId:'PBR'});
+  ops.push({...f.operation,sectorId,basePlacementId,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-1234-1234-1234-123456789abc'});
+ }
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,ops);
+ const idx=buildRuntimeIndex(next,f.registry,'a'.repeat(40));
+ for(let i=0;i<250;i++){
+  assert.ok(idx.sectors[i].materialIds.includes('PBR'));
+  assert.equal(idx.sectors[i].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
+ }
+ assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+});
+test('500 operations with invalid final PBR asset abort before any Git writes',async()=>{
+ const f=fixtures(),m=mockGit(f),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const operations=[...Array.from({length:499},()=>({...op})),{...op,assetId:'BAD'}];
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations,fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('500 operations with invalid final layer3 coordinate abort before Git writes',async()=>{
+ const f=fixtures(),m=mockGit(f),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const operations=[...Array.from({length:499},()=>({...op})),{...f.operation,localZ:999}];
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations,fetchImpl:m.mock}),/配置座標・倍率・角度/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
