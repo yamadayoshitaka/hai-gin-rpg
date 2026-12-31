@@ -52,6 +52,6 @@ test('static 3D sector review renders on demand, not every animation frame while
  assert.match(html,/function scheduleRender\(\)/);
  assert.match(html,/if\(renderPending\|\|document.hidden\)return/);
  assert.match(html,/renderer\.setSize\(w,h,false\);scheduleRender\(\)/);
- assert.match(html,/if\(!document.hidden\)scheduleRender\(\)/);
+ assert.match(html,/if\(document.hidden\)\{cancelAnimationFrame\(frame\);renderPending=false\}else scheduleRender\(\)/);
  assert.doesNotMatch(html,/function render\(\)\{frame=requestAnimationFrame\(render\)/);
 });
