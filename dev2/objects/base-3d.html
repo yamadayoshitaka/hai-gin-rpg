@@ -71,6 +71,7 @@ try{
   }catch(error){if(!audioClosed&&generation===audioGeneration){stopAudio();audioStatus.textContent='音源再生不可: '+error.message;}}
  };
  audioStop.onclick=()=>{stopAudio();audioStatus.textContent='停止';};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();audioStatus.textContent='バックグラウンド移行のため停止';}});
  window.addEventListener('pagehide',()=>{audioClosed=true;stopAudio();},{once:true});
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
