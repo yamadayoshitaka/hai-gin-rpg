@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {compileTerrainLayer,registeredSurfaceMaps} from '../ui/terrain-layer-runtime.mjs';
 import {WORLD} from '../ui/walk-coordinates.mjs';
-import {compileSectorGround,compileSectorLayer3,compileSectorRoads,placementEligible} from './base-sector-runtime.mjs';
+import {compileSectorGround,compileSectorLayer3,compileSectorRoads,resolveRoadSurfaceAssetId,placementEligible} from './base-sector-runtime.mjs';
 import {addProceduralInstances} from './base-layer3-visuals.mjs';
 import {makeHdPbrMaps} from '../ui/terrain-hd-pbr.mjs';
 import {REPO,WORLD_PATH,REGISTRY_PATH,ROADS_PATH,INDEX_PATH,SHA_RE,buildRuntimeIndex,readRevisionJSON} from './base-save-transaction.mjs';
@@ -95,7 +95,7 @@ try{
  }
  const {groups,placementStats}=compileSectorLayer3({base:b,items:registry.items,assemblyDefinitions,network,terrain,world:WORLD});
  const roads=compileSectorRoads({base:b,items:registry.items,network,terrain,world:WORLD});
- if(roads.indices.length){const road=new THREE.Mesh(geometryFrom(roads),await materialFor('DEV2_SURFACE_ROAD_GRAVEL_V1'));road.name='canonical-road-overlay';content.add(road);}
+ if(roads.indices.length){const binding=resolveRoadSurfaceAssetId(network);root.dataset.roadMaterialBinding=binding.binding;const road=new THREE.Mesh(geometryFrom(roads),await materialFor(binding.id));road.name='canonical-road-overlay';content.add(road);}
  const loader=new GLTFLoader(),models=new Map();
  async function modelFor(item){
   if(!models.has(item.id))models.set(item.id,(async()=>{
