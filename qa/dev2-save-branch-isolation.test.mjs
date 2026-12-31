@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {BRANCH, REPO, saveBaseTransaction} from '../dev2/objects/base-save-transaction.mjs';
+
+test('2D canonical save is confined to the dedicated unmerged development branch', async () => {
+  assert.equal(REPO, 'yamadayoshitaka/hai-gin-rpg');
+  assert.equal(BRANCH, 'dev2-save-guard-20261231');
+  assert.notEqual(BRANCH, 'dev2');
+  assert.notEqual(BRANCH, 'dev2-objects');
+  const source = readFileSync(new URL('../dev2/objects/base-save-transaction.mjs', import.meta.url), 'utf8');
+  assert.match(source, /const apiPrefix='https:\/\/api\.github\.com\/repos\/\+'\+REPO/);
+  assert.match(source, /force:false/);
+  assert.match(source, /latest!==head/);
+  assert.match(source, /expectedSectorsDigest,expectedRoadsDigest/);
+  assert.equal(typeof saveBaseTransaction, 'function');
+});
