@@ -106,3 +106,12 @@ test('2D selection resolves to the exact saved sector and optional immutable 3D 
  assert.match(viewer,/if\(revision\)root\.dataset\.revision=revision/);
  assert.match(viewer,/if\(!b\)throw Error\('存在しない区画ID: '\+sector\)/);
 });
+
+test('registered GLB guardrails and objects share model promises and instance geometry',()=>{
+ const viewer=html('dev2/objects/base-3d.html');
+ assert.match(viewer,/const loader=new GLTFLoader\(\),models=new Map\(\)/);
+ assert.match(viewer,/if\(!models\.has\(item\.id\)\)models\.set\(item\.id,/);
+ assert.match(viewer,/const gltf=await loader\.loadAsync\(objectPath\(item\.activeModel\|\|item\.candidateModel\)\)/);
+ assert.match(viewer,/new THREE\.InstancedMesh\(part\.geometry,part\.material,sites\.length\)/);
+ assert.match(viewer,/await addModelInstances\(item,roads\.rails\.filter\(r=>r\.id===id\),true\)/);
+});
