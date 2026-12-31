@@ -186,7 +186,7 @@ try{
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
  let renderPending=false;
  function scheduleRender(){if(renderDisposed||renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;if(!renderDisposed&&!document.hidden)renderer.render(scene,camera)})}
- function updateCamera(){updateProceduralLod(foliageLodMeshes,orbitRadius);const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
+ function updateCamera(){root.dataset.layer3LodTier=String(updateProceduralLod(foliageLodMeshes,orbitRadius));root.dataset.layer3VisiblePlanes=String(foliageLodMeshes.filter(mesh=>mesh.visible).length);root.dataset.layer3TotalPlanes=String(foliageLodMeshes.length);const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
  updateCamera();
  const activePointers=new Map();let pinchDistance=null;
  const distance=()=>{const [a,b]=[...activePointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
