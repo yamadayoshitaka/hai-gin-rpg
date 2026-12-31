@@ -257,3 +257,17 @@ test('malformed canonical JSON aborts 2D save before Git write',async()=>{
  await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:broken}),SyntaxError);
  assert.equal(calls.filter(c=>c.method!=='GET').length,0);
 });
+
+test('GitHub auth failure stops 2D save without writes or leaked token',async()=>{
+ const f=fixtures(),calls=[];
+ const mock=async(url,opts)=>{
+  calls.push({url,method:opts.method,credentials:opts.credentials,redirect:opts.redirect});
+  return {ok:false,status:401};
+ };
+ const args={token:'ephemeral-secret',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock};
+ await assert.rejects(saveBaseTransaction(args),err=>err.message.includes('HTTP 401')&&!err.message.includes('ephemeral-secret'));
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].method,'GET');
+ assert.equal(calls[0].credentials,'omit');
+ assert.equal(calls[0].redirect,'error');
+});
