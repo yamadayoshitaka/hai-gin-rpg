@@ -96,7 +96,7 @@ test('2D editor warns that unsaved draft is not reflected in canonical 3D',()=>{
  const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
  assert.match(html,/\$\('preview'\)\.addEventListener\('click',e=>\{if\(operations\.length/);
  assert.match(html,/未保存の下書きは3Dに反映されません/);
- assert.match(html,/window\.addEventListener\('beforeunload',e=>/);
+ assert.match(html,/window\.addEventListener\('beforeunload',event=>/);
 });
 
 test('Android gesture state is cleared after pointer capture loss or backgrounding',()=>{
