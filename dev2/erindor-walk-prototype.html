@@ -182,7 +182,15 @@ function terrainPattern(path,kind){
   const fine=Math.sin(TAU*(7*u+3*v)+phase)*Math.sin(TAU*(5*v-2*u)+phase*.7);
   const grain=Math.sin(TAU*(23*u+11*v)+phase)*Math.cos(TAU*(13*u-19*v));
   const micro=Math.sin(TAU*37*u+phase)*Math.cos(TAU*41*v+phase);
-  const n=7*fine+3*grain+1.5*micro,k=(y*size+x)*4;
+  // Material-specific macro grain and sparse stone/soil/grass flecks, entirely
+  // in the existing 128px tile; no new materials, textures, geometry or draw calls.
+  const stone=id.includes('rock')||id.includes('cliff')||id.includes('mountain')||id.includes('gravel')||id.includes('road');
+  const soil=id.includes('sand')||id.includes('coast')||id.includes('mud')||id.includes('dirt');
+  const meadow=id.includes('forest')||id.includes('grass')||id.includes('field');
+  const cellX=Math.floor(x/4),cellY=Math.floor(y/4);
+  const hash=(a,b)=>{let h=(Math.imul(a+seed,374761393)^Math.imul(b+seed,668265263))>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return (h^(h>>>16))/4294967295;};
+  const fleck=hash(cellX,cellY),detail=hash(x,y),crack=stone&&Math.abs(Math.sin(TAU*(u*3+v*2)+phase)+.4*Math.cos(TAU*(u*9-v*4)))<.085;
+  const n=7*fine+3*grain+1.5*micro+(stone?(fleck-.5)*17-(crack?21:0):soil?(detail-.5)*19:meadow?(fleck-.5)*12:0),k=(y*size+x)*4;
   if(kind==='normal'){
    // Tileable height-field gradient: shared phase and harmonics with albedo.
    const sample=(a,b)=>{
@@ -198,7 +206,10 @@ function terrainPattern(path,kind){
    frame.data[k+1]=Math.round(127.5*(1-dv*inv));
    frame.data[k+2]=Math.round(127.5*(1+inv));
   }
-  else if(kind==='roughness'){const r=Math.max(0,Math.min(255,Math.round(210+n)));frame.data[k]=frame.data[k+1]=frame.data[k+2]=r;}
+  else if(kind==='roughness'){
+   const r=Math.max(0,Math.min(255,Math.round((stone?192:soil?226:meadow?239:210)+n*.85)));
+   frame.data[k]=frame.data[k+1]=frame.data[k+2]=r;
+  }
   else {for(let c=0;c<3;c++)frame.data[k+c]=Math.max(0,Math.min(255,Math.round(palette[c]+n)));}
   frame.data[k+3]=255;
  }
@@ -572,6 +583,7 @@ async function buildRegisteredVegetation(){
     const foliageTexture=new THREE.CanvasTexture(foliageCanvas);
     foliageTexture.colorSpace=THREE.SRGBColorSpace;
     foliageTexture.anisotropy=2;
+    foliageTexture.generateMipmaps=true;foliageTexture.minFilter=THREE.LinearMipmapLinearFilter;
     const foliageMaterial=new THREE.MeshStandardMaterial({
      map:foliageTexture,alphaTest:.43,side:THREE.DoubleSide,
      depthWrite:true,roughness:.87,metalness:0
@@ -592,6 +604,8 @@ async function buildRegisteredVegetation(){
      bark.stroke();
     }
     const barkTexture=new THREE.CanvasTexture(barkCanvas);barkTexture.colorSpace=THREE.SRGBColorSpace;
+    barkTexture.generateMipmaps=true;barkTexture.minFilter=THREE.LinearMipmapLinearFilter;
+    barkTexture.anisotropy=2;
     const trunkMaterial=new THREE.MeshStandardMaterial({map:barkTexture,roughness:.98,metalness:0});
     const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.65:isShrub?2.2:7,isGrass?.8:isFlower?.9:isShrub?2.4:9);
     crown.translate(0,isGrass?.4:isFlower?.45:isShrub?1.3:7.5,0);
