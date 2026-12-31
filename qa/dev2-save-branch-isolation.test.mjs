@@ -15,3 +15,11 @@ test('2D canonical save is confined to the dedicated unmerged development branch
   assert.match(source, /expectedSectorsDigest,expectedRoadsDigest/);
   assert.equal(typeof saveBaseTransaction, 'function');
 });
+
+test('isolated CI has no deployment job or write permissions', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/dev2-save-guard-isolated-qa.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /branches: \[dev2-save-guard-20261231\]/);
+  assert.match(workflow, /permissions:\s*\n\s*contents: read/);
+  assert.doesNotMatch(workflow, /(?:^|\n)\s*(?:deploy|publish|pages):\s*(?:\n|$)/im);
+  assert.doesNotMatch(workflow, /(?:actions\/deploy-pages|peaceiris\/actions-gh-pages|git push|gh release create)/i);
+});
