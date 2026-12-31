@@ -194,7 +194,7 @@ try{
   if(activePointers.size===2){const next=distance();if(pinchDistance>0&&next>0){orbitRadius=Math.max(12,Math.min(950,orbitRadius*pinchDistance/next));updateCamera()}pinchDistance=next;return}
   if(activePointers.size===1&&pointer?.id===e.pointerId){orbitYaw+=(e.clientX-previous.x)*.008;orbitPitch+=(e.clientY-previous.y)*.006;updateCamera()}
  });
- const releasePointer=e=>{activePointers.delete(e.pointerId);pinchDistance=null;pointer=activePointers.size===1?{id:[...activePointers.keys()][0]}:null};
+ const releasePointer=e=>{activePointers.delete(e.pointerId);pinchDistance=activePointers.size===2?distance():null;pointer=activePointers.size===1?{id:[...activePointers.keys()][0]}:null};
  canvas.addEventListener('pointerup',releasePointer);canvas.addEventListener('pointercancel',releasePointer);
  canvas.addEventListener('lostpointercapture',releasePointer);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){activePointers.clear();pinchDistance=null;pointer=null}});
