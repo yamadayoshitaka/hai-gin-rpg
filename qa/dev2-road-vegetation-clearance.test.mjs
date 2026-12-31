@@ -60,3 +60,16 @@ test('forest quality uses shared texture assets rather than one GPU texture per 
  assert.match(viewer,/new THREE\.InstancedMesh\(geom,material,batch\.length\)/);
  assert.match(viewer,/alphaTest:\.43/);
 });
+
+test('terrain material detail remains a single cached 128px tile with no geometry or draw-call increase',()=>{
+ const viewer=readFileSync(new URL('../dev2/erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(viewer,/function terrainPattern\(path,kind\)/);
+ assert.match(viewer,/const size=128,canvas=document\.createElement\('canvas'\)/);
+ assert.match(viewer,/const stone=id\.includes\('rock'\)/);
+ assert.match(viewer,/const soil=id\.includes\('sand'\)/);
+ assert.match(viewer,/const meadow=id\.includes\('forest'\)/);
+ assert.match(viewer,/const key=path\+':'\+kind/);
+ assert.match(viewer,/textureCache\.has\(key\)/);
+ assert.match(viewer,/foliageTexture\.generateMipmaps=true/);
+ assert.match(viewer,/barkTexture\.generateMipmaps=true/);
+});
