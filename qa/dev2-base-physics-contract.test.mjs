@@ -37,3 +37,8 @@ test('submersion vitality obeys 25-second grace and mandatory 30-second death',(
  assert.equal(at(30).dead,true);
  assert.throws(()=>underwaterVitality({submergedSeconds:-1,hp:100,maxHp:100,damagePerSecond:12}),/invalid/);
 });
+
+test('buoyancy rejects finite inputs whose computed force overflows',()=>{
+ assert.throws(()=>buoyancyForce({massKg:1e308,displacedVolumeM3:1}),/buoyancy force overflow/);
+ assert.throws(()=>buoyancyForce({massKg:70,displacedVolumeM3:1e308}),/buoyancy force overflow/);
+});
