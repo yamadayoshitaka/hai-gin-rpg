@@ -3,16 +3,12 @@ on:
   push:
     branches: [dev2]
     paths:
-      - '.github/workflows/dev2-branch-publish.yml'
-      - 'dev2/erindor-walk-prototype.html'
-      - 'dev2/characters/character-master.json'
-      - 'dev2/objects/registry.json'
-      - 'dev2/objects/action-master.json'
-      - 'dev2/objects/motion-master.json'
-      - 'dev2/erindor-natural-base-placements.json'
-      - 'dev2/erindor-stage-road-network.json'
-      - 'dev2/objects/map-tiles/common-terrain-base/**'
+      - 'dev2/**'
+      - 'scripts/dev2-regression-lock.mjs'
       - 'qa/dev2-*.test.mjs'
+      - '.github/workflows/dev2-branch-publish.yml'
+      - '.github/workflows/dev2-integrate.yml'
+      - '.github/workflows/dev2-object-master.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,8 +30,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Gate DEV2 publication on full registered-object regressions
-        run: node --test qa/dev2-*.test.mjs
+      - name: Refuse obsolete DEV2 revision before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/dev2 | awk '{print $1}')
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "::error::DEV2 source advanced after this run was queued. Stale build must never deploy."
+            exit 1
+          fi
+      - name: Gate DEV2 publication on canonical contract and all regressions
+        run: |
+          node scripts/dev2-regression-lock.mjs
+          node --test qa/dev2-*.test.mjs
       - name: Restore existing site and overlay DEV2 only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,12 +78,24 @@ jobs:
           cmp dev2/erindor-walk-prototype.html pages-dist/dev2/erindor-walk-prototype.html
           cmp dev2/objects/registry.json pages-dist/dev2/objects/registry.json
           cmp dev2/objects/action-master.json pages-dist/dev2/objects/action-master.json
+          cmp dev2/objects/motion-master.json pages-dist/dev2/objects/motion-master.json
+          # Provenance is written only after the SHA-pinned contract gate.
+          printf '{"sourceCommit":"%s","contract":"SILVER_REIGN_DEV2_NO_ANCESTOR_REVERSION_V1","workflowRun":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > pages-dist/dev2/runtime-provenance.json
           cmp dev2/erindor-natural-base-placements.json pages-dist/dev2/erindor-natural-base-placements.json
           cmp assets/game/characters/test/commander-female/master.glb pages-dist/assets/game/characters/test/commander-female/master.glb
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
           name: github-pages-dev2-branch-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Re-check latest DEV2 revision immediately before Pages deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/dev2 | awk '{print $1}')
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "::error::DEV2 advanced during artifact packaging. Refusing older Pages deployment."
+            exit 1
+          fi
       - uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-dev2-branch-${{ github.run_id }}-${{ github.run_attempt }}
@@ -88,6 +107,10 @@ jobs:
                cmp -s dev2/erindor-walk-prototype.html /tmp/dev2-live.html &&
                curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/objects/registry.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-registry.json &&
                cmp -s dev2/objects/registry.json /tmp/dev2-live-registry.json &&
+               curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/runtime-provenance.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-provenance.json &&
+               grep -Fq "$GITHUB_SHA" /tmp/dev2-provenance.json &&
+               curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/objects/action-master.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-actions.json &&
+               cmp -s dev2/objects/action-master.json /tmp/dev2-live-actions.json &&
                curl -fsSL --max-time 30 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-natural-base-placements.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-placements.json &&
                cmp -s dev2/erindor-natural-base-placements.json /tmp/dev2-live-placements.json; then
               echo "DEV2 walk viewer matches integration branch $GITHUB_SHA"
