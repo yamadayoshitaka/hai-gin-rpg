@@ -104,3 +104,9 @@ test('Android gesture state is cleared after pointer capture loss or backgroundi
  assert.match(html,/addEventListener\('lostpointercapture',releasePointer\)/);
  assert.match(html,/if\(document\.hidden\)\{activePointers\.clear\(\);pinchDistance=null;pointer=null\}/);
 });
+
+test('2D map shows a marker for sectors with existing registered layer-3 placements',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/const placements=b\?\.surfaceObjectPlacements\|\|\[\]/);
+ assert.match(html,/if\(placements\.length\)\{ctx\.fillStyle/);
+});
