@@ -3,6 +3,7 @@ import {createInstanceAudioResolver} from './object-instance-audio-resolver.mjs'
 export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
  if(!bindings||!master||!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('unregistered sector');
  if(!bindings.continent?.instanceId||bindings.continent.kind!=='continent')throw Error('invalid continent instance');
+ if(!Array.isArray(bindings.stages||[])||!Array.isArray(bindings.objectInstances||[])||!Array.isArray(master.tracks))throw Error('invalid audio master arrays');
  const stages=bindings.stages||[],objects=bindings.objectInstances||[];
  const ids=new Set([bindings.continent.instanceId]);
  for(const item of [...stages,...objects]){
