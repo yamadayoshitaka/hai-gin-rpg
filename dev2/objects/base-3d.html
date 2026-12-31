@@ -11,7 +11,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {compileTerrainLayer,registeredSurfaceMaps} from '../ui/terrain-layer-runtime.mjs';
 import {WORLD} from '../ui/walk-coordinates.mjs';
 import {compileSectorGround,compileSectorLayer3,compileSectorRoads,resolveRoadSurfaceAssetId,placementEligible} from './base-sector-runtime.mjs';
-import {addProceduralInstances} from './base-layer3-visuals.mjs';
+import {addProceduralInstances,updateProceduralLod} from './base-layer3-visuals.mjs';
 import {makeHdPbrMaps} from '../ui/terrain-hd-pbr.mjs';
 import {REPO,WORLD_PATH,REGISTRY_PATH,ROADS_PATH,INDEX_PATH,SHA_RE,buildRuntimeIndex,readRevisionJSON} from './base-save-transaction.mjs';
 const status=document.getElementById('status'),root=document.documentElement;
@@ -176,7 +176,7 @@ try{
  }
  for(const group of groups){
   const item=byId.get(group.id);usedItems.add(item.id);
-  if(!addProceduralInstances(content,item,group.sites,h))await addModelInstances(item,group.sites);
+  if(!addProceduralInstances(content,item,group.sites,h,foliageLodMeshes))await addModelInstances(item,group.sites);
  }
  for(const id of new Set(roads.rails.map(r=>r.id))){
   const item=byId.get(id);usedItems.add(id);await addModelInstances(item,roads.rails.filter(r=>r.id===id),true);
@@ -185,7 +185,7 @@ try{
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
  let renderPending=false;
  function scheduleRender(){if(renderDisposed||renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;if(!renderDisposed&&!document.hidden)renderer.render(scene,camera)})}
- function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
+ function updateCamera(){updateProceduralLod(foliageLodMeshes,orbitRadius);const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
  updateCamera();
  const activePointers=new Map();let pinchDistance=null;
  const distance=()=>{const [a,b]=[...activePointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
