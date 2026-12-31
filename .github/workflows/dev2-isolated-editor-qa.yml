@@ -8,7 +8,7 @@ on:
       - 'qa/dev2-*.test.mjs'
       - '.github/workflows/dev2-isolated-editor-qa.yml'
   push:
-    branches: [dev2-base-editor-20261231]
+    branches: [dev2-base-editor-20261231, dev2-progress-audit-20261231]
     paths:
       - 'dev2/**'
       - 'data/map-studio/objects.json'
