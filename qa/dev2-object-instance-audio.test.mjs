@@ -31,3 +31,11 @@ test('duplicate audio, action and instance identifiers fail before playback',()=
  assert.throws(()=>createInstanceAudioResolver({tracks,instances:[...instances,instances[0]]}),/invalid instance/);
  assert.throws(()=>createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break'},{actionId:'break'}]}),/invalid action/);
 });
+
+test('malformed action sound-event registries fail before runtime playback',()=>{
+ for(const soundEvents of [null,[],{impact:''},{impact:null},{impact:42},{impact:'missing'}]){
+  assert.throws(()=>createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break',soundEvents}]}),/invalid action sound events|unregistered action audio/);
+ }
+ const r=createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break',soundEvents:{impact:'hit'}}]});
+ assert.equal(r.effect('rock-1','break','impact').audio.id,'hit');
+});
