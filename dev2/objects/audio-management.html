@@ -4,6 +4,7 @@
 <section><h2>再生</h2><audio id="player" controls preload="none"></audio><p id="status" role="status">音源を選択してください。</p></section>
 <section><h2>大陸・ステージのインスタンスBGM</h2><p id="instanceAudit">インスタンス割当読込中</p><div><label>インスタンス <select id="instanceSelect"></select></label><label>BGM <select id="bgmSelect"></select></label><label>GitHubトークン（保存時のみ使用） <input id="audioToken" type="password" autocomplete="off"></label><button id="saveInstanceBgm" type="button" disabled>割当をGitHubへ保存</button><p id="saveAudioStatus" role="status">未変更</p><h3>区画ごとのステージ割当</h3><label>区画 <select id="audioSector"></select></label><label>ステージ <select id="audioSectorStage"></select></label><button id="saveSectorStage" type="button" disabled>区画のステージ割当を保存</button><p id="sectorStageStatus" role="status">区画正本を確認中</p></div><p id="audit" role="status">照合中</p><div id="stages"></div></section>
 <section><h2>オブジェクト別音源紐付け（正本参照）</h2><p>登録オブジェクトIDを基準に音源割当を確認します。未登録の割当は作成せず、未設定と表示します。大陸・ステージもインスタンスです。ステージBGMが大陸BGMに優先し、効果音はアクションに紐付けます。</p><label>オブジェクト検索 <input id="objectSearch" type="search" placeholder="tree / road / guardrail"></label><p id="objectCount"></p><div id="objectBindings"></div></section>
+<section><h2>アクション効果音の登録監査</h2><p id="actionEffectAudit" role="status">登録情報を照合中</p><div id="actionEffectBindings"></div></section>
 <section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
 <section><h2>環境音・物理イベント</h2><p id="environment">照合中</p><p id="physics">照合中</p></section>
 </main><script type="module">
@@ -106,6 +107,22 @@ async function renderInstanceBindings(){
  };
 
 }
+async function renderActionEffects(){
+ const [bindings,registry,assets]=await Promise.all([load('objects/instance-audio-bindings.json'),load('objects/registry.json'),load('audio/assets/audio-assets.json')]);
+ const objects=new Set((registry.items||[]).filter(x=>x.active!==false&&x.status!=='deleted').map(x=>x.id));
+ const rows=bindings.actionBindings||[],invalid=[];
+ $('actionEffectBindings').replaceChildren();
+ for(const binding of rows){
+  const obj=objects.has(binding.objectId),events=Object.entries(binding.soundEvents||{});
+  if(!obj||!binding.actionId||!events.length)invalid.push(binding.objectId+'/'+binding.actionId+': 登録不整合');
+  for(const [event,id] of events){
+   const asset=assets[id],approved=asset&&eligible(asset)&&asset.category==='effect'&&asset.url;
+   if(!approved)invalid.push(binding.actionId+'/'+event+': 音源未承認 '+id);
+   const p=document.createElement('p');p.textContent=binding.objectId+' / '+binding.actionId+' / '+event+' → '+id+(obj&&approved?'（音源登録済・アクション正本未照合）':'（要修正）');$('actionEffectBindings').append(p);
+  }
+ }
+ $('actionEffectAudit').textContent='アクション割当 '+rows.length+'件 / 不整合 '+invalid.length+'件。'+(invalid.length?invalid.slice(0,8).join('、'):'アクション正本・実イベント接続は別途検証が必要。');
+}
 async function renderEffects(){
  const assets=await load('audio/assets/audio-assets.json');
  const entries=Object.entries(assets).filter(([,v])=>eligible(v)&&v.url&&v.category==='effect');
@@ -120,7 +137,7 @@ async function renderEnvironment(){
  const ready=phys.assets.filter(a=>a.status==='ready'&&a.path).length;
  $('physics').textContent='物理イベント '+phys.assets.length+'件中、音源準備済み '+ready+'件 / 未準備 '+(phys.assets.length-ready)+'件。';
 }
-for(const [job,target] of [[renderBgm,'audit'],[renderInstanceBindings,'instanceAudit'],[renderObjectBindings,'objectCount'],[renderEffects,'count'],[renderEnvironment,'environment']]){
+for(const [job,target] of [[renderBgm,'audit'],[renderInstanceBindings,'instanceAudit'],[renderObjectBindings,'objectCount'],[renderEffects,'count'],[renderActionEffects,'actionEffectAudit'],[renderEnvironment,'environment']]){
  job().catch(e=>{$(target).textContent='音源マスタ読込エラー: '+e.message;console.error(e)});
 }
 </script></html>
