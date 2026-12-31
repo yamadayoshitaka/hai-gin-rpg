@@ -108,7 +108,7 @@ test('Android gesture state is cleared after pointer capture loss or backgroundi
 test('2D map shows a marker for sectors with existing registered layer-3 placements',()=>{
  const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
  assert.match(html,/const placements=b\?\.surfaceObjectPlacements\|\|\[\]/);
- assert.match(html,/if\(placements\.length\)\{ctx\.fillStyle/);
+ assert.match(html,/if\(placements\.length\)\{/);
 });
 
 test('2D draft updates map and placement list without mutating saved world',()=>{
@@ -117,4 +117,12 @@ test('2D draft updates map and placement list without mutating saved world',()=>
  assert.match(html,/operations\.push\(op\);updateDraftBases\(\);refreshDraft\(\);render\(\)/);
  assert.match(html,/s\.index,b=draftBases\.get\(s\.id\)/);
  assert.match(html,/const b=draftBases\.get\(selected\)/);
+});
+
+test('2D sector layer-3 markers use actual saved placement coordinates with bounded drawing',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/placements\.slice\(0,24\)/);
+ assert.match(html,/p\.x-gx\*sizeX/);
+ assert.match(html,/p\.z-gz\*sizeZ/);
+ assert.match(html,/placements\.length>24/);
 });
