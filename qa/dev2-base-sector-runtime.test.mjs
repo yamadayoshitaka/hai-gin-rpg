@@ -72,3 +72,21 @@ test('layer-3 runtime rejects malformed anchors and transforms before instancing
  check({slopeLimitDeg:91},/配置変換/);
  assert.equal(compileSectorLayer3({...args,base:B(0,0,[record])}).placementStats.candidates,1);
 });
+
+test('canonical sector rejects registered trees and rocks inside road clearance before instance creation',()=>{
+ const placements=[
+  {placementId:'tree-road',assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1',x:50,z:128,scale:1,rotationY:0},
+  {placementId:'rock-road',assetId:'rock',x:60,z:128,scale:1,rotationY:0},
+  {placementId:'grass-safe',assetId:'grass',x:50,z:50,scale:1,rotationY:0}
+ ];
+ const result=compileSectorLayer3({
+  base:B(0,0,placements),items:[...items,eligible('rock')],assemblyDefinitions:assy,
+  network,terrain,world
+ });
+ assert.equal(result.placementStats.candidates,3);
+ assert.equal(result.placementStats.rejectedRoad,2);
+ assert.equal(result.placementStats.accepted,1);
+ assert.deepEqual(result.groups.map(g=>g.id),['grass']);
+ assert.equal(result.groups[0].sites.length,1);
+ assert.equal(result.groups[0].sites[0].placementRef.placementId,'grass-safe');
+});
