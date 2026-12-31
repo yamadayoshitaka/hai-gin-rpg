@@ -18,6 +18,24 @@ concurrency:
   group: dev2-isolated-editor-qa-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 jobs:
+  release-premerge-gate:
+    # Do not merge a partially audited map or provisional 3D materials.
+    # Push builds are allowed to iterate; only integration requests are blocked.
+    if: github.event_name == 'pull_request' && github.head_ref == 'dev2-base-editor-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fail closed unless all 700 units, placed assets and 3D index are approved
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          DEV2_RELEASE_PHASE=premerge node qa/dev2-release-quality-gate.mjs
   dev2-qa:
     # Push Node QA is already covered by the 12-shard base-map workflow.
     # Keep this job for PRs so the merge gate still tests the exact PR SHA.
