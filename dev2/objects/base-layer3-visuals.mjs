@@ -154,7 +154,19 @@ function siteVariation(item,site){
  const list=item.visualVariants;
  return Array.isArray(list)&&list.length?list[stableIndex(site.placementRef,list.length)]:{};
 }
-export function addProceduralInstances(scene,item,batch,height){
+// Sector-scale review LOD: preserve the primary alpha plane and all trunks;
+// hide only redundant crossed foliage planes at larger camera distances.
+export function updateProceduralLod(meshes,distance){
+ if(!Array.isArray(meshes)||!Number.isFinite(distance)||distance<0)throw Error('INVALID_LAYER3_LOD');
+ const tier=distance<180?0:distance<480?1:2;
+ for(const mesh of meshes){
+  mesh.visible=mesh.userData.layer3LodPlane===0||mesh.userData.layer3LodPlane===3||
+   (tier===0||tier===1&&mesh.userData.layer3LodPlane===1);
+ }
+ return tier;
+}
+export function addProceduralInstances(scene,item,batch,height,lodMeshes){
+ if(lodMeshes!==undefined&&!Array.isArray(lodMeshes))throw Error('INVALID_LAYER3_LOD_TARGET');
  if(!Array.isArray(batch)||typeof height!=='function')throw Error('INVALID_LAYER3_BATCH');
  if(batch.length===0)return true;
  // Reject invalid placement data before allocating GPU instance buffers.
@@ -178,6 +190,7 @@ export function addProceduralInstances(scene,item,batch,height){
  for(let plane=0;plane<num;plane++){
   const mesh=new THREE.InstancedMesh(rock?visual.geometry:plane===3?visual.trunk:visual.crown,rock?visual.material:plane===3?visual.trunkMaterial:visual.foliageMaterial,batch.length);
   mesh.name='registered-layer3-'+item.id;
+  mesh.userData.layer3LodPlane=rock?0:plane;
   for(let i=0;i<batch.length;i++){
    const site=batch[i],v=siteVariants[i],factor=siteFactors[i];
    position.set(site.x,siteHeights[i]+(rock?.26*factor:0),site.z);
@@ -187,7 +200,7 @@ export function addProceduralInstances(scene,item,batch,height){
    else if(rock){const tint=.78+((i*37%29)/29)*.35;mesh.setColorAt(i,new THREE.Color().setRGB(tint,tint*.99,tint*.94));}
   }
   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();scene.add(mesh);
+  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();scene.add(mesh);if(lodMeshes)lodMeshes.push(mesh);
  }
  return true;
 }
