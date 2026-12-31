@@ -1,9 +1,11 @@
 # DEV2 700作業単位 実績台帳| 完了 | 固定正本パス/固定ブランチとGit APIモック検証 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 登録/区画/ベース/配置の重複拒否回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 未承認・未登録・保護配置の拒否回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 未登録面素材・第3層参照拒否と第2層構造拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988454651 success; aa645ac8/0c2a3ddb || 完了 | 800区画・重複区画拒否の正本回帰 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 局所座標範囲/変換・異常座標拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 承認PBR面差替え/元形状保持と不正面拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988454651 success || 完了 | 承認済第3層追加/不承認・重複・範囲外拒否 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success || 完了 | 編集器所有配置の変更削除/既存森林3010保護 qa/dev2-base-save-transaction.test.mjs; CI 52988267152 success |
 
+> **全体進捗の復元基準は484/700（残216、ユーザー確認値）。本ファイルの177は部分監査件数であり、全体進捗の巻き戻しに使用しない。484件の個別証跡のうち未突合分は「要照合」。**
+>
 > 35大工程×5小工程×4作業(A調査/B実装/C自動テスト/D受入証跡)。既存の38.86%は暫定見積であり、この実績数へ換算しない。
 
-- 証跡付き完了: **177/700**
-- 未完了・未監査: **523/700**
+- このファイルでID別証跡を確認した件数: **177/700**（部分監査。全体進捗ではない）
+- このファイルで未監査の件数: **523/700**（未完了と断定しない）
 - 完了の条件: 対象の成果物と成功CIまたは同等の検証証跡を確認。実装のみ、CI待ち、推定値は計上しない。
 - この台帳は2026-12-31時点の保守的な初回監査。過去に完了した未監査作業を0件と断定するものではない。
 
