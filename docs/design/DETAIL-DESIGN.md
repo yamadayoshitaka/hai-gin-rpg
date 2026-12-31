@@ -1041,3 +1041,10 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - **最新コードCI**：`52f2aab82a9fce6cbf4504dc7a6cf554b4396c6a` の隔離 Node QA 122/122 PASS、失敗0件・skip0件（run 52913580693）、object master verification PASS（52913585870）、隔離 Node＋Chromium CI PASS（push 52913580561 / PR 52913585892）。全4 run 成功。
 - **Chromium実表示**：正確なコードSHAの静的サーバで registry→2D→ERD-L-0382→3D、画面画像の確認済み。830候補中729採用、道路除外101、4道路、330レール、仮素材9 ID、HD候補有効、JS例外0。実保存の派生索引は未生成。artifact 18308791503（registry.png, 2d.png, 3d.png, result.json）。写真品質は未合格。公開SHA・物理実機検証とは別。
 
+
+## 2026-12-31 DEV2保存ブランチ隔離回帰（未統合・公開禁止）
+- 原因: PR #1216 の統合後も `base-save-transaction.mjs` の固定書込先が旧 `dev2-base-editor-20261231` を指しており、現行 `dev2` と異なる保存先となる危険がある。
+- 変更: 新隔離ブランチ `dev2-save-guard-20261231` のみを2D保存の書込先に固定。旧DEV/STAGE/PROD/MAIN/OW、マネキン、800区画・道路・森林正本は変更しない。既存の非force更新、4正本SHA256照合、保存後Git blob照合を保持。
+- 対象: `dev2/objects/base-save-transaction.mjs`、`qa/dev2-save-branch-isolation.test.mjs`、`.github/workflows/dev2-save-guard-isolated-qa.yml`。
+- 実装SHA: `14a216cc7aee4494e37d4e0f14701f9ae5141409`、テストSHA: `265dcad3127c51750b1f46410d76383482bd0a75`、CI定義SHA: `0b821b18fff6e4edbb89ded593baa2caa54d8363`。
+- 検証: CI結果・実認証GitHub保存・実機・正式品質承認は未確認。隔離ブランチからの統合・本番公開禁止。CI成功を確認してからのみ工程加算。
