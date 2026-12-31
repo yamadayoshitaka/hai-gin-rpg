@@ -530,3 +530,22 @@ test('mixed layer2 and layer3 edits round-trip through a single immutable Git co
  assert.equal(index.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
 });
+
+test('batch rejects an unapproved layer2 surface after a valid layer3 edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'BAD'}],fetchImpl:m.mock}),/PBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
+test('batch rejects removal of protected forest after a valid PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,type:'remove_layer3_object',placementId:'forest41',assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('batch rejects second duplicate placement after PBR edit without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation,f.operation],fetchImpl:m.mock}),/重複/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
