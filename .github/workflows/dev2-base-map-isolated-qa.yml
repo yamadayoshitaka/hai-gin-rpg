@@ -11,7 +11,8 @@ on:
       - 'dev2/objects/audio-management.html'
       - 'dev2/erindor-natural-base-placements.json'
       - 'dev2/objects/registry.json'
-      - 'qa/dev2-base-map-route.test.mjs'
+      - 'qa/dev2-*.test.mjs'
+      - '.github/workflows/dev2-base-map-isolated-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,4 +25,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test qa/dev2-base-map-route.test.mjs
+      - run: node --test qa/dev2-*.test.mjs
