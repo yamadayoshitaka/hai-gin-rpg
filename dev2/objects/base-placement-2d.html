@@ -52,11 +52,12 @@ for(const id of ['surface','object']){const select=$(id);if(!select.options.leng
 $('changeSurface').disabled=!validSurface.length;
 $('addObject').disabled=!validObjects.length;
 const operations=[];
-let saving=false,editing=null;
+let saving=false,editing=null,draftBases=bases;
+function updateDraftBases(){draftBases=operations.length?new Map(applyOperations(baseData,registry,sectorData,roads,operations).basePlacements.map(b=>[b.sectorId,b])):bases;}
 // Prevent accidental loss of uncommitted map edits during navigation or refresh.
 // The prompt is intentionally suppressed after the verified GitHub save clears the draft.
 window.addEventListener('beforeunload',event=>{
- if(!operations.length)return;
+ if(!operations.length||saving)return;
  event.preventDefault();
  event.returnValue='';
 });
@@ -65,7 +66,7 @@ function refreshDraft(){
  $('draftList').replaceChildren();
  for(const [i,op] of operations.entries()){
   const li=document.createElement('li');li.textContent=op.sectorId+' / '+op.type+' / '+op.assetId+(op.localX===undefined?'':' / '+op.localX+','+op.localZ);
-  const cancel=document.createElement('button');cancel.textContent='取消';cancel.disabled=saving;cancel.onclick=()=>{operations.splice(i,1);refreshDraft()};li.append(' ',cancel);$('draftList').append(li)
+  const cancel=document.createElement('button');cancel.textContent='取消';cancel.disabled=saving;cancel.onclick=()=>{operations.splice(i,1);updateDraftBases();refreshDraft();render()};li.append(' ',cancel);$('draftList').append(li)
  }
  $('draftStatus').textContent=operations.length?'未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。':'下書き変更なし。';
  for(const id of editControls)$(id).disabled=saving;
@@ -76,7 +77,7 @@ function refreshDraft(){
 }
 function stage(op){
  if(saving)return;
- try{applyOperations(baseData,registry,sectorData,roads,[...operations,op]);operations.push(op);refreshDraft();$('saveStatus').textContent='';}
+ try{applyOperations(baseData,registry,sectorData,roads,[...operations,op]);operations.push(op);updateDraftBases();refreshDraft();render();$('saveStatus').textContent='';}
  catch(e){$('draftStatus').textContent='下書き不可: '+e.message;}
 }
 const transform=()=>({localX:$('localX').valueAsNumber,localZ:$('localZ').valueAsNumber,scale:$('scale').valueAsNumber,rotationY:$('rotation').valueAsNumber*Math.PI/180});
@@ -84,7 +85,7 @@ const baseOp=(type,assetId)=>({type,sectorId:selected,basePlacementId:bases.get(
 $('changeSurface').onclick=()=>{if($('surface').value)stage(baseOp('set_layer2_surface',$('surface').value))};
 $('addObject').onclick=()=>{if($('object').value)stage({...baseOp('add_layer3_object',$('object').value),placementId:'ERD-EDIT-'+crypto.randomUUID(),...transform()})};
 $('updateObject').onclick=()=>{if(editing)stage({...baseOp('update_layer3_object',editing.assetId),placementId:editing.placementId,...transform()})};
-$('resetDraft').onclick=()=>{operations.length=0;refreshDraft()};
+$('resetDraft').onclick=()=>{operations.length=0;updateDraftBases();refreshDraft();render()};
 $('exportDraft').onclick=()=>{
  if(!operations.length){$('draftStatus').textContent='保存対象の下書きがありません。';return}
  const request={schema:'dev2-base-placement-edit-request-v1',source:WORLD_PATH,baseDefinitionId:baseData.baseDefinitionId,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations};
@@ -101,7 +102,6 @@ $('exportDensity').onclick=()=>{
  }catch(e){$('draftStatus').textContent='密度下書き出力不可: '+e.message}
 };
 $('preview').addEventListener('click',e=>{if(operations.length&&!confirm('未保存の下書きは3Dに反映されません。保存せず正本の3Dを開きますか？'))e.preventDefault()});
-window.addEventListener('beforeunload',e=>{if(operations.length&&!saving){e.preventDefault();e.returnValue=''}});
 function goToRevision(sha){const url=new URL(location.href);url.searchParams.set('revision',sha);url.searchParams.set('sector',selected);location.assign(url)}
 $('reloadHead').onclick=async()=>{
  if(operations.length&&!confirm('未保存の下書きを破棄して再読込しますか？'))return;
@@ -127,14 +127,14 @@ for(const s of sectors)$('sector').add(new Option(s.id,s.id));
 let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
 function draw(){
 const w=800/40,h=400/20;ctx.clearRect(0,0,800,400);
-for(const s of sectors){const [x,z]=s.index,b=bases.get(s.id),mat=b?.faces?.top?.materials?.[0]?.assetId||'';
+for(const s of sectors){const [x,z]=s.index,b=draftBases.get(s.id),mat=b?.faces?.top?.materials?.[0]?.assetId||'';
 ctx.fillStyle=mat.includes('SNOW')?'#c8dce4':mat.includes('SAND')?'#c4aa70':mat.includes('ROCK')?'#788989':'#507b66';ctx.fillRect(x*w,z*h,w-.8,h-.8);
 const placements=b?.surfaceObjectPlacements||[];if(placements.length){ctx.fillStyle='#f3dd96';ctx.beginPath();ctx.arc(x*w+w*.5,z*h+h*.5,Math.min(4,1.6+Math.log2(placements.length+1)*.65),0,Math.PI*2);ctx.fill()}
 if(s.id===selected){ctx.strokeStyle='#fbe48c';ctx.lineWidth=3;ctx.strokeRect(x*w+1,z*h+1,w-2,h-2)}
 }
 }
 function render(){
-editing=null;refreshDraft();const b=bases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
+editing=null;refreshDraft();const b=draftBases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
 const top=b.faces?.top?.materials||[],stack=b.layerStack||[];
 $('layers').replaceChildren();
 for(const n of [1,2,3]){const p=document.createElement('p'),s=stack.find(x=>x.layer===n);p.textContent='第'+n+'層：'+(s?.type||'未定義')+(n===2?' / '+(top.map(x=>x.assetId).join(', ')||'素材なし'):'');$('layers').append(p)}
