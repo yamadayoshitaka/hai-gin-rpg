@@ -35,3 +35,10 @@ test('audio preview resolves real registered CC0 source paths',()=>{
   assert.doesNotThrow(()=>readFileSync(new URL('../dev2/audio/'+sound.url,import.meta.url)));
  }
 });
+test('base editor refuses provisional or unapproved placement candidates',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ assert.match(editor,/o\.approved===true&&o\.photorealApproved===true/);
+ assert.doesNotMatch(editor,/o\.placementReady===true&&o\.temporaryApproval===true/);
+ assert.match(editor,/select\.disabled=true/);
+ assert.match(editor,/正式合格済み素材なし/);
+});
