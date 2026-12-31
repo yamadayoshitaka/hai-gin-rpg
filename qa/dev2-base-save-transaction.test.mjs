@@ -186,6 +186,10 @@ test('saved runtime index detects tampered forest placements, materials and worl
  const f=fixtures(),next=applyOperations(f.world,f.registry,f.sectors,f.roads,[f.operation]);
  const serialized=JSON.stringify(next,null,2)+'\\n';
  const blob=await gitBlobSha(serialized),index=buildRuntimeIndex(next,f.registry,blob);
+ const missing=structuredClone(next);missing.basePlacements.pop();
+ assert.throws(()=>buildRuntimeIndex(missing,f.registry,blob),/800区画正本不正/);
+ const duplicated=structuredClone(next);duplicated.basePlacements[799].sectorId=duplicated.basePlacements[0].sectorId;
+ assert.throws(()=>buildRuntimeIndex(duplicated,f.registry,blob),/800区画正本不正/);
  const verify=(candidateWorld,candidateIndex,candidateBlob)=>{
   const expected=buildRuntimeIndex(candidateWorld,f.registry,candidateBlob);
   return JSON.stringify(candidateIndex)===JSON.stringify(expected);
