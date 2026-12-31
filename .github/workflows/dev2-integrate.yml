@@ -14,6 +14,13 @@ jobs:
         with:
           ref: dev2
           fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refuse integration on an already-regressed DEV2 tree
+        run: |
+          node scripts/dev2-regression-lock.mjs
+          node --test qa/dev2-*.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: dev2-plan
@@ -99,9 +106,29 @@ jobs:
           print("DEV2 manifest and JSON validation passed")
           PY
           python3 scripts/dev2-validate-assets.py dev2
+          # No isolated module may overwrite shared canonical assets or their release safety checks.
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const contract=JSON.parse(fs.readFileSync('dev2/contracts/runtime-safety-v1.json','utf8'));
+          const protectedFiles=contract.protectedFiles;
+          const changed=execFileSync('git',['diff','--name-only','--',...protectedFiles],{encoding:'utf8'}).trim();
+          if(changed){
+            console.error('::error::DEV2 module integration attempted to overwrite protected canonical files: '+changed.split('\\n').join(', '));
+            process.exit(1);
+          }
+          NODE
+          node scripts/dev2-regression-lock.mjs
+          node --test qa/dev2-*.test.mjs
           git add -- dev2/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Integrate isolated DEV2 module payloads"
+          # Parallel writers must not merge a stale checkout. Never force-push DEV2.
+          remote_head=$(git ls-remote origin refs/heads/dev2 | awk '{print $1}')
+          if [ "$remote_head" != "$(git rev-parse HEAD^)" ]; then
+            echo "::error::DEV2 advanced during integration; do not overwrite newer canonical state"
+            exit 1
+          fi
           git push origin HEAD:dev2
       - uses: actions/cache/save@v4
         if: failure()
