@@ -8,7 +8,9 @@ export function classifyCoastalTerrain(sampleHeight, seaLevel, x, z, {probeM=1, 
  const east=sampleHeight(eastX,z),west=sampleHeight(westX,z);
  const south=sampleHeight(x,southZ),north=sampleHeight(x,northZ);
  if(![h,east,west,south,north].every(Number.isFinite))throw Error('invalid coastline height');
- const dx=(east-west)/(2*probeM),dz=(south-north)/(2*probeM);
+ const diameter=2*probeM;
+ if(!Number.isFinite(diameter)||diameter<=0)throw Error('invalid coastline probe diameter');
+ const dx=(east-west)/diameter,dz=(south-north)/diameter;
  if(!Number.isFinite(dx)||!Number.isFinite(dz))throw Error('invalid coastline gradient');
  const slopeDeg=Math.atan(Math.hypot(dx,dz))*180/Math.PI;
  const depth=seaLevel-h;
