@@ -1,3 +1,10 @@
+## 2026-12-31 即時継続：390/700・GitHub権限拒否の二系統CI成功
+
+- 台帳 `4ddec8c9`：**390/700完了・残310**。旧387/700以前の記述より優先。
+- `qa/dev2-base-save-transaction.test.mjs`に401/403 HEAD権限拒否での書込ゼロ、blob生成時403でのGit tree/commit/ref更新ゼロを追加。`dev2-isolated-editor-qa.yml`の実Chromiumは403保存拒否時の下書き保持・認証欄消去・再試行を検証。
+- Node 12-shard CI `52961576992` success、Chromium `52961576972` success。実GitHubの有効認証による書込受入は未実施で、05-02-Dは未完了。
+- 既存マップ・人物専用マネキン・旧環境は変更なし。未承認素材の正式配置・dev2統合・公開は禁止。
+
 ## 2026-12-31 即時継続：387/700工程・大陸ID/HEAD再読込/保存失敗UI受入
 
 - 台帳 `8438fa31`：**387/700完了、残313**。Chromium CI `52960634099`、Node CI `52960634154` success。旧進捗383より優先。
