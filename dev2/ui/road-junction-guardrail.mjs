@@ -34,3 +34,29 @@ export function guardrailClearsJunction(candidate,junctions,clearanceM=5){
  if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z))throw Error('INVALID_GUARDRAIL_POSITION');
  return !junctions.some(p=>Math.hypot(candidate.x-p.x,candidate.z-p.z)<clearanceM);
 }
+
+/**
+ * An intersection is an AREA, not just a centerline crossing point.
+ * Suppress rails (and their collision shapes) wherever another registered
+ * road's actual paved corridor reaches the rail's 2.4m footprint.
+ * Also catches overlapping/parallel centerlines and T junctions with a
+ * slight gap that the exact line-intersection test cannot see.
+ */
+export function guardrailClearsOtherRoadCorridors(candidate,ownerRoadId,roads,halfRailM=1.2){
+ if(!Number.isFinite(candidate.x)||!Number.isFinite(candidate.z)||!(halfRailM>0))
+  throw Error('INVALID_GUARDRAIL_CORRIDOR');
+ for(const road of roads){
+  if(road.id===ownerRoadId)continue;
+  const radius=road.widthM/2+halfRailM+.6;
+  const radiusSq=radius*radius;
+  for(let i=1;i<road.centerline.length;i++){
+   const a=road.centerline[i-1],b=road.centerline[i];
+   const dx=b.x-a.x,dz=b.z-a.z,lenSq=dx*dx+dz*dz;
+   if(lenSq<1e-8)continue;
+   const t=Math.max(0,Math.min(1,((candidate.x-a.x)*dx+(candidate.z-a.z)*dz)/lenSq));
+   const ex=candidate.x-a.x-t*dx,ez=candidate.z-a.z-t*dz;
+   if(ex*ex+ez*ez<radiusSq)return false;
+  }
+ }
+ return true;
+}
