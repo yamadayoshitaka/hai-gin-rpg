@@ -177,3 +177,10 @@ test('2D sector placement warns about road overlaps using closest segment and wi
  assert.match(html,/id="roadWarning"/);
  assert.match(html,/drawDetail\(\);updateRoadWarning\(\)/);
 });
+
+test('revision-pinned 3D BGM media uses the same immutable SHA as its registered master',()=>{
+ assert.match(html,/const mediaPath='dev2\/'\+track\.src\.replace/);
+ assert.match(html,/revision\?new URL\(rawPath\(mediaPath\)\):new URL/);
+ assert.match(html,/source\.origin!=='https:\/\/raw\.githubusercontent\.com'/);
+ assert.match(html,/source\.origin!==location\.origin/);
+});
