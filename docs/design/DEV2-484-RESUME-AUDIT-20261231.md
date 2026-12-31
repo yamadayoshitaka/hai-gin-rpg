@@ -85,3 +85,8 @@
 - .github/workflows/dev2-isolated-editor-qa.yml に audit branch限定のisolated-parallel-node-qaを追加。DEV2 Node回帰を決定的に10シャード分割、fail-fast:falseで独立検証。commit b5a48206。
 - run 52986174133 は確認時queued。品質ゲート/Chromiumと併走。CI失敗は全件解析し、成功証跡を個別の未完了作業IDに対応付けるまで工程加算なし。
 - 旧開発ライン・マネキン・公開・統合への書込なし。進捗488/700維持。
+
+## 2026-12-31 10並列QA合格と世界支持面防御
+- run 52986174133 のisolated-parallel-node-qa 10シャード全件success、isolated-release-gate-tests successを確認。Chromiumは確認時in_progress。
+- createCanonicalWorldSupportが不正なterrain.height/seaLevelを区画解決前に拒否する防御を追加（de5d3747）。区画境界の一意サンプル・不正地形拒否のNode回帰を追加（7c9b9114）。
+- 最新run 52986283442は確認時queued。未完了の10-04-B（3D実接続）とD（受入）は未計上。488/700を維持。
