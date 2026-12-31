@@ -55,3 +55,15 @@ test('canonical movement refuses outside-world travel and invalid joystick magni
  assert.throws(()=>runtime.move(state,{dt:0.1,axisX:1,axisZ:1,speed:3}),/invalid avatar movement/);
  assert.equal(state.x,0.1);
 });
+
+test('dead avatar cannot move across canonical sectors or revive from joystick input',()=>{
+ const runtime=createSavedAvatarRuntime({savedBases:saved,world});
+ const x=255.9,z=128;
+ const state={x,z,y:runtime.supportAt(x,z),vy:0,hp:0,maxHp:100,submergedSeconds:30,diveStartHp:100,dead:true};
+ const next=runtime.move(state,{dt:0.1,axisX:1,axisZ:0,speed:3});
+ assert.notEqual(next,state);
+ assert.deepEqual(next,state);
+ assert.equal(next.x,x);
+ assert.equal(next.hp,0);
+ assert.equal(next.dead,true);
+});
