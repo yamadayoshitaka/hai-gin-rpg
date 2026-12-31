@@ -61,3 +61,15 @@ test('actual 800-sector triangle terrain supports falling avatar without using l
  assert.equal(state.y,ground);
  assert.equal(state.vy,0);
 });
+
+test('every one of 800 saved sector centers resolves to the same triangle height as the rendered layer-1 terrain',()=>{
+ const terrain=compileTerrainLayer(saved,world,8);
+ const support=createCanonicalWorldSupport({terrain,world,sectors:saved.basePlacements});
+ for(const base of saved.basePlacements){
+  const [col,row]=base.geometry.gridIndex;
+  const x=(col+0.5)*world.sectorSize,z=(row+0.5)*world.sectorSize;
+  const expected=terrain.height(x,z);
+  assert.ok(Number.isFinite(expected),base.sectorId);
+  assert.equal(support.supportAt(x,z),expected,base.sectorId);
+ }
+});
