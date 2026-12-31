@@ -46,7 +46,7 @@ test('base editor refuses provisional or unapproved placement candidates',()=>{
 test('2D editor warns before discarding unsaved operations and clears guard after verified save',()=>{
  const editor=html('dev2/objects/base-placement-2d.html');
  assert.match(editor,/addEventListener\('beforeunload',event=>\{/);
- assert.match(editor,/if\(!operations\.length\)return;/);
+ assert.match(editor,/if\(!operations\.length\|\|saving\)return;/);
  assert.match(editor,/event\.preventDefault\(\)/);
  assert.match(editor,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
 });
