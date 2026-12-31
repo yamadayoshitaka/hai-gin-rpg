@@ -68,3 +68,13 @@ test('stone and foliage visual quality stays instanced and texture-budgeted',()=
  assert.match(viewer,/isGrass\?15\+rand\(\)\*23/);
  assert.match(viewer,/new THREE\.InstancedMesh\(visual\.geometry,visual\.material,batch\.length\)/);
 });
+
+test('leaf and grass cutouts bake tonal shading and veins without adding draw calls',()=>{
+ assert.match(viewer,/const shade=ctx\.createLinearGradient/);
+ assert.match(viewer,/ctx\.clip\(\)/);
+ assert.match(viewer,/shade\.addColorStop\(0,/);
+ assert.match(viewer,/ctx\.quadraticCurveTo\(0,-leafWidth\*\.2,leafLength\*\.55,0\)/);
+ assert.match(viewer,/alphaTest:\.43/);
+ assert.match(viewer,/foliageTexture\.generateMipmaps=true/);
+ assert.match(viewer,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
+});
