@@ -21,6 +21,7 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   const components=definition.composition;
   if(!Array.isArray(components)||!components.length||components.some(x=>!eligible.has(x.assetId)||!Number.isFinite(x.weight)||x.weight<=0))throw Error('ASSY構成不正');
   const sum=components.reduce((s,x)=>s+x.weight,0);
+  if(!Number.isFinite(sum)||sum<=0)throw Error('ASSY構成重み合計不正');
   let allocated=0,cumulative=0;
   return components.map((component,i)=>{
    cumulative+=component.weight;
@@ -41,7 +42,9 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   const baseScale=Number(site.scale??1),rotationY=Number(site.rotationY??site.rotation?.y??0),slopeLimit=Number(site.slopeLimitDeg??40);
   if(!Number.isFinite(baseScale)||baseScale<=0||!Number.isFinite(rotationY)||!Number.isFinite(slopeLimit)||slopeLimit<0||slopeLimit>90)throw Error('第3層配置変換・傾斜制限不正: '+site.placementId);
-  let seed=Number(site.seed??0)>>>0;
+  const rawSeed=Number(site.seed??0);
+  if(!Number.isSafeInteger(rawSeed)||rawSeed<0)throw Error('第3層配置シード不正: '+site.placementId);
+  let seed=rawSeed>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   // Natural forest: preserve registered layer-3 anchors and candidate counts.
   // Previously explicit x/z with countCandidates>1 stacked all trees at one point.
