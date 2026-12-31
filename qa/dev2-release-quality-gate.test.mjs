@@ -39,6 +39,8 @@ test('only 700 unique evidence rows + registered approved placements + derived i
  const malformed=auditDev2Release({ledger:duplicate,world,registry:approved(),roads,indexPresent:true});
  assert.equal(malformed.ready,false);
  assert.ok(malformed.reasons.includes('RELEASE_LEDGER_INCOMPLETE_SCHEMA'));
+ const outOfRange=auditDev2Release({ledger:fakeLedger(true).replace('| 01-01-A |','| 36-01-A |'),world,registry:approved(),roads,indexPresent:true});
+ assert.ok(outOfRange.reasons.includes('RELEASE_LEDGER_INCOMPLETE_SCHEMA'));
 });
 
 test('post-deploy SHA must match the exact approved release revision',()=>{
