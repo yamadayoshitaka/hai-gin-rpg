@@ -271,3 +271,15 @@ test('GitHub auth failure stops 2D save without writes or leaked token',async()=
  assert.equal(calls[0].credentials,'omit');
  assert.equal(calls[0].redirect,'error');
 });
+
+test('GitHub throttling stops 2D save without any write',async()=>{
+ const f=fixtures();
+ for(const status of [403,429,503]){
+  const calls=[];
+  const mock=async(url,opts)=>{calls.push({url,method:opts.method});return {ok:false,status};};
+  const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock};
+  await assert.rejects(saveBaseTransaction(args),new RegExp('HTTP '+status));
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].method,'GET');
+ }
+});
