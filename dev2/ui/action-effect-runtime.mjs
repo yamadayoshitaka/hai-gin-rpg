@@ -11,10 +11,12 @@ export function resolveActionEffect({objectId,actionId,event,registry,bindings,a
 }
 export function assignActionEffect({bindings,objectId,actionId,event,audioId,registry,assets,registeredActionIds}){
  if(!Array.isArray(registeredActionIds)||!registeredActionIds.includes(actionId))throw Error('unregistered action');
+ if(typeof objectId!=='string'||!objectId||typeof actionId!=='string'||!actionId)throw Error('invalid action target');
  if(!/^[A-Za-z0-9_.:-]+$/.test(event||''))throw Error('invalid action event');
  const result=resolveActionEffect({objectId,actionId,event,registry,bindings:{actionBindings:[{objectId,actionId,soundEvents:{[event]:audioId}}]},assets});
  if(!result)throw Error('missing action effect');
- const next=structuredClone(bindings),entries=next.actionBindings||(next.actionBindings=[]);
+ if(!bindings||!Array.isArray(bindings.actionBindings))throw Error('invalid action bindings');
+ const next=structuredClone(bindings),entries=next.actionBindings;
  let action=entries.find(x=>x.objectId===objectId&&x.actionId===actionId);
  if(!action){action={objectId,actionId,soundEvents:{}};entries.push(action)}
  action.soundEvents[event]=audioId;
