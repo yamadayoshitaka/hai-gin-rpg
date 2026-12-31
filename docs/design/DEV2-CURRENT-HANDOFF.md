@@ -139,3 +139,13 @@
 - 当該SHAのCI全件成功：base map isolated QA run `52927694556`（audit/syntax success）、isolated editor QA run `52927694734`（dev2-qa/chromium-smoke success）、PR側同QA run `52927699856`（dev2-qa/chromium-smoke success）、object master verification run `52927699928`（verify success）。
 - **合格範囲**：自動回帰・構文・Chromium smoke・マスタ検査。**未合格**：GitHub認証付き2D実保存、保存コミットからの3D実表示・索引照合のE2E、HD PBR実機画質、第3層3倍密度の正式承認と保存、物理・音源・Android実機性能、公開SHA一致。自動QA成功を35工程の正式完了へ換算しない。
 - 次工程：認証付き隔離保存のE2Eを安全に検証→同一SHAの3D確認→写実品質と性能・物理・音源ゲート。正式公開条件が揃うまでPRをマージしない。
+
+
+## 2026-12-31 自動キャンセル防止と最新ブラウザ回帰の確定
+
+- 隔離CIの `cancel-in-progress` を2ワークフローとも `false` に変更（`04e5bb93`, `301cc318`）。新しいpushによる進行中ジョブの自動中断を防止。過去のcancelledは失敗・完了のどちらにも計上しない。
+- ブラウザsmokeのローカル未生成runtime indexを保存済みSHAの厳格照合と区別（`0781912e`）。保存済みrevisionの正本索引検証は緩和しない。
+- `52930368009`: `dev2-qa` success、`chromium-smoke` success。Chromium上でローカルのオブジェクト一覧→2D→3D表示、BGM再生・停止を自動検証。
+- `52930373315`: `audit` success、`syntax` success。過去のキャンセルを理由にソース実装を未実装へ戻さない。
+- 受入ゲートは依然として未達：認証付き2D実保存、保存コミットSHAからの3D表示E2E、HD品質・密度・物理・Android実機・公開一致。自動QAの成功を35工程の正式受入へ機械換算しない。
+- 次の優先順位：認証付き保存E2E→同一SHAの3D表示→画質/物理/音源/性能。隔離PR #1216はDraftのまま、マージ・公開禁止。
