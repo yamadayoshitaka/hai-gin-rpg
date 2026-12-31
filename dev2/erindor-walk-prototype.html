@@ -631,7 +631,7 @@ async function buildRegisteredVegetation(){
     instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();
     instanced.frustumCulled=true;instanced.visible=false;scene.add(instanced);lodMeshes[0].push(instanced);
    }
-   vegetationChunks.push({sx,sz,meshes:lodMeshes[0],lodMeshes,isLodTree:false,detailLevel:-1});
+   vegetationChunks.push({sx,sz,meshes:lodMeshes[0],lodMeshes,isLodTree:false,isInstancedFoliage:true,detailLevel:-1});
    continue;
   }
   if(!path)throw Error('第3層の登録GLB不足: '+id);
@@ -1069,7 +1069,17 @@ function animate(){
   const dx=(batch.sx+.5)*size-x,dz=(batch.sz+.5)*size-z,dist=Math.hypot(dx,dz);
   // Keep registered forest sectors visible beyond the immediate 300m radius; avoid empty horizon.
   const visible=dist<Math.max(900,radarRadius)+size*.7072;
-  for(const mesh of batch.meshes)mesh.visible=visible;
+  if(batch.isInstancedFoliage){
+   // 3 crossed foliage planes + bark near; 2 planes at mid distance;
+   // one textured silhouette in the far field. Reuse existing GPU buffers.
+   // No additional geometry, textures, instanced draws or per-tree updates.
+   const near=dist<260,mid=dist<470;
+   for(let plane=0;plane<batch.meshes.length;plane++){
+    batch.meshes[plane].visible=visible&&(plane===0||(plane===1&&mid)||(plane===2&&near)||(plane===3&&near));
+   }
+  }else{
+   for(const mesh of batch.meshes)mesh.visible=visible;
+  }
  }
 
  fadeSnowFootprints(performance.now()/1000);renderer.render(scene,camera);drawRadar();perfFrames++;perfElapsed+=dt;
