@@ -15,7 +15,9 @@ export function stepVertical({height,velocity,groundHeight,dt,gravity=PHYSICS.gr
 export function buoyancyForce({massKg,displacedVolumeM3,submergedFraction=1,waterDensity=PHYSICS.waterDensity,gravity=PHYSICS.gravity}){
  [massKg,displacedVolumeM3,submergedFraction,waterDensity,gravity].forEach((n,i)=>finite(n,['massKg','volume','fraction','density','gravity'][i]));
  if(massKg<=0||displacedVolumeM3<0||submergedFraction<0||submergedFraction>1||waterDensity<=0||gravity<=0)throw Error('invalid buoyancy input');
- return {upwardN:waterDensity*gravity*displacedVolumeM3*submergedFraction,weightN:massKg*gravity};
+ const upwardN=waterDensity*gravity*displacedVolumeM3*submergedFraction,weightN=massKg*gravity;
+ if(!Number.isFinite(upwardN)||!Number.isFinite(weightN))throw Error('invalid buoyancy force overflow');
+ return {upwardN,weightN};
 }
 // hp is the starting HP at the beginning of the current uninterrupted dive;
 // pass elapsed submergedSeconds since that dive began, not a per-frame HP value.
