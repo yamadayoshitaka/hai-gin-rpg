@@ -21,11 +21,19 @@ test('spawn-sector third-layer nature uses registered IDs and canonical 2D bases
  const ids=new Set(registry.items.map(x=>x.id));
  for(const base of bases.basePlacements)for(const placement of base.surfaceObjectPlacements||[])
   assert.ok(ids.has(placement.assetId),placement.assetId);
- for(const id of expected){
-  const p=bases.basePlacements.flatMap(x=>x.surfaceObjectPlacements||[]).filter(x=>x.assetId===id);
-  assert.equal(p.length,9,id);
-  assert.ok(p.every(x=>x.placementId&&x.countCandidates>0&&x.followBaseHeight));
+ const patternIds=Array.from({length:5},(_,i)=>'ERD_LAYER3_NATURE_PATTERN_0'+(i+1)+'_V1');
+ const placements=bases.basePlacements.flatMap(x=>x.surfaceObjectPlacements||[]);
+ for(const id of patternIds){
+  const item=registry.items.find(x=>x.id===id);
+  assert.ok(item&&item.placementReady&&item.assetType==='composite_assy',id);
+  const definition=JSON.parse(load('dev2/objects/'+item.compositeDefinition));
+  assert.equal(definition.id,id);
+  assert.equal(definition.layer,3);
+  assert.equal(definition.composition.length,4);
+  assert.ok(definition.composition.every(c=>expected.includes(c.assetId)&&c.weight>0));
+  assert.ok(placements.some(x=>x.assetId===id),id);
  }
+ assert.equal(placements.filter(x=>patternIds.includes(x.assetId)).length,9);
  assert.equal(bases.basePlacements.flatMap(x=>x.surfaceObjectPlacements||[]).filter(x=>x.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,3010);
 });
 test('viewer renders approved-to-place instanced flowers grass shrubs and rocks only via registered placements',()=>{
@@ -40,12 +48,10 @@ test('viewer renders approved-to-place instanced flowers grass shrubs and rocks 
 test('natural objects have enough deterministic instanced density near third-person spawn to be visible',()=>{
  const center=bases.basePlacements.find(b=>b.geometry.gridIndex[0]===20&&b.geometry.gridIndex[1]===10);
  assert.ok(center);
- const counts={ERD_GRASS_TUFT_INSTANCED_V1:180,ERD_WILDFLOWER_INSTANCED_V1:72,ERD_LOW_SHRUB_INSTANCED_V1:20,ERD_FIELD_ROCK_INSTANCED_V1:16};
- for(const [id,n] of Object.entries(counts)){
-  const p=center.surfaceObjectPlacements.find(x=>x.assetId===id);
-  assert.equal(p.countCandidates,n,id);
-  assert.deepEqual(p.placementRegionUV,[.23,.23,.77,.77],id);
- }
+ const p=center.surfaceObjectPlacements.find(x=>/^ERD_LAYER3_NATURE_PATTERN_0[1-5]_V1$/.test(x.assetId));
+ assert.ok(p);
+ assert.ok(p.countCandidates>=550);
+ assert.deepEqual(p.placementRegionUV,[.08,.08,.92,.92]);
  assert.match(viewer,/if\(Math\.hypot\(nearestX-x,nearestZ-z\)>450\)continue/);
  assert.match(viewer,/new THREE\.InstancedMesh\(geom,material,batch\.length\)/);
 });
@@ -77,4 +83,13 @@ test('leaf and grass cutouts bake tonal shading and veins without adding draw ca
  assert.match(viewer,/alphaTest:\.43/);
  assert.match(viewer,/foliageTexture\.generateMipmaps=true/);
  assert.match(viewer,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
+});
+
+test('ground albedo adds organic mineral and soil variation in same shared 128px PBR tile',()=>{
+ assert.match(viewer,/function terrainPattern\(path,kind\)/);
+ assert.match(viewer,/const size=128,canvas=/);
+ assert.match(viewer,/const organic=meadow\?/);
+ assert.match(viewer,/const mineral=stone\?/);
+ assert.match(viewer,/const earth=soil\?/);
+ assert.match(viewer,/tex\.generateMipmaps=true/);
 });
