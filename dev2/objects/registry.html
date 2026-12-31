@@ -93,7 +93,7 @@ function showSectorRows(){
   const layer3=(b.surfaceObjectPlacements||[]).map(p=>p.assetId);
   if(q&&![b.sectorId,b.baseDefinitionId,...surface,...layer3].some(v=>String(v||'').toLowerCase().includes(q)))continue;
   const row=document.createElement('article'),a=link(b.sectorId+' — '+b.baseDefinitionId,'./base-placement-2d.html?sector='+encodeURIComponent(b.sectorId));
-  const info=document.createElement('small');info.textContent='第2層: '+(surface.join(', ')||'なし')+' / 第3層: '+(layer3.join(', ')||'なし')+' ('+layer3.length+'配置定義)';
+  const info=document.createElement('small');info.textContent='第1層: '+b.baseDefinitionId+' / 第2層: '+(surface.join(', ')||'なし')+' / 第3層: '+(layer3.join(', ')||'なし')+' ('+layer3.length+'配置定義)';
   row.append(a,info);sectorRows.append(row);
  }
 }
