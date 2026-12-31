@@ -46,3 +46,8 @@
 - 隔離ブランチのpushでNode22の構文検査とqa/dev2-release-quality-gate.test.mjsを実行するisolated-release-gate-testsを追加。commit 45cb1d91。
 - CI run 52985285132 は取得時queued。既存Chromium run 52985171395 はin_progress。
 - 結果確定前に工程完了としない。公開禁止・旧ラインとマネキンの変更禁止を維持。
+
+## 2026-12-31 10件の独立回帰追加
+- qa/dev2-release-quality-gate.test.mjs に区画ID重複・799区画・106道路・104道路・未承認配置・未承認写実・配置準備未了・無効公開phase・公開SHA不一致・699/700未完了の計10ケースを追加。SHA f7dfee82。
+- 直前CI run 52985285132 の isolated-release-gate-tests は success（この10件追加前のSHA）。
+- 追加後CI run 52985392558 は確認時 queued。10件の新規ケースはCI未確認、工程加算なし。484/700据え置き。本番公開禁止。
