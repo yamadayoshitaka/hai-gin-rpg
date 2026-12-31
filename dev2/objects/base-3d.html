@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共通ベース3D — 保存済みマップ読込</title>
 <style>body{margin:0;background:#091827;color:#f1f5fa;font:15px system-ui}header{padding:14px}a{color:#a7deff}#view{width:100%;height:72vh;display:block;touch-action:none}#status{padding:10px 16px}small{color:#b7cddd}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-</head><body><header><a id="back" href="./base-placement-2d.html">← 2Dベース配置</a><h2 id="heading">保存済み共通ベース3D</h2><small>GitHub正本から派生する選択区画プレビュー。仮承認素材は正式合格ではありません。ドラッグで回転、ホイールで拡大縮小。</small></header><button id="playBgm" type="button" disabled>大陸BGMを再生</button><button id="stopBgm" type="button" disabled>停止</button><span id="audioStatus" role="status">音源は操作時に読込</span><canvas id="view"></canvas><p id="status" role="status">正本読込中</p>
+</head><body><header><a id="back" href="./base-placement-2d.html">← 2Dベース配置</a><h2 id="heading">保存済み共通ベース3D</h2><small>GitHub正本から派生する選択区画プレビュー。仮承認素材は正式合格ではありません。ドラッグで回転、ホイールで拡大縮小。</small></header><button id="playBgm" type="button" disabled>区画BGMを再生</button><button id="stopBgm" type="button" disabled>停止</button><span id="audioStatus" role="status">音源は操作時に読込</span><canvas id="view"></canvas><p id="status" role="status">正本読込中</p>
 <script type="module">
 import * as THREE from 'three';
-import {createInstanceAudioResolver} from '../ui/object-instance-audio-resolver.mjs';
+import {resolveSectorBgm} from '../ui/sector-audio-runtime.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {compileTerrainLayer,registeredSurfaceMaps} from '../ui/terrain-layer-runtime.mjs';
 import {WORLD} from '../ui/walk-coordinates.mjs';
@@ -54,11 +54,7 @@ try{
   audioPlay.disabled=true;
   try{
    const [bindings,master]=await Promise.all([load('./instance-audio-bindings.json'),load('./bgm-master.json')]);
-   const instances=[bindings.continent,...bindings.stages,...bindings.objectInstances];
-   const resolver=createInstanceAudioResolver({tracks:master.tracks,instances,actions:bindings.actionBindings});
-   const stageId=bindings.sectorStages?.[sector];
-   if(stageId&&!bindings.stages.some(x=>x.instanceId===stageId))throw Error('区画に未登録ステージが指定されています');
-   const resolved=resolver.bgm(stageId||bindings.continent.instanceId);
+   const resolved=resolveSectorBgm({bindings,master,sectorId:sector,knownSectorIds:all.basePlacements.map(x=>x.sectorId)});
    if(!resolved)throw Error('大陸BGM未登録');
    const track=resolved.audio;
    if(!track.licenseVerified||!track.commercialUse||!track.redistributionAllowed)throw Error('音源ライセンス未承認');
