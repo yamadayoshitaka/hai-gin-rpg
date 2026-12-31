@@ -79,3 +79,22 @@ test('duplicate or blank 2D placement IDs are rejected before runtime index emis
  missing.basePlacements.find(s=>s.surfaceObjectPlacements.length).surfaceObjectPlacements[0].placementId=' ';
  assert.throws(()=>buildRuntimeIndex(missing,registry,worldSha),/配置ID重複・欠落/);
 });
+
+test('index generation is deterministic and does not mutate 2D canonical world or registered assets',()=>{
+ const w=structuredClone(world),r=structuredClone(registry);
+ const first=buildRuntimeIndex(w,r,worldSha);
+ const second=buildRuntimeIndex(w,r,worldSha);
+ assert.deepEqual(first,second);
+ assert.deepEqual(w,world);
+ assert.deepEqual(r,registry);
+ assert.deepEqual(first,stored);
+});
+
+test('index sector material groups cannot be silently sourced from a different canonical sector',()=>{
+ const mutated=structuredClone(world);
+ const a=mutated.basePlacements[0],b=mutated.basePlacements[1];
+ const swap=a.faces;a.faces=b.faces;b.faces=swap;
+ const derived=buildRuntimeIndex(mutated,registry,worldSha);
+ assert.notDeepEqual(derived,stored,'modified 2D world must invalidate committed index');
+ assert.notDeepEqual(derived.sectors[0].materialIds,stored.sectors[0].materialIds);
+});
