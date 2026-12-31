@@ -322,3 +322,16 @@ test('invalid commit SHA aborts without mutating isolated branch',async()=>{
  assert.equal(calls.filter(c=>c.method==='PATCH').length,0);
  assert.equal(calls.filter(c=>c.path==='/git/commits'&&c.method==='POST').length,1);
 });
+
+test('post-commit branch update refuses mismatched ref response',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(opts.method==='PATCH')return {ok:true,status:200,json:async()=>({object:{sha:'0'.repeat(40)}})};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock}),/保存コミット照合失敗/);
+ assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(calls.filter(c=>c.path.includes('/contents/')&&c.path.includes('?ref=')&&c.method==='GET').length,4);
+});
