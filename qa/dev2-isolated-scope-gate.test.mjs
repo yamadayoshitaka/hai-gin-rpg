@@ -14,7 +14,9 @@ test('DEV2 isolated gate allows only owned code, QA, approved CI and design reco
 });
 test('DEV, STAGE, PROD, MAIN, OW, mannequin, and arbitrary workflow changes are rejected',()=>{
  const paths=['dev/legacy.js','stage/config.json','prod/index.html','ow/scene.html',
- 'src/dev2/mannequin.mjs','dev2/mannequin/face-regression.json','.github/workflows/production-deploy.yml',
+ 'src/dev2/mannequin.mjs','dev2/mannequin/face-regression.json',
+ 'dev2/character-model-creator.html','dev2/character-model-creator.mjs','dev2/character-model-preview.html','dev2/model-creator-api.mjs','dev2/characters/mannequin.glb',
+ '.github/workflows/production-deploy.yml',
  'qa/legacy.test.mjs','models/mannequin.glb','README.md','../dev2/objects/registry.html'];
  assert.deepEqual(auditIsolatedScope(paths),paths);
 });
