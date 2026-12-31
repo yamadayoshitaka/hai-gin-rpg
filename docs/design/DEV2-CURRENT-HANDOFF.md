@@ -112,3 +112,5 @@
 - **効果音の再生寿命修正**: `dev2/ui/action-audio-player.mjs` で音声終了・エラー時にactive枠とsrcを解放、非同期play中のdispose後は戻り値nullとして再生終了（`785e6565`）。`qa/dev2-action-audio-player.test.mjs` に音声終了後の枠再利用と再生待機中のdisposeを追加（`fdac975d`）。CI成功・ブラウザ・実機・3Dイベント配線は未確認。
 
 - **音声再生失敗時の復帰**: `dev2/ui/action-audio-player.mjs` はplay()のrejectまたはaudio error時にpauseしてvoice枠・srcを解放する（`b6b34b92`）。`qa/dev2-action-audio-player.test.mjs` に失敗後の再試行検証追加（`bf918d14`）。CI・実機・実音源品質は未確認。
+
+- **音源実体のCI検査**: `qa/dev2-curated-audio-media.test.mjs` を追加（`99e73612`）。選定候補BGMとSFXのファイル存在、256byte超、OGG/MP3ヘッダー、Git LFSポインタ誤認を検査。音質・音量・ループ継ぎ目・Android実機は対象外で、CI成功確認前は合格としない。
