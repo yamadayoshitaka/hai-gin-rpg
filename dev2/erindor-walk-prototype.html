@@ -627,6 +627,21 @@ async function buildRegisteredVegetation(){
      }
      ctx.restore();
     }
+    if(isFlower){
+     // Distinct readable blossoms, not the forest leaf palette: one atlas,
+     // shared by all registered wildflower instances (zero extra draw calls).
+     const blossomColors=['#f8e4f2','#f5d36c','#e8b5df','#fff5e6','#d9b9ff'];
+     for(let bloom=0;bloom<58;bloom++){
+      const cx=65+rand()*382,cy=75+rand()*330,r=5+rand()*7;
+      ctx.fillStyle='#54783c';ctx.fillRect(cx-1,cy,2,65+rand()*55);
+      ctx.fillStyle=blossomColors[bloom%blossomColors.length];
+      for(let petal=0;petal<5;petal++){
+       const a=petal*Math.PI*2/5;
+       ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9,r*.78,r*.57,a,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle='#f1bb42';ctx.beginPath();ctx.arc(cx,cy,r*.4,0,Math.PI*2);ctx.fill();
+     }
+    }
     ctx.restore();
     const foliageTexture=new THREE.CanvasTexture(foliageCanvas);
     foliageTexture.colorSpace=THREE.SRGBColorSpace;
