@@ -1,0 +1,27 @@
+name: DEV2 base map isolated QA
+on:
+  push:
+    branches:
+      - dev2-base-editor-20261231
+    paths:
+      - 'dev2/index.html'
+      - 'dev2/world-management.html'
+      - 'dev2/objects/registry.html'
+      - 'dev2/objects/base-*.html'
+      - 'dev2/objects/audio-management.html'
+      - 'dev2/erindor-natural-base-placements.json'
+      - 'dev2/objects/registry.json'
+      - 'qa/dev2-base-map-route.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test qa/dev2-base-map-route.test.mjs
