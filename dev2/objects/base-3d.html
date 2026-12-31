@@ -184,13 +184,25 @@ try{
    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();content.add(mesh);
   }
  }
- for(const group of groups){
-  const item=byId.get(group.id);usedItems.add(item.id);
-  if(!addProceduralInstances(content,item,group.sites,h))await addModelInstances(item,group.sites);
- }
- for(const id of new Set(roads.rails.map(r=>r.id))){
-  const item=byId.get(id);usedItems.add(id);await addModelInstances(item,roads.rails.filter(r=>r.id===id),true);
- }
+ // Independent registered assets may load concurrently, but cap mobile GLB
+ // decoding to avoid an unbounded Pixel-class memory spike.
+ const renderTasks=[
+  ...groups.map(group=>async()=>{
+   const item=byId.get(group.id);if(!item)throw Error('第3層登録ID不明: '+group.id);
+   usedItems.add(item.id);
+   if(!addProceduralInstances(content,item,group.sites,h))await addModelInstances(item,group.sites);
+  }),
+  ...[...new Set(roads.rails.map(r=>r.id))].map(id=>async()=>{
+   const item=byId.get(id);if(!item)throw Error('ガードレール登録ID不明: '+id);
+   usedItems.add(id);
+   await addModelInstances(item,roads.rails.filter(r=>r.id===id),true);
+  })
+ ];
+ let renderTaskCursor=0;
+ const renderWorkers=Array.from({length:Math.min(4,renderTasks.length)},async()=>{
+  while(renderTaskCursor<renderTasks.length)await renderTasks[renderTaskCursor++]();
+ });
+ await Promise.all(renderWorkers);
  scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
  let renderPending=false;
