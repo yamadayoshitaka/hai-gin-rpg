@@ -119,6 +119,7 @@ export function applyOperations(world,registry,sectors,roads,operations) {
 export function buildRuntimeIndex(world,registry,worldBlobSha) {
  if(!SHA_RE.test(worldBlobSha))fail('正本SHA不正');
  const items=new Map(registry.items.map(a=>[a.id,a]));
+ if(world?.basePlacements?.length!==800||new Set(world.basePlacements.map(b=>b.sectorId)).size!==800)fail('3D索引の800区画正本不正');
  return {schema:'dev2-base-runtime-index-v1',source:WORLD_PATH,worldBlobSha,sectors:world.basePlacements.map(b=>{
   const groups=new Map();
   for(const p of b.surfaceObjectPlacements){
