@@ -94,3 +94,5 @@
 - **音源UI回帰修正**: インスタンス切替時に既存BGM選択値を同期。GitHub blob SHA取得不可時はBGM保存を無効化。`qa/dev2-audio-manager-state.test.mjs` 追加。アクション効果音管理UI/実イベント接続は引き続き未完了。最新CI・実機再生は未確認。
 
 - **工程8管理画面監査**: `dev2/objects/audio-management.html` にアクション音源割当の読み取り専用監査を追加。登録オブジェクトID、効果音カタログID、ライセンス・種別を検証し、アクション正本未照合を明示。`qa/dev2-action-effect-audit-ui.test.mjs` 追加。現在 `actionBindings` は空配列なので実割当・編集保存・3D実イベント再生は未完了。マネキン・人物ライン変更なし。
+
+- **工程8イベント再生アダプター**: `dev2/ui/action-audio-player.mjs` に登録アクションイベントからの遅延音源生成・再生・画面終了時disposeを追加。`qa/dev2-action-audio-player.test.mjs` で未登録イベント無音、イベント発火時のみ再生、リソース解放を検査。実3Dアクションランタイムへの配線・実アクション正本ID・ブラウザ実音は未検証。CIと公開の合格判定には含めない。
