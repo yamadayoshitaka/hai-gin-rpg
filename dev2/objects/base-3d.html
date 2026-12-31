@@ -75,12 +75,12 @@ try{
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();audioStatus.textContent='バックグラウンド移行のため停止';}});
  window.addEventListener('pagehide',()=>{audioClosed=true;stopAudio();},{once:true});
  // Listen for actual action events only; never infer effects from 3D placement or clicks.
- let actionAudioBridge=null,actionAudioPending=null;
+ let actionAudioBridge=null,actionAudioPending=null,actionAudioClosed=false;
  const handleRegisteredAction=async e=>{
-  if(actionAudioBridge||actionAudioPending)return;
+  if(actionAudioClosed||actionAudioBridge||actionAudioPending)return;
   actionAudioPending=(async()=>{
    const [bindings,assets]=await Promise.all([load('./instance-audio-bindings.json'),load('../audio/assets/audio-assets.json')]);
-   if(!bindings.actionBindings?.length)return;
+   if(actionAudioClosed||!bindings.actionBindings?.length)return;
    actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),onError:error=>console.warn('登録効果音の再生失敗',error)});
    // The first real event must also be forwarded after lazy registration.
    window.dispatchEvent(new CustomEvent('dev2:action-event',{detail:e.detail}));
@@ -88,7 +88,7 @@ try{
   await actionAudioPending;
  };
  window.addEventListener('dev2:action-event',handleRegisteredAction);
- window.addEventListener('pagehide',()=>{window.removeEventListener('dev2:action-event',handleRegisteredAction);actionAudioBridge?.dispose();},{once:true});
+ window.addEventListener('pagehide',()=>{actionAudioClosed=true;window.removeEventListener('dev2:action-event',handleRegisteredAction);actionAudioBridge?.dispose();},{once:true});
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
