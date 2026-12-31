@@ -208,6 +208,17 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('#stopBgm')?.disabled===true,{},{timeout:10000});
               // Synthetic, memory-only approved fixtures validate the edit UI. Never alter
               // Git, the actual shared master, registered approvals or saved 2D data.
+              // Pixel-class CSS viewport smoke only: does not certify actual Android GPU/FPS.
+              await page.setViewportSize({width:393,height:851});
+              await page.waitForFunction(()=>document.querySelector('#view')?.getBoundingClientRect().width>0,{},{timeout:10000});
+              const mobile=await page.evaluate(()=>{
+                const canvas=document.querySelector('#view'),r=canvas.getBoundingClientRect();
+                return {width:innerWidth,height:innerHeight,canvasWidth:r.width,canvasHeight:r.height,index:document.documentElement.dataset.runtimeIndexVerified,base:document.documentElement.dataset.baseId,scrollWidth:document.documentElement.scrollWidth};
+              });
+              if(mobile.width!==393||mobile.height!==851||mobile.canvasWidth<370||mobile.canvasWidth>393||mobile.canvasHeight<150||mobile.index!=='true'||!mobile.base)
+                throw Error('Pixel-class mobile viewport lost 3D canvas or verified canonical sector');
+              await page.screenshot({path:'browser-smoke-artifacts/mobile-3d.png'});
+              await page.setViewportSize({width:1280,height:900});
               const draftPage=await browser.newPage({viewport:{width:1280,height:900}});
               draftPage.on('pageerror',error=>errors.push('synthetic draft: '+error.message));
               await draftPage.route('**/dev2/objects/registry.json*',async route=>{
