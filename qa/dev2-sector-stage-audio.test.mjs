@@ -12,6 +12,5 @@ test('sector stage mapping only accepts canonical sector IDs and registered stag
 });
 test('3D BGM uses explicit stage and otherwise continent, never geographic guesses',()=>{
  const viewer=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
- assert.match(viewer,/bindings\.sectorStages\?\.\[sector\]/);
- assert.match(viewer,/resolver\.bgm\(stageId\|\|bindings\.continent\.instanceId\)/);
+ assert.match(viewer,/resolveSectorBgm\(\{bindings,master,sectorId:sector,knownSectorIds:/);
 });
