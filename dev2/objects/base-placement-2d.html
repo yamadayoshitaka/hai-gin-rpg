@@ -100,6 +100,8 @@ $('exportDensity').onclick=()=>{
   $('draftStatus').textContent='審査用JSONを出力: '+draft.added+'配置定義、'+draft.candidates+'候補追加。未承認・未保存・3D未反映。正式承認後、別途正本保存が必要です。';
  }catch(e){$('draftStatus').textContent='密度下書き出力不可: '+e.message}
 };
+$('preview').addEventListener('click',e=>{if(operations.length&&!confirm('未保存の下書きは3Dに反映されません。保存せず正本の3Dを開きますか？'))e.preventDefault()});
+window.addEventListener('beforeunload',e=>{if(operations.length&&!saving){e.preventDefault();e.returnValue=''}});
 function goToRevision(sha){const url=new URL(location.href);url.searchParams.set('revision',sha);url.searchParams.set('sector',selected);location.assign(url)}
 $('reloadHead').onclick=async()=>{
  if(operations.length&&!confirm('未保存の下書きを破棄して再読込しますか？'))return;
