@@ -30,7 +30,15 @@ test('3D action audio does not repeatedly fetch empty bindings',()=>{
 test('3D viewer wires registered action audio without synthetic gameplay events',()=>{
  assert.ok(html.includes("import {attachRegisteredActionAudio} from '../ui/registered-action-audio-bridge.mjs'"));
  assert.ok(html.includes("window.addEventListener('dev2:action-event',handleRegisteredAction)"));
- assert.ok(html.includes('actionAudioClosed=true;window.removeEventListener'));
+ assert.ok(html.includes('actionAudioClosed=true;pendingActionEvents.length=0;window.removeEventListener'));
  assert.ok(html.includes('if(actionAudioClosed)return;'));
  assert.ok(!html.includes("canvas.addEventListener('click',()=>window.dispatchEvent"));
+});
+
+test('lazy effect catalog load buffers up to eight real actions and drops events on pagehide',()=>{
+ assert.ok(html.includes('const pendingActionEvents=[]'));
+ assert.ok(html.includes('pendingActionEvents.length<8'));
+ assert.ok(html.includes('if(actionAudioPending)return'));
+ assert.ok(html.includes('for(const eventDetail of pendingActionEvents)'));
+ assert.ok(html.includes('pendingActionEvents.length=0;actionAudioPending=null'));
 });
