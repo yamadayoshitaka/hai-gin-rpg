@@ -602,7 +602,7 @@ async function buildRegisteredVegetation(){
      }
     }
     const palette=isFlower?['#eed4c3','#dac4e7','#e8d9ae','#709450']:isGrass?['#385e30','#587b3c','#86a253','#a8b36b']:['#203e26','#315332','#3d673e','#50774a','#668b56','#8da66e','#2a512d'];
-    const count=isTree?1000:isGrass?420:330;
+    const count=isTree?1000:isGrass?420:isFlower?170:330;
     for(let k=0;k<count;k++){
      // Three overlapping canopy lobes produce a nonrectangular outline;
      // near silhouettes stay detailed without alpha-blended foliage sorting.
@@ -628,18 +628,22 @@ async function buildRegisteredVegetation(){
      ctx.restore();
     }
     if(isFlower){
-     // Distinct readable blossoms, not the forest leaf palette: one atlas,
-     // shared by all registered wildflower instances (zero extra draw calls).
-     const blossomColors=['#f8e4f2','#f5d36c','#e8b5df','#fff5e6','#d9b9ff'];
-     for(let bloom=0;bloom<58;bloom++){
-      const cx=65+rand()*382,cy=75+rand()*330,r=5+rand()*7;
-      ctx.fillStyle='#54783c';ctx.fillRect(cx-1,cy,2,65+rand()*55);
+     // Flower heads sit on fine stems; avoid rectangular blobs of leaves.
+     // All detail is baked into one 256px alpha-tested atlas per master.
+     const blossomColors=['#f8e8ef','#f2d47e','#e4b8e2','#f9f4e5','#bfa9e5'];
+     for(let bloom=0;bloom<42;bloom++){
+      const cx=42+rand()*428,cy=70+rand()*280,r=5+rand()*5;
+      const stemEnd=475+rand()*28;
+      ctx.strokeStyle=['#426b3a','#668448','#526f38'][bloom%3];
+      ctx.lineWidth=1.4+rand()*1.3;
+      ctx.beginPath();ctx.moveTo(cx,cy+3);
+      ctx.quadraticCurveTo(cx+(rand()-.5)*38,(cy+stemEnd)*.5,cx+(rand()-.5)*18,stemEnd);ctx.stroke();
       ctx.fillStyle=blossomColors[bloom%blossomColors.length];
       for(let petal=0;petal<5;petal++){
        const a=petal*Math.PI*2/5;
        ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9,r*.78,r*.57,a,0,Math.PI*2);ctx.fill();
       }
-      ctx.fillStyle='#f1bb42';ctx.beginPath();ctx.arc(cx,cy,r*.4,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#dfb24d';ctx.beginPath();ctx.arc(cx,cy,r*.36,0,Math.PI*2);ctx.fill();
      }
     }
     ctx.restore();
@@ -670,8 +674,8 @@ async function buildRegisteredVegetation(){
     barkTexture.generateMipmaps=true;barkTexture.minFilter=THREE.LinearMipmapLinearFilter;
     barkTexture.anisotropy=2;
     const trunkMaterial=new THREE.MeshStandardMaterial({map:barkTexture,roughness:.98,metalness:0});
-    const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.65:isShrub?2.2:7,isGrass?.8:isFlower?.9:isShrub?2.4:9);
-    crown.translate(0,isGrass?.4:isFlower?.45:isShrub?1.3:7.5,0);
+    const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.85:isShrub?2.2:7,isGrass?.8:isFlower?1.05:isShrub?2.4:9);
+    crown.translate(0,isGrass?.4:isFlower?.53:isShrub?1.3:7.5,0);
     // Low-poly tapered trunk: 6 radial sides instead of flat blocky 3 sides.
     const trunk=new THREE.CylinderGeometry(isShrub?.08:.15,isShrub?.14:.32,isShrub?1.2:5,6);
     trunk.translate(0,isShrub?.6:2.5,0);
