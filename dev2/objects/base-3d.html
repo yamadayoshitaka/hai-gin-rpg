@@ -56,7 +56,9 @@ try{
    const [bindings,master]=await Promise.all([load('./instance-audio-bindings.json'),load('./bgm-master.json')]);
    const instances=[bindings.continent,...bindings.stages,...bindings.objectInstances];
    const resolver=createInstanceAudioResolver({tracks:master.tracks,instances,actions:bindings.actionBindings});
-   const resolved=resolver.bgm(bindings.continent.instanceId);
+   const stageId=bindings.sectorStages?.[sector];
+   if(stageId&&!bindings.stages.some(x=>x.instanceId===stageId))throw Error('区画に未登録ステージが指定されています');
+   const resolved=resolver.bgm(stageId||bindings.continent.instanceId);
    if(!resolved)throw Error('大陸BGM未登録');
    const track=resolved.audio;
    if(!track.licenseVerified||!track.commercialUse||!track.redistributionAllowed)throw Error('音源ライセンス未承認');
