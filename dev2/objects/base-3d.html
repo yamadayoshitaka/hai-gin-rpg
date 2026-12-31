@@ -88,11 +88,12 @@ try{
    const [bindings,assets]=await Promise.all([load('./instance-audio-bindings.json'),load('../audio/assets/audio-assets.json')]);
    if(actionAudioClosed)return;
    if(!bindings.actionBindings?.length){actionAudioUnavailable=true;return;}
-   actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),onError:error=>console.warn('登録効果音の再生失敗',error)});
+   actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),shouldPlay:()=>!document.hidden,onError:error=>console.warn('登録効果音の再生失敗',error)});
    for(const eventDetail of pendingActionEvents)window.dispatchEvent(new CustomEvent('dev2:action-event',{detail:eventDetail}));
   })().catch(error=>console.warn('登録効果音マスタ読込失敗',error)).finally(()=>{pendingActionEvents.length=0;actionAudioPending=null});
  };
  window.addEventListener('dev2:action-event',handleRegisteredAction);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){pendingActionEvents.length=0;actionAudioBridge?.stopAll();}});
  window.addEventListener('pagehide',()=>{actionAudioClosed=true;pendingActionEvents.length=0;window.removeEventListener('dev2:action-event',handleRegisteredAction);actionAudioBridge?.dispose();},{once:true});
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
