@@ -17,3 +17,17 @@ test('missing audio, parent and parent cycles fail closed',()=>{
  assert.throws(()=>createInstanceAudioResolver({tracks,instances:[{instanceId:'x',parentInstanceId:'missing'}]}));
  assert.throws(()=>createInstanceAudioResolver({tracks,instances:[{instanceId:'a',parentInstanceId:'b'},{instanceId:'b',parentInstanceId:'a'}]}),/cycle/);
 });
+
+test('action effect cannot override BGM and rejects unknown registered sound',()=>{
+ const r=createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break',soundEvents:{impact:'hit'}}]});
+ assert.equal(r.effect('rock-1','break','impact').audio.id,'hit');
+ assert.equal(r.bgm('rock-1').audio.id,'stage');
+ assert.equal(r.effect('rock-1','missing','impact'),null);
+ assert.throws(()=>r.effect('unregistered','break','impact'),/unknown instance/);
+ assert.throws(()=>createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break',soundEvents:{impact:'unknown'}}]}),/unregistered action audio/);
+});
+test('duplicate audio, action and instance identifiers fail before playback',()=>{
+ assert.throws(()=>createInstanceAudioResolver({tracks:[...tracks,tracks[0]],instances}),/invalid track/);
+ assert.throws(()=>createInstanceAudioResolver({tracks,instances:[...instances,instances[0]]}),/invalid instance/);
+ assert.throws(()=>createInstanceAudioResolver({tracks,instances,actions:[{actionId:'break'},{actionId:'break'}]}),/invalid action/);
+});
