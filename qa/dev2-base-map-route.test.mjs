@@ -123,7 +123,7 @@ test('3D sector preview uses bounded parallel workers for independent registered
  const source=html('dev2/objects/base-3d.html');
  assert.match(source,/const renderTasks=\[/);
  assert.match(source,/\.\.\.groups\.map\(group=>async\(\)=>\{/);
- assert.match(source,/\.\.\.\[\.\.\.new Set\(roads\.rails\.map\(r=>r\.id\)\)\]\.map\(id=>async\(\)=>\{/);
+ assert.match(source,/\.\.\.\[\.\.\.railsByAsset\]\.map\(\(\[id,sites\]\)=>async\(\)=>\{/);
  assert.match(source,/Math\.min\(4,renderTasks\.length\)/);
  assert.match(source,/while\(renderTaskCursor<renderTasks\.length\)await renderTasks\[renderTaskCursor\+\+\]\(\)/);
  assert.match(source,/await Promise\.all\(renderWorkers\)/);
