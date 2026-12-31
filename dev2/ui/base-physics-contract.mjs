@@ -17,6 +17,9 @@ export function buoyancyForce({massKg,displacedVolumeM3,submergedFraction=1,wate
  if(massKg<=0||displacedVolumeM3<0||submergedFraction<0||submergedFraction>1||waterDensity<=0||gravity<=0)throw Error('invalid buoyancy input');
  return {upwardN:waterDensity*gravity*displacedVolumeM3*submergedFraction,weightN:massKg*gravity};
 }
+// hp is the starting HP at the beginning of the current uninterrupted dive;
+// pass elapsed submergedSeconds since that dive began, not a per-frame HP value.
+// The player-state adapter must reset the baseline after surfacing.
 export function underwaterVitality({submergedSeconds,hp,maxHp,damagePerSecond,oxygenGraceSeconds=25,deathSeconds=30}){
  [submergedSeconds,hp,maxHp,damagePerSecond,oxygenGraceSeconds,deathSeconds].forEach((n,i)=>finite(n,['time','hp','maxHp','damage','grace','death'][i]));
  if(submergedSeconds<0||maxHp<=0||hp<0||hp>maxHp||damagePerSecond<0||oxygenGraceSeconds<0||deathSeconds<=oxygenGraceSeconds)throw Error('invalid underwater vitality');
