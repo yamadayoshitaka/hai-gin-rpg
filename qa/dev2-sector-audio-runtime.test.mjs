@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveSectorBgm} from '../dev2/ui/sector-audio-runtime.mjs';
+const master={tracks:[{id:'field',src:'field.ogg',licenseVerified:true,commercialUse:true,redistributionAllowed:true},{id:'coast',src:'coast.ogg',licenseVerified:true,commercialUse:true,redistributionAllowed:true}]};
+const bindings={continent:{instanceId:'continent',kind:'continent',bgmId:'field'},stages:[{instanceId:'coast-stage',kind:'stage',parentInstanceId:'continent',bgmId:'coast'}],objectInstances:[],actionBindings:[],sectorStages:{s2:'coast-stage'}};
+test('sector-specific stage overrides continent; unassigned sector inherits continent',()=>{
+ assert.equal(resolveSectorBgm({bindings,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
+ assert.equal(resolveSectorBgm({bindings,master,sectorId:'s1',knownSectorIds:['s1','s2']}).audio.id,'field');
+});
+test('rejects stale stage and sector bindings instead of silently falling back',()=>{
+ const args={master,sectorId:'s2',knownSectorIds:['s1','s2']};
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:{s2:'unknown'}}}),/unregistered stage/);
+ assert.throws(()=>resolveSectorBgm({...args,bindings:{...bindings,sectorStages:{s3:'coast-stage'}}}),/unregistered sector binding/);
+ assert.throws(()=>resolveSectorBgm({...args,sectorId:'s3',bindings}),/unregistered sector/);
+});
