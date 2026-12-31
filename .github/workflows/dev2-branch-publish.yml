@@ -95,7 +95,7 @@ jobs:
           for attempt in $(seq 1 18); do
             if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/index.html?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-index.html &&
                cmp -s dev2/index.html /tmp/dev2-live-index.html &&
-if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-walk-prototype.html?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live.html &&
+               curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-walk-prototype.html?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live.html &&
                cmp -s dev2/erindor-walk-prototype.html /tmp/dev2-live.html &&
                curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/objects/registry.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-registry.json &&
                cmp -s dev2/objects/registry.json /tmp/dev2-live-registry.json &&
