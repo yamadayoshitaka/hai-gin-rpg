@@ -9,7 +9,7 @@
       "status": "prototype_registered_not_quality_approved",
       "model": {
         "source": "assets/game/characters/test/commander-female/master.glb",
-        "published": "../../assets/game/characters/test/commander-female/master.glb",
+        "published": "../assets/game/characters/test/commander-female/master.glb",
         "format": "glb",
         "clipInspection": "runtime",
         "localForwardHeadingDeg": 180,
