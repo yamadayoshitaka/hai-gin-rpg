@@ -159,7 +159,29 @@ if(!placed.length){const li=document.createElement('li');li.textContent='配置�
 $('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
 $('preview').href='./base-3d.html?sector='+encodeURIComponent(selected)+(revision?'&revision='+encodeURIComponent(revision):'');
 $('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision:'配信済み正本')+' / 選択 '+selected;
-draw();drawDetail();refreshDraft();
+draw();drawDetail();updateRoadWarning();refreshDraft();
+}
+function roadClearance(localX,localZ){
+ const b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
+ const x=gx*sx+localX,z=gz*sz+localZ;
+ let closest=Infinity,roadId=null,width=0;
+ for(const road of roads.roads||[]){
+  for(let i=1;i<(road.centerline?.length||0);i++){
+   const a=road.centerline[i-1],c=road.centerline[i],dx=c.x-a.x,dz=c.z-a.z,denom=dx*dx+dz*dz;
+   if(!denom)continue;
+   const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/denom));
+   const distance=Math.hypot(x-a.x-t*dx,z-a.z-t*dz)-(road.widthM||0)/2;
+   if(distance<closest){closest=distance;roadId=road.id;width=road.widthM||0}
+  }
+ }
+ return {clearance:closest,roadId,width};
+}
+function updateRoadWarning(){
+ const x=$('localX').valueAsNumber,z=$('localZ').valueAsNumber,node=$('roadWarning');
+ if(!Number.isFinite(x)||!Number.isFinite(z)){node.textContent='配置座標を入力してください。';return}
+ const road=roadClearance(x,z);
+ node.textContent=road.clearance<0?'注意: '+road.roadId+' の道路面内です。道路と重なる配置は審査が必要です。':road.clearance<3?'注意: '+road.roadId+' の道路端から約'+road.clearance.toFixed(1)+'mです。':'道路との重なりは検出されませんでした。';
+ node.style.color=road.clearance<3?'#ffb5aa':'#b2c6d4';
 }
 function drawDetail(){
  const c=$('detail'),d=c.getContext('2d'),b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
@@ -205,16 +227,16 @@ $('detail').onpointerdown=e=>{
   $('localZ').value=(editing.z-b.geometry.gridIndex[1]*sz).toFixed(1);
   $('scale').value=editing.scale??1;
   $('rotation').value=((editing.rotationY??0)*180/Math.PI).toFixed(1);
-  refreshDraft();drawDetail();
+  refreshDraft();drawDetail();updateRoadWarning();
   $('draftStatus').textContent='登録配置を選択しました。座標を変更し「選択配置を変更」で下書きに反映します。';
   return;
  }
  editing=null;refreshDraft();
  $('localX').value=localX.toFixed(1);
  $('localZ').value=localZ.toFixed(1);
- drawDetail();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加ボタンで下書きに反映します。';
+ drawDetail();updateRoadWarning();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加ボタンで下書きに反映します。';
 };
-for(const id of ['localX','localZ'])$(id).addEventListener('input',drawDetail);
+for(const id of ['localX','localZ'])$(id).addEventListener('input',()=>{drawDetail();updateRoadWarning()});
 $('sector').onchange=e=>{selected=e.target.value;editing=null;lastSelectedSector=null;render()};
 $('map').onpointerdown=e=>{
  const r=$('map').getBoundingClientRect(),gridX=(e.clientX-r.left)/r.width*40,gridZ=(e.clientY-r.top)/r.height*20;
