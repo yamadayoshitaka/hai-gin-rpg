@@ -102,6 +102,20 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
+test('canonical save rejects malformed geometry in any of 800 sectors',()=>{
+ const f=fixtures();
+ for(const invalid of [[-1,0],[1.5,0],[0,Number.NaN]]){
+  const world=structuredClone(f.world);
+  world.basePlacements[799].geometry.gridIndex=invalid;
+  assert.throws(()=>assertCanonical(world,f.registry,f.sectors,f.roads),/区画形状不正/);
+ }
+ for(const invalid of [[0,10],[10,Number.POSITIVE_INFINITY]]){
+  const world=structuredClone(f.world);
+  world.basePlacements[799].geometry.sizeM=invalid;
+  assert.throws(()=>assertCanonical(world,f.registry,f.sectors,f.roads),/区画形状不正/);
+ }
+});
+
 test('2D save rejects fractional and negative grid coordinates before placement',()=>{
  const f=fixtures();
  for(const invalid of [[1.5,1],[-1,1],[1,-2],[Number.NaN,1],[1,Number.POSITIVE_INFINITY]]){
