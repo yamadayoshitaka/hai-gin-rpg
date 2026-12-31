@@ -178,7 +178,7 @@ test('saved 3D revision rejects missing optimization index while undeployed stat
  const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
  assert.match(html,/else if\(revision\|\|indexResponse.status!==404\)/);
  assert.match(html,/runtimeIndexVerified='not-generated'/);
- assert.match(html,/runtimeIndex\.worldBlobSha!==digest/);
+ assert.match(html,/JSON\.stringify\(runtimeIndex\)!==JSON\.stringify\(expected\)/);
 });
 
 test('saved runtime index detects tampered forest placements, materials and world blob SHA',async()=>{
@@ -187,7 +187,7 @@ test('saved runtime index detects tampered forest placements, materials and worl
  const blob=await gitBlobSha(serialized),index=buildRuntimeIndex(next,f.registry,blob);
  const verify=(candidateWorld,candidateIndex,candidateBlob)=>{
   const expected=buildRuntimeIndex(candidateWorld,f.registry,candidateBlob);
-  return candidateIndex.schema===expected.schema&&candidateIndex.source===expected.source&&candidateIndex.worldBlobSha===candidateBlob&&JSON.stringify(candidateIndex.sectors)===JSON.stringify(expected.sectors);
+  return JSON.stringify(candidateIndex)===JSON.stringify(expected);
  };
  assert.equal(verify(next,index,blob),true);
  const alteredForest=structuredClone(next);
@@ -197,6 +197,10 @@ test('saved runtime index detects tampered forest placements, materials and worl
  alteredMaterial.basePlacements[41].faces.top.materials[0].assetId='PBR';
  assert.equal(verify(alteredMaterial,index,blob),false);
  assert.equal(verify(next,index,'f'.repeat(40)),false);
+ const extra=structuredClone(index);extra.unregisteredAsset='BAD';
+ assert.equal(verify(next,extra,blob),false);
+ const alteredIndex=structuredClone(index);alteredIndex.sectors[41].groups[0].candidateCount++;
+ assert.equal(verify(next,alteredIndex,blob),false);
 });
 
 test('malformed canonical digests are rejected before GitHub network access',async()=>{
