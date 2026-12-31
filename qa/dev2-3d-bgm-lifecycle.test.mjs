@@ -167,3 +167,13 @@ test('sector detail roads derive from canonical road master and match world-spac
  assert.match(html,/road\.widthM\/sx\*512/);
  assert.match(html,/d\.clip\(\)/);
 });
+
+test('2D sector placement warns about road overlaps using closest segment and width',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/function roadClearance\(localX,localZ\)/);
+ assert.match(html,/Math\.max\(0,Math\.min\(1,/);
+ assert.match(html,/road\.widthM\|\|0/);
+ assert.match(html,/function updateRoadWarning\(\)/);
+ assert.match(html,/id="roadWarning"/);
+ assert.match(html,/drawDetail\(\);updateRoadWarning\(\)/);
+});
