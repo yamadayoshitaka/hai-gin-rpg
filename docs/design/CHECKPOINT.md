@@ -403,3 +403,7 @@
 - `ebe3ed4adc68b0c8c4562368969687396b9c69a3`、Actions run `52978433517` / job `164031349469` は `completed/success`。403/429/503でGit書込みを拒否するmock回帰1工程403→404/700。
 - 次のblob SHA不一致回帰 `a7c633a240890b84ad606dfb2b8c285b02ef56eb`、設計 `5c1bcee9eea31b9cb844fe279506b3ee14d3cdab`、run `52978519482` は照会時 `in_progress`、未加算。
 - 実認証保存・実WebGL・Pixel実機未合格。統合・公開禁止、旧ライン・マネキン変更なし。
+
+## 2026-12-31 Git blob SHA不一致の保存中止CI合格
+- `a7c633a240890b84ad606dfb2b8c285b02ef56eb`、Actions run `52978519482` / job `164031631352` は `completed/success`。blob SHA不一致時にtree/commit/ref更新を拒否するmock回帰1工程404→405/700。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
