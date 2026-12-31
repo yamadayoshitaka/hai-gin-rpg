@@ -228,3 +228,14 @@ test('road topology rejects duplicate IDs, unknown stages and invalid guardrail 
  const zeroLength=structuredClone(roads);zeroLength.roads[0].centerline.splice(1,0,{x:0,z:0});
  assert.throws(()=>assertCanonical(world,registry,sectors,zeroLength),/長さ0/);
 });
+
+test('mixed valid and invalid 2D edits fail atomically before any Git write',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),fetchImpl:m.mock};
+ const valid={...f.operation};
+ const invalid={...f.operation,placementId:'ERD-EDIT-abcdef12-1234-1234-1234-123456789abc',assetId:'BAD'};
+ await assert.rejects(saveBaseTransaction({...args,operations:[valid,invalid]}),/正式合格済み/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===valid.placementId),false);
+});
