@@ -327,3 +327,8 @@
 - **最新コードCI**：`52f2aab82a9fce6cbf4504dc7a6cf554b4396c6a` の隔離 Node QA 122/122 PASS、失敗0件・skip0件（run 52913580693）、object master verification PASS（52913585870）、隔離 Node＋Chromium CI PASS（push 52913580561 / PR 52913585892）。全4 run 成功。
 - **Chromium実表示**：正確なコードSHAの静的サーバで registry→2D→ERD-L-0382→3D、画面画像の確認済み。830候補中729採用、道路除外101、4道路、330レール、仮素材9 ID、HD候補有効、JS例外0。実保存の派生索引は未生成。artifact 18308791503（registry.png, 2d.png, 3d.png, result.json）。写真品質は未合格。公開SHA・物理実機検証とは別。
 
+
+## 2026-12-31 隔離保存QA回帰（公開保留）
+- `dev2-save-guard-20261231` の保存先隔離実装 `14a216cc`、回帰テスト `265dcad3`、CI `0b821b18`、詳細設計 `25145ade`。
+- 初回CI run 52976352258 は **failure**。16テスト中15 PASS/1 FAIL。ジョブログより新規 `qa/dev2-save-branch-isolation.test.mjs` のAPI prefix文字列照合が過剰な正規表現だったことを確認。保存API本体の既存15テストはPASS。新規テストを `a9407e044ca4adb0b10e75c666f00102890d5d49` で固定文字列検証に修正。
+- 修正後CIは成功確認まで未合格。正式保存・実機・700工程品質ゲートは未完。統合・本番公開禁止。旧ライン・マネキン・世界正本は変更しない。
