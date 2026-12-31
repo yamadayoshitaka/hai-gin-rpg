@@ -70,7 +70,7 @@ export function assertCanonical(world,registry,sectors,roads) {
 }
 function coordinates(b,op) {
  const [sx,sz]=b.geometry.gridIndex,[w,h]=b.geometry.sizeM;
- if(![sx,sz,w,h].every(Number.isFinite)||w<=0||h<=0)fail('区画形状不正');
+ if(!Number.isSafeInteger(sx)||!Number.isSafeInteger(sz)||sx<0||sz<0||![w,h].every(Number.isFinite)||w<=0||h<=0)fail('区画形状不正');
  const {localX,localZ,scale=1,rotationY=0}=op;
  if(![localX,localZ,scale,rotationY].every(Number.isFinite)||localX<.1||localX>w-.1||localZ<.1||localZ>h-.1||scale<.1||scale>10||rotationY<0||rotationY>Math.PI*2)fail('配置座標・倍率・角度の範囲外');
  return {x:sx*w+localX,z:sz*h+localZ,scale,rotationY};
