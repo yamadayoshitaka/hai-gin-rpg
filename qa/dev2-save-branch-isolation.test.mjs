@@ -32,3 +32,15 @@ test('isolated CI cannot retain checkout credentials or run against another ref'
   assert.doesNotMatch(workflow, /pull_request_target|workflow_run|repository_dispatch/);
   assert.doesNotMatch(workflow, /secrets\.|\bGH_TOKEN\b|\bGITHUB_TOKEN\b/);
 });
+
+test('2D editor and 3D preview retain one immutable saved revision', () => {
+  const editor = readFileSync(new URL('../dev2/objects/base-placement-2d.html', import.meta.url), 'utf8');
+  const viewer = readFileSync(new URL('../dev2/objects/base-3d.html', import.meta.url), 'utf8');
+  assert.match(editor, /saveBaseTransaction\(\{token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations:/);
+  assert.match(editor, /goToRevision\(result\.revision\)/);
+  assert.match(editor, /url\.searchParams\.set\('revision',sha\)/);
+  assert.match(editor, /base-3d\.html\?sector=/);
+  assert.match(viewer, /readRevisionJSON\(revision,path\)/);
+  assert.match(viewer, /indexResponse\.status!==404/);
+  assert.match(viewer, /saved|revision/);
+});
