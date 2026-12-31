@@ -83,3 +83,11 @@ test('3D preview guards zero-height Android canvas and disposed resize callbacks
  assert.match(html,/Math\.max\(1,canvas\.clientWidth\)\/Math\.max\(1,canvas\.clientHeight\)/);
  assert.match(html,/if\(renderDisposed\)return;camera\.aspect=w\/h/);
 });
+
+test('3D preview supports two-finger pinch zoom without interpreting pinch as orbit drag',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/const activePointers=new Map\(\);let pinchDistance=null/);
+ assert.match(html,/activePointers\.size===2/);
+ assert.match(html,/orbitRadius\*pinchDistance\/next/);
+ assert.match(html,/pointercancel',releasePointer/);
+});
