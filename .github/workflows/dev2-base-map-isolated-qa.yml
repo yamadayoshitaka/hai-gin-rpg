@@ -56,3 +56,5 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
           find dev2/ui dev2/objects -type f -name '*.mjs' -print0 | xargs -0 -r -n 1 node --check
+      - name: Validate derived runtime registry against shared object master
+        run: node dev2/objects/registry-sync.mjs --check
