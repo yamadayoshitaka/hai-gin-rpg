@@ -18,7 +18,7 @@ export async function saveInstanceAudioBindings({token,expectedSha,bindings,fetc
  if(!current.ok)throw Error('保存前照合 HTTP '+current.status);
  const snapshot=await current.json();
  if(snapshot.sha!==expectedSha)throw Error('音源割当が他の変更と競合しました。再読込してください');
- const text=JSON.stringify(bindings,null,2)+'\u005cn';
+ const text=JSON.stringify(bindings,null,2) + String.fromCharCode(10);
  const bytes=new TextEncoder().encode(text);let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
  const response=await fetchImpl(url,{method:'PUT',headers,cache:'no-store',credentials:'omit',redirect:'error',body:JSON.stringify({message:'DEV2: update object-instance BGM bindings [isolated]',branch:BRANCH,sha:expectedSha,content:btoa(binary)})});
  if(!response.ok)throw Error('音源割当保存 HTTP '+response.status);
