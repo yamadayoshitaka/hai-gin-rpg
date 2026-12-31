@@ -5,6 +5,9 @@ import {roadJunctions,guardrailClearsJunction,guardrailClearsOtherRoadCorridors}
 import {guardrailSupportHeight} from '../ui/guardrail-terrain-support.mjs';
 export const placementEligible=item=>!!item?.placementReady&&!!(item.temporaryApproval||item.approved);
 export function compileSectorLayer3({base,items,assemblyDefinitions,network,terrain,world}){
+ if(!Array.isArray(items)||items.some(i=>!i||typeof i.id!=='string'||!i.id))throw Error('第3層登録マスタ不正');
+ const registeredIds=new Set();
+ for(const item of items){if(registeredIds.has(item.id))throw Error('第3層登録ID重複: '+item.id);registeredIds.add(item.id);}
  const eligible=new Map(items.filter(placementEligible).map(i=>[i.id,i]));
  const {sectorSize:size,columns:cols,rows}=world,seaLevel=terrain.seaLevel;
  const safeHeight=(x,z)=>terrain.height(Math.max(0,Math.min(cols*size,x)),Math.max(0,Math.min(rows*size,z)));
@@ -21,6 +24,7 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   const components=definition.composition;
   if(!Array.isArray(components)||!components.length||components.some(x=>!eligible.has(x.assetId)||!Number.isFinite(x.weight)||x.weight<=0))throw Error('ASSY構成不正');
   const sum=components.reduce((s,x)=>s+x.weight,0);
+  if(!Number.isFinite(sum)||sum<=0)throw Error('ASSY構成重み合計不正');
   let allocated=0,cumulative=0;
   return components.map((component,i)=>{
    cumulative+=component.weight;
@@ -41,7 +45,9 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   if(!Number.isInteger(count)||count<1||count>10000)throw Error('第3層配置数が不正');
   const baseScale=Number(site.scale??1),rotationY=Number(site.rotationY??site.rotation?.y??0),slopeLimit=Number(site.slopeLimitDeg??40);
   if(!Number.isFinite(baseScale)||baseScale<=0||!Number.isFinite(rotationY)||!Number.isFinite(slopeLimit)||slopeLimit<0||slopeLimit>90)throw Error('第3層配置変換・傾斜制限不正: '+site.placementId);
-  let seed=Number(site.seed??0)>>>0;
+  const rawSeed=Number(site.seed??0);
+  if(!Number.isSafeInteger(rawSeed)||rawSeed<0)throw Error('第3層配置シード不正: '+site.placementId);
+  let seed=rawSeed>>>0;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   // Natural forest: preserve registered layer-3 anchors and candidate counts.
   // Previously explicit x/z with countCandidates>1 stacked all trees at one point.
@@ -120,9 +126,10 @@ export function compileSectorRoads({base,items,network,terrain,world}){
  const positions=[],uvs=[],indices=[],rails=[],roadIds=new Set();
  for(const road of network.roads){
   const item=byId.get(road.guardrailAssetId),pitch=road.guardrailPitchM;
-  if(!placementEligible(item)||!(pitch>0)||!(road.widthM>0)||!Array.isArray(road.centerline)||road.centerline.length<2||!road.centerline.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))throw Error('登録街道・ガードレール不正: '+road.id);
+  if(!placementEligible(item)||!Number.isFinite(pitch)||pitch<=0||!Number.isFinite(road.widthM)||road.widthM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||!road.centerline.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.z)))throw Error('登録街道・ガードレール不正: '+road.id);
   for(let k=1;k<road.centerline.length;k++){
    const a=road.centerline[k-1],b=road.centerline[k],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+   if(!Number.isFinite(len)||len/pitch>100000||len/8>100000)throw Error('街道生成負荷上限超過: '+road.id);
    if(len<.01)continue;
    const nx=-dz/len*road.widthM/2,nz=dx/len*road.widthM/2;
    if(Math.max(a.x,b.x)+Math.abs(nx)*1.22<x0||Math.min(a.x,b.x)-Math.abs(nx)*1.22>x1||Math.max(a.z,b.z)+Math.abs(nz)*1.22<z0||Math.min(a.z,b.z)-Math.abs(nz)*1.22>z1)continue;
