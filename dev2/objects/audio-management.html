@@ -130,13 +130,13 @@ async function renderCurated(){
  $('curatedBgm').replaceChildren();$('curatedEffects').replaceChildren();
  const names={continent_exploration:'大陸探索',forest_danger_or_encounter:'森林・遭遇',snow_battle:'雪原戦闘',desert:'砂漠',ruins_mystery:'遺跡',siege_or_castle_battle:'攻城戦',boss_battle:'ボス戦',victory:'勝利',defeat:'敗北'};
  for(const bgm of selection.bgm){
-  if(!/^data\\/map-studio\\/product-bgm\\/[a-z]+\\.(?:ogg|mp3)$/.test(bgm.asset))throw Error('候補BGMの参照パスが不正');
+  if(!/^data\/map-studio\/product-bgm\/[a-z]+\.(?:ogg|mp3)$/.test(bgm.asset))throw Error('候補BGMの参照パスが不正');
   const row=document.createElement('p'),label=document.createElement('span');label.textContent=(names[bgm.context]||bgm.context)+' — '+bgm.title+'（候補）';
   row.append(button('▶ 試聴',()=>play(bgm.context,new URL('../'+bgm.asset,root))),label);$('curatedBgm').append(row);
  }
  for(const group of selection.effects){
   const row=document.createElement('p'),label=document.createElement('span');label.textContent=group.context+' — '+group.ids.length+'候補';row.append(label);
-  for(const id of group.ids){const asset=assets[id];if(!asset||!eligible(asset)||asset.category!=='effect'||!/^assets\\/[\\w.-]+\\.ogg$/.test(asset.url||''))throw Error('未承認効果音候補 '+id);
+  for(const id of group.ids){const asset=assets[id];if(!asset||!eligible(asset)||asset.category!=='effect'||!/^assets\/[\w.-]+\.ogg$/.test(asset.url||''))throw Error('未承認効果音候補 '+id);
    row.append(button('▶ '+id.split('_').slice(-1)[0],()=>play(id,new URL('audio/'+asset.url,root))));}
   $('curatedEffects').append(row);
  }
