@@ -1,3 +1,13 @@
+## 2026-12-31 369/700工程・共通マスタ249件・品質ゲート再確認
+
+- 進捗 **369/700完了、残331**。台帳`54aec71c`、設計`e936be1e`。当該メモが旧335工程記述より優先。
+- 従来の共通`data/map-studio/objects.json`（214件）へ未登録だったマップ35件を一切承認昇格せず追加し249件へ。旧`dev2/objects/registry.json`は自動生成スナップショットとし`dev2/objects/registry-sync.mjs --check`をNode/Chromium CIへ導入。
+- 世界800区画/86ステージ/105道路のID/座標/端点をNode実検査。大陸IDは`ERINDOR_CONTINENT`と照合。
+- CI/PRゲート: 700件証跡が揃うまでマージNG、正式素材品質/派生索引/新旧基底・モデルバッチ非干渉検査。公開SHA一致は公開後検査で、未合格。
+- 植生・地面PBR等の`approved===true && photorealApproved===true`な正式素材は現時点**0件**。したがって生マップ2Dでは新規編集ボタンが無効であり正常。合成fixtureによるUI操作試験は実マスタを変更しない。無承認候補の勝手な配置は許さない。
+- 最新参照CI成功: Node `52957489638` / Chromium `52957489713`、Node `52957082844`。その後の2D UI/マスタ同期テストのCIは実行結果を確認し必要に応じ修正する。
+- 残件優先: 写実承認→素材正式登録→2D正本Git保存→3D索引SHA照合→全物理/アクション/音/描画/Android実機・公開。Privateマネキンは別workerのみ、旧ライン変更禁止。公開・統合保留。
+
 ## 2026-12-31 マネキン生成の専用Privateバッチ分離・CI成功
 - 700工程は **335/700完了、残365**。台帳 `docs/design/DEV2-700-WORK-LEDGER.md`、更新 `6cfd48b`。独立マネキンバッチの保護 24-05-A〜D完了。
 - `yamadayoshitaka/hai-gin-rpg-model-jobs` はPrivateを確認。mainに`model-create.yml`(手動起動のみ)、`model_job.py`、独立精度改修入口`model_accuracy_policy.py`、QAを実装。旧DEV/マップ本体/共通マネキン原本への書込は禁止。精度改修は以後ここだけ。基礎エンジンはcommit `17004b6`にピン留めして読み取り専用。
@@ -8,7 +18,7 @@
 
 ## 2026-12-31 DEV2 700工程継続チェックポイント（隔離・公開禁止）
 
-- 台帳: `docs/design/DEV2-700-WORK-LEDGER.md` **335/700完了・残365**（追加CI成功待ちは未計上）。最新証跡SHA `6cfd48bd`。詳細変更は本台帳と `DETAIL-DESIGN.md` 冒頭を正とする。
+- 台帳: `docs/design/DEV2-700-WORK-LEDGER.md` **369/700完了・残331**（追加CI成功待ちは未計上）。最新証跡SHA `6cfd48bd`。詳細変更は本台帳と `DETAIL-DESIGN.md` 冒頭を正とする。
 - 3D正本LOD/登録GLB共有・道路柵・3層オブジェクト一覧・暫定PBR・3倍候補計算・ASSY登録異常拒否・BGM再生・隔離スコープゲートまでNode/Chromiumで検証。HD写実品質、3倍正式配置、実機・全体物理/音源は未受入。
 - 参照CI：`52953543255` Node success、`52953543235` Chromium success（ASSYまで）。後続の保存エラーUI回帰とマネキン保護ガードのCIは新しい実行結果を確認してから台帳認定。
 - `dev2-base-editor-20261231` と `dev2` は乖離。PR #1216は既に過去マージ済みで、新規変更の統合状態を保証しない。旧環境と並行人物ラインを保護し、全品質ゲートまで追加統合/公開しない。
