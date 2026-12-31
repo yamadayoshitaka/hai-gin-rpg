@@ -2,12 +2,17 @@
 // The vertexHeight callback is the existing saved layer-1 terrain shape; this
 // sampler changes only the collision/support query, never the base definition.
 export function createTerrainTriangleHeight(vertexHeight, sectorSize, columns, rows, segments=8) {
- if(typeof vertexHeight!=='function'||![sectorSize,columns,rows,segments].every(Number.isFinite)||sectorSize<=0||columns<=0||rows<=0||!Number.isInteger(segments)||segments<=0)throw Error('invalid terrain mesh parameters');
+ if(typeof vertexHeight!=='function'||![sectorSize,columns,rows,segments].every(Number.isFinite)||sectorSize<=0||columns<=0||rows<=0||!Number.isSafeInteger(columns)||!Number.isSafeInteger(rows)||!Number.isSafeInteger(segments)||segments<=0)throw Error('invalid terrain mesh parameters');
  const step=sectorSize/segments, maxX=columns*sectorSize,maxZ=rows*sectorSize;
+ if(![step,maxX,maxZ,columns*segments,rows*segments].every(Number.isFinite)||!Number.isSafeInteger(columns*segments)||!Number.isSafeInteger(rows*segments))throw Error('invalid terrain mesh bounds');
  const cached=new Map();
  const at=(ix,iz)=>{
   const key=ix+','+iz;
-  if(!cached.has(key))cached.set(key,vertexHeight(ix*step,iz*step));
+  if(!cached.has(key)){
+   const height=vertexHeight(ix*step,iz*step);
+   if(!Number.isFinite(height))throw Error('invalid canonical terrain vertex height');
+   cached.set(key,height);
+  }
   return cached.get(key);
  };
  return (x,z)=>{
