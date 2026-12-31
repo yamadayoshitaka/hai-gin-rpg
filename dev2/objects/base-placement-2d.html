@@ -44,6 +44,7 @@ const [expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expected
 if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
 const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
 const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
+if(bases.size!==800||new Set(sectors.map(s=>s.id)).size!==800||byIndex.size!==800||sectors.some(s=>!bases.has(s.id)))throw Error('800区画のID・座標が正本と一致しません');
 const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.approved===true&&o.photorealApproved===true);
 const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&canAdd(o));
 for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
