@@ -1,0 +1,15 @@
+# DEV2 canonical source ownership. Enforce using branch rules: require a PR and CODEOWNER review.
+/dev2/contracts/ @yamadayoshitaka
+/dev2/erindor-natural-base-placements.json @yamadayoshitaka
+/dev2/erindor-stage-road-network.json @yamadayoshitaka
+/dev2/erindor-walk-prototype.html @yamadayoshitaka
+/dev2/objects/registry.json @yamadayoshitaka
+/dev2/objects/action-master.json @yamadayoshitaka
+/dev2/objects/motion-master.json @yamadayoshitaka
+/dev2/characters/character-master.json @yamadayoshitaka
+/dev2/objects/map-tiles/ @yamadayoshitaka
+/scripts/dev2-regression-lock.mjs @yamadayoshitaka
+/.github/workflows/dev2-integrate.yml @yamadayoshitaka
+/.github/workflows/dev2-object-master.yml @yamadayoshitaka
+/.github/workflows/dev2-branch-publish.yml @yamadayoshitaka
+/qa/dev2-*.test.mjs @yamadayoshitaka
