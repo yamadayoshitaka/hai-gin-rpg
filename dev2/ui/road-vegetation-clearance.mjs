@@ -50,7 +50,9 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    for(const index of indices){
     const s=segments[index],t=Math.max(0,Math.min(1,((x-s.ax)*s.dx+(z-s.az)*s.dz)/s.len2));
     const ddx=x-(s.ax+s.dx*t),ddz=z-(s.az+s.dz*t);
-    if(ddx*ddx+ddz*ddz < (s.radius+extraRadiusM)**2)return true;
+    const distance2=ddx*ddx+ddz*ddz,limit2=(s.radius+extraRadiusM)**2;
+    if(!Number.isFinite(distance2)||!Number.isFinite(limit2))throw Error('INVALID_TREE_CLEARANCE_DISTANCE');
+    if(distance2<limit2)return true;
    }
    return false;
   }
