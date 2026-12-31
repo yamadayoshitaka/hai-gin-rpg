@@ -108,3 +108,5 @@
 - **効果音再生ゲイン安全策**: `dev2/ui/action-audio-player.mjs` に初期音量0.65、0〜1の有限値検査を追加（`ccda9c47`）。`qa/dev2-action-audio-player.test.mjs` に音量回帰を追加（`76919246`）。LUFS測定・ピーク・実聴・Android音量調整の代替ではなく、3Dランタイム接続前の初期安全設定。音源選定の承認状態は変更しない。
 
 - **音源同時再生の負荷抑制**: `dev2/ui/action-audio-player.mjs` の効果音同時発音数を初期8音（設定可能1〜32）に制限し、dispose後は再生禁止（`d958d21b`）。`qa/dev2-action-audio-player.test.mjs` に上限・dispose後無音テスト追加（`8db7fb61`）。端末性能実測・3D配線・音質承認は未完了。
+
+- **効果音の再生寿命修正**: `dev2/ui/action-audio-player.mjs` で音声終了・エラー時にactive枠とsrcを解放、非同期play中のdispose後は戻り値nullとして再生終了（`785e6565`）。`qa/dev2-action-audio-player.test.mjs` に音声終了後の枠再利用と再生待機中のdisposeを追加（`fdac975d`）。CI成功・ブラウザ・実機・3Dイベント配線は未確認。
