@@ -23,3 +23,12 @@ test('isolated CI has no deployment job or write permissions', () => {
   assert.doesNotMatch(workflow, /(?:^|\n)\s*(?:deploy|publish|pages):\s*(?:\n|$)/im);
   assert.doesNotMatch(workflow, /(?:actions\/deploy-pages|peaceiris\/actions-gh-pages|git push|gh release create)/i);
 });
+
+test('isolated CI cannot retain checkout credentials or run against another ref', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/dev2-save-guard-isolated-qa.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /persist-credentials:\s*false/);
+  assert.match(workflow, /git rev-parse HEAD/);
+  assert.match(workflow, /github\.sha/);
+  assert.doesNotMatch(workflow, /pull_request_target|workflow_run|repository_dispatch/);
+  assert.doesNotMatch(workflow, /secrets\.|\bGH_TOKEN\b|\bGITHUB_TOKEN\b/);
+});
