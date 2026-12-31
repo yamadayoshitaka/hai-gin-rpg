@@ -116,3 +116,14 @@ test('2D sector deep link rejects unknown sector instead of silently editing fir
  assert.match(editor,/if\(sectorParam&&!bases\.has\(sectorParam\)\)throw Error\('URL指定区画が800区画正本に存在しません: '\+sectorParam\)/);
  assert.match(editor,/\$\('sector'\)\.onchange=e=>\{selected=e\.target\.value;editing=null;lastSelectedSector=null;render\(\)\}/);
 });
+
+test('3D sector preview uses bounded parallel workers for independent registered models',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/const renderTasks=\[/);
+ assert.match(source,/\.\.\.groups\.map\(group=>async\(\)=>\{/);
+ assert.match(source,/\.\.\.\[\.\.\.new Set\(roads\.rails\.map\(r=>r\.id\)\)\]\.map\(id=>async\(\)=>\{/);
+ assert.match(source,/Math\.min\(4,renderTasks\.length\)/);
+ assert.match(source,/while\(renderTaskCursor<renderTasks\.length\)await renderTasks\[renderTaskCursor\+\+\]\(\)/);
+ assert.match(source,/await Promise\.all\(renderWorkers\)/);
+ assert.doesNotMatch(source,/for\(const group of groups\)\{/);
+});
