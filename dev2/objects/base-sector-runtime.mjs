@@ -9,6 +9,11 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
  const registeredIds=new Set();
  for(const item of items){if(registeredIds.has(item.id))throw Error('第3層登録ID重複: '+item.id);registeredIds.add(item.id);}
  const eligible=new Map(items.filter(placementEligible).map(i=>[i.id,i]));
+ if(!base?.geometry||!Array.isArray(base.geometry.gridIndex)||base.geometry.gridIndex.length!==2||base.geometry.gridIndex.some(v=>!Number.isSafeInteger(v)))throw Error('第3層区画座標不正');
+ if(!assemblyDefinitions||typeof assemblyDefinitions.get!=='function')throw Error('第3層ASSYマスタ不正');
+ const placementIds=new Set();
+ for(const entry of base.surfaceObjectPlacements||[]){if(!entry?.placementId||placementIds.has(entry.placementId))throw Error('第3層配置ID重複・欠落');placementIds.add(entry.placementId);}
+
  const {sectorSize:size,columns:cols,rows}=world,seaLevel=terrain.seaLevel;
  const safeHeight=(x,z)=>terrain.height(Math.max(0,Math.min(cols*size,x)),Math.max(0,Math.min(rows*size,z)));
  const roadClearance=createRoadVegetationClearance(network),groups=new Map();
