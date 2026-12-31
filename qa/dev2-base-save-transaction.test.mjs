@@ -253,3 +253,25 @@ test('403 denied during blob upload does not attempt tree, commit or branch muta
  await assert.rejects(saveBaseTransaction({...args,fetchImpl:denied}),/HTTP 403/);
  assert.equal(m.calls.filter(c=>c.path==='/git/trees'||c.path==='/git/commits'||c.method==='PATCH').length,0);
 });
+
+test('rate limits and transient upstream failures preserve fail-closed Git transaction',async()=>{
+ const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
+ for(const status of [408,429,500,502,503,504]){
+  const calls=[];
+  const fetchImpl=async(url,opts)=>{calls.push({url,method:opts.method});return {ok:false,status}};
+  await assert.rejects(saveBaseTransaction({...args,fetchImpl}),new RegExp('HTTP '+status));
+  assert.equal(calls.length,1,'failed HEAD must not proceed to any Git mutation');
+  assert.equal(calls[0].method,'GET');
+ }
+});
+
+test('unexpected response shape and malicious HEAD values fail before any Git writes',async()=>{
+ const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
+ for(const response of [{},{object:{sha:'not-a-git-sha'}},{object:{sha:'a'.repeat(39)}},{object:{sha:'../main'}}]){
+  const calls=[];
+  const fetchImpl=async(url,opts)=>{calls.push({url,method:opts.method});return {ok:true,status:200,json:async()=>response}};
+  await assert.rejects(saveBaseTransaction({...args,fetchImpl}),/隔離ブランチHEAD不明/);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].method,'GET');
+ }
+});
