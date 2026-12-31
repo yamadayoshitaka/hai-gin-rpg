@@ -866,3 +866,20 @@ test('canonical map rejects duplicate layer3 placement IDs across sectors',()=>{
  const f=fixtures();f.world.basePlacements[42].surfaceObjectPlacements[0].placementId=f.world.basePlacements[41].surfaceObjectPlacements[0].placementId;
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/第3層ID不正/);
 });
+
+test('canonical map rejects a duplicate base placement ID across sectors',()=>{
+ const f=fixtures();f.world.basePlacements[1].basePlacementId=f.world.basePlacements[0].basePlacementId;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ID不一致/);
+});
+test('canonical map rejects a missing registered surface material',()=>{
+ const f=fixtures();f.world.basePlacements[1].faces.top.materials[0].assetId='UNKNOWN_MATERIAL';
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/未登録面素材/);
+});
+test('canonical map rejects a missing third layer in a sector',()=>{
+ const f=fixtures();f.world.basePlacements[1].layerStack.pop();
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/ベース三層不正/);
+});
+test('canonical map rejects a malformed third layer placement array',()=>{
+ const f=fixtures();f.world.basePlacements[1].surfaceObjectPlacements={};
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/第3層配置配列不正/);
+});
