@@ -389,3 +389,11 @@ test('post-save branch race is not reported as a successful save',async()=>{
  assert.equal(m.calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,3);
  assert.equal(m.calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
 });
+
+test('pre-commit branch race refuses ref PATCH despite prepared blobs and tree',async()=>{
+ const f=fixtures(),m=mockGit(f,{conflict:true});
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/ブランチ更新競合/);
+ assert.equal(m.calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,2);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,0);
+ assert.equal(m.calls.filter(c=>c.path==='/git/commits'&&c.method==='POST').length,1);
+});
