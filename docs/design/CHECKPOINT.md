@@ -271,3 +271,13 @@
 - 回帰予防: `qa/dev2-restored-forest-road-contract.test.mjs` で森林3010件・登録ID・ガードレール衝突ID・動的描画・三人称カメラを検証 `17207915`。公開ワークフローは対象コミットの全DEV2 QA合格を必須とし、公開後のGLB・HTML・registry・2D配置JSONを照合 `4dee3103`。
 - CI: `52870444281` **SUCCESS**（復元と新規回帰テストを含む）。公開ワークフロー `52870444319` は結果未確定。公開成功と実機表示の合格は区別し、公開成果物確認まで完了とはしない。
 - 旧DEV/STAGE/PROD/MAIN/OW、別ラインのマネキン開発には変更なし。今後も正本と検証を外して表示側へハードコードしない。
+
+
+### DEV2 先祖返り抑止アーキテクチャ v1（2026-12-31）
+- 発端: 複数チャットからのDEV2差分上書きにより軽量森林、街道・ガードレール、第3層接触、泳ぎモーション、三人称カメラが先祖返り。最新復元CI `52870444281`（72件成功）、公開CI `52870444319`（成功）。
+- 正本契約: `dev2/contracts/runtime-safety-v1.json`（`10c3cc2c`、追加保護 `16340055`）、`scripts/dev2-regression-lock.mjs`（`47de964c`）。2D世界800区画・軽量森林3010件・道路105区間、登録済み森林・ガードレール・材質衝突、3つの泳ぎ系候補アクションと実クリップ、3人称カメラを照合する。正本IDと重要値はスクリプト側でも固定し、契約ファイルだけの緩和を拒否。
+- 並行統合保護: `.github/workflows/dev2-integrate.yml`（`5dd81402`）で統合前後の全回帰と正本チェック、保護ファイル差分ゼロ検査、HEAD鮮度照合、非強制push。独立モジュール取り込みでは共通マスタを上書きさせず、変更は別レビュー単位とする。
+- CI: `.github/workflows/dev2-object-master.yml`（`40d18003`）は全DEV2 push/PRで契約と全DEV2回帰を検査。`qa/dev2-ancestor-reversion-mutation.test.mjs`（`0b7df3b0`）は一時複製上で6種の先祖返りを意図的に再現し、全拒否を確認。CI `52871565619` 成功。
+- 公開: `.github/workflows/dev2-branch-publish.yml` に契約＋全テスト、公開物照合、出典SHAを適用。`scripts/dev2-release-freshness.mjs`（`64645f84`）は最新DEV2との関連コード差分を検査し、ランタイムの古い配信を拒否。文書だけの変更は誤ってキャンセルしない。
+- 変更管理: `.github/CODEOWNERS`（`7fbbf406`、追記`2b916099`）、`docs/design/DEV2-REGRESSION-PREVENTION.md`（`bf1908d8`）。旧DEV/STAGE/PROD/MAIN/OWとマネキン並行ラインには変更しない。
+- 残課題: DEV2ブランチは実測`protected:false`であり、アプリ連携ではGitHub branch ruleset書き込み手段なし。GitHub所有者がPR必須・DEV2検証チェック必須・強制push禁止／削除禁止をルール設定するまで、**直接push自体は絶対には禁止できない**。設計/公開の安全ゲートと、GitHubブランチ保護の組合せが必要。ルート`data/map-studio/objects.json`とDEV2専用registryの正本体系は別管理のため、統一は別途移行要。
