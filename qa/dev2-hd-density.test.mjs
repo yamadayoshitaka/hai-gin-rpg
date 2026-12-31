@@ -46,6 +46,8 @@ test('real 1024 PBR raster yields opaque color, normalized normal and grayscale 
    assert.equal(rough[k],rough[k+2]);
    assert.ok(rough[k]>=89&&rough[k]<=255,'roughness stays physically bounded');
    assert.ok(normal[k+2]>=128&&normal[k+2]<=255,'normal map retains positive Z');
+   const decoded=[normal[k],normal[k+1],normal[k+2]].map(channel=>2*channel/255-1);
+   assert.ok(Math.abs(Math.hypot(...decoded)-1)<.015,'normal direction must be unit length');
    varied ||= color[k]!==color[0]||color[k+1]!==color[1]||color[k+2]!==color[2];
   }
   assert.ok(varied,'HD color surface must have registered microstructure');
