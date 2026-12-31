@@ -9,6 +9,13 @@ export function createSavedAvatarRuntime({savedBases,world,segments=8}){
  return Object.freeze({
   seaLevel:terrain.seaLevel,
   supportAt:(worldX,worldZ)=>support.supportAt(worldX,worldZ),
-  advance:(state,options)=>support.advance(state,options)
+  advance:(state,options)=>support.advance(state,options),
+  // Movement remains a pure, fail-closed calculation; no unregistered-sector teleport.
+  move:(state,{dt,axisX,axisZ,speed=3,damagePerSecond=12})=>{
+   if(!state||![state.x,state.z,dt,axisX,axisZ,speed,damagePerSecond].every(n=>typeof n==='number'&&Number.isFinite(n))||dt<0||dt>0.1||speed<0||speed>100||Math.hypot(axisX,axisZ)>1+1e-9)throw Error('invalid avatar movement');
+   const worldX=state.x+axisX*speed*dt,worldZ=state.z+axisZ*speed*dt;
+   const next=support.advance(state,{dt,worldX,worldZ,damagePerSecond});
+   return {...next,x:worldX,z:worldZ};
+  }
  });
 }
