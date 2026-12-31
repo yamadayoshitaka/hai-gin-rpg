@@ -1,3 +1,7 @@
+## 2027-01-01 DEV2専用CI起動（公開ゲート未達）
+- 新設 `981425a8` / `.github/workflows/dev2-isolated-acceptance.yml`。隔離ブランチへのpushと手動実行のみ。Node 22で `qa/dev2-base-save-transaction.test.mjs` と `qa/dev2-base-map-route.test.mjs` を実行。contents:read、公開・デプロイ処理なし。
+- GitHub Actions run `52992236397` / job `canonical-regression` の起動を確認。最終成功・実ブラウザ受入は未確認。正式484/700、残216、公開禁止を維持。
+
 ## 2027-01-01 公開前の3D誤区画描画ガード（N485依存・未加算）
 - 実装 `75c309f3`: `dev2/objects/base-3d.html` の描画開始前に800区画のグリッド40×20境界・一意性を検証し、誤った区画座標の3D表示を拒否。旧2D正本や公開資産は変更しない。
 - テスト `59710a01`: `qa/dev2-base-map-route.test.mjs` に境界外・重複拒否の回帰確認を追加。
