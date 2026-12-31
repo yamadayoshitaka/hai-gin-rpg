@@ -43,6 +43,14 @@ for(const assy of items){
   for(const component of assy.components)if(component.assetId)assigned.add(component.assetId);
  }
 }
+// Map placement is authoritative for inventory visibility: never silently drop an
+// object referenced by the 800-sector base merely because its registry row is missing.
+// Missing registry entries are shown as integrity errors, never as placeable assets.
+const registeredIds=new Set(items.map(x=>x.id));
+for(const assetId of assigned){
+ if(typeof assetId!=='string'||!assetId||registeredIds.has(assetId))continue;
+ items.push({id:assetId,name:'未登録の配置参照（要修正）',status:'missing_registry',assetType:'map_placement_reference',active:false,viewerEnabled:false});
+}
 const used=x=>assigned.has(x.id);
 
 // Legacy inactive photo candidates remain auditable, but must not masquerade as reviewable assets.
@@ -75,7 +83,7 @@ function render(){
    const a=document.createElement('article'),name=document.createElement('strong');name.textContent=x.name;a.append(name);
    const detail=document.createElement('p');detail.style.cssText='font-size:13px;overflow-wrap:anywhere;color:#b9c6d1';detail.textContent=x.id;a.append(detail);
    const isPlaced=assigned.has(x.id);
-   const note=document.createElement('p');note.textContent=isPlaced?'第3層登録素材。実配置の確認は世界管理の2D区画から。':'未配置の原本・候補。登録済みでも配置許可や品質合格を意味しません。';a.append(note);
+   const note=document.createElement('p');note.textContent=x.status==='missing_registry'?'【登録不整合】マップに配置参照がありますがオブジェクトマスタに存在しません。配置許可なし。':isPlaced?'マップ配置参照あり。配置状態・第1〜3層の組み合わせは世界管理の2D区画から確認。':'未配置の原本・候補。登録済みでも配置許可や品質合格を意味しません。';a.append(note);
    if(isNaturePattern(x)&&Array.isArray(x.components)){
     const label={'ERD_GRASS_TUFT_INSTANCED_V1':'草','ERD_WILDFLOWER_INSTANCED_V1':'花','ERD_LOW_SHRUB_INSTANCED_V1':'低木','ERD_FIELD_ROCK_INSTANCED_V1':'岩'};
     const comp=document.createElement('p');comp.textContent=x.components.map(c=>(label[c.assetId]||c.assetId)+' '+Math.round(c.weight*100)+'%').join(' / ');a.append(comp);
