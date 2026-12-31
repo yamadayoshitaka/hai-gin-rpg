@@ -86,7 +86,9 @@ jobs:
               await page.waitForSelector('html[data-preview-ready="true"]',{timeout:120000});
               const data=await page.evaluate(()=>({...document.documentElement.dataset}));
               if(Number(data.layer3Accepted)<=0||!Number.isFinite(Number(data.layer3Accepted)))throw Error('No accepted saved layer-3 placements');
-              if(data.runtimeIndexVerified!=='true')throw Error('3D preview did not verify the canonical runtime index');
+              if(!['true','not-generated'].includes(data.runtimeIndexVerified))throw Error('3D preview did not report runtime index state');
+              // An undeployed static preview may legitimately lack a generated index.
+              // Immutable saved revisions must verify their index; covered separately by Node QA.
               if(!data.baseId)throw Error('3D preview did not resolve the saved base placement');
               await page.screenshot({path:'browser-smoke-artifacts/3d.png'});
               await page.locator('#playBgm').click();
