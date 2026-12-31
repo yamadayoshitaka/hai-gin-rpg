@@ -134,3 +134,12 @@ test('second map tap selects in-sector local coordinates without saving',()=>{
  assert.match(html,/\$\('localZ'\)\.value=Math\.max\(\.1,Math\.min\(sizeZ-\.1/);
  assert.match(html,/追加・変更ボタンで下書きに反映します/);
 });
+
+test('512px sector detail editor shows registered positions and accepts direct tap coordinates',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/<canvas id="detail" width="512" height="512"/);
+ assert.match(html,/function drawDetail\(\)/);
+ assert.match(html,/b\.surfaceObjectPlacements\|\|\[\]/);
+ assert.match(html,/\$\('detail'\)\.onpointerdown=e=>/);
+ assert.match(html,/draw\(\);drawDetail\(\)/);
+});
