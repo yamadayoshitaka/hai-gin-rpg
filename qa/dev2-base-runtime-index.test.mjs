@@ -98,3 +98,22 @@ test('index sector material groups cannot be silently sourced from a different c
  assert.notDeepEqual(derived,stored,'modified 2D world must invalidate committed index');
  assert.notDeepEqual(derived.sectors[0].materialIds,stored.sectors[0].materialIds);
 });
+
+test('3D index rejects duplicated base placement IDs and missing base definitions',()=>{
+ const duplicated=structuredClone(world);
+ duplicated.basePlacements[1].basePlacementId=duplicated.basePlacements[0].basePlacementId;
+ assert.throws(()=>buildRuntimeIndex(duplicated,registry,worldSha),/ベース登録ID重複・欠落/);
+ const invalid=structuredClone(world);
+ invalid.basePlacements[0].baseDefinitionId='NOT_REGISTERED';
+ assert.throws(()=>buildRuntimeIndex(invalid,registry,worldSha),/ベース登録ID重複・欠落/);
+});
+
+test('3D index rejects unknown face materials and duplicated object master IDs',()=>{
+ const invalid=structuredClone(world);
+ const first=Object.values(invalid.basePlacements[0].faces).find(f=>f.materials.length);
+ first.materials[0].assetId='UNREGISTERED_PBR';
+ assert.throws(()=>buildRuntimeIndex(invalid,registry,worldSha),/面素材登録不正/);
+ const duplicateRegistry=structuredClone(registry);
+ duplicateRegistry.items.push(structuredClone(duplicateRegistry.items[0]));
+ assert.throws(()=>buildRuntimeIndex(world,duplicateRegistry,worldSha),/登録マスタ不正/);
+});
