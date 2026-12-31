@@ -102,6 +102,15 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
+test('2D save refuses overflowing world coordinates despite finite grid inputs',()=>{
+ const f=fixtures();
+ const world=structuredClone(f.world);
+ world.basePlacements[41].geometry.gridIndex=[Number.MAX_SAFE_INTEGER,0];
+ assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/配置ワールド座標が安全範囲外/);
+ world.basePlacements[41].geometry.gridIndex=[0,Number.MAX_SAFE_INTEGER];
+ assert.throws(()=>applyOperations(world,f.registry,f.sectors,f.roads,[f.operation]),/配置ワールド座標が安全範囲外/);
+});
+
 test('canonical save rejects malformed geometry in any of 800 sectors',()=>{
  const f=fixtures();
  for(const invalid of [[-1,0],[1.5,0],[0,Number.NaN]]){
