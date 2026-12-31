@@ -68,9 +68,14 @@ export function compileSectorLayer3({base,items,assemblyDefinitions,network,terr
   })):null;
   for(let k=0;k<count;k++){
    let px,pz;
-   if(forest&&hasAnchor&&count>1){
-    // Stable sunflower spiral: no 10-fold overlapping geometry at one coordinate.
-    const angle=k*2.399963229728653,rad=size*.085*Math.sqrt((k+.5)/count);
+   if(hasAnchor&&count>1){
+    // Spread registered multi-candidate clusters instead of drawing every
+    // grass, flower or rock at precisely the same world coordinate.
+    // Forest keeps its established grove radius. Small registered foliage
+    // and rocks use a compact radius scaled to the authored placement.
+    const angle=k*2.399963229728653;
+    const radius=forest?size*.085:Math.min(size*.045,Math.max(1.5,baseScale*2.5)*Math.sqrt(count));
+    const rad=radius*Math.sqrt((k+.5)/count);
     px=Number(explicitX)+Math.cos(angle)*rad;
     pz=Number(explicitZ)+Math.sin(angle)*rad;
    }else if(groveCenters){
