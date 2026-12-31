@@ -381,3 +381,11 @@ test('saved readback HTTP failure does not report success after ref update',asyn
  assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
 });
+
+test('post-save branch race is not reported as a successful save',async()=>{
+ const f=fixtures(),m=mockGit(f,{postSaveRace:true});
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:m.mock}),/保存後に開発ブランチが更新/);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(m.calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,3);
+ assert.equal(m.calls.filter(c=>c.path.includes('?ref='+m.created)).length,2);
+});
