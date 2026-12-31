@@ -129,6 +129,18 @@ jobs:
               await page.waitForFunction(()=>document.querySelectorAll('#all-placed-bases article').length===1,{},{timeout:10000});
               const inventoryRow=await page.locator('#all-placed-bases article').first().innerText();
               if(!['第1層:','第2層:','第3層:'].every(label=>inventoryRow.includes(label)))throw Error('Canonical inventory missing explicit three-layer sector labels');
+              const continentContract=await page.evaluate(async()=>{
+                const [module,world,sectors,bindings]=await Promise.all([
+                  import('/dev2/objects/base-map-identity.mjs'),
+                  fetch('/dev2/erindor-natural-base-placements.json').then(r=>r.json()),
+                  fetch('/dev2/erindor-800-sectors.json').then(r=>r.json()),
+                  fetch('/dev2/objects/instance-audio-bindings.json').then(r=>r.json())
+                ]);
+                return module.validateErindorIdentity(world,sectors,bindings);
+              });
+              if(continentContract.continentId!=='ERINDOR_CONTINENT'||continentContract.sectorCount!==800)
+                throw Error('Continent ID is not shared with the canonical 800-sector map and audio instance');
+
               await page.screenshot({path:'browser-smoke-artifacts/registry.png'});
               await page.locator('a[href="./base-placement-2d.html"]').first().click();
               await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('読込に成功'),{},{timeout:60000});
