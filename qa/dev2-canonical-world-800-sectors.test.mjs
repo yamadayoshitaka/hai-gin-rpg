@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createCanonicalWorldSupport} from '../dev2/ui/base-canonical-world-support.mjs';
+import {createCanonicalWorldSupport,createSavedBaseWorldSupport} from '../dev2/ui/base-canonical-world-support.mjs';
 import {compileTerrainLayer} from '../dev2/ui/terrain-layer-runtime.mjs';
 const saved=JSON.parse(readFileSync(new URL('../dev2/erindor-natural-base-placements.json',import.meta.url),'utf8'));
 const plan=JSON.parse(readFileSync(new URL('../dev2/erindor-800-sectors.json',import.meta.url),'utf8'));
@@ -72,4 +72,13 @@ test('every one of 800 saved sector centers resolves to the same triangle height
   assert.ok(Number.isFinite(expected),base.sectorId);
   assert.equal(support.supportAt(x,z),expected,base.sectorId);
  }
+});
+
+test('saved-2D-to-avatar support bridge accepts complete real canonical map and fails closed on partial saves',()=>{
+ const terrain=compileTerrainLayer(saved,world,8);
+ const support=createSavedBaseWorldSupport({savedBases:saved,terrain,world});
+ const x=12*256+128,z=7*256+128;
+ assert.equal(support.supportAt(x,z),terrain.height(x,z));
+ assert.throws(()=>createSavedBaseWorldSupport({savedBases:{basePlacements:saved.basePlacements.slice(1)},terrain,world}),/sector count mismatch/);
+ assert.throws(()=>createSavedBaseWorldSupport({savedBases:saved,terrain:{seaLevel:0},world}),/compiled canonical terrain required/);
 });
