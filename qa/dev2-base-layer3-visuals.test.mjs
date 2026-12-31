@@ -47,3 +47,10 @@ test('terrain height is sampled once per site rather than once per instanced fol
  assert.match(source,/position\.set\(site\.x,siteHeights\[i\]/);
  assert.doesNotMatch(source,/position\.set\(site\.x,height\(site\.x,site\.z\)/);
 });
+
+test('deterministic foliage variants are resolved once per placement across planes',()=>{
+ assert.match(source,/const siteVariants=new Array\(batch\.length\)/);
+ assert.match(source,/siteVariants\[siteIndex\]=siteVariation\(item,site\)/);
+ assert.match(source,/const site=batch\[i\],v=siteVariants\[i\],factor=/);
+ assert.doesNotMatch(source,/const site=batch\[i\],v=siteVariation\(item,site\)/);
+});
