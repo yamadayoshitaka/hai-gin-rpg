@@ -88,3 +88,5 @@
 - **工程6追加**: `dev2/ui/sector-audio-runtime.mjs` を新設し、3D側の区画→ステージ→大陸BGM解決を統一。未登録区画/ステージ、重複ID、階層異常、ライセンス未承認を拒否。`qa/dev2-sector-audio-runtime.test.mjs` 追加。実ブラウザ再生・CI・BGM実ファイル存在確認は未完了のため工程6は「実装済み・受入未完了」。次は工程7のBGMファイル復旧に戻る。
 
 - **工程7再監査（2026-12-31）**: GitHub Contents APIで `dev2/assets/audio/battle/{forest.ogg,coast.ogg,snow.mp3}` の存在と非ゼロサイズ（3,174,513 / 4,657,629 / 4,646,747 bytes）を確認。先行記述の「BGM実ファイル不在」は現行隔離ブランチでは誤り・解消済み。`qa/dev2-bgm-assets.test.mjs` でマスタの実ファイルとライセンスフラグを検査。ブラウザ再生・公開経路・実機デコードは未検証。旧 `qa/dev2-sector-stage-audio.test.mjs` の3D解決器変更後の古い文字列検査を更新。工程7はファイル存在確認済み、受入未完了。
+
+- **工程8部分実装**: `dev2/ui/action-effect-runtime.mjs` に登録済みオブジェクトID・アクションID・イベントID・CC0実効果音を照合する独立解決器を追加。`qa/dev2-action-effect-runtime.test.mjs` に正常・未登録・非active・ライセンス不許可・BGM非干渉のテストを追加。アクション正本のID一覧との実結合、管理画面編集、3Dイベント発火、実音声再生は未完了。フィクスチャ音源と未準備の物理音源は使用しない。
