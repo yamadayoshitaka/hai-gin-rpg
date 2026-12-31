@@ -15,6 +15,5 @@ test('stage instance BGM overrides continent and nested object BGM',()=>{
 test('missing audio, parent and parent cycles fail closed',()=>{
  assert.throws(()=>createInstanceAudioResolver({tracks,instances:[{instanceId:'x',bgmId:'absent'}]}));
  assert.throws(()=>createInstanceAudioResolver({tracks,instances:[{instanceId:'x',parentInstanceId:'missing'}]}));
- const cycle=createInstanceAudioResolver({tracks,instances:[{instanceId:'a',parentInstanceId:'b'},{instanceId:'b',parentInstanceId:'a'}]});
- assert.throws(()=>cycle.bgm('a'),/cycle/);
+ assert.throws(()=>createInstanceAudioResolver({tracks,instances:[{instanceId:'a',parentInstanceId:'b'},{instanceId:'b',parentInstanceId:'a'}]}),/cycle/);
 });
