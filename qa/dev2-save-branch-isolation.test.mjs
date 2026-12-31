@@ -52,3 +52,14 @@ test('3D revision rejects invalid SHA and missing optimized index', () => {
   assert.match(viewer, /revision\|\|indexResponse\.status!==404/);
   assert.match(viewer, /保存済み最適化索引が未確認/);
 });
+
+test('save transaction does not disclose token and never force-updates refs', () => {
+  const source = readFileSync(new URL('../dev2/objects/base-save-transaction.mjs', import.meta.url), 'utf8');
+  assert.match(source, /Authorization:'Bearer '\+token/);
+  assert.match(source, /credentials:'omit'/);
+  assert.match(source, /redirect:'error'/);
+  assert.match(source, /method:'PATCH',body:\{sha:created\.sha,force:false\}/);
+  assert.match(source, /savedWorld\.sha!==worldBlob\|\|savedIndex\.sha!==indexBlob/);
+  assert.match(source, /finalHead!==created\.sha/);
+  assert.doesNotMatch(source, /(?:console\.(?:log|warn|error)|localStorage|sessionStorage|document\.cookie)\s*\(/);
+});
