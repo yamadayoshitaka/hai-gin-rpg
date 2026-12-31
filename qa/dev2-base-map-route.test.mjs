@@ -133,7 +133,8 @@ test('2D map blocks edits when 800 sector IDs or grid coordinates are duplicated
  assert.match(source,/bases\.size!==800/);
  assert.match(source,/new Set\(sectors\.map\(s=>s\.id\)\)\.size!==800/);
  assert.match(source,/byIndex\.size!==800/);
- assert.match(source,/sectors\.some\(s=>!bases\.has\(s\.id\)\)/);
+ assert.match(source,/base\.geometry\?\.gridIndex\?\.join\(','\)!==key/);
+ assert.match(source,/byIndex\.has\(key\)/);
 });
 test('3D map rejects duplicate or missing canonical sector IDs before rendering',()=>{
  const source=html('dev2/objects/base-3d.html');
@@ -151,4 +152,12 @@ test('successful 2D atomic save routes to immutable matching sector 3D preview',
  assert.match(source,/previewUrl\.searchParams\.set\('revision',result\.revision\)/);
  assert.match(source,/location\.assign\(previewUrl\.href\)/);
  assert.doesNotMatch(source,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
+});
+
+test('2D sector grid mapping rejects malformed coordinates and wrong base placement',()=>{
+ const source=html('dev2/objects/base-placement-2d.html');
+ assert.match(source,/s\.index\[0\]>=40/);
+ assert.match(source,/s\.index\[1\]>=20/);
+ assert.match(source,/区画計画の座標が重複/);
+ assert.match(source,/区画IDとベース座標が不一致/);
 });
