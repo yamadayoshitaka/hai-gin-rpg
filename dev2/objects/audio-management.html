@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV2 音源管理</title><style>body{margin:0;background:#142236;color:#f2f6fd;font:15px system-ui}main{max-width:850px;margin:auto;padding:18px}a{color:#b4e4ff}section{background:#233b52;padding:14px;border-radius:10px;margin:10px 0}button,input{padding:8px;font:inherit}button{margin:4px}p{line-height:1.5}</style>
+<main><a href="../index.html">← DEV2メニュー</a><h1>音源管理・参照検査</h1><p>登録済みのライセンス確認済み音源を直接再生します。BGMは別マスタの実ファイル照合が必要です。</p>
+<section><h2>音源参照の状態</h2><p id="audit">照合中</p></section>
+<section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
+<audio id="player" controls preload="none"></audio><p id="status" role="status"></p></main>
+<script type="module">
+const $=id=>document.getElementById(id),load=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
+try{
+const [assets,bgm]=await Promise.all([load('../audio/assets/audio-assets.json'),load('./bgm-master.json')]);
+const entries=Object.entries(assets).filter(([,v])=>v.licenseVerified===true&&v.commercialUse===true&&v.url&&v.category==='effect');
+const missing=[];
+for(const t of bgm.tracks||[]){const path=new URL(t.src,location.href);try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});if(!r.ok)missing.push(t.id+' ('+r.status+')')}catch{missing.push(t.id+' (参照不可)')}}
+$('audit').textContent=missing.length?'BGM参照不一致: '+missing.join('、')+'。実音源が未登録のためBGMの再生は未復旧。':'BGMマスタのURL検査成功（音声内容は未検証）';
+function render(){const q=$('search').value.toLowerCase(),rows=entries.filter(([id])=>id.toLowerCase().includes(q)).slice(0,60);$('items').replaceChildren();$('count').textContent=rows.length+'件表示 / 登録 '+entries.length+'件';
+for(const [id,meta] of rows){const btn=document.createElement('button');btn.textContent='▶ '+id;btn.onclick=()=>{const url=new URL('../audio/'+meta.url,location.href);$('player').src=url.href;$('player').play().then(()=>$('status').textContent='再生: '+id).catch(e=>$('status').textContent='再生失敗: '+e.message)};$('items').append(btn)}}
+$('search').oninput=render;render();
+}catch(e){$('audit').textContent='音源マスタ読込エラー: '+e.message;console.error(e)}
+</script></html>
