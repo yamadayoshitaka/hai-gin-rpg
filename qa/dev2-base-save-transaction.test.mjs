@@ -648,3 +648,31 @@ test('mixed batch rejects removal of missing placement after PBR edit without wr
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('layer3 add then update within one transaction persists final coordinates',()=>{
+ const f=fixtures();
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[f.operation,{...f.operation,type:'update_layer3_object',localX:20,localZ:22,rotationY:1.5}]);
+ const p=next.basePlacements[41].surfaceObjectPlacements.find(p=>p.placementId===f.operation.placementId);
+ assert.deepEqual([p.x,p.z,p.rotationY],[276,278,1.5]);
+ assert.equal(next.basePlacements[41].surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,f.world.basePlacements[41].surfaceObjectPlacements.length);
+});
+test('layer3 add then remove within one transaction is a no-op and save refuses Git writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'remove_layer3_object'}],fetchImpl:m.mock}),/変更なし/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('layer3 add then remove then re-add same placement ID is rejected without writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'remove_layer3_object'},f.operation],fetchImpl:m.mock}),/新規配置ID不正または重複/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('independent layer3 additions to two sectors preserve sector-specific world coordinates',()=>{
+ const f=fixtures();
+ const second={...f.operation,sectorId:'s42',basePlacementId:'b42',placementId:'ERD-EDIT-87654321-1234-1234-1234-123456789abc'};
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[f.operation,second]);
+ assert.equal(next.basePlacements[41].surfaceObjectPlacements.find(p=>p.placementId===f.operation.placementId).x,265);
+ assert.equal(next.basePlacements[42].surfaceObjectPlacements.find(p=>p.placementId===second.placementId).x,521);
+ const idx=buildRuntimeIndex(next,f.registry,'a'.repeat(40));
+ assert.equal(idx.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
+ assert.equal(idx.sectors[42].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
+});
