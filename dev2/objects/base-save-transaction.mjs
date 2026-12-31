@@ -173,5 +173,14 @@ export async function saveBaseTransaction({token,expectedWorldDigest,expectedReg
  if(latest!==head)fail('ブランチ更新競合。再読込してください。');
  const moved=await api('/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:created.sha,force:false}});
  if(moved.object?.sha!==created.sha)fail('保存コミット照合失敗');
+ // Verify both canonical files at the committed revision before reporting a successful save.
+ // The revision is immutable; this read-back is not affected by later branch pushes.
+ const [savedWorld,savedIndex]=await Promise.all([
+  api('/contents/'+WORLD_PATH+'?ref='+created.sha),
+  api('/contents/'+INDEX_PATH+'?ref='+created.sha)
+ ]);
+ if(savedWorld.sha!==worldBlob||savedIndex.sha!==indexBlob)fail('保存後の正本・3D索引照合失敗。コミット '+created.sha+' を確認してください。');
+ const finalHead=(await api('/git/ref/heads/'+BRANCH)).object?.sha;
+ if(finalHead!==created.sha)fail('保存後に開発ブランチが更新されました。最新を再読込してください。保存コミット: '+created.sha);
  return {revision:created.sha,worldBlobSha:worldBlob,indexBlobSha:indexBlob,world:next,registry};
 }
