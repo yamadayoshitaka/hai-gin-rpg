@@ -898,6 +898,176 @@
       },
       "collisionComponents": [],
       "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+    },
+    {
+      "id": "ERD_LAYER3_NATURE_PATTERN_01_V1",
+      "name": "第3層パターン1：草原と野花",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_01_V1.json",
+      "components": [
+        {
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.65
+        },
+        {
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.16
+        },
+        {
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.12
+        },
+        {
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.07
+        }
+      ],
+      "source": "DEV2 canonical layer-3 mixed nature pattern, 2D base instance; provisional shared instanced visuals"
+    },
+    {
+      "id": "ERD_LAYER3_NATURE_PATTERN_02_V1",
+      "name": "第3層パターン2：花の群生",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_02_V1.json",
+      "components": [
+        {
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.35
+        },
+        {
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.44
+        },
+        {
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.14
+        },
+        {
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.07
+        }
+      ],
+      "source": "DEV2 canonical layer-3 mixed nature pattern, 2D base instance; provisional shared instanced visuals"
+    },
+    {
+      "id": "ERD_LAYER3_NATURE_PATTERN_03_V1",
+      "name": "第3層パターン3：低木と草むら",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_03_V1.json",
+      "components": [
+        {
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.35
+        },
+        {
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.12
+        },
+        {
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.43
+        },
+        {
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.1
+        }
+      ],
+      "source": "DEV2 canonical layer-3 mixed nature pattern, 2D base instance; provisional shared instanced visuals"
+    },
+    {
+      "id": "ERD_LAYER3_NATURE_PATTERN_04_V1",
+      "name": "第3層パターン4：岩混じり草地",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_04_V1.json",
+      "components": [
+        {
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.36
+        },
+        {
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.1
+        },
+        {
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.15
+        },
+        {
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.39
+        }
+      ],
+      "source": "DEV2 canonical layer-3 mixed nature pattern, 2D base instance; provisional shared instanced visuals"
+    },
+    {
+      "id": "ERD_LAYER3_NATURE_PATTERN_05_V1",
+      "name": "第3層パターン5：自然混生",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "active": true,
+      "status": "temporary_approval",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "assetType": "composite_assy",
+      "compositeDefinition": "unified/engine/assemblies/ERD_LAYER3_NATURE_PATTERN_05_V1.json",
+      "components": [
+        {
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "weight": 0.43
+        },
+        {
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "weight": 0.22
+        },
+        {
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "weight": 0.2
+        },
+        {
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "weight": 0.15
+        }
+      ],
+      "source": "DEV2 canonical layer-3 mixed nature pattern, 2D base instance; provisional shared instanced visuals"
     }
   ]
 }
