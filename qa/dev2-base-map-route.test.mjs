@@ -148,7 +148,7 @@ test('3D map rejects duplicate or missing canonical sector IDs before rendering'
 test('successful 2D atomic save routes to immutable matching sector 3D preview',()=>{
  const source=html('dev2/objects/base-placement-2d.html');
  assert.match(source,/const result=await saveBaseTransaction\(/);
- assert.match(source,/operations\.length=0;refreshDraft\(\);\s*\/\/ Successful atomic save/);
+ assert.match(source,/operations\.length=0;saving=false;refreshDraft\(\);\s*\/\/ Successful atomic save/);
  assert.match(source,/new URL\('\.\/base-3d\.html',location\.href\)/);
  assert.match(source,/previewUrl\.searchParams\.set\('sector',savedSector\)/);
  assert.match(source,/previewUrl\.searchParams\.set\('revision',result\.revision\)/);
