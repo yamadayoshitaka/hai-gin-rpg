@@ -65,3 +65,10 @@ test('revision 3D audio master snapshots never mix with deployed master files',(
  assert.match(html,/audioMaster\('\.\.\/audio\/assets\/audio-assets\.json','dev2\/audio\/assets\/audio-assets\.json'\)/);
  assert.match(html,/audioMaster\('\.\/instance-audio-bindings\.json','dev2\/objects\/instance-audio-bindings\.json'\)/);
 });
+
+test('pagehide teardown guard is declared outside try so it remains in scope',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/let renderer,frame,scene,renderDisposed=false;\s*try\{/);
+ assert.doesNotMatch(html,/let renderPending=false,renderDisposed=false;/);
+ assert.match(html,/window.addEventListener\('pagehide',\(\)=>\{\s*renderDisposed=true;cancelAnimationFrame\(frame\)/);
+});
