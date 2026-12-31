@@ -86,6 +86,8 @@ jobs:
               await page.waitForSelector('html[data-preview-ready="true"]',{timeout:120000});
               const data=await page.evaluate(()=>({...document.documentElement.dataset}));
               if(Number(data.layer3Accepted)<=0||!Number.isFinite(Number(data.layer3Accepted)))throw Error('No accepted saved layer-3 placements');
+              if(data.runtimeIndexVerified!=='true')throw Error('3D preview did not verify the canonical runtime index');
+              if(!data.baseId)throw Error('3D preview did not resolve the saved base placement');
               await page.screenshot({path:'browser-smoke-artifacts/3d.png'});
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
               writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,errors},null,2));
