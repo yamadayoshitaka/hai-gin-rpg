@@ -45,7 +45,10 @@ for(const base of baseRecords){
  for(const p of base.surfaceObjectPlacements||[])assign(p.assetId,base.sectorId);
 }
 const roadStages=new Map(roadNetwork.stages.map(s=>[s.id,s.sectorId]));
-for(const road of roadNetwork.roads){for(const sector of [roadStages.get(road.fromStageId),roadStages.get(road.toStageId)]){assign(road.guardrailAssetId,sector);assign(road.surfaceAssetId,sector);}}
+// Derive crossed sectors from the canonical segment centerline (not just its stage endpoints).
+function intersects(a,b,minX,minZ,maxX,maxZ){let lo=0,hi=1;const dx=b.x-a.x,dz=b.z-a.z;for(const [p,q] of [[-dx,a.x-minX],[dx,maxX-a.x],[-dz,a.z-minZ],[dz,maxZ-a.z]]){if(p===0){if(q<0)return false;continue}const t=q/p;if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);if(lo>hi)return false;}return true;}
+const roadSectors=new Map();
+for(const road of roadNetwork.roads){const crossed=new Set([roadStages.get(road.fromStageId),roadStages.get(road.toStageId)].filter(Boolean));const pad=road.widthM/2;for(const base of bases.basePlacements){const [gx,gz]=base.geometry.gridIndex;const line=road.centerline;for(let i=1;i<line.length;i++)if(intersects(line[i-1],line[i],gx*256-pad,gz*256-pad,(gx+1)*256+pad,(gz+1)*256+pad)){crossed.add(base.sectorId);break;}}roadSectors.set(road.id,crossed);for(const sector of crossed){assign(road.guardrailAssetId,sector);assign(road.surfaceAssetId||'DEV2_SURFACE_ROAD_GRAVEL_V1',sector);}}
 const masterById=new Map(items.map(x=>[x.id,x]));
 // Resolve registered ASSY components transitively; cycle-safe per sector.
 for(const [id,sectors] of [...sectorsByAsset])for(const sector of sectors){
@@ -96,7 +99,7 @@ function showSectorRows(){
 }
 sectorSearch.oninput=showSectorRows;sectorDetails.ontoggle=()=>{if(sectorDetails.open)showSectorRows()};
 list.append(sectorDetails);
-const roadsDetails=document.createElement('details');const roadSummary=document.createElement('summary');roadSummary.textContent='既存街道・ガードレール：'+roadNetwork.roads.length+'区間';roadsDetails.append(roadSummary);roadsDetails.ontoggle=()=>{if(!roadsDetails.open||roadsDetails.children.length>1)return;for(const road of roadNetwork.roads){const row=document.createElement('article');row.textContent=road.id+' / 幅'+road.widthM+'m / '+road.guardrailAssetId+'（'+road.status+'）';for(const sector of new Set([roadStages.get(road.fromStageId),roadStages.get(road.toStageId)]))if(sector)row.append(link(sector,'./base-placement-2d.html?sector='+encodeURIComponent(sector)));roadsDetails.append(row)}};list.append(roadsDetails);
+const roadsDetails=document.createElement('details');const roadSummary=document.createElement('summary');roadSummary.textContent='既存街道・ガードレール：'+roadNetwork.roads.length+'区間';roadsDetails.append(roadSummary);roadsDetails.ontoggle=()=>{if(!roadsDetails.open||roadsDetails.children.length>1)return;for(const road of roadNetwork.roads){const row=document.createElement('article');row.textContent=road.id+' / 幅'+road.widthM+'m / '+road.guardrailAssetId+'（'+road.status+'）';for(const sector of roadSectors.get(road.id))if(sector)row.append(link(sector,'./base-placement-2d.html?sector='+encodeURIComponent(sector)));roadsDetails.append(row)}};list.append(roadsDetails);
 
  const sections=[
   ['エリンドル配置素材（第1〜3層・街道）',x=>assigned.has(x.id)],
