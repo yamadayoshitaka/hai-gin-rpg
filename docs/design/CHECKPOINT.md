@@ -424,3 +424,7 @@
 ## 2026-12-31 ref PATCH 409競合回帰CI待機
 - テスト `a199f30be2e482fed1c9477869615c566f9d2dec`、設計 `81ca1bcff47f9b20f1dbb53134d93914a5b46b2a`、Actions run `52979076650` は確認時点 `in_progress`。進捗408/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機は未合格。統合・本番公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 ref PATCH 409競合回帰CI合格
+- `a199f30be2e482fed1c9477869615c566f9d2dec`、Actions run `52979076650` / job `164033515577` は `completed/success`。ref PATCH 409競合時の保存失敗・読戻し中止のmock回帰1工程408→409/700。
+- 実認証保存・実WebGL・Pixel実機は未合格。統合・公開なし、旧ライン・マネキン変更なし。
