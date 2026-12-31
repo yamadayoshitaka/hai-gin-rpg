@@ -967,3 +967,11 @@ test('canonical sector plan rejects partially missing grid indices',()=>{
  f.sectors.sectors[0].index=[0,0];
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画グリッド座標欠落/);
 });
+
+test('base grid stays within 40x20 even when synthetic sector plan omits indices',()=>{
+ const f=fixtures();
+ f.world.basePlacements[41].geometry.gridIndex=[40,1];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ベース座標が40×20範囲外/);
+ f.world.basePlacements[41].geometry.gridIndex=[1,20];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画ベース座標が40×20範囲外/);
+});
