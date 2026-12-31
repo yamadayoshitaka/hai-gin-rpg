@@ -54,3 +54,31 @@ test('deterministic foliage variants are resolved once per placement across plan
  assert.match(source,/const site=batch\[i\],v=siteVariants\[i\],factor=/);
  assert.doesNotMatch(source,/const site=batch\[i\],v=siteVariation\(item,site\)/);
 });
+
+
+const registry=JSON.parse(readFileSync(new URL('../dev2/objects/registry.json',import.meta.url),'utf8'));
+const variantProfiles=[
+ ['14-01','ERD_GRASS_TUFT_INSTANCED_V1','crossed_alpha_grass_instanced_v1'],
+ ['14-02','ERD_WILDFLOWER_INSTANCED_V1','crossed_alpha_flower_instanced_v1'],
+ ['14-03','ERD_LOW_SHRUB_INSTANCED_V1','crossed_alpha_shrub_instanced_v1'],
+ ['14-04','ERD_FIELD_ROCK_INSTANCED_V1','lowpoly_rock_instanced_v1'],
+ ['14-05','ERD_FOREST_TEXTURE_CLUSTER_V1','crossed_alpha_foliage_instanced_v1']
+];
+for(const [stage,id,profile] of variantProfiles){
+ test(stage+' registered visual variants have ten distinct valid presets and deterministic placement selection',()=>{
+  const item=registry.items.find(x=>x.id===id);
+  assert.ok(item,'registered object missing: '+id);
+  assert.equal(item.renderProfile,profile);
+  assert.equal(item.visualVariants?.length,10);
+  const signatures=new Set(item.visualVariants.map(v=>JSON.stringify(v)));
+  assert.equal(signatures.size,10,'ten variants must be distinct');
+  for(const v of item.visualVariants){
+   assert.ok(Number.isFinite(v.scale)&&v.scale>0);
+   if(v.rotationY!==undefined)assert.ok(Number.isFinite(v.rotationY));
+   if(v.color!==undefined)assert.match(v.color,/^#[0-9a-f]{6}$/i);
+  }
+  assert.match(source,/function siteVariation\(item,site\)/);
+  assert.match(source,/stableIndex\(site\.placementRef,list\.length\)/);
+  assert.match(source,/siteVariants\[siteIndex\]=siteVariation\(item,site\)/);
+ });
+}
