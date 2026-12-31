@@ -126,3 +126,11 @@ test('2D sector layer-3 markers use actual saved placement coordinates with boun
  assert.match(html,/p\.z-gz\*sizeZ/);
  assert.match(html,/placements\.length>24/);
 });
+
+test('second map tap selects in-sector local coordinates without saving',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/const repeat=selected===target\.id&&lastSelectedSector===selected/);
+ assert.match(html,/\$\('localX'\)\.value=Math\.max\(\.1,Math\.min\(sizeX-\.1/);
+ assert.match(html,/\$\('localZ'\)\.value=Math\.max\(\.1,Math\.min\(sizeZ-\.1/);
+ assert.match(html,/追加・変更ボタンで下書きに反映します/);
+});
