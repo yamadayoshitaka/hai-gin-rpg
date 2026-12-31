@@ -123,6 +123,8 @@ try{
  window.addEventListener('pagehide',()=>{actionAudioClosed=true;pendingActionEvents.length=0;window.removeEventListener('dev2:action-event',handleRegisteredAction);actionAudioBridge?.dispose();},{once:true});
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderDisposed=true;cancelAnimationFrame(frame);root.dataset.previewReady='false';status.textContent='GPUコンテキスト消失。復旧を待機しています';});
+ canvas.addEventListener('webglcontextrestored',()=>{if(!document.hidden)location.reload();else status.textContent='GPU復旧済み。画面を再表示してください';});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight),false);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x142e46);
  const camera=new THREE.PerspectiveCamera(55,Math.max(1,canvas.clientWidth)/Math.max(1,canvas.clientHeight),.1,3000);
