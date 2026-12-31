@@ -42,3 +42,8 @@ test('lazy effect catalog load buffers up to eight real actions and drops events
  assert.ok(html.includes('for(const eventDetail of pendingActionEvents)'));
  assert.ok(html.includes('pendingActionEvents.length=0;actionAudioPending=null'));
 });
+
+test('3D action effects stop when hidden and stay gated until foreground',()=>{
+ assert.ok(html.includes('shouldPlay:()=>!document.hidden'));
+ assert.ok(html.includes('pendingActionEvents.length=0;actionAudioBridge?.stopAll()'));
+});
