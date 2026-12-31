@@ -62,7 +62,11 @@ export function assertCanonical(world,registry,sectors,roads) {
   if(gridCells.has(gridKey))fail('区画グリッド座標重複');
   gridCells.add(gridKey);
   if(!assets.has(b.baseDefinitionId)||!same(b.layerStack?.map(x=>x.layer),[1,2,3])||!b.layerStack[2].enabled)fail('ベース三層不正');
-  for(const f of Object.values(b.faces||{}))for(const m of f.materials||[])if(!assets.has(m.assetId))fail('未登録面素材');
+  if(!b.faces||typeof b.faces!=='object'||Array.isArray(b.faces)||!b.faces.top||!Array.isArray(b.faces.top.materials)||!b.faces.top.materials.length)fail('第2層面素材定義不正');
+  for(const f of Object.values(b.faces)){
+   if(!f||!Array.isArray(f.materials))fail('第2層面素材定義不正');
+   for(const m of f.materials)if(!m||!assets.has(m.assetId))fail('未登録面素材');
+  }
   if(b.surfaceObjectPlacements!=null&&!Array.isArray(b.surfaceObjectPlacements))fail('第3層配置配列不正');
   for(const p of b.surfaceObjectPlacements||[]){
    if(typeof p?.placementId!=='string'||!p.placementId||placementIds.has(p.placementId)||!assets.has(p.assetId))fail('第3層ID不正');
