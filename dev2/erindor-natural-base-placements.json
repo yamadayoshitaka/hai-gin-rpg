@@ -55251,6 +55251,74 @@
           ],
           "followBaseHeight": true,
           "densityRevision": "forest-10x-v1"
+        },
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0380",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 26409,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0380",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 27418,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0380",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 26409,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0380",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 25400,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
         }
       ]
     },
@@ -55351,7 +55419,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0381",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 27478,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0381",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 28487,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0381",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 27478,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0381",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 26469,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0382",
@@ -55750,6 +55887,74 @@
           "countCandidates": 10,
           "densityRevision": "forest-10x-v1",
           "placementId": "ERD-BP-0382-L3-0025"
+        },
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0382",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 28547,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0382",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 29556,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0382",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 28547,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0382",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 27538,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
         }
       ]
     },
@@ -62968,7 +63173,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0420",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 26526,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0420",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 27535,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0420",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 26526,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0420",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 25517,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0421",
@@ -63067,7 +63341,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0421",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 27595,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0421",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 28604,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0421",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 27595,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0421",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 26586,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0422",
@@ -63166,7 +63509,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0422",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 28664,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0422",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 29673,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0422",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 28664,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0422",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 27655,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0423",
@@ -70985,7 +71397,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0460",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 26643,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0460",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 27652,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0460",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 26643,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0460",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 25634,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0461",
@@ -71084,7 +71565,76 @@
           "enabled": true
         }
       ],
-      "surfaceObjectPlacements": []
+      "surfaceObjectPlacements": [
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0461",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 27712,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0461",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 28721,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0461",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 27712,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0461",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 26703,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        }
+      ]
     },
     {
       "sectorId": "ERD-L-0462",
@@ -71200,6 +71750,74 @@
           ],
           "followBaseHeight": true,
           "densityRevision": "forest-10x-v1"
+        },
+        {
+          "placementId": "ERD-L3-GRASS-ERD-L-0462",
+          "assetId": "ERD_GRASS_TUFT_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 24,
+          "seed": 28781,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-FLOWER-ERD-L-0462",
+          "assetId": "ERD_WILDFLOWER_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 10,
+          "seed": 29790,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-SHRUB-ERD-L-0462",
+          "assetId": "ERD_LOW_SHRUB_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 5,
+          "seed": 28781,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
+        },
+        {
+          "placementId": "ERD-L3-ROCK-ERD-L-0462",
+          "assetId": "ERD_FIELD_ROCK_INSTANCED_V1",
+          "type": "registered_layer3_procedural",
+          "approval": "provisional",
+          "countCandidates": 4,
+          "seed": 27772,
+          "slopeLimitDeg": 32,
+          "placementRegionUV": [
+            0.08,
+            0.08,
+            0.92,
+            0.92
+          ],
+          "followBaseHeight": true,
+          "densityRevision": "dev2-near-spawn-v1"
         }
       ]
     },
