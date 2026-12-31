@@ -4,9 +4,12 @@
 export function roadJunctions(roads){
  const segments=[];
  for(const road of roads){
+  if(typeof road?.id!=='string'||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>!p||![p.x,p.z].every(Number.isFinite)))throw Error('INVALID_JUNCTION_ROAD');
   for(let i=1;i<road.centerline.length;i++){
    const a=road.centerline[i-1],b=road.centerline[i];
-   if(Math.hypot(b.x-a.x,b.z-a.z)<.001)continue;
+   const length=Math.hypot(b.x-a.x,b.z-a.z);
+   if(!Number.isFinite(length))throw Error('INVALID_JUNCTION_SEGMENT');
+   if(length<.001)continue;
    segments.push({roadId:road.id,a,b});
   }
  }
