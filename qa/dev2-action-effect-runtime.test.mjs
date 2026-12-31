@@ -17,3 +17,11 @@ test('rejects unknown object, unknown action and unapproved sound',()=>{
  assert.throws(()=>assignActionEffect({...base,actionId:'unknown'}),/unregistered action/);
  assert.throws(()=>assignActionEffect({...base,audioId:'bad'}),/unapproved/);
 });
+
+test('action effect assignment refuses malformed master and invalid target',()=>{
+ const args={bindings,objectId:'rock',actionId:'break',event:'impact',audioId:'hit',registry,assets,registeredActionIds:['break']};
+ assert.throws(()=>assignActionEffect({...args,bindings:{}}),/invalid action bindings/);
+ assert.throws(()=>assignActionEffect({...args,bindings:null}),/invalid action bindings/);
+ assert.throws(()=>assignActionEffect({...args,objectId:''}),/invalid action target|unregistered/);
+ assert.equal(bindings.actionBindings.length,0);
+});
