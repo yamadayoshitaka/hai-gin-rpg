@@ -296,3 +296,16 @@ test('Git blob SHA mismatch aborts before tree, commit and branch update',async(
  await assert.rejects(saveBaseTransaction(args),/Git blob SHA不一致/);
  assert.equal(calls.filter(c=>c.path==='/git/trees'||c.path==='/git/commits'||c.method==='PATCH').length,0);
 });
+
+test('Git tree SHA corruption aborts before commit and ref mutation',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(path==='/git/trees')return {ok:true,status:200,json:async()=>({sha:'invalid-tree-sha'})};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock}),/Git tree SHA不正/);
+ assert.equal(calls.filter(c=>c.path==='/git/commits'||c.method==='PATCH').length,0);
+ assert.equal(calls.filter(c=>c.path==='/git/trees').length,1);
+});
