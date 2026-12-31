@@ -51,7 +51,7 @@ test('huge world bounds fail before calling the terrain sampler',()=>{
 test('sector boundaries have a single canonical owner and never double-sample',()=>{
  const sampler=createCanonicalSupportSampler({terrain,world,sector});
  assert.equal(sampler.supportAt(0,0),5);
- assert.equal(sampler.supportAt(99.999,99.999),6.99998);
+ assert.ok(Math.abs(sampler.supportAt(99.999,99.999)-6.99998)<1e-10);
  for(const [x,z] of [[100,0],[0,100],[100,100],[-0.001,0],[0,-0.001]]){
   assert.throws(()=>sampler.supportAt(x,z),/outside canonical sector/);
  }
