@@ -130,3 +130,12 @@
 - **3DビューアBGM競合修正**: `dev2/objects/base-3d.html` に世代番号による遅延再生抑止、停止・pagehide時のリソース解放、承認済み音源パス検査、音量0.65を追加（`1e0c3ec0`）。`qa/dev2-3d-bgm-lifecycle.test.mjs` にHTML内JS構文と中断ガードの回帰検査追加（`2693c1da`）。CI・ブラウザ・Androidでの実動作は未確認。
 
 - **現行BGM正本のCI検証**: `qa/dev2-active-bgm-media.test.mjs` を追加（`701df702`）。`bgm-master.json` の各BGMが承認済みライセンスと実音声ヘッダーを持ち、`instance-audio-bindings.json` の大陸・ステージ参照がマスタに存在するか検査。CI実行結果・実聴・実機は未確認。
+
+
+## 2026-12-31 CI復旧・保存競合回帰（隔離開発のみ）
+
+- 隔離ブランチ `dev2-base-editor-20261231` の検証対象SHA `72a4d2b445e13bbfad92bb78b826f9c0720e7cdd`。PR #1216はDraftのまま、`dev2`へ未マージ・公開未実施。
+- `efeabd28` でGitHub保存モックの不変コミット再読込と更新後HEADを修正。`034fae9c` で保存済み正本・派生索引のSHA照合と最終HEAD照合をテストで明示。`72a4d2b4` で保存直後の並行更新を成功と誤認しない回帰テストを追加。変更はQAのみで、正本・道路・森林・マネキンには非接触。
+- 当該SHAのCI全件成功：base map isolated QA run `52927694556`（audit/syntax success）、isolated editor QA run `52927694734`（dev2-qa/chromium-smoke success）、PR側同QA run `52927699856`（dev2-qa/chromium-smoke success）、object master verification run `52927699928`（verify success）。
+- **合格範囲**：自動回帰・構文・Chromium smoke・マスタ検査。**未合格**：GitHub認証付き2D実保存、保存コミットからの3D実表示・索引照合のE2E、HD PBR実機画質、第3層3倍密度の正式承認と保存、物理・音源・Android実機性能、公開SHA一致。自動QA成功を35工程の正式完了へ換算しない。
+- 次工程：認証付き隔離保存のE2Eを安全に検証→同一SHAの3D確認→写実品質と性能・物理・音源ゲート。正式公開条件が揃うまでPRをマージしない。
