@@ -455,3 +455,12 @@ test('multi-operation save is all-or-nothing when a later placement is invalid',
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(m.blobs.size,0);
 });
+
+test('batch rejects duplicate placement IDs across different sectors without Git writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const other={...f.operation,sectorId:'s42',basePlacementId:'b42'};
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,other],fetchImpl:m.mock}),/重複/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+ assert.equal(f.world.basePlacements[42].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
