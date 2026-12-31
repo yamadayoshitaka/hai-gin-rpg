@@ -1,0 +1,60 @@
+{
+  "geometry": {
+    "ContinuousBody": {
+      "min_area_ratio": 0.9192855988912643,
+      "reversals": 0,
+      "max_displacement_mm": 0.31845569329742646
+    },
+    "Eyeball_L": {
+      "min_area_ratio": 0.8582580997933464,
+      "reversals": 0,
+      "max_displacement_mm": 0.2510769146082535
+    },
+    "Eyeball_R": {
+      "min_area_ratio": 0.926393744975991,
+      "reversals": 0,
+      "max_displacement_mm": 0.20224892897923388
+    },
+    "Hair_R9_fringe_L": {
+      "min_area_ratio": 0.9864071764851402,
+      "reversals": 0,
+      "max_displacement_mm": 0.30776092899031937
+    },
+    "Hair_R9_fringe_R": {
+      "min_area_ratio": 0.9689833577420266,
+      "reversals": 0,
+      "max_displacement_mm": 0.991430482827127
+    },
+    "Lashes_lower_L": {
+      "min_area_ratio": 0.9999978085994967,
+      "reversals": 0,
+      "max_displacement_mm": 0.3102267734089616
+    },
+    "Lashes_lower_R": {
+      "min_area_ratio": 0.9999993695566015,
+      "reversals": 0,
+      "max_displacement_mm": 0.13397776187955257
+    },
+    "Lashes_upper_L": {
+      "min_area_ratio": 0.9999983458499168,
+      "reversals": 0,
+      "max_displacement_mm": 0.3290135879443193
+    },
+    "Lashes_upper_R": {
+      "min_area_ratio": 0.9999990854843116,
+      "reversals": 0,
+      "max_displacement_mm": 0.29616510966227677
+    }
+  },
+  "contact": {
+    "new_distal_contact_pairs": 0,
+    "new_head_or_same_strand_pairs": 0
+  },
+  "oral": {
+    "coarse": {},
+    "fine": {},
+    "holes": []
+  },
+  "new_contact_pass": true,
+  "oral_pass": true
+}

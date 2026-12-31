@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SILVER REIGN DEV2 | 顔回帰ビューア</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#101721;--panel:#172330;--line:#34495d;--muted:#b3c2d1;--accent:#8ecfda;--ink:#edf6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{padding:15px max(14px,calc((100vw - 1440px)/2));display:flex;align-items:center;gap:18px;justify-content:space-between;border-bottom:1px solid var(--line)}h1{font-size:clamp(18px,3vw,26px);margin:0}h2{font-size:15px;margin:0 0 8px}a{color:var(--accent)}main{max-width:1440px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px}.panel{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}.wide{grid-column:1/-1}.status{padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);overflow-wrap:anywhere}.status[data-error=true]{color:#ffd2bf;border-color:#b86a4a}.muted,small{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}button,.button,select,input[type=file]{font:inherit;min-height:43px;color:var(--ink);padding:8px 11px;background:#263b4c;border:1px solid #4a657d;border-radius:8px;text-decoration:none}button,.button{cursor:pointer}button.primary{background:#90d5da;color:#102a30;font-weight:750;border-color:#90d5da}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c3f5ff;outline-offset:2px}input[type=file]{width:100%}label{display:block;margin:8px 0}.image-stage,.model-stage{background:#0a111b;border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center}.image-stage{aspect-ratio:1;width:100%;max-height:65vh}.image-stage canvas{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:1;touch-action:none}.model-stage{height:clamp(300px,56vh,700px)}.model-stage canvas{width:100%;height:100%;touch-action:none;display:block}.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);pointer-events:none}.placeholder[hidden]{display:none}.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.chips button{font-size:12px;padding:7px 3px;min-height:38px}.chips button[aria-pressed=true]{outline:2px solid var(--accent);background:#29465b}.chips button[data-complete=true]::after{content:" ✓";color:#9aeaa6}progress{width:100%;height:12px;accent-color:#89d5da}table{width:100%;border-collapse:collapse;margin-top:5px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}.ok{color:#9aeaa6}.pending{color:#f2c87d}#preview{max-width:100%;width:100%;border-radius:8px}#log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font-size:12px}#scope{margin:8px 0}#downloads a{display:inline-block;margin:3px 8px 3px 0}[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;padding:8px}.panel{padding:10px}.model-stage{height:48vh;min-height:270px}.image-stage{max-height:54vh}header{padding:10px}.chips{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><h1>顔回帰ビューア <small>DEV2 · V13</small></h1><a href="./">開発メニューへ</a></header>
+<main>
+<section class="panel wide">
+<div id="connection" class="status" role="status">計算サーバーを確認中…</div>
+<div class="toolbar" id="offline" hidden><a class="button" href="http://127.0.0.1:8765/dev2-face-regression-viewer.html">ローカル計算サーバーを開く</a><small>公開ページ単体ではPython・Blenderを起動できません。計算サーバーの起動が必要です。</small></div>
+</section>
+<section class="panel">
+<h2>1. 顔画像インポート・採寸</h2>
+<label for="image">顔画像（JPEG / PNG / WebP、16MBまで）</label>
+<input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="image-stage"><canvas id="trace" width="750" height="750" aria-label="原画・輪郭編集"></canvas><div id="referenceEmpty" class="placeholder">顔画像を選択してください</div></div>
+<div id="measureStatus" class="muted" role="status">正面・顔1人の画像を使用してください。</div>
+<div class="chips" id="parts" aria-label="部位選択"></div>
+<div class="toolbar"><button id="redraw" disabled>選択部位を描き直す</button><button id="undo" disabled>1点戻す</button><button id="closePolygon" disabled>輪郭確定</button></div>
+<small>描き直す部位を選択し、輪郭上を順にタップして確定。虹彩・瞳孔は開口で評価します。自動推定も原画と照合してください。</small>
+</section>
+<section class="panel">
+<h2>2. 生成結果・3Dビューア</h2>
+<div id="model" class="model-stage"><div id="modelEmpty" class="placeholder">回帰完了後の実GLBを表示します</div></div>
+<div class="toolbar" role="group" aria-label="3D視点"><button data-view="0" disabled>正面</button><button data-view="45" disabled>斜め</button><button data-view="90" disabled>側面</button><button data-view="180" disabled>背面</button><button id="hair" disabled aria-pressed="false">髪を隠す</button></div>
+<label for="glb">既存GLBを確認する（回帰は実行しません）</label><input id="glb" type="file" accept=".glb,model/gltf-binary">
+<div id="modelStatus" class="muted" role="status">ドラッグで回転・ピンチで拡大縮小</div>
+<div id="downloads" hidden></div>
+</section>
+<section class="panel wide">
+<h2>3. 回帰実行</h2>
+<div class="toolbar"><label for="rounds">最大回帰回数</label><select id="rounds"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select><label><input id="approve" type="checkbox"> この画像に新規回帰枠を許可（過去履歴は保持）</label><button id="run" class="primary" disabled>採寸を確定してGLB生成</button></div>
+<div id="runStatus" class="status" role="status">画像をインポートしてください。</div><progress id="progress" value="0" max="5"></progress>
+<details><summary>実行ログ</summary><pre id="log"></pre></details>
+</section>
+<section class="panel wide" id="results" hidden>
+<h2>4. 部位別一致率（実GLB投影）</h2>
+<div id="summary"></div><table><thead><tr><th>部位</th><th>回帰前</th><th>回帰後</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="scope" class="muted">対象は目開口・虹彩・瞳孔・可視額の2D輪郭IoU。鼻・口・全体写実度・不可視奥行き・RGBテクスチャの一致率ではありません。正式品質承認ではありません。</p>
+<img id="preview" alt="原画輪郭と実GLB投影輪郭の比較">
+</section>
+</main><script type="module" src="./dev2-face-regression-viewer.js"></script></body></html>

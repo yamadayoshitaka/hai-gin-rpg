@@ -1,0 +1,166 @@
+{
+  "test": "synthetic GLB-derived target; no original portrait used",
+  "result": "pass",
+  "http_upload": true,
+  "authorization_rejected": true,
+  "duplicate_rejected": true,
+  "actual_glb_download_sha256": "68122090d49af7c361808e41417ada7080c6ba41e85a1ab9aa611a888596896f",
+  "source_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+  "receipt": {
+    "source_sha256": "9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c",
+    "reference_sha256": "044fe06292e88e753b0675f56c962c57b2af08b0636b5081edcfc74ce6843fb8",
+    "glb_sha256": "68122090d49af7c361808e41417ada7080c6ba41e85a1ab9aa611a888596896f",
+    "editable_sha256": "a3b33e2c8b97019f176b77c301249f23e6b29739f15707e3983f7bcf9470eadf",
+    "rounds_used": 1,
+    "rounds_cap": 1,
+    "candidate_counts": [
+      96
+    ],
+    "baseline": {
+      "visible_iou": {
+        "forehead": 0.8923120832771757,
+        "eye_L": 0.92880978865406,
+        "iris_L": 0.9365237620471918,
+        "pupil_L": 0.7424242424242424,
+        "eye_R": 0.9635237439779766,
+        "iris_R": 0.9568614130434783,
+        "pupil_R": 0.735820895522388
+      },
+      "hair_hidden_eye_iou": {
+        "eye_L": 0.928936264712414,
+        "iris_L": 0.9365237620471918,
+        "pupil_L": 0.7424242424242424,
+        "eye_R": 0.9635237439779766,
+        "iris_R": 0.9568614130434783,
+        "pupil_R": 0.735820895522388
+      },
+      "target_sample_count": {
+        "eye_R": 340,
+        "eye_L": 338,
+        "iris_R": 209,
+        "iris_L": 209,
+        "pupil_R": 213,
+        "pupil_L": 185,
+        "forehead": 1496
+      },
+      "target_scope": "visible reference; hidden roots/depth not measured; iris and pupil clipped to visible aperture",
+      "eye_mean": {
+        "L": 0.8692525977084982,
+        "R": 0.8854020175146143
+      },
+      "all_7_mean": 0.8794679898495019,
+      "boundary": {
+        "eye_R": {
+          "mean_symmetric_edge_error_source_px": 0.23462083925630234,
+          "boundary_within_2px": 1.0
+        },
+        "eye_L": {
+          "mean_symmetric_edge_error_source_px": 0.45937141821180194,
+          "boundary_within_2px": 1.0
+        },
+        "iris_R": {
+          "mean_symmetric_edge_error_source_px": 0.29700128270752113,
+          "boundary_within_2px": 1.0
+        },
+        "iris_L": {
+          "mean_symmetric_edge_error_source_px": 0.4368939602304545,
+          "boundary_within_2px": 1.0
+        },
+        "pupil_R": {
+          "mean_symmetric_edge_error_source_px": 0.7076721616865852,
+          "boundary_within_2px": 0.9601990049751243
+        },
+        "pupil_L": {
+          "mean_symmetric_edge_error_source_px": 0.7610462459145964,
+          "boundary_within_2px": 0.9596774193548387
+        },
+        "forehead": {
+          "mean_symmetric_edge_error_source_px": 4.655337766151736,
+          "boundary_within_2px": 0.4595867120062778
+        }
+      }
+    },
+    "metrics": {
+      "visible_iou": {
+        "forehead": 0.8930729819329664,
+        "eye_L": 0.9544737435203967,
+        "iris_L": 0.9565798263193053,
+        "pupil_L": 0.7383512544802867,
+        "eye_R": 0.9740078904618241,
+        "iris_R": 0.9712205270457698,
+        "pupil_R": 0.7557781201848999
+      },
+      "hair_hidden_eye_iou": {
+        "eye_L": 0.9553853086976115,
+        "iris_L": 0.9565798263193053,
+        "pupil_L": 0.7383512544802867,
+        "eye_R": 0.9740078904618241,
+        "iris_R": 0.9712205270457698,
+        "pupil_R": 0.7557781201848999
+      },
+      "target_sample_count": {
+        "eye_R": 340,
+        "eye_L": 338,
+        "iris_R": 209,
+        "iris_L": 209,
+        "pupil_R": 213,
+        "pupil_L": 185,
+        "forehead": 1496
+      },
+      "target_scope": "visible reference; hidden roots/depth not measured; iris and pupil clipped to visible aperture",
+      "eye_mean": {
+        "L": 0.8831349414399963,
+        "R": 0.9003355125641646
+      },
+      "all_7_mean": 0.8919263348493498,
+      "boundary": {
+        "eye_R": {
+          "mean_symmetric_edge_error_source_px": 0.1665322544588138,
+          "boundary_within_2px": 1.0
+        },
+        "eye_L": {
+          "mean_symmetric_edge_error_source_px": 0.3042454780048487,
+          "boundary_within_2px": 1.0
+        },
+        "iris_R": {
+          "mean_symmetric_edge_error_source_px": 0.19269174751702856,
+          "boundary_within_2px": 1.0
+        },
+        "iris_L": {
+          "mean_symmetric_edge_error_source_px": 0.30924294879050085,
+          "boundary_within_2px": 1.0
+        },
+        "pupil_R": {
+          "mean_symmetric_edge_error_source_px": 0.6553766291785703,
+          "boundary_within_2px": 0.959079283887468
+        },
+        "pupil_L": {
+          "mean_symmetric_edge_error_source_px": 0.7472353326559703,
+          "boundary_within_2px": 0.942643391521197
+        },
+        "forehead": {
+          "mean_symmetric_edge_error_source_px": 4.660858078862327,
+          "boundary_within_2px": 0.46357106208311954
+        }
+      }
+    },
+    "review_bytes": 29354576,
+    "review_equivalence": {
+      "passed": true,
+      "mesh_count": 47,
+      "effective_position_normal_tangent_max_abs_error": 0,
+      "matching_base_attribute_streams": 201,
+      "matching_image_hashes": 10,
+      "materials_textures_indices_nodes_skin_match": true,
+      "source_candidates": [
+        "a3b33e2c8b97019f176b77c301249f23e6b29739f15707e3983f7bcf9470eadf",
+        "68122090d49af7c361808e41417ada7080c6ba41e85a1ab9aa611a888596896f"
+      ],
+      "scope": "effective base/active morph geometry and material equivalence at tested profile, not future morph endpoint equivalence"
+    },
+    "all_visible_parts_90": false,
+    "quality_approved": false,
+    "scope": "V13 eyes/iris/pupil/visible forehead only; not whole face likeness; occluded anatomy, nose, mouth and RGB not optimized",
+    "warning": null
+  }
+}
