@@ -7,7 +7,7 @@
 <a href="./registry.html">← 新オブジェクト一覧</a>
 <h1>エリンドル — 共通ベース2D配置</h1>
 <p>現在の800区画の共通ベースを読み込みます。第1層形状・第2層表面・第3層配置はマップ正本から表示します。未保存の変更は3Dに反映されません。</p>
-<div class="layout"><section><h2>800区画マップ</h2><canvas id="map" width="800" height="400" aria-label="エリンドル800区画のベース配置図"></canvas><label>区画 <select id="sector"></select></label><p class="muted" id="mapInfo">読込中</p></section>
+<div class="layout"><section><h2>800区画マップ</h2><canvas id="map" width="800" height="400" aria-label="エリンドル800区画のベース配置図"></canvas><label>区画 <select id="sector"></select></label><h3>選択区画の詳細配置図</h3><canvas id="detail" width="512" height="512" aria-label="選択区画内の登録オブジェクト位置。タップで配置座標を指定"></canvas><p class="muted">区画詳細図をタップすると配置X・Z座標を設定します。黄色の点は既存・下書きの第3層配置です。</p><p class="muted" id="mapInfo">読込中</p></section>
 <section><h2 id="title">選択ベース</h2><div id="layers"></div><h3>第3層の登録配置</h3><ul id="placed"></ul><p id="audit" class="muted"></p>
 <h3>ベース配置の編集下書き</h3>
 <label>第2層・登録済み表面素材 <select id="surface"></select></label>
@@ -157,8 +157,34 @@ if(!placed.length){const li=document.createElement('li');li.textContent='配置�
 $('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
 $('preview').href='./base-3d.html?sector='+encodeURIComponent(selected)+(revision?'&revision='+encodeURIComponent(revision):'');
 $('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision:'配信済み正本')+' / 選択 '+selected;
-draw();
+draw();drawDetail();
 }
+function drawDetail(){
+ const c=$('detail'),d=c.getContext('2d'),b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
+ d.clearRect(0,0,512,512);d.fillStyle='#264a5b';d.fillRect(0,0,512,512);
+ d.strokeStyle='#527286';d.lineWidth=1;
+ for(let n=1;n<8;n++){const p=n*64;d.beginPath();d.moveTo(p,0);d.lineTo(p,512);d.moveTo(0,p);d.lineTo(512,p);d.stroke()}
+ d.fillStyle='#f3dd96';
+ for(const p of b.surfaceObjectPlacements||[]){
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+  const x=(p.x-gx*sx)/sx*512,z=(p.z-gz*sz)/sz*512;
+  if(x<0||x>512||z<0||z>512)continue;
+  d.beginPath();d.arc(x,z,Math.max(2,Math.min(7,2+Math.log2(p.countCandidates||1))),0,Math.PI*2);d.fill();
+ }
+ const x=Number($('localX').value),z=Number($('localZ').value);
+ if(Number.isFinite(x)&&Number.isFinite(z)){
+  d.strokeStyle='#ff9382';d.lineWidth=2;const px=x/sx*512,pz=z/sz*512;
+  d.beginPath();d.moveTo(px-9,pz);d.lineTo(px+9,pz);d.moveTo(px,pz-9);d.lineTo(px,pz+9);d.stroke();
+ }
+}
+$('detail').onpointerdown=e=>{
+ if(saving)return;
+ const r=$('detail').getBoundingClientRect(),b=draftBases.get(selected),[sx,sz]=b.geometry.sizeM;
+ $('localX').value=Math.max(.1,Math.min(sx-.1,(e.clientX-r.left)/r.width*sx)).toFixed(1);
+ $('localZ').value=Math.max(.1,Math.min(sz-.1,(e.clientY-r.top)/r.height*sz)).toFixed(1);
+ drawDetail();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加・変更で下書きに反映します。';
+};
+for(const id of ['localX','localZ'])$(id).addEventListener('input',drawDetail);
 $('sector').onchange=e=>{selected=e.target.value;render()};
 $('map').onpointerdown=e=>{
  const r=$('map').getBoundingClientRect(),gridX=(e.clientX-r.left)/r.width*40,gridZ=(e.clientY-r.top)/r.height*20;
