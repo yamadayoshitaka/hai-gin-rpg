@@ -744,3 +744,27 @@ test('500 operations with invalid final layer3 coordinate abort before Git write
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('batch rejects a mismatched base placement ID after valid PBR edit with zero writes',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,basePlacementId:'b42'}],fetchImpl:m.mock}),/区画またはベースID/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('batch rejects layer3 update with mismatched asset ID after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'update_layer3_object',assetId:'PBR'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
+test('batch rejects layer3 removal with mismatched asset ID after valid addition',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'remove_layer3_object',assetId:'PBR'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('batch rejects edit of another sector placement ID after valid PBR edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},{...f.operation,type:'update_layer3_object',placementId:'forest42',assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1'}],fetchImpl:m.mock}),/既存保護配置/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
