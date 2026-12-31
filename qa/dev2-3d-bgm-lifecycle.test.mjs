@@ -57,3 +57,11 @@ test('static 3D sector review renders on demand, not every animation frame while
  assert.match(html,/if\(!renderDisposed&&!document.hidden\)renderer.render\(scene,camera\)/);
  assert.doesNotMatch(html,/function render\(\)\{frame=requestAnimationFrame\(render\)/);
 });
+
+test('revision 3D audio master snapshots never mix with deployed master files',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/const audioMaster=\(local,path\)=>revision\?load\(rawPath\(path\)\):load\(local\)/);
+ assert.match(html,/audioMaster\('\.\/bgm-master\.json','dev2\/objects\/bgm-master\.json'\)/);
+ assert.match(html,/audioMaster\('\.\.\/audio\/assets\/audio-assets\.json','dev2\/audio\/assets\/audio-assets\.json'\)/);
+ assert.match(html,/audioMaster\('\.\/instance-audio-bindings\.json','dev2\/objects\/instance-audio-bindings\.json'\)/);
+});
