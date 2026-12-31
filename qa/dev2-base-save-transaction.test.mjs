@@ -410,3 +410,14 @@ test('unavailable final HEAD verification never returns successful save',async()
  assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(calls.filter(c=>c.path==='/git/ref/heads/'+BRANCH).length,3);
 });
+
+test('immutable 3D revision reader rejects invalid revision and unregistered paths before network',async()=>{
+ let requests=0;const forbidden=async()=>{requests++;throw Error('unexpected network');};
+ for(const revision of ['', '../main', 'A'.repeat(40), 'a'.repeat(39), 'a'.repeat(41), 'a'.repeat(40)+'?ref=main']){
+  await assert.rejects(readRevisionJSON(revision,WORLD_PATH,forbidden),/不正な参照/);
+ }
+ for(const path of ['../secrets','dev2/objects/../../README.md','dev2/objects/unregistered.glb','https://example.com/a',WORLD_PATH+'?raw=true']){
+  await assert.rejects(readRevisionJSON('a'.repeat(40),path,forbidden),/不正な参照/);
+ }
+ assert.equal(requests,0);
+});
