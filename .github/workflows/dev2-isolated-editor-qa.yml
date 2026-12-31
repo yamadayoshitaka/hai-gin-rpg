@@ -38,6 +38,32 @@ jobs:
           node --check qa/dev2-release-quality-gate.mjs
           node --check qa/dev2-release-quality-gate.test.mjs
           node --test qa/dev2-release-quality-gate.test.mjs qa/dev2-base-canonical-support-sampler.test.mjs
+  isolated-parallel-node-qa:
+    # Independent DEV2 test shards; no merge, deployment or writes.
+    if: github.event_name == 'push' && github.ref_name == 'dev2-progress-audit-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run independent DEV2 QA shard ${{ matrix.shard }} of 10
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mapfile -t tests < <(find qa -maxdepth 1 -name 'dev2-*.test.mjs' -type f | sort)
+          selected=()
+          for i in "${!tests[@]}"; do
+            if (( i % 10 == SHARD )); then selected+=("${tests[$i]}"); fi
+          done
+          if (( ${#selected[@]} )); then node --test --test-concurrency=4 "${selected[@]}"; fi
   release-premerge-gate:
     # Do not merge a partially audited map or provisional 3D materials.
     # Push builds are allowed to iterate; only integration requests are blocked.
