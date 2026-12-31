@@ -883,3 +883,20 @@ test('canonical map rejects a malformed third layer placement array',()=>{
  const f=fixtures();f.world.basePlacements[1].surfaceObjectPlacements={};
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/第3層配置配列不正/);
 });
+
+
+test('reject malformed canonical world structure in ten independent regression cases',()=>{
+ const cases=[
+  ['missing world',f=>{f.world=null}],
+  ['missing base placements',f=>{delete f.world.basePlacements}],
+  ['empty base placements',f=>{f.world.basePlacements=[]}],
+  ['duplicate sector ID',f=>{f.world.basePlacements[1].sectorId='s0'}],
+  ['duplicate base placement ID',f=>{f.world.basePlacements[1].basePlacementId='b0'}],
+  ['unknown base definition',f=>{f.world.basePlacements[1].baseDefinitionId='MISSING'}],
+  ['unknown surface material',f=>{f.world.basePlacements[1].faces.top.materials[0].assetId='MISSING'}],
+  ['duplicate placement ID',f=>{f.world.basePlacements[1].surfaceObjectPlacements.push({...f.world.basePlacements[0].surfaceObjectPlacements[0]})}],
+  ['missing road',f=>{f.roads.roads.pop()}],
+  ['unknown road stage',f=>{f.roads.roads[0].fromStageId='MISSING'}],
+ ];
+ for(const [name,mutate] of cases){const f=fixtures();mutate(f);assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),undefined,name)}
+});
