@@ -335,3 +335,16 @@ test('post-commit branch update refuses mismatched ref response',async()=>{
  assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(calls.filter(c=>c.path.includes('/contents/')&&c.path.includes('?ref=')&&c.method==='GET').length,4);
 });
+
+test('GitHub ref update conflict HTTP 409 never reports saved revision',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(opts.method==='PATCH')return {ok:false,status:409};
+  return m.mock(url,opts);
+ };
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock}),/HTTP 409.*競合/);
+ assert.equal(calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(calls.filter(c=>c.path.includes('?ref='+m.created)).length,0);
+});
