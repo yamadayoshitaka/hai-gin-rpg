@@ -3,7 +3,7 @@
 <main><a href="../index.html">← DEV2メニュー</a><h1>音源管理・参照検査</h1><p>ライセンス登録済み音源の参照と試聴を行います。実機の音質・音量・正式承認は別途検証が必要です。</p>
 <section><h2>再生</h2><audio id="player" controls preload="none"></audio><p id="status" role="status">音源を選択してください。</p></section>
 <section><h2>ステージBGM</h2><p id="audit" role="status">照合中</p><div id="stages"></div></section>
-<section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
+<section><h2>オブジェクト別音源紐付け（正本参照）</h2><p>登録オブジェクトIDを基準に音源割当を確認します。未登録の割当は作成せず、未設定と表示します。ステージBGMは従来どおり独立したフォールバックです。</p><label>オブジェクト検索 <input id="objectSearch" type="search" placeholder="tree / road / guardrail"></label><p id="objectCount"></p><div id="objectBindings"></div></section>\n<section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
 <section><h2>環境音・物理イベント</h2><p id="environment">照合中</p><p id="physics">照合中</p></section>
 </main><script type="module">
 import {createLocationBgmResolver} from '../ui/stage-bgm-resolver.mjs';
@@ -40,6 +40,29 @@ async function renderBgm(){
   b.disabled=errors.has(s.bgmId);row.append(b,label);$('stages').append(row);
  }
 }
+async function renderObjectBindings(){
+ const [registry,assets]=await Promise.all([load('objects/registry.json'),load('audio/assets/audio-assets.json')]);
+ const items=registry.items||[];
+ const known=new Set(Object.keys(assets));
+ const source=item=>{
+  const explicit=item.audioBindings||item.soundBindings||item.audioIds||[];
+  if(Array.isArray(explicit))return explicit;
+  if(explicit&&typeof explicit==='object')return Object.values(explicit).flat();
+  return [];
+ };
+ function render(){
+  const query=$('objectSearch').value.trim().toLowerCase();
+  const matching=items.filter(o=>(o.id+' '+(o.name||'')).toLowerCase().includes(query)).slice(0,100);
+  $('objectBindings').replaceChildren();
+  $('objectCount').textContent='登録オブジェクト '+items.length+'件 / 表示 '+matching.length+'件（最大100件）。音源はオブジェクトIDを正本として参照。';
+  for(const item of matching){
+   const row=document.createElement('p'),ids=source(item).map(v=>typeof v==='string'?v:v?.audioId||v?.soundId||'').filter(Boolean);
+   row.textContent=(item.name||item.id)+' ['+item.id+'] — '+(ids.length?ids.map(id=>id+(known.has(id)?'（登録済）':'（音源未登録）')).join('、'):'音源未設定');
+   $('objectBindings').append(row);
+  }
+ }
+ $('objectSearch').oninput=render;render();
+}
 async function renderEffects(){
  const assets=await load('audio/assets/audio-assets.json');
  const entries=Object.entries(assets).filter(([,v])=>eligible(v)&&v.url&&v.category==='effect');
@@ -54,7 +77,7 @@ async function renderEnvironment(){
  const ready=phys.assets.filter(a=>a.status==='ready'&&a.path).length;
  $('physics').textContent='物理イベント '+phys.assets.length+'件中、音源準備済み '+ready+'件 / 未準備 '+(phys.assets.length-ready)+'件。';
 }
-for(const [job,target] of [[renderBgm,'audit'],[renderEffects,'count'],[renderEnvironment,'environment']]){
+for(const [job,target] of [[renderBgm,'audit'],[renderObjectBindings,'objectCount'],[renderEffects,'count'],[renderEnvironment,'environment']]){
  job().catch(e=>{$(target).textContent='音源マスタ読込エラー: '+e.message;console.error(e)});
 }
 </script></html>
