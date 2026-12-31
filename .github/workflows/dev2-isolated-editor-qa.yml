@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dev2-qa:
-    if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
+    if: github.event_name == 'push' || (github.head_ref == 'dev2-base-editor-20261231' || github.head_ref == 'dev2-release-integration-20261231')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -35,7 +35,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --test --test-concurrency=4 qa/dev2-*.test.mjs
   chromium-smoke:
-    if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
+    if: github.event_name == 'push' || (github.head_ref == 'dev2-base-editor-20261231' || github.head_ref == 'dev2-release-integration-20261231')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
