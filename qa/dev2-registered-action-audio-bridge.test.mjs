@@ -17,3 +17,14 @@ test('3D action bridge plays only explicitly mapped events and disposes',async()
  emit({objectId:'ROAD_GUARDRAIL',actionId:'BREAK',event:'impact'});
  assert.equal(created.length,1);
 });
+
+test('3D bridge stops effects in background and resumes with existing listeners',async()=>{
+ const target=new EventTarget(),created=[];let visible=true;
+ const bridge=attachRegisteredActionAudio({target,registry,bindings,assets,baseUrl:'https://game.example/dev2/objects/base-3d.html',shouldPlay:()=>visible,createAudio:src=>{const p={src,play:async()=>{},pause(){this.paused=true},addEventListener(){}};created.push(p);return p}});
+ const emit=()=>{const e=new Event('dev2:action-event');Object.defineProperty(e,'detail',{value:{objectId:'ROAD_GUARDRAIL',actionId:'BREAK',event:'impact'}});target.dispatchEvent(e)};
+ emit();await Promise.resolve();assert.equal(created.length,1);
+ visible=false;bridge.stopAll();assert.equal(created[0].src,'');assert.equal(created[0].paused,true);
+ emit();assert.equal(created.length,1);
+ visible=true;emit();await Promise.resolve();assert.equal(created.length,2);
+ bridge.dispose();emit();assert.equal(created.length,2);
+});
