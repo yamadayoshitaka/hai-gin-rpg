@@ -28,13 +28,25 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: DEV2 complete automated regression suite
-        run: node --test --test-concurrency=4 qa/dev2-*.test.mjs
+      - name: DEV2 independent regression shard ${{ matrix.shard }} of 4
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mapfile -t tests < <(find qa -maxdepth 1 -name 'dev2-*.test.mjs' -type f | sort)
+          selected=()
+          for i in "${!tests[@]}"; do
+            if (( i % 4 == SHARD )); then selected+=("${tests[$i]}"); fi
+          done
+          if (( ${#selected[@]} )); then node --test --test-concurrency=4 "${selected[@]}"; fi
   syntax:
     runs-on: ubuntu-latest
     timeout-minutes: 8
