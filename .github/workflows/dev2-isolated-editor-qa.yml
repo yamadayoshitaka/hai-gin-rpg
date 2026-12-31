@@ -31,13 +31,18 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fail closed unless all 700 units, placed assets and 3D index are approved
+      - name: Reject stale integration bases before checking release quality
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          DEV2_RELEASE_PHASE=premerge node qa/dev2-release-quality-gate.mjs
+          git merge-base --is-ancestor "$BASE_SHA" HEAD || { echo 'STALE_DEV2_INTEGRATION_BASE: rebase and resolve conflicts without overwriting dev2'; exit 1; }
+      - name: Fail closed unless all 700 units, placed assets and 3D index are approved
+        run: DEV2_RELEASE_PHASE=premerge node qa/dev2-release-quality-gate.mjs
   dev2-qa:
     # Push Node QA is already covered by the 12-shard base-map workflow.
     # Keep this job for PRs so the merge gate still tests the exact PR SHA.
