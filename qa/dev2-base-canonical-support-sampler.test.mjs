@@ -29,3 +29,12 @@ test('submerged support derives sea level from canonical terrain, not decorative
  assert.equal(s.hp,0);
  assert.equal(s.dead,true);
 });
+
+test('malformed grid dimensions, index arity and coordinate overflow are rejected',()=>{
+ for(const bad of [{...world,columns:0},{...world,columns:2.5},{...world,rows:Infinity},{...world,sectorSize:1e308}]){
+  assert.throws(()=>createCanonicalSupportSampler({terrain,world:bad,sector}),/invalid canonical sector/);
+ }
+ for(const gridIndex of [[2],[2,3,4],[-1,3],[2.5,3]]){
+  assert.throws(()=>createCanonicalSupportSampler({terrain,world,sector:{geometry:{gridIndex}}}),/invalid canonical sector/);
+ }
+});
