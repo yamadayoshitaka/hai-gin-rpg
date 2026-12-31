@@ -1,0 +1,51 @@
+// Read-only, fail-closed DEV2 release gate. No merge, publish or GitHub writes.
+// The map editor and private model worker remain isolated development lines.
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+export function auditDev2Release({ledger,world,registry,roads,indexPresent=false,actualPublishedSha=null,expectedPublishedSha=null}){
+ const reasons=[];
+ const rows=[...String(ledger||'').matchAll(/^\| (\d\d)-(\d\d)-([ABCD]) \|[^\n]*?\| (完了|未監査) \|/gm)];
+ const keys=new Set(rows.map(m=>m[1]+'-'+m[2]+'-'+m[3]));
+ if(rows.length!==700||keys.size!==700)reasons.push('RELEASE_LEDGER_INCOMPLETE_SCHEMA');
+ const complete=rows.filter(m=>m[4]==='完了').length;
+ if(complete!==700)reasons.push('RELEASE_UNVERIFIED_STEPS:'+complete+'/700');
+ if(world?.basePlacements?.length!==800||new Set((world?.basePlacements||[]).map(b=>b.sectorId)).size!==800)
+  reasons.push('RELEASE_CANONICAL_SECTORS');
+ if(roads?.roads?.length!==105)reasons.push('RELEASE_CANONICAL_ROADS');
+ const items=new Map((registry?.items||[]).map(item=>[item.id,item]));
+ const placed=new Set();
+ for(const b of world?.basePlacements||[]){
+  placed.add(b.baseDefinitionId);
+  for(const face of Object.values(b.faces||{}))for(const m of face?.materials||[])placed.add(m.assetId);
+  for(const p of b.surfaceObjectPlacements||[])placed.add(p.assetId);
+ }
+ for(const id of placed){
+  const item=items.get(id);
+  if(!item||item.photorealApproved!==true||item.approved!==true||item.placementReady!==true)
+   reasons.push('RELEASE_UNAPPROVED_PLACED_ASSET:'+id);
+ }
+ if(!indexPresent)reasons.push('RELEASE_OPTIMIZATION_INDEX_MISSING');
+ if(!/^[a-f0-9]{40}$/.test(expectedPublishedSha||'')||actualPublishedSha!==expectedPublishedSha)
+  reasons.push('RELEASE_PUBLIC_SHA_UNVERIFIED');
+ return {ready:reasons.length===0,complete,total:700,placedAssetCount:placed.size,reasons};
+}
+
+const isCli=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
+if(isCli){
+ const json=path=>JSON.parse(readFileSync(path,'utf8'));
+ const indexPath='dev2/objects/base-runtime-index.json';
+ const {existsSync}=await import('node:fs');
+ const result=auditDev2Release({
+  ledger:readFileSync('docs/design/DEV2-700-WORK-LEDGER.md','utf8'),
+  world:json('dev2/erindor-natural-base-placements.json'),
+  registry:json('dev2/objects/registry.json'),
+  roads:json('dev2/erindor-stage-road-network.json'),
+  indexPresent:existsSync(indexPath),
+  expectedPublishedSha:process.env.DEV2_RELEASE_COMMIT_SHA||null,
+  actualPublishedSha:process.env.DEV2_PUBLIC_COMMIT_SHA||null
+ });
+ console.log(JSON.stringify({ready:result.ready,complete:result.complete,reasons:result.reasons.slice(0,25),suppressed:Math.max(0,result.reasons.length-25)},null,2));
+ if(!result.ready)process.exitCode=1;
+}
