@@ -14,7 +14,9 @@ export function assignInstanceBgm(bindings,instanceId,bgmId,master){
 export function assignSectorStage(bindings,sectorId,stageInstanceId,knownSectorIds){
  const next=structuredClone(bindings);
  if(!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('未登録区画');
- if(next.stages.filter(x=>x.instanceId===stageInstanceId&&x.kind==='stage').length!==1)throw Error('未登録または重複ステージ');
+ const stageMatches=next.stages.filter(x=>x.instanceId===stageInstanceId&&x.kind==='stage');
+ if(!stageMatches.length)throw Error('未登録ステージ');
+ if(stageMatches.length!==1)throw Error('重複ステージ');
  if(!next.sectorStages||typeof next.sectorStages!=='object'||Array.isArray(next.sectorStages))next.sectorStages={};
  next.sectorStages[sectorId]=stageInstanceId;
  return next;
