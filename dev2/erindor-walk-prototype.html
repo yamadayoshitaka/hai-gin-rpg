@@ -562,7 +562,27 @@ async function buildRegisteredVegetation(){
    if(!visual){
     const geometry=new THREE.IcosahedronGeometry(.65,0);
     geometry.scale(1,.58,.85);
-    const material=new THREE.MeshStandardMaterial({color:0x77776b,roughness:.96,metalness:0,flatShading:true});
+    // One tiny shared stone albedo with mineral grain; vertex tint varies
+    // per instance, without extra geometry, materials or draw calls.
+    const stoneCanvas=document.createElement('canvas');
+    stoneCanvas.width=stoneCanvas.height=128;
+    const stone=stoneCanvas.getContext('2d'),image=stone.createImageData(128,128);
+    let stoneSeed=0x7a3d8e19;
+    const stoneRand=()=>((stoneSeed=(Math.imul(stoneSeed,1664525)+1013904223)>>>0)/4294967296);
+    for(let p=0;p<128*128;p++){
+     const x=p%128,y=(p/128)|0;
+     const grain=(stoneRand()-.5)*39,vein=Math.sin(x*.16+y*.07)*7+Math.sin(x*.047-y*.13)*5;
+     const shade=114+grain+vein;
+     image.data[p*4]=Math.max(0,Math.min(255,shade+3));
+     image.data[p*4+1]=Math.max(0,Math.min(255,shade+2));
+     image.data[p*4+2]=Math.max(0,Math.min(255,shade-8));
+     image.data[p*4+3]=255;
+    }
+    stone.putImageData(image,0,0);
+    const stoneTexture=new THREE.CanvasTexture(stoneCanvas);
+    stoneTexture.colorSpace=THREE.SRGBColorSpace;
+    stoneTexture.generateMipmaps=true;stoneTexture.minFilter=THREE.LinearMipmapLinearFilter;
+    const material=new THREE.MeshStandardMaterial({map:stoneTexture,color:0xffffff,roughness:.97,metalness:0,flatShading:true});
     visual={geometry,material};
     proceduralFoliageVisuals.set(item.renderProfile,visual);
    }
@@ -573,7 +593,10 @@ async function buildRegisteredVegetation(){
     position.set(site.x,safeHeight(site.x,site.z)+.26*factor,site.z);
     rotation.setFromAxisAngle(up,site.rotationY);scale.setScalar(factor);
     matrix.compose(position,rotation,scale);mesh.setMatrixAt(i,matrix);
+    const tint=.78+((i*37%29)/29)*.35;
+    mesh.setColorAt(i,new THREE.Color().setRGB(tint,tint*.99,tint*.94));
    }
+   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.visible=false;scene.add(mesh);
    vegetationChunks.push({sx,sz,meshes:[mesh],lodMeshes:[[mesh]],isLodTree:false,detailLevel:-1});
    continue;
@@ -601,7 +624,7 @@ async function buildRegisteredVegetation(){
       ctx.quadraticCurveTo(255+(x-256)*.35,345,x,y);ctx.stroke();
      }
     }
-    const palette=isFlower?['#eed4c3','#dac4e7','#e8d9ae','#709450']:isGrass?['#385e30','#587b3c','#86a253','#a8b36b']:['#203e26','#315332','#3d673e','#50774a','#668b56','#8da66e','#2a512d'];
+    const palette=isFlower?['#6a8d47','#829b51','#56783a','#a0a96a']:isGrass?['#385e30','#587b3c','#86a253','#a8b36b','#486a35','#9fae67']:isShrub?['#254b2d','#3d6036','#537647','#718e55','#294d30','#8a9d62']:['#203e26','#315332','#3d673e','#50774a','#668b56','#8da66e','#2a512d'];
     const count=isTree?1000:isGrass?420:isFlower?170:330;
     for(let k=0;k<count;k++){
      // Three overlapping canopy lobes produce a nonrectangular outline;
@@ -613,7 +636,7 @@ async function buildRegisteredVegetation(){
      const radiusY=isTree?[139,146,126][lobe]:177;
      const a=rand()*Math.PI*2,r=Math.sqrt(rand());
      const px=centerX+Math.cos(a)*radiusX*r,py=centerY+Math.sin(a)*radiusY*r;
-     const leafLength=isTree?6+rand()*10:isGrass?11+rand()*15:6+rand()*8;
+     const leafLength=isTree?6+rand()*10:isGrass?15+rand()*23:isShrub?5+rand()*10:6+rand()*8;
      const leafWidth=isTree?2.8+rand()*5.2:isGrass?1.4+rand()*2.5:3+rand()*4;
      ctx.save();ctx.translate(px,py);ctx.rotate(a+rand()*2.2-1.1);
      ctx.fillStyle=palette[Math.floor(rand()*palette.length)];
