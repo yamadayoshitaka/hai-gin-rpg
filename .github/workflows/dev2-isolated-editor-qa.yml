@@ -111,6 +111,7 @@ jobs:
               await page.waitForSelector('html[data-preview-ready="true"]',{timeout:120000});
               const data=await page.evaluate(()=>({...document.documentElement.dataset}));
               if(Number(data.layer3Accepted)<=0||!Number.isFinite(Number(data.layer3Accepted)))throw Error('No accepted saved layer-3 placements');
+              if(Number(data.roadCount)<=0||Number(data.guardrailCount)<=0)throw Error('Canonical road or registered GLB guardrail disappeared from the 3D sector');
               if(!['true','not-generated'].includes(data.runtimeIndexVerified))throw Error('3D preview did not report runtime index state');
               // An undeployed static preview may legitimately lack a generated index.
               // Immutable saved revisions must verify their index; covered separately by Node QA.
