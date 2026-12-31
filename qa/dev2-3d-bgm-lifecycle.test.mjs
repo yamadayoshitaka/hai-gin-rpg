@@ -22,7 +22,7 @@ test('3D BGM has cancellation and strict registered path guard',()=>{
 
 test('3D action audio does not repeatedly fetch empty bindings',()=>{
  assert.ok(html.includes('actionAudioUnavailable=false'));
- assert.ok(html.includes('actionAudioUnavailable||actionAudioBridge'));
+ assert.ok(html.includes('actionAudioClosed||actionAudioUnavailable||actionAudioBridge'));
  assert.ok(html.includes('actionAudioUnavailable=true;return'));
  assert.ok(html.includes('actionAudioBridge?.dispose()'));
 });
