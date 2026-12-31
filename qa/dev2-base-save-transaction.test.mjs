@@ -676,3 +676,34 @@ test('independent layer3 additions to two sectors preserve sector-specific world
  assert.equal(idx.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
  assert.equal(idx.sectors[42].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
 });
+
+test('PBR surface edit followed by identical PBR edit remains one canonical material',()=>{
+ const f=fixtures(),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[op,op]);
+ assert.equal(next.basePlacements[41].faces.top.materials.length,1);
+ assert.equal(next.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
+});
+test('PBR surface edit followed by another sector edit leaves other sectors unchanged',()=>{
+ const f=fixtures(),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[op,{...op,sectorId:'s42',basePlacementId:'b42'}]);
+ assert.equal(next.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ assert.equal(next.basePlacements[42].faces.top.materials[0].assetId,'PBR');
+ assert.equal(next.basePlacements[43].faces.top.materials[0].assetId,'ORIGINAL');
+ assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+});
+test('layer3 add and update to same coordinates preserves a single placement',()=>{
+ const f=fixtures();
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[f.operation,{...f.operation,type:'update_layer3_object'}]);
+ assert.equal(next.basePlacements[41].surfaceObjectPlacements.filter(p=>p.placementId===f.operation.placementId).length,1);
+ assert.equal(next.basePlacements[41].surfaceObjectPlacements.find(p=>p.placementId===f.operation.placementId).x,265);
+});
+test('PBR edit followed by layer3 add then remove persists only the PBR edit',()=>{
+ const f=fixtures(),op={...f.operation,type:'set_layer2_surface',assetId:'PBR'};
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,[op,f.operation,{...f.operation,type:'remove_layer3_object'}]);
+ assert.equal(next.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ assert.equal(next.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+ const idx=buildRuntimeIndex(next,f.registry,'a'.repeat(40));
+ assert.ok(idx.sectors[41].materialIds.includes('PBR'));
+ assert.equal(idx.sectors[41].groups.some(g=>g.assetId==='GRASS'),false);
+});
