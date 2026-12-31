@@ -475,3 +475,15 @@ test('500 valid placements in one batch preserve existing 3010 forest placements
  assert.equal(buildRuntimeIndex(next,f.registry,'a'.repeat(40)).sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,500);
  assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.length,sector.surfaceObjectPlacements.length-500);
 });
+
+test('maximum 500-operation transaction persists derived index and exact forest count',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const operations=Array.from({length:500},(_,i)=>({...f.operation,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-5678-5678-5678-123456789abc',localX:1+i%250,localZ:2+Math.floor(i/250)}));
+ const result=await saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations,fetchImpl:m.mock});
+ const saved=JSON.parse(m.blobs.get(result.worldBlobSha)),index=JSON.parse(m.blobs.get(result.indexBlobSha));
+ assert.equal(result.revision,m.created);
+ assert.equal(saved.basePlacements[41].surfaceObjectPlacements.filter(p=>p.assetId==='GRASS').length,500);
+ assert.equal(index.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,500);
+ assert.equal(saved.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+});
