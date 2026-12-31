@@ -9,6 +9,7 @@ const allowed=[
  /^src\/dev2\/object-master\.mjs$/,
  /^qa\/dev2-[\w.-]+\.test\.mjs$/,
  /^qa\/dev2-isolated-scope-gate\.mjs$/,
+ /^qa\/dev2-(?:release-quality-gate|map-dependency-gate)\.mjs$/,
  /^\.github\/workflows\/dev2-(?:base-map-isolated-qa|isolated-editor-qa)\.yml$/,
  /^docs\/design\/(?:DEV2-700-WORK-LEDGER|DETAIL-DESIGN|CHECKPOINT)\.md$/,
  /^data\/map-studio\/objects\.json$/
