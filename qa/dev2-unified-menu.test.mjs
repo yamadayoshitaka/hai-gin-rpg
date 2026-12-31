@@ -8,16 +8,17 @@ const entry = path.join(root, 'dev2/index.html');
 const html = readFileSync(entry, 'utf8');
 const hrefs = [...html.matchAll(/<a\s+href="(\.\/[^"]+)"/g)].map(m => m[1]);
 
-test('DEV2 menu is the single entry for world, 3D and mannequin', () => {
+test('DEV2 menu routes base placement through inventory and protects mannequin', () => {
   for (const required of [
-    './world-management.html',
-    './erindor-walk-prototype.html',
     './objects/registry.html',
+    './objects/audio-management.html',
     './character-model-creator.html'
   ]) {
     assert.equal(hrefs.filter(h => h === required).length, 1, required + ' must appear once');
   }
   assert.equal(hrefs.length, new Set(hrefs).size, 'duplicate menu destinations');
+  assert.ok(!hrefs.includes('./erindor-walk-prototype.html'));
+  assert.ok(!hrefs.includes('./world-management.html'));
 });
 
 test('every DEV2 menu target exists in the DEV2 release directory', () => {

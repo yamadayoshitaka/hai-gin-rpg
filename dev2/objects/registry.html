@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>ここは配置素材の原本を確認する場所です。地形ベースに第2・第3層を重ねた完成状態は、世界管理から2D区画を選んで確認してください。</p><p><a href="../world-management.html">世界管理 → エリンドル → 2D区画選択 → 3Dで確認</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><section aria-labelledby="catalog-heading" hidden><h2 id="catalog-heading">エリンドル制作台帳・検査導線</h2><p id="catalogStatus" role="status">制作台帳を読込中</p><div id="catalogTree"></div><details><summary>地表PBR試作</summary><div id="pbrPrototypes"></div></details><details><summary>植生の旧検査候補（配置不可）</summary><div id="legacyReview"></div></details><details><summary>人物・モンスター／環境管理</summary><div id="relatedMasters"><a href="../action-management.html?profile=test">登録人物のアクション検査</a><br><a href="../environment-management.html">季節・天候・背景を設定</a></div></details><p><a href="../world-management.html">エリンドル世界管理へ</a> ／ <a href="../road-draft-editor.html">街道2D下書きへ（正式配置ではない）</a></p></section><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>現在のエリンドルマップを正本として、全登録素材と配置参照を確認します。2Dは共通ベースの配置を扱い、3Dは保存済みベースを読み込みます。</p><p><a href="./base-placement-2d.html">エリンドル800区画：共通ベース2D配置 → 保存済み3D読込</a></p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><section aria-labelledby="catalog-heading" hidden><h2 id="catalog-heading">エリンドル制作台帳・検査導線</h2><p id="catalogStatus" role="status">制作台帳を読込中</p><div id="catalogTree"></div><details><summary>地表PBR試作</summary><div id="pbrPrototypes"></div></details><details><summary>植生の旧検査候補（配置不可）</summary><div id="legacyReview"></div></details><details><summary>人物・モンスター／環境管理</summary><div id="relatedMasters"><a href="../action-management.html?profile=test">登録人物のアクション検査</a><br><a href="../environment-management.html">季節・天候・背景を設定</a></div></details><p><a href="./base-placement-2d.html">エリンドル世界管理へ</a> ／ <a href="../road-draft-editor.html">街道2D下書きへ（正式配置ではない）</a></p></section><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
@@ -31,17 +31,28 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // Never list procedural assets, assemblies, PBR-only surfaces, or catalog-only entries as GLBs.
 // Display the registered source objects, including procedural layer-3 assets
 // and registered ASSY presets; GLB is not a prerequisite for an instanced object.
-const items=data.items.filter(x=>valid(x)).map(x=>({...x,name:displayName(x)}));
+const items=data.items.map(x=>({...x,name:displayName(x)}));
 const assigned=new Set();
-try{
- const bases=await fetchTimeout('../erindor-natural-base-placements.json',18000);
- for(const base of bases.basePlacements||[])for(const p of base.surfaceObjectPlacements||[])assigned.add(p.assetId);
-}catch(e){console.warn('2D配置の参照が取れないため、登録状態を基準に表示します',e);}
-// An ASSY registered on a 2D base also uses its registered components.
-for(const assy of items){
- if(assigned.has(assy.id)&&Array.isArray(assy.components)){
-  for(const component of assy.components)if(component.assetId)assigned.add(component.assetId);
- }
+const [bases,roadNetwork]=await Promise.all([fetchTimeout('../erindor-natural-base-placements.json',30000),fetchTimeout('../erindor-stage-road-network.json',18000)]);
+const baseRecords=bases.basePlacements;
+if(!Array.isArray(baseRecords)||baseRecords.length!==800||new Set(baseRecords.map(b=>b.sectorId)).size!==800)throw Error('800区画正本が不正');
+if(!Array.isArray(roadNetwork.roads)||roadNetwork.roads.length!==105||new Set(roadNetwork.roads.map(r=>r.id)).size!==105)throw Error('105道路正本が不正');
+const sectorsByAsset=new Map();
+function assign(id,sectorId){if(!id)return;assigned.add(id);if(sectorId){if(!sectorsByAsset.has(id))sectorsByAsset.set(id,new Set());sectorsByAsset.get(id).add(sectorId)}}
+for(const base of baseRecords){
+ assign(base.baseDefinitionId,base.sectorId);
+ for(const face of Object.values(base.faces||{}))for(const p of face?.materials||[])assign(p.assetId,base.sectorId);
+ for(const p of base.surfaceObjectPlacements||[])assign(p.assetId,base.sectorId);
+}
+const roadStages=new Map(roadNetwork.stages.map(s=>[s.id,s.sectorId]));
+// Derive crossed sectors from the canonical segment centerline (not just its stage endpoints).
+function intersects(a,b,minX,minZ,maxX,maxZ){let lo=0,hi=1;const dx=b.x-a.x,dz=b.z-a.z;for(const [p,q] of [[-dx,a.x-minX],[dx,maxX-a.x],[-dz,a.z-minZ],[dz,maxZ-a.z]]){if(p===0){if(q<0)return false;continue}const t=q/p;if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);if(lo>hi)return false;}return true;}
+const roadSectors=new Map();
+for(const road of roadNetwork.roads){const crossed=new Set([roadStages.get(road.fromStageId),roadStages.get(road.toStageId)].filter(Boolean));const pad=road.widthM/2;for(const base of bases.basePlacements){const [gx,gz]=base.geometry.gridIndex;const line=road.centerline;for(let i=1;i<line.length;i++)if(intersects(line[i-1],line[i],gx*256-pad,gz*256-pad,(gx+1)*256+pad,(gz+1)*256+pad)){crossed.add(base.sectorId);break;}}roadSectors.set(road.id,crossed);for(const sector of crossed){assign(road.guardrailAssetId,sector);assign(road.surfaceAssetId||'DEV2_SURFACE_ROAD_GRAVEL_V1',sector);}}
+const masterById=new Map(items.map(x=>[x.id,x]));
+// Resolve registered ASSY components transitively; cycle-safe per sector.
+for(const [id,sectors] of [...sectorsByAsset])for(const sector of sectors){
+ const visited=new Set(),stack=[id];while(stack.length){const asset=stack.pop();if(visited.has(asset))continue;visited.add(asset);assign(asset,sector);for(const c of masterById.get(asset)?.components||[])if(c.assetId)stack.push(c.assetId)}
 }
 // Map placement is authoritative for inventory visibility: never silently drop an
 // object referenced by the 800-sector base merely because its registry row is missing.
@@ -61,23 +72,43 @@ try { placeable=mapPreviewObjects(data); }
 catch(e) { console.error('DEV2 2D placement eligibility:',e); }
 // Placement fails closed when validation is unavailable; inventory and GLB review stay visible.
 const reviewable=items.filter(x=>x.status==='candidate'&&x.viewerEnabled===true).length;
-const approvedPlaceable=items.filter(x=>placeable.has(x.id)||x.temporaryApproval===true&&x.placementReady===true).length;
+const approvedPlaceable=items.filter(x=>x.approved===true&&x.photorealApproved===true&&x.placementReady===true).length;
 const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(group(x))||0)+1);
 for(const g of ['terrain_base','object']){if(!counts.has(g))continue;const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
  const term=q.value.trim().toLowerCase();
  const rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id,simpleGroup(x)].some(v=>String(v||'').toLowerCase().includes(term)));
- status.textContent='登録素材 '+rows.length+'件 / 全'+items.length+'件。第3層の実配置は2D区画から確認。';
+ status.textContent='登録素材 '+rows.length+'件 / 全'+items.length+'件・800区画・道路 '+roadNetwork.roads.length+'区間・正式配置可能 '+approvedPlaceable+'件。';
  list.replaceChildren();
+ // Existing 800-sector base is the inventory source, not a separate list of assets.
+const sectorDetails=document.createElement('details');sectorDetails.id='all-placed-bases';
+const sectorSummary=document.createElement('summary');sectorSummary.textContent='マップ配置済み共通ベース：'+baseRecords.length+'区画（第1〜3層）';sectorDetails.append(sectorSummary);
+const sectorSearch=document.createElement('input');sectorSearch.type='search';sectorSearch.placeholder='区画ID・素材IDで検索';sectorSearch.setAttribute('aria-label','配置済みベースを検索');sectorDetails.append(sectorSearch);
+const sectorRows=document.createElement('div');sectorDetails.append(sectorRows);
+function showSectorRows(){
+ sectorRows.replaceChildren();const q=sectorSearch.value.toLowerCase().trim();
+ for(const b of baseRecords){
+  const surface=Object.values(b.faces||{}).flatMap(f=>f?.materials||[]).map(m=>m.assetId);
+  const layer3=(b.surfaceObjectPlacements||[]).map(p=>p.assetId);
+  if(q&&![b.sectorId,b.baseDefinitionId,...surface,...layer3].some(v=>String(v||'').toLowerCase().includes(q)))continue;
+  const row=document.createElement('article'),a=link(b.sectorId+' — '+b.baseDefinitionId,'./base-placement-2d.html?sector='+encodeURIComponent(b.sectorId));
+  const info=document.createElement('small');info.textContent='第2層: '+(surface.join(', ')||'なし')+' / 第3層: '+(layer3.join(', ')||'なし')+' ('+layer3.length+'配置定義)';
+  row.append(a,info);sectorRows.append(row);
+ }
+}
+sectorSearch.oninput=showSectorRows;sectorDetails.ontoggle=()=>{if(sectorDetails.open)showSectorRows()};
+list.append(sectorDetails);
+const roadsDetails=document.createElement('details');const roadSummary=document.createElement('summary');roadSummary.textContent='既存街道・ガードレール：'+roadNetwork.roads.length+'区間';roadsDetails.append(roadSummary);roadsDetails.ontoggle=()=>{if(!roadsDetails.open||roadsDetails.children.length>1)return;for(const road of roadNetwork.roads){const row=document.createElement('article');row.textContent=road.id+' / 幅'+road.widthM+'m / '+road.guardrailAssetId+'（'+road.status+'）';for(const sector of roadSectors.get(road.id))if(sector)row.append(link(sector,'./base-placement-2d.html?sector='+encodeURIComponent(sector)));roadsDetails.append(row)}};list.append(roadsDetails);
+
  const sections=[
-  ['第3層・エリンドル配置素材',x=>assigned.has(x.id)],
+  ['エリンドル配置素材（第1〜3層・街道）',x=>assigned.has(x.id)],
   ['単体オブジェクト・地形ベース原本',x=>!assigned.has(x.id)&&group(x)==='terrain_base'],
   ['その他の登録オブジェクト',x=>!assigned.has(x.id)&&group(x)!=='terrain_base']
  ];
  for(const [title,predicate] of sections){
   const subset=rows.filter(predicate);if(!subset.length)continue;
-  const d=document.createElement('details');d.open=title.startsWith('第3層');
+  const d=document.createElement('details');d.open=title.startsWith('エリンドル');
   const summary=document.createElement('summary');summary.textContent=title+'（'+subset.length+'件）';d.append(summary);
   for(const x of subset){
    const a=document.createElement('article'),name=document.createElement('strong');name.textContent=x.name;a.append(name);
@@ -98,7 +129,7 @@ function render(){
    }else if(x.assetType==='procedural_foliage_cluster'||x.assetType==='procedural_rock_cluster'||x.assetType==='composite_assy'){
     const p=document.createElement('small');p.textContent='共有インスタンス素材（単体GLBではありません）';a.append(p);
    }
-   if(isPlaced)a.append(link('2D区画から配置状態を見る','../world-management.html'));
+   if(isPlaced){const sectors=[...(sectorsByAsset.get(x.id)||[])].sort();const note=document.createElement('small');note.textContent=sectors.length+'区画に参照あり / '+(x.approved===true&&x.photorealApproved===true?'正式合格':'正式未合格');a.append(note);if(sectors.length)a.append(link('配置済み区画 '+sectors[0]+' を2Dで開く','./base-placement-2d.html?sector='+encodeURIComponent(sectors[0])));}
    d.append(a);
   }
   list.append(d);
@@ -130,7 +161,7 @@ async function loadTileCatalog(){
 loadTileCatalog().catch(e=>{document.querySelector('#catalogStatus').textContent='制作台帳読込失敗: '+e.message});
 for(const [id,def] of Object.entries(TERRAIN_MATERIALS)){
  const card=el('article');card.append(el('strong',def.name+'・生成PBR試作'),el('p','面別材質の試作。写実未承認・区画単位の確認用'));const button=el('button','試作テクスチャを表示');
- button.onclick=()=>{if(card.querySelector('canvas'))return;const c=createTerrainMaps(id,192).color;c.style.cssText='display:block;max-width:100%;height:auto';card.append(c);button.disabled=true};card.append(button);const a=el('a','3D地形で確認');a.href='../erindor-walk-prototype.html';card.append(a);document.querySelector('#pbrPrototypes').append(card);
+ button.onclick=()=>{if(card.querySelector('canvas'))return;const c=createTerrainMaps(id,192).color;c.style.cssText='display:block;max-width:100%;height:auto';card.append(c);button.disabled=true};card.append(button);const a=el('a','3D地形で確認');a.href='./base-placement-2d.html';card.append(a);document.querySelector('#pbrPrototypes').append(card);
 }
 const legacyCandidates=[['NATURE_REBUILD_FLOWERMEADOW_REVISION','花畑'],['NATURE_REBUILD_GRASS_REVISION','草の群落']];
 for(const [id,name] of legacyCandidates){

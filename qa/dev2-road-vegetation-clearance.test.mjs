@@ -84,3 +84,14 @@ test('mobile near-mid-far foliage LOD only hides existing shared instanced plane
  assert.match(viewer,/plane===3&&near/);
  assert.match(viewer,/for\(const mesh of batch\.meshes\)mesh\.visible=visible/);
 });
+
+test('positive canopy radius expands clearance across spatial index cells without affecting zero-radius checks',()=>{
+ const isolated={coordinateSystem:'WORLD_XZ_METERS',roads:[{id:'r',widthM:4,guardrailPitchM:2.4,centerline:[{x:0,z:0},{x:100,z:0}]}]};
+ const gate=createRoadVegetationClearance(isolated,{cellSizeM:16});
+ assert.equal(gate.isExcluded(50,12),false);
+ assert.equal(gate.isExcluded(50,12,6),true);
+ assert.equal(gate.isExcluded(50,20,6),false);
+ assert.equal(gate.isExcluded(50,12),false);
+ assert.throws(()=>gate.isExcluded(50,12,Infinity),/INVALID_TREE_CLEARANCE_POINT/);
+ assert.throws(()=>gate.isExcluded(50,12,-1),/INVALID_TREE_CLEARANCE_POINT/);
+});

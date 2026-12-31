@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV2 音源管理</title><style>body{margin:0;background:#142236;color:#f2f6fd;font:15px system-ui}main{max-width:850px;margin:auto;padding:18px}a{color:#b4e4ff}section{background:#233b52;padding:14px;border-radius:10px;margin:10px 0}button,input{padding:8px;font:inherit}button{margin:4px}p{line-height:1.5}audio{width:100%}li{margin:6px 0}</style>
+<main><a href="../index.html">← DEV2メニュー</a><h1>音源管理・参照検査</h1><p>ライセンス登録済み音源の参照と試聴を行います。実機の音質・音量・正式承認は別途検証が必要です。</p>
+<section><h2>再生</h2><audio id="player" controls preload="none"></audio><p id="status" role="status">音源を選択してください。</p></section>
+<section><h2>大陸・ステージのインスタンスBGM</h2><p id="instanceAudit">インスタンス割当読込中</p><div><label>インスタンス <select id="instanceSelect"></select></label><label>BGM <select id="bgmSelect"></select></label><label>GitHubトークン（保存時のみ使用） <input id="audioToken" type="password" autocomplete="off"></label><button id="saveInstanceBgm" type="button" disabled>割当をGitHubへ保存</button><p id="saveAudioStatus" role="status">未変更</p><h3>区画ごとのステージ割当</h3><label>区画 <select id="audioSector"></select></label><label>ステージ <select id="audioSectorStage"></select></label><button id="saveSectorStage" type="button" disabled>区画のステージ割当を保存</button><p id="sectorStageStatus" role="status">区画正本を確認中</p></div><p id="audit" role="status">照合中</p><div id="stages"></div></section>
+<section><h2>オブジェクト別音源紐付け（正本参照）</h2><p>登録オブジェクトIDを基準に音源割当を確認します。未登録の割当は作成せず、未設定と表示します。大陸・ステージもインスタンスです。ステージBGMが大陸BGMに優先し、効果音はアクションに紐付けます。</p><label>オブジェクト検索 <input id="objectSearch" type="search" placeholder="tree / road / guardrail"></label><p id="objectCount"></p><div id="objectBindings"></div></section>
+<section><h2>アクション効果音の登録監査</h2><p id="actionEffectAudit" role="status">登録情報を照合中</p><div id="actionEffectBindings"></div></section>
+<section><h2>品質重視の選定候補（試聴・未適用）</h2><p>候補は実聴・ループ・音量・Android検証前です。試聴しても本番割当は変わりません。</p><p id="curatedStatus" role="status">候補を読込中</p><div id="curatedBgm"></div><div id="curatedEffects"></div></section>
+<section><h2>登録効果音</h2><label>検索 <input id="search" type="search" placeholder="footstep / impact / snow"></label><p id="count"></p><div id="items"></div></section>
+<section><h2>環境音・物理イベント</h2><p id="environment">照合中</p><p id="physics">照合中</p></section>
+</main><script type="module">
+import {createLocationBgmResolver} from '../ui/stage-bgm-resolver.mjs';
+import {assignInstanceBgm,assignSectorStage,saveInstanceAudioBindings} from '../ui/instance-audio-editor.mjs';
+const $=id=>document.getElementById(id);
+const root=new URL('../',location.href);
+const load=async p=>{const r=await fetch(new URL(p,root),{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
+const player=$('player');
+let selected='',selection=0;
+function play(id,url){
+ const key=++selection; selected=id; player.pause(); player.removeAttribute('src'); player.load(); player.src=url.href;
+ $('status').textContent='読込中: '+id;
+ player.play().then(()=>{if(key===selection)$('status').textContent='再生開始: '+id;}).catch(e=>{if(key===selection)$('status').textContent='再生失敗: '+id+' — '+e.message});
+}
+player.addEventListener('error',()=>{if(player.error)$('status').textContent='音声デコード／読込失敗: '+selected+' (code '+player.error.code+')';});
+const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;};
+const eligible=v=>v?.licenseVerified===true&&v.commercialUse===true&&v.redistributionAllowed===true;
+async function inspect(url){
+ try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});if(!r.ok)return 'HTTP '+r.status;
+ const type=r.headers.get('content-type')||'';
+ if(type&&!/^(audio\/|application\/octet-stream)/i.test(type))return '音声以外: '+type;
+ return null;}catch(e){return '参照不可: '+e.message;}
+}
+async function renderBgm(){
+ const [master,stage,building]=await Promise.all([load('objects/bgm-master.json'),load('objects/stage-bgm-bindings.json'),load('objects/building-bgm-bindings.json')]);
+ const resolve=createLocationBgmResolver(master,stage,building);
+ const tracks=new Map(master.tracks.map(t=>[t.id,t]));
+ const checks=await Promise.all(master.tracks.map(async t=>[t.id,eligible(t)?await inspect(new URL(t.src,root)):'ライセンス未確認']));
+ const errors=new Map(checks.filter(([,error])=>error));
+ $('audit').textContent=errors.size?'BGM参照不足: '+Array.from(errors,([id,e])=>id+' ('+e+')').join('、'):'BGM '+master.tracks.length+'件のHTTP参照成功。音声デコード・実機の確認は別途必要。割当は暫定。';
+ for(const s of stage.stages){
+  const track=tracks.get(s.bgmId),row=document.createElement('div'),label=document.createElement('span');
+  label.textContent=s.id+' — '+track.title+' / '+track.author+' ('+track.license+')';
+  const b=button('▶ 試聴',()=>play(s.id,new URL(resolve({stageId:s.id}),root)));
+  b.disabled=errors.has(s.bgmId);row.append(b,label);$('stages').append(row);
+ }
+}
+async function renderObjectBindings(){
+ const [registry,assets]=await Promise.all([load('objects/registry.json'),load('audio/assets/audio-assets.json')]);
+ const items=registry.items||[];
+ const known=new Set(Object.keys(assets));
+ const source=item=>{
+  const explicit=item.audioBindings||item.soundBindings||item.audioIds||[];
+  if(Array.isArray(explicit))return explicit;
+  if(explicit&&typeof explicit==='object')return Object.values(explicit).flat();
+  return [];
+ };
+ function render(){
+  const query=$('objectSearch').value.trim().toLowerCase();
+  const matching=items.filter(o=>(o.id+' '+(o.name||'')).toLowerCase().includes(query)).slice(0,100);
+  $('objectBindings').replaceChildren();
+  $('objectCount').textContent='登録オブジェクト '+items.length+'件 / 表示 '+matching.length+'件（最大100件）。音源はオブジェクトIDを正本として参照。';
+  for(const item of matching){
+   const row=document.createElement('p'),ids=source(item).map(v=>typeof v==='string'?v:v?.audioId||v?.soundId||'').filter(Boolean);
+   row.textContent=(item.name||item.id)+' ['+item.id+'] — '+(ids.length?ids.map(id=>id+(known.has(id)?'（登録済）':'（音源未登録）')).join('、'):'音源未設定');
+   $('objectBindings').append(row);
+  }
+ }
+ $('objectSearch').oninput=render;render();
+}
+async function renderInstanceBindings(){
+ const [bindings,master]=await Promise.all([load('objects/instance-audio-bindings.json'),load('objects/bgm-master.json')]);
+ const tracks=new Set(master.tracks.map(x=>x.id));
+ const instances=[bindings.continent,...bindings.stages,...bindings.objectInstances];
+ $('instanceAudit').textContent='登録インスタンス '+instances.length+'件 / '+instances.map(x=>x.instanceId+': '+(x.bgmId||'未設定')+(x.bgmId&&!tracks.has(x.bgmId)?'【音源未登録】':'')).join(' / ');
+ const instSelect=$('instanceSelect'),bgmSelect=$('bgmSelect'),save=$('saveInstanceBgm');
+ for(const item of instances){const opt=document.createElement('option');opt.value=item.instanceId;opt.textContent=item.instanceId;instSelect.append(opt)}
+ for(const track of master.tracks.filter(t=>eligible(t))){const opt=document.createElement('option');opt.value=track.id;opt.textContent=track.id+' — '+track.title;bgmSelect.append(opt)}
+ let sha=null;
+ const response=await fetch('https://api.github.com/repos/yamadayoshitaka/hai-gin-rpg/contents/dev2/objects/instance-audio-bindings.json?ref=dev2-base-editor-20261231',{cache:'no-store'});
+ if(response.ok)sha=(await response.json()).sha;
+ save.disabled=!sha;
+ instSelect.onchange=()=>{const target=instances.find(x=>x.instanceId===instSelect.value);if(target?.bgmId&&tracks.has(target.bgmId))bgmSelect.value=target.bgmId;};instSelect.onchange();
+ const sectorSelect=$('audioSector'),stageSelect=$('audioSectorStage'),sectorSave=$('saveSectorStage');
+ try{
+  const world=await load('erindor-natural-base-placements.json');
+  const ids=(world.basePlacements||[]).map(x=>x.sectorId).filter(Boolean);
+  if(ids.length!==800||new Set(ids).size!==800)throw Error('800区画の正本不一致');
+  for(const id of ids){const opt=document.createElement('option');opt.value=id;opt.textContent=id;sectorSelect.append(opt)}
+  for(const stage of bindings.stages){const opt=document.createElement('option');opt.value=stage.instanceId;opt.textContent=stage.instanceId;stageSelect.append(opt)}
+  const sync=()=>{stageSelect.value=bindings.sectorStages?.[sectorSelect.value]||bindings.stages[0].instanceId;
+   $('sectorStageStatus').textContent=bindings.sectorStages?.[sectorSelect.value]?'登録済み: '+stageSelect.value:'未割当（3Dは大陸BGM）';};
+  sectorSelect.onchange=sync;sync();sectorSave.disabled=!sha;
+  sectorSave.onclick=async()=>{sectorSave.disabled=true;
+   try{const next=assignSectorStage(bindings,sectorSelect.value,stageSelect.value,ids);
+    const result=await saveInstanceAudioBindings({token:$('audioToken').value,expectedSha:sha,bindings:next});
+    Object.assign(bindings,next);sha=result.sha;sync();$('sectorStageStatus').textContent='保存成功: '+result.revision;
+   }catch(error){$('sectorStageStatus').textContent='保存失敗: '+error.message}
+   finally{$('audioToken').value='';sectorSave.disabled=!sha}
+  };
+ }catch(error){$('sectorStageStatus').textContent='区画正本読込失敗: '+error.message}
+ save.onclick=async()=>{save.disabled=true;const token=$('audioToken').value;
+  try{const next=assignInstanceBgm(bindings,instSelect.value,bgmSelect.value,master);
+   const result=await saveInstanceAudioBindings({token,expectedSha:sha,bindings:next});
+   $('saveAudioStatus').textContent='保存成功: '+result.revision;sha=result.sha;
+   Object.assign(bindings,next);
+  }catch(error){$('saveAudioStatus').textContent='保存失敗: '+error.message}
+  finally{$('audioToken').value='';save.disabled=!sha}
+ };
+
+}
+async function renderActionEffects(){
+ const [bindings,registry,assets]=await Promise.all([load('objects/instance-audio-bindings.json'),load('objects/registry.json'),load('audio/assets/audio-assets.json')]);
+ const objects=new Set((registry.items||[]).filter(x=>x.active!==false&&x.status!=='deleted').map(x=>x.id));
+ const rows=bindings.actionBindings||[],invalid=[];
+ $('actionEffectBindings').replaceChildren();
+ for(const binding of rows){
+  const obj=objects.has(binding.objectId),events=Object.entries(binding.soundEvents||{});
+  if(!obj||!binding.actionId||!events.length)invalid.push(binding.objectId+'/'+binding.actionId+': 登録不整合');
+  for(const [event,id] of events){
+   const asset=assets[id],approved=asset&&eligible(asset)&&asset.category==='effect'&&asset.url;
+   if(!approved)invalid.push(binding.actionId+'/'+event+': 音源未承認 '+id);
+   const p=document.createElement('p');p.textContent=binding.objectId+' / '+binding.actionId+' / '+event+' → '+id+(obj&&approved?'（音源登録済・アクション正本未照合）':'（要修正）');$('actionEffectBindings').append(p);
+  }
+ }
+ $('actionEffectAudit').textContent='アクション割当 '+rows.length+'件 / 不整合 '+invalid.length+'件。'+(invalid.length?invalid.slice(0,8).join('、'):'アクション正本・実イベント接続は別途検証が必要。');
+}
+async function renderCurated(){
+ const [selection,assets]=await Promise.all([load('objects/curated-audio-proposals.json'),load('audio/assets/audio-assets.json')]);
+ if(selection.status!=='proposed_not_activated'||selection.policy?.noAutomaticOverrides!==true)throw Error('選定候補が未承認状態ではありません');
+ $('curatedBgm').replaceChildren();$('curatedEffects').replaceChildren();
+ const names={continent_exploration:'大陸探索',forest_danger_or_encounter:'森林・遭遇',snow_battle:'雪原戦闘',desert:'砂漠',ruins_mystery:'遺跡',siege_or_castle_battle:'攻城戦',boss_battle:'ボス戦',victory:'勝利',defeat:'敗北'};
+ for(const bgm of selection.bgm){
+  if(!/^data\/map-studio\/product-bgm\/[a-z]+\.(?:ogg|mp3)$/.test(bgm.asset))throw Error('候補BGMの参照パスが不正');
+  const row=document.createElement('p'),label=document.createElement('span');label.textContent=(names[bgm.context]||bgm.context)+' — '+bgm.title+'（候補）';
+  row.append(button('▶ 試聴',()=>play(bgm.context,new URL('../'+bgm.asset,root))),label);$('curatedBgm').append(row);
+ }
+ for(const group of selection.effects){
+  const row=document.createElement('p'),label=document.createElement('span');label.textContent=group.context+' — '+group.ids.length+'候補';row.append(label);
+  for(const id of group.ids){const asset=assets[id];if(!asset||!eligible(asset)||asset.category!=='effect'||!/^assets\/[\w.-]+\.ogg$/.test(asset.url||''))throw Error('未承認効果音候補 '+id);
+   row.append(button('▶ '+id.split('_').slice(-1)[0],()=>play(id,new URL('audio/'+asset.url,root))));}
+  $('curatedEffects').append(row);
+ }
+ $('curatedStatus').textContent='BGM '+selection.bgm.length+'場面 / 効果音 '+selection.effects.length+'用途。すべて未適用。実聴・音量・ループ・実機評価後に承認してください。';
+}
+async function renderEffects(){
+ const assets=await load('audio/assets/audio-assets.json');
+ const entries=Object.entries(assets).filter(([,v])=>eligible(v)&&v.url&&v.category==='effect');
+ function render(){const q=$('search').value.toLowerCase(),rows=entries.filter(([id])=>id.toLowerCase().includes(q));$('items').replaceChildren();$('count').textContent=rows.length+'件表示 / 登録 '+entries.length+'件';
+ for(const [id,meta] of rows){$('items').append(button('▶ '+id,()=>play(id,new URL('audio/'+meta.url,root))));}}
+ $('search').oninput=render;render();
+}
+async function renderEnvironment(){
+ const env=await load('objects/environment-action-audio-master.json');
+ $('environment').textContent=(env.fixtureOnly||!env.approved)?'環境音 '+env.audioMaster.length+'件は試験フィクスチャのみ。正式承認済み実音源ではないため再生・配置対象外。':'環境音の正式承認・参照を個別確認してください。';
+ const phys=await load('audio/physics-bindings.json');
+ const ready=phys.assets.filter(a=>a.status==='ready'&&a.path).length;
+ $('physics').textContent='物理イベント '+phys.assets.length+'件中、音源準備済み '+ready+'件 / 未準備 '+(phys.assets.length-ready)+'件。';
+}
+for(const [job,target] of [[renderBgm,'audit'],[renderInstanceBindings,'instanceAudit'],[renderObjectBindings,'objectCount'],[renderEffects,'count'],[renderActionEffects,'actionEffectAudit'],[renderCurated,'curatedStatus'],[renderEnvironment,'environment']]){
+ job().catch(e=>{$(target).textContent='音源マスタ読込エラー: '+e.message;console.error(e)});
+}
+</script></html>

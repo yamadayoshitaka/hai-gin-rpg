@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エリンドル 共通ベース2D配置</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101c2b;color:#edf5fb;font:15px system-ui}main{max-width:1150px;margin:auto;padding:16px}a{color:#aadfff}h1{font-size:24px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:16px}section{padding:14px;border:1px solid #43627a;border-radius:12px;background:#1a3045}canvas{width:100%;background:#18364c;border-radius:8px;touch-action:manipulation}select,input,button{font:inherit;padding:9px;background:#27475d;color:white;border:1px solid #7ca4b6;border-radius:7px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}label{display:block;margin:10px 0}.tag{background:#2b526b;border-radius:4px;padding:2px 6px}li{margin:7px 0;overflow-wrap:anywhere}.muted{color:#b2c6d4;font-size:13px}@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="./registry.html">← 新オブジェクト一覧</a>
+<h1>エリンドル — 共通ベース2D配置</h1>
+<p>現在の800区画の共通ベースを読み込みます。第1層形状・第2層表面・第3層配置はマップ正本から表示します。未保存の変更は3Dに反映されません。</p>
+<div class="layout"><section><h2>800区画マップ</h2><canvas id="map" width="800" height="400" aria-label="エリンドル800区画のベース配置図"></canvas><label>区画 <select id="sector"></select></label><h3>選択区画の詳細配置図</h3><canvas id="detail" width="512" height="512" aria-label="選択区画内の登録オブジェクト位置。タップで配置座標を指定"></canvas><p class="muted">区画詳細図をタップすると配置X・Z座標を設定します。黄色の点は既存・下書きの第3層配置です。</p><p id="roadWarning" class="muted" role="status" aria-live="polite">配置座標の道路干渉を確認中</p><p class="muted" id="mapInfo">読込中</p></section>
+<section><h2 id="title">選択ベース</h2><div id="layers"></div><h3>第3層の登録配置</h3><ul id="placed"></ul><p id="audit" class="muted"></p>
+<h3>ベース配置の編集下書き</h3>
+<label>第2層・登録済み表面素材 <select id="surface"></select></label>
+<button id="changeSurface">第2層を下書きへ設定</button>
+<label>第3層・登録済み立体素材 <select id="object"></select></label>
+<fieldset><legend>区画内配置（m）</legend>
+<label>X <input id="localX" type="number" min="0.1" max="255.9" step="0.1" value="128"></label>
+<label>Z <input id="localZ" type="number" min="0.1" max="255.9" step="0.1" value="128"></label>
+<label>倍率 <input id="scale" type="number" min="0.1" max="10" step="0.1" value="1"></label>
+<label>回転角（度） <input id="rotation" type="number" min="0" max="360" step="1" value="0"></label>
+<button id="addObject">第3層を下書きへ追加</button>
+<button id="updateObject" disabled>選択配置を変更</button></fieldset>
+<button id="resetDraft">下書きを取消</button>
+<button id="exportDraft">保存要求JSONを出力</button>
+<button id="exportDensity">約3倍密度の審査用JSONを出力（未承認・未保存）</button>
+<ul id="draftList"></ul><p class="muted" id="draftStatus">下書き変更なし。正式配置はマップ正本への保存が必要です。</p>
+<p><a id="preview" href="#">保存済みベースを3Dで読み込む</a></p>
+<h3>GitHub正本への保存</h3>
+<p class="muted">保存先は隔離開発ブランチのみ。正式公開ではありません。短期限・このリポジトリ限定の fine-grained token（Contents: Read and write）を使用します。トークンをブラウザ保存・ログ・URL・成果物に残しません。</p>
+<label>GitHub 保存トークン <input id="token" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub 保存トークン"></label>
+<button id="save" disabled>正本へ保存</button>
+<button id="reloadHead">隔離ブランチ最新を読込</button>
+<p id="saveStatus" role="status" aria-live="polite"></p>
+</section></div><p id="status" role="status"></p></main>
+<script type="module">
+import {REPO,BRANCH,WORLD_PATH,SECTORS_PATH,REGISTRY_PATH,ROADS_PATH,canAdd,canEdit,digestJSON,applyOperations,readRevisionJSON,saveBaseTransaction,SHA_RE} from './base-save-transaction.mjs';
+import {createDensityDraft} from '../ui/layer3-density-draft.mjs';
+const $=id=>document.getElementById(id),ctx=$('map').getContext('2d');
+const revision=new URLSearchParams(location.search).get('revision');
+const load=async (path,canonicalPath)=>{if(revision)return readRevisionJSON(revision,canonicalPath);const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' HTTP '+response.status);return response.json()};
+try{
+const [baseData,sectorData,registry,roads]=await Promise.all([load('../erindor-natural-base-placements.json',WORLD_PATH),load('../erindor-800-sectors.json',SECTORS_PATH),load('./registry.json',REGISTRY_PATH),load('../erindor-stage-road-network.json',ROADS_PATH)]);
+const [expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest]=await Promise.all([digestJSON(baseData),digestJSON(registry),digestJSON(sectorData),digestJSON(roads)]);
+if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
+const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
+const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
+const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.approved===true&&o.photorealApproved===true);
+const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&canAdd(o));
+for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
+for(const o of validObjects)$('object').add(new Option(o.name||o.id,o.id));
+for(const id of ['surface','object']){const select=$(id);if(!select.options.length){select.add(new Option('正式合格済み素材なし（配置不可）',''));select.disabled=true;}}
+$('changeSurface').disabled=!validSurface.length;
+$('addObject').disabled=!validObjects.length;
+const operations=[];
+let saving=false,editing=null,draftBases=bases,lastSelectedSector=null;
+function updateDraftBases(){draftBases=operations.length?new Map(applyOperations(baseData,registry,sectorData,roads,operations).basePlacements.map(b=>[b.sectorId,b])):bases;}
+// Prevent accidental loss of uncommitted map edits during navigation or refresh.
+// The prompt is intentionally suppressed after the verified GitHub save clears the draft.
+window.addEventListener('beforeunload',event=>{
+ if(!operations.length||saving)return;
+ event.preventDefault();
+ event.returnValue='';
+});
+const editControls=['changeSurface','addObject','updateObject','resetDraft','exportDraft','exportDensity','save','reloadHead','token'];
+function refreshDraft(){
+ $('draftList').replaceChildren();
+ for(const [i,op] of operations.entries()){
+  const li=document.createElement('li');li.textContent=op.sectorId+' / '+op.type+' / '+op.assetId+(op.localX===undefined?'':' / '+op.localX+','+op.localZ);
+  const cancel=document.createElement('button');cancel.textContent='取消';cancel.disabled=saving;cancel.onclick=()=>{operations.splice(i,1);updateDraftBases();refreshDraft();render()};li.append(' ',cancel);$('draftList').append(li)
+ }
+ $('draftStatus').textContent=operations.length?'未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。':'下書き変更なし。';
+ for(const id of editControls)$(id).disabled=saving;
+ $('save').disabled=saving||!operations.length;
+ $('changeSurface').disabled=saving||!validSurface.length;
+ $('addObject').disabled=saving||!validObjects.length;
+ $('updateObject').disabled=saving||!editing;
+}
+function stage(op){
+ if(saving)return;
+ try{applyOperations(baseData,registry,sectorData,roads,[...operations,op]);operations.push(op);updateDraftBases();refreshDraft();render();$('saveStatus').textContent='';}
+ catch(e){$('draftStatus').textContent='下書き不可: '+e.message;}
+}
+const transform=()=>({localX:$('localX').valueAsNumber,localZ:$('localZ').valueAsNumber,scale:$('scale').valueAsNumber,rotationY:$('rotation').valueAsNumber*Math.PI/180});
+const baseOp=(type,assetId)=>({type,sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId});
+$('changeSurface').onclick=()=>{if($('surface').value)stage(baseOp('set_layer2_surface',$('surface').value))};
+$('addObject').onclick=()=>{if($('object').value)stage({...baseOp('add_layer3_object',$('object').value),placementId:'ERD-EDIT-'+crypto.randomUUID(),...transform()})};
+$('updateObject').onclick=()=>{if(editing)stage({...baseOp('update_layer3_object',editing.assetId),placementId:editing.placementId,...transform()})};
+$('resetDraft').onclick=()=>{operations.length=0;updateDraftBases();refreshDraft();render()};
+$('exportDraft').onclick=()=>{
+ if(!operations.length){$('draftStatus').textContent='保存対象の下書きがありません。';return}
+ const request={schema:'dev2-base-placement-edit-request-v1',source:WORLD_PATH,baseDefinitionId:baseData.baseDefinitionId,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations};
+ const blob=new Blob([JSON.stringify(request,null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dev2-base-placement-save-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('draftStatus').textContent='保存要求JSONを出力しました。Gitへの保存・3D反映は未実施です。';
+};
+$('exportDensity').onclick=()=>{
+ try{
+  const draft=createDensityDraft(baseData,registry);
+  const file=new Blob([JSON.stringify({schema:'dev2-layer3-density-review-v1',source:WORLD_PATH,expectedWorldDigest,revision:revision||null,...draft})+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='dev2-layer3-density-review-only.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('draftStatus').textContent='審査用JSONを出力: '+draft.added+'配置定義、'+draft.candidates+'候補追加。未承認・未保存・3D未反映。正式承認後、別途正本保存が必要です。';
+ }catch(e){$('draftStatus').textContent='密度下書き出力不可: '+e.message}
+};
+$('preview').addEventListener('click',e=>{if(operations.length&&!confirm('未保存の下書きは3Dに反映されません。保存せず正本の3Dを開きますか？'))e.preventDefault()});
+function goToRevision(sha){const url=new URL(location.href);url.searchParams.set('revision',sha);url.searchParams.set('sector',selected);location.assign(url)}
+$('reloadHead').onclick=async()=>{
+ if(operations.length&&!confirm('未保存の下書きを破棄して再読込しますか？'))return;
+ try{
+  const res=await fetch('https://api.github.com/repos/'+REPO+'/git/ref/heads/'+BRANCH,{cache:'no-store',credentials:'omit'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const sha=(await res.json()).object?.sha;if(!SHA_RE.test(sha||''))throw Error('HEAD不明');
+  goToRevision(sha);
+ }catch(e){$('saveStatus').textContent='最新HEAD読込失敗: '+e.message}
+};
+$('save').onclick=async()=>{
+ if(saving||!operations.length)return;
+ const token=$('token').value.trim();$('token').value='';
+ if(!token){$('saveStatus').textContent='保存トークンを入力してください。';return}
+ saving=true;refreshDraft();$('saveStatus').textContent='GitHubへ検証付き保存を実行中…';
+ try{
+  const result=await saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations:structuredClone(operations)});
+  $('saveStatus').textContent='隔離ブランチへ保存済み: '+result.revision;
+  operations.length=0;refreshDraft();goToRevision(result.revision);
+ }catch(e){$('saveStatus').textContent='保存確認できません: '+e.message;saving=false;refreshDraft()}
+};
+for(const s of sectors)$('sector').add(new Option(s.id,s.id));
+let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
+function draw(){
+const w=800/40,h=400/20;ctx.clearRect(0,0,800,400);
+for(const s of sectors){const [x,z]=s.index,b=draftBases.get(s.id),mat=b?.faces?.top?.materials?.[0]?.assetId||'';
+ctx.fillStyle=mat.includes('SNOW')?'#c8dce4':mat.includes('SAND')?'#c4aa70':mat.includes('ROCK')?'#788989':'#507b66';ctx.fillRect(x*w,z*h,w-.8,h-.8);
+const placements=b?.surfaceObjectPlacements||[];
+if(placements.length){
+ const [gx,gz]=b.geometry.gridIndex,[sizeX,sizeZ]=b.geometry.sizeM;
+ ctx.fillStyle='#f3dd96';
+ for(const p of placements.slice(0,24)){
+  const px=Number.isFinite(p.x)?Math.max(.07,Math.min(.93,(p.x-gx*sizeX)/sizeX)):.5;
+  const pz=Number.isFinite(p.z)?Math.max(.07,Math.min(.93,(p.z-gz*sizeZ)/sizeZ)):.5;
+  ctx.beginPath();ctx.arc(x*w+px*w,z*h+pz*h,1.35,0,Math.PI*2);ctx.fill();
+ }
+ if(placements.length>24){ctx.strokeStyle='#f3dd96';ctx.lineWidth=1;ctx.strokeRect(x*w+2,z*h+2,w-4,h-4)}
+}
+if(s.id===selected){ctx.strokeStyle='#fbe48c';ctx.lineWidth=3;ctx.strokeRect(x*w+1,z*h+1,w-2,h-2)}
+}
+}
+function render(){
+const b=draftBases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
+const top=b.faces?.top?.materials||[],stack=b.layerStack||[];
+$('layers').replaceChildren();
+for(const n of [1,2,3]){const p=document.createElement('p'),s=stack.find(x=>x.layer===n);p.textContent='第'+n+'層：'+(s?.type||'未定義')+(n===2?' / '+(top.map(x=>x.assetId).join(', ')||'素材なし'):'');$('layers').append(p)}
+const placed=b.surfaceObjectPlacements||[];
+if(editing&&!placed.some(p=>p.placementId===editing.placementId))editing=null;
+$('placed').replaceChildren();
+for(const p of placed){const li=document.createElement('li'),o=objects.get(p.assetId);li.textContent=(o?.name||p.assetId)+' / '+p.assetId+' / '+(p.countCandidates??1)+'候補';if(!o){li.style.color='#ffb5aa';li.textContent+='【マスタ未登録】'}if(canEdit(p,o)){
+ const edit=document.createElement('button');edit.textContent='座標編集';edit.onclick=()=>{editing=p;const [sx,sz]=b.geometry.gridIndex,[w,h]=b.geometry.sizeM;$('localX').value=p.x-sx*w;$('localZ').value=p.z-sz*h;$('scale').value=p.scale??1;$('rotation').value=(p.rotationY??0)*180/Math.PI;refreshDraft();drawDetail()};
+ const remove=document.createElement('button');remove.textContent='削除下書き';remove.onclick=()=>stage({...baseOp('remove_layer3_object',p.assetId),placementId:p.placementId});li.append(' ',edit,' ',remove)
+ }else li.append('（既存保護配置 / 読取専用）');$('placed').append(li)}
+if(!placed.length){const li=document.createElement('li');li.textContent='配置なし';$('placed').append(li)}
+$('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
+$('preview').href='./base-3d.html?sector='+encodeURIComponent(selected)+(revision?'&revision='+encodeURIComponent(revision):'');
+$('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision:'配信済み正本')+' / 選択 '+selected;
+draw();drawDetail();updateRoadWarning();refreshDraft();
+}
+function roadClearance(localX,localZ){
+ const b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
+ const x=gx*sx+localX,z=gz*sz+localZ;
+ let closest=Infinity,roadId=null,width=0;
+ for(const road of roads.roads||[]){
+  for(let i=1;i<(road.centerline?.length||0);i++){
+   const a=road.centerline[i-1],c=road.centerline[i],dx=c.x-a.x,dz=c.z-a.z,denom=dx*dx+dz*dz;
+   if(!denom)continue;
+   const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/denom));
+   const distance=Math.hypot(x-a.x-t*dx,z-a.z-t*dz)-(road.widthM||0)/2;
+   if(distance<closest){closest=distance;roadId=road.id;width=road.widthM||0}
+  }
+ }
+ return {clearance:closest,roadId,width};
+}
+function updateRoadWarning(){
+ const x=$('localX').valueAsNumber,z=$('localZ').valueAsNumber,node=$('roadWarning');
+ if(!Number.isFinite(x)||!Number.isFinite(z)){node.textContent='配置座標を入力してください。';return}
+ const road=roadClearance(x,z);
+ node.textContent=road.clearance<0?'注意: '+road.roadId+' の道路面内です。道路と重なる配置は審査が必要です。':road.clearance<3?'注意: '+road.roadId+' の道路端から約'+road.clearance.toFixed(1)+'mです。':'道路との重なりは検出されませんでした。';
+ node.style.color=road.clearance<3?'#ffb5aa':'#b2c6d4';
+}
+function drawDetail(){
+ const c=$('detail'),d=c.getContext('2d'),b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
+ d.clearRect(0,0,512,512);d.fillStyle='#264a5b';d.fillRect(0,0,512,512);
+ d.strokeStyle='#527286';d.lineWidth=1;
+ for(let n=1;n<8;n++){const p=n*64;d.beginPath();d.moveTo(p,0);d.lineTo(p,512);d.moveTo(0,p);d.lineTo(512,p);d.stroke()}
+ // Road geometry is read from the same registered 105-road master as the 3D renderer.
+ // Clip in sector space; roads crossing adjacent sectors remain continuous.
+ d.save();d.beginPath();d.rect(0,0,512,512);d.clip();
+ for(const road of roads.roads||[]){
+  if(!Array.isArray(road.centerline)||road.centerline.length<2)continue;
+  const coords=road.centerline.map(p=>({x:(p.x-gx*sx)/sx*512,z:(p.z-gz*sz)/sz*512}));
+  if(!coords.some((p,i)=>i&&Math.max(Math.min(p.x,coords[i-1].x),0)<=Math.min(Math.max(p.x,coords[i-1].x),512)&&Math.max(Math.min(p.z,coords[i-1].z),0)<=Math.min(Math.max(p.z,coords[i-1].z),512)))continue;
+  d.beginPath();d.moveTo(coords[0].x,coords[0].z);
+  for(const p of coords.slice(1))d.lineTo(p.x,p.z);
+  d.lineWidth=Math.max(2,road.widthM/sx*512);d.strokeStyle='#9b8874';d.lineJoin='round';d.stroke();
+  d.lineWidth=1;d.strokeStyle='#d7c5a1';d.stroke();
+ }
+ d.restore();
+ d.fillStyle='#f3dd96';
+ for(const p of b.surfaceObjectPlacements||[]){
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+  const x=(p.x-gx*sx)/sx*512,z=(p.z-gz*sz)/sz*512;
+  if(x<0||x>512||z<0||z>512)continue;
+  d.beginPath();d.arc(x,z,Math.max(2,Math.min(7,2+Math.log2(p.countCandidates||1))),0,Math.PI*2);d.fill();
+  if(editing?.placementId===p.placementId){d.strokeStyle='#ff9382';d.lineWidth=2;d.stroke();}
+ }
+ const x=Number($('localX').value),z=Number($('localZ').value);
+ if(Number.isFinite(x)&&Number.isFinite(z)){
+  d.strokeStyle='#ff9382';d.lineWidth=2;const px=x/sx*512,pz=z/sz*512;
+  d.beginPath();d.moveTo(px-9,pz);d.lineTo(px+9,pz);d.moveTo(px,pz-9);d.lineTo(px,pz+9);d.stroke();
+ }
+}
+$('detail').onpointerdown=e=>{
+ if(saving)return;
+ const r=$('detail').getBoundingClientRect(),b=draftBases.get(selected),[sx,sz]=b.geometry.sizeM;
+ const localX=Math.max(.1,Math.min(sx-.1,(e.clientX-r.left)/r.width*sx));
+ const localZ=Math.max(.1,Math.min(sz-.1,(e.clientY-r.top)/r.height*sz));
+ const nearest=(b.surfaceObjectPlacements||[]).filter(p=>canEdit(p,objects.get(p.assetId))&&Number.isFinite(p.x)&&Number.isFinite(p.z)).map(p=>({p,d:Math.hypot((p.x-b.geometry.gridIndex[0]*sx-localX)/sx*512,(p.z-b.geometry.gridIndex[1]*sz-localZ)/sz*512)})).sort((a,b)=>a.d-b.d)[0];
+ if(nearest&&nearest.d<=12){
+  editing=nearest.p;
+  $('localX').value=(editing.x-b.geometry.gridIndex[0]*sx).toFixed(1);
+  $('localZ').value=(editing.z-b.geometry.gridIndex[1]*sz).toFixed(1);
+  $('scale').value=editing.scale??1;
+  $('rotation').value=((editing.rotationY??0)*180/Math.PI).toFixed(1);
+  refreshDraft();drawDetail();updateRoadWarning();
+  $('draftStatus').textContent='登録配置を選択しました。座標を変更し「選択配置を変更」で下書きに反映します。';
+  return;
+ }
+ editing=null;refreshDraft();
+ $('localX').value=localX.toFixed(1);
+ $('localZ').value=localZ.toFixed(1);
+ drawDetail();updateRoadWarning();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加ボタンで下書きに反映します。';
+};
+for(const id of ['localX','localZ'])$(id).addEventListener('input',()=>{drawDetail();updateRoadWarning()});
+$('sector').onchange=e=>{selected=e.target.value;editing=null;lastSelectedSector=null;render()};
+$('map').onpointerdown=e=>{
+ const r=$('map').getBoundingClientRect(),gridX=(e.clientX-r.left)/r.width*40,gridZ=(e.clientY-r.top)/r.height*20;
+ const x=Math.max(0,Math.min(39,Math.floor(gridX))),z=Math.max(0,Math.min(19,Math.floor(gridZ)));
+ const target=byIndex.get(x+','+z);if(!target)return;
+ const repeat=selected===target.id&&lastSelectedSector===selected;
+ if(selected!==target.id)editing=null;
+ selected=target.id;render();
+ // A second tap in the selected sector chooses an exact local placement position.
+ if(repeat){
+  const base=draftBases.get(selected),[sizeX,sizeZ]=base.geometry.sizeM;
+  $('localX').value=Math.max(.1,Math.min(sizeX-.1,(gridX-x)*sizeX)).toFixed(1);
+  $('localZ').value=Math.max(.1,Math.min(sizeZ-.1,(gridZ-z)*sizeZ)).toFixed(1);
+  drawDetail();$('draftStatus').textContent='区画内座標を設定しました。追加・変更ボタンで下書きに反映します。';
+ }
+ lastSelectedSector=selected;
+};
+render();$('status').textContent='配置正本・登録マスタの読込に成功しました。';
+}catch(e){$('status').textContent='読み込み失敗: '+e.message;for(const el of document.querySelectorAll('button'))el.disabled=true}
+</script></body></html>

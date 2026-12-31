@@ -1,0 +1,32 @@
+{
+  "schema": "dev2-instance-audio-bindings-v1",
+  "status": "provisional",
+  "continent": {
+    "instanceId": "ERINDOR_CONTINENT",
+    "kind": "continent",
+    "bgmId": "BGM_FIELD"
+  },
+  "stages": [
+    {
+      "instanceId": "ERINDOR_FIELD",
+      "kind": "stage",
+      "parentInstanceId": "ERINDOR_CONTINENT",
+      "bgmId": "BGM_FIELD"
+    },
+    {
+      "instanceId": "ERINDOR_COAST",
+      "kind": "stage",
+      "parentInstanceId": "ERINDOR_CONTINENT",
+      "bgmId": "BGM_COAST"
+    },
+    {
+      "instanceId": "ERINDOR_SNOW",
+      "kind": "stage",
+      "parentInstanceId": "ERINDOR_CONTINENT",
+      "bgmId": "BGM_SNOW"
+    }
+  ],
+  "objectInstances": [],
+  "actionBindings": [],
+  "note": "Existing provisional stage IDs are mapped to object instances. Sector-to-stage assignment is not yet authoritative; 3D defaults to continent until explicit stage assignment is registered. No effect sounds assigned without action master IDs."
+}

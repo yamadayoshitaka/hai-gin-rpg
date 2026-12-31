@@ -1,0 +1,48 @@
+name: DEV2 base map isolated QA
+on:
+  push:
+    branches:
+      - dev2-base-editor-20261231
+    paths:
+      - 'dev2/index.html'
+      - 'dev2/world-management.html'
+      - 'dev2/objects/registry.html'
+      - 'dev2/objects/base-*.html'
+      - 'dev2/objects/audio-management.html'
+      - 'dev2/objects/instance-audio-bindings.json'
+      - 'dev2/objects/bgm-master.json'
+      - 'dev2/assets/audio/battle/**'
+      - 'dev2/ui/*audio*.mjs'
+      - 'dev2/ui/instance-audio-editor.mjs'
+      - 'dev2/erindor-natural-base-placements.json'
+      - 'dev2/objects/registry.json'
+      - 'qa/dev2-*.test.mjs'
+      - '.github/workflows/dev2-base-map-isolated-qa.yml'
+  workflow_dispatch:
+concurrency:
+  group: dev2-base-map-isolated-qa-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: DEV2 complete automated regression suite
+        run: node --test --test-concurrency=4 qa/dev2-*.test.mjs
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate DEV2 module syntax independently of regression suite
+        run: |
+          find dev2/ui dev2/objects -type f -name '*.mjs' -print0 | xargs -0 -r -n 1 node --check

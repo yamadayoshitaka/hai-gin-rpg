@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共通ベース3D — 保存済みマップ読込</title>
+<style>body{margin:0;background:#091827;color:#f1f5fa;font:15px system-ui}header{padding:14px}a{color:#a7deff}#view{width:100%;height:72vh;display:block;touch-action:none}#status{padding:10px 16px}small{color:#b7cddd}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body><header><a id="back" href="./base-placement-2d.html">← 2Dベース配置</a><h2 id="heading">保存済み共通ベース3D</h2><small>GitHub正本から派生する選択区画プレビュー。仮承認素材は正式合格ではありません。ドラッグで回転、ホイールで拡大縮小。</small></header><button id="playBgm" type="button" disabled>区画BGMを再生</button><button id="stopBgm" type="button" disabled>停止</button><span id="audioStatus" role="status">音源は操作時に読込</span><canvas id="view"></canvas><p id="status" role="status">正本読込中</p>
+<script type="module">
+import * as THREE from 'three';
+import {resolveSectorBgm} from '../ui/sector-audio-runtime.mjs';
+import {attachRegisteredActionAudio} from '../ui/registered-action-audio-bridge.mjs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {compileTerrainLayer,registeredSurfaceMaps} from '../ui/terrain-layer-runtime.mjs';
+import {WORLD} from '../ui/walk-coordinates.mjs';
+import {compileSectorGround,compileSectorLayer3,compileSectorRoads,resolveRoadSurfaceAssetId,placementEligible} from './base-sector-runtime.mjs';
+import {addProceduralInstances} from './base-layer3-visuals.mjs';
+import {makeHdPbrMaps} from '../ui/terrain-hd-pbr.mjs';
+import {REPO,WORLD_PATH,REGISTRY_PATH,ROADS_PATH,INDEX_PATH,SHA_RE,buildRuntimeIndex,readRevisionJSON} from './base-save-transaction.mjs';
+const status=document.getElementById('status'),root=document.documentElement;
+const params=new URLSearchParams(location.search),sector=params.get('sector'),revision=params.get('revision');
+const rawPath=path=>'https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+path;
+const load=async path=>{const r=await fetch(path,{cache:'no-store',credentials:'omit',redirect:'error'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
+const objectPath=path=>{const value=path?.replace(/^dev2-modules\/objects\//,'');if(!value||value.includes('..')||!/^[\w./-]+$/.test(value))throw Error('登録アセットパス不正');return revision?rawPath('dev2/objects/'+value):'./'+value;};
+let renderer,frame,scene,renderDisposed=false;
+try{
+ if(revision&&!SHA_RE.test(revision))throw Error('保存コミットSHA不正');
+ const canonical=(local,path)=>revision?readRevisionJSON(revision,path):load(local);
+ const audioMaster=(local,path)=>revision?load(rawPath(path)):load(local);
+ const worldResponse=await fetch(revision?rawPath(WORLD_PATH):'../erindor-natural-base-placements.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+ if(!worldResponse.ok)throw Error(WORLD_PATH+' HTTP '+worldResponse.status);
+ const worldBytes=new Uint8Array(await worldResponse.arrayBuffer()),all=JSON.parse(new TextDecoder().decode(worldBytes));
+ const [registry,network]=await Promise.all([canonical('./registry.json',REGISTRY_PATH),canonical('../erindor-stage-road-network.json',ROADS_PATH)]);
+ const indexResponse=await fetch(revision?rawPath(INDEX_PATH):'./base-runtime-index.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+ let runtimeIndex=null;
+ if(indexResponse.ok){
+  runtimeIndex=await indexResponse.json();
+  const header=new TextEncoder().encode('blob '+worldBytes.byteLength+'\0'),gitBlob=new Uint8Array(header.length+worldBytes.length);
+  gitBlob.set(header);gitBlob.set(worldBytes,header.length);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',gitBlob)),v=>v.toString(16).padStart(2,'0')).join('');
+  const expected=buildRuntimeIndex(all,registry,digest);
+  if(JSON.stringify(runtimeIndex)!==JSON.stringify(expected))throw Error('保存最適化索引と正本が不一致');
+  if(runtimeIndex.sectors.length!==800||new Set(runtimeIndex.sectors.map(s=>s.sectorId)).size!==800)throw Error('保存索引の800区画整合不正');
+  root.dataset.runtimeIndexVerified='true';
+ }else if(revision||indexResponse.status!==404)throw Error('保存済み最適化索引が未確認: '+INDEX_PATH+' HTTP '+indexResponse.status);
+ else root.dataset.runtimeIndexVerified='not-generated';
+ if(all.basePlacements?.length!==800||network.roads?.length!==105)throw Error('800区画・105街道正本が取得できません');
+ const b=all.basePlacements.find(x=>x.sectorId===sector);
+ if(!b)throw Error('存在しない区画ID: '+sector);
+ root.dataset.baseId=b.basePlacementId;
+ if(revision)root.dataset.revision=revision;
+ document.getElementById('back').href='./base-placement-2d.html?sector='+encodeURIComponent(sector)+(revision?'&revision='+encodeURIComponent(revision):'');
+ document.getElementById('heading').textContent=sector+' — 保存済みベース3D';
+ // Audio bindings are registered independently of the rendered meshes and fetched lazily.
+ // No stage is inferred from sector geography until an authoritative stage mapping exists.
+ const audioPlay=document.getElementById('playBgm'),audioStop=document.getElementById('stopBgm'),audioStatus=document.getElementById('audioStatus');
+ let activeAudio=null,audioGeneration=0,audioClosed=false;
+ const stopAudio=()=>{audioGeneration++;if(activeAudio){activeAudio.pause();activeAudio.removeAttribute('src');activeAudio.load();activeAudio=null;}audioStop.disabled=true;audioPlay.disabled=audioClosed;};
+ audioPlay.disabled=false;
+ audioPlay.onclick=async()=>{
+  const generation=++audioGeneration;audioPlay.disabled=true;audioStop.disabled=false;
+  try{
+   const [bindings,master]=await Promise.all([audioMaster('./instance-audio-bindings.json','dev2/objects/instance-audio-bindings.json'),audioMaster('./bgm-master.json','dev2/objects/bgm-master.json')]);
+   if(audioClosed||generation!==audioGeneration)return;
+   const resolved=resolveSectorBgm({bindings,master,sectorId:sector,knownSectorIds:all.basePlacements.map(x=>x.sectorId)});
+   if(!resolved)throw Error('大陸BGM未登録');
+   const track=resolved.audio;
+   if(!track.licenseVerified||!track.commercialUse||!track.redistributionAllowed)throw Error('音源ライセンス未承認');
+   if(!/^\.\/assets\/audio\/[\w./-]+\.(?:ogg|mp3)$/.test(track.src)||track.src.includes('..'))throw Error('音源参照パス不正');
+   const mediaPath='dev2/'+track.src.replace(/^\.\//,'');
+   const source=revision?new URL(rawPath(mediaPath)):new URL('../'+track.src.replace(/^\.\//,''),location.href);
+   if(revision?source.origin!=='https://raw.githubusercontent.com':source.origin!==location.origin)throw Error('音源参照先が異なるオリジン');
+   stopAudio();audioGeneration=generation;
+   const sound=new Audio(source.href);activeAudio=sound;sound.loop=true;sound.volume=0.65;
+   await sound.play();
+   if(audioClosed||generation!==audioGeneration){sound.pause();sound.removeAttribute('src');sound.load();return;}
+   audioStop.disabled=false;audioStatus.textContent='再生中: '+track.id+' / '+resolved.instanceId;
+  }catch(error){if(!audioClosed&&generation===audioGeneration){stopAudio();audioStatus.textContent='音源再生不可: '+error.message;}}
+ };
+ audioStop.onclick=()=>{stopAudio();audioStatus.textContent='停止';};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();audioStatus.textContent='バックグラウンド移行のため停止';}});
+ window.addEventListener('pagehide',()=>{audioClosed=true;stopAudio();},{once:true});
+ // Listen for actual action events only; never infer effects from 3D placement or clicks.
+ let actionAudioBridge=null,actionAudioPending=null,actionAudioClosed=false,actionAudioUnavailable=false;
+ const pendingActionEvents=[];
+ const handleRegisteredAction=e=>{
+  if(actionAudioClosed||actionAudioUnavailable||actionAudioBridge)return;
+  const detail=e?.detail;
+  if(!detail||typeof detail.objectId!=='string'||typeof detail.actionId!=='string'||typeof detail.event!=='string')return;
+  // Bound the queue while the two masters load; do not drop rapid real actions.
+  if(pendingActionEvents.length<8)pendingActionEvents.push({...detail});
+  if(actionAudioPending)return;
+  actionAudioPending=(async()=>{
+   const [bindings,assets]=await Promise.all([audioMaster('./instance-audio-bindings.json','dev2/objects/instance-audio-bindings.json'),audioMaster('../audio/assets/audio-assets.json','dev2/audio/assets/audio-assets.json')]);
+   if(actionAudioClosed)return;
+   if(!bindings.actionBindings?.length){actionAudioUnavailable=true;return;}
+   actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),shouldPlay:()=>!document.hidden,onError:error=>console.warn('登録効果音の再生失敗',error)});
+   for(const eventDetail of pendingActionEvents)window.dispatchEvent(new CustomEvent('dev2:action-event',{detail:eventDetail}));
+  })().catch(error=>console.warn('登録効果音マスタ読込失敗',error)).finally(()=>{pendingActionEvents.length=0;actionAudioPending=null});
+ };
+ window.addEventListener('dev2:action-event',handleRegisteredAction);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){pendingActionEvents.length=0;actionAudioBridge?.stopAll();}});
+ window.addEventListener('pagehide',()=>{actionAudioClosed=true;pendingActionEvents.length=0;window.removeEventListener('dev2:action-event',handleRegisteredAction);actionAudioBridge?.dispose();},{once:true});
+ const canvas=document.getElementById('view');
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight),false);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x142e46);
+ const camera=new THREE.PerspectiveCamera(55,Math.max(1,canvas.clientWidth)/Math.max(1,canvas.clientHeight),.1,3000);
+ const terrain=compileTerrainLayer(all,WORLD,8),size=WORLD.sectorSize,[sx,sz]=b.geometry.gridIndex;
+ const cx=(sx+.5)*size,cz=(sz+.5)*size,h=(x,z)=>terrain.height(Math.max(0,Math.min(WORLD.columns*size,x)),Math.max(0,Math.min(WORLD.rows*size,z)));
+ const content=new THREE.Group();content.position.set(-cx,0,-cz);scene.add(content);
+ const byId=new Map(registry.items.map(i=>[i.id,i])),texLoader=new THREE.TextureLoader(),materialCache=new Map(),usedItems=new Set();
+ async function materialFor(id){
+  if(!materialCache.has(id))materialCache.set(id,(async()=>{
+   const maps=registeredSurfaceMaps(registry.items,[id])[0];usedItems.add(id);
+   const profile=byId.get(id)?.hdPbrProfile;
+   let textures;
+   if(profile){
+    const resolution=matchMedia('(pointer: coarse)').matches?1024:2048;
+    const hd=makeHdPbrMaps(profile,resolution);
+    textures=['baseColor','normal','roughness'].map(k=>new THREE.CanvasTexture(hd[k]));
+    root.dataset.hdPbrCandidate='true';
+   }else textures=await Promise.all(['baseColor','normal','roughness'].map(k=>texLoader.loadAsync(objectPath(maps[k]))));
+   textures.forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());});
+   textures[0].colorSpace=THREE.SRGBColorSpace;
+   return new THREE.MeshStandardMaterial({map:textures[0],normalMap:textures[1],roughnessMap:textures[2],roughness:1,side:THREE.DoubleSide});
+  })());
+  return materialCache.get(id);
+ }
+ function geometryFrom(data){
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(data.positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(data.uvs,2));g.setIndex(data.indices);
+  if(data.normals)g.setAttribute('normal',new THREE.Float32BufferAttribute(data.normals,3));else g.computeVertexNormals();
+  return g;
+ }
+ const groundData=compileSectorGround(b,terrain,WORLD,8),heights=groundData.positions.filter((_,i)=>i%3===1),min=Math.min(...heights),max=Math.max(...heights),center=(Math.max(max,terrain.seaLevel)+min)/2;
+ content.position.y=-min;
+ const mats=b.faces?.top?.materials||[];
+ if(mats.length!==1||mats[0].regionUV?.join(',')!=='0,0,1,1')throw Error('未対応の第2層面領域。正本を確認してください');
+ const ground=new THREE.Mesh(geometryFrom(groundData),await materialFor(mats[0].assetId));ground.name='canonical-layer1-2';content.add(ground);
+ if(min<terrain.seaLevel){
+  const sea=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshStandardMaterial({color:0x357b91,roughness:.28,metalness:.08,transparent:true,opacity:.83,depthWrite:false,side:THREE.DoubleSide}));
+  sea.rotation.x=-Math.PI/2;sea.position.set(cx,terrain.seaLevel,cz);content.add(sea);
+ }
+ const assemblyDefinitions=new Map();
+ for(const id of new Set((b.surfaceObjectPlacements||[]).map(p=>p.assetId))){
+  const item=byId.get(id);if(!placementEligible(item))throw Error('配置不可: '+id);
+  usedItems.add(id);
+  if(item.assetType!=='composite_assy')continue;
+  const def=await load(objectPath(item.compositeDefinition));
+  if(def.id!==id||def.layer!==3)throw Error('ASSY定義不一致: '+id);
+  assemblyDefinitions.set(id,def);
+ }
+ const {groups,placementStats}=compileSectorLayer3({base:b,items:registry.items,assemblyDefinitions,network,terrain,world:WORLD});
+ const roads=compileSectorRoads({base:b,items:registry.items,network,terrain,world:WORLD});
+ if(roads.indices.length){const binding=resolveRoadSurfaceAssetId(network);root.dataset.roadMaterialBinding=binding.binding;const road=new THREE.Mesh(geometryFrom(roads),await materialFor(binding.id));road.name='canonical-road-overlay';content.add(road);}
+ const loader=new GLTFLoader(),models=new Map();
+ async function modelFor(item){
+  if(!models.has(item.id))models.set(item.id,(async()=>{
+   const gltf=await loader.loadAsync(objectPath(item.activeModel||item.candidateModel));gltf.scene.updateMatrixWorld(true);
+   const parts=[],bounds=new THREE.Box3();
+   gltf.scene.traverse(n=>{if(!n.isMesh)return;const geometry=n.geometry.clone();geometry.applyMatrix4(n.matrixWorld);geometry.computeBoundingBox();bounds.union(geometry.boundingBox);parts.push({geometry,material:n.material});});
+   if(!parts.length||bounds.isEmpty())throw Error('登録GLBのメッシュ不足: '+item.id);
+   return {parts,bounds};
+  })());
+  return models.get(item.id);
+ }
+ const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),rotation=new THREE.Quaternion(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+ async function addModelInstances(item,sites,rail=false){
+  const {parts,bounds}=await modelFor(item),width=bounds.max.x-bounds.min.x;
+  if(rail&&!(width>0))throw Error('ガードレール寸法不正: '+item.id);
+  for(const part of parts){
+   const mesh=new THREE.InstancedMesh(part.geometry,part.material,sites.length);mesh.name=item.id;
+   sites.forEach((s,i)=>{const f=rail?s.pitch/width:s.scale;
+    position.set(s.x,(rail?s.y+.035:h(s.x,s.z))-bounds.min.y*f,s.z);rotation.setFromAxisAngle(up,s.rotationY);scale.setScalar(f);
+    matrix.compose(position,rotation,scale);mesh.setMatrixAt(i,matrix);
+   });
+   mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();content.add(mesh);
+  }
+ }
+ for(const group of groups){
+  const item=byId.get(group.id);usedItems.add(item.id);
+  if(!addProceduralInstances(content,item,group.sites,h))await addModelInstances(item,group.sites);
+ }
+ for(const id of new Set(roads.rails.map(r=>r.id))){
+  const item=byId.get(id);usedItems.add(id);await addModelInstances(item,roads.rails.filter(r=>r.id===id),true);
+ }
+ scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
+ let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
+ let renderPending=false;
+ function scheduleRender(){if(renderDisposed||renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;if(!renderDisposed&&!document.hidden)renderer.render(scene,camera)})}
+ function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
+ updateCamera();
+ const activePointers=new Map();let pinchDistance=null;
+ const distance=()=>{const [a,b]=[...activePointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===2){pinchDistance=distance();pointer=null}else if(activePointers.size===1)pointer={id:e.pointerId,x:e.clientX,y:e.clientY}});
+ canvas.addEventListener('pointermove',e=>{
+  if(!activePointers.has(e.pointerId))return;
+  const previous=activePointers.get(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activePointers.size===2){const next=distance();if(pinchDistance>0&&next>0){orbitRadius=Math.max(12,Math.min(950,orbitRadius*pinchDistance/next));updateCamera()}pinchDistance=next;return}
+  if(activePointers.size===1&&pointer?.id===e.pointerId){orbitYaw+=(e.clientX-previous.x)*.008;orbitPitch+=(e.clientY-previous.y)*.006;updateCamera()}
+ });
+ const releasePointer=e=>{activePointers.delete(e.pointerId);pinchDistance=activePointers.size===2?distance():null;pointer=activePointers.size===1?{id:[...activePointers.keys()][0]}:null};
+ canvas.addEventListener('pointerup',releasePointer);canvas.addEventListener('pointercancel',releasePointer);
+ canvas.addEventListener('lostpointercapture',releasePointer);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){activePointers.clear();pinchDistance=null;pointer=null}});
+ canvas.addEventListener('wheel',e=>{e.preventDefault();orbitRadius=Math.max(12,Math.min(950,orbitRadius*Math.exp(e.deltaY*.001)));updateCamera()},{passive:false});
+ // Static review viewport: render on camera changes, resize or tab restoration.
+ scheduleRender();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);renderPending=false}else scheduleRender()});
+ const provisional=[...usedItems].filter(id=>!byId.get(id)?.approved||byId.get(id)?.visualVariants?.some(v=>!v.approved)).length;
+ root.dataset.previewReady='true';root.dataset.layer3Accepted=String(placementStats.accepted);root.dataset.roadCount=String(roads.roadIds.length);root.dataset.guardrailCount=String(roads.rails.length);root.dataset.provisionalAssetCount=String(provisional);
+ status.textContent='正本 '+b.basePlacementId+(revision?' / 保存SHA '+revision:' / 配信済み正本')+(runtimeIndex?' / 最適化索引照合済':' / 保存最適化索引未生成')+' / 第1層描画・第2層PBR読込済 / 第3層 '+placementStats.accepted+' / '+placementStats.candidates+'候補（道路除外 '+placementStats.rejectedRoad+'・水域 '+placementStats.rejectedWater+'・斜面 '+placementStats.rejectedSlope+'） / 街道 '+roads.roadIds.length+'・ガードレール '+roads.rails.length+' / 仮承認等 '+provisional+'素材ID（正式合格ではない）'+(root.dataset.hdPbrCandidate?' / HD PBR仮素材':'');
+ window.addEventListener('resize',()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);if(renderDisposed)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);scheduleRender()});
+}catch(e){root.dataset.previewReady='false';status.textContent='3D正本読込エラー: '+e.message;console.error(e);renderer?.dispose();}
+window.addEventListener('pagehide',()=>{
+ renderDisposed=true;cancelAnimationFrame(frame);const disposed=new Set();
+ scene?.traverse(n=>{for(const resource of [n.geometry,...(Array.isArray(n.material)?n.material:[n.material])])if(resource&&!disposed.has(resource)){disposed.add(resource);for(const v of Object.values(resource))if(v?.isTexture&&!disposed.has(v)){disposed.add(v);v.dispose();}resource.dispose?.();}});
+ renderer?.dispose();
+},{once:true});
+</script></body></html>

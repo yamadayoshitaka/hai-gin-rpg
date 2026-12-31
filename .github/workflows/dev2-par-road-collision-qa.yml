@@ -1,0 +1,29 @@
+name: DEV2 parallel road-collision QA
+on:
+  push:
+    branches: ['dev2-par-road-collision-20261231']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dev2-par-road-collision-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run dedicated DEV2 road-collision regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tests < <(find qa -maxdepth 1 -type f -name 'dev2-*.test.mjs' | grep -Ei 'road|guardrail|collision|vegetation' | sort)
+          if (( ${#tests[@]} == 0 )); then echo 'No matching QA tests; fail closed'; exit 1; fi
+          printf 'Running %s dedicated tests\n' "${#tests[@]}"
+          node --test --test-concurrency=4 "${tests[@]}"
+      - name: Validate DEV2 modules syntax
+        run: find dev2/ui dev2/objects -type f -name '*.mjs' -print0 | xargs -0 -r -n 1 node --check
