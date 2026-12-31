@@ -39,8 +39,7 @@ try{
   if(JSON.stringify(runtimeIndex)!==JSON.stringify(expected))throw Error('保存最適化索引と正本が不一致');
   if(runtimeIndex.sectors.length!==800||new Set(runtimeIndex.sectors.map(s=>s.sectorId)).size!==800)throw Error('保存索引の800区画整合不正');
   root.dataset.runtimeIndexVerified='true';
- }else if(revision||indexResponse.status!==404)throw Error('保存済み最適化索引が未確認: '+INDEX_PATH+' HTTP '+indexResponse.status);
- else root.dataset.runtimeIndexVerified='not-generated';
+ }else throw Error('保存済み最適化索引が未確認: '+INDEX_PATH+' HTTP '+indexResponse.status);
  if(all.basePlacements?.length!==800||network.roads?.length!==105)throw Error('800区画・105街道正本が取得できません');
  const b=all.basePlacements.find(x=>x.sectorId===sector);
  if(!b)throw Error('存在しない区画ID: '+sector);
