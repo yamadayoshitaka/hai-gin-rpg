@@ -900,3 +900,14 @@ test('reject malformed canonical world structure in ten independent regression c
  ];
  for(const [name,mutate] of cases){const f=fixtures();mutate(f);assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),undefined,name)}
 });
+
+test('canonical layer two faces must contain registered material arrays',()=>{
+ for(const mutate of [
+  f=>{delete f.world.basePlacements[0].faces},
+  f=>{f.world.basePlacements[0].faces={}},
+  f=>{f.world.basePlacements[0].faces.top.materials=[]},
+  f=>{f.world.basePlacements[0].faces.top.materials=null},
+  f=>{f.world.basePlacements[0].faces.top.materials=[null]},
+  f=>{f.world.basePlacements[0].faces.side={materials:{}}},
+ ]){const f=fixtures();mutate(f);assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));}
+});
