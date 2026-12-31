@@ -445,3 +445,8 @@
 ## 2026-12-31 保存後HEAD競合の成功誤判定防止CI合格
 - `117823678b0294bddbf34f143c645588df09d510`、Actions run `52979699030` / job `164035558241` は `completed/success`。保存後HEAD競合を検出し再読込要求するmock回帰1工程412→413/700。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 ref更新前HEAD競合回帰CI合格
+- `ef905b00ded6a643fb3f98d914e416ca81c484b4`、Actions run `52979851577` / job `164036071047` は `completed/success`。コミット準備後HEAD競合時PATCH 0回のmock回帰1工程413→414/700。
+- 最終HEAD確認503テスト `c15e753561c351c63857ae9476df33ef7ca20a1a`、設計 `ca5edcf4925461e35c06e50670d0f22a1c3bd64e`、Actions run `52979966031` は確認時点in_progress、未加算。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
