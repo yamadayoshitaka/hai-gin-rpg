@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const html=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('800-sector canonical three-layer base references registered assets',()=>{
+ const bases=read('dev2/erindor-natural-base-placements.json').basePlacements;
+ const sectors=read('dev2/erindor-800-sectors.json').sectors;
+ const ids=new Set(read('dev2/objects/registry.json').items.map(o=>o.id));
+ assert.equal(bases.length,800);
+ assert.equal(sectors.length,800);
+ assert.equal(new Set(bases.map(b=>b.sectorId)).size,800);
+ for(const b of bases){
+  assert.ok(ids.has(b.baseDefinitionId),b.sectorId+' missing base '+b.baseDefinitionId);
+  for(const face of Object.values(b.faces||{}))for(const mat of face.materials||[])assert.ok(ids.has(mat.assetId),b.sectorId+' missing material '+mat.assetId);
+  for(const item of b.surfaceObjectPlacements||[])assert.ok(ids.has(item.assetId),b.sectorId+' missing object '+item.assetId);
+  assert.deepEqual(b.layerStack.map(x=>x.layer),[1,2,3]);
+ }
+ assert.deepEqual(new Set(bases.map(b=>b.sectorId)),new Set(sectors.map(s=>s.id)));
+});
+test('menu opens inventory; old walker not in primary navigation',()=>{
+ const menu=html('dev2/index.html'),inventory=html('dev2/objects/registry.html');
+ assert.match(menu,/objects\/registry\.html/);
+ assert.doesNotMatch(menu,/href="\.\/erindor-walk-prototype\.html"/);
+ assert.match(inventory,/base-placement-2d\.html/);
+ assert.match(html('dev2/objects/base-placement-2d.html'),/erindor-natural-base-placements\.json/);
+ assert.match(html('dev2/objects/base-3d.html'),/erindor-natural-base-placements\.json/);
+});
+test('audio preview resolves real registered CC0 source paths',()=>{
+ const manifest=read('dev2/audio/assets/audio-assets.json');
+ const all=Object.values(manifest).filter(v=>v.licenseVerified&&v.commercialUse&&v.category==='effect');
+ assert.ok(all.length>0,'CC0 SFX required');
+ for(const sound of all){
+  assert.match(sound.url,/^assets\/[\w.-]+\.ogg$/);
+  assert.doesNotThrow(()=>readFileSync(new URL('../dev2/audio/'+sound.url,import.meta.url)));
+ }
+});
