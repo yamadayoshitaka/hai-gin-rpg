@@ -36,7 +36,7 @@ try{
   gitBlob.set(header);gitBlob.set(worldBytes,header.length);
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',gitBlob)),v=>v.toString(16).padStart(2,'0')).join('');
   const expected=buildRuntimeIndex(all,registry,digest);
-  if(runtimeIndex.schema!==expected.schema||runtimeIndex.source!==expected.source||runtimeIndex.worldBlobSha!==digest||JSON.stringify(runtimeIndex.sectors)!==JSON.stringify(expected.sectors))throw Error('保存最適化索引と正本が不一致');
+  if(JSON.stringify(runtimeIndex)!==JSON.stringify(expected))throw Error('保存最適化索引と正本が不一致');
   root.dataset.runtimeIndexVerified='true';
  }else if(revision||indexResponse.status!==404)throw Error('保存済み最適化索引が未確認: '+INDEX_PATH+' HTTP '+indexResponse.status);
  else root.dataset.runtimeIndexVerified='not-generated';
