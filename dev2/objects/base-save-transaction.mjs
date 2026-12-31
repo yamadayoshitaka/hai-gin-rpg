@@ -99,7 +99,7 @@ export function applyOperations(world,registry,sectors,roads,operations) {
    if(!canAdd(asset))fail('正式合格済み第3層素材のみ保存可');
    const transform=coordinates(b,op);
    const id=op.placementId;
-   if(typeof id!=='string'||!/^ERD-EDIT-[0-9a-f-]{36}$/.test(id)||placementIds.has(id))fail('新規配置ID不正または重複');
+   if(typeof id!=='string'||!/^ERD-EDIT-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)||placementIds.has(id))fail('新規配置ID不正または重複');
    placementIds.add(id);b.surfaceObjectPlacements.push({placementId:id,assetId:asset.id,...transform,approval:'approved',source:'dev2_base_editor',countCandidates:1,followBaseHeight:true});
   }else if(op.type==='update_layer3_object'||op.type==='remove_layer3_object'){
    const i=b.surfaceObjectPlacements.findIndex(p=>p.placementId===op.placementId);
