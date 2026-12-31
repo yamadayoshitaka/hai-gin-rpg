@@ -17,7 +17,7 @@ const load=async p=>{const r=await fetch(new URL(p,root),{cache:'no-store'});if(
 const player=$('player');
 let selected='',selection=0;
 function play(id,url){
- const key=++selection; selected=id; player.pause(); player.src=url.href;
+ const key=++selection; selected=id; player.pause(); player.removeAttribute('src'); player.load(); player.src=url.href;
  $('status').textContent='読込中: '+id;
  player.play().then(()=>{if(key===selection)$('status').textContent='再生開始: '+id;}).catch(e=>{if(key===selection)$('status').textContent='再生失敗: '+id+' — '+e.message});
 }
