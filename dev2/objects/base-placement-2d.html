@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エリンドル 共通ベース2D配置</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101c2b;color:#edf5fb;font:15px system-ui}main{max-width:1150px;margin:auto;padding:16px}a{color:#aadfff}h1{font-size:24px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:16px}section{padding:14px;border:1px solid #43627a;border-radius:12px;background:#1a3045}canvas{width:100%;background:#18364c;border-radius:8px;touch-action:manipulation}select,input,button{font:inherit;padding:9px;background:#27475d;color:white;border:1px solid #7ca4b6;border-radius:7px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}label{display:block;margin:10px 0}.tag{background:#2b526b;border-radius:4px;padding:2px 6px}li{margin:7px 0;overflow-wrap:anywhere}.muted{color:#b2c6d4;font-size:13px}@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="./registry.html">← 新オブジェクト一覧</a>
+<h1>エリンドル — 共通ベース2D配置</h1>
+<p>現在の800区画の共通ベースを読み込みます。第1層形状・第2層表面・第3層配置はマップ正本から表示します。未保存の変更は3Dに反映されません。</p>
+<div class="layout"><section><h2>800区画マップ</h2><canvas id="map" width="800" height="400" aria-label="エリンドル800区画のベース配置図"></canvas><label>区画 <select id="sector"></select></label><p class="muted" id="mapInfo">読込中</p></section>
+<section><h2 id="title">選択ベース</h2><div id="layers"></div><h3>第3層の登録配置</h3><ul id="placed"></ul><p id="audit" class="muted"></p>
+<p><a id="preview" href="#">保存済みベースを3Dで読み込む</a></p>
+<p class="muted">配置の編集・保存は正本へのトランザクション接続が必要です。未実装の保存ボタンやブラウザ内の仮保存で、保存済みと偽装しません。</p>
+</section></div><p id="status" role="status"></p></main>
+<script type="module">
+const $=id=>document.getElementById(id),ctx=$('map').getContext('2d');
+const load=async path=>{const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' HTTP '+response.status);return response.json()};
+try{
+const [baseData,sectorData,registry]=await Promise.all([load('../erindor-natural-base-placements.json'),load('../erindor-800-sectors.json'),load('./registry.json')]);
+if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
+const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
+const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
+for(const s of sectors)$('sector').add(new Option(s.id,s.id));
+let selected=new URLSearchParams(location.search).get('sector')||sectors[0].id;if(!bases.has(selected))selected=sectors[0].id;
+function draw(){
+const w=800/40,h=400/20;ctx.clearRect(0,0,800,400);
+for(const s of sectors){const [x,z]=s.index,b=bases.get(s.id),mat=b?.faces?.top?.materials?.[0]?.assetId||'';
+ctx.fillStyle=mat.includes('SNOW')?'#c8dce4':mat.includes('SAND')?'#c4aa70':mat.includes('ROCK')?'#788989':'#507b66';ctx.fillRect(x*w,z*h,w-.8,h-.8);
+if(s.id===selected){ctx.strokeStyle='#fbe48c';ctx.lineWidth=3;ctx.strokeRect(x*w+1,z*h+1,w-2,h-2)}
+}
+}
+function render(){
+const b=bases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
+const top=b.faces?.top?.materials||[],stack=b.layerStack||[];
+$('layers').replaceChildren();
+for(const n of [1,2,3]){const p=document.createElement('p'),s=stack.find(x=>x.layer===n);p.textContent='第'+n+'層：'+(s?.type||'未定義')+(n===2?' / '+(top.map(x=>x.assetId).join(', ')||'素材なし'):'');$('layers').append(p)}
+const placed=b.surfaceObjectPlacements||[];$('placed').replaceChildren();
+for(const p of placed){const li=document.createElement('li'),o=objects.get(p.assetId);li.textContent=(o?.name||p.assetId)+' / '+p.assetId+' / '+(p.countCandidates??1)+'候補';if(!o){li.style.color='#ffb5aa';li.textContent+='【マスタ未登録】'}$('placed').append(li)}
+if(!placed.length){const li=document.createElement('li');li.textContent='配置なし';$('placed').append(li)}
+$('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
+$('preview').href='./base-3d.html?sector='+encodeURIComponent(selected);
+$('mapInfo').textContent='800区画 / 現行配置正本 / 選択 '+selected;
+draw();
+}
+$('sector').onchange=e=>{selected=e.target.value;render()};
+$('map').onpointerdown=e=>{const r=$('map').getBoundingClientRect(),x=Math.max(0,Math.min(39,Math.floor((e.clientX-r.left)/r.width*40))),z=Math.max(0,Math.min(19,Math.floor((e.clientY-r.top)/r.height*20)));const s=byIndex.get(x+','+z);if(s){selected=s.id;render()}};
+render();$('status').textContent='配置正本・登録マスタの読込に成功しました。';
+}catch(e){$('status').textContent='読み込み失敗: '+e.message;console.error(e)}
+</script></body></html>
