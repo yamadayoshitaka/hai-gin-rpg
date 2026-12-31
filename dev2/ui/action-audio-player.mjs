@@ -17,9 +17,10 @@ export function createActionAudioPlayer({registry,bindings,assets,createAudio,ba
   player.volume=effectVolume;
   active.add(player);
   const release=()=>{active.delete(player);player.src='';};
+  const onError=()=>{player.pause?.();release();};
   player.addEventListener?.('ended',release,{once:true});
-  player.addEventListener?.('error',release,{once:true});
-  try{await player.play()}catch(error){release();throw error}
+  player.addEventListener?.('error',onError,{once:true});
+  try{await player.play()}catch(error){onError();throw error}
   if(disposed){player.pause?.();release();return null}
   return {audioId:effect.audioId,player};
  }
