@@ -283,3 +283,16 @@ test('GitHub throttling stops 2D save without any write',async()=>{
   assert.equal(calls[0].method,'GET');
  }
 });
+
+test('Git blob SHA mismatch aborts before tree, commit and branch update',async()=>{
+ const f=fixtures(),m=mockGit(f),calls=[];
+ const mock=async(url,opts)=>{
+  const path=url.slice(('https://api.github.com/repos/'+REPO).length);
+  calls.push({path,method:opts.method});
+  if(path==='/git/blobs')return {ok:true,status:200,json:async()=>({sha:'0'.repeat(40)})};
+  return m.mock(url,opts);
+ };
+ const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation],fetchImpl:mock};
+ await assert.rejects(saveBaseTransaction(args),/Git blob SHA不一致/);
+ assert.equal(calls.filter(c=>c.path==='/git/trees'||c.path==='/git/commits'||c.method==='PATCH').length,0);
+});
