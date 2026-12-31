@@ -526,3 +526,9 @@
 ## 2026-12-31 第2層PBR・第3層編集混在Git保存CI待機
 - テスト `5676d652006dfccf17eec9d94e2234259d02593c`、設計 `16316d9381aa016e8fbcfe1be8f25debbea31532`、Actions run `52981890559` は確認時点in_progress。424/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 PBR・第3層混在Git保存CI合格
+- `5676d652006dfccf17eec9d94e2234259d02593c`、Actions run `52981890559` / job `164042841434` は `completed/success`。PBR・第3層追加・更新の単一revision保存mock回帰1工程424→425/700。
+## 2026-12-31 独立3工程まとめCI待機
+- テスト `73aea24994bb658c31e25fd226f73eafe0372ac3`、設計 `92fc05cb12af045f2c8af49474d4c70ff74ed77e`、Actions run `52982057994` は確認時点in_progress。3工程は未加算、425/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
