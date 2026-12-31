@@ -13,3 +13,5 @@
 /.github/workflows/dev2-object-master.yml @yamadayoshitaka
 /.github/workflows/dev2-branch-publish.yml @yamadayoshitaka
 /qa/dev2-*.test.mjs @yamadayoshitaka
+/data/map-studio/objects.json @yamadayoshitaka
+/scripts/dev2-release-freshness.mjs @yamadayoshitaka
