@@ -3,8 +3,17 @@
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {buildRuntimeIndex} from '../dev2/objects/base-save-transaction.mjs';
 
-export function auditDev2Release({ledger,world,registry,roads,indexPresent=false,actualPublishedSha=null,expectedPublishedSha=null,phase='premerge'}){
+export function verifyCanonicalRuntimeIndex({world,registry,index,worldBytes}){
+ if(!index||!world||!registry||!worldBytes)return false;
+ const sha=createHash('sha1').update('blob '+worldBytes.length+'\0').update(worldBytes).digest('hex');
+ try{return index.worldBlobSha===sha&&JSON.stringify(index)===JSON.stringify(buildRuntimeIndex(world,registry,sha))}
+ catch{return false}
+}
+
+export function auditDev2Release({ledger,world,registry,roads,indexPresent=false,indexVerified=false,actualPublishedSha=null,expectedPublishedSha=null,phase='premerge'}){
  const reasons=[];
  const rows=[...String(ledger||'').matchAll(/^\| (\d\d)-(\d\d)-([ABCD]) \|[^\n]*?\| (完了|未監査) \|/gm)];
  const keys=new Set(rows.map(m=>m[1]+'-'+m[2]+'-'+m[3]));
@@ -28,6 +37,7 @@ export function auditDev2Release({ledger,world,registry,roads,indexPresent=false
    reasons.push('RELEASE_UNAPPROVED_PLACED_ASSET:'+id);
  }
  if(!indexPresent)reasons.push('RELEASE_OPTIMIZATION_INDEX_MISSING');
+ else if(!indexVerified)reasons.push('RELEASE_OPTIMIZATION_INDEX_UNVERIFIED');
  if(phase==='published'&&(!/^[a-f0-9]{40}$/.test(expectedPublishedSha||'')||actualPublishedSha!==expectedPublishedSha))
   reasons.push('RELEASE_PUBLIC_SHA_UNVERIFIED');
  if(!['premerge','published'].includes(phase))reasons.push('RELEASE_INVALID_PHASE');
@@ -39,12 +49,18 @@ if(isCli){
  const json=path=>JSON.parse(readFileSync(path,'utf8'));
  const indexPath='dev2/objects/base-runtime-index.json';
  const {existsSync}=await import('node:fs');
+ const worldBytes=readFileSync('dev2/erindor-natural-base-placements.json');
+ const world=JSON.parse(worldBytes.toString('utf8'));
+ const registry=json('dev2/objects/registry.json');
+ const indexPresent=existsSync(indexPath);
+ const index=indexPresent?json(indexPath):null;
  const result=auditDev2Release({
   ledger:readFileSync('docs/design/DEV2-700-WORK-LEDGER.md','utf8'),
-  world:json('dev2/erindor-natural-base-placements.json'),
-  registry:json('dev2/objects/registry.json'),
+  world,
+  registry,
   roads:json('dev2/erindor-stage-road-network.json'),
-  indexPresent:existsSync(indexPath),
+  indexPresent,
+  indexVerified:verifyCanonicalRuntimeIndex({world,registry,index,worldBytes}),
   expectedPublishedSha:process.env.DEV2_RELEASE_COMMIT_SHA||null,
   actualPublishedSha:process.env.DEV2_PUBLIC_COMMIT_SHA||null,
   phase:process.env.DEV2_RELEASE_PHASE||'premerge'
