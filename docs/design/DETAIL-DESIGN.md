@@ -978,3 +978,10 @@ BGMは大陸・ステージ・区画・建造物ASSY・敵グループのマス�
 - 公開: `.github/workflows/dev2-branch-publish.yml` に契約＋全テスト、公開物照合、出典SHAを適用。`scripts/dev2-release-freshness.mjs`（`64645f84`）は最新DEV2との関連コード差分を検査し、ランタイムの古い配信を拒否。文書だけの変更は誤ってキャンセルしない。
 - 変更管理: `.github/CODEOWNERS`（`7fbbf406`、追記`2b916099`）、`docs/design/DEV2-REGRESSION-PREVENTION.md`（`bf1908d8`）。旧DEV/STAGE/PROD/MAIN/OWとマネキン並行ラインには変更しない。
 - 残課題: DEV2ブランチは実測`protected:false`であり、アプリ連携ではGitHub branch ruleset書き込み手段なし。GitHub所有者がPR必須・DEV2検証チェック必須・強制push禁止／削除禁止をルール設定するまで、**直接push自体は絶対には禁止できない**。設計/公開の安全ゲートと、GitHubブランチ保護の組合せが必要。ルート`data/map-studio/objects.json`とDEV2専用registryの正本体系は別管理のため、統一は別途移行要。
+
+## DEV2統合メニューとマネキン生成UIの統合（2026-12-31）
+- 正本メニュー: `dev2/index.html` のみを公開入口とする。元の `dev2-objects/dev2-menu.html` から「人物モデル作成」を移植し、世界管理 `world-management.html`、3D歩行 `erindor-walk-prototype.html`、オブジェクト一覧等の入口を維持。メニュー統合 `15283f78`。
+- マネキン生成UI: 開発ブランチ `dev2-objects` の `character-model-creator.html`, `character-model-creator.mjs`, `character-model-preview.html`, `model-creator-api.mjs` を統合ブランチの `dev2/` へ同一内容でコピー。元のマネキン開発ブランチ・モデル原本・GitHub Actionsは変更しない。外部の非公開 `hai-gin-rpg-model-jobs` に接続する機能であり、バッチ稼働・実GLB生成は別途確認。
+- 回帰検証: `qa/dev2-unified-menu.test.mjs` (`43fed910`) は共通入口とリンク先全ファイル、および生成UIモジュールの依存を検証。統合後のDEV2検証CI `52879541490` は成功。
+- Pages競合修正: `main` の `.github/workflows/three-environment-pages.yml` (`67f5c807`) のDEV2展開を2ファイルのみのコピーから `dev2/` 一式へ変更し、世界管理・3D・マネキンの公開照合を追加。MAINのゲーム本体は変更しない。DEV2の `.github/workflows/dev2-branch-publish.yml` (`750fd142`) は共通 `pages` 排他制御を使用し公開処理競合を抑制。
+- 未完条件: MAINの更新済みPages公開CIと全URLの外部HTTP 200を検証するまでは、世界管理404が直ったと断定しない。大容量Pages配信(約2.6GB)も要改善課題として維持する。
