@@ -557,3 +557,8 @@
 - `1cff0a9f8708ac72b9f512c8cc3216b01668af92`、Actions run `52982776478` / job `164045774094` は `completed/success`。未登録PBR・第3層、不存在更新・削除の拒否4工程440→444/700。
 - 次の4工程テスト `a60cb57e2f87dfd0ff7bb6d90a7bb58eac300beb`、設計 `b5713d7a6511cd67b456b1ae317b135e11c33c88`、Actions run `52982944369` は確認時点in_progress、未加算。444/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 第3層順序4工程CI合格・PBR混在4工程CI待機
+- `a60cb57e2f87dfd0ff7bb6d90a7bb58eac300beb`、Actions run `52982944369` / job `164046318232` は `completed/success`。第3層追加更新・追加削除・同ID再追加拒否・2区画独立配置4工程444→448/700。
+- 次の4工程テスト `cdf86c3db7c71b9ec816057ca13a8f13981ea03f`、設計 `b1f472cdddf135887b0b5d5f3d8e867b72a26661`、Actions run `52983094797` は確認時点in_progress、未加算。448/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
