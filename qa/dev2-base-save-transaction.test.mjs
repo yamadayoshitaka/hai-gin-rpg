@@ -445,3 +445,13 @@ test('immutable 3D revision JSON parser rejects malformed body without retry',as
  await assert.rejects(readRevisionJSON(revision,WORLD_PATH,fetchImpl),SyntaxError);
  assert.deepEqual(seen,['https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+WORLD_PATH]);
 });
+
+test('multi-operation save is all-or-nothing when a later placement is invalid',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const initial=structuredClone(f.world);
+ const args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation,{...f.operation,placementId:'ERD-EDIT-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',localX:-1}],fetchImpl:m.mock};
+ await assert.rejects(saveBaseTransaction(args),/配置座標/);
+ assert.deepEqual(f.world,initial);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(m.blobs.size,0);
+});
