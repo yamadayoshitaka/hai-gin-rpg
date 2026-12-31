@@ -40,3 +40,10 @@ test('registered foliage uses shared 512px alpha-cutout leaf atlas and mipmaps',
  assert.match(source,/alphaTest:\.43,side:THREE\.DoubleSide/);
  assert.match(source,/proceduralFoliageVisuals\.set\(item\.renderProfile,visual\)/);
 });
+
+test('terrain height is sampled once per site rather than once per instanced foliage plane',()=>{
+ assert.match(source,/const siteHeights=new Float64Array\(batch\.length\)/);
+ assert.match(source,/siteHeights\[siteIndex\]=y/);
+ assert.match(source,/position\.set\(site\.x,siteHeights\[i\]/);
+ assert.doesNotMatch(source,/position\.set\(site\.x,height\(site\.x,site\.z\)/);
+});
