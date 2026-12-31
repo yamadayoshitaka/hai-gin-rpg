@@ -549,6 +549,29 @@ async function buildRegisteredVegetation(){
   const nearestZ=Math.max(sz*size,Math.min(z,(sz+1)*size));
   if(Math.hypot(nearestX-x,nearestZ-z)>450)continue;
   const item=eligible.get(id),path=item.activeModel||item.candidateModel;
+  if(item.renderProfile==='lowpoly_rock_instanced_v1'){
+   // Registered layer-3 rock. One shared faceted geometry and one instanced
+   // material; no per-rock draw calls, external asset downloads or unregistered mesh.
+   let visual=proceduralFoliageVisuals.get(item.renderProfile);
+   if(!visual){
+    const geometry=new THREE.IcosahedronGeometry(.65,0);
+    geometry.scale(1,.58,.85);
+    const material=new THREE.MeshStandardMaterial({color:0x77776b,roughness:.96,metalness:0,flatShading:true});
+    visual={geometry,material};
+    proceduralFoliageVisuals.set(item.renderProfile,visual);
+   }
+   const mesh=new THREE.InstancedMesh(visual.geometry,visual.material,batch.length);
+   const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+   for(let i=0;i<batch.length;i++){
+    const site=batch[i],factor=site.scale||1;
+    position.set(site.x,safeHeight(site.x,site.z)+.26*factor,site.z);
+    rotation.setFromAxisAngle(up,site.rotationY);scale.setScalar(factor);
+    matrix.compose(position,rotation,scale);mesh.setMatrixAt(i,matrix);
+   }
+   mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.visible=false;scene.add(mesh);
+   vegetationChunks.push({sx,sz,meshes:[mesh],lodMeshes:[[mesh]],isLodTree:false,detailLevel:-1});
+   continue;
+  }
   if(item.renderProfile?.startsWith('crossed_alpha_')&&item.renderProfile.endsWith('_instanced_v1')){
    // Registered forest master: three textured crossed foliage planes + cheap trunk.
    // Keep detailed tree GLBs available for individual placements only.
