@@ -1,3 +1,20 @@
+# 現行設計の読み方（2026-12-31整理）
+
+**現行の引き継ぎ入口は [DEV2-CURRENT-HANDOFF.md](DEV2-CURRENT-HANDOFF.md)。** この文書は設計と変更履歴の保存版であり、古い「未実装」「未公開」記述を最新状況と混同しないこと。
+
+- **現行設計の不変条件**：世界→エリンドル→800区画、2D正本、共通ベース三層、登録済みIDによる3D表示、人物共通ボーンモーション、旧ライン/マネキンの保護。
+- **現行のマップ関連正本**：`dev2/erindor-natural-base-placements.json`、`dev2/objects/registry.json`、`dev2/erindor-stage-road-network.json`、`dev2/objects/erindor-tile-catalog.json`。別系統 `data/map-studio/objects.json` との統一は未完了。
+- **道路・ガードレール**：道路上の木の除外 `dev2/ui/road-vegetation-clearance.mjs`、GLB最下点接地、斜面補正 `dev2/ui/guardrail-terrain-support.mjs`、交差点の重複除外 `dev2/ui/road-junction-guardrail.mjs`。最後の交差点修正 `e0aedb52` / QA `1ab943d3`。交差点のGLB・当たり判定のみ除外し、道路自体は維持する。
+- **第3層の表示**：森林3,010配置を維持。草/花/低木/岩の仮承認登録と開始地点周辺9区画・2,592配置候補、共有InstancedMesh。これら4種の個別GLBは未作成で、写実合格ではない。
+- **性能**：地面128pxテクスチャ、葉512px/樹皮128×256pxの共有アトラス、MipMap、近中遠LOD、ガードレール96個ストリーミングを維持。実機FPS/メモリの正式受入は未了。
+- **人物の先祖返り**：司令官の正しいGLB参照は `./objects/map-studio/models/commander-female.glb`。三人称・レーダ・移動方向・HP・泳ぎ・落下の回帰を必須とする。
+- **回帰防止**：`docs/design/DEV2-REGRESSION-PREVENTION.md`、`scripts/dev2-regression-lock.mjs`、`qa/dev2-*.test.mjs`。CI成功・公開成功・実機確認を区別。
+- **最新の引継ぎ時点**：CI #52893645627 成功。公開 #52893645661 は確認時点で実行中。後続コミット/CIの現状は都度取得する。
+
+以下は**過去の設計決定と修正履歴**。削除・上書きせず保存する。
+
+---
+
 ### 2026-12-30 街道横桟・並行復旧追記
 - `FIELD_GUARDRAIL_HEWN_MODULAR_V2` に `registered_guardrail_crossbar_radius` (0.18m) を仮登録。既存第3層接触インデックスへ最大0.55m間隔で円形サンプルを登録し、部品/材質/街道/共通ベースのIDを保持する。正式承認・実機形状一致検証なし。
 - 配置ベース検索は800区画の座標インデックスを作成して参照する。GLB・街道105区間・86ステージは既存正本のまま。
