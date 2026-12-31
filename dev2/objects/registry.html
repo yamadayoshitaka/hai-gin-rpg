@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>オブジェクト一覧</h1><p>地形ベースと配置オブジェクトを分離して管理します。個別GLBの確認は近距離のみ。中・遠距離LODと最適化は区画単位の生成工程で扱います。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><label><input type="checkbox" id="showAll"> 全登録・旧候補も表示（詳細）</label><p id="status" role="status">読込中</p><main id="list"></main><section aria-labelledby="catalog-heading"><h2 id="catalog-heading">エリンドル制作台帳・検査導線</h2><p id="catalogStatus" role="status">制作台帳を読込中</p><div id="catalogTree"></div><details><summary>地表PBR試作</summary><div id="pbrPrototypes"></div></details><details><summary>植生の旧検査候補（配置不可）</summary><div id="legacyReview"></div></details><details><summary>人物・モンスター／環境管理</summary><div id="relatedMasters"><a href="../action-management.html?profile=test">登録人物のアクション検査</a><br><a href="../environment-management.html">季節・天候・背景を設定</a></div></details><p><a href="../world-management.html">エリンドル世界管理へ</a> ／ <a href="../road-draft-editor.html">街道2D下書きへ（正式配置ではない）</a></p></section><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オブジェクト一覧</title><style>body{background:#181c22;color:#eee;font:16px system-ui;margin:16px}a{color:#acd}input,select{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}article{border:1px solid #555;padding:12px;margin:8px 0;border-radius:8px}article a{display:block;padding:8px 0}label{display:block;margin:8px 0}details{margin:8px 0;padding:10px;border:1px solid #555;border-radius:8px}summary{cursor:pointer;padding:8px;font-weight:bold}details article{margin-left:12px}</style></head><body><a href="../index.html">DEV2メニュー</a><h1>登録済みGLB一覧</h1><p>GLB実ファイルの存在を確認できたものだけ表示します。名前を押すと3Dで確認できます。未承認モデルも閲覧のみ可能で、2D配置許可ではありません。</p><label>名称・ID検索 <input id="query" type="search"></label><label>分類 <select id="category"><option value="">すべて</option></select></label><p id="status" role="status">読込中</p><main id="list"></main><section aria-labelledby="catalog-heading" hidden><h2 id="catalog-heading">エリンドル制作台帳・検査導線</h2><p id="catalogStatus" role="status">制作台帳を読込中</p><div id="catalogTree"></div><details><summary>地表PBR試作</summary><div id="pbrPrototypes"></div></details><details><summary>植生の旧検査候補（配置不可）</summary><div id="legacyReview"></div></details><details><summary>人物・モンスター／環境管理</summary><div id="relatedMasters"><a href="../action-management.html?profile=test">登録人物のアクション検査</a><br><a href="../environment-management.html">季節・天候・背景を設定</a></div></details><p><a href="../world-management.html">エリンドル世界管理へ</a> ／ <a href="../road-draft-editor.html">街道2D下書きへ（正式配置ではない）</a></p></section><script type="module">
 import {requireRegisteredScreen} from './map-studio/screen-root-guard.mjs';
 import {buildObjectGraph} from './object-graph.mjs';
 import {mapPreviewObjects,isPhotorealisticApproved} from './object-graph.mjs';
@@ -27,7 +27,18 @@ catch(e) { console.error('DEV2 object graph:',e); }
 // The inventory is read-only. Its display must not depend on an unrelated action master or router.
 // Individual GLB links use the central registry and viewer; no action dispatch is needed here.
 // Show every valid registered object; do not bind the global inventory to a discarded Erindor map.
-const items=data.items.filter(x=>valid(x)).map(x=>({...x,name:displayName(x)}));
+// These seven registered GLBs were verified against the dev2 Git tree.
+// Never list procedural assets, assemblies, PBR-only surfaces, or catalog-only entries as GLBs.
+const verifiedGlbIds=new Set([
+ 'NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE',
+ 'NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE',
+ 'NATURE_OAK_THICKET_BRANCHING_V2',
+ 'COMMON_TERRAIN_BASE_V2',
+ 'COMMON_TERRAIN_LAYERED_V1',
+ 'FIELD_GUARDRAIL_001',
+ 'FIELD_GUARDRAIL_HEWN_MODULAR_V2'
+]);
+const items=data.items.filter(x=>valid(x)&&verifiedGlbIds.has(x.id)).map(x=>({...x,name:displayName(x)}));
 const assigned=new Set();
 try{
  const bases=await fetchTimeout('../erindor-natural-base-placements.json',18000);
@@ -48,13 +59,13 @@ const counts=new Map();for(const x of items)counts.set(group(x),(counts.get(grou
 for(const g of ['terrain_base','object']){if(!counts.has(g))continue;const o=document.createElement('option');o.value=g;o.textContent=(labels[g]||g)+' ('+counts.get(g)+')';category.append(o);}
 const domain=new URLSearchParams(location.search).get('domain');if(domain&&counts.has(domain))category.value=domain;
 function render(){
-const term=q.value.trim().toLowerCase(),showAll=document.getElementById('showAll').checked;
-const rows=items.filter(x=>(showAll||used(x))&&(!category.value||group(x)===category.value)&&[x.name,x.id,simpleGroup(x)].some(v=>String(v||'').toLowerCase().includes(term)));
-status.textContent='表示 '+rows.length+'件 / 登録 '+items.length+'件。通常は使用中の素材を優先表示。詳細・旧候補は「全登録を表示」で確認できます。';
+const term=q.value.trim().toLowerCase();
+const rows=items.filter(x=>(!category.value||group(x)===category.value)&&[x.name,x.id,simpleGroup(x)].some(v=>String(v||'').toLowerCase().includes(term)));
+status.textContent='GLB確認済み '+rows.length+'件（登録 '+items.length+'件）。タップして個別3Dを表示。';
 list.replaceChildren();
 for(const title of simpleOrder){
  const subset=rows.filter(x=>simpleGroup(x)===title);if(!subset.length)continue;
- const d=document.createElement('details');d.dataset.group=title;d.open=title==='自然物セット（5パターン）'||title==='草・花・木・岩';
+ const d=document.createElement('details');d.dataset.group=title;d.open=true;
  const summary=document.createElement('summary');summary.textContent=title+'（'+subset.length+'件）';d.append(summary);
  if(title==='自然物セット（5パターン）'){
   const hint=document.createElement('p');hint.textContent='同じ草・花・低木・岩の共有モデルを組み合わせた5種類です。GLBを5セット読み込む方式ではありません。';d.append(hint);
@@ -116,7 +127,7 @@ if(x.temporaryApproval===true&&x.placementReady===true&&x.lodModels?.near?.repoP
 }
 const candidateReview=x.status==='candidate'&&x.viewerEnabled===true&&typeof x.candidateModel==='string'&&reviewResolvable;
 const reviewAllowed=x.viewerEnabled===true&&(x.temporaryApproval===true||reviewResolvable)&&(typeof(x.surface?.repoPath||x.activeModel||x.candidateModel)==='string');
-if(!reviewAllowed){const name=document.createElement('strong');name.textContent=(x.name||x.id)+' ('+x.id+')';a.append(name);}else a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
+a.append(link((x.name||x.id)+' ('+x.id+')',target.href));
 if(x.id==='COMMON_TERRAIN_LAYERED_V1'&&x.viewerEnabled===true){
 }
 if(reviewAllowed){
@@ -135,7 +146,7 @@ d.append(a);
  list.append(d);
 }
 }
-q.addEventListener('input',render);category.addEventListener('change',render);document.getElementById('showAll').addEventListener('change',render);render();
+q.addEventListener('input',render);category.addEventListener('change',render);render();
 }catch(e){status.textContent='読込失敗: '+(e.name==='AbortError'?'通信タイムアウト':e.message);}
 }
 start();
