@@ -53,6 +53,13 @@ $('changeSurface').disabled=!validSurface.length;
 $('addObject').disabled=!validObjects.length;
 const operations=[];
 let saving=false,editing=null;
+// Prevent accidental loss of uncommitted map edits during navigation or refresh.
+// The prompt is intentionally suppressed after the verified GitHub save clears the draft.
+window.addEventListener('beforeunload',event=>{
+ if(!operations.length)return;
+ event.preventDefault();
+ event.returnValue='';
+});
 const editControls=['changeSurface','addObject','updateObject','resetDraft','exportDraft','exportDensity','save','reloadHead','token'];
 function refreshDraft(){
  $('draftList').replaceChildren();
