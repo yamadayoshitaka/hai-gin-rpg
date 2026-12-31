@@ -502,3 +502,18 @@ test('500 operations distributed over 800 sectors preserve per-sector 3D index a
  assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
  assert.equal(f.world.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='GRASS').length,0),0);
 });
+
+test('500 cross-sector operations commit one canonical world and one 3D index',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const operations=Array.from({length:500},(_,i)=>({...f.operation,sectorId:'s'+i,basePlacementId:'b'+i,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-dddd-dddd-dddd-123456789abc',localX:4,localZ:5}));
+ const result=await saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations,fetchImpl:m.mock});
+ const world=JSON.parse(m.blobs.get(result.worldBlobSha)),index=JSON.parse(m.blobs.get(result.indexBlobSha));
+ assert.equal(world.basePlacements.length,800);
+ assert.equal(index.sectors.length,800);
+ for(let i=0;i<800;i++){
+  assert.equal(world.basePlacements[i].surfaceObjectPlacements.filter(p=>p.assetId==='GRASS').length,i<500?1:0);
+  assert.equal(index.sectors[i].groups.find(g=>g.assetId==='GRASS')?.candidateCount??0,i<500?1:0);
+ }
+ assert.equal(world.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+});
