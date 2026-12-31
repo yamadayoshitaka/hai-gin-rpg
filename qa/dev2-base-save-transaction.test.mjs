@@ -946,3 +946,24 @@ test('canonical road topology rejects nonfinite endpoints and zero-length segmen
   assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));
  }
 });
+
+test('canonical 800-sector plan indices must match each saved base grid coordinate',()=>{
+ const f=fixtures();
+ f.sectors.sectors.forEach((s,i)=>{s.index=[i%40,Math.floor(i/40)]});
+ assert.doesNotThrow(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads));
+ f.sectors.sectors[41].index=[2,1];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画とベース座標不一致/);
+});
+test('canonical sector grid plan rejects duplicated and out-of-bounds indices',()=>{
+ const f=fixtures();
+ f.sectors.sectors.forEach((s,i)=>{s.index=[i%40,Math.floor(i/40)]});
+ f.sectors.sectors[41].index=[0,0];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画グリッド座標重複/);
+ f.sectors.sectors[41].index=[40,0];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画グリッド座標不正/);
+});
+test('canonical sector plan rejects partially missing grid indices',()=>{
+ const f=fixtures();
+ f.sectors.sectors[0].index=[0,0];
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/区画計画グリッド座標欠落/);
+});
