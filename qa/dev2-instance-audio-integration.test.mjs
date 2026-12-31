@@ -25,7 +25,7 @@ test('3D preview only loads BGM on user action and audio manager exposes instanc
  const manager=readFileSync(new URL('../dev2/objects/audio-management.html',import.meta.url),'utf8');
  assert.match(viewer,/audioPlay\.onclick=async/);
  assert.match(viewer,/load\('\.\/instance-audio-bindings\.json'\)/);
- assert.match(viewer,/activeAudio=new Audio\(source\.href\)/);
+ assert.match(viewer,/const sound=new Audio\(source\.href\);activeAudio=sound/);
  assert.match(viewer,/window\.addEventListener\('pagehide'/);
  assert.match(manager,/renderInstanceBindings/);
  assert.match(manager,/objects\/instance-audio-bindings\.json/);
