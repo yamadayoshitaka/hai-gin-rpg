@@ -12,6 +12,8 @@ test('3D viewer inline module remains parseable after BGM lifecycle edits',()=>{
 test('3D BGM has cancellation and strict registered path guard',()=>{
  assert.ok(html.includes('audioGeneration'));
  assert.ok(html.includes('audioClosed=true;stopAudio()'));
+ assert.ok(html.includes("document.addEventListener('visibilitychange'"));
+ assert.ok(html.includes('if(document.hidden){stopAudio()'));
  assert.ok(html.includes('generation!==audioGeneration'));
  assert.ok(html.includes('sound.volume=0.65'));
  assert.ok(html.includes('audioPlay.disabled=true;audioStop.disabled=false'), 'stop must be enabled while loading');
