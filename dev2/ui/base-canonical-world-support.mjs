@@ -30,3 +30,14 @@ export function createCanonicalWorldSupport({terrain,world,sectors}){
   }
  });
 }
+
+// Explicit read-only bridge from the canonical 2D saved map into the runtime support adapter.
+// The caller must supply the terrain compiled from the SAME saved map; no implicit fallback.
+export function createSavedBaseWorldSupport({savedBases,terrain,world}){
+ if(!savedBases||!Array.isArray(savedBases.basePlacements)||!savedBases.basePlacements.length)throw Error('saved canonical base placements required');
+ if(!terrain||typeof terrain.height!=='function'||!finite(terrain.seaLevel))throw Error('compiled canonical terrain required');
+ const sectors=savedBases.basePlacements;
+ const expected=world?.columns*world?.rows;
+ if(!Number.isSafeInteger(expected)||expected<=0||sectors.length!==expected)throw Error('saved canonical base sector count mismatch');
+ return createCanonicalWorldSupport({terrain,world,sectors});
+}
