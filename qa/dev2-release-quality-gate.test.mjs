@@ -151,3 +151,19 @@ test('published SHA contract rejects missing actual SHA and mismatched revision'
   assert.ok(out.reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'));
  }
 });
+
+test('duplicate registry IDs cannot override a previously approved placement',()=>{
+ const r=approved();r.items.push({...r.items[0],approved:false});
+ const out=auditDev2Release({ledger:fakeLedger(true),world,registry:r,roads,indexPresent:true,indexVerified:true});
+ assert.ok(out.reasons.includes('RELEASE_DUPLICATE_REGISTRY_ID'));
+});
+test('duplicate road IDs are rejected even when the count remains 105',()=>{
+ const r=structuredClone(roads);r.roads[1].id=r.roads[0].id;
+ const out=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads:r,indexPresent:true,indexVerified:true});
+ assert.ok(out.reasons.includes('RELEASE_DUPLICATE_ROAD_ID'));
+});
+test('missing road IDs fail closed',()=>{
+ const r=structuredClone(roads);delete r.roads[0].id;
+ const out=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads:r,indexPresent:true,indexVerified:true});
+ assert.ok(out.reasons.includes('RELEASE_ROAD_ID_MISSING'));
+});
