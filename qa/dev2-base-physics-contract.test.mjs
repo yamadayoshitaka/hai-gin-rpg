@@ -44,5 +44,5 @@ test('buoyancy rejects finite inputs whose computed force overflows',()=>{
 });
 
 test('vertical physics rejects overflow instead of emitting an infinite avatar position',()=>{
- assert.throws(()=>stepVertical({height:1e308,velocity:55,groundHeight:0,dt:0.1,gravity:9.81,terminalVelocity:1e308}),/physics position overflow/);
+ assert.throws(()=>stepVertical({height:1.7e308,velocity:1e308,groundHeight:0,dt:0.1,gravity:9.81,terminalVelocity:1e308}),/physics position overflow/);
 });
