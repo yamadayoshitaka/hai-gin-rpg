@@ -46,7 +46,7 @@ test('reject unapproved, stale, duplicate, out of bounds, existing assets and co
  const corrupted=structuredClone(world);corrupted.basePlacements[0].surfaceObjectPlacements.pop();assert.throws(()=>assertCanonical(corrupted,registry,sectors,roads));
  assert.equal(world.basePlacements.flatMap(b=>b.surfaceObjectPlacements).length,3010);
 });
-function mockGit(f,{conflict=false,patchError=false,postSaveRace=false}={}){
+function mockGit(f,{conflict=false,patchError=false,postSaveRace=false,corruptSavedIndex=false}={}){
  const head='a'.repeat(40),tree='b'.repeat(40),created='c'.repeat(40),calls=[];
  const prefix='https://api.github.com/repos/'+REPO;
  const data={[WORLD_PATH]:f.world,[REGISTRY_PATH]:f.registry,[SECTORS_PATH]:f.sectors,[ROADS_PATH]:f.roads};
@@ -59,7 +59,7 @@ function mockGit(f,{conflict=false,patchError=false,postSaveRace=false}={}){
   assert.ok(!JSON.stringify(body).includes('ephemeral'));
   if(path==='/git/ref/heads/'+BRANCH){refs++;return ok({object:{sha:(refs===2&&conflict||refs===3&&postSaveRace)?'d'.repeat(40):moved?created:head}})}
   if(path==='/git/commits/'+head)return ok({tree:{sha:tree}});
-  if(path.startsWith('/contents/')){const [p,q]=path.slice(10).split('?');if(q==='ref='+created){assert.ok([WORLD_PATH,INDEX_PATH].includes(p));const entry=[...blobs.entries()].find(([,content])=>{try{const value=JSON.parse(content);return p===WORLD_PATH?value.schemaVersion==='terrain-layer-stack-v3':value.schema==='dev2-base-runtime-index-v1'}catch{return false}});assert.ok(entry,p);return ok({sha:entry[0]})}assert.equal(q,'ref='+head);assert.ok(p in data,p);return ok(data[p],true)}
+  if(path.startsWith('/contents/')){const [p,q]=path.slice(10).split('?');if(q==='ref='+created){assert.ok([WORLD_PATH,INDEX_PATH].includes(p));const entry=[...blobs.entries()].find(([,content])=>{try{const value=JSON.parse(content);return p===WORLD_PATH?value.schemaVersion==='terrain-layer-stack-v3':value.schema==='dev2-base-runtime-index-v1'}catch{return false}});assert.ok(entry,p);return ok({sha:corruptSavedIndex&&p===INDEX_PATH?'f'.repeat(40):entry[0]})}assert.equal(q,'ref='+head);assert.ok(p in data,p);return ok(data[p],true)}
   if(path==='/git/blobs'){const content=Buffer.from(body.content,'base64').toString();const sha=await gitBlobSha(content);blobs.set(sha,content);return ok({sha})}
   if(path==='/git/trees'){assert.equal(body.base_tree,tree);assert.deepEqual(body.tree.map(e=>e.path),[WORLD_PATH,INDEX_PATH]);for(const e of body.tree)assert.ok(blobs.has(e.sha));return ok({sha:'e'.repeat(40)})}
   if(path==='/git/commits'){assert.deepEqual(body.parents,[head]);return ok({sha:created})}
@@ -94,6 +94,9 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  const race=mockGit(f,{postSaveRace:true});await assert.rejects(saveBaseTransaction({...args,fetchImpl:race.mock}),/保存後に開発ブランチが更新/);
  assert.equal(race.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(race.calls.filter(c=>c.path.includes('?ref='+race.created)).length,2);
+ const corrupted=mockGit(f,{corruptSavedIndex:true});await assert.rejects(saveBaseTransaction({...args,fetchImpl:corrupted.mock}),/保存後の正本・3D索引照合失敗/);
+ assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
+ assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
 test('immutable 3D snapshot lookup accepts only exact SHA and allowlisted canonical files',async()=>{
  await assert.rejects(readRevisionJSON('dev2',WORLD_PATH,()=>{throw Error('should not fetch')}),/不正/);
