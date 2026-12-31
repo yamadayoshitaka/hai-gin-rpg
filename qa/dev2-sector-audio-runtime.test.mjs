@@ -25,6 +25,14 @@ test('does not inherit a stage binding from the object prototype',()=>{
  assert.equal(resolveSectorBgm({bindings:{...bindings,sectorStages:inherited},master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'field');
 });
 
+test('rejects dormant object-instance cycles before attempting playback',()=>{
+ const objects=[
+  {instanceId:'a',kind:'object',parentInstanceId:'b'},
+  {instanceId:'b',kind:'object',parentInstanceId:'a'}
+ ];
+ assert.throws(()=>resolveSectorBgm({bindings:{...bindings,objectInstances:objects},master,sectorId:'s1',knownSectorIds:['s1','s2']}),/instance parent cycle/);
+});
+
 test('action sound effects do not invalidate the BGM-only music catalog',()=>{
  const withEffects={...bindings,actionBindings:[{objectId:'rock',actionId:'break',soundEvents:{impact:'kenney_rpg_impact'}}]};
  assert.equal(resolveSectorBgm({bindings:withEffects,master,sectorId:'s2',knownSectorIds:['s1','s2']}).audio.id,'coast');
