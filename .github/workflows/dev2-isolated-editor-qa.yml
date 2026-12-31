@@ -19,7 +19,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dev2-qa:
-    if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
+    # Push Node QA is already covered by the 12-shard base-map workflow.
+    # Keep this job for PRs so the merge gate still tests the exact PR SHA.
+    if: github.event_name == 'pull_request' && github.head_ref == 'dev2-base-editor-20261231'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
