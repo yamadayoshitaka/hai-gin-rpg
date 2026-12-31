@@ -97,7 +97,7 @@ test('real instance batch samples terrain and resolves variants once per site, n
  class Matrix4{compose(){return this}}
  class Color{constructor(){}}
  class InstancedMesh{
-  constructor(geometry,material,count){assert.equal(count,2);meshes++;this.instanceMatrix={};}
+  constructor(geometry,material,count){assert.equal(count,2);meshes++;this.instanceMatrix={};this.userData={};}
   setMatrixAt(){matrices++}
   computeBoundingSphere(){}
  }
@@ -112,4 +112,23 @@ test('real instance batch samples terrain and resolves variants once per site, n
  assert.equal(variants,2);
  assert.equal(meshes,3);
  assert.equal(matrices,6);
+});
+
+test('canonical near/mid/far LOD preserves primary foliage and trunks while reducing redundant planes',()=>{
+ const start=source.indexOf('export function updateProceduralLod(');
+ const end=source.indexOf('export function addProceduralInstances(',start);
+ assert.ok(start>=0&&end>start);
+ const ctx={Number,Array,Error};
+ vm.runInNewContext(source.slice(start,end).replace(/^export /,'')+';globalThis.lod=updateProceduralLod;',ctx);
+ const meshes=[0,1,2,3].map(layer3LodPlane=>({userData:{layer3LodPlane},visible:true}));
+ assert.equal(ctx.lod(meshes,100),0);
+ assert.deepEqual(meshes.map(m=>m.visible),[true,true,true,true]);
+ assert.equal(ctx.lod(meshes,250),1);
+ assert.deepEqual(meshes.map(m=>m.visible),[true,true,false,true]);
+ assert.equal(ctx.lod(meshes,700),2);
+ assert.deepEqual(meshes.map(m=>m.visible),[true,false,false,true]);
+ assert.throws(()=>ctx.lod(meshes,NaN),/INVALID_LAYER3_LOD/);
+ const viewer=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(viewer,/addProceduralInstances\(content,item,group\.sites,h,foliageLodMeshes\)/);
+ assert.match(viewer,/updateProceduralLod\(foliageLodMeshes,orbitRadius\)/);
 });
