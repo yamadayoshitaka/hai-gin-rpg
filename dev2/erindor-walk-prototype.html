@@ -192,7 +192,16 @@ function terrainPattern(path,kind){
   const cellX=Math.floor(x/4),cellY=Math.floor(y/4);
   const hash=(a,b)=>{let h=(Math.imul(a+seed,374761393)^Math.imul(b+seed,668265263))>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return (h^(h>>>16))/4294967295;};
   const fleck=hash(cellX,cellY),detail=hash(x,y),crack=stone&&Math.abs(Math.sin(TAU*(u*3+v*2)+phase)+.4*Math.cos(TAU*(u*9-v*4)))<.085;
-  const n=7*fine+3*grain+1.5*micro+(stone?(fleck-.5)*17-(crack?21:0):soil?(detail-.5)*19:meadow?(fleck-.5)*12:0),k=(y*size+x)*4;
+  // Five octave-like material details from the same 128px seamless tile:
+  // mineral grains, soil clods, leaf litter, meadow speckles and fine grit.
+  // The stable hash wraps at tile edges, so no new geometry or draw calls.
+  const litter=hash(Math.floor(x/8),Math.floor(y/8));
+  const pebble=hash(Math.floor(x/2),Math.floor(y/2));
+  const humus=hash(Math.floor(x/16),Math.floor(y/16));
+  const organic=meadow?(litter>.83?-13:litter<.11?10:0)+(humus-.5)*12:0;
+  const mineral=stone?(pebble>.91?13:0)+(humus-.5)*10:0;
+  const earth=soil?(litter>.78?-8:0)+(humus-.5)*8:0;
+  const n=7*fine+3*grain+1.5*micro+(stone?(fleck-.5)*17-(crack?21:0):soil?(detail-.5)*19:meadow?(fleck-.5)*12:0)+organic+mineral+earth,k=(y*size+x)*4;
   if(kind==='normal'){
    // Tileable height-field gradient: shared phase and harmonics with albedo.
    const sample=(a,b)=>{
