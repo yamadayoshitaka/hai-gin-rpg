@@ -768,3 +768,29 @@ test('batch rejects edit of another sector placement ID after valid PBR edit',as
  assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
  assert.equal(f.world.basePlacements[41].faces.top.materials[0].assetId,'ORIGINAL');
 });
+
+test('batch rejects a PBR surface without normal map after a valid layer3 edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ f.registry.items.find(a=>a.id==='PBR').pbrMaps.normal='';
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'PBR'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
+});
+test('batch rejects a PBR surface without roughness map after a valid layer3 edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ delete f.registry.items.find(a=>a.id==='PBR').pbrMaps.roughness;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'PBR'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('batch rejects a PBR surface without base color map after a valid layer3 edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ f.registry.items.find(a=>a.id==='PBR').pbrMaps.baseColor=null;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'PBR'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('batch rejects PBR surface missing placement approval after valid layer3 edit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ f.registry.items.find(a=>a.id==='PBR').placementReady=false;
+ await assert.rejects(saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation,{...f.operation,type:'set_layer2_surface',assetId:'PBR'}],fetchImpl:m.mock}),/正式合格済みPBR素材/);
+ assert.equal(m.calls.filter(c=>c.method!=='GET').length,0);
+});
