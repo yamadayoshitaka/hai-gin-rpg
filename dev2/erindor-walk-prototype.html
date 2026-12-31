@@ -19,6 +19,7 @@ import {stepDive} from './ui/terrain-dive.mjs';
 import {swimFaceState} from './ui/swim-face-clearance.mjs';
 import {selectSwimMotion} from './ui/swim-motion-selection.mjs';
 import {createRoadVegetationClearance} from './ui/road-vegetation-clearance.mjs';
+import {guardrailSupportHeight} from './ui/guardrail-terrain-support.mjs';
 import {validateBasePlacements} from './objects/map-tiles/common-terrain-base/layer-placement-contract.mjs';
 import {createLayer3ContactRuntime} from './objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs';
 import {buildCandidateClips} from './ui/animation-master-clip-builder.mjs';
@@ -334,7 +335,7 @@ async function buildRegisteredRoads(){
      if(!component||!(component.radiusM>0)||!component.componentId||!component.materialId||!bar||!(bar.radiusM>0)||!bar.componentId||!bar.materialId)throw Error('ガードレール衝突マスタ未登録: '+guardrailItem.id);
      const base=roadBaseIndex.get(Math.floor(gx/size)+':'+Math.floor(gz/size));
      if(!base)throw Error('ガードレール配置先の共通ベースなし: '+road.id);
-     guardrailCandidates.push({itemId:guardrailItem.id,x:gx,y:safeHeight(gx,gz),z:gz,angle:Math.atan2(-dz,dx),
+     guardrailCandidates.push({itemId:guardrailItem.id,x:gx,y:guardrailSupportHeight(safeHeight,gx,gz,dx,dz),z:gz,angle:Math.atan2(-dz,dx),
       roadId:road.id,side,k,dist,pitch,dx,dz,len,post:component,bar,baseId:base.basePlacementId});
 
     }
