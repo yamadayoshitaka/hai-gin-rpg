@@ -487,3 +487,18 @@ test('maximum 500-operation transaction persists derived index and exact forest 
  assert.equal(saved.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
 });
+
+test('500 operations distributed over 800 sectors preserve per-sector 3D index and forest',()=>{
+ const f=fixtures();
+ const operations=Array.from({length:500},(_,i)=>({...f.operation,sectorId:'s'+i,basePlacementId:'b'+i,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-abcd-abcd-abcd-123456789abc',localX:4,localZ:5}));
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,operations);
+ const index=buildRuntimeIndex(next,f.registry,'a'.repeat(40));
+ assert.equal(index.sectors.length,800);
+ for(let i=0;i<800;i++){
+  const group=index.sectors[i].groups.find(g=>g.assetId==='GRASS');
+  assert.equal(group?.candidateCount??0,i<500?1:0);
+  assert.equal(next.basePlacements[i].surfaceObjectPlacements.filter(p=>p.assetId==='GRASS').length,i<500?1:0);
+ }
+ assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+ assert.equal(f.world.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='GRASS').length,0),0);
+});
