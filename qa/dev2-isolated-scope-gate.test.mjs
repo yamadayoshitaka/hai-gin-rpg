@@ -9,12 +9,12 @@ test('DEV2 isolated gate allows only owned code, QA, approved CI and design reco
  '.github/workflows/dev2-base-map-isolated-qa.yml',
  '.github/workflows/dev2-isolated-editor-qa.yml',
  'docs/design/DEV2-700-WORK-LEDGER.md','docs/design/DETAIL-DESIGN.md',
- 'data/map-studio/objects.json'];
+ 'data/map-studio/objects.json','src/dev2/object-master.mjs'];
  assert.deepEqual(auditIsolatedScope(paths),[]);
 });
 test('DEV, STAGE, PROD, MAIN, OW, mannequin, and arbitrary workflow changes are rejected',()=>{
  const paths=['dev/legacy.js','stage/config.json','prod/index.html','ow/scene.html',
- 'src/dev2/object-master.mjs','.github/workflows/production-deploy.yml',
+ 'src/dev2/mannequin.mjs','dev2/mannequin/face-regression.json','.github/workflows/production-deploy.yml',
  'qa/legacy.test.mjs','models/mannequin.glb','README.md','../dev2/objects/registry.html'];
  assert.deepEqual(auditIsolatedScope(paths),paths);
 });
