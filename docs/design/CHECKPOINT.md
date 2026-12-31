@@ -1,6 +1,14 @@
+## 2026-12-31 マネキン生成の専用Privateバッチ分離・CI成功
+- 700工程は **335/700完了、残365**。台帳 `docs/design/DEV2-700-WORK-LEDGER.md`、更新 `6cfd48b`。独立マネキンバッチの保護 24-05-A〜D完了。
+- `yamadayoshitaka/hai-gin-rpg-model-jobs` はPrivateを確認。mainに`model-create.yml`(手動起動のみ)、`model_job.py`、独立精度改修入口`model_accuracy_policy.py`、QAを実装。旧DEV/マップ本体/共通マネキン原本への書込は禁止。精度改修は以後ここだけ。基礎エンジンはcommit `17004b6`にピン留めして読み取り専用。
+- DEV2マップ隔離ブランチには人物モデルUI/送信API/`dev2/characters/`の変更を禁止するパスガード追加。人物UI本体は変更していない。
+- CI: Private `52955766039`、マップNode `52955450147`、Chromium `52955450149` いずれもsuccess。
+- **ブロッカー**: Private release `sr-common-v10`と検証済み共通GLBが未登録。実画像アップロード→生成GLBの実動作は未受入。ゲーム/マップへの自動登録は禁止。公開/統合も保留。
+- 最新仕様・原因・対象・コミット・検証の詳細は `docs/design/DETAIL-DESIGN.md` の「DEV2マップ⇔人物生成バッチの非干渉契約」を参照。
+
 ## 2026-12-31 DEV2 700工程継続チェックポイント（隔離・公開禁止）
 
-- 台帳: `docs/design/DEV2-700-WORK-LEDGER.md` **331/700完了・残369**（追加CI成功待ちは未計上）。最新証跡SHA `c675c571`。詳細変更は本台帳と `DETAIL-DESIGN.md` 冒頭を正とする。
+- 台帳: `docs/design/DEV2-700-WORK-LEDGER.md` **335/700完了・残365**（追加CI成功待ちは未計上）。最新証跡SHA `6cfd48bd`。詳細変更は本台帳と `DETAIL-DESIGN.md` 冒頭を正とする。
 - 3D正本LOD/登録GLB共有・道路柵・3層オブジェクト一覧・暫定PBR・3倍候補計算・ASSY登録異常拒否・BGM再生・隔離スコープゲートまでNode/Chromiumで検証。HD写実品質、3倍正式配置、実機・全体物理/音源は未受入。
 - 参照CI：`52953543255` Node success、`52953543235` Chromium success（ASSYまで）。後続の保存エラーUI回帰とマネキン保護ガードのCIは新しい実行結果を確認してから台帳認定。
 - `dev2-base-editor-20261231` と `dev2` は乖離。PR #1216は既に過去マージ済みで、新規変更の統合状態を保証しない。旧環境と並行人物ラインを保護し、全品質ゲートまで追加統合/公開しない。
