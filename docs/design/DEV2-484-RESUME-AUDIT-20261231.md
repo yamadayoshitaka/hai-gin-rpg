@@ -68,3 +68,9 @@
 - 追加実装：登録オブジェクトID重複・道路ID重複・道路ID欠損を公開前に拒否。実装4054957d、回帰テストbc9b63f2。
 - 追加検査CI run 52985734423 は確認時in_progress。成功確定までこの追加検査を完了計上しない。
 - 本番公開・統合・旧開発ライン・マネキン変更は実施しない。
+
+## 2026-12-31 地形境界・ID回帰バッチ
+- 第1層support samplerの区画境界を半開区間 [0, sectorSize) に変更し、隣接区画の二重支持面サンプルを拒否。実装c5a0f2bf、回帰cfa0b7df。
+- isolated Node CIにsupport sampler回帰を追加。workflow SHA 6d69fcf4、run 52985888280 は確認時queued。
+- 登録ID・道路IDの重複欠損回帰はrun 52985734423 isolated-release-gate-tests success。Chromiumは確認時未完了。
+- 10-04-Bは3Dアバター実接続が未実施のため完了にしない。ID検査は既存の35-03品質ゲート強化であり、完了済み作業の二重加算をしない。進捗488/700維持。
