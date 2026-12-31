@@ -9,8 +9,8 @@ export function guardrailSupportHeight(height,x,z,dx,dz,halfLengthM=1.2){
  const frontX=x+ux*halfLengthM,frontZ=z+uz*halfLengthM,backX=x-ux*halfLengthM,backZ=z-uz*halfLengthM;
  if(![frontX,frontZ,backX,backZ].every(Number.isFinite))throw Error('INVALID_GUARDRAIL_SAMPLE_POSITION');
  const center=height(x,z);
- const front=height(x+ux*halfLengthM,z+uz*halfLengthM);
- const back=height(x-ux*halfLengthM,z-uz*halfLengthM);
+ const front=height(frontX,frontZ);
+ const back=height(backX,backZ);
  if(![center,front,back].every(Number.isFinite))throw Error('INVALID_TERRAIN_SUPPORT_HEIGHT');
  // The lowest vertex must remain above terrain under the full model footprint.
  // Cap the adjustment to prevent tall floating rails at abrupt cliffs; in those
