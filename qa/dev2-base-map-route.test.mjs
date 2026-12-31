@@ -127,3 +127,17 @@ test('3D sector preview uses bounded parallel workers for independent registered
  assert.match(source,/await Promise\.all\(renderWorkers\)/);
  assert.doesNotMatch(source,/for\(const group of groups\)\{/);
 });
+
+test('2D map blocks edits when 800 sector IDs or grid coordinates are duplicated',()=>{
+ const source=html('dev2/objects/base-placement-2d.html');
+ assert.match(source,/bases\.size!==800/);
+ assert.match(source,/new Set\(sectors\.map\(s=>s\.id\)\)\.size!==800/);
+ assert.match(source,/byIndex\.size!==800/);
+ assert.match(source,/sectors\.some\(s=>!bases\.has\(s\.id\)\)/);
+});
+test('3D map rejects duplicate or missing canonical sector IDs before rendering',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/new Set\(all\.basePlacements\.map\(x=>x\.sectorId\)\)\.size!==800/);
+ assert.match(source,/3D正本の区画ID重複・欠落/);
+ assert.match(source,/if\(!b\)throw Error\('存在しない区画ID: '\+sector\)/);
+});
