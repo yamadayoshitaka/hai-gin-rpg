@@ -129,13 +129,16 @@ $('save').onclick=async()=>{
  saving=true;refreshDraft();$('saveStatus').textContent='GitHubへ検証付き保存を実行中…';
  try{
   const result=await saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations:structuredClone(operations)});
-  $('saveStatus').textContent='隔離ブランチへ保存済み: '+result.revision;
-  operations.length=0;refreshDraft();
+  if(!SHA_RE.test(result.revision||''))throw Error('保存コミットSHAを検証できません');
+  operations.length=0;saving=false;refreshDraft();
   // Successful atomic save is the only transition into the immutable 3D view.
   // The 3D viewer verifies the saved world blob and derived runtime index.
   const previewUrl=new URL('./base-3d.html',location.href);
   previewUrl.searchParams.set('sector',savedSector);
   previewUrl.searchParams.set('revision',result.revision);
+  const open3d=document.createElement('a');
+  open3d.href=previewUrl.href;open3d.textContent='保存済み3Dを開く';open3d.id='saved3dLink';
+  $('saveStatus').replaceChildren(document.createTextNode('保存完了 '+result.revision+' / '),open3d);
   location.assign(previewUrl.href);
  }catch(e){$('saveStatus').textContent='保存確認できません: '+e.message;saving=false;refreshDraft()}
 };
