@@ -47,6 +47,7 @@ export function assertRoadTopology(roads,sectorIds){
 }
 export function assertCanonical(world,registry,sectors,roads) {
  if(world?.schemaVersion!=='terrain-layer-stack-v3'||world.basePlacements?.length!==800||sectors?.sectors?.length!==800)fail('800区画正本不一致');
+ if(!Array.isArray(registry?.items))fail('登録マスタ配列不正');
  const ids=new Set(),baseIds=new Set(),placementIds=new Set(),gridCells=new Set(),assets=new Map();
  for(const a of registry?.items||[]){if(typeof a?.id!=='string'||!a.id||assets.has(a.id))fail('登録ID不正');assets.set(a.id,a)}
  if(sectors.sectors.some(s=>typeof s?.id!=='string'||!s.id))fail('区画ID不正');
@@ -54,6 +55,7 @@ export function assertCanonical(world,registry,sectors,roads) {
  if(sectorIds.size!==800)fail('区画ID重複');
  let forest=0;
  for(const b of world.basePlacements){
+  if(!b||typeof b!=='object'||Array.isArray(b))fail('区画ベース定義不正');
   if(!sectorIds.has(b.sectorId)||ids.has(b.sectorId)||typeof b.basePlacementId!=='string'||!b.basePlacementId||baseIds.has(b.basePlacementId))fail('区画ID不一致');
   ids.add(b.sectorId);baseIds.add(b.basePlacementId);
   const grid=b.geometry?.gridIndex,size=b.geometry?.sizeM;
