@@ -12,7 +12,7 @@ export function createCanonicalSupportSampler({terrain,world,sector}){
  return Object.freeze({
   seaLevel:terrain.seaLevel,
   supportAt(localX,localZ){
-   if(!finite(localX)||!finite(localZ)||localX<0||localZ<0||localX>size||localZ>size)throw Error('avatar outside canonical sector');
+   if(!finite(localX)||!finite(localZ)||localX<0||localZ<0||localX>=size||localZ>=size)throw Error('avatar outside canonical sector');
    const worldX=x0+localX,worldZ=z0+localZ;
    if(!finite(worldX)||!finite(worldZ))throw Error('canonical world coordinates invalid');
    const height=terrain.height(worldX,worldZ);
