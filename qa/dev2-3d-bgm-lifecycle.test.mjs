@@ -72,3 +72,8 @@ test('pagehide teardown guard is declared outside try so it remains in scope',()
  assert.doesNotMatch(html,/let renderPending=false,renderDisposed=false;/);
  assert.match(html,/window.addEventListener\('pagehide',\(\)=>\{\s*renderDisposed=true;cancelAnimationFrame\(frame\)/);
 });
+
+test('3D JSON loader never forwards credentials to revision-pinned raw asset host',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/const load=async path=>\{const r=await fetch\(path,\{cache:'no-store',credentials:'omit',redirect:'error'\}\)/);
+});
