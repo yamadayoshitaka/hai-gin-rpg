@@ -1,0 +1,62 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRoadVegetationClearance,ROAD_RAIL_OFFSET_FACTOR,ROAD_TREE_CANOPY_BUFFER_M} from '../dev2/ui/road-vegetation-clearance.mjs';
+
+const network=JSON.parse(readFileSync(new URL('../dev2/erindor-stage-road-network.json',import.meta.url),'utf8'));
+const exclusion=createRoadVegetationClearance(network);
+
+test('all 105 canonical registered roads are protected without another road source',()=>{
+ assert.equal(network.roads.length,105);
+ assert.equal(exclusion.roadCount,network.roads.length);
+ assert.ok(exclusion.segmentCount>=105);
+ for(const road of network.roads)for(let i=1;i<road.centerline.length;i++){
+  const a=road.centerline[i-1],b=road.centerline[i];
+  for(const t of [0,.25,.5,.75,1]){
+   assert.equal(exclusion.isExcluded(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t),true,road.id+' centerline');
+  }
+ }
+});
+
+test('tree trunks and canopies cannot intrude into the guardrail corridor',()=>{
+ for(const road of network.roads){
+  const a=road.centerline[0],b=road.centerline[1];
+  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+  const midX=(a.x+b.x)/2,midZ=(a.z+b.z)/2;
+  const nx=-dz/len,nz=dx/len,edge=road.widthM*.5*ROAD_RAIL_OFFSET_FACTOR+ROAD_TREE_CANOPY_BUFFER_M;
+  for(const side of [-1,1]){
+   assert.equal(exclusion.isExcluded(midX+nx*side*(edge-.05),midZ+nz*side*(edge-.05)),true,road.id+' inside');
+  }
+ }
+});
+
+test('trees far from the network remain eligible; no forest-wide wipeout',()=>{
+ assert.equal(exclusion.isExcluded(-10000,-10000),false);
+ assert.equal(exclusion.isExcluded(100000,100000),false);
+});
+
+test('bad road source fails closed rather than silently disabling clearance',()=>{
+ assert.throws(()=>createRoadVegetationClearance({coordinateSystem:'WRONG',roads:[]}),/INVALID_CANONICAL_ROAD_NETWORK/);
+ assert.throws(()=>createRoadVegetationClearance({coordinateSystem:'WORLD_XZ_METERS',roads:[{id:'bad',widthM:0,centerline:[]}]}),/INVALID_REGISTERED_ROAD/);
+});
+
+test('runtime filters both render instances and registered trunk collision before creating either',()=>{
+ const viewer=readFileSync(new URL('../dev2/erindor-walk-prototype.html',import.meta.url),'utf8');
+ const gate=viewer.indexOf('if(isForestTree && roadClearance.isExcluded(px,pz))');
+ const batch=viewer.indexOf('groups.get(key).sites.push(');
+ const collision=viewer.indexOf('baseLayer3Contact.registerTree(');
+ assert.ok(gate>0 && batch>gate && collision>gate,'road gate precedes graphics and physics');
+ assert.match(viewer,/const network=await canonicalRoadNetworkPromise/);
+ assert.match(viewer,/const roadClearance=createRoadVegetationClearance\(await canonicalRoadNetworkPromise\)/);
+});
+
+test('forest quality uses shared texture assets rather than one GPU texture per sector',()=>{
+ const viewer=readFileSync(new URL('../dev2/erindor-walk-prototype.html',import.meta.url),'utf8');
+ assert.match(viewer,/const proceduralFoliageVisuals=new Map\(\)/);
+ assert.match(viewer,/proceduralFoliageVisuals\.get\(item\.renderProfile\)/);
+ assert.match(viewer,/foliageCanvas\.width=side;foliageCanvas\.height=side/);
+ assert.match(viewer,/side=isTree\?512:256/);
+ assert.match(viewer,/barkCanvas\.width=128;barkCanvas\.height=256/);
+ assert.match(viewer,/new THREE\.InstancedMesh\(geom,material,batch\.length\)/);
+ assert.match(viewer,/alphaTest:\.43/);
+});
