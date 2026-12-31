@@ -144,20 +144,22 @@ if(s.id===selected){ctx.strokeStyle='#fbe48c';ctx.lineWidth=3;ctx.strokeRect(x*w
 }
 }
 function render(){
-editing=null;refreshDraft();const b=draftBases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
+const b=draftBases.get(selected);if(!b)throw Error('共通ベースが存在しません: '+selected);$('sector').value=selected;$('title').textContent=selected+' / '+b.baseDefinitionId;
 const top=b.faces?.top?.materials||[],stack=b.layerStack||[];
 $('layers').replaceChildren();
 for(const n of [1,2,3]){const p=document.createElement('p'),s=stack.find(x=>x.layer===n);p.textContent='第'+n+'層：'+(s?.type||'未定義')+(n===2?' / '+(top.map(x=>x.assetId).join(', ')||'素材なし'):'');$('layers').append(p)}
-const placed=b.surfaceObjectPlacements||[];$('placed').replaceChildren();
+const placed=b.surfaceObjectPlacements||[];
+if(editing&&!placed.some(p=>p.placementId===editing.placementId))editing=null;
+$('placed').replaceChildren();
 for(const p of placed){const li=document.createElement('li'),o=objects.get(p.assetId);li.textContent=(o?.name||p.assetId)+' / '+p.assetId+' / '+(p.countCandidates??1)+'候補';if(!o){li.style.color='#ffb5aa';li.textContent+='【マスタ未登録】'}if(canEdit(p,o)){
- const edit=document.createElement('button');edit.textContent='座標編集';edit.onclick=()=>{editing=p;const [sx,sz]=b.geometry.gridIndex,[w,h]=b.geometry.sizeM;$('localX').value=p.x-sx*w;$('localZ').value=p.z-sz*h;$('scale').value=p.scale??1;$('rotation').value=(p.rotationY??0)*180/Math.PI;refreshDraft()};
+ const edit=document.createElement('button');edit.textContent='座標編集';edit.onclick=()=>{editing=p;const [sx,sz]=b.geometry.gridIndex,[w,h]=b.geometry.sizeM;$('localX').value=p.x-sx*w;$('localZ').value=p.z-sz*h;$('scale').value=p.scale??1;$('rotation').value=(p.rotationY??0)*180/Math.PI;refreshDraft();drawDetail()};
  const remove=document.createElement('button');remove.textContent='削除下書き';remove.onclick=()=>stage({...baseOp('remove_layer3_object',p.assetId),placementId:p.placementId});li.append(' ',edit,' ',remove)
  }else li.append('（既存保護配置 / 読取専用）');$('placed').append(li)}
 if(!placed.length){const li=document.createElement('li');li.textContent='配置なし';$('placed').append(li)}
 $('audit').textContent='ベース '+b.basePlacementId+' / 第3層配置定義 '+placed.length+'件 / マスタ不整合 '+placed.filter(x=>!objects.has(x.assetId)).length+'件';
 $('preview').href='./base-3d.html?sector='+encodeURIComponent(selected)+(revision?'&revision='+encodeURIComponent(revision):'');
 $('mapInfo').textContent='800区画 / '+(revision?'保存コミット '+revision:'配信済み正本')+' / 選択 '+selected;
-draw();drawDetail();
+draw();drawDetail();refreshDraft();
 }
 function drawDetail(){
  const c=$('detail'),d=c.getContext('2d'),b=draftBases.get(selected),[gx,gz]=b.geometry.gridIndex,[sx,sz]=b.geometry.sizeM;
@@ -185,19 +187,20 @@ $('detail').onpointerdown=e=>{
  drawDetail();$('draftStatus').textContent='区画詳細図から配置座標を指定しました。追加・変更で下書きに反映します。';
 };
 for(const id of ['localX','localZ'])$(id).addEventListener('input',drawDetail);
-$('sector').onchange=e=>{selected=e.target.value;render()};
+$('sector').onchange=e=>{selected=e.target.value;editing=null;lastSelectedSector=null;render()};
 $('map').onpointerdown=e=>{
  const r=$('map').getBoundingClientRect(),gridX=(e.clientX-r.left)/r.width*40,gridZ=(e.clientY-r.top)/r.height*20;
  const x=Math.max(0,Math.min(39,Math.floor(gridX))),z=Math.max(0,Math.min(19,Math.floor(gridZ)));
  const target=byIndex.get(x+','+z);if(!target)return;
  const repeat=selected===target.id&&lastSelectedSector===selected;
+ if(selected!==target.id)editing=null;
  selected=target.id;render();
  // A second tap in the selected sector chooses an exact local placement position.
  if(repeat){
   const base=draftBases.get(selected),[sizeX,sizeZ]=base.geometry.sizeM;
   $('localX').value=Math.max(.1,Math.min(sizeX-.1,(gridX-x)*sizeX)).toFixed(1);
   $('localZ').value=Math.max(.1,Math.min(sizeZ-.1,(gridZ-z)*sizeZ)).toFixed(1);
-  $('draftStatus').textContent='区画内座標を設定しました。追加・変更ボタンで下書きに反映します。';
+  drawDetail();$('draftStatus').textContent='区画内座標を設定しました。追加・変更ボタンで下書きに反映します。';
  }
  lastSelectedSector=selected;
 };
