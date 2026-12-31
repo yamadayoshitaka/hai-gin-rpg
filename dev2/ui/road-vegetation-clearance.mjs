@@ -11,7 +11,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
  const cells=new Map(), segments=[];
  const cellKey=(x,z)=>x+':'+z;
  for(const road of network.roads){
-  if(typeof road.id!=='string'||!Array.isArray(road.centerline)||road.centerline.length<2||!(road.widthM>0)||!(road.guardrailPitchM>0))
+  if(typeof road.id!=='string'||!Array.isArray(road.centerline)||road.centerline.length<2||!Number.isFinite(road.widthM)||road.widthM<=0||!Number.isFinite(road.guardrailPitchM)||road.guardrailPitchM<=0)
    throw Error('INVALID_REGISTERED_ROAD: '+road.id);
   const radius=road.widthM*.5*ROAD_RAIL_OFFSET_FACTOR+canopyBufferM;
   for(let i=1;i<road.centerline.length;i++){
