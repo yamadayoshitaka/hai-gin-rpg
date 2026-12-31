@@ -71,6 +71,7 @@ export function assertCanonical(world,registry,sectors,roads) {
   ids.add(b.sectorId);baseIds.add(b.basePlacementId);
   const grid=b.geometry?.gridIndex,size=b.geometry?.sizeM;
   if(!Array.isArray(grid)||grid.length!==2||grid.some(v=>!Number.isSafeInteger(v)||v<0)||!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))fail('区画形状不正');
+  if(grid[0]>=40||grid[1]>=20)fail('区画ベース座標が40×20範囲外');
   const gridKey=grid.join(',');
   if(sectorGrid.size&&sectorGrid.get(b.sectorId)!==gridKey)fail('区画計画とベース座標不一致');
   if(gridCells.has(gridKey))fail('区画グリッド座標重複');
