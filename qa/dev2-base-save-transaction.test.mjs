@@ -77,7 +77,7 @@ test('atomic saved commit contains canonical world and derived index, fixed bran
  assert.equal(await gitBlobSha(''), 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391');
 });
 test('stale snapshot prevents writes; conflict prevents ref change; ref rejection not success',async()=>{
- const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),operations:[f.operation]};
+ const f=fixtures(),args={token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:[f.operation]};
  const stale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedWorldDigest:'stale',fetchImpl:stale.mock}),/変更/);
  const sectorStale=mockGit(f);await assert.rejects(saveBaseTransaction({...args,expectedSectorsDigest:'stale',fetchImpl:sectorStale.mock}),/変更/);
  assert.equal(sectorStale.calls.filter(c=>c.method!=='GET').length,0);
