@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "contractId": "SILVER_REIGN_DEV2_NO_ANCESTOR_REVERSION_V1",
+  "revision": "2026-12-31",
+  "intent": "Versioned, fail-closed minimum for DEV2 canonical 2D source, approved registry references, lightweight terrain layer3, and third-person runtime. Changes require deliberate reviewed migration.",
+  "canonicalPaths": {
+    "world": "dev2/erindor-natural-base-placements.json",
+    "objectRegistry": "dev2/objects/registry.json",
+    "actionRegistry": "dev2/objects/action-master.json",
+    "motionRegistry": "dev2/objects/motion-master.json",
+    "roadNetwork": "dev2/erindor-stage-road-network.json",
+    "walkViewer": "dev2/erindor-walk-prototype.html",
+    "characterRegistry": "dev2/characters/character-master.json"
+  },
+  "invariants": {
+    "sectorCount": 800,
+    "forest": {
+      "objectId": "ERD_FOREST_TEXTURE_CLUSTER_V1",
+      "placements": 3010,
+      "renderProfile": "crossed_alpha_foliage_instanced_v1",
+      "collisionShape": "registered_trunk_radius",
+      "disallowedCandidateIds": [
+        "NATURE_TREE_VOLUMETRIC_BROADLEAF_CANDIDATE",
+        "NATURE_TREE_VOLUMETRIC_CONIFER_CANDIDATE"
+      ]
+    },
+    "road": {
+      "count": 105,
+      "guardrailObjectId": "FIELD_GUARDRAIL_HEWN_MODULAR_V2",
+      "collisionShapes": [
+        "registered_guardrail_post_radius",
+        "registered_guardrail_crossbar_radius"
+      ],
+      "streamRadiusM": 120,
+      "instanceBudget": 96,
+      "refreshTravelM": 8
+    },
+    "camera": {
+      "startDistanceM": 11,
+      "minDistanceM": 8,
+      "avatarHeightM": 1.7
+    },
+    "water": {
+      "actionIds": [
+        "swim",
+        "swim_tread",
+        "dive"
+      ],
+      "approval": "candidate"
+    },
+    "battle": {
+      "comboDurationsSeconds": {
+        "slash_down": 0.85,
+        "slash_diag": 0.9,
+        "thrust": 0.75
+      }
+    }
+  },
+  "protectedFiles": [
+    "dev2/contracts/runtime-safety-v1.json",
+    "dev2/erindor-natural-base-placements.json",
+    "dev2/erindor-stage-road-network.json",
+    "dev2/erindor-walk-prototype.html",
+    "dev2/objects/registry.json",
+    "dev2/objects/action-master.json",
+    "dev2/objects/motion-master.json",
+    "dev2/characters/character-master.json",
+    "dev2/objects/map-tiles/layer3-canonical-audit.mjs",
+    "dev2/objects/map-tiles/common-terrain-base/layer3-face-master-resolver.mjs",
+    "dev2/objects/map-tiles/road-master-gate.mjs",
+    "dev2/objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs",
+    "scripts/dev2-regression-lock.mjs"
+  ],
+  "parallelWorkPolicy": "DEV2 module integration must not import/overwrite protected files. Authoritative common files are merged only after independent guarded CI, preferably via reviewed PR. Disallowed stale updates fail before git push and before Pages deploy."
+}
