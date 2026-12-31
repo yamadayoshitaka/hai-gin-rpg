@@ -26,6 +26,8 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    const maxX=Math.floor((Math.max(a.x,b.x)+radius)/cellSizeM);
    const minZ=Math.floor((Math.min(a.z,b.z)-radius)/cellSizeM);
    const maxZ=Math.floor((Math.max(a.z,b.z)+radius)/cellSizeM);
+   const spanX=maxX-minX+1,spanZ=maxZ-minZ+1;
+   if(![minX,maxX,minZ,maxZ].every(Number.isSafeInteger)||!Number.isSafeInteger(spanX)||!Number.isSafeInteger(spanZ)||spanX*spanZ>1000000)throw Error('ROAD_SPATIAL_INDEX_BUDGET_EXCEEDED: '+road.id);
    for(let cx=minX;cx<=maxX;cx++)for(let cz=minZ;cz<=maxZ;cz++){
     const key=cellKey(cx,cz);if(!cells.has(key))cells.set(key,[]);
     cells.get(key).push(index);
@@ -40,6 +42,7 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
    if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(extraRadiusM)||extraRadiusM<0)
     throw Error('INVALID_TREE_CLEARANCE_POINT');
    const radiusCells=Math.ceil(extraRadiusM/cellSizeM);
+   if(!Number.isSafeInteger(radiusCells)||radiusCells>500)throw Error('TREE_CLEARANCE_QUERY_BUDGET_EXCEEDED');
    const cx=Math.floor(x/cellSizeM),cz=Math.floor(z/cellSizeM),indices=new Set();
    for(let ix=cx-radiusCells;ix<=cx+radiusCells;ix++)for(let iz=cz-radiusCells;iz<=cz+radiusCells;iz++)
     for(const index of cells.get(cellKey(ix,iz))||[])indices.add(index);
