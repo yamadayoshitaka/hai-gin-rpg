@@ -5,6 +5,9 @@ import {roadJunctions,guardrailClearsJunction,guardrailClearsOtherRoadCorridors}
 import {guardrailSupportHeight} from '../ui/guardrail-terrain-support.mjs';
 export const placementEligible=item=>!!item?.placementReady&&!!(item.temporaryApproval||item.approved);
 export function compileSectorLayer3({base,items,assemblyDefinitions,network,terrain,world}){
+ if(!Array.isArray(items)||items.some(i=>!i||typeof i.id!=='string'||!i.id))throw Error('第3層登録マスタ不正');
+ const registeredIds=new Set();
+ for(const item of items){if(registeredIds.has(item.id))throw Error('第3層登録ID重複: '+item.id);registeredIds.add(item.id);}
  const eligible=new Map(items.filter(placementEligible).map(i=>[i.id,i]));
  const {sectorSize:size,columns:cols,rows}=world,seaLevel=terrain.seaLevel;
  const safeHeight=(x,z)=>terrain.height(Math.max(0,Math.min(cols*size,x)),Math.max(0,Math.min(rows*size,z)));
