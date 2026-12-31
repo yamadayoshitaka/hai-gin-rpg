@@ -8,7 +8,8 @@ export function auditDev2Release({ledger,world,registry,roads,indexPresent=false
  const reasons=[];
  const rows=[...String(ledger||'').matchAll(/^\| (\d\d)-(\d\d)-([ABCD]) \|[^\n]*?\| (完了|未監査) \|/gm)];
  const keys=new Set(rows.map(m=>m[1]+'-'+m[2]+'-'+m[3]));
- if(rows.length!==700||keys.size!==700)reasons.push('RELEASE_LEDGER_INCOMPLETE_SCHEMA');
+ const expectedIds=new Set(Array.from({length:35},(_,stage)=>Array.from({length:5},(_,sub)=>'ABCD'.split('').map(part=>String(stage+1).padStart(2,'0')+'-'+String(sub+1).padStart(2,'0')+'-'+part)).flat()).flat());
+ if(rows.length!==700||keys.size!==700||expectedIds.size!==700||[...expectedIds].some(id=>!keys.has(id)))reasons.push('RELEASE_LEDGER_INCOMPLETE_SCHEMA');
  const complete=rows.filter(m=>m[4]==='完了').length;
  if(complete!==700)reasons.push('RELEASE_UNVERIFIED_STEPS:'+complete+'/700');
  if(world?.basePlacements?.length!==800||new Set((world?.basePlacements||[]).map(b=>b.sectorId)).size!==800)
