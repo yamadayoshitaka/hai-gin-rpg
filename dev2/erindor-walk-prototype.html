@@ -405,6 +405,9 @@ async function buildRegisteredRoads(){
 // Empty surfaceObjectPlacements intentionally produces no synthetic vegetation.
 // Shared alpha-cutout foliage atlases. Visual detail lives in texels, not triangles.
 const vegetationChunks=[];
+// One shared 512px foliage atlas and one 128px bark atlas per approved render profile;
+// never allocate new GPU textures for each of the 800 registered base sectors.
+const proceduralFoliageVisuals=new Map();
 const baseLayer3Contact=createLayer3ContactRuntime();
 let guardrailStreamContact=createLayer3ContactRuntime(),guardrailStreamRefresh=()=>{};
 async function buildRegisteredVegetation(){
@@ -519,40 +522,100 @@ async function buildRegisteredVegetation(){
   if(item.renderProfile?.startsWith('crossed_alpha_')&&item.renderProfile.endsWith('_instanced_v1')){
    // Registered forest master: three textured crossed foliage planes + cheap trunk.
    // Keep detailed tree GLBs available for individual placements only.
-   const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
-   const foliageCanvas=document.createElement('canvas');foliageCanvas.width=256;foliageCanvas.height=256;
-   const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,256,256);
-   // Leaf silhouettes replace circular painted discs. Retain one alpha texture per registered foliage batch.
-   const leafColors=isFlower?['#e9d7a5','#f2b6c4','#e9e4ee','#6c9d4c']:isGrass?['#426b2d','#5b8b39','#7fa04d','#a3b76b']:['#294d28','#38652f','#4e7737','#729149','#87a75a'];
-   const leafCount=isGrass?190:isFlower?125:240;
-   for(let i=0;i<leafCount;i++){
-    const a=i*2.3999632297,r=Math.sqrt((i+.5)/leafCount);
-    const px=128+Math.cos(a)*r*111,py=122+Math.sin(a)*r*104;
-    const leafAngle=a+(i%7-3)*.23,leafLength=(isGrass?17:13)+(i%6)*2,leafWidth=(isGrass?2.2:4)+(i%4)*.7;
-    ctx.save();ctx.translate(px,py);ctx.rotate(leafAngle);
-    ctx.fillStyle=leafColors[i%leafColors.length];ctx.beginPath();
-    ctx.moveTo(-leafLength*.55,0);
-    ctx.quadraticCurveTo(-leafLength*.2,-leafWidth*1.5,leafLength*.48,-leafWidth*.25);
-    ctx.lineTo(leafLength*.65,0);
-    ctx.quadraticCurveTo(leafLength*.2,leafWidth*1.35,-leafLength*.55,0);
-    ctx.fill();
-    ctx.strokeStyle='rgba(12,34,13,.23)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-leafLength*.45,0);ctx.lineTo(leafLength*.48,0);ctx.stroke();
+   let visual=proceduralFoliageVisuals.get(item.renderProfile);
+   if(!visual){
+    const isGrass=item.renderProfile.includes('grass'),isFlower=item.renderProfile.includes('flower'),isShrub=item.renderProfile.includes('shrub');
+    const isTree=!isGrass&&!isFlower&&!isShrub;
+    const side=isTree?512:256,foliageCanvas=document.createElement('canvas');
+    foliageCanvas.width=side;foliageCanvas.height=side;
+    const ctx=foliageCanvas.getContext('2d');ctx.clearRect(0,0,side,side);
+    // Deterministic leaf silhouette atlas: shaded leaf clusters, thin woody twigs,
+    // irregular canopy edge and clear alpha gaps. Texel detail replaces polygons.
+    let seed=0x9e3779b9;
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    ctx.save();ctx.scale(side/512,side/512);
+    if(isTree){
+     ctx.strokeStyle='rgba(60,44,29,.84)';ctx.lineCap='round';
+     for(let b=0;b<38;b++){
+      const x=256+(rand()-.5)*190,y=385-rand()*220;
+      ctx.lineWidth=1.3+rand()*3;ctx.beginPath();ctx.moveTo(256,494);
+      ctx.quadraticCurveTo(255+(x-256)*.35,345,x,y);ctx.stroke();
+     }
+    }
+    const palette=isFlower?['#eed4c3','#dac4e7','#e8d9ae','#709450']:isGrass?['#385e30','#587b3c','#86a253','#a8b36b']:['#203e26','#315332','#3d673e','#50774a','#668b56','#8da66e','#2a512d'];
+    const count=isTree?1000:isGrass?420:330;
+    for(let k=0;k<count;k++){
+     // Three overlapping canopy lobes produce a nonrectangular outline;
+     // near silhouettes stay detailed without alpha-blended foliage sorting.
+     const lobe=k%3;
+     const centerX=isTree?[192,266,327][lobe]:256;
+     const centerY=isTree?[239,187,254][lobe]:275;
+     const radiusX=isTree?[117,142,113][lobe]:160;
+     const radiusY=isTree?[139,146,126][lobe]:177;
+     const a=rand()*Math.PI*2,r=Math.sqrt(rand());
+     const px=centerX+Math.cos(a)*radiusX*r,py=centerY+Math.sin(a)*radiusY*r;
+     const leafLength=isTree?6+rand()*10:isGrass?11+rand()*15:6+rand()*8;
+     const leafWidth=isTree?2.8+rand()*5.2:isGrass?1.4+rand()*2.5:3+rand()*4;
+     ctx.save();ctx.translate(px,py);ctx.rotate(a+rand()*2.2-1.1);
+     ctx.fillStyle=palette[Math.floor(rand()*palette.length)];
+     ctx.beginPath();ctx.moveTo(-leafLength*.72,0);
+     ctx.quadraticCurveTo(-leafLength*.15,-leafWidth*1.45,leafLength*.82,-leafWidth*.14);
+     ctx.quadraticCurveTo(leafLength*.9,leafWidth*.43,leafLength*.66,leafWidth*.59);
+     ctx.quadraticCurveTo(-leafLength*.1,leafWidth*1.27,-leafLength*.72,0);ctx.fill();
+     if(k%3===0){
+      ctx.strokeStyle='rgba(201,211,145,.30)';ctx.lineWidth=.7;
+      ctx.beginPath();ctx.moveTo(-leafLength*.4,.2);ctx.lineTo(leafLength*.52,0);ctx.stroke();
+     }
+     ctx.restore();
+    }
     ctx.restore();
+    const foliageTexture=new THREE.CanvasTexture(foliageCanvas);
+    foliageTexture.colorSpace=THREE.SRGBColorSpace;
+    foliageTexture.anisotropy=2;
+    const foliageMaterial=new THREE.MeshStandardMaterial({
+     map:foliageTexture,alphaTest:.43,side:THREE.DoubleSide,
+     depthWrite:true,roughness:.87,metalness:0
+    });
+    // Single tiny reusable bark albedo. Longitudinal grooves replace a flat
+    // brown cylinder; no external downloads, per-tree texture, or draw calls.
+    const barkCanvas=document.createElement('canvas');
+    barkCanvas.width=128;barkCanvas.height=256;
+    const bark=barkCanvas.getContext('2d');
+    bark.fillStyle='#574635';bark.fillRect(0,0,128,256);
+    let barkSeed=0x12f8a0;
+    const barkRand=()=>((barkSeed=(Math.imul(barkSeed,1664525)+1013904223)>>>0)/4294967296);
+    for(let i=0;i<390;i++){
+     const bx=barkRand()*128,by=barkRand()*256,thick=.3+barkRand()*2;
+     bark.strokeStyle=['#382e29','#75624b','#46362d','#847052','#594b3c'][i%5];
+     bark.lineWidth=thick;bark.beginPath();bark.moveTo(bx,by);
+     bark.bezierCurveTo(bx-4+barkRand()*8,by+9,bx-4+barkRand()*8,by+24,bx+(barkRand()-.5)*8,by+38);
+     bark.stroke();
+    }
+    const barkTexture=new THREE.CanvasTexture(barkCanvas);barkTexture.colorSpace=THREE.SRGBColorSpace;
+    const trunkMaterial=new THREE.MeshStandardMaterial({map:barkTexture,roughness:.98,metalness:0});
+    const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.65:isShrub?2.2:7,isGrass?.8:isFlower?.9:isShrub?2.4:9);
+    crown.translate(0,isGrass?.4:isFlower?.45:isShrub?1.3:7.5,0);
+    // Low-poly tapered trunk: 6 radial sides instead of flat blocky 3 sides.
+    const trunk=new THREE.CylinderGeometry(isShrub?.08:.15,isShrub?.14:.32,isShrub?1.2:5,6);
+    trunk.translate(0,isShrub?.6:2.5,0);
+    visual={foliageMaterial,trunkMaterial,crown,trunk,planes:isGrass||isFlower?3:4};
+    proceduralFoliageVisuals.set(item.renderProfile,visual);
+    document.documentElement.dataset.sharedForestAtlases=String(proceduralFoliageVisuals.size);
    }
-   const foliageTexture=new THREE.CanvasTexture(foliageCanvas);foliageTexture.colorSpace=THREE.SRGBColorSpace;
-   const foliageMaterial=new THREE.MeshStandardMaterial({map:foliageTexture,transparent:true,alphaTest:.45,side:THREE.DoubleSide,depthWrite:true,roughness:1});
-   const trunkMaterial=new THREE.MeshStandardMaterial({color:0x584535,roughness:1});
-   const crown=new THREE.PlaneGeometry(isGrass?.55:isFlower?.65:isShrub?2.2:7,isGrass?.8:isFlower?.9:isShrub?2.4:9);crown.translate(0,isGrass?.4:isFlower?.45:isShrub?1.3:7.5,0);
-   const trunk=new THREE.CylinderGeometry(isShrub?.08:.2,isShrub?.14:.32,isShrub?1.2:5,3);trunk.translate(0,isShrub?.6:2.5,0);
-   const lodMeshes=[[]];const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3();
-   for(let plane=0;plane<(isGrass||isFlower?3:4);plane++){
+   const {foliageMaterial,trunkMaterial,crown,trunk}=visual;
+   const lodMeshes=[[]],matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3();
+   const up=new THREE.Vector3(0,1,0);
+   for(let plane=0;plane<visual.planes;plane++){
     const geom=plane===3?trunk:crown,material=plane===3?trunkMaterial:foliageMaterial;
     const instanced=new THREE.InstancedMesh(geom,material,batch.length);
-    for(let i=0;i<batch.length;i++){const site=batch[i],factor=site.scale||1;
+    for(let i=0;i<batch.length;i++){
+     const site=batch[i],factor=site.scale||1;
      position.set(site.x,height(site.x,site.z),site.z);
-     rotation.setFromAxisAngle(new THREE.Vector3(0,1,0),site.rotationY+(plane===3?0:plane*Math.PI/3));
-     scale.setScalar(factor);matrix.compose(position,rotation,scale);instanced.setMatrixAt(i,matrix);}
-    instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();instanced.frustumCulled=true;instanced.visible=false;scene.add(instanced);lodMeshes[0].push(instanced);
+     rotation.setFromAxisAngle(up,site.rotationY+(plane===3?0:plane*Math.PI/3));
+     scale.setScalar(factor);matrix.compose(position,rotation,scale);instanced.setMatrixAt(i,matrix);
+    }
+    instanced.instanceMatrix.needsUpdate=true;instanced.computeBoundingSphere();
+    instanced.frustumCulled=true;instanced.visible=false;scene.add(instanced);lodMeshes[0].push(instanced);
    }
    vegetationChunks.push({sx,sz,meshes:lodMeshes[0],lodMeshes,isLodTree:false,detailLevel:-1});
    continue;
