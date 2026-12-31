@@ -366,13 +366,28 @@ async function buildRegisteredRoads(){
   const gltf=await guardrailLoader.loadAsync('./objects/'+(path.startsWith('dev2-modules/objects/')?path.slice('dev2-modules/objects/'.length):path));
   const source=[];gltf.scene.traverse(obj=>{if(obj.isMesh)source.push(obj)});
   if(!source.length)throw Error('登録ガードレールGLBにメッシュなし: '+item.id);
-  const unit=new THREE.Group();for(const mesh of source){const copy=mesh.clone();copy.geometry=mesh.geometry;unit.add(copy)}
-  const bounds=new THREE.Box3().setFromObject(unit),dimensions=bounds.getSize(new THREE.Vector3());
-  const scale=dimensions.x>0?2.4/dimensions.x:1,offset=bounds.getCenter(new THREE.Vector3());
-  for(const sourceMesh of source){
-   const instanced=new THREE.InstancedMesh(sourceMesh.geometry,sourceMesh.material,96);
+  // Bake source-node transforms into shared geometry once. An imported GLB can
+  // have pivots, nested transforms or a mesh origin at its center rather than feet.
+  // Grounding by its *center* previously buried the posts and lower crossbars.
+  gltf.scene.updateMatrixWorld(true);
+  const geometryEntries=source.map(sourceMesh=>{
+   const geometry=sourceMesh.geometry.clone();
+   geometry.applyMatrix4(sourceMesh.matrixWorld);
+   return {geometry,material:sourceMesh.material};
+  });
+  const bounds=new THREE.Box3();
+  for(const entry of geometryEntries){
+   entry.geometry.computeBoundingBox();
+   bounds.union(entry.geometry.boundingBox);
+  }
+  if(bounds.isEmpty())throw Error('登録ガードレールGLB境界が不正: '+item.id);
+  const dimensions=bounds.getSize(new THREE.Vector3());
+  if(!(dimensions.x>0&&dimensions.y>0&&Number.isFinite(bounds.min.y)))throw Error('登録ガードレールGLB寸法が不正: '+item.id);
+  const scale=2.4/dimensions.x,groundOffsetY=bounds.min.y*scale;
+  for(const entry of geometryEntries){
+   const instanced=new THREE.InstancedMesh(entry.geometry,entry.material,96);
    instanced.name='registered-road-guardrail-'+item.id;instanced.frustumCulled=false;instanced.count=0;
-   scene.add(instanced);streamMeshes.push({itemId:item.id,mesh:instanced,scale,offsetY:offset.y});
+   scene.add(instanced);streamMeshes.push({itemId:item.id,mesh:instanced,scale,groundOffsetY});
   }
  }
  let lastGuardrailStreamX=Infinity,lastGuardrailStreamZ=Infinity;
@@ -399,7 +414,10 @@ async function buildRegisteredRoads(){
   for(const entry of streamMeshes){
    const group=selected.filter(c=>c.itemId===entry.itemId);
    entry.mesh.count=group.length;
-   group.forEach((c,i)=>{position.set(c.x,c.y-entry.offsetY*entry.scale,c.z);
+   group.forEach((c,i)=>{
+    // Surface is the support plane for the lowest model vertex, not its pivot.
+    // Keep a small visible shoe above soil without floating the rail.
+    position.set(c.x,c.y-entry.groundOffsetY+.035,c.z);
     quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),c.angle);
     scaleVector.setScalar(entry.scale);matrix.compose(position,quaternion,scaleVector);entry.mesh.setMatrixAt(i,matrix)});
    entry.mesh.instanceMatrix.needsUpdate=true;
