@@ -6,6 +6,13 @@ on:
       - '.github/workflows/dev2-branch-publish.yml'
       - 'dev2/erindor-walk-prototype.html'
       - 'dev2/characters/character-master.json'
+      - 'dev2/objects/registry.json'
+      - 'dev2/objects/action-master.json'
+      - 'dev2/objects/motion-master.json'
+      - 'dev2/erindor-natural-base-placements.json'
+      - 'dev2/erindor-stage-road-network.json'
+      - 'dev2/objects/map-tiles/common-terrain-base/**'
+      - 'qa/dev2-*.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev2
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gate DEV2 publication on full registered-object regressions
+        run: node --test qa/dev2-*.test.mjs
       - name: Restore existing site and overlay DEV2 only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,6 +69,9 @@ jobs:
           cp assets/game/characters/test/commander-female/master.glb pages-dist/assets/game/characters/test/commander-female/master.glb
           cmp dev2/index.html pages-dist/dev2/index.html
           cmp dev2/erindor-walk-prototype.html pages-dist/dev2/erindor-walk-prototype.html
+          cmp dev2/objects/registry.json pages-dist/dev2/objects/registry.json
+          cmp dev2/objects/action-master.json pages-dist/dev2/objects/action-master.json
+          cmp dev2/erindor-natural-base-placements.json pages-dist/dev2/erindor-natural-base-placements.json
           cmp assets/game/characters/test/commander-female/master.glb pages-dist/assets/game/characters/test/commander-female/master.glb
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -70,7 +85,11 @@ jobs:
           set -euo pipefail
           for attempt in $(seq 1 18); do
             if curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-walk-prototype.html?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live.html &&
-               cmp -s dev2/erindor-walk-prototype.html /tmp/dev2-live.html; then
+               cmp -s dev2/erindor-walk-prototype.html /tmp/dev2-live.html &&
+               curl -fsSL --max-time 20 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/objects/registry.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-registry.json &&
+               cmp -s dev2/objects/registry.json /tmp/dev2-live-registry.json &&
+               curl -fsSL --max-time 30 "https://yamadayoshitaka.github.io/hai-gin-rpg/dev2/erindor-natural-base-placements.json?verify=$GITHUB_SHA-$attempt" -o /tmp/dev2-live-placements.json &&
+               cmp -s dev2/erindor-natural-base-placements.json /tmp/dev2-live-placements.json; then
               echo "DEV2 walk viewer matches integration branch $GITHUB_SHA"
               exit 0
             fi
