@@ -166,6 +166,19 @@ function drawDetail(){
  d.clearRect(0,0,512,512);d.fillStyle='#264a5b';d.fillRect(0,0,512,512);
  d.strokeStyle='#527286';d.lineWidth=1;
  for(let n=1;n<8;n++){const p=n*64;d.beginPath();d.moveTo(p,0);d.lineTo(p,512);d.moveTo(0,p);d.lineTo(512,p);d.stroke()}
+ // Road geometry is read from the same registered 105-road master as the 3D renderer.
+ // Clip in sector space; roads crossing adjacent sectors remain continuous.
+ d.save();d.beginPath();d.rect(0,0,512,512);d.clip();
+ for(const road of roads.roads||[]){
+  if(!Array.isArray(road.centerline)||road.centerline.length<2)continue;
+  const coords=road.centerline.map(p=>({x:(p.x-gx*sx)/sx*512,z:(p.z-gz*sz)/sz*512}));
+  if(!coords.some((p,i)=>i&&Math.max(Math.min(p.x,coords[i-1].x),0)<=Math.min(Math.max(p.x,coords[i-1].x),512)&&Math.max(Math.min(p.z,coords[i-1].z),0)<=Math.min(Math.max(p.z,coords[i-1].z),512)))continue;
+  d.beginPath();d.moveTo(coords[0].x,coords[0].z);
+  for(const p of coords.slice(1))d.lineTo(p.x,p.z);
+  d.lineWidth=Math.max(2,road.widthM/sx*512);d.strokeStyle='#9b8874';d.lineJoin='round';d.stroke();
+  d.lineWidth=1;d.strokeStyle='#d7c5a1';d.stroke();
+ }
+ d.restore();
  d.fillStyle='#f3dd96';
  for(const p of b.surfaceObjectPlacements||[]){
   if(!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
