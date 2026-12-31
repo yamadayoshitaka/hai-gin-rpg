@@ -269,12 +269,16 @@ jobs:
               await draftPage.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('HTTP 503'),{},{timeout:10000});
               if(new URL(draftPage.url()).searchParams.has('revision'))throw Error('Failed HEAD fetch navigated to a bogus revision');
               await draftPage.unroute(headRef);
+              // The synthetic registry route uses route.fetch(); remove it before
+              // revision navigation so its pending callback cannot outlive the page.
+              await draftPage.unroute('**/dev2/objects/registry.json*');
               const fixtureSha='a'.repeat(40);
               await draftPage.route(headRef,route=>route.fulfill({status:200,json:{object:{sha:fixtureSha}}}));
               await Promise.all([
                 draftPage.waitForURL(url=>url.searchParams.get('revision')===fixtureSha&&url.searchParams.get('sector')==='ERD-L-0382',{timeout:10000}),
                 draftPage.locator('#reloadHead').click()
               ]);
+              await draftPage.unrouteAll({behavior:'wait'});
               await draftPage.close();
               if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
               writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,renderPerf,errors},null,2));
