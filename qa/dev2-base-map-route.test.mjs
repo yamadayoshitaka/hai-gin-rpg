@@ -205,3 +205,12 @@ test('verified 2D save exposes recoverable 3D link even if auto-navigation is bl
  assert.match(editor,/\$\('saveStatus'\)\.replaceChildren/);
  assert.match(editor,/location\.assign\(previewUrl\.href\)/);
 });
+
+test('3D BGM recovers controls on media load error and unexpected end',()=>{
+ const source=html('dev2/objects/base-3d.html');
+ assert.match(source,/sound\.addEventListener\('error',\(\)=>\{/);
+ assert.match(source,/sound\.addEventListener\('ended',\(\)=>\{/);
+ assert.match(source,/if\(activeAudio===sound&&generation===audioGeneration&&!audioClosed\)/);
+ assert.match(source,/音源読込失敗/);
+ assert.match(source,/音源再生終了/);
+});
