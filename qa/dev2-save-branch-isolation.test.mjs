@@ -44,3 +44,11 @@ test('2D editor and 3D preview retain one immutable saved revision', () => {
   assert.match(viewer, /indexResponse\.status!==404/);
   assert.match(viewer, /saved|revision/);
 });
+
+test('3D revision rejects invalid SHA and missing optimized index', () => {
+  const viewer = readFileSync(new URL('../dev2/objects/base-3d.html', import.meta.url), 'utf8');
+  assert.match(viewer, /revision&&!SHA_RE\.test\(revision\)/);
+  assert.match(viewer, /revision\?readRevisionJSON\(revision,path\):load\(local\)/);
+  assert.match(viewer, /revision\|\|indexResponse\.status!==404/);
+  assert.match(viewer, /保存済み最適化索引が未確認/);
+});
