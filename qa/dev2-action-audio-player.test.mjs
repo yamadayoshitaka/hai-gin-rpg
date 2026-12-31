@@ -52,3 +52,12 @@ test('pending playback cannot survive disposal',async()=>{
  assert.equal(await pending,null);
  assert.equal(player.paused,true);assert.equal(player.src,'');
 });
+
+test('failed effect playback pauses and frees its voice',async()=>{
+ const players=[];
+ const adapter=createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',maxConcurrent:1,createAudio:url=>{const p={src:url,paused:false,play:async()=>{if(players.length===1)throw Error('blocked')},pause(){this.paused=true},addEventListener(){}};players.push(p);return p}});
+ await assert.rejects(adapter.emit({objectId:'rock',actionId:'break',event:'impact'}),/blocked/);
+ assert.equal(players[0].paused,true);assert.equal(players[0].src,'');
+ assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
+ adapter.dispose();
+});
