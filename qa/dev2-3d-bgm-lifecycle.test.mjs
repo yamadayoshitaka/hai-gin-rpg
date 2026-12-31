@@ -159,3 +159,11 @@ test('sector detail allows selecting an approved existing object by tapping its 
  assert.match(html,/editing=null;refreshDraft\(\)/);
  assert.match(html,/editing\?\.placementId===p\.placementId/);
 });
+
+test('sector detail roads derive from canonical road master and match world-space width',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
+ assert.match(html,/for\(const road of roads\.roads\|\|\[\]\)/);
+ assert.match(html,/road\.centerline\.map\(p=>/);
+ assert.match(html,/road\.widthM\/sx\*512/);
+ assert.match(html,/d\.clip\(\)/);
+});
