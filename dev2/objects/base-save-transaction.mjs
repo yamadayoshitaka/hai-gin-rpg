@@ -119,6 +119,7 @@ const base64Utf8 = content=>{
 };
 export async function saveBaseTransaction({token,expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest,operations,fetchImpl=fetch}) {
  if(typeof token!=='string'||!token.trim()||!Array.isArray(operations)||!operations.length)fail('認証と保存操作が必要');
+ if(![expectedWorldDigest,expectedRegistryDigest,expectedSectorsDigest,expectedRoadsDigest].every(d=>typeof d==='string'&&/^[0-9a-f]{64}$/.test(d)))fail('正本ダイジェストが不正。再読込してください。');
  // Only the fixed repository origin and branch are writable, regardless of any user input.
  const apiPrefix='https://api.github.com/repos/'+REPO;
  async function api(path,{method='GET',body,raw=false}={}){
