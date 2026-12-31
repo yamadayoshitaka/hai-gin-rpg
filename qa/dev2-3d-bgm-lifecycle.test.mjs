@@ -77,3 +77,9 @@ test('3D JSON loader never forwards credentials to revision-pinned raw asset hos
  const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
  assert.match(html,/const load=async path=>\{const r=await fetch\(path,\{cache:'no-store',credentials:'omit',redirect:'error'\}\)/);
 });
+
+test('3D preview guards zero-height Android canvas and disposed resize callbacks',()=>{
+ const html=readFileSync(new URL('../dev2/objects/base-3d.html',import.meta.url),'utf8');
+ assert.match(html,/Math\.max\(1,canvas\.clientWidth\)\/Math\.max\(1,canvas\.clientHeight\)/);
+ assert.match(html,/if\(renderDisposed\)return;camera\.aspect=w\/h/);
+});
