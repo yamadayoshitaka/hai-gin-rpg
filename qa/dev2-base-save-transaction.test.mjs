@@ -421,3 +421,17 @@ test('immutable 3D revision reader rejects invalid revision and unregistered pat
  }
  assert.equal(requests,0);
 });
+
+test('immutable 3D revision fetch failure cannot fall back to mutable branch',async()=>{
+ const revision='a'.repeat(40),seen=[];
+ const fetchImpl=async(url,opts)=>{
+  seen.push({url,opts});
+  return {ok:false,status:404};
+ };
+ await assert.rejects(readRevisionJSON(revision,INDEX_PATH,fetchImpl),/HTTP 404/);
+ assert.equal(seen.length,1);
+ assert.equal(seen[0].url,'https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+INDEX_PATH);
+ assert.equal(seen[0].opts.credentials,'omit');
+ assert.equal(seen[0].opts.redirect,'error');
+ assert.equal(seen[0].opts.cache,'no-store');
+});
