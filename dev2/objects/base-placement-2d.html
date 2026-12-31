@@ -22,6 +22,7 @@
 <button id="updateObject" disabled>選択配置を変更</button></fieldset>
 <button id="resetDraft">下書きを取消</button>
 <button id="exportDraft">保存要求JSONを出力</button>
+<button id="exportDensity">約3倍密度の審査用JSONを出力（未承認・未保存）</button>
 <ul id="draftList"></ul><p class="muted" id="draftStatus">下書き変更なし。正式配置はマップ正本への保存が必要です。</p>
 <p><a id="preview" href="#">保存済みベースを3Dで読み込む</a></p>
 <h3>GitHub正本への保存</h3>
@@ -33,6 +34,7 @@
 </section></div><p id="status" role="status"></p></main>
 <script type="module">
 import {REPO,BRANCH,WORLD_PATH,SECTORS_PATH,REGISTRY_PATH,ROADS_PATH,canAdd,canEdit,digestJSON,applyOperations,readRevisionJSON,saveBaseTransaction,SHA_RE} from './base-save-transaction.mjs';
+import {createDensityDraft} from '../ui/layer3-density-draft.mjs';
 const $=id=>document.getElementById(id),ctx=$('map').getContext('2d');
 const revision=new URLSearchParams(location.search).get('revision');
 const load=async (path,canonicalPath)=>{if(revision)return readRevisionJSON(revision,canonicalPath);const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' HTTP '+response.status);return response.json()};
@@ -51,7 +53,7 @@ $('changeSurface').disabled=!validSurface.length;
 $('addObject').disabled=!validObjects.length;
 const operations=[];
 let saving=false,editing=null;
-const editControls=['changeSurface','addObject','updateObject','resetDraft','exportDraft','save','reloadHead','token'];
+const editControls=['changeSurface','addObject','updateObject','resetDraft','exportDraft','exportDensity','save','reloadHead','token'];
 function refreshDraft(){
  $('draftList').replaceChildren();
  for(const [i,op] of operations.entries()){
@@ -82,6 +84,14 @@ $('exportDraft').onclick=()=>{
  const blob=new Blob([JSON.stringify(request,null,2)+'\n'],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dev2-base-placement-save-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  $('draftStatus').textContent='保存要求JSONを出力しました。Gitへの保存・3D反映は未実施です。';
+};
+$('exportDensity').onclick=()=>{
+ try{
+  const draft=createDensityDraft(baseData,registry);
+  const file=new Blob([JSON.stringify({schema:'dev2-layer3-density-review-v1',source:WORLD_PATH,expectedWorldDigest,revision:revision||null,...draft})+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='dev2-layer3-density-review-only.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('draftStatus').textContent='審査用JSONを出力: '+draft.added+'配置定義、'+draft.candidates+'候補追加。未承認・未保存・3D未反映。正式承認後、別途正本保存が必要です。';
+ }catch(e){$('draftStatus').textContent='密度下書き出力不可: '+e.message}
 };
 function goToRevision(sha){const url=new URL(location.href);url.searchParams.set('revision',sha);url.searchParams.set('sector',selected);location.assign(url)}
 $('reloadHead').onclick=async()=>{
