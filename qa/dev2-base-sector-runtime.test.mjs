@@ -107,3 +107,13 @@ test('registered ASSY composition fails closed on missing, unknown and nonpositi
  assert.ok(okay.groups.every(g=>g.id==='grass'||g.id==='ERD_FOREST_TEXTURE_CLUSTER_V1'));
  assert.equal(okay.placementStats.candidates,okay.placementStats.accepted+okay.placementStats.rejectedRoad+okay.placementStats.rejectedWater+okay.placementStats.rejectedSlope);
 });
+
+test('terrain collision sampler fails closed on nonfinite vertex and unsafe mesh dimensions',()=>{
+ for(const invalid of [NaN,Infinity,-Infinity,undefined]){
+  const height=createTerrainTriangleHeight(()=>invalid,256,2,2,8);
+  assert.throws(()=>height(10,10),/invalid canonical terrain vertex height/);
+ }
+ for(const dims of [[256,2.5,2,8],[256,2,1.5,8],[1e308,2,2,8],[256,Number.MAX_SAFE_INTEGER,2,8]]){
+  assert.throws(()=>createTerrainTriangleHeight(()=>0,...dims),/invalid terrain mesh/);
+ }
+});
