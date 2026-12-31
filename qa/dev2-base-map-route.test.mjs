@@ -189,3 +189,9 @@ test('sector BGM rejects ambiguous duplicate canonical sector IDs',async()=>{
  assert.throws(()=>resolveSectorBgm({bindings,master,sectorId:'A',knownSectorIds:['A','A']}),/duplicate canonical sector/);
  assert.equal(resolveSectorBgm({bindings,master,sectorId:'A',knownSectorIds:['A']}).audio.id,'FIELD');
 });
+
+test('third-layer renderer rejects duplicate placement IDs before compiling visual instances',async()=>{
+ const {compileSectorLayer3}=await import('../dev2/objects/base-sector-runtime.mjs');
+ const base={basePlacementId:'B',geometry:{gridIndex:[0,0]},surfaceObjectPlacements:[{placementId:'SAME',assetId:'TREE'},{placementId:'SAME',assetId:'TREE'}]};
+ assert.throws(()=>compileSectorLayer3({base,items:[{id:'TREE',placementReady:true,approved:true}],assemblyDefinitions:new Map(),network:{roads:[]},terrain:{seaLevel:0,height:()=>1},world:{sectorSize:10,columns:40,rows:20}}),/第3層配置ID重複・欠落/);
+});
