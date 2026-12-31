@@ -1,12 +1,16 @@
 // Runtime adapter: effects are played only for explicitly registered game action events.
 import {resolveActionEffect} from './action-effect-runtime.mjs';
-export function createActionAudioPlayer({registry,bindings,assets,createAudio,baseUrl,effectVolume=0.65}){
+export function createActionAudioPlayer({registry,bindings,assets,createAudio,baseUrl,effectVolume=0.65,maxConcurrent=8}){
  if(typeof createAudio!=='function')throw Error('audio factory required');
  if(!Number.isFinite(effectVolume)||effectVolume<0||effectVolume>1)throw Error('invalid effect volume');
+ if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>32)throw Error('invalid concurrent voice limit');
  const active=new Set();
+ let disposed=false;
  async function emit({objectId,actionId,event}){
+  if(disposed)return null;
   const effect=resolveActionEffect({objectId,actionId,event,registry,bindings,assets});
   if(!effect)return null;
+  if(active.size>=maxConcurrent)return null;
   const source=new URL(effect.src,baseUrl);
   if(source.origin!==new URL(baseUrl).origin)throw Error('cross-origin effect path');
   const player=createAudio(source.href);
@@ -18,6 +22,6 @@ export function createActionAudioPlayer({registry,bindings,assets,createAudio,ba
   try{await player.play()}catch(error){release();throw error}
   return {audioId:effect.audioId,player};
  }
- function dispose(){for(const player of active){player.pause?.();player.src='';}active.clear()}
+ function dispose(){disposed=true;for(const player of active){player.pause?.();player.src='';}active.clear()}
  return {emit,dispose};
 }
