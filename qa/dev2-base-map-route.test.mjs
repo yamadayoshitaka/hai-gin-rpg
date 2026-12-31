@@ -95,3 +95,14 @@ test('registered sector BGM media files exist and retain commercial redistributi
   assert.ok(track.src.endsWith('.ogg')?ogg:mp3,track.id+' invalid audio header');
  }
 });
+
+test('2D selection resolves to the exact saved sector and optional immutable 3D revision',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ const viewer=html('dev2/objects/base-3d.html');
+ assert.match(editor,/base-3d\.html\?sector='\+encodeURIComponent\(selected\)/);
+ assert.match(editor,/revision='\+encodeURIComponent\(revision\)/);
+ assert.match(viewer,/const b=all\.basePlacements\.find\(x=>x\.sectorId===sector\)/);
+ assert.match(viewer,/root\.dataset\.baseId=b\.basePlacementId/);
+ assert.match(viewer,/if\(revision\)root\.dataset\.revision=revision/);
+ assert.match(viewer,/if\(!b\)throw Error\('存在しない区画ID: '\+sector\)/);
+});
