@@ -46,3 +46,18 @@ test('actual canonical terrain triangle height is used for support on both sides
   assert.equal(support.supportAt(x,z),expected);
  }
 });
+
+test('actual 800-sector triangle terrain supports falling avatar without using layer-3 geometry',()=>{
+ const terrain=compileTerrainLayer(saved,world,8);
+ const support=createCanonicalWorldSupport({terrain,world,sectors:saved.basePlacements});
+ const x=12*256+128,z=7*256+128,ground=terrain.height(x,z);
+ let state={y:ground+20,vy:0,hp:100,maxHp:100,submergedSeconds:0,diveStartHp:100};
+ let landed=false;
+ for(let i=0;i<100;i++){
+  state=support.advance(state,{dt:0.05,worldX:x,worldZ:z});
+  landed ||= state.landed;
+ }
+ assert.equal(landed,true);
+ assert.equal(state.y,ground);
+ assert.equal(state.vy,0);
+});
