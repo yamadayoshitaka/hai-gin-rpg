@@ -153,7 +153,7 @@ def build_target(source,reference,polygons,meta,output,method='user-confirmed tr
     roi=np.array([mn,[mx[0],mn[1]],mx,[mn[0],mx[1]]])
     parts={}
     for k,v in p.items():
-        q=dense(v);parts[k]={'polygon':q.tolist(),'sample_count':len(q),'observability':'reviewed visible 2D contour; resampled, not independent optical observations','input_points':len(v)}
+        q=dense(v);parts[k]={'polygon':q.tolist(),'sample_count':len(q),'observability':('automatic unreviewed visible 2D estimate; resampled, not independent optical observations' if method.startswith('automatic') else 'reviewed visible 2D contour; resampled, not independent optical observations'),'input_points':len(v)}
     out={'schema':'V13-viewer-visible-v1','reference_sha256':meta['source_sha256'],'normalized_sha256':meta['normalized_sha256'],
          'reference_size':[750,750],'native_size':[meta['square_size']]*2,'baseline_alignment':{'matrix':A.tolist(),'translation':T.tolist(),'method':'uniform two-eye similarity'},
          'forehead_roi':roi.tolist(),'parts':parts,'trace_method':method,'fit_started':False,'depth_estimated':False}

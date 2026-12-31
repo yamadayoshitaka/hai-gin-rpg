@@ -1,0 +1,54 @@
+name: 人物モデル作成
+run-name: SR model ${{ inputs.job_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        required: true
+        type: string
+      release_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: model-${{ inputs.job_id }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Validate pinned source and repository
+        env:
+          ENGINE_REF: ${{ vars.ENGINE_REF }}
+          JOB_ID: ${{ inputs.job_id }}
+          RELEASE_ID: ${{ inputs.release_id }}
+        run: |
+          test "$GITHUB_REPOSITORY" = 'yamadayoshitaka/hai-gin-rpg-model-jobs'
+          [[ "$ENGINE_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$JOB_ID" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$RELEASE_ID" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/checkout@v4
+        with:
+          path: worker
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yamadayoshitaka/hai-gin-rpg
+          ref: ${{ vars.ENGINE_REF }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: engine/dev2-modules/characters/mannequin/v4/requirements-face-viewer.txt
+      - name: Install reusable dependencies
+        run: python -m pip install -r engine/dev2-modules/characters/mannequin/v4/requirements-face-viewer.txt requests
+      - name: Generate and validate GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL_JOB_ID: ${{ inputs.job_id }}
+          MODEL_RELEASE_ID: ${{ inputs.release_id }}
+        run: python worker/model_job.py

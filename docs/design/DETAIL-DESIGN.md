@@ -1503,3 +1503,11 @@ run 51903798794、成果物17895167285/17894997225/17894478181/17894044043の比
 - GitHub Pagesは静的でありPython/C++/Blender不可。v4/portrait_viewer_server.py をloopback同一Originで稼働させる。画像はローカルの一意ジョブ、承認・履歴・source SHAを記録、未完了出力配信拒否、旧回帰枠再使用不可。V13原本コードを変えず、個別画像の輪郭/固定一様位置合わせ/可視額ROIを生成する `numeric/portrait_live_target.py`・`portrait_live_measure.py`・`portrait_live_fit.py` 追加。目60軸＋額髪ガード24軸、形成・候補選択、累積接触/口腔検査、実GLB再測定・軽量表示版の実効同等性。全7可視領域90%時のみ早期停止、品質は未承認。原画12842専用座標の流用なし。画像自動検出はMediaPipe＋局所画素推定（要確認）、不可なら手動入力。鼻/口/眉/全顔RGB/不可視奥行きの回帰は本入口未接続。
 - 中立編集用GLB別名コピーをLibrary libfile_de12cce40e9881918ae6b9ba3a7f73b8 に保存、SHA256 9ff052dcbf97991eb4df15d7a56a21efcd9a7272bf8c915df36495429de39b9c、170223864 bytes。共通原本・旧履歴不変。原画の新回帰0。合成V10投影のHTTP一貫試験: 画像201、無承認400、明示実行202、重複400、1回96候補、完了GLB再読込・HTTPダウンロードSHA確認、投影PNG。合成7領域87.95→89.19%、表示GLB29354576 bytes、実効同等性合格。最終累積新規遠位接触0/頭部毛束内自己交差0/口腔異常0。ブラウザChromium実体欠落のため実WebGL/Pixel8a未検証。MediaPipe未導入で自動検出未検証、手動入口と実回帰を確認。ユーザーの原画や正式品質の新しい一致率ではない。
 - 最新統合側dev2/index.html実メニューのコピーで既存7項目を全保持＋顔ビューア1項目、dry-run/適用/再適用重複なし確認。隔離 `install_face_viewer_menu.py` を用意し、将来の承認済み統合時だけ最新版へ追加。map統合のallowlistを勝手に変更しない。DEV2開発ブランチのみ，[skip ci]、Actions・統合・公開なし。正式80工程3/80据置。詳細起動手順 `dev2-modules/characters/mannequin/v4/V13-FACE-VIEWER.md`、証拠 `evidence/v13_viewer_synthetic_*.json`。
+
+
+### 2026-12-31 DEV2 人物モデル作成・専用非公開Actions（実装段階）
+- ユーザー指示により顔回帰ビューアとは別の新しい人物モデル作成画面。開発メニューの顔回帰入口のみ置換、既存ローカル画面/旧環境は維持。画像選択を明示起動とし、1画像1別枠5回×100候補、GLB表示・登録・削除のみを主操作とする。
+- 既存V13（眼開口・虹彩・瞳孔・可視額7領域）を使用。自動採寸を手動確認と区別してprovenance記録。鼻口眉顎・全髪・RGB・見えない奥行き未接続、全顔一致率90%や正式承認ではない。共通原本SHA固定、既存回帰履歴不変、今回原画新回帰0。
+- source/publicは公開設定につき専用非公開repo hai-gin-rpg-model-jobs を指定（新設ユーザー承認済み、GitHubブラウザログイン未完了）。UIはGitHub REST API＋短期PATをメモリ内のみ、private確認必須。原画private Git blob、ジョブdraft release、生成GLB・証拠をprivate release、レビューGLBの1MiB chunkを専用refに保持しSHA再構築。登録=非公開個別候補保存、正式オブジェクトマスタ承認と分離。削除=個別release/asset/ref、Git不達blobの完全消去は保証しない。
+- ワーカーテンプレートはv4/github-model-jobs-template/のみに置きsource側で非アクティブ。専用repo default mainでworkflow_dispatch限定、ENGINE_REF固定、旧main不変。共通GLBはLibraryのSHA確認済み中立原本を専用private releaseに設定する必要。既存統合側dev2/index.html用専用installerは他7メニュー維持、mapのallowlist無変更。
+- Node模擬API5/5・Python模擬worker4/4・メニュー冪等・JS/Python/YAML構文確認。ライブPAT/API/CORS、MediaPipe、自動画像回帰、実WebGL/Pixel8a、専用repo初期化・Actions・統合/公開は未完了。旧環境・旧回帰履歴・原本変更なし、正式80工程3/80据置、[skip ci]で開発ブランチのみ。詳細: dev2-modules/characters/mannequin/v4/MODEL-CREATOR.md。

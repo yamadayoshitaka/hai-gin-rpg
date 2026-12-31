@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;font:13px system-ui;background:#101722;color:#d0e5ea;display:flex;flex-direction:column;height:100dvh}#model{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#modelEmpty{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;pointer-events:none}#modelEmpty[hidden]{display:none}nav{display:flex;flex-wrap:wrap;gap:5px;padding:5px}button{background:#253c4b;color:#eaf5f8;border:1px solid #587385;border-radius:5px;padding:6px;min-height:33px;font:inherit}button:disabled{opacity:.4}#modelStatus{padding:5px;min-height:22px}</style></head><body><div id="model"><div id="modelEmpty">生成済みGLBを表示します</div></div><nav><button data-view="0" disabled>正面</button><button data-view="45" disabled>斜め</button><button data-view="90" disabled>側面</button><button data-view="180" disabled>背面</button><button id="hair" disabled>髪を隠す</button></nav><div id="modelStatus"></div>
+<script type="module">
+const $=id=>document.getElementById(id);let renderer,scene,camera,controls,root,THREE,GLTFLoader,OrbitControls,head=null,distance=.9,modelToken=0;
+const status=(id,msg,error=false)=>{const e=$(id);e.textContent=msg};
+async function init3d(){
+ if(renderer)return;
+ THREE=await import('three');({GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'));({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setClearColor(0x101722);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.005,100);camera.position.set(0,1.6,.9);controls=new OrbitControls(camera,renderer.domElement);
+ controls.enableDamping=false;controls.addEventListener('change',render);$('model').prepend(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xe8f4ff,0x655048,2.0));
+ const key=new THREE.DirectionalLight(0xfff0e1,2.1);key.position.set(-2,3,4);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xc2dfff,1.15);fill.position.set(3,1,2);scene.add(fill);
+ new ResizeObserver(()=>{const e=$('model');if(!e.clientWidth||!e.clientHeight)return;renderer.setSize(e.clientWidth,e.clientHeight,false);camera.aspect=e.clientWidth/e.clientHeight;camera.updateProjectionMatrix();render()}).observe($('model'));
+}
+function render(){if(renderer&&scene&&camera)renderer.render(scene,camera)}
+function dispose(obj){const used=new Set();obj.traverse(n=>{if(n.geometry&&!used.has(n.geometry)){used.add(n.geometry);n.geometry.dispose()}for(const m of (Array.isArray(n.material)?n.material:[n.material])){if(!m||used.has(m))continue;used.add(m);for(const t of Object.values(m))if(t?.isTexture&&!used.has(t)){used.add(t);t.dispose()}m.dispose()}})}
+function cameraView(deg){
+ if(!head)return;const a=deg*Math.PI/180;camera.position.set(head.x+distance*Math.sin(a),head.y,head.z+distance*Math.cos(a));controls.target.copy(head);controls.update();render()
+}
+function isHair(n){for(let p=n;p;p=p.parent)if(/^Hair_/i.test(p.name))return true;return false}
+async function showModel(url,requestId){
+ const token=++modelToken;status('modelStatus','GLB読み込み中…');
+ try{
+ await init3d();const gltf=await new GLTFLoader().parseAsync(url,'');if(token!==modelToken){dispose(gltf.scene);return}
+ if(root){scene.remove(root);dispose(root)}root=gltf.scene;scene.add(root);root.updateMatrixWorld(true);
+ const a=root.getObjectByName('eye.L'),b=root.getObjectByName('eye.R');
+ if(a&&b){const pa=a.getWorldPosition(new THREE.Vector3()),pb=b.getWorldPosition(new THREE.Vector3());head=pa.clone().add(pb).multiplyScalar(.5);const ipd=pa.distanceTo(pb);head.y-=ipd*.09;distance=Math.max(.13,ipd*4.64/(2*Math.tan(15*Math.PI/180)));controls.minDistance=ipd*.75;controls.maxDistance=ipd*30}
+ else {const box=new THREE.Box3().setFromObject(root);head=box.getCenter(new THREE.Vector3());distance=Math.max(.1,box.getSize(new THREE.Vector3()).length()*1.2);controls.minDistance=distance*.08;controls.maxDistance=distance*5}
+ $('modelEmpty').hidden=true;$('hair').disabled=false;$('hair').setAttribute('aria-pressed','false');$('hair').textContent='髪を隠す';
+ for(const b of document.querySelectorAll('[data-view]'))b.disabled=false;
+ cameraView(0);status('modelStatus','実GLB表示中。ドラッグ回転・ピンチ拡大縮小。');parent.postMessage({type:'sr-preview-ready',requestId},'*');
+ }catch(e){if(token===modelToken)status('modelStatus','GLB表示失敗：'+e.message+'。',true)}
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>cameraView(Number(b.dataset.view));
+$('hair').onclick=()=>{if(!root)return;const hide=$('hair').getAttribute('aria-pressed')!=='true';root.traverse(n=>{if(n.isMesh&&isHair(n))n.visible=!hide});$('hair').setAttribute('aria-pressed',String(hide));$('hair').textContent=hide?'髪を表示':'髪を隠す';render()};
+
+window.addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(m?.type==='sr-model-clear'){modelToken++;if(root){scene.remove(root);dispose(root);root=null;head=null;render()}$('modelEmpty').hidden=false;$('modelStatus').textContent='';for(const b of document.querySelectorAll('[data-view],#hair'))b.disabled=true;return}if(m?.type==='sr-model-glb'&&m.bytes instanceof ArrayBuffer)showModel(m.bytes,m.requestId)});
+parent.postMessage({type:'sr-preview-listening'},'*');
+
+</script></body></html>

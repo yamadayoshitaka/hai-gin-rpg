@@ -86,7 +86,7 @@ class Store:
             if self.active is not None:raise ValueError('他の回帰を処理中です')
             # Validate all contours / run provenance before consuming a frame.
             meta=load(d/'image.json');build_target(self.source,d/'reference.png',polygons,meta,d/'target.json',
-                'viewer manually confirmed contours')
+                ('automatic unreviewed visible contours' if params.get('contour_source')=='automatic' else 'viewer manually confirmed contours'))
             if sha(self.source)!=self.sha:raise ValueError('共通モデルのSHAが変化しました')
             write(d/'approval.json',{'approved_new_frame':True,'rounds_cap':rounds,'max_candidates_per_round':100,
                  'approved_at':time.time(),'source_sha256':self.sha,'target_sha256':sha(d/'target.json'),'previous_history_preserved':True})
