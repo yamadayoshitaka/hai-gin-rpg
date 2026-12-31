@@ -35,6 +35,14 @@ jobs:
           node-version: '22'
       - name: DEV2 complete automated regression suite
         run: node --test qa/dev2-*.test.mjs
-      - name: Validate DEV2 module syntax
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate DEV2 module syntax independently of regression suite
         run: |
           find dev2/ui dev2/objects -type f -name '*.mjs' -print0 | xargs -0 -r -n 1 node --check
