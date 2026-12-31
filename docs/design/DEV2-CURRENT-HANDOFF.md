@@ -106,3 +106,5 @@
 - **音源試聴の追加回帰対策**: `qa/dev2-audio-inline-syntax.test.mjs` の誤った二重エスケープを修正（`f2fe6c06`）。BGM候補の参照元は `dev2/` からリポジトリ直下 `data/map-studio/product-bgm/` への `../` を維持（`eab7b6e3`）、`qa/dev2-curated-audio-url.test.mjs` でURL経路を検査（`8a1708f6`）。CI実行結果と実音声は未確認。
 
 - **効果音再生ゲイン安全策**: `dev2/ui/action-audio-player.mjs` に初期音量0.65、0〜1の有限値検査を追加（`ccda9c47`）。`qa/dev2-action-audio-player.test.mjs` に音量回帰を追加（`76919246`）。LUFS測定・ピーク・実聴・Android音量調整の代替ではなく、3Dランタイム接続前の初期安全設定。音源選定の承認状態は変更しない。
+
+- **音源同時再生の負荷抑制**: `dev2/ui/action-audio-player.mjs` の効果音同時発音数を初期8音（設定可能1〜32）に制限し、dispose後は再生禁止（`d958d21b`）。`qa/dev2-action-audio-player.test.mjs` に上限・dispose後無音テスト追加（`8db7fb61`）。端末性能実測・3D配線・音質承認は未完了。
