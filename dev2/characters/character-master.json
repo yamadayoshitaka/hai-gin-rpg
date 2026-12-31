@@ -80,7 +80,7 @@
       },
       "temporaryMotionInspection": {
         "sourceModel": "assets/game/characters/test/commander-female/master.glb",
-        "generatedModel": "./characters/commander-female.glb",
+        "generatedModel": "./objects/map-studio/models/commander-female.glb",
         "report": "./characters/commander-motion-report.json",
         "actionIds": [
           "fall",
