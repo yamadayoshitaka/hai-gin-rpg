@@ -20,16 +20,24 @@ const camera=new THREE.PerspectiveCamera(55,canvas.clientWidth/canvas.clientHeig
 const h=b.geometry.cornerHeightsM;
 if(!Array.isArray(h)||h.length!==4)throw Error('地形の四隅高さが不正');
 const min=Math.min(...h),vertices=new Float32Array([-128,h[0]-min,-128,128,h[1]-min,-128,128,h[2]-min,128,-128,h[3]-min,128]);
-const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(vertices,3));geometry.setIndex([0,2,1,0,3,2]);geometry.computeVertexNormals();
+const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(vertices,3));geometry.setIndex([0,2,1,0,3,2]);geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));geometry.computeVertexNormals();
 const mat=b.faces.top.materials?.[0]?.assetId||'';
 const color=mat.includes('SNOW')?0xcbdbe5:mat.includes('SAND')?0xbda474:mat.includes('ROCK')?0x777f84:0x568268;
-const ground=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.92}));scene.add(ground);
+const surface=registry.items.find(x=>x.id===mat),maps=surface?.pbrMaps||{};
+const material=new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.92});
+const textureLoader=new THREE.TextureLoader();
+for(const [field,property] of [['baseColor','map'],['normal','normalMap'],['roughness','roughnessMap']]){
+ if(!maps[field])continue;
+ const url=new URL('./'+maps[field],location.href);
+ textureLoader.load(url.href,texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(12,12);if(field==='baseColor'){texture.colorSpace=THREE.SRGBColorSpace;material.color.set(0xffffff)}material[property]=texture;material.needsUpdate=true},undefined,error=>{console.warn('PBR map missing:',field,url.href,error)});
+}
+const ground=new THREE.Mesh(geometry,material);scene.add(ground);
 scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
 const center=(Math.max(...h)-min)/2;camera.position.set(280,250+center,320);camera.lookAt(0,center,0);
 const objects=new Map(registry.items.map(x=>[x.id,x]));
 const placements=b.surfaceObjectPlacements||[],unknown=placements.filter(p=>!objects.has(p.assetId));
 let scope=0;for(const p of placements)scope+=p.countCandidates??1;
-document.getElementById('status').textContent='配置正本 '+b.basePlacementId+' / 第1層形状描画済 / 第2層素材ID '+mat+'（仮の単色表示） / 第3層 '+placements.length+'配置定義・'+scope+'候補。第3層実メッシュは未接続。登録不整合 '+unknown.length+'件。';
+document.getElementById('status').textContent='配置正本 '+b.basePlacementId+' / 第1層形状描画済 / 第2層素材ID '+mat+'（登録PBR画像を読み込み、欠落時のみ単色代替） / 第3層 '+placements.length+'配置定義・'+scope+'候補。第3層実メッシュは未接続。登録不整合 '+unknown.length+'件。';
 let frame;
 function render(){frame=requestAnimationFrame(render);ground.rotation.y+=.001;renderer.render(scene,camera)}render();
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);renderer.dispose();geometry.dispose()},{once:true});
