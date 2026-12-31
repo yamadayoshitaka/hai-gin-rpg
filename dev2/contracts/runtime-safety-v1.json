@@ -69,7 +69,9 @@
     "dev2/objects/map-tiles/common-terrain-base/layer3-face-master-resolver.mjs",
     "dev2/objects/map-tiles/road-master-gate.mjs",
     "dev2/objects/map-tiles/common-terrain-base/layer3-contact-runtime.mjs",
-    "scripts/dev2-regression-lock.mjs"
+    "scripts/dev2-regression-lock.mjs",
+    "data/map-studio/objects.json",
+    "scripts/dev2-release-freshness.mjs"
   ],
   "parallelWorkPolicy": "DEV2 module integration must not import/overwrite protected files. Authoritative common files are merged only after independent guarded CI, preferably via reviewed PR. Disallowed stale updates fail before git push and before Pages deploy."
 }
