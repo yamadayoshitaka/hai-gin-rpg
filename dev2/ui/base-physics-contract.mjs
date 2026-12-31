@@ -8,6 +8,7 @@ export function stepVertical({height,velocity,groundHeight,dt,gravity=PHYSICS.gr
  if(dt<0||dt>0.1||gravity<=0||terminalVelocity<=0)throw Error('invalid physics step');
  const nextVelocity=clamp(velocity-gravity*dt,-terminalVelocity,terminalVelocity);
  const nextHeight=height+nextVelocity*dt;
+ if(!Number.isFinite(nextHeight))throw Error('invalid physics position overflow');
  const landed=height>groundHeight&&nextHeight<=groundHeight;
  const supported=nextHeight<=groundHeight;
  return {height:supported?groundHeight:nextHeight,velocity:supported?0:nextVelocity,landed,supported,fallSpeedAtImpact:landed?Math.max(0,-nextVelocity):0};
