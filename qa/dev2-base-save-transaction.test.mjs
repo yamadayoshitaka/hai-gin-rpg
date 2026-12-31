@@ -102,6 +102,13 @@ test('stale snapshot prevents writes; conflict prevents ref change; ref rejectio
  assert.equal(corrupted.calls.filter(c=>c.method==='PATCH').length,1);
  assert.equal(corrupted.calls.filter(c=>c.path.includes('?ref='+corrupted.created)).length,2);
 });
+test('2D save rejects malformed placement UUID delimiters',()=>{
+ const f=fixtures();
+ for(const placementId of ['ERD-EDIT-'+ 'a'.repeat(36),'ERD-EDIT-123456781234-1234-1234-123456789abc','ERD-EDIT-12345678-1234-1234-1234-123456789abg']){
+  assert.throws(()=>applyOperations(f.world,f.registry,f.sectors,f.roads,[{...f.operation,placementId}]),/新規配置ID不正/);
+ }
+});
+
 test('canonical save rejects overlapping sector grid cells across 800 sectors',()=>{
  const f=fixtures(),world=structuredClone(f.world);
  world.basePlacements[799].geometry.gridIndex=[...world.basePlacements[41].geometry.gridIndex];
