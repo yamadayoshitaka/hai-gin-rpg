@@ -197,6 +197,9 @@ try{
    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();content.add(mesh);
   }
  }
+ // Group canonical guardrail instances once; avoid rescanning every rail per asset.
+ const railsByAsset=new Map();
+ for(const rail of roads.rails){if(!railsByAsset.has(rail.id))railsByAsset.set(rail.id,[]);railsByAsset.get(rail.id).push(rail);}
  // Independent registered assets may load concurrently, but cap mobile GLB
  // decoding to avoid an unbounded Pixel-class memory spike.
  const renderTasks=[
@@ -205,10 +208,10 @@ try{
    usedItems.add(item.id);
    if(!addProceduralInstances(content,item,group.sites,h))await addModelInstances(item,group.sites);
   }),
-  ...[...new Set(roads.rails.map(r=>r.id))].map(id=>async()=>{
+  ...[...railsByAsset].map(([id,sites])=>async()=>{
    const item=byId.get(id);if(!item)throw Error('ガードレール登録ID不明: '+id);
    usedItems.add(id);
-   await addModelInstances(item,roads.rails.filter(r=>r.id===id),true);
+   await addModelInstances(item,sites,true);
   })
  ];
  let renderTaskCursor=0;
