@@ -90,3 +90,20 @@ test('canonical sector rejects registered trees and rocks inside road clearance 
  assert.equal(result.groups[0].sites.length,1);
  assert.equal(result.groups[0].sites[0].placementRef.placementId,'grass-safe');
 });
+
+test('registered ASSY composition fails closed on missing, unknown and nonpositive child weights',()=>{
+ const base=B(0,0,[{placementId:'assembly-test',assetId:'assy',countCandidates:12,seed:123}]);
+ const args={base,items,network,terrain,world};
+ assert.throws(()=>compileSectorLayer3({...args,assemblyDefinitions:new Map()}),/ASSY定義不足/);
+ for(const composition of [
+  [{assetId:'unregistered',weight:1}],
+  [{assetId:'grass',weight:0}],
+  [{assetId:'grass',weight:NaN}],
+  [],
+  [{assetId:'grass',weight:1},{assetId:'ERD_FOREST_TEXTURE_CLUSTER_V1',weight:-2}]
+ ])assert.throws(()=>compileSectorLayer3({...args,assemblyDefinitions:new Map([['assy',{composition}]])}),/ASSY構成不正/);
+ const okay=compileSectorLayer3({...args,assemblyDefinitions:assy});
+ assert.equal(okay.placementStats.candidates,12);
+ assert.ok(okay.groups.every(g=>g.id==='grass'||g.id==='ERD_FOREST_TEXTURE_CLUSTER_V1'));
+ assert.equal(okay.placementStats.candidates,okay.placementStats.accepted+okay.placementStats.rejectedRoad+okay.placementStats.rejectedWater+okay.placementStats.rejectedSlope);
+});
