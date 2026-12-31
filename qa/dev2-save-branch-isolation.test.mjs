@@ -9,7 +9,7 @@ test('2D canonical save is confined to the dedicated unmerged development branch
   assert.notEqual(BRANCH, 'dev2');
   assert.notEqual(BRANCH, 'dev2-objects');
   const source = readFileSync(new URL('../dev2/objects/base-save-transaction.mjs', import.meta.url), 'utf8');
-  assert.match(source, /const apiPrefix='https:\/\/api\.github\.com\/repos\/\+'\+REPO/);
+  assert.ok(source.includes("const apiPrefix='https://api.github.com/repos/'+REPO;"));
   assert.match(source, /force:false/);
   assert.match(source, /latest!==head/);
   assert.match(source, /expectedSectorsDigest,expectedRoadsDigest/);
