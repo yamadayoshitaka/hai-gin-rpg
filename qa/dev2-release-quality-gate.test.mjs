@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {auditDev2Release} from './dev2-release-quality-gate.mjs';
+
+const load=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const world=load('dev2/erindor-natural-base-placements.json');
+const roads=load('dev2/erindor-stage-road-network.json');
+const registry=load('dev2/objects/registry.json');
+const current=readFileSync(new URL('../docs/design/DEV2-700-WORK-LEDGER.md',import.meta.url),'utf8');
+const fakeLedger=complete=>Array.from({length:35},(_,a)=>Array.from({length:5},(_,b)=>
+ 'ABCD'.split('').map(k=>'| '+String(a+1).padStart(2,'0')+'-'+String(b+1).padStart(2,'0')+'-'+k+
+ ' | gate | '+k+' | '+(complete?'完了':'未監査')+' | proof |').join('\n')).join('\n')).join('\n');
+const approved=()=>{
+ const ids=new Set();
+ for(const b of world.basePlacements){
+  ids.add(b.baseDefinitionId);
+  for(const face of Object.values(b.faces||{}))for(const m of face.materials||[])ids.add(m.assetId);
+  for(const p of b.surfaceObjectPlacements||[])ids.add(p.assetId);
+ }
+ return {items:[...ids].map(id=>({id,approved:true,photorealApproved:true,placementReady:true}))};
+};
+
+test('current unfinished DEV2 release fails closed even with valid 800 sectors and roads',()=>{
+ const result=auditDev2Release({ledger:current,world,registry,roads,indexPresent:false});
+ assert.equal(result.ready,false);
+ assert.equal(result.total,700);
+ assert.ok(result.complete>=335&&result.complete<700);
+ assert.ok(result.reasons.some(x=>x.startsWith('RELEASE_UNVERIFIED_STEPS:')));
+ assert.ok(result.reasons.includes('RELEASE_OPTIMIZATION_INDEX_MISSING'));
+ assert.ok(result.reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
+
+test('only 700 unique evidence rows + registered approved placements + derived index allow premerge',()=>{
+ const result=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true});
+ assert.equal(result.ready,true,result.reasons.join('\n'));
+ assert.equal(result.complete,700);
+ const duplicate=fakeLedger(true).replace('| 01-01-A |','| 01-02-A |');
+ const malformed=auditDev2Release({ledger:duplicate,world,registry:approved(),roads,indexPresent:true});
+ assert.equal(malformed.ready,false);
+ assert.ok(malformed.reasons.includes('RELEASE_LEDGER_INCOMPLETE_SCHEMA'));
+});
+
+test('post-deploy SHA must match the exact approved release revision',()=>{
+ const sha='a'.repeat(40),l=fakeLedger(true),r=approved();
+ assert.equal(auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,phase:'published',actualPublishedSha:sha,expectedPublishedSha:sha}).ready,true);
+ for(const wrong of [null,'b'.repeat(40),sha.slice(0,30)]){
+  const out=auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,phase:'published',actualPublishedSha:wrong,expectedPublishedSha:sha});
+  assert.equal(out.ready,false);
+  assert.ok(out.reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'));
+ }
+});
+test('world, roads and unapproved assets cannot be silently omitted',()=>{
+ const l=fakeLedger(true),r=approved();
+ assert.ok(auditDev2Release({ledger:l,world:{basePlacements:[]},registry:r,roads,indexPresent:true}).reasons.includes('RELEASE_CANONICAL_SECTORS'));
+ assert.ok(auditDev2Release({ledger:l,world,registry:r,roads:{roads:[]},indexPresent:true}).reasons.includes('RELEASE_CANONICAL_ROADS'));
+ const absent={items:r.items.slice(1)};
+ assert.ok(auditDev2Release({ledger:l,world,registry:absent,roads,indexPresent:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
