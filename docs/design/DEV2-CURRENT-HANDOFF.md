@@ -102,3 +102,5 @@
 - **選定候補の試聴UI**: `dev2/objects/audio-management.html` にCC0 BGM9場面・Kenney SFX12用途の試聴を追加。選定JSONの `proposed_not_activated` と `noAutomaticOverrides` を確認し、ライセンスフラグ・音声種別・パスを検証。試聴では割当を変更しない。`qa/dev2-curated-audio-preview.test.mjs` 追加。聴感・ループ継ぎ目・音量・Android実機検証は未完了。
 
 - **割込不具合 2026-12-31**: 音源試聴画面 `renderCurated` の正規表現が二重エスケープでJS構文不正になる問題を修正（`5dcfb953`）。`qa/dev2-audio-inline-syntax.test.mjs` でHTML内ES moduleを `node --check` 検査し再発防止。直前CIはキャンセルであり成功扱いしない。音声実聴・品質評価は未実施。
+
+- **音源試聴の追加回帰対策**: `qa/dev2-audio-inline-syntax.test.mjs` の誤った二重エスケープを修正（`f2fe6c06`）。BGM候補の参照元は `dev2/` からリポジトリ直下 `data/map-studio/product-bgm/` への `../` を維持（`eab7b6e3`）、`qa/dev2-curated-audio-url.test.mjs` でURL経路を検査（`8a1708f6`）。CI実行結果と実音声は未確認。
