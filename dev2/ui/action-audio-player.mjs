@@ -16,10 +16,11 @@ export function createActionAudioPlayer({registry,bindings,assets,createAudio,ba
   const player=createAudio(source.href);
   player.volume=effectVolume;
   active.add(player);
-  const release=()=>active.delete(player);
+  const release=()=>{active.delete(player);player.src='';};
   player.addEventListener?.('ended',release,{once:true});
   player.addEventListener?.('error',release,{once:true});
   try{await player.play()}catch(error){release();throw error}
+  if(disposed){player.pause?.();release();return null}
   return {audioId:effect.audioId,player};
  }
  function dispose(){disposed=true;for(const player of active){player.pause?.();player.src='';}active.clear()}
