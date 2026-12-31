@@ -21,3 +21,15 @@ test('action audio rejects invalid gain before allocating playback',()=>{
   assert.throws(()=>createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',createAudio:()=>({}),effectVolume}),/invalid effect volume/);
  }
 });
+
+test('effect voices are bounded and no playback occurs after disposal',async()=>{
+ let created=0;
+ const adapter=createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',maxConcurrent:1,createAudio:url=>{created++;return {src:url,play:async()=>{},pause:()=>{},addEventListener:()=>{}}}});
+ assert.ok(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}));
+ assert.equal(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}),null);
+ assert.equal(created,1);
+ adapter.dispose();
+ assert.equal(await adapter.emit({objectId:'rock',actionId:'break',event:'impact'}),null);
+ assert.equal(created,1);
+ assert.throws(()=>createActionAudioPlayer({registry,bindings,assets,baseUrl:'https://example.test/dev2/objects/base-3d.html',maxConcurrent:0,createAudio:()=>({})}),/concurrent voice/);
+});
