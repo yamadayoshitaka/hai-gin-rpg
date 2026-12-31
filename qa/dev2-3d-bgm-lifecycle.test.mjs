@@ -147,7 +147,7 @@ test('512px sector detail editor shows registered positions and accepts direct t
 test('2D selected placement remains editable after draft redraw',()=>{
  const html=readFileSync(new URL('../dev2/objects/base-placement-2d.html',import.meta.url),'utf8');
  assert.match(html,/if\(editing&&!placed\.some\(p=>p\.placementId===editing\.placementId\)\)editing=null/);
- assert.match(html,/draw\(\);drawDetail\(\);refreshDraft\(\)/);
+ assert.match(html,/draw\(\);drawDetail\(\);updateRoadWarning\(\);refreshDraft\(\)/);
  assert.match(html,/selected=e\.target\.value;editing=null/);
 });
 
