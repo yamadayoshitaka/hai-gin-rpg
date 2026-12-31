@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {webcrypto} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {WORLD_PATH,REGISTRY_PATH,SECTORS_PATH,ROADS_PATH,INDEX_PATH,BRANCH,REPO,assertCanonical,applyOperations,buildRuntimeIndex,saveBaseTransaction,digestJSON,gitBlobSha,readRevisionJSON} from '../dev2/objects/base-save-transaction.mjs';
 if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
 
