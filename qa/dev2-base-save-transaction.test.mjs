@@ -517,3 +517,16 @@ test('500 cross-sector operations commit one canonical world and one 3D index',a
  assert.equal(world.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
  assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
 });
+
+test('mixed layer2 and layer3 edits round-trip through a single immutable Git commit',async()=>{
+ const f=fixtures(),m=mockGit(f);
+ const ops=[{...f.operation,type:'set_layer2_surface',assetId:'PBR'},f.operation,{...f.operation,type:'update_layer3_object',localX:19,localZ:21,rotationY:1}];
+ const result=await saveBaseTransaction({token:'ephemeral',expectedWorldDigest:await digestJSON(f.world),expectedRegistryDigest:await digestJSON(f.registry),expectedSectorsDigest:await digestJSON(f.sectors),expectedRoadsDigest:await digestJSON(f.roads),operations:ops,fetchImpl:m.mock});
+ const world=JSON.parse(m.blobs.get(result.worldBlobSha)),index=JSON.parse(m.blobs.get(result.indexBlobSha));
+ assert.equal(world.basePlacements[41].faces.top.materials[0].assetId,'PBR');
+ const p=world.basePlacements[41].surfaceObjectPlacements.find(p=>p.placementId===f.operation.placementId);
+ assert.deepEqual([p.x,p.z,p.rotationY],[275,277,1]);
+ assert.ok(index.sectors[41].materialIds.includes('PBR'));
+ assert.equal(index.sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,1);
+ assert.equal(m.calls.filter(c=>c.method==='PATCH').length,1);
+});
