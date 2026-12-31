@@ -3,23 +3,21 @@ on:
   workflow_dispatch:
   push:
     branches: [dev2]
-    paths:
-      - 'src/dev2/**'
-      - 'dev2/**'
-      - 'qa/dev2-*.test.mjs'
-      - 'data/map-studio/objects.json'
-      - '.github/workflows/dev2-object-master.yml'
+  pull_request:
+    branches: [dev2]
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.ref == 'refs/heads/dev2'
+    if: github.ref == 'refs/heads/dev2' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Enforce immutable DEV2 canonical runtime contract
+        run: node scripts/dev2-regression-lock.mjs
       - run: node --check src/dev2/object-master.mjs
       - run: node --test qa/dev2-*.test.mjs
 
