@@ -2,7 +2,9 @@ name: Publish dev and stage playable previews
 on:
   workflow_run:
     workflows: ['Eryndor data audit', 'DEV2 object master verification']
-    branches: [dev, dev2]
+    # DEV2 has its own guarded publisher. A DEV2 verification completion must not
+    # enqueue a competing full-site deployment and cancel the newest DEV2 release.
+    branches: [dev]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -29,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["dev","dev2"]'), github.event.workflow_run.head_branch) && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'dev' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
