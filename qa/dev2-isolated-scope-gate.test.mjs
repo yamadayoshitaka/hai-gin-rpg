@@ -6,6 +6,7 @@ import {auditIsolatedScope} from './dev2-isolated-scope-gate.mjs';
 test('DEV2 isolated gate allows only owned code, QA, approved CI and design records',()=>{
  const paths=['dev2/objects/base-3d.html','dev2/ui/road-vegetation-clearance.mjs',
  'qa/dev2-isolated-scope-gate.mjs','qa/dev2-isolated-scope-gate.test.mjs',
+ 'qa/dev2-release-quality-gate.mjs','qa/dev2-map-dependency-gate.mjs',
  '.github/workflows/dev2-base-map-isolated-qa.yml',
  '.github/workflows/dev2-isolated-editor-qa.yml',
  'docs/design/DEV2-700-WORK-LEDGER.md','docs/design/DETAIL-DESIGN.md',
