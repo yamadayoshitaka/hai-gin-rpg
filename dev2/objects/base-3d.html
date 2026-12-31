@@ -63,8 +63,9 @@ try{
    const track=resolved.audio;
    if(!track.licenseVerified||!track.commercialUse||!track.redistributionAllowed)throw Error('音源ライセンス未承認');
    if(!/^\.\/assets\/audio\/[\w./-]+\.(?:ogg|mp3)$/.test(track.src)||track.src.includes('..'))throw Error('音源参照パス不正');
-   const source=new URL('../'+track.src.replace(/^\.\//,''),location.href);
-   if(source.origin!==location.origin)throw Error('音源参照先が異なるオリジン');
+   const mediaPath='dev2/'+track.src.replace(/^\.\//,'');
+   const source=revision?new URL(rawPath(mediaPath)):new URL('../'+track.src.replace(/^\.\//,''),location.href);
+   if(revision?source.origin!=='https://raw.githubusercontent.com':source.origin!==location.origin)throw Error('音源参照先が異なるオリジン');
    stopAudio();audioGeneration=generation;
    const sound=new Audio(source.href);activeAudio=sound;sound.loop=true;sound.volume=0.65;
    await sound.play();
