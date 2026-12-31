@@ -62,6 +62,22 @@ for(const x of registry.items){
     const reference=x.compositeDefinition;
     if(typeof reference!=='string'||!/^unified\/engine\/assemblies\/[A-Za-z0-9_-]+\.json$/.test(reference)||!existsSync(resolve(root,reference)))errors.push([x.id,'assembly','INVALID_COMPOSITE_DEFINITION',reference]);
     if(!Array.isArray(x.components)||!x.components.length||x.components.some(c=>!registry.items.some(item=>item.id===c.assetId&&item.id!==x.id&&(item.activeModel||item.candidateModel))))errors.push([x.id,'assembly','UNREGISTERED_COMPOSITE_COMPONENT']);
+  } else if(x.assetType==='procedural_foliage_cluster'){
+    // An alpha-texture forest is deliberately instanced at runtime, not a heavyweight GLB.
+    // Verify its exact registered rendering/collision contract instead of inventing a GLB.
+    if(hasGlb)errors.push([x.id,'model','TEXTURE_FOREST_MUST_NOT_DECLARE_GLB']);
+    if(x.renderProfile!=='crossed_alpha_foliage_instanced_v1' ||
+       x.active!==true || x.status!=='provisional' ||
+       x.temporaryApproval!==true || x.placementReady!==true ||
+       x.viewerEnabled!==true)
+      errors.push([x.id,'render','INVALID_TEXTURE_FOREST_PROFILE']);
+    if(!x.dimensions || ![x.dimensions.height_m,x.dimensions.crown_width_m,x.dimensions.trunk_diameter_m]
+      .every(v=>typeof v==='number' && Number.isFinite(v) && v>0))
+      errors.push([x.id,'dimensions','INVALID_TEXTURE_FOREST_DIMENSIONS']);
+    if(!Array.isArray(x.collisionComponents) || !x.collisionComponents.some(c=>
+      c.componentId==='trunk' && c.shape==='registered_trunk_radius' &&
+      c.materialId==='timber-oak' && c.approval==='provisional'))
+      errors.push([x.id,'collision','MISSING_REGISTERED_FOREST_TRUNK_COLLISION']);
   } else if(!hasGlb)errors.push([x.id,'model','NO_GLB_REFERENCE']);
   for(const [label,path,sha] of refs)check(x.id,label,path,sha);
 }
