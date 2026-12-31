@@ -7,6 +7,7 @@ export function createCanonicalWorldSupport({terrain,world,sectors}){
  if(!finite(size)||size<=0||!Number.isSafeInteger(world.columns)||!Number.isSafeInteger(world.rows)||world.columns<=0||world.rows<=0)throw Error('invalid canonical world');
  const worldWidth=world.columns*size,worldDepth=world.rows*size;
  if(!finite(worldWidth)||!finite(worldDepth))throw Error('invalid canonical world bounds');
+ if(!terrain||typeof terrain.height!=='function'||!finite(terrain.seaLevel))throw Error('invalid canonical terrain');
  const samplers=new Map();
  for(const sector of sectors){
   const grid=sector?.geometry?.gridIndex;
