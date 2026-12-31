@@ -50,3 +50,11 @@ test('2D editor warns before discarding unsaved operations and clears guard afte
  assert.match(editor,/event\.preventDefault\(\)/);
  assert.match(editor,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
 });
+
+test('2D save verifies canonical world and 3D index at immutable commit after branch update',()=>{
+ const source=readFileSync(new URL('../dev2/objects/base-save-transaction.mjs',import.meta.url),'utf8');
+ assert.match(source,/api\('\/contents\/'\+WORLD_PATH\+'\?ref='\+created\.sha\)/);
+ assert.match(source,/api\('\/contents\/'\+INDEX_PATH\+'\?ref='\+created\.sha\)/);
+ assert.match(source,/savedWorld\.sha!==worldBlob\|\|savedIndex\.sha!==indexBlob/);
+ assert.match(source,/finalHead!==created\.sha/);
+});
