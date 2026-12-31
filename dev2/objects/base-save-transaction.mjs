@@ -28,6 +28,20 @@ export async function gitBlobSha(content) {
  const hash=await globalThis.crypto.subtle.digest('SHA-1',buffer);
  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+export function assertRoadTopology(roads,sectorIds){
+ if(!Array.isArray(roads?.stages)||!Array.isArray(roads?.roads))fail('道路ステージ定義不正');
+ const stages=new Set(),roadIds=new Set();
+ for(const stage of roads.stages){
+  if(typeof stage.id!=='string'||!stage.id||stages.has(stage.id)||!sectorIds.has(stage.sectorId)||![stage.x,stage.z].every(Number.isFinite))fail('道路ステージID/区画/座標不正');
+  stages.add(stage.id);
+ }
+ for(const road of roads.roads){
+  if(typeof road.id!=='string'||!road.id||roadIds.has(road.id)||!stages.has(road.fromStageId)||!stages.has(road.toStageId)||road.fromStageId===road.toStageId)fail('道路接続ID不正');
+  if(!Number.isFinite(road.widthM)||road.widthM<=0||!Number.isFinite(road.guardrailPitchM)||road.guardrailPitchM<=0||!Array.isArray(road.centerline)||road.centerline.length<2||road.centerline.some(p=>![p.x,p.z].every(Number.isFinite)))fail('道路寸法/中心線不正');
+  roadIds.add(road.id);
+ }
+ return {stages:stages.size,roads:roadIds.size};
+}
 export function assertCanonical(world,registry,sectors,roads) {
  if(world?.schemaVersion!=='terrain-layer-stack-v3'||world.basePlacements?.length!==800||sectors?.sectors?.length!==800)fail('800区画正本不一致');
  const ids=new Set(),baseIds=new Set(),placementIds=new Set(),assets=new Map();
@@ -48,6 +62,7 @@ export function assertCanonical(world,registry,sectors,roads) {
  }
  if(forest!==3010)fail('既存森林3010配置の保護に失敗');
  if(roads?.coordinateSystem!=='WORLD_XZ_METERS'||roads.roads?.length!==105||roads.roads.some(r=>r.guardrailAssetId!==RAIL||!assets.has(r.guardrailAssetId)))fail('道路105区間の保護に失敗');
+ assertRoadTopology(roads,sectorIds);
  return {assets,placementIds};
 }
 function coordinates(b,op) {
