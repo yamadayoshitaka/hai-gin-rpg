@@ -27,3 +27,10 @@ test('water timer survives canonical sector crossing',()=>{
  for(let i=0;i<600;i++)state=support.advance(state,{dt:.05,worldX:i<300?99:101,worldZ:20});
  assert.equal(state.submergedSeconds,30);assert.equal(state.hp,0);assert.equal(state.dead,true);
 });
+
+test('world bounds overflow is rejected without sampling terrain',()=>{
+ let calls=0;
+ const untouched={seaLevel:0,height:()=>{calls++;return 0;}};
+ assert.throws(()=>createCanonicalWorldSupport({terrain:untouched,world:{columns:2,rows:2,sectorSize:1e308},sectors:[sector(0,0)]}),/invalid canonical world bounds/);
+ assert.equal(calls,0);
+});
