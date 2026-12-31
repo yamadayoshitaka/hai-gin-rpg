@@ -67,3 +67,12 @@ test('layer-3 renderer validates scale, rotation and slope before instance gener
  assert.match(source,/slopeLimit<0\|\|slopeLimit>90/);
  assert.match(source,/walkableMaxSlopeDeg:slopeLimit/);
 });
+
+test('layer-3 renderer rejects partial or non-finite explicit anchor coordinates',()=>{
+ const source=html('dev2/objects/base-sector-runtime.mjs');
+ assert.match(source,/const hasX=explicitX!=null,hasZ=explicitZ!=null/);
+ assert.match(source,/hasX!==hasZ/);
+ assert.match(source,/Number\.isFinite\(Number\(explicitX\)\)/);
+ assert.match(source,/Number\.isFinite\(Number\(explicitZ\)\)/);
+ assert.match(source,/第3層配置アンカー座標不正/);
+});
