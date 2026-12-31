@@ -48,7 +48,9 @@ test('2D editor warns before discarding unsaved operations and clears guard afte
  assert.match(editor,/addEventListener\('beforeunload',event=>\{/);
  assert.match(editor,/if\(!operations\.length\|\|saving\)return;/);
  assert.match(editor,/event\.preventDefault\(\)/);
- assert.match(editor,/operations\.length=0;refreshDraft\(\);goToRevision\(result\.revision\)/);
+ assert.match(editor,/operations\.length=0;refreshDraft\(\);\s*\/\/ Successful atomic save/);
+ assert.match(editor,/previewUrl\.searchParams\.set\('revision',result\.revision\)/);
+ assert.match(editor,/location\.assign\(previewUrl\.href\)/);
 });
 
 test('2D save verifies canonical world and 3D index at immutable commit after branch update',()=>{
