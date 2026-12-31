@@ -11,18 +11,38 @@ import {WORLD} from '../ui/walk-coordinates.mjs';
 import {compileSectorGround,compileSectorLayer3,compileSectorRoads,placementEligible} from './base-sector-runtime.mjs';
 import {addProceduralInstances} from './base-layer3-visuals.mjs';
 import {makeHdPbrMaps} from '../ui/terrain-hd-pbr.mjs';
+import {REPO,WORLD_PATH,REGISTRY_PATH,ROADS_PATH,INDEX_PATH,SHA_RE,buildRuntimeIndex,readRevisionJSON} from './base-save-transaction.mjs';
 const status=document.getElementById('status'),root=document.documentElement;
-const sector=new URLSearchParams(location.search).get('sector');
+const params=new URLSearchParams(location.search),sector=params.get('sector'),revision=params.get('revision');
+const rawPath=path=>'https://raw.githubusercontent.com/'+REPO+'/'+revision+'/'+path;
 const load=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' '+r.status);return r.json()};
-const objectPath=path=>{const value=path?.replace(/^dev2-modules\/objects\//,'');if(!value||value.includes('..')||!/^[\w./-]+$/.test(value))throw Error('登録アセットパス不正');return './'+value;};
+const objectPath=path=>{const value=path?.replace(/^dev2-modules\/objects\//,'');if(!value||value.includes('..')||!/^[\w./-]+$/.test(value))throw Error('登録アセットパス不正');return revision?rawPath('dev2/objects/'+value):'./'+value;};
 let renderer,frame,scene;
 try{
- const [all,registry,network]=await Promise.all([load('../erindor-natural-base-placements.json'),load('./registry.json'),load('../erindor-stage-road-network.json')]);
+ if(revision&&!SHA_RE.test(revision))throw Error('保存コミットSHA不正');
+ const canonical=(local,path)=>revision?readRevisionJSON(revision,path):load(local);
+ const worldResponse=await fetch(revision?rawPath(WORLD_PATH):'../erindor-natural-base-placements.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+ if(!worldResponse.ok)throw Error(WORLD_PATH+' HTTP '+worldResponse.status);
+ const worldBytes=new Uint8Array(await worldResponse.arrayBuffer()),all=JSON.parse(new TextDecoder().decode(worldBytes));
+ const [registry,network]=await Promise.all([canonical('./registry.json',REGISTRY_PATH),canonical('../erindor-stage-road-network.json',ROADS_PATH)]);
+ const indexResponse=await fetch(revision?rawPath(INDEX_PATH):'./base-runtime-index.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+ let runtimeIndex=null;
+ if(indexResponse.ok){
+  runtimeIndex=await indexResponse.json();
+  const header=new TextEncoder().encode('blob '+worldBytes.byteLength+'\0'),gitBlob=new Uint8Array(header.length+worldBytes.length);
+  gitBlob.set(header);gitBlob.set(worldBytes,header.length);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',gitBlob)),v=>v.toString(16).padStart(2,'0')).join('');
+  const expected=buildRuntimeIndex(all,registry,digest);
+  if(runtimeIndex.schema!==expected.schema||runtimeIndex.source!==expected.source||runtimeIndex.worldBlobSha!==digest||JSON.stringify(runtimeIndex.sectors)!==JSON.stringify(expected.sectors))throw Error('保存最適化索引と正本が不一致');
+  root.dataset.runtimeIndexVerified='true';
+ }else if(indexResponse.status!==404)throw Error(INDEX_PATH+' HTTP '+indexResponse.status);
+ else root.dataset.runtimeIndexVerified='not-generated';
  if(all.basePlacements?.length!==800||network.roads?.length!==105)throw Error('800区画・105街道正本が取得できません');
  const b=all.basePlacements.find(x=>x.sectorId===sector);
  if(!b)throw Error('存在しない区画ID: '+sector);
  root.dataset.baseId=b.basePlacementId;
- document.getElementById('back').href='./base-placement-2d.html?sector='+encodeURIComponent(sector);
+ if(revision)root.dataset.revision=revision;
+ document.getElementById('back').href='./base-placement-2d.html?sector='+encodeURIComponent(sector)+(revision?'&revision='+encodeURIComponent(revision):'');
  document.getElementById('heading').textContent=sector+' — 保存済みベース3D';
  const canvas=document.getElementById('view');
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
@@ -119,7 +139,7 @@ try{
  function render(){frame=requestAnimationFrame(render);renderer.render(scene,camera)}render();
  const provisional=[...usedItems].filter(id=>!byId.get(id)?.approved||byId.get(id)?.visualVariants?.some(v=>!v.approved)).length;
  root.dataset.previewReady='true';root.dataset.layer3Accepted=String(placementStats.accepted);root.dataset.roadCount=String(roads.roadIds.length);root.dataset.guardrailCount=String(roads.rails.length);root.dataset.provisionalAssetCount=String(provisional);
- status.textContent='正本 '+b.basePlacementId+' / 第1層描画・第2層PBR読込済 / 第3層 '+placementStats.accepted+' / '+placementStats.candidates+'候補（道路除外 '+placementStats.rejectedRoad+'・水域 '+placementStats.rejectedWater+'・斜面 '+placementStats.rejectedSlope+'） / 街道 '+roads.roadIds.length+'・ガードレール '+roads.rails.length+' / 仮承認等 '+provisional+'素材ID（正式合格ではない）'+(root.dataset.hdPbrCandidate?' / HD PBR仮素材':'');
+ status.textContent='正本 '+b.basePlacementId+(revision?' / 保存SHA '+revision:' / 配信済み正本')+(runtimeIndex?' / 最適化索引照合済':' / 保存最適化索引未生成')+' / 第1層描画・第2層PBR読込済 / 第3層 '+placementStats.accepted+' / '+placementStats.candidates+'候補（道路除外 '+placementStats.rejectedRoad+'・水域 '+placementStats.rejectedWater+'・斜面 '+placementStats.rejectedSlope+'） / 街道 '+roads.roadIds.length+'・ガードレール '+roads.rails.length+' / 仮承認等 '+provisional+'素材ID（正式合格ではない）'+(root.dataset.hdPbrCandidate?' / HD PBR仮素材':'');
  window.addEventListener('resize',()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});
 }catch(e){root.dataset.previewReady='false';status.textContent='3D正本読込エラー: '+e.message;console.error(e);renderer?.dispose();}
 window.addEventListener('pagehide',()=>{
