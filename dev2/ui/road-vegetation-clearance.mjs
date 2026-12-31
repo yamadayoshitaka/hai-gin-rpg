@@ -36,13 +36,16 @@ export function createRoadVegetationClearance(network,{cellSizeM=64,canopyBuffer
   roadCount:network.roads.length,
   segmentCount:segments.length,
   isExcluded(x,z,extraRadiusM=0){
-   if(!Number.isFinite(x)||!Number.isFinite(z)||!(extraRadiusM>=0)||extraRadiusM>0)
+   if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(extraRadiusM)||extraRadiusM<0)
     throw Error('INVALID_TREE_CLEARANCE_POINT');
-   const bucket=cells.get(cellKey(Math.floor(x/cellSizeM),Math.floor(z/cellSizeM)))||[];
-   for(const index of bucket){
+   const radiusCells=Math.ceil(extraRadiusM/cellSizeM);
+   const cx=Math.floor(x/cellSizeM),cz=Math.floor(z/cellSizeM),indices=new Set();
+   for(let ix=cx-radiusCells;ix<=cx+radiusCells;ix++)for(let iz=cz-radiusCells;iz<=cz+radiusCells;iz++)
+    for(const index of cells.get(cellKey(ix,iz))||[])indices.add(index);
+   for(const index of indices){
     const s=segments[index],t=Math.max(0,Math.min(1,((x-s.ax)*s.dx+(z-s.az)*s.dz)/s.len2));
     const ddx=x-(s.ax+s.dx*t),ddz=z-(s.az+s.dz*t);
-    if(ddx*ddx+ddz*ddz < s.radius*s.radius)return true;
+    if(ddx*ddx+ddz*ddz < (s.radius+extraRadiusM)**2)return true;
    }
    return false;
   }
