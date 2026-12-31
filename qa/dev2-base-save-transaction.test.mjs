@@ -464,3 +464,14 @@ test('batch rejects duplicate placement IDs across different sectors without Git
  assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
  assert.equal(f.world.basePlacements[42].surfaceObjectPlacements.some(p=>p.placementId===f.operation.placementId),false);
 });
+
+test('500 valid placements in one batch preserve existing 3010 forest placements and build 3D index',()=>{
+ const f=fixtures(),ops=Array.from({length:500},(_,i)=>({...f.operation,placementId:'ERD-EDIT-'+i.toString(16).padStart(8,'0')+'-1234-1234-1234-123456789abc',localX:1+i%250,localZ:2+Math.floor(i/250)}));
+ const next=applyOperations(f.world,f.registry,f.sectors,f.roads,ops);
+ const sector=next.basePlacements[41];
+ assert.equal(sector.surfaceObjectPlacements.length,f.world.basePlacements[41].surfaceObjectPlacements.length+500);
+ assert.equal(new Set(sector.surfaceObjectPlacements.map(p=>p.placementId)).size,sector.surfaceObjectPlacements.length);
+ assert.equal(next.basePlacements.reduce((n,b)=>n+b.surfaceObjectPlacements.filter(p=>p.assetId==='ERD_FOREST_TEXTURE_CLUSTER_V1').length,0),3010);
+ assert.equal(buildRuntimeIndex(next,f.registry,'a'.repeat(40)).sectors[41].groups.find(g=>g.assetId==='GRASS').candidateCount,500);
+ assert.equal(f.world.basePlacements[41].surfaceObjectPlacements.length,sector.surfaceObjectPlacements.length-500);
+});
