@@ -90,6 +90,8 @@ try{
    if(revision?source.origin!=='https://raw.githubusercontent.com':source.origin!==location.origin)throw Error('音源参照先が異なるオリジン');
    stopAudio();audioGeneration=generation;
    const sound=new Audio(source.href);activeAudio=sound;sound.loop=true;sound.volume=0.65;
+   sound.addEventListener('error',()=>{if(activeAudio===sound&&generation===audioGeneration&&!audioClosed){stopAudio();audioStatus.textContent='音源読込失敗: '+track.id;}},{once:true});
+   sound.addEventListener('ended',()=>{if(activeAudio===sound&&generation===audioGeneration&&!audioClosed){stopAudio();audioStatus.textContent='音源再生終了: '+track.id;}},{once:true});
    await sound.play();
    if(audioClosed||generation!==audioGeneration){sound.pause();sound.removeAttribute('src');sound.load();return;}
    audioStop.disabled=false;audioStatus.textContent='再生中: '+track.id+' / '+resolved.instanceId;
