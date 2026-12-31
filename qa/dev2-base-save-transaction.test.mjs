@@ -122,4 +122,8 @@ test('road topology rejects duplicate IDs, unknown stages and invalid guardrail 
  assert.throws(()=>assertCanonical(world,registry,sectors,unknown),/道路接続ID/);
  const pitch=structuredClone(roads);pitch.roads[0].guardrailPitchM=0;
  assert.throws(()=>assertCanonical(world,registry,sectors,pitch),/道路寸法/);
+ const endpoint=structuredClone(roads);endpoint.roads[0].centerline[0].x=1;
+ assert.throws(()=>assertCanonical(world,registry,sectors,endpoint),/道路端点/);
+ const zeroLength=structuredClone(roads);zeroLength.roads[0].centerline.splice(1,0,{x:0,z:0});
+ assert.throws(()=>assertCanonical(world,registry,sectors,zeroLength),/長さ0/);
 });
