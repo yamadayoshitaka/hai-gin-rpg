@@ -63,9 +63,9 @@ function render(){
  status.textContent='登録素材 '+rows.length+'件 / 全'+items.length+'件。第3層の実配置は2D区画から確認。';
  list.replaceChildren();
  const sections=[
-  ['第3層・エリンドル配置素材',x=>assigned.has(x.id)||isNaturePattern(x)],
-  ['単体オブジェクト・地形ベース原本',x=>!assigned.has(x.id)&&!isNaturePattern(x)&&group(x)==='terrain_base'],
-  ['その他の登録オブジェクト',x=>!assigned.has(x.id)&&!isNaturePattern(x)&&group(x)!=='terrain_base']
+  ['第3層・エリンドル配置素材',x=>assigned.has(x.id)],
+  ['単体オブジェクト・地形ベース原本',x=>!assigned.has(x.id)&&group(x)==='terrain_base'],
+  ['その他の登録オブジェクト',x=>!assigned.has(x.id)&&group(x)!=='terrain_base']
  ];
  for(const [title,predicate] of sections){
   const subset=rows.filter(predicate);if(!subset.length)continue;
@@ -74,7 +74,7 @@ function render(){
   for(const x of subset){
    const a=document.createElement('article'),name=document.createElement('strong');name.textContent=x.name;a.append(name);
    const detail=document.createElement('p');detail.style.cssText='font-size:13px;overflow-wrap:anywhere;color:#b9c6d1';detail.textContent=x.id;a.append(detail);
-   const isPlaced=assigned.has(x.id)||isNaturePattern(x);
+   const isPlaced=assigned.has(x.id);
    const note=document.createElement('p');note.textContent=isPlaced?'第3層登録素材。実配置の確認は世界管理の2D区画から。':'未配置の原本・候補。登録済みでも配置許可や品質合格を意味しません。';a.append(note);
    if(isNaturePattern(x)&&Array.isArray(x.components)){
     const label={'ERD_GRASS_TUFT_INSTANCED_V1':'草','ERD_WILDFLOWER_INSTANCED_V1':'花','ERD_LOW_SHRUB_INSTANCED_V1':'低木','ERD_FIELD_ROCK_INSTANCED_V1':'岩'};
