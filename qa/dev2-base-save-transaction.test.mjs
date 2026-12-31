@@ -832,3 +832,20 @@ test('road topology rejects a road with invalid guardrail pitch',()=>{
  const f=fixtures();f.roads.roads[0].guardrailPitchM=0;
  assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路寸法\/中心線不正/);
 });
+
+test('road topology rejects a duplicate road identifier',()=>{
+ const f=fixtures();f.roads.roads[1].id=f.roads.roads[0].id;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路接続ID不正/);
+});
+test('road topology rejects missing road source stage',()=>{
+ const f=fixtures();f.roads.roads[0].fromStageId='missing';
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路接続ID不正/);
+});
+test('road topology rejects same source and destination stage',()=>{
+ const f=fixtures();f.roads.roads[0].toStageId=f.roads.roads[0].fromStageId;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路接続ID不正/);
+});
+test('road topology rejects a non-finite centerline point',()=>{
+ const f=fixtures();f.roads.roads[0].centerline[0].x=Infinity;
+ assert.throws(()=>assertCanonical(f.world,f.registry,f.sectors,f.roads),/道路寸法\/中心線不正/);
+});
