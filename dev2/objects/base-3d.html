@@ -180,18 +180,21 @@ try{
  }
  scene.add(new THREE.HemisphereLight(0xddeeff,0x4e473d,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-170,350,120);scene.add(sun);
  let orbitYaw=Math.PI/4,orbitPitch=.55,orbitRadius=470,pointer=null;const centerY=center-min;
- function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0)}
+ let renderPending=false;
+ function scheduleRender(){if(renderPending||document.hidden)return;renderPending=true;frame=requestAnimationFrame(()=>{renderPending=false;renderer.render(scene,camera)})}
+ function updateCamera(){const p=Math.max(.12,Math.min(1.35,orbitPitch));camera.position.set(Math.sin(orbitYaw)*Math.cos(p)*orbitRadius,Math.sin(p)*orbitRadius+centerY,Math.cos(orbitYaw)*Math.cos(p)*orbitRadius);camera.lookAt(0,centerY,0);scheduleRender()}
  updateCamera();
  canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!pointer)return;orbitYaw+=(e.clientX-pointer.x)*.008;orbitPitch+=(e.clientY-pointer.y)*.006;pointer={x:e.clientX,y:e.clientY};updateCamera()});
  canvas.addEventListener('pointerup',()=>pointer=null);canvas.addEventListener('pointercancel',()=>pointer=null);
  canvas.addEventListener('wheel',e=>{e.preventDefault();orbitRadius=Math.max(12,Math.min(950,orbitRadius*Math.exp(e.deltaY*.001)));updateCamera()},{passive:false});
- renderer.render(scene,camera);
- function render(){frame=requestAnimationFrame(render);renderer.render(scene,camera)}render();
+ // Static review viewport: render on camera changes, resize or tab restoration.
+ scheduleRender();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRender()});
  const provisional=[...usedItems].filter(id=>!byId.get(id)?.approved||byId.get(id)?.visualVariants?.some(v=>!v.approved)).length;
  root.dataset.previewReady='true';root.dataset.layer3Accepted=String(placementStats.accepted);root.dataset.roadCount=String(roads.roadIds.length);root.dataset.guardrailCount=String(roads.rails.length);root.dataset.provisionalAssetCount=String(provisional);
  status.textContent='正本 '+b.basePlacementId+(revision?' / 保存SHA '+revision:' / 配信済み正本')+(runtimeIndex?' / 最適化索引照合済':' / 保存最適化索引未生成')+' / 第1層描画・第2層PBR読込済 / 第3層 '+placementStats.accepted+' / '+placementStats.candidates+'候補（道路除外 '+placementStats.rejectedRoad+'・水域 '+placementStats.rejectedWater+'・斜面 '+placementStats.rejectedSlope+'） / 街道 '+roads.roadIds.length+'・ガードレール '+roads.rails.length+' / 仮承認等 '+provisional+'素材ID（正式合格ではない）'+(root.dataset.hdPbrCandidate?' / HD PBR仮素材':'');
- window.addEventListener('resize',()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});
+ window.addEventListener('resize',()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);scheduleRender()});
 }catch(e){root.dataset.previewReady='false';status.textContent='3D正本読込エラー: '+e.message;console.error(e);renderer?.dispose();}
 window.addEventListener('pagehide',()=>{
  cancelAnimationFrame(frame);const disposed=new Set();
