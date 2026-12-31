@@ -68,3 +68,14 @@ test('runtime index rejects invalid instance candidate counts and unknown regist
  altered.basePlacements.find(s=>s.sectorId===base.sectorId).surfaceObjectPlacements[0].assetId='UNKNOWN_UNREGISTERED';
  assert.throws(()=>buildRuntimeIndex(altered,registry,worldSha),/最適化対象不正/);
 });
+
+test('duplicate or blank 2D placement IDs are rejected before runtime index emission',()=>{
+ const duplicated=structuredClone(world);
+ const placements=duplicated.basePlacements.flatMap(s=>s.surfaceObjectPlacements);
+ assert.ok(placements.length>=2);
+ placements[1].placementId=placements[0].placementId;
+ assert.throws(()=>buildRuntimeIndex(duplicated,registry,worldSha),/配置ID重複・欠落/);
+ const missing=structuredClone(world);
+ missing.basePlacements.find(s=>s.surfaceObjectPlacements.length).surfaceObjectPlacements[0].placementId=' ';
+ assert.throws(()=>buildRuntimeIndex(missing,registry,worldSha),/配置ID重複・欠落/);
+});
