@@ -75,12 +75,13 @@ try{
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();audioStatus.textContent='バックグラウンド移行のため停止';}});
  window.addEventListener('pagehide',()=>{audioClosed=true;stopAudio();},{once:true});
  // Listen for actual action events only; never infer effects from 3D placement or clicks.
- let actionAudioBridge=null,actionAudioPending=null,actionAudioClosed=false;
+ let actionAudioBridge=null,actionAudioPending=null,actionAudioClosed=false,actionAudioUnavailable=false;
  const handleRegisteredAction=async e=>{
-  if(actionAudioClosed||actionAudioBridge||actionAudioPending)return;
+  if(actionAudioClosed||actionAudioUnavailable||actionAudioBridge||actionAudioPending)return;
   actionAudioPending=(async()=>{
    const [bindings,assets]=await Promise.all([load('./instance-audio-bindings.json'),load('../audio/assets/audio-assets.json')]);
-   if(actionAudioClosed||!bindings.actionBindings?.length)return;
+   if(actionAudioClosed)return;
+   if(!bindings.actionBindings?.length){actionAudioUnavailable=true;return;}
    actionAudioBridge=attachRegisteredActionAudio({target:window,registry,bindings,assets,baseUrl:location.href,createAudio:src=>new Audio(src),onError:error=>console.warn('登録効果音の再生失敗',error)});
    // The first real event must also be forwarded after lazy registration.
    window.dispatchEvent(new CustomEvent('dev2:action-event',{detail:e.detail}));
