@@ -155,6 +155,14 @@ function siteVariation(item,site){
  return Array.isArray(list)&&list.length?list[stableIndex(site.placementRef,list.length)]:{};
 }
 export function addProceduralInstances(scene,item,batch,height){
+ if(!Array.isArray(batch)||typeof height!=='function')throw Error('INVALID_LAYER3_BATCH');
+ if(batch.length===0)return true;
+ // Reject invalid placement data before allocating GPU instance buffers.
+ for(const site of batch){
+  if(!site||![site.x,site.z,site.scale,site.rotationY].every(Number.isFinite)||site.scale<=0)throw Error('INVALID_LAYER3_SITE');
+  const y=height(site.x,site.z);
+  if(!Number.isFinite(y))throw Error('INVALID_LAYER3_TERRAIN_HEIGHT');
+ }
  const visual=profileVisual(item);if(!visual)return false;
  const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
  const rock=item.renderProfile==='lowpoly_rock_instanced_v1';
