@@ -1,8 +1,18 @@
 # 現行設計の読み方（2026-12-31整理）
 
-## 2026-12-31 700工程継続監査・共通オブジェクトマスタ統一と公開品質ゲート（335→374）
+## 2026-12-31 最新優先：383/700工程、2D正本由来3D索引の実ブラウザ検証成功
 
-- 正本進捗は `docs/design/DEV2-700-WORK-LEDGER.md` **374/700完了・残326**。台帳 `54aec71c`。7段階の品質と実機で未受入の項目を完了扱いしない。
+- 台帳 **383/700完了・317未完**：`docs/design/DEV2-700-WORK-LEDGER.md`、最新 `daa25d21`。今回の進捗は旧331/335/357/369/374の記録より優先。
+- 元の2D共通ベース`dev2/erindor-natural-base-placements.json`（800区画、Git blob SHA `57edde1cb2a5114fea30c81b5bfd3610d581efd0`）を唯一の配置正本として、最適化索引`dev2/objects/base-runtime-index.json`を**既存3019配置定義・53130候補だけから**生成（`5608cc73`）。配置・素材・マップ本体は増減なし。保存後は従来の`saveBaseTransaction()`がGitコミットで正本/派生索引を同時更新する。初期索引作成は認証付き2D実保存の代替ではない。
+- `qa/dev2-base-runtime-index.test.mjs`でGit blob SHA・800区画・全配置ID・件数・破損拒否を検証。Node run **52959660795 success**。ブラウザrun **52959660762 success**、実3Dの`runtimeIndexVerified=true`、第3層729、4道路、330柵、暫定素材9 ID、LOD11/15描画面、JS例外0。artifact `18326633472` に`result.json`と表示画像。
+- `base-3d.html`に24フレーム上限のレンダリング計測（`renderFrameCount`・`renderCpuMs`・`renderCpuAverageMs`）、常時ループ不要。Chromium headless software rendererの結果は初回602ms、操作後直近1.3ms、平均203.83ms（3回）で、**Pixel 8aのFPS・描画品質合格を意味しない**。
+- 既存BGMの大陸→明示登録ステージ（FIELD/COAST/SNOW）切替・未登録区画の拒否を`qa/dev2-bgm-stage-switch.test.mjs`で実証。実ゲーム中のステージ遷移・Android音声は未確認。
+- 700完了、実写実機、正式写実承認、Git認証での2D保存往復、全物理/アクション、マネキンPrivate共通原本、公開先SHA照合は未完了。dev2と隔離branchの祖先乖離は要調整。**統合・正式公開禁止**。
+
+
+## 2026-12-31 700工程継続監査・共通オブジェクトマスタ統一と公開品質ゲート（335→383）
+
+- 正本進捗は `docs/design/DEV2-700-WORK-LEDGER.md` **383/700完了・残317**。台帳 `54aec71c`。7段階の品質と実機で未受入の項目を完了扱いしない。
 - **根本原因**: 共通オブジェクトマスタ `data/map-studio/objects.json` の214件に、既存2D配置が参照する11 IDを含むDEV2の35登録素材がすべて不在だった。登録済35件を元の承認状態のまま追加し、共通マスタは249件（`cff81fb`）。**写実承認された素材は0件で、配置許可は拡大していない**。マップの既存800区画/105道路/地形/植生/GLBは改変していない。
 - **共通マスタ→実行用スナップショット**: `dev2/objects/registry-sync.mjs` の`--check`で共通マスタの35レコードと実行用`dev2/objects/registry.json`を完全照合。改修時は共通マスタを編集し、明示的な`--write`で実行用コピーを生成する。両CIでも`--check`を実行し、別マスタで承認が食い違う場合は失敗。単体テスト`qa/dev2-runtime-registry-sync.test.mjs`。
 - **世界・街道契約**: エリンドル固定大陸ID（`ERINDOR_CONTINENT`）を800区画/音源大陸instanceと照合。86ステージのID/所属座標と105道路の中心線端点を全検査。登録なしのルート接続や独断での2連結成分の統合は禁止。関連`qa/dev2-world-stage-identity.test.mjs`、`qa/dev2-erindor-continent-identity.test.mjs`。
@@ -35,7 +45,7 @@
 
 ## 2026-12-31 DEV2隔離ライン最新監査 — 700作業単位（旧記述より優先）
 
-- 実績台帳の正本: `docs/design/DEV2-700-WORK-LEDGER.md`、**374/700完了（2026-12-31最新監査時）**。完了は成果物＋成功CIを確認した単位のみ。未実施・品質未合格・実機未検証を完了と扱わない。
+- 実績台帳の正本: `docs/design/DEV2-700-WORK-LEDGER.md`、**383/700完了（2026-12-31最新監査時）**。完了は成果物＋成功CIを確認した単位のみ。未実施・品質未合格・実機未検証を完了と扱わない。
 - 変更対象: `dev2-base-editor-20261231` のみ。旧DEV/STAGE/PROD/MAIN/OWおよび並行マネキン資産は変更しない。隔離スコープを`qa/dev2-isolated-scope-gate.mjs`とChromium CIで機械的に検査。マスタ`src/dev2/object-master.mjs`は許可、別ラインのマネキン変更は拒否。
 - 正本3D: `base-3d.html` が保存済み2D区画の第1層地形・第2層登録PBR・第3層登録InstancedMesh/GLB・105道路とガードレールを読み込む。旧歩行ビューアーの機能復帰を意味しない。正本外の直接配置は禁止。
 - LOD: 登録葉/草の交差面を距離180/480mで近・中・遠の3段階にし、幹と主面は保持。`layer3VisiblePlanes`等で実ブラウザの遠景描画面数減少を確認。Android実機FPS/発熱/メモリ品質は未受入。
