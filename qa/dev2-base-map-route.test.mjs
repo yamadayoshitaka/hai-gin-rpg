@@ -195,3 +195,13 @@ test('third-layer renderer rejects duplicate placement IDs before compiling visu
  const base={basePlacementId:'B',geometry:{gridIndex:[0,0]},surfaceObjectPlacements:[{placementId:'SAME',assetId:'TREE'},{placementId:'SAME',assetId:'TREE'}]};
  assert.throws(()=>compileSectorLayer3({base,items:[{id:'TREE',placementReady:true,approved:true}],assemblyDefinitions:new Map(),network:{roads:[]},terrain:{seaLevel:0,height:()=>1},world:{sectorSize:10,columns:40,rows:20}}),/第3層配置ID重複・欠落/);
 });
+
+test('verified 2D save exposes recoverable 3D link even if auto-navigation is blocked',()=>{
+ const editor=html('dev2/objects/base-placement-2d.html');
+ assert.match(editor,/if\(!SHA_RE\.test\(result\.revision\|\|''\)\)throw Error/);
+ assert.match(editor,/operations\.length=0;saving=false;refreshDraft\(\)/);
+ assert.match(editor,/open3d\.href=previewUrl\.href/);
+ assert.match(editor,/open3d\.textContent='保存済み3Dを開く'/);
+ assert.match(editor,/\$\('saveStatus'\)\.replaceChildren/);
+ assert.match(editor,/location\.assign\(previewUrl\.href\)/);
+});
