@@ -519,6 +519,7 @@ async function buildRegisteredVegetation(){
    // Shared 2D road geometry remains authoritative; no per-frame terrain scans.
    placementStats.candidates++;
    if(isForestTree && roadClearance.isExcluded(px,pz)){placementStats.rejectedRoad++;continue;}
+   if(!isForestTree && roadClearance.isExcluded(px,pz)){placementStats.rejectedRoad++;continue;}
    const profile=classifyCoastalTerrain(safeHeight,seaLevel,px,pz,{probeM:1,walkableMaxSlopeDeg:site.slopeLimitDeg??40});
    if(profile.underwater){placementStats.rejectedWater++;continue;}
    if(!profile.walkable){placementStats.rejectedSlope++;continue;}
