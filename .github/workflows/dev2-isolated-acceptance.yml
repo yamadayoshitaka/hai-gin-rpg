@@ -1,0 +1,25 @@
+name: DEV2 isolated acceptance (no publish)
+on:
+  push:
+    branches:
+      - dev2-save-guard-20261231
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dev2-isolated-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  canonical-regression:
+    name: canonical-regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical 2D save and 3D route regression
+        run: node --test qa/dev2-base-save-transaction.test.mjs qa/dev2-base-map-route.test.mjs
