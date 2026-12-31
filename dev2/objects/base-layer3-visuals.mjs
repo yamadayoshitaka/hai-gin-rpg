@@ -160,13 +160,16 @@ export function addProceduralInstances(scene,item,batch,height){
  // Reject invalid placement data before allocating GPU instance buffers.
  const siteHeights=new Float64Array(batch.length);
  const siteVariants=new Array(batch.length);
+ const siteFactors=new Float32Array(batch.length);
  for(let siteIndex=0;siteIndex<batch.length;siteIndex++){
   const site=batch[siteIndex];
   if(!site||![site.x,site.z,site.scale,site.rotationY].every(Number.isFinite)||site.scale<=0)throw Error('INVALID_LAYER3_SITE');
   const y=height(site.x,site.z);
   if(!Number.isFinite(y))throw Error('INVALID_LAYER3_TERRAIN_HEIGHT');
   siteHeights[siteIndex]=y;
-  siteVariants[siteIndex]=siteVariation(item,site);
+  const variant=siteVariation(item,site);
+  siteVariants[siteIndex]=variant;
+  siteFactors[siteIndex]=site.scale*(Number.isFinite(variant.scale)&&variant.scale>0?variant.scale:1);
  }
  const visual=profileVisual(item);if(!visual)return false;
  const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),position=new THREE.Vector3(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
@@ -176,7 +179,7 @@ export function addProceduralInstances(scene,item,batch,height){
   const mesh=new THREE.InstancedMesh(rock?visual.geometry:plane===3?visual.trunk:visual.crown,rock?visual.material:plane===3?visual.trunkMaterial:visual.foliageMaterial,batch.length);
   mesh.name='registered-layer3-'+item.id;
   for(let i=0;i<batch.length;i++){
-   const site=batch[i],v=siteVariants[i],factor=site.scale*(Number.isFinite(v.scale)&&v.scale>0?v.scale:1);
+   const site=batch[i],v=siteVariants[i],factor=siteFactors[i];
    position.set(site.x,siteHeights[i]+(rock?.26*factor:0),site.z);
    rotation.setFromAxisAngle(up,site.rotationY+(plane===3?0:plane*Math.PI/3)+(Number.isFinite(v.rotationY)?v.rotationY:0));scale.setScalar(factor);
    matrix.compose(position,rotation,scale);mesh.setMatrixAt(i,matrix);
