@@ -1,0 +1,99 @@
+name: DEV2 isolated editor QA and browser smoke
+on:
+  pull_request:
+    branches: [dev2]
+    paths:
+      - 'dev2/**'
+      - 'qa/dev2-*.test.mjs'
+      - '.github/workflows/dev2-isolated-editor-qa.yml'
+  push:
+    branches: [dev2-base-editor-20261231]
+    paths:
+      - 'dev2/**'
+      - 'qa/dev2-*.test.mjs'
+      - '.github/workflows/dev2-isolated-editor-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dev2-isolated-editor-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  dev2-qa:
+    if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check exact isolated SHA and execute all DEV2 Node QA
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test qa/dev2-*.test.mjs
+  chromium-smoke:
+    if: github.event_name == 'push' || github.head_ref == 'dev2-base-editor-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium outside repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/dev2-playwright"
+          npm install --prefix "$RUNNER_TEMP/dev2-playwright" --no-package-lock --no-save playwright@1.51.1
+          "$RUNNER_TEMP/dev2-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser smoke (local isolated snapshot, no deployment)
+        env:
+          EXACT_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
+          mkdir -p browser-smoke-artifacts
+          python3 -m http.server 8765 --bind 127.0.0.1 >browser-smoke-artifacts/server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/dev2/index.html >/dev/null && break; sleep 1; done
+          node <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/dev2-playwright/node_modules/playwright');
+          const {writeFileSync}=require('node:fs');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            const errors=[];
+            page.on('pageerror',error=>errors.push(error.message));
+            const origin='http://127.0.0.1:8765';
+            try {
+              await page.goto(origin+'/dev2/objects/registry.html');
+              await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('800区画'),{},{timeout:60000});
+              await page.screenshot({path:'browser-smoke-artifacts/registry.png'});
+              await page.locator('a[href="./base-placement-2d.html"]').first().click();
+              await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('読込に成功'),{},{timeout:60000});
+              await page.selectOption('#sector','ERD-L-0382');
+              await page.screenshot({path:'browser-smoke-artifacts/2d.png'});
+              await page.locator('#preview').click();
+              await page.waitForSelector('html[data-preview-ready="true"]',{timeout:120000});
+              const data=await page.evaluate(()=>({...document.documentElement.dataset}));
+              if(Number(data.layer3Accepted)<=0||!Number.isFinite(Number(data.layer3Accepted)))throw Error('No accepted saved layer-3 placements');
+              await page.screenshot({path:'browser-smoke-artifacts/3d.png'});
+              if(errors.length)throw Error('Browser page errors: '+errors.join('; '));
+              writeFileSync('browser-smoke-artifacts/result.json',JSON.stringify({sha:process.env.EXACT_HEAD,mode:'headless chromium / local static server',url:page.url(),data,errors},null,2));
+            } catch(error) {
+              await page.screenshot({path:'browser-smoke-artifacts/failure.png'}).catch(()=>{});
+              writeFileSync('browser-smoke-artifacts/failure.json',JSON.stringify({sha:process.env.EXACT_HEAD,url:page.url(),error:error.message,errors},null,2));
+              throw error;
+            } finally {await browser.close()}
+          })().catch(error=>{console.error(error);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev2-isolated-browser-${{ github.event.pull_request.head.sha || github.sha }}
+          path: browser-smoke-artifacts/
+          retention-days: 14
