@@ -818,6 +818,86 @@
           "approval": "provisional"
         }
       ]
+    },
+    {
+      "id": "ERD_GRASS_TUFT_INSTANCED_V1",
+      "name": "草の株（軽量立体）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_grass_instanced_v1",
+      "dimensions": {
+        "height_m": 0.8
+      },
+      "collisionComponents": [],
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+    },
+    {
+      "id": "ERD_WILDFLOWER_INSTANCED_V1",
+      "name": "野花（軽量立体）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_flower_instanced_v1",
+      "dimensions": {
+        "height_m": 0.8
+      },
+      "collisionComponents": [],
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+    },
+    {
+      "id": "ERD_LOW_SHRUB_INSTANCED_V1",
+      "name": "低木（軽量立体）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_foliage_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "crossed_alpha_shrub_instanced_v1",
+      "dimensions": {
+        "height_m": 2
+      },
+      "collisionComponents": [],
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
+    },
+    {
+      "id": "ERD_FIELD_ROCK_INSTANCED_V1",
+      "name": "露岩（軽量立体）",
+      "categoryId": "map_tile",
+      "domain": "map_tile",
+      "assetType": "procedural_rock_cluster",
+      "active": true,
+      "status": "provisional",
+      "approved": false,
+      "temporaryApproval": true,
+      "photorealApproved": false,
+      "placementReady": true,
+      "viewerEnabled": true,
+      "renderProfile": "lowpoly_rock_instanced_v1",
+      "dimensions": {
+        "height_m": 1.1
+      },
+      "collisionComponents": [],
+      "source": "DEV2 registered procedural instanced candidate; mobile lightweight; not photoreal quality approved"
     }
   ]
 }
