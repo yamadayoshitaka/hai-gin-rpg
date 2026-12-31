@@ -581,3 +581,8 @@
 - `e6c0be39f2edc34bcb534bbb22b6539b1763913c`、Actions run `52983477715` / job `164048105646` は `completed/success`。ベースID不一致・素材ID不一致更新/削除・別区画配置拒否の4工程456→460/700。
 - 次の4工程テスト `1decfc858e57e9e0ecee3eaa4af8c851cb72ed76`、設計 `2a7d3a72efa8ba123e2bd60bc9c5ff4345e0d4f7`、Actions run `52983644325` は確認時点in_progress、未加算。460/700据置き。
 - 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
+
+## 2026-12-31 PBR必須マップ4工程CI合格・第3層承認4工程CI待機
+- `1decfc858e57e9e0ecee3eaa4af8c851cb72ed76`、Actions run `52983644325` / job `164048653168` は `completed/success`。normal・roughness・baseColor欠落と配置承認拒否4工程460→464/700。
+- 次の4工程テスト `ab84b2efb4c4fac4437f6d317e66c93d7fca2aba`、設計 `69a6a6684025a5dc813004da3eda8125c584afb1`、Actions run `52983823432` は確認時点in_progress、未加算。464/700据置き。
+- 実認証保存・WebGL実描画・Pixel実機未合格。統合・公開なし、旧ライン・マネキン変更なし。
