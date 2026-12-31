@@ -82,3 +82,9 @@ for(const [stage,id,profile] of variantProfiles){
   assert.match(source,/siteVariants\[siteIndex\]=siteVariation\(item,site\)/);
  });
 }
+
+test('layer3 instance scales are precomputed once per placement using bounded typed storage',()=>{
+ assert.match(source,/const siteFactors=new Float32Array\(batch\.length\)/);
+ assert.match(source,/siteFactors\[siteIndex\]=site\.scale\*\(Number\.isFinite\(variant\.scale\)/);
+ assert.match(source,/const site=batch\[i\],v=siteVariants\[i\],factor=siteFactors\[i\]/);
+});
