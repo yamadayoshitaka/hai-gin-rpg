@@ -115,6 +115,7 @@ jobs:
               // An undeployed static preview may legitimately lack a generated index.
               // Immutable saved revisions must verify their index; covered separately by Node QA.
               if(!data.baseId)throw Error('3D preview did not resolve the saved base placement');
+              if(data.hdPbrCandidate!=='true')throw Error('Registered layer-2 HD PBR candidate maps were not generated');
               const expectedBaseId=await page.evaluate(async()=>{
                 const response=await fetch('/dev2/erindor-natural-base-placements.json',{cache:'no-store'});
                 const world=await response.json();
