@@ -28,10 +28,13 @@ const [baseData,sectorData,registry]=await Promise.all([load('../erindor-natural
 if(baseData.basePlacements?.length!==800||sectorData.sectors?.length!==800)throw Error('800区画の正本が不一致');
 const bases=new Map(baseData.basePlacements.map(b=>[b.sectorId,b])), objects=new Map(registry.items.map(o=>[o.id,o]));
 const sectors=sectorData.sectors, byIndex=new Map(sectors.map(s=>[s.index.join(','),s]));
-const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.temporaryApproval===true);
-const validObjects=registry.items.filter(o=>o.placementReady===true&&o.temporaryApproval===true&&['procedural_foliage_cluster','procedural_rock_cluster'].includes(o.assetType));
+const validSurface=registry.items.filter(o=>o.assetType==='pbr_surface'&&o.placementReady===true&&o.approved===true&&o.photorealApproved===true);
+const validObjects=registry.items.filter(o=>o.placementReady===true&&o.approved===true&&o.photorealApproved===true&&['procedural_foliage_cluster','procedural_rock_cluster'].includes(o.assetType));
 for(const o of validSurface)$('surface').add(new Option(o.name||o.id,o.id));
 for(const o of validObjects)$('object').add(new Option(o.name||o.id,o.id));
+for(const id of ['surface','object']){const select=$(id);if(!select.options.length){select.add(new Option('正式合格済み素材なし（配置不可）',''));select.disabled=true;}}
+$('changeSurface').disabled=!validSurface.length;
+$('addObject').disabled=!validObjects.length;
 const operations=[];
 function stage(op){operations.push(op);$('draftStatus').textContent='未保存 '+operations.length+'操作。3Dは現在のGit正本のみを読み込みます。';}
 $('changeSurface').onclick=()=>{if(!$('surface').value)return;stage({type:'set_layer2_surface',sectorId:selected,basePlacementId:bases.get(selected).basePlacementId,assetId:$('surface').value});};
