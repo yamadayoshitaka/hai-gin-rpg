@@ -92,7 +92,7 @@ test('index generation is deterministic and does not mutate 2D canonical world o
 
 test('index sector material groups cannot be silently sourced from a different canonical sector',()=>{
  const mutated=structuredClone(world);
- const a=mutated.basePlacements[0],b=mutated.basePlacements[1];
+ const a=mutated.basePlacements[0],b=mutated.basePlacements[6];
  const swap=a.faces;a.faces=b.faces;b.faces=swap;
  const derived=buildRuntimeIndex(mutated,registry,worldSha);
  assert.notDeepEqual(derived,stored,'modified 2D world must invalidate committed index');
